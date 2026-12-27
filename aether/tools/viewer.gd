@@ -54,9 +54,8 @@ func _ready() -> void:
 		get_tree().quit(0)
 		return
 
-	var win_size: Vector2i = DisplayServer.window_get_size()
-	if win_size.x > 0 and win_size.y > 0:
-		_window_size = win_size
+	get_window().size = DEFAULT_WINDOW_SIZE
+	get_window().content_scale_mode = Window.CONTENT_SCALE_MODE_DISABLED
 
 	_vcol = cli.has("vcol")
 	_build_studio()
@@ -375,12 +374,13 @@ func _set_camera_mode(mode: String) -> void:
 	print("VIEWER camera=%s" % _active_camera)
 
 
-## Aims every camera at the posed subject: mesh AABBs plus animated bone positions.
+## Aims every camera at the posed subject: static mesh AABBs, or posed bones for skinned meshes
+## (their AABB is the bind pose, usually a wide T-pose).
 func _frame_subject() -> void:
 	var points: PackedVector3Array = PackedVector3Array()
 	for node: Node in _model_root.find_children("*", "MeshInstance3D", true, false):
 		var instance: MeshInstance3D = node as MeshInstance3D
-		if instance.mesh == null or not instance.is_visible_in_tree():
+		if instance.mesh == null or instance.skin != null or not instance.is_visible_in_tree():
 			continue
 		var box: AABB = instance.global_transform * instance.get_aabb()
 		points.append(box.position)
@@ -389,17 +389,23 @@ func _frame_subject() -> void:
 		var skeleton: Skeleton3D = node as Skeleton3D
 		for bone: int in range(skeleton.get_bone_count()):
 			points.append(skeleton.global_transform * skeleton.get_bone_global_pose(bone).origin)
+	var has_bones: bool = not _model_root.find_children("*", "Skeleton3D", true, false).is_empty()
 	if points.is_empty():
 		return
 	var bounds: AABB = AABB(points[0], Vector3.ZERO)
 	for point: Vector3 in points:
 		bounds = bounds.expand(point)
+	if has_bones:
+		bounds = bounds.grow(bounds.get_longest_axis_size() * 0.06)
 	var radius: float = bounds.size.length() * 0.5
 	if radius < 0.001:
 		return
 	_focus = bounds.get_center()
 	_distance = maxf(radius / sin(deg_to_rad(CAMERA_FOV * 0.5)) * 1.05, 0.3)
-	_studio_floor.position.y = minf(bounds.position.y, 0.0)
+	var lowest: float = points[0].y
+	for point: Vector3 in points:
+		lowest = minf(lowest, point.y)
+	_studio_floor.position.y = lowest - 0.02 if lowest < -0.02 else 0.0
 	_key_light.directional_shadow_max_distance = maxf(30.0, _distance * 2.5)
 	print("VIEWER bounds pos=%s size=%s distance=%.2f" % [bounds.position, bounds.size, _distance])
 

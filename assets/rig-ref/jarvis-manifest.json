@@ -1,0 +1,803 @@
+{
+  "schema": "jarvis-manifest/1",
+  "generatedBy": "tools/asset-pipeline/build_jarvis.mjs",
+  "source": "models/jarvis_companion/raw.glb",
+  "design": "Halyard: original non-humanoid tow/sentinel hover drone",
+  "unit": "meters, +Y up, +Z front, +X = its left, right-handed",
+  "mesh": {
+    "node": "jarvis_companion",
+    "trianglesLod0": 15216,
+    "materials": [
+      "halyard_hull",
+      "halyard_glow_cyan",
+      "halyard_glow_amber"
+    ],
+    "skinning": "rigid, one joint per vertex",
+    "restBounds": {
+      "min": [
+        -0.458,
+        0.1963,
+        -0.7586
+      ],
+      "max": [
+        0.458,
+        0.9875,
+        0.445
+      ]
+    }
+  },
+  "jointCount": 20,
+  "joints": [
+    {
+      "index": 0,
+      "name": "root",
+      "parent": null,
+      "restLocal": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "restWorld": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "index": 1,
+      "name": "chassis",
+      "parent": "root",
+      "restLocal": {
+        "translation": [
+          0,
+          0.52,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "restWorld": {
+        "translation": [
+          0,
+          0.52,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "name": "sensor_head",
+      "parent": "chassis",
+      "restLocal": {
+        "translation": [
+          0,
+          0.165,
+          0.235
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "restWorld": {
+        "translation": [
+          0,
+          0.685,
+          0.235
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "index": 3,
+      "name": "sensor_iris",
+      "parent": "sensor_head",
+      "restLocal": {
+        "translation": [
+          0,
+          -0.012,
+          0.15
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "restWorld": {
+        "translation": [
+          0,
+          0.673,
+          0.385
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "index": 4,
+      "name": "gyro_core",
+      "parent": "chassis",
+      "restLocal": {
+        "translation": [
+          0,
+          0.185,
+          -0.06
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "restWorld": {
+        "translation": [
+          0,
+          0.705,
+          -0.06
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "index": 5,
+      "name": "gyro_ring",
+      "parent": "chassis",
+      "restLocal": {
+        "translation": [
+          0,
+          0.185,
+          -0.06
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "restWorld": {
+        "translation": [
+          0,
+          0.705,
+          -0.06
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "index": 6,
+      "name": "fin_c_1",
+      "parent": "chassis",
+      "restLocal": {
+        "translation": [
+          0,
+          0.135,
+          -0.235
+        ],
+        "rotation": [
+          -0.5,
+          0,
+          0,
+          0.866025
+        ]
+      },
+      "restWorld": {
+        "translation": [
+          0,
+          0.655,
+          -0.235
+        ],
+        "rotation": [
+          -0.5,
+          0,
+          0,
+          0.866025
+        ]
+      }
+    },
+    {
+      "index": 7,
+      "name": "fin_c_2",
+      "parent": "fin_c_1",
+      "restLocal": {
+        "translation": [
+          0,
+          0.185,
+          0
+        ],
+        "rotation": [
+          0.069756,
+          0,
+          0,
+          0.997564
+        ]
+      },
+      "restWorld": {
+        "translation": [
+          0,
+          0.7475,
+          -0.395215
+        ],
+        "rotation": [
+          -0.438371,
+          0,
+          0,
+          0.898794
+        ]
+      }
+    },
+    {
+      "index": 8,
+      "name": "fin_l_1",
+      "parent": "chassis",
+      "restLocal": {
+        "translation": [
+          0.062,
+          0.115,
+          -0.235
+        ],
+        "rotation": [
+          -0.573852,
+          0.12722,
+          -0.175103,
+          0.78984
+        ]
+      },
+      "restWorld": {
+        "translation": [
+          0.062,
+          0.635,
+          -0.235
+        ],
+        "rotation": [
+          -0.573852,
+          0.12722,
+          -0.175103,
+          0.78984
+        ]
+      }
+    },
+    {
+      "index": 9,
+      "name": "fin_l_2",
+      "parent": "fin_l_1",
+      "restLocal": {
+        "translation": [
+          0,
+          0.185,
+          0
+        ],
+        "rotation": [
+          0.069756,
+          0,
+          0,
+          0.997564
+        ]
+      },
+      "restWorld": {
+        "translation": [
+          0.08616,
+          0.686812,
+          -0.410945
+        ],
+        "rotation": [
+          -0.517358,
+          0.114696,
+          -0.183551,
+          0.827946
+        ]
+      }
+    },
+    {
+      "index": 10,
+      "name": "fin_r_1",
+      "parent": "chassis",
+      "restLocal": {
+        "translation": [
+          -0.062,
+          0.115,
+          -0.235
+        ],
+        "rotation": [
+          -0.573852,
+          -0.12722,
+          0.175103,
+          0.78984
+        ]
+      },
+      "restWorld": {
+        "translation": [
+          -0.062,
+          0.635,
+          -0.235
+        ],
+        "rotation": [
+          -0.573852,
+          -0.12722,
+          0.175103,
+          0.78984
+        ]
+      }
+    },
+    {
+      "index": 11,
+      "name": "fin_r_2",
+      "parent": "fin_r_1",
+      "restLocal": {
+        "translation": [
+          0,
+          0.185,
+          0
+        ],
+        "rotation": [
+          0.069756,
+          0,
+          0,
+          0.997564
+        ]
+      },
+      "restWorld": {
+        "translation": [
+          -0.08616,
+          0.686812,
+          -0.410945
+        ],
+        "rotation": [
+          -0.517358,
+          -0.114696,
+          0.183551,
+          0.827946
+        ]
+      }
+    },
+    {
+      "index": 12,
+      "name": "rail_arm_l_1",
+      "parent": "chassis",
+      "restLocal": {
+        "translation": [
+          0.3,
+          0.035,
+          -0.02
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "restWorld": {
+        "translation": [
+          0.3,
+          0.555,
+          -0.02
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "index": 13,
+      "name": "rail_arm_l_2",
+      "parent": "rail_arm_l_1",
+      "restLocal": {
+        "translation": [
+          0.105,
+          -0.03,
+          0.04
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "restWorld": {
+        "translation": [
+          0.405,
+          0.525,
+          0.02
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "index": 14,
+      "name": "rail_arm_r_1",
+      "parent": "chassis",
+      "restLocal": {
+        "translation": [
+          -0.3,
+          0.035,
+          -0.02
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "restWorld": {
+        "translation": [
+          -0.3,
+          0.555,
+          -0.02
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "index": 15,
+      "name": "rail_arm_r_2",
+      "parent": "rail_arm_r_1",
+      "restLocal": {
+        "translation": [
+          -0.105,
+          -0.03,
+          0.04
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "restWorld": {
+        "translation": [
+          -0.405,
+          0.525,
+          0.02
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "index": 16,
+      "name": "thruster_ring",
+      "parent": "chassis",
+      "restLocal": {
+        "translation": [
+          0,
+          -0.185,
+          -0.03
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "restWorld": {
+        "translation": [
+          0,
+          0.335,
+          -0.03
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "index": 17,
+      "name": "ventral_ring",
+      "parent": "chassis",
+      "restLocal": {
+        "translation": [
+          0,
+          -0.265,
+          -0.03
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "restWorld": {
+        "translation": [
+          0,
+          0.255,
+          -0.03
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "index": 18,
+      "name": "drone_bay_l",
+      "parent": "chassis",
+      "restLocal": {
+        "translation": [
+          0.185,
+          0.02,
+          -0.25
+        ],
+        "rotation": [
+          0,
+          -0.207912,
+          0,
+          0.978148
+        ]
+      },
+      "restWorld": {
+        "translation": [
+          0.185,
+          0.54,
+          -0.25
+        ],
+        "rotation": [
+          0,
+          -0.207912,
+          0,
+          0.978148
+        ]
+      }
+    },
+    {
+      "index": 19,
+      "name": "drone_bay_r",
+      "parent": "chassis",
+      "restLocal": {
+        "translation": [
+          -0.185,
+          0.02,
+          -0.25
+        ],
+        "rotation": [
+          0,
+          0.207912,
+          0,
+          0.978148
+        ]
+      },
+      "restWorld": {
+        "translation": [
+          -0.185,
+          0.54,
+          -0.25
+        ],
+        "rotation": [
+          0,
+          0.207912,
+          0,
+          0.978148
+        ]
+      }
+    }
+  ],
+  "sockets": [
+    {
+      "name": "Socket_SensorEye",
+      "parent": "sensor_head",
+      "translation": [
+        0,
+        -0.012,
+        0.185
+      ],
+      "restWorldTranslation": [
+        0,
+        0.673,
+        0.42
+      ]
+    },
+    {
+      "name": "Socket_RailArmL",
+      "parent": "rail_arm_l_2",
+      "translation": [
+        0,
+        0,
+        0.44
+      ],
+      "restWorldTranslation": [
+        0.405,
+        0.525,
+        0.46
+      ]
+    },
+    {
+      "name": "Socket_RailArmR",
+      "parent": "rail_arm_r_2",
+      "translation": [
+        0,
+        0,
+        0.44
+      ],
+      "restWorldTranslation": [
+        -0.405,
+        0.525,
+        0.46
+      ]
+    },
+    {
+      "name": "Socket_PrismCore",
+      "parent": "chassis",
+      "translation": [
+        0,
+        0.3,
+        -0.2
+      ],
+      "restWorldTranslation": [
+        0,
+        0.82,
+        -0.2
+      ]
+    },
+    {
+      "name": "Socket_VentralTractor",
+      "parent": "ventral_ring",
+      "translation": [
+        0,
+        -0.06,
+        0
+      ],
+      "restWorldTranslation": [
+        0,
+        0.195,
+        -0.03
+      ]
+    },
+    {
+      "name": "Socket_ThrusterRing",
+      "parent": "thruster_ring",
+      "translation": [
+        0,
+        -0.04,
+        0
+      ],
+      "restWorldTranslation": [
+        0,
+        0.295,
+        -0.03
+      ]
+    },
+    {
+      "name": "Socket_DroneBayL",
+      "parent": "drone_bay_l",
+      "translation": [
+        0.02,
+        0,
+        -0.13
+      ],
+      "restWorldTranslation": [
+        0.256147,
+        0.54,
+        -0.360626
+      ]
+    },
+    {
+      "name": "Socket_DroneBayR",
+      "parent": "drone_bay_r",
+      "translation": [
+        -0.02,
+        0,
+        -0.13
+      ],
+      "restWorldTranslation": [
+        -0.256147,
+        0.54,
+        -0.360626
+      ]
+    }
+  ],
+  "clips": [
+    {
+      "name": "hover_skate_idle",
+      "duration": 2.4,
+      "loop": true
+    },
+    {
+      "name": "rail_fire",
+      "duration": 0.7,
+      "loop": false
+    },
+    {
+      "name": "prism_deploy_spread",
+      "duration": 1,
+      "loop": false
+    },
+    {
+      "name": "blink_dash_squash",
+      "duration": 0.5,
+      "loop": false
+    },
+    {
+      "name": "tow_carry",
+      "duration": 2,
+      "loop": true
+    },
+    {
+      "name": "ragdoll_spark_spin",
+      "duration": 1.6,
+      "loop": true
+    }
+  ],
+  "notes": [
+    "glTF has no loop flag: set loop_mode from clips[].loop in Godot.",
+    "root is never animated: gameplay drives it. prism_deploy_spread ends open (hold the last frame).",
+    "Every clip carries tracks for all non-root joints, so switching clips needs no RESET."
+  ]
+}

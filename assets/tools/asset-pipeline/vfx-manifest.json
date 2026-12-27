@@ -1,0 +1,1997 @@
+[
+ {
+  "file": "VFX/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/battle_fx_scene_free.tscn",
+  "copied_to": null,
+  "reason": "skipped: broken demo scene (missing references)"
+ },
+ {
+  "file": "VFX/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/charge/vfx_blank_charge.tscn",
+  "copied_to": "assets/BinbunVFX_Vol2/BattleFX/effects/charge/vfx_blank_charge.tscn",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/claw/vfx_blank_claw.tscn",
+  "copied_to": "assets/BinbunVFX_Vol2/BattleFX/effects/claw/vfx_blank_claw.tscn",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn",
+  "copied_to": "assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/slash/vfx_blank_slash.tscn",
+  "copied_to": "assets/BinbunVFX_Vol2/BattleFX/effects/slash/vfx_blank_slash.tscn",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/effects/swing/vfx_blank_swing.tscn",
+  "copied_to": "assets/BinbunVFX_Vol2/BattleFX/effects/swing/vfx_blank_swing.tscn",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/icons/leaf.png",
+  "copied_to": "assets/BinbunVFX_Vol2/BattleFX/icons/leaf.png",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/script/VFXBattleChargeBB.gd",
+  "copied_to": "assets/BinbunVFX_Vol2/BattleFX/script/VFXBattleChargeBB.gd",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/script/VFXBattleShieldBB.gd",
+  "copied_to": "assets/BinbunVFX_Vol2/BattleFX/script/VFXBattleShieldBB.gd",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/script/VFXBattleSlash.gd",
+  "copied_to": "assets/BinbunVFX_Vol2/BattleFX/script/VFXBattleSlash.gd",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/script/VFXBattleSwingBB.gd",
+  "copied_to": "assets/BinbunVFX_Vol2/BattleFX/script/VFXBattleSwingBB.gd",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/attack_particles.gdshader",
+  "copied_to": "assets/BinbunVFX_Vol2/BattleFX/shader/attack_particles.gdshader",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/claw.gdshader",
+  "copied_to": "assets/BinbunVFX_Vol2/BattleFX/shader/claw.gdshader",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shards.gdshader",
+  "copied_to": "assets/BinbunVFX_Vol2/BattleFX/shader/shards.gdshader",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shield_aura.gdshader",
+  "copied_to": "assets/BinbunVFX_Vol2/BattleFX/shader/shield_aura.gdshader",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shield_orbit.gdshader",
+  "copied_to": "assets/BinbunVFX_Vol2/BattleFX/shader/shield_orbit.gdshader",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shield_shell.gdshader",
+  "copied_to": "assets/BinbunVFX_Vol2/BattleFX/shader/shield_shell.gdshader",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/shield_surface.gdshader",
+  "copied_to": "assets/BinbunVFX_Vol2/BattleFX/shader/shield_surface.gdshader",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/slash.gdshader",
+  "copied_to": "assets/BinbunVFX_Vol2/BattleFX/shader/slash.gdshader",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/shader/swing.gdshader",
+  "copied_to": "assets/BinbunVFX_Vol2/BattleFX/shader/swing.gdshader",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/BattleFXFree/assets/BinbunVFX_Vol2/shared/script/VFXControllerBB.gd",
+  "copied_to": "assets/BinbunVFX_Vol2/shared/script/VFXControllerBB.gd",
+  "reason": "byte-identical to VFX/HitFXFree/assets/BinbunVFX_Vol2/shared/script/VFXControllerBB.gd, which was copied to this path"
+ },
+ {
+  "file": "VFX/BattleFXFree/assets/BinbunVFX_Vol2/shared/script/VFXEmitterBB.gd",
+  "copied_to": "assets/BinbunVFX_Vol2/shared/script/VFXEmitterBB.gd",
+  "reason": "byte-identical to VFX/ElementalMagicFXFree/assets/BinbunVFX_Vol2/shared/script/VFXEmitterBB.gd, which was copied to this path"
+ },
+ {
+  "file": "VFX/BattleFXFree/assets/BinbunVFX_Vol2/shared/script/VFXOmniLightBB.gd",
+  "copied_to": "assets/BinbunVFX_Vol2/shared/script/VFXOmniLightBB.gd",
+  "reason": "byte-identical to VFX/HitFXFree/assets/BinbunVFX_Vol2/shared/script/VFXOmniLightBB.gd, which was copied to this path"
+ },
+ {
+  "file": "VFX/BattleFXFree/assets/BinbunVFX_Vol2/shared/shader/checker.gdshader",
+  "copied_to": "assets/BinbunVFX_Vol2/shared/shader/checker.gdshader",
+  "reason": "byte-identical to VFX/HitFXFree/assets/BinbunVFX_Vol2/shared/shader/checker.gdshader, which was copied to this path"
+ },
+ {
+  "file": "VFX/BattleFXFree/assets/BinbunVFX_Vol2/shared/shader/sky.gdshader",
+  "copied_to": "assets/BinbunVFX_Vol2/shared/shader/sky.gdshader",
+  "reason": "byte-identical to VFX/HitFXFree/assets/BinbunVFX_Vol2/shared/shader/sky.gdshader, which was copied to this path"
+ },
+ {
+  "file": "VFX/BattleFXFree/assets/BinbunVFX_Vol2/shared/story_studio_02_1k.hdr",
+  "copied_to": "assets/BinbunVFX_Vol2/shared/story_studio_02_1k.hdr",
+  "reason": "byte-identical to VFX/ElementalMagicFXFree/assets/BinbunVFX_Vol2/shared/story_studio_02_1k.hdr, which was copied to this path"
+ },
+ {
+  "file": "VFX/BattleFXFree/assets/BinbunVFX_Vol2/shared/suzanne.obj",
+  "copied_to": "assets/BinbunVFX_Vol2/shared/suzanne.obj",
+  "reason": "byte-identical to VFX/FlameFXFree/assets/BinbunVFX_Vol2/shared/suzanne.obj, which was copied to this path; mtllib/usemtl lines removed in the copy (the referenced suzanne.mtl does not exist)"
+ },
+ {
+  "file": "VFX/CloudSourceCode (triplanar shader)/shader/main.gdshader",
+  "copied_to": null,
+  "reason": "reference only: sky shader needing manual adoption, not in the VFX_ALLOCATION 4.1 usable copy set"
+ },
+ {
+  "file": "VFX/CloudSourceCode (triplanar shader)/shader/util/triplanar.gdshaderinc",
+  "copied_to": null,
+  "reason": "reference only: sky shader needing manual adoption, not in the VFX_ALLOCATION 4.1 usable copy set"
+ },
+ {
+  "file": "VFX/CloudSourceCode (triplanar shader)/textures/clouds/clouds_01.tres",
+  "copied_to": null,
+  "reason": "reference only: sky shader needing manual adoption, not in the VFX_ALLOCATION 4.1 usable copy set"
+ },
+ {
+  "file": "VFX/CloudSourceCode (triplanar shader)/textures/clouds/clouds_02.tres",
+  "copied_to": null,
+  "reason": "reference only: sky shader needing manual adoption, not in the VFX_ALLOCATION 4.1 usable copy set"
+ },
+ {
+  "file": "VFX/CloudSourceCode (triplanar shader)/textures/clouds/clouds_03.tres",
+  "copied_to": null,
+  "reason": "reference only: sky shader needing manual adoption, not in the VFX_ALLOCATION 4.1 usable copy set"
+ },
+ {
+  "file": "VFX/CloudSourceCode (triplanar shader)/textures/clouds/clouds_04.tres",
+  "copied_to": null,
+  "reason": "reference only: sky shader needing manual adoption, not in the VFX_ALLOCATION 4.1 usable copy set"
+ },
+ {
+  "file": "VFX/CloudSourceCode (triplanar shader)/textures/clouds/clouds_05.tres",
+  "copied_to": null,
+  "reason": "reference only: sky shader needing manual adoption, not in the VFX_ALLOCATION 4.1 usable copy set"
+ },
+ {
+  "file": "VFX/CloudSourceCode (triplanar shader)/textures/clouds/clouds_06.tres",
+  "copied_to": null,
+  "reason": "reference only: sky shader needing manual adoption, not in the VFX_ALLOCATION 4.1 usable copy set"
+ },
+ {
+  "file": "VFX/CloudSourceCode (triplanar shader)/textures/clouds/clouds_07.tres",
+  "copied_to": null,
+  "reason": "reference only: sky shader needing manual adoption, not in the VFX_ALLOCATION 4.1 usable copy set"
+ },
+ {
+  "file": "VFX/DarkMagicFXFree/assets/BinbunVFX_Vol2/DarkMagicFX/dark_magic_fx_scene_free.tscn",
+  "copied_to": "assets/BinbunVFX_Vol2/DarkMagicFX/dark_magic_fx_scene_free.tscn",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/DarkMagicFXFree/assets/BinbunVFX_Vol2/DarkMagicFX/dark_magic_fx_scene_full.tscn",
+  "copied_to": null,
+  "reason": "skipped: broken demo scene (missing references)"
+ },
+ {
+  "file": "VFX/DarkMagicFXFree/assets/BinbunVFX_Vol2/DarkMagicFX/effects/area/vfx_evil_area_01.tscn",
+  "copied_to": "assets/BinbunVFX_Vol2/DarkMagicFX/effects/area/vfx_evil_area_01.tscn",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/DarkMagicFXFree/assets/BinbunVFX_Vol2/DarkMagicFX/effects/ball/vfx_ball_evil_01.tscn",
+  "copied_to": "assets/BinbunVFX_Vol2/DarkMagicFX/effects/ball/vfx_ball_evil_01.tscn",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/DarkMagicFXFree/assets/BinbunVFX_Vol2/DarkMagicFX/effects/projectile/vfx_evil_projectile_01.tscn",
+  "copied_to": "assets/BinbunVFX_Vol2/DarkMagicFX/effects/projectile/vfx_evil_projectile_01.tscn",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/DarkMagicFXFree/assets/BinbunVFX_Vol2/DarkMagicFX/script/VFXDarkAreaBB.gd",
+  "copied_to": "assets/BinbunVFX_Vol2/DarkMagicFX/script/VFXDarkAreaBB.gd",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/DarkMagicFXFree/assets/BinbunVFX_Vol2/DarkMagicFX/script/VFXDarkBallBB.gd",
+  "copied_to": "assets/BinbunVFX_Vol2/DarkMagicFX/script/VFXDarkBallBB.gd",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/DarkMagicFXFree/assets/BinbunVFX_Vol2/DarkMagicFX/script/VFXDarkProjectileBB.gd",
+  "copied_to": "assets/BinbunVFX_Vol2/DarkMagicFX/script/VFXDarkProjectileBB.gd",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/DarkMagicFXFree/assets/BinbunVFX_Vol2/DarkMagicFX/shader/area_dark.gdshader",
+  "copied_to": "assets/BinbunVFX_Vol2/DarkMagicFX/shader/area_dark.gdshader",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/DarkMagicFXFree/assets/BinbunVFX_Vol2/DarkMagicFX/shader/dark_lift.gdshader",
+  "copied_to": "assets/BinbunVFX_Vol2/DarkMagicFX/shader/dark_lift.gdshader",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/DarkMagicFXFree/assets/BinbunVFX_Vol2/DarkMagicFX/shader/dark_projectile_flares.gdshader",
+  "copied_to": "assets/BinbunVFX_Vol2/DarkMagicFX/shader/dark_projectile_flares.gdshader",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/DarkMagicFXFree/assets/BinbunVFX_Vol2/DarkMagicFX/shader/dark_projectile_glow.gdshader",
+  "copied_to": "assets/BinbunVFX_Vol2/DarkMagicFX/shader/dark_projectile_glow.gdshader",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/DarkMagicFXFree/assets/BinbunVFX_Vol2/DarkMagicFX/shader/dark_projectile_trail.gdshader",
+  "copied_to": "assets/BinbunVFX_Vol2/DarkMagicFX/shader/dark_projectile_trail.gdshader",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/DarkMagicFXFree/assets/BinbunVFX_Vol2/DarkMagicFX/shader/dark_ring.gdshader",
+  "copied_to": "assets/BinbunVFX_Vol2/DarkMagicFX/shader/dark_ring.gdshader",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/DarkMagicFXFree/assets/BinbunVFX_Vol2/DarkMagicFX/shader/dark_vortex.gdshader",
+  "copied_to": "assets/BinbunVFX_Vol2/DarkMagicFX/shader/dark_vortex.gdshader",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/DarkMagicFXFree/assets/BinbunVFX_Vol2/DarkMagicFX/shader/orb.gdshader",
+  "copied_to": "assets/BinbunVFX_Vol2/DarkMagicFX/shader/orb.gdshader",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/DarkMagicFXFree/assets/BinbunVFX_Vol2/DarkMagicFX/shader/void_aura.gdshader",
+  "copied_to": "assets/BinbunVFX_Vol2/DarkMagicFX/shader/void_aura.gdshader",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/DarkMagicFXFree/assets/BinbunVFX_Vol2/DarkMagicFX/shader/void_ball.gdshader",
+  "copied_to": "assets/BinbunVFX_Vol2/DarkMagicFX/shader/void_ball.gdshader",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/DarkMagicFXFree/assets/BinbunVFX_Vol2/DarkMagicFX/shader/void_core.gdshader",
+  "copied_to": "assets/BinbunVFX_Vol2/DarkMagicFX/shader/void_core.gdshader",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/DarkMagicFXFree/assets/BinbunVFX_Vol2/DarkMagicFX/shader/void_particles.gdshader",
+  "copied_to": "assets/BinbunVFX_Vol2/DarkMagicFX/shader/void_particles.gdshader",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/DarkMagicFXFree/assets/BinbunVFX_Vol2/shared/script/VFXEmitterBB.gd",
+  "copied_to": "assets/BinbunVFX_Vol2/shared/script/VFXEmitterBB.gd",
+  "reason": "byte-identical to VFX/ElementalMagicFXFree/assets/BinbunVFX_Vol2/shared/script/VFXEmitterBB.gd, which was copied to this path"
+ },
+ {
+  "file": "VFX/DarkMagicFXFree/assets/BinbunVFX_Vol2/shared/script/VFXOmniLightBB.gd",
+  "copied_to": "assets/BinbunVFX_Vol2/shared/script/VFXOmniLightBB.gd",
+  "reason": "byte-identical to VFX/HitFXFree/assets/BinbunVFX_Vol2/shared/script/VFXOmniLightBB.gd, which was copied to this path"
+ },
+ {
+  "file": "VFX/DarkMagicFXFree/assets/BinbunVFX_Vol2/shared/shader/checker.gdshader",
+  "copied_to": "assets/BinbunVFX_Vol2/shared/shader/checker.gdshader",
+  "reason": "byte-identical to VFX/HitFXFree/assets/BinbunVFX_Vol2/shared/shader/checker.gdshader, which was copied to this path"
+ },
+ {
+  "file": "VFX/DarkMagicFXFree/assets/BinbunVFX_Vol2/shared/shader/sky.gdshader",
+  "copied_to": "assets/BinbunVFX_Vol2/shared/shader/sky.gdshader",
+  "reason": "byte-identical to VFX/HitFXFree/assets/BinbunVFX_Vol2/shared/shader/sky.gdshader, which was copied to this path"
+ },
+ {
+  "file": "VFX/DarkMagicFXFree/assets/BinbunVFX_Vol2/shared/story_studio_02_1k.hdr",
+  "copied_to": "assets/BinbunVFX_Vol2/shared/story_studio_02_1k.hdr",
+  "reason": "byte-identical to VFX/ElementalMagicFXFree/assets/BinbunVFX_Vol2/shared/story_studio_02_1k.hdr, which was copied to this path"
+ },
+ {
+  "file": "VFX/DarkMagicFXFree/assets/BinbunVFX_Vol2/shared/suzanne.obj",
+  "copied_to": "assets/BinbunVFX_Vol2/shared/suzanne.obj",
+  "reason": "byte-identical to VFX/FlameFXFree/assets/BinbunVFX_Vol2/shared/suzanne.obj, which was copied to this path; mtllib/usemtl lines removed in the copy (the referenced suzanne.mtl does not exist)"
+ },
+ {
+  "file": "VFX/ElectricFXFree/assets/BinbunVFX_Vol2/ElectricFX/effects/ball/vfx_ball_lightning_01.tscn",
+  "copied_to": "assets/BinbunVFX_Vol2/ElectricFX/effects/ball/vfx_ball_lightning_01.tscn",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/ElectricFXFree/assets/BinbunVFX_Vol2/ElectricFX/effects/zap/vfx_zap_lightning_01.tscn",
+  "copied_to": "assets/BinbunVFX_Vol2/ElectricFX/effects/zap/vfx_zap_lightning_01.tscn",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/ElectricFXFree/assets/BinbunVFX_Vol2/ElectricFX/electric_scene_free.tscn",
+  "copied_to": "assets/BinbunVFX_Vol2/ElectricFX/electric_scene_free.tscn",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/ElectricFXFree/assets/BinbunVFX_Vol2/ElectricFX/electric_scene_full.tscn",
+  "copied_to": null,
+  "reason": "skipped: broken demo scene (missing references)"
+ },
+ {
+  "file": "VFX/ElectricFXFree/assets/BinbunVFX_Vol2/ElectricFX/script/VFXElectricBallBB.gd",
+  "copied_to": "assets/BinbunVFX_Vol2/ElectricFX/script/VFXElectricBallBB.gd",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/ElectricFXFree/assets/BinbunVFX_Vol2/ElectricFX/script/VFXImpactLightningBB.gd",
+  "copied_to": "assets/BinbunVFX_Vol2/ElectricFX/script/VFXImpactLightningBB.gd",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/ElectricFXFree/assets/BinbunVFX_Vol2/ElectricFX/script/VFXZapBB.gd",
+  "copied_to": "assets/BinbunVFX_Vol2/ElectricFX/script/VFXZapBB.gd",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/ElectricFXFree/assets/BinbunVFX_Vol2/ElectricFX/shader/electric_particle.gdshader",
+  "copied_to": "assets/BinbunVFX_Vol2/ElectricFX/shader/electric_particle.gdshader",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/ElectricFXFree/assets/BinbunVFX_Vol2/ElectricFX/shader/four_point_star.gdshader",
+  "copied_to": "assets/BinbunVFX_Vol2/ElectricFX/shader/four_point_star.gdshader",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/ElectricFXFree/assets/BinbunVFX_Vol2/ElectricFX/shader/glow.gdshader",
+  "copied_to": "assets/BinbunVFX_Vol2/ElectricFX/shader/glow.gdshader",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/ElectricFXFree/assets/BinbunVFX_Vol2/ElectricFX/shader/ground_impact.gdshader",
+  "copied_to": "assets/BinbunVFX_Vol2/ElectricFX/shader/ground_impact.gdshader",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/ElectricFXFree/assets/BinbunVFX_Vol2/ElectricFX/shader/ground_streaks.gdshader",
+  "copied_to": "assets/BinbunVFX_Vol2/ElectricFX/shader/ground_streaks.gdshader",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/ElectricFXFree/assets/BinbunVFX_Vol2/ElectricFX/shader/impact_sphere.gdshader",
+  "copied_to": "assets/BinbunVFX_Vol2/ElectricFX/shader/impact_sphere.gdshader",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/ElectricFXFree/assets/BinbunVFX_Vol2/ElectricFX/shader/zap.gdshader",
+  "copied_to": "assets/BinbunVFX_Vol2/ElectricFX/shader/zap.gdshader",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/ElectricFXFree/assets/BinbunVFX_Vol2/shared/scene_empty.tscn",
+  "copied_to": "assets/BinbunVFX_Vol2/shared/scene_empty.tscn",
+  "reason": "byte-identical to VFX/ElementalMagicFXFree/assets/BinbunVFX_Vol2/shared/scene_empty.tscn, which was copied to this path"
+ },
+ {
+  "file": "VFX/ElectricFXFree/assets/BinbunVFX_Vol2/shared/script/VFXControllerBB.gd",
+  "copied_to": "assets/BinbunVFX_Vol2/shared/script/VFXControllerBB.gd",
+  "reason": "byte-identical to VFX/HitFXFree/assets/BinbunVFX_Vol2/shared/script/VFXControllerBB.gd, which was copied to this path"
+ },
+ {
+  "file": "VFX/ElectricFXFree/assets/BinbunVFX_Vol2/shared/script/VFXEmitterBB.gd",
+  "copied_to": "assets/BinbunVFX_Vol2/shared/script/VFXEmitterBB.gd",
+  "reason": "byte-identical to VFX/ElementalMagicFXFree/assets/BinbunVFX_Vol2/shared/script/VFXEmitterBB.gd, which was copied to this path"
+ },
+ {
+  "file": "VFX/ElectricFXFree/assets/BinbunVFX_Vol2/shared/script/VFXOmniLightBB.gd",
+  "copied_to": "assets/BinbunVFX_Vol2/shared/script/VFXOmniLightBB.gd",
+  "reason": "byte-identical to VFX/HitFXFree/assets/BinbunVFX_Vol2/shared/script/VFXOmniLightBB.gd, which was copied to this path"
+ },
+ {
+  "file": "VFX/ElectricFXFree/assets/BinbunVFX_Vol2/shared/shader/checker.gdshader",
+  "copied_to": "assets/BinbunVFX_Vol2/shared/shader/checker.gdshader",
+  "reason": "byte-identical to VFX/HitFXFree/assets/BinbunVFX_Vol2/shared/shader/checker.gdshader, which was copied to this path"
+ },
+ {
+  "file": "VFX/ElectricFXFree/assets/BinbunVFX_Vol2/shared/story_studio_02_1k.hdr",
+  "copied_to": "assets/BinbunVFX_Vol2/shared/story_studio_02_1k.hdr",
+  "reason": "byte-identical to VFX/ElementalMagicFXFree/assets/BinbunVFX_Vol2/shared/story_studio_02_1k.hdr, which was copied to this path"
+ },
+ {
+  "file": "VFX/ElementalMagicFXFree/assets/BinbunVFX_Vol2/ElementalMagicFX/effects/area/vfx_fire_area_01.tscn",
+  "copied_to": "assets/BinbunVFX_Vol2/ElementalMagicFX/effects/area/vfx_fire_area_01.tscn",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/ElementalMagicFXFree/assets/BinbunVFX_Vol2/ElementalMagicFX/effects/cast/vfx_fire_cast_01.tscn",
+  "copied_to": "assets/BinbunVFX_Vol2/ElementalMagicFX/effects/cast/vfx_fire_cast_01.tscn",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/ElementalMagicFXFree/assets/BinbunVFX_Vol2/ElementalMagicFX/effects/projectile/vfx_fire_projectile_01.tscn",
+  "copied_to": "assets/BinbunVFX_Vol2/ElementalMagicFX/effects/projectile/vfx_fire_projectile_01.tscn",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/ElementalMagicFXFree/assets/BinbunVFX_Vol2/ElementalMagicFX/elemental_magic_scene_free.tscn",
+  "copied_to": "assets/BinbunVFX_Vol2/ElementalMagicFX/elemental_magic_scene_free.tscn",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/ElementalMagicFXFree/assets/BinbunVFX_Vol2/ElementalMagicFX/icons/leaf.png",
+  "copied_to": "assets/BinbunVFX_Vol2/ElementalMagicFX/icons/leaf.png",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/ElementalMagicFXFree/assets/BinbunVFX_Vol2/ElementalMagicFX/script/VFXElementalAreaBB.gd",
+  "copied_to": "assets/BinbunVFX_Vol2/ElementalMagicFX/script/VFXElementalAreaBB.gd",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/ElementalMagicFXFree/assets/BinbunVFX_Vol2/ElementalMagicFX/script/VFXElementalCastBB.gd",
+  "copied_to": "assets/BinbunVFX_Vol2/ElementalMagicFX/script/VFXElementalCastBB.gd",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/ElementalMagicFXFree/assets/BinbunVFX_Vol2/ElementalMagicFX/script/VFXElementalProjectileBB.gd",
+  "copied_to": "assets/BinbunVFX_Vol2/ElementalMagicFX/script/VFXElementalProjectileBB.gd",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/ElementalMagicFXFree/assets/BinbunVFX_Vol2/ElementalMagicFX/shader/area_glow.gdshader",
+  "copied_to": "assets/BinbunVFX_Vol2/ElementalMagicFX/shader/area_glow.gdshader",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/ElementalMagicFXFree/assets/BinbunVFX_Vol2/ElementalMagicFX/shader/area_ground.gdshader",
+  "copied_to": "assets/BinbunVFX_Vol2/ElementalMagicFX/shader/area_ground.gdshader",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/ElementalMagicFXFree/assets/BinbunVFX_Vol2/ElementalMagicFX/shader/cast_flare.gdshader",
+  "copied_to": "assets/BinbunVFX_Vol2/ElementalMagicFX/shader/cast_flare.gdshader",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/ElementalMagicFXFree/assets/BinbunVFX_Vol2/ElementalMagicFX/shader/projectile_core.gdshader",
+  "copied_to": "assets/BinbunVFX_Vol2/ElementalMagicFX/shader/projectile_core.gdshader",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/ElementalMagicFXFree/assets/BinbunVFX_Vol2/ElementalMagicFX/shader/projectile_particles.gdshader",
+  "copied_to": "assets/BinbunVFX_Vol2/ElementalMagicFX/shader/projectile_particles.gdshader",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/ElementalMagicFXFree/assets/BinbunVFX_Vol2/ElementalMagicFX/shader/projectile_streaks.gdshader",
+  "copied_to": "assets/BinbunVFX_Vol2/ElementalMagicFX/shader/projectile_streaks.gdshader",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/ElementalMagicFXFree/assets/BinbunVFX_Vol2/ElementalMagicFX/shader/projectile_tail.gdshader",
+  "copied_to": "assets/BinbunVFX_Vol2/ElementalMagicFX/shader/projectile_tail.gdshader",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/ElementalMagicFXFree/assets/BinbunVFX_Vol2/shared/scene_empty.tscn",
+  "copied_to": "assets/BinbunVFX_Vol2/shared/scene_empty.tscn",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/ElementalMagicFXFree/assets/BinbunVFX_Vol2/shared/script/VFXControllerBB.gd",
+  "copied_to": "assets/BinbunVFX_Vol2/shared/script/VFXControllerBB.gd",
+  "reason": "byte-identical to VFX/HitFXFree/assets/BinbunVFX_Vol2/shared/script/VFXControllerBB.gd, which was copied to this path"
+ },
+ {
+  "file": "VFX/ElementalMagicFXFree/assets/BinbunVFX_Vol2/shared/script/VFXEmitterBB.gd",
+  "copied_to": "assets/BinbunVFX_Vol2/shared/script/VFXEmitterBB.gd",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/ElementalMagicFXFree/assets/BinbunVFX_Vol2/shared/script/VFXOmniLightBB.gd",
+  "copied_to": "assets/BinbunVFX_Vol2/shared/script/VFXOmniLightBB.gd",
+  "reason": "byte-identical to VFX/HitFXFree/assets/BinbunVFX_Vol2/shared/script/VFXOmniLightBB.gd, which was copied to this path"
+ },
+ {
+  "file": "VFX/ElementalMagicFXFree/assets/BinbunVFX_Vol2/shared/shader/checker.gdshader",
+  "copied_to": "assets/BinbunVFX_Vol2/shared/shader/checker.gdshader",
+  "reason": "byte-identical to VFX/HitFXFree/assets/BinbunVFX_Vol2/shared/shader/checker.gdshader, which was copied to this path"
+ },
+ {
+  "file": "VFX/ElementalMagicFXFree/assets/BinbunVFX_Vol2/shared/story_studio_02_1k.hdr",
+  "copied_to": "assets/BinbunVFX_Vol2/shared/story_studio_02_1k.hdr",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/ExplosionFXFree/assets/BinbunVFX_Vol2/ExplosionFX/effects/air/vfx_air_explosion_01.tscn",
+  "copied_to": "assets/BinbunVFX_Vol2/ExplosionFX/effects/air/vfx_air_explosion_01.tscn",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/ExplosionFXFree/assets/BinbunVFX_Vol2/ExplosionFX/effects/ground/vfx_ground_explosion_01.tscn",
+  "copied_to": "assets/BinbunVFX_Vol2/ExplosionFX/effects/ground/vfx_ground_explosion_01.tscn",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/ExplosionFXFree/assets/BinbunVFX_Vol2/ExplosionFX/effects/nuke/vfx_nuke_explosion_01.tscn",
+  "copied_to": "assets/BinbunVFX_Vol2/ExplosionFX/effects/nuke/vfx_nuke_explosion_01.tscn",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/ExplosionFXFree/assets/BinbunVFX_Vol2/ExplosionFX/explosion_fx_scene_free.tscn",
+  "copied_to": "assets/BinbunVFX_Vol2/ExplosionFX/explosion_fx_scene_free.tscn",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/ExplosionFXFree/assets/BinbunVFX_Vol2/ExplosionFX/script/VFXExplosionBB.gd",
+  "copied_to": "assets/BinbunVFX_Vol2/ExplosionFX/script/VFXExplosionBB.gd",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/ExplosionFXFree/assets/BinbunVFX_Vol2/ExplosionFX/shader/explosion_bits.gdshader",
+  "copied_to": "assets/BinbunVFX_Vol2/ExplosionFX/shader/explosion_bits.gdshader",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/ExplosionFXFree/assets/BinbunVFX_Vol2/ExplosionFX/shader/explosion_core.gdshader",
+  "copied_to": "assets/BinbunVFX_Vol2/ExplosionFX/shader/explosion_core.gdshader",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/ExplosionFXFree/assets/BinbunVFX_Vol2/ExplosionFX/shader/explosion_impact.gdshader",
+  "copied_to": "assets/BinbunVFX_Vol2/ExplosionFX/shader/explosion_impact.gdshader",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/ExplosionFXFree/assets/BinbunVFX_Vol2/ExplosionFX/shader/explosion_rings.gdshader",
+  "copied_to": "assets/BinbunVFX_Vol2/ExplosionFX/shader/explosion_rings.gdshader",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/ExplosionFXFree/assets/BinbunVFX_Vol2/ExplosionFX/shader/explosion_smoke.gdshader",
+  "copied_to": "assets/BinbunVFX_Vol2/ExplosionFX/shader/explosion_smoke.gdshader",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/ExplosionFXFree/assets/BinbunVFX_Vol2/ExplosionFX/shader/explosion_sphere.gdshader",
+  "copied_to": "assets/BinbunVFX_Vol2/ExplosionFX/shader/explosion_sphere.gdshader",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/ExplosionFXFree/assets/BinbunVFX_Vol2/ExplosionFX/shader/explosion_trails.gdshader",
+  "copied_to": "assets/BinbunVFX_Vol2/ExplosionFX/shader/explosion_trails.gdshader",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/ExplosionFXFree/assets/BinbunVFX_Vol2/ExplosionFX/shader/smoke_trail.gdshader",
+  "copied_to": "assets/BinbunVFX_Vol2/ExplosionFX/shader/smoke_trail.gdshader",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/ExplosionFXFree/assets/BinbunVFX_Vol2/shared/script/VFXControllerBB.gd",
+  "copied_to": null,
+  "reason": "not copied: debug print(\"AA\") variant; clean copy from HitFXFree used"
+ },
+ {
+  "file": "VFX/ExplosionFXFree/assets/BinbunVFX_Vol2/shared/script/VFXEmitterBB.gd",
+  "copied_to": "assets/BinbunVFX_Vol2/shared/script/VFXEmitterBB.gd",
+  "reason": "byte-identical to VFX/ElementalMagicFXFree/assets/BinbunVFX_Vol2/shared/script/VFXEmitterBB.gd, which was copied to this path"
+ },
+ {
+  "file": "VFX/ExplosionFXFree/assets/BinbunVFX_Vol2/shared/script/VFXOmniLightBB.gd",
+  "copied_to": "assets/BinbunVFX_Vol2/shared/script/VFXOmniLightBB.gd",
+  "reason": "byte-identical to VFX/HitFXFree/assets/BinbunVFX_Vol2/shared/script/VFXOmniLightBB.gd, which was copied to this path"
+ },
+ {
+  "file": "VFX/ExplosionFXFree/assets/BinbunVFX_Vol2/shared/shader/checker.gdshader",
+  "copied_to": "assets/BinbunVFX_Vol2/shared/shader/checker.gdshader",
+  "reason": "byte-identical to VFX/HitFXFree/assets/BinbunVFX_Vol2/shared/shader/checker.gdshader, which was copied to this path"
+ },
+ {
+  "file": "VFX/ExplosionFXFree/assets/BinbunVFX_Vol2/shared/shader/sky.gdshader",
+  "copied_to": "assets/BinbunVFX_Vol2/shared/shader/sky.gdshader",
+  "reason": "byte-identical to VFX/HitFXFree/assets/BinbunVFX_Vol2/shared/shader/sky.gdshader, which was copied to this path"
+ },
+ {
+  "file": "VFX/ExplosionFXFree/assets/BinbunVFX_Vol2/shared/story_studio_02_1k.hdr",
+  "copied_to": "assets/BinbunVFX_Vol2/shared/story_studio_02_1k.hdr",
+  "reason": "byte-identical to VFX/ElementalMagicFXFree/assets/BinbunVFX_Vol2/shared/story_studio_02_1k.hdr, which was copied to this path"
+ },
+ {
+  "file": "VFX/ExplosionFXFree/assets/BinbunVFX_Vol2/shared/suzanne.obj",
+  "copied_to": "assets/BinbunVFX_Vol2/shared/suzanne.obj",
+  "reason": "byte-identical to VFX/FlameFXFree/assets/BinbunVFX_Vol2/shared/suzanne.obj, which was copied to this path; mtllib/usemtl lines removed in the copy (the referenced suzanne.mtl does not exist)"
+ },
+ {
+  "file": "VFX/FlameFXFree/assets/BinbunVFX_Vol2/FlameFX/effects/fire/vfx_basic_fire_01.tscn",
+  "copied_to": "assets/BinbunVFX_Vol2/FlameFX/effects/fire/vfx_basic_fire_01.tscn",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/FlameFXFree/assets/BinbunVFX_Vol2/FlameFX/effects/overlay/basic_fire_overlay_material.tres",
+  "copied_to": "assets/BinbunVFX_Vol2/FlameFX/effects/overlay/basic_fire_overlay_material.tres",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/FlameFXFree/assets/BinbunVFX_Vol2/FlameFX/flame_fx_free_scene.tscn",
+  "copied_to": "assets/BinbunVFX_Vol2/FlameFX/flame_fx_free_scene.tscn",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/FlameFXFree/assets/BinbunVFX_Vol2/FlameFX/script/VFXFireBB.gd",
+  "copied_to": "assets/BinbunVFX_Vol2/FlameFX/script/VFXFireBB.gd",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/FlameFXFree/assets/BinbunVFX_Vol2/FlameFX/shader/fire_core.gdshader",
+  "copied_to": "assets/BinbunVFX_Vol2/FlameFX/shader/fire_core.gdshader",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/FlameFXFree/assets/BinbunVFX_Vol2/FlameFX/shader/fire_overlay.gdshader",
+  "copied_to": "assets/BinbunVFX_Vol2/FlameFX/shader/fire_overlay.gdshader",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/FlameFXFree/assets/BinbunVFX_Vol2/FlameFX/shader/fire_particle.gdshader",
+  "copied_to": "assets/BinbunVFX_Vol2/FlameFX/shader/fire_particle.gdshader",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/FlameFXFree/assets/BinbunVFX_Vol2/shared/script/VFXEmitterBB.gd",
+  "copied_to": "assets/BinbunVFX_Vol2/shared/script/VFXEmitterBB.gd",
+  "reason": "byte-identical to VFX/ElementalMagicFXFree/assets/BinbunVFX_Vol2/shared/script/VFXEmitterBB.gd, which was copied to this path"
+ },
+ {
+  "file": "VFX/FlameFXFree/assets/BinbunVFX_Vol2/shared/script/VFXOmniLightBB.gd",
+  "copied_to": "assets/BinbunVFX_Vol2/shared/script/VFXOmniLightBB.gd",
+  "reason": "byte-identical to VFX/HitFXFree/assets/BinbunVFX_Vol2/shared/script/VFXOmniLightBB.gd, which was copied to this path"
+ },
+ {
+  "file": "VFX/FlameFXFree/assets/BinbunVFX_Vol2/shared/shader/checker.gdshader",
+  "copied_to": "assets/BinbunVFX_Vol2/shared/shader/checker.gdshader",
+  "reason": "byte-identical to VFX/HitFXFree/assets/BinbunVFX_Vol2/shared/shader/checker.gdshader, which was copied to this path"
+ },
+ {
+  "file": "VFX/FlameFXFree/assets/BinbunVFX_Vol2/shared/shader/sky.gdshader",
+  "copied_to": "assets/BinbunVFX_Vol2/shared/shader/sky.gdshader",
+  "reason": "byte-identical to VFX/HitFXFree/assets/BinbunVFX_Vol2/shared/shader/sky.gdshader, which was copied to this path"
+ },
+ {
+  "file": "VFX/FlameFXFree/assets/BinbunVFX_Vol2/shared/story_studio_02_1k.hdr",
+  "copied_to": "assets/BinbunVFX_Vol2/shared/story_studio_02_1k.hdr",
+  "reason": "byte-identical to VFX/ElementalMagicFXFree/assets/BinbunVFX_Vol2/shared/story_studio_02_1k.hdr, which was copied to this path"
+ },
+ {
+  "file": "VFX/FlameFXFree/assets/BinbunVFX_Vol2/shared/suzanne.obj",
+  "copied_to": "assets/BinbunVFX_Vol2/shared/suzanne.obj",
+  "reason": "usable Binbun Vol2 content; mtllib/usemtl lines removed in the copy (the referenced suzanne.mtl does not exist)"
+ },
+ {
+  "file": "VFX/GENERIC Particle FX/Assets/Particle_FX/Materials/FX/Candle_Flame_01.tres",
+  "copied_to": "assets/Particle_FX/Materials/FX/Candle_Flame_01.tres",
+  "reason": "GENERIC Particle FX (no license file: Synty branding, licence unverified); path res://Assets/ rewritten to res://assets/ in the copy"
+ },
+ {
+  "file": "VFX/GENERIC Particle FX/Assets/Particle_FX/Materials/FX/Dust_01.tres",
+  "copied_to": "assets/Particle_FX/Materials/FX/Dust_01.tres",
+  "reason": "GENERIC Particle FX (no license file: Synty branding, licence unverified); path res://Assets/ rewritten to res://assets/ in the copy"
+ },
+ {
+  "file": "VFX/GENERIC Particle FX/Assets/Particle_FX/Materials/FX/Dust_Soft_01.tres",
+  "copied_to": "assets/Particle_FX/Materials/FX/Dust_Soft_01.tres",
+  "reason": "GENERIC Particle FX (no license file: Synty branding, licence unverified); path res://Assets/ rewritten to res://assets/ in the copy"
+ },
+ {
+  "file": "VFX/GENERIC Particle FX/Assets/Particle_FX/Materials/FX/Ember_01.tres",
+  "copied_to": "assets/Particle_FX/Materials/FX/Ember_01.tres",
+  "reason": "GENERIC Particle FX (no license file: Synty branding, licence unverified); path res://Assets/ rewritten to res://assets/ in the copy"
+ },
+ {
+  "file": "VFX/GENERIC Particle FX/Assets/Particle_FX/Materials/FX/FX_Flies_01.tres",
+  "copied_to": "assets/Particle_FX/Materials/FX/FX_Flies_01.tres",
+  "reason": "GENERIC Particle FX (no license file: Synty branding, licence unverified); path res://Assets/ rewritten to res://assets/ in the copy"
+ },
+ {
+  "file": "VFX/GENERIC Particle FX/Assets/Particle_FX/Materials/FX/Fire_Flames_01.tres",
+  "copied_to": "assets/Particle_FX/Materials/FX/Fire_Flames_01.tres",
+  "reason": "GENERIC Particle FX (no license file: Synty branding, licence unverified); path res://Assets/ rewritten to res://assets/ in the copy"
+ },
+ {
+  "file": "VFX/GENERIC Particle FX/Assets/Particle_FX/Materials/FX/Fog_01.tres",
+  "copied_to": "assets/Particle_FX/Materials/FX/Fog_01.tres",
+  "reason": "GENERIC Particle FX (no license file: Synty branding, licence unverified); path res://Assets/ rewritten to res://assets/ in the copy"
+ },
+ {
+  "file": "VFX/GENERIC Particle FX/Assets/Particle_FX/Materials/FX/Leaves_01.tres",
+  "copied_to": "assets/Particle_FX/Materials/FX/Leaves_01.tres",
+  "reason": "GENERIC Particle FX (no license file: Synty branding, licence unverified); path res://Assets/ rewritten to res://assets/ in the copy"
+ },
+ {
+  "file": "VFX/GENERIC Particle FX/Assets/Particle_FX/Materials/FX/Rain_01.tres",
+  "copied_to": "assets/Particle_FX/Materials/FX/Rain_01.tres",
+  "reason": "GENERIC Particle FX (no license file: Synty branding, licence unverified); path res://Assets/ rewritten to res://assets/ in the copy"
+ },
+ {
+  "file": "VFX/GENERIC Particle FX/Assets/Particle_FX/Materials/FX/Smoke_01.tres",
+  "copied_to": "assets/Particle_FX/Materials/FX/Smoke_01.tres",
+  "reason": "GENERIC Particle FX (no license file: Synty branding, licence unverified); path res://Assets/ rewritten to res://assets/ in the copy"
+ },
+ {
+  "file": "VFX/GENERIC Particle FX/Assets/Particle_FX/Materials/FX/Snow_01.tres",
+  "copied_to": "assets/Particle_FX/Materials/FX/Snow_01.tres",
+  "reason": "GENERIC Particle FX (no license file: Synty branding, licence unverified); path res://Assets/ rewritten to res://assets/ in the copy"
+ },
+ {
+  "file": "VFX/GENERIC Particle FX/Assets/Particle_FX/Materials/WorldEnvironment.tres",
+  "copied_to": "assets/Particle_FX/Materials/WorldEnvironment.tres",
+  "reason": "GENERIC Particle FX (no license file: Synty branding, licence unverified); path res://Assets/ rewritten to res://assets/ in the copy"
+ },
+ {
+  "file": "VFX/GENERIC Particle FX/Assets/Particle_FX/Prefabs/FX/FX_Candle_Flame_01.tscn",
+  "copied_to": "assets/Particle_FX/Prefabs/FX/FX_Candle_Flame_01.tscn",
+  "reason": "GENERIC Particle FX (no license file: Synty branding, licence unverified); path res://Assets/ rewritten to res://assets/ in the copy"
+ },
+ {
+  "file": "VFX/GENERIC Particle FX/Assets/Particle_FX/Prefabs/FX/FX_Dust_01.tscn",
+  "copied_to": "assets/Particle_FX/Prefabs/FX/FX_Dust_01.tscn",
+  "reason": "GENERIC Particle FX (no license file: Synty branding, licence unverified); path res://Assets/ rewritten to res://assets/ in the copy"
+ },
+ {
+  "file": "VFX/GENERIC Particle FX/Assets/Particle_FX/Prefabs/FX/FX_Dust_Soft_01.tscn",
+  "copied_to": "assets/Particle_FX/Prefabs/FX/FX_Dust_Soft_01.tscn",
+  "reason": "GENERIC Particle FX (no license file: Synty branding, licence unverified); path res://Assets/ rewritten to res://assets/ in the copy"
+ },
+ {
+  "file": "VFX/GENERIC Particle FX/Assets/Particle_FX/Prefabs/FX/FX_Fire_Large_01.tscn",
+  "copied_to": "assets/Particle_FX/Prefabs/FX/FX_Fire_Large_01.tscn",
+  "reason": "GENERIC Particle FX (no license file: Synty branding, licence unverified); path res://Assets/ rewritten to res://assets/ in the copy"
+ },
+ {
+  "file": "VFX/GENERIC Particle FX/Assets/Particle_FX/Prefabs/FX/FX_Fire_Medium_01.tscn",
+  "copied_to": "assets/Particle_FX/Prefabs/FX/FX_Fire_Medium_01.tscn",
+  "reason": "GENERIC Particle FX (no license file: Synty branding, licence unverified); path res://Assets/ rewritten to res://assets/ in the copy"
+ },
+ {
+  "file": "VFX/GENERIC Particle FX/Assets/Particle_FX/Prefabs/FX/FX_Fire_Small_01.tscn",
+  "copied_to": "assets/Particle_FX/Prefabs/FX/FX_Fire_Small_01.tscn",
+  "reason": "GENERIC Particle FX (no license file: Synty branding, licence unverified); path res://Assets/ rewritten to res://assets/ in the copy"
+ },
+ {
+  "file": "VFX/GENERIC Particle FX/Assets/Particle_FX/Prefabs/FX/FX_Flies_01.tscn",
+  "copied_to": "assets/Particle_FX/Prefabs/FX/FX_Flies_01.tscn",
+  "reason": "GENERIC Particle FX (no license file: Synty branding, licence unverified); path res://Assets/ rewritten to res://assets/ in the copy"
+ },
+ {
+  "file": "VFX/GENERIC Particle FX/Assets/Particle_FX/Prefabs/FX/FX_Fog_01.tscn",
+  "copied_to": "assets/Particle_FX/Prefabs/FX/FX_Fog_01.tscn",
+  "reason": "GENERIC Particle FX (no license file: Synty branding, licence unverified); path res://Assets/ rewritten to res://assets/ in the copy"
+ },
+ {
+  "file": "VFX/GENERIC Particle FX/Assets/Particle_FX/Prefabs/FX/FX_Leaves_01.tscn",
+  "copied_to": "assets/Particle_FX/Prefabs/FX/FX_Leaves_01.tscn",
+  "reason": "GENERIC Particle FX (no license file: Synty branding, licence unverified); path res://Assets/ rewritten to res://assets/ in the copy"
+ },
+ {
+  "file": "VFX/GENERIC Particle FX/Assets/Particle_FX/Prefabs/FX/FX_Rain_01.tscn",
+  "copied_to": "assets/Particle_FX/Prefabs/FX/FX_Rain_01.tscn",
+  "reason": "GENERIC Particle FX (no license file: Synty branding, licence unverified); path res://Assets/ rewritten to res://assets/ in the copy"
+ },
+ {
+  "file": "VFX/GENERIC Particle FX/Assets/Particle_FX/Prefabs/FX/FX_Smoke_01.tscn",
+  "copied_to": "assets/Particle_FX/Prefabs/FX/FX_Smoke_01.tscn",
+  "reason": "GENERIC Particle FX (no license file: Synty branding, licence unverified); path res://Assets/ rewritten to res://assets/ in the copy"
+ },
+ {
+  "file": "VFX/GENERIC Particle FX/Assets/Particle_FX/Prefabs/FX/FX_Snow_01.tscn",
+  "copied_to": "assets/Particle_FX/Prefabs/FX/FX_Snow_01.tscn",
+  "reason": "GENERIC Particle FX (no license file: Synty branding, licence unverified); path res://Assets/ rewritten to res://assets/ in the copy"
+ },
+ {
+  "file": "VFX/GENERIC Particle FX/Assets/Particle_FX/Prefabs/FX/FX_Sun_Beam_01.tscn",
+  "copied_to": "assets/Particle_FX/Prefabs/FX/FX_Sun_Beam_01.tscn",
+  "reason": "GENERIC Particle FX (no license file: Synty branding, licence unverified); path res://Assets/ rewritten to res://assets/ in the copy"
+ },
+ {
+  "file": "VFX/GENERIC Particle FX/Assets/Particle_FX/Scenes/Overview.tscn",
+  "copied_to": null,
+  "reason": "skipped: demo/showroom scene"
+ },
+ {
+  "file": "VFX/GENERIC Particle FX/Assets/Particle_FX/Textures/FX/Fire_Sheet_01.png",
+  "copied_to": "assets/Particle_FX/Textures/FX/Fire_Sheet_01.png",
+  "reason": "GENERIC Particle FX (no license file: Synty branding, licence unverified)"
+ },
+ {
+  "file": "VFX/GENERIC Particle FX/Assets/Particle_FX/Textures/FX/Generic_Candle_Flame_01.png",
+  "copied_to": "assets/Particle_FX/Textures/FX/Generic_Candle_Flame_01.png",
+  "reason": "GENERIC Particle FX (no license file: Synty branding, licence unverified)"
+ },
+ {
+  "file": "VFX/GENERIC Particle FX/Assets/Particle_FX/Textures/FX/Generic_Circle_01.png",
+  "copied_to": "assets/Particle_FX/Textures/FX/Generic_Circle_01.png",
+  "reason": "GENERIC Particle FX (no license file: Synty branding, licence unverified)"
+ },
+ {
+  "file": "VFX/GENERIC Particle FX/Assets/Particle_FX/Textures/FX/Generic_Circle_Soft_01.png",
+  "copied_to": "assets/Particle_FX/Textures/FX/Generic_Circle_Soft_01.png",
+  "reason": "GENERIC Particle FX (no license file: Synty branding, licence unverified)"
+ },
+ {
+  "file": "VFX/GENERIC Particle FX/Assets/Particle_FX/Textures/FX/Generic_Leaf_01.png",
+  "copied_to": "assets/Particle_FX/Textures/FX/Generic_Leaf_01.png",
+  "reason": "GENERIC Particle FX (no license file: Synty branding, licence unverified)"
+ },
+ {
+  "file": "VFX/GENERIC Particle FX/Assets/Particle_FX/Textures/FX/Generic_Sun_Beam_01.png",
+  "copied_to": "assets/Particle_FX/Textures/FX/Generic_Sun_Beam_01.png",
+  "reason": "GENERIC Particle FX (no license file: Synty branding, licence unverified)"
+ },
+ {
+  "file": "VFX/GENERIC Particle FX/Assets/Particle_FX/Textures/SyntyLogo.svg",
+  "copied_to": null,
+  "reason": "skipped: branding image, not an effect asset"
+ },
+ {
+  "file": "VFX/GENERIC Particle FX/Assets/Particle_FX/Textures/icon.svg",
+  "copied_to": null,
+  "reason": "skipped: branding image, not an effect asset"
+ },
+ {
+  "file": "VFX/GENERIC Particle FX/Assets/Particle_FX/Textures/logo.png",
+  "copied_to": null,
+  "reason": "skipped: branding image, not an effect asset"
+ },
+ {
+  "file": "VFX/GodotBeamVFXFree/BinbunVFX/beam_vfx/effects/base/base_beam_vfx.tscn",
+  "copied_to": "assets/BinbunVFX/beam_vfx/effects/base/base_beam_vfx.tscn",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/GodotBeamVFXFree/BinbunVFX/beam_vfx/src/script/vfx_beam_controller.gd",
+  "copied_to": "assets/BinbunVFX/beam_vfx/src/script/vfx_beam_controller.gd",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/GodotBeamVFXFree/BinbunVFX/beam_vfx/src/shader/beam_ball.gdshader",
+  "copied_to": "assets/BinbunVFX/beam_vfx/src/shader/beam_ball.gdshader",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/GodotBeamVFXFree/BinbunVFX/beam_vfx/src/shader/beam_core.gdshader",
+  "copied_to": "assets/BinbunVFX/beam_vfx/src/shader/beam_core.gdshader",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/GodotBeamVFXFree/BinbunVFX/beam_vfx/src/shader/beam_flare.gdshader",
+  "copied_to": "assets/BinbunVFX/beam_vfx/src/shader/beam_flare.gdshader",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/GodotBeamVFXFree/BinbunVFX/beam_vfx/src/shader/beam_outer.gdshader",
+  "copied_to": "assets/BinbunVFX/beam_vfx/src/shader/beam_outer.gdshader",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/GodotBeamVFXFree/BinbunVFX/beam_vfx/src/shader/glow_particle.gdshader",
+  "copied_to": "assets/BinbunVFX/beam_vfx/src/shader/glow_particle.gdshader",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/GodotBeamVFXFree/BinbunVFX/shared/texture/placeholder.png",
+  "copied_to": "assets/BinbunVFX/shared/texture/placeholder.png",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/GodotLootVFX/BinbunVFX/loot_effects/effects/floating/loot_vfx_common.tscn",
+  "copied_to": "assets/BinbunVFX/loot_effects/effects/floating/loot_vfx_common.tscn",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/GodotLootVFX/BinbunVFX/loot_effects/effects/floating/loot_vfx_epic.tscn",
+  "copied_to": "assets/BinbunVFX/loot_effects/effects/floating/loot_vfx_epic.tscn",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/GodotLootVFX/BinbunVFX/loot_effects/effects/floating/loot_vfx_legendary.tscn",
+  "copied_to": "assets/BinbunVFX/loot_effects/effects/floating/loot_vfx_legendary.tscn",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/GodotLootVFX/BinbunVFX/loot_effects/effects/floating/loot_vfx_mythic.tscn",
+  "copied_to": "assets/BinbunVFX/loot_effects/effects/floating/loot_vfx_mythic.tscn",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/GodotLootVFX/BinbunVFX/loot_effects/effects/floating/loot_vfx_rare.tscn",
+  "copied_to": "assets/BinbunVFX/loot_effects/effects/floating/loot_vfx_rare.tscn",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/GodotLootVFX/BinbunVFX/loot_effects/effects/floating/loot_vfx_uncommon.tscn",
+  "copied_to": "assets/BinbunVFX/loot_effects/effects/floating/loot_vfx_uncommon.tscn",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/GodotLootVFX/BinbunVFX/loot_effects/effects/ground/ground_loot_vfx_common.tscn",
+  "copied_to": "assets/BinbunVFX/loot_effects/effects/ground/ground_loot_vfx_common.tscn",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/GodotLootVFX/BinbunVFX/loot_effects/effects/ground/ground_loot_vfx_epic.tscn",
+  "copied_to": "assets/BinbunVFX/loot_effects/effects/ground/ground_loot_vfx_epic.tscn",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/GodotLootVFX/BinbunVFX/loot_effects/effects/ground/ground_loot_vfx_legendary.tscn",
+  "copied_to": "assets/BinbunVFX/loot_effects/effects/ground/ground_loot_vfx_legendary.tscn",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/GodotLootVFX/BinbunVFX/loot_effects/effects/ground/ground_loot_vfx_mythic.tscn",
+  "copied_to": "assets/BinbunVFX/loot_effects/effects/ground/ground_loot_vfx_mythic.tscn",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/GodotLootVFX/BinbunVFX/loot_effects/effects/ground/ground_loot_vfx_rare.tscn",
+  "copied_to": "assets/BinbunVFX/loot_effects/effects/ground/ground_loot_vfx_rare.tscn",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/GodotLootVFX/BinbunVFX/loot_effects/effects/ground/ground_loot_vfx_uncommon.tscn",
+  "copied_to": "assets/BinbunVFX/loot_effects/effects/ground/ground_loot_vfx_uncommon.tscn",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/GodotLootVFX/BinbunVFX/loot_effects/loot_vfx_scene.tscn",
+  "copied_to": "assets/BinbunVFX/loot_effects/loot_vfx_scene.tscn",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/GodotLootVFX/BinbunVFX/loot_effects/src/script/vfx_loot.gd",
+  "copied_to": "assets/BinbunVFX/loot_effects/src/script/vfx_loot.gd",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/GodotLootVFX/BinbunVFX/loot_effects/src/shader/billboard_flare.gdshader",
+  "copied_to": "assets/BinbunVFX/loot_effects/src/shader/billboard_flare.gdshader",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/GodotLootVFX/BinbunVFX/loot_effects/src/shader/glow_core.gdshader",
+  "copied_to": "assets/BinbunVFX/loot_effects/src/shader/glow_core.gdshader",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/GodotLootVFX/BinbunVFX/loot_effects/src/shader/glow_tube.gdshader",
+  "copied_to": "assets/BinbunVFX/loot_effects/src/shader/glow_tube.gdshader",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/GodotLootVFX/BinbunVFX/loot_effects/src/shader/particle_star.gdshader",
+  "copied_to": "assets/BinbunVFX/loot_effects/src/shader/particle_star.gdshader",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/GodotLootVFX/BinbunVFX/shared/script/vfx_effect.gd",
+  "copied_to": "assets/BinbunVFX/shared/script/vfx_effect.gd",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/GodotLootVFX/BinbunVFX/shared/shader/util/blend_util.gdshaderinc",
+  "copied_to": "assets/BinbunVFX/shared/shader/util/blend_util.gdshaderinc",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/GodotLootVFX/BinbunVFX/shared/shader/util/hsl_util.gdshaderinc",
+  "copied_to": "assets/BinbunVFX/shared/shader/util/hsl_util.gdshaderinc",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/GodotLootVFX/BinbunVFX/shared/shader/util/uv_util.gdshaderinc",
+  "copied_to": "assets/BinbunVFX/shared/shader/util/uv_util.gdshaderinc",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/GodotLootVFX/BinbunVFX/shared/texture/icon/pickup_icons.svg",
+  "copied_to": "assets/BinbunVFX/shared/texture/icon/pickup_icons.svg",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/GodotLootVFX/BinbunVFX/shared/texture/icon/pickup_icons/batch_health_icon.png",
+  "copied_to": "assets/BinbunVFX/shared/texture/icon/pickup_icons/batch_health_icon.png",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/GodotLootVFX/BinbunVFX/shared/texture/icon/pickup_icons/batch_heart_icon.png",
+  "copied_to": "assets/BinbunVFX/shared/texture/icon/pickup_icons/batch_heart_icon.png",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/GodotLootVFX/BinbunVFX/shared/texture/icon/pickup_icons/batch_lightning_icon.png",
+  "copied_to": "assets/BinbunVFX/shared/texture/icon/pickup_icons/batch_lightning_icon.png",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/GodotLootVFX/BinbunVFX/shared/texture/icon/pickup_icons/batch_shield_icon.png",
+  "copied_to": "assets/BinbunVFX/shared/texture/icon/pickup_icons/batch_shield_icon.png",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/GodotLootVFX/BinbunVFX/shared/texture/icon/pickup_icons/pickup_icons.svg",
+  "copied_to": "assets/BinbunVFX/shared/texture/icon/pickup_icons/pickup_icons.svg",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/GodotLootVFX/BinbunVFX/shared/texture/placeholder.png",
+  "copied_to": "assets/BinbunVFX/shared/texture/placeholder.png",
+  "reason": "byte-identical to VFX/GodotBeamVFXFree/BinbunVFX/shared/texture/placeholder.png, which was copied to this path"
+ },
+ {
+  "file": "VFX/HitFXFree/assets/BinbunVFX_Vol2/StylizedHitFX/effects/big_impact/vfx_big_impact_01.tscn",
+  "copied_to": "assets/BinbunVFX_Vol2/StylizedHitFX/effects/big_impact/vfx_big_impact_01.tscn",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/HitFXFree/assets/BinbunVFX_Vol2/StylizedHitFX/effects/big_impact/vfx_big_impact_02.tscn",
+  "copied_to": "assets/BinbunVFX_Vol2/StylizedHitFX/effects/big_impact/vfx_big_impact_02.tscn",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/HitFXFree/assets/BinbunVFX_Vol2/StylizedHitFX/effects/hit/vfx_hit_01.tscn",
+  "copied_to": "assets/BinbunVFX_Vol2/StylizedHitFX/effects/hit/vfx_hit_01.tscn",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/HitFXFree/assets/BinbunVFX_Vol2/StylizedHitFX/effects/hit/vfx_hit_02.tscn",
+  "copied_to": "assets/BinbunVFX_Vol2/StylizedHitFX/effects/hit/vfx_hit_02.tscn",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/HitFXFree/assets/BinbunVFX_Vol2/StylizedHitFX/effects/impact/vfx_impact_01.tscn",
+  "copied_to": "assets/BinbunVFX_Vol2/StylizedHitFX/effects/impact/vfx_impact_01.tscn",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/HitFXFree/assets/BinbunVFX_Vol2/StylizedHitFX/effects/impact/vfx_impact_02.tscn",
+  "copied_to": "assets/BinbunVFX_Vol2/StylizedHitFX/effects/impact/vfx_impact_02.tscn",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/HitFXFree/assets/BinbunVFX_Vol2/StylizedHitFX/script/VFXImpactBB.gd",
+  "copied_to": "assets/BinbunVFX_Vol2/StylizedHitFX/script/VFXImpactBB.gd",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/HitFXFree/assets/BinbunVFX_Vol2/StylizedHitFX/shader/flare.gdshader",
+  "copied_to": "assets/BinbunVFX_Vol2/StylizedHitFX/shader/flare.gdshader",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/HitFXFree/assets/BinbunVFX_Vol2/StylizedHitFX/shader/four_point_star.gdshader",
+  "copied_to": "assets/BinbunVFX_Vol2/StylizedHitFX/shader/four_point_star.gdshader",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/HitFXFree/assets/BinbunVFX_Vol2/StylizedHitFX/shader/glow.gdshader",
+  "copied_to": "assets/BinbunVFX_Vol2/StylizedHitFX/shader/glow.gdshader",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/HitFXFree/assets/BinbunVFX_Vol2/StylizedHitFX/shader/impact_core.gdshader",
+  "copied_to": "assets/BinbunVFX_Vol2/StylizedHitFX/shader/impact_core.gdshader",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/HitFXFree/assets/BinbunVFX_Vol2/StylizedHitFX/shader/impact_slash.gdshader",
+  "copied_to": "assets/BinbunVFX_Vol2/StylizedHitFX/shader/impact_slash.gdshader",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/HitFXFree/assets/BinbunVFX_Vol2/StylizedHitFX/shader/impact_sphere.gdshader",
+  "copied_to": "assets/BinbunVFX_Vol2/StylizedHitFX/shader/impact_sphere.gdshader",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/HitFXFree/assets/BinbunVFX_Vol2/StylizedHitFX/shader/spiral_dust.gdshader",
+  "copied_to": "assets/BinbunVFX_Vol2/StylizedHitFX/shader/spiral_dust.gdshader",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/HitFXFree/assets/BinbunVFX_Vol2/StylizedHitFX/shader/streaks.gdshader",
+  "copied_to": "assets/BinbunVFX_Vol2/StylizedHitFX/shader/streaks.gdshader",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/HitFXFree/assets/BinbunVFX_Vol2/StylizedHitFX/shader/util/blend_util.gdshaderinc",
+  "copied_to": "assets/BinbunVFX_Vol2/StylizedHitFX/shader/util/blend_util.gdshaderinc",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/HitFXFree/assets/BinbunVFX_Vol2/StylizedHitFX/stylized_hit_vfx_scene_free.tscn",
+  "copied_to": "assets/BinbunVFX_Vol2/StylizedHitFX/stylized_hit_vfx_scene_free.tscn",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/HitFXFree/assets/BinbunVFX_Vol2/shared/script/VFXControllerBB.gd",
+  "copied_to": "assets/BinbunVFX_Vol2/shared/script/VFXControllerBB.gd",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/HitFXFree/assets/BinbunVFX_Vol2/shared/script/VFXOmniLightBB.gd",
+  "copied_to": "assets/BinbunVFX_Vol2/shared/script/VFXOmniLightBB.gd",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/HitFXFree/assets/BinbunVFX_Vol2/shared/shader/checker.gdshader",
+  "copied_to": "assets/BinbunVFX_Vol2/shared/shader/checker.gdshader",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/HitFXFree/assets/BinbunVFX_Vol2/shared/shader/sky.gdshader",
+  "copied_to": "assets/BinbunVFX_Vol2/shared/shader/sky.gdshader",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/magic_projectiles/effects/mprojectile_basic/mprojectile_basic_vfx_01.tscn",
+  "copied_to": "assets/BinbunVFX/magic_projectiles/effects/mprojectile_basic/mprojectile_basic_vfx_01.tscn",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/magic_projectiles/effects/mprojectile_basic/mprojectile_basic_vfx_02.tscn",
+  "copied_to": "assets/BinbunVFX/magic_projectiles/effects/mprojectile_basic/mprojectile_basic_vfx_02.tscn",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/magic_projectiles/effects/mprojectile_basic/mprojectile_basic_vfx_03.tscn",
+  "copied_to": "assets/BinbunVFX/magic_projectiles/effects/mprojectile_basic/mprojectile_basic_vfx_03.tscn",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/magic_projectiles/effects/mprojectile_basic/mprojectile_basic_vfx_04.tscn",
+  "copied_to": "assets/BinbunVFX/magic_projectiles/effects/mprojectile_basic/mprojectile_basic_vfx_04.tscn",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/magic_projectiles/effects/mprojectile_javelin/mprojectile_javelin_vfx_01.tscn",
+  "copied_to": "assets/BinbunVFX/magic_projectiles/effects/mprojectile_javelin/mprojectile_javelin_vfx_01.tscn",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/magic_projectiles/effects/mprojectile_javelin/mprojectile_javelin_vfx_02.tscn",
+  "copied_to": "assets/BinbunVFX/magic_projectiles/effects/mprojectile_javelin/mprojectile_javelin_vfx_02.tscn",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/magic_projectiles/effects/mprojectile_javelin/mprojectile_javelin_vfx_03.tscn",
+  "copied_to": "assets/BinbunVFX/magic_projectiles/effects/mprojectile_javelin/mprojectile_javelin_vfx_03.tscn",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/magic_projectiles/effects/mprojectile_javelin/mprojectile_javelin_vfx_04.tscn",
+  "copied_to": "assets/BinbunVFX/magic_projectiles/effects/mprojectile_javelin/mprojectile_javelin_vfx_04.tscn",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/magic_projectiles/effects/mprojectile_wave/mprojectile_wave_vfx_01.tscn",
+  "copied_to": "assets/BinbunVFX/magic_projectiles/effects/mprojectile_wave/mprojectile_wave_vfx_01.tscn",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/magic_projectiles/effects/mprojectile_wave/mprojectile_wave_vfx_02.tscn",
+  "copied_to": "assets/BinbunVFX/magic_projectiles/effects/mprojectile_wave/mprojectile_wave_vfx_02.tscn",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/magic_projectiles/effects/mprojectile_wave/mprojectile_wave_vfx_03.tscn",
+  "copied_to": "assets/BinbunVFX/magic_projectiles/effects/mprojectile_wave/mprojectile_wave_vfx_03.tscn",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/magic_projectiles/effects/mprojectile_wave/mprojectile_wave_vfx_04.tscn",
+  "copied_to": "assets/BinbunVFX/magic_projectiles/effects/mprojectile_wave/mprojectile_wave_vfx_04.tscn",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/magic_projectiles/magic_projectiles_scene.tscn",
+  "copied_to": "assets/BinbunVFX/magic_projectiles/magic_projectiles_scene.tscn",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/magic_projectiles/src/areas.ptex",
+  "copied_to": "assets/BinbunVFX/magic_projectiles/src/areas.ptex",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/magic_projectiles/src/materials/mprojectile_basic/mprojectile_basic_01/mprojectile_basic_01_core.tres",
+  "copied_to": "assets/BinbunVFX/magic_projectiles/src/materials/mprojectile_basic/mprojectile_basic_01/mprojectile_basic_01_core.tres",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/magic_projectiles/src/materials/mprojectile_basic/mprojectile_basic_01/mprojectile_basic_01_head.tres",
+  "copied_to": "assets/BinbunVFX/magic_projectiles/src/materials/mprojectile_basic/mprojectile_basic_01/mprojectile_basic_01_head.tres",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/magic_projectiles/src/materials/mprojectile_basic/mprojectile_basic_01/mprojectile_basic_01_trail.tres",
+  "copied_to": "assets/BinbunVFX/magic_projectiles/src/materials/mprojectile_basic/mprojectile_basic_01/mprojectile_basic_01_trail.tres",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/magic_projectiles/src/materials/mprojectile_basic/mprojectile_basic_02/mprojectile_basic_02_core.tres",
+  "copied_to": "assets/BinbunVFX/magic_projectiles/src/materials/mprojectile_basic/mprojectile_basic_02/mprojectile_basic_02_core.tres",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/magic_projectiles/src/materials/mprojectile_basic/mprojectile_basic_02/mprojectile_basic_02_head.tres",
+  "copied_to": "assets/BinbunVFX/magic_projectiles/src/materials/mprojectile_basic/mprojectile_basic_02/mprojectile_basic_02_head.tres",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/magic_projectiles/src/materials/mprojectile_basic/mprojectile_basic_02/mprojectile_basic_02_trail.tres",
+  "copied_to": "assets/BinbunVFX/magic_projectiles/src/materials/mprojectile_basic/mprojectile_basic_02/mprojectile_basic_02_trail.tres",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/magic_projectiles/src/materials/mprojectile_basic/mprojectile_basic_03/mprojectile_basic_03_core.tres",
+  "copied_to": "assets/BinbunVFX/magic_projectiles/src/materials/mprojectile_basic/mprojectile_basic_03/mprojectile_basic_03_core.tres",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/magic_projectiles/src/materials/mprojectile_basic/mprojectile_basic_03/mprojectile_basic_03_head.tres",
+  "copied_to": "assets/BinbunVFX/magic_projectiles/src/materials/mprojectile_basic/mprojectile_basic_03/mprojectile_basic_03_head.tres",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/magic_projectiles/src/materials/mprojectile_basic/mprojectile_basic_03/mprojectile_basic_03_trail.tres",
+  "copied_to": "assets/BinbunVFX/magic_projectiles/src/materials/mprojectile_basic/mprojectile_basic_03/mprojectile_basic_03_trail.tres",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/magic_projectiles/src/materials/mprojectile_basic/mprojectile_basic_04/mprojectile_basic_04_core.tres",
+  "copied_to": "assets/BinbunVFX/magic_projectiles/src/materials/mprojectile_basic/mprojectile_basic_04/mprojectile_basic_04_core.tres",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/magic_projectiles/src/materials/mprojectile_basic/mprojectile_basic_04/mprojectile_basic_04_head.tres",
+  "copied_to": "assets/BinbunVFX/magic_projectiles/src/materials/mprojectile_basic/mprojectile_basic_04/mprojectile_basic_04_head.tres",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/magic_projectiles/src/materials/mprojectile_basic/mprojectile_basic_04/mprojectile_basic_04_trail.tres",
+  "copied_to": "assets/BinbunVFX/magic_projectiles/src/materials/mprojectile_basic/mprojectile_basic_04/mprojectile_basic_04_trail.tres",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/magic_projectiles/src/materials/mprojectile_javelin/mprojectile_javelin_01/mprojectile_javelin_01_core.tres",
+  "copied_to": "assets/BinbunVFX/magic_projectiles/src/materials/mprojectile_javelin/mprojectile_javelin_01/mprojectile_javelin_01_core.tres",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/magic_projectiles/src/materials/mprojectile_javelin/mprojectile_javelin_01/mprojectile_javelin_01_head.tres",
+  "copied_to": "assets/BinbunVFX/magic_projectiles/src/materials/mprojectile_javelin/mprojectile_javelin_01/mprojectile_javelin_01_head.tres",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/magic_projectiles/src/materials/mprojectile_javelin/mprojectile_javelin_01/mprojectile_javelin_01_trail.tres",
+  "copied_to": "assets/BinbunVFX/magic_projectiles/src/materials/mprojectile_javelin/mprojectile_javelin_01/mprojectile_javelin_01_trail.tres",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/magic_projectiles/src/materials/mprojectile_javelin/mprojectile_javelin_03/mprojectile_javelin_03_core.tres",
+  "copied_to": "assets/BinbunVFX/magic_projectiles/src/materials/mprojectile_javelin/mprojectile_javelin_03/mprojectile_javelin_03_core.tres",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/magic_projectiles/src/materials/mprojectile_javelin/mprojectile_javelin_03/mprojectile_javelin_03_head.tres",
+  "copied_to": "assets/BinbunVFX/magic_projectiles/src/materials/mprojectile_javelin/mprojectile_javelin_03/mprojectile_javelin_03_head.tres",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/magic_projectiles/src/materials/mprojectile_javelin/mprojectile_javelin_03/mprojectile_javelin_03_trail.tres",
+  "copied_to": "assets/BinbunVFX/magic_projectiles/src/materials/mprojectile_javelin/mprojectile_javelin_03/mprojectile_javelin_03_trail.tres",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/magic_projectiles/src/materials/mprojectile_javelin/mprojectile_javelin_04/mprojectile_javelin_04_core.tres",
+  "copied_to": "assets/BinbunVFX/magic_projectiles/src/materials/mprojectile_javelin/mprojectile_javelin_04/mprojectile_javelin_04_core.tres",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/magic_projectiles/src/materials/mprojectile_javelin/mprojectile_javelin_04/mprojectile_javelin_04_head.tres",
+  "copied_to": "assets/BinbunVFX/magic_projectiles/src/materials/mprojectile_javelin/mprojectile_javelin_04/mprojectile_javelin_04_head.tres",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/magic_projectiles/src/materials/mprojectile_javelin/mprojectile_javelin_04/mprojectile_javelin_04_trail.tres",
+  "copied_to": "assets/BinbunVFX/magic_projectiles/src/materials/mprojectile_javelin/mprojectile_javelin_04/mprojectile_javelin_04_trail.tres",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/magic_projectiles/src/materials/mprojectile_javelin/mrpojectile_javelin_02/mprojectile_javelin_02_core.tres",
+  "copied_to": "assets/BinbunVFX/magic_projectiles/src/materials/mprojectile_javelin/mrpojectile_javelin_02/mprojectile_javelin_02_core.tres",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/magic_projectiles/src/materials/mprojectile_javelin/mrpojectile_javelin_02/mprojectile_javelin_02_head.tres",
+  "copied_to": "assets/BinbunVFX/magic_projectiles/src/materials/mprojectile_javelin/mrpojectile_javelin_02/mprojectile_javelin_02_head.tres",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/magic_projectiles/src/materials/mprojectile_javelin/mrpojectile_javelin_02/mprojectile_javelin_02_trail.tres",
+  "copied_to": "assets/BinbunVFX/magic_projectiles/src/materials/mprojectile_javelin/mrpojectile_javelin_02/mprojectile_javelin_02_trail.tres",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/magic_projectiles/src/materials/mprojectile_wave/mprojectile_wave_01/mprojectile_wave_01_core.tres",
+  "copied_to": "assets/BinbunVFX/magic_projectiles/src/materials/mprojectile_wave/mprojectile_wave_01/mprojectile_wave_01_core.tres",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/magic_projectiles/src/materials/mprojectile_wave/mprojectile_wave_01/mprojectile_wave_01_head.tres",
+  "copied_to": "assets/BinbunVFX/magic_projectiles/src/materials/mprojectile_wave/mprojectile_wave_01/mprojectile_wave_01_head.tres",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/magic_projectiles/src/materials/mprojectile_wave/mprojectile_wave_01/mprojectile_wave_01_wave.tres",
+  "copied_to": "assets/BinbunVFX/magic_projectiles/src/materials/mprojectile_wave/mprojectile_wave_01/mprojectile_wave_01_wave.tres",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/magic_projectiles/src/materials/mprojectile_wave/mprojectile_wave_02/mprojectile_wave_02_core.tres",
+  "copied_to": "assets/BinbunVFX/magic_projectiles/src/materials/mprojectile_wave/mprojectile_wave_02/mprojectile_wave_02_core.tres",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/magic_projectiles/src/materials/mprojectile_wave/mprojectile_wave_02/mprojectile_wave_02_head.tres",
+  "copied_to": "assets/BinbunVFX/magic_projectiles/src/materials/mprojectile_wave/mprojectile_wave_02/mprojectile_wave_02_head.tres",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/magic_projectiles/src/materials/mprojectile_wave/mprojectile_wave_02/mprojectile_wave_02_wave.tres",
+  "copied_to": "assets/BinbunVFX/magic_projectiles/src/materials/mprojectile_wave/mprojectile_wave_02/mprojectile_wave_02_wave.tres",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/magic_projectiles/src/materials/mprojectile_wave/mprojectile_wave_03/mprojectile_wave_03_core.tres",
+  "copied_to": "assets/BinbunVFX/magic_projectiles/src/materials/mprojectile_wave/mprojectile_wave_03/mprojectile_wave_03_core.tres",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/magic_projectiles/src/materials/mprojectile_wave/mprojectile_wave_03/mprojectile_wave_03_head.tres",
+  "copied_to": "assets/BinbunVFX/magic_projectiles/src/materials/mprojectile_wave/mprojectile_wave_03/mprojectile_wave_03_head.tres",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/magic_projectiles/src/materials/mprojectile_wave/mprojectile_wave_03/mprojectile_wave_03_wave.tres",
+  "copied_to": "assets/BinbunVFX/magic_projectiles/src/materials/mprojectile_wave/mprojectile_wave_03/mprojectile_wave_03_wave.tres",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/magic_projectiles/src/materials/mprojectile_wave/mprojectile_wave_04/mprojectile_wave_04_core.tres",
+  "copied_to": "assets/BinbunVFX/magic_projectiles/src/materials/mprojectile_wave/mprojectile_wave_04/mprojectile_wave_04_core.tres",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/magic_projectiles/src/materials/mprojectile_wave/mprojectile_wave_04/mprojectile_wave_04_head.tres",
+  "copied_to": "assets/BinbunVFX/magic_projectiles/src/materials/mprojectile_wave/mprojectile_wave_04/mprojectile_wave_04_head.tres",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/magic_projectiles/src/materials/mprojectile_wave/mprojectile_wave_04/mprojectile_wave_04_wave.tres",
+  "copied_to": "assets/BinbunVFX/magic_projectiles/src/materials/mprojectile_wave/mprojectile_wave_04/mprojectile_wave_04_wave.tres",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/shared/script/vfx_controller.gd",
+  "copied_to": "assets/BinbunVFX/shared/script/vfx_controller.gd",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/shared/script/vfx_light.gd",
+  "copied_to": "assets/BinbunVFX/shared/script/vfx_light.gd",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/shared/shader/glow_fresnel.gdshader",
+  "copied_to": "assets/BinbunVFX/shared/shader/glow_fresnel.gdshader",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/shared/shader/opaque.gdshader",
+  "copied_to": "assets/BinbunVFX/shared/shader/opaque.gdshader",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/shared/shader/transparent.gdshader",
+  "copied_to": "assets/BinbunVFX/shared/shader/transparent.gdshader",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/shared/shader/util/alpha.gdshaderinc",
+  "copied_to": "assets/BinbunVFX/shared/shader/util/alpha.gdshaderinc",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/shared/shader/util/blend.gdshaderinc",
+  "copied_to": "assets/BinbunVFX/shared/shader/util/blend.gdshaderinc",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/shared/shader/util/dithering.gdshaderinc",
+  "copied_to": "assets/BinbunVFX/shared/shader/util/dithering.gdshaderinc",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/shared/shader/util/freshnel.gdshaderinc",
+  "copied_to": "assets/BinbunVFX/shared/shader/util/freshnel.gdshaderinc",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/shared/shader/util/uvtools.gdshaderinc",
+  "copied_to": "assets/BinbunVFX/shared/shader/util/uvtools.gdshaderinc",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/shared/texture/gradient/circle/circle_01.tres",
+  "copied_to": "assets/BinbunVFX/shared/texture/gradient/circle/circle_01.tres",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/shared/texture/gradient/circle/circle_02.tres",
+  "copied_to": "assets/BinbunVFX/shared/texture/gradient/circle/circle_02.tres",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/shared/texture/gradient/circle/circle_03.tres",
+  "copied_to": "assets/BinbunVFX/shared/texture/gradient/circle/circle_03.tres",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/shared/texture/gradient/line/line_x_01.tres",
+  "copied_to": "assets/BinbunVFX/shared/texture/gradient/line/line_x_01.tres",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/shared/texture/gradient/line/line_y_01.tres",
+  "copied_to": "assets/BinbunVFX/shared/texture/gradient/line/line_y_01.tres",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/shared/texture/gradient/line/line_y_02.tres",
+  "copied_to": "assets/BinbunVFX/shared/texture/gradient/line/line_y_02.tres",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/shared/texture/gradient/ring/ring_01.tres",
+  "copied_to": "assets/BinbunVFX/shared/texture/gradient/ring/ring_01.tres",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/shared/texture/gradient/ring/ring_02.tres",
+  "copied_to": "assets/BinbunVFX/shared/texture/gradient/ring/ring_02.tres",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/shared/texture/gradient/ring/ring_03.tres",
+  "copied_to": "assets/BinbunVFX/shared/texture/gradient/ring/ring_03.tres",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/shared/texture/gradient/ring/ring_04.tres",
+  "copied_to": "assets/BinbunVFX/shared/texture/gradient/ring/ring_04.tres",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/shared/texture/gradient/ring/ring_in_01.tres",
+  "copied_to": "assets/BinbunVFX/shared/texture/gradient/ring/ring_in_01.tres",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/shared/texture/gradient/ring/ring_in_02.tres",
+  "copied_to": "assets/BinbunVFX/shared/texture/gradient/ring/ring_in_02.tres",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/shared/texture/gradient/ring/ring_in_03.tres",
+  "copied_to": "assets/BinbunVFX/shared/texture/gradient/ring/ring_in_03.tres",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/shared/texture/gradient/ring/ring_in_04.tres",
+  "copied_to": "assets/BinbunVFX/shared/texture/gradient/ring/ring_in_04.tres",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/shared/texture/gradient/ring/ring_out_01.tres",
+  "copied_to": "assets/BinbunVFX/shared/texture/gradient/ring/ring_out_01.tres",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/shared/texture/gradient/ring/ring_out_02.tres",
+  "copied_to": "assets/BinbunVFX/shared/texture/gradient/ring/ring_out_02.tres",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/shared/texture/gradient/ring/ring_out_03.tres",
+  "copied_to": "assets/BinbunVFX/shared/texture/gradient/ring/ring_out_03.tres",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/shared/texture/gradient/ring/ring_out_04.tres",
+  "copied_to": "assets/BinbunVFX/shared/texture/gradient/ring/ring_out_04.tres",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/shared/texture/gradient/square/square_01.tres",
+  "copied_to": "assets/BinbunVFX/shared/texture/gradient/square/square_01.tres",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/shared/texture/gradient/square/square_02.tres",
+  "copied_to": "assets/BinbunVFX/shared/texture/gradient/square/square_02.tres",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/shared/texture/gradient/square/square_03.tres",
+  "copied_to": "assets/BinbunVFX/shared/texture/gradient/square/square_03.tres",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/shared/texture/gradient/square/square_04.tres",
+  "copied_to": "assets/BinbunVFX/shared/texture/gradient/square/square_04.tres",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/shared/texture/gradient/up/up_01.tres",
+  "copied_to": "assets/BinbunVFX/shared/texture/gradient/up/up_01.tres",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/shared/texture/gradient/up/up_02.tres",
+  "copied_to": "assets/BinbunVFX/shared/texture/gradient/up/up_02.tres",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/shared/texture/gradient/up/up_03.tres",
+  "copied_to": "assets/BinbunVFX/shared/texture/gradient/up/up_03.tres",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/shared/texture/gradient/up/up_04.tres",
+  "copied_to": "assets/BinbunVFX/shared/texture/gradient/up/up_04.tres",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/shared/texture/noise/cell/cell_euclidean_01.tres",
+  "copied_to": "assets/BinbunVFX/shared/texture/noise/cell/cell_euclidean_01.tres",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/shared/texture/noise/cell/cell_euclidean_02.tres",
+  "copied_to": "assets/BinbunVFX/shared/texture/noise/cell/cell_euclidean_02.tres",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/shared/texture/noise/cell/cell_euclidean_03.tres",
+  "copied_to": "assets/BinbunVFX/shared/texture/noise/cell/cell_euclidean_03.tres",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/shared/texture/noise/cell/cell_inverted_01.tres",
+  "copied_to": "assets/BinbunVFX/shared/texture/noise/cell/cell_inverted_01.tres",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/shared/texture/noise/cell/cell_inverted_02.tres",
+  "copied_to": "assets/BinbunVFX/shared/texture/noise/cell/cell_inverted_02.tres",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/shared/texture/noise/cell/cell_inverted_03.tres",
+  "copied_to": "assets/BinbunVFX/shared/texture/noise/cell/cell_inverted_03.tres",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/shared/texture/noise/cell/cell_manhattan_01.tres",
+  "copied_to": "assets/BinbunVFX/shared/texture/noise/cell/cell_manhattan_01.tres",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/shared/texture/noise/cell/cell_manhattan_02.tres",
+  "copied_to": "assets/BinbunVFX/shared/texture/noise/cell/cell_manhattan_02.tres",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/shared/texture/noise/cell/cell_manhattan_03.tres",
+  "copied_to": "assets/BinbunVFX/shared/texture/noise/cell/cell_manhattan_03.tres",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/shared/texture/noise/cell/cell_warped_01.tres",
+  "copied_to": "assets/BinbunVFX/shared/texture/noise/cell/cell_warped_01.tres",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/shared/texture/noise/cell/cell_warped_02.tres",
+  "copied_to": "assets/BinbunVFX/shared/texture/noise/cell/cell_warped_02.tres",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/shared/texture/noise/cell/cell_warped_03.tres",
+  "copied_to": "assets/BinbunVFX/shared/texture/noise/cell/cell_warped_03.tres",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/shared/texture/noise/pingpong/pingpong_01.tres",
+  "copied_to": "assets/BinbunVFX/shared/texture/noise/pingpong/pingpong_01.tres",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/shared/texture/noise/pingpong/pingpong_02.tres",
+  "copied_to": "assets/BinbunVFX/shared/texture/noise/pingpong/pingpong_02.tres",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/shared/texture/noise/pingpong/pingpong_03.tres",
+  "copied_to": "assets/BinbunVFX/shared/texture/noise/pingpong/pingpong_03.tres",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/shared/texture/noise/pingpong/pingpong_simple_01.tres",
+  "copied_to": "assets/BinbunVFX/shared/texture/noise/pingpong/pingpong_simple_01.tres",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/shared/texture/noise/pingpong/pingpong_simple_02.tres",
+  "copied_to": "assets/BinbunVFX/shared/texture/noise/pingpong/pingpong_simple_02.tres",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/shared/texture/noise/pingpong/pingpong_simple_03.tres",
+  "copied_to": "assets/BinbunVFX/shared/texture/noise/pingpong/pingpong_simple_03.tres",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/shared/texture/noise/warp/warp_blotch_01.tres",
+  "copied_to": "assets/BinbunVFX/shared/texture/noise/warp/warp_blotch_01.tres",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/shared/texture/noise/warp/warp_blotch_02.tres",
+  "copied_to": "assets/BinbunVFX/shared/texture/noise/warp/warp_blotch_02.tres",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/shared/texture/noise/warp/warp_brush_01.tres",
+  "copied_to": "assets/BinbunVFX/shared/texture/noise/warp/warp_brush_01.tres",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/shared/texture/noise/warp/warp_brush_02.tres",
+  "copied_to": "assets/BinbunVFX/shared/texture/noise/warp/warp_brush_02.tres",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/shared/texture/noise/warp/warp_ridge_01.tres",
+  "copied_to": "assets/BinbunVFX/shared/texture/noise/warp/warp_ridge_01.tres",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/shared/texture/noise/warp/warp_ridge_02.tres",
+  "copied_to": "assets/BinbunVFX/shared/texture/noise/warp/warp_ridge_02.tres",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/shared/texture/noise/web/web_01.tres",
+  "copied_to": "assets/BinbunVFX/shared/texture/noise/web/web_01.tres",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/shared/texture/noise/web/web_02.tres",
+  "copied_to": "assets/BinbunVFX/shared/texture/noise/web/web_02.tres",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/shared/texture/noise/web/web_03.tres",
+  "copied_to": "assets/BinbunVFX/shared/texture/noise/web/web_03.tres",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/shared/texture/noise/web/web_warped_01.tres",
+  "copied_to": "assets/BinbunVFX/shared/texture/noise/web/web_warped_01.tres",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/shared/texture/noise/web/web_warped_02.tres",
+  "copied_to": "assets/BinbunVFX/shared/texture/noise/web/web_warped_02.tres",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/shared/texture/noise/web/web_warped_03.tres",
+  "copied_to": "assets/BinbunVFX/shared/texture/noise/web/web_warped_03.tres",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/shared/texture/placeholder.png",
+  "copied_to": "assets/BinbunVFX/shared/texture/placeholder.png",
+  "reason": "byte-identical to VFX/GodotBeamVFXFree/BinbunVFX/shared/texture/placeholder.png, which was copied to this path"
+ },
+ {
+  "file": "VFX/MagicProjectilesVFX/BinbunVFX/shared/texture/spirals.ptex",
+  "copied_to": "assets/BinbunVFX/shared/texture/spirals.ptex",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/PortalVFX/BinbunVFX/portal_vfx/effects/simple/simple_portal_vfx.tscn",
+  "copied_to": "assets/BinbunVFX/portal_vfx/effects/simple/simple_portal_vfx.tscn",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/PortalVFX/BinbunVFX/portal_vfx/src/script/vfx_portal_controller.gd",
+  "copied_to": "assets/BinbunVFX/portal_vfx/src/script/vfx_portal_controller.gd",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/PortalVFX/BinbunVFX/portal_vfx/src/shader/portal.gdshader",
+  "copied_to": "assets/BinbunVFX/portal_vfx/src/shader/portal.gdshader",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/PortalVFX/BinbunVFX/portal_vfx/src/shader/portal_glow.gdshader",
+  "copied_to": "assets/BinbunVFX/portal_vfx/src/shader/portal_glow.gdshader",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/PortalVFX/BinbunVFX/portal_vfx/src/shader/portal_stencil.gdshader",
+  "copied_to": "assets/BinbunVFX/portal_vfx/src/shader/portal_stencil.gdshader",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/PortalVFX/BinbunVFX/portal_vfx/src/shader/transparent.gdshader",
+  "copied_to": null,
+  "reason": "skipped: orphan shader with 3 missing #includes"
+ },
+ {
+  "file": "VFX/PortalVFX/BinbunVFX/portal_vfx/src/shader/util/dithering.gdshaderinc",
+  "copied_to": "assets/BinbunVFX/portal_vfx/src/shader/util/dithering.gdshaderinc",
+  "reason": "usable BinbunVFX content"
+ },
+ {
+  "file": "VFX/PortalVFX/BinbunVFX/shared/texture/placeholder.png",
+  "copied_to": "assets/BinbunVFX/shared/texture/placeholder.png",
+  "reason": "byte-identical to VFX/GodotBeamVFXFree/BinbunVFX/shared/texture/placeholder.png, which was copied to this path"
+ },
+ {
+  "file": "VFX/StatusFXFree/assets/BinbunVFX_Vol2/StatusFX/effects/overlay/shatter_overlay.tres",
+  "copied_to": "assets/BinbunVFX_Vol2/StatusFX/effects/overlay/shatter_overlay.tres",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/StatusFXFree/assets/BinbunVFX_Vol2/StatusFX/effects/status/vfx_status_shatter.tscn",
+  "copied_to": "assets/BinbunVFX_Vol2/StatusFX/effects/status/vfx_status_shatter.tscn",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/StatusFXFree/assets/BinbunVFX_Vol2/StatusFX/script/VFXStatusBB.gd",
+  "copied_to": "assets/BinbunVFX_Vol2/StatusFX/script/VFXStatusBB.gd",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/StatusFXFree/assets/BinbunVFX_Vol2/StatusFX/shader/aura_particle.gdshader",
+  "copied_to": "assets/BinbunVFX_Vol2/StatusFX/shader/aura_particle.gdshader",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/StatusFXFree/assets/BinbunVFX_Vol2/StatusFX/shader/aura_sphere.gdshader",
+  "copied_to": "assets/BinbunVFX_Vol2/StatusFX/shader/aura_sphere.gdshader",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/StatusFXFree/assets/BinbunVFX_Vol2/StatusFX/shader/bubble_particle.gdshader",
+  "copied_to": "assets/BinbunVFX_Vol2/StatusFX/shader/bubble_particle.gdshader",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/StatusFXFree/assets/BinbunVFX_Vol2/StatusFX/shader/heal_particle.gdshader",
+  "copied_to": "assets/BinbunVFX_Vol2/StatusFX/shader/heal_particle.gdshader",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/StatusFXFree/assets/BinbunVFX_Vol2/StatusFX/shader/ice_particle.gdshader",
+  "copied_to": "assets/BinbunVFX_Vol2/StatusFX/shader/ice_particle.gdshader",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/StatusFXFree/assets/BinbunVFX_Vol2/StatusFX/shader/noise_particle.gdshader",
+  "copied_to": "assets/BinbunVFX_Vol2/StatusFX/shader/noise_particle.gdshader",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/StatusFXFree/assets/BinbunVFX_Vol2/StatusFX/shader/sleep_particle.gdshader",
+  "copied_to": "assets/BinbunVFX_Vol2/StatusFX/shader/sleep_particle.gdshader",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/StatusFXFree/assets/BinbunVFX_Vol2/StatusFX/shader/status_overlay.gdshader",
+  "copied_to": "assets/BinbunVFX_Vol2/StatusFX/shader/status_overlay.gdshader",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/StatusFXFree/assets/BinbunVFX_Vol2/StatusFX/shader/streaks.gdshader",
+  "copied_to": "assets/BinbunVFX_Vol2/StatusFX/shader/streaks.gdshader",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/StatusFXFree/assets/BinbunVFX_Vol2/StatusFX/shader/texture_particle.gdshader",
+  "copied_to": "assets/BinbunVFX_Vol2/StatusFX/shader/texture_particle.gdshader",
+  "reason": "usable Binbun Vol2 content"
+ },
+ {
+  "file": "VFX/StatusFXFree/assets/BinbunVFX_Vol2/StatusFX/status_fx_free.tscn",
+  "copied_to": null,
+  "reason": "skipped: StatusFX demo (missing poison_overlay.tres)"
+ },
+ {
+  "file": "VFX/StatusFXFree/assets/BinbunVFX_Vol2/shared/guy/animation/idle.anim",
+  "copied_to": null,
+  "reason": "skipped: StatusFX demo mannequin (broken demo, format=4)"
+ },
+ {
+  "file": "VFX/StatusFXFree/assets/BinbunVFX_Vol2/shared/guy/guy.glb",
+  "copied_to": null,
+  "reason": "skipped: StatusFX demo mannequin (broken demo, format=4)"
+ },
+ {
+  "file": "VFX/StatusFXFree/assets/BinbunVFX_Vol2/shared/guy/guy.tscn",
+  "copied_to": null,
+  "reason": "skipped: StatusFX demo mannequin (broken demo, format=4)"
+ },
+ {
+  "file": "VFX/StatusFXFree/assets/BinbunVFX_Vol2/shared/scene_empty.tscn",
+  "copied_to": "assets/BinbunVFX_Vol2/shared/scene_empty.tscn",
+  "reason": "byte-identical to VFX/ElementalMagicFXFree/assets/BinbunVFX_Vol2/shared/scene_empty.tscn, which was copied to this path"
+ },
+ {
+  "file": "VFX/StatusFXFree/assets/BinbunVFX_Vol2/shared/script/VFXControllerBB.gd",
+  "copied_to": "assets/BinbunVFX_Vol2/shared/script/VFXControllerBB.gd",
+  "reason": "byte-identical to VFX/HitFXFree/assets/BinbunVFX_Vol2/shared/script/VFXControllerBB.gd, which was copied to this path"
+ },
+ {
+  "file": "VFX/StatusFXFree/assets/BinbunVFX_Vol2/shared/script/VFXEmitterBB.gd",
+  "copied_to": "assets/BinbunVFX_Vol2/shared/script/VFXEmitterBB.gd",
+  "reason": "byte-identical to VFX/ElementalMagicFXFree/assets/BinbunVFX_Vol2/shared/script/VFXEmitterBB.gd, which was copied to this path"
+ },
+ {
+  "file": "VFX/StatusFXFree/assets/BinbunVFX_Vol2/shared/script/VFXOmniLightBB.gd",
+  "copied_to": "assets/BinbunVFX_Vol2/shared/script/VFXOmniLightBB.gd",
+  "reason": "byte-identical to VFX/HitFXFree/assets/BinbunVFX_Vol2/shared/script/VFXOmniLightBB.gd, which was copied to this path"
+ },
+ {
+  "file": "VFX/StatusFXFree/assets/BinbunVFX_Vol2/shared/shader/checker.gdshader",
+  "copied_to": "assets/BinbunVFX_Vol2/shared/shader/checker.gdshader",
+  "reason": "byte-identical to VFX/HitFXFree/assets/BinbunVFX_Vol2/shared/shader/checker.gdshader, which was copied to this path"
+ },
+ {
+  "file": "VFX/StatusFXFree/assets/BinbunVFX_Vol2/shared/story_studio_02_1k.hdr",
+  "copied_to": "assets/BinbunVFX_Vol2/shared/story_studio_02_1k.hdr",
+  "reason": "byte-identical to VFX/ElementalMagicFXFree/assets/BinbunVFX_Vol2/shared/story_studio_02_1k.hdr, which was copied to this path"
+ },
+ {
+  "file": "VFX/fire_rain/fire_rain/fire_rain.tscn",
+  "copied_to": "fire_rain/fire_rain.tscn",
+  "reason": "fire_rain copied whole (no license file)"
+ },
+ {
+  "file": "VFX/fire_rain/fire_rain/meshes/circle1.res",
+  "copied_to": "fire_rain/meshes/circle1.res",
+  "reason": "fire_rain copied whole (no license file)"
+ },
+ {
+  "file": "VFX/fire_rain/fire_rain/meshes/debris1.res",
+  "copied_to": "fire_rain/meshes/debris1.res",
+  "reason": "fire_rain copied whole (no license file)"
+ },
+ {
+  "file": "VFX/fire_rain/fire_rain/meshes/projectile1.res",
+  "copied_to": "fire_rain/meshes/projectile1.res",
+  "reason": "fire_rain copied whole (no license file)"
+ },
+ {
+  "file": "VFX/fire_rain/fire_rain/textures/axial1.png",
+  "copied_to": "fire_rain/textures/axial1.png",
+  "reason": "fire_rain copied whole (no license file)"
+ },
+ {
+  "file": "VFX/fire_rain/fire_rain/textures/crater1.png",
+  "copied_to": "fire_rain/textures/crater1.png",
+  "reason": "fire_rain copied whole (no license file)"
+ },
+ {
+  "file": "VFX/fire_rain/fire_rain/textures/embers.png",
+  "copied_to": "fire_rain/textures/embers.png",
+  "reason": "fire_rain copied whole (no license file)"
+ },
+ {
+  "file": "VFX/fire_rain/fire_rain/textures/flare.png",
+  "copied_to": "fire_rain/textures/flare.png",
+  "reason": "fire_rain copied whole (no license file)"
+ },
+ {
+  "file": "VFX/fire_rain/fire_rain/textures/gauissan1.png",
+  "copied_to": "fire_rain/textures/gauissan1.png",
+  "reason": "fire_rain copied whole (no license file)"
+ },
+ {
+  "file": "VFX/fire_rain/fire_rain/textures/glow1.png",
+  "copied_to": "fire_rain/textures/glow1.png",
+  "reason": "fire_rain copied whole (no license file)"
+ },
+ {
+  "file": "VFX/fire_rain/fire_rain/textures/impact1.png",
+  "copied_to": "fire_rain/textures/impact1.png",
+  "reason": "fire_rain copied whole (no license file)"
+ },
+ {
+  "file": "VFX/fire_rain/fire_rain/textures/impact1_dissolve.png",
+  "copied_to": "fire_rain/textures/impact1_dissolve.png",
+  "reason": "fire_rain copied whole (no license file)"
+ },
+ {
+  "file": "VFX/fire_rain/fire_rain/textures/radial1.png",
+  "copied_to": "fire_rain/textures/radial1.png",
+  "reason": "fire_rain copied whole (no license file)"
+ },
+ {
+  "file": "VFX/fire_rain/fire_rain/textures/radial2.png",
+  "copied_to": "fire_rain/textures/radial2.png",
+  "reason": "fire_rain copied whole (no license file)"
+ },
+ {
+  "file": "VFX/fire_rain/fire_rain/textures/radial3.png",
+  "copied_to": "fire_rain/textures/radial3.png",
+  "reason": "fire_rain copied whole (no license file)"
+ },
+ {
+  "file": "VFX/fire_rain/fire_rain/textures/swirl1.png",
+  "copied_to": "fire_rain/textures/swirl1.png",
+  "reason": "fire_rain copied whole (no license file)"
+ },
+ {
+  "file": "VFX/fire_rain/fire_rain/textures/trail1.png",
+  "copied_to": "fire_rain/textures/trail1.png",
+  "reason": "fire_rain copied whole (no license file)"
+ },
+ {
+  "file": "VFX/fire_rain/fire_rain/textures/vein1.png",
+  "copied_to": "fire_rain/textures/vein1.png",
+  "reason": "fire_rain copied whole (no license file)"
+ },
+ {
+  "file": "VFX/fire_rain/fire_rain/textures/vertical2.png",
+  "copied_to": "fire_rain/textures/vertical2.png",
+  "reason": "fire_rain copied whole (no license file)"
+ },
+ {
+  "file": "VFX/fire_rain/fire_rain/textures/vertical3.png",
+  "copied_to": "fire_rain/textures/vertical3.png",
+  "reason": "fire_rain copied whole (no license file)"
+ },
+ {
+  "file": "VFX/fire_rain/fire_rain/textures/vertical4.png",
+  "copied_to": "fire_rain/textures/vertical4.png",
+  "reason": "fire_rain copied whole (no license file)"
+ }
+]

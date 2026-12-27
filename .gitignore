@@ -31,3 +31,11 @@ aether/assets/packs/mobs/*.glb
 # ...and the textures Godot extracts from those GLBs on import
 aether/assets/packs/mobs/*.png
 aether/assets/packs/audio/*.wav
+#   Particle_FX / fire_rain / BinbunVFX (beam, loot, projectiles, portal) ship without a license file; recreate
+#   them with: node tools/asset-pipeline/sync-vfx.mjs --apply. (BinbunVFX_Vol2 is CC0 and is tracked.)
+aether/assets/Particle_FX/
+aether/assets/BinbunVFX/
+aether/fire_rain/
+
+# Pass 1A scratch files
+assets/tools/asset-pipeline/_p1a_tmp/

@@ -19,8 +19,6 @@ so the primary **Godot 4.8-stable** viewer (`game/tools/viewer.gd --clip <name>`
 Put any extra reference material in this folder with
 clear names; the `.glb` itself is never modified.
 
-> Current status: the folder contains only this README. No target `.glb` has been attached yet, so
-> `rig-manifest.json` does not exist. See `PLAN.md` Phase 2.
 
 ## Generate the manifest
 
@@ -90,3 +88,8 @@ clear message when the GLB has no skin or no joints.
 | `lod.mjs` | Checks that LOD output keeps the same skin joint-name set as the input |
 | Optional Bevy viewer (`engines/bevy-viewer/`) | Does not read this folder directly; previews built assets from `models/` |
 | `AGENTS.md` / `PLAN.md` | Ground truth for logging rig intake and verification evidence |
+
+## v2 intake (Pass 1A)
+
+`humanoid_base.glb` is a byte copy of `UAL1_Standard.glb` (Universal Animation Library, CC0): 65 joints, 43 clips.
+`rig-manifest.json` was generated from it. `jarvis-manifest.json` describes the bespoke 20-joint companion rig.

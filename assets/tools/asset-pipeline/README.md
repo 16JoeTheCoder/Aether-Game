@@ -262,3 +262,25 @@ so the whole pipeline and viewer can be tested before the real reference art arr
 | Bevy log `COLOR_0 audit FAIL` | Viewer found a mesh without vertex colors or a textured base color. Check `verify-glb.mjs` output. |
 | Colors look washed out | `baseColorFactor` not white, sRGB values written directly into linear `COLOR_0`, or over-bright lighting. Keep factor white and convert sRGB → linear. |
 | Model fails to load / a LOD renders wrong in Bevy | A stale `_lod*.glb` from before `-noq` (or with `-c`) is being previewed. Re-run `lod.mjs` and `verify-glb.mjs`. |
+
+## Pass 1A tools (game project `aether/`)
+
+Run from `assets/`.
+
+| Tool | Purpose |
+| :--- | :--- |
+| `asset-ledger.mjs status\|next\|set\|verify` | Disposition of all 9,393 downloaded files. Note: `set --batch N` reassigns the batch, it does not filter. |
+| `sync-packs.mjs [--apply\|--verify]` | Copies the 411 audited pack files into `aether/assets/packs/` (flat per category), seeds `.import` files with the style normalizer, writes licenses and `aether/data/asset_catalog.json` (keeps `custom`, `vfx`, `vfx_extra`). |
+| `sync-vfx.mjs [--apply]` | Recreates the optional VFX drop-in from `vfx-manifest.json`. |
+| `check-catalog.mjs` | Catalog schema, `res://` prefixes and files on disk -> `CATALOG OK <n> roles`. |
+| `verify-kit-extras.mjs` | Checks glTF URIs, images and buffers of ledger batches 2 and 3. |
+| `godot-import.mjs [--parse]` | `--import` under a machine-wide lock, prints only error lines; `--parse` adds the script sweep. |
+| `verify-glb.mjs --profile vcol\|pack` | `vcol`: custom GLBs (COLOR_0, no textures, white factor, valid skins; skins optional). `pack`: third-party GLBs (textures allowed, must be self-contained). |
+| `build_iron_man.mjs`, `build_jarvis.mjs`, `build_custom_props.mjs --all` | Procedural builders. The two character builders write their own LOD0/1/2 through `lod.mjs`: do not run `lod.mjs` on their `raw.glb` by hand. |
+
+**Style normalizer:** each `.gltf`/`.glb.import` under `aether/assets/packs/` carries
+`import_script/path="res://tools/style_normalizer.gd"`. `imp.glb` and `puglin.glb` are tagged `ABOVE_QUATERNIUS`, everything
+else `MIDPOINT_QUATERNIUS`. Custom vertex-color GLBs never use it.
+
+**Viewer:** `godot --path aether res://tools/viewer.tscn -- --model res://... [--clip c] [--time s] [--camera front|side|iso|quad] [--yaw deg] [--hide Node,Node] [--vcol] --out <abs>.png`.
+Without `--vcol` native materials are kept. Import first.

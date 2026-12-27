@@ -1,69 +1,58 @@
-# PASS1A Verify Report (Testing Agent)
+# PASS1A Verify Report (Testing Agent) - FINAL
 
-Status: PARTIAL. Part 1 = ledger batches 0, 5, 6 only. Batches 2-3 (verify-kit-extras), the GLB/PNG/import/parse/catalog gates and `asset-ledger.mjs verify` are NOT run yet; the lead will message when their inputs exist.
+Status: all gates run (Part 2). Every failure or mismatch is listed as found; no product file was edited and no ledger `set` was run in Part 2.
 
-## Ledger burn-down (real `status` output)
+## Gate table
 
-| Step | UNTOUCHED | Notes |
-| :--- | ---: | :--- |
-| Start | 9,393 | |
-| After batch 0/5/6 flips | 1,522 | 30 (b0) + 5 (b5) + 1,487 (b1-b4, untouched by design) |
+| # | Command (from ASSETS unless noted) | Output line (real) | Exit | Result |
+| ---: | :--- | :--- | ---: | :--- |
+| 1a | `asset-ledger.mjs verify` | `VERIFY src_files=9393 ledger_files=9393 missing_from_ledger=0 stale_in_ledger=0 UNTOUCHED=0` | 0 | PASS |
+| 1b | `asset-ledger.mjs status` | `LEDGER files=9393 done=9393 UNTOUCHED=0 (100.0% burnt down)` | 0 | PASS |
+| 2a | `sync-packs.mjs --verify` | `SYNC files=411/411 bytes=243361956 copied=0 to_copy=0 errors=0` | 0 | PASS |
+| 2b | `sync-vfx.mjs` | `VFX present=377 to_copy=0 differs=0` | 0 | PASS |
+| 3 | `verify-kit-extras.mjs` | `batch 2: files=469 ok=469 broken=0`; `batch 3: files=208 ok=206 broken=2`; `TOTAL files=677 broken_or_unhandled=2` | 1 | PASS as expected (exactly the 2 Superhero_Female files broken) |
+| 4a | `verify-glb.mjs --profile vcol models/iron_man` | `4/4 file(s) passed the asset contract.` | 0 | PASS |
+| 4b | `verify-glb.mjs --profile vcol models/jarvis_companion` | `4/4 file(s) passed the asset contract.` | 0 | PASS |
+| 4c | `verify-glb.mjs --profile vcol models/custom` | `36/36 file(s) passed the asset contract.` | 0 | PASS |
+| 4d | `verify-glb.mjs --profile vcol ../aether/assets/models` | `26/26 file(s) passed the asset contract.` | 0 | PASS |
+| 5 | `verify-glb.mjs --profile pack ../aether/assets/packs/mobs ../aether/assets/packs/anims` | `8/8 file(s) passed the asset contract.` | 0 | PASS |
+| 6 | `verify-png.mjs` on 24 PNGs (iron_man 2, jarvis 2, `_reports` 4, custom 16 iso) | all 24 `VALID ... 1280x800 8-bit truecolor RGB` | 0 | PASS |
+| 7 | `godot-import.mjs --parse` | `IMPORT exit=0 error_lines=0`; `PARSE CHECK total=36 failed=0` | 0 | PASS |
+| 8 | `check-catalog.mjs` | `CATALOG OK 170 roles (274 paths)` | 0 | PASS |
+| 9 | `smoke-test.mjs` | `SMOKE TEST PASS` (8 ok lines, incl. foot-grounding residual 2.3e-8 max) | 0 | PASS |
+| 10 | Independent ledger audit (own script, `_p1a_tmp\audit.mjs`) | see Ledger audit below | - | PASS |
 
-Final `status`: `done=7871 UNTOUCHED=1522`; `COMPATIBLE_OPTIONAL=345 RETIRED=7479 REFERENCE=47 SYNCED=0`. Per batch: b0 30/1495, b1 411/411, b2 469/469, b3 208/208, b4 399/399, b5 5/1989, b6 0/4422.
+## Ledger summary
 
-## Method
+- Final `status`: `done=9393 UNTOUCHED=0`; SYNCED 788, COMPATIBLE_OPTIONAL 1,020, RETIRED 7,538, REFERENCE 47.
+- Per batch (total / UNTOUCHED): b0 1495/0, b1 411/0, b2 469/0, b3 208/0, b4 399/0, b5 1989/0, b6 4422/0.
+- Per batch dispositions: b0 1,453 RETIRED + 42 REFERENCE; b1 411 SYNCED; b2 469 COMPATIBLE_OPTIONAL; b3 206 COMPATIBLE_OPTIONAL + 2 RETIRED (Superhero_Female_FullBody .gltf/.bin); b4 377 SYNCED + 22 RETIRED; b5 345 COMPATIBLE_OPTIONAL + 1,639 RETIRED + 5 REFERENCE; b6 4,422 RETIRED.
+- Batches 2-3 check: every batch-2 file is COMPATIBLE_OPTIONAL; batch-3 has 206 COMPATIBLE_OPTIONAL and the 2 Superhero_Female files RETIRED.
 
-- Selectors were checked before each flip with a read-only script over `asset_ledger.json`: the regex must match exactly the intended group's UNTOUCHED files across the whole ledger, cumulatively in order. Mismatches found at first (folder-level selectors also caught batch 1-3 glTF, batch 0 junk, and batch 0 docs) were fixed with sub-folder/extension selectors. `--batch` was never passed to `set`.
-- Each `set` was run with `--dry-run` first; the dry-run count had to equal the expected group size before the real call. All counts matched.
+## Ledger audit (own read-only script)
 
-## Batch 0 (Z-junk 1,423; Z-docs 72)
+- All 788 SYNCED entries map through pack-manifest.json (411) or vfx-manifest.json (377) to a copy under `aether/`. 0 without mapping, 0 missing copy, 0 size mismatches (bytes checked where the manifest records them).
+- 40 random SYNCED entries: 40/40 copies exist.
+- Entries with empty reason: 0.
+- PLAN.md burn-down table matches the ledger exactly on every row (batch 0 1,453 RETIRED / 42 REFERENCE; batch 3 206 / 2; batch 4 377 / 22; batch 5 345 / 1,639 / 5; batch 6 4,422; totals 788 / 1,020 / 7,538 / 47).
 
-- Z-junk -> RETIRED "source-pack editor cache / VCS noise": 1,423 files. All 1,423 have junk extensions only (`.import` 805, `.unwrap_cache` 531, `.uid` 59, `.bak`, `.depren`, `.editorconfig`, `.gitattributes`, `.gitignore`, `.godot`, `.failed_import`). 25 evenly spaced samples checked (spanning Holiday Weapons, Starter, Wheelchair, VFX), plus 7 random ones.
-- Z-docs -> REFERENCE: 37 files (txt 22, pdf 9, jpg 2, Importing_Godot.png, Godot_Setup.png, plus the 2 Importing_UnrealUnity.png, 2 Preview.png and 1 VFX preview.png flipped in the follow-up pass, and b5 docs below). Reason: license, readme, preview or import-guide documentation.
-- HELD UNTOUCHED (30): 19 PNG textures under `Textures/` folders (e.g. `HumanAnimations_ColorPalette.png`, `Human_Spell_*.png`), 6 Unity `.meta` files in QuadBike, 5 `.ini` (4 SIDEKICK `Config/Default*.ini`, `desktop.ini`). The proposed "docs" disposition is wrong for these; they need a lead decision (e.g. a texture/config-specific RETIRED reason, or sync if a synced GLB needs them).
+## Visual inspection (PNG)
 
-## Batch 5 (1,989)
+- `models/iron_man/preview_quad_flight_boost_t0.40.png`: PASS. Four views of the prone flight pose, red/gold armour, silhouette complete, repulsor fins visible, colours vivid. The figure is small in frame, so detail on the sockets and marks is hard to judge at this size.
+- `models/jarvis_companion/preview_quad_prism_deploy_spread_t0.50.png`: PASS. Hover chassis with three deployed prism panels and cyan core, silhouette complete, colours vivid.
+- `models/_reports/preview_quad_imp_native.png`: PASS. Native textures intact (skin, brown shorts, claws, bracers), no vertex-colour flattening.
+- Gap prop `custom/power_core`: PASS. Gyro-ring sphere with yellow core; small white mounting cubes float slightly off the rings (cosmetic).
+- Gap prop `custom/arc_turret`: PASS. Tripod turret with two cyan barrels; the barrels overlap from this angle, so the turret reads as a turret but not clearly as two separate guns.
+- Gap prop `custom/crystal_cluster`: PASS. Vivid cyan/magenta crystals on a grey base; clean and readable.
 
-- F-audio-bank 345 WAV -> COMPATIBLE_OPTIONAL. Scratch parser `_p1a_tmp/wavparse.mjs` checked ALL 345: RIFF/WAVE header, `fmt ` and non-empty `data` chunks present, audio format PCM/float, 1-2 channels, 44.1 kHz, data chunk within file bounds. Result: 345 passed, 0 failed, 75.4 MB, 456.2 s of audio. The 55 batch-1 WAVs in the same folder were excluded by name.
-- D-fi-anims FBX/blend (1,046) -> RETIRED "rig mismatch / FBX-only". About 10 random FBX samples confirmed (Human/Dwarf animation clips, weapons, props).
-- F-rokoko FBX (582) -> RETIRED "rig mismatch / size". 8 random samples confirmed.
-- D-ual-extras FBX/blend (6) -> RETIRED "redundant format".
-- Docs -> REFERENCE (5): `Rokoko .../READ_ME_FIRST_.txt`, `Universal Animation Library(/2)/Unity_Setup.png` and `Unreal_Setup.png` (4).
-- HELD UNTOUCHED (5): `Human_Spell_*_Texture.tga` under D-fi-anims `Textures/Spells/`. Texture files, not FBX, so the "FBX-only" reason does not fit. Lead decision needed.
-- Optional FBX import test: skipped per brief.
+## Caveats and deviations (reported as found)
 
-## Batch 6 (4,422) -> RETIRED, all 4,422 flipped
-
-Grouped by folder with each group's own reason (all sample-checked; 30 random samples from b6 spanning most folders):
-
-| Group | Count | Reason |
-| :--- | ---: | :--- |
-| SIDEKICK Starter Unreal (.uasset/.umap/.uproject) | 914 | .uasset only (Unreal) - Godot cannot import |
-| POLYGON Holiday Weapons (Godot) | 1,348 | holiday-themed weapon pack with its own Godot project + broken import; not needed |
-| POLYGON Generic SourceFiles v3 | 584 | Synty greybox, FBX-only; redundant with the Quaternius kits |
-| Medieval Village MegaKit (FBX/OBJ) | 528 | redundant format |
-| Fantasy Props MegaKit (Exports FBX/OBJ) | 295 | redundant format |
-| Stylized Nature MegaKit (FBX/OBJ) | 272 | redundant format |
-| POLYGON Starter (Godot) | 189 | self-contained Godot demo project; not cherry-pickable |
-| POLYGON Wheelchair (Godot) | 84 | unrelated FBX source pack; not needed |
-| POLYGON Pride Weapons (Godot) | 47 | themed weapon pack; not needed |
-| Modular Outfits Legacy (FBX/glTF) | 72 | legacy duplicate |
-| Modular Outfits FBX (Unity, non-legacy) | 30 | redundant format |
-| Universal Base Characters (FBX) | 26 | redundant format |
-| POLYGON QuadBike SourceFiles v2 | 11 | unrelated FBX source pack; not needed |
-| Fantasy Races Kit (FBX 4, Unreal normals 6) | 10 | redundant format / unused variant |
-| Bestiary Kit (FBX 2, Unreal normals 2) | 4 | redundant format / unused variant |
-| POLYGON BowAndCrossbow SourceFiles v3 | 8 | unrelated FBX source pack; not needed |
-
-Note: the Modular Outfits Legacy glTF files and the Fantasy Races/Bestiary Unreal normal maps are valid assets that were retired as "legacy duplicate" / "unused variant" per the ledger proposal. Their synced counterparts are in batch 1 and 2. Not a contradiction, but recorded for the lead.
-
-## Open items (for the lead)
-
-1. Held UNTOUCHED: 30 in b0 (textures/meta/ini) and 5 in b5 (TGA textures). Need a disposition decision; I did not change them.
-2. Batches 2-3 (verify-kit-extras.mjs closure sweep) and the rest of verification are not run yet.
-3. `ROOT\PLAN.md` does not exist yet. The Testing Agent Report section has NOT been appended. Lead should create PLAN.md or tell me where to append.
-4. Batches 1-4 were not touched by this pass. The Combat and Gore / Musical Effects WAVs in batch 1 were excluded from the audio flip by name.
+1. Batch 4 is 377 SYNCED / 22 RETIRED, not the 390 / 9 in BACKLOG. PLAN.md explains the difference (cloud sky shader, a duplicate script with a debug print, a demo scene, three logo images were not copied). Not a failure, but a mismatch with the backlog text.
+2. verify-kit-extras exits 1 by design: 2 broken Superhero_Female files (missing `T_Eye_Normal_png.png` texture). Both are RETIRED, as required.
+3. Custom gap props: 16 game copies (`aether/assets/models/custom/`); sky_drop_pod and skyline_beacon_monolith also have LOD1/2. All 16 have `custom.*` catalog keys.
+4. Iron Man: 14 clips and 65 joints (verified by verify-glb output). The 3 mark meshes and 9 sockets are not checked by these gates; only the visual preview was inspected.
+5. Not run: the optional Godot FBX import test (skipped by brief), and any in-game smoke (`smoke_test.tscn`, `--quick-test`), which needs the Stage 1+ scene. Visual checks above are the PNG previews only.
 
 ## Scratch files
 
-`ASSETS\tools\asset-pipeline\_p1a_tmp\` contains: `groups.mjs`, `samp.mjs`, `ext.mjs`, `list.mjs`, `list2.mjs`, `pref.mjs`, `b6reason.mjs`, `rnd.mjs`, `dirs.mjs`, `wavparse.mjs` (+ `wav_fails.json`, empty), `plan.mjs`, `plan2.mjs`, `ops.json`, `apply.mjs`, `docs2.mjs`.
+`ASSETS\tools\asset-pipeline\_p1a_tmp\`: groups.mjs, samp.mjs, ext.mjs, list.mjs, list2.mjs, pref.mjs, b6reason.mjs, rnd.mjs, dirs.mjs, wavparse.mjs, plan.mjs, plan2.mjs, ops.json, apply.mjs, docs2.mjs, audit.mjs.
