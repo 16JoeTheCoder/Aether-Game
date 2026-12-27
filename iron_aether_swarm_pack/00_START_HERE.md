@@ -58,6 +58,7 @@ PACK   = C:\Users\Josef\Documents\Aether-Game\iron_aether_swarm_pack
 | :--- | :--- | :--- |
 | `00_START_HERE.md` | everyone (first) | this file |
 | **`MASTER_BUILD_SPEC.md`** | **Opus 5.6 (primary)** | **The unified top-to-bottom Pass 1 build spec** (Stages 0–6, deltas, guardrails, exit criteria) |
+| **`pass1_assets\KICKOFF_PASS1_ASSETS.md`** (+ `BACKLOG.md`, `GAP_ASSETS_SPEC.md`, `asset_ledger.json`, `asset-ledger.mjs`) | **Pass 1A Asset Lead (Opus 5.6 Medium + helpers)** | **Pass 1A before Pass 1B:** burn the untouched-asset backlog to 0 in an orderly batch queue (`SRC` 9,393 files: SYNCED / COMPATIBLE_OPTIONAL / RETIRED / REFERENCE) + build the custom assets the downloads lack (Iron Man, JARVIS, 16 gap props) + Stage 0 foundation in `aether\`. Kickoff prompt: `pass1_assets\KICKOFF_PASS1_ASSETS.md` |
 | `01_BUILDER_CONTRACT.md` | everyone | paths, Phase 0, single-builder ownership, catalog schema, frozen registry (§6 + §10 v2.1 delta), Phase state machine, command cookbook |
 | `02_MASTER_GDD.md` | as needed | game design + v2.1 additions (Overlord, Wall of Shame, early-rising Colossus, 5-hero roadmap) |
 | `03_SLICES.md` | as needed | the tall briefs re-indexed to Stages 0–6 (Appendix checklists) |
