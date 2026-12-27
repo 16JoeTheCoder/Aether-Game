@@ -28,4 +28,6 @@ assets/engines/
 #   packs/mobs  = Quaternius Asset License v1.0 ("may not redistribute the assets themselves")
 #   packs/audio = "400 Sounds Pack", ships without any license file
 aether/assets/packs/mobs/*.glb
+# ...and the textures Godot extracts from those GLBs on import
+aether/assets/packs/mobs/*.png
 aether/assets/packs/audio/*.wav
