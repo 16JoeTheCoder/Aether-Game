@@ -32,8 +32,26 @@ Kickoff prompts for all three are in `iron_aether_swarm_pack\00_START_HERE.md` �
 - **Tools:** `godot` 4.8, `node` 22, `gltfpack` 1.3 are on PATH. `git` is **not** on PATH → use `C:\Program Files\Git\cmd\git.exe`. Two-PC flow: `git checkout main && git pull` / `git push origin main`. `ROOT\.gitignore` excludes `assets/fresh untouched assets/` and `assets/engines/`.
 - **Assets are pre-catalogued and pre-allocated** (387 models rendered to 9 contact sheets): read `iron_aether_swarm_pack\reference\asset_catalog\README.md` → `ASSET_ALLOCATION.md` + `catalog_recommended.json` (411-file sync manifest + ready `aether\data\asset_catalog.json`). Audio → `reference\AUDIO_ALLOCATION.md`; VFX → `reference\VFX_ALLOCATION.md`. Never scan `fresh untouched assets\`.
 - **Audited asset facts (the brainstorm log is stale here):** humanoid rig = 65-joint Quaternius UAL rig (`ual1_standard.glb` / `ual2_standard.glb`, 43 clips each, CC0) — not 53 joints; JARVIS has **8** sockets; audio = 400 WAV SFX only (synth the adaptive stems; no ogg/mp3); Binbun VFX = Godot scenes with `res://assets/BinbunVFX*` refs (optional; procedural VFX primary); no KayKit, Kenney, Sonniss, Shapeforms, Leohpaz or "Ultimate Monsters" packs exist.
-- **Hard cuts:** playable Heroes #2–#5 (only `HeroKitResource` slots + lobby holographic silhouettes), persistent open-world save mode, Blender MCP, Rust/Bevy work, wood/stone/scrap chopping, +% passive stat chests, isolated worker swarms.
+- **Hard cuts:** playable Heroes #4–#5 (only `HeroKitResource` slots + lobby holographic silhouettes; Heroes #2, #3 and Bosses #2, #3 were approved on 2026-12-27), persistent open-world save mode, Blender MCP, Rust/Bevy work, wood/stone/scrap chopping, +% passive stat chests, isolated worker swarms.
 - The asset-pipeline contract in `assets\AGENTS.md` (Node tools, custom-GLB vcol rules, `gltfpack -noq -kn -km -si R`, no Blender, no meshopt/quantization, dual `--profile vcol|pack`, style normalizer) applies to `assets\tools\asset-pipeline\` and custom models.
+
+## Character rules (set 2026-12-27; they apply to every new hero, boss and creature)
+
+1. **Never start from zero.** First look in `ASSET_REUSE_PLAN.md`. A new character = existing body + existing clips + shader reskin + small bolt-on parts. Do not model a full body. (The Colossus and Petrel are finished originals; do not repeat that route.)
+2. **Sources stay untouched.** Copy from `assets\fresh untouched assets\` into `aether\assets\packs\`; never move, edit or delete there. Never touch `~/.config/opencode`.
+3. **gltfpack is always `-noq -kn -km -si R`.** Never `-c`, `-cc` or `-cz`. Custom parts are vertex colour only and must pass `verify-glb.mjs --profile vcol`.
+4. **Material range:** roughness 0.68–0.85, specular at most 0.25, normal scale at most 0.35. Pack models go through `tools/style_normalizer.gd`; custom metal uses `hero_armor.gdshader` through `SurfaceKit`; creatures get `biome_rim.gdshader` as overlay.
+5. **One skeleton.** Everything humanoid uses the 65-joint Quaternius bone names in `rig-ref/rig-manifest.json` (older briefs say 53; the file has 65). `CreatureAnims.attach()` puts any Universal Animation Library clip on it, whatever the proportions.
+6. **Data first.** A hero is a `HeroKitResource` in `data/heroes` plus a scene extending `PetrelHero`; a boss is a `BossKitResource` in `data/bosses` plus a scene extending `BossBase`. Add the kit to `scripts/core/roster.gd` (append only: the order is the network id). HUD, lobby, director, companion and cutscene read the kit and must not learn character names.
+7. **Damage and knockback only through `PhysicsImpactBus`** (or `Fx.blast`). The host decides, every peer shows. Tuning lives in `data/game_config.json` or the kit.
+8. **GDScript:** strict types, never inherit an inner class of the same script, native `Trail3D`, no Blender MCP.
+9. **Names the player sees** are our own originals from `Identity` or the kit. Contract ids such as `STORM_BREAKER` stay internal.
+10. **One key contract for every hero:** 1 2 3 weapon slots (LMB and RMB change with the slot), Q and E abilities, X ultimate (hold: assemble), F use, R refresh, V finisher, Z stance (hold: orders). A new hero overrides `HeroCombat` methods (`_use_weapon`, `ability_q`, `ability_e`, `refresh`, `finish`, `cycle_stance`, `start_beam`) and never reads its own keys.
+11. **Smooth motion:** physics interpolation is off at `Main` and on only for bodies handed to `Fx.smooth()`. Call `reset_physics_interpolation()` after every teleport.
+12. **No loading during play:** scenes used in a fight go through `AssetResolver`, `Identity.model` or `CreatureAnims`, which keep them, and new creatures, bosses or effects are added to `scripts/core/warmup.gd`. Check with `tools/hitch.tscn`: no event may cost more than about 80 ms.
+13. **Titans must stand out:** every `BossKitResource` sets a body colour far from its biome; `BossBase` adds the rim, the key light on visual layer 16 and the halo behind it.
+14. **Shared parts first:** look in `assets/models/shared_attachments/` before making a new prop. `lib/bodykit.mjs` dresses a Quaternius body, `lib/skinned.mjs` writes the skinned GLB.
+15. **`sync-to-godot.mjs` always with `--file` (and `--out-dir`).** Without arguments it flattens every model into `aether/assets/models/`.
 
 ## Quick commands
 
@@ -42,9 +60,13 @@ Kickoff prompts for all three are in `iron_aether_swarm_pack\00_START_HERE.md` �
 godot --headless --path aether --import
 godot --headless --path aether res://tools/parse_check.tscn                               # PARSE CHECK total=N failed=0
 godot --headless --path aether --quit-after 120 2>&1 | Select-String 'SCRIPT ERROR|ERROR|Parse Error'   # boot smoke (after Stage 6)
-godot --headless --path aether res://tools/smoke_test.tscn                                 # 12-invariant smoke
+godot --headless --path aether res://tools/smoke_test.tscn                                 # 23 checks in the running game, about 75 s; restores the profile
 godot --path aether res://tools/viewer.tscn -- --model res://assets/models/iron_man_lod0.glb --clip flight_boost --time 0.4 --camera quad --vcol --out <abs>.png
 godot --path aether -- --quick-test                                                        # 10-min compressed playtest loop
+
+npm run dev                                                                                # single-player test world (F1-F12), from ROOT
+npm run check                                                                              # parse check + smoke test
+godot --path aether --resolution 1600x900 res://tools/hitch.tscn -- --quality 0            # worst frame per event
 
 # Asset tools — run from ASSETS (ROOT\assets)
 node tools/asset-pipeline/smoke-test.mjs

@@ -1,0 +1,729 @@
+class_name HudRoot
+extends Control
+
+## Everything on screen except the hand-drawn visor: prompts, companion lines, ticker, banner, the ship's-locker
+## menu, augment cards, the command uplink and the summary. Also owns the mouse mode.
+
+const BONE: Color = VisorOverlay.BONE
+const AMBER: Color = VisorOverlay.AMBER
+const TEAL: Color = VisorOverlay.TEAL
+const AUGMENTS: Array[Array] = [
+	["Twin-Linked Missiles", "Twelve locks instead of six."],
+	["Gravity Well", "Bolts drag nearby foes together."],
+	["Napalm Wake", "Boosting leaves fire behind you."],
+	["Kinetic Absorber", "Hits you soak come back as charge."],
+	["Meteor Thrusters", "Slams land wider and harder."],
+	["Drone Swarm", "Small friends that shoot."],
+	["Ricochet Storm-Hammer", "A thrown maul hops to four more foes."],
+	["Static Vortex", "Gliding drags foes in and shocks them."],
+	["Meteor Anvil", "Crater slams double, then hit again."],
+	["Symbiote Webs", "Impact webs spread and feed you."],
+	["Triple Tether", "The slingshot lands like a wrecking ball."],
+	["Rescue Slingshot", "Yanks downed crew from any angle and helps them up."],
+]
+const CONTRACTS: Array[String] = ["Pinball Chaos: double knockback", "Orbital Low-G: light gravity", "Rapid Collapse: start at half stability", "Glass Cannon: all damage up", "Brutality: no second chances", "Double Feature: two titans"]
+const BADGES: Array[String] = ["Ascended Slayer", "Last Stand Clutch", "Untouched Compound", "Fastball Special", "Friendly Fire Menace", "Iced Out", "Sky Carrier", "Last Hero Standing", "Overclock Master"]
+const ORDERS: Array[String] = ["Fire turret", "Paint target", "Orbital barrage", "Pilot Halyard"]
+const KEYS: String = "%s\n1 2 3 weapons   Z stance (hold: orders)   F use   ALT brake\nG grab or hurl   B build   T barrage   U drop pod   H recall\nhold X: assemble   MMB ping   TAB locker"
+
+var _visor: VisorOverlay
+var _font: SystemFont
+var _phase: int = GameTypes.GamePhase.LOBBY_DANGER_ROOM
+var _toasts: VBoxContainer
+var _ticker: VBoxContainer
+var _prompt: Label
+var _keys: Label
+var _banner: Control
+var _banner_title: Label
+var _banner_sub: Label
+var _menu: Control
+var _augments: Control
+var _augment_row: HBoxContainer
+var _uplink: Control
+var _uplink_info: Label
+var _uplink_buttons: Array[Button] = []
+var _summary: Control
+var _summary_text: RichTextLabel
+var _title: Control
+var _order: int = -1
+var _piloting: bool = false
+var _stop_id: int = 0
+var _trace: Dictionary = {}
+var _run_badges: Array[String] = []
+var _highlights: Array[String] = []
+var _victory: bool = false
+var _mutator_picks: Array[int] = []
+var _aether_earned: int = 0
+var _address: LineEdit
+var _menu_aether: Label
+
+
+func _ready() -> void:
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_font = SystemFont.new()
+	_font.font_names = PackedStringArray(["Bahnschrift", "DIN Alternate", "Barlow", "Segoe UI", "sans-serif"])
+	theme = _make_theme()
+	_visor = VisorOverlay.new()
+	_visor.font = _font
+	add_child(_visor)
+	_build_feed()
+	_build_banner()
+	_build_title()
+	_build_menu()
+	_build_augments()
+	_build_uplink()
+	_build_summary()
+	_connect_events()
+	_refresh_mouse()
+
+
+# --- Widgets -------------------------------------------------------------------------------------
+
+func _flat(color: Color, border: Color = Color.TRANSPARENT, pad: float = 12.0) -> StyleBoxFlat:
+	var box: StyleBoxFlat = StyleBoxFlat.new()
+	box.bg_color = color
+	box.border_color = border
+	box.set_border_width_all(1 if border.a > 0.0 else 0)
+	box.set_corner_radius_all(3)
+	box.set_content_margin_all(pad)
+	return box
+
+
+func _make_theme() -> Theme:
+	var t: Theme = Theme.new()
+	t.default_font = _font
+	t.default_font_size = 16
+	t.set_color("font_color", "Label", BONE)
+	t.set_color("default_color", "RichTextLabel", BONE)
+	t.set_stylebox("panel", "PanelContainer", _flat(Color(0.025, 0.045, 0.07, 0.92), Color(BONE, 0.14), 26.0))
+	t.set_stylebox("normal", "Button", _flat(Color(BONE, 0.07), Color.TRANSPARENT, 9.0))
+	t.set_stylebox("hover", "Button", _flat(Color(AMBER, 0.24), Color.TRANSPARENT, 9.0))
+	t.set_stylebox("pressed", "Button", _flat(Color(AMBER, 0.5), Color.TRANSPARENT, 9.0))
+	t.set_stylebox("disabled", "Button", _flat(Color(BONE, 0.03), Color.TRANSPARENT, 9.0))
+	t.set_stylebox("focus", "Button", _flat(Color.TRANSPARENT, AMBER, 9.0))
+	t.set_stylebox("normal", "LineEdit", _flat(Color(0, 0, 0, 0.4), Color(BONE, 0.2), 9.0))
+	t.set_color("font_color", "Button", BONE)
+	t.set_color("font_hover_color", "Button", Color.WHITE)
+	t.set_color("font_disabled_color", "Button", Color(BONE, 0.35))
+	return t
+
+
+func _label(text: String, points: int, color: Color = BONE) -> Label:
+	var l: Label = Label.new()
+	l.text = text
+	l.add_theme_font_size_override("font_size", points)
+	l.add_theme_color_override("font_color", color)
+	l.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.6))
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return l
+
+
+func _button(text: String, action: Callable) -> Button:
+	var b: Button = Button.new()
+	b.text = text
+	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	b.pressed.connect(action)
+	return b
+
+
+func _column(gap: int = 8) -> VBoxContainer:
+	var v: VBoxContainer = VBoxContainer.new()
+	v.add_theme_constant_override("separation", gap)
+	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return v
+
+
+## A dimmed full-screen layer with a centred panel; returns the column inside.
+func _modal(width: float) -> Array:
+	var shade: ColorRect = ColorRect.new()
+	shade.color = Color(0.01, 0.02, 0.035, 0.6)
+	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	shade.visible = false
+	add_child(shade)
+	var middle: CenterContainer = CenterContainer.new()
+	middle.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	shade.add_child(middle)
+	var panel: PanelContainer = PanelContainer.new()
+	panel.custom_minimum_size.x = width
+	middle.add_child(panel)
+	var column: VBoxContainer = _column()
+	panel.add_child(column)
+	return [shade, column]
+
+
+func _place(node: Control, preset: Control.LayoutPreset, offset: Vector2, node_size: Vector2) -> void:
+	add_child(node)
+	node.set_anchors_preset(preset)
+	node.offset_left = offset.x
+	node.offset_top = offset.y
+	node.offset_right = offset.x + node_size.x
+	node.offset_bottom = offset.y + node_size.y
+
+
+func _build_feed() -> void:
+	_ticker = _column(3)
+	_place(_ticker, Control.PRESET_TOP_LEFT, Vector2(40, 30), Vector2(520, 140))
+	_toasts = _column(6)
+	_toasts.alignment = BoxContainer.ALIGNMENT_END
+	_place(_toasts, Control.PRESET_BOTTOM_LEFT, Vector2(40, -330), Vector2(520, 190))
+	_prompt = _label("", 18, AMBER)
+	_prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_place(_prompt, Control.PRESET_CENTER_BOTTOM, Vector2(-400, -190), Vector2(800, 30))
+	_keys = _label("", 12, Color(BONE, 0.6))
+	_keys.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_keys.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_place(_keys, Control.PRESET_CENTER_BOTTOM, Vector2(-325, -104), Vector2(560, 84))
+
+
+func _build_banner() -> void:
+	_banner = _column(0)
+	_place(_banner, Control.PRESET_CENTER_TOP, Vector2(-600, 210), Vector2(1200, 120))
+	_banner_title = _label("", 58)
+	_banner_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_banner_sub = _label("", 20, AMBER)
+	_banner_sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_banner.add_child(_banner_title)
+	_banner.add_child(_banner_sub)
+	_banner.modulate.a = 0.0
+
+
+func _build_title() -> void:
+	_title = _column(0)
+	_place(_title, Control.PRESET_TOP_LEFT, Vector2(40, 34), Vector2(700, 120))
+	_title.add_child(_label("IRON AETHER SWARM", 46))
+	_title.add_child(_label("Step on the launch ring to deploy", 18, AMBER))
+
+
+func _build_menu() -> void:
+	var made: Array = _modal(860)
+	_menu = made[0]
+	var root: VBoxContainer = made[1]
+	var head: HBoxContainer = HBoxContainer.new()
+	var name_label: Label = _label("Ship's locker", 30)
+	name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	head.add_child(name_label)
+	_menu_aether = _label("", 20, TEAL)
+	head.add_child(_menu_aether)
+	root.add_child(head)
+	var columns: HBoxContainer = HBoxContainer.new()
+	columns.add_theme_constant_override("separation", 34)
+	root.add_child(columns)
+	var left: VBoxContainer = _column(6)
+	left.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	columns.add_child(left)
+	var right: VBoxContainer = _column(6)
+	right.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	columns.add_child(right)
+
+	left.add_child(_label("Overclock contracts", 18, AMBER))
+	for i: int in CONTRACTS.size():
+		var toggle: Button = _button(CONTRACTS[i], func() -> void: pass)
+		toggle.toggle_mode = true
+		toggle.set_meta("lobby_host", true)
+		toggle.toggled.connect(_on_contract.bind(i))
+		left.add_child(toggle)
+	var quick: Button = _button("Quick test run: ten minutes", func() -> void: pass)
+	quick.toggle_mode = true
+	quick.set_meta("lobby_host", true)
+	quick.toggled.connect(func(on: bool) -> void:
+		if _net() != null:
+			_net().set_quick_test(on))
+	left.add_child(quick)
+	left.add_child(_label("Bounty", 18, AMBER))
+	var bounty: Button = _button("Target: dealer's choice", func() -> void: pass)
+	bounty.set_meta("lobby_host", true)
+	bounty.set_meta("choice", -1)
+	bounty.pressed.connect(func() -> void:
+		var kits: Array[BossKitResource] = Roster.boss_kits()
+		var choice: int = int(bounty.get_meta("choice")) + 1
+		choice = -1 if choice >= kits.size() else choice
+		bounty.set_meta("choice", choice)
+		bounty.text = "Target: %s" % (kits[choice].display_name if choice >= 0 else "dealer's choice")
+		var director: RunDirector = get_tree().get_first_node_in_group("run_director") as RunDirector
+		if director != null:
+			director.set_bounty(kits[choice].boss_id if choice >= 0 else &""))
+	left.add_child(bounty)
+
+	right.add_child(_label("Hero", 18, AMBER))
+	var crew_row: HBoxContainer = HBoxContainer.new()
+	right.add_child(crew_row)
+	for i: int in Roster.hero_count():
+		if Roster.is_hero_ready(i):
+			var pick: Button = _button("%s\n%s" % [Roster.hero_kit(i).display_name, Roster.hero_kit(i).subtitle], func() -> void: if _net() != null: _net().choose_hero(i))
+			pick.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			pick.set_meta("lobby_only", true)
+			crew_row.add_child(pick)
+	right.add_child(_label("Livery", 18, AMBER))
+	var swatches: HBoxContainer = HBoxContainer.new()
+	right.add_child(swatches)
+	for i: int in Identity.PALETTE_NAMES.size():
+		var paint: Dictionary = Identity.palette(i)
+		var swatch: Button = Button.new()
+		swatch.custom_minimum_size = Vector2(62, 44)
+		swatch.tooltip_text = Identity.PALETTE_NAMES[i]
+		var box: StyleBoxFlat = _flat(paint["primary"], paint["emissive"])
+		box.border_width_bottom = 8
+		swatch.add_theme_stylebox_override("normal", box)
+		swatch.add_theme_stylebox_override("hover", box)
+		swatch.add_theme_stylebox_override("pressed", box)
+		swatch.pressed.connect(func() -> void: NetProtocol.set_cosmetic_preset.rpc(i))
+		swatches.add_child(swatch)
+	right.add_child(_label("Companion and supplies", 18, AMBER))
+	for level: int in [2, 3]:
+		var cost: int = int(GameConfig.num("jarvis_companion.tier_upgrade_costs.%d" % level))
+		var upgrade: Button = _button("Halyard Mk %d   %d aether" % [level, cost], func() -> void: NetProtocol.upgrade_jarvis_tier.rpc_id(1, level))
+		upgrade.set_meta("cost", cost)
+		right.add_child(upgrade)
+	var pod_cost: int = int(GameConfig.num("building.sky_drop_pod_cost"))
+	var pod: Button = _button("Sky-drop pod   %d aether" % pod_cost, _call_pod)
+	pod.set_meta("cost", pod_cost)
+	right.add_child(pod)
+	right.add_child(_label("Crew", 18, AMBER))
+	var crew: HBoxContainer = HBoxContainer.new()
+	right.add_child(crew)
+	var host: Button = _button("Host", func() -> void: if _net() != null: _net().host_game())
+	host.set_meta("lobby_only", true)
+	crew.add_child(host)
+	_address = LineEdit.new()
+	_address.placeholder_text = "Host address"
+	_address.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	crew.add_child(_address)
+	var join: Button = _button("Join", func() -> void: if _net() != null and not _address.text.strip_edges().is_empty(): _net().join_game(_address.text.strip_edges()))
+	join.set_meta("lobby_only", true)
+	crew.add_child(join)
+	var foot: HBoxContainer = HBoxContainer.new()
+	foot.add_child(_button("Back to the deck", func() -> void: _show_menu(false)))
+	var graphics: Button = _button("Graphics: %s" % Quality.NAMES[Quality.get_level()], func() -> void: pass)
+	graphics.pressed.connect(func() -> void:
+		Quality.set_level((Quality.get_level() + 1) % 3, get_tree())
+		graphics.text = "Graphics: %s" % Quality.NAMES[Quality.get_level()])
+	foot.add_child(graphics)
+	foot.add_child(_button("Quit game", func() -> void: get_tree().quit()))
+	root.add_child(foot)
+
+
+func _build_augments() -> void:
+	var made: Array = _modal(900)
+	_augments = made[0]
+	var root: VBoxContainer = made[1]
+	root.add_child(_label("Herald salvage: pick one refit", 28))
+	_augment_row = HBoxContainer.new()
+	_augment_row.add_theme_constant_override("separation", 14)
+	root.add_child(_augment_row)
+
+
+func _build_uplink() -> void:
+	_uplink = PanelContainer.new()
+	_uplink.visible = false
+	_place(_uplink, Control.PRESET_CENTER_BOTTOM, Vector2(-430, -210), Vector2(860, 170))
+	var root: VBoxContainer = _column()
+	_uplink.add_child(root)
+	root.add_child(_label("Tactical Overlord: command uplink", 24, TEAL))
+	_uplink_info = _label("", 15, Color(BONE, 0.75))
+	root.add_child(_uplink_info)
+	var row: HBoxContainer = HBoxContainer.new()
+	row.add_theme_constant_override("separation", 10)
+	root.add_child(row)
+	for i: int in ORDERS.size():
+		var b: Button = _button(ORDERS[i], _on_order.bind(i))
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.alignment = HORIZONTAL_ALIGNMENT_CENTER
+		row.add_child(b)
+		_uplink_buttons.append(b)
+
+
+func _build_summary() -> void:
+	var made: Array = _modal(820)
+	_summary = made[0]
+	var root: VBoxContainer = made[1]
+	_summary_text = RichTextLabel.new()
+	_summary_text.bbcode_enabled = true
+	_summary_text.fit_content = true
+	_summary_text.custom_minimum_size = Vector2(760, 200)
+	root.add_child(_summary_text)
+	root.add_child(_button("Return to the compound", _restart))
+
+
+# --- Events --------------------------------------------------------------------------------------
+
+func _connect_events() -> void:
+	GameEvents.game_phase_changed.connect(_on_phase)
+	GameEvents.run_clock_updated.connect(func(elapsed: float, left: float) -> void:
+		_visor.elapsed = elapsed
+		_visor.remaining = left)
+	GameEvents.stability_changed.connect(_on_stability)
+	GameEvents.weather_anomaly_changed.connect(func(weather: int, _s: float) -> void: _visor.weather = weather)
+	GameEvents.shared_aether_changed.connect(func(total: int, delta: int) -> void:
+		_visor.aether = total
+		_aether_earned += maxi(0, delta))
+	GameEvents.compound_core_hp_changed.connect(func(hp: float, max_hp: float) -> void: _visor.core_hp = hp / maxf(1.0, max_hp))
+	GameEvents.hero_telemetry_updated.connect(_on_telemetry)
+	GameEvents.hero_battle_damage_state.connect(func(peer: int, critical: bool) -> void: if _is_local(peer): _visor.critical = critical)
+	GameEvents.boss_hp_changed.connect(_on_boss_hp)
+	GameEvents.boss_collapsed.connect(func(_at: Vector3, _a: bool) -> void: _visor.boss_phase = 0)
+	GameEvents.squad_ping_received.connect(func(_peer: int, kind: int, at: Vector3) -> void: _visor.add_ping(kind, at))
+	GameEvents.jarvis_toast_emitted.connect(func(line: String, _c: String) -> void: _feed(_toasts, "%s:  %s" % [Identity.COMPANION_NAME, line], 17, TEAL, 5.5, 3))
+	GameEvents.chaos_ticker_logged.connect(func(line: String) -> void: _feed(_ticker, line, 14, Color(BONE, 0.85), 7.0, 5))
+	GameEvents.black_box_highlight_triggered.connect(_on_highlight)
+	GameEvents.herald_spawned.connect(func(_b: int, at: Vector3) -> void:
+		_visor.add_ping(GameTypes.PingType.BOSS_WEAKPOINT, at)
+		show_banner("HERALD", "Bring it down for a suit upgrade"))
+	GameEvents.boss_awakened.connect(_on_boss_awakened)
+	GameEvents.terminal_requested.connect(func() -> void: _show_menu(true))
+	GameEvents.colossus_early_risen.connect(func(at: Vector3) -> void:
+		_visor.add_ping(GameTypes.PingType.BOSS_WEAKPOINT, at)
+		show_banner("SOMETHING STOOD UP", "It sleeps. Climb it and break its plates"))
+	GameEvents.desperate_last_stand_triggered.connect(func() -> void: show_banner("LAST STAND", "The beacon is gone. No more respawns"))
+	GameEvents.mission_completed.connect(func(_t: int, stability: float, aether: int) -> void: _feed(_ticker, "Mission done. +%d aether, +%d%% stability" % [aether, int(stability)], 15, TEAL, 7.0, 5))
+	GameEvents.hero_origin_upgraded.connect(func(peer: int, tier: int) -> void: if _is_local(peer): show_banner("SUIT MK %d" % (tier + 1), "Refit complete"))
+	GameEvents.hero_augment_offer_opened.connect(_on_augment_offer)
+	GameEvents.profile_badge_unlocked.connect(_on_badge)
+	GameEvents.overlord_mode_entered.connect(func(peer: int) -> void: if _is_local(peer): _set_uplink(true))
+	GameEvents.overlord_mode_exited.connect(func(peer: int) -> void: if _is_local(peer): _set_uplink(false))
+	GameEvents.run_telemetry_ready.connect(func(trace: Dictionary) -> void:
+		_trace = trace
+		_write_summary())
+	GameEvents.run_completed.connect(func(victory: bool, _s: Dictionary) -> void:
+		_victory = victory
+		_write_summary())
+
+
+func _is_local(peer: int) -> bool:
+	return _net() == null or peer == _net().get_local_peer_id()
+
+
+func _net() -> NetManager:
+	return get_tree().get_first_node_in_group("net_manager") as NetManager
+
+
+func _hero() -> PetrelHero:
+	return _net().get_local_hero() as PetrelHero if _net() != null else null
+
+
+func _on_phase(phase: int) -> void:
+	_phase = phase
+	var run: bool = phase == GameTypes.GamePhase.ACTIVE_RUN or phase == GameTypes.GamePhase.DESPERATE_LAST_STAND
+	var over: bool = phase == GameTypes.GamePhase.POST_RUN_SUMMARY or phase == GameTypes.GamePhase.SQUAD_WIPE
+	_visor.in_run = run
+	_visor.visible = run or phase == GameTypes.GamePhase.LOBBY_DANGER_ROOM
+	_title.visible = phase == GameTypes.GamePhase.LOBBY_DANGER_ROOM
+	_ticker.visible = run
+	_summary.visible = over
+	if over or phase == GameTypes.GamePhase.VICTORY_CUTSCENE:
+		_menu.visible = false
+		_augments.visible = false
+		_set_uplink(false)
+	if phase == GameTypes.GamePhase.ACTIVE_RUN:
+		show_banner("DOORS OPEN", "Bounty: %s" % _director().get_bounty_text() if _director() != null else "Keep the island stable")
+		get_tree().create_timer(25.0).timeout.connect(func() -> void: _keys.visible = false)
+	_refresh_mouse()
+
+
+func _on_stability(pct: float, tier: int) -> void:
+	if tier > _visor.tier and tier > 0 and _visor.in_run:
+		show_banner(VisorOverlay.TIER_NAMES[tier], "Stability is falling")
+	_visor.stability = pct
+	_visor.tier = tier
+
+
+func _on_telemetry(peer: int, hp: float, _mhp: float, _e: float, _h: float, speed: float, altitude: float, _m: int, _s: int) -> void:
+	if not _is_local(peer):
+		return
+	var last: float = get_meta("last_hp", hp)
+	if hp < last - 0.5:
+		_visor.hit_flash = minf(1.0, _visor.hit_flash + (last - hp) * 0.025)
+	set_meta("last_hp", hp)
+	_visor.speed = speed
+	_visor.altitude = altitude
+
+
+func _on_boss_hp(hp: float, max_hp: float, phase: int, plates: int) -> void:
+	_visor.boss_hp = hp
+	_visor.boss_max = max_hp
+	_visor.boss_phase = phase
+	_visor.boss_plates = plates
+
+
+func _on_boss_awakened(_ascended: bool, _at: Vector3) -> void:
+	var boss: BossBase = _director().get_newest_boss() if _director() != null else null
+	if boss != null:
+		show_banner(boss.get_display_name().to_upper(), boss.get_kit().arrival_line)
+
+
+func _director() -> RunDirector:
+	return get_tree().get_first_node_in_group("run_director") as RunDirector
+
+
+func _on_badge(peer: int, badge: int) -> void:
+	if _is_local(peer) and badge >= 0 and badge < BADGES.size():
+		_run_badges.append(BADGES[badge])
+		show_banner(BADGES[badge].to_upper(), "Badge earned")
+
+
+## A short line that slides in, waits and fades.
+func _feed(box: VBoxContainer, text: String, points: int, color: Color, seconds: float, limit: int) -> void:
+	while box.get_child_count() >= limit:
+		var oldest: Node = box.get_child(0)
+		box.remove_child(oldest)
+		oldest.queue_free()
+	var l: Label = _label(text, points, color)
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.custom_minimum_size.x = 500
+	l.modulate.a = 0.0
+	box.add_child(l)
+	var tw: Tween = l.create_tween()
+	tw.tween_property(l, "modulate:a", 1.0, 0.18)
+	tw.tween_interval(seconds)
+	tw.tween_property(l, "modulate:a", 0.0, 0.6)
+	tw.tween_callback(l.queue_free)
+
+
+func show_banner(title: String, subtitle: String) -> void:
+	_banner_title.text = title
+	_banner_sub.text = subtitle
+	_banner.pivot_offset = _banner.size * 0.5
+	_banner.scale = Vector2(1.12, 1.12)
+	_banner.modulate.a = 0.0
+	var tw: Tween = _banner.create_tween()
+	tw.set_ignore_time_scale(true)
+	tw.tween_property(_banner, "modulate:a", 1.0, 0.1)
+	tw.parallel().tween_property(_banner, "scale", Vector2.ONE, 0.22).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO)
+	tw.tween_interval(1.7)
+	tw.tween_property(_banner, "modulate:a", 0.0, 0.5)
+
+
+## Black-box moment: the world almost stops for a blink, then the title card lands.
+func _on_highlight(title: String, subtitle: String, hit_stop_ms: int) -> void:
+	_highlights.append(title)
+	_visor.banner = 1.0
+	show_banner(title, subtitle)
+	if hit_stop_ms <= 0:
+		return
+	_stop_id += 1
+	var id: int = _stop_id
+	Engine.time_scale = 0.08
+	get_tree().create_timer(hit_stop_ms * 0.001, true, false, true).timeout.connect(func() -> void:
+		if id == _stop_id:
+			Engine.time_scale = 1.0)
+
+
+func _exit_tree() -> void:
+	Engine.time_scale = 1.0
+
+
+# --- Menus and mouse -----------------------------------------------------------------------------
+
+func _wants_cursor() -> bool:
+	return _menu.visible or _augments.visible or _summary.visible or is_overlord_overlay_visible()
+
+
+func _refresh_mouse() -> void:
+	var cursor: bool = _wants_cursor()
+	if DisplayServer.get_name() != "headless":
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if cursor or _phase == GameTypes.GamePhase.VICTORY_CUTSCENE else Input.MOUSE_MODE_CAPTURED
+	var hero: PetrelHero = _hero()
+	if hero != null:
+		hero.set_input_enabled(not cursor)
+
+
+func _show_menu(open: bool) -> void:
+	_menu.visible = open
+	if open:
+		var host: bool = NetProtocol.is_server_authority()
+		var lobby: bool = _phase == GameTypes.GamePhase.LOBBY_DANGER_ROOM
+		_menu_aether.text = "%d aether" % _visor.aether
+		for found: Node in _menu.find_children("*", "Button", true, false):
+			var b: Button = found as Button
+			if b.has_meta("cost"):
+				b.disabled = _visor.aether < int(b.get_meta("cost"))
+			elif b.has_meta("lobby_host"):
+				b.disabled = not (host and lobby)
+			elif b.has_meta("lobby_only"):
+				b.disabled = not lobby
+	_refresh_mouse()
+
+
+func is_menu_open() -> bool:
+	return _menu.visible
+
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	var key: InputEventKey = event as InputEventKey
+	if key == null or not key.pressed or key.echo or _summary.visible or _phase == GameTypes.GamePhase.VICTORY_CUTSCENE:
+		return
+	if key.physical_keycode == KEY_TAB or key.physical_keycode == KEY_ESCAPE:
+		_show_menu(not _menu.visible)
+		get_viewport().set_input_as_handled()
+
+
+func _on_contract(on: bool, id: int) -> void:
+	if on and not _mutator_picks.has(id):
+		_mutator_picks.append(id)
+	elif not on:
+		_mutator_picks.erase(id)
+	if NetProtocol.is_server_authority():
+		NetProtocol.set_lobby_mutators.rpc(_mutator_picks)
+
+
+func _call_pod() -> void:
+	var hero: PetrelHero = _hero()
+	if hero != null:
+		NetProtocol.request_sky_drop_pod.rpc_id(1, hero.ground_point(hero.get_aim_point(60.0)), hero.get_origin_tier())
+	_show_menu(false)
+
+
+func _on_augment_offer(peer: int, choices: Array[int]) -> void:
+	if not _is_local(peer):
+		return
+	for old: Node in _augment_row.get_children():
+		old.queue_free()
+	for id: int in choices:
+		var card: Button = Button.new()
+		card.custom_minimum_size = Vector2(270, 190)
+		card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		var face: VBoxContainer = _column(12)
+		face.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		face.alignment = BoxContainer.ALIGNMENT_CENTER
+		card.add_child(face)
+		for line: Label in [_label(AUGMENTS[id][0], 22, AMBER), _label(AUGMENTS[id][1], 16)]:
+			line.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			face.add_child(line)
+		card.pressed.connect(func() -> void:
+			NetProtocol.select_suit_augment.rpc_id(1, id)
+			_augments.visible = false
+			_refresh_mouse())
+		_augment_row.add_child(card)
+	_augments.visible = true
+	_refresh_mouse()
+
+
+# --- Command uplink ------------------------------------------------------------------------------
+
+func is_overlord_overlay_visible() -> bool:
+	return _uplink != null and _uplink.visible
+
+
+func _set_uplink(open: bool) -> void:
+	if _uplink.visible == open:
+		return
+	_uplink.visible = open
+	_order = -1
+	_piloting = false
+	_refresh_mouse()
+
+
+func _on_order(order: int) -> void:
+	_order = order
+	if order == GameTypes.OverlordAction.PILOT_JARVIS:
+		_piloting = not _piloting
+		NetProtocol.request_overlord_action.rpc_id(1, order, Vector3.ZERO, NodePath())
+	elif _piloting:
+		_piloting = false
+		NetProtocol.request_overlord_action.rpc_id(1, GameTypes.OverlordAction.PILOT_JARVIS, Vector3.ZERO, NodePath())
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	var click: InputEventMouseButton = event as InputEventMouseButton
+	if click == null or not click.pressed or click.button_index != MOUSE_BUTTON_LEFT or not is_overlord_overlay_visible():
+		return
+	if _order < 0 or _order == GameTypes.OverlordAction.PILOT_JARVIS:
+		return
+	var camera: Camera3D = get_viewport().get_camera_3d()
+	if camera == null:
+		return
+	var from: Vector3 = camera.project_ray_origin(click.position)
+	var query: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(from, from + camera.project_ray_normal(click.position) * 900.0, 1 | 2 | 8)
+	var hit: Dictionary = camera.get_world_3d().direct_space_state.intersect_ray(query)
+	if not hit.is_empty():
+		_visor.add_ping(GameTypes.PingType.ORBITAL_DROP_ZONE, hit["position"])
+		NetProtocol.request_overlord_action.rpc_id(1, _order, hit["position"], NodePath())
+
+
+func _physics_process(_delta: float) -> void:
+	if not _piloting or not is_overlord_overlay_visible():
+		return
+	var stick: Vector2 = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
+	var lift: float = Input.get_axis("descend_crouch", "jump_ascend")
+	var camera: Camera3D = get_viewport().get_camera_3d()
+	var yaw: Basis = Basis(Vector3.UP, camera.global_rotation.y) if camera != null else Basis.IDENTITY
+	NetProtocol.request_jarvis_manual_input.rpc_id(1, yaw * Vector3(stick.x, 0, stick.y) + Vector3.UP * lift, Input.is_action_pressed("fire_repulsor"), Input.is_action_pressed("fire_missiles"), Input.is_action_just_pressed("ability_q"))
+
+
+# --- Frame ---------------------------------------------------------------------------------------
+
+func _process(_delta: float) -> void:
+	var hero: PetrelHero = _hero()
+	if hero != _visor.hero:
+		_visor.hero = hero
+		_keys.text = KEYS % (hero.get_kit().controls_hint if hero != null else "")
+		_refresh_mouse()
+	var director: RunDirector = get_tree().get_first_node_in_group("run_director") as RunDirector
+	if director != null:
+		_visor.mission = director.get_mission_status()
+		var boss: BossBase = director.get_boss()
+		if boss != null:
+			_visor.boss_name = boss.get_display_name()
+			_visor.boss_hp = boss.get_hp()
+			_visor.boss_max = boss.get_max_hp()
+			_visor.boss_plates = boss.get_plates_remaining()
+			_visor.boss_phase = 0 if boss.is_down() else boss.get_boss_phase()
+			_visor.second_boss = director.get_second_boss_line()
+			_visor.meltdown = boss.get_meltdown_left() if boss.get_boss_phase() == GameTypes.BossPhase.PHASE_3_CORE_MELTDOWN else 0.0
+	if hero != null and Input.is_action_just_pressed("fire_repulsor"):
+		_visor.kick = 1.0
+	_update_prompt(hero)
+	if is_overlord_overlay_visible():
+		var cost: int = int(GameConfig.num("building.emergency_protocols.ORBITAL_REPULSOR_BARRAGE.cost", 220.0))
+		_uplink_buttons[GameTypes.OverlordAction.CALL_ORBITAL_BARRAGE].disabled = _visor.aether < cost
+		_uplink_buttons[GameTypes.OverlordAction.CALL_ORBITAL_BARRAGE].text = "Orbital barrage (%d)" % cost
+		_uplink_buttons[GameTypes.OverlordAction.PILOT_JARVIS].text = "Release Halyard" if _piloting else ORDERS[3]
+		_uplink_info.text = "WASD, Space and C to fly. LMB blaster, RMB net, Q prism" if _piloting else ("Pick an order" if _order < 0 else "Click the battlefield to target: %s" % ORDERS[_order])
+
+
+func _update_prompt(hero: PetrelHero) -> void:
+	var text: String = ""
+	var builder: BuildManager = get_tree().get_first_node_in_group("build_manager") as BuildManager
+	if builder != null and builder.is_build_mode():
+		var id: int = builder.get_selected_module()
+		text = "%s   %d aether      wheel: change   R: turn   LMB: place   B: done" % [BuildModule.NAMES[id].capitalize(), builder.get_cost(id)]
+	elif _phase == GameTypes.GamePhase.LOBBY_DANGER_ROOM and hero != null and hero.is_in_zone("armory_pad"):
+		text = "F: open the ship's locker"
+	elif _phase == GameTypes.GamePhase.LOBBY_DANGER_ROOM and hero != null and hero.is_in_zone("armory_bay"):
+		text = "F: suit up"
+	elif hero != null:
+		text = hero.get_interact_hint()
+	_prompt.text = text
+
+
+# --- Summary -------------------------------------------------------------------------------------
+
+func _write_summary() -> void:
+	var out: String = "[font_size=40]%s[/font_size]\n" % ("%s down" % (_director().get_bounty_text() if _director() != null else "Titan") if _victory else "The island is lost")
+	out += "[color=#ffffff80]Ran %02d:%02d, stability %d%%, %d aether earned[/color]\n\n" % [int(_visor.elapsed) / 60, int(_visor.elapsed) % 60, int(_visor.stability), _aether_earned]
+	if not _highlights.is_empty():
+		out += "[color=#ff9e3d]Black box[/color]\n%s\n\n" % ", ".join(_highlights.slice(-6))
+	if not _run_badges.is_empty():
+		out += "[color=#ff9e3d]Badges[/color]\n%s\n\n" % ", ".join(_run_badges)
+	if not _trace.is_empty():
+		var gaps: Array = _trace.get("seconds_between_spectacle_spikes", [])
+		var total: float = 0.0
+		var worst: float = 0.0
+		for gap: float in gaps:
+			total += gap
+			worst = maxf(worst, gap)
+		var slope: Array = _trace.get("stability_slope_samples", [])
+		out += "[color=#ff9e3d]Spectacle%s[/color]\n" % ("  (quick test run)" if bool(_trace.get("quick_test", false)) else "")
+		out += "%.1f big moments a minute, %.0f s apart on average, longest lull %.0f s\n" % [float(_trace.get("spikes_per_minute", 0.0)), total / maxf(1.0, gaps.size()), worst]
+		out += "%d%% of the run in the air, %d group wall splats, %d crewmates launched\n" % [int(float(_trace.get("flight_vs_ground_uptime_ratio", 0.0)) * 100.0), int(_trace.get("multi_mob_wall_splat_count", 0)), int(_trace.get("friendly_fire_launch_count", 0))]
+		if not slope.is_empty():
+			out += "Stability %d%% at first, %d%% at the lowest, %d%% at the end\n" % [int(slope[0]), int(slope.min()), int(slope[-1])]
+	_summary_text.text = out
+
+
+func _restart() -> void:
+	Engine.time_scale = 1.0
+	if _net() != null and _net().is_networked():
+		multiplayer.multiplayer_peer = OfflineMultiplayerPeer.new()
+	get_tree().reload_current_scene()

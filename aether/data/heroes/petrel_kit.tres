@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="HeroKitResource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/shared/hero_kit_resource.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+hero_id = &"PETREL"
+display_name = "Petrel"
+subtitle = "Storm-Runner Flight Suit"
+glb_role_key = ""
+hero_scene_path = "res://scenes/player/petrel_hero.tscn"
+socket_map = {
+"back_flaps": "Socket_BackFlaps",
+"boot_l": "Socket_BootJetL",
+"boot_r": "Socket_BootJetR",
+"chest_core": "Socket_ChestCore",
+"head_visor": "Socket_HeadVisor",
+"palm_l": "Socket_PalmL",
+"palm_r": "Socket_PalmR",
+"shoulder_l": "Socket_ShoulderPodL",
+"shoulder_r": "Socket_ShoulderPodR"
+}
+mark_submeshes = {
+"MK1_SCRAP": "MkI_ScrapPlates",
+"MK2_AERIAL": "MkII_ShoulderPods",
+"OMEGA_SUIT": "Omega_WingFlaps_ChestAperture"
+}
+ground_speed = 8.5
+hover_speed = 16.0
+boost_speed = 62.0
+max_roll_bank_deg = 40.0
+ability_tags = Array[StringName]([&"repulsor", &"micro_missiles", &"keel_beam", &"superhero_slam", &"tractor_grab", &"air_brake_roll", &"assemble"])
+primary_color = Color(0.1, 0.24, 0.4, 1)
+accent_color = Color(0.8, 0.76, 0.64, 1)
+emissive_color = Color(1, 0.5, 0.14, 1)
+passive_marker = "PTR-1"
+model_path = "res://assets/models/petrel_lod0.glb"
+augment_pool = Array[int]([0, 1, 2, 3, 4, 5])
+controls_hint = "SPACE x2 fly   SHIFT boost   V finisher   X Keel Beam"
+weapon_names = Array[String](["Repulsors", "Missiles", "Arc laser"])
+weapon_modes = Array[String](["LMB rapid palms   RMB gravity well", "LMB dumbfire   RMB hold to lock", "LMB cut plates   RMB cone punt"])
+stance_names = Array[String](["THRUST", "WEAPON", "SHIELD"])
+ability_names = Array[String](["Flare", "Dive slam", "Vent", "Execution", "Keel Beam"])

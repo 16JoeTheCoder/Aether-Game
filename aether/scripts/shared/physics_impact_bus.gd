@@ -102,10 +102,18 @@ func apply_impact(target: Node, payload: GameTypes.DamagePayload) -> bool:
 	}
 	var net: Node = get_node_or_null("/root/NetProtocol")
 	if net != null and net.has_method("request_apply_damage"):
-		net.call("request_apply_damage", target.get_path(), payload_dict)
+		_send_damage(net, target.get_path(), payload_dict)
 		return true
 	target.apply_damage(payload_dict)
 	return true
+
+
+## Pass 1B contract fix: a plain call never leaves a client, so its hits were dropped. Send those to the host.
+func _send_damage(net: Node, target_path: NodePath, payload_dict: Dictionary) -> void:
+	if net.call("is_server_authority"):
+		net.call("request_apply_damage", target_path, payload_dict)
+	else:
+		net.rpc_id(1, "request_apply_damage", target_path, payload_dict)
 
 
 ## Back-compat alias of apply_impact().
@@ -125,7 +133,7 @@ func apply_impact_dict(target: Node, payload_dict: Dictionary) -> bool:
 		normalized["impulse"] = (imp as Vector3) * get_impulse_multiplier()
 	var net: Node = get_node_or_null("/root/NetProtocol")
 	if net != null and net.has_method("request_apply_damage"):
-		net.call("request_apply_damage", target.get_path(), normalized)
+		_send_damage(net, target.get_path(), normalized)
 		return true
 	target.apply_damage(normalized)
 	return true

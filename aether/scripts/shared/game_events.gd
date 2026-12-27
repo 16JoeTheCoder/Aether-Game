@@ -80,3 +80,5 @@ signal wall_of_shame_updated(entries: Array)                     # Array[Diction
 # Spectacle-Per-Minute telemetry trace (C RunDirector -> E post-run panel + user://telemetry/run_<timestamp>.json).
 signal telemetry_spike_logged(tag: String, elapsed_s: float)     # run-time spectacle spike (unibeam, wall_splat, aerial_execution, plate_break, meteor, crossed_unibeam, colossus_collapse, ...)
 signal run_telemetry_ready(trace: Dictionary)                    # full trace at run end (also written to disk by RunDirector)
+
+signal terminal_requested()                                        # F at the armory pad or compound terminal: HudRoot opens the locker

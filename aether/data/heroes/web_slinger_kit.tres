@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="HeroKitResource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/shared/hero_kit_resource.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+hero_id = &"WEB_SLINGER"
+display_name = "Skein"
+subtitle = "Loom-Line Slinger"
+glb_role_key = ""
+hero_scene_path = "res://scenes/player/web_slinger_hero.tscn"
+socket_map = {
+"back_flaps": "Socket_BackFlaps",
+"boot_l": "Socket_BootJetL",
+"boot_r": "Socket_BootJetR",
+"chest_core": "Socket_ChestCore",
+"head_visor": "Socket_HeadVisor",
+"palm_l": "Socket_PalmL",
+"palm_r": "Socket_PalmR",
+"shoulder_l": "Socket_ShoulderPodL",
+"shoulder_r": "Socket_ShoulderPodR",
+"wrist_l": "Socket_WristL",
+"wrist_r": "Socket_WristR"
+}
+mark_submeshes = {
+"MK1_SCRAP": "Act1_PatchHarness",
+"MK2_AERIAL": "Act2_LoomHarness",
+"OMEGA_SUIT": "Act3_LoomMount"
+}
+ground_speed = 10.0
+hover_speed = 20.0
+boost_speed = 46.0
+max_roll_bank_deg = 30.0
+ability_tags = Array[StringName]([&"impact_web", &"taser_web", &"web_mine", &"zip_kick", &"double_tether", &"reflex_overdrive", &"web_blitz", &"tractor_grab", &"assemble"])
+augment_pool = Array[int]([9, 10, 11, 5])
+primary_color = Color(0.62, 0.08, 0.1, 1)
+accent_color = Color(0.78, 0.76, 0.72, 1)
+emissive_color = Color(1, 0.36, 0.24, 1)
+liveries = {
+1: PackedColorArray(0.045, 0.045, 0.06, 1, 0.8, 0.84, 0.88, 1, 0.75, 0.9, 1, 1),
+3: PackedColorArray(0.72, 0.46, 0.1, 1, 0.45, 0.06, 0.08, 1, 0.4, 0.9, 1, 1)
+}
+ultimate_id = &"web_blitz"
+passive_marker = "SKN-3"
+model_path = "res://assets/models/web_slinger_lod0.glb"
+controls_hint = "SPACE x2 or hold SHIFT in the air: swing   run at walls to climb   V finisher   X Web-Blitz"
+weapon_names = Array[String](["Webs", "Taser", "Traps"])
+weapon_modes = Array[String](["LMB snare   RMB wall-pin ball", "LMB stun   RMB wire them up", "LMB trip mine   RMB splitter net"])
+stance_names = Array[String](["REFLEX OVERDRIVE", "", ""])
+ability_names = Array[String](["Zip / yank", "Slingshot", "Reload", "Piledriver", "Web-Blitz"])

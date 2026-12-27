@@ -1,0 +1,213 @@
+extends Node
+
+## Dev tool: boots the real game, stages a view and saves PNGs.
+## godot --path aether res://tools/shot.tscn -- --shots lobby,run,boss --out <folder>
+
+const PLACES: Array[String] = ["lobby", "wilds", "canyons", "highlands", "rift", "fight", "colossus", "hive", "hive_lattice", "hive_crash", "archon", "archon_tide", "archon_sky", "tempest", "tempest_fight", "skein", "skein_swing", "storm", "raiders", "hud", "coast"]
+
+var _main: Node
+var _out: String = "user://"
+var _camera: Camera3D
+var _view: Array[Vector3] = []
+
+
+func _ready() -> void:
+	_run.call_deferred()
+
+
+func _arg(key: String, fallback: String) -> String:
+	var args: PackedStringArray = OS.get_cmdline_user_args()
+	var at: int = args.find(key)
+	return args[at + 1] if at >= 0 and at + 1 < args.size() else fallback
+
+
+func _wait(seconds: float) -> void:
+	await get_tree().create_timer(seconds).timeout
+
+
+func _run() -> void:
+	_out = _arg("--out", ProjectSettings.globalize_path("user://"))
+	var shots: PackedStringArray = _arg("--shots", "lobby").split(",")
+	if not _arg("--quality", "").is_empty():
+		Quality.override_level(int(_arg("--quality", "2")))
+	_main = (load("res://scenes/main.tscn") as PackedScene).instantiate()
+	add_child(_main)
+	await _wait(1.5)
+	if shots.has("skein") or shots.has("skein_swing"):
+		(get_tree().get_first_node_in_group("net_manager") as NetManager).rpc("_rpc_hero_pick", 2)
+		await _wait(0.5)
+	if shots.has("tempest") or shots.has("tempest_fight"):
+		# Straight to the RPC: a dev render must not touch the saved profile.
+		(get_tree().get_first_node_in_group("net_manager") as NetManager).rpc("_rpc_hero_pick", 1)
+		await _wait(0.5)
+	if shots.has("lobby"):
+		await _save("lobby")
+	if shots.size() > 1 or shots[0] != "lobby":
+		var started: int = Time.get_ticks_msec()
+		GameEvents.world_seed_ready.emit(int(_arg("--seed", "1337")), [] as Array[int])
+		print("SHOT generate_ms=%d" % (Time.get_ticks_msec() - started))
+		_camera = Camera3D.new()
+		_camera.far = 2600.0
+		_camera.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+		_camera.fov = 65.0
+		add_child(_camera)
+		await _wait(2.5)
+	for shot: String in shots:
+		_view = []
+		if shot != "lobby":
+			await _stage(shot)
+			await _save(shot)
+	get_tree().quit()
+
+
+func _world() -> WorldGenerator:
+	return get_tree().get_first_node_in_group("world_generator") as WorldGenerator
+
+
+func _on_ground(at: Vector3) -> Vector3:
+	at.y = _world().get_terrain_height_at(at) + 0.3
+	return at
+
+
+func _look(from: Vector3, to: Vector3) -> void:
+	from.y = maxf(from.y, _world().get_terrain_height_at(from) + 1.5)
+	_view = [from, to]
+	_camera.make_current()
+	_camera.look_at_from_position(from, to)
+
+
+func _stage(shot: String) -> void:
+	var director: RunDirector = get_tree().get_first_node_in_group("run_director") as RunDirector
+	var hero: PetrelHero = get_tree().get_first_node_in_group("heroes") as PetrelHero
+	var world: WorldGenerator = _world()
+	var sky: EnvironmentController = get_tree().get_first_node_in_group("environment_controller") as EnvironmentController
+	match shot:
+		"wilds", "canyons", "highlands", "rift", "storm":
+			var biome: int = {"wilds": 1, "canyons": 2, "highlands": 3, "rift": 4, "storm": 1}[shot]
+			var poi: Vector3 = world.get_pois_in(biome)[0]
+			sky.snap_to({"rift": "cataclysm", "storm": "storm", "highlands": "golden", "canyons": "fractured", "wilds": "golden"}[shot])
+			hero.global_position = _on_ground(poi + Vector3(6, 0, 16))
+			_look(_on_ground(poi + Vector3(9.5, 0, 24)) + Vector3.UP * 3.0, poi + Vector3(0, 4.5, 0))
+			await _wait(1.0)
+		"coast":
+			sky.snap_to("golden")
+			_look(Vector3(0, 70, 840), Vector3(0, 20, 500))
+			await _wait(1.0)
+		"fight":
+			sky.snap_to("golden")
+			var at: Vector3 = world.get_spawn_points(1, 6)[int(_arg("--spot", "2"))]
+			hero.global_position = at + Vector3(0, 3, 0)
+			for i: int in 7:
+				director.spawn_enemy(at + Vector3(6 + i % 3 * 2.4, 0.5, -4.0 + i * 1.7), 1 + i % 4, i)
+			_look(at + Vector3(-6, 2.6, 5), at + Vector3(6, 1.2, -1))
+			await _wait(1.2)
+			VfxManager.explosion(at + Vector3(9, 0, 3), 5.0)
+			await _wait(0.12)
+		"colossus", "hive", "hive_lattice", "hive_crash", "archon", "archon_tide", "archon_sky":
+			sky.snap_to("cataclysm" if shot == "colossus" else "arcane")
+			director.set("_boss_kits_picked", [&"ASHEN_COLOSSUS" if shot == "colossus" else (&"HIVE_LORD" if shot.begins_with("hive") else &"RIFT_ARCHON")] as Array[StringName])
+			director.summon_boss(director.get("_boss_kits_picked")[0], _on_ground(Vector3(-70, 0, 40)))
+			director.get_boss().get("_cooldowns")["blink"] = 99.0
+			await _wait(6.0)
+			var boss: BossBase = director.get_boss()
+			var front: Vector3 = -boss.global_position.normalized()
+			boss.set_physics_process(false)
+			await _wait(0.2)
+			var near: float = 30.0 if shot == "colossus" else 17.0
+			if shot.begins_with("archon"):
+				front = (front * Vector3(1, 0, 1)).normalized()
+				boss.get("_model").rotation.y = atan2(front.x, front.z)
+				await _wait(1.0)
+			_look(boss.global_position + front * near + front.cross(Vector3.UP) * near * 0.45 + Vector3.UP * 7.0, boss.global_position + Vector3.UP * (10.0 if shot == "colossus" else 9.0))
+			if shot == "archon":
+				_look(Fx.center(boss) + front * 23.0 + front.cross(Vector3.UP) * 9.0 + Vector3.DOWN * 3.0, Fx.center(boss))
+			if shot == "hive_lattice":
+				boss.set_physics_process(true)
+				boss.rpc("_rpc_attack", "lattice", boss.global_position)
+				_look(boss.global_position + front * 34.0 + Vector3.UP * 16.0, boss.global_position + Vector3.UP * 5.0)
+				await _wait(2.6)
+			elif shot == "hive_crash":
+				boss.set_physics_process(true)
+				boss.rpc("_rpc_break_plate", 1)
+				boss.rpc("_rpc_interrupt")
+				_look(boss.global_position + front * 17.0 + front.cross(Vector3.UP) * 6.0 + Vector3.UP * 7.0, boss.global_position + Vector3.UP * 3.0)
+				await _wait(2.6)
+			elif shot == "archon_tide" or shot == "archon_sky":
+				boss.set_physics_process(true)
+				boss.skip_phase()
+				if shot == "archon_sky":
+					boss.skip_phase()
+					await _wait(6.2)
+					_look(Vector3(44, 14, 58), Vector3(0, 28, 0))
+				else:
+					hero.global_position = boss.global_position + front * 30.0
+					boss.rpc("_rpc_attack", "raise", boss.global_position)
+					_look(boss.global_position + front * 34.0 + Vector3.UP * 9.0, boss.global_position + Vector3.UP * 8.0)
+					await _wait(2.4)
+					_look(Fx.center(boss) + front * 30.0 + Vector3.DOWN * 5.0, boss.global_position + Vector3.UP * 9.0)
+			await _wait(0.5)
+		"tempest", "skein":
+			sky.snap_to("golden")
+			await _wait(0.5)
+			hero = get_tree().get_first_node_in_group("heroes") as PetrelHero
+			var at: Vector3 = world.get_spawn_points(1, 6)[1]
+			hero.global_position = at + Vector3(0, 0.3, 0)
+			hero.set_origin_tier(GameTypes.OriginTier.OMEGA_SUIT)
+			await _wait(1.2)
+			hero.get_animator().rotation.y = 0.0
+			hero.set_physics_process(false)
+			_look(hero.global_position + Vector3(1.5, 1.5, 3.0), hero.global_position + Vector3(0, 1.0, 0))
+			await _wait(0.3)
+		"tempest_fight":
+			sky.snap_to("golden")
+			hero = get_tree().get_first_node_in_group("heroes") as PetrelHero
+			var at: Vector3 = world.get_spawn_points(1, 6)[2]
+			hero.global_position = at + Vector3(0, 0.3, 0)
+			hero.set_origin_tier(GameTypes.OriginTier.OMEGA_SUIT)
+			for i: int in 6:
+				director.spawn_enemy(at + Vector3(9 + i % 3 * 2.4, 0.5, -4.0 + i * 1.7), 1 + i % 4, 0)
+			await _wait(1.0)
+			_look(at + Vector3(-7, 3.4, 6), at + Vector3(6, 1.6, 0))
+			(hero.get_combat() as TempestCombat).call_strike(at + Vector3(10, 0, 0), Vector3.RIGHT)
+			await _wait(0.85)
+		"skein_swing":
+			sky.snap_to("golden")
+			hero = get_tree().get_first_node_in_group("heroes") as PetrelHero
+			hero.set_origin_tier(GameTypes.OriginTier.OMEGA_SUIT)
+			hero.global_position = _on_ground(world.get_pois_in(1)[0] + Vector3(9, 0, 24)) + Vector3.UP * 14.0
+			hero.velocity = Vector3(0, 0, -24)
+			(hero as SkeinHero).start_swing(false)
+			hero.get_camera_rig().activate()
+			await _wait(0.9)
+		"raiders":
+			sky.snap_to("golden")
+			var at: Vector3 = _on_ground(world.get_pois_in(1)[0] + Vector3(14, 0, 30))
+			hero.global_position = at + Vector3(0, 0, -60)
+			for i: int in 6:
+				var mob: EnemyBase = director.spawn_enemy(at + Vector3(i * 1.8 - 4.5, 0.3, 0), 2 + i % 2, 0)
+				mob.apply_stasis(0.0)
+				mob.set_physics_process(false)
+			await _wait(0.8)
+			_look(at + Vector3(0, 1.8, 5.5), at + Vector3(0, 1.0, 0))
+			await _wait(0.3)
+		"hud":
+			sky.snap_to("golden")
+			var at: Vector3 = world.get_pois_in(1)[0]
+			hero.global_position = _on_ground(at + Vector3(9, 0, 24)) + Vector3.UP * 3.0
+			hero.set_state(GameTypes.MovementState.HOVER)
+			hero.get_camera_rig().set_yaw(0.3)
+			hero.get_camera_rig().activate()
+			for i: int in 4:
+				director.spawn_enemy(at + Vector3(i * 3 - 4, 0.5, 12), 1, i)
+			await _wait(1.5)
+
+
+func _save(shot: String) -> void:
+	if not _view.is_empty():
+		# The hero camera may have taken over in the meantime.
+		_look(_view[0], _view[1])
+		await _wait(0.1)
+	await RenderingServer.frame_post_draw
+	var path: String = _out.path_join("shot_%s.png" % shot)
+	get_viewport().get_texture().get_image().save_png(path)
+	print("SHOT %s fps=%d draw=%d prims=%d" % [path, Engine.get_frames_per_second(), RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME), RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME)])

@@ -38,6 +38,16 @@ extends Resource
 @export var max_augments: int = 4
 @export var prism_relay_compatible: bool = true
 @export var passive_marker: String = "MRK-1"
+## Appended in Pass 1B: what a new hero needs so that nothing else has to know its name.
+@export var model_path: String = ""
+@export_multiline var controls_hint: String = ""
+## The shared key layout, in this hero's words: slots 1-3 as [name, LMB / RMB], stances of Z, and Q, E, R, V, X.
+@export var weapon_names: Array[String] = ["Weapon 1", "Weapon 2", "Weapon 3"]
+@export var weapon_modes: Array[String] = ["", "", ""]
+@export var stance_names: Array[String] = ["THRUST", "WEAPON", "SHIELD"]
+@export var ability_names: Array[String] = ["Q", "E", "R", "Finisher", "Ultimate"]
+## Own liveries by cosmetic preset: [primary, accent, emissive]. Missing presets use the crew-wide ones.
+@export var liveries: Dictionary = {}
 
 
 ## Safe loader: returns a default Iron Man kit when the resource is missing (never null).

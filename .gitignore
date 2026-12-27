@@ -30,6 +30,10 @@ assets/engines/
 aether/assets/packs/mobs/*.glb
 # ...and the textures Godot extracts from those GLBs on import
 aether/assets/packs/mobs/*.png
+# Boss bodies: same Quaternius licence. Recreate: copy Bestiary Imp.glb to aether/assets/packs/bosses/hive_lord.glb and
+# Fantasy Races Kit Elf_Male.glb to aether/assets/packs/bosses/rift_archon.glb
+aether/assets/packs/bosses/*.glb
+aether/assets/packs/bosses/*.png
 aether/assets/packs/audio/*.wav
 #   Particle_FX / fire_rain / BinbunVFX (beam, loot, projectiles, portal) ship without a license file; recreate
 #   them with: node tools/asset-pipeline/sync-vfx.mjs --apply. (BinbunVFX_Vol2 is CC0 and is tracked.)

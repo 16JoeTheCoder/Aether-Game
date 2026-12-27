@@ -1,0 +1,906 @@
+class_name PetrelHero
+extends CharacterBody3D
+
+## Playable hero: movement states, health, launches and network snapshots. Weapons live in HeroCombat,
+## looks in HeroRigAnimator, death rules in MortalRespawn.
+
+const GRAVITY: float = 24.0
+const MODEL_YAW_TO_AIM: float = PI
+const RAGDOLL_THRESHOLD: float = 24.0
+const RAGDOLL_S: float = 1.1
+const BRAKE_COOLDOWN_S: float = 1.2
+const LOBBY_HEAL_DELAY_MS: int = 2000
+const AIR_STATES: Array[int] = [GameTypes.MovementState.HOVER, GameTypes.MovementState.FLIGHT_CRUISE, GameTypes.MovementState.FLIGHT_BOOST]
+## Mark I flies, but slowly and hot. Later Marks open the throttle.
+const TIER_SPEED: Array[float] = [0.72, 1.0, 1.15]
+
+var _peer_id: int = 1
+var _kit: HeroKitResource
+var _state: int = GameTypes.MovementState.GROUNDED
+var _state_left: float = 0.0
+var _hp: float = 200.0
+var _max_hp: float = 200.0
+var _mortal: bool = false
+var _phase: int = GameTypes.GamePhase.LOBBY_DANGER_ROOM
+var _cosmetic: int = 0
+var _wear: float = 0.0
+var _splatter: float = 0.0
+var _critical: bool = false
+var _input_enabled: bool = true
+var _overlord: bool = false
+var _tap_ms: int = -10000
+var _brake_cd: float = 0.0
+var _invulnerable_until_ms: int = 0
+var _last_hit_ms: int = 0
+var _facing: float = PI
+var _face_aim_left: float = 0.0
+var _tether_anchor: Vector3 = Vector3.INF
+var _tether_left: float = 0.0
+var _weather: int = GameTypes.RiftWeatherType.CLEAR
+var _mutators: Array[int] = []
+var _zones: Array[String] = []
+var _frame: int = 0
+var _launch_culprit: int = 0
+var _launch_from: Vector3 = Vector3.ZERO
+var _launch_points: PackedVector3Array = PackedVector3Array()
+var _launch_speed: float = 0.0
+var _launch_age: float = 0.0
+var _let_go_ms: int = -10000
+var _remote: Array = []
+var _remote_eliminated: bool = false
+
+var _camera: HeroCamera
+var _animator: HeroRigAnimator
+var _combat: HeroCombat
+var _respawn: MortalRespawn
+var _sensor: Area3D
+var _shape: CollisionShape3D
+
+
+func setup(peer_id: int) -> void:
+	_peer_id = peer_id
+
+
+# --- What another hero overrides -----------------------------------------------------------------
+
+func _kit_path() -> String:
+	return Identity.HERO_KIT
+
+
+func _make_animator() -> HeroRigAnimator:
+	return HeroRigAnimator.new()
+
+
+func _make_combat() -> HeroCombat:
+	return HeroCombat.new()
+
+
+func _suit_hp() -> float:
+	return GameConfig.num("hero_iron_man.max_hp", 200.0)
+
+
+## State a hero drops into when a tumble or a stall ends in mid-air.
+func _air_state() -> int:
+	return GameTypes.MovementState.HOVER
+
+
+func _ready() -> void:
+	add_to_group("heroes")
+	add_to_group("damageable")
+	collision_layer = 4
+	collision_mask = 1 | 2 | 8
+	_kit = HeroKitResource.load_kit(_kit_path())
+	floor_snap_length = GameConfig.num("hero_iron_man.floor_snap_length", 0.35)
+	floor_max_angle = deg_to_rad(GameConfig.num("hero_iron_man.floor_max_angle_deg", 48.0))
+	_max_hp = _suit_hp()
+	_hp = _max_hp
+	var capsule: CapsuleShape3D = CapsuleShape3D.new()
+	capsule.radius = 0.45
+	capsule.height = 1.8
+	_shape = Fx.collider(capsule, Vector3(0, 0.9, 0))
+	add_child(_shape)
+	_sensor = Area3D.new()
+	_sensor.collision_layer = 0
+	_sensor.collision_mask = 64
+	_sensor.add_child(Fx.sphere_collider(1.0, Vector3.UP))
+	add_child(_sensor)
+	_animator = _make_animator()
+	_animator.configure(_kit)
+	_animator.name = "HeroRigAnimator"
+	add_child(_animator)
+	_camera = HeroCamera.new()
+	_camera.name = "HeroCamera"
+	add_child(_camera)
+	_respawn = MortalRespawn.new()
+	_respawn.name = "MortalRespawn"
+	add_child(_respawn)
+	_respawn.setup(self)
+	_combat = _make_combat()
+	_combat.name = "HeroCombat"
+	add_child(_combat)
+	_combat.setup(self)
+	apply_cosmetic(_cosmetic)
+	Fx.smooth(self, [_camera, _combat])
+	if is_local():
+		_camera.activate()
+	GameEvents.game_phase_changed.connect(_on_phase_changed)
+	GameEvents.weather_anomaly_changed.connect(func(weather: int, _s: float) -> void: _weather = weather)
+	GameEvents.world_seed_ready.connect(func(_seed: int, mutators: Array[int]) -> void: _mutators = mutators)
+	GameEvents.explosive_gore_requested.connect(_on_gore)
+	GameEvents.overlord_mode_entered.connect(func(peer: int) -> void: _overlord = _overlord or peer == _peer_id)
+	GameEvents.overlord_mode_exited.connect(func(peer: int) -> void: _overlord = _overlord and peer != _peer_id)
+
+
+# --- Accessors -----------------------------------------------------------------------------------
+
+func is_local() -> bool:
+	return _peer_id == multiplayer.get_unique_id()
+
+
+func get_peer_id() -> int:
+	return _peer_id
+
+
+func get_kit() -> HeroKitResource:
+	return _kit
+
+
+func get_movement_state() -> int:
+	return _state
+
+
+func get_hp() -> float:
+	return _hp
+
+
+func get_max_hp() -> float:
+	return _max_hp
+
+
+func get_energy() -> float:
+	return _combat.energy
+
+
+func get_heat() -> float:
+	return _combat.heat
+
+
+func get_shield() -> float:
+	return _combat.shield
+
+
+func get_suit_mode() -> int:
+	return _combat.suit_mode
+
+
+func get_combat() -> HeroCombat:
+	return _combat
+
+
+func get_animator() -> HeroRigAnimator:
+	return _animator
+
+
+func get_camera_rig() -> HeroCamera:
+	return _camera
+
+
+func get_mortal_respawn() -> MortalRespawn:
+	return _respawn
+
+
+func get_power_core_node() -> Node3D:
+	return _respawn.get_core()
+
+
+func is_mortal_respawn_enabled() -> bool:
+	return _respawn.is_enabled()
+
+
+func is_eliminated() -> bool:
+	return _respawn.is_eliminated() if is_local() else _remote_eliminated
+
+
+func is_overlord_active() -> bool:
+	return _overlord
+
+
+## In the suit and able to act.
+func is_armored() -> bool:
+	return not _mortal and not is_eliminated() and _state != GameTypes.MovementState.DOWNED
+
+
+## Enemies ignore freshly unarmoured heroes for a few seconds.
+func is_targetable() -> bool:
+	return not is_eliminated() and _state != GameTypes.MovementState.DOWNED and not _respawn.is_smoked()
+
+
+func is_flying() -> bool:
+	return AIR_STATES.has(_state)
+
+
+func is_in_lobby() -> bool:
+	return _phase == GameTypes.GamePhase.LOBBY_DANGER_ROOM
+
+
+func is_in_zone(kind: String) -> bool:
+	return _zones.has(kind)
+
+
+func has_mutator(id: int) -> bool:
+	return _mutators.has(id)
+
+
+func is_building() -> bool:
+	var builder: BuildManager = get_tree().get_first_node_in_group("build_manager") as BuildManager
+	return is_local() and builder != null and builder.is_build_mode()
+
+
+func set_input_enabled(enabled: bool) -> void:
+	_input_enabled = enabled
+
+
+func get_augments() -> Array[int]:
+	return _combat.get_augments()
+
+
+func grant_augment(augment_id: int) -> void:
+	_combat.grant_augment(augment_id)
+
+
+func apply_super_charge() -> void:
+	_combat.apply_super_charge()
+
+
+func set_heat(value: float) -> void:
+	_combat.heat = clampf(value, 0.0, 100.0)
+
+
+func debug_set_heat(value: float) -> void:
+	set_heat(value)
+
+
+func debug_set_hp(value: float) -> void:
+	_hp = clampf(value, 0.0, _max_hp)
+
+
+func get_origin_tier() -> int:
+	return _animator.get_origin_tier()
+
+
+func set_origin_tier(tier: int) -> void:
+	if tier == get_origin_tier():
+		return
+	_animator.set_origin_tier(clampi(tier, 0, 2))
+	GameEvents.hero_origin_upgraded.emit(_peer_id, get_origin_tier())
+	_publish_visuals()
+
+
+func apply_cosmetic(preset: int) -> void:
+	_cosmetic = preset
+	if _animator != null:
+		_animator.apply_palette(preset)
+		_publish_visuals()
+
+
+func get_visual_state() -> Dictionary:
+	var state: GameTypes.PlayerVisualState = GameTypes.PlayerVisualState.new()
+	state.peer_id = _peer_id
+	state.display_name = _kit.display_name
+	state.cosmetic_id = _cosmetic
+	state.origin_tier = get_origin_tier()
+	state.damage_wear = _wear
+	state.blood_splatter = _splatter
+	state.is_last_stand = _respawn.is_last_stand()
+	state.is_mortal = _mortal
+	return state.to_dict()
+
+
+func _publish_visuals() -> void:
+	GameEvents.hero_visual_state_changed.emit(_peer_id, get_visual_state())
+
+
+# --- Aim -----------------------------------------------------------------------------------------
+
+func get_aim_direction() -> Vector3:
+	return _camera.get_aim_direction()
+
+
+func aim_ray(reach: float, along: Vector3 = Vector3.ZERO) -> Dictionary:
+	var from: Vector3 = _camera.get_camera().global_position
+	var aim: Vector3 = get_aim_direction() if along == Vector3.ZERO else along
+	# Start level with the hero so nothing between camera and hero can swallow the shot.
+	from += aim * maxf(0.0, (global_position + Vector3.UP - from).dot(aim))
+	var query: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(from, from + aim * reach, 1 | 2 | 8)
+	return get_world_3d().direct_space_state.intersect_ray(query)
+
+
+func get_aim_point(reach: float) -> Vector3:
+	return aim_ray(reach).get("position", _camera.get_camera().global_position + get_aim_direction() * reach)
+
+
+func face_aim(seconds: float) -> void:
+	_face_aim_left = maxf(_face_aim_left, seconds)
+
+
+## Nearest solid ground below a point (terrain, structures), or the point itself.
+func ground_point(at: Vector3) -> Vector3:
+	var query: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(at + Vector3.UP * 60.0, at + Vector3.DOWN * 400.0, 1)
+	return get_world_3d().direct_space_state.intersect_ray(query).get("position", at)
+
+
+# --- Main loop -----------------------------------------------------------------------------------
+
+func _unhandled_input(event: InputEvent) -> void:
+	if is_local() and _input_enabled and event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		_camera.rotate_look((event as InputEventMouseMotion).relative)
+
+
+func _physics_process(delta: float) -> void:
+	if not is_local():
+		_follow_snapshot(delta)
+		return
+	_frame += 1
+	_respawn.tick(delta)
+	if is_eliminated():
+		return
+	_brake_cd -= delta
+	_face_aim_left -= delta
+	if _frame % 6 == 0:
+		_scan_zones()
+	var can_act: bool = _can_act()
+	_combat.tick(delta, can_act and is_armored() and _state != GameTypes.MovementState.ICING_STALL)
+	if can_act and _state == GameTypes.MovementState.ICING_STALL:
+		if Input.is_action_just_pressed("ability_e"):
+			_combat.start_slam()
+		elif Input.is_action_just_pressed("refresh_r"):
+			_combat.refresh()
+	if can_act and not is_building() and Input.is_action_just_pressed("interact_f"):
+		interact()
+	_update_state(delta, can_act)
+	_move(delta, can_act)
+	_track_launch(delta)
+	_update_wear(delta)
+	_animator.update_pose(_state, velocity, _facing, is_on_floor(), deg_to_rad(_kit.max_roll_bank_deg), delta)
+	_camera.follow(_state, _animator.get_bank(), delta)
+	if _frame % 3 == 0:
+		GameEvents.hero_telemetry_updated.emit(_peer_id, _hp, _max_hp, _combat.energy, _combat.heat, velocity.length(), maxf(0.0, global_position.y - ground_point(global_position).y), _combat.suit_mode, _state)
+
+
+func _can_act() -> bool:
+	if not _input_enabled or _overlord or _phase == GameTypes.GamePhase.VICTORY_CUTSCENE or _phase == GameTypes.GamePhase.POST_RUN_SUMMARY:
+		return false
+	return _state != GameTypes.MovementState.RAGDOLL and _state != GameTypes.MovementState.AERIAL_EXECUTION and _state != GameTypes.MovementState.DOWNED
+
+
+func set_state(state: int, seconds: float = 0.0) -> void:
+	if state == GameTypes.MovementState.FLIGHT_BOOST and _state != state:
+		GameEvents.sonic_boom_triggered.emit(global_position, velocity if velocity.length() > 1.0 else get_aim_direction() * 60.0)
+	var boosting: bool = state == GameTypes.MovementState.FLIGHT_BOOST and _state != state
+	_state = state
+	_state_left = seconds
+	if boosting and is_local():
+		_combat.on_boost_started()
+
+
+func _update_state(delta: float, can_act: bool) -> void:
+	_state_left -= delta
+	match _state:
+		GameTypes.MovementState.DOWNED:
+			return
+		GameTypes.MovementState.MORTAL_DEPOWERED:
+			return
+		GameTypes.MovementState.ICING_STALL:
+			if _state_left <= 0.0 or is_in_zone("water") or is_in_zone("steam"):
+				_clear_stall(GameTypes.MovementState.GROUNDED if is_on_floor() else _air_state())
+			elif can_act and Input.is_action_just_pressed("air_brake_roll"):
+				_air_brake()
+			return
+		GameTypes.MovementState.RAGDOLL, GameTypes.MovementState.AERIAL_EXECUTION:
+			if _state_left <= 0.0:
+				set_state(GameTypes.MovementState.GROUNDED if is_on_floor() else _air_state())
+			return
+	if _combat.heat >= 100.0 and not is_on_floor():
+		set_state(GameTypes.MovementState.ICING_STALL, GameConfig.num("hero_iron_man.reactor.icing_stall_duration_s", 2.4))
+		_combat.cancel_slam()
+		return
+	if is_flying() and is_on_floor() and velocity.y <= 0.1 and not (can_act and Input.is_action_pressed("jump_ascend")):
+		set_state(GameTypes.MovementState.GROUNDED)
+	if not can_act:
+		return
+	_handle_jump(delta)
+	if Input.is_action_just_pressed("air_brake_roll") and is_flying():
+		_air_brake()
+	if is_flying():
+		_update_throttle()
+
+
+## Boost held in the air opens the jets. Heroes without jets override this.
+func _update_throttle() -> void:
+	var wants_boost: bool = Input.is_action_pressed("jet_boost") and not _combat.is_channelling()
+	if wants_boost and _state != GameTypes.MovementState.FLIGHT_BOOST:
+		set_state(GameTypes.MovementState.FLIGHT_BOOST)
+	elif not wants_boost and _state == GameTypes.MovementState.FLIGHT_BOOST:
+		set_state(GameTypes.MovementState.FLIGHT_CRUISE)
+
+
+func _double_tapped() -> bool:
+	var now: int = Time.get_ticks_msec()
+	var twice: bool = now - _tap_ms <= int(GameConfig.num("hero_iron_man.double_tap_space_window_s", 0.28) * 1000.0)
+	_tap_ms = -10000 if twice else now
+	return twice
+
+
+func _handle_jump(_delta: float) -> void:
+	if not Input.is_action_just_pressed("jump_ascend"):
+		return
+	if _double_tapped():
+		_toggle_flight()
+	elif _state == GameTypes.MovementState.GROUNDED and is_on_floor():
+		velocity.y = GameConfig.num("hero_iron_man.jump_velocity", 10.5)
+
+
+## Double tap: ground -> hover -> cruise -> hover. Holding descend while double-tapping cuts the jets.
+func _toggle_flight() -> void:
+	if Input.is_action_pressed("descend_crouch") and is_flying():
+		set_state(GameTypes.MovementState.GROUNDED)
+	elif _state == GameTypes.MovementState.HOVER:
+		set_state(GameTypes.MovementState.FLIGHT_CRUISE)
+	else:
+		if _state == GameTypes.MovementState.GROUNDED:
+			velocity.y = maxf(velocity.y, 7.0)
+		set_state(GameTypes.MovementState.HOVER)
+
+
+func _clear_stall(next_state: int) -> void:
+	_combat.heat = minf(_combat.heat, 55.0)
+	set_state(next_state)
+
+
+## Frees a suit that iced up. Returns false when there was nothing to free.
+func break_stall() -> bool:
+	if _state != GameTypes.MovementState.ICING_STALL:
+		return false
+	_clear_stall(_air_state())
+	return true
+
+
+func on_slam_landed() -> void:
+	velocity = Vector3.ZERO
+	_combat.heat = minf(_combat.heat, 60.0)
+	set_state(GameTypes.MovementState.GROUNDED)
+
+
+func begin_execution(seconds: float) -> void:
+	set_state(GameTypes.MovementState.AERIAL_EXECUTION, seconds)
+	_invulnerable_until_ms = Time.get_ticks_msec() + int(seconds * 1000.0)
+	velocity *= 0.15
+
+
+func _air_brake() -> void:
+	if _brake_cd > 0.0:
+		return
+	_brake_cd = BRAKE_COOLDOWN_S
+	_invulnerable_until_ms = Time.get_ticks_msec() + 500
+	_tether_left = 0.0
+	if _state == GameTypes.MovementState.ICING_STALL:
+		_clear_stall(_air_state())
+	var side: float = Input.get_axis("move_left", "move_right")
+	if absf(side) > 0.2:
+		velocity += _camera.get_yaw_basis().x * signf(side) * 30.0
+	else:
+		velocity *= 0.08
+	_animator.play_once("air_brake_flip", 0.5)
+	VfxManager.sound("air_brake", global_position)
+
+
+func _gravity_mult() -> float:
+	var mult: float = 1.0
+	if has_mutator(GameTypes.MutatorId.ORBITAL_LOW_G):
+		mult *= GameConfig.num("mutators.ORBITAL_LOW_G.gravity_mult", 0.55)
+	if _weather == GameTypes.RiftWeatherType.LOW_GRAVITY_SHATTER:
+		mult /= GameConfig.num("stability_and_director.weather_effects.LOW_GRAVITY_SHATTER.jump_height_mult", 3.0)
+	if is_in_zone("low_gravity"):
+		mult *= GameConfig.num("stability_and_director.tier_effects.RIFT_STORM.low_gravity_pocket_scale", 0.55)
+	return mult
+
+
+func _speed(base: float) -> float:
+	var mult: float = _combat.get_speed_mult()
+	if is_flying():
+		mult *= TIER_SPEED[get_origin_tier()]
+	if is_in_zone("ley_stream"):
+		mult *= GameConfig.num("world.hazards.ley_stream_speed_bonus", 1.65)
+	return base * mult
+
+
+func _move(delta: float, can_act: bool) -> void:
+	if _combat.is_slamming():
+		move_and_slide()
+		return
+	var stick: Vector2 = Input.get_vector("move_left", "move_right", "move_forward", "move_back") if can_act else Vector2.ZERO
+	var lift: float = Input.get_axis("descend_crouch", "jump_ascend") if can_act else 0.0
+	var yaw_basis: Basis = _camera.get_yaw_basis()
+	var wish: Vector3 = yaw_basis * Vector3(stick.x, 0, stick.y)
+	match _state:
+		GameTypes.MovementState.HOVER, GameTypes.MovementState.FLIGHT_CRUISE, GameTypes.MovementState.FLIGHT_BOOST:
+			_fly(stick, lift, delta)
+		GameTypes.MovementState.ICING_STALL:
+			velocity += (Vector3.DOWN * GRAVITY * 1.3 + wish * 6.0) * delta
+		GameTypes.MovementState.RAGDOLL, GameTypes.MovementState.DOWNED:
+			velocity.y -= GRAVITY * _gravity_mult() * delta
+			if is_on_floor():
+				velocity = velocity.move_toward(Vector3.ZERO, 30.0 * delta)
+		GameTypes.MovementState.AERIAL_EXECUTION:
+			velocity = velocity.move_toward(Vector3.DOWN * 40.0, 60.0 * delta)
+		_:
+			_walk(wish, can_act, delta)
+	_pull_tether(delta)
+	_carry_by_ally()
+	if wish.length() > 0.1 and is_on_floor() and _face_aim_left <= 0.0:
+		_facing = atan2(wish.x, wish.z)
+	elif is_flying() or _face_aim_left > 0.0:
+		_facing = _camera.get_yaw() + MODEL_YAW_TO_AIM
+	var before: Vector3 = global_position
+	move_and_slide()
+	if is_on_wall() and is_on_floor() and wish.length() > 0.1 and before.distance_to(global_position) < 0.02:
+		_step_up(wish.normalized())
+
+
+func _fly(stick: Vector2, lift: float, delta: float) -> void:
+	var yaw_basis: Basis = _camera.get_yaw_basis()
+	var aim: Vector3 = get_aim_direction()
+	match _state:
+		GameTypes.MovementState.HOVER:
+			var drift: Vector3 = yaw_basis * Vector3(stick.x, 0, stick.y) + Vector3.UP * lift
+			velocity = velocity.move_toward(drift.limit_length(1.0) * _speed(_kit.hover_speed), 55.0 * delta)
+		GameTypes.MovementState.FLIGHT_CRUISE:
+			var forward: Vector3 = aim * -stick.y + yaw_basis.x * stick.x + Vector3.UP * lift
+			velocity = velocity.move_toward(forward.limit_length(1.0) * _speed(GameConfig.num("hero_iron_man.flight_cruise_speed", 30.0)), 70.0 * delta)
+		GameTypes.MovementState.FLIGHT_BOOST:
+			var heading: Vector3 = (aim + yaw_basis.x * stick.x * 0.45 + Vector3.UP * lift * 0.4).normalized()
+			velocity = velocity.move_toward(heading * _speed(_kit.boost_speed), 110.0 * delta)
+
+
+func _walk(wish: Vector3, can_act: bool, delta: float) -> void:
+	var top: float = _kit.ground_speed
+	if _mortal:
+		top = GameConfig.num("hero_iron_man.mortal_sprint_speed", 11.5) * (1.2 if _respawn.is_smoked() else 1.0)
+	elif can_act and Input.is_action_pressed("jet_boost"):
+		top = GameConfig.num("hero_iron_man.ground_sprint_speed", 14.5)
+	var grip: float = 90.0 if is_on_floor() else 22.0
+	var flat: Vector3 = Vector3(velocity.x, 0, velocity.z).move_toward(wish * _speed(top), grip * delta)
+	velocity.x = flat.x
+	velocity.z = flat.z
+	if not is_on_floor():
+		velocity.y -= GRAVITY * _gravity_mult() * delta
+
+
+func _step_up(direction: Vector3) -> void:
+	var step: float = GameConfig.num("hero_iron_man.step_up_height_m", 0.45)
+	var raised: Transform3D = global_transform.translated(Vector3.UP * step)
+	if not test_move(global_transform, Vector3.UP * step) and not test_move(raised, direction * 0.35):
+		global_position += Vector3.UP * step + direction * 0.1
+
+
+func _scan_zones() -> void:
+	_zones.clear()
+	for area: Area3D in _sensor.get_overlapping_areas():
+		var kind: String = str(area.get_meta("zone_kind", ""))
+		if not kind.is_empty():
+			_zones.append(kind)
+		if area.get_meta("pickup_kind", "") == "super_charge_core" and is_armored():
+			NetProtocol.pickup_super_charge_core.rpc_id(1, int(area.get_meta("plate_id", -1)))
+
+
+# --- F: the one key for everything in reach ------------------------------------------------------
+
+## What F would do right now, as a line for the HUD. Empty when nothing is in reach.
+func get_interact_hint() -> String:
+	return str(_interaction()[1])
+
+
+func interact() -> void:
+	var kind: String = _interaction()[0]
+	var net: NetManager = get_tree().get_first_node_in_group("net_manager") as NetManager
+	match kind:
+		"drop":
+			for other: Node in get_tree().get_nodes_in_group("heroes"):
+				if other != self and (other as PetrelHero).global_position.distance_to(global_position) < 3.5:
+					(other as PetrelHero).let_go.rpc()
+		"scoop":
+			var core: Node3D = _nearest_core()
+			if core is PrismCore:
+				(core as PrismCore).take(self)
+			else:
+				NetProtocol.pickup_super_charge_core.rpc_id(1, int(core.get_meta("plate_id", -1)))
+		"revive":
+			(_nearest_downed()).field_revive.rpc()
+		"reclaim":
+			_respawn.reclaim(_respawn.get_core())
+		"bay":
+			var lobby: LobbyController = get_tree().get_first_node_in_group("lobby_controller") as LobbyController
+			net.choose_hero(lobby.get_bay_at(global_position))
+		"launch":
+			net.launch_run()
+		"terminal":
+			GameEvents.terminal_requested.emit()
+
+
+## [kind, hint] of the nearest thing worth pressing F for.
+func _interaction() -> Array[String]:
+	if is_eliminated() or _state == GameTypes.MovementState.DOWNED:
+		return ["", ""]
+	if is_carrying_ally():
+		return ["drop", "F: let go"]
+	if _mortal:
+		var mine: PowerCore = _respawn.get_core()
+		return ["reclaim", "F: take back the suit"] if mine != null and mine.global_position.distance_to(global_position) < 4.0 else ["", ""]
+	if _nearest_downed() != null:
+		return ["revive", "F: field revive"]
+	if _nearest_core() != null:
+		return ["scoop", "F: absorb the core"]
+	if is_in_lobby() and is_in_zone("armory_bay"):
+		return ["bay", "F: suit up"]
+	if is_in_lobby() and is_in_zone("launch_ring") and NetProtocol.is_server_authority():
+		return ["launch", "F: launch now"]
+	if is_in_zone("armory_pad"):
+		return ["terminal", "F: open the ship's locker"]
+	return ["", ""]
+
+
+func _nearest_core() -> Node3D:
+	for core: Node3D in Fx.near(get_tree(), &"pickups", global_position + Vector3.UP, 5.0):
+		if core is SuperChargeCore or core is PrismCore:
+			return core
+	return null
+
+
+func _nearest_downed() -> PetrelHero:
+	for mate: Node3D in Fx.near(get_tree(), &"heroes", global_position, 3.5):
+		if mate != self and (mate as PetrelHero).get_movement_state() == GameTypes.MovementState.DOWNED and not (mate as PetrelHero).is_eliminated():
+			return mate as PetrelHero
+	return null
+
+
+## An ally pressed F next to this downed hero: three presses, or one press and a few seconds close by.
+@rpc("any_peer", "call_local", "reliable")
+func field_revive() -> void:
+	if is_local():
+		_respawn.help(1.0)
+
+
+@rpc("any_peer", "call_local", "reliable")
+func let_go() -> void:
+	_let_go_ms = Time.get_ticks_msec()
+
+
+# --- Forces --------------------------------------------------------------------------------------
+
+func apply_external_impulse(v: Vector3) -> void:
+	if not is_local() or is_eliminated():
+		return
+	velocity += v
+	if v.length() >= RAGDOLL_THRESHOLD and _state != GameTypes.MovementState.DOWNED and not _mortal:
+		_combat.cancel_slam()
+		set_state(GameTypes.MovementState.RAGDOLL, RAGDOLL_S)
+
+
+func apply_knockback(impulse: Vector3) -> void:
+	apply_external_impulse(impulse)
+
+
+func apply_harpoon_tether(anchor_pos: Vector3, duration_s: float) -> void:
+	if Time.get_ticks_msec() < _invulnerable_until_ms:
+		return
+	_tether_anchor = anchor_pos
+	_tether_left = duration_s
+
+
+func release_harpoon() -> void:
+	_tether_left = 0.0
+
+
+func is_tethered() -> bool:
+	return _tether_left > 0.0
+
+
+func _pull_tether(delta: float) -> void:
+	_tether_left = maxf(0.0, _tether_left - delta)
+	if _tether_left > 0.0:
+		velocity = velocity.lerp((_tether_anchor - global_position).normalized() * 18.0, minf(1.0, 4.0 * delta))
+
+
+## Unarmoured or downed heroes grab on to any ally flying close by. Jumping lets go.
+func _carry_by_ally() -> void:
+	if not _mortal and _state != GameTypes.MovementState.DOWNED:
+		return
+	if (_input_enabled and Input.is_action_pressed("jump_ascend")) or Time.get_ticks_msec() - _let_go_ms < 1500:
+		return
+	for other: Node in get_tree().get_nodes_in_group("heroes"):
+		var carrier: PetrelHero = other as PetrelHero
+		if carrier != self and carrier.is_armored() and carrier.is_flying() and carrier.global_position.distance_to(global_position) < GameConfig.num("hero_iron_man.combat.air_catch_radius_m", 4.5):
+			velocity = (carrier.global_position + Vector3.DOWN * 1.6 - global_position) * 12.0
+			return
+
+
+func is_carrying_ally() -> bool:
+	if not is_armored() or not is_flying():
+		return false
+	for other: Node in get_tree().get_nodes_in_group("heroes"):
+		if other != self and not (other as PetrelHero).is_armored() and not (other as PetrelHero).is_eliminated() and (other as PetrelHero).global_position.distance_to(global_position) < 3.0:
+			return true
+	return false
+
+
+# --- Damage --------------------------------------------------------------------------------------
+
+func apply_damage(payload: Dictionary) -> void:
+	if not is_local() or is_eliminated() or _state == GameTypes.MovementState.DOWNED:
+		return
+	if Time.get_ticks_msec() < _invulnerable_until_ms or _respawn.is_smoked():
+		return
+	var source: int = int(payload.get("source_peer_id", 0))
+	var impulse: Vector3 = payload.get("impulse", Vector3.ZERO)
+	var amount: float = float(payload.get("amount", 0.0))
+	var companion: Node = get_tree().get_first_node_in_group("jarvis_wingman")
+	if companion != null:
+		amount -= float(companion.call("absorb_with_aegis", amount, self))
+	if is_armored():
+		amount = _combat.absorb(amount)
+	if impulse.length() > 0.5:
+		if source > 0 and impulse.length() > 14.0:
+			_begin_launch(source)
+		apply_external_impulse(impulse)
+	if amount <= 0.0:
+		return
+	_last_hit_ms = Time.get_ticks_msec()
+	_hp -= amount
+	_camera.add_shake(clampf(amount / 90.0, 0.08, 0.6))
+	if is_in_lobby():
+		_hp = maxf(1.0, _hp)
+	elif _hp <= 0.0:
+		_hp = 0.0
+		_combat.cancel_slam()
+		_respawn.on_hp_depleted()
+
+
+func heal(amount: float) -> void:
+	if _state != GameTypes.MovementState.DOWNED and not is_eliminated():
+		_hp = minf(_max_hp, _hp + amount)
+
+
+func repair_full() -> void:
+	if _mortal or is_eliminated():
+		return
+	_hp = _max_hp
+	_combat.energy = 100.0
+	_combat.heat = 0.0
+	_splatter = 0.0
+
+
+func revive(fraction: float) -> void:
+	set_state(GameTypes.MovementState.GROUNDED)
+	_hp = _max_hp * fraction
+
+
+func become_mortal(at: Vector3) -> void:
+	_mortal = true
+	_max_hp = GameConfig.num("hero_iron_man.mortal_max_hp", 60.0)
+	_hp = _max_hp
+	global_position = at + Vector3.UP * 0.1
+	reset_physics_interpolation()
+	velocity = Vector3.ZERO
+	_animator.set_mortal(true)
+	set_state(GameTypes.MovementState.MORTAL_DEPOWERED)
+	_publish_visuals()
+
+
+func rearm() -> void:
+	_mortal = false
+	_max_hp = _suit_hp()
+	_animator.set_mortal(false)
+	set_state(GameTypes.MovementState.GROUNDED)
+	repair_full()
+	_publish_visuals()
+
+
+func vanish() -> void:
+	visible = false
+	_shape.set_deferred("disabled", true)
+	velocity = Vector3.ZERO
+	_publish_visuals()
+
+
+func recall_to(at: Vector3) -> void:
+	global_position = at
+	reset_physics_interpolation()
+	velocity = Vector3.ZERO
+	if is_flying() or _state == GameTypes.MovementState.ICING_STALL or _state == GameTypes.MovementState.RAGDOLL:
+		set_state(GameTypes.MovementState.GROUNDED)
+
+
+func _update_wear(delta: float) -> void:
+	if is_in_lobby() and Time.get_ticks_msec() - _last_hit_ms > LOBBY_HEAL_DELAY_MS:
+		heal(60.0 * delta)
+	if global_position.y < -40.0:
+		recall_to(Vector3(5, 1, 3))
+	var ratio: float = _hp / maxf(1.0, _max_hp)
+	var critical: bool = is_armored() and ratio < GameConfig.num("hero_iron_man.combat.battle_damage_hp_threshold", 0.35)
+	if critical != _critical:
+		_critical = critical
+		_animator.set_critical(critical)
+		GameEvents.hero_battle_damage_state.emit(_peer_id, critical)
+	_wear = move_toward(_wear, 1.0 if critical else clampf(1.0 - ratio, 0.0, 0.6), delta * 0.8)
+	if is_in_zone("water") or is_in_zone("steam"):
+		_splatter = move_toward(_splatter, 0.0, delta * 0.6)
+	if _frame % 6 == 0:
+		_animator.set_wear(_wear, _splatter)
+		_animator.set_glow(1.0 + (1.5 if _combat.is_overdriven() else 0.0) + (0.6 if _respawn.is_last_stand() else 0.0))
+
+
+func _on_gore(payload: Dictionary) -> void:
+	if (payload.get("position", Vector3.INF) as Vector3).distance_to(global_position) < 8.0:
+		_splatter = minf(1.0, _splatter + 0.12)
+
+
+func _on_phase_changed(phase: int) -> void:
+	if phase == GameTypes.GamePhase.ACTIVE_RUN and _phase == GameTypes.GamePhase.LOBBY_DANGER_ROOM:
+		set_origin_tier(GameTypes.OriginTier.MK1_SCRAP)
+		repair_full()
+	_phase = phase
+
+
+# --- Friendly launches ---------------------------------------------------------------------------
+
+func _begin_launch(culprit: int) -> void:
+	_launch_culprit = culprit
+	_launch_from = global_position
+	_launch_points = PackedVector3Array([Vector3.ZERO])
+	_launch_speed = 0.0
+	_launch_age = 0.0
+
+
+func _track_launch(delta: float) -> void:
+	if _launch_culprit == 0:
+		return
+	_launch_age += delta
+	_launch_speed = maxf(_launch_speed, velocity.length())
+	if _frame % 8 == 0 and _launch_points.size() < 64:
+		_launch_points.append(global_position - _launch_from)
+	if (_launch_age > 0.4 and (is_on_floor() or _state != GameTypes.MovementState.RAGDOLL)) or _launch_age > 8.0:
+		_launch_points.append(global_position - _launch_from)
+		var net: NetManager = get_tree().get_first_node_in_group("net_manager") as NetManager
+		if net != null:
+			net.report_launch(_launch_culprit, _peer_id, global_position.distance_to(_launch_from), _launch_speed, _launch_points)
+		_launch_culprit = 0
+
+
+# --- Network snapshots ---------------------------------------------------------------------------
+
+func get_motion_snapshot() -> Array:
+	return [global_position, velocity, _facing, _state + (100 if is_eliminated() else 0), _hp, get_origin_tier() + (10 if _mortal else 0), _combat.get_beam_end()]
+
+
+func apply_motion_snapshot(snapshot: Array) -> void:
+	_remote = snapshot
+
+
+func _follow_snapshot(delta: float) -> void:
+	if _remote.is_empty():
+		return
+	velocity = _remote[1]
+	var target: Vector3 = (_remote[0] as Vector3) + velocity * 0.05
+	global_position = target if global_position.distance_to(target) > 25.0 else global_position.lerp(target, 1.0 - exp(-14.0 * delta))
+	_facing = _remote[2]
+	_state = int(_remote[3]) % 100
+	_remote_eliminated = int(_remote[3]) >= 100
+	_hp = _remote[4]
+	visible = not _remote_eliminated
+	var mortal: bool = int(_remote[5]) >= 10
+	if mortal != _mortal:
+		_mortal = mortal
+		_animator.set_mortal(mortal)
+	_animator.set_origin_tier(int(_remote[5]) % 10)
+	_combat.show_remote_beam(_remote[6])
+	_animator.update_pose(_state, velocity, _facing, absf(velocity.y) < 0.5, deg_to_rad(_kit.max_roll_bank_deg), delta)

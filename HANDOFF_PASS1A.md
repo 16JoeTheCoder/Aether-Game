@@ -15,6 +15,6 @@
 
 **Open items**
 - Confirm licenses before release: 400 Sounds, GENERIC Particle FX (Synty branding), fire_rain, Binbun beam/loot/projectiles/portal.
-- 38 textures extracted from QAL mobs remain in git history (commit b5e4b51, untracked in the next one).
+- The 38 textures extracted from QAL mobs were removed from the history on 2026-12-27 (force-push; other clones must be made fresh). GitHub may still serve the old commit by its SHA until its Support purges it.
 - `sky_drop_pod` and `skyline_beacon_monolith` LOD1/2 have the same triangle count as LOD0.
 - `fire_rain` uses EditorInterface: test before exporting a build.

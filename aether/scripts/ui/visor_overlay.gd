@@ -1,0 +1,367 @@
+class_name VisorOverlay
+extends Control
+
+## The helmet display, drawn by hand each frame: vitals, reticle arcs, compass, boss bar, locks, pings and cracks.
+
+const BONE: Color = Color(0.93, 0.9, 0.82)
+const DIM: Color = Color(0.93, 0.9, 0.82, 0.5)
+const AMBER: Color = Color(1.0, 0.62, 0.24)
+const TEAL: Color = Color(0.45, 0.93, 0.86)
+const RED: Color = Color(1.0, 0.27, 0.2)
+const VOID: Color = Color(0.02, 0.035, 0.055, 0.55)
+const TIER_NAMES: Array[String] = ["CALM SKIES", "FRACTURED SKY", "RIFT STORM", "CATACLYSM"]
+const TIER_COLORS: Array[Color] = [Color(1.0, 0.85, 0.5), Color(1.0, 0.6, 0.35), Color(0.6, 0.72, 1.0), Color(1.0, 0.27, 0.2)]
+const WEATHER_NAMES: Array[String] = ["", "BLOOD MOON", "LOW GRAVITY", "LIGHTNING STORM", "ASH FOG"]
+const ABILITY_KEYS: Array[String] = ["Q", "E", "R"]
+const PING_NAMES: Array[String] = ["WEAKPOINT", "RESCUE", "DROP ZONE", "BREACH", "RALLY", "ASSEMBLE"]
+const COMPASS: Array[String] = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"]
+
+var hero: PetrelHero
+var font: Font
+var stability: float = 100.0
+var tier: int = 0
+var weather: int = 0
+var elapsed: float = 0.0
+var remaining: float = 3600.0
+var in_run: bool = false
+var aether: int = 0
+var core_hp: float = 1.0
+var speed: float = 0.0
+var altitude: float = 0.0
+var second_boss: Array = []
+var boss_name: String = ""
+var boss_hp: float = 0.0
+var boss_max: float = 1.0
+var boss_phase: int = 0
+var boss_plates: int = 4
+var meltdown: float = 0.0
+var mission: Dictionary = {}
+var critical: bool = false
+var hit_flash: float = 0.0
+var kick: float = 0.0
+var banner: float = 0.0
+
+var _pings: Array[Dictionary] = []
+var _hp_lag: float = 1.0
+var _boss_lag: float = 1.0
+var _cracks: Array[PackedVector2Array] = []
+var _time: float = 0.0
+
+
+func _ready() -> void:
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
+	rng.seed = 11
+	for corner: Vector2 in [Vector2(0.04, 0.1), Vector2(0.97, 0.74)]:
+		for i: int in 9:
+			var at: Vector2 = corner
+			var heading: float = rng.randf() * TAU
+			var line: PackedVector2Array = PackedVector2Array([at])
+			for s: int in rng.randi_range(3, 6):
+				heading += rng.randf_range(-0.5, 0.5)
+				at += Vector2(cos(heading), sin(heading) * 1.6) * rng.randf_range(0.015, 0.05)
+				line.append(at)
+			_cracks.append(line)
+
+
+func add_ping(kind: int, at: Vector3) -> void:
+	_pings.append({"kind": kind, "at": at, "left": 5.0})
+
+
+func _process(delta: float) -> void:
+	_time += delta
+	hit_flash = maxf(0.0, hit_flash - delta * 2.5)
+	kick = maxf(0.0, kick - delta * 4.0)
+	banner = maxf(0.0, banner - delta * 2.0)
+	for ping: Dictionary in _pings:
+		ping["left"] = float(ping["left"]) - delta
+	_pings = _pings.filter(func(p: Dictionary) -> bool: return float(p["left"]) > 0.0)
+	if is_instance_valid(hero):
+		var ratio: float = hero.get_hp() / maxf(1.0, hero.get_max_hp())
+		_hp_lag = maxf(ratio, move_toward(_hp_lag, ratio, delta * 0.35))
+	_boss_lag = maxf(boss_hp / boss_max, move_toward(_boss_lag, boss_hp / boss_max, delta * 0.12))
+	queue_redraw()
+
+
+# --- Drawing helpers -----------------------------------------------------------------------------
+
+func _text(at: Vector2, text: String, points: int, color: Color, align: HorizontalAlignment = HORIZONTAL_ALIGNMENT_LEFT) -> void:
+	var width: float = 600.0
+	var from: Vector2 = at
+	if align == HORIZONTAL_ALIGNMENT_CENTER:
+		from.x -= width * 0.5
+	elif align == HORIZONTAL_ALIGNMENT_RIGHT:
+		from.x -= width
+	draw_string_outline(font, from, text, align, width, points, 4, Color(0, 0, 0, 0.45 * color.a))
+	draw_string(font, from, text, align, width, points, color)
+
+
+## A slanted bar; `lag` shows recent losses in a paler tone.
+func _bar(at: Vector2, bar_size: Vector2, ratio: float, color: Color, lag: float = 0.0, ticks: int = 0) -> void:
+	var lean: float = bar_size.y * 0.55
+	var quad: Callable = func(from: float, to: float) -> PackedVector2Array:
+		var a: float = at.x + bar_size.x * from
+		var b: float = at.x + bar_size.x * to
+		return PackedVector2Array([Vector2(a + lean, at.y), Vector2(b + lean, at.y), Vector2(b, at.y + bar_size.y), Vector2(a, at.y + bar_size.y)])
+	draw_colored_polygon(quad.call(0.0, 1.0), VOID)
+	ratio = clampf(ratio, 0.0, 1.0)
+	if lag > ratio + 0.005:
+		draw_colored_polygon(quad.call(ratio, minf(lag, 1.0)), Color(1, 1, 1, 0.55))
+	if ratio > 0.004:
+		draw_colored_polygon(quad.call(0.0, ratio), color)
+	for i: int in range(1, ticks):
+		var x: float = at.x + bar_size.x * i / ticks
+		draw_line(Vector2(x + lean, at.y), Vector2(x, at.y + bar_size.y), Color(0, 0, 0, 0.6), 1.5)
+
+
+func _arc(center: Vector2, radius: float, from: float, to: float, ratio: float, color: Color) -> void:
+	draw_arc(center, radius, from, to, 40, Color(color, 0.16), 3.0, true)
+	if ratio > 0.01:
+		draw_arc(center, radius, from, lerpf(from, to, clampf(ratio, 0.0, 1.0)), 40, color, 3.0, true)
+
+
+func _diamond(at: Vector2, radius: float, color: Color, width: float = 2.0) -> void:
+	draw_polyline(PackedVector2Array([at + Vector2(0, -radius), at + Vector2(radius, 0), at + Vector2(0, radius), at + Vector2(-radius, 0), at + Vector2(0, -radius)]), color, width, true)
+
+
+## Screen position of a world point, pushed to the edge when it is out of view.
+func _project(world: Vector3) -> Array:
+	var camera: Camera3D = get_viewport().get_camera_3d()
+	if camera == null:
+		return []
+	var behind: bool = camera.is_position_behind(world)
+	var at: Vector2 = camera.unproject_position(world)
+	var middle: Vector2 = size * 0.5
+	if behind:
+		at = middle - (at - middle)
+		at = middle + (at - middle).normalized() * size.length()
+	var frame: Rect2 = Rect2(Vector2(70, 120), size - Vector2(140, 270))
+	var inside: bool = frame.has_point(at) and not behind
+	return [at.clamp(frame.position, frame.end), inside]
+
+
+# --- Frame ---------------------------------------------------------------------------------------
+
+func _draw() -> void:
+	if font == null:
+		return
+	_draw_edges()
+	_draw_compass()
+	_draw_world_state()
+	_draw_markers()
+	if is_instance_valid(hero):
+		_draw_vitals()
+		if not hero.is_eliminated():
+			_draw_reticle()
+	if boss_phase > GameTypes.BossPhase.SKY_TEAR_INTRO and boss_phase < GameTypes.BossPhase.COLLAPSE_MONUMENT:
+		_draw_boss()
+
+
+func _draw_edges() -> void:
+	var glow: Color = Color(RED, 0.5 * hit_flash)
+	if critical:
+		glow = Color(RED, maxf(glow.a, 0.16 + 0.1 * sin(_time * 5.0)))
+	if banner > 0.0:
+		glow = Color(1.0, 0.85, 0.5, banner * 0.5)
+	if glow.a > 0.01:
+		var deep: float = size.y * 0.16
+		var none: Color = Color(glow, 0.0)
+		draw_polygon(PackedVector2Array([Vector2.ZERO, Vector2(size.x, 0), Vector2(size.x, deep), Vector2(0, deep)]), PackedColorArray([glow, glow, none, none]))
+		draw_polygon(PackedVector2Array([Vector2(0, size.y), size, size - Vector2(0, deep), Vector2(0, size.y - deep)]), PackedColorArray([glow, glow, none, none]))
+		draw_polygon(PackedVector2Array([Vector2.ZERO, Vector2(deep, 0), Vector2(deep, size.y), Vector2(0, size.y)]), PackedColorArray([glow, none, none, glow]))
+		draw_polygon(PackedVector2Array([Vector2(size.x, 0), Vector2(size.x - deep, 0), Vector2(size.x - deep, size.y), size]), PackedColorArray([glow, none, none, glow]))
+	if critical:
+		for line: PackedVector2Array in _cracks:
+			var scaled_line: PackedVector2Array = PackedVector2Array()
+			for p: Vector2 in line:
+				scaled_line.append(p * size)
+			draw_polyline(scaled_line, Color(0.85, 0.95, 1.0, 0.4), 1.4, true)
+			for i: int in scaled_line.size():
+				scaled_line[i] += Vector2(1.5, 1.5)
+			draw_polyline(scaled_line, Color(0, 0, 0, 0.35), 1.2, true)
+
+
+func _draw_compass() -> void:
+	var camera: Camera3D = get_viewport().get_camera_3d()
+	if camera == null or not in_run:
+		return
+	var heading: float = rad_to_deg(-camera.global_rotation.y)
+	var y: float = 26.0
+	for i: int in 24:
+		var offset: float = wrapf(i * 15.0 - heading, -180.0, 180.0)
+		if absf(offset) > 62.0:
+			continue
+		var x: float = size.x * 0.5 + offset * 5.2
+		var fade: float = 1.0 - absf(offset) / 62.0
+		if i % 3 == 0:
+			_text(Vector2(x, y + 4), COMPASS[i / 3], 17 if i % 6 == 0 else 13, Color(BONE, fade), HORIZONTAL_ALIGNMENT_CENTER)
+		else:
+			draw_line(Vector2(x, y - 6), Vector2(x, y + 2), Color(BONE, 0.45 * fade), 1.5)
+
+
+func _draw_world_state() -> void:
+	var middle: float = size.x * 0.5
+	if in_run:
+		var color: Color = TIER_COLORS[tier]
+		_bar(Vector2(middle - 170, 44), Vector2(340, 9), stability * 0.01, color, 0.0, 4)
+		_text(Vector2(middle - 176, 72), TIER_NAMES[tier], 14, color)
+		_text(Vector2(middle + 178, 72), "%d%%" % ceili(stability), 14, color, HORIZONTAL_ALIGNMENT_RIGHT)
+		_text(Vector2(middle, 74), "%02d:%02d" % [int(remaining) / 60, int(remaining) % 60], 18, BONE, HORIZONTAL_ALIGNMENT_CENTER)
+		if weather > 0:
+			_text(Vector2(middle, 94), WEATHER_NAMES[weather], 13, RED if weather == 1 else TEAL, HORIZONTAL_ALIGNMENT_CENTER)
+	var right: float = size.x - 40.0
+	_diamond(Vector2(right - 6, 40), 8.0, TEAL)
+	_text(Vector2(right - 24, 48), str(aether), 26, BONE, HORIZONTAL_ALIGNMENT_RIGHT)
+	_text(Vector2(right, 66), "AETHER", 11, DIM, HORIZONTAL_ALIGNMENT_RIGHT)
+	_bar(Vector2(right - 150, 78), Vector2(146, 6), core_hp, TEAL if core_hp > 0.35 else RED)
+	_text(Vector2(right, 100), "BEACON" if core_hp > 0.0 else "BEACON LOST", 11, DIM if core_hp > 0.35 else RED, HORIZONTAL_ALIGNMENT_RIGHT)
+	if int(mission.get("type", -1)) >= 0:
+		_text(Vector2(right, 134), str(mission["title"]), 15, AMBER, HORIZONTAL_ALIGNMENT_RIGHT)
+		_text(Vector2(right, 152), "%d s left" % ceili(float(mission["left_s"])), 13, DIM, HORIZONTAL_ALIGNMENT_RIGHT)
+
+
+func _draw_markers() -> void:
+	var from: Vector3 = hero.global_position if is_instance_valid(hero) else Vector3.ZERO
+	if int(mission.get("type", -1)) >= 0:
+		var spot: Array = _project((mission["at"] as Vector3) + Vector3.UP * 5.0)
+		if not spot.is_empty():
+			_diamond(spot[0], 9.0, AMBER)
+			_text((spot[0] as Vector2) + Vector2(0, 28), "%d m" % int(from.distance_to(mission["at"])), 13, AMBER, HORIZONTAL_ALIGNMENT_CENTER)
+	for ping: Dictionary in _pings:
+		var spot: Array = _project(ping["at"])
+		if spot.is_empty():
+			continue
+		var color: Color = Color(TEAL, minf(1.0, ping["left"]))
+		draw_arc(spot[0], 10.0 + 8.0 * fmod(_time, 1.0), 0, TAU, 24, Color(color, 1.0 - fmod(_time, 1.0)), 2.0, true)
+		draw_circle(spot[0], 4.0, color)
+		_text((spot[0] as Vector2) + Vector2(0, -18), PING_NAMES[clampi(int(ping["kind"]), 0, 5)], 13, color, HORIZONTAL_ALIGNMENT_CENTER)
+	if not is_instance_valid(hero):
+		return
+	for other: Node in get_tree().get_nodes_in_group("heroes"):
+		if other != hero and not bool(other.call("is_eliminated")):
+			var mate: Node3D = other as Node3D
+			var spot: Array = _project(mate.global_position + Vector3.UP * 2.4)
+			if not spot.is_empty():
+				draw_colored_polygon(PackedVector2Array([spot[0], (spot[0] as Vector2) + Vector2(-6, -9), (spot[0] as Vector2) + Vector2(6, -9)]), TEAL)
+	var core: Node3D = hero.get_power_core_node()
+	if core != null:
+		var spot: Array = _project(core.global_position)
+		if not spot.is_empty():
+			_diamond(spot[0], 10.0 + 3.0 * sin(_time * 8.0), RED, 3.0)
+			_text((spot[0] as Vector2) + Vector2(0, 28), "POWER CORE", 13, RED, HORIZONTAL_ALIGNMENT_CENTER)
+	if hero.get_combat().is_sensing():
+		_draw_weak_points(from)
+	for target: Node3D in hero.get_combat().get_locks():
+		if not is_instance_valid(target):
+			continue
+		var spot: Array = _project(Fx.center(target))
+		if not spot.is_empty() and bool(spot[1]):
+			_diamond(spot[0], 15.0 + 2.0 * sin(_time * 12.0), RED, 2.5)
+			_diamond(spot[0], 4.0, RED, 2.0)
+
+
+## Reflex Overdrive: seals and hearts of titans, and foes ready for a finisher.
+func _draw_weak_points(from: Vector3) -> void:
+	var spots: Array[Vector3] = []
+	for titan: Node in get_tree().get_nodes_in_group("boss"):
+		spots.append_array((titan as BossBase).get_weak_points())
+	for foe: Node3D in Fx.near(get_tree(), &"enemies", from, 50.0):
+		if bool(foe.call("is_finishable")):
+			spots.append(Fx.center(foe))
+	for at: Vector3 in spots:
+		var spot: Array = _project(at)
+		if not spot.is_empty() and bool(spot[1]):
+			_diamond(spot[0], 12.0 + 3.0 * sin(_time * 10.0), AMBER, 3.0)
+
+
+func _draw_vitals() -> void:
+	var y: float = size.y - 66.0
+	var hp: float = hero.get_hp() / maxf(1.0, hero.get_max_hp())
+	var hull: Color = BONE if hp > 0.35 else RED
+	_text(Vector2(46, y - 14), str(ceili(hero.get_hp())), 40, hull)
+	_text(Vector2(136, y - 14), hero.get_kit().display_name.to_upper() if hero.is_armored() else "UNARMOURED", 14, DIM if hero.is_armored() else RED)
+	_bar(Vector2(40, y), Vector2(290, 13), hp, hull, _hp_lag, 6)
+	_bar(Vector2(36, y + 18), Vector2(290, 6), hero.get_shield() / HeroCombat.SHIELD_MAX, TEAL)
+	_bar(Vector2(32, y + 29), Vector2(290, 6), hero.get_energy() * 0.01, AMBER)
+	var right: float = size.x - 40.0
+	if hero.is_armored():
+		_draw_arsenal(right, y)
+	if hero.is_flying():
+		_text(Vector2(right, y - 84), "%d" % int(speed), 34, BONE, HORIZONTAL_ALIGNMENT_RIGHT)
+		_text(Vector2(right - 80, y - 84), "M/S   ALT %d" % int(altitude), 14, DIM, HORIZONTAL_ALIGNMENT_RIGHT)
+
+
+## Weapon slots, what the mouse does with the chosen one, the stance, and the clocks of Q, E and R.
+func _draw_arsenal(right: float, y: float) -> void:
+	var kit: HeroKitResource = hero.get_kit()
+	var combat: HeroCombat = hero.get_combat()
+	if combat.is_command_open():
+		_text(Vector2(right, y - 60), "ORDERS: HOLD Z, PRESS A NUMBER", 14, TEAL, HORIZONTAL_ALIGNMENT_RIGHT)
+		for i: int in HeroCombat.COMMANDS.size():
+			_text(Vector2(right, y - 38 + i * 21), "%s   %d" % [HeroCombat.COMMANDS[i], i + 1], 16, BONE, HORIZONTAL_ALIGNMENT_RIGHT)
+		return
+	for i: int in 3:
+		var on: bool = combat.weapon == i
+		var x: float = right - 354.0 + i * 120.0
+		_bar(Vector2(x, y + 4), Vector2(108, 4), 1.0, AMBER if on else Color(BONE, 0.2))
+		_text(Vector2(x, y - 3), "%d  %s" % [i + 1, kit.weapon_names[i]], 14, AMBER if on else DIM)
+	_text(Vector2(right, y - 26), kit.weapon_modes[combat.weapon], 14, BONE, HORIZONTAL_ALIGNMENT_RIGHT)
+	var stance: String = kit.stance_names[combat.suit_mode]
+	if combat.get_cooldown("z") > 0.0:
+		stance += "  %d" % ceili(combat.get_cooldown("z"))
+	_text(Vector2(right, y - 46), "Z  %s" % stance, 14, TEAL, HORIZONTAL_ALIGNMENT_RIGHT)
+	for i: int in 3:
+		var left: float = combat.get_cooldown(ABILITY_KEYS[i].to_lower())
+		var x: float = right - 354.0 + i * 120.0
+		var label: String = "%s  %s" % [ABILITY_KEYS[i], kit.ability_names[i]] if left <= 0.0 else "%s  %.1f" % [ABILITY_KEYS[i], left]
+		_text(Vector2(x, y + 30), label, 13, BONE if left <= 0.0 else DIM)
+	if combat.prism_left > 0.0:
+		_text(Vector2(right, y - 66), "PRISM SPLIT %d" % ceili(combat.prism_left), 14, TEAL, HORIZONTAL_ALIGNMENT_RIGHT)
+
+
+func _draw_reticle() -> void:
+	var c: Vector2 = size * 0.5
+	var combat: HeroCombat = hero.get_combat()
+	var heat: float = hero.get_heat() * 0.01
+	var hot: Color = AMBER.lerp(RED, smoothstep(0.55, 1.0, heat))
+	if combat.is_overdriven():
+		hot = Color(1.0, 0.9, 0.55)
+	_arc(c, 46.0, PI * 1.22, PI * 0.78, hero.get_energy() * 0.01, BONE)
+	_arc(c, 46.0, -PI * 0.22, PI * 0.22, heat, hot)
+	draw_circle(c, 1.8, BONE)
+	var gap: float = 8.0 + 7.0 * kick + (5.0 if hero.get_movement_state() == GameTypes.MovementState.FLIGHT_BOOST else 0.0)
+	for i: int in 3:
+		var dir: Vector2 = Vector2.UP.rotated(i * TAU / 3.0)
+		draw_line(c + dir * gap, c + dir * (gap + 7.0), Color(BONE, 0.9), 2.0, true)
+	var note: String = ""
+	match hero.get_movement_state():
+		GameTypes.MovementState.ICING_STALL:
+			note = "ICED UP: SLAM [E] OR VENT [R]"
+		GameTypes.MovementState.MORTAL_DEPOWERED:
+			note = "REACH YOUR POWER CORE"
+	if hero.is_tethered():
+		note = "HARPOONED: ROLL [ALT]"
+	elif combat.is_overdriven():
+		note = "STORM-CHARGED 150%" if combat.is_storm_charged() else "OVERDRIVE"
+	if not note.is_empty():
+		_text(c + Vector2(0, 92), note, 17, Color(hot, 0.7 + 0.3 * sin(_time * 9.0)), HORIZONTAL_ALIGNMENT_CENTER)
+
+
+func _draw_boss() -> void:
+	var width: float = minf(720.0, size.x * 0.5)
+	var at: Vector2 = Vector2((size.x - width) * 0.5, 122.0)
+	var rising: bool = boss_phase == GameTypes.BossPhase.EARLY_RISING
+	_text(Vector2(size.x * 0.5, at.y - 8), boss_name.to_upper(), 20, BONE, HORIZONTAL_ALIGNMENT_CENTER)
+	_bar(at, Vector2(width, 14), boss_hp / boss_max, RED, _boss_lag, 10)
+	for i: int in 4:
+		var pip: Vector2 = Vector2(size.x * 0.5 + (i - 1.5) * 26.0, at.y + 30)
+		if i < boss_plates:
+			_diamond(pip, 7.0, TEAL, 3.0)
+		else:
+			_diamond(pip, 7.0, Color(BONE, 0.2), 1.5)
+	if not second_boss.is_empty():
+		_text(Vector2(at.x + width, at.y + 34), str(second_boss[0]).to_upper(), 13, DIM, HORIZONTAL_ALIGNMENT_RIGHT)
+		_bar(Vector2(at.x + width - 220.0, at.y + 40), Vector2(216, 6), float(second_boss[1]), RED)
+	if meltdown > 0.0 and not rising:
+		_text(Vector2(size.x * 0.5, at.y + 66), "MELTDOWN %d" % ceili(meltdown), 28, Color(RED, 0.75 + 0.25 * sin(_time * 7.0)), HORIZONTAL_ALIGNMENT_CENTER)

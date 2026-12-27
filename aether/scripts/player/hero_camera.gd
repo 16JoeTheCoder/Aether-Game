@@ -1,0 +1,112 @@
+class_name HeroCamera
+extends Node3D
+
+## Over-the-shoulder camera. The spring arm only ever collides with terrain and structures (mask 3).
+
+const MOUSE_SENSITIVITY: float = 0.0024
+const PITCH_LIMIT: float = 1.22
+
+var _arm: SpringArm3D
+var _camera: Camera3D
+var _yaw: float = 0.0
+var _pitch: float = -0.12
+var _trauma: float = 0.0
+var _roll: float = 0.0
+var _length: float = 3.8
+var _fov: float = 75.0
+var _fov_goal: float = 75.0
+var _bank_goal: float = 0.0
+var _shoulder: Vector3 = Vector3(0.85, 1.75, 0)
+
+
+func _ready() -> void:
+	top_level = true
+	var shoulder: Array = GameConfig.list("hero_iron_man.camera.shoulder_offset")
+	if shoulder.size() == 3:
+		_shoulder = Vector3(float(shoulder[0]), float(shoulder[1]), float(shoulder[2]))
+	_arm = SpringArm3D.new()
+	_arm.collision_mask = 1 | 2
+	var probe: SphereShape3D = SphereShape3D.new()
+	probe.radius = 0.25
+	_arm.shape = probe
+	_length = GameConfig.num("hero_iron_man.camera.spring_arm_length_ground", 3.8)
+	_arm.spring_length = _length
+	var parent_body: CollisionObject3D = get_parent() as CollisionObject3D
+	if parent_body != null:
+		_arm.add_excluded_object(parent_body.get_rid())
+	add_child(_arm)
+	_camera = Camera3D.new()
+	_camera.fov = GameConfig.num("hero_iron_man.camera.fov_base", 75.0)
+	_camera.far = 2600.0
+	_arm.add_child(_camera)
+
+
+func get_spring_arm() -> SpringArm3D:
+	return _arm
+
+
+func get_camera() -> Camera3D:
+	return _camera
+
+
+func activate() -> void:
+	_camera.make_current()
+
+
+func add_shake(strength: float) -> void:
+	_trauma = minf(1.0, _trauma + strength)
+
+
+func get_yaw() -> float:
+	return _yaw
+
+
+func set_yaw(yaw: float) -> void:
+	_yaw = yaw
+
+
+func get_yaw_basis() -> Basis:
+	return Basis(Vector3.UP, _yaw)
+
+
+func get_aim_direction() -> Vector3:
+	return -(Basis(Vector3.UP, _yaw) * Basis(Vector3.RIGHT, _pitch)).z
+
+
+func rotate_look(relative: Vector2) -> void:
+	_yaw = wrapf(_yaw - relative.x * MOUSE_SENSITIVITY, -PI, PI)
+	_pitch = clampf(_pitch - relative.y * MOUSE_SENSITIVITY, -PITCH_LIMIT, PITCH_LIMIT)
+
+
+## The controller reports the movement state each physics tick.
+func follow(state: int, bank: float, delta: float) -> void:
+	var length_key: String = "spring_arm_length_ground"
+	var fov_key: String = "fov_base"
+	if state == GameTypes.MovementState.FLIGHT_BOOST:
+		length_key = "spring_arm_length_boost"
+		fov_key = "fov_boost"
+	elif state == GameTypes.MovementState.HOVER or state == GameTypes.MovementState.FLIGHT_CRUISE:
+		length_key = "spring_arm_length_flight"
+	var ease_in: float = 1.0 - exp(-5.0 * delta)
+	_length = lerpf(_length, GameConfig.num("hero_iron_man.camera." + length_key, 4.0), ease_in)
+	_fov_goal = GameConfig.num("hero_iron_man.camera." + fov_key, 75.0)
+	_bank_goal = bank * GameConfig.num("hero_iron_man.camera.banking_lag_weight", 0.14)
+	_arm.spring_length = _length
+
+
+## Placed once per drawn frame on the hero's smoothed position, so looking and moving never step with the physics tick.
+## `bank` leans the horizon slightly; hero pitch and roll never reach the camera.
+func _process(delta: float) -> void:
+	var hero: Node3D = get_parent() as Node3D
+	if hero == null or not _camera.current:
+		return
+	var ease_in: float = 1.0 - exp(-5.0 * delta)
+	_fov = lerpf(_fov, _fov_goal, ease_in)
+	_roll = lerpf(_roll, _bank_goal, ease_in)
+	_trauma = maxf(0.0, _trauma - delta * 1.4)
+	var yaw_basis: Basis = get_yaw_basis()
+	global_transform = Transform3D(yaw_basis * Basis(Vector3.RIGHT, _pitch), hero.get_global_transform_interpolated().origin + yaw_basis * _shoulder)
+	_camera.fov = _fov
+	var shake: float = _trauma * _trauma
+	var t: float = Time.get_ticks_msec() * 0.001
+	_camera.rotation = Vector3(sin(t * 47.0) * 0.03 * shake, sin(t * 39.0 + 1.7) * 0.03 * shake, _roll + sin(t * 53.0 + 0.6) * 0.04 * shake)

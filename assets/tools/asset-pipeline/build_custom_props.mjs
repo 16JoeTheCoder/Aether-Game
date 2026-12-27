@@ -13,6 +13,8 @@ import { Part, V, norm, rng, shade, basisY, icosphere, bounds, writeProp, DEG } 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ASSETS = path.resolve(HERE, '..', '..');
 const OUT = path.join(ASSETS, 'models', 'custom');
+/** Parts that several characters wear live apart from the world props. */
+const SHARED = new Set(['storm_hammer', 'storm_axe', 'storm_mantle_halo', 'prism_obelisk_shield', 'glowing_armor_plate', 'rift_crystal_cluster', 'storm_crown', 'archon_robe', 'archon_mantle', 'archon_sleeve']);
 
 const C = {
   gun: '#3a3f4a', graphite: '#20242b', steel: '#9aa4b4', brass: '#d9a840', crimson: '#c2262e',
@@ -24,6 +26,26 @@ const C = {
 const facets = (hex, k = 0.28) => (f) => ((f.side ?? f.i) % 2 ? hex : shade(hex, k));
 const square = (w, h) => [[-w, -h], [w, -h], [w, h], [-w, h]];
 const polar = (r, deg, y = 0) => [r * Math.sin(deg * DEG), y, r * Math.cos(deg * DEG)];
+
+/** Double-ground blade between an inner spine and a cutting edge. Rows: [inner, ridge, edge], each [x, y]. */
+function blade(p, rows, thick, colors) {
+  const loops = rows.map(([i, m, o]) => [[...i, thick], [...m, thick * 0.62], [...o, 0], [...m, -thick * 0.62], [...i, -thick]]);
+  const tris = [];
+  for (let l = 0; l + 1 < loops.length; l += 1) for (let k = 0; k < 5; k += 1) {
+    const n = (k + 1) % 5;
+    tris.push([loops[l][k], loops[l][n], loops[l + 1][n]], [loops[l][k], loops[l + 1][n], loops[l + 1][k]]);
+  }
+  for (let k = 1; k < 4; k += 1) { tris.push([loops[0][0], loops[0][k + 1], loops[0][k]], [loops.at(-1)[0], loops.at(-1)[k], loops.at(-1)[k + 1]]); }
+  const near = (q, a, b) => { // is the point beyond the ridge?
+    let best = Infinity, out = false;
+    for (const [i, m, o] of rows) for (const [c, isOut] of [[[(i[0] + m[0]) / 2, (i[1] + m[1]) / 2], false], [[(m[0] + o[0]) / 2, (m[1] + o[1]) / 2], true]]) {
+      const d = Math.hypot(q[0] - c[0], q[1] - c[1]);
+      if (d < best) { best = d; out = isOut; }
+    }
+    return out ? a : b;
+  };
+  p.solid(tris, (f) => near(f.c, colors[1], colors[0]), {}, 'blade');
+}
 
 const PROPS = {
   crystal_cluster() {
@@ -468,6 +490,193 @@ const PROPS = {
     }
     return [p];
   },
+  // ---- shared character attachments (models/shared_attachments) ----
+  /** Tempest's maul: two bell mouths on one waist, wound with copper. Grip at the origin, head up +Y. */
+  storm_hammer() {
+    const p = new Part('storm_hammer');
+    const y = 0.74;
+    p.tube({ points: [[0, -0.3, 0], [0, y - 0.1, 0]], radii: 0.026, seg: 8, phase: 22.5, color: C.graphite });
+    for (let i = 0; i < 9; i += 1) p.ring({ R: 0.026, section: [[-0.004, -0.016], [0.01, -0.01], [0.01, 0.01], [-0.004, 0.016]], seg: 8, at: [0, -0.2 + i * 0.05, 0], rot: [9, 0, 0], color: i % 2 ? '#4a3527' : '#5d4431' });
+    p.lathe({ profile: [[0.02, -0.4], [0.05, -0.35], [0.045, -0.3], [0.03, -0.28]], seg: 6, color: facets('#8f7038', 0.2) });
+    const bell = { rot: [0, 0, 90], at: [0, y, 0] };
+    p.lathe({ ...bell, seg: 12, profile: [[0.13, -0.31], [0.2, -0.31], [0.205, -0.27], [0.165, -0.21], [0.13, -0.1], [0.12, 0], [0.13, 0.1], [0.165, 0.21], [0.205, 0.27], [0.2, 0.31], [0.13, 0.31]],
+      color: (f) => ([0, 2, 7, 9].includes(f.band) ? '#7f8896' : [1, 8].includes(f.band) ? '#8f7038' : f.side % 2 ? C.gun : shade(C.gun, 0.12)) });
+    for (const s of [-1, 1]) {
+      p.lathe({ rot: [0, 0, 90], at: [s * 0.305, y, 0], seg: 12, profile: [[0.115, -0.012], [0.115, 0.012]], color: C.cyan });
+      for (const x of [0.05, 0.085]) p.ring({ rot: [0, 0, 90], at: [s * x, y, 0], R: 0.128, section: [[-0.02, -0.013], [0.016, -0.009], [0.016, 0.009], [-0.02, 0.013]], seg: 12, color: '#7d4426' });
+    }
+    p.ring({ ...bell, R: 0.126, section: [[-0.02, -0.02], [0.012, -0.014], [0.012, 0.014], [-0.02, 0.02]], seg: 12, color: C.cyan });
+    p.lathe({ profile: [[0.055, y - 0.19], [0.075, y - 0.13], [0.06, y - 0.09]], seg: 8, color: '#8f7038' });
+    p.lathe({ profile: [[0.05, y + 0.1], [0.045, y + 0.16], [0.018, y + 0.18], [0, y + 0.3]], seg: 6, color: facets('#8f7038', 0.25) });
+    return [p];
+  },
+
+  /** The Stormcrown: Tempest's maul reforged. One old bell mouth stays as the poll, a storm-cut blade grew out of the
+   *  other side. The Crown node (second blade, circlet, spark rods) shows in Act 3. Grip at the origin, head up +Y. */
+  storm_axe() {
+    const gold = '#c79a3c', goldD = '#8f6a24', steel = '#8e9bab', dark = '#2c3440';
+    const p = new Part('storm_axe');
+    const y = 0.78;
+    p.tube({ points: [[0, -0.52, 0], [0, 0.1, 0], [0, 1.02, 0]], radii: [0.026, 0.03, 0.026], seg: 8, phase: 22.5, color: (f) => (f.i % 4 < 2 ? C.graphite : '#2b2f38') });
+    for (let i = 0; i < 9; i += 1) p.ring({ R: 0.03, section: [[-0.004, -0.016], [0.009, -0.01], [0.009, 0.01], [-0.004, 0.016]], seg: 8, at: [0, -0.2 + i * 0.05, 0], rot: [i % 2 ? 10 : -10, 0, 0], color: i % 2 ? '#3a2a4a' : '#4c3860' });
+    for (const [h, r] of [[-0.27, 0.046], [0.27, 0.046], [0.5, 0.044]]) p.ring({ R: r - 0.008, section: [[-0.012, -0.022], [0.01, -0.012], [0.01, 0.012], [-0.012, 0.022]], seg: 8, at: [0, h, 0], color: gold });
+    p.lathe({ profile: [[0, -0.72], [0.045, -0.6], [0.028, -0.52], [0.04, -0.48], [0.028, -0.45]], seg: 6, color: facets(gold, 0.2) });
+    p.lathe({ profile: [[0.034, 0.32], [0.034, 0.46]], seg: 6, color: C.cyan });
+    // socket block that holds blade and poll, with a lit storm core
+    p.lathe({ profile: [[0.045, y - 0.24], [0.085, y - 0.17], [0.1, y], [0.085, y + 0.15], [0.05, y + 0.22]], seg: 8, phase: 22.5, color: (f) => (f.band === 0 || f.band === 3 ? gold : dark) });
+    for (const z of [-1, 1]) p.lathe({ rot: [90 * z, 0, 0], at: [0, y, z * 0.085], profile: [[0.062, 0], [0.05, 0.022], [0, 0.034]], seg: 6, color: C.cyan });
+    // old bell mouth as the poll
+    p.lathe({ rot: [0, 0, 90], at: [0, y, 0], seg: 12, profile: [[0.07, 0.06], [0.1, 0.13], [0.15, 0.2], [0.18, 0.26], [0.175, 0.3], [0.12, 0.3]], color: (f) => ([3, 4].includes(f.band) ? gold : f.band === 5 ? C.cyan : f.side % 2 ? C.gun : shade(C.gun, 0.12)) });
+    // the blade: high horn, long belly, hooked beard
+    blade(p, [
+      [[0.07, 0.94], [0.17, 1.12], [0.24, 1.3]],
+      [[0.07, 0.92], [0.27, 1.05], [0.41, 1.15]],
+      [[0.07, 0.88], [0.34, 0.95], [0.53, 0.99]],
+      [[0.07, 0.81], [0.37, 0.83], [0.585, 0.82]],
+      [[0.07, 0.74], [0.36, 0.7], [0.575, 0.64]],
+      [[0.07, 0.68], [0.31, 0.58], [0.5, 0.47]],
+      [[0.07, 0.64], [0.23, 0.5], [0.37, 0.33]],
+      [[0.07, 0.62], [0.17, 0.47], [0.24, 0.27]],
+    ], 0.042, [dark, steel]);
+    for (const z of [-1, 1]) {
+      // forked bolt let into the cheek, framed in gold
+      p.extrude({ poly: [[0.1, 0.83], [0.25, 0.9], [0.23, 0.835], [0.35, 0.86], [0.2, 0.745], [0.225, 0.8], [0.1, 0.75]], depth: 0.02, bevel: 0.004, at: [0, 0, z * 0.034], color: C.cyan });
+      p.tube({ points: [[0.08, 0.92, z * 0.04], [0.25, 1.0, z * 0.033], [0.32, 0.9, z * 0.031]], radii: 0.0095, seg: 4, color: gold });
+      p.tube({ points: [[0.08, 0.66, z * 0.04], [0.22, 0.59, z * 0.033], [0.32, 0.72, z * 0.031]], radii: 0.0095, seg: 4, color: gold });
+    }
+    p.lathe({ profile: [[0.04, y + 0.2], [0.05, y + 0.25], [0.02, y + 0.29], [0, y + 0.5]], seg: 6, color: facets(gold, 0.25) });
+
+    const crown = new Part('Crown');
+    // second, smaller blade over the poll
+    blade(crown, [
+      [[-0.07, 0.95], [-0.15, 1.09], [-0.2, 1.24]],
+      [[-0.07, 0.93], [-0.2, 1.04], [-0.34, 1.13]],
+      [[-0.07, 0.92], [-0.21, 1.0], [-0.42, 1.02]],
+      [[-0.07, 0.91], [-0.18, 0.96], [-0.45, 0.92]],
+    ], 0.03, [goldD, steel]);
+    crown.ring({ R: 0.1, section: [[-0.012, -0.02], [0.014, -0.014], [0.014, 0.014], [-0.012, 0.02]], seg: 10, at: [0, y + 0.23, 0], color: gold });
+    for (let a = 0; a < 360; a += 60) {
+      const at = polar(0.105, a + 30, y + 0.24), tip = polar(0.16, a + 30, y + 0.44);
+      crown.tube({ points: [at, V.add(V.mul(at, 0.5), V.mul(tip, 0.5)), tip], radii: [0.018, 0.015, 0.001], seg: 4, color: gold });
+      crown.ico({ r: 0.014, detail: 0, at: polar(0.118, a, y + 0.24), color: C.cyan });
+    }
+    for (const x of [0.62, 0.66]) crown.tube({ points: [[x - 0.12, 1.14, 0], [x - 0.02, 0.98, 0], [x, 0.8, 0], [x - 0.03, 0.62, 0], [x - 0.13, 0.42, 0]], radii: [0.001, 0.006, 0.008, 0.006, 0.001], seg: 4, color: C.cyan });
+    crown.tube({ points: [[0, -0.74, 0], [0.03, -0.8, 0], [0, -0.9, 0]], radii: [0.012, 0.02, 0.001], seg: 4, color: C.cyan });
+    return [p, crown];
+  },
+
+  /** Broken ring of lightning rods worn behind the head. Mount point at the origin, ring upright, facing -Z. */
+  storm_mantle_halo() {
+    const p = new Part('storm_mantle_halo');
+    const up = { rot: [90, 0, 0], at: [0, 0.42, 0] };
+    for (const [a0, a1] of [[-160, -98], [-92, -32], [-26, 26], [32, 92], [98, 160]]) p.ring({ ...up, R: 0.44, a0: a0 + 180, a1: a1 + 180, seg: 8, section: [[-0.022, -0.02], [0.022, -0.02], [0.03, 0.012], [-0.012, 0.02]], color: (f) => (f.side === 3 ? C.cyan : C.gun) });
+    for (const a of [-125, -95, -62, -29, 0, 29, 62, 95, 125]) {
+      const d = [Math.sin(a * DEG), Math.cos(a * DEG), 0], r = 0.6 + 0.2 * Math.cos(a * DEG) ** 2;
+      const pt = (k) => [d[0] * k, 0.42 + d[1] * k, 0];
+      p.tube({ points: [pt(0.41), pt(r - 0.1)], radii: [0.022, 0.011], seg: 5, color: '#8f7038' });
+      p.tube({ points: [pt(r - 0.1), pt(r - 0.07), pt(r)], radii: [0.012, 0.024, 0.003], seg: 5, color: C.cyan });
+    }
+    p.tube({ points: [[0, -0.04, 0], [0, 0.0, 0.02]], radii: [0.06, 0.04], seg: 6, color: C.graphite });
+    return [p];
+  },
+
+  /** Rift-Archon's floating ward: a cut prism held in black iron claws. Stands on the origin, 2.4 m. */
+  prism_obelisk_shield() {
+    const p = new Part('prism_obelisk_shield');
+    p.lathe({ profile: [[0, 0.1], [0.3, 0.62], [0.36, 1.5], [0.2, 2.0], [0, 2.4]], seg: 6, color: (f) => { const h = [C.magenta, C.violet, C.cyan, shade(C.cyan, 0.4)][f.band] ?? C.violet; return f.side % 2 ? h : shade(h, 0.25); } });
+    for (const a of [30, 150, 270]) {
+      p.tube({ points: [polar(0.1, a, 0.0), polar(0.42, a, 0.5), polar(0.46, a, 1.2), polar(0.3, a, 1.72)], radii: [0.03, 0.07, 0.055, 0.012], color: C.graphite });
+      p.box({ size: [0.1, 0.22, 0.05], bevel: 0.02, at: polar(0.49, a, 0.86), rot: [0, a, 0], color: C.magenta });
+    }
+    p.ring({ R: 0.43, section: [[-0.03, -0.04], [0.04, -0.02], [0.04, 0.02], [-0.03, 0.04]], seg: 12, at: [0, 0.56, 0], color: C.gun });
+    return [p];
+  },
+
+  /** Breakable weakpoint plate: overlapping chitin scutes over a lit seam. Faces -Z, centred, 0.9 x 0.8 m. */
+  glowing_armor_plate() {
+    const p = new Part('glowing_armor_plate');
+    p.extrude({ poly: [[-0.36, 0.2], [0.36, 0.2], [0.24, -0.28], [0, -0.4], [-0.24, -0.28]], depth: 0.07, bevel: 0.02, at: [0, 0, 0.03], color: C.magenta });
+    [[0.27, 0.46, 0.22], [0.05, 0.4, 0.23], [-0.18, 0.3, 0.22]].forEach(([y, w, h], i) => {
+      for (const s of [-1, 1]) p.extrude({ poly: [[s * 0.03, h * 0.5], [s * w, h * 0.62], [s * (w - 0.04), -h * 0.2], [s * w * 0.55, -h * 0.55], [s * 0.03, -h * 0.4]], depth: 0.1, bevel: 0.025, at: [0, y, -0.035 - i * 0.012], rot: [-8, s * 10, 0], color: (f) => (f.n[2] < -0.9 ? (i % 2 ? '#3b3145' : '#2b2434') : '#6a5a78') });
+    });
+    p.lathe({ rot: [-90, 0, 0], at: [0, 0.06, -0.06], profile: [[0.1, 0], [0.085, 0.05], [0, 0.1]], seg: 6, color: facets(C.magenta, 0.25) });
+    return [p];
+  },
+
+  /** Growth for shoulders, backs and arenas: shards fanned from one root at the origin. */
+  rift_crystal_cluster() {
+    const p = new Part('rift_crystal_cluster');
+    const shards = [[0, 0, 1.0, 0.12], [24, 40, 0.8, 0.1], [30, 160, 0.72, 0.09], [28, 280, 0.78, 0.095], [52, 90, 0.5, 0.075], [55, 215, 0.46, 0.07], [50, 335, 0.5, 0.07]];
+    for (const [tilt, yaw, h, r] of shards) p.lathe({ rot: [tilt, yaw, 0], profile: [[r * 0.6, -0.04], [r, h * 0.4], [r * 0.8, h * 0.74], [0, h]], seg: 5, color: (f) => { const c = ['#4a2350', C.magenta, shade(C.magenta, 0.4)][Math.max(0, f.band)] ?? C.magenta; return f.side % 2 ? c : shade(c, 0.18); } });
+    p.ico({ r: 0.17, detail: 1, scale: [1, 0.5, 1], color: facets('#2b2434', 0.12) });
+    return [p];
+  },
+  // ---- the Rift-Archon's regalia. Worn upright, front +Z like the body, origin at the bone. ----
+  /** Circlet with nine blades of gold and a rift shard floating in the middle. */
+  storm_crown() {
+    const gold = '#d2a24a', goldD = '#8f6a24', p = new Part('storm_crown');
+    p.ring({ R: 0.112, section: [[-0.01, -0.022], [0.01, -0.014], [0.014, 0.016], [-0.006, 0.024]], seg: 18, color: (f) => (f.seg % 2 ? gold : shade(gold, -0.15)) });
+    for (let i = 0; i < 9; i += 1) {
+      const a = i * 40, h = [0.34, 0.24, 0.29, 0.19, 0.24, 0.24, 0.19, 0.29, 0.24][i];
+      p.tube({ points: [polar(0.114, a, 0.0), polar(0.142, a, h * 0.45), polar(0.118, a, h)], radii: [0.02, 0.016, 0.001], seg: 4, color: (f) => (f.i % 2 ? gold : goldD) });
+      p.ico({ r: 0.012, detail: 0, at: polar(0.128, a + 20, 0.0), color: C.violet });
+    }
+    p.lathe({ profile: [[0, 0.1], [0.036, 0.2], [0.026, 0.28], [0, 0.4]], seg: 6, color: facets(C.magenta, 0.3) });
+    p.ico({ r: 0.026, detail: 0, at: [0, 0.03, 0.124], color: C.magenta });
+    return [p];
+  },
+
+  /** Long torn robe that hides the legs: white panels over void cloth, gold hems. Hangs from the pelvis. */
+  archon_robe() {
+    const white = '#cfc8ba', gold = '#b98a35', voidc = '#2a1840', p = new Part('archon_robe');
+    p.lathe({ scale: [1, 1, 0.82], seg: 20, profile: [[0.1, -1.36], [0.25, -1.1], [0.27, -0.75], [0.225, -0.35], [0.178, 0], [0.15, 0.14]], color: (f) => shade(voidc, f.side % 2 ? 0.08 : 0) });
+    // ten overlapping panels, front one long and lit, each with a gold hem
+    for (let i = 0; i < 10; i += 1) {
+      const a = i * 36, long = i === 0 ? -1.42 : i % 2 ? -1.02 : -1.22, w = i === 0 ? 0.085 : 0.078;
+      const row = (y, r, half) => [a - half, a + half].map((b) => { const q = polar(r, b, y); return [q[0], q[1], q[2] * 0.84]; });
+      const rows = [[0.08, 0.17, 24], [-0.3, 0.238, 21], [-0.72, 0.292, 18], [long * 0.86, 0.315, 13], [long, 0.3, 1.2]].map(([y, r, half]) => row(y, r, half * (w / 0.078)));
+      const inner = rows.map((r2) => r2.map((q) => [q[0] * 0.965, q[1], q[2] * 0.965]));
+      const tris = [];
+      for (let k = 0; k + 1 < rows.length; k += 1) {
+        const loopA = [rows[k][0], rows[k][1], inner[k][1], inner[k][0]], loopB = [rows[k + 1][0], rows[k + 1][1], inner[k + 1][1], inner[k + 1][0]];
+        for (let e = 0; e < 4; e += 1) { const n = (e + 1) % 4; tris.push([loopA[e], loopB[e], loopB[n]], [loopA[e], loopB[n], loopA[n]]); }
+      }
+      const cap = (r2, i2, turn) => { const q = [r2[0], r2[1], i2[1], i2[0]]; const t = [[q[0], q[1], q[2]], [q[0], q[2], q[3]]]; tris.push(...(turn ? t.map((x) => [x[0], x[2], x[1]]) : t)); };
+      cap(rows[0], inner[0], false); cap(rows.at(-1), inner.at(-1), true);
+      p.solid(tris, (f) => (f.c[1] < long * 0.86 ? gold : i === 0 && f.c[1] < -0.3 && f.c[1] > -0.75 ? shade(white, 0.15) : i % 2 ? white : shade(white, -0.12)), {}, 'panel');
+    }
+    p.ring({ R: 0.172, scale: [1, 1, 0.86], section: [[-0.02, -0.03], [0.02, -0.026], [0.024, 0.026], [-0.02, 0.03]], seg: 20, at: [0, 0.07, 0], color: gold });
+    p.lathe({ rot: [90, 0, 0], at: [0, 0.07, 0.155], seg: 8, profile: [[0.05, 0], [0.045, 0.02], [0.02, 0.026]], color: gold });
+    p.lathe({ rot: [90, 0, 0], at: [0, 0.07, 0.178], seg: 6, profile: [[0.024, 0], [0, 0.02]], color: C.magenta });
+    for (const y of [-0.2, -0.4, -0.6]) p.extrude({ poly: [[0, 0.06], [0.026, 0], [0, -0.06], [-0.026, 0]], depth: 0.016, at: [0, y, 0.2 + (-y) * 0.095], color: C.magenta });
+    return [p];
+  },
+
+  /** High fan collar and tiered shoulder plates. Origin at spine_03. */
+  archon_mantle() {
+    const white = '#d8d1c4', gold = '#b98a35', voidc = '#2a1840', p = new Part('archon_mantle');
+    p.ring({ R: 0.165, scale: [1.12, 1, 0.92], section: [[-0.06, 0.13], [0.04, 0.07], [0.045, 0.1], [-0.05, 0.165]], seg: 18, color: (f) => (f.side === 1 ? gold : white) });
+    for (const a of [-115, -140, -165, 165, 140, 115]) { // fan behind the head
+      const h = 0.62 - Math.abs(180 - Math.abs(a)) * 0.0042;
+      p.extrude({ poly: [[-0.045, 0], [0.045, 0], [0.075, h * 0.62], [0, h], [-0.075, h * 0.62]], depth: 0.022, bevel: 0.006, rot: [-14, a, 0], at: polar(0.15, a, 0.1), color: (f) => (Math.abs(f.n[1]) > 0.35 ? gold : f.i % 2 ? voidc : shade(voidc, 0.08)) });
+    }
+    for (const s of [-1, 1]) {
+      [[0.2, 0.165, 0.145, 10], [0.245, 0.125, 0.125, -8], [0.285, 0.075, 0.1, -26]].forEach(([x, y, r, tilt], k) => {
+        p.lathe({ rot: [0, 0, -s * (28 - tilt)], at: [s * x, y, -0.01], scale: [1, 1, 0.9], seg: 10, profile: [[r, -0.03], [r * 1.04, -0.012], [r * 0.86, 0.035], [r * 0.4, 0.07], [0, 0.08]], color: (f) => (f.band < 1 ? gold : shade(white, k * -0.08 + (f.side % 2) * 0.05)) });
+      });
+      p.tube({ points: [[s * 0.2, 0.2, -0.01], [s * 0.29, 0.34, -0.03], [s * 0.3, 0.5, -0.05]], radii: [0.03, 0.022, 0.001], seg: 4, color: gold });
+    }
+    p.extrude({ poly: [[-0.11, 0.07], [0.11, 0.07], [0.055, -0.09], [0, -0.17], [-0.055, -0.09]], depth: 0.03, bevel: 0.008, at: [0, 0.02, 0.145], rot: [-10, 0, 0], color: (f) => (Math.abs(f.n[2]) > 0.8 ? white : gold) });
+    p.lathe({ rot: [82, 0, 0], at: [0, 0.03, 0.158], seg: 6, profile: [[0.034, 0], [0.026, 0.016], [0, 0.03]], color: C.magenta });
+    return [p];
+  },
+
+  /** Open bell sleeve. +Y runs towards the shoulder. */
+  archon_sleeve() {
+    const white = '#cfc8ba', gold = '#b98a35', p = new Part('archon_sleeve');
+    p.lathe({ seg: 12, scale: [1, 1, 0.8], profile: [[0.02, -0.12], [0.13, -0.2], [0.14, -0.185], [0.095, -0.02], [0.062, 0.13], [0.05, 0.14]], color: (f) => (f.band === 1 ? gold : f.band <= 0 ? '#2a1840' : shade(white, (f.side % 2) * -0.1)) });
+    return [p];
+  },
 };
 
 const argv = process.argv.slice(2);
@@ -488,7 +697,7 @@ let failed = 0;
 for (const name of only.length ? only : Object.keys(PROPS)) {
   try {
     const parts = PROPS[name]();
-    const dir = path.join(OUT, name);
+    const dir = SHARED.has(name) ? path.join(ASSETS, 'models', 'shared_attachments', name) : path.join(OUT, name);
     fs.mkdirSync(dir, { recursive: true });
     const raw = path.join(dir, `${name}_raw.glb`);
     writeProp(raw, name, parts);

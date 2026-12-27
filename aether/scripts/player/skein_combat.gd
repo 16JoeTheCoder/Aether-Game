@@ -1,0 +1,509 @@
+class_name SkeinCombat
+extends HeroCombat
+
+## Skein's lines. Slot 1 snares and pins, slot 2 shocks and wires foes up as conductors, slot 3 sets traps.
+## Energy is line fluid: R changes the cartridge and snaps every line that still holds somebody.
+
+const HAND_CLIPS: Array[String] = ["web_shot", "jab", "web_shot", "cross"]
+const Q_HOLD_S: float = 0.28
+
+enum Dash { NONE, ZIP, WIND_UP, SLING }
+
+var _shots: int = 0
+var _dash: int = Dash.NONE
+var _dash_left: float = 0.0
+var _dash_way: Vector3 = Vector3.FORWARD
+var _dash_foe: Node3D
+var _dash_point: Vector3 = Vector3.ZERO
+var _struck: Array[Node3D] = []
+var _q_hold: float = -1.0
+var _sense_left: float = 0.0
+var _wire_tick: float = 0.0
+var _mines: Array[SkeinMine] = []
+var _blitzing: bool = false
+
+
+func _num(key: String, fallback: float) -> float:
+	return GameConfig.num("hero_skein." + key, fallback)
+
+
+func _rig() -> SkeinAnimator:
+	return _hero.get_animator() as SkeinAnimator
+
+
+## No reactor triangle: reflexes are her only stance.
+func _bonus(key: String, fallback: float) -> float:
+	if key == "shield_regen":
+		return 0.0
+	if is_sensing():
+		return {"speed_mult": 1.5, "weapon_mult": 1.25}.get(key, fallback)
+	return fallback
+
+
+func is_slamming() -> bool:
+	return super() or _dash != Dash.NONE
+
+
+func is_sensing() -> bool:
+	return _sense_left > 0.0
+
+
+func is_dashing() -> bool:
+	return _dash != Dash.NONE
+
+
+func cancel_slam() -> void:
+	super()
+	_dash = Dash.NONE
+
+
+func tick(delta: float, can_act: bool) -> void:
+	super(delta, can_act)
+	_run_dash(delta)
+	_run_wires(delta)
+	_run_sense(delta)
+	if _q_hold < 0.0:
+		return
+	if not can_act:
+		_q_hold = -1.0
+	elif not Input.is_action_pressed("ability_q"):
+		_q_hold = -1.0
+		zip_kick()
+	else:
+		_q_hold += delta
+		if _q_hold >= Q_HOLD_S:
+			_q_hold = -1.0
+			aerial_yank()
+
+
+func _exit_tree() -> void:
+	if is_sensing():
+		Engine.time_scale = 1.0
+
+
+func _use_weapon(_delta: float) -> void:
+	var primary: bool = Input.is_action_pressed("fire_repulsor") and _fire_cd <= 0.0 and _dash == Dash.NONE
+	var secondary: bool = Input.is_action_just_pressed("fire_missiles") and float(cooldowns["alt"]) <= 0.0
+	match weapon:
+		0:
+			if primary:
+				shoot_web()
+			if secondary:
+				throw_web_ball()
+		1:
+			if primary:
+				fire_taser()
+			if secondary:
+				wire_up()
+		2:
+			if primary:
+				set_mine()
+			if secondary:
+				cast_net()
+
+
+func _shoot_pose(clip: String, seconds: float) -> Vector3:
+	_shots += 1
+	_hero.face_aim(0.5)
+	_rpc_pose.rpc(clip, seconds)
+	return _rig().get_socket("palm_r" if _shots % 2 == 0 else "palm_l").global_position
+
+
+@rpc("any_peer", "call_local", "unreliable")
+func _rpc_pose(clip: String, seconds: float) -> void:
+	_hero.get_animator().play_once(clip, seconds)
+
+
+# --- Slot 1: impact webs -------------------------------------------------------------------------
+
+func shoot_web() -> void:
+	if not _spend(1.8):
+		return
+	_fire_cd = _num("web_interval_s", 0.12)
+	var hand: Vector3 = _shoot_pose(HAND_CLIPS[_shots % HAND_CLIPS.size()], 0.2)
+	VfxManager.sound("harpoon_fire", hand)
+	for aim: Vector3 in fan(hand, _hero.get_aim_direction()):
+		var hit: Dictionary = _hero.aim_ray(_num("web_range_m", 48.0), aim)
+		var end: Vector3 = hit.get("position", hand + aim * _num("web_range_m", 48.0))
+		_show("web", hand, end)
+		var target: Node = hit.get("collider") as Node
+		if target == null or not target.has_method("apply_damage"):
+			continue
+		PhysicsImpactBus.impact(target, _hero.get_peer_id(), _num("web_damage", 17.0) * _bonus("weapon_mult", 1.0), "impact_web", aim * 3.0, end)
+		afflict(target, "snare", _num("snare_s", 4.0))
+		if _augments.has(GameTypes.AugmentType.SYMBIOTE_IMPACT_WEBS):
+			_hero.heal(1.5)
+			for near: Node3D in Fx.near(get_tree(), &"enemies", end, 3.2):
+				if near != target:
+					_show("web", end, Fx.center(near))
+					PhysicsImpactBus.impact(near, _hero.get_peer_id(), 9.0, "impact_web", Vector3.ZERO, Fx.center(near))
+					afflict(near, "snare", 2.0)
+
+
+## A fist-sized ball of line: knocks one foe off its feet and glues it where it lands.
+func throw_web_ball() -> void:
+	if not _spend(14.0):
+		return
+	cooldowns["alt"] = _num("ball_cooldown_s", 2.4)
+	var hand: Vector3 = _shoot_pose("web_throw", 0.4)
+	var foe: Node3D = aimed_foe(_num("web_range_m", 48.0), 0.95)
+	var end: Vector3 = Fx.center(foe) if foe != null else _hero.get_aim_point(48.0)
+	_show("web", hand, end, 4.0)
+	_show("dome", end, Vector3.ZERO, 1.6)
+	if foe != null:
+		var aim: Vector3 = (end - hand).normalized()
+		PhysicsImpactBus.impact(foe, _hero.get_peer_id(), _num("ball_damage", 42.0), "web_ball", aim * _num("ball_impulse", 44.0) + Vector3.UP * 3.0, end)
+		afflict(foe, "snare", 5.0)
+		afflict(foe, "stun", 4.5)
+
+
+# --- Slot 2: taser webs --------------------------------------------------------------------------
+
+func fire_taser() -> void:
+	if not _spend(4.5):
+		return
+	_fire_cd = _num("taser_interval_s", 0.34)
+	var hand: Vector3 = _shoot_pose("web_shot", 0.3)
+	for aim: Vector3 in fan(hand, _hero.get_aim_direction()):
+		var hit: Dictionary = _hero.aim_ray(36.0, aim)
+		var target: Node3D = hit.get("collider") as Node3D
+		var end: Vector3 = hit.get("position", hand + aim * 36.0)
+		_show("web", hand, end)
+		_show("lightning", hand, end)
+		if target != null and target.is_in_group("enemies"):
+			chain(hand, target, 2, _num("taser_damage", 26.0) * _bonus("weapon_mult", 1.0), "taser_web", 8.0, _num("taser_stun_s", 0.7))
+		elif target != null and target.has_method("apply_damage"):
+			PhysicsImpactBus.impact(target, _hero.get_peer_id(), _num("taser_damage", 26.0), "taser_web", aim, end)
+
+
+## Wires a crowd up: for seven seconds they pass current on, hers and everybody else's.
+func wire_up() -> void:
+	if not _spend(18.0):
+		return
+	cooldowns["alt"] = _num("conduct_cooldown_s", 5.0)
+	var hand: Vector3 = _shoot_pose("web_throw", 0.4)
+	var foe: Node3D = aimed_foe(36.0, 0.92)
+	var at: Vector3 = foe.global_position if foe != null else _hero.get_aim_point(36.0)
+	_show("web", hand, at + Vector3.UP, 2.0)
+	for near: Node3D in Fx.near(get_tree(), &"enemies", at, 7.0):
+		_show("web", at + Vector3.UP, Fx.center(near))
+		afflict(near, "conduct", _num("conduct_s", 7.0))
+		afflict(near, "stun", 0.8)
+
+
+func _run_wires(delta: float) -> void:
+	_wire_tick -= delta
+	if _wire_tick > 0.0 or not _hero.is_local():
+		return
+	_wire_tick = 0.6
+	var wired: Array[Node3D] = []
+	for foe: Node3D in Fx.near(get_tree(), &"enemies", _hero.global_position, 70.0):
+		if bool(foe.call("is_conducting")):
+			wired.append(foe)
+	for i: int in wired.size():
+		var a: Vector3 = Fx.center(wired[i])
+		if i > 0 and a.distance_to(Fx.center(wired[i - 1])) < 14.0:
+			_show("lightning", Fx.center(wired[i - 1]), a)
+		PhysicsImpactBus.impact(wired[i], _hero.get_peer_id(), 7.0 * minf(4.0, wired.size()), "taser_web", Vector3.ZERO, a)
+
+
+# --- Slot 3: traps -------------------------------------------------------------------------------
+
+func set_mine() -> void:
+	if not _spend(10.0):
+		return
+	_fire_cd = 0.6
+	_shoot_pose("web_throw", 0.35)
+	_mines = _mines.filter(func(m: Variant) -> bool: return is_instance_valid(m))
+	if _mines.size() >= int(_num("mine_max", 4.0)):
+		_mines.pop_front().queue_free()
+	var hit: Dictionary = _hero.aim_ray(30.0)
+	_rpc_mine.rpc(hit.get("position", _hero.ground_point(_hero.get_aim_point(16.0))), hit.get("normal", Vector3.UP))
+
+
+@rpc("any_peer", "call_local", "reliable")
+func _rpc_mine(at: Vector3, normal: Vector3) -> void:
+	var mine: SkeinMine = SkeinMine.new()
+	mine.setup(_hero)
+	_hero.get_parent().add_child(mine)
+	var side: Vector3 = normal.cross(Vector3.RIGHT if absf(normal.x) < 0.8 else Vector3.FORWARD).normalized()
+	mine.global_transform = Transform3D(Basis(side, normal, side.cross(normal)), at)
+	_mines.append(mine)
+	VfxManager.sound("build_snap", at)
+
+
+## Ropes the two closest foes and pulls them together hard enough to splat on each other.
+func spring_mine(mine: SkeinMine) -> void:
+	var at: Vector3 = mine.global_position
+	mine.queue_free()
+	var foes: Array[Node3D] = Fx.near(get_tree(), &"enemies", at, 12.0)
+	foes.sort_custom(func(a: Node3D, b: Node3D) -> bool: return a.global_position.distance_squared_to(at) < b.global_position.distance_squared_to(at))
+	_show("ring", at + Vector3.UP * 0.4, Vector3.ZERO, 5.0)
+	VfxManager.sound("harpoon_hit", at)
+	var damage: float = _num("mine_damage", 85.0)
+	if foes.size() < 2:
+		if foes.size() == 1:
+			PhysicsImpactBus.impact(foes[0], _hero.get_peer_id(), damage, "web_mine", Vector3.UP * 26.0, Fx.center(foes[0]))
+		return
+	var a: Vector3 = Fx.center(foes[0])
+	var b: Vector3 = Fx.center(foes[1])
+	_show("web", a, b, 3.0)
+	var pull: Vector3 = (b - a).normalized() if a.distance_to(b) > 0.2 else Vector3.RIGHT
+	PhysicsImpactBus.impact(foes[0], _hero.get_peer_id(), damage, "web_mine", pull * 30.0, a)
+	PhysicsImpactBus.impact(foes[1], _hero.get_peer_id(), damage, "web_mine", pull * -30.0, b)
+	for i: int in range(2, foes.size()):
+		afflict(foes[i], "snare", 3.0)
+
+
+func cast_net() -> void:
+	if not _spend(20.0):
+		return
+	cooldowns["alt"] = _num("net_cooldown_s", 4.0)
+	var hand: Vector3 = _shoot_pose("web_throw", 0.45)
+	var reach: float = _num("net_range_m", 17.0)
+	var aim: Vector3 = _hero.get_aim_direction()
+	for ray: int in 9:
+		_show("web", hand, hand + aim.rotated(Vector3.UP, (ray - 4) * 0.14) * reach)
+	for foe: Node3D in Fx.near(get_tree(), &"enemies", _hero.global_position, reach):
+		if aim.dot((Fx.center(foe) - hand).normalized()) > 0.78:
+			_show("web", hand, Fx.center(foe), 1.6)
+			afflict(foe, "snare", 5.0)
+			afflict(foe, "stun", 2.0)
+			PhysicsImpactBus.impact(foe, _hero.get_peer_id(), 20.0, "splitter_net", Vector3.DOWN * 4.0, Fx.center(foe))
+
+
+# --- Q, E, R, Z ----------------------------------------------------------------------------------
+
+## Q: a tap zips in feet first, holding it pulls the target over instead.
+func ability_q() -> void:
+	if float(cooldowns["q"]) <= 0.0:
+		_q_hold = 0.0
+
+
+func zip_kick() -> void:
+	if not _spend(8.0) or not _ready_for("q", _num("zip_cooldown_s", 2.5)):
+		return
+	var reach: float = _num("zip_range_m", 42.0)
+	_dash_foe = aimed_foe(reach, 0.93)
+	_dash_point = Fx.center(_dash_foe) if _dash_foe != null else _hero.get_aim_point(reach)
+	_dash = Dash.ZIP
+	_dash_left = 1.1
+	_struck.clear()
+	_hero.release_harpoon()
+	_show("web", _rig().get_socket("palm_r").global_position, _dash_point, 1.5)
+	_rpc_pose.rpc("slam_dive", 0.6)
+	VfxManager.sound("harpoon_fire", _hero.global_position)
+
+
+## Pulls the thing under the crosshair in: friends without a suit first, then loose cores, then foes.
+func aerial_yank() -> bool:
+	if not _ready_for("q", _num("zip_cooldown_s", 2.5)):
+		return false
+	var hand: Vector3 = _shoot_pose("web_yank", 0.45)
+	var reach: float = _num("yank_range_m", 45.0)
+	var rescue: bool = _augments.has(GameTypes.AugmentType.RAPID_RESCUE_SLINGSHOT)
+	var aim: Vector3 = _hero.get_aim_direction()
+	for group: StringName in [&"heroes", &"tractorable"]:
+		for loose: Node3D in Fx.near(get_tree(), group, _hero.global_position, reach):
+			var to: Vector3 = Fx.center(loose) - hand
+			var wanted: bool = loose is RigidBody3D if group == &"tractorable" else loose != _hero and not bool(loose.call("is_armored")) and not bool(loose.call("is_eliminated"))
+			if not wanted or to.normalized().dot(aim) < (0.2 if rescue and group == &"heroes" else 0.94):
+				continue
+			_show("web", hand, Fx.center(loose), 1.5)
+			var pull: Vector3 = -to.normalized() * clampf(to.length() * 1.6, 14.0, 46.0) + Vector3.UP * 7.0
+			NetProtocol.request_tractor_grab.rpc_id(1, loose.get_path(), true, pull)
+			if rescue and group == &"heroes":
+				loose.rpc("field_revive")
+			return true
+	var foe: Node3D = aimed_foe(reach, 0.94)
+	if foe != null and foe.has_method("on_yanked"):
+		_show("web", hand, Fx.center(foe), 3.0)
+		foe.rpc_id(1, "on_yanked", _hero.get_peer_id())
+		return true
+	if foe == null or foe.is_in_group("boss"):
+		return false
+	_show("web", hand, Fx.center(foe), 1.5)
+	var way: Vector3 = (_hero.global_position + Vector3.UP - Fx.center(foe)).normalized()
+	PhysicsImpactBus.impact(foe, _hero.get_peer_id(), 30.0, "aerial_yank", way * 34.0, Fx.center(foe))
+	afflict(foe, "snare", 3.0)
+	return true
+
+
+## E: two lines, one catapult. Winds up for a blink and flies feet first through everything in the way.
+func ability_e() -> void:
+	if not _spend(16.0) or not _ready_for("e", _num("sling_cooldown_s", 5.0)):
+		return
+	_dash = Dash.WIND_UP
+	_dash_left = 0.26
+	_dash_way = _hero.get_aim_direction()
+	_struck.clear()
+	var side: Vector3 = _hero.get_camera_rig().get_yaw_basis().x
+	for s: float in [-1.0, 1.0]:
+		_show("web", _rig().get_socket("palm_r" if s > 0.0 else "palm_l").global_position, _hero.global_position + _dash_way * 13.0 + side * s * 6.0 + Vector3.UP * 4.0, 2.0)
+	if _augments.has(GameTypes.AugmentType.TRIPLE_TETHER_WRECKING_BALL):
+		_show("web", _chest(), _hero.global_position + _dash_way * 13.0 + Vector3.UP * 9.0, 2.0)
+	_rpc_pose.rpc("wall_cling", 0.26)
+	VfxManager.sound("harpoon_fire", _hero.global_position)
+
+
+func _run_dash(delta: float) -> void:
+	if _dash == Dash.NONE:
+		return
+	_dash_left -= delta
+	_hero.face_aim(0.2)
+	match _dash:
+		Dash.WIND_UP:
+			_hero.velocity = -_dash_way * 9.0 + Vector3.UP * 3.0
+			if _dash_left <= 0.0:
+				_dash = Dash.SLING
+				_dash_left = 1.0
+				_rpc_pose.rpc("slam_dive", 1.0)
+				VfxManager.sound("sonic_boom", _hero.global_position)
+		Dash.SLING:
+			_hero.velocity = _dash_way * _num("sling_speed", 54.0)
+			_ram(3.2)
+			if _dash_left <= 0.0 or ((_hero.is_on_floor() or _hero.is_on_wall()) and _dash_left < 0.92):
+				_dash = Dash.NONE
+				var heavy: bool = _augments.has(GameTypes.AugmentType.TRIPLE_TETHER_WRECKING_BALL)
+				_hero.velocity = _dash_way * 8.0 + Vector3.UP * 9.0
+				_shockwave(7.0 * (1.6 if heavy else 1.0), _num("sling_damage", 120.0) * (1.5 if heavy else 1.0), 30.0)
+		Dash.ZIP:
+			if is_instance_valid(_dash_foe):
+				_dash_point = Fx.center(_dash_foe)
+			var to: Vector3 = _dash_point - (_hero.global_position + Vector3.UP)
+			_hero.velocity = to.normalized() * _num("zip_speed", 58.0)
+			if to.length() > 2.4 and _dash_left > 0.0 and not (_dash_left < 0.9 and _hero.is_on_wall()):
+				return
+			_dash = Dash.NONE
+			_hero.velocity = to.normalized() * 6.0 + Vector3.UP * 10.0
+			if is_instance_valid(_dash_foe) and to.length() < 5.0:
+				_show("dome", _dash_point, Vector3.ZERO, 1.8)
+				_hero.get_camera_rig().add_shake(0.3)
+				PhysicsImpactBus.impact(_dash_foe, _hero.get_peer_id(), _num("zip_damage", 70.0) * _bonus("weapon_mult", 1.0), "zip_kick", to.normalized() * 34.0 + Vector3.UP * 5.0, _dash_point)
+
+
+## Everything the slingshot flies through is thrown ahead fast enough to splat.
+func _ram(reach: float) -> void:
+	for foe: Node3D in Fx.near(get_tree(), &"enemies", _hero.global_position, reach):
+		if not _struck.has(foe):
+			_struck.append(foe)
+			PhysicsImpactBus.impact(foe, _hero.get_peer_id(), _num("sling_damage", 120.0) * 0.5, "double_tether", _dash_way * _num("sling_impulse", 38.0) + Vector3.UP * 4.0, Fx.center(foe))
+
+
+## R: new cartridge, and every line that still holds a foe snaps with a bang.
+func refresh() -> void:
+	if not _ready_for("r", _num("reload_cooldown_s", 4.0)):
+		return
+	energy = minf(energy_cap(), energy + 60.0)
+	_hero.break_stall()
+	_rpc_pose.rpc("web_yank", 0.3)
+	VfxManager.sound("build_snap", _hero.global_position)
+	snap_lines()
+
+
+func snap_lines() -> int:
+	var snapped: int = 0
+	for foe: Node3D in Fx.near(get_tree(), &"enemies", _hero.global_position, 60.0):
+		if not bool(foe.call("is_snared")):
+			continue
+		snapped += 1
+		var at: Vector3 = Fx.center(foe)
+		_show("dome", at, Vector3.ZERO, 2.2)
+		_show("spark", at, Vector3.UP)
+		afflict(foe, "release", 0.0)
+		PhysicsImpactBus.impact(foe, _hero.get_peer_id(), _num("snap_damage", 45.0) * (2.0 if bool(foe.call("is_held")) else 1.0), "snap_line", Vector3.UP * 11.0, at)
+	return snapped
+
+
+## Z: six seconds in which nothing touches her. Alone, the whole world slows down for it.
+func cycle_stance() -> void:
+	if not _ready_for("z", _num("sense_cooldown_s", 18.0)):
+		return
+	_sense_left = _num("sense_s", 6.0)
+	_rpc_sense.rpc(true)
+	_rpc_pose.rpc("sense", 0.4)
+	_show("ring", _hero.global_position + Vector3.UP, Vector3.ZERO, 14.0)
+
+
+@rpc("any_peer", "call_local", "reliable")
+func _rpc_sense(active: bool) -> void:
+	_rig().set_sense(active)
+
+
+func _run_sense(delta: float) -> void:
+	if not is_sensing():
+		return
+	var alone: bool = multiplayer.multiplayer_peer is OfflineMultiplayerPeer
+	_sense_left -= delta / maxf(0.1, Engine.time_scale)
+	if _sense_left <= 0.0:
+		_sense_left = 0.0
+		_rpc_sense.rpc(false)
+		if alone:
+			Engine.time_scale = 1.0
+	elif alone and is_equal_approx(Engine.time_scale, 1.0):
+		Engine.time_scale = _num("sense_time_scale", 0.55)
+
+
+func _finisher_title() -> String:
+	return "PENDULUM PILEDRIVER"
+
+
+func _finisher_line() -> String:
+	return "Up, over, and straight down"
+
+
+# --- X: Kinetic Web-Blitz ------------------------------------------------------------------------
+
+func start_beam() -> void:
+	if _blitzing or not (_hero.get_origin_tier() == GameTypes.OriginTier.OMEGA_SUIT or _supercharged):
+		return
+	var marks: Array[Node3D] = pick_blitz_targets()
+	if marks.is_empty() or (not _supercharged and not _spend(45.0)):
+		return
+	_supercharged = false
+	_blitzing = true
+	Fx.spike(get_tree(), "web_blitz")
+	_hero.velocity = Vector3.UP * 16.0
+	_rpc_pose.rpc("blitz_dash", 0.5)
+	for i: int in marks.size():
+		get_tree().create_timer(0.12 + i * 0.09).timeout.connect(_ricochet.bind(marks, i))
+	get_tree().create_timer(0.3 + marks.size() * 0.09).timeout.connect(_loom_flurry)
+
+
+## Up to twelve marks within 40 m, nearest first. A titan takes every line the crowd leaves over.
+func pick_blitz_targets() -> Array[Node3D]:
+	var limit: int = int(_num("blitz_targets", 12.0))
+	var from: Vector3 = _hero.global_position
+	var marks: Array[Node3D] = Fx.near(get_tree(), &"enemies", from, _num("blitz_range_m", 40.0))
+	marks.sort_custom(func(a: Node3D, b: Node3D) -> bool: return a.global_position.distance_squared_to(from) < b.global_position.distance_squared_to(from))
+	marks = marks.slice(0, limit)
+	var titan: Node3D = Fx.nearest(get_tree(), &"boss", from, _num("blitz_range_m", 40.0))
+	while titan != null and marks.size() < limit:
+		marks.append(titan)
+	return marks
+
+
+func _ricochet(marks: Array[Node3D], index: int) -> void:
+	if not is_inside_tree() or not is_instance_valid(marks[index]) or not marks[index].is_inside_tree():
+		return
+	var at: Vector3 = Fx.center(marks[index])
+	var from: Vector3 = _rig().get_socket("palm_r").global_position
+	if index > 0 and is_instance_valid(marks[index - 1]) and marks[index - 1] != marks[index]:
+		from = Fx.center(marks[index - 1])
+	_show("web", from, at, 3.0)
+	_show("dome", at, Vector3.ZERO, 1.5)
+	VfxManager.sound("harpoon_hit", at)
+	PhysicsImpactBus.impact(marks[index], _hero.get_peer_id(), _num("blitz_damage", 130.0), "web_blitz", (at - from).normalized() * 22.0, at, Vector3.UP, false, true)
+
+
+func _loom_flurry() -> void:
+	_blitzing = false
+	if not is_inside_tree():
+		return
+	_rig().flurry(0.8)
+	_rpc_pose.rpc("cross", 0.8)
+	for beat: int in 5:
+		get_tree().create_timer(beat * 0.14).timeout.connect(func() -> void:
+			if is_inside_tree():
+				_show("ring", _hero.global_position + Vector3.UP, Vector3.ZERO, 7.0)
+				Fx.blast(get_tree(), _foes(), _hero.global_position, 7.0, 60.0, 14.0, _hero.get_peer_id(), "loom_flurry"))

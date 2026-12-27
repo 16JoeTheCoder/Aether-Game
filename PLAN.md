@@ -56,3 +56,45 @@ Full evidence: `iron_aether_swarm_pack\pass1_assets\PASS1A_VERIFY_REPORT.md`.
 Visual: iron_man flight_boost, jarvis prism_deploy_spread, _reports imp native, and gap props power_core, arc_turret, crystal_cluster all inspected: PASS.
 
 Caveats: batch 4 is 377 SYNCED / 22 RETIRED (backlog said 390 / 9; explained above in this file). Not run: optional FBX import test, in-game smoke_test scene.
+
+## Build v3 - Pass 1B: playable game, three heroes, three titans (2026-12-27)
+
+Everything runs: lobby, island, building, director, companion, boss, last stand, victory. Visible names are originals; contract ids are internal.
+
+| Character | Exact source (under `assets/fresh untouched assets/3D Models/`) | Made for it |
+| :--- | :--- | :--- |
+| Hero 1 Petrel | custom, UAL rig (`build_petrel.mjs`) | - |
+| Hero 2 Tempest | `Universal Base Characters/.../Superhero_Male_FullBody.gltf`, `Hair_Beard` | plates, `storm_hammer`, `storm_axe`, `storm_mantle_halo` |
+| Hero 3 Skein | `Universal Base Characters/Base Characters/Godot - UE/Superhero_Female_FullBody.gltf`; `Modular Character Outfits - Fantasy/Exports/glTF (Godot-Unreal)/Modular Parts/Female_Ranger_{Head_Hood,Feet_Boots,Feet_Kneepads,Arms_Bracer}.gltf` | `wrist_spinneret`, `chest_emblem`, `loom_leg` |
+| Boss 1 Ashen Colossus | custom (`build_colossus.mjs`) | - |
+| Boss 2 Hive-Lord | copy of the Bestiary `Imp.glb` | `glowing_armor_plate`, `rift_crystal_cluster`, `prism_obelisk_shield` |
+| Boss 3 Rift-Archon | copy of `Characters - Fantasy Races Kit/Exports/GLB (Godot-Unreal)/Elf_Male.glb` | `storm_crown`, `archon_robe`, `archon_mantle`, `archon_sleeve` |
+
+The pass 1A ledger lists `Superhero_Female_FullBody` as RETIRED because its texture is missing; only its geometry is used, with vertex colours.
+
+### Frozen files changed for integration
+`physics_impact_bus.gd`, `game_types.gd`, `game_events.gd`, `hero_kit_resource.gd`, `asset_resolver.gd` (keeps scenes in memory),
+`project.godot` (keys, interpolation), `game_config.json`, `storm_breaker_kit.tres`, `build_custom_props.mjs`. Additions only, no ids renumbered.
+
+### Gates
+| Gate | Result |
+| :--- | :--- |
+| Import and parse check | PASS, 102 scripts, failed=0 |
+| Headless boot, 120 frames | PASS, no error lines |
+| `verify-glb --profile vcol` (heroes, companion, titan, gear, shared parts) | PASS 49/49 |
+| `verify-glb --profile pack` (mobs, anims, bosses) | PASS 10/10 |
+| `check-catalog.mjs`, asset `smoke-test.mjs` | PASS, 170 roles |
+| Viewer quads + `verify-png`: `storm_breaker`, `web_slinger` (`--vcol`), `boss_2`, `boss_rift_archon` (native) | PASS 4/4, looked at |
+| `tools/smoke_test.tscn` | PASS 23/23 in 74 s |
+
+Smoke 01-12 are the pack invariants (09 and 12 split into parts), 13 keys, 14-16 heroes, 17-18 bosses, 19 test world.
+The test holds foes still, switches Halyard off during hero checks and calls `summon_boss` and `skip_phase`; it does not judge balance or feel.
+
+### Worst frame per event, LOW, 1600x900, integrated Radeon (`tools/hitch.tscn`)
+Explosion 221 -> 16 ms, Colossus arrival 267 -> 72, Hive-Lord 248 -> 37, Rift-Archon 252 -> 49, its last phase 279 -> 21.
+Cause: effect scenes were read from disk each time. Loading a run takes about 6 s in exchange.
+
+### Open
+- Co-op over a real network has not been played. Balance and feel need hands on the keyboard.
+- `iron_man` and `jarvis_companion` first-pass models, `build_iron_man.mjs` and `iron_man_kit.tres` are no longer shown; the smoke test still reads the kit.
+- Licences: see `HANDOFF_PASS1A.md`.

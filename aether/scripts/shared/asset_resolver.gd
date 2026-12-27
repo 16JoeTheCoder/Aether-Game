@@ -66,7 +66,17 @@ func has_role(role_path: String) -> bool:
 	return not get_paths_for_role(role_path).is_empty()
 
 
+## Scenes stay referenced: without this every explosion read its effect from disk again and froze the game for 0.2 s.
+var _scenes: Dictionary = {}
+
+
 func load_scene(role_path: String) -> PackedScene:
+	if not _scenes.has(role_path):
+		_scenes[role_path] = _find_scene(role_path)
+	return _scenes[role_path] as PackedScene
+
+
+func _find_scene(role_path: String) -> PackedScene:
 	for res_path: String in get_paths_for_role(role_path):
 		if ResourceLoader.exists(res_path):
 			var loaded: Resource = ResourceLoader.load(res_path)

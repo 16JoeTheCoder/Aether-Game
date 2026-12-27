@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="BossKitResource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/boss_kit_resource.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+boss_id = &"RIFT_ARCHON"
+display_name = "The Rift-Archon"
+ascended_name = "Ascended Rift-Archon"
+arrival_line = "Light bounces off its prisms. Use steel, lines, or get behind them"
+salvage_name = "Arcane Prism Core"
+boss_scene_path = "res://scenes/boss/boss_rift_archon.tscn"
+model_path = "res://assets/packs/bosses/rift_archon.glb"
+model_factor = 2.2
+base_scale = 3.8
+ascended_scale = 4.8
+base_hp = 8000.0
+ascended_hp = 12800.0
+plate_count = 0
+march_speed = 6.0
+glow_color = Color(0.7, 0.3, 1, 1)
+halo_color = Color(0.5, 0.16, 0.95, 1)
+looping_clips = Array[String]([])
+clip_species = "rift_archon"
+clip_map = {
+"idle": "Idle",
+"march": "Idle",
+"roar": "Spell_Simple_Enter",
+"stagger": "Hit_Knockback",
+"topple": "Death01",
+"cast": "Spell_Simple_Shoot",
+"channel": "Spell_Simple_Idle",
+"kneel": "Crouch_Idle"
+}
+surface_bones = Array[String](["spine_03", "pelvis"])
+surface_offsets = Array[Vector3]([Vector3(0, 0.12, 0), Vector3(0, 0, 0)])
+surface_sizes = Array[Vector3]([Vector3(0.6, 0.42, 0.5), Vector3(0.44, 0.5, 0.4)])

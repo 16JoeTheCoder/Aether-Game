@@ -1,0 +1,910 @@
+extends Node
+
+## Plays the real game headless and checks what actually happened. `npm run check`, or
+## godot --headless --path aether res://tools/smoke_test.tscn
+## Prints SMOKE nn PASS/FAIL and exits 0 only when everything passed. The player's profile is put back afterwards.
+
+const PROFILE: String = "user://iron_aether_profile.json"
+const KEEP: String = "user://smoke_kept_profile.json"
+const NO_PROFILE: String = "user://smoke_kept_nothing"
+const TELEMETRY: String = "user://telemetry"
+const SEED: int = 1337
+const DECK: Vector3 = Vector3(0, 160, 0)
+const KEYS: Dictionary = {
+	"weapon_slot_1": KEY_1, "weapon_slot_2": KEY_2, "weapon_slot_3": KEY_3, "ability_q": KEY_Q, "ability_e": KEY_E,
+	"ultimate_x": KEY_X, "interact_f": KEY_F, "refresh_r": KEY_R, "finisher_v": KEY_V, "stance_z": KEY_Z,
+}
+
+var _faults: PackedStringArray = PackedStringArray()
+var _failed: int = 0
+var _passed: int = 0
+var _seen: Dictionary = {}
+var _old_traces: PackedStringArray = PackedStringArray()
+
+var _main: Node
+var _net: NetManager
+var _director: RunDirector
+var _world: WorldGenerator
+var _builder: BuildManager
+var _lobby: LobbyController
+var _companion: HalyardWingman
+
+
+func _ready() -> void:
+	_run.call_deferred()
+
+
+# --- Tools ---------------------------------------------------------------------------------------
+
+func _want(ok: bool, what: String) -> bool:
+	if not ok:
+		_faults.append(what)
+	return ok
+
+
+func _same(got: float, wanted: float, what: String, slack: float = 0.01) -> void:
+	_want(absf(got - wanted) <= slack, "%s is %.3f, expected %.3f" % [what, got, wanted])
+
+
+func _verdict(number: String, title: String, evidence: String = "") -> void:
+	if _faults.is_empty():
+		_passed += 1
+		print("SMOKE %s PASS %s%s" % [number, title, "  [" + evidence + "]" if not evidence.is_empty() else ""])
+	else:
+		_failed += 1
+		print("SMOKE %s FAIL %s: %s" % [number, title, "; ".join(_faults)])
+	_faults.clear()
+
+
+func _wait(seconds: float) -> void:
+	await get_tree().create_timer(seconds).timeout
+
+
+func _until(done: Callable, seconds: float) -> bool:
+	var end: int = Time.get_ticks_msec() + int(seconds * 1000.0)
+	while Time.get_ticks_msec() < end:
+		if bool(done.call()):
+			return true
+		await get_tree().physics_frame
+	return bool(done.call())
+
+
+## Presses at the start of a physics tick, so that tick sees it as just pressed.
+func _tap(action: String, hold_s: float = 0.0) -> void:
+	await get_tree().physics_frame
+	Input.action_press(action)
+	if hold_s > 0.0:
+		await _wait(hold_s)
+	await get_tree().physics_frame
+	Input.action_release(action)
+	for tick: int in 3:
+		await get_tree().physics_frame
+
+
+func _count(what: String) -> int:
+	return int(_seen.get(what, 0))
+
+
+func _listen(source: Signal, key: String, arguments: int) -> void:
+	var note: Callable = func() -> void: _seen[key] = _count(key) + 1
+	source.connect(note.unbind(arguments) if arguments > 0 else note)
+
+
+func _hero() -> PetrelHero:
+	return _net.get_local_hero() as PetrelHero
+
+
+func _hit(target: Node, amount: float, tag: String = "test", source: int = 1, at: Vector3 = Vector3.INF) -> void:
+	target.call("apply_damage", {"amount": amount, "source_peer_id": source, "source_tag": tag, "impulse": Vector3.ZERO, "hit_position": at if at != Vector3.INF else Fx.center(target as Node3D)})
+
+
+# --- Game ----------------------------------------------------------------------------------------
+
+func _open_game() -> void:
+	_main = (load("res://scenes/main.tscn") as PackedScene).instantiate()
+	add_child(_main)
+	await _wait(0.6)
+	_net = get_tree().get_first_node_in_group("net_manager") as NetManager
+	_director = get_tree().get_first_node_in_group("run_director") as RunDirector
+	_world = get_tree().get_first_node_in_group("world_generator") as WorldGenerator
+	_builder = get_tree().get_first_node_in_group("build_manager") as BuildManager
+	_lobby = get_tree().get_first_node_in_group("lobby_controller") as LobbyController
+	_companion = get_tree().get_first_node_in_group("jarvis_wingman") as HalyardWingman
+
+
+func _close_game() -> void:
+	_main.queue_free()
+	await _wait(0.3)
+
+
+func _start_run() -> void:
+	_director.set_sandbox(true)
+	_director.set_bounty(&"ASHEN_COLOSSUS")
+	GameEvents.world_seed_ready.emit(SEED, [] as Array[int])
+	await _wait(0.3)
+
+
+## A flat deck with one tall wall, high above the island, so terrain and scenery cannot decide a test.
+func _build_deck() -> void:
+	for part: Array in [[Vector3(140, 2, 140), Vector3(0, -1, 0), 1], [Vector3(60, 24, 2), Vector3(0, 12, -30), 2]]:
+		var slab: StaticBody3D = StaticBody3D.new()
+		slab.collision_layer = part[2]
+		slab.add_child(Fx.box_collider(part[0]))
+		slab.position = DECK + (part[1] as Vector3)
+		_main.add_child(slab)
+	await get_tree().physics_frame
+
+
+func _use_hero(index: int, tier: int = GameTypes.OriginTier.OMEGA_SUIT) -> PetrelHero:
+	if _net.get_hero_pick(1) != index:
+		_net.rpc("_rpc_hero_pick", index)
+		await _wait(0.25)
+	var hero: PetrelHero = _hero()
+	hero.set_origin_tier(tier)
+	hero.recall_to(DECK + Vector3.UP * 0.2)
+	hero.repair_full()
+	await _wait(0.35)
+	return hero
+
+
+func _aim(hero: PetrelHero, at: Vector3) -> void:
+	for i: int in 3:
+		var way: Vector3 = (at - hero.get_camera_rig().get_camera().global_position).normalized()
+		hero.get_camera_rig().set_yaw(atan2(-way.x, -way.z))
+		hero.get_camera_rig().set("_pitch", asin(clampf(way.y, -0.94, 0.94)))
+		await get_tree().process_frame
+
+
+## A raider that stands still until something moves it.
+func _dummy(at: Vector3, hp: float = 5000.0) -> EnemyBase:
+	var foe: EnemyBase = _director.spawn_enemy(at, GameTypes.BiomeType.BASALT_CANYONS, GameTypes.EnemyGimmickType.STANDARD)
+	foe.set_physics_process(false)
+	foe.global_position = at
+	foe.reset_physics_interpolation()
+	foe.set_max_hp(hp)
+	return foe
+
+
+func _clear_foes() -> void:
+	_director.clear_enemies()
+	await _wait(0.1)
+
+
+# --- Run -----------------------------------------------------------------------------------------
+
+func _run() -> void:
+	var started: int = Time.get_ticks_msec()
+	_keep_user_files()
+	_listen(GameEvents.herald_spawned, "herald", 2)
+	_listen(GameEvents.desperate_last_stand_triggered, "last_stand", 0)
+	_listen(GameEvents.hero_mortal_respawned, "mortal", 2)
+	_listen(GameEvents.hero_power_core_reclaimed, "reclaimed", 1)
+	_listen(GameEvents.jarvis_tier_upgraded, "tier", 1)
+	_listen(GameEvents.jarvis_toast_emitted, "toast", 2)
+	_listen(GameEvents.wall_splat_occurred, "splat", 4)
+	_listen(GameEvents.overlord_mode_entered, "overlord", 1)
+	_listen(GameEvents.emergency_protocol_triggered, "protocol", 2)
+	_listen(GameEvents.wall_of_shame_recorded, "shame", 1)
+	_listen(GameEvents.telemetry_spike_logged, "spike", 2)
+	_listen(GameEvents.run_telemetry_ready, "trace", 1)
+	_listen(GameEvents.assemble_window_triggered, "assemble", 2)
+	_listen(GameEvents.terminal_requested, "terminal", 0)
+	GameEvents.victory_cutscene_started.connect(func(_at: Vector3, states: Array) -> void:
+		_seen["cutscene_ms"] = Time.get_ticks_msec()
+		_seen["states"] = states)
+	GameEvents.run_completed.connect(func(victory: bool, _s: Dictionary) -> void:
+		_seen["completed_ms"] = Time.get_ticks_msec()
+		_seen["victory"] = victory)
+
+	await _open_game()
+	_net.get_profile_store().reset_for_tests()
+	_check_config()
+	_check_keys()
+	_check_kits_and_bus()
+	await _check_building()
+	await _check_companion()
+	_check_profile_and_lobby()
+	_check_worldgen()
+	await _start_run()
+	await _build_deck()
+	await _check_flight()
+	await _check_power_core()
+	_companion.process_mode = Node.PROCESS_MODE_DISABLED
+	await _check_petrel_kit()
+	await _check_tempest_kit()
+	await _check_skein_kit()
+	await _check_pools()
+	await _check_boss_trigger()
+	await _check_hive_lord()
+	await _check_rift_archon()
+	_companion.process_mode = Node.PROCESS_MODE_INHERIT
+	await _check_last_stand()
+	await _check_overlord()
+	await _close_game()
+
+	await _open_game()
+	await _check_victory()
+	await _close_game()
+
+	await _open_game()
+	await _check_test_world()
+	await _close_game()
+
+	_return_user_files()
+	var seconds: float = (Time.get_ticks_msec() - started) / 1000.0
+	print("SMOKE TEST passed=%d failed=%d seconds=%.1f" % [_passed, _failed, seconds])
+	get_tree().quit(0 if _failed == 0 else 1)
+
+
+# --- 01, keys, 11 --------------------------------------------------------------------------------
+
+func _check_config() -> void:
+	_same(GameConfig.num("world.island_radius_m", 0.0), 750.0, "island radius")
+	var roles: Array[String] = ["hero_iron_man", "jarvis_companion", "boss_colossus", "audio.gore_splat"]
+	for biome: String in ["SUNLIT_WILDS", "BASALT_CANYONS", "CRYSTAL_HIGHLANDS", "ASH_RIFT"]:
+		roles.append("mobs." + biome)
+		roles.append("poi." + biome)
+	for gimmick: String in ["BILE_TICK", "HOOK_HARPY", "MIRROR_SENTINEL", "RIFT_LEECH_JUGGERNAUT", "SIEGE_BREACHER", "VOID_HUNTER"]:
+		roles.append("mobs.gimmicks." + gimmick)
+	for module: String in BuildModule.NAMES:
+		roles.append("building." + module)
+	var files: Dictionary = {}
+	for role: String in roles:
+		var path: String = AssetResolver.get_path_for_role(role)
+		if _want(ResourceLoader.exists(path), "%s -> '%s' is missing" % [role, path]):
+			files[path] = true
+	_want(BuildModule.NAMES.size() == 8 and files.size() >= 6, "catalog too thin")
+	for kit: BossKitResource in Roster.boss_kits():
+		_want(ResourceLoader.exists(kit.boss_scene_path), "%s has no scene" % kit.boss_id)
+	for i: int in 3:
+		_want(Roster.is_hero_ready(i), "hero %d is not ready" % i)
+	_verdict("01", "Config and catalog", "%d roles, %d files, 3 heroes, %d bosses" % [roles.size(), files.size(), Roster.boss_kits().size()])
+
+
+func _check_keys() -> void:
+	var owners: Dictionary = {}
+	for action: String in KEYS:
+		if not _want(InputMap.has_action(action), action + " is missing"):
+			continue
+		var codes: Array[int] = []
+		for event: InputEvent in InputMap.action_get_events(action):
+			if event is InputEventKey:
+				codes.append((event as InputEventKey).physical_keycode if (event as InputEventKey).physical_keycode != 0 else (event as InputEventKey).keycode)
+		_want(codes.has(KEYS[action]), action + " is not on its key")
+	for action: StringName in InputMap.get_actions():
+		if String(action).begins_with("ui_"):
+			continue
+		for event: InputEvent in InputMap.action_get_events(action):
+			if event is InputEventKey:
+				var code: int = (event as InputEventKey).physical_keycode
+				# R turns a module while build mode is open and refreshes the hero while it is not.
+				if owners.has(code) and action != &"build_rotate":
+					_want(false, "%s and %s share a key" % [owners[code], action])
+				owners[code] = action
+	_verdict("13", "Shared key contract", "1 2 3 Q E X F R V Z; only R is shared, with build mode")
+
+
+func _check_kits_and_bus() -> void:
+	var importer: Script = load("res://tools/style_normalizer.gd") as Script
+	_want(importer.get_instance_base_type() == &"EditorScenePostImport", "style normalizer has the wrong base")
+	for tier: String in ["BELOW_QUATERNIUS", "MIDPOINT_QUATERNIUS", "ABOVE_QUATERNIUS"]:
+		_want(importer.get_script_constant_map().values().has(tier), tier + " is gone")
+	var kit: HeroKitResource = HeroKitResource.load_kit("res://data/heroes/iron_man_kit.tres")
+	_want(kit.hero_id == &"IRON_MAN" and kit.socket_map.size() == 9 and kit.mark_submeshes.size() == 3 and kit.ability_tags.size() >= 5, "frozen kit changed")
+	_same(kit.ground_speed, 8.5, "ground speed")
+	_same(kit.hover_speed, 16.0, "hover speed")
+	_same(kit.boost_speed, 62.0, "boost speed")
+	_same(kit.max_roll_bank_deg, 40.0, "bank")
+	_want(PhysicsImpactBus.make_payload(1, 10.0, "t").to_dict().size() == 8, "payload does not have 8 keys")
+	PhysicsImpactBus.set_active_mutators([GameTypes.MutatorId.PINBALL_CHAOS] as Array[int])
+	_same(PhysicsImpactBus.get_impulse_multiplier(), 2.0, "pinball multiplier")
+	PhysicsImpactBus.set_active_mutators([] as Array[int])
+	_same(PhysicsImpactBus.get_impulse_multiplier(), 1.0, "plain multiplier")
+	var none: Dictionary = PrismRelayInterface.refract_ability(get_tree(), &"unibeam", Vector3.ZERO, Vector3.FORWARD, 1.0)
+	_want(none.has("accepted") and not bool(none["accepted"]), "relay answered while closed")
+	_verdict("11", "Style, hero kit and impact bus")
+
+
+# --- 05, 09, 12b, 02 -----------------------------------------------------------------------------
+
+func _check_building() -> void:
+	_same(_net.get_shared_aether(), 250.0, "starting aether")
+	var free: Array[Vector3i] = []
+	for x: int in range(-12, 13):
+		var cell: Vector3i = Vector3i(x, 0, 14)
+		if free.size() < 2 and _builder.can_place(GameTypes.BuildModuleType.REINFORCED_WALL, cell) and (free.is_empty() or absi(free[0].x - x) >= 4):
+			free.append(cell)
+	if not _want(free.size() == 2, "no room to build"):
+		_verdict("05", "Building and shared aether")
+		return
+	var wall: int = _builder.place_module(GameTypes.BuildModuleType.REINFORCED_WALL, free[0], 0)
+	_same(_net.get_shared_aether(), 225.0, "aether after the wall")
+	var bumper: int = _builder.place_module(GameTypes.BuildModuleType.REPULSOR_BUMPER, free[1], 0)
+	_same(_net.get_shared_aether(), 155.0, "aether after the bumper")
+	for id: int in [wall, bumper]:
+		var module: Node3D = _builder.get_module(id)
+		if not _want(module != null, "module %d is missing" % id):
+			continue
+		_want((module.global_position / 2.0).is_equal_approx((module.global_position / 2.0).round()), "module is off the 2 m grid")
+		for shape: Node in module.find_children("*", "CollisionShape3D", true, false):
+			_want(not ((shape as CollisionShape3D).shape is ConcavePolygonShape3D), "mesh collider on a module")
+	var pad: BuildModule = _builder.get_module(bumper) as BuildModule
+	if pad != null:
+		var hero: PetrelHero = _hero()
+		hero.recall_to(pad.global_position + Vector3(0, 0.2, -0.75))
+		await _until(func() -> bool: return not pad.get_last_bumper_launch().is_empty(), 1.5)
+		_same((pad.get_last_bumper_launch().get("impulse", Vector3.ZERO) as Vector3).length(), 42.0, "bumper impulse", 0.1)
+	_verdict("05", "Building and shared aether", "250 -> 225 -> 155, bumper 42")
+
+
+func _check_companion() -> void:
+	_want(_companion != null and _companion.is_active() and _companion.get_tier() == 1, "companion does not start at tier 1")
+	_net.add_aether(1000)
+	var before: int = _net.get_shared_aether()
+	NetProtocol.upgrade_jarvis_tier.rpc_id(1, 2)
+	_want(before - _net.get_shared_aether() == 300, "tier 2 did not cost 300")
+	NetProtocol.upgrade_jarvis_tier.rpc_id(1, 3)
+	_want(before - _net.get_shared_aether() == 950, "tier 3 did not cost 650")
+	_want(_companion.get_tier() == 3 and _count("tier") == 2, "tier 3 was not reached in two steps")
+	await _until(func() -> bool: return _count("toast") > 0, 2.0)
+	_want(_count("toast") > 0, "companion said nothing")
+	_want(_companion.deploy_prism(), "prism did not open")
+	var prism: Vector3 = _companion.get_prism_relay_position()
+	var relay: Dictionary = PrismRelayInterface.refract_ability(get_tree(), &"unibeam", prism + Vector3(0, 0, 12), Vector3(0, 0, -1), 1.0)
+	_want(bool(relay.get("accepted", false)), "open prism refused a beam")
+	_same(float(relay.get("multiplier", 0.0)), 1.85, "prism multiplier")
+	_verdict("09a", "Companion tiers and prism relay", "300 + 650 aether, x1.85")
+
+
+func _check_profile_and_lobby() -> void:
+	var store: ProfileStore = _net.get_profile_store()
+	store.unlock_badge(GameTypes.BadgeId.ASCENDED_SLAYER)
+	var record: GameTypes.WallOfShameRecord = GameTypes.WallOfShameRecord.new()
+	record.launch_distance_m = 84.0
+	store.record_wall_of_shame(record.to_dict())
+	record.launch_distance_m = 20.0
+	store.record_wall_of_shame(record.to_dict())
+	store.save()
+	var fresh: ProfileStore = ProfileStore.new()
+	fresh.load_profile()
+	_want(fresh.has_badge(GameTypes.BadgeId.ASCENDED_SLAYER), "badge was not saved")
+	_same(float(fresh.get_last_wall_of_shame().get("launch_distance_m", 0.0)), 84.0, "saved launch")
+	record.launch_distance_m = 30.0
+	_net.record_wall_of_shame(record)
+	_want(_count("shame") == 1, "wall of shame signal missing")
+	_want(_lobby.get_armory_bay_count() == 5, "armory bays")
+	_want(not _main.find_children("*", "WallOfShameHologram", true, false).is_empty(), "hologram missing")
+	_verdict("12b", "Profile, wall of shame and lobby")
+
+
+func _check_worldgen() -> void:
+	var shots: Array[Array] = []
+	var slowest: int = 0
+	for pass_no: int in 2:
+		var from: int = Time.get_ticks_msec()
+		_world.generate(SEED, [] as Array[int])
+		slowest = maxi(slowest, Time.get_ticks_msec() - from)
+		var heights: PackedFloat32Array = PackedFloat32Array()
+		for i: int in 40:
+			heights.append(_world.get_terrain_height_at(Vector3(cos(i * 0.7), 0, sin(i * 0.7)) * (60.0 + i * 15.0)))
+		shots.append([_world.get_poi_positions().duplicate(), heights])
+	_want(shots[0] == shots[1], "two runs of one seed differ")
+	_want((shots[0][0] as Array).size() >= 16, "fewer than 16 places of interest")
+	var low: float = INF
+	var high: float = -INF
+	for ring: int in 5:
+		for i: int in 12:
+			var h: float = _world.get_terrain_height_at(Vector3(cos(i * TAU / 12.0), 0, sin(i * TAU / 12.0)) * ring * 10.0)
+			low = minf(low, h)
+			high = maxf(high, h)
+	_want(high - low <= 0.05, "plateau is not flat (%.3f m)" % (high - low))
+	var biomes: Dictionary = {}
+	for r: int in range(60, 740, 10):
+		biomes[_world.get_biome_at(Vector3(r, 0, 0))] = true
+	biomes.erase(GameTypes.BiomeType.COMPOUND_PLATEAU)
+	_want(biomes.size() == 4, "%d biomes instead of 4" % biomes.size())
+	_want(slowest < 4000, "generation took %d ms" % slowest)
+	_verdict("02", "Deterministic world", "%d places, %d ms" % [(shots[0][0] as Array).size(), slowest])
+
+
+# --- 03, 04, 08 ----------------------------------------------------------------------------------
+
+func _check_flight() -> void:
+	var hero: PetrelHero = await _use_hero(0, GameTypes.OriginTier.MK1_SCRAP)
+	var masks: Array[int] = [hero.get_camera_rig().get_spring_arm().collision_mask]
+	_want(hero.get_movement_state() == GameTypes.MovementState.GROUNDED and hero.is_on_floor(), "hero is not standing")
+	await _tap("jump_ascend")
+	await _tap("jump_ascend")
+	_want(hero.get_movement_state() == GameTypes.MovementState.HOVER, "double tap did not lift off")
+	await _wait(0.4)
+	Input.action_press("jump_ascend")
+	await _wait(0.8)
+	Input.action_release("jump_ascend")
+	await _wait(0.35)
+	await _tap("jump_ascend")
+	await _tap("jump_ascend")
+	_want(hero.get_movement_state() == GameTypes.MovementState.FLIGHT_CRUISE, "second double tap is not cruise")
+	Input.action_press("jet_boost")
+	await _wait(0.15)
+	_want(hero.get_movement_state() == GameTypes.MovementState.FLIGHT_BOOST, "boost did not light")
+	masks.append(hero.get_camera_rig().get_spring_arm().collision_mask)
+	Input.action_release("jet_boost")
+	hero.debug_set_heat(100.0)
+	await _until(func() -> bool: return hero.get_movement_state() == GameTypes.MovementState.ICING_STALL, 0.5)
+	_want(hero.get_movement_state() == GameTypes.MovementState.ICING_STALL, "full heat did not stall")
+	await _tap("ability_e")
+	await _until(func() -> bool: return hero.get_movement_state() == GameTypes.MovementState.GROUNDED, 4.0)
+	_want(hero.get_movement_state() == GameTypes.MovementState.GROUNDED and hero.get_heat() < 100.0, "slam did not clear the stall")
+	_verdict("03", "Flight and heat", "ground, hover, cruise, boost, stall, slam")
+	_want(masks == [3, 3], "spring arm mask %s" % str(masks))
+	_verdict("04", "Camera mask", "3 on the ground and in the air")
+
+
+func _check_power_core() -> void:
+	var hero: PetrelHero = await _use_hero(0)
+	hero.set("_invulnerable_until_ms", 0)
+	_hit(hero, 99999.0, "test", 0)
+	_want(_count("mortal") == 1 and hero.get_movement_state() == GameTypes.MovementState.MORTAL_DEPOWERED, "death did not strip the suit")
+	var core: Node3D = hero.get_power_core_node()
+	if _want(core != null, "no power core dropped"):
+		await _wait(0.2)
+		hero.recall_to(core.global_position + Vector3.UP * 0.2)
+		await _until(func() -> bool: return _count("reclaimed") > 0, 1.5)
+		if _count("reclaimed") == 0:
+			await _tap("interact_f")
+	_want(_count("reclaimed") == 1 and hero.is_armored() and hero.get_movement_state() == GameTypes.MovementState.GROUNDED, "suit was not reclaimed")
+	_verdict("08", "Mortal run and power core")
+
+
+# --- Heroes --------------------------------------------------------------------------------------
+
+func _check_petrel_kit() -> void:
+	var hero: PetrelHero = await _use_hero(0)
+	var combat: HeroCombat = hero.get_combat()
+	for slot: int in [1, 2, 0]:
+		await _tap("weapon_slot_%d" % (slot + 1))
+		_want(combat.weapon == slot, "key %d did not pick slot %d" % [slot + 1, slot])
+	var foe: EnemyBase = _dummy(DECK + Vector3(0, 0, -14))
+	await _aim(hero, Fx.center(foe))
+	for slot: int in 3:
+		combat.select_weapon(slot)
+		var before: float = foe.get_hp()
+		Input.action_press("fire_repulsor")
+		await _until(func() -> bool: return foe.get_hp() < before, 2.0)
+		Input.action_release("fire_repulsor")
+		_want(foe.get_hp() < before, "%s does no damage" % hero.get_kit().weapon_names[slot])
+		await _wait(0.1)
+	var stance: int = combat.suit_mode
+	await _tap("stance_z")
+	_want(combat.suit_mode != stance, "Z did not change the stance")
+	await _clear_foes()
+	hero.recall_to(DECK + Vector3(0, 30, 10))
+	await _wait(0.1)
+	hero.set_state(GameTypes.MovementState.HOVER)
+	Input.action_press("jet_boost")
+	await _wait(0.1)
+	hero.debug_set_heat(100.0)
+	await _until(func() -> bool: return hero.get_movement_state() == GameTypes.MovementState.ICING_STALL, 0.5)
+	_want(hero.get_movement_state() == GameTypes.MovementState.ICING_STALL, "no stall to vent (state %d, heat %.0f, overdrive %s, hp %.0f)" % [hero.get_movement_state(), hero.get_heat(), combat.is_overdriven(), hero.get_hp()])
+	Input.action_release("jet_boost")
+	await _tap("refresh_r")
+	_want(hero.get_movement_state() != GameTypes.MovementState.ICING_STALL and hero.get_heat() <= 55.0, "R left the suit iced (heat %.0f)" % hero.get_heat())
+	hero.recall_to(DECK + Vector3.UP * 0.2)
+	hero.repair_full()
+	await _wait(0.3)
+	var weak: EnemyBase = _dummy(DECK + Vector3(0, 0, -3), 100.0)
+	_hit(weak, 90.0)
+	await _aim(hero, Fx.center(weak))
+	await _tap("finisher_v")
+	await _wait(0.2)
+	_want(not is_instance_valid(weak) or weak.is_dead(), "V did not finish a foe at 10%")
+	await _wait(0.9)
+	await _clear_foes()
+	hero.repair_full()
+	var assembled: int = _count("assemble")
+	_companion.process_mode = Node.PROCESS_MODE_INHERIT
+	await _tap("ultimate_x", 0.9)
+	_companion.process_mode = Node.PROCESS_MODE_DISABLED
+	_want(_count("assemble") == assembled + 1, "holding X did not call the squad")
+	await _wait(0.1)
+	_verdict("14", "Petrel: slots, stance, vent, finisher, assemble")
+
+
+func _check_tempest_kit() -> void:
+	var hero: PetrelHero = await _use_hero(1)
+	_want(hero is TempestHero and hero.get_kit().hero_id == &"STORM_BREAKER", "hero 2 did not take over")
+	var combat: TempestCombat = hero.get_combat() as TempestCombat
+	hero.set_origin_tier(GameTypes.OriginTier.MK1_SCRAP)
+	var blunt: String = (hero.get_animator() as TempestAnimator).weapon_path()
+	var weak_forge: float = combat.forge()
+	hero.set_origin_tier(GameTypes.OriginTier.OMEGA_SUIT)
+	_want((hero.get_animator() as TempestAnimator).weapon_path() != blunt and combat.forge() > weak_forge, "hammer never becomes the axe")
+	var foe: EnemyBase = _dummy(DECK + Vector3(0, 0, -20))
+	await _aim(hero, Fx.center(foe))
+	var splats: int = _count("splat")
+	await _tap("fire_missiles")
+	_want(not combat.has_hammer(), "RMB did not throw")
+	await _until(func() -> bool: return _count("splat") > splats, 2.5)
+	_want(_count("splat") > splats, "hammer did not splat its victim on the wall")
+	if not combat.has_hammer():
+		await _tap("refresh_r")
+	await _until(combat.has_hammer, 3.0)
+	_want(combat.has_hammer(), "R did not bring the hammer back")
+	await _clear_foes()
+	hero.repair_full()
+	await _wait(0.5)
+	var core: SuperChargeCore = SuperChargeCore.new()
+	core.setup(77)
+	_main.add_child(core)
+	core.gravity_scale = 0.0
+	core.global_position = hero.global_position + Vector3(0, 1.4, -4.2)
+	await _aim(hero, hero.global_position + Vector3(0, 1.6, -40))
+	await get_tree().physics_frame
+	combat.set("_fire_cd", 0.0)
+	await _tap("fire_repulsor")
+	await _wait(0.3)
+	var batted: bool = is_instance_valid(core) and core.linear_velocity.length() > 30.0 and int(core.get_meta("hurled_by", 0)) == 1
+	_want(batted, "swing did not bat the core")
+	if is_instance_valid(core):
+		core.queue_free()
+	_companion.process_mode = Node.PROCESS_MODE_INHERIT
+	_companion.set("_prism_cd", 0.0)
+	_companion.set("_prism_left", 0.0)
+	_companion.deploy_prism()
+	var foes: Array[EnemyBase] = []
+	for i: int in 5:
+		foes.append(_dummy(_companion.get_prism_relay_position() + Vector3(8, 0, 0).rotated(Vector3.UP, i * TAU / 5.0)))
+	await get_tree().physics_frame
+	var struck: int = combat.split_through_relay(hero.global_position, _companion.get_prism_relay_position(), 20.0)
+	_companion.process_mode = Node.PROCESS_MODE_DISABLED
+	_want(struck >= 5 and foes.all(func(f: EnemyBase) -> bool: return f.get_hp() < f.get_max_hp()), "prism split lightning onto %d of 5" % struck)
+	await _clear_foes()
+	_verdict("15", "Tempest: axe, wall splat, recall, core batting, prism split")
+
+
+func _check_skein_kit() -> void:
+	var hero: SkeinHero = await _use_hero(2) as SkeinHero
+	if not _want(hero != null, "hero 3 did not take over"):
+		_verdict("16", "Skein")
+		return
+	var combat: SkeinCombat = hero.get_combat() as SkeinCombat
+	hero.recall_to(DECK + Vector3(0, 40, 40))
+	await _aim(hero, hero.global_position + Vector3(0, 1.6, -60))
+	await _tap("jump_ascend")
+	await _tap("jump_ascend")
+	_want(hero.is_swinging(), "double tap did not throw a line")
+	var top: float = 0.0
+	var longest: float = 0.0
+	var start: Vector3 = hero.global_position
+	for i: int in 60:
+		await get_tree().physics_frame
+		if hero.is_swinging():
+			top = maxf(top, hero.velocity.length())
+			longest = maxf(longest, hero.get_anchor().distance_to(hero.global_position))
+	_want(top > 18.0 and longest < 66.0 and hero.global_position.distance_to(start) > 10.0, "no pendulum (%.0f m/s, line %.0f m)" % [top, longest])
+	if hero.is_swinging():
+		await _tap("jump_ascend")
+	_want(not hero.is_swinging(), "line was not let go")
+	hero.recall_to(DECK + Vector3(0, 0.2, -8))
+	await _wait(0.4)
+	var foe: EnemyBase = _dummy(DECK + Vector3(0, 0, -18))
+	await _aim(hero, Fx.center(foe))
+	var splats: int = _count("splat")
+	await _tap("ability_e")
+	await _until(func() -> bool: return _count("splat") > splats, 2.5)
+	_want(_count("splat") > splats, "slingshot did not splat its victim")
+	await _until(func() -> bool: return not combat.is_dashing(), 1.5)
+	await _clear_foes()
+	hero.recall_to(DECK + Vector3(0, 0.2, 10))
+	hero.repair_full()
+	await _wait(0.4)
+	var crowd: Array[EnemyBase] = []
+	for i: int in 14:
+		crowd.append(_dummy(DECK + Vector3(0, 0, 10) + Vector3(18, 0, 0).rotated(Vector3.UP, i * TAU / 14.0)))
+	_want(combat.pick_blitz_targets().size() == 12, "blitz picks %d marks" % combat.pick_blitz_targets().size())
+	await _tap("ultimate_x")
+	await _wait(1.6)
+	var hurt: int = crowd.filter(func(f: EnemyBase) -> bool: return not is_instance_valid(f) or f.get_hp() < f.get_max_hp()).size()
+	_want(hurt >= 12, "blitz hit %d of 12" % hurt)
+	await _clear_foes()
+	await _wait(0.6)
+	hero.recall_to(DECK + Vector3(0, 0.2, 10))
+	await _wait(0.3)
+	var hp: float = hero.get_hp()
+	await _tap("stance_z")
+	_hit(hero, 40.0, "test", 0)
+	_want(combat.is_sensing() and hero.get_hp() >= hp, "reflexes did not dodge")
+	combat.set("_sense_left", 0.001)
+	await _until(func() -> bool: return is_equal_approx(Engine.time_scale, 1.0) and not combat.is_sensing(), 1.0)
+	_want(is_equal_approx(Engine.time_scale, 1.0), "time stayed slow")
+	_verdict("16", "Skein: pendulum, slingshot splat, web blitz, reflexes", "%.0f m/s on a %.0f m line, blitz %d" % [top, longest, hurt])
+
+
+# --- 09b, 06, 12c --------------------------------------------------------------------------------
+
+func _check_pools() -> void:
+	var pool: RagdollPool = get_tree().get_first_node_in_group("ragdoll_pool") as RagdollPool
+	var bodies: Array[Node3D] = []
+	for i: int in 40:
+		var body: Node3D = Node3D.new()
+		_main.add_child(body)
+		body.global_position = DECK + Vector3(i % 8 * 3 - 12, 1, i / 8 * 3)
+		bodies.append(body)
+		pool.request_ragdoll(body, Vector3.UP * 3.0, body.global_position)
+	_want(pool.get_active_count() <= 16 and pool.get_active_count() > 0, "%d ragdolls" % pool.get_active_count())
+	var gore: GorePool = get_tree().get_first_node_in_group("gore_pool") as GorePool
+	var level: int = gore.get_gore_level()
+	for off: bool in [false, true]:
+		var gibs: int = gore.get_active_gib_count()
+		if off:
+			gore.set_gore_level(0)
+		for i: int in 60:
+			var splash: GameTypes.GorePayload = GameTypes.GorePayload.new()
+			splash.position = DECK + Vector3(i % 10, 1, i / 10)
+			splash.direction = Vector3.UP
+			splash.gib_count = 6
+			PhysicsImpactBus.request_gore(splash)
+		await get_tree().physics_frame
+		_want(gore.get_active_gib_count() <= 32 and gore.get_active_decal_count() <= 64, "gore pool overflowed")
+		if off:
+			_want(gore.get_active_gib_count() <= gibs, "gore level 0 still throws gibs")
+		else:
+			_want(gore.get_active_gib_count() > 0, "no gibs at all")
+	gore.set_gore_level(level)
+	for body: Node3D in bodies:
+		body.queue_free()
+	await _wait(0.2)
+	_verdict("09b", "Ragdoll and gore pools", "at most 16 / 32 / 64")
+
+
+func _check_boss_trigger() -> void:
+	_same(_director.get_run_duration_s(), 3600.0, "run length")
+	_same(_director.get_early_rise_time_s(), 1500.0, "early rise")
+	_director.set_quick_test(true)
+	_same(_director.get_run_duration_s(), 600.0, "quick run length")
+	_same(_director.get_early_rise_time_s(), 240.0, "quick early rise")
+	_director.set_quick_test(false)
+	_want(_director.get_bounty().size() == 1 and _director.get_bounty()[0] == &"ASHEN_COLOSSUS", "bounty was not pinned")
+	_director.spawn_early_rising_colossus()
+	await _wait(0.3)
+	var boss: BossBase = _director.get_boss()
+	_want(boss != null and boss.is_in_group("boss") and boss.get_boss_phase() == GameTypes.BossPhase.EARLY_RISING and not _director.is_boss_awakened(), "no early riser")
+	_want(get_tree().get_nodes_in_group("boss_surface").any(func(n: Node) -> bool: return n is CollisionObject3D and ((n as CollisionObject3D).collision_layer & 2) != 0), "nothing to climb on")
+	_verdict("12c", "Quick test pacing and early riser")
+	var heralds: Array[int] = []
+	for pct: float in [100.0, 50.0, 25.0, 1.0]:
+		var before: int = _count("herald")
+		_director.set_stability(pct)
+		heralds.append(_count("herald") - before)
+		_want(not _director.is_boss_awakened(), "boss woke at %d%%" % int(pct))
+	_want(heralds == [0, 1, 1, 0], "heralds came at the wrong time %s" % str(heralds))
+	_director.set_stability(0.0)
+	_want(_director.is_boss_awakened() and boss != null and _director.get_boss() == boss, "boss did not wake at 0%")
+	if boss != null:
+		_want(not boss.is_ascended(), "plain run woke the ascended boss")
+		_same(boss.get_max_hp(), 8500.0, "boss health")
+		_same(boss.get_visual_scale(), 4.5, "boss scale")
+	await _clear_foes()
+	_verdict("06", "Stability, heralds and boss", "heralds at 50 and 25, 8500 HP, x4.5")
+
+
+# --- Bosses 2 and 3 ------------------------------------------------------------------------------
+
+func _summon(id: StringName, hero: PetrelHero) -> BossBase:
+	var spot: Vector3 = _world.get_spawn_points(GameTypes.BiomeType.SUNLIT_WILDS, 1)[0]
+	var boss: BossBase = _director.summon_boss(id, spot)
+	hero.recall_to(spot + Vector3(0, 60, 80))
+	hero.set_physics_process(false)
+	await _until(func() -> bool: return boss.get_boss_phase() == GameTypes.BossPhase.PHASE_1_ARMORED_MARCH, 6.0)
+	_want(boss.get_boss_phase() == GameTypes.BossPhase.PHASE_1_ARMORED_MARCH, "%s never started its march" % id)
+	return boss
+
+
+func _check_hive_lord() -> void:
+	var hero: PetrelHero = await _use_hero(0)
+	var boss: BossHiveLord = await _summon(&"HIVE_LORD", hero) as BossHiveLord
+	if _want(boss != null, "Hive-Lord missing"):
+		var plates: int = boss.get_plates_remaining()
+		_hit(boss, 99999.0, "test", 1, boss.get_socket_position("Socket_Plate0"))
+		_want(boss.get_plates_remaining() == plates - 1, "weak point did not shatter")
+		var core: SuperChargeCore = null
+		for loose: Node in get_tree().get_nodes_in_group("pickups"):
+			if loose is SuperChargeCore:
+				core = loose as SuperChargeCore
+		if _want(core != null, "no core fell out"):
+			var before: float = boss.get_hp()
+			boss.receive_hurled_core(core)
+			_want(boss.is_crashed(), "hurled core did not ground it")
+			await _wait(0.2)
+			before = boss.get_hp()
+			_hit(boss, 100.0, "test", 1, boss.global_position + Vector3.UP * 200.0)
+			_same(before - boss.get_hp(), 200.0, "damage in the crash window", 0.5)
+	hero.set_physics_process(true)
+	_verdict("17", "Hive-Lord: weak point, core, crash window")
+
+
+func _check_rift_archon() -> void:
+	var hero: PetrelHero = await _use_hero(0)
+	var boss: BossRiftArchon = await _summon(&"RIFT_ARCHON", hero) as BossRiftArchon
+	if _want(boss != null, "Rift-Archon missing"):
+		_want(boss.get_prisms_standing() == 4, "%d wards" % boss.get_prisms_standing())
+		var ward: MirrorPrism = boss.get_prism(0)
+		var out: Vector3 = ((ward.global_position - boss.global_position) * Vector3(1, 0, 1)).normalized()
+		hero.global_position = ward.global_position + out * 20.0
+		hero.set("_invulnerable_until_ms", 0)
+		hero.repair_full()
+		var shield_and_hp: float = hero.get_hp() + hero.get_shield()
+		var ward_hp: float = ward.get_hp()
+		_hit(ward, 60.0, "repulsor")
+		_want(is_equal_approx(ward.get_hp(), ward_hp), "light hurt a ward from the front")
+		_want(hero.get_hp() + hero.get_shield() < shield_and_hp, "light was not thrown back")
+		hero.global_position = ward.global_position - out * 2.0
+		_hit(ward, 60.0, "repulsor")
+		_want(ward.get_hp() < ward_hp, "light from inside the ring did nothing")
+		hero.global_position = ward.global_position + out * 60.0
+		var cores: int = get_tree().get_nodes_in_group("prism_cores").size()
+		_hit(ward, 99999.0, "storm_maul")
+		_want(boss.get_prisms_standing() == 3 and get_tree().get_nodes_in_group("prism_cores").size() == cores + 1, "broken ward left no Prism Core")
+		var drops: Array[Node] = get_tree().get_nodes_in_group("prism_cores")
+		if not drops.is_empty():
+			(drops[-1] as PrismCore).take(hero)
+			_want(hero.get_combat().fan(Vector3.ZERO, Vector3.FORWARD).size() == 3, "Prism Core did not split the shot")
+		for i: int in range(1, 4):
+			_hit(boss.get_prism(i), 99999.0, "storm_maul")
+		_want(boss.is_exposed(), "four broken wards did not expose it")
+		boss.skip_phase()
+		_want(boss.get_boss_phase() == GameTypes.BossPhase.PHASE_2_SKY_BREAKER, "phase 2 missing")
+		boss.skip_phase()
+		await _wait(1.5)
+		_want(boss.is_crown_open() and boss.get_portal_count() > 0, "phase 3 opened no portals")
+	hero.set_physics_process(true)
+	_verdict("18", "Rift-Archon: reflection, flanking, Prism Core, phases")
+
+
+# --- 07, 12a, 12d --------------------------------------------------------------------------------
+
+func _check_last_stand() -> void:
+	var hero: PetrelHero = await _use_hero(0)
+	var core: CompoundCore = _lobby.get_compound_core()
+	for i: int in 6:
+		if not core.is_destroyed():
+			_hit(core, 999999.0, "test", 0)
+	await _wait(0.1)
+	_want(core.is_destroyed() and _count("last_stand") == 1, "last stand fired %d times" % _count("last_stand"))
+	_want(not hero.is_mortal_respawn_enabled(), "mortal run still allowed")
+	_same(hero.get_combat().get_heat_dissipation_mult(), 1.15, "last stand cooling")
+	_want(int(_main.get("current_phase")) == GameTypes.GamePhase.DESPERATE_LAST_STAND, "run left the last stand")
+	_verdict("07", "Desperate last stand", "+15% cooling")
+
+
+func _check_overlord() -> void:
+	var hero: PetrelHero = _hero()
+	var cell: Vector3i = Vector3i.ZERO
+	_net.add_aether(1000)
+	for x: int in range(-14, 15):
+		if cell == Vector3i.ZERO and _builder.can_place(GameTypes.BuildModuleType.TARGETING_PYLON, Vector3i(x, 0, 12)):
+			cell = Vector3i(x, 0, 12)
+	_want(_builder.place_module(GameTypes.BuildModuleType.TARGETING_PYLON, cell, 0) > 0, "no pylon")
+	hero.set("_invulnerable_until_ms", 0)
+	for i: int in 4:
+		if not hero.is_eliminated():
+			_hit(hero, 99999.0, "test", 0)
+	_want(hero.is_eliminated(), "hero survived the last stand")
+	await _until(func() -> bool: return _count("overlord") > 0, 1.0)
+	_want(_count("overlord") == 1, "no overlord mode")
+	NetProtocol.request_overlord_action.rpc_id(1, GameTypes.OverlordAction.PAINT_PYLON_LOCK, Vector3(30, 0, 30))
+	_want(not get_tree().get_nodes_in_group("painted_lock_target").is_empty(), "no painted lock")
+	var before: int = _net.get_shared_aether()
+	var protocols: int = _count("protocol")
+	NetProtocol.request_overlord_action.rpc_id(1, GameTypes.OverlordAction.CALL_ORBITAL_BARRAGE, Vector3(60, 0, 60))
+	_want(before - _net.get_shared_aether() == 220 and _count("protocol") == protocols + 1, "barrage cost %d" % (before - _net.get_shared_aether()))
+	var piloted: bool = _companion.is_manual_piloted()
+	NetProtocol.request_overlord_action.rpc_id(1, GameTypes.OverlordAction.PILOT_JARVIS, Vector3.ZERO)
+	_want(_companion.is_manual_piloted() != piloted, "companion was not handed over")
+	_verdict("12a", "Tactical overlord", "lock painted, 220 aether, companion piloted")
+	var spikes: int = _count("spike")
+	_director.record_spike("wall_splat")
+	_want(_count("spike") == spikes + 1, "spike was not logged")
+	var path: String = _director.write_telemetry_trace()
+	_want(path.begins_with(TELEMETRY) and FileAccess.file_exists(path) and _count("trace") >= 1, "no telemetry file")
+	for key: String in ["seconds_between_spectacle_spikes", "flight_vs_ground_uptime_ratio", "multi_mob_wall_splat_count", "friendly_fire_launch_count", "stability_slope_samples"]:
+		_want(_director.get_spectacle_trace().has(key), "trace lacks " + key)
+	_verdict("12d", "Telemetry")
+
+
+# --- 10 ------------------------------------------------------------------------------------------
+
+func _check_victory() -> void:
+	await _start_run()
+	_director.set_maxed_run(true)
+	_director.set_stability(0.0)
+	var boss: BossBase = _director.get_boss()
+	if not _want(boss != null and boss.is_ascended(), "maxed run did not ascend the boss"):
+		_verdict("10", "Ascended boss and victory")
+		return
+	_same(boss.get_max_hp(), 13500.0, "ascended health")
+	_same(boss.get_visual_scale(), 5.5, "ascended scale")
+	await _until(func() -> bool: return boss.get_boss_phase() == GameTypes.BossPhase.PHASE_1_ARMORED_MARCH, 6.0)
+	_director.set_sandbox(false)
+	for i: int in 3:
+		boss.skip_phase()
+	await _until(func() -> bool: return _seen.has("cutscene_ms"), 12.0)
+	var states: Array = _seen.get("states", [])
+	_want(states.size() >= 2 and states.all(func(s: Variant) -> bool: return (s as Dictionary).has("damage_wear") and (s as Dictionary).has("blood_splatter")), "%d squad states" % states.size())
+	await _until(func() -> bool: return _seen.has("completed_ms"), 10.0)
+	_want(bool(_seen.get("victory", false)), "run did not end in victory")
+	var length: float = (int(_seen.get("completed_ms", 0)) - int(_seen.get("cutscene_ms", 0))) / 1000.0
+	_same(length, 8.0, "cutscene length", 0.5)
+	_verdict("10", "Ascended boss and victory", "13500 HP, x5.5, cutscene %.1f s" % length)
+
+
+# --- Test world ----------------------------------------------------------------------------------
+
+func _check_test_world() -> void:
+	var lab: TestWorld = TestWorld.new()
+	_main.add_child(lab)
+	await _until(func() -> bool: return _director.is_running(), 12.0)
+	await _wait(0.3)
+	for i: int in 3:
+		lab.run_command([KEY_F2, KEY_F3, KEY_F1][i])
+		await _wait(0.5)
+		_want(_net.get_hero_pick(1) == [1, 2, 0][i], "hero key %d did not swap" % i)
+	for i: int in 3:
+		lab.run_command([KEY_F4, KEY_F5, KEY_F6][i])
+		await _wait(0.2)
+		_want(_director.get_boss() != null and _director.get_boss().get_kit().boss_id == [&"ASHEN_COLOSSUS", &"HIVE_LORD", &"RIFT_ARCHON"][i], "boss key %d summoned the wrong titan" % i)
+	var boss: BossBase = _director.get_boss()
+	await _until(func() -> bool: return boss.get_boss_phase() == GameTypes.BossPhase.PHASE_1_ARMORED_MARCH, 6.0)
+	var seals: int = boss.get_plates_remaining()
+	lab.run_command(KEY_F9)
+	_want(boss.get_plates_remaining() == seals - 1, "F9 broke no seal")
+	lab.run_command(KEY_F9, true)
+	_want(boss.get_boss_phase() == GameTypes.BossPhase.PHASE_2_SKY_BREAKER, "SHIFT+F9 did not change the phase")
+	lab.run_command(KEY_F7)
+	_want(_director.get_enemy_count() >= 6, "F7 brought no raiders")
+	lab.run_command(KEY_F12)
+	_want(_director.get_enemy_count() == 0, "F12 left raiders behind")
+	var tier: int = _hero().get_origin_tier()
+	lab.run_command(KEY_F8)
+	_want(_hero().get_origin_tier() != tier, "F8 did not change the Mark")
+	var aether: int = _net.get_shared_aether()
+	lab.run_command(KEY_F10)
+	_want(_net.get_shared_aether() == aether + 1000 and _hero().get_augments().size() >= 3, "F10 gave nothing")
+	lab.run_command(KEY_F11)
+	lab.run_command(KEY_0)
+	_verdict("19", "Test world keys", "F1-F12 and 0")
+
+
+# --- The player's own files ----------------------------------------------------------------------
+
+func _keep_user_files() -> void:
+	# A kept copy from a run that crashed is the real profile: put it back first.
+	if FileAccess.file_exists(KEEP) or FileAccess.file_exists(NO_PROFILE):
+		_put_profile_back()
+	if FileAccess.file_exists(PROFILE):
+		DirAccess.copy_absolute(PROFILE, KEEP)
+	else:
+		FileAccess.open(NO_PROFILE, FileAccess.WRITE).close()
+	DirAccess.make_dir_recursive_absolute(TELEMETRY)
+	_old_traces = DirAccess.get_files_at(TELEMETRY)
+	if _old_traces.has("latest.json"):
+		DirAccess.copy_absolute(TELEMETRY + "/latest.json", "user://smoke_kept_latest.json")
+
+
+func _put_profile_back() -> void:
+	if FileAccess.file_exists(KEEP):
+		DirAccess.copy_absolute(KEEP, PROFILE)
+		DirAccess.remove_absolute(KEEP)
+	else:
+		DirAccess.remove_absolute(PROFILE)
+		DirAccess.remove_absolute(NO_PROFILE)
+
+
+func _return_user_files() -> void:
+	_put_profile_back()
+	for file: String in DirAccess.get_files_at(TELEMETRY):
+		if not _old_traces.has(file):
+			DirAccess.remove_absolute(TELEMETRY + "/" + file)
+	if FileAccess.file_exists("user://smoke_kept_latest.json"):
+		DirAccess.copy_absolute("user://smoke_kept_latest.json", TELEMETRY + "/latest.json")
+		DirAccess.remove_absolute("user://smoke_kept_latest.json")
