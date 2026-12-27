@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="HeroKitResource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/shared/hero_kit_resource.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+hero_id = &"IRON_MAN"
+display_name = "Iron Man"
+subtitle = "Armored Arcane-Tech Flyer"
+glb_role_key = "hero_iron_man"
+hero_scene_path = "res://scenes/player/iron_man_hero.tscn"
+socket_map = {
+"back_flaps": "Socket_BackFlaps",
+"boot_l": "Socket_BootJetL",
+"boot_r": "Socket_BootJetR",
+"chest_core": "Socket_ChestCore",
+"head_visor": "Socket_HeadVisor",
+"palm_l": "Socket_PalmL",
+"palm_r": "Socket_PalmR",
+"shoulder_l": "Socket_ShoulderPodL",
+"shoulder_r": "Socket_ShoulderPodR"
+}
+mark_submeshes = {
+"MK1_SCRAP": "MkI_ScrapPlates",
+"MK2_AERIAL": "MkII_ShoulderPods",
+"OMEGA_SUIT": "Omega_WingFlaps_ChestAperture"
+}
+ground_speed = 8.5
+hover_speed = 16.0
+boost_speed = 62.0
+max_roll_bank_deg = 40.0
+ability_tags = Array[StringName]([&"repulsor", &"micro_missiles", &"unibeam", &"superhero_slam", &"tractor_grab", &"air_brake_roll", &"assemble"])
+primary_color = Color(0.76, 0.11, 0.12, 1)
+accent_color = Color(0.92, 0.72, 0.2, 1)
+emissive_color = Color(0.25, 0.85, 1, 1)

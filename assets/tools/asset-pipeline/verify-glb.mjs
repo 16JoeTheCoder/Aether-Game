@@ -3,7 +3,7 @@
 //
 // Usage:
 //   node tools/asset-pipeline/verify-glb.mjs <file.glb | directory> [...]
-//        [--allow-missing-color0] [--json]
+//        [--profile vcol|pack] [--allow-missing-color0] [--json]
 //
 // Checks (errors):
 //   * no EXT_meshopt_compression / KHR_mesh_quantization (bevy_gltf 0.20.1 rejects them)
@@ -18,7 +18,7 @@
 // no skins, no animations, non-white baseColorFactor, etc.
 import fs from 'node:fs';
 import path from 'node:path';
-import { readGlb, validateGlb } from './lib/glb.mjs';
+import { readGlb, validateGlb, validatePackGlb, validateVcolProfile } from './lib/glb.mjs';
 
 const USAGE = `verify-glb.mjs — enforce the Bevy 0.20.1 vertex-color-only GLB contract
 
@@ -26,6 +26,8 @@ USAGE:
   node tools/asset-pipeline/verify-glb.mjs <file.glb | directory> [...] [OPTIONS]
 
 OPTIONS:
+      --profile <vcol|pack>    vcol: strict custom GLBs (white factor, skin ranges; skins optional)
+                               pack: third-party GLBs (textures allowed, must be self-contained)
       --allow-missing-color0   Treat a missing COLOR_0 as a warning (draft meshes only)
       --json                   Print machine-readable JSON
   -h, --help                   Show this help
@@ -33,15 +35,18 @@ OPTIONS:
 A directory argument verifies every *.glb inside it (recursively). Exit code 1 on any failure.`;
 
 function parseArgs(argv) {
-  const opts = { targets: [], requireColor0: true, json: false, help: false };
+  const opts = { targets: [], requireColor0: true, profile: null, json: false, help: false };
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
     if (arg === '-h' || arg === '--help') opts.help = true;
     else if (arg === '--allow-missing-color0') opts.requireColor0 = false;
     else if (arg === '--json') opts.json = true;
+    else if (arg === '--profile') opts.profile = argv[++i];
+    else if (arg.startsWith('--profile=')) opts.profile = arg.slice('--profile='.length);
     else if (arg.startsWith('-')) throw new Error(`unknown option '${arg}'`);
     else opts.targets.push(arg);
   }
+  if (opts.profile !== null && !['vcol', 'pack'].includes(opts.profile)) throw new Error('--profile must be vcol or pack');
   return opts;
 }
 
@@ -104,7 +109,15 @@ function main() {
     let result;
     try {
       const { json, bin } = readGlb(file);
-      result = validateGlb(json, bin, { requireColor0: opts.requireColor0 });
+      if (opts.profile === 'pack') {
+        result = validatePackGlb(json, bin);
+      } else {
+        result = validateGlb(json, bin, { requireColor0: opts.requireColor0 });
+        if (opts.profile === 'vcol') {
+          result.errors.push(...validateVcolProfile(json, bin));
+          result.ok = result.errors.length === 0;
+        }
+      }
     } catch (err) {
       result = { ok: false, errors: [err.message], warnings: [], summary: null };
     }

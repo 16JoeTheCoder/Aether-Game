@@ -227,6 +227,71 @@ export function summarizeGlb(json, bin = null) {
   };
 }
 
+/** Read any integer/float accessor of the embedded buffer as rows, or null if unreadable. */
+export function getAccessorRows(json, bin, accessorIndex) {
+  const acc = json.accessors?.[accessorIndex];
+  const view = json.bufferViews?.[acc?.bufferView];
+  const comps = TYPE_COMPONENTS[acc?.type];
+  const reader = { 5120: ['readInt8', 1], 5121: ['readUInt8', 1], 5122: ['readInt16LE', 2], 5123: ['readUInt16LE', 2], 5125: ['readUInt32LE', 4], 5126: ['readFloatLE', 4] }[acc?.componentType];
+  if (!bin || !view || !comps || !reader) return null;
+  const [fn, size] = reader;
+  const base = (view.byteOffset ?? 0) + (acc.byteOffset ?? 0);
+  const stride = view.byteStride ?? comps * size;
+  if (base + Math.max(acc.count - 1, 0) * stride + comps * size > bin.length) return null;
+  return Array.from({ length: acc.count }, (_, i) =>
+    Array.from({ length: comps }, (_, c) => bin[fn](base + i * stride + c * size)));
+}
+
+/** Strict extras of `--profile vcol`: white baseColorFactor and in-range, normalized 4-influence skinning. */
+export function validateVcolProfile(json, bin) {
+  const errors = [];
+  for (const [i, material] of (json.materials ?? []).entries()) {
+    const factor = material.pbrMetallicRoughness?.baseColorFactor;
+    if (factor && factor.some((v) => Math.abs(v - 1) > 1e-4)) {
+      errors.push(`${material.name ?? `materials[${i}]`}: baseColorFactor ${JSON.stringify(factor)} must be white`);
+    }
+  }
+  if ((json.extensionsUsed ?? []).includes('KHR_draco_mesh_compression')) errors.push('forbidden extension KHR_draco_mesh_compression');
+  for (const [nodeIndex, node] of (json.nodes ?? []).entries()) {
+    if (node.mesh === undefined) continue;
+    const joints = json.skins?.[node.skin]?.joints?.length;
+    for (const [p, prim] of (json.meshes?.[node.mesh]?.primitives ?? []).entries()) {
+      const label = `node '${node.name ?? nodeIndex}' primitive ${p}`;
+      const attrs = prim.attributes ?? {};
+      if (attrs.JOINTS_1 !== undefined) errors.push(`${label}: more than 4 influences (JOINTS_1)`);
+      if (attrs.JOINTS_0 === undefined) continue;
+      if (joints === undefined) { errors.push(`${label}: JOINTS_0 without a skin`); continue; }
+      const js = getAccessorRows(json, bin, attrs.JOINTS_0);
+      const ws = getAccessorRows(json, bin, attrs.WEIGHTS_0);
+      if (!js || !ws || js.length !== ws.length) { errors.push(`${label}: unreadable skin attributes`); continue; }
+      const scale = { 5121: 255, 5123: 65535 }[json.accessors[attrs.WEIGHTS_0].componentType] ?? 1;
+      if (js.some((row) => row.some((j) => j >= joints))) errors.push(`${label}: joint index out of range (skin has ${joints})`);
+      if (ws.some((row) => Math.abs(row.reduce((a, b) => a + b, 0) / scale - 1) > 0.02)) errors.push(`${label}: weights do not sum to 1`);
+    }
+  }
+  return errors;
+}
+
+/** `--profile pack`: third-party GLBs keep textures; only container and Godot-unsafe features are errors. */
+export function validatePackGlb(json, bin = null) {
+  const errors = [];
+  const warnings = [];
+  const extensions = new Set([...(json.extensionsUsed ?? []), ...(json.extensionsRequired ?? [])]);
+  for (const ext of FORBIDDEN_EXTENSIONS) if (extensions.has(ext)) errors.push(`forbidden extension ${ext}`);
+  if (!json.buffers?.length) errors.push('no buffers');
+  for (const kind of ['buffers', 'images']) {
+    for (const [i, entry] of (json[kind] ?? []).entries()) {
+      if (entry.uri !== undefined && !entry.uri.startsWith('data:')) errors.push(`${kind}[${i}] external uri '${entry.uri}'`);
+    }
+  }
+  if (bin && json.buffers?.[0] && json.buffers[0].uri === undefined && bin.length < json.buffers[0].byteLength) errors.push('BIN chunk shorter than buffers[0]');
+  const summary = summarizeGlb(json, bin);
+  if (summary.counts.primitives === 0) errors.push('no mesh primitives found');
+  if (summary.counts.skins === 0) warnings.push('no skin');
+  if (summary.counts.animations === 0) warnings.push('no animations');
+  return { ok: errors.length === 0, errors, warnings, summary };
+}
+
 /**
  * Validate a GLB against the Bevy 0.20.1 + vertex-color-only asset contract.
  * @param {object} json parsed glTF JSON

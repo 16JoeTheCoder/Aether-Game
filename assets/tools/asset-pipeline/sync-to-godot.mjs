@@ -2,7 +2,7 @@
 // sync-to-godot.mjs — verify final GLB outputs and copy them into the Godot project.
 //
 // The engine-agnostic pipeline writes to models/<asset_id>/ at the repo root. Godot's
-// `res://` needs them inside game/assets/models/ (copies, not symlinks — symlinks are
+// `res://` needs them inside ../aether/assets/models/ (copies, not symlinks — symlinks are
 // unreliable on Windows). This tool validates every selected GLB with the same rules as
 // verify-glb.mjs (COLOR_0, texture-free, Bevy/Godot-safe: no EXT_meshopt_compression or
 // KHR_mesh_quantization) and only then copies it.
@@ -11,7 +11,7 @@
 //   node tools/asset-pipeline/sync-to-godot.mjs --file models/demo_mannequin/demo_mannequin_lod0.glb
 //   node tools/asset-pipeline/sync-to-godot.mjs --id demo_mannequin     # all <id>_lod*.glb
 //   node tools/asset-pipeline/sync-to-godot.mjs                         # every models/**/*_lod*.glb
-//   node tools/asset-pipeline/sync-to-godot.mjs --id demo_mannequin --out-dir game/assets/models
+//   node tools/asset-pipeline/sync-to-godot.mjs --id demo_mannequin --out-dir ../aether/assets/models
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -20,9 +20,9 @@ import { readGlb, validateGlb } from './lib/glb.mjs';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(HERE, '..', '..');
 const MODELS_DIR = path.join(REPO_ROOT, 'models');
-const DEFAULT_OUT_DIR = path.join(REPO_ROOT, 'game', 'assets', 'models');
+const DEFAULT_OUT_DIR = path.resolve(REPO_ROOT, '..', 'aether', 'assets', 'models');
 
-const USAGE = `sync-to-godot.mjs — verify final GLBs and copy them into game/assets/models/
+const USAGE = `sync-to-godot.mjs — verify final GLBs and copy them into ../aether/assets/models/
 
 USAGE (from repo root):
   node tools/asset-pipeline/sync-to-godot.mjs [OPTIONS]
@@ -31,12 +31,12 @@ OPTIONS:
   --file <glb>             Copy one specific GLB (repeatable). Relative paths resolve from cwd, then repo root.
   --id <asset_id>          Copy <asset_id>_lod*.glb from models/ (e.g. demo_mannequin)
   --all                    Copy every models/**/*_lod*.glb (default when no --file/--id is given)
-  --out-dir <dir>          Destination (default: game/assets/models)
+  --out-dir <dir>          Destination (default: ../aether/assets/models)
   --allow-missing-color0   Downgrade missing COLOR_0 to a warning (draft only; not for synced assets)
   -h, --help               Show this help
 
 Only final *_lod<N>.glb files are selected by --id/--all; raw and _baked intermediates stay out of
-game/assets/models/. Every selected file must pass validation or nothing is copied.`;
+../aether/assets/models/. Every selected file must pass validation or nothing is copied.`;
 
 function parseArgs(argv) {
   const opts = { files: [], id: null, all: false, outDir: DEFAULT_OUT_DIR, requireColor0: true, help: false };
@@ -156,7 +156,7 @@ function main() {
   console.log(`\n${planned.length} file(s) copied to ${path.relative(REPO_ROOT, opts.outDir).replace(/\\/g, '/')}/`);
   console.log('Godot will import them under res://assets/models/. Example:');
   console.log(
-    `  godot --path game res://tools/viewer.tscn -- --model res://assets/models/${path.basename(planned[0].dest)} --clip idle --time 0.5 --camera iso --out <abs>.png`,
+    `  godot --path ../aether res://tools/viewer.tscn -- --model res://assets/models/${path.basename(planned[0].dest)} --clip idle --time 0.5 --camera iso --out <abs>.png`,
   );
 }
 

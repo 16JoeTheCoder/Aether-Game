@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="HeroKitResource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/shared/hero_kit_resource.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+hero_id = &"AEGIS_TITAN"
+display_name = "Aegis Titan"
+subtitle = "Unbreakable Shield Bearer"
+glb_role_key = ""
+hero_scene_path = ""
+socket_map = {}
+mark_submeshes = {}
+ability_tags = Array[StringName]([])
+primary_color = Color(0.2, 0.4, 0.28, 1)
+accent_color = Color(0.62, 0.66, 0.7, 1)
+emissive_color = Color(0.5, 1, 0.55, 1)
+ultimate_id = &""
+passive_marker = ""

@@ -22,3 +22,10 @@ assets/engines/
 # Local test artifacts
 *.local
 .env
+
+# Third-party files whose license does not allow (or does not state) raw redistribution. This GitHub repo is
+# public, so they stay local; recreate them with: cd assets && node tools/asset-pipeline/sync-packs.mjs --apply
+#   packs/mobs  = Quaternius Asset License v1.0 ("may not redistribute the assets themselves")
+#   packs/audio = "400 Sounds Pack", ships without any license file
+aether/assets/packs/mobs/*.glb
+aether/assets/packs/audio/*.wav

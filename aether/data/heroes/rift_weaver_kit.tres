@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="HeroKitResource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/shared/hero_kit_resource.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+hero_id = &"RIFT_WEAVER"
+display_name = "Rift Weaver"
+subtitle = "Portal-Bending Arcanist"
+glb_role_key = ""
+hero_scene_path = ""
+socket_map = {}
+mark_submeshes = {}
+ability_tags = Array[StringName]([])
+primary_color = Color(0.34, 0.12, 0.5, 1)
+accent_color = Color(0.9, 0.62, 0.2, 1)
+emissive_color = Color(1, 0.24, 0.6, 1)
+ultimate_id = &""
+passive_marker = ""
