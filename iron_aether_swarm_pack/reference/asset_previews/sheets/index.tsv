@@ -1,0 +1,388 @@
+index	label	path
+0	char:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Bestiary - Dungeon Monsters Kit\Exports\GLB (Godot-Unreal)\Imp.glb
+1	char:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Bestiary - Dungeon Monsters Kit\Exports\GLB (Godot-Unreal)\Puglin.glb
+2	char:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Characters - Fantasy Races Kit\Exports\GLB (Godot-Unreal)\Elf_Female.glb
+3	char:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Characters - Fantasy Races Kit\Exports\GLB (Godot-Unreal)\Elf_Male.glb
+4	char:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Characters - Fantasy Races Kit\Exports\GLB (Godot-Unreal)\Orc_Female.glb
+5	char:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Characters - Fantasy Races Kit\Exports\GLB (Godot-Unreal)\Orc_Male.glb
+6	char:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\Character Animations + Rig\Universal Animation Library\Unreal-Godot\UAL1_Standard.glb
+7	char:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\Character Animations + Rig\Universal Animation Library 2\Unreal-Godot\UAL2_Standard.glb
+8	char:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\Character Animations + Rig\Universal Animation Library 2\Female Mannequin\Unreal-Godot\Mannequin_F.glb
+9	char:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Universal Base Characters\Base Characters\Godot - UE\Superhero_Male_FullBody.gltf
+10	char:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Universal Base Characters\Base Characters\Godot - UE\Superhero_Female_FullBody.gltf
+11	hair:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Universal Base Characters\Hairstyles\Origin at 0\glTF (Godot)\Eyebrows_Female.gltf
+12	hair:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Universal Base Characters\Hairstyles\Origin at 0\glTF (Godot)\Eyebrows_Regular.gltf
+13	hair:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Universal Base Characters\Hairstyles\Origin at 0\glTF (Godot)\Hair_Beard.gltf
+14	hair:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Universal Base Characters\Hairstyles\Origin at 0\glTF (Godot)\Hair_Buns.gltf
+15	hair:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Universal Base Characters\Hairstyles\Origin at 0\glTF (Godot)\Hair_Buzzed.gltf
+16	hair:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Universal Base Characters\Hairstyles\Origin at 0\glTF (Godot)\Hair_BuzzedFemale.gltf
+17	hair:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Universal Base Characters\Hairstyles\Origin at 0\glTF (Godot)\Hair_Long.gltf
+18	hair:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Universal Base Characters\Hairstyles\Origin at 0\glTF (Godot)\Hair_SimpleParted.gltf
+19	outfit:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Modular Character Outfits - Fantasy\Exports\glTF (Godot-Unreal)\Outfits\Female_Peasant.gltf
+20	outfit:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Modular Character Outfits - Fantasy\Exports\glTF (Godot-Unreal)\Outfits\Female_Ranger.gltf
+21	outfit:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Modular Character Outfits - Fantasy\Exports\glTF (Godot-Unreal)\Outfits\Male_Peasant.gltf
+22	outfit:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Modular Character Outfits - Fantasy\Exports\glTF (Godot-Unreal)\Outfits\Male_Ranger.gltf
+23	part:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Modular Character Outfits - Fantasy\Exports\glTF (Godot-Unreal)\Modular Parts\Female_Peasant_Arms.gltf
+24	part:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Modular Character Outfits - Fantasy\Exports\glTF (Godot-Unreal)\Modular Parts\Female_Peasant_Body.gltf
+25	part:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Modular Character Outfits - Fantasy\Exports\glTF (Godot-Unreal)\Modular Parts\Female_Peasant_Feet.gltf
+26	part:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Modular Character Outfits - Fantasy\Exports\glTF (Godot-Unreal)\Modular Parts\Female_Peasant_Legs.gltf
+27	part:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Modular Character Outfits - Fantasy\Exports\glTF (Godot-Unreal)\Modular Parts\Female_Ranger_Acc_Pauldrons.gltf
+28	part:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Modular Character Outfits - Fantasy\Exports\glTF (Godot-Unreal)\Modular Parts\Female_Ranger_Arms.gltf
+29	part:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Modular Character Outfits - Fantasy\Exports\glTF (Godot-Unreal)\Modular Parts\Female_Ranger_Arms_Bracer.gltf
+30	part:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Modular Character Outfits - Fantasy\Exports\glTF (Godot-Unreal)\Modular Parts\Female_Ranger_Body.gltf
+31	part:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Modular Character Outfits - Fantasy\Exports\glTF (Godot-Unreal)\Modular Parts\Female_Ranger_Body_Belts.gltf
+32	part:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Modular Character Outfits - Fantasy\Exports\glTF (Godot-Unreal)\Modular Parts\Female_Ranger_Feet_Boots.gltf
+33	part:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Modular Character Outfits - Fantasy\Exports\glTF (Godot-Unreal)\Modular Parts\Female_Ranger_Feet_Kneepads.gltf
+34	part:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Modular Character Outfits - Fantasy\Exports\glTF (Godot-Unreal)\Modular Parts\Female_Ranger_Head_Hood.gltf
+35	part:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Modular Character Outfits - Fantasy\Exports\glTF (Godot-Unreal)\Modular Parts\Female_Ranger_Legs.gltf
+36	part:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Modular Character Outfits - Fantasy\Exports\glTF (Godot-Unreal)\Modular Parts\Male_Peasant_Arms.gltf
+37	part:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Modular Character Outfits - Fantasy\Exports\glTF (Godot-Unreal)\Modular Parts\Male_Peasant_Body.gltf
+38	part:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Modular Character Outfits - Fantasy\Exports\glTF (Godot-Unreal)\Modular Parts\Male_Peasant_Feet.gltf
+39	part:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Modular Character Outfits - Fantasy\Exports\glTF (Godot-Unreal)\Modular Parts\Male_Peasant_Legs.gltf
+40	part:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Modular Character Outfits - Fantasy\Exports\glTF (Godot-Unreal)\Modular Parts\Male_Ranger_Acc_Pauldron.gltf
+41	part:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Modular Character Outfits - Fantasy\Exports\glTF (Godot-Unreal)\Modular Parts\Male_Ranger_Arms.gltf
+42	part:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Modular Character Outfits - Fantasy\Exports\glTF (Godot-Unreal)\Modular Parts\Male_Ranger_Arms_Bracer.gltf
+43	part:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Modular Character Outfits - Fantasy\Exports\glTF (Godot-Unreal)\Modular Parts\Male_Ranger_Body.gltf
+44	part:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Modular Character Outfits - Fantasy\Exports\glTF (Godot-Unreal)\Modular Parts\Male_Ranger_Body_Belts.gltf
+45	part:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Modular Character Outfits - Fantasy\Exports\glTF (Godot-Unreal)\Modular Parts\Male_Ranger_Feet_Boots.gltf
+46	part:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Modular Character Outfits - Fantasy\Exports\glTF (Godot-Unreal)\Modular Parts\Male_Ranger_Feet_KneePads.gltf
+47	part:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Modular Character Outfits - Fantasy\Exports\glTF (Godot-Unreal)\Modular Parts\Male_Ranger_Head_Hood.gltf
+48	part:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Modular Character Outfits - Fantasy\Exports\glTF (Godot-Unreal)\Modular Parts\Male_Ranger_Legs.gltf
+49	nature:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Stylized Nature MegaKit\glTF\Bush_Common.gltf
+50	nature:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Stylized Nature MegaKit\glTF\Bush_Common_Flowers.gltf
+51	nature:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Stylized Nature MegaKit\glTF\Clover_1.gltf
+52	nature:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Stylized Nature MegaKit\glTF\Clover_2.gltf
+53	nature:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Stylized Nature MegaKit\glTF\CommonTree_1.gltf
+54	nature:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Stylized Nature MegaKit\glTF\CommonTree_2.gltf
+55	nature:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Stylized Nature MegaKit\glTF\CommonTree_3.gltf
+56	nature:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Stylized Nature MegaKit\glTF\CommonTree_4.gltf
+57	nature:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Stylized Nature MegaKit\glTF\CommonTree_5.gltf
+58	nature:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Stylized Nature MegaKit\glTF\DeadTree_1.gltf
+59	nature:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Stylized Nature MegaKit\glTF\DeadTree_2.gltf
+60	nature:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Stylized Nature MegaKit\glTF\DeadTree_3.gltf
+61	nature:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Stylized Nature MegaKit\glTF\DeadTree_4.gltf
+62	nature:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Stylized Nature MegaKit\glTF\DeadTree_5.gltf
+63	nature:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Stylized Nature MegaKit\glTF\Fern_1.gltf
+64	nature:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Stylized Nature MegaKit\glTF\Flower_3_Group.gltf
+65	nature:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Stylized Nature MegaKit\glTF\Flower_3_Single.gltf
+66	nature:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Stylized Nature MegaKit\glTF\Flower_4_Group.gltf
+67	nature:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Stylized Nature MegaKit\glTF\Flower_4_Single.gltf
+68	nature:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Stylized Nature MegaKit\glTF\Grass_Common_Short.gltf
+69	nature:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Stylized Nature MegaKit\glTF\Grass_Common_Tall.gltf
+70	nature:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Stylized Nature MegaKit\glTF\Grass_Wispy_Short.gltf
+71	nature:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Stylized Nature MegaKit\glTF\Grass_Wispy_Tall.gltf
+72	nature:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Stylized Nature MegaKit\glTF\Mushroom_Common.gltf
+73	nature:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Stylized Nature MegaKit\glTF\Mushroom_Laetiporus.gltf
+74	nature:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Stylized Nature MegaKit\glTF\Pebble_Round_1.gltf
+75	nature:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Stylized Nature MegaKit\glTF\Pebble_Round_2.gltf
+76	nature:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Stylized Nature MegaKit\glTF\Pebble_Round_3.gltf
+77	nature:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Stylized Nature MegaKit\glTF\Pebble_Round_4.gltf
+78	nature:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Stylized Nature MegaKit\glTF\Pebble_Round_5.gltf
+79	nature:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Stylized Nature MegaKit\glTF\Pebble_Square_1.gltf
+80	nature:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Stylized Nature MegaKit\glTF\Pebble_Square_2.gltf
+81	nature:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Stylized Nature MegaKit\glTF\Pebble_Square_3.gltf
+82	nature:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Stylized Nature MegaKit\glTF\Pebble_Square_4.gltf
+83	nature:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Stylized Nature MegaKit\glTF\Pebble_Square_5.gltf
+84	nature:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Stylized Nature MegaKit\glTF\Pebble_Square_6.gltf
+85	nature:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Stylized Nature MegaKit\glTF\Petal_1.gltf
+86	nature:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Stylized Nature MegaKit\glTF\Petal_2.gltf
+87	nature:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Stylized Nature MegaKit\glTF\Petal_3.gltf
+88	nature:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Stylized Nature MegaKit\glTF\Petal_4.gltf
+89	nature:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Stylized Nature MegaKit\glTF\Petal_5.gltf
+90	nature:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Stylized Nature MegaKit\glTF\Pine_1.gltf
+91	nature:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Stylized Nature MegaKit\glTF\Pine_2.gltf
+92	nature:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Stylized Nature MegaKit\glTF\Pine_3.gltf
+93	nature:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Stylized Nature MegaKit\glTF\Pine_4.gltf
+94	nature:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Stylized Nature MegaKit\glTF\Pine_5.gltf
+95	nature:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Stylized Nature MegaKit\glTF\Plant_1.gltf
+96	nature:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Stylized Nature MegaKit\glTF\Plant_1_Big.gltf
+97	nature:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Stylized Nature MegaKit\glTF\Plant_7.gltf
+98	nature:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Stylized Nature MegaKit\glTF\Plant_7_Big.gltf
+99	nature:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Stylized Nature MegaKit\glTF\Rock_Medium_1.gltf
+100	nature:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Stylized Nature MegaKit\glTF\Rock_Medium_2.gltf
+101	nature:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Stylized Nature MegaKit\glTF\Rock_Medium_3.gltf
+102	nature:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Stylized Nature MegaKit\glTF\RockPath_Round_Small_1.gltf
+103	nature:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Stylized Nature MegaKit\glTF\RockPath_Round_Small_2.gltf
+104	nature:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Stylized Nature MegaKit\glTF\RockPath_Round_Small_3.gltf
+105	nature:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Stylized Nature MegaKit\glTF\RockPath_Round_Thin.gltf
+106	nature:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Stylized Nature MegaKit\glTF\RockPath_Round_Wide.gltf
+107	nature:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Stylized Nature MegaKit\glTF\RockPath_Square_Small_1.gltf
+108	nature:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Stylized Nature MegaKit\glTF\RockPath_Square_Small_2.gltf
+109	nature:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Stylized Nature MegaKit\glTF\RockPath_Square_Small_3.gltf
+110	nature:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Stylized Nature MegaKit\glTF\RockPath_Square_Thin.gltf
+111	nature:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Stylized Nature MegaKit\glTF\RockPath_Square_Wide.gltf
+112	nature:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Stylized Nature MegaKit\glTF\TwistedTree_1.gltf
+113	nature:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Stylized Nature MegaKit\glTF\TwistedTree_2.gltf
+114	nature:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Stylized Nature MegaKit\glTF\TwistedTree_3.gltf
+115	nature:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Stylized Nature MegaKit\glTF\TwistedTree_4.gltf
+116	nature:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Stylized Nature MegaKit\glTF\TwistedTree_5.gltf
+117	prop:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Fantasy Props MegaKit\Exports\glTF\Anvil.gltf
+118	prop:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Fantasy Props MegaKit\Exports\glTF\Anvil_Log.gltf
+119	prop:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Fantasy Props MegaKit\Exports\glTF\Axe_Bronze.gltf
+120	prop:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Fantasy Props MegaKit\Exports\glTF\Bag.gltf
+121	prop:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Fantasy Props MegaKit\Exports\glTF\Banner_1.gltf
+122	prop:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Fantasy Props MegaKit\Exports\glTF\Banner_1_Cloth.gltf
+123	prop:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Fantasy Props MegaKit\Exports\glTF\Banner_2.gltf
+124	prop:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Fantasy Props MegaKit\Exports\glTF\Banner_2_Cloth.gltf
+125	prop:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Fantasy Props MegaKit\Exports\glTF\Barrel.gltf
+126	prop:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Fantasy Props MegaKit\Exports\glTF\Barrel_Apples.gltf
+127	prop:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Fantasy Props MegaKit\Exports\glTF\Barrel_Holder.gltf
+128	prop:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Fantasy Props MegaKit\Exports\glTF\Bed_Twin1.gltf
+129	prop:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Fantasy Props MegaKit\Exports\glTF\Bed_Twin2.gltf
+130	prop:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Fantasy Props MegaKit\Exports\glTF\Bench.gltf
+131	prop:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Fantasy Props MegaKit\Exports\glTF\Book_5.gltf
+132	prop:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Fantasy Props MegaKit\Exports\glTF\Book_7.gltf
+133	prop:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Fantasy Props MegaKit\Exports\glTF\Book_Simplified_Single.gltf
+134	prop:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Fantasy Props MegaKit\Exports\glTF\Book_Stack_1.gltf
+135	prop:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Fantasy Props MegaKit\Exports\glTF\Book_Stack_2.gltf
+136	prop:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Fantasy Props MegaKit\Exports\glTF\Bookcase_2.gltf
+137	prop:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Fantasy Props MegaKit\Exports\glTF\BookGroup_Medium_1.gltf
+138	prop:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Fantasy Props MegaKit\Exports\glTF\BookGroup_Medium_2.gltf
+139	prop:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Fantasy Props MegaKit\Exports\glTF\BookGroup_Medium_3.gltf
+140	prop:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Fantasy Props MegaKit\Exports\glTF\BookGroup_Small_1.gltf
+141	prop:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Fantasy Props MegaKit\Exports\glTF\BookGroup_Small_2.gltf
+142	prop:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Fantasy Props MegaKit\Exports\glTF\BookGroup_Small_3.gltf
+143	prop:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Fantasy Props MegaKit\Exports\glTF\BookStand.gltf
+144	prop:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Fantasy Props MegaKit\Exports\glTF\Bottle_1.gltf
+145	prop:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Fantasy Props MegaKit\Exports\glTF\Bucket_Metal.gltf
+146	prop:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Fantasy Props MegaKit\Exports\glTF\Bucket_Wooden_1.gltf
+147	prop:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Fantasy Props MegaKit\Exports\glTF\Cabinet.gltf
+148	prop:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Fantasy Props MegaKit\Exports\glTF\Cage_Small.gltf
+149	prop:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Fantasy Props MegaKit\Exports\glTF\Candle_1.gltf
+150	prop:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Fantasy Props MegaKit\Exports\glTF\Candle_2.gltf
+151	prop:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Fantasy Props MegaKit\Exports\glTF\CandleStick.gltf
+152	prop:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Fantasy Props MegaKit\Exports\glTF\CandleStick_Stand.gltf
+153	prop:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Fantasy Props MegaKit\Exports\glTF\CandleStick_Triple.gltf
+154	prop:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Fantasy Props MegaKit\Exports\glTF\Carrot.gltf
+155	prop:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Fantasy Props MegaKit\Exports\glTF\Cauldron.gltf
+156	prop:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Fantasy Props MegaKit\Exports\glTF\Chain_Coil.gltf
+157	prop:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Fantasy Props MegaKit\Exports\glTF\Chair_1.gltf
+158	prop:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Fantasy Props MegaKit\Exports\glTF\Chalice.gltf
+159	prop:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Fantasy Props MegaKit\Exports\glTF\Chandelier.gltf
+160	prop:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Fantasy Props MegaKit\Exports\glTF\Chest_Wood.gltf
+161	prop:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Fantasy Props MegaKit\Exports\glTF\Coin.gltf
+162	prop:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Fantasy Props MegaKit\Exports\glTF\Coin_Pile.gltf
+163	prop:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Fantasy Props MegaKit\Exports\glTF\Coin_Pile_2.gltf
+164	prop:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Fantasy Props MegaKit\Exports\glTF\Crate_Metal.gltf
+165	prop:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Fantasy Props MegaKit\Exports\glTF\Crate_Wooden.gltf
+166	prop:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Fantasy Props MegaKit\Exports\glTF\Dummy.gltf
+167	prop:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Fantasy Props MegaKit\Exports\glTF\FarmCrate_Apple.gltf
+168	prop:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Fantasy Props MegaKit\Exports\glTF\FarmCrate_Carrot.gltf
+169	prop:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Fantasy Props MegaKit\Exports\glTF\FarmCrate_Empty.gltf
+170	prop:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Fantasy Props MegaKit\Exports\glTF\Key_Gold.gltf
+171	prop:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Fantasy Props MegaKit\Exports\glTF\Key_Metal.gltf
+172	prop:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Fantasy Props MegaKit\Exports\glTF\Lantern_Wall.gltf
+173	prop:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Fantasy Props MegaKit\Exports\glTF\Mug.gltf
+174	prop:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Fantasy Props MegaKit\Exports\glTF\Nightstand_Shelf.gltf
+175	prop:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Fantasy Props MegaKit\Exports\glTF\Peg_Rack.gltf
+176	prop:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Fantasy Props MegaKit\Exports\glTF\Pickaxe_Bronze.gltf
+177	prop:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Fantasy Props MegaKit\Exports\glTF\Pot_1.gltf
+178	prop:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Fantasy Props MegaKit\Exports\glTF\Pot_1_Lid.gltf
+179	prop:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Fantasy Props MegaKit\Exports\glTF\Potion_1.gltf
+180	prop:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Fantasy Props MegaKit\Exports\glTF\Potion_2.gltf
+181	prop:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Fantasy Props MegaKit\Exports\glTF\Potion_4.gltf
+182	prop:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Fantasy Props MegaKit\Exports\glTF\Pouch_Large.gltf
+183	prop:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Fantasy Props MegaKit\Exports\glTF\Rope_1.gltf
+184	prop:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Fantasy Props MegaKit\Exports\glTF\Rope_2.gltf
+185	prop:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Fantasy Props MegaKit\Exports\glTF\Rope_3.gltf
+186	prop:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Fantasy Props MegaKit\Exports\glTF\Scroll_1.gltf
+187	prop:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Fantasy Props MegaKit\Exports\glTF\Scroll_2.gltf
+188	prop:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Fantasy Props MegaKit\Exports\glTF\Shelf_Arch.gltf
+189	prop:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Fantasy Props MegaKit\Exports\glTF\Shelf_Simple.gltf
+190	prop:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Fantasy Props MegaKit\Exports\glTF\Shelf_Small_Bottles.gltf
+191	prop:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Fantasy Props MegaKit\Exports\glTF\Shield_Wooden.gltf
+192	prop:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Fantasy Props MegaKit\Exports\glTF\SmallBottle.gltf
+193	prop:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Fantasy Props MegaKit\Exports\glTF\SmallBottles_1.gltf
+194	prop:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Fantasy Props MegaKit\Exports\glTF\Stall_Cart_Empty.gltf
+195	prop:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Fantasy Props MegaKit\Exports\glTF\Stall_Empty.gltf
+196	prop:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Fantasy Props MegaKit\Exports\glTF\Stool.gltf
+197	prop:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Fantasy Props MegaKit\Exports\glTF\Sword_Bronze.gltf
+198	prop:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Fantasy Props MegaKit\Exports\glTF\Table_Fork.gltf
+199	prop:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Fantasy Props MegaKit\Exports\glTF\Table_Knife.gltf
+200	prop:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Fantasy Props MegaKit\Exports\glTF\Table_Large.gltf
+201	prop:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Fantasy Props MegaKit\Exports\glTF\Table_Plate.gltf
+202	prop:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Fantasy Props MegaKit\Exports\glTF\Table_Spoon.gltf
+203	prop:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Fantasy Props MegaKit\Exports\glTF\Torch_Metal.gltf
+204	prop:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Fantasy Props MegaKit\Exports\glTF\Vase_2.gltf
+205	prop:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Fantasy Props MegaKit\Exports\glTF\Vase_4.gltf
+206	prop:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Fantasy Props MegaKit\Exports\glTF\Vase_Rubble_Medium.gltf
+207	prop:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Fantasy Props MegaKit\Exports\glTF\WeaponStand.gltf
+208	prop:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Fantasy Props MegaKit\Exports\glTF\Whetstone.gltf
+209	prop:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Fantasy Props MegaKit\Exports\glTF\Workbench.gltf
+210	prop:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Fantasy Props MegaKit\Exports\glTF\Workbench_Drawers.gltf
+211	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Balcony_Cross_Corner.gltf
+212	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Balcony_Cross_Straight.gltf
+213	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Balcony_Simple_Corner.gltf
+214	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Balcony_Simple_Straight.gltf
+215	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Corner_Exterior_Brick.gltf
+216	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Corner_Exterior_TopDown.gltf
+217	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Corner_Exterior_TopOnly.gltf
+218	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Corner_Exterior_Wood.gltf
+219	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Corner_ExteriorWide_Brick.gltf
+220	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Corner_ExteriorWide_Wood.gltf
+221	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Corner_Interior_Big.gltf
+222	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Corner_Interior_Small.gltf
+223	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Door_1_Flat.gltf
+224	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Door_1_Round.gltf
+225	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Door_2_Flat.gltf
+226	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Door_2_Round.gltf
+227	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Door_4_Flat.gltf
+228	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Door_4_Round.gltf
+229	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Door_8_Flat.gltf
+230	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Door_8_Round.gltf
+231	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\DoorFrame_Flat_Brick.gltf
+232	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\DoorFrame_Flat_WoodDark.gltf
+233	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\DoorFrame_Round_Brick.gltf
+234	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\DoorFrame_Round_WoodDark.gltf
+235	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Floor_Brick.gltf
+236	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Floor_RedBrick.gltf
+237	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Floor_UnevenBrick.gltf
+238	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Floor_WoodDark.gltf
+239	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Floor_WoodDark_Half1.gltf
+240	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Floor_WoodDark_Half2.gltf
+241	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Floor_WoodDark_Half3.gltf
+242	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Floor_WoodDark_OverhangCorner.gltf
+243	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Floor_WoodDark_OverhangCorner2.gltf
+244	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Floor_WoodLight.gltf
+245	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Floor_WoodLight_OverhangCorner.gltf
+246	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Floor_WoodLight_OverhangCorner2.gltf
+247	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\HoleCover_90Angle.gltf
+248	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\HoleCover_90Half.gltf
+249	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\HoleCover_90Stairs.gltf
+250	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\HoleCover_Straight.gltf
+251	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\HoleCover_StraightHalf.gltf
+252	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Overhang_Plaster_Corner.gltf
+253	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Overhang_Plaster_Corner_Front.gltf
+254	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Overhang_Plaster_Long.gltf
+255	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Overhang_Plaster_Short.gltf
+256	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Overhang_Roof_Plaster.gltf
+257	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Overhang_Roof_UnevenBricks.gltf
+258	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Overhang_RoofIncline_Plaster.gltf
+259	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Overhang_RoofIncline_UnevenBricks.gltf
+260	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Overhang_Side_Plaster_Long_L.gltf
+261	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Overhang_Side_Plaster_Long_R.gltf
+262	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Overhang_Side_Plaster_Short_L.gltf
+263	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Overhang_Side_Plaster_Short_R.gltf
+264	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Overhang_Side_UnevenBrick_Long_L.gltf
+265	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Overhang_Side_UnevenBrick_Long_R.gltf
+266	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Overhang_Side_UnevenBrick_Short_L.gltf
+267	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Overhang_Side_UnevenBrick_Short_R.gltf
+268	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Overhang_UnevenBrick_Corner.gltf
+269	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Overhang_UnevenBrick_Corner_Front.gltf
+270	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Overhang_UnevenBrick_Long.gltf
+271	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Overhang_UnevenBrick_Short.gltf
+272	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Prop_Brick1.gltf
+273	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Prop_Brick2.gltf
+274	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Prop_Brick3.gltf
+275	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Prop_Brick4.gltf
+276	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Prop_Chimney.gltf
+277	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Prop_Chimney2.gltf
+278	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Prop_Crate.gltf
+279	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Prop_ExteriorBorder_Corner.gltf
+280	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Prop_ExteriorBorder_Straight1.gltf
+281	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Prop_ExteriorBorder_Straight2.gltf
+282	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Prop_MetalFence_Ornament.gltf
+283	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Prop_MetalFence_Simple.gltf
+284	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Prop_Support.gltf
+285	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Prop_Vine1.gltf
+286	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Prop_Vine2.gltf
+287	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Prop_Vine4.gltf
+288	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Prop_Vine5.gltf
+289	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Prop_Vine6.gltf
+290	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Prop_Vine9.gltf
+291	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Prop_Wagon.gltf
+292	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Prop_WoodenFence_Extension1.gltf
+293	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Prop_WoodenFence_Extension2.gltf
+294	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Prop_WoodenFence_Single.gltf
+295	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Roof_2x4_RoundTile.gltf
+296	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Roof_Dormer_RoundTile.gltf
+297	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Roof_Front_Brick2.gltf
+298	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Roof_Front_Brick4.gltf
+299	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Roof_Front_Brick4_Half_L.gltf
+300	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Roof_Front_Brick4_Half_R.gltf
+301	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Roof_Front_Brick6.gltf
+302	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Roof_Front_Brick6_Half_L.gltf
+303	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Roof_Front_Brick6_Half_R.gltf
+304	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Roof_Front_Brick8.gltf
+305	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Roof_Front_Brick8_Half_L.gltf
+306	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Roof_Front_Brick8_Half_R.gltf
+307	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Roof_FrontSupports.gltf
+308	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Roof_Log.gltf
+309	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Roof_Modular_RoundTiles.gltf
+310	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Roof_RoundTile_2x1.gltf
+311	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Roof_RoundTile_2x1_Long.gltf
+312	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Roof_RoundTiles_4x4.gltf
+313	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Roof_RoundTiles_4x6.gltf
+314	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Roof_RoundTiles_4x8.gltf
+315	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Roof_RoundTiles_6x10.gltf
+316	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Roof_RoundTiles_6x12.gltf
+317	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Roof_RoundTiles_6x14.gltf
+318	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Roof_RoundTiles_6x4.gltf
+319	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Roof_RoundTiles_6x6.gltf
+320	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Roof_RoundTiles_6x8.gltf
+321	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Roof_RoundTiles_8x10.gltf
+322	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Roof_RoundTiles_8x12.gltf
+323	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Roof_RoundTiles_8x14.gltf
+324	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Roof_RoundTiles_8x8.gltf
+325	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Roof_Support2.gltf
+326	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Roof_Tower_RoundTiles.gltf
+327	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Roof_Wooden_2x1.gltf
+328	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Roof_Wooden_2x1_Center.gltf
+329	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Roof_Wooden_2x1_Center_Mirror.gltf
+330	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Roof_Wooden_2x1_Corner.gltf
+331	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Roof_Wooden_2x1_L.gltf
+332	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Roof_Wooden_2x1_Middle.gltf
+333	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Roof_Wooden_2x1_R.gltf
+334	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Stair_Interior_Rails.gltf
+335	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Stair_Interior_Simple.gltf
+336	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Stair_Interior_Solid.gltf
+337	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Stair_Interior_SolidExtended.gltf
+338	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Stairs_Exterior_NoFirstStep.gltf
+339	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Stairs_Exterior_Platform.gltf
+340	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Stairs_Exterior_Platform45.gltf
+341	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Stairs_Exterior_Platform45Clean.gltf
+342	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Stairs_Exterior_PlatformU.gltf
+343	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Stairs_Exterior_SidePlatform.gltf
+344	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Stairs_Exterior_Sides.gltf
+345	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Stairs_Exterior_Sides45.gltf
+346	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Stairs_Exterior_SidesU.gltf
+347	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Stairs_Exterior_SingleSide.gltf
+348	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Stairs_Exterior_SingleSideThick.gltf
+349	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Stairs_Exterior_Straight.gltf
+350	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Stairs_Exterior_Straight_Center.gltf
+351	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Stairs_Exterior_Straight_L.gltf
+352	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Stairs_Exterior_Straight_R.gltf
+353	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Wall_Arch.gltf
+354	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Wall_BottomCover.gltf
+355	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Wall_Plaster_Door_Flat.gltf
+356	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Wall_Plaster_Door_Round.gltf
+357	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Wall_Plaster_Door_RoundInset.gltf
+358	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Wall_Plaster_Straight.gltf
+359	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Wall_Plaster_Straight_Base.gltf
+360	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Wall_Plaster_Straight_L.gltf
+361	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Wall_Plaster_Straight_R.gltf
+362	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Wall_Plaster_Window_Thin_Round.gltf
+363	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Wall_Plaster_Window_Wide_Flat.gltf
+364	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Wall_Plaster_Window_Wide_Flat2.gltf
+365	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Wall_Plaster_Window_Wide_Round.gltf
+366	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Wall_Plaster_WoodGrid.gltf
+367	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Wall_UnevenBrick_Door_Flat.gltf
+368	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Wall_UnevenBrick_Door_Round.gltf
+369	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Wall_UnevenBrick_Straight.gltf
+370	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Wall_UnevenBrick_Window_Thin_Round.gltf
+371	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Wall_UnevenBrick_Window_Wide_Flat.gltf
+372	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Wall_UnevenBrick_Window_Wide_Round.gltf
+373	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Window_Roof_Thin.gltf
+374	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Window_Roof_Wide.gltf
+375	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Window_Thin_Flat1.gltf
+376	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Window_Thin_Round1.gltf
+377	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Window_Wide_Flat1.gltf
+378	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\Window_Wide_Round1.gltf
+379	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\WindowShutters_Thin_Flat_Closed.gltf
+380	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\WindowShutters_Thin_Flat_Open.gltf
+381	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\WindowShutters_Thin_Round_Closed.gltf
+382	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\WindowShutters_Thin_Round_Open.gltf
+383	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\WindowShutters_Wide_Flat_Closed.gltf
+384	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\WindowShutters_Wide_Flat_Open.gltf
+385	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\WindowShutters_Wide_Round_Closed.gltf
+386	village:	C:\Users\Josef\Documents\Aether-Game\assets\fresh untouched assets\3D Models\Medieval Village MegaKit\glTF\WindowShutters_Wide_Round_Open.gltf

@@ -1,0 +1,350 @@
+{
+ "ual1": [
+  {
+   "name": "A_TPose",
+   "dur": 2.5
+  },
+  {
+   "name": "Crouch_Fwd_Loop",
+   "dur": 2
+  },
+  {
+   "name": "Crouch_Idle_Loop",
+   "dur": 2.93
+  },
+  {
+   "name": "Dance_Loop",
+   "dur": 1
+  },
+  {
+   "name": "Death01",
+   "dur": 2.4
+  },
+  {
+   "name": "Driving_Loop",
+   "dur": 1.67
+  },
+  {
+   "name": "Fixing_Kneeling",
+   "dur": 5.2
+  },
+  {
+   "name": "Hit_Chest",
+   "dur": 0.33
+  },
+  {
+   "name": "Hit_Head",
+   "dur": 0.43
+  },
+  {
+   "name": "Idle_Loop",
+   "dur": 2.5
+  },
+  {
+   "name": "Idle_Talking_Loop",
+   "dur": 2.93
+  },
+  {
+   "name": "Idle_Torch_Loop",
+   "dur": 1.27
+  },
+  {
+   "name": "Interact",
+   "dur": 2
+  },
+  {
+   "name": "Jog_Fwd_Loop",
+   "dur": 0.93
+  },
+  {
+   "name": "Jump_Land",
+   "dur": 1.27
+  },
+  {
+   "name": "Jump_Loop",
+   "dur": 2.5
+  },
+  {
+   "name": "Jump_Start",
+   "dur": 1.33
+  },
+  {
+   "name": "PickUp_Table",
+   "dur": 0.83
+  },
+  {
+   "name": "Pistol_Aim_Down",
+   "dur": 0.17
+  },
+  {
+   "name": "Pistol_Aim_Neutral",
+   "dur": 0.17
+  },
+  {
+   "name": "Pistol_Aim_Up",
+   "dur": 0.17
+  },
+  {
+   "name": "Pistol_Idle_Loop",
+   "dur": 1.67
+  },
+  {
+   "name": "Pistol_Reload",
+   "dur": 1.67
+  },
+  {
+   "name": "Pistol_Shoot",
+   "dur": 0.63
+  },
+  {
+   "name": "Punch_Cross",
+   "dur": 1
+  },
+  {
+   "name": "Punch_Jab",
+   "dur": 0.87
+  },
+  {
+   "name": "Push_Loop",
+   "dur": 2.67
+  },
+  {
+   "name": "Roll",
+   "dur": 1.47
+  },
+  {
+   "name": "Sitting_Enter",
+   "dur": 1.3
+  },
+  {
+   "name": "Sitting_Exit",
+   "dur": 1.03
+  },
+  {
+   "name": "Sitting_Idle_Loop",
+   "dur": 1.67
+  },
+  {
+   "name": "Sitting_Talking_Loop",
+   "dur": 2.93
+  },
+  {
+   "name": "Spell_Simple_Enter",
+   "dur": 0.53
+  },
+  {
+   "name": "Spell_Simple_Exit",
+   "dur": 0.43
+  },
+  {
+   "name": "Spell_Simple_Idle_Loop",
+   "dur": 2.1
+  },
+  {
+   "name": "Spell_Simple_Shoot",
+   "dur": 0.5
+  },
+  {
+   "name": "Sprint_Loop",
+   "dur": 0.67
+  },
+  {
+   "name": "Swim_Fwd_Loop",
+   "dur": 1.33
+  },
+  {
+   "name": "Swim_Idle_Loop",
+   "dur": 3.33
+  },
+  {
+   "name": "Sword_Attack",
+   "dur": 1.53
+  },
+  {
+   "name": "Sword_Idle",
+   "dur": 1.67
+  },
+  {
+   "name": "Walk_Formal_Loop",
+   "dur": 1.33
+  },
+  {
+   "name": "Walk_Loop",
+   "dur": 1.33
+  }
+ ],
+ "ual2": [
+  {
+   "name": "A_TPose",
+   "dur": 2.5
+  },
+  {
+   "name": "Chest_Open",
+   "dur": 1.37
+  },
+  {
+   "name": "ClimbUp_1m",
+   "dur": 0.67
+  },
+  {
+   "name": "Consume",
+   "dur": 1.33
+  },
+  {
+   "name": "Farm_Harvest",
+   "dur": 2.5
+  },
+  {
+   "name": "Farm_PlantSeed",
+   "dur": 2.77
+  },
+  {
+   "name": "Farm_Watering",
+   "dur": 3.8
+  },
+  {
+   "name": "Hit_Knockback",
+   "dur": 0.83
+  },
+  {
+   "name": "Idle_FoldArms_Loop",
+   "dur": 2.5
+  },
+  {
+   "name": "Idle_Lantern_Loop",
+   "dur": 2.5
+  },
+  {
+   "name": "Idle_No_Loop",
+   "dur": 2.5
+  },
+  {
+   "name": "Idle_Rail_Call",
+   "dur": 2.5
+  },
+  {
+   "name": "Idle_Rail_Loop",
+   "dur": 2.5
+  },
+  {
+   "name": "Idle_Shield_Break",
+   "dur": 1.07
+  },
+  {
+   "name": "Idle_Shield_Loop",
+   "dur": 2.5
+  },
+  {
+   "name": "Idle_TalkingPhone_Loop",
+   "dur": 2.93
+  },
+  {
+   "name": "LayToIdle",
+   "dur": 1.53
+  },
+  {
+   "name": "Melee_Hook",
+   "dur": 0.47
+  },
+  {
+   "name": "Melee_Hook_Rec",
+   "dur": 0.6
+  },
+  {
+   "name": "NinjaJump_Idle_Loop",
+   "dur": 2
+  },
+  {
+   "name": "NinjaJump_Land",
+   "dur": 1.27
+  },
+  {
+   "name": "NinjaJump_Start",
+   "dur": 0.97
+  },
+  {
+   "name": "OverhandThrow",
+   "dur": 1.33
+  },
+  {
+   "name": "Shield_Dash",
+   "dur": 1.1
+  },
+  {
+   "name": "Shield_OneShot",
+   "dur": 0.83
+  },
+  {
+   "name": "Slide_Exit",
+   "dur": 0.5
+  },
+  {
+   "name": "Slide_Loop",
+   "dur": 2
+  },
+  {
+   "name": "Slide_Start",
+   "dur": 0.83
+  },
+  {
+   "name": "Sword_Block",
+   "dur": 1.23
+  },
+  {
+   "name": "Sword_Dash",
+   "dur": 1.57
+  },
+  {
+   "name": "Sword_Heavy_Combo",
+   "dur": 4.33
+  },
+  {
+   "name": "Sword_Regular_A",
+   "dur": 0.43
+  },
+  {
+   "name": "Sword_Regular_A_Rec",
+   "dur": 0.97
+  },
+  {
+   "name": "Sword_Regular_B",
+   "dur": 0.53
+  },
+  {
+   "name": "Sword_Regular_B_Rec",
+   "dur": 1.03
+  },
+  {
+   "name": "Sword_Regular_C",
+   "dur": 2
+  },
+  {
+   "name": "Sword_Regular_Combo",
+   "dur": 3
+  },
+  {
+   "name": "TreeChopping_Loop",
+   "dur": 0.97
+  },
+  {
+   "name": "Walk_Carry_Loop",
+   "dur": 2
+  },
+  {
+   "name": "Yes",
+   "dur": 2.5
+  },
+  {
+   "name": "Zombie_Idle_Loop",
+   "dur": 1.33
+  },
+  {
+   "name": "Zombie_Scratch",
+   "dur": 1.8
+  },
+  {
+   "name": "Zombie_Walk_Fwd_Loop",
+   "dur": 1.33
+  }
+ ]
+}

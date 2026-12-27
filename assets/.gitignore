@@ -1,0 +1,9 @@
+# Cargo/Rust build output (only in the optional Bevy viewer)
+target/
+# Godot import cache / per-user project data
+.godot/
+# Node
+node_modules/
+*.log
+.DS_Store
+Thumbs.db

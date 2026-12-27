@@ -1,0 +1,38 @@
+// OpenCode V2 project MCP config. Lives in this repo root so it merges with the
+// user's global BYOK providers (Alibaba Token Plan / OpenCode Go) without touching
+// ~/.config/opencode/.
+//
+// V2 format: servers live under "mcp" -> "servers", with "type": "local" and
+// "disabled" (never put servers directly under "mcp" and never use "enabled").
+//
+// Engine-agnostic pipeline: Sculta 3D (hard parts) is the only default MCP server.
+// `brp` belongs to the OPTIONAL, isolated Bevy viewer in engines/bevy-viewer/. It stays
+// configured here as a toggle but is disabled by default; flip "disabled" to false and
+// build/run engines/bevy-viewer explicitly if you want the Bevy/BRP workflow.
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "sculta": {
+        "type": "local",
+        "command": ["npx", "-y", "-p", "sculta-3d", "sculta-mcp", "--root", "."],
+        "disabled": false
+      },
+      "godot": {
+        "type": "local",
+        "command": ["npx", "-y", "@coding-solo/godot-mcp"],
+        "environment": {
+          "GODOT_PATH": "C:/Users/Josef/tools/godot-4.8/Godot_v4.8-stable_win64_console.exe"
+        },
+        "protocol": "legacy",
+        "timeout": { "startup": 90000, "catalog": 60000 },
+        "disabled": false
+      },
+      "brp": {
+        "type": "local",
+        "command": ["bevy_brp_mcp"],
+        "disabled": true
+      }
+    }
+  }
+}

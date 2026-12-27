@@ -1,0 +1,24 @@
+# Dependencies / runtime caches
+.godot/
+**/.godot/
+node_modules/
+__pycache__/
+*.log
+*.tmp
+*.pck
+_scratch/
+
+# OS noise
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# Read-only third-party downloads (4.5 GB) — never commit; re-download / keep on each PC locally
+assets/fresh untouched assets/
+
+# Optional isolated Bevy viewer (out of scope, ~1.8 GB)
+assets/engines/
+
+# Local test artifacts
+*.local
+.env

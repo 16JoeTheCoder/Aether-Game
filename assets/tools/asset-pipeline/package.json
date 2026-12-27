@@ -1,0 +1,19 @@
+{
+  "name": "sculta-bevy-asset-pipeline",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Dependency-free Node.js pipeline: rig manifest extraction, baked animation clips, Bevy 0.20.1-safe gltfpack LODs, and GLB/PNG verification.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "extract-rig": "node extract-rig.mjs",
+    "anim": "node anim.mjs",
+    "lod": "node lod.mjs",
+    "verify": "node verify-glb.mjs",
+    "verify:png": "node verify-png.mjs",
+    "sync:godot": "node sync-to-godot.mjs",
+    "smoke": "node smoke-test.mjs"
+  }
+}

@@ -1,0 +1,401 @@
+folder	file	duration_s	bytes
+Card and Board	card_draw_1.wav	0.348	61484
+Card and Board	card_draw_2.wav	0.232	41004
+Card and Board	card_draw_3.wav	0.337	59436
+Card and Board	card_fan.wav	0.395	69676
+Card and Board	card_fan_2.wav	0.662	116780
+Card and Board	chips_drop.wav	1.184	208940
+Card and Board	chips_gather.wav	0.36	63532
+Card and Board	chips_gather_2.wav	0.673	118828
+Card and Board	chips_gather_3.wav	0.511	90156
+Card and Board	chips_in_sack_shake.wav	2.392	421932
+Card and Board	chips_in_sack_short.wav	0.604	106540
+Card and Board	chips_place_1.wav	0.337	59436
+Card and Board	chips_place_2.wav	0.325	57388
+Card and Board	chips_place_3.wav	0.151	26668
+Card and Board	chips_stack.wav	0.279	49196
+Card and Board	chips_stack_2.wav	0.847	149436
+Card and Board	dice_grab.wav	0.337	59436
+Card and Board	dice_roll_1.wav	0.43	75820
+Card and Board	dice_roll_2.wav	0.545	96108
+Card and Board	dice_roll_3.wav	0.768	135468
+Card and Board	dice_roll_4.wav	0.628	110892
+Card and Board	dice_shake_2.wav	1.393	245804
+Card and Board	dice_shake_3.wav	0.945	166700
+Card and Board	dice_shake_4.wav	1.138	200748
+Combat and Gore	bone_snap.wav	0.929	163884
+Combat and Gore	crunch.wav	1.08	190508
+Combat and Gore	crunch_quick.wav	0.348	61484
+Combat and Gore	crunch_splat.wav	0.755	133164
+Combat and Gore	crunch_splat_2.wav	0.604	106540
+Combat and Gore	kick.wav	0.294	51868
+Combat and Gore	punch.wav	0.557	98348
+Combat and Gore	punch_2.wav	0.18	31756
+Combat and Gore	punch_3.wav	0.397	70116
+Combat and Gore	slap.wav	0.685	120876
+Combat and Gore	splat_double_quick.wav	0.476	84012
+Combat and Gore	splat_quick.wav	0.325	57388
+Combat and Gore	squelching_1.wav	0.871	153644
+Combat and Gore	squelching_2.wav	0.848	149548
+Combat and Gore	squelching_3.wav	0.464	81964
+Combat and Gore	squelching_4.wav	0.789	139308
+Combat and Gore	swipe.wav	0.389	68708
+Environment	air_burst.wav	0.302	53292
+Environment	ambient_wind.wav	8.607	1518232
+Environment	clock_tick_only.wav	0.94	165932
+Environment	clock_ticking.wav	4	705644
+Environment	clock_tock_only.wav	0.981	173164
+Environment	creaky_door_long.wav	3.971	700460
+Environment	creaky_door_short.wav	0.845	149036
+Environment	door_close.wav	0.836	147500
+Environment	door_knock.wav	1.045	184364
+Environment	door_open.wav	1.637	288812
+Environment	fire_lighting.wav	0.65	114732
+Environment	gurgling.wav	2.159	380972
+Environment	ice_in_water.wav	0.488	86060
+Environment	lock_lock.wav	0.964	170028
+Environment	lock_quick.wav	0.615	108588
+Environment	lock_unlock.wav	0.813	143404
+Environment	water_babbling_loop.wav	4.017	708652
+Environment	water_boiling_loop.wav	10.008	1765420
+Environment	water_dripping.wav	17.136	3022892
+Environment	water_drop_medium.wav	0.685	120876
+Environment	water_drop_synthetic.wav	0.071	12536
+Environment	water_splashing.wav	1.149	202796
+Environment	zipper_down.wav	0.534	94252
+Environment	zipper_up.wav	0.348	61484
+Footsteps	foley_creak_1.wav	0.511	90156
+Footsteps	foley_footstep_carpet_1.wav	0.488	86060
+Footsteps	foley_footstep_carpet_2.wav	0.615	108588
+Footsteps	foley_footstep_carpet_3.wav	0.546	96300
+Footsteps	foley_footstep_carpet_4.wav	0.673	118828
+Footsteps	foley_footstep_concrete_1.wav	0.287	50732
+Footsteps	foley_footstep_concrete_2.wav	0.282	49708
+Footsteps	foley_footstep_concrete_3.wav	0.244	43052
+Footsteps	foley_footstep_concrete_4.wav	0.261	46124
+Footsteps	foley_footstep_gravel_1.wav	0.479	84524
+Footsteps	foley_footstep_gravel_2.wav	0.525	92716
+Footsteps	foley_footstep_gravel_3.wav	0.345	60972
+Footsteps	foley_footstep_gravel_4.wav	0.612	108076
+Footsteps	foley_footstep_vinyl_1.wav	0.464	81964
+Footsteps	foley_footstep_vinyl_2.wav	0.372	65580
+Footsteps	foley_footstep_vinyl_3.wav	0.383	67628
+Footsteps	foley_footstep_vinyl_4.wav	0.546	96300
+Footsteps/digital	digital_footstep_grass_1.wav	0.317	27970
+Footsteps/digital	digital_footstep_grass_2.wav	0.297	26260
+Footsteps/digital	digital_footstep_grass_3.wav	0.309	27272
+Footsteps/digital	digital_footstep_grass_4.wav	0.352	31118
+Footsteps/digital	digital_footstep_gravel_1.wav	0.317	27970
+Footsteps/digital	digital_footstep_gravel_2.wav	0.297	26260
+Footsteps/digital	digital_footstep_gravel_3.wav	0.309	27272
+Footsteps/digital	digital_footstep_gravel_4.wav	0.352	31118
+Footsteps/digital	digital_footstep_snow_1.wav	0.317	27970
+Footsteps/digital	digital_footstep_snow_2.wav	0.297	26260
+Footsteps/digital	digital_footstep_snow_3.wav	0.309	27272
+Footsteps/digital	digital_footstep_snow_4.wav	0.352	31118
+Footsteps/digital	digital_footstep_wood_1.wav	0.317	27970
+Footsteps/digital	digital_footstep_wood_2.wav	0.297	26260
+Footsteps/digital	digital_footstep_wood_3.wav	0.309	27272
+Footsteps/digital	digital_footstep_wood_4.wav	0.352	31118
+Human	belch_1.wav	0.424	74796
+Human	belch_2.wav	0.929	163884
+Human	belch_3.wav	0.325	57388
+Human	cough_double.wav	1.207	213036
+Human	cough_short.wav	0.906	159788
+Human	man_0.wav	0.546	96300
+Human	man_1.wav	0.406	71724
+Human	man_10.wav	0.406	71724
+Human	man_2.wav	0.372	65580
+Human	man_3.wav	0.476	84012
+Human	man_4.wav	0.58	102444
+Human	man_5.wav	0.511	90156
+Human	man_6.wav	0.662	116780
+Human	man_7.wav	0.488	86060
+Human	man_8.wav	0.372	65580
+Human	man_9.wav	0.511	90156
+Human	whistle.wav	1.811	319532
+Items	air_pump.wav	0.52	91692
+Items	book_close.wav	0.186	32812
+Items	book_open.wav	0.72	127020
+Items	broom_sweep_1.wav	0.592	104492
+Items	broom_sweep_2.wav	0.737	130092
+Items	coin_collect.wav	1.403	247520
+Items	coin_jingle_small.wav	0.58	102444
+Items	coins_gather_medium.wav	0.882	155692
+Items	coins_gather_quick.wav	0.476	84012
+Items	coins_gather_small.wav	0.395	69676
+Items	gem_collect.wav	1.684	297040
+Items	heart_collect.wav	0.79	139348
+Items	item_equip.wav	0.302	53292
+Items	jingle_bells_1.wav	1.138	200748
+Items	jingle_bells_2.wav	0.789	139308
+Items	keys_jingling.wav	0.511	90156
+Items	map_close.wav	0.604	106540
+Items	map_open.wav	0.604	106540
+Items	page_turn.wav	0.906	159788
+Items	pencil_eraser.wav	0.836	147596
+Items	pencil_scribble.wav	2.357	415788
+Items	shovel_dig.wav	0.604	106540
+Items	tennis_ball_bounce_1.wav	0.311	54828
+Items	tennis_ball_bounce_2.wav	0.244	43052
+Machines	drill_whizz.wav	1.997	352336
+Machines	hairdryer.wav	2.177	384044
+Machines	hydraulic_down.wav	0.94	165932
+Machines	hydraulic_up.wav	1.126	198700
+Machines	industrial_door_close.wav	0.813	143404
+Machines	industrial_door_open.wav	0.929	163884
+Machines	razor_buzz.wav	1.416	249900
+Match Three	match_synth_1.wav	2.395	422476
+Match Three	match_synth_10_MAX.wav	2.337	412348
+Match Three	match_synth_2.wav	2.385	420772
+Match Three	match_synth_3.wav	2.353	415072
+Match Three	match_synth_4.wav	2.35	414656
+Match Three	match_synth_5.wav	2.266	399708
+Match Three	match_synth_6.wav	2.291	404156
+Match Three	match_synth_7.wav	2.274	401180
+Match Three	match_synth_8.wav	2.262	399080
+Match Three	match_synth_9.wav	2.24	395128
+Match Three	match_xylophone_1.wav	1.077	190040
+Match Three	match_xylophone_10_MAX.wav	1.071	188912
+Match Three	match_xylophone_2.wav	1.061	187140
+Match Three	match_xylophone_3.wav	1.071	188912
+Match Three	match_xylophone_4.wav	1.034	182508
+Match Three	match_xylophone_5.wav	1.007	177648
+Match Three	match_xylophone_6.wav	0.922	162760
+Match Three	match_xylophone_7.wav	0.836	147552
+Match Three	match_xylophone_8.wav	0.891	157304
+Match Three	match_xylophone_9.wav	0.839	148048
+Materials	aluminium_can_pick_up.wav	0.441	77868
+Materials	aluminium_can_place.wav	0.511	90156
+Materials	bamboo_drop.wav	0.308	54316
+Materials	cardboard_box_close.wav	1.173	206892
+Materials	cardboard_drop.wav	0.952	167980
+Materials	cardboard_hit.wav	0.685	120876
+Materials	cardboard_pick_up.wav	1.033	182316
+Materials	cardboard_push.wav	1.324	233516
+Materials	cardboard_tear.wav	1.138	200748
+Materials	ceramic_jar_close.wav	0.557	98348
+Materials	ceramic_jar_open.wav	0.453	79916
+Materials	clothing_1.wav	1.219	215084
+Materials	clothing_2.wav	1.498	264236
+Materials	clothing_thud.wav	0.662	116780
+Materials	concrete_scrape.wav	0.862	152108
+Materials	cork_stabbed.wav	0.342	60460
+Materials	glass_ping_big.wav	1.173	206892
+Materials	glass_ping_small.wav	0.673	118828
+Materials	metal_blunt_tap.wav	0.418	73772
+Materials	metal_clang.wav	0.592	104492
+Materials	paper_move.wav	0.65	114732
+Materials	paper_scrunch.wav	1.01	178220
+Materials	paper_sort.wav	1.173	206892
+Materials	paper_tear_1.wav	0.871	153644
+Materials	paper_tear_2.wav	1.231	217132
+Materials	pottery_clang.wav	0.557	98348
+Materials	stone_push_long.wav	2.485	438316
+Materials	stone_push_medium.wav	1.741	307244
+Materials	stone_push_short.wav	0.929	163884
+Materials	wood_small_drop.wav	0.534	94252
+Materials	wood_small_gather.wav	0.836	147500
+Materials	wood_small_hollow.wav	0.453	79916
+Materials	wood_small_pickup.wav	0.557	98348
+Musical Effects	8_bit_chime_positive.wav	0.309	54612
+Musical Effects	8_bit_chime_quick.wav	0.377	66604
+Musical Effects	8_bit_defeated.wav	3.079	543132
+Musical Effects	8_bit_inn.wav	2.954	521044
+Musical Effects	8_bit_level_complete.wav	3.089	545024
+Musical Effects	8_bit_level_start.wav	2.083	367524
+Musical Effects	8_bit_mystery.wav	1.211	213632
+Musical Effects	8_bit_negative.wav	0.83	146444
+Musical Effects	8_bit_negative_long.wav	0.828	146060
+Musical Effects	8_bit_negative_quick.wav	0.378	66684
+Musical Effects	8_bit_positive_long.wav	1.211	213596
+Musical Effects	brass_chime_positive.wav	0.4	70692
+Musical Effects	brass_chime_quick.wav	0.399	70424
+Musical Effects	brass_defeated.wav	3.1	546884
+Musical Effects	brass_inn.wav	2.975	524888
+Musical Effects	brass_level_complete.wav	3.102	547204
+Musical Effects	brass_level_start.wav	2.099	370376
+Musical Effects	brass_mystery.wav	1.226	216360
+Musical Effects	brass_negative.wav	0.852	150408
+Musical Effects	brass_negative_long.wav	0.849	149812
+Musical Effects	brass_negative_quick.wav	0.4	70596
+Musical Effects	brass_positive_long.wav	1.227	216568
+Musical Effects	grand_piano_chime_positive.wav	0.979	172672
+Musical Effects	grand_piano_chime_quick.wav	1.079	190308
+Musical Effects	grand_piano_defeated.wav	3.89	686300
+Musical Effects	grand_piano_inn.wav	3.742	660060
+Musical Effects	grand_piano_level_complete.wav	3.784	667540
+Musical Effects	grand_piano_level_start.wav	2.881	508340
+Musical Effects	grand_piano_mystery.wav	1.998	352468
+Musical Effects	grand_piano_negative.wav	1.519	268020
+Musical Effects	grand_piano_negative_long.wav	1.639	289188
+Musical Effects	grand_piano_negative_quick.wav	1.11	195836
+Musical Effects	grand_piano_positive_long.wav	1.94	342284
+Musical Effects	harpsichord_chime_positive.wav	1.144	201928
+Musical Effects	harpsichord_chime_quick.wav	1.07	188876
+Musical Effects	harpsichord_defeated.wav	2.998	528844
+Musical Effects	harpsichord_inn.wav	3.621	638856
+Musical Effects	harpsichord_level_complete.wav	3.697	652212
+Musical Effects	harpsichord_level_start.wav	2.62	462284
+Musical Effects	harpsichord_mystery.wav	1.497	264088
+Musical Effects	harpsichord_negative.wav	1.448	255436
+Musical Effects	harpsichord_negative_long.wav	1.546	272748
+Musical Effects	harpsichord_negative_quick.wav	1.146	202116
+Musical Effects	harpsichord_positive_long.wav	1.898	334796
+Musical Effects	horror_sting.wav	0.88	155244
+Musical Effects	music_box_chime_positive.wav	1.646	290384
+Musical Effects	music_box_chime_quick.wav	1.57	277072
+Musical Effects	music_box_defeated.wav	3.498	617044
+Musical Effects	music_box_inn.wav	4.122	727124
+Musical Effects	music_box_level_complete.wav	4.197	740436
+Musical Effects	music_box_level_start.wav	3.12	550484
+Musical Effects	music_box_mystery.wav	1.997	352340
+Musical Effects	music_box_negative.wav	1.948	343636
+Musical Effects	music_box_negative_long.wav	2.046	361044
+Musical Effects	music_box_negative_quick.wav	1.646	290388
+Musical Effects	music_box_positive_long.wav	2.398	422996
+Musical Effects	sitar_chime_positive.wav	1.338	236008
+Musical Effects	sitar_chime_quick.wav	1.262	222696
+Musical Effects	sitar_defeated.wav	3.498	617044
+Musical Effects	sitar_inn.wav	4.12	726816
+Musical Effects	sitar_level_complete.wav	3.895	687188
+Musical Effects	sitar_level_start.wav	3.12	550380
+Musical Effects	sitar_mystery.wav	1.997	352296
+Musical Effects	sitar_negative.wav	1.662	293244
+Musical Effects	sitar_negative_long.wav	2.046	360940
+Musical Effects	sitar_negative_quick.wav	1.475	260312
+Musical Effects	sitar_positive_long.wav	2.35	414640
+Musical Effects	steel_drums_chime_positive.wav	1.146	202152
+Musical Effects	steel_drums_chime_quick.wav	1.07	188840
+Musical Effects	steel_drums_defeated.wav	2.998	528844
+Musical Effects	steel_drums_inn.wav	3.622	638900
+Musical Effects	steel_drums_level_complete.wav	3.697	652236
+Musical Effects	steel_drums_level_start.wav	2.62	462284
+Musical Effects	steel_drums_mystery.wav	1.497	264140
+Musical Effects	steel_drums_negative.wav	1.448	255412
+Musical Effects	steel_drums_negative_long.wav	1.546	272844
+Musical Effects	steel_drums_negative_quick.wav	1.146	202156
+Musical Effects	steel_drums_positive_long.wav	1.898	334796
+Musical Effects	synth_bass_chime_positive.wav	0.499	88072
+Musical Effects	synth_bass_chime_quick.wav	0.498	87972
+Musical Effects	synth_bass_defeated.wav	3.2	564476
+Musical Effects	synth_bass_inn.wav	3.074	542232
+Musical Effects	synth_bass_level_complete.wav	3.201	564776
+Musical Effects	synth_bass_level_start.wav	2.199	387924
+Musical Effects	synth_bass_mystery.wav	1.325	233688
+Musical Effects	synth_bass_negative.wav	0.951	167764
+Musical Effects	synth_bass_negative_long.wav	0.948	167204
+Musical Effects	synth_bass_negative_quick.wav	0.498	87956
+Musical Effects	synth_bass_positive_long.wav	1.326	233932
+Musical Effects	vibraphone_chime_positive.wav	1.365	240864
+Musical Effects	vibraphone_chime_quick.wav	1.29	227552
+Musical Effects	vibraphone_defeated.wav	3.273	577396
+Musical Effects	vibraphone_inn.wav	3.868	682276
+Musical Effects	vibraphone_level_complete.wav	3.96	698540
+Musical Effects	vibraphone_level_start.wav	3.022	533112
+Musical Effects	vibraphone_mystery.wav	1.723	303980
+Musical Effects	vibraphone_negative.wav	1.673	295104
+Musical Effects	vibraphone_negative_long.wav	1.862	328472
+Musical Effects	vibraphone_negative_quick.wav	1.498	264344
+Musical Effects	vibraphone_positive_long.wav	2.299	405624
+Musical Effects	xylophone_chime_positive.wav	1.042	183928
+Musical Effects	xylophone_chime_quick.wav	1.034	182508
+Musical Effects	xylophone_defeated.wav	2.938	518376
+Musical Effects	xylophone_inn.wav	3.677	648604
+Musical Effects	xylophone_level_complete.wav	3.399	599612
+Musical Effects	xylophone_level_start.wav	2.66	469228
+Musical Effects	xylophone_mystery.wav	1.445	254960
+Musical Effects	xylophone_negative.wav	1.344	237176
+Musical Effects	xylophone_negative_long.wav	1.25	220572
+Musical Effects	xylophone_negative_quick.wav	1.087	191720
+Musical Effects	xylophone_positive_long.wav	1.643	289912
+Other	applause.wav	11.784	2078764
+Other	controller_button_press.wav	1.115	196652
+Other	controller_button_press_2.wav	1.382	243756
+Other	drink_slurp.wav	1.022	180268
+Other	elastic_twang.wav	0.267	47148
+Other	finger_click.wav	0.534	94252
+Other	ghost_long.wav	4.163	367212
+Other	itching.wav	1.312	231468
+Other	keyboard_typing.wav	3.617	638060
+Other	light_match.wav	1.277	225324
+Other	munching_food.wav	1.149	202796
+Other	paste.wav	0.824	145452
+Other	record_scratch.wav	0.308	54348
+Other	slide_and_click.wav	0.813	143404
+Other	snap.wav	0.255	45100
+Other	subtle_knock.wav	0.372	65580
+Other	white_noise_long.wav	6.027	1063196
+Other	white_noise_short.wav	1.087	191824
+Other	whoosh_1.wav	0.325	57388
+Other	whoosh_2.wav	0.766	135212
+Retro	coin.wav	0.331	29208
+Retro	coin_2.wav	0.331	29208
+Retro	coin_3.wav	0.507	44752
+Retro	coin_4.wav	0.477	42072
+Retro	explosion_large.wav	1.331	117410
+Retro	explosion_medium.wav	1.213	106990
+Retro	explosion_quick.wav	0.652	57510
+Retro	explosion_small.wav	0.702	61926
+Retro	fall_quick.wav	0.43	37964
+Retro	ghost.wav	0.657	58006
+Retro	grow_big.wav	1.071	94534
+Retro	hurt.wav	0.215	18996
+Retro	jump.wav	0.557	49198
+Retro	jump_short.wav	0.331	29224
+Retro	jump_square.wav	0.617	54454
+Retro	lose.wav	1.062	93740
+Retro	menu_blip.wav	0.096	8488
+Retro	power_down.wav	0.518	45712
+Retro	power_down_2.wav	0.337	29738
+Retro	power_up.wav	0.638	56344
+Retro	power_up_2.wav	0.733	64716
+Retro	punch.wav	0.16	14160
+Retro	throw.wav	0.352	31068
+Retro	undesired_effect.wav	0.481	42428
+Retro	wobble.wav	0.28	24752
+UI	cancel.wav	0.152	26856
+UI	click_double_off.wav	0.372	65580
+UI	click_double_off_2.wav	0.624	110124
+UI	click_double_on.wav	0.302	53292
+UI	click_double_on_2.wav	0.534	94252
+UI	pop_1.wav	0.221	38956
+UI	pop_2.wav	0.186	32812
+UI	pop_3.wav	0.232	41004
+UI	pop_4.wav	0.29	51244
+UI	sci_fi_cancel.wav	1.559	275028
+UI	sci_fi_confirm.wav	1.495	263764
+UI	sci_fi_deselect.wav	1.623	286292
+UI	sci_fi_disallow.wav	1.495	263720
+UI	sci_fi_error.wav	1.622	286212
+UI	sci_fi_hover.wav	0.756	133320
+UI	sci_fi_hover_high.wav	0.575	101428
+UI	sci_fi_select.wav	1.559	275028
+UI	sci_fi_select_big.wav	1.684	297044
+UI	select_1.wav	0.127	22500
+UI	select_2.wav	0.177	31264
+UI	select_3.wav	0.177	31244
+UI	select_4.wav	0.176	31172
+UI	synth_cancel.wav	2.42	426960
+UI	synth_confirmation.wav	2.527	445868
+UI	synth_error.wav	2.136	376824
+UI	synth_process_complete.wav	2.264	399448
+UI	synth_shut_down.wav	2.585	455968
+UI	synth_warning.wav	2.112	372596
+UI	toggle_off.wav	0.43	75820
+UI	toggle_on.wav	0.476	84012
+Weapons	harsh_thud.wav	0.508	89644
+Weapons	shot_muffled.wav	0.56	98860
+Weapons	sword_clash.wav	0.348	61484
+Weapons	sword_clash_2.wav	0.267	47148
+Weapons	sword_drop.wav	0.964	170028
+Weapons	sword_light.wav	0.36	63532
+Weapons	sword_sharpen.wav	0.557	98348
+Weapons	sword_slice.wav	0.766	135212
+Weapons	sword_unsheath.wav	0.708	124972
+Weapons	weapon_drop.wav	0.778	137260
+Weapons	weapon_equip.wav	0.801	141356
+Weapons	weapon_equip_short.wav	0.29	51244
+Weapons	weapon_pick_up.wav	0.906	159788
+Weapons	weapon_unequip.wav	0.662	116780
+Weapons	weapon_upgrade.wav	0.789	139308

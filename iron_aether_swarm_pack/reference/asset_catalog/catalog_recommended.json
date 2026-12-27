@@ -1,0 +1,2369 @@
+{
+ "schema_version": 2,
+ "generated_by": "make_allocation.cjs (audited picks from reference/asset_catalog/INVENTORY.json + contact sheets + AUDIO_ALLOCATION.md)",
+ "source_root": "C:/Users/Josef/Documents/Aether-Game/assets/fresh untouched assets",
+ "dest_root": "aether/",
+ "notes": [
+  "sync[].src is relative to source_root (READ-ONLY; copy, never move). sync[].dest is relative to dest_root (= ROOT/aether, the Godot project); res:// = dest_root + dest.",
+  "glTF picks are copied FLAT with the .bin and every referenced texture URI in the same folder (MegaKit glTFs reference textures by bare filename).",
+  "fixups[] are copy-rename aliases that satisfy broken texture URIs in the Superhero base glTF.",
+  "Catalog paths under res://assets/models/ (iron_man, jarvis_companion) are produced by slice A itself; everything else is in sync[].",
+  "vfx stays empty: procedural VFX is primary; optional Binbun scene entries live in reference/VFX_ALLOCATION.md.",
+  "audio block comes from AUDIO_ALLOCATION.md section 4 (null = synthesize)."
+ ],
+ "budget": {
+  "total_files": 411,
+  "total_bytes": 243361956,
+  "total_mb": 232.1,
+  "by_category": {
+   "mobs": {
+    "files": 6,
+    "bytes": 62383508
+   },
+   "anims": {
+    "files": 2,
+    "bytes": 15709880
+   },
+   "hero_base": {
+    "files": 9,
+    "bytes": 14932545
+   },
+   "nature": {
+    "files": 101,
+    "bytes": 45035559
+   },
+   "props": {
+    "files": 109,
+    "bytes": 41463991
+   },
+   "village": {
+    "files": 129,
+    "bytes": 53559161
+   },
+   "audio": {
+    "files": 55,
+    "bytes": 10277312
+   }
+  },
+  "hard_budget_files": 320,
+  "hard_budget_mb": 260
+ },
+ "fixups": [
+  {
+   "gltf": "assets/packs/hero_base/Superhero_Male_FullBody.gltf",
+   "referenced": "T_Hair_1_Normal_png.png",
+   "provided_by_copy_of": "Base Characters/Textures/T_Hair_1_Normal.png",
+   "why": "source pack typo: glTF references a non-existent filename"
+  },
+  {
+   "gltf": "assets/packs/hero_base/Superhero_Male_FullBody.gltf",
+   "referenced": "T_Eye_Normal_png.png",
+   "provided_by_copy_of": "Base Characters/Textures/T_Eye_Normal.png",
+   "why": "source pack typo: glTF references a non-existent filename"
+  }
+ ],
+ "sync": [
+  {
+   "src": "3D Models/Bestiary - Dungeon Monsters Kit/Exports/GLB (Godot-Unreal)/Imp.glb",
+   "dest": "assets/packs/mobs/imp.glb",
+   "bytes": 9412932
+  },
+  {
+   "src": "3D Models/Bestiary - Dungeon Monsters Kit/Exports/GLB (Godot-Unreal)/Puglin.glb",
+   "dest": "assets/packs/mobs/puglin.glb",
+   "bytes": 7851812
+  },
+  {
+   "src": "3D Models/Characters - Fantasy Races Kit/Exports/GLB (Godot-Unreal)/Elf_Female.glb",
+   "dest": "assets/packs/mobs/elf_female.glb",
+   "bytes": 11476784
+  },
+  {
+   "src": "3D Models/Characters - Fantasy Races Kit/Exports/GLB (Godot-Unreal)/Elf_Male.glb",
+   "dest": "assets/packs/mobs/elf_male.glb",
+   "bytes": 10405736
+  },
+  {
+   "src": "3D Models/Characters - Fantasy Races Kit/Exports/GLB (Godot-Unreal)/Orc_Female.glb",
+   "dest": "assets/packs/mobs/orc_female.glb",
+   "bytes": 12001688
+  },
+  {
+   "src": "3D Models/Characters - Fantasy Races Kit/Exports/GLB (Godot-Unreal)/Orc_Male.glb",
+   "dest": "assets/packs/mobs/orc_male.glb",
+   "bytes": 11234556
+  },
+  {
+   "src": "Character Animations + Rig/Universal Animation Library/Unreal-Godot/UAL1_Standard.glb",
+   "dest": "assets/packs/anims/ual1_standard.glb",
+   "bytes": 7618436
+  },
+  {
+   "src": "Character Animations + Rig/Universal Animation Library 2/Unreal-Godot/UAL2_Standard.glb",
+   "dest": "assets/packs/anims/ual2_standard.glb",
+   "bytes": 8091444
+  },
+  {
+   "src": "3D Models/Universal Base Characters/Base Characters/Godot - UE/Superhero_Male_FullBody.gltf",
+   "dest": "assets/packs/hero_base/Superhero_Male_FullBody.gltf",
+   "bytes": 30989
+  },
+  {
+   "src": "3D Models/Universal Base Characters/Base Characters/Godot - UE/Superhero_Male_FullBody.bin",
+   "dest": "assets/packs/hero_base/Superhero_Male_FullBody.bin",
+   "bytes": 720076
+  },
+  {
+   "src": "3D Models/Universal Base Characters/Base Characters/Textures/T_Hair_1_Normal.png",
+   "dest": "assets/packs/hero_base/T_Hair_1_Normal_png.png",
+   "bytes": 3770683
+  },
+  {
+   "src": "3D Models/Universal Base Characters/Base Characters/Godot - UE/T_Hair_1_BaseColor.png",
+   "dest": "assets/packs/hero_base/T_Hair_1_BaseColor.png",
+   "bytes": 1570376
+  },
+  {
+   "src": "3D Models/Universal Base Characters/Base Characters/Textures/T_Eye_Normal.png",
+   "dest": "assets/packs/hero_base/T_Eye_Normal_png.png",
+   "bytes": 15097
+  },
+  {
+   "src": "3D Models/Universal Base Characters/Base Characters/Godot - UE/T_Eye_Brown.png",
+   "dest": "assets/packs/hero_base/T_Eye_Brown.png",
+   "bytes": 35958
+  },
+  {
+   "src": "3D Models/Universal Base Characters/Base Characters/Godot - UE/T_Superhero_Male_Normal.png",
+   "dest": "assets/packs/hero_base/T_Superhero_Male_Normal.png",
+   "bytes": 4252937
+  },
+  {
+   "src": "3D Models/Universal Base Characters/Base Characters/Godot - UE/T_Superhero_Male_Dark.png",
+   "dest": "assets/packs/hero_base/T_Superhero_Male_Dark.png",
+   "bytes": 1384380
+  },
+  {
+   "src": "3D Models/Universal Base Characters/Base Characters/Godot - UE/T_Superhero_Male_Roughness.png",
+   "dest": "assets/packs/hero_base/T_Superhero_Male_Roughness.png",
+   "bytes": 3152049
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/CommonTree_1.gltf",
+   "dest": "assets/packs/nature/CommonTree_1.gltf",
+   "bytes": 3869
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/CommonTree_1.bin",
+   "dest": "assets/packs/nature/CommonTree_1.bin",
+   "bytes": 491576
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/Bark_NormalTree_Normal.png",
+   "dest": "assets/packs/nature/Bark_NormalTree_Normal.png",
+   "bytes": 4384496
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/Bark_NormalTree.png",
+   "dest": "assets/packs/nature/Bark_NormalTree.png",
+   "bytes": 3894788
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/Leaves_NormalTree_C.png",
+   "dest": "assets/packs/nature/Leaves_NormalTree_C.png",
+   "bytes": 158796
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/CommonTree_2.gltf",
+   "dest": "assets/packs/nature/CommonTree_2.gltf",
+   "bytes": 3866
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/CommonTree_2.bin",
+   "dest": "assets/packs/nature/CommonTree_2.bin",
+   "bytes": 423024
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/CommonTree_3.gltf",
+   "dest": "assets/packs/nature/CommonTree_3.gltf",
+   "bytes": 3864
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/CommonTree_3.bin",
+   "dest": "assets/packs/nature/CommonTree_3.bin",
+   "bytes": 296984
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/CommonTree_4.gltf",
+   "dest": "assets/packs/nature/CommonTree_4.gltf",
+   "bytes": 3865
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/CommonTree_4.bin",
+   "dest": "assets/packs/nature/CommonTree_4.bin",
+   "bytes": 307596
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/CommonTree_5.gltf",
+   "dest": "assets/packs/nature/CommonTree_5.gltf",
+   "bytes": 3860
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/CommonTree_5.bin",
+   "dest": "assets/packs/nature/CommonTree_5.bin",
+   "bytes": 252996
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/Pine_1.gltf",
+   "dest": "assets/packs/nature/Pine_1.gltf",
+   "bytes": 3832
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/Pine_1.bin",
+   "dest": "assets/packs/nature/Pine_1.bin",
+   "bytes": 275492
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/Leaf_Pine_C.png",
+   "dest": "assets/packs/nature/Leaf_Pine_C.png",
+   "bytes": 70055
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/Pine_2.gltf",
+   "dest": "assets/packs/nature/Pine_2.gltf",
+   "bytes": 3833
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/Pine_2.bin",
+   "dest": "assets/packs/nature/Pine_2.bin",
+   "bytes": 258336
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/Pine_3.gltf",
+   "dest": "assets/packs/nature/Pine_3.gltf",
+   "bytes": 3827
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/Pine_3.bin",
+   "dest": "assets/packs/nature/Pine_3.bin",
+   "bytes": 345288
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/Pine_4.gltf",
+   "dest": "assets/packs/nature/Pine_4.gltf",
+   "bytes": 3831
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/Pine_4.bin",
+   "dest": "assets/packs/nature/Pine_4.bin",
+   "bytes": 254844
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/Pine_5.gltf",
+   "dest": "assets/packs/nature/Pine_5.gltf",
+   "bytes": 3815
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/Pine_5.bin",
+   "dest": "assets/packs/nature/Pine_5.bin",
+   "bytes": 120996
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/DeadTree_1.gltf",
+   "dest": "assets/packs/nature/DeadTree_1.gltf",
+   "bytes": 2206
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/DeadTree_1.bin",
+   "dest": "assets/packs/nature/DeadTree_1.bin",
+   "bytes": 422744
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/Bark_DeadTree_Normal.png",
+   "dest": "assets/packs/nature/Bark_DeadTree_Normal.png",
+   "bytes": 5728199
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/Bark_DeadTree.png",
+   "dest": "assets/packs/nature/Bark_DeadTree.png",
+   "bytes": 4228870
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/DeadTree_2.gltf",
+   "dest": "assets/packs/nature/DeadTree_2.gltf",
+   "bytes": 2213
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/DeadTree_2.bin",
+   "dest": "assets/packs/nature/DeadTree_2.bin",
+   "bytes": 453824
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/DeadTree_3.gltf",
+   "dest": "assets/packs/nature/DeadTree_3.gltf",
+   "bytes": 2211
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/DeadTree_3.bin",
+   "dest": "assets/packs/nature/DeadTree_3.bin",
+   "bytes": 415740
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/DeadTree_4.gltf",
+   "dest": "assets/packs/nature/DeadTree_4.gltf",
+   "bytes": 2211
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/DeadTree_4.bin",
+   "dest": "assets/packs/nature/DeadTree_4.bin",
+   "bytes": 401556
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/DeadTree_5.gltf",
+   "dest": "assets/packs/nature/DeadTree_5.gltf",
+   "bytes": 2211
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/DeadTree_5.bin",
+   "dest": "assets/packs/nature/DeadTree_5.bin",
+   "bytes": 393840
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/TwistedTree_1.gltf",
+   "dest": "assets/packs/nature/TwistedTree_1.gltf",
+   "bytes": 3819
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/TwistedTree_1.bin",
+   "dest": "assets/packs/nature/TwistedTree_1.bin",
+   "bytes": 732456
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/Bark_TwistedTree_Normal.png",
+   "dest": "assets/packs/nature/Bark_TwistedTree_Normal.png",
+   "bytes": 5728199
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/Bark_TwistedTree.png",
+   "dest": "assets/packs/nature/Bark_TwistedTree.png",
+   "bytes": 4630805
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/Leaves_TwistedTree_C.png",
+   "dest": "assets/packs/nature/Leaves_TwistedTree_C.png",
+   "bytes": 70353
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/TwistedTree_2.gltf",
+   "dest": "assets/packs/nature/TwistedTree_2.gltf",
+   "bytes": 3815
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/TwistedTree_2.bin",
+   "dest": "assets/packs/nature/TwistedTree_2.bin",
+   "bytes": 698340
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/TwistedTree_3.gltf",
+   "dest": "assets/packs/nature/TwistedTree_3.gltf",
+   "bytes": 3817
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/TwistedTree_3.bin",
+   "dest": "assets/packs/nature/TwistedTree_3.bin",
+   "bytes": 771176
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/Bush_Common.gltf",
+   "dest": "assets/packs/nature/Bush_Common.gltf",
+   "bytes": 2101
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/Bush_Common.bin",
+   "dest": "assets/packs/nature/Bush_Common.bin",
+   "bytes": 91800
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/Bush_Common_Flowers.gltf",
+   "dest": "assets/packs/nature/Bush_Common_Flowers.gltf",
+   "bytes": 3654
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/Bush_Common_Flowers.bin",
+   "dest": "assets/packs/nature/Bush_Common_Flowers.bin",
+   "bytes": 128928
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/Flowers.png",
+   "dest": "assets/packs/nature/Flowers.png",
+   "bytes": 444609
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/Fern_1.gltf",
+   "dest": "assets/packs/nature/Fern_1.gltf",
+   "bytes": 2058
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/Fern_1.bin",
+   "dest": "assets/packs/nature/Fern_1.bin",
+   "bytes": 11448
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/Leaves.png",
+   "dest": "assets/packs/nature/Leaves.png",
+   "bytes": 2586432
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/Plant_1_Big.gltf",
+   "dest": "assets/packs/nature/Plant_1_Big.gltf",
+   "bytes": 2075
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/Plant_1_Big.bin",
+   "dest": "assets/packs/nature/Plant_1_Big.bin",
+   "bytes": 16560
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/Plant_7_Big.gltf",
+   "dest": "assets/packs/nature/Plant_7_Big.gltf",
+   "bytes": 1857
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/Plant_7_Big.bin",
+   "dest": "assets/packs/nature/Plant_7_Big.bin",
+   "bytes": 4704
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/Flower_3_Group.gltf",
+   "dest": "assets/packs/nature/Flower_3_Group.gltf",
+   "bytes": 3629
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/Flower_3_Group.bin",
+   "dest": "assets/packs/nature/Flower_3_Group.bin",
+   "bytes": 27772
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/Flower_3_Single.gltf",
+   "dest": "assets/packs/nature/Flower_3_Single.gltf",
+   "bytes": 3632
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/Flower_3_Single.bin",
+   "dest": "assets/packs/nature/Flower_3_Single.bin",
+   "bytes": 10792
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/Flower_4_Group.gltf",
+   "dest": "assets/packs/nature/Flower_4_Group.gltf",
+   "bytes": 3645
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/Flower_4_Group.bin",
+   "dest": "assets/packs/nature/Flower_4_Group.bin",
+   "bytes": 62220
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/Flower_4_Single.gltf",
+   "dest": "assets/packs/nature/Flower_4_Single.gltf",
+   "bytes": 3631
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/Flower_4_Single.bin",
+   "dest": "assets/packs/nature/Flower_4_Single.bin",
+   "bytes": 23812
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/Grass_Common_Short.gltf",
+   "dest": "assets/packs/nature/Grass_Common_Short.gltf",
+   "bytes": 2023
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/Grass_Common_Short.bin",
+   "dest": "assets/packs/nature/Grass_Common_Short.bin",
+   "bytes": 7052
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/Grass.png",
+   "dest": "assets/packs/nature/Grass.png",
+   "bytes": 33605
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/Grass_Common_Tall.gltf",
+   "dest": "assets/packs/nature/Grass_Common_Tall.gltf",
+   "bytes": 2025
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/Grass_Common_Tall.bin",
+   "dest": "assets/packs/nature/Grass_Common_Tall.bin",
+   "bytes": 14076
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/Grass_Wispy_Short.gltf",
+   "dest": "assets/packs/nature/Grass_Wispy_Short.gltf",
+   "bytes": 2025
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/Grass_Wispy_Short.bin",
+   "dest": "assets/packs/nature/Grass_Wispy_Short.bin",
+   "bytes": 25324
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/Grass_Wispy_Tall.gltf",
+   "dest": "assets/packs/nature/Grass_Wispy_Tall.gltf",
+   "bytes": 2023
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/Grass_Wispy_Tall.bin",
+   "dest": "assets/packs/nature/Grass_Wispy_Tall.bin",
+   "bytes": 29492
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/Clover_1.gltf",
+   "dest": "assets/packs/nature/Clover_1.gltf",
+   "bytes": 2074
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/Clover_1.bin",
+   "dest": "assets/packs/nature/Clover_1.bin",
+   "bytes": 12956
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/Mushroom_Common.gltf",
+   "dest": "assets/packs/nature/Mushroom_Common.gltf",
+   "bytes": 1822
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/Mushroom_Common.bin",
+   "dest": "assets/packs/nature/Mushroom_Common.bin",
+   "bytes": 23040
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/Mushrooms.png",
+   "dest": "assets/packs/nature/Mushrooms.png",
+   "bytes": 1208660
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/Mushroom_Laetiporus.gltf",
+   "dest": "assets/packs/nature/Mushroom_Laetiporus.gltf",
+   "bytes": 1833
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/Mushroom_Laetiporus.bin",
+   "dest": "assets/packs/nature/Mushroom_Laetiporus.bin",
+   "bytes": 77088
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/Rock_Medium_1.gltf",
+   "dest": "assets/packs/nature/Rock_Medium_1.gltf",
+   "bytes": 1831
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/Rock_Medium_1.bin",
+   "dest": "assets/packs/nature/Rock_Medium_1.bin",
+   "bytes": 13284
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/Rocks_Diffuse.png",
+   "dest": "assets/packs/nature/Rocks_Diffuse.png",
+   "bytes": 2517398
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/Rock_Medium_2.gltf",
+   "dest": "assets/packs/nature/Rock_Medium_2.gltf",
+   "bytes": 1825
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/Rock_Medium_2.bin",
+   "dest": "assets/packs/nature/Rock_Medium_2.bin",
+   "bytes": 9432
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/Rock_Medium_3.gltf",
+   "dest": "assets/packs/nature/Rock_Medium_3.gltf",
+   "bytes": 1832
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/Rock_Medium_3.bin",
+   "dest": "assets/packs/nature/Rock_Medium_3.bin",
+   "bytes": 20124
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/RockPath_Round_Wide.gltf",
+   "dest": "assets/packs/nature/RockPath_Round_Wide.gltf",
+   "bytes": 1868
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/RockPath_Round_Wide.bin",
+   "dest": "assets/packs/nature/RockPath_Round_Wide.bin",
+   "bytes": 247688
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/PathRocks_Diffuse.png",
+   "dest": "assets/packs/nature/PathRocks_Diffuse.png",
+   "bytes": 811732
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/RockPath_Square_Wide.gltf",
+   "dest": "assets/packs/nature/RockPath_Square_Wide.gltf",
+   "bytes": 1872
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/RockPath_Square_Wide.bin",
+   "dest": "assets/packs/nature/RockPath_Square_Wide.bin",
+   "bytes": 164320
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/RockPath_Square_Small_1.gltf",
+   "dest": "assets/packs/nature/RockPath_Square_Small_1.gltf",
+   "bytes": 1874
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/RockPath_Square_Small_1.bin",
+   "dest": "assets/packs/nature/RockPath_Square_Small_1.bin",
+   "bytes": 56956
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/Pebble_Round_1.gltf",
+   "dest": "assets/packs/nature/Pebble_Round_1.gltf",
+   "bytes": 1850
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/Pebble_Round_1.bin",
+   "dest": "assets/packs/nature/Pebble_Round_1.bin",
+   "bytes": 10160
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/Pebble_Round_2.gltf",
+   "dest": "assets/packs/nature/Pebble_Round_2.gltf",
+   "bytes": 1848
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/Pebble_Round_2.bin",
+   "dest": "assets/packs/nature/Pebble_Round_2.bin",
+   "bytes": 7468
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/Pebble_Square_1.gltf",
+   "dest": "assets/packs/nature/Pebble_Square_1.gltf",
+   "bytes": 1850
+  },
+  {
+   "src": "3D Models/Stylized Nature MegaKit/glTF/Pebble_Square_1.bin",
+   "dest": "assets/packs/nature/Pebble_Square_1.bin",
+   "bytes": 7536
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/Workbench.gltf",
+   "dest": "assets/packs/props/Workbench.gltf",
+   "bytes": 4318
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/Workbench.bin",
+   "dest": "assets/packs/props/Workbench.bin",
+   "bytes": 63408
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/T_Trim_Furniture_Normal.png",
+   "dest": "assets/packs/props/T_Trim_Furniture_Normal.png",
+   "bytes": 3485710
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/T_Trim_Furniture_BaseColor.png",
+   "dest": "assets/packs/props/T_Trim_Furniture_BaseColor.png",
+   "bytes": 2232961
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/T_Trim_Furniture_ORM.png",
+   "dest": "assets/packs/props/T_Trim_Furniture_ORM.png",
+   "bytes": 2064585
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/T_Trim_Metal_Normal.png",
+   "dest": "assets/packs/props/T_Trim_Metal_Normal.png",
+   "bytes": 3625541
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/T_Trim_Metal_BaseColor.png",
+   "dest": "assets/packs/props/T_Trim_Metal_BaseColor.png",
+   "bytes": 1361221
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/T_Trim_Metal_ORM.png",
+   "dest": "assets/packs/props/T_Trim_Metal_ORM.png",
+   "bytes": 1871475
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/Workbench_Drawers.gltf",
+   "dest": "assets/packs/props/Workbench_Drawers.gltf",
+   "bytes": 4313
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/Workbench_Drawers.bin",
+   "dest": "assets/packs/props/Workbench_Drawers.bin",
+   "bytes": 16824
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/Anvil.gltf",
+   "dest": "assets/packs/props/Anvil.gltf",
+   "bytes": 3189
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/Anvil.bin",
+   "dest": "assets/packs/props/Anvil.bin",
+   "bytes": 24020
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/Whetstone.gltf",
+   "dest": "assets/packs/props/Whetstone.gltf",
+   "bytes": 6212
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/Whetstone.bin",
+   "dest": "assets/packs/props/Whetstone.bin",
+   "bytes": 59280
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/T_Trim_Props_Normal.png",
+   "dest": "assets/packs/props/T_Trim_Props_Normal.png",
+   "bytes": 4441458
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/T_Trim_Props_BaseColor.png",
+   "dest": "assets/packs/props/T_Trim_Props_BaseColor.png",
+   "bytes": 2263132
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/T_Trim_Props_ORM.png",
+   "dest": "assets/packs/props/T_Trim_Props_ORM.png",
+   "bytes": 3017151
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/WeaponStand.gltf",
+   "dest": "assets/packs/props/WeaponStand.gltf",
+   "bytes": 3903
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/WeaponStand.bin",
+   "dest": "assets/packs/props/WeaponStand.bin",
+   "bytes": 76312
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/Chest_Wood.gltf",
+   "dest": "assets/packs/props/Chest_Wood.gltf",
+   "bytes": 21402
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/Chest_Wood.bin",
+   "dest": "assets/packs/props/Chest_Wood.bin",
+   "bytes": 184356
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/Cauldron.gltf",
+   "dest": "assets/packs/props/Cauldron.gltf",
+   "bytes": 2195
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/Cauldron.bin",
+   "dest": "assets/packs/props/Cauldron.bin",
+   "bytes": 62712
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/Bookcase_2.gltf",
+   "dest": "assets/packs/props/Bookcase_2.gltf",
+   "bytes": 4329
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/Bookcase_2.bin",
+   "dest": "assets/packs/props/Bookcase_2.bin",
+   "bytes": 92968
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/BookGroup_Medium_1.gltf",
+   "dest": "assets/packs/props/BookGroup_Medium_1.gltf",
+   "bytes": 2429
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/BookGroup_Medium_1.bin",
+   "dest": "assets/packs/props/BookGroup_Medium_1.bin",
+   "bytes": 25536
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/BookGroup_Small_1.gltf",
+   "dest": "assets/packs/props/BookGroup_Small_1.gltf",
+   "bytes": 2423
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/BookGroup_Small_1.bin",
+   "dest": "assets/packs/props/BookGroup_Small_1.bin",
+   "bytes": 6384
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/BookStand.gltf",
+   "dest": "assets/packs/props/BookStand.gltf",
+   "bytes": 2223
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/BookStand.bin",
+   "dest": "assets/packs/props/BookStand.bin",
+   "bytes": 62020
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/Chandelier.gltf",
+   "dest": "assets/packs/props/Chandelier.gltf",
+   "bytes": 6259
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/Chandelier.bin",
+   "dest": "assets/packs/props/Chandelier.bin",
+   "bytes": 266680
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/CandleStick_Triple.gltf",
+   "dest": "assets/packs/props/CandleStick_Triple.gltf",
+   "bytes": 3900
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/CandleStick_Triple.bin",
+   "dest": "assets/packs/props/CandleStick_Triple.bin",
+   "bytes": 74368
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/Candle_1.gltf",
+   "dest": "assets/packs/props/Candle_1.gltf",
+   "bytes": 2191
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/Candle_1.bin",
+   "dest": "assets/packs/props/Candle_1.bin",
+   "bytes": 6200
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/Torch_Metal.gltf",
+   "dest": "assets/packs/props/Torch_Metal.gltf",
+   "bytes": 2203
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/Torch_Metal.bin",
+   "dest": "assets/packs/props/Torch_Metal.bin",
+   "bytes": 39100
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/Banner_1.gltf",
+   "dest": "assets/packs/props/Banner_1.gltf",
+   "bytes": 6789
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/Banner_1.bin",
+   "dest": "assets/packs/props/Banner_1.bin",
+   "bytes": 20976
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/T_Trim_Cloth_Normal.png",
+   "dest": "assets/packs/props/T_Trim_Cloth_Normal.png",
+   "bytes": 3920858
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/T_Trim_Cloth_BaseColor.png",
+   "dest": "assets/packs/props/T_Trim_Cloth_BaseColor.png",
+   "bytes": 1936754
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/T_Trim_Cloth_ORM.png",
+   "dest": "assets/packs/props/T_Trim_Cloth_ORM.png",
+   "bytes": 623426
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/Banner_1_Cloth.gltf",
+   "dest": "assets/packs/props/Banner_1_Cloth.gltf",
+   "bytes": 4670
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/Banner_1_Cloth.bin",
+   "dest": "assets/packs/props/Banner_1_Cloth.bin",
+   "bytes": 6636
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/Banner_2.gltf",
+   "dest": "assets/packs/props/Banner_2.gltf",
+   "bytes": 6788
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/Banner_2.bin",
+   "dest": "assets/packs/props/Banner_2.bin",
+   "bytes": 19280
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/Banner_2_Cloth.gltf",
+   "dest": "assets/packs/props/Banner_2_Cloth.gltf",
+   "bytes": 4671
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/Banner_2_Cloth.bin",
+   "dest": "assets/packs/props/Banner_2_Cloth.bin",
+   "bytes": 4940
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/Table_Large.gltf",
+   "dest": "assets/packs/props/Table_Large.gltf",
+   "bytes": 4316
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/Table_Large.bin",
+   "dest": "assets/packs/props/Table_Large.bin",
+   "bytes": 56396
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/Bench.gltf",
+   "dest": "assets/packs/props/Bench.gltf",
+   "bytes": 4298
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/Bench.bin",
+   "dest": "assets/packs/props/Bench.bin",
+   "bytes": 19304
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/Stool.gltf",
+   "dest": "assets/packs/props/Stool.gltf",
+   "bytes": 2423
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/Stool.bin",
+   "dest": "assets/packs/props/Stool.bin",
+   "bytes": 11472
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/Chair_1.gltf",
+   "dest": "assets/packs/props/Chair_1.gltf",
+   "bytes": 4312
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/Chair_1.bin",
+   "dest": "assets/packs/props/Chair_1.bin",
+   "bytes": 28096
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/Cabinet.gltf",
+   "dest": "assets/packs/props/Cabinet.gltf",
+   "bytes": 4324
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/Cabinet.bin",
+   "dest": "assets/packs/props/Cabinet.bin",
+   "bytes": 114768
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/Bed_Twin1.gltf",
+   "dest": "assets/packs/props/Bed_Twin1.gltf",
+   "bytes": 6217
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/Bed_Twin1.bin",
+   "dest": "assets/packs/props/Bed_Twin1.bin",
+   "bytes": 77360
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/Barrel.gltf",
+   "dest": "assets/packs/props/Barrel.gltf",
+   "bytes": 4311
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/Barrel.bin",
+   "dest": "assets/packs/props/Barrel.bin",
+   "bytes": 57144
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/Barrel_Apples.gltf",
+   "dest": "assets/packs/props/Barrel_Apples.gltf",
+   "bytes": 6241
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/Barrel_Apples.bin",
+   "dest": "assets/packs/props/Barrel_Apples.bin",
+   "bytes": 104600
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/Crate_Wooden.gltf",
+   "dest": "assets/packs/props/Crate_Wooden.gltf",
+   "bytes": 4412
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/Crate_Wooden.bin",
+   "dest": "assets/packs/props/Crate_Wooden.bin",
+   "bytes": 66496
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/Crate_Metal.gltf",
+   "dest": "assets/packs/props/Crate_Metal.gltf",
+   "bytes": 4335
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/Crate_Metal.bin",
+   "dest": "assets/packs/props/Crate_Metal.bin",
+   "bytes": 126828
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/Cage_Small.gltf",
+   "dest": "assets/packs/props/Cage_Small.gltf",
+   "bytes": 2207
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/Cage_Small.bin",
+   "dest": "assets/packs/props/Cage_Small.bin",
+   "bytes": 171848
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/Potion_1.gltf",
+   "dest": "assets/packs/props/Potion_1.gltf",
+   "bytes": 2418
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/Potion_1.bin",
+   "dest": "assets/packs/props/Potion_1.bin",
+   "bytes": 18200
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/Potion_2.gltf",
+   "dest": "assets/packs/props/Potion_2.gltf",
+   "bytes": 2418
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/Potion_2.bin",
+   "dest": "assets/packs/props/Potion_2.bin",
+   "bytes": 19672
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/Potion_4.gltf",
+   "dest": "assets/packs/props/Potion_4.gltf",
+   "bytes": 2418
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/Potion_4.bin",
+   "dest": "assets/packs/props/Potion_4.bin",
+   "bytes": 22536
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/Scroll_1.gltf",
+   "dest": "assets/packs/props/Scroll_1.gltf",
+   "bytes": 3954
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/Scroll_1.bin",
+   "dest": "assets/packs/props/Scroll_1.bin",
+   "bytes": 20112
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/T_Page_Noise.png",
+   "dest": "assets/packs/props/T_Page_Noise.png",
+   "bytes": 7486734
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/Pouch_Large.gltf",
+   "dest": "assets/packs/props/Pouch_Large.gltf",
+   "bytes": 4306
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/Pouch_Large.bin",
+   "dest": "assets/packs/props/Pouch_Large.bin",
+   "bytes": 31580
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/Vase_2.gltf",
+   "dest": "assets/packs/props/Vase_2.gltf",
+   "bytes": 2407
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/Vase_2.bin",
+   "dest": "assets/packs/props/Vase_2.bin",
+   "bytes": 21188
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/Vase_4.gltf",
+   "dest": "assets/packs/props/Vase_4.gltf",
+   "bytes": 2412
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/Vase_4.bin",
+   "dest": "assets/packs/props/Vase_4.bin",
+   "bytes": 22028
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/Rope_1.gltf",
+   "dest": "assets/packs/props/Rope_1.gltf",
+   "bytes": 2223
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/Rope_1.bin",
+   "dest": "assets/packs/props/Rope_1.bin",
+   "bytes": 41624
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/Shield_Wooden.gltf",
+   "dest": "assets/packs/props/Shield_Wooden.gltf",
+   "bytes": 6243
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/Shield_Wooden.bin",
+   "dest": "assets/packs/props/Shield_Wooden.bin",
+   "bytes": 64184
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/Sword_Bronze.gltf",
+   "dest": "assets/packs/props/Sword_Bronze.gltf",
+   "bytes": 2436
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/Sword_Bronze.bin",
+   "dest": "assets/packs/props/Sword_Bronze.bin",
+   "bytes": 69920
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/Axe_Bronze.gltf",
+   "dest": "assets/packs/props/Axe_Bronze.gltf",
+   "bytes": 2591
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/Axe_Bronze.bin",
+   "dest": "assets/packs/props/Axe_Bronze.bin",
+   "bytes": 31156
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/Pickaxe_Bronze.gltf",
+   "dest": "assets/packs/props/Pickaxe_Bronze.gltf",
+   "bytes": 2425
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/Pickaxe_Bronze.bin",
+   "dest": "assets/packs/props/Pickaxe_Bronze.bin",
+   "bytes": 30736
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/Coin_Pile.gltf",
+   "dest": "assets/packs/props/Coin_Pile.gltf",
+   "bytes": 2424
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/Coin_Pile.bin",
+   "dest": "assets/packs/props/Coin_Pile.bin",
+   "bytes": 47520
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/Stall_Empty.gltf",
+   "dest": "assets/packs/props/Stall_Empty.gltf",
+   "bytes": 6804
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/Stall_Empty.bin",
+   "dest": "assets/packs/props/Stall_Empty.bin",
+   "bytes": 88176
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/Stall_Cart_Empty.gltf",
+   "dest": "assets/packs/props/Stall_Cart_Empty.gltf",
+   "bytes": 6857
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/Stall_Cart_Empty.bin",
+   "dest": "assets/packs/props/Stall_Cart_Empty.bin",
+   "bytes": 237264
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/Dummy.gltf",
+   "dest": "assets/packs/props/Dummy.gltf",
+   "bytes": 5570
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/Dummy.bin",
+   "dest": "assets/packs/props/Dummy.bin",
+   "bytes": 80988
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/Lantern_Wall.gltf",
+   "dest": "assets/packs/props/Lantern_Wall.gltf",
+   "bytes": 2203
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/Lantern_Wall.bin",
+   "dest": "assets/packs/props/Lantern_Wall.bin",
+   "bytes": 120036
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/Chalice.gltf",
+   "dest": "assets/packs/props/Chalice.gltf",
+   "bytes": 2197
+  },
+  {
+   "src": "3D Models/Fantasy Props MegaKit/Exports/glTF/Chalice.bin",
+   "dest": "assets/packs/props/Chalice.bin",
+   "bytes": 15644
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Wall_Plaster_Straight.gltf",
+   "dest": "assets/packs/village/Wall_Plaster_Straight.gltf",
+   "bytes": 4169
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Wall_Plaster_Straight.bin",
+   "dest": "assets/packs/village/Wall_Plaster_Straight.bin",
+   "bytes": 5876
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/T_WoodTrim_Normal.png",
+   "dest": "assets/packs/village/T_WoodTrim_Normal.png",
+   "bytes": 3596501
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/T_WoodTrim_BaseColor.png",
+   "dest": "assets/packs/village/T_WoodTrim_BaseColor.png",
+   "bytes": 2082310
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/T_WoodTrim_Roughness.png",
+   "dest": "assets/packs/village/T_WoodTrim_Roughness.png",
+   "bytes": 1697111
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/T_Plaster_Normal.png",
+   "dest": "assets/packs/village/T_Plaster_Normal.png",
+   "bytes": 4607606
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/T_Plaster_BaseColor.png",
+   "dest": "assets/packs/village/T_Plaster_BaseColor.png",
+   "bytes": 3316410
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/T_Plaster_ORM.png",
+   "dest": "assets/packs/village/T_Plaster_ORM.png",
+   "bytes": 2381579
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Wall_Plaster_Straight_Base.gltf",
+   "dest": "assets/packs/village/Wall_Plaster_Straight_Base.gltf",
+   "bytes": 5948
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Wall_Plaster_Straight_Base.bin",
+   "dest": "assets/packs/village/Wall_Plaster_Straight_Base.bin",
+   "bytes": 4064
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/T_Brick_Normal.png",
+   "dest": "assets/packs/village/T_Brick_Normal.png",
+   "bytes": 4474267
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/T_Brick_BaseColor.png",
+   "dest": "assets/packs/village/T_Brick_BaseColor.png",
+   "bytes": 2447169
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/T_Brick_Roughness.png",
+   "dest": "assets/packs/village/T_Brick_Roughness.png",
+   "bytes": 689204
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Wall_Plaster_Door_Round.gltf",
+   "dest": "assets/packs/village/Wall_Plaster_Door_Round.gltf",
+   "bytes": 5946
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Wall_Plaster_Door_Round.bin",
+   "dest": "assets/packs/village/Wall_Plaster_Door_Round.bin",
+   "bytes": 8864
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/T_RockTrim_Normal.png",
+   "dest": "assets/packs/village/T_RockTrim_Normal.png",
+   "bytes": 3925938
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/T_RockTrim_BaseColor.png",
+   "dest": "assets/packs/village/T_RockTrim_BaseColor.png",
+   "bytes": 1908835
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/T_RockTrim_ORM.png",
+   "dest": "assets/packs/village/T_RockTrim_ORM.png",
+   "bytes": 1625807
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Wall_Plaster_Door_Flat.gltf",
+   "dest": "assets/packs/village/Wall_Plaster_Door_Flat.gltf",
+   "bytes": 5942
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Wall_Plaster_Door_Flat.bin",
+   "dest": "assets/packs/village/Wall_Plaster_Door_Flat.bin",
+   "bytes": 6792
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Wall_Plaster_Window_Wide_Flat.gltf",
+   "dest": "assets/packs/village/Wall_Plaster_Window_Wide_Flat.gltf",
+   "bytes": 5964
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Wall_Plaster_Window_Wide_Flat.bin",
+   "dest": "assets/packs/village/Wall_Plaster_Window_Wide_Flat.bin",
+   "bytes": 5376
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Wall_UnevenBrick_Straight.gltf",
+   "dest": "assets/packs/village/Wall_UnevenBrick_Straight.gltf",
+   "bytes": 5392
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Wall_UnevenBrick_Straight.bin",
+   "dest": "assets/packs/village/Wall_UnevenBrick_Straight.bin",
+   "bytes": 2768
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/T_UnevenBrick_Normal.png",
+   "dest": "assets/packs/village/T_UnevenBrick_Normal.png",
+   "bytes": 3866626
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/T_UnevenBrick_BaseColor.png",
+   "dest": "assets/packs/village/T_UnevenBrick_BaseColor.png",
+   "bytes": 2945342
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/T_UnevenBrick_Roughness.png",
+   "dest": "assets/packs/village/T_UnevenBrick_Roughness.png",
+   "bytes": 1246162
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Wall_UnevenBrick_Door_Round.gltf",
+   "dest": "assets/packs/village/Wall_UnevenBrick_Door_Round.gltf",
+   "bytes": 5413
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Wall_UnevenBrick_Door_Round.bin",
+   "dest": "assets/packs/village/Wall_UnevenBrick_Door_Round.bin",
+   "bytes": 5364
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Wall_Arch.gltf",
+   "dest": "assets/packs/village/Wall_Arch.gltf",
+   "bytes": 2163
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Wall_Arch.bin",
+   "dest": "assets/packs/village/Wall_Arch.bin",
+   "bytes": 9496
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Corner_Exterior_Brick.gltf",
+   "dest": "assets/packs/village/Corner_Exterior_Brick.gltf",
+   "bytes": 2225
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Corner_Exterior_Brick.bin",
+   "dest": "assets/packs/village/Corner_Exterior_Brick.bin",
+   "bytes": 96180
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Corner_Exterior_Wood.gltf",
+   "dest": "assets/packs/village/Corner_Exterior_Wood.gltf",
+   "bytes": 2221
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Corner_Exterior_Wood.bin",
+   "dest": "assets/packs/village/Corner_Exterior_Wood.bin",
+   "bytes": 840
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Corner_ExteriorWide_Brick.gltf",
+   "dest": "assets/packs/village/Corner_ExteriorWide_Brick.gltf",
+   "bytes": 2227
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Corner_ExteriorWide_Brick.bin",
+   "dest": "assets/packs/village/Corner_ExteriorWide_Brick.bin",
+   "bytes": 89260
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Overhang_Plaster_Corner.gltf",
+   "dest": "assets/packs/village/Overhang_Plaster_Corner.gltf",
+   "bytes": 3793
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Overhang_Plaster_Corner.bin",
+   "dest": "assets/packs/village/Overhang_Plaster_Corner.bin",
+   "bytes": 19792
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Overhang_Plaster_Long.gltf",
+   "dest": "assets/packs/village/Overhang_Plaster_Long.gltf",
+   "bytes": 4155
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Overhang_Plaster_Long.bin",
+   "dest": "assets/packs/village/Overhang_Plaster_Long.bin",
+   "bytes": 11704
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Overhang_Roof_Plaster.gltf",
+   "dest": "assets/packs/village/Overhang_Roof_Plaster.gltf",
+   "bytes": 3736
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Overhang_Roof_Plaster.bin",
+   "dest": "assets/packs/village/Overhang_Roof_Plaster.bin",
+   "bytes": 2660
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Overhang_UnevenBrick_Long.gltf",
+   "dest": "assets/packs/village/Overhang_UnevenBrick_Long.gltf",
+   "bytes": 5995
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Overhang_UnevenBrick_Long.bin",
+   "dest": "assets/packs/village/Overhang_UnevenBrick_Long.bin",
+   "bytes": 11016
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Overhang_UnevenBrick_Corner.gltf",
+   "dest": "assets/packs/village/Overhang_UnevenBrick_Corner.gltf",
+   "bytes": 5455
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Overhang_UnevenBrick_Corner.bin",
+   "dest": "assets/packs/village/Overhang_UnevenBrick_Corner.bin",
+   "bytes": 18524
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Floor_Brick.gltf",
+   "dest": "assets/packs/village/Floor_Brick.gltf",
+   "bytes": 2105
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Floor_Brick.bin",
+   "dest": "assets/packs/village/Floor_Brick.bin",
+   "bytes": 280
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Floor_UnevenBrick.gltf",
+   "dest": "assets/packs/village/Floor_UnevenBrick.gltf",
+   "bytes": 2159
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Floor_UnevenBrick.bin",
+   "dest": "assets/packs/village/Floor_UnevenBrick.bin",
+   "bytes": 280
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Floor_WoodDark.gltf",
+   "dest": "assets/packs/village/Floor_WoodDark.gltf",
+   "bytes": 2143
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Floor_WoodDark.bin",
+   "dest": "assets/packs/village/Floor_WoodDark.bin",
+   "bytes": 2240
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Floor_WoodLight.gltf",
+   "dest": "assets/packs/village/Floor_WoodLight.gltf",
+   "bytes": 2145
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Floor_WoodLight.bin",
+   "dest": "assets/packs/village/Floor_WoodLight.bin",
+   "bytes": 2240
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Stairs_Exterior_SingleSide.gltf",
+   "dest": "assets/packs/village/Stairs_Exterior_SingleSide.gltf",
+   "bytes": 2136
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Stairs_Exterior_SingleSide.bin",
+   "dest": "assets/packs/village/Stairs_Exterior_SingleSide.bin",
+   "bytes": 840
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Stairs_Exterior_Platform45.gltf",
+   "dest": "assets/packs/village/Stairs_Exterior_Platform45.gltf",
+   "bytes": 3801
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Stairs_Exterior_Platform45.bin",
+   "dest": "assets/packs/village/Stairs_Exterior_Platform45.bin",
+   "bytes": 3116
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Stair_Interior_Simple.gltf",
+   "dest": "assets/packs/village/Stair_Interior_Simple.gltf",
+   "bytes": 2231
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Stair_Interior_Simple.bin",
+   "dest": "assets/packs/village/Stair_Interior_Simple.bin",
+   "bytes": 14560
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/HoleCover_90Stairs.gltf",
+   "dest": "assets/packs/village/HoleCover_90Stairs.gltf",
+   "bytes": 2212
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/HoleCover_90Stairs.bin",
+   "dest": "assets/packs/village/HoleCover_90Stairs.bin",
+   "bytes": 1260
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Door_1_Round.gltf",
+   "dest": "assets/packs/village/Door_1_Round.gltf",
+   "bytes": 3901
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Door_1_Round.bin",
+   "dest": "assets/packs/village/Door_1_Round.bin",
+   "bytes": 33700
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Door_2_Round.gltf",
+   "dest": "assets/packs/village/Door_2_Round.gltf",
+   "bytes": 4149
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Door_2_Round.bin",
+   "dest": "assets/packs/village/Door_2_Round.bin",
+   "bytes": 210568
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/T_MetalOrnaments_BaseColor.png",
+   "dest": "assets/packs/village/T_MetalOrnaments_BaseColor.png",
+   "bytes": 725116
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/T_MetalOrnaments_Roughness.png",
+   "dest": "assets/packs/village/T_MetalOrnaments_Roughness.png",
+   "bytes": 89547
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Door_4_Round.gltf",
+   "dest": "assets/packs/village/Door_4_Round.gltf",
+   "bytes": 4140
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Door_4_Round.bin",
+   "dest": "assets/packs/village/Door_4_Round.bin",
+   "bytes": 76848
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/DoorFrame_Flat_Brick.gltf",
+   "dest": "assets/packs/village/DoorFrame_Flat_Brick.gltf",
+   "bytes": 2222
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/DoorFrame_Flat_Brick.bin",
+   "dest": "assets/packs/village/DoorFrame_Flat_Brick.bin",
+   "bytes": 58928
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/DoorFrame_Round_Brick.gltf",
+   "dest": "assets/packs/village/DoorFrame_Round_Brick.gltf",
+   "bytes": 2223
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/DoorFrame_Round_Brick.bin",
+   "dest": "assets/packs/village/DoorFrame_Round_Brick.bin",
+   "bytes": 63988
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/DoorFrame_Round_WoodDark.gltf",
+   "dest": "assets/packs/village/DoorFrame_Round_WoodDark.gltf",
+   "bytes": 2235
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/DoorFrame_Round_WoodDark.bin",
+   "dest": "assets/packs/village/DoorFrame_Round_WoodDark.bin",
+   "bytes": 13568
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Window_Wide_Round1.gltf",
+   "dest": "assets/packs/village/Window_Wide_Round1.gltf",
+   "bytes": 3919
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Window_Wide_Round1.bin",
+   "dest": "assets/packs/village/Window_Wide_Round1.bin",
+   "bytes": 21804
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Window_Thin_Flat1.gltf",
+   "dest": "assets/packs/village/Window_Thin_Flat1.gltf",
+   "bytes": 3514
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Window_Thin_Flat1.bin",
+   "dest": "assets/packs/village/Window_Thin_Flat1.bin",
+   "bytes": 7648
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/WindowShutters_Wide_Round_Open.gltf",
+   "dest": "assets/packs/village/WindowShutters_Wide_Round_Open.gltf",
+   "bytes": 2442
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/WindowShutters_Wide_Round_Open.bin",
+   "dest": "assets/packs/village/WindowShutters_Wide_Round_Open.bin",
+   "bytes": 11536
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Roof_RoundTiles_4x4.gltf",
+   "dest": "assets/packs/village/Roof_RoundTiles_4x4.gltf",
+   "bytes": 4337
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Roof_RoundTiles_4x4.bin",
+   "dest": "assets/packs/village/Roof_RoundTiles_4x4.bin",
+   "bytes": 107176
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/T_RoundTiles_Normal.png",
+   "dest": "assets/packs/village/T_RoundTiles_Normal.png",
+   "bytes": 3792369
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/T_RoundTiles_BaseColor.png",
+   "dest": "assets/packs/village/T_RoundTiles_BaseColor.png",
+   "bytes": 4352034
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/T_RoundTiles_Roughness.png",
+   "dest": "assets/packs/village/T_RoundTiles_Roughness.png",
+   "bytes": 1624660
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Roof_RoundTiles_4x6.gltf",
+   "dest": "assets/packs/village/Roof_RoundTiles_4x6.gltf",
+   "bytes": 4341
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Roof_RoundTiles_4x6.bin",
+   "dest": "assets/packs/village/Roof_RoundTiles_4x6.bin",
+   "bytes": 129840
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Roof_Tower_RoundTiles.gltf",
+   "dest": "assets/packs/village/Roof_Tower_RoundTiles.gltf",
+   "bytes": 7933
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Roof_Tower_RoundTiles.bin",
+   "dest": "assets/packs/village/Roof_Tower_RoundTiles.bin",
+   "bytes": 203304
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Roof_Dormer_RoundTile.gltf",
+   "dest": "assets/packs/village/Roof_Dormer_RoundTile.gltf",
+   "bytes": 7682
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Roof_Dormer_RoundTile.bin",
+   "dest": "assets/packs/village/Roof_Dormer_RoundTile.bin",
+   "bytes": 61104
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Roof_Log.gltf",
+   "dest": "assets/packs/village/Roof_Log.gltf",
+   "bytes": 2197
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Roof_Log.bin",
+   "dest": "assets/packs/village/Roof_Log.bin",
+   "bytes": 6616
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Prop_Brick1.gltf",
+   "dest": "assets/packs/village/Prop_Brick1.gltf",
+   "bytes": 2184
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Prop_Brick1.bin",
+   "dest": "assets/packs/village/Prop_Brick1.bin",
+   "bytes": 3272
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Prop_Chimney.gltf",
+   "dest": "assets/packs/village/Prop_Chimney.gltf",
+   "bytes": 3843
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Prop_Chimney.bin",
+   "dest": "assets/packs/village/Prop_Chimney.bin",
+   "bytes": 20476
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Prop_Chimney2.gltf",
+   "dest": "assets/packs/village/Prop_Chimney2.gltf",
+   "bytes": 2233
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Prop_Chimney2.bin",
+   "dest": "assets/packs/village/Prop_Chimney2.bin",
+   "bytes": 4684
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Prop_Crate.gltf",
+   "dest": "assets/packs/village/Prop_Crate.gltf",
+   "bytes": 2211
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Prop_Crate.bin",
+   "dest": "assets/packs/village/Prop_Crate.bin",
+   "bytes": 16100
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Prop_MetalFence_Ornament.gltf",
+   "dest": "assets/packs/village/Prop_MetalFence_Ornament.gltf",
+   "bytes": 2083
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Prop_MetalFence_Ornament.bin",
+   "dest": "assets/packs/village/Prop_MetalFence_Ornament.bin",
+   "bytes": 150840
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Prop_MetalFence_Simple.gltf",
+   "dest": "assets/packs/village/Prop_MetalFence_Simple.gltf",
+   "bytes": 2077
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Prop_MetalFence_Simple.bin",
+   "dest": "assets/packs/village/Prop_MetalFence_Simple.bin",
+   "bytes": 103440
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Prop_Support.gltf",
+   "dest": "assets/packs/village/Prop_Support.gltf",
+   "bytes": 2202
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Prop_Support.bin",
+   "dest": "assets/packs/village/Prop_Support.bin",
+   "bytes": 1120
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Prop_Vine1.gltf",
+   "dest": "assets/packs/village/Prop_Vine1.gltf",
+   "bytes": 1979
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Prop_Vine1.bin",
+   "dest": "assets/packs/village/Prop_Vine1.bin",
+   "bytes": 5580
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/T_VineLeaf_png.png",
+   "dest": "assets/packs/village/T_VineLeaf_png.png",
+   "bytes": 162432
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Prop_Vine2.gltf",
+   "dest": "assets/packs/village/Prop_Vine2.gltf",
+   "bytes": 1978
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Prop_Vine2.bin",
+   "dest": "assets/packs/village/Prop_Vine2.bin",
+   "bytes": 3088
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Prop_Vine4.gltf",
+   "dest": "assets/packs/village/Prop_Vine4.gltf",
+   "bytes": 1974
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Prop_Vine4.bin",
+   "dest": "assets/packs/village/Prop_Vine4.bin",
+   "bytes": 2140
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Prop_Wagon.gltf",
+   "dest": "assets/packs/village/Prop_Wagon.gltf",
+   "bytes": 2422
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Prop_Wagon.bin",
+   "dest": "assets/packs/village/Prop_Wagon.bin",
+   "bytes": 103272
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Prop_WoodenFence_Single.gltf",
+   "dest": "assets/packs/village/Prop_WoodenFence_Single.gltf",
+   "bytes": 2230
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Prop_WoodenFence_Single.bin",
+   "dest": "assets/packs/village/Prop_WoodenFence_Single.bin",
+   "bytes": 2800
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Prop_WoodenFence_Extension1.gltf",
+   "dest": "assets/packs/village/Prop_WoodenFence_Extension1.gltf",
+   "bytes": 2236
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Prop_WoodenFence_Extension1.bin",
+   "dest": "assets/packs/village/Prop_WoodenFence_Extension1.bin",
+   "bytes": 2240
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Prop_ExteriorBorder_Straight1.gltf",
+   "dest": "assets/packs/village/Prop_ExteriorBorder_Straight1.gltf",
+   "bytes": 2180
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Prop_ExteriorBorder_Straight1.bin",
+   "dest": "assets/packs/village/Prop_ExteriorBorder_Straight1.bin",
+   "bytes": 992
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Balcony_Simple_Straight.gltf",
+   "dest": "assets/packs/village/Balcony_Simple_Straight.gltf",
+   "bytes": 2227
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Balcony_Simple_Straight.bin",
+   "dest": "assets/packs/village/Balcony_Simple_Straight.bin",
+   "bytes": 62016
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Balcony_Cross_Straight.gltf",
+   "dest": "assets/packs/village/Balcony_Cross_Straight.gltf",
+   "bytes": 2230
+  },
+  {
+   "src": "3D Models/Medieval Village MegaKit/glTF/Balcony_Cross_Straight.bin",
+   "dest": "assets/packs/village/Balcony_Cross_Straight.bin",
+   "bytes": 8856
+  },
+  {
+   "src": "Sound/400 Sounds Pack/Weapons/shot_muffled.wav",
+   "dest": "assets/packs/audio/repulsor.wav",
+   "bytes": 98860
+  },
+  {
+   "src": "Sound/400 Sounds Pack/Retro/power_up.wav",
+   "dest": "assets/packs/audio/repulsor_charge.wav",
+   "bytes": 56344
+  },
+  {
+   "src": "Sound/400 Sounds Pack/Other/whoosh_2.wav",
+   "dest": "assets/packs/audio/missile_whoosh.wav",
+   "bytes": 135212
+  },
+  {
+   "src": "Sound/400 Sounds Pack/Environment/air_burst.wav",
+   "dest": "assets/packs/audio/air_burst.wav",
+   "bytes": 53292
+  },
+  {
+   "src": "Sound/400 Sounds Pack/Machines/drill_whizz.wav",
+   "dest": "assets/packs/audio/unibeam_whine.wav",
+   "bytes": 352336
+  },
+  {
+   "src": "Sound/400 Sounds Pack/Machines/hairdryer.wav",
+   "dest": "assets/packs/audio/unibeam_hiss.wav",
+   "bytes": 384044
+  },
+  {
+   "src": "Sound/400 Sounds Pack/Retro/power_up_2.wav",
+   "dest": "assets/packs/audio/power_up_2.wav",
+   "bytes": 64716
+  },
+  {
+   "src": "Sound/400 Sounds Pack/Retro/power_down_2.wav",
+   "dest": "assets/packs/audio/power_down_2.wav",
+   "bytes": 29738
+  },
+  {
+   "src": "Sound/400 Sounds Pack/Retro/explosion_medium.wav",
+   "dest": "assets/packs/audio/explosion_medium.wav",
+   "bytes": 106990
+  },
+  {
+   "src": "Sound/400 Sounds Pack/Weapons/harsh_thud.wav",
+   "dest": "assets/packs/audio/harsh_thud.wav",
+   "bytes": 89644
+  },
+  {
+   "src": "Sound/400 Sounds Pack/Combat and Gore/crunch.wav",
+   "dest": "assets/packs/audio/crunch.wav",
+   "bytes": 190508
+  },
+  {
+   "src": "Sound/400 Sounds Pack/Retro/explosion_large.wav",
+   "dest": "assets/packs/audio/explosion_large.wav",
+   "bytes": 117410
+  },
+  {
+   "src": "Sound/400 Sounds Pack/Combat and Gore/splat_quick.wav",
+   "dest": "assets/packs/audio/splat_quick.wav",
+   "bytes": 57388
+  },
+  {
+   "src": "Sound/400 Sounds Pack/Combat and Gore/splat_double_quick.wav",
+   "dest": "assets/packs/audio/splat_double_quick.wav",
+   "bytes": 84012
+  },
+  {
+   "src": "Sound/400 Sounds Pack/Combat and Gore/squelching_1.wav",
+   "dest": "assets/packs/audio/squelching_1.wav",
+   "bytes": 153644
+  },
+  {
+   "src": "Sound/400 Sounds Pack/Combat and Gore/squelching_2.wav",
+   "dest": "assets/packs/audio/squelching_2.wav",
+   "bytes": 149548
+  },
+  {
+   "src": "Sound/400 Sounds Pack/Combat and Gore/squelching_3.wav",
+   "dest": "assets/packs/audio/squelching_3.wav",
+   "bytes": 81964
+  },
+  {
+   "src": "Sound/400 Sounds Pack/Combat and Gore/squelching_4.wav",
+   "dest": "assets/packs/audio/squelching_4.wav",
+   "bytes": 139308
+  },
+  {
+   "src": "Sound/400 Sounds Pack/Combat and Gore/crunch_splat_2.wav",
+   "dest": "assets/packs/audio/crunch_splat_2.wav",
+   "bytes": 106540
+  },
+  {
+   "src": "Sound/400 Sounds Pack/Combat and Gore/bone_snap.wav",
+   "dest": "assets/packs/audio/bone_snap.wav",
+   "bytes": 163884
+  },
+  {
+   "src": "Sound/400 Sounds Pack/Machines/hydraulic_up.wav",
+   "dest": "assets/packs/audio/hydraulic_up.wav",
+   "bytes": 198700
+  },
+  {
+   "src": "Sound/400 Sounds Pack/Materials/metal_clang.wav",
+   "dest": "assets/packs/audio/metal_clang.wav",
+   "bytes": 104492
+  },
+  {
+   "src": "Sound/400 Sounds Pack/UI/synth_warning.wav",
+   "dest": "assets/packs/audio/ui_synth_warning.wav",
+   "bytes": 372596
+  },
+  {
+   "src": "Sound/400 Sounds Pack/UI/click_double_on.wav",
+   "dest": "assets/packs/audio/ui_click_double_on.wav",
+   "bytes": 53292
+  },
+  {
+   "src": "Sound/400 Sounds Pack/UI/sci_fi_hover.wav",
+   "dest": "assets/packs/audio/ui_sci_fi_hover.wav",
+   "bytes": 133320
+  },
+  {
+   "src": "Sound/400 Sounds Pack/UI/sci_fi_confirm.wav",
+   "dest": "assets/packs/audio/ui_sci_fi_confirm.wav",
+   "bytes": 263764
+  },
+  {
+   "src": "Sound/400 Sounds Pack/UI/sci_fi_cancel.wav",
+   "dest": "assets/packs/audio/ui_sci_fi_cancel.wav",
+   "bytes": 275028
+  },
+  {
+   "src": "Sound/400 Sounds Pack/UI/synth_confirmation.wav",
+   "dest": "assets/packs/audio/ui_synth_confirmation.wav",
+   "bytes": 445868
+  },
+  {
+   "src": "Sound/400 Sounds Pack/Musical Effects/brass_level_complete.wav",
+   "dest": "assets/packs/audio/brass_level_complete.wav",
+   "bytes": 547204
+  },
+  {
+   "src": "Sound/400 Sounds Pack/Retro/menu_blip.wav",
+   "dest": "assets/packs/audio/menu_blip.wav",
+   "bytes": 8488
+  },
+  {
+   "src": "Sound/400 Sounds Pack/Retro/jump.wav",
+   "dest": "assets/packs/audio/retro_jump.wav",
+   "bytes": 49198
+  },
+  {
+   "src": "Sound/400 Sounds Pack/Other/whoosh_1.wav",
+   "dest": "assets/packs/audio/whoosh_1.wav",
+   "bytes": 57388
+  },
+  {
+   "src": "Sound/400 Sounds Pack/Items/gem_collect.wav",
+   "dest": "assets/packs/audio/gem_collect.wav",
+   "bytes": 297040
+  },
+  {
+   "src": "Sound/400 Sounds Pack/Items/coins_gather_quick.wav",
+   "dest": "assets/packs/audio/coins_gather_quick.wav",
+   "bytes": 84012
+  },
+  {
+   "src": "Sound/400 Sounds Pack/Weapons/sword_clash.wav",
+   "dest": "assets/packs/audio/sword_clash.wav",
+   "bytes": 61484
+  },
+  {
+   "src": "Sound/400 Sounds Pack/Other/elastic_twang.wav",
+   "dest": "assets/packs/audio/elastic_twang.wav",
+   "bytes": 47148
+  },
+  {
+   "src": "Sound/400 Sounds Pack/Materials/cork_stabbed.wav",
+   "dest": "assets/packs/audio/cork_stabbed.wav",
+   "bytes": 60460
+  },
+  {
+   "src": "Sound/400 Sounds Pack/Retro/wobble.wav",
+   "dest": "assets/packs/audio/wobble.wav",
+   "bytes": 24752
+  },
+  {
+   "src": "Sound/400 Sounds Pack/Environment/ice_in_water.wav",
+   "dest": "assets/packs/audio/ice_in_water.wav",
+   "bytes": 86060
+  },
+  {
+   "src": "Sound/400 Sounds Pack/Items/heart_collect.wav",
+   "dest": "assets/packs/audio/heart_collect.wav",
+   "bytes": 139348
+  },
+  {
+   "src": "Sound/400 Sounds Pack/Machines/hydraulic_down.wav",
+   "dest": "assets/packs/audio/hydraulic_down.wav",
+   "bytes": 165932
+  },
+  {
+   "src": "Sound/400 Sounds Pack/Retro/explosion_small.wav",
+   "dest": "assets/packs/audio/explosion_small.wav",
+   "bytes": 61926
+  },
+  {
+   "src": "Sound/400 Sounds Pack/Retro/fall_quick.wav",
+   "dest": "assets/packs/audio/fall_quick.wav",
+   "bytes": 37964
+  },
+  {
+   "src": "Sound/400 Sounds Pack/Retro/grow_big.wav",
+   "dest": "assets/packs/audio/grow_big.wav",
+   "bytes": 94534
+  },
+  {
+   "src": "Sound/400 Sounds Pack/Environment/fire_lighting.wav",
+   "dest": "assets/packs/audio/fire_lighting.wav",
+   "bytes": 114732
+  },
+  {
+   "src": "Sound/400 Sounds Pack/Retro/hurt.wav",
+   "dest": "assets/packs/audio/retro_hurt.wav",
+   "bytes": 18996
+  },
+  {
+   "src": "Sound/400 Sounds Pack/Retro/punch.wav",
+   "dest": "assets/packs/audio/retro_punch.wav",
+   "bytes": 14160
+  },
+  {
+   "src": "Sound/400 Sounds Pack/Materials/clothing_thud.wav",
+   "dest": "assets/packs/audio/clothing_thud.wav",
+   "bytes": 116780
+  },
+  {
+   "src": "Sound/400 Sounds Pack/Environment/clock_tick_only.wav",
+   "dest": "assets/packs/audio/clock_tick.wav",
+   "bytes": 165932
+  },
+  {
+   "src": "Sound/400 Sounds Pack/Environment/ambient_wind.wav",
+   "dest": "assets/packs/audio/ambient_wind.wav",
+   "bytes": 1518232
+  },
+  {
+   "src": "Sound/400 Sounds Pack/Environment/water_boiling_loop.wav",
+   "dest": "assets/packs/audio/water_boiling_loop.wav",
+   "bytes": 1765420
+  },
+  {
+   "src": "Sound/400 Sounds Pack/Footsteps/foley_footstep_concrete_1.wav",
+   "dest": "assets/packs/audio/footstep_concrete_1.wav",
+   "bytes": 50732
+  },
+  {
+   "src": "Sound/400 Sounds Pack/Footsteps/foley_footstep_concrete_2.wav",
+   "dest": "assets/packs/audio/footstep_concrete_2.wav",
+   "bytes": 49708
+  },
+  {
+   "src": "Sound/400 Sounds Pack/Footsteps/foley_footstep_gravel_1.wav",
+   "dest": "assets/packs/audio/footstep_gravel_1.wav",
+   "bytes": 84524
+  },
+  {
+   "src": "Sound/400 Sounds Pack/Footsteps/foley_footstep_gravel_2.wav",
+   "dest": "assets/packs/audio/footstep_gravel_2.wav",
+   "bytes": 92716
+  }
+ ],
+ "catalog": {
+  "schema_version": 2,
+  "hero_iron_man": "res://assets/models/iron_man_lod0.glb",
+  "jarvis_companion": "res://assets/models/jarvis_companion_lod0.glb",
+  "mobs": {
+   "SUNLIT_WILDS": [
+    "res://assets/packs/mobs/imp.glb",
+    "res://assets/packs/mobs/elf_female.glb",
+    "res://assets/packs/mobs/elf_male.glb"
+   ],
+   "BASALT_CANYONS": [
+    "res://assets/packs/mobs/orc_male.glb",
+    "res://assets/packs/mobs/orc_female.glb",
+    "res://assets/packs/mobs/puglin.glb"
+   ],
+   "CRYSTAL_HIGHLANDS": [
+    "res://assets/packs/mobs/elf_male.glb",
+    "res://assets/packs/mobs/elf_female.glb",
+    "res://assets/packs/mobs/orc_female.glb"
+   ],
+   "ASH_RIFT": [
+    "res://assets/packs/mobs/puglin.glb",
+    "res://assets/packs/mobs/orc_male.glb",
+    "res://assets/packs/mobs/imp.glb"
+   ],
+   "gimmicks": {
+    "BILE_TICK": "res://assets/packs/mobs/imp.glb",
+    "HOOK_HARPY": "res://assets/packs/mobs/elf_female.glb",
+    "MIRROR_SENTINEL": "res://assets/packs/mobs/elf_male.glb",
+    "RIFT_LEECH_JUGGERNAUT": "res://assets/packs/mobs/puglin.glb",
+    "SIEGE_BREACHER": "res://assets/packs/mobs/orc_male.glb",
+    "VOID_HUNTER": "res://assets/packs/mobs/imp.glb"
+   }
+  },
+  "boss_colossus": [
+   "res://assets/packs/mobs/orc_male.glb"
+  ],
+  "poi": {
+   "SUNLIT_WILDS": [
+    "res://assets/packs/village/Wall_Arch.gltf",
+    "res://assets/packs/village/Wall_Plaster_Straight.gltf",
+    "res://assets/packs/village/Overhang_Plaster_Corner.gltf",
+    "res://assets/packs/village/Stairs_Exterior_SingleSide.gltf",
+    "res://assets/packs/village/Prop_Vine1.gltf",
+    "res://assets/packs/village/Prop_Vine4.gltf",
+    "res://assets/packs/props/Banner_1.gltf",
+    "res://assets/packs/props/Torch_Metal.gltf"
+   ],
+   "BASALT_CANYONS": [
+    "res://assets/packs/village/DoorFrame_Round_Brick.gltf",
+    "res://assets/packs/village/Stairs_Exterior_Platform45.gltf",
+    "res://assets/packs/village/Wall_UnevenBrick_Straight.gltf",
+    "res://assets/packs/village/Prop_Support.gltf",
+    "res://assets/packs/village/Prop_Chimney.gltf",
+    "res://assets/packs/props/Barrel.gltf",
+    "res://assets/packs/props/Crate_Wooden.gltf",
+    "res://assets/packs/props/Cage_Small.gltf"
+   ],
+   "CRYSTAL_HIGHLANDS": [
+    "res://assets/packs/village/Wall_Arch.gltf",
+    "res://assets/packs/village/Balcony_Cross_Straight.gltf",
+    "res://assets/packs/village/Corner_Exterior_Brick.gltf",
+    "res://assets/packs/village/Overhang_Plaster_Long.gltf",
+    "res://assets/packs/village/Floor_UnevenBrick.gltf",
+    "res://assets/packs/village/Prop_Vine2.gltf",
+    "res://assets/packs/props/Banner_2.gltf"
+   ],
+   "ASH_RIFT": [
+    "res://assets/packs/village/DoorFrame_Round_Brick.gltf",
+    "res://assets/packs/village/Wall_UnevenBrick_Straight.gltf",
+    "res://assets/packs/village/Overhang_UnevenBrick_Long.gltf",
+    "res://assets/packs/village/Prop_Vine2.gltf",
+    "res://assets/packs/props/Cage_Small.gltf",
+    "res://assets/packs/props/Torch_Metal.gltf",
+    "res://assets/packs/village/Stairs_Exterior_SingleSide.gltf"
+   ]
+  },
+  "building": {
+   "REINFORCED_WALL": "res://assets/packs/village/Wall_UnevenBrick_Straight.gltf",
+   "CATWALK_FLOOR": "res://assets/packs/village/Floor_WoodDark.gltf",
+   "RAMP_45": "res://assets/packs/village/Stairs_Exterior_SingleSide.gltf",
+   "KINETIC_JUMP_PAD": "res://assets/packs/village/Floor_Brick.gltf",
+   "ARC_AUTO_TURRET": "res://assets/packs/village/Corner_Exterior_Brick.gltf",
+   "AETHER_CAPACITOR": "res://assets/packs/village/Prop_Chimney.gltf",
+   "REPULSOR_BUMPER": "res://assets/packs/props/Shield_Wooden.gltf",
+   "TARGETING_PYLON": "res://assets/packs/village/Corner_Exterior_Brick.gltf"
+  },
+  "compound": [
+   "res://assets/packs/village/Wall_Plaster_Straight_Base.gltf",
+   "res://assets/packs/village/Wall_Plaster_Door_Round.gltf",
+   "res://assets/packs/village/Corner_Exterior_Wood.gltf",
+   "res://assets/packs/village/Overhang_Plaster_Corner.gltf",
+   "res://assets/packs/village/Overhang_Roof_Plaster.gltf",
+   "res://assets/packs/village/Floor_Brick.gltf",
+   "res://assets/packs/village/Door_2_Round.gltf",
+   "res://assets/packs/props/Banner_1.gltf",
+   "res://assets/packs/props/Banner_2.gltf",
+   "res://assets/packs/props/Workbench.gltf",
+   "res://assets/packs/props/Anvil.gltf",
+   "res://assets/packs/props/Whetstone.gltf",
+   "res://assets/packs/props/WeaponStand.gltf",
+   "res://assets/packs/props/Chest_Wood.gltf",
+   "res://assets/packs/props/Chandelier.gltf",
+   "res://assets/packs/props/Bookcase_2.gltf",
+   "res://assets/packs/props/Table_Large.gltf",
+   "res://assets/packs/props/Bench.gltf",
+   "res://assets/packs/props/Cauldron.gltf",
+   "res://assets/packs/props/Torch_Metal.gltf"
+  ],
+  "world_props": {
+   "SUNLIT_WILDS": [
+    "res://assets/packs/nature/CommonTree_1.gltf",
+    "res://assets/packs/nature/CommonTree_2.gltf",
+    "res://assets/packs/nature/CommonTree_3.gltf",
+    "res://assets/packs/nature/CommonTree_4.gltf",
+    "res://assets/packs/nature/CommonTree_5.gltf",
+    "res://assets/packs/nature/Pine_1.gltf",
+    "res://assets/packs/nature/Pine_2.gltf",
+    "res://assets/packs/nature/Pine_3.gltf",
+    "res://assets/packs/nature/Bush_Common.gltf",
+    "res://assets/packs/nature/Bush_Common_Flowers.gltf",
+    "res://assets/packs/nature/Fern_1.gltf",
+    "res://assets/packs/nature/Plant_1_Big.gltf",
+    "res://assets/packs/nature/Plant_7_Big.gltf",
+    "res://assets/packs/nature/Flower_3_Group.gltf",
+    "res://assets/packs/nature/Flower_3_Single.gltf",
+    "res://assets/packs/nature/Flower_4_Group.gltf",
+    "res://assets/packs/nature/Flower_4_Single.gltf",
+    "res://assets/packs/nature/Grass_Common_Short.gltf",
+    "res://assets/packs/nature/Grass_Common_Tall.gltf",
+    "res://assets/packs/nature/Clover_1.gltf",
+    "res://assets/packs/nature/Mushroom_Common.gltf",
+    "res://assets/packs/nature/Rock_Medium_1.gltf",
+    "res://assets/packs/nature/Rock_Medium_2.gltf",
+    "res://assets/packs/nature/RockPath_Round_Wide.gltf",
+    "res://assets/packs/nature/Pebble_Round_1.gltf"
+   ],
+   "BASALT_CANYONS": [
+    "res://assets/packs/nature/DeadTree_1.gltf",
+    "res://assets/packs/nature/DeadTree_2.gltf",
+    "res://assets/packs/nature/DeadTree_3.gltf",
+    "res://assets/packs/nature/DeadTree_4.gltf",
+    "res://assets/packs/nature/DeadTree_5.gltf",
+    "res://assets/packs/nature/Rock_Medium_1.gltf",
+    "res://assets/packs/nature/Rock_Medium_2.gltf",
+    "res://assets/packs/nature/Rock_Medium_3.gltf",
+    "res://assets/packs/nature/RockPath_Square_Wide.gltf",
+    "res://assets/packs/nature/RockPath_Square_Small_1.gltf",
+    "res://assets/packs/nature/Pebble_Square_1.gltf",
+    "res://assets/packs/nature/Grass_Wispy_Short.gltf",
+    "res://assets/packs/nature/Grass_Wispy_Tall.gltf"
+   ],
+   "CRYSTAL_HIGHLANDS": [
+    "res://assets/packs/nature/Pine_2.gltf",
+    "res://assets/packs/nature/Pine_4.gltf",
+    "res://assets/packs/nature/Pine_5.gltf",
+    "res://assets/packs/nature/CommonTree_2.gltf",
+    "res://assets/packs/nature/CommonTree_4.gltf",
+    "res://assets/packs/nature/TwistedTree_1.gltf",
+    "res://assets/packs/nature/TwistedTree_2.gltf",
+    "res://assets/packs/nature/TwistedTree_3.gltf",
+    "res://assets/packs/nature/Rock_Medium_1.gltf",
+    "res://assets/packs/nature/Rock_Medium_2.gltf",
+    "res://assets/packs/nature/RockPath_Round_Wide.gltf",
+    "res://assets/packs/nature/Pebble_Round_2.gltf",
+    "res://assets/packs/nature/Grass_Common_Short.gltf"
+   ],
+   "ASH_RIFT": [
+    "res://assets/packs/nature/DeadTree_1.gltf",
+    "res://assets/packs/nature/DeadTree_2.gltf",
+    "res://assets/packs/nature/DeadTree_3.gltf",
+    "res://assets/packs/nature/DeadTree_5.gltf",
+    "res://assets/packs/nature/TwistedTree_1.gltf",
+    "res://assets/packs/nature/TwistedTree_3.gltf",
+    "res://assets/packs/nature/Mushroom_Laetiporus.gltf",
+    "res://assets/packs/nature/Rock_Medium_3.gltf",
+    "res://assets/packs/nature/RockPath_Square_Wide.gltf",
+    "res://assets/packs/nature/Grass_Wispy_Tall.gltf",
+    "res://assets/packs/nature/Pebble_Square_1.gltf"
+   ]
+  },
+  "animations": {
+   "humanoid_base": "res://assets/packs/anims/ual1_standard.glb",
+   "ual1": "res://assets/packs/anims/ual1_standard.glb",
+   "ual2": "res://assets/packs/anims/ual2_standard.glb",
+   "hero_base": "res://assets/packs/hero_base/Superhero_Male_FullBody.gltf"
+  },
+  "vfx": {},
+  "audio": {
+   "repulsor": "res://assets/packs/audio/repulsor.wav",
+   "repulsor_charge": "res://assets/packs/audio/repulsor_charge.wav",
+   "missile": "res://assets/packs/audio/missile_whoosh.wav",
+   "unibeam": "res://assets/packs/audio/unibeam_whine.wav",
+   "unibeam_hiss": "res://assets/packs/audio/unibeam_hiss.wav",
+   "slam": "res://assets/packs/audio/explosion_medium.wav",
+   "sonic_boom": "res://assets/packs/audio/explosion_large.wav",
+   "gore_splat": "res://assets/packs/audio/squelching_1.wav",
+   "wall_splat": "res://assets/packs/audio/crunch_splat_2.wav",
+   "build_snap": "res://assets/packs/audio/hydraulic_up.wav",
+   "alarm_klaxon": "res://assets/packs/audio/ui_synth_warning.wav",
+   "boss_roar": null,
+   "stem_calm": null,
+   "stem_combat": null,
+   "stem_cataclysm": null,
+   "ui_hover": "res://assets/packs/audio/ui_sci_fi_hover.wav",
+   "ui_click": "res://assets/packs/audio/ui_click_double_on.wav",
+   "ui_confirm": "res://assets/packs/audio/ui_sci_fi_confirm.wav",
+   "ui_cancel": "res://assets/packs/audio/ui_sci_fi_cancel.wav",
+   "jarvis_chime": "res://assets/packs/audio/ui_synth_confirmation.wav",
+   "badge_unlock": "res://assets/packs/audio/brass_level_complete.wav",
+   "aether_pickup": "res://assets/packs/audio/gem_collect.wav",
+   "aether_spend": "res://assets/packs/audio/coins_gather_quick.wav",
+   "jump": "res://assets/packs/audio/retro_jump.wav",
+   "jet_boost": "res://assets/packs/audio/whoosh_1.wav",
+   "air_brake": "res://assets/packs/audio/air_burst.wav",
+   "missile_lock": "res://assets/packs/audio/menu_blip.wav",
+   "shield_parry": "res://assets/packs/audio/sword_clash.wav",
+   "harpoon_fire": "res://assets/packs/audio/elastic_twang.wav",
+   "harpoon_hit": "res://assets/packs/audio/cork_stabbed.wav",
+   "stun": "res://assets/packs/audio/wobble.wav",
+   "freeze": "res://assets/packs/audio/ice_in_water.wav",
+   "heal": "res://assets/packs/audio/heart_collect.wav",
+   "repair": "res://assets/packs/audio/power_up_2.wav",
+   "build_place": "res://assets/packs/audio/hydraulic_down.wav",
+   "build_destroy": "res://assets/packs/audio/explosion_small.wav",
+   "pod_incoming": "res://assets/packs/audio/fall_quick.wav",
+   "pod_impact": "res://assets/packs/audio/explosion_large.wav",
+   "orbital_flare": "res://assets/packs/audio/grow_big.wav",
+   "orbital_impact": "res://assets/packs/audio/explosion_large.wav",
+   "meteor_streak": "res://assets/packs/audio/fall_quick.wav",
+   "meteor_impact": "res://assets/packs/audio/explosion_medium.wav",
+   "shock_fence": null,
+   "player_hurt": "res://assets/packs/audio/retro_hurt.wav",
+   "friendly_bonk": "res://assets/packs/audio/retro_punch.wav",
+   "ragdoll_thud": "res://assets/packs/audio/clothing_thud.wav",
+   "footstep_concrete": "res://assets/packs/audio/footstep_concrete_1.wav",
+   "footstep_gravel": "res://assets/packs/audio/footstep_gravel_1.wav",
+   "ambient_wind": "res://assets/packs/audio/ambient_wind.wav",
+   "water_steam_loop": "res://assets/packs/audio/water_boiling_loop.wav",
+   "embers_ignite": "res://assets/packs/audio/fire_lighting.wav",
+   "embers_loop": null,
+   "countdown_tick": "res://assets/packs/audio/clock_tick.wav",
+   "hitstop_bass": null,
+   "boss_step": "res://assets/packs/audio/harsh_thud.wav",
+   "boss_hit": "res://assets/packs/audio/explosion_medium.wav"
+  }
+ }
+}

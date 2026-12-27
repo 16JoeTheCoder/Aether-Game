@@ -1,0 +1,1348 @@
+{
+  "schema": "rig-manifest/1",
+  "generatedBy": "tools/asset-pipeline/extract-rig.mjs",
+  "source": "examples/placeholder/rig.glb",
+  "unit": "glTF native (meters, +Y up, right-handed)",
+  "skeleton": {
+    "skinIndex": 0,
+    "skinName": "PlaceholderRig53",
+    "skinCount": 1,
+    "jointCount": 53,
+    "rootJoints": [
+      0
+    ],
+    "skeletonNode": 0,
+    "jointIndexOrder": "skin.joints order"
+  },
+  "joints": [
+    {
+      "index": 0,
+      "name": "Root",
+      "node": 0,
+      "parent": null,
+      "rest": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "index": 1,
+      "name": "Hips",
+      "node": 1,
+      "parent": 0,
+      "rest": {
+        "translation": [
+          0,
+          1,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "name": "Spine",
+      "node": 2,
+      "parent": 1,
+      "rest": {
+        "translation": [
+          0,
+          0.12,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "index": 3,
+      "name": "Spine1",
+      "node": 3,
+      "parent": 2,
+      "rest": {
+        "translation": [
+          0,
+          0.16,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "index": 4,
+      "name": "Spine2",
+      "node": 4,
+      "parent": 3,
+      "rest": {
+        "translation": [
+          0,
+          0.16,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "index": 5,
+      "name": "Neck",
+      "node": 5,
+      "parent": 4,
+      "rest": {
+        "translation": [
+          0,
+          0.1,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "index": 6,
+      "name": "Head",
+      "node": 6,
+      "parent": 5,
+      "rest": {
+        "translation": [
+          0,
+          0.08,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "index": 7,
+      "name": "LeftShoulder",
+      "node": 7,
+      "parent": 4,
+      "rest": {
+        "translation": [
+          0.08,
+          0.02,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "index": 8,
+      "name": "LeftUpperArm",
+      "node": 8,
+      "parent": 7,
+      "rest": {
+        "translation": [
+          0.12,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "index": 9,
+      "name": "LeftLowerArm",
+      "node": 9,
+      "parent": 8,
+      "rest": {
+        "translation": [
+          0.28,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "index": 10,
+      "name": "LeftHand",
+      "node": 10,
+      "parent": 9,
+      "rest": {
+        "translation": [
+          0.26,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "index": 11,
+      "name": "LeftThumb1",
+      "node": 11,
+      "parent": 10,
+      "rest": {
+        "translation": [
+          0.035,
+          -0.01,
+          0.06
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "index": 12,
+      "name": "LeftThumb2",
+      "node": 12,
+      "parent": 11,
+      "rest": {
+        "translation": [
+          0.035,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "index": 13,
+      "name": "LeftThumb3",
+      "node": 13,
+      "parent": 12,
+      "rest": {
+        "translation": [
+          0.03,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "index": 14,
+      "name": "LeftIndex1",
+      "node": 14,
+      "parent": 10,
+      "rest": {
+        "translation": [
+          0.085,
+          0,
+          -0.038
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "index": 15,
+      "name": "LeftIndex2",
+      "node": 15,
+      "parent": 14,
+      "rest": {
+        "translation": [
+          0.038,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "index": 16,
+      "name": "LeftIndex3",
+      "node": 16,
+      "parent": 15,
+      "rest": {
+        "translation": [
+          0.032,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "index": 17,
+      "name": "LeftMiddle1",
+      "node": 17,
+      "parent": 10,
+      "rest": {
+        "translation": [
+          0.09,
+          0,
+          -0.012
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "index": 18,
+      "name": "LeftMiddle2",
+      "node": 18,
+      "parent": 17,
+      "rest": {
+        "translation": [
+          0.042,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "index": 19,
+      "name": "LeftMiddle3",
+      "node": 19,
+      "parent": 18,
+      "rest": {
+        "translation": [
+          0.036,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "index": 20,
+      "name": "LeftRing1",
+      "node": 20,
+      "parent": 10,
+      "rest": {
+        "translation": [
+          0.086,
+          0,
+          0.014
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "index": 21,
+      "name": "LeftRing2",
+      "node": 21,
+      "parent": 20,
+      "rest": {
+        "translation": [
+          0.038,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "index": 22,
+      "name": "LeftRing3",
+      "node": 22,
+      "parent": 21,
+      "rest": {
+        "translation": [
+          0.032,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "index": 23,
+      "name": "LeftPinky1",
+      "node": 23,
+      "parent": 10,
+      "rest": {
+        "translation": [
+          0.08,
+          0,
+          0.04
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "index": 24,
+      "name": "LeftPinky2",
+      "node": 24,
+      "parent": 23,
+      "rest": {
+        "translation": [
+          0.032,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "index": 25,
+      "name": "LeftPinky3",
+      "node": 25,
+      "parent": 24,
+      "rest": {
+        "translation": [
+          0.028,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "index": 26,
+      "name": "RightShoulder",
+      "node": 26,
+      "parent": 4,
+      "rest": {
+        "translation": [
+          -0.08,
+          0.02,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "index": 27,
+      "name": "RightUpperArm",
+      "node": 27,
+      "parent": 26,
+      "rest": {
+        "translation": [
+          -0.12,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "index": 28,
+      "name": "RightLowerArm",
+      "node": 28,
+      "parent": 27,
+      "rest": {
+        "translation": [
+          -0.28,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "index": 29,
+      "name": "RightHand",
+      "node": 29,
+      "parent": 28,
+      "rest": {
+        "translation": [
+          -0.26,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "index": 30,
+      "name": "RightThumb1",
+      "node": 30,
+      "parent": 29,
+      "rest": {
+        "translation": [
+          -0.035,
+          -0.01,
+          0.06
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "index": 31,
+      "name": "RightThumb2",
+      "node": 31,
+      "parent": 30,
+      "rest": {
+        "translation": [
+          -0.035,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "index": 32,
+      "name": "RightThumb3",
+      "node": 32,
+      "parent": 31,
+      "rest": {
+        "translation": [
+          -0.03,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "index": 33,
+      "name": "RightIndex1",
+      "node": 33,
+      "parent": 29,
+      "rest": {
+        "translation": [
+          -0.085,
+          0,
+          -0.038
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "index": 34,
+      "name": "RightIndex2",
+      "node": 34,
+      "parent": 33,
+      "rest": {
+        "translation": [
+          -0.038,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "index": 35,
+      "name": "RightIndex3",
+      "node": 35,
+      "parent": 34,
+      "rest": {
+        "translation": [
+          -0.032,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "index": 36,
+      "name": "RightMiddle1",
+      "node": 36,
+      "parent": 29,
+      "rest": {
+        "translation": [
+          -0.09,
+          0,
+          -0.012
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "index": 37,
+      "name": "RightMiddle2",
+      "node": 37,
+      "parent": 36,
+      "rest": {
+        "translation": [
+          -0.042,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "index": 38,
+      "name": "RightMiddle3",
+      "node": 38,
+      "parent": 37,
+      "rest": {
+        "translation": [
+          -0.036,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "index": 39,
+      "name": "RightRing1",
+      "node": 39,
+      "parent": 29,
+      "rest": {
+        "translation": [
+          -0.086,
+          0,
+          0.014
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "index": 40,
+      "name": "RightRing2",
+      "node": 40,
+      "parent": 39,
+      "rest": {
+        "translation": [
+          -0.038,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "index": 41,
+      "name": "RightRing3",
+      "node": 41,
+      "parent": 40,
+      "rest": {
+        "translation": [
+          -0.032,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "index": 42,
+      "name": "RightPinky1",
+      "node": 42,
+      "parent": 29,
+      "rest": {
+        "translation": [
+          -0.08,
+          0,
+          0.04
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "index": 43,
+      "name": "RightPinky2",
+      "node": 43,
+      "parent": 42,
+      "rest": {
+        "translation": [
+          -0.032,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "index": 44,
+      "name": "RightPinky3",
+      "node": 44,
+      "parent": 43,
+      "rest": {
+        "translation": [
+          -0.028,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "index": 45,
+      "name": "LeftUpperLeg",
+      "node": 45,
+      "parent": 1,
+      "rest": {
+        "translation": [
+          0.1,
+          -0.06,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "index": 46,
+      "name": "LeftLowerLeg",
+      "node": 46,
+      "parent": 45,
+      "rest": {
+        "translation": [
+          0,
+          -0.42,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "index": 47,
+      "name": "LeftFoot",
+      "node": 47,
+      "parent": 46,
+      "rest": {
+        "translation": [
+          0,
+          -0.42,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "index": 48,
+      "name": "LeftToeBase",
+      "node": 48,
+      "parent": 47,
+      "rest": {
+        "translation": [
+          0,
+          -0.06,
+          0.13
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "index": 49,
+      "name": "RightUpperLeg",
+      "node": 49,
+      "parent": 1,
+      "rest": {
+        "translation": [
+          -0.1,
+          -0.06,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "index": 50,
+      "name": "RightLowerLeg",
+      "node": 50,
+      "parent": 49,
+      "rest": {
+        "translation": [
+          0,
+          -0.42,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "index": 51,
+      "name": "RightFoot",
+      "node": 51,
+      "parent": 50,
+      "rest": {
+        "translation": [
+          0,
+          -0.42,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "index": 52,
+      "name": "RightToeBase",
+      "node": 52,
+      "parent": 51,
+      "rest": {
+        "translation": [
+          0,
+          -0.06,
+          0.13
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  ],
+  "boneIndexByName": {
+    "Root": 0,
+    "Hips": 1,
+    "Spine": 2,
+    "Spine1": 3,
+    "Spine2": 4,
+    "Neck": 5,
+    "Head": 6,
+    "LeftShoulder": 7,
+    "LeftUpperArm": 8,
+    "LeftLowerArm": 9,
+    "LeftHand": 10,
+    "LeftThumb1": 11,
+    "LeftThumb2": 12,
+    "LeftThumb3": 13,
+    "LeftIndex1": 14,
+    "LeftIndex2": 15,
+    "LeftIndex3": 16,
+    "LeftMiddle1": 17,
+    "LeftMiddle2": 18,
+    "LeftMiddle3": 19,
+    "LeftRing1": 20,
+    "LeftRing2": 21,
+    "LeftRing3": 22,
+    "LeftPinky1": 23,
+    "LeftPinky2": 24,
+    "LeftPinky3": 25,
+    "RightShoulder": 26,
+    "RightUpperArm": 27,
+    "RightLowerArm": 28,
+    "RightHand": 29,
+    "RightThumb1": 30,
+    "RightThumb2": 31,
+    "RightThumb3": 32,
+    "RightIndex1": 33,
+    "RightIndex2": 34,
+    "RightIndex3": 35,
+    "RightMiddle1": 36,
+    "RightMiddle2": 37,
+    "RightMiddle3": 38,
+    "RightRing1": 39,
+    "RightRing2": 40,
+    "RightRing3": 41,
+    "RightPinky1": 42,
+    "RightPinky2": 43,
+    "RightPinky3": 44,
+    "LeftUpperLeg": 45,
+    "LeftLowerLeg": 46,
+    "LeftFoot": 47,
+    "LeftToeBase": 48,
+    "RightUpperLeg": 49,
+    "RightLowerLeg": 50,
+    "RightFoot": 51,
+    "RightToeBase": 52
+  },
+  "clips": [],
+  "warnings": []
+}
