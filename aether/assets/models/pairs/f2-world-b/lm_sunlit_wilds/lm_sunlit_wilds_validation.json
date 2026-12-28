@@ -12,19 +12,19 @@
     },
     {
       "ok": true,
-      "msg": "lm_sunlit_wilds: LOD0 triangles 4859 <= budget 30000"
+      "msg": "lm_sunlit_wilds: LOD0 triangles 15148 <= budget 30000"
     },
     {
       "ok": true,
-      "msg": "lm_sunlit_wilds: metadata lod0_triangles 4859 matches GLB 4859"
+      "msg": "lm_sunlit_wilds: metadata lod0_triangles 15148 matches GLB 15148"
     },
     {
       "ok": true,
-      "msg": "lm_sunlit_wilds: metadata lod1_triangles 580 matches GLB 580"
+      "msg": "lm_sunlit_wilds: metadata lod1_triangles 1322 matches GLB 1322"
     },
     {
       "ok": true,
-      "msg": "lm_sunlit_wilds: far LOD lighter (580 vs 4859, <=75%)"
+      "msg": "lm_sunlit_wilds: far LOD lighter (1322 vs 15148, <=75%)"
     },
     {
       "ok": true,
@@ -56,7 +56,7 @@
     },
     {
       "ok": true,
-      "msg": "lm_sunlit_wilds: footprint centred on pivot (centre 0.62, 0.62)"
+      "msg": "lm_sunlit_wilds: footprint centred on pivot (centre 0.21, 0.24)"
     },
     {
       "ok": true,
@@ -92,7 +92,7 @@
     },
     {
       "ok": true,
-      "msg": "lm_sunlit_wilds: height 41.6 m >= 30 m (tall landmark)"
+      "msg": "lm_sunlit_wilds: height 42.0 m >= 30 m (tall landmark)"
     },
     {
       "ok": true,

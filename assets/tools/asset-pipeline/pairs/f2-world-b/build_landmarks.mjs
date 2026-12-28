@@ -14,8 +14,10 @@ import {
 
 export const LM_PAL = {
   wilds: {
-    bark: ['#5b4330', '#6f5238', '#4a3626'], barkRidge: '#3a2a1c', leaf: ['#3f6b2d', '#4f8236', '#68993c', '#85b04a'],
-    moss: ['#6d8f3f', '#86a84e'], stone: ['#8f8a76', '#77735f'], sun: '#ffd45a', sunHot: '#fff0b0', vine: '#5a8538',
+    bark: ['#5e4632', '#75583c', '#4a3626'], barkRidge: '#36261a', barkMoss: '#5d7c3a',
+    leaf: ['#2c5524', '#3c702d', '#549038', '#74b046', '#9dca58'], leafUnder: '#24431f', leafGold: ['#d4b244', '#f2d86a'],
+    moss: ['#5f8236', '#7fa24a'], stone: ['#928d7a', '#79755f'], sun: '#ffd45a', sunHot: '#fff0b0', vine: '#5a8538',
+    flower: ['#e0b040', '#d07a8c', '#f0e090'], earth: '#4e3d28', earthDark: '#382b1c',
   },
   canyons: {
     basalt: ['#3c4350', '#4b5464', '#2d333e', '#5a6474'], basaltDark: '#232833', basaltTop: '#7b8796', ochre: ['#b58344', '#d09a55', '#8f6634'],
@@ -46,63 +48,207 @@ const cyl = (r, aDeg) => [Math.cos(aDeg * DEG) * r, 0, Math.sin(aDeg * DEG) * r]
 export function buildLmWilds(lod) {
   const p = P.wilds; const rnd = rng(4101);
   const vcol = new ColourMesh(); const glow = new ColourMesh();
-  // mossy root mound
-  addLathe(vcol, { profile: [[7.8, 0], [7.4, 0.5], [6.2, 1.1], [4.6, 1.8], [3.8, 2.3]], sides: 12, colFn: (t, u) => vary(mixc(p.moss[0], p.stone[0], 0.25 + 0.35 * t + 0.2 * Math.sin(u * 18.8)), rnd, 0.08), capTop: true, capBottom: false });
-  // buttress roots ×8, 3 tapered segments each, reaching y=0 at radius 8.2
+  // flat leaf blade (double-sided quad diamond, lit top colour + shadow underside)
+  const leafBlade = (at, dir, len, wid, cUp, cDn, droop = 0.35) => {
+    const d = vnorm(dir);
+    const side = vnorm(vcross(d, [0, 1, 0.001]));
+    const tip = [at[0] + d[0] * len, at[1] + d[1] * len - len * droop, at[2] + d[2] * len];
+    const mid = [at[0] + d[0] * len * 0.45, at[1] + d[1] * len * 0.45 - len * droop * 0.18, at[2] + d[2] * len * 0.45];
+    const m1 = [mid[0] + side[0] * wid * 0.5, mid[1], mid[2] + side[2] * wid * 0.5];
+    const m2 = [mid[0] - side[0] * wid * 0.5, mid[1], mid[2] - side[2] * wid * 0.5];
+    vcol.tri(at, m1, tip, cUp); vcol.tri(at, tip, m2, cUp);
+    vcol.tri(at, tip, m1, cDn); vcol.tri(at, m2, tip, cDn);
+  };
+  const leafSpray = (cx, cy, cz, ang, n, len, wid, seed, elev = 24, droop = 0.36) => {
+    for (let k = 0; k < n; k += 1) {
+      const a = ang + (k - (n - 1) / 2) * 36 + (hash3(seed, k, 1) - 0.5) * 16;
+      const el = (elev + (hash3(seed, k, 2) - 0.5) * 26) * DEG;
+      const dir = [Math.cos(a * DEG) * Math.cos(el), Math.sin(el), Math.sin(a * DEG) * Math.cos(el)];
+      const up = vary(p.leaf[2 + ((k + Math.round(seed)) % 3)], rnd, 0.1);
+      const dn = vary(p.leaf[(k + 1) % 2], rnd, 0.1);
+      leafBlade([cx, cy, cz], dir, len * (0.72 + 0.4 * hash3(seed, k, 3)), wid * (0.8 + 0.35 * hash3(seed, k, 4)), up, dn, droop);
+    }
+  };
+  const leafMound = (cx, cy, cz, rx, ry, rz, base, seg = 7, rings = 4, tier = 0.5) => {
+    // stylised foliage clump: lit top grading into deep shadow underside + organic jitter
+    addBlob(vcol, {
+      center: [cx, cy, cz], radii: [rx, ry, rz], seg: lod ? 5 : seg, rings: lod ? 3 : rings,
+      color: vary(base, rnd, 0.08),
+      jitter: (sx, sy, sz) => 1 + 0.17 * Math.sin(sx * 4.1 + cx) + 0.11 * Math.cos(sz * 3.3 + cz) + 0.08 * Math.sin(sy * 5 + cy),
+      colorFn: (c, n) => {
+        const up = clamp01(n[1] * 0.5 + 0.5);
+        const lit = mixc(mixc(p.leaf[0], base, 0.75), p.leaf[4], clamp01((up - tier) * 1.5) * 0.55);
+        return scalec(vary(lit, rnd, 0.08), 0.74 + 0.42 * up);
+      },
+    });
+  };
+
+  // mossy root mound (earth -> moss -> stone skirt) + rocks + drift
+  addLathe(vcol, { profile: [[7.9, 0], [7.5, 0.5], [6.4, 1.05], [5.0, 1.72], [4.0, 2.3]], sides: 12, colFn: (t, u) => vary(mixc(mixc(p.earth, p.moss[0], clamp01(0.35 + t * 0.9 + 0.22 * Math.sin(u * 18.8))), p.stone[1], 0.3 * Math.max(0, Math.sin(u * 25.1 + t * 3))), rnd, 0.09), capTop: true, capBottom: false });
+  addLathe(vcol, { profile: [[6.9, 0.02], [6.2, 0.42], [5.4, 0.86], [5.0, 1.05]], sides: 12, colFn: (t, u) => vary(mixc(p.stone[1], p.moss[1], 0.35 + 0.35 * Math.sin(u * 9.4 + t * 6)), rnd, 0.1), capTop: false, capBottom: false });
+  if (!lod) {
+    for (let i = 0; i < 9; i += 1) {
+      const a = i * 40 + 16; const [x, z] = pos(8.3, a);
+      addRock(vcol, rnd, { x, z, rx: 0.95 + rnd() * 0.45, ry: 0.6 + rnd() * 0.25, rz: 0.85, color: vary(p.stone[i % 2], rnd, 0.1), seg: 6, rings: 3, jit: 0.28, colorFn: (c, n) => scalec(mixc(p.stone[i % 2], p.moss[1], clamp01(n[1]) * 0.45), 0.82 + 0.3 * clamp01(n[1] * 0.5 + 0.5)) });
+    }
+  }
+  // buttress roots ×8, 4 tapered segments with bark ridges + moss shoulders, flared to y=0 at r 8.3
   for (let i = 0; i < 8; i += 1) {
     if (lod && i % 2 === 1) continue;
     const a = i * 45 + 12 + (hash3(i, 2, 1) - 0.5) * 12;
-    const pts = [vadd([0, 4.6, 0], cyl(2.9, a)), vadd([0, 3.4, 0], cyl(4.6, a + 4)), vadd([0, 1.9, 0], cyl(6.3, a + 9)), vadd([0.02, 0.05, 0], cyl(8.1, a + 15))];
-    for (let j = 0; j < pts.length - 1; j += 1) addTaper(vcol, { a: pts[j], b: pts[j + 1], r0: 1.35 - j * 0.3, r1: 1.12 - j * 0.3, sides: 6, phase: i, color: vary(mixc(p.bark[j % 3], p.moss[0], j === 2 ? 0.45 : 0.12), rnd, 0.1), capStart: false, capEnd: false });
-  }
-  // trunk (twisted 10-gon lathe), bark banding
-  const prof = [[4.3, 0], [3.5, 3.2], [2.95, 8], [2.55, 13.5], [2.2, 19], [1.85, 24.5], [1.45, 29.5], [0.95, 33.5], [0.45, 36.5], [0.02, 38.5]];
-  addLathe(vcol, { profile: prof, sides: 10, rFn: (i) => i * 0.16, colFn: (t, u) => vary(mixc(p.bark[0], p.bark[2], 0.3 + 0.45 * t + 0.3 * Math.sin(u * 6.28 * 3 + t * 30)), rnd, 0.08), capTop: false, capBottom: false });
-  // bark ridge vines / buttress strips spiralling up the trunk
-  if (!lod) for (let i = 0; i < 7; i += 1) {
-    const a0 = i * 51.4; let prev = null;
-    for (let k = 0; k <= 7; k += 1) {
-      const y = 2.0 + k * 3.6; const rr = 4.25 - 0.092 * y + 0.15; const a = a0 + k * 13;
-      const pt = [Math.cos(a * DEG) * rr, y, Math.sin(a * DEG) * rr]; // follows slight spiral; profile twist approximated
-      if (prev) addTaper(vcol, { a: prev, b: pt, r0: 0.34, r1: 0.24, sides: 5, color: vary(mixc(p.barkRidge, p.moss[1], k > 5 ? 0.5 : 0.1), rnd, 0.1), capStart: k === 1, capEnd: false });
-      prev = pt;
+    const pts = [vadd([0, 5.2, 0], cyl(2.7, a)), vadd([0, 4.1, 0], cyl(4.4, a + 3)), vadd([0, 2.7, 0], cyl(6.1, a + 8)), vadd([0, 1.2, 0], cyl(7.5, a + 13)), vadd([0.02, 0.04, 0], cyl(8.5, a + 19))];
+    for (let j = 0; j < pts.length - 1; j += 1) {
+      addTaper(vcol, { a: pts[j], b: pts[j + 1], r0: 1.42 - j * 0.27, r1: 1.18 - j * 0.27, sides: 6, phase: i + j * 0.3, color: vary(mixc(p.bark[j % 3], p.moss[0], j >= 2 ? 0.5 : 0.12), rnd, 0.1), capStart: false, capEnd: false });
+      if (!lod) {
+        // ridge crest along the top of each root segment + moss patch
+        const mid = vlerp(pts[j], pts[j + 1], 0.5);
+        addTaper(vcol, { a: vadd(mid, [0, 0.55 - j * 0.05, 0]), b: vlerp(vadd(pts[j], [0, 0.65, 0]), vadd(pts[j + 1], [0, 0.5, 0]), 0.72), r0: 0.42 - j * 0.07, r1: 0.3 - j * 0.05, sides: 4, phase: i * 0.7, color: vary(mixc(p.barkRidge, p.barkMoss, 0.35 + 0.25 * j), rnd, 0.12), capStart: false, capEnd: false });
+        if (j % 2 === 0) addBlob(vcol, { center: [pts[j + 1][0] * 0.9, pts[j + 1][1] + 0.62, pts[j + 1][2] * 0.9], radii: [0.72, 0.32, 0.62], seg: 6, rings: 3, color: vary(p.moss[j % 2], rnd, 0.1), rot: [0, a, 0] });
+      }
     }
   }
-  // branch tiers with foliage clusters
-  const tiers = [[11.5, 6.2, 5], [16.5, 5.4, 5], [21.5, 4.6, 5], [26.5, 3.8, 4], [31.0, 2.9, 4]];
+  // root-collar buttress fins around the trunk foot
+  if (!lod) for (let i = 0; i < 12; i += 1) {
+    const a = i * 30 + 7; const [bx, bz] = pos(3.85, a);
+    addTaper(vcol, { a: [Math.cos(a * DEG) * 3.2, 0.25, Math.sin(a * DEG) * 3.2], b: [bx * 0.92, 2.2 + 0.5 * hash3(i, 1, 2), bz * 0.92], r0: 0.56, r1: 0.3, sides: 4, phase: i * 0.5, color: vary(mixc(p.barkRidge, p.bark[1], 0.4), rnd, 0.12), capStart: false, capEnd: false });
+  }
+  // trunk (twisted 10-gon lathe) with deep bark furrows + tier rings + knots
+  const prof = [[4.3, 0], [3.85, 2.4], [3.45, 5.6], [3.0, 9.6], [2.62, 14.2], [2.28, 19.2], [1.94, 24.4], [1.55, 29.4], [1.05, 33.4], [0.5, 36.4], [0.02, 38.4]];
+  addLathe(vcol, {
+    profile: prof, sides: 10, rFn: (i) => i * 0.17,
+    colFn: (t, u) => {
+      const f = Math.sin(u * 6.28 * 5 + t * 34);
+      const c = mixc(p.bark[2], p.bark[1], 0.35 + 0.3 * f + 0.4 * t);
+      return vary(mixc(c, p.barkRidge, 0.5 * Math.max(0, -f)), rnd, 0.08);
+    }, capTop: false, capBottom: false,
+  });
+  if (!lod) {
+    // bark tier rings where branch tiers emerge + moss moss-belt at foot + dark hollow knots
+    for (const [ry, rr] of [[10.9, 3.02], [16.1, 2.46], [21.3, 2.06], [26.5, 1.68], [31.1, 1.28]]) {
+      addRing(vcol, { x: 0, y: ry, z: 0, R: rr + 0.04, r: 0.22, sides: 10, tube: 4, color: vary(mixc(p.bark[1], p.barkRidge, 0.35), rnd, 0.1) });
+      addRing(vcol, { x: 0, y: ry - 0.32, z: 0, R: rr + 0.06, r: 0.11, sides: 10, tube: 4, color: vary(mixc(p.barkMoss, p.moss[0], 0.4), rnd, 0.1) });
+    }
+    addRing(vcol, { x: 0, y: 2.6, z: 0, R: 3.72, r: 0.24, sides: 10, tube: 4, color: vary(p.barkMoss, rnd, 0.12) });
+    for (let k = 0; k < 5; k += 1) {
+      const ka = k * 72 + 18; const ky = 6.0 + k * 3.4; const kr = 3.55 - ky * 0.078;
+      const [hx, hz] = pos(kr * 0.94, ka);
+      addBlob(vcol, { center: [hx, ky, hz], radii: [0.62, 0.95 + 0.24 * (k % 2), 0.5], seg: 6, rings: 4, color: hex('#1f1710'), rot: [0, -(ka), 0], colorFn: (c, n) => scalec(hex('#1f1710'), 0.7 + 0.6 * clamp01(-n[0] * 0.5 + 0.5)) });
+      addRing(vcol, { x: hx * 1.03, y: ky, z: hz * 1.03, R: 0.62, r: 0.14, sides: 8, tube: 4, color: vary(mixc(p.bark[1], p.barkRidge, 0.3), rnd, 0.1) });
+    }
+  }
+  // spiralling bark ridge vines (thicker at base, mossy upper reaches)
+  if (!lod) for (let i = 0; i < 8; i += 1) {
+    const a0 = i * 46.4; let prev = null;
+    for (let k = 0; k <= 8; k += 1) {
+      const y = 2.2 + k * 3.3; const rr = 4.28 - 0.094 * y + 0.18; const a = a0 + k * 13;
+      const pt = [Math.cos(a * DEG) * rr, y, Math.sin(a * DEG) * rr];
+      if (prev) addTaper(vcol, { a: prev, b: pt, r0: 0.44 - k * 0.025, r1: 0.38 - k * 0.025, sides: 5, phase: i + k * 0.2, color: vary(mixc(p.barkRidge, p.moss[1], k > 5 ? 0.55 : 0.08 + 0.15 * (k / 8)), rnd, 0.11), capStart: k === 1, capEnd: false });
+      prev = pt;
+    }
+  } else {
+    // LOD1: keep a simplified set of ridges
+    for (let i = 0; i < 4; i += 1) {
+      const a0 = i * 92; let prev = null;
+      for (let k = 0; k <= 4; k += 1) {
+        const y = 2.5 + k * 7.0; const rr = 4.26 - 0.094 * y + 0.18; const a = a0 + k * 26;
+        const pt = [Math.cos(a * DEG) * rr, y, Math.sin(a * DEG) * rr];
+        if (prev) addTaper(vcol, { a: prev, b: pt, r0: 0.44, r1: 0.34, sides: 5, phase: i, color: vary(mixc(p.barkRidge, p.moss[1], k > 2 ? 0.5 : 0.1), rnd, 0.1), capStart: false, capEnd: false });
+        prev = pt;
+      }
+    }
+  }
+
+  // branch tiers with leaf plates: 6 tiers, sunlit top sprays + shadowed underside sprays + draped blades
+  const tiers = [[11.0, 6.4, 6], [15.6, 5.7, 6], [20.2, 4.9, 6], [24.6, 4.1, 5], [28.6, 3.3, 5], [32.2, 2.5, 4]];
   tiers.forEach(([ty, blen, nb], ti) => {
     for (let i = 0; i < nb; i += 1) {
-      if (lod && i % 2 === 1) continue;
+      if (lod && i % 3 === 1) continue;
       const a = ti * 37 + i * (360 / nb) + 14;
-      const trunkR = 4.3 - 0.092 * ty;
+      const trunkR = 4.3 - 0.094 * ty;
       const p0 = [Math.cos(a * DEG) * trunkR * 0.7, ty, Math.sin(a * DEG) * trunkR * 0.7];
       const p1 = [Math.cos(a * DEG) * (trunkR + blen * 0.45), ty + blen * 0.16, Math.sin(a * DEG) * (trunkR + blen * 0.45)];
       const p2 = [Math.cos(a * DEG) * (trunkR + blen * 0.85), ty + blen * 0.42, Math.sin(a * DEG) * (trunkR + blen * 0.85)];
-      addTaper(vcol, { a: p0, b: p1, r0: 0.85 - ti * 0.07, r1: 0.58 - ti * 0.05, sides: 6, color: vary(p.bark[1], rnd, 0.1), capStart: false, capEnd: false });
-      addTaper(vcol, { a: p1, b: p2, r0: 0.58 - ti * 0.05, r1: 0.24, sides: 6, color: vary(p.bark[0], rnd, 0.1), capStart: false, capEnd: false });
-      // leaf cluster: 3 overlapping blobs
+      addTaper(vcol, { a: p0, b: p1, r0: 0.9 - ti * 0.06, r1: 0.62 - ti * 0.045, sides: 6, color: vary(mixc(p.bark[1], p.bark[0], 0.3), rnd, 0.1), capStart: false, capEnd: false });
+      addTaper(vcol, { a: p1, b: p2, r0: 0.62 - ti * 0.045, r1: 0.26, sides: 6, color: vary(p.bark[0], rnd, 0.1), capStart: false, capEnd: false });
+      // knuckle knob at elbow + two twig forks
       const lc = p.leaf[(ti + i) % 4];
-      addBlob(vcol, { center: [p2[0] * 0.96, p2[1] + 0.5, p2[2] * 0.96], radii: [2.25 - ti * 0.16, 1.35, 2.0 - ti * 0.12], seg: lod ? 5 : 7, rings: lod ? 3 : 4, color: vary(lc, rnd, 0.1), jitter: (sx, sy, sz) => 1 + 0.16 * Math.sin(sx * 4 + i) + 0.1 * Math.cos(sz * 3 + ti), rot: [0, a, 0] });
+      const lc2 = p.leaf[(ti + i + 2) % 5];
       if (!lod) {
-        addBlob(vcol, { center: [p2[0] * 1.12 + 1.1, p2[1] + 0.05, p2[2] * 1.12 + 0.8], radii: [1.5, 0.95, 1.35], seg: 6, rings: 3, color: vary(p.leaf[(ti + i + 1) % 4], rnd, 0.1), rot: [0, a + 40, 0] });
-        addBlob(vcol, { center: [p2[0] * 1.02 - 1.0, p2[1] + 0.9, p2[2] * 1.02 - 0.9], radii: [1.6, 1.05, 1.4], seg: 6, rings: 3, color: vary(p.leaf[(ti + i + 2) % 4], rnd, 0.1), rot: [0, a - 30, 0] });
+        addBlob(vcol, { center: [p1[0], p1[1], p1[2]], radii: [0.56, 0.5, 0.56], seg: 6, rings: 3, color: vary(p.bark[2], rnd, 0.1) });
+        // twigs
+        const ta = a + 40 + 20 * hash3(ti, i, 2); const [t1x, t1z] = [Math.cos(ta * DEG), Math.sin(ta * DEG)];
+        addTaper(vcol, { a: [p2[0], p2[1], p2[2]], b: [p2[0] + t1x * 1.7, p2[1] + 0.75, p2[2] + t1z * 1.7], r0: 0.2, r1: 0.07, sides: 5, color: vary(p.bark[2], rnd, 0.1), capStart: false, capEnd: false });
+        const ta2 = a - 32; const [t2x, t2z] = [Math.cos(ta2 * DEG), Math.sin(ta2 * DEG)];
+        addTaper(vcol, { a: [p1[0], p1[1] + 0.2, p1[2]], b: [p1[0] + t2x * 1.4, p1[1] + 1.15, p1[2] + t2z * 1.4], r0: 0.17, r1: 0.06, sides: 5, color: vary(p.bark[1], rnd, 0.1), capStart: false, capEnd: false });
       }
-      // hanging golden sun-orb (emissive) under outer branches
+      // foliage clumps: big mass + upper lit cushion + lower shadow skirt (flat, layered)
+      const rad = 2.25 - ti * 0.16;
+      leafMound(p2[0] * 0.97, p2[1] + 0.42, p2[2] * 0.97, rad, 1.05 - ti * 0.05, rad * 0.9, lc, 7, 4, 0.55);
+      leafMound(p2[0] * 1.1 + 0.95, p2[1] + 0.02, p2[2] * 1.1 + 0.75, rad * 0.72, 0.72, rad * 0.66, lc2, 6, 3, 0.5);
+      leafMound(p2[0] * 1.03 - 0.9, p2[1] + 0.25, p2[2] * 1.03 - 0.85, rad * 0.7, 0.62, rad * 0.62, p.leaf[(ti + i) % 2], 6, 3, 0.62);
+      if (!lod) {
+        // leaf plate sprays: sunlit fan over the top, flat shelf spray outward, darker droop blades underneath
+        leafSpray(p2[0] * 0.98, p2[1] + 1.25, p2[2] * 0.98, a + (hash3(ti, i, 5) - 0.5) * 30, 5, 2.35 - ti * 0.14, 1.05 - ti * 0.06, ti * 10 + i, 30, 0.32);
+        leafSpray(p2[0] * 1.16, p2[1] + 0.35, p2[2] * 1.16, a + 65, 4, 2.1 - ti * 0.12, 0.95 - ti * 0.05, ti * 10 + i + 5, 8, 0.5);
+        leafSpray(p2[0] * 1.08, p2[1] - 0.15, p2[2] * 1.08, a - 80, 3, 1.75 - ti * 0.1, 0.8, ti * 10 + i + 9, -24, 0.62);
+        leafSpray(p1[0], p1[1] + 0.62, p1[2], a + 15, 3, 1.6, 0.78, ti * 10 + i + 13, 34, 0.3);
+      }
+      // hanging golden sun-orb lanterns under outer branches (string + main orb + small companion)
       if (!lod && (i + ti) % 2 === 0) {
-        addTube(vcol, { points: [[p2[0], p2[1] - 0.1, p2[2]], [p2[0], p2[1] - 1.2, p2[2]]], radii: 0.04, sides: 4, color: p.vine, cap: false });
-        addBlob(glow, { center: [p2[0], p2[1] - 1.75, p2[2]], radii: [0.46, 0.58, 0.46], seg: 7, rings: 4, color: mixc(p.sun, p.sunHot, 0.5) });
+        const ox = p2[0] * 1.02, oy = p2[1], oz = p2[2] * 1.02;
+        addTube(vcol, { points: [[ox, oy - 0.1, oz], [ox + 0.06, oy - 1.15, oz - 0.04], [ox, oy - 1.72, oz]], radii: [0.045, 0.035, 0.03], sides: 4, color: p.vine, cap: false });
+        addBlob(glow, { center: [ox, oy - 2.02, oz], radii: [0.5, 0.62, 0.5], seg: 7, rings: 4, color: mixc(p.sun, p.sunHot, 0.5) });
+        addTube(vcol, { points: [[ox + 0.3, oy - 0.35, oz + 0.18], [ox + 0.62, oy - 1.1, oz + 0.3]], radii: 0.03, sides: 4, color: p.vine, cap: false });
+        addBlob(glow, { center: [ox + 0.64, oy - 1.32, oz + 0.31], radii: [0.27, 0.34, 0.27], seg: 6, rings: 4, color: mixc(p.sun, p.sunHot, 0.7) });
+        // little calyx cap above each orb
+        addSpike(vcol, { at: [ox, oy - 1.94, oz], dir: [0, -1, 0], len: 0.26, r: 0.24, sides: 5, color: p.leaf[2], cap: false });
       }
     }
   });
-  // crown: large top canopy dome + spire tip
-  addBlob(vcol, { center: [0, 37.0, 0], radii: [4.6, 2.9, 4.6], seg: lod ? 6 : 9, rings: lod ? 4 : 5, color: vary(p.leaf[2], rnd, 0.08), jitter: (sx, sy, sz) => 1 + 0.14 * Math.sin(sx * 5) + 0.1 * Math.cos(sz * 4) });
-  if (!lod) for (let i = 0; i < 4; i += 1) { const a = i * 90 + 30; addBlob(vcol, { center: [Math.cos(a * DEG) * 3.3, 35.8, Math.sin(a * DEG) * 3.3], radii: [2.5, 1.7, 2.3], seg: 7, rings: 4, color: vary(p.leaf[(i + 1) % 4], rnd, 0.1) }); }
-  addSpike(vcol, { at: [0, 39.2, 0], dir: [0, 1, 0], len: 2.4, r: 0.42, sides: 6, color: mixc(p.bark[1], p.leaf[3], 0.4), cap: false });
-  addBlob(glow, { center: [0, 40.4, 0], radii: [0.55, 0.55, 0.55], seg: 8, rings: 5, color: p.sunHot });
-  // low ferns / shrubs ring around the mound
-  if (!lod) for (let i = 0; i < 10; i += 1) {
-    const a = i * 36 + 9; const [x, z] = pos(9.2, a);
-    addBlob(vcol, { center: [x, 0.45, z], radii: [1.3, 0.7, 1.0], seg: 6, rings: 3, color: vary(p.moss[i % 2], rnd, 0.1), rot: [0, a, 0] });
+
+  // crown: layered multi-lobed canopy with leaf-plate rim sprays + drooping blades + finial orb
+  leafMound(0, 36.2, 0, 4.7, 2.5, 4.7, p.leaf[2], 9, 5, 0.5);
+  leafMound(0, 37.4, 0, 3.4, 1.8, 3.4, p.leaf[3], 8, 4, 0.4);
+  if (!lod) {
+    for (let i = 0; i < 7; i += 1) {
+      const a = i * 51.4 + 22; const [cx, cz] = pos(3.3, a);
+      leafMound(cx, 35.2 + (i % 2) * 0.5, cz, 2.45, 1.35, 2.25, p.leaf[(i + 1) % 4], 7, 4, 0.55);
+      leafSpray(cx * 1.12, 35.1 + (i % 2) * 0.5, cz * 1.12, a, 4, 2.3, 1.0, 90 + i, 16, 0.48);
+      leafSpray(cx, 34.6, cz, a + 40, 3, 1.9, 0.85, 120 + i, -20, 0.6);
+    }
+    leafSpray(0, 37.6, 0, 30, 5, 2.3, 0.95, 200, 46, 0.28);
+    // dangling crown tendrils
+    for (let i = 0; i < 8; i += 1) {
+      const a = i * 45 + 10; const [tx, tz] = pos(3.9, a);
+      addTube(vcol, { points: [[tx * 0.8, 35.3, tz * 0.8], [tx, 34.2, tz], [tx * 1.06, 32.4 + (i % 2) * 0.6, tz * 1.06]], radii: [0.06, 0.045, 0.025], sides: 4, color: vary(p.vine, rnd, 0.1), cap: false });
+      if (i % 2 === 0) addBlob(vcol, { center: [tx * 1.06, 32.1 + (i % 2) * 0.6, tz * 1.06], radii: [0.28, 0.42, 0.28], seg: 5, rings: 3, color: p.leaf[2] });
+    }
+  }
+  addSpike(vcol, { at: [0, 38.8, 0], dir: [0, 1, 0], len: 2.6, r: 0.44, sides: 6, color: mixc(p.bark[1], p.leaf[3], 0.4), tipColor: p.leafGold[1], cap: false });
+  if (!lod) for (let i = 0; i < 4; i += 1) {
+    const a = i * 90 + 45; const [sx, sz] = pos(1.5, a);
+    addTaper(vcol, { a: [Math.cos(a * DEG) * 0.9, 37.8, Math.sin(a * DEG) * 0.9], b: [sx, 40.6, sz], r0: 0.24, r1: 0.03, sides: 5, color: mixc(p.leaf[2], p.leafGold[0], 0.35) });
+    addBlob(glow, { center: [sx, 40.3, sz], radii: [0.3, 0.36, 0.3], seg: 6, rings: 4, color: mixc(p.sun, p.sunHot, 0.6) });
+  }
+  addBlob(glow, { center: [0, 41.35, 0], radii: [0.68, 0.68, 0.68], seg: 8, rings: 5, color: p.sunHot });
+
+  // low ferns, shrubs, grass, flowers + rocks ring around the mound
+  if (!lod) {
+    for (let i = 0; i < 12; i += 1) {
+      const a = i * 30 + 9; const [x, z] = pos(9.15, a);
+      leafMound(x, 0.42, z, 1.25, 0.62, 1.0, vary(p.moss[i % 2], rnd, 0.1), 6, 3, 0.5);
+      leafSpray(x, 0.62, z, a + 30, 5, 1.15, 0.55, 300 + i, 32, 0.42);
+    }
+    for (let i = 0; i < 16; i += 1) {
+      const a = i * 22.5 + 6; const [x, z] = pos(8.0 + (i % 3) * 0.6, a);
+      for (let k = 0; k < 3; k += 1) addSpike(vcol, { at: [x, 0.14, z], dir: [(k - 1) * 0.38, 1, (k % 2) * 0.3 - 0.15], len: 0.42 + (k % 2) * 0.14, r: 0.045, sides: 4, color: vary(p.moss[(i + k) % 2], rnd, 0.12), cap: false });
+    }
+    const flowers = [[-5.2, 4.1], [5.6, 3.4], [4.8, -5.4], [-4.4, -5.1], [-6.8, -1.2], [6.6, 0.8], [1.4, 6.4], [-1.8, 6.9], [2.8, -6.2]];
+    for (const [fx, fz] of flowers) for (let k = 0; k < 4; k += 1) {
+      const fa = k * 90 + fx * 30; const fx2 = fx + Math.cos(fa * DEG) * 0.22, fz2 = fz + Math.sin(fa * DEG) * 0.22;
+      addBlob(vcol, { center: [fx2, 0.42, fz2], radii: [0.13, 0.1, 0.13], seg: 5, rings: 3, color: p.flower[Math.abs(k + Math.round(fx * 2)) % 3] });
+      addSpike(vcol, { at: [fx, 0.2, fz], dir: [Math.cos(fa * DEG) * 0.4, 1, Math.sin(fa * DEG) * 0.4], len: 0.26, r: 0.035, sides: 4, color: p.moss[0], cap: false });
+    }
   }
   const colliders = [
     { center: [0, 6, 0], size: [7.2, 12, 7.2], label: 'trunk' },
