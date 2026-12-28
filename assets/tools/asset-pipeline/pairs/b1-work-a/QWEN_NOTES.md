@@ -172,3 +172,164 @@ x −1.9..+2.0, y 0.5–2.1) and flank rocks.
 - Mine rear still shows a narrow dark crevice between rear boulders from directly behind (reads as a
   cave shadow); LOD1 rocks are coarse faceted cones (authored far LOD, silhouette correct).
 - Crystal glow is vertex-colour highlight contrast only (no emissive material by contract).
+
+---
+
+## REFINERY — built by DeepSeek V4.1 Flash (deferred Wave 1 asset) — PASS
+
+Deferred spec built top-to-bottom in `build_refinery.mjs` (same emitter / contract as forge +
+aether_mine). Shape/material only; `emitAsset`, metadata and collider boxes per the validator pattern.
+Validator: **278 / 278 PASS** across forge + aether_mine + refinery; `verify-glb --profile vcol` on
+`aether/assets/models/pairs/b1-work-a` **24 / 24 PASS**; 26 / 26 PNGs VALID; all 8 refinery quads
+(4 states × LOD0/LOD1) opened and inspected **PASS**.
+
+### Design / palette
+- 6 × 6 m wall rectangle (halfW 3, halfD 3), floorY 0.30, wallTop 3.42, ridge 8.31.
+  Roof `Roof_RoundTiles_6x6` (overhang x ±4.12, z ±4.01) + `Roof_Front_Brick6` gables at z ±3.
+  12 MegaKit `Wall_UnevenBrick_*` panels (door bay x=0 on +Z, wide window front-left x=-2, wide
+  window left front bay z=+2; front-right bay is a blank wall with a copper pressure gauge + feed
+  pipe; back/right sides all `Straight`), authored 5-plank iron-strapped door with copper ring
+  handle, gable timber + iron plaque with copper diamond ring + glowing aether gem, hanging retort
+  sign (intact), iron window bars with bevel-free bars + stone sills, 2-step front threshold.
+- Weathered dark red-brown roof `#5a3e32 / #30201a` (same grade family as polished forge; no orange /
+  no green-blue streaks), aged plaster, soot-stained brick.
+- Two external stills on fired masonry pedestals: left **copper** (verdigris drip bands, copper/iron
+  strap bands, sight-glass hatch with `#8feaff` glow) and right **iron** (strap bands, hatch), both
+  r = 1.05, h = 6.0, on 3-course bevelled pedestals (2.02 m + cap/collar → vat base y 2.05; dome
+  + nozzle to ~8.66 m). Pedestals carry a +Z firebox arch with graded ember glow (`#ffe08a → #ffb347
+  → #ff7a2a → #c43e12`), grate + ash lip + ground spill (out/dark in damaged/destroyed).
+- Feed pipes (`addPipe`, flanged union rings): left copper line and right iron line rise from the
+  vat domes to the central roof-ridge aether converter at ~9.8 m (cradle + 4 canted copper posts +
+  2 copper/verdigris coil rings + blue `#8ee6ff/#f4fdff` and violet `#c79eff/#fbf2ff` crystal
+  clusters + iron braces + thin ridge condensing line to the back gable + two suspension struts).
+- Front crystal hopper at (1.95, 3.62): teal-painted iron-bound funnel on 4 timber legs, iron rim,
+  throat, catch crate, glowing blue/violet crystal charge; ore crates (Prop_Crate + raw ore with
+  crystal bits), ground ore piles, copper ingot stack, barrels, coal/ash; window glow cool
+  `#9fe6ff` to distinguish from the warm forge while the fireboxes stay warm.
+
+### States
+- **under_construction** — full bevelled plinth, sill plates + 7 joists + back-half deck boards;
+  4 back/left-rear wall panels built, stud frames on right/left-front/front; roof skeleton (ridge,
+  9 rafter pairs, purlins, battens, back gable truss) + tiled patch on back-left quarter; left
+  copper still at half height (pedestal full, 3.0 m vat shell) + vertical pipe riser with torn end;
+  right still foundation (1 brick course + loose blocks); two loose pipe lengths on the front-left
+  ground; converter frame (cradle + 2 posts + 1 coil ring + socket ring, no crystals); 3-bay front
+  scaffold (lifts 1.65/3.25/4.95) + ladder + timber/brick/stone stacks, trestle, crates, barrels.
+- **intact** — full shell + roof/gables/trim; both stills fired (ember fireboxes + hatch glow);
+  both pipe lines + copper/iron converter with crystals (~9.85 m); hopper standing with crystal
+  charge; 2 ore crates + ore pile + ingot stack + 2 barrels.
+- **damaged** — front-right roof hole + 6 charred rafters + purlin + attic shade; right wall
+  front bay (x=+3, z=+2) breached to a ragged low stub + 3 charred studs + 3 rubble fields; iron
+  still cracked/broken at 33%, leaning [+3°, +5.5°], firebox out; right pipe snapped into 3 pieces
+  (rim stub, roof-draped dangling length, ground piece); copper still still fired; 5 crystal spill
+  clusters front-right + hopper leaning 4.5° with spill; crates shifted, right barrel broken/
+  charred; smoke scorch at hole + right still; door open −34°; left window broken; steps charred.
+- **destroyed** — broken plinth ring with gaps; 6 grounded brick masonry stubs (back-left 2.0 m,
+  back-mid 1.1 m, left 1.75 m, front-left 1.1 m, right-rear 1.65 m, right-front 0.95 m) + 4
+  splintered uprights; 2 near-horizontal auto-grounded fallen roof panels (main left slope
+  x -2.5..3.3, z -3.67..3.08, y 0.64..1.35; smaller right-slope chunk front-left, y 0.34..~0.8)
+  with charred ridge pole + rafters beneath/over; both stills reduced to ragged pedestal stubs +
+  broken vat stumps (copper kept 32%, leaning −6.5°; iron kept 28%, leaning +3.5°/+8.5°), soot
+  0.72, 5 torn shards + dead firebox door on ground; 4 feed-pipe pieces draped over the collapsed
+  roof; converter wreck (2 toppled coil rings, bent cradle beams/plate) + 10 scattered crystal
+  clusters; collapsed hopper (buckled legs + 3 panels) + crates/broken barrels + fallen sign board;
+  4 graded sooty rubble fields (main + 3 local) + ash mound + 2 bevel-free fallen-valve spikes.
+  No floating sails/panels; roof panels grounded on rubble and tied to stubs by rafters.
+
+### Final numbers (LOD0 / LOD1 tris, budget 15000, colliders, height)
+| State | LOD0 | LOD1 | Colliders | Height |
+| :--- | ---: | ---: | ---: | ---: |
+| under_construction | 10220 | 4144 | 8 | 9.38 |
+| intact | 14104 | 7218 | 8 | 9.85 |
+| damaged | 14904 | 7407 | 9 | 9.82 |
+| destroyed | 14116 | 2896 | 7 | 3.55 |
+
+### Checks
+| Check | Result |
+| :--- | :--- |
+| `validate_pair.mjs` (forge + aether_mine + refinery) | **PASS 278 / 278**, exit 0 |
+| `verify-glb --profile vcol aether/assets/models/pairs/b1-work-a` | **24 / 24 PASS** (refinery 8/8) |
+| `verify-png.mjs renders/*.png` | **26 / 26 VALID** (8 new refinery quads) |
+| refinery renders (UC / intact / damaged / destroyed × LOD0+LOD1) | PASS / PASS / PASS / PASS |
+
+### REFINERY collapse story (for the runtime transition pass) — metres from pivot
+Pivot = ground centre of the 6 × 6 wall rectangle; +Z = door/customer face; door opening x −0.58..0.58
+at z = +3.0, floorY 0.30, 2.3 m high; steps at z 3.06 / 3.38 (0..0.26 m). Roof eave y 2.64 at x ±4.12,
+ridge y 8.31 along Z; gables at z ±3. Stills at x ±3.6, z −1.2, r 1.05, pedestal half 1.02 h 2.02
+(firebox arch on +Z face at z −0.17, y 0.3..1.3), vat dome top 8.38, nozzle 8.66. Converter crystals
+top ~9.85 at (0, y, 0). Hopper (1.95, 3.62), top rim y 1.62, catch crate y 0.54.
+
+- **Roof/pipe failure epicentres (damaged):** roof hole centred **(1.9, 5.70, 1.0)** radii
+  (1.45, 1.20, 1.65) + 0.55 noise (front-right slope; world x ≈ 0.4..3.4, z ≈ −0.65..2.65);
+  sunk line / right still scorch centre **(3.6, 5.2, -1.0)** r 2.2. Charred rafters on +X slope at
+  z = 0.25 / 0.85 / 1.55 / 2.2 from ridge (0.1, 8.13) to (3.4/2.5/3.1/2.2, roof eave); two rafters on
+  −X slope at z = 0.4 / 1.4 reach x −2.4 / −3.0; ridge spike at (0, 8.19, −2.45).
+- **Damaged wall breach:** right face (+X) front bay, bay centre x=+3, z=+2 (panel spans z +1..+3);
+  cut to ragged stub top y ≈ 0.96..1.46 m (floorY + 0.66 + 0.5·noise); 3 charred studs at
+  (3.05, z 1.1 / 1.85 / 2.55) h 2.3 / 1.75 / 1.2; rubble at (3.85, 1.95) rx 0.8 rz 1.15, (2.75, 2.6)
+  rx 1.0 rz 0.7, (4.05, 0.1) rx 0.8 rz 0.85; ash patch (3.55, 0.55) rx 1.2 rz 1.3.
+- **Damaged stills/pipes:** copper (−3.6, −1.2) intact + fired (soot 0.14); iron (+3.6, −1.2) broken
+  at 33% (kept 4.02 m → top ~6.07 before lean), leans +3° X / +5.5° Z, firebox out, 3 crack seams;
+  3 torn plates on ground at (4.55, 0.72), (4.85, −0.25), (4.35, 1.35). Right pipe: rim stub
+  (3.88, 6.0, −1.08) → (4.04, 6.85, −1.0) + jagged tip; dangling length from converter
+  (0.5, 9.26, −0.1) → (0.75, 8.8, −0.28) → (0.92, 8.1, −0.4) → (1.08, 6.9, −0.54) resting on the
+  right roof slope; fallen ground section (2.35, 0.16, 1.55) → (3.1, 0.26, 1.0) → (3.85, 0.17, 0.35).
+  Crystal spill clusters at (3.95, 1.6), (4.45, 2.15), (3.35, 2.3), (2.75, 3.55), (2.35, 3.95);
+  hopper leans 4.5° about its base; door open −34° on hinge (x −0.56, z 3.08); left window broken;
+  front-right gauge dark; scattered crates (−2.2, 3.45) / (−3.0, 3.65), broken/charred barrel (4.3, 1.1).
+- **Destroyed roof fall zone:** main roof panel from the left (−X) slope lies near-horizontal across
+  the ruin: world x ≈ −2.5..3.3, z ≈ −3.67..3.08, y ≈ 0.64..1.35 (higher edge on +X / ridge side,
+  lower edge on −X / eave side, resting on the rubble mound and rear stubs); smaller right-slope
+  chunk rotated 24° lies front-left ≈ x −2.5..2.4, z −1.0..2.9, y 0.34..0.8. Ridge pole fallen
+  from (−2.4, 0.34, 2.05) → (1.85, 1.0, −1.35); 4 supporting/overlying charred rafters at
+  (−2.1, 0.72, −1.55)→(0.45, 1.02, −0.45), (0.55, 0.3, 1.65)→(2.45, 0.78, 0.45),
+  (−1.35, 0.34, 0.15)→(0.55, 0.72, 1.25), (1.6, 0.28, 2.35)→(2.55, 0.62, 1.55). Below the roof
+  panels: broken plinth ring (gaps strongest +X/+Z), 5 floor joists at z −1.6/−0.4/0.8/1.9 and 6
+  charred floor boards at x −1.9..−0.95, z −2.35..−0.65.
+- **Surviving stubs / uprights (destroyed):** brick masonry stubs aligned to wall bays (y0 0.30):
+  back-left (−2, −3) rot 180 cols 3 h ≈ 2.0; back-mid (0, −3) cols 2 h ≈ 1.1; left (−3, −1.0)
+  rot −90 cols 3 h ≈ 1.75; front-left (−2, +3) cols 2 h ≈ 1.1; right-rear (+3, −1.6) rot 90 cols 3
+  h ≈ 1.65; right-front (+3, +1.7) cols 2 h ≈ 0.95. Splintered uprights at (−3, 2.55) h 2.1,
+  (−2.15, −3) h 2.0, (0.4, −3) h 1.65, (+3, −2.2) h 1.9.
+- **Destroyed stills:** copper pedestal stub (2 ragged courses ~0.8–1.4 m) + copper vat stump
+  broken 68% (kept 1.92 m from y 1.14 → top ≈ 3.06 + 5 torn spikes), leaning −6.5° about Z
+  (outward −X), soot 0.72; iron pedestal stub + iron vat stump broken 72% (kept 1.68 m from y 1.08 →
+  top ≈ 2.76 + spikes), leaning +3.5° X / +8.5° Z, soot 0.72. Torn shards at (−4.55, 0.16, 0.55),
+  (−4.75, 0.13, −0.55), (4.7, 0.17, 0.15), (4.45, 0.12, 1.45), (−4.15, 0.11, −2.15); dead firebox
+  door plate at (−4.15, 0.2, 0.95).
+- **Destroyed pipes (draped on the collapsed roof / rubble):** copper (−2.0, 0.76, 2.4) →
+  (−1.0, 0.9, 1.9) → (0.2, 1.04, 2.4) → (1.2, 1.16, 2.6); copper-dark (0.3, 1.02, −1.8) →
+  (1.2, 1.14, −1.0) → (2.1, 1.26, −0.2) → (2.8, 1.34, 0.7); iron (−2.5, 0.7, 1.8) → (−1.8, 0.78, 1.0)
+  → (−0.9, 0.89, 0.2) → (−0.2, 0.97, −0.5); iron-light (3.2, 0.47, 2.9) → (2.5, 0.72, 2.75) →
+  (1.7, 0.97, 2.5) → (0.9, 1.08, 2.2).
+- **Destroyed converter wreck:** toppled main coil ring at (0.5, 0.74, 0.4) (tilted 74°/24°/16°),
+  smaller verdigris ring at (−0.62, 0.46, −0.5) (66°/−32°/14°), twisted cradle beams (−1.55, 0.52,
+  0.35)→(0.35, 0.82, −0.55) and (0.75, 0.62, −0.8)→(1.85, 0.4, −0.25), cradle plate at (0.72, 0.64, 0.85).
+- **Destroyed hopper & rubble:** hopper at (1.95, 3.62) collapsed (3 buckled legs + 3 funnel panels
+  at (−0.25, 0.65), (0.55, 0.35), (−0.45, −0.35) relative); crates at (−2.45, 0.12, 2.75),
+  (−2.95, 0.13, 2.35); broken barrels at (−1.95, 2.95) and (4.1, 1.35); fallen sign board
+  (−1.75, 0.14, 2.95). Rubble fields: main (0.3, 0.35) rx 2.55 rz 2.25 count 30 yMax 1.0 + 14 tiles
+  + ash; (−3.2, 1.9) rx 1.15 rz 1.05 count 12; (3.25, 1.95) rx 1.15 rz 1.05 count 12; (0.2, −2.6)
+  rx 2.0 rz 0.9 count 14. Ash mound blob at (−0.2, 0.9) rx 2.4 rz 1.8 h 0.13.
+  Scattered crystals (10 clusters): (−1.55, 2.35), (−2.35, 1.55), (−0.55, 2.85), (0.55, 2.55),
+  (1.85, 2.55), (2.85, 3.15), (4.25, 1.95), (−3.85, 1.95), (0.15, 0.15) on the roof debris, (3.85, −0.1).
+- **Continuity / swap masks:** UC→intact: left half-vat rises to full dome + nozzle, right foundation
+  becomes full still, both pipe lines + converter crystals added, hopper installed, roof skeleton →
+  full tiles, walls/studs → full brick shell. Intact→damaged: right still + right-front roof slope
+  are the shared failure origin (hole + snap scorch), right-front wall bay breach, hopper/right
+  crates shift, crystal spill under breach. Damaged→destroyed: same right roof hole expands into the
+  collapsed roof panels, both stills drop to stumps (left copper also fails from collapse), all
+  pipes end on the roof/rubble, hopper collapses, rubble mound fills the entrance (blocked by
+  collider [0.4, 0.65, 0.3] 4.2 × 1.3 × 3.6). Dust/smoke swap masks: (1.9, 5.7, 1.0) roof hole,
+  (3.6, 5.2, -1.0) right still, (0.5, 0.8, 0.3) roof/rubble centre, (1.95, 0.8, 3.62) hopper.
+
+### Remaining weaknesses (refinery, honest)
+- Roof kit `Roof_RoundTiles_6x6` is 3244 tris + 12 MegaKit walls/windows make LOD0 tight: damaged
+  14904/15000 (96 headroom), intact 14104, destroyed 14116, UC 10220; LOD1 is relatively rich
+  (7218/7407 on intact/damaged) because kit roof/wall geometry is kept in LOD1 by the lib emitter.
+- Front-right bay has no window (wall gauge instead) to fund the two stills/pipes/converter within
+  15k; hanging sign only in intact (destroyed has a fallen board; damaged sign omitted).
+- Gable plaque diamond ring is simple boxes; converter crystals are vertex-colour highlight glow
+  (no emissive material by contract); pedestal fireboxes are small at 60 m behind the hopper/stills.
+- Destroyed main roof panel is large and covers much of the interior (intentional collapse spread,
+  reads as collapsed roof over rubble); LOD1 roof panels are plain slabs by design.

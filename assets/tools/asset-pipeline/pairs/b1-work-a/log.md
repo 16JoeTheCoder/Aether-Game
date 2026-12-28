@@ -175,3 +175,40 @@ Renders committed (18): `forge_{under_construction,intact,damaged,destroyed}_qua
 Remaining weaknesses: forge damaged 14947/15000 (53 headroom), intact 14884 (116 headroom); roof lit
 slope still warm terracotta; LOD1 chimney plain 2-box shaft; mine rear narrow dark crevice between
 rear boulders from behind; LOD1 rocks coarse cones; crystal glow is vcol highlight contrast only.
+
+## DeepSeek deferred-asset pass — REFINERY built (278/278 PASS, 26/26 renders PASS)
+
+Deferred Wave 1 `refinery` built in new `build_refinery.mjs` (6 × 6 wall rect, `Roof_RoundTiles_6x6`
++ `Roof_Front_Brick6` gables, ridge 8.31; two fired pedestal stills — copper left / iron right — at
+x ±3.6, z −1.2 rising to ~8.66 m; flanged feed pipes up to the roof-ridge crystal converter ~9.85 m;
+front crystal hopper, ore crates, ingots, barrels; 4 states + LOD0/LOD1 + tscn + metadata + imports).
+
+| Step | Result |
+| :--- | :--- |
+| `node .../build_refinery.mjs` | PASS: UC 10220/4144 (8 col), intact 14104/7218 (8), damaged 14904/7407 (9), destroyed 14116/2896 (7) |
+| `godot --headless --path aether --import` | PASS — 8 `.import` sidecars generated |
+| `validate_pair.mjs` | **PASS 278/278** (forge 185 + refinery 93; refinery also checks 6x6 wall rect, 4-state centre spread ≤0.6, door clearance) |
+| `verify-glb --profile vcol aether/assets/models/pairs/b1-work-a` | **24/24 PASS** (forge 8 + mine 8 + refinery 8) |
+| `verify-png.mjs renders/*.png` | **26/26 VALID** |
+| Renders opened + inspected | refinery UC / intact / damaged / destroyed LOD0 + LOD1 = PASS (8 new quads) |
+
+Refinery tri numbers (LOD0/LOD1): under_construction 10220/4144 · intact 14104/7218 · damaged
+14904/7407 · destroyed 14116/2896. Heights 9.38 / 9.85 / 9.82 / 3.55 m; bounds centre within
+0.37 m of pivot on every state (spread ≤ 0.25 m from intact, validator PASS).
+
+Renders added (8): `renders/refinery_under_construction_quad.png`,
+`refinery_under_construction_lod1_quad.png`, `refinery_intact_quad.png`,
+`refinery_intact_lod1_quad.png`, `refinery_damaged_quad.png`, `refinery_damaged_lod1_quad.png`,
+`refinery_destroyed_quad.png`, `refinery_destroyed_lod1_quad.png`.
+
+Fix round during build: trimmed intact/damaged from 19.6k/20.4k to ≤15k via wider plinth blocks,
+plank door replacing the 1228-tri kit door, removing the front-right window (wall pressure gauge +
+copper feed pipe instead), bevel-free small trim/bars, lighter still bands/rings, 2 crates + 2 barrels
+instead of 3/3; repaired damaged snapped pipe (lower stub now on the broken rim, dangling length
+draped from converter onto the roof instead of a flared floating hook); destroyed ground pipes moved
+on top of the collapsed roof panel (were interpenetrating it), still stumps soot-graded to 0.72,
+fallen sign board added. Collapse-story metres in `QWEN_NOTES.md` (REFINERY section).
+
+Remaining weaknesses: refinery damaged 14904/15000 (96 headroom); LOD1 7218/7407 rich because kit
+roof/walls are kept; front-right bay has no window; hanging sign only intact (fallen board in
+destroyed, omitted in damaged); converter/crystal glow is vcol only; pedestal fireboxes small at 60 m.

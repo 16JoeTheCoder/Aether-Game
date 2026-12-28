@@ -1,0 +1,456 @@
+{
+  "asset_id": "refinery",
+  "ok": true,
+  "stats": {
+    "under_construction": {
+      "triangles_lod0": 10220,
+      "triangles_lod1": 4144,
+      "materials": 1,
+      "primitives": 1,
+      "colliders": 8,
+      "bounds_min": [
+        -4.67,
+        0,
+        -4.013
+      ],
+      "bounds_max": [
+        4.571,
+        9.38,
+        4.306
+      ],
+      "glb_lod0_kb": 1407.5,
+      "glb_lod1_kb": 295.5
+    },
+    "intact": {
+      "triangles_lod0": 14104,
+      "triangles_lod1": 7218,
+      "materials": 1,
+      "primitives": 1,
+      "colliders": 8,
+      "bounds_min": [
+        -4.67,
+        0,
+        -4.013
+      ],
+      "bounds_max": [
+        4.67,
+        9.852,
+        4.248
+      ],
+      "glb_lod0_kb": 2120,
+      "glb_lod1_kb": 574.9
+    },
+    "damaged": {
+      "triangles_lod0": 14904,
+      "triangles_lod1": 7407,
+      "materials": 1,
+      "primitives": 1,
+      "colliders": 9,
+      "bounds_min": [
+        -4.67,
+        0,
+        -4.013
+      ],
+      "bounds_max": [
+        5.17,
+        9.819,
+        4.333
+      ],
+      "glb_lod0_kb": 2217.2,
+      "glb_lod1_kb": 585.6
+    },
+    "destroyed": {
+      "triangles_lod0": 14116,
+      "triangles_lod1": 2896,
+      "materials": 1,
+      "primitives": 1,
+      "colliders": 7,
+      "bounds_min": [
+        -5.184,
+        0,
+        -4.058
+      ],
+      "bounds_max": [
+        5.267,
+        3.552,
+        4.789
+      ],
+      "glb_lod0_kb": 1964.1,
+      "glb_lod1_kb": 183.6
+    }
+  },
+  "checks": [
+    {
+      "ok": true,
+      "msg": "refinery: metadata id/kind"
+    },
+    {
+      "ok": true,
+      "msg": "refinery: door_direction +Z"
+    },
+    {
+      "ok": true,
+      "msg": "refinery: region_tag temperate_village"
+    },
+    {
+      "ok": true,
+      "msg": "refinery: footprint wall rect 6 x 6"
+    },
+    {
+      "ok": true,
+      "msg": "refinery: sampling lists the 4 swap states"
+    },
+    {
+      "ok": true,
+      "msg": "refinery_under_construction_lod0: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "refinery_under_construction_lod1: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "refinery_under_construction: triangles 10220 <= 15000"
+    },
+    {
+      "ok": true,
+      "msg": "refinery_under_construction: one shared material (1)"
+    },
+    {
+      "ok": true,
+      "msg": "refinery_under_construction: one mesh / one primitive (1/1)"
+    },
+    {
+      "ok": true,
+      "msg": "refinery_under_construction: roughness 0.8 in 0.68..0.85"
+    },
+    {
+      "ok": true,
+      "msg": "refinery_under_construction: metallic 0"
+    },
+    {
+      "ok": true,
+      "msg": "refinery_under_construction: texture-free vertex-colour GLB"
+    },
+    {
+      "ok": true,
+      "msg": "refinery_under_construction: far LOD lighter (4144 < 10220)"
+    },
+    {
+      "ok": true,
+      "msg": "refinery_under_construction: LOD1 shares the single material"
+    },
+    {
+      "ok": true,
+      "msg": "refinery_under_construction: pivot at ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "refinery_under_construction: LOD1 grounded at same height"
+    },
+    {
+      "ok": true,
+      "msg": "refinery_under_construction: pivots near footprint centre (bounds centre -0.05, 0.15; spill allowed <= 0.8)"
+    },
+    {
+      "ok": true,
+      "msg": "refinery_under_construction: metadata triangle counts match GLBs (10220/4144)"
+    },
+    {
+      "ok": true,
+      "msg": "refinery_under_construction: metadata height 9.38 ~ bounds max y 9.38"
+    },
+    {
+      "ok": true,
+      "msg": "refinery_under_construction: scene exists res://assets/models/pairs/b1-work-a/refinery/refinery_under_construction.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "refinery_under_construction: scene instances LOD0 + LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "refinery_under_construction: scene LOD1 starts at 45 m"
+    },
+    {
+      "ok": true,
+      "msg": "refinery_under_construction: scene has 8 box colliders (metadata 8)"
+    },
+    {
+      "ok": true,
+      "msg": "refinery_under_construction: metadata colliders well formed (8)"
+    },
+    {
+      "ok": true,
+      "msg": "refinery_under_construction: door opening x -0.58..0.58 at z=3 is walkable (no collider overlaps)"
+    },
+    {
+      "ok": true,
+      "msg": "refinery_under_construction: Godot .import sidecars exist (godot --headless --path aether --import)"
+    },
+    {
+      "ok": true,
+      "msg": "refinery_intact_lod0: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "refinery_intact_lod1: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "refinery_intact: triangles 14104 <= 15000"
+    },
+    {
+      "ok": true,
+      "msg": "refinery_intact: one shared material (1)"
+    },
+    {
+      "ok": true,
+      "msg": "refinery_intact: one mesh / one primitive (1/1)"
+    },
+    {
+      "ok": true,
+      "msg": "refinery_intact: roughness 0.8 in 0.68..0.85"
+    },
+    {
+      "ok": true,
+      "msg": "refinery_intact: metallic 0"
+    },
+    {
+      "ok": true,
+      "msg": "refinery_intact: texture-free vertex-colour GLB"
+    },
+    {
+      "ok": true,
+      "msg": "refinery_intact: far LOD lighter (7218 < 14104)"
+    },
+    {
+      "ok": true,
+      "msg": "refinery_intact: LOD1 shares the single material"
+    },
+    {
+      "ok": true,
+      "msg": "refinery_intact: pivot at ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "refinery_intact: LOD1 grounded at same height"
+    },
+    {
+      "ok": true,
+      "msg": "refinery_intact: pivots near footprint centre (bounds centre 0.00, 0.12; spill allowed <= 0.8)"
+    },
+    {
+      "ok": true,
+      "msg": "refinery_intact: metadata triangle counts match GLBs (14104/7218)"
+    },
+    {
+      "ok": true,
+      "msg": "refinery_intact: metadata height 9.85 ~ bounds max y 9.85"
+    },
+    {
+      "ok": true,
+      "msg": "refinery_intact: scene exists res://assets/models/pairs/b1-work-a/refinery/refinery_intact.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "refinery_intact: scene instances LOD0 + LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "refinery_intact: scene LOD1 starts at 45 m"
+    },
+    {
+      "ok": true,
+      "msg": "refinery_intact: scene has 8 box colliders (metadata 8)"
+    },
+    {
+      "ok": true,
+      "msg": "refinery_intact: metadata colliders well formed (8)"
+    },
+    {
+      "ok": true,
+      "msg": "refinery_intact: door opening x -0.58..0.58 at z=3 is walkable (no collider overlaps)"
+    },
+    {
+      "ok": true,
+      "msg": "refinery_intact: Godot .import sidecars exist (godot --headless --path aether --import)"
+    },
+    {
+      "ok": true,
+      "msg": "refinery_damaged_lod0: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "refinery_damaged_lod1: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "refinery_damaged: triangles 14904 <= 15000"
+    },
+    {
+      "ok": true,
+      "msg": "refinery_damaged: one shared material (1)"
+    },
+    {
+      "ok": true,
+      "msg": "refinery_damaged: one mesh / one primitive (1/1)"
+    },
+    {
+      "ok": true,
+      "msg": "refinery_damaged: roughness 0.8 in 0.68..0.85"
+    },
+    {
+      "ok": true,
+      "msg": "refinery_damaged: metallic 0"
+    },
+    {
+      "ok": true,
+      "msg": "refinery_damaged: texture-free vertex-colour GLB"
+    },
+    {
+      "ok": true,
+      "msg": "refinery_damaged: far LOD lighter (7407 < 14904)"
+    },
+    {
+      "ok": true,
+      "msg": "refinery_damaged: LOD1 shares the single material"
+    },
+    {
+      "ok": true,
+      "msg": "refinery_damaged: pivot at ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "refinery_damaged: LOD1 grounded at same height"
+    },
+    {
+      "ok": true,
+      "msg": "refinery_damaged: pivots near footprint centre (bounds centre 0.25, 0.16; spill allowed <= 0.8)"
+    },
+    {
+      "ok": true,
+      "msg": "refinery_damaged: metadata triangle counts match GLBs (14904/7407)"
+    },
+    {
+      "ok": true,
+      "msg": "refinery_damaged: metadata height 9.82 ~ bounds max y 9.82"
+    },
+    {
+      "ok": true,
+      "msg": "refinery_damaged: scene exists res://assets/models/pairs/b1-work-a/refinery/refinery_damaged.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "refinery_damaged: scene instances LOD0 + LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "refinery_damaged: scene LOD1 starts at 45 m"
+    },
+    {
+      "ok": true,
+      "msg": "refinery_damaged: scene has 9 box colliders (metadata 9)"
+    },
+    {
+      "ok": true,
+      "msg": "refinery_damaged: metadata colliders well formed (9)"
+    },
+    {
+      "ok": true,
+      "msg": "refinery_damaged: door opening x -0.58..0.58 at z=3 is walkable (no collider overlaps)"
+    },
+    {
+      "ok": true,
+      "msg": "refinery_damaged: Godot .import sidecars exist (godot --headless --path aether --import)"
+    },
+    {
+      "ok": true,
+      "msg": "refinery_destroyed_lod0: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "refinery_destroyed_lod1: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "refinery_destroyed: triangles 14116 <= 15000"
+    },
+    {
+      "ok": true,
+      "msg": "refinery_destroyed: one shared material (1)"
+    },
+    {
+      "ok": true,
+      "msg": "refinery_destroyed: one mesh / one primitive (1/1)"
+    },
+    {
+      "ok": true,
+      "msg": "refinery_destroyed: roughness 0.8 in 0.68..0.85"
+    },
+    {
+      "ok": true,
+      "msg": "refinery_destroyed: metallic 0"
+    },
+    {
+      "ok": true,
+      "msg": "refinery_destroyed: texture-free vertex-colour GLB"
+    },
+    {
+      "ok": true,
+      "msg": "refinery_destroyed: far LOD lighter (2896 < 14116)"
+    },
+    {
+      "ok": true,
+      "msg": "refinery_destroyed: LOD1 shares the single material"
+    },
+    {
+      "ok": true,
+      "msg": "refinery_destroyed: pivot at ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "refinery_destroyed: LOD1 grounded at same height"
+    },
+    {
+      "ok": true,
+      "msg": "refinery_destroyed: pivots near footprint centre (bounds centre 0.04, 0.37; spill allowed <= 0.8)"
+    },
+    {
+      "ok": true,
+      "msg": "refinery_destroyed: metadata triangle counts match GLBs (14116/2896)"
+    },
+    {
+      "ok": true,
+      "msg": "refinery_destroyed: metadata height 3.55 ~ bounds max y 3.55"
+    },
+    {
+      "ok": true,
+      "msg": "refinery_destroyed: scene exists res://assets/models/pairs/b1-work-a/refinery/refinery_destroyed.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "refinery_destroyed: scene instances LOD0 + LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "refinery_destroyed: scene LOD1 starts at 45 m"
+    },
+    {
+      "ok": true,
+      "msg": "refinery_destroyed: scene has 7 box colliders (metadata 7)"
+    },
+    {
+      "ok": true,
+      "msg": "refinery_destroyed: metadata colliders well formed (7)"
+    },
+    {
+      "ok": true,
+      "msg": "refinery_destroyed: Godot .import sidecars exist (godot --headless --path aether --import)"
+    },
+    {
+      "ok": true,
+      "msg": "refinery: four states share one footprint centre (max offset from intact 0.25 m)"
+    }
+  ]
+}

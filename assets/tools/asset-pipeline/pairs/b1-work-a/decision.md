@@ -156,3 +156,18 @@ node assets\tools\asset-pipeline\verify-glb.mjs --profile vcol aether\assets\mod
 # one spot render (non-headless, ~10 s)
 godot --path aether res://tools/viewer.tscn -- --model res://assets/models/pairs/b1-work-a/forge/forge_intact_lod0.glb --camera quad --vcol --out <abs>.png
 ```
+
+## 6. Addendum (DeepSeek deferred Wave 1 finish) — refinery NOW BUILT
+
+`refinery` was built later in `pairs/b1-work-a/build_refinery.mjs`: 6 × 6 m wall rect, `Roof_RoundTiles_6x6`
++ `Roof_Front_Brick6` gables at z ±3, wallTop 3.42, ridge 8.31; two fired masonry-pedestal stills
+(copper left, iron right) at x ±3.6, z −1.2 rising to ~8.66 m; flanged copper/iron pipe bridges to a
+roof-ridge aether crystal converter at ~9.85 m; front crystal hopper at (1.95, 3.62), ore crates,
+ingot stack, barrels; four swap-in-place states (UC: foundation + half-height copper still + roof
+skeleton + tile patch + partial pipe + converter frame + scaffold; intact; damaged: front-right roof
+hole + right wall front-bay breach + cracked leaning iron still + snapped pipe + crystal spill +
+smoke scorch; destroyed: 6 grounded brick stubs + two auto-grounded collapsed roof planes + still
+pedestal/vat stumps with shards + pipes draped over the roof + toppled converter + collapsed hopper
++ 10 scattered crystal clusters + 4 graded rubble fields). Same `emitAsset` contract, colliders and
+door clearance (x −0.58..0.58 at z +3.0). Validator PASS 278/278; `verify-glb --profile vcol` 24/24;
+renders 26/26; details, tri table and collapse story in `QWEN_NOTES.md` / `log.md`.
