@@ -1,0 +1,404 @@
+{
+  "asset_id": "house_01",
+  "name": "Gate cottage",
+  "kind": "building",
+  "source_pack": "Medieval Village MegaKit (Quaternius, CC0)",
+  "units": "metres, +Y up, +Z = door side",
+  "pivot": "ground centre of the 4 x 6 m wall rectangle",
+  "door_direction": "+Z",
+  "footprint": {
+    "width": 5.52,
+    "depth": 7.58,
+    "wall_w": 4,
+    "wall_d": 6,
+    "note": "includes roof overhang; wall centre planes 4.0 x 6.0"
+  },
+  "region_tag": "temperate_village",
+  "material": "one shared white PBR vertex-colour material (roughness 0.8, metallic 0)",
+  "door_clearance": {
+    "x_min": 0.42,
+    "x_max": 1.58,
+    "z": 3,
+    "height": 2.3,
+    "note": "walkable opening on the +Z face, centre x=1.0"
+  },
+  "states": {
+    "under_construction": {
+      "scene": "res://assets/models/pairs/gate/house_01/house_01_under_construction.tscn",
+      "glb_lod0": "res://assets/models/pairs/gate/house_01/house_01_under_construction_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/gate/house_01/house_01_under_construction_lod1.glb",
+      "lod1_begin_distance_m": 45,
+      "triangles_lod0": 9753,
+      "triangles_lod1": null,
+      "bounds_min": [
+        -3.208,
+        -0.034,
+        -3.786
+      ],
+      "bounds_max": [
+        3.346,
+        7.248,
+        4.286
+      ],
+      "size": [
+        6.55,
+        7.28,
+        8.07
+      ],
+      "height": 7.25,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            -1,
+            1.85,
+            -3
+          ],
+          "size": [
+            4.3,
+            3.7,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -2,
+            1.85,
+            -1.6
+          ],
+          "size": [
+            0.5,
+            3.7,
+            3.6
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -1.35,
+            1.85,
+            3
+          ],
+          "size": [
+            1.4,
+            3.7,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            1.87,
+            1.85,
+            3
+          ],
+          "size": [
+            0.5,
+            3.7,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            2,
+            1.85,
+            -1.5
+          ],
+          "size": [
+            0.5,
+            3.7,
+            3.2
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            0.15,
+            0.9,
+            3.95
+          ],
+          "size": [
+            5.2,
+            1.8,
+            0.9
+          ]
+        }
+      ]
+    },
+    "intact": {
+      "scene": "res://assets/models/pairs/gate/house_01/house_01_intact.tscn",
+      "glb_lod0": "res://assets/models/pairs/gate/house_01/house_01_intact_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/gate/house_01/house_01_intact_lod1.glb",
+      "lod1_begin_distance_m": 45,
+      "triangles_lod0": 13351,
+      "triangles_lod1": null,
+      "bounds_min": [
+        -3.035,
+        -0.009,
+        -3.83
+      ],
+      "bounds_max": [
+        3.303,
+        8.36,
+        3.83
+      ],
+      "size": [
+        6.34,
+        8.37,
+        7.66
+      ],
+      "height": 8.36,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            -1,
+            1.85,
+            -3
+          ],
+          "size": [
+            4.3,
+            3.7,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -2,
+            1.85,
+            0
+          ],
+          "size": [
+            0.5,
+            3.7,
+            6.3
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            2,
+            1.85,
+            0
+          ],
+          "size": [
+            0.5,
+            3.7,
+            6.3
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -1.05,
+            1.85,
+            3
+          ],
+          "size": [
+            2.15,
+            3.7,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            1.87,
+            1.85,
+            3
+          ],
+          "size": [
+            0.5,
+            3.7,
+            0.5
+          ]
+        }
+      ]
+    },
+    "damaged": {
+      "scene": "res://assets/models/pairs/gate/house_01/house_01_damaged.tscn",
+      "glb_lod0": "res://assets/models/pairs/gate/house_01/house_01_damaged_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/gate/house_01/house_01_damaged_lod1.glb",
+      "lod1_begin_distance_m": 45,
+      "triangles_lod0": 14668,
+      "triangles_lod1": null,
+      "bounds_min": [
+        -3.06,
+        -0.021,
+        -4.025
+      ],
+      "bounds_max": [
+        3.535,
+        8.36,
+        3.844
+      ],
+      "size": [
+        6.6,
+        8.38,
+        7.87
+      ],
+      "height": 8.36,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            -1,
+            1.85,
+            -3
+          ],
+          "size": [
+            4.3,
+            3.7,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -2,
+            1.85,
+            0
+          ],
+          "size": [
+            0.5,
+            3.7,
+            6.3
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            2,
+            1.85,
+            1
+          ],
+          "size": [
+            0.5,
+            3.7,
+            4.3
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            2.05,
+            1.1,
+            -2
+          ],
+          "size": [
+            0.7,
+            1.9,
+            1.6
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -1.05,
+            1.85,
+            3
+          ],
+          "size": [
+            2.15,
+            3.7,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            1.87,
+            1.85,
+            3
+          ],
+          "size": [
+            0.5,
+            3.7,
+            0.5
+          ]
+        }
+      ]
+    },
+    "destroyed": {
+      "scene": "res://assets/models/pairs/gate/house_01/house_01_destroyed.tscn",
+      "glb_lod0": "res://assets/models/pairs/gate/house_01/house_01_destroyed_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/gate/house_01/house_01_destroyed_lod1.glb",
+      "lod1_begin_distance_m": 45,
+      "triangles_lod0": 9864,
+      "triangles_lod1": null,
+      "bounds_min": [
+        -2.722,
+        -0.019,
+        -3.853
+      ],
+      "bounds_max": [
+        3.679,
+        5.978,
+        3.624
+      ],
+      "size": [
+        6.4,
+        6,
+        7.48
+      ],
+      "height": 5.98,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0.35,
+            0.65,
+            -0.2
+          ],
+          "size": [
+            3.2,
+            1.3,
+            4.6
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -1.15,
+            0.75,
+            -2.55
+          ],
+          "size": [
+            1.9,
+            1.5,
+            1.2
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -1.9,
+            0.5,
+            -0.4
+          ],
+          "size": [
+            0.7,
+            1,
+            3.6
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            2.5,
+            0.35,
+            -1.6
+          ],
+          "size": [
+            1.1,
+            0.7,
+            1.6
+          ]
+        }
+      ]
+    }
+  }
+}
