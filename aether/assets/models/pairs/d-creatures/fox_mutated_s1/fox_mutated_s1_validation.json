@@ -1,0 +1,283 @@
+{
+  "asset_id": "fox_mutated_s1",
+  "ok": true,
+  "stats": {
+    "lod0": {
+      "triangles": 2874,
+      "body": 2800,
+      "glow": 74,
+      "growth_and_caps": 1026,
+      "materials": 2,
+      "primitives": 2,
+      "joints": 51,
+      "size_m": [
+        0.42,
+        1.05,
+        2.31
+      ]
+    },
+    "lod1": {
+      "triangles": 1845,
+      "clips": 9
+    },
+    "limbs": {
+      "triangles": 2225,
+      "nodes": 6
+    },
+    "proof": {
+      "triangles": 3354,
+      "meshes": 7
+    },
+    "ok": true
+  },
+  "checks": [
+    {
+      "ok": true,
+      "m": "fox_mutated_s1: metadata id/kind/stage/species"
+    },
+    {
+      "ok": true,
+      "m": "fox_mutated_s1: region_tag temperate_village"
+    },
+    {
+      "ok": true,
+      "m": "fox_mutated_s1: colliders 7"
+    },
+    {
+      "ok": true,
+      "m": "fox_mutated_s1_lod0: verify-glb vcol (0 errors) "
+    },
+    {
+      "ok": true,
+      "m": "fox_mutated_s1_lod1: verify-glb vcol (0 errors) "
+    },
+    {
+      "ok": true,
+      "m": "fox_mutated_s1: triangles 2874 <= 15000"
+    },
+    {
+      "ok": true,
+      "m": "fox_mutated_s1: materials 2 <= 2"
+    },
+    {
+      "ok": true,
+      "m": "fox_mutated_s1: roughness 0.78,0.6"
+    },
+    {
+      "ok": true,
+      "m": "fox_mutated_s1: one skin"
+    },
+    {
+      "ok": true,
+      "m": "fox_mutated_s1: keeps pack's 51-joint skeleton in source order"
+    },
+    {
+      "ok": true,
+      "m": "fox_mutated_s1: texture-free vcol + emissive factor"
+    },
+    {
+      "ok": true,
+      "m": "fox_mutated_s1: clip 'idle' (3.333333s, 153 ch)"
+    },
+    {
+      "ok": true,
+      "m": "fox_mutated_s1: clip 'idle' meta duration matches GLB"
+    },
+    {
+      "ok": true,
+      "m": "fox_mutated_s1: clip 'stalk' (1.066667s, 153 ch)"
+    },
+    {
+      "ok": true,
+      "m": "fox_mutated_s1: clip 'stalk' meta duration matches GLB"
+    },
+    {
+      "ok": true,
+      "m": "fox_mutated_s1: clip 'run' (0.566667s, 153 ch)"
+    },
+    {
+      "ok": true,
+      "m": "fox_mutated_s1: clip 'run' meta duration matches GLB"
+    },
+    {
+      "ok": true,
+      "m": "fox_mutated_s1: clip 'howl' (3.2s, 153 ch)"
+    },
+    {
+      "ok": true,
+      "m": "fox_mutated_s1: clip 'howl' meta duration matches GLB"
+    },
+    {
+      "ok": true,
+      "m": "fox_mutated_s1: clip 'charge' (0.566667s, 153 ch)"
+    },
+    {
+      "ok": true,
+      "m": "fox_mutated_s1: clip 'charge' meta duration matches GLB"
+    },
+    {
+      "ok": true,
+      "m": "fox_mutated_s1: clip 'pounce' (0.933333s, 153 ch)"
+    },
+    {
+      "ok": true,
+      "m": "fox_mutated_s1: clip 'pounce' meta duration matches GLB"
+    },
+    {
+      "ok": true,
+      "m": "fox_mutated_s1: clip 'hit' (0.666667s, 153 ch)"
+    },
+    {
+      "ok": true,
+      "m": "fox_mutated_s1: clip 'hit' meta duration matches GLB"
+    },
+    {
+      "ok": true,
+      "m": "fox_mutated_s1: clip 'knockdown' (1.6s, 153 ch)"
+    },
+    {
+      "ok": true,
+      "m": "fox_mutated_s1: clip 'knockdown' meta duration matches GLB"
+    },
+    {
+      "ok": true,
+      "m": "fox_mutated_s1: clip 'death' (1.066667s, 153 ch)"
+    },
+    {
+      "ok": true,
+      "m": "fox_mutated_s1: clip 'death' meta duration matches GLB"
+    },
+    {
+      "ok": true,
+      "m": "fox_mutated_s1: exactly 9 clips"
+    },
+    {
+      "ok": true,
+      "m": "fox_mutated_s1: pivot at ground (min y -0.001)"
+    },
+    {
+      "ok": true,
+      "m": "fox_mutated_s1: footprint 0.42 x 1.05 x 2.31 matches GLB (0.42 x 1.05 x 2.31)"
+    },
+    {
+      "ok": true,
+      "m": "fox_mutated_s1: plausible animal size 0.42 x 1.05 x 2.31 m"
+    },
+    {
+      "ok": true,
+      "m": "fox_mutated_s1: metadata tris 2874 == GLB 2874"
+    },
+    {
+      "ok": true,
+      "m": "fox_mutated_s1: material path recorded"
+    },
+    {
+      "ok": true,
+      "m": "fox_mutated_s1: shrink scale 0.02"
+    },
+    {
+      "ok": true,
+      "m": "fox_mutated_s1: cut head -> Neck3 (cap Neck2)"
+    },
+    {
+      "ok": true,
+      "m": "fox_mutated_s1: limb head tris 602 chain 0.0461 ik 0"
+    },
+    {
+      "ok": true,
+      "m": "fox_mutated_s1: cut tail -> Tail1 (cap Back)"
+    },
+    {
+      "ok": true,
+      "m": "fox_mutated_s1: limb tail tris 354 chain 0.0723 ik 0"
+    },
+    {
+      "ok": true,
+      "m": "fox_mutated_s1: cut leg_front_l -> FrontShoulder.L+IKFrontLeg.L (cap Torso2)"
+    },
+    {
+      "ok": true,
+      "m": "fox_mutated_s1: limb leg_front_l tris 318 chain 0.0969 ik 0.0701"
+    },
+    {
+      "ok": true,
+      "m": "fox_mutated_s1: cut leg_front_r -> FrontShoulder.R+IKFrontLeg.R (cap Torso2)"
+    },
+    {
+      "ok": true,
+      "m": "fox_mutated_s1: limb leg_front_r tris 315 chain 0.0969 ik 0.0701"
+    },
+    {
+      "ok": true,
+      "m": "fox_mutated_s1: cut leg_back_l -> BackShoulder.L+IKBackLeg.L (cap Back)"
+    },
+    {
+      "ok": true,
+      "m": "fox_mutated_s1: limb leg_back_l tris 318 chain 0.0842 ik 0.184"
+    },
+    {
+      "ok": true,
+      "m": "fox_mutated_s1: cut leg_back_r -> BackShoulder.R+IKBackLeg.R (cap Back)"
+    },
+    {
+      "ok": true,
+      "m": "fox_mutated_s1: limb leg_back_r tris 318 chain 0.0809 ik 0.184"
+    },
+    {
+      "ok": true,
+      "m": "fox_mutated_s1: LOD1 lighter (1845 < 2874)"
+    },
+    {
+      "ok": true,
+      "m": "fox_mutated_s1: LOD1 keeps 51-joint skin"
+    },
+    {
+      "ok": true,
+      "m": "fox_mutated_s1: LOD1 keeps 9 clips"
+    },
+    {
+      "ok": true,
+      "m": "fox_mutated_s1: metadata LOD1 tris 1845 == 1845"
+    },
+    {
+      "ok": true,
+      "m": "fox_mutated_s1: scene exists"
+    },
+    {
+      "ok": true,
+      "m": "fox_mutated_s1: scene LOD0+LOD1 @38 m"
+    },
+    {
+      "ok": true,
+      "m": "fox_mutated_s1: scene colliders 7 == metadata 7"
+    },
+    {
+      "ok": true,
+      "m": "fox_mutated_s1_limbs: verify-glb vcol (0 errors) "
+    },
+    {
+      "ok": true,
+      "m": "fox_mutated_s1_limbs: 6 limb nodes"
+    },
+    {
+      "ok": true,
+      "m": "fox_mutated_s1_limbs: every limb origin inside its bounds (pivot at cut socket)"
+    },
+    {
+      "ok": true,
+      "m": "fox_mutated_s1_limbs: tris 2225 == cut table sum"
+    },
+    {
+      "ok": true,
+      "m": "fox_mutated_s1_dismembered: verify-glb vcol (0 errors) "
+    },
+    {
+      "ok": true,
+      "m": "fox_mutated_s1_dismembered: body + 6 limbs"
+    },
+    {
+      "ok": true,
+      "m": "fox_mutated_s1_dismembered: grounded (min y 0.020)"
+    }
+  ]
+}
