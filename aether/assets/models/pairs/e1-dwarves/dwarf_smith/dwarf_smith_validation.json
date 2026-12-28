@@ -2,9 +2,9 @@
   "asset_id": "dwarf_smith",
   "pass": true,
   "tris": {
-    "lod0": 11294,
-    "lod1": 7001,
-    "lod2": 3868
+    "lod0": 11296,
+    "lod1": 7003,
+    "lod2": 3842
   },
   "bounds": {
     "lod0": {
@@ -52,9 +52,9 @@
     "arm_len": 0.51
   },
   "anim": {
-    "worst_non_death_translation_m": 0.275,
+    "worst_non_death_translation_m": 0.368,
     "where": "cower:pelvis",
-    "death_peak_m": 0.788
+    "death_peak_m": 0.776
   },
   "clips": [
     "idle",
