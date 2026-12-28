@@ -1,0 +1,115 @@
+{
+  "asset_id": "lm_sunlit_wilds",
+  "name": "World-Tree Spire (SUNLIT_WILDS)",
+  "kind": "region_landmark",
+  "units": "metres, +Y up, +Z = entrance / approach side",
+  "pivot": "ground plane (y = 0) at footprint centre",
+  "scene": "res://assets/models/pairs/f2-world-b/lm_sunlit_wilds/lm_sunlit_wilds.tscn",
+  "glb_lod0": "res://assets/models/pairs/f2-world-b/lm_sunlit_wilds/lm_sunlit_wilds_lod0.glb",
+  "glb_lod1": "res://assets/models/pairs/f2-world-b/lm_sunlit_wilds/lm_sunlit_wilds_lod1.glb",
+  "lod1_begin_distance_m": 260,
+  "lod0_triangles": 4859,
+  "lod1_triangles": 580,
+  "triangle_budget_lod0": 30000,
+  "bounds_min": [
+    -10.304,
+    0,
+    -10.199
+  ],
+  "bounds_max": [
+    11.551,
+    41.6,
+    11.431
+  ],
+  "size": [
+    21.86,
+    41.6,
+    21.63
+  ],
+  "glow_emissive_factor": [
+    1,
+    0.72,
+    0.26
+  ],
+  "glow_material": "world_glow",
+  "region_tag": "SUNLIT_WILDS",
+  "landmark_type": "giant_tree_spire",
+  "footprint": {
+    "width": 20,
+    "depth": 20,
+    "note": "root mound radius ~8 m, canopy radius ~10 m"
+  },
+  "silhouette_note": "twisted trunk flaring into 5 tiers of leaf clusters with golden hanging orbs and a glowing crown; green + gold from the air",
+  "colliders": [
+    {
+      "type": "box",
+      "center": [
+        0,
+        6,
+        0
+      ],
+      "size": [
+        7.2,
+        12,
+        7.2
+      ],
+      "label": "trunk"
+    },
+    {
+      "type": "box",
+      "center": [
+        0,
+        0.8,
+        -6.4
+      ],
+      "size": [
+        3.6,
+        1.6,
+        3.6
+      ],
+      "label": "root_mound"
+    },
+    {
+      "type": "box",
+      "center": [
+        0,
+        0.8,
+        6.4
+      ],
+      "size": [
+        3.6,
+        1.6,
+        3.6
+      ],
+      "label": "root_mound"
+    },
+    {
+      "type": "box",
+      "center": [
+        -6.4,
+        0.8,
+        0
+      ],
+      "size": [
+        3.6,
+        1.6,
+        3.6
+      ],
+      "label": "root_mound"
+    },
+    {
+      "type": "box",
+      "center": [
+        6.4,
+        0.8,
+        0
+      ],
+      "size": [
+        3.6,
+        1.6,
+        3.6
+      ],
+      "label": "root_mound"
+    }
+  ]
+}

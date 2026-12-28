@@ -1,0 +1,435 @@
+// build_landmarks.mjs — one tall navigation landmark per region + waypoint light pillar.
+//   lm_sunlit_wilds       World-Tree Spire   (SUNLIT_WILDS)      ~40 m  green/gold canopy, hanging sun orbs
+//   lm_basalt_canyons     Canyon Sentinel    (BASALT_CANYONS)    ~46 m  stacked hexagonal basalt columns + ochre strata
+//   lm_crystal_highlands  Highland Crystal Spire (CRYSTAL_HIGHLANDS) ~42 m  octagonal plinth + giant crystals (cyan glow)
+//   lm_ash_rift           Ashen Rift Monolith (ASH_RIFT)         ~44 m  colossal sword-monolith, chains, ember runes
+//   waypoint_light_pillar                                      ~35 m  dais + bronze rings + emissive beam (cyan)
+// Usage: node assets/tools/asset-pipeline/pairs/f2-world-b/build_landmarks.mjs [wilds|canyons|crystal|ash|waypoint|all]
+// Qwen: edit PALETTES (LM_PAL) and the build* functions; keep collider lists + emitAsset call.
+import {
+  ColourMesh, LOD, hex, mixc, scalec, addBox, addBeam, addBlob, addSpike, addCrystal, addTube, addPoly, meshBounds,
+  rng, hash3, DEG, eulerBasis, applyBasis, vadd, vsub, vmul, vcross, vnorm, vlen, vlerp, clamp01, smooth, vary,
+  addLathe, addRing, addTaper, addRock, addBanner, addBrazier, addCrate, emitAsset, reportRow,
+} from './lib_world.mjs';
+
+export const LM_PAL = {
+  wilds: {
+    bark: ['#5b4330', '#6f5238', '#4a3626'], barkRidge: '#3a2a1c', leaf: ['#3f6b2d', '#4f8236', '#68993c', '#85b04a'],
+    moss: ['#6d8f3f', '#86a84e'], stone: ['#8f8a76', '#77735f'], sun: '#ffd45a', sunHot: '#fff0b0', vine: '#5a8538',
+  },
+  canyons: {
+    basalt: ['#3b3e47', '#474b56', '#2f323a'], basaltDark: '#25272d', basaltTop: '#626774', ochre: ['#b07d3a', '#c9903f', '#8d602c'],
+    sand: '#9a7a48', iron: '#55565e', horn: '#d8c9a2', shadow: '#1f2026',
+  },
+  crystal: {
+    stone: ['#8c8fa0', '#787b8f', '#a0a3b6'], stoneDark: '#565a6e', moss: '#5f7d78',
+    crystal: ['#3b6f9c', '#5aa7d6', '#9fe0ff', '#e8fbff'], crystalViolet: ['#5a3f9a', '#8a62d6', '#c3a4ff', '#f2e8ff'],
+    glowA: '#4fd3ff', glowB: '#9b6cff', rune: '#bfeaff', ice: '#d6f2ff',
+  },
+  ash: {
+    obsidian: ['#1c1720', '#282030', '#352a40'], obsidianHi: '#5a4a72', iron: '#34313c', ironHi: '#67617e',
+    blade: ['#3a3346', '#4c4360', '#6a5e86'], char: '#100d14', ember: '#ff7a2a', emberHot: '#ffc45a', bone: '#cfc4a8', ash: '#4a4248',
+  },
+  waypoint: {
+    stone: ['#9a978c', '#84817a', '#b0ada0'], stoneDark: '#5e5c58', bronze: '#b78a3c', bronzeHi: '#e0b45c', gold: '#ffd98a',
+    beam: '#7fe6ff', beamHot: '#eaffff', beamCore: '#ffffff', blue: '#3aa8e8',
+  },
+};
+const P = Object.fromEntries(Object.entries(LM_PAL).map(([k, v]) => [k, Object.fromEntries(Object.entries(v).map(([n, x]) => [n, Array.isArray(x) ? x.map((h) => hex(h)) : hex(x)]))]));
+const pos = (R, aDeg) => [R * Math.cos(aDeg * DEG), R * Math.sin(aDeg * DEG)];
+const cyl = (r, aDeg) => [Math.cos(aDeg * DEG) * r, 0, Math.sin(aDeg * DEG) * r];
+
+// ════════════════════════════════════════════════════════════════════════════════════════════════
+// 1. SUNLIT_WILDS — World-Tree Spire (~40 m, footprint ~20 m)
+// ════════════════════════════════════════════════════════════════════════════════════════════════
+export function buildLmWilds(lod) {
+  const p = P.wilds; const rnd = rng(4101);
+  const vcol = new ColourMesh(); const glow = new ColourMesh();
+  // mossy root mound
+  addLathe(vcol, { profile: [[7.8, 0], [7.4, 0.5], [6.2, 1.1], [4.6, 1.8], [3.8, 2.3]], sides: 12, colFn: (t, u) => vary(mixc(p.moss[0], p.stone[0], 0.25 + 0.35 * t + 0.2 * Math.sin(u * 18.8)), rnd, 0.08), capTop: true, capBottom: false });
+  // buttress roots ×8, 3 tapered segments each, reaching y=0 at radius 8.2
+  for (let i = 0; i < 8; i += 1) {
+    if (lod && i % 2 === 1) continue;
+    const a = i * 45 + 12 + (hash3(i, 2, 1) - 0.5) * 12;
+    const pts = [vadd([0, 4.6, 0], cyl(2.9, a)), vadd([0, 3.4, 0], cyl(4.6, a + 4)), vadd([0, 1.9, 0], cyl(6.3, a + 9)), vadd([0.02, 0.05, 0], cyl(8.1, a + 15))];
+    for (let j = 0; j < pts.length - 1; j += 1) addTaper(vcol, { a: pts[j], b: pts[j + 1], r0: 1.35 - j * 0.3, r1: 1.12 - j * 0.3, sides: 6, phase: i, color: vary(mixc(p.bark[j % 3], p.moss[0], j === 2 ? 0.45 : 0.12), rnd, 0.1), capStart: false, capEnd: false });
+  }
+  // trunk (twisted 10-gon lathe), bark banding
+  const prof = [[4.3, 0], [3.5, 3.2], [2.95, 8], [2.55, 13.5], [2.2, 19], [1.85, 24.5], [1.45, 29.5], [0.95, 33.5], [0.45, 36.5], [0.02, 38.5]];
+  addLathe(vcol, { profile: prof, sides: 10, rFn: (i) => i * 0.16, colFn: (t, u) => vary(mixc(p.bark[0], p.bark[2], 0.3 + 0.45 * t + 0.3 * Math.sin(u * 6.28 * 3 + t * 30)), rnd, 0.08), capTop: false, capBottom: false });
+  // bark ridge vines / buttress strips spiralling up the trunk
+  if (!lod) for (let i = 0; i < 7; i += 1) {
+    const a0 = i * 51.4; let prev = null;
+    for (let k = 0; k <= 7; k += 1) {
+      const y = 2.0 + k * 3.6; const rr = 4.25 - 0.092 * y + 0.15; const a = a0 + k * 13;
+      const pt = [Math.cos(a * DEG) * rr, y, Math.sin(a * DEG) * rr]; // follows slight spiral; profile twist approximated
+      if (prev) addTaper(vcol, { a: prev, b: pt, r0: 0.34, r1: 0.24, sides: 5, color: vary(mixc(p.barkRidge, p.moss[1], k > 5 ? 0.5 : 0.1), rnd, 0.1), capStart: k === 1, capEnd: false });
+      prev = pt;
+    }
+  }
+  // branch tiers with foliage clusters
+  const tiers = [[11.5, 6.2, 5], [16.5, 5.4, 5], [21.5, 4.6, 5], [26.5, 3.8, 4], [31.0, 2.9, 4]];
+  tiers.forEach(([ty, blen, nb], ti) => {
+    for (let i = 0; i < nb; i += 1) {
+      if (lod && i % 2 === 1) continue;
+      const a = ti * 37 + i * (360 / nb) + 14;
+      const trunkR = 4.3 - 0.092 * ty;
+      const p0 = [Math.cos(a * DEG) * trunkR * 0.7, ty, Math.sin(a * DEG) * trunkR * 0.7];
+      const p1 = [Math.cos(a * DEG) * (trunkR + blen * 0.45), ty + blen * 0.16, Math.sin(a * DEG) * (trunkR + blen * 0.45)];
+      const p2 = [Math.cos(a * DEG) * (trunkR + blen * 0.85), ty + blen * 0.42, Math.sin(a * DEG) * (trunkR + blen * 0.85)];
+      addTaper(vcol, { a: p0, b: p1, r0: 0.85 - ti * 0.07, r1: 0.58 - ti * 0.05, sides: 6, color: vary(p.bark[1], rnd, 0.1), capStart: false, capEnd: false });
+      addTaper(vcol, { a: p1, b: p2, r0: 0.58 - ti * 0.05, r1: 0.24, sides: 6, color: vary(p.bark[0], rnd, 0.1), capStart: false, capEnd: false });
+      // leaf cluster: 3 overlapping blobs
+      const lc = p.leaf[(ti + i) % 4];
+      addBlob(vcol, { center: [p2[0] * 0.96, p2[1] + 0.5, p2[2] * 0.96], radii: [2.25 - ti * 0.16, 1.35, 2.0 - ti * 0.12], seg: lod ? 5 : 7, rings: lod ? 3 : 4, color: vary(lc, rnd, 0.1), jitter: (sx, sy, sz) => 1 + 0.16 * Math.sin(sx * 4 + i) + 0.1 * Math.cos(sz * 3 + ti), rot: [0, a, 0] });
+      if (!lod) {
+        addBlob(vcol, { center: [p2[0] * 1.12 + 1.1, p2[1] + 0.05, p2[2] * 1.12 + 0.8], radii: [1.5, 0.95, 1.35], seg: 6, rings: 3, color: vary(p.leaf[(ti + i + 1) % 4], rnd, 0.1), rot: [0, a + 40, 0] });
+        addBlob(vcol, { center: [p2[0] * 1.02 - 1.0, p2[1] + 0.9, p2[2] * 1.02 - 0.9], radii: [1.6, 1.05, 1.4], seg: 6, rings: 3, color: vary(p.leaf[(ti + i + 2) % 4], rnd, 0.1), rot: [0, a - 30, 0] });
+      }
+      // hanging golden sun-orb (emissive) under outer branches
+      if (!lod && (i + ti) % 2 === 0) {
+        addTube(vcol, { points: [[p2[0], p2[1] - 0.1, p2[2]], [p2[0], p2[1] - 1.2, p2[2]]], radii: 0.04, sides: 4, color: p.vine, cap: false });
+        addBlob(glow, { center: [p2[0], p2[1] - 1.75, p2[2]], radii: [0.46, 0.58, 0.46], seg: 7, rings: 4, color: mixc(p.sun, p.sunHot, 0.5) });
+      }
+    }
+  });
+  // crown: large top canopy dome + spire tip
+  addBlob(vcol, { center: [0, 37.0, 0], radii: [4.6, 2.9, 4.6], seg: lod ? 6 : 9, rings: lod ? 4 : 5, color: vary(p.leaf[2], rnd, 0.08), jitter: (sx, sy, sz) => 1 + 0.14 * Math.sin(sx * 5) + 0.1 * Math.cos(sz * 4) });
+  if (!lod) for (let i = 0; i < 4; i += 1) { const a = i * 90 + 30; addBlob(vcol, { center: [Math.cos(a * DEG) * 3.3, 35.8, Math.sin(a * DEG) * 3.3], radii: [2.5, 1.7, 2.3], seg: 7, rings: 4, color: vary(p.leaf[(i + 1) % 4], rnd, 0.1) }); }
+  addSpike(vcol, { at: [0, 39.2, 0], dir: [0, 1, 0], len: 2.4, r: 0.42, sides: 6, color: mixc(p.bark[1], p.leaf[3], 0.4), cap: false });
+  addBlob(glow, { center: [0, 40.4, 0], radii: [0.55, 0.55, 0.55], seg: 8, rings: 5, color: p.sunHot });
+  // low ferns / shrubs ring around the mound
+  if (!lod) for (let i = 0; i < 10; i += 1) {
+    const a = i * 36 + 9; const [x, z] = pos(9.2, a);
+    addBlob(vcol, { center: [x, 0.45, z], radii: [1.3, 0.7, 1.0], seg: 6, rings: 3, color: vary(p.moss[i % 2], rnd, 0.1), rot: [0, a, 0] });
+  }
+  const colliders = [
+    { center: [0, 6, 0], size: [7.2, 12, 7.2], label: 'trunk' },
+    { center: [0, 0.8, -6.4], size: [3.6, 1.6, 3.6], label: 'root_mound' },
+    { center: [0, 0.8, 6.4], size: [3.6, 1.6, 3.6], label: 'root_mound' },
+    { center: [-6.4, 0.8, 0], size: [3.6, 1.6, 3.6], label: 'root_mound' },
+    { center: [6.4, 0.8, 0], size: [3.6, 1.6, 3.6], label: 'root_mound' },
+  ];
+  return { vcol, glow, colliders };
+}
+
+// ════════════════════════════════════════════════════════════════════════════════════════════════
+// 2. BASALT_CANYONS — Canyon Sentinel Spire (~46 m, footprint ~17 m)
+// ════════════════════════════════════════════════════════════════════════════════════════════════
+export function buildLmCanyons(lod) {
+  const p = P.canyons; const rnd = rng(4202);
+  const vcol = new ColourMesh(); const glow = new ColourMesh();
+  const strata = (t) => {
+    const band = Math.sin(t * 46 + 0.7) * 0.5 + 0.5;
+    const ochre = smooth(0.72, 0.9, band) * 0.75;
+    return vary(mixc(mixc(p.basalt[0], p.basalt[1], (Math.sin(t * 21) + 1) * 0.35), p.ochre[Math.floor(t * 37) % 3], ochre), rnd, 0.08);
+  };
+  // stepped sand/rock plinth
+  addLathe(vcol, { profile: [[7.4, 0], [7.0, 0.4], [6.2, 0.9], [5.0, 1.5], [4.2, 2.0]], sides: 9, colFn: (t) => vary(mixc(p.sand, p.basalt[2], 0.35 + 0.3 * t), rnd, 0.08), capTop: true, capBottom: false });
+  // 7 columns: [x, z, r, height, tiers, leanX, leanZ]
+  const cols = [
+    [0, 0, 3.5, 47.0, 4, 0, 0],
+    [-5.2, 1.8, 2.3, 31.0, 3, -0.6, 0.3],
+    [4.6, 3.2, 2.0, 26.0, 3, 0.5, 0.5],
+    [3.6, -4.8, 2.1, 23.0, 2, 0.4, -0.6],
+    [-3.4, -4.6, 1.8, 19.0, 2, -0.4, -0.5],
+    [-6.4, -1.6, 1.5, 15.0, 2, -0.7, -0.2],
+    [6.2, -1.4, 1.4, 13.0, 1, 0.7, -0.2],
+  ];
+  cols.forEach(([cx, cz, r, h, tiers, lx, lz], ci) => {
+    if (lod && ci > 3) return;
+    let y = 1.2; let ox = cx, oz = cz;
+    for (let t = 0; t < tiers; t += 1) {
+      const hh = h / tiers * (t === tiers - 1 ? 1.0 : 0.92); const rr = r * (1 - 0.085 * t);
+      const x = ox + lx * t * 0.6, z = oz + lz * t * 0.6;
+      addLathe(vcol, {
+        x, y, z, profile: [[rr, 0], [rr * 0.97, hh * 0.5], [rr * 0.93, hh - 0.12], [rr * 0.86, hh]], sides: 6, phase: (ci * 0.5 + t * 0.22),
+        colFn: (tt) => strata((y + tt * hh) / 47), capTop: true, capBottom: false,
+      });
+      // ochre band ring
+      addRing(vcol, { x, y: y + hh * 0.62, z, R: rr * 0.95, r: 0.1 + r * 0.025, sides: 6, tube: 4, color: vary(p.ochre[(ci + t) % 3], rnd, 0.08) });
+      y += hh; void ox; void oz;
+    }
+    // crown cap + horns on the taller columns
+    const topX = cx + lx * (tiers - 1) * 0.6, topZ = cz + lz * (tiers - 1) * 0.6, topR = r * (1 - 0.085 * (tiers - 1));
+    if (ci <= 2) {
+      for (const s of [-1, 1]) addSpike(vcol, { at: [topX + s * topR * 0.62, y - 0.05, topZ], dir: [s * 0.55 + lx * 0.3, 1, lz * 0.4], len: 2.4 + (ci === 0 ? 1.4 : 0.2), r: topR * 0.26, sides: 6, color: vary(ci === 0 ? p.horn : p.basalt[2], rnd, 0.08), cap: false });
+      addSpike(vcol, { at: [topX, y - 0.05, topZ], dir: [lx * 0.4, 1, lz * 0.4], len: 1.6 + (ci === 0 ? 1.8 : 0.4), r: topR * 0.42, sides: 6, color: vary(p.basaltTop, rnd, 0.08), cap: false });
+      if (ci === 0) {
+        // sentinel crown: glowing ochre beacon crystal ring around the tip
+        addCrystal(glow, { at: [0, 44.0, 0], dir: [0, 1, 0], len: 4.2, r: 0.7, sides: 6, colors: [hex('#c98a2a'), hex('#ffb84a'), hex('#ffd982'), hex('#fff2cc')] });
+        addRing(vcol, { x: 0, y: 41.5, z: 0, R: topR * 0.7, r: 0.2, sides: 6, tube: 4, color: p.iron });
+      }
+    }
+  });
+  // fallen column drums around the base + boulders
+  const drums = [[-8.6, 5.6, 1.7, 5.5, 68], [8.2, 6.4, 1.4, 4.2, -58], [9.0, -5.2, 1.3, 3.6, 118], [-7.8, -6.6, 1.5, 4.6, -128]];
+  for (const [dx, dz, dr, dl, yaw] of drums) {
+    if (lod && dz < 0) continue;
+    const nBefore = vcol.tris.length;
+    addLathe(vcol, { x: 0, y: 0, z: 0, profile: [[dr, 0], [dr * 0.97, dl * 0.5], [dr * 0.9, dl]], sides: 6, colFn: (t) => strata(t * 0.4 + 0.3), capTop: true, capBottom: true, rot: 0 });
+    // move last added faces: rotate around Y by yaw then lay on side and translate
+    const n = vcol.tris.length; const cnt = n - nBefore;
+    const M = eulerBasis([88, yaw, 0]);
+    for (let i = nBefore; i < n; i += 1) {
+      const t = vcol.tris[i];
+      t.v = t.v.map((pt) => { const q = applyBasis(M, [pt[0], pt[1], pt[2]]); return [q[0] + dx, Math.max(0, q[1] + dr * 0.92), q[2] + dz]; });
+      t.n = t.n.map((nn) => vnorm(applyBasis(M, nn)));
+    }
+  }
+  if (!lod) for (let i = 0; i < 9; i += 1) {
+    const a = i * 40 + 14; const [x, z] = pos(8.0 + (i % 2) * 0.9, a);
+    addRock(vcol, rnd, { x, z, rx: 1.2 + rnd() * 0.5, ry: 0.8 + rnd() * 0.4, rz: 1.0, color: vary(mixc(p.basalt[1], p.sand, 0.3), rnd, 0.1), seg: 6, rings: 3 });
+  }
+  // carved banner poles at the approach (+Z) with ochre pennants
+  if (!lod) for (const s of [-1, 1]) addBanner(vcol, { x: s * 5.2, y: 0.8, z: 7.8, h: 4.6, faceDeg: 0, cloth: p.ochre[1], trim: p.basalt[1], pole: p.iron, w: 1.0, clothLen: 2.2, gold: p.horn });
+  const colliders = cols.filter((_, i) => i <= 4).map(([cx, cz, r], i) => ({ center: [cx, 5, cz], size: [r * 1.8, 10, r * 1.8], label: `column_${i}` }))
+    .concat([{ center: [0, 2.0, 0], size: [11, 4, 11], label: 'plinth' }]);
+  return { vcol, glow, colliders };
+}
+
+// ════════════════════════════════════════════════════════════════════════════════════════════════
+// 3. CRYSTAL_HIGHLANDS — Highland Crystal Spire (~42 m, footprint ~15 m), cyan/violet glow
+// ════════════════════════════════════════════════════════════════════════════════════════════════
+export function buildLmCrystal(lod) {
+  const p = P.crystal; const rnd = rng(4303);
+  const vcol = new ColourMesh(); const glow = new ColourMesh();
+  // 3-tier octagonal stone plinth with rune inlays
+  const nSides = 8;
+  addLathe(vcol, { profile: [[6.3, 0], [6.1, 0.5], [5.5, 0.55], [5.5, 0.6], [5.4, 1.1], [4.7, 1.15], [4.6, 1.2], [4.6, 1.75], [3.9, 1.8]], sides: nSides, phase: 22.5 * DEG, colFn: (t, u) => vary(mixc(p.stone[1], p.stone[0], clamp01(t) + 0.12 * Math.sin(u * 25)), rnd, 0.08), capTop: true, capBottom: false });
+  // 8 standing rune stones around the middle tier
+  for (let i = 0; i < nSides; i += 1) {
+    if (lod && i % 2 === 1) continue;
+    const a = i * 45 + 22.5; const [x, z] = pos(5.55, a);
+    addBox(vcol, { center: [x, 1.9, z], size: [0.95, 2.1, 0.55], bevel: 0.09, color: vary(p.stone[i % 3], rnd, 0.08), basis: eulerBasis([(hash3(i, 1, 1) - 0.5) * 8, 90 - a, 0]) });
+    addBox(glow, { center: [x * 0.93, 2.05, z * 0.93], size: [0.18, 1.1, 0.22], bevel: 0.03, color: mixc(p.glowA, p.glowB, (i % 3) / 3), basis: eulerBasis([0, 90 - a, 0]) });
+    addBlob(vcol, { center: [x * 0.97, 3.0, z * 0.97], radii: [0.5, 0.22, 0.42], seg: 6, rings: 3, color: vary(p.moss, rnd, 0.1) });
+  }
+  // giant crystals: [at x, z, baseY, dir(tiltX?,yaw), len, r]
+  const cry = [
+    // main spire cluster (vcol outer)
+    { x: 0, z: 0, y: 1.8, dir: [0.05, 1, 0.02], len: 38.0, r: 3.1, c: p.crystal, sides: 6 },
+    { x: -2.3, z: 1.2, y: 1.8, dir: [-0.24, 1, 0.1], len: 22.0, r: 1.55, c: p.crystalViolet, sides: 6 },
+    { x: 2.4, z: 1.0, y: 1.8, dir: [0.26, 1, 0.08], len: 19.5, r: 1.35, c: p.crystal, sides: 6 },
+    { x: 1.4, z: -2.4, y: 1.8, dir: [0.12, 1, -0.26], len: 17.0, r: 1.25, c: p.crystalViolet, sides: 6 },
+    { x: -1.8, z: -2.0, y: 1.8, dir: [-0.2, 1, -0.22], len: 14.5, r: 1.1, c: p.crystal, sides: 5 },
+    { x: 3.6, z: -1.6, y: 1.8, dir: [0.46, 1, -0.2], len: 11.0, r: 0.95, c: p.crystal, sides: 5 },
+    { x: -3.7, z: -1.3, y: 1.8, dir: [-0.5, 1, -0.14], len: 10.0, r: 0.95, c: p.crystalViolet, sides: 5 },
+  ];
+  for (const [ci, k] of cry.entries()) {
+    if (lod && ci > 4) continue;
+    const cols = [k.c[0], k.c[1], k.c[2], k.c[3]];
+    addCrystal(vcol, { at: [k.x, k.y, k.z], dir: vnorm(k.dir), len: k.len, r: k.r, sides: k.sides, colors: cols, phase: ci * 0.7, taper: 0.72 });
+    // small collar crystals where the main crystal leaves the plinth
+    if (!lod) for (let s = 0; s < 3; s += 1) {
+      const a = ci * 47 + s * 120 + 20; const [dx, dz] = pos(k.r * 0.9, a);
+      addCrystal(vcol, { at: [k.x + dx, k.y, k.z + dz], dir: vnorm([dx * 0.9, 1.8, dz * 0.9]), len: 3.2 + s * 0.9, r: 0.45, sides: 5, colors: s % 2 ? cols : [p.crystalViolet[0], p.crystalViolet[1], p.crystalViolet[2], p.crystalViolet[3]], phase: s });
+    }
+  }
+  // inner glow crystals: shorter shards growing between the big ones (emissive cyan → violet)
+  const gl = [
+    { x: -0.4, z: 2.6, dir: [-0.1, 1, 0.3], len: 12.0, r: 0.95, c: p.glowA }, { x: 1.7, z: 2.6, dir: [0.3, 1, 0.28], len: 8.5, r: 0.75, c: p.glowB },
+    { x: -2.9, z: -0.6, dir: [-0.36, 1, -0.05], len: 8.0, r: 0.7, c: p.glowB }, { x: 0.2, z: -3.1, dir: [0.02, 1, -0.35], len: 9.0, r: 0.75, c: p.glowA },
+    { x: 3.0, z: 1.2, dir: [0.42, 1, 0.15], len: 6.0, r: 0.6, c: p.glowA },
+  ];
+  for (const [gi, k] of gl.entries()) {
+    if (lod && gi % 2 === 1) continue;
+    addCrystal(glow, { at: [k.x, 1.8, k.z], dir: vnorm(k.dir), len: k.len, r: k.r, sides: 5, colors: [k.c, mixc(k.c, p.beamC ?? hex('#ffffff'), 0.35), mixc(k.c, hex('#ffffff'), 0.6), k.c], phase: gi * 1.3, taper: 0.7 });
+  }
+  // small base crystals + rubble stones
+  if (!lod) for (let i = 0; i < 12; i += 1) {
+    const a = i * 30 + 8; const [x, z] = pos(4.2 + (i % 3) * 0.7, a);
+    addCrystal(vcol, { at: [x, 1.15, z], dir: vnorm([x * 0.35, 1.4, z * 0.35]), len: 1.6 + (i % 3) * 0.8, r: 0.36, sides: 5, colors: i % 2 ? p.crystal : p.crystalViolet, phase: i });
+  }
+  for (let i = 0; i < (lod ? 5 : 12); i += 1) {
+    const a = i * 30 + 4; const [x, z] = pos(6.4, a);
+    addRock(vcol, rnd, { x, z, rx: 0.75 + rnd() * 0.4, ry: 0.5, rz: 0.7, color: vary(p.stoneDark, rnd, 0.12), seg: 5, rings: 3 });
+  }
+  const colliders = [
+    { center: [0, 1.2, 0], size: [12.2, 2.4, 12.2], label: 'plinth' },
+    { center: [0, 9, 0], size: [6.4, 18, 6.4], label: 'crystal_cluster' },
+    { center: [-3.4, 6, 1.4], size: [3.2, 12, 3.2], label: 'crystal_shard' },
+    { center: [3.5, 6, 1.2], size: [3.2, 12, 3.2], label: 'crystal_shard' },
+    { center: [1.6, 6, -3.2], size: [3.0, 12, 3.0], label: 'crystal_shard' },
+  ];
+  return { vcol, glow, colliders };
+}
+
+// ════════════════════════════════════════════════════════════════════════════════════════════════
+// 4. ASH_RIFT — Ashen Rift Monolith: a 44 m cracked sword-monolith chained to the ground
+// ════════════════════════════════════════════════════════════════════════════════════════════════
+export function buildLmAsh(lod) {
+  const p = P.ash; const rnd = rng(4404);
+  const vcol = new ColourMesh(); const glow = new ColourMesh();
+  const TILT = -7; // lean back 7° (top toward -Z)
+  const M = eulerBasis([0, 0, 0]);
+  const blade = new ColourMesh();
+  // guard slabs (crossguard at y≈6.2) built around origin then tilted with the blade
+  addBox(blade, { center: [0, 6.0, 0], size: [11.2, 1.9, 2.2], bevel: 0.24, color: (f) => (f.axis === 1 && f.s === 1 ? mixc(p.blade[1], p.ash, 0.35) : vary(p.blade[0], rnd, 0.06)) });
+  for (const s of [-1, 1]) {
+    addBox(blade, { center: [s * 5.9, 6.0, 0], size: [1.5, 3.0, 2.6], bevel: 0.22, color: p.blade[1] });
+    addSpike(blade, { at: [s * 6.4, 6.2, 0], dir: [s * 0.75, 0.65, 0], len: 3.2, r: 0.55, sides: 6, color: p.blade[2], cap: false });
+    addSpike(blade, { at: [s * 5.3, 5.2, 0], dir: [s * 0.25, -1, 0], len: 1.7, r: 0.34, sides: 5, color: p.blade[1], cap: false });
+  }
+  // blade: 6-sided lathe flattened in Z (scale z after build) with jagged nicks
+  const bm = new ColourMesh();
+  addLathe(bm, {
+    profile: [[2.35, 0], [2.5, 4.0], [2.35, 12.0], [2.1, 20.0], [1.85, 28.0], [1.5, 35.0], [1.05, 40.0], [0.55, 43.0]], sides: 6, phase: 30 * DEG,
+    colFn: (t, u) => vary(mixc(p.blade[0], p.blade[2], 0.15 + 0.6 * t + 0.25 * Math.sin(u * 6.28 * 3 + t * 24)), rnd, 0.08), capTop: true, capBottom: true,
+  });
+  // squash to a blade cross-section (X wide, Z thin) and stack on the guard, then tilt
+  const bl = new ColourMesh();
+  for (const t of bm.tris) bl.tris.push({ v: t.v.map((q) => [q[0] * 1.15, q[1] + 6.8, q[2] * 0.42]), n: t.n.map((nn) => vnorm([nn[0] * 0.42, nn[1], nn[2] * 1.15])), c: t.c });
+  // fuller groove (dark strip both faces) + rune glow strips
+  for (const s of [-1, 1]) {
+    addBox(bl, { center: [0, 24.5, s * 0.62], size: [0.78, 23.0, 0.3], bevel: 0.07, color: p.char, basis: eulerBasis([0, 0, 0]) });
+    // rune glyphs: 5 glowing bars along the fuller
+    for (let g = 0; g < 5; g += 1) {
+      if (lod && g % 2 === 1) continue;
+      const gy = 14.5 + g * 4.6;
+      addBox(glow, { center: [0, gy, s * 0.82], size: [g % 2 ? 0.28 : 0.5, 1.5 + (g % 3) * 0.4, 0.1], bevel: 0.02, color: mixc(p.ember, p.emberHot, 0.35 + 0.1 * g) });
+    }
+  }
+  // broken tip: jagged crown shards
+  addSpike(bl, { at: [0, 49.6, 0], dir: [0.04, 1, -0.02], len: 2.2, r: 0.95, sides: 5, color: p.blade[2], cap: false });
+  for (const s of [-1, 1]) addSpike(bl, { at: [s * 0.8, 48.6, 0], dir: [s * 0.55, 1, 0.1], len: 1.6, r: 0.42, sides: 5, color: p.blade[1], cap: false });
+  // jagged edge nicks: 6 sharp shards along the blade edges
+  for (let k = 0; k < 6; k += 1) {
+    const s = k % 2 ? 1 : -1; const y = 14 + k * 5.4; const w = 2.5 - y * 0.028;
+    addSpike(bl, { at: [s * w * 0.86, y, 0], dir: [s * 0.8, 0.55, 0], len: 1.1, r: 0.34, sides: 4, color: p.blade[2], cap: false });
+  }
+  // apply tilt about pivot (0, 0, 0) and add to vcol
+  const TL = eulerBasis([TILT, 0, 0]);
+  const tf = (q) => applyBasis(TL, q);
+  const addT = (dst, src) => { for (const t of src.tris) dst.tris.push({ v: t.v.map(tf), n: t.n.map((nn) => vnorm(tf(nn))), c: t.c }); };
+  addT(vcol, blade); addT(vcol, bl);
+  // glowing seams along the blade edges near the guard (emissive thin wedges)
+  if (!lod) for (const s of [-1, 1]) for (let g = 0; g < 3; g += 1) {
+    const y = 10 + g * 6.5;
+    addTaper(glow, { a: tf([s * (2.3 - y * 0.02), y, 0.15]), b: tf([s * (2.0 - y * 0.02), y + 3.2, 0.15]), r0: 0.12, r1: 0.04, sides: 4, color: mixc(p.ember, p.emberHot, 0.3 + g * 0.15) });
+  }
+  // crater hole / base mound
+  addLathe(vcol, { profile: [[8.4, 0], [8.0, 0.5], [6.6, 1.0], [4.6, 1.5], [2.8, 2.3], [0.5, 2.6]], sides: 12, colFn: (t, u) => vary(mixc(p.ash, p.obsidian[1], 0.3 + 0.45 * t + 0.2 * Math.sin(u * 18.8)), rnd, 0.1), capTop: true, capBottom: false });
+  addLathe(glow, { x: 0, z: 0, profile: [[2.6, 2.42], [2.2, 2.6], [0.0, 2.72]], sides: 9, colFn: (t) => mixc(p.ember, p.emberHot, 0.25 + 0.4 * t), capTop: false, capBottom: false });
+  // 4 ground anchor obelisks + chains to the blade (emissive-free iron tubes)
+  for (let i = 0; i < 4; i += 1) {
+    const a = i * 90 + 45; const [x, z] = pos(9.4, a);
+    addLathe(vcol, { x, z, profile: [[1.15, 0], [0.95, 0.5], [0.72, 2.6], [0.5, 3.5], [0.02, 4.4]], sides: 5, phase: i, colFn: (t) => vary(mixc(p.obsidian[1], p.obsidianHi, 0.3 * t), rnd, 0.1), capTop: false, capBottom: false });
+    addBox(vcol, { center: [x, 2.2, z], size: [1.35, 0.45, 1.35], bevel: 0.09, color: p.ironHi, basis: eulerBasis([0, 45 + i * 90, 0]) });
+    if (!lod || i % 2 === 0) {
+      const anchor = [x * 0.62, 3.6, z * 0.62];
+      const top = tf([i % 2 ? 1.6 : -1.6, 24.0 + i * 2.5, 0]);
+      const mid = vlerp(anchor, top, 0.5); mid[1] -= 3.0;
+      const pts = []; for (let k = 0; k <= 6; k += 1) { const t = k / 6; const q = vlerp(vlerp(anchor, mid, t), vlerp(mid, top, t), t); pts.push(q); }
+      addTube(vcol, { points: pts, radii: 0.13, sides: 5, color: vary(p.iron, rnd, 0.12), colorFn: (l) => vary(l % 2 ? p.ironHi : p.iron, rnd, 0.12), cap: false });
+    }
+  }
+  // obsidian shards and charred rocks at base
+  for (let i = 0; i < (lod ? 6 : 14); i += 1) {
+    const a = i * 25.7 + 12; const rr = 6.2 + (i % 3) * 1.4; const [x, z] = pos(rr, a); const h = 1.4 + (i % 4) * 0.9;
+    addTaper(vcol, { a: [x, 0.4, z], b: [x + (hash3(i, 2, 1) - 0.5) * 1.2, 0.4 + h, z + (hash3(i, 3, 2) - 0.5) * 1.2], r0: 0.55, r1: 0.04, sides: 5, phase: i, color: vary(p.obsidian[2], rnd, 0.12) });
+  }
+  const colliders = [
+    { center: [0, 2, 0], size: [13.0, 4.0, 13.0], label: 'crater_base' },
+    { center: [0, 9, -1.2], size: [4.4, 14, 4.4], label: 'blade_lower' },
+    { center: [0, 22, -3.6], size: [3.6, 12, 3.6], label: 'blade_mid' },
+    { center: [0, 11.5, 0], size: [12.4, 5.0, 4.6], label: 'crossguard' },
+    ...[[0, 45], [1, 135], [2, 225], [3, 315]].map(([i, a]) => { const [x, z] = pos(9.4, a); return { center: [x, 2.2, z], size: [2.0, 4.4, 2.0], label: `anchor_${i}` }; }),
+  ];
+  return { vcol, glow, colliders };
+}
+
+// ════════════════════════════════════════════════════════════════════════════════════════════════
+// 5. WAYPOINT LIGHT PILLAR (~35 m beam, cyan emissive; footprint ~5 m)
+// ════════════════════════════════════════════════════════════════════════════════════════════════
+export function buildWaypoint(lod) {
+  const p = P.waypoint; const rnd = rng(4505);
+  const vcol = new ColourMesh(); const glow = new ColourMesh();
+  // 2-step octagonal dais
+  addLathe(vcol, { profile: [[2.7, 0], [2.6, 0.22], [2.3, 0.25], [2.25, 0.48], [1.9, 0.52], [1.8, 0.6]], sides: 8, phase: 22.5 * DEG, colFn: (t, u) => vary(mixc(p.stone[1], p.stone[0], 0.4 + 0.3 * Math.sin(u * 25) + 0.3 * t), rnd, 0.06), capTop: true, capBottom: false });
+  // inlaid glow ring on the dais top
+  addRing(glow, { x: 0, y: 0.56, z: 0, R: 1.55, r: 0.075, sides: 16, tube: 5, color: p.beam });
+  // 4 stone pylon stones with bronze collars + glow inlays (at diagonals so approach is clear)
+  for (let i = 0; i < 4; i += 1) {
+    const a = i * 90 + 45; const [x, z] = pos(1.85, a);
+    addBox(vcol, { center: [x, 1.15, z], size: [0.62, 1.3, 0.62], bevel: 0.08, color: vary(p.stone[i % 3], rnd, 0.06), basis: eulerBasis([0, 45 + i * 90, 0]) });
+    addBox(vcol, { center: [x, 1.86, z], size: [0.74, 0.16, 0.74], bevel: 0.04, color: p.bronze, basis: eulerBasis([0, 45 + i * 90, 0]) });
+    addSpike(vcol, { at: [x, 1.94, z], dir: [0, 1, 0], len: 0.72, r: 0.22, sides: 5, color: p.bronzeHi, cap: false });
+    addBox(glow, { center: [x * 0.9, 1.15, z * 0.9], size: [0.14, 0.7, 0.14], bevel: 0.02, color: p.beam });
+  }
+  // central emitter: bronze brazier pedestal + glowing crystal core
+  addLathe(vcol, { profile: [[0.95, 0.5], [0.8, 0.8], [0.55, 1.2], [0.95, 1.55], [1.08, 1.8], [0.95, 1.86], [0.6, 1.6]], sides: 8, colFn: (t) => vary(mixc(p.bronze, p.bronzeHi, 0.25 + 0.5 * t), rnd, 0.06), capTop: false, capBottom: false });
+  addRing(vcol, { x: 0, y: 1.3, z: 0, R: 0.66, r: 0.09, sides: 8, tube: 4, color: p.bronzeHi });
+  addCrystal(glow, { at: [0, 1.55, 0], dir: [0, 1, 0], len: 2.4, r: 0.52, sides: 6, colors: [p.blue, p.beam, hex('#d8f7ff'), hex('#ffffff')], phase: 0.3 });
+  // THE BEAM: emissive faceted column 1.6 → 34 m, bright core + soft outer sheath
+  addLathe(glow, {
+    profile: [[0.62, 1.7], [0.56, 4.0], [0.5, 12.0], [0.46, 20.0], [0.42, 27.0], [0.34, 32.0], [0.05, 34.5]], sides: 8, phase: 22.5 * DEG,
+    colFn: (t) => vary(mixc(mixc(p.beam, p.beamHot, 0.4), p.blue, clamp01(t * 0.7)), rnd, 0.04), capTop: false, capBottom: false,
+  });
+  addLathe(glow, { profile: [[0.24, 2.2], [0.22, 10.0], [0.2, 24.0], [0.12, 32.5], [0.02, 34.0]], sides: 6, colFn: () => p.beamCore, capTop: false, capBottom: false });
+  // 3 floating bronze halo rings + 4 rising shards around the beam
+  const halo = [[6.5, 1.25], [13.5, 1.05], [21.0, 0.85]];
+  for (const [hy, hr] of halo) {
+    if (lod && hy > 10) continue;
+    addRing(vcol, { x: 0, y: hy, z: 0, R: hr, r: 0.1, sides: 10, tube: 5, color: p.bronzeHi });
+    if (!lod) for (let k = 0; k < 4; k += 1) {
+      const a = k * 90 + hy * 9; const [sx, sz] = pos(hr, a);
+      addCrystal(glow, { at: [sx, hy - 0.38, sz], dir: [0, 1, 0], len: 0.76, r: 0.13, sides: 5, colors: [p.blue, p.beam, p.beamHot, p.beamCore], phase: k });
+    }
+  }
+  if (!lod) for (let k = 0; k < 4; k += 1) {
+    const a = k * 90 + 20; const [sx, sz] = pos(1.4, a);
+    addCrystal(glow, { at: [sx, 0.6, sz], dir: vnorm([sx * 0.3, 1, sz * 0.3]), len: 1.4 + k * 0.15, r: 0.3, sides: 5, colors: [p.blue, p.beam, p.beamHot, p.beamCore], phase: k * 0.8 });
+  }
+  // corner stones at the dais feet
+  for (let i = 0; i < 4; i += 1) { const a = i * 90 + 8; const [x, z] = pos(2.95, a); addRock(vcol, rnd, { x, z, rx: 0.42, ry: 0.3, rz: 0.38, color: vary(p.stoneDark, rnd, 0.1), seg: 5, rings: 3 }); }
+  const colliders = [
+    { center: [0, 0.6, 0], size: [3.8, 1.2, 3.8], label: 'dais' },
+    { center: [0, 2.0, 0], size: [1.4, 2.4, 1.4], label: 'emitter' },
+    ...[0, 1, 2, 3].map((i) => { const a = i * 90 + 45; const [x, z] = pos(1.85, a); return { center: [x, 1.2, z], size: [0.9, 2.4, 0.9], label: `pylon_${i}` }; }),
+  ];
+  return { vcol, glow, colliders };
+}
+
+// ════════════════════════════════════════════════════════════════════════════════════════════════
+const DEFS = {
+  wilds: {
+    id: 'lm_sunlit_wilds', rootName: 'LmSunlitWilds', kind: 'region_landmark', name: 'World-Tree Spire (SUNLIT_WILDS)', build: buildLmWilds, budget: 30000, lodDist: 260,
+    glowEmissive: [1.0, 0.72, 0.26],
+    meta: { region_tag: 'SUNLIT_WILDS', landmark_type: 'giant_tree_spire', footprint: { width: 20.0, depth: 20.0, note: 'root mound radius ~8 m, canopy radius ~10 m' }, silhouette_note: 'twisted trunk flaring into 5 tiers of leaf clusters with golden hanging orbs and a glowing crown; green + gold from the air' },
+  },
+  canyons: {
+    id: 'lm_basalt_canyons', rootName: 'LmBasaltCanyons', kind: 'region_landmark', name: 'Canyon Sentinel Spire (BASALT_CANYONS)', build: buildLmCanyons, budget: 22000, lodDist: 260,
+    glowEmissive: [1.0, 0.62, 0.24],
+    meta: { region_tag: 'BASALT_CANYONS', landmark_type: 'basalt_column_cluster', footprint: { width: 17.0, depth: 17.0, note: 'stepped plinth radius ~7.4 m, 7 columns, fallen drums out to r 10 m' }, silhouette_note: '47 m hexagonal basalt column with two horned crowns, flanked by 6 shorter columns with ochre strata; amber beacon crystal at the tip' },
+  },
+  crystal: {
+    id: 'lm_crystal_highlands', rootName: 'LmCrystalHighlands', kind: 'region_landmark', name: 'Highland Crystal Spire (CRYSTAL_HIGHLANDS)', build: buildLmCrystal, budget: 16000, lodDist: 260,
+    glowEmissive: [0.32, 0.78, 1.0],
+    meta: { region_tag: 'CRYSTAL_HIGHLANDS', landmark_type: 'crystal_spire', footprint: { width: 15.0, depth: 15.0, note: 'octagonal plinth radius 6.3 m + rune stones' }, silhouette_note: 'octagonal rune-stone plinth with a 40 m cyan/violet crystal fan; emissive inner shards and rune inlays (cyan glow)' },
+  },
+  ash: {
+    id: 'lm_ash_rift', rootName: 'LmAshRift', kind: 'region_landmark', name: 'Ashen Rift Monolith (ASH_RIFT)', build: buildLmAsh, budget: 22000, lodDist: 260,
+    glowEmissive: [1.0, 0.5, 0.2],
+    meta: { region_tag: 'ASH_RIFT', landmark_type: 'sword_monolith', footprint: { width: 19.0, depth: 19.0, note: 'crater mound radius 8.4 m, 4 anchor obelisks at r 9.4 m' }, silhouette_note: '44 m tilted colossal sword-monolith with 12 m crossguard, glowing orange rune fuller and 4 chains anchored to obelisks; charred obsidian + ember' },
+  },
+  waypoint: {
+    id: 'waypoint_light_pillar', rootName: 'WaypointLightPillar', kind: 'waypoint_marker', name: 'Waypoint Light Pillar', build: buildWaypoint, budget: 9000, lodDist: 220,
+    glowEmissive: [0.38, 0.86, 1.0],
+    meta: { region_tag: 'any', landmark_type: 'waypoint_beam', footprint: { width: 5.9, depth: 5.9, note: 'octagonal dais radius 2.7 m; beam is collision-free' }, beam: { radius_m: 0.62, height_m: 34.5, colour: 'cyan #7fe6ff (emissive factor [0.38, 0.86, 1.0])', note: 'emissive column, additive halo optional in engine' }, silhouette_note: 'bronze-and-stone dais, emissive crystal emitter, 34.5 m cyan light beam with 3 floating bronze halo rings' },
+  },
+};
+
+export async function run(which = 'all') {
+  const out = [];
+  for (const [key, d] of Object.entries(DEFS)) {
+    if (which !== 'all' && which !== key) continue;
+    const r = await emitAsset({ ...d, generator: `aether f2-world-b build_landmarks (${key})` });
+    out.push(r); reportRow(r, d.budget);
+  }
+  return out;
+}
+
+if (import.meta.url === `file:///${process.argv[1].replace(/\\/g, '/')}`) {
+  run(process.argv[2] || 'all').catch((e) => { console.error(e); process.exit(1); });
+}

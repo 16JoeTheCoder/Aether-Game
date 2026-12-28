@@ -255,14 +255,15 @@ ${cols}`;
  * Build → write LOD0/LOD1 GLBs, layer-1 copies, Godot scene, metadata JSON.
  * build(lod:boolean) → { vcol: ColourMesh, glow?: ColourMesh, colliders: [{center:[x,y,z], size:[w,h,d], label?}] }
  */
-export async function emitAsset({ id, rootName, kind, name, build, meta = {}, budget = 60000, lodDist = 60, generator = 'aether f2-world-b', emit = true }) {
+export async function emitAsset({ id, rootName, kind, name, build, meta = {}, budget = 60000, lodDist = 60, generator = 'aether f2-world-b', glowEmissive = null }) {
   const l1 = path.join(L1_ROOT, id); const godot = path.join(GODOT_ROOT, id);
   fs.mkdirSync(l1, { recursive: true }); fs.mkdirSync(godot, { recursive: true });
+  const matGlow = glowEmissive ? { ...MAT_GLOW, emissive: glowEmissive } : MAT_GLOW;
   const snap = (m) => { for (const t of m.tris) for (const p of t.v) if (p[1] < 0) p[1] = 0; };
   const a = build(false);
   snap(a.vcol); if (a.glow) snap(a.glow);
   const parts0 = [{ name: rootName, mesh: a.vcol, mat: MAT_VCOL }];
-  if (a.glow && a.glow.tris.length) parts0.push({ name: `${rootName}_glow`, mesh: a.glow, mat: MAT_GLOW });
+  if (a.glow && a.glow.tris.length) parts0.push({ name: `${rootName}_glow`, mesh: a.glow, mat: matGlow });
   const lod0 = path.join(godot, `${id}_lod0.glb`);
   writeGlbEx(lod0, parts0, { generator });
   fs.copyFileSync(lod0, path.join(l1, `${id}_lod0.glb`));
@@ -271,7 +272,7 @@ export async function emitAsset({ id, rootName, kind, name, build, meta = {}, bu
   LOD.simple = true; const b = build(true); LOD.simple = false;
   snap(b.vcol); if (b.glow) snap(b.glow);
   const parts1 = [{ name: rootName, mesh: b.vcol, mat: MAT_VCOL }];
-  if (b.glow && b.glow.tris.length) parts1.push({ name: `${rootName}_glow`, mesh: b.glow, mat: MAT_GLOW });
+  if (b.glow && b.glow.tris.length) parts1.push({ name: `${rootName}_glow`, mesh: b.glow, mat: matGlow });
   const raw1 = path.join(l1, `${id}_lod1_raw.glb`);
   writeGlbEx(raw1, parts1, { generator: `${generator} LOD1` });
   const lod1 = path.join(godot, `${id}_lod1.glb`);
@@ -303,6 +304,7 @@ export async function emitAsset({ id, rootName, kind, name, build, meta = {}, bu
     bounds_min: bounds.min.map((v) => +v.toFixed(3)),
     bounds_max: bounds.max.map((v) => +v.toFixed(3)),
     size: size.map((v) => +v.toFixed(2)),
+    ...(glowEmissive ? { glow_emissive_factor: glowEmissive, glow_material: matGlow.name } : {}),
     ...meta,
     colliders,
   };

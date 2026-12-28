@@ -1,0 +1,115 @@
+{
+  "asset_id": "lm_crystal_highlands",
+  "name": "Highland Crystal Spire (CRYSTAL_HIGHLANDS)",
+  "kind": "region_landmark",
+  "units": "metres, +Y up, +Z = entrance / approach side",
+  "pivot": "ground plane (y = 0) at footprint centre",
+  "scene": "res://assets/models/pairs/f2-world-b/lm_crystal_highlands/lm_crystal_highlands.tscn",
+  "glb_lod0": "res://assets/models/pairs/f2-world-b/lm_crystal_highlands/lm_crystal_highlands_lod0.glb",
+  "glb_lod1": "res://assets/models/pairs/f2-world-b/lm_crystal_highlands/lm_crystal_highlands_lod1.glb",
+  "lod1_begin_distance_m": 260,
+  "lod0_triangles": 2098,
+  "lod1_triangles": 365,
+  "triangle_budget_lod0": 16000,
+  "bounds_min": [
+    -8.137,
+    0,
+    -7.607
+  ],
+  "bounds_max": [
+    8.123,
+    39.745,
+    7.607
+  ],
+  "size": [
+    16.26,
+    39.75,
+    15.21
+  ],
+  "glow_emissive_factor": [
+    0.32,
+    0.78,
+    1
+  ],
+  "glow_material": "world_glow",
+  "region_tag": "CRYSTAL_HIGHLANDS",
+  "landmark_type": "crystal_spire",
+  "footprint": {
+    "width": 15,
+    "depth": 15,
+    "note": "octagonal plinth radius 6.3 m + rune stones"
+  },
+  "silhouette_note": "octagonal rune-stone plinth with a 40 m cyan/violet crystal fan; emissive inner shards and rune inlays (cyan glow)",
+  "colliders": [
+    {
+      "type": "box",
+      "center": [
+        0,
+        1.2,
+        0
+      ],
+      "size": [
+        12.2,
+        2.4,
+        12.2
+      ],
+      "label": "plinth"
+    },
+    {
+      "type": "box",
+      "center": [
+        0,
+        9,
+        0
+      ],
+      "size": [
+        6.4,
+        18,
+        6.4
+      ],
+      "label": "crystal_cluster"
+    },
+    {
+      "type": "box",
+      "center": [
+        -3.4,
+        6,
+        1.4
+      ],
+      "size": [
+        3.2,
+        12,
+        3.2
+      ],
+      "label": "crystal_shard"
+    },
+    {
+      "type": "box",
+      "center": [
+        3.5,
+        6,
+        1.2
+      ],
+      "size": [
+        3.2,
+        12,
+        3.2
+      ],
+      "label": "crystal_shard"
+    },
+    {
+      "type": "box",
+      "center": [
+        1.6,
+        6,
+        -3.2
+      ],
+      "size": [
+        3,
+        12,
+        3
+      ],
+      "label": "crystal_shard"
+    }
+  ]
+}

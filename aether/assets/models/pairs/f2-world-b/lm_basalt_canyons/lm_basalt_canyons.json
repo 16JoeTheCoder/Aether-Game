@@ -1,0 +1,129 @@
+{
+  "asset_id": "lm_basalt_canyons",
+  "name": "Canyon Sentinel Spire (BASALT_CANYONS)",
+  "kind": "region_landmark",
+  "units": "metres, +Y up, +Z = entrance / approach side",
+  "pivot": "ground plane (y = 0) at footprint centre",
+  "scene": "res://assets/models/pairs/f2-world-b/lm_basalt_canyons/lm_basalt_canyons.tscn",
+  "glb_lod0": "res://assets/models/pairs/f2-world-b/lm_basalt_canyons/lm_basalt_canyons_lod0.glb",
+  "glb_lod1": "res://assets/models/pairs/f2-world-b/lm_basalt_canyons/lm_basalt_canyons_lod1.glb",
+  "lod1_begin_distance_m": 260,
+  "lod0_triangles": 2257,
+  "lod1_triangles": 1199,
+  "triangle_budget_lod0": 22000,
+  "bounds_min": [
+    -12.254,
+    0,
+    -10.494
+  ],
+  "bounds_max": [
+    12.726,
+    48.73,
+    9.693
+  ],
+  "size": [
+    24.98,
+    48.73,
+    20.19
+  ],
+  "glow_emissive_factor": [
+    1,
+    0.62,
+    0.24
+  ],
+  "glow_material": "world_glow",
+  "region_tag": "BASALT_CANYONS",
+  "landmark_type": "basalt_column_cluster",
+  "footprint": {
+    "width": 17,
+    "depth": 17,
+    "note": "stepped plinth radius ~7.4 m, 7 columns, fallen drums out to r 10 m"
+  },
+  "silhouette_note": "47 m hexagonal basalt column with two horned crowns, flanked by 6 shorter columns with ochre strata; amber beacon crystal at the tip",
+  "colliders": [
+    {
+      "type": "box",
+      "center": [
+        0,
+        5,
+        0
+      ],
+      "size": [
+        6.3,
+        10,
+        6.3
+      ],
+      "label": "column_0"
+    },
+    {
+      "type": "box",
+      "center": [
+        -5.2,
+        5,
+        1.8
+      ],
+      "size": [
+        4.14,
+        10,
+        4.14
+      ],
+      "label": "column_1"
+    },
+    {
+      "type": "box",
+      "center": [
+        4.6,
+        5,
+        3.2
+      ],
+      "size": [
+        3.6,
+        10,
+        3.6
+      ],
+      "label": "column_2"
+    },
+    {
+      "type": "box",
+      "center": [
+        3.6,
+        5,
+        -4.8
+      ],
+      "size": [
+        3.78,
+        10,
+        3.78
+      ],
+      "label": "column_3"
+    },
+    {
+      "type": "box",
+      "center": [
+        -3.4,
+        5,
+        -4.6
+      ],
+      "size": [
+        3.24,
+        10,
+        3.24
+      ],
+      "label": "column_4"
+    },
+    {
+      "type": "box",
+      "center": [
+        0,
+        2,
+        0
+      ],
+      "size": [
+        11,
+        4,
+        11
+      ],
+      "label": "plinth"
+    }
+  ]
+}
