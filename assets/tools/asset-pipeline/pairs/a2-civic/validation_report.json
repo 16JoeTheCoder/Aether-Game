@@ -1,6 +1,6 @@
 {
   "pair": "a2-civic",
-  "checked_at": "2026-12-28T05:53:40.171Z",
+  "checked_at": "2026-12-28T12:02:58.101Z",
   "assets": {
     "elder_hall": {
       "asset_id": "elder_hall",
@@ -11,30 +11,30 @@
       "triangle_budget": 18000,
       "states": {
         "under_construction": {
-          "triangles_lod0": 12619,
-          "triangles_lod1": 3334,
+          "triangles_lod0": 12421,
+          "triangles_lod1": 3342,
           "height": 8.36,
           "colliders": 6,
           "checks_failed": 0
         },
         "intact": {
-          "triangles_lod0": 17851,
-          "triangles_lod1": 4687,
-          "height": 11.41,
+          "triangles_lod0": 17957,
+          "triangles_lod1": 4703,
+          "height": 11.47,
           "colliders": 5,
           "checks_failed": 0
         },
         "damaged": {
-          "triangles_lod0": 17714,
-          "triangles_lod1": 4598,
-          "height": 11.41,
+          "triangles_lod0": 17788,
+          "triangles_lod1": 4626,
+          "height": 11.47,
           "colliders": 6,
           "checks_failed": 0
         },
         "destroyed": {
-          "triangles_lod0": 9507,
-          "triangles_lod1": 2061,
-          "height": 6.11,
+          "triangles_lod0": 9528,
+          "triangles_lod1": 1892,
+          "height": 4.49,
           "colliders": 5,
           "checks_failed": 0
         }
@@ -57,23 +57,23 @@
           "checks_failed": 0
         },
         "intact": {
-          "triangles_lod0": 14798,
-          "triangles_lod1": 3644,
+          "triangles_lod0": 14966,
+          "triangles_lod1": 3692,
           "height": 8.19,
           "colliders": 5,
           "checks_failed": 0
         },
         "damaged": {
-          "triangles_lod0": 11997,
-          "triangles_lod1": 3115,
+          "triangles_lod0": 11819,
+          "triangles_lod1": 3183,
           "height": 8.19,
           "colliders": 7,
           "checks_failed": 0
         },
         "destroyed": {
-          "triangles_lod0": 6897,
-          "triangles_lod1": 1497,
-          "height": 5.09,
+          "triangles_lod0": 7785,
+          "triangles_lod1": 1533,
+          "height": 4.93,
           "colliders": 5,
           "checks_failed": 0
         }
@@ -96,23 +96,23 @@
           "checks_failed": 0
         },
         "intact": {
-          "triangles_lod0": 17604,
+          "triangles_lod0": 17632,
           "triangles_lod1": 5633,
           "height": 11.32,
           "colliders": 5,
           "checks_failed": 0
         },
         "damaged": {
-          "triangles_lod0": 17745,
-          "triangles_lod1": 5425,
+          "triangles_lod0": 17709,
+          "triangles_lod1": 5437,
           "height": 11.32,
           "colliders": 6,
           "checks_failed": 0
         },
         "destroyed": {
-          "triangles_lod0": 8511,
-          "triangles_lod1": 1811,
-          "height": 8.58,
+          "triangles_lod0": 9012,
+          "triangles_lod1": 1733,
+          "height": 5.84,
           "colliders": 5,
           "checks_failed": 0
         }

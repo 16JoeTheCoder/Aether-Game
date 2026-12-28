@@ -15,6 +15,7 @@ import {
   roofSurfaceY, buildChimneyTop, addGlassPane, buildFlowerBox, buildLantern, addBarrel, addBench, addWoodPile, addPot, addRubblePile, addAtticShade,
   addPlankDoor, addHangingSign, addAwning, addHerbBed, addHerbBundle, addSack, addTable, addStool, addLadder, addScaffold, addTimberStack, addBlockStack,
   addNoticeBoard, addRoundKiln, addBanner, addWallShield, addBelfry, addQuoins, emitAsset, addKit, localPt,
+  addCollapsedRoof, addKitClipped, addFallenPlankDoor, destroyedScorch, destroyedGrade,
 } from './lib_civic_parts.mjs';
 
 const ASSET_ID = 'elder_hall';
@@ -289,7 +290,9 @@ function buildDamaged() {
 function buildDestroyed() {
   const mesh = new ColourMesh();
   const rnd = rng(1303);
-  const tint = kitColor(L, (col) => mixc(col, P.char, 0.45));
+  const EPIC = [[2.7, wallTop + 2.2, -1.3], [3.0, 1.4, -2.0]];
+  const tint = kitColor(L, destroyedScorch(EPIC));
+  const gradeC = destroyedGrade(EPIC);
   const K = (name, place, extra = {}) => addKitLod(mesh, name, place, extra, tint);
   const charC = (c, k = 0.7) => mixc(vary(c, rnd, 0.08), P.char, k);
 
@@ -308,8 +311,8 @@ function buildDestroyed() {
   });
   mark(mesh, 'plinth');
 
-  // wall stubs: pack wall panels cut by a noise height field (front door jambs, left wall runs, back-left)
-  const stub = (name, place, hFn) => addKit(mesh, name, place, { colorFn: tint, filter: (c) => c[1] < floorY + hFn(c[0], c[2]) });
+  // wall stubs: pack wall panels clipped geometrically along the same noise height field (ragged broken tops)
+  const stub = (name, place, hFn) => addKitClipped(mesh, name, place, tint, (x, z) => floorY + hFn(x, z));
   stub('Wall_Plaster_Window_Wide_Round', WF(-2), (x, z) => 1.85 + 1.15 * smooth(-3.2, -0.6, x) + 0.35 * (hash3(x * 2.1, 1, z) - 0.5));
   stub('Wall_Plaster_Door_Round', WF(0), (x, z) => 2.35 - 1.7 * smooth(-0.2, 0.95, x) + 0.3 * (hash3(x * 2.3, 2, z) - 0.5));
   stub('Wall_UnevenBrick_Straight', WR(4), (x, z) => 1.45 - 0.95 * smooth(3.7, 4.9, z) + 0.3 * (hash3(x * 2.5, 3, z) - 0.5));
@@ -320,26 +323,23 @@ function buildDestroyed() {
   stub('Wall_Plaster_Straight', WB(2), (x, z) => 0.75 + 0.35 * hash3(x * 3.5, 8, z));
   mark(mesh, 'wall stubs');
 
-  // roof remnant: rear-left corner of the pack roof, sagging into the ruin
+  // collapsed roof planes (round 3): primary plane leans from the surviving left wall stub top down into
+  // the collapsed half; secondary broken plane rests on the main rubble mound. No vertical sails.
   {
-    const sub = new ColourMesh();
-    addKit(sub, L.roofKit, { x: 0, y: 0, z: 0 }, {
-      colorFn: (col, mat, c) => tint(col, mat, [c[0], c[1] + wallTop, c[2]]),
-      filter: (c) => {
-        const n = hash3(c[0] * 1.7 + 3, c[1] * 1.7, c[2] * 1.7);
-        if (c[0] > 0.05 || c[1] > 2.9) return false;                     // lower left slope only (hugs the stubs)
-        return c[2] < -1.6 + 2.6 * n * (1 - clamp01((c[2] + 5.5) / 4.0)) && c[2] > -5.6;
-      },
+    const r1 = addCollapsedRoof(mesh, rnd, {
+      high: [-halfW + 0.1, 1.95, -2.6], dx: 0.94, dz: 0.34, len: 3.2, wid: 2.4, lowY: 0.24, grade: gradeC,
+      rows: LOD1.on ? 2 : 3, cols: LOD1.on ? 1 : 3, rafters: LOD1.on ? 1 : 3,
     });
-    const sag = (p) => {
-      const x = p[0], y = wallTop + p[1], z = p[2];
-      const tz = clamp01((-1.6 - z) / 3.6);          // 0 at torn front edge .. 1 at rear eave
-      const k = tz * tz;
-      return [x - 0.55 * k * (1 - Math.abs(x) / 4.2), y - 2.25 * k - 0.35 * (1 - tz), z + 0.35 * k];
-    };
-    for (const t of sub.tris) mesh.tri(sag(t.v[0]), sag(t.v[1]), sag(t.v[2]), t.c[0]);
+    const r2 = addCollapsedRoof(mesh, rnd, {
+      high: [0.55, 1.05, 0.55], dx: 0.72, dz: 0.69, len: 2.2, wid: 1.7, lowY: 0.17, grade: gradeC,
+      rows: LOD1.on ? 1 : 2, cols: LOD1.on ? 1 : 2, rafters: LOD1.on ? 1 : 2,
+    });
+    // rubble propping the planes + broken tiles at the torn edges
+    addRubblePile(mesh, rnd, { cx: 0.55, cz: 0.55, rx: 1.3, rz: 1.4, count: LOD1.on ? 6 : 10, yMax: 0.95, big: 0.42, small: 0.14, darken: 0.55, tiles: 4, grade: gradeC });
+    addRubblePile(mesh, rnd, { cx: r1.low[0], cz: r1.low[2], rx: 1.1, rz: 1.0, count: LOD1.on ? 4 : 7, yMax: 0.5, big: 0.36, small: 0.12, darken: 0.5, tiles: 4, grade: gradeC });
+    addRubblePile(mesh, rnd, { cx: r2.low[0], cz: r2.low[2], rx: 0.9, rz: 0.8, count: LOD1.on ? 3 : 5, yMax: 0.4, big: 0.34, small: 0.12, darken: 0.55, tiles: 3, grade: gradeC });
   }
-  mark(mesh, 'roof remnant');
+  mark(mesh, 'collapsed roof');
 
   // charred uprights, fallen ridge beam + rafters, chimney stump
   for (const [x, z, h, lean] of [[-halfW, halfD, 2.55, [3, -2]], [-halfW, -halfD, 2.9, [-2, 4]], [-0.1, -halfD, 2.25, [4, -3]], [halfW - 0.3, -halfD, 0.9, [-3, 2]]]) {
@@ -355,18 +355,18 @@ function buildDestroyed() {
   K('Prop_Chimney', { x: CHIMNEY.x, y: chY, z: CHIMNEY.z });
   buildChimneyTop(mesh, rnd, CHIMNEY.x, chY + 3.18, CHIMNEY.z, { ruined: true, charred: 0.8 });
 
-  // fallen great door leaf + charred joists + floor boards at the back
-  if (!LOD1.on) addPlankDoor(mesh, rnd, { x: -0.7, y: 0.34, z: halfD + 0.55, w: 0.56, h: 2.18, rotY: 78, open: 0, planks: 3, strapRows: 2, color: mixc(P.timberDark, P.char, 0.45) });
+  // fallen great door leaf (flat on the rubble) + charred joists + floor boards at the back
+  if (!LOD1.on) addFallenPlankDoor(mesh, rnd, { x: -0.35, z: halfD + 0.52, w: 0.56, h: 2.18, yaw: 78, y: 0.17, planks: 3, strapRows: 2, color: mixc(P.timberDark, P.char, 0.45) });
   for (const z of [-3.6, -1.8, 0.2, 2.2]) addBeam(mesh, { from: [-halfW + 0.1, floorY - 0.03, z], to: [halfW - 0.1, floorY - 0.03, z + (rnd() - 0.5) * 0.3], width: 0.11, height: 0.14, bevel: 0.018, color: charC(P.timberDark, 0.68) });
   for (let i = 0; i < 7; i += 1) addBox(mesh, { center: [-1.7 + (rnd() - 0.5) * 0.2, floorY + 0.075, -4.5 + i * 0.36], size: [1.25 + rnd() * 0.2, 0.045, 0.32], bevel: 0.012, color: mixc(vary(P.plankPale, rnd, 0.06), P.char, 0.55), basis: eulerBasis([0, (rnd() - 0.5) * 4, (rnd() - 0.5) * 2.5]) });
   mark(mesh, 'charred timbers');
 
-  // rubble field: big mound right/front + scattered blocks + roof tiles
-  addRubblePile(mesh, rnd, { cx: 1.5, cz: 1.6, rx: 1.75, rz: 3.2, count: 30, yMax: 1.15, big: 0.5, small: 0.17, darken: 0.48, tiles: 14 });
-  addRubblePile(mesh, rnd, { cx: -1.6, cz: -2.6, rx: 1.15, rz: 1.9, count: 12, yMax: 0.55, big: 0.36, small: 0.13, darken: 0.38, tiles: 6 });
-  addRubblePile(mesh, rnd, { cx: 3.9, cz: -2.6, rx: 0.95, rz: 1.75, count: 13, yMax: 0.5, big: 0.36, small: 0.13, darken: 0.5, tiles: 8 });
-  addRubblePile(mesh, rnd, { cx: 1.9, cz: -4.3, rx: 1.3, rz: 0.85, count: 10, yMax: 0.45, big: 0.34, small: 0.12, darken: 0.5, tiles: 5 });
-  addRubblePile(mesh, rnd, { cx: 0.2, cz: 5.65, rx: 1.8, rz: 0.75, count: 10, yMax: 0.35, big: 0.32, small: 0.12, darken: 0.4, tiles: 6 });
+  // rubble field: big mound right/front + scattered blocks + roof tiles (graded soot/grey, ash patch)
+  addRubblePile(mesh, rnd, { cx: 1.5, cz: 1.6, rx: 1.75, rz: 3.2, count: 26, yMax: 1.15, big: 0.5, small: 0.17, darken: 0.55, tiles: 14, grade: gradeC, ash: true });
+  addRubblePile(mesh, rnd, { cx: -1.6, cz: -2.6, rx: 1.15, rz: 1.9, count: 10, yMax: 0.55, big: 0.36, small: 0.13, darken: 0.48, tiles: 6, grade: gradeC });
+  addRubblePile(mesh, rnd, { cx: 3.9, cz: -2.6, rx: 0.95, rz: 1.75, count: 10, yMax: 0.5, big: 0.36, small: 0.13, darken: 0.55, tiles: 8, grade: gradeC });
+  addRubblePile(mesh, rnd, { cx: 1.9, cz: -4.3, rx: 1.3, rz: 0.85, count: 8, yMax: 0.45, big: 0.34, small: 0.12, darken: 0.55, tiles: 5, grade: gradeC });
+  addRubblePile(mesh, rnd, { cx: 0.2, cz: 5.65, rx: 1.8, rz: 0.75, count: 8, yMax: 0.35, big: 0.32, small: 0.12, darken: 0.48, tiles: 6, grade: gradeC });
   mark(mesh, 'rubble');
 
   return {

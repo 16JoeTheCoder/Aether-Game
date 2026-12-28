@@ -7,30 +7,30 @@
   "triangle_budget": 18000,
   "states": {
     "under_construction": {
-      "triangles_lod0": 12619,
-      "triangles_lod1": 3334,
+      "triangles_lod0": 12421,
+      "triangles_lod1": 3342,
       "height": 8.36,
       "colliders": 6,
       "checks_failed": 0
     },
     "intact": {
-      "triangles_lod0": 17851,
-      "triangles_lod1": 4687,
-      "height": 11.41,
+      "triangles_lod0": 17957,
+      "triangles_lod1": 4703,
+      "height": 11.47,
       "colliders": 5,
       "checks_failed": 0
     },
     "damaged": {
-      "triangles_lod0": 17714,
-      "triangles_lod1": 4598,
-      "height": 11.41,
+      "triangles_lod0": 17788,
+      "triangles_lod1": 4626,
+      "height": 11.47,
       "colliders": 6,
       "checks_failed": 0
     },
     "destroyed": {
-      "triangles_lod0": 9507,
-      "triangles_lod1": 2061,
-      "height": 6.11,
+      "triangles_lod0": 9528,
+      "triangles_lod1": 1892,
+      "height": 4.49,
       "colliders": 5,
       "checks_failed": 0
     }

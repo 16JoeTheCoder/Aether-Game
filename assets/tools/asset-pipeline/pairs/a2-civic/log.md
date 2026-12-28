@@ -75,3 +75,58 @@ Window: 12:27 -> 13:00 hard stop. Qwen (second pass) not started.
 - Unused helpers in `lib_civic_parts.mjs` (`addQuoins`, `addNoticeBoard`, `addHerbBundle` used by hut, `addAwning`
   used by tavern, `addRoundKiln` used by hut): `addQuoins` and `addNoticeBoard` are intended for `storehouse` /
   afternoon work; `addQuoins` was not exercised by any built asset yet - test it when building the storehouse.
+
+---
+
+## Visual pass — DeepSeek V4.1 W1 (renders + rework, 2026-12-28)
+
+First visual pass (no renders existed from the DeepSeek build). Workflow per asset: headless
+import -> baseline 4 states + LOD1 renders -> inspect -> defect list -> fix -> rebuild -> import
+-> `validate_civic.mjs` -> `verify-glb.mjs --profile vcol` -> re-render all 8 + continuity strip
+-> inspect every PNG -> notes/commit.
+
+### Findings (baseline)
+- **Systemic destroyed FAIL on all three**: sagged pack-roof slices read as tall vertical slabs/
+  sails, wall stubs cut per-triangle became full-height white triangles, rubble read as bright
+  white/grey/red "popcorn" blobs, fallen doors stood vertically on edge, 3-zone sky-high remnants.
+- **Roofs orange** on all three buildings with flat green moss blobs (QA weak point #5).
+- **Elder hall belfry roof** = 4 flat dark triangles (QA weak point #2); intact 17851 tris (headroom 149).
+- **Tavern** balcony posts poked ~0.15 m into the eave; awning stripes very bold/busy; no balcony
+  planter (QA weak point #3).
+- **Healer hut** kiln faced the house (glow hidden), pale grey stone/daub; bundles single blobs;
+  beds sparse blobs; square shell read plain (QA weak point #4).
+
+### Fixes (shape/material steps only)
+- `lib_civic_parts.mjs`: a1-homes roof palette + `kitColor()` rewrite (weather red-brown, green/teal/
+  yellow streak suppression into roof grade, 3-tone mottle, warm plaster/wood/brick grading);
+  restyled muted moss; new `addCollapsedRoof`, `addKitClipped`, `addFallenPlankDoor`,
+  `destroyedScorch`, `destroyedGrade`; `addRubblePile` rewritten (angular graded chunks/chips,
+  grey mid-tones, soot via grade+darken, ash patch, lifted tiles); `addBelfry` 3-band stepped
+  shingle roof + lap shadow + soffit + corner brackets; `addRoundKiln` banded warm stone/clay dome
+  /ember glow/keystone; fuller `addHerbBundle` + spikier/deeper-green `addHerbBed`.
+- `build_elder_hall.mjs`: destroyed rework (clipped stubs along same height fields, 2 leaning
+  tiled roof planes + propping rubble, graded rubble + ash, flat door); belfry/roof/colour via lib.
+- `build_tavern.mjs`: posts shortened to wallTop-0.30 + corbel caps; balcony railing planter
+  trough; awning muted to 6 clothDeep/aged-cream stripes; destroyed rework; colour via lib.
+- `build_healer_hut.mjs`: kiln rotY 38 -> -38 (glow faces front-left), restyled kiln, herb beds/
+  bundles, destroyed rework; colour via lib.
+
+### Results (validator 426/426 PASS; verify-glb 36/36 PASS; 24 quads + 3 strips valid)
+
+| asset | under | intact | damaged | destroyed | LOD1 (u/i/d/x) | verdict |
+| :--- | ---: | ---: | ---: | ---: | :--- | :--- |
+| elder_hall | 12421 | 17957 | 17788 | 9528 | 3342 / 4703 / 4626 / 1892 | **PASS** (all 8 renders inspected) |
+| tavern | 10602 | 17632 | 17709 | 9012 | 2944 / 5633 / 5437 / 1733 | **PASS** (all 8 renders inspected) |
+| healer_hut | 9015 | 14966 | 11819 | 7785 | 2392 / 3692 / 3183 / 1533 | **PASS** (all 8 renders inspected) |
+
+### State continuity (side-by-side strips `<id>_continuity_strip.png`, L→R)
+
+| asset | verdict | notes |
+| :--- | :--- | :--- |
+| elder_hall | **PASS** | same 6×10 pivot/footprint; bell-cote/ridge/door fixed; right-rear hole + r1/r2 breach -> left/back-left stubs, 2 planes fall front-right, chimney stump (-2.1,-2.5), flat fallen leaf front; shared scorch epicentres. |
+| tavern | **PASS** | same 4×8 shell; upper right-rear hole + back/right-upper breaches -> left/rear stubs + upper-left fragment, slabs fall front-right, broken chimney 5.84 m, flat door front; balcony/awning survive, sign bracket stub in damaged. |
+| healer_hut | **PASS** | same 4×4 + kiln; right-front hole/bay z=1 breach -> left/back-left stubs + standing kiln landmark, slabs fall front-right, green door flat front; herb beds shrink progressively. |
+
+Collapse-story details and remaining weaknesses are in `QWEN_NOTES.md`. Intact/damaged budgets are
+tight (elder 43, healer 34, tavern damaged 291 tris headroom). Render set committed under
+`renders/` (24 quads + 3 continuity strips).

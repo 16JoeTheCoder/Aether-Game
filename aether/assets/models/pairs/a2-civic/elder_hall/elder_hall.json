@@ -29,20 +29,20 @@
       "glb_lod0": "res://assets/models/pairs/a2-civic/elder_hall/elder_hall_under_construction_lod0.glb",
       "glb_lod1": "res://assets/models/pairs/a2-civic/elder_hall/elder_hall_under_construction_lod1.glb",
       "lod1_begin_distance_m": 45,
-      "triangles_lod0": 12619,
-      "triangles_lod1": 3334,
+      "triangles_lod0": 12421,
+      "triangles_lod1": 3342,
       "bounds_min": [
         -4.123,
         0,
         -5.898
       ],
       "bounds_max": [
-        4.587,
+        4.65,
         8.36,
         6.86
       ],
       "size": [
-        8.71,
+        8.77,
         8.36,
         12.76
       ],
@@ -133,24 +133,24 @@
       "glb_lod0": "res://assets/models/pairs/a2-civic/elder_hall/elder_hall_intact_lod0.glb",
       "glb_lod1": "res://assets/models/pairs/a2-civic/elder_hall/elder_hall_intact_lod1.glb",
       "lod1_begin_distance_m": 45,
-      "triangles_lod0": 17851,
-      "triangles_lod1": 4687,
+      "triangles_lod0": 17957,
+      "triangles_lod1": 4703,
       "bounds_min": [
         -4.53,
         0,
         -6
       ],
       "bounds_max": [
-        4.307,
-        11.41,
+        4.309,
+        11.47,
         6
       ],
       "size": [
         8.84,
-        11.41,
+        11.47,
         12
       ],
-      "height": 11.41,
+      "height": 11.47,
       "colliders": [
         {
           "type": "box",
@@ -224,8 +224,8 @@
       "glb_lod0": "res://assets/models/pairs/a2-civic/elder_hall/elder_hall_damaged_lod0.glb",
       "glb_lod1": "res://assets/models/pairs/a2-civic/elder_hall/elder_hall_damaged_lod1.glb",
       "lod1_begin_distance_m": 45,
-      "triangles_lod0": 17714,
-      "triangles_lod1": 4598,
+      "triangles_lod0": 17788,
+      "triangles_lod1": 4626,
       "bounds_min": [
         -4.53,
         0,
@@ -233,15 +233,15 @@
       ],
       "bounds_max": [
         4.67,
-        11.41,
+        11.47,
         6
       ],
       "size": [
         9.2,
-        11.41,
+        11.47,
         12
       ],
-      "height": 11.41,
+      "height": 11.47,
       "colliders": [
         {
           "type": "box",
@@ -328,24 +328,24 @@
       "glb_lod0": "res://assets/models/pairs/a2-civic/elder_hall/elder_hall_destroyed_lod0.glb",
       "glb_lod1": "res://assets/models/pairs/a2-civic/elder_hall/elder_hall_destroyed_lod1.glb",
       "lod1_begin_distance_m": 45,
-      "triangles_lod0": 9507,
-      "triangles_lod1": 2061,
+      "triangles_lod0": 9528,
+      "triangles_lod1": 1892,
       "bounds_min": [
-        -4.132,
+        -3.239,
         0,
-        -5.364
+        -5.227
       ],
       "bounds_max": [
-        4.874,
-        6.114,
-        6.527
+        4.767,
+        4.488,
+        6.623
       ],
       "size": [
-        9.01,
-        6.11,
-        11.89
+        8.01,
+        4.49,
+        11.85
       ],
-      "height": 6.11,
+      "height": 4.49,
       "colliders": [
         {
           "type": "box",
