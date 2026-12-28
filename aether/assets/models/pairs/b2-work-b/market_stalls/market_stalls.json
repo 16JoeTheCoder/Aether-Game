@@ -23,10 +23,10 @@
       "glb_lod0": "res://assets/models/pairs/b2-work-b/market_stalls/market_stalls_under_construction_lod0.glb",
       "glb_lod1": "res://assets/models/pairs/b2-work-b/market_stalls/market_stalls_under_construction_lod1.glb",
       "lod1_begin_distance_m": 45,
-      "triangles_lod0": 4094,
-      "triangles_lod1": 1172,
+      "triangles_lod0": 4594,
+      "triangles_lod1": 1268,
       "bounds_min": [
-        -4.73,
+        -4.74,
         0,
         -1.09
       ],
@@ -36,7 +36,7 @@
         1.814
       ],
       "size": [
-        9.47,
+        9.48,
         2.96,
         2.9
       ],
@@ -105,7 +105,7 @@
       "glb_lod0": "res://assets/models/pairs/b2-work-b/market_stalls/market_stalls_intact_lod0.glb",
       "glb_lod1": "res://assets/models/pairs/b2-work-b/market_stalls/market_stalls_intact_lod1.glb",
       "lod1_begin_distance_m": 45,
-      "triangles_lod0": 10848,
+      "triangles_lod0": 11612,
       "triangles_lod1": 2414,
       "bounds_min": [
         -5.228,
@@ -215,7 +215,7 @@
       "glb_lod0": "res://assets/models/pairs/b2-work-b/market_stalls/market_stalls_damaged_lod0.glb",
       "glb_lod1": "res://assets/models/pairs/b2-work-b/market_stalls/market_stalls_damaged_lod1.glb",
       "lod1_begin_distance_m": 45,
-      "triangles_lod0": 11860,
+      "triangles_lod0": 12520,
       "triangles_lod1": 2492,
       "bounds_min": [
         -5.228,
@@ -325,8 +325,8 @@
       "glb_lod0": "res://assets/models/pairs/b2-work-b/market_stalls/market_stalls_destroyed_lod0.glb",
       "glb_lod1": "res://assets/models/pairs/b2-work-b/market_stalls/market_stalls_destroyed_lod1.glb",
       "lod1_begin_distance_m": 45,
-      "triangles_lod0": 5304,
-      "triangles_lod1": 1324,
+      "triangles_lod0": 5866,
+      "triangles_lod1": 1522,
       "bounds_min": [
         -5.154,
         0,

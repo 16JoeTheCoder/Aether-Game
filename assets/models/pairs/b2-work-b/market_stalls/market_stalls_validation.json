@@ -6,17 +6,17 @@
   "failed": 0,
   "states": {
     "under_construction": {
-      "tris_lod0": 4094,
-      "tris_lod1": 1172,
+      "tris_lod0": 4594,
+      "tris_lod1": 1268,
       "colliders": 4,
       "height": 2.96,
       "size": [
-        9.47,
+        9.48,
         2.96,
         2.9
       ],
       "bounds_min": [
-        -4.73,
+        -4.74,
         0,
         -1.09
       ],
@@ -28,7 +28,7 @@
       "material_roughness": 0.8
     },
     "intact": {
-      "tris_lod0": 10848,
+      "tris_lod0": 11612,
       "tris_lod1": 2414,
       "colliders": 6,
       "height": 2.96,
@@ -50,7 +50,7 @@
       "material_roughness": 0.8
     },
     "damaged": {
-      "tris_lod0": 11860,
+      "tris_lod0": 12520,
       "tris_lod1": 2492,
       "colliders": 6,
       "height": 2.96,
@@ -72,8 +72,8 @@
       "material_roughness": 0.8
     },
     "destroyed": {
-      "tris_lod0": 5304,
-      "tris_lod1": 1324,
+      "tris_lod0": 5866,
+      "tris_lod1": 1522,
       "colliders": 4,
       "height": 1.85,
       "size": [
@@ -181,15 +181,15 @@
     },
     {
       "ok": true,
-      "msg": "market_stalls_under_construction_lod0: 4094 tris <= 15000"
+      "msg": "market_stalls_under_construction_lod0: 4594 tris <= 15000"
     },
     {
       "ok": true,
-      "msg": "market_stalls_under_construction_lod0: not an empty/placeholder state (4094 tris >= 3500)"
+      "msg": "market_stalls_under_construction_lod0: not an empty/placeholder state (4594 tris >= 3500)"
     },
     {
       "ok": true,
-      "msg": "market_stalls_under_construction_lod1: far LOD 1172 tris < 45% of LOD0 (4094)"
+      "msg": "market_stalls_under_construction_lod1: far LOD 1268 tris < 45% of LOD0 (4594)"
     },
     {
       "ok": true,
@@ -205,7 +205,7 @@
     },
     {
       "ok": true,
-      "msg": "market_stalls_under_construction: metadata triangle counts match GLBs (4094/1172 vs 4094/1172)"
+      "msg": "market_stalls_under_construction: metadata triangle counts match GLBs (4594/1268 vs 4594/1268)"
     },
     {
       "ok": true,
@@ -301,15 +301,15 @@
     },
     {
       "ok": true,
-      "msg": "market_stalls_intact_lod0: 10848 tris <= 15000"
+      "msg": "market_stalls_intact_lod0: 11612 tris <= 15000"
     },
     {
       "ok": true,
-      "msg": "market_stalls_intact_lod0: not an empty/placeholder state (10848 tris >= 3500)"
+      "msg": "market_stalls_intact_lod0: not an empty/placeholder state (11612 tris >= 3500)"
     },
     {
       "ok": true,
-      "msg": "market_stalls_intact_lod1: far LOD 2414 tris < 45% of LOD0 (10848)"
+      "msg": "market_stalls_intact_lod1: far LOD 2414 tris < 45% of LOD0 (11612)"
     },
     {
       "ok": true,
@@ -325,7 +325,7 @@
     },
     {
       "ok": true,
-      "msg": "market_stalls_intact: metadata triangle counts match GLBs (10848/2414 vs 10848/2414)"
+      "msg": "market_stalls_intact: metadata triangle counts match GLBs (11612/2414 vs 11612/2414)"
     },
     {
       "ok": true,
@@ -441,15 +441,15 @@
     },
     {
       "ok": true,
-      "msg": "market_stalls_damaged_lod0: 11860 tris <= 15000"
+      "msg": "market_stalls_damaged_lod0: 12520 tris <= 15000"
     },
     {
       "ok": true,
-      "msg": "market_stalls_damaged_lod0: not an empty/placeholder state (11860 tris >= 3500)"
+      "msg": "market_stalls_damaged_lod0: not an empty/placeholder state (12520 tris >= 3500)"
     },
     {
       "ok": true,
-      "msg": "market_stalls_damaged_lod1: far LOD 2492 tris < 45% of LOD0 (11860)"
+      "msg": "market_stalls_damaged_lod1: far LOD 2492 tris < 45% of LOD0 (12520)"
     },
     {
       "ok": true,
@@ -465,7 +465,7 @@
     },
     {
       "ok": true,
-      "msg": "market_stalls_damaged: metadata triangle counts match GLBs (11860/2492 vs 11860/2492)"
+      "msg": "market_stalls_damaged: metadata triangle counts match GLBs (12520/2492 vs 12520/2492)"
     },
     {
       "ok": true,
@@ -581,15 +581,15 @@
     },
     {
       "ok": true,
-      "msg": "market_stalls_destroyed_lod0: 5304 tris <= 15000"
+      "msg": "market_stalls_destroyed_lod0: 5866 tris <= 15000"
     },
     {
       "ok": true,
-      "msg": "market_stalls_destroyed_lod0: not an empty/placeholder state (5304 tris >= 3500)"
+      "msg": "market_stalls_destroyed_lod0: not an empty/placeholder state (5866 tris >= 3500)"
     },
     {
       "ok": true,
-      "msg": "market_stalls_destroyed_lod1: far LOD 1324 tris < 45% of LOD0 (5304)"
+      "msg": "market_stalls_destroyed_lod1: far LOD 1522 tris < 45% of LOD0 (5866)"
     },
     {
       "ok": true,
@@ -605,7 +605,7 @@
     },
     {
       "ok": true,
-      "msg": "market_stalls_destroyed: metadata triangle counts match GLBs (5304/1324 vs 5304/1324)"
+      "msg": "market_stalls_destroyed: metadata triangle counts match GLBs (5866/1522 vs 5866/1522)"
     },
     {
       "ok": true,

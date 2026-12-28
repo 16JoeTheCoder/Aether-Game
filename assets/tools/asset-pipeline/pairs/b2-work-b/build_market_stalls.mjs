@@ -49,7 +49,7 @@ function stallFrame(mesh, rnd, cx, { posts = [1, 1, 1, 1], lean = [0, 0, 0, 0], 
 }
 /** Striped cloth roof + scalloped valance for one stall. `tear(u,v)` drops cells. */
 function stallAwning(mesh, rnd, cx, spec, { tear = null, drop = 1, skipValance = [], shade = 1.0 } = {}) {
-  addClothAwning(mesh, { x0: cx - SW - 0.16, x1: cx + SW + 0.16, z0: -D - 0.12, z1: D + 0.2, yBack: H_BACK + 0.1, yFront: H_FRONT + 0.04, stripes: spec.stripes, nAcross: 6, nDeep: 3, stripeCount: 6, sag: 0.085, sagZ: 0.04, tear, shade });
+  addClothAwning(mesh, { x0: cx - SW - 0.16, x1: cx + SW + 0.16, z0: -D - 0.12, z1: D + 0.2, yBack: H_BACK + 0.1, yFront: H_FRONT + 0.04, stripes: spec.stripes, nAcross: 12, nDeep: 4, stripeCount: 6, sag: 0.105, sagZ: 0.05, foldAmp: 0.062, folds: 2, tear, shade });
   if (drop) addValance(mesh, { x0: cx - SW - 0.16, x1: cx + SW + 0.16, z: D + 0.21, yTop: H_FRONT + 0.02, drop: 0.24, stripes: spec.stripes, nFlaps: 7, tip: 0.11, skipList: skipValance, shade });
   // rear valance (short) for a fuller silhouette from behind
   if (!LOD.simple && drop) addValance(mesh, { x0: cx - SW - 0.14, x1: cx + SW + 0.14, z: -D - 0.14, yTop: H_BACK + 0.07, drop: 0.2, stripes: [spec.stripes[0], spec.stripes[1]], nFlaps: 6, tip: 0.09, lean: -0.02, shade: shade * 0.9 });
@@ -160,13 +160,18 @@ function buildUnderConstruction() {
   const mesh = new ColourMesh(); const rnd = rng(2202);
   // stall 0: frame + half of its awning already draped (left two thirds), counter frame only
   stallFrame(mesh, rnd, STALL_X[0], {});
-  addClothAwning(mesh, { x0: STALL_X[0] - SW - 0.16, x1: STALL_X[0] + 0.45, z0: -D - 0.12, z1: D + 0.2, yBack: H_BACK + 0.1, yFront: H_FRONT + 0.04, stripes: STALLS[0].stripes, nAcross: 4, nDeep: 3, sag: 0.085, sagZ: 0.04 });
+  addClothAwning(mesh, { x0: STALL_X[0] - SW - 0.16, x1: STALL_X[0] + 0.45, z0: -D - 0.12, z1: D + 0.2, yBack: H_BACK + 0.1, yFront: H_FRONT + 0.04, stripes: STALLS[0].stripes, nAcross: 12, nDeep: 4, stripeCount: 6, sag: 0.105, sagZ: 0.05, foldAmp: 0.06, folds: 2 });
+  for (const [px, pz] of [[-SW, -D], [SW, -D], [-SW, D], [SW, D]]) bx(mesh, STALL_X[0] + px, 0.07, pz, 0.34, 0.14, 0.34, vary(P.stone[1], rnd, 0.07), 0.03);
   addValance(mesh, { x0: STALL_X[0] - SW - 0.16, x1: STALL_X[0] + 0.45, z: D + 0.21, yTop: H_FRONT + 0.02, drop: 0.24, stripes: STALLS[0].stripes, nFlaps: 4, tip: 0.11 });
   stallCounter(mesh, rnd, STALL_X[0], STALLS[0], { skirt: false, goods: false, shelf: false });
   // stall 1: posts + back beam only, leaning side rails against them, pile of striped cloth rolls on the ground
   stallFrame(mesh, rnd, STALL_X[1], { top: false });
   beam(mesh, [STALL_X[1] - SW - 0.1, H_BACK - 0.07, -D], [STALL_X[1] + SW + 0.1, H_BACK - 0.07, -D], 0.09, 0.11, vary(P.timber, rnd, 0.06), [0, 0, 1]);
   beam(mesh, [STALL_X[1] - 0.2, 0.12, -0.5], [STALL_X[1] + SW + 0.1, H_BACK - 0.1, 0.1], 0.085, 0.1, vary(P.timberLight, rnd, 0.07), [0, 1, 0]);
+  // diagonal brace across the back pair + a half-built counter frame trestle
+  beam(mesh, [STALL_X[1] - SW + 0.08, 0.24, -D], [STALL_X[1] + SW - 0.12, H_BACK - 0.55, -D], 0.06, 0.08, vary(P.timber, rnd, 0.07), [0, 0, 1], 0.014);
+  bx(mesh, STALL_X[1] - 0.35, 0.42, 0.35, 1.5, 0.06, 0.24, vary(P.plank, rnd, 0.06), 0.016);
+  for (const sx of [-1, 1]) beam(mesh, [STALL_X[1] - 0.35 + sx * 0.6, 0.02, 0.35], [STALL_X[1] - 0.35 + sx * 0.45, 0.4, 0.35], 0.055, 0.07, vary(P.timber, rnd, 0.06), [0, 0, 1], 0.012);
   // stall 2: chalked-out footprint (4 pad stones) + timber stack + trestle
   for (const [px, pz] of [[-SW, -D], [SW, -D], [-SW, D], [SW, D]]) bx(mesh, STALL_X[2] + px, 0.07, pz, 0.34, 0.14, 0.34, vary(P.stone[1], rnd, 0.07), 0.03);
   for (let i = 0; i < 4; i += 1) for (let j = 0; j < 3 - (i > 1 ? 1 : 0); j += 1) {
@@ -196,7 +201,7 @@ function buildUnderConstruction() {
   addBale(mesh, rnd, { x: 4.3, y: 0.46, z: -0.32, rotY: 78, w: 0.8, h: 0.42, d: 0.5 });
   addCrate(mesh, rnd, { x: 1.95, y: 0, z: 0.75, w: 0.56, h: 0.5, d: 0.56, rotY: -8, color: P.plankPale });
   for (let k = 0; k < 4; k += 1) bx(mesh, 1.95, 0.545 + k * 0.05, 0.75, 0.44 - (k % 2) * 0.06, 0.05, 0.36, STALLS[(k + 1) % 3].stripes[(k * 2) % 6], 0.02, [0, -8 + k * 6, 0]);
-  addClothAwning(mesh, { x0: 1.45, x1: 2.55, z0: 1.22, z1: 1.5, yBack: 0.74, yFront: 0.5, stripes: STALLS[2].stripes, nAcross: 4, nDeep: 2, sag: 0.03, sagZ: 0.02 });
+  addClothAwning(mesh, { x0: 1.45, x1: 2.55, z0: 1.22, z1: 1.5, yBack: 0.74, yFront: 0.5, stripes: STALLS[2].stripes, nAcross: 6, nDeep: 2, stripeCount: 6, sag: 0.04, sagZ: 0.02, foldAmp: 0.035, folds: 1 });
   for (const [px, pz] of [[-SW, -D], [SW, -D], [-SW, D], [SW, D]]) bx(mesh, STALL_X[1] + px, 0.07, pz, 0.34, 0.14, 0.34, vary(P.stone[1], rnd, 0.07), 0.03);
   addSack(mesh, rnd, { x: -4.25, y: 0, z: -0.45, s: 0.88, rotY: 18 });
   addSack(mesh, rnd, { x: -4.3, y: 0, z: -0.1, s: 0.8, rotY: -24, lying: true });
@@ -276,8 +281,16 @@ function buildDestroyed() {
   beam(mesh, [STALL_X[1] - 1.6, 0.3, -0.8], [STALL_X[1] + 1.4, 0.09, 0.3], 0.09, 0.1, charC());
   beam(mesh, [STALL_X[2] - 1.3, 0.08, 0.4], [STALL_X[2] + 1.0, 0.24, -0.9], 0.09, 0.1, charC());
   beam(mesh, [STALL_X[1] - 0.6, 0.5, -1.2], [STALL_X[1] + 0.9, 1.2, -0.6], 0.085, 0.1, charC());
-  // torn awnings on the ground: cloth patches in original stripe colours, darkened + grimy
-  const rag = (cx, cz, stripeSet, w, d, seed, colShift = 0.35) => addClothAwning(mesh, { x0: cx - w / 2, x1: cx + w / 2, z0: cz - d / 2, z1: cz + d / 2, yBack: 0.09, yFront: 0.05, stripes: stripeSet, nAcross: 5, nDeep: 3, sag: 0.045, sagZ: 0.02, shade: 0.78 - colShift * 0.3, tear: (u, v) => hash3(u * 17 + seed, v * 13 + seed, 3.1) > 0.42, botMul: 0.6 });
+  // torn awnings on the ground: folded, wrinkled cloth patches in original stripe colours, darkened
+  // with soot; lifted clear of the ash mound (no z-fighting) with a crumpled second layer on top
+  const rag = (cx, cz, stripeSet, w, d, seed, colShift = 0.35, lift = 0) => {
+    const yb = 0.21 + lift, yf = 0.155 + lift;
+    const shade = 0.68 - colShift * 0.26;
+    addClothAwning(mesh, { x0: cx - w / 2, x1: cx + w / 2, z0: cz - d / 2, z1: cz + d / 2, yBack: yb, yFront: yf, stripes: stripeSet, nAcross: 12, nDeep: 4, stripeCount: 6, sag: 0.055, sagZ: 0.03, foldAmp: 0.06, folds: 2, shade, tear: (u, v) => hash3(u * 17 + seed, v * 13 + seed, 3.1) > 0.44, botMul: 0.56 });
+    // crumpled fold-over flap (smaller, darker, higher) + a rolled hem ridge
+    addClothAwning(mesh, { x0: cx - w * 0.32 + 0.1, x1: cx + w * 0.28, z0: cz - d * 0.3 - 0.05, z1: cz + d * 0.26, yBack: yb + 0.055, yFront: yf + 0.045, stripes: stripeSet, nAcross: 6, nDeep: 2, stripeCount: 6, sag: 0.035, sagZ: 0.02, foldAmp: 0.075, folds: 1, shade: shade * 0.88, tear: (u, v) => hash3(u * 21 + seed + 2.7, v * 15 + seed, 5.3) > 0.36, botMul: 0.5 });
+    addTube(mesh, { points: [[cx - w * 0.3, yb + 0.05, cz - d * 0.28], [cx + w * 0.16, yb + 0.035, cz + d * 0.04], [cx + w * 0.3, yb + 0.025, cz + d * 0.12]], radii: [0.055, 0.045, 0.03], sides: 5, color: scalec(stripeSet[seed > 4 ? 1 : 0], shade * 0.85) });
+  };
   rag(STALL_X[0] + 0.1, 1.15, STALLS[0].stripes, 2.3, 1.25, 1.3, 0.5);
   rag(STALL_X[1] - 0.4, 1.25, STALLS[1].stripes, 2.0, 1.3, 4.7, 0.3);
   rag(STALL_X[1] + 0.8, -0.45, STALLS[1].stripes, 1.2, 1.8, 8.9, 0.4);
