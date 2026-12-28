@@ -18,8 +18,8 @@ export const LM_PAL = {
     moss: ['#6d8f3f', '#86a84e'], stone: ['#8f8a76', '#77735f'], sun: '#ffd45a', sunHot: '#fff0b0', vine: '#5a8538',
   },
   canyons: {
-    basalt: ['#3b3e47', '#474b56', '#2f323a'], basaltDark: '#25272d', basaltTop: '#626774', ochre: ['#b07d3a', '#c9903f', '#8d602c'],
-    sand: '#9a7a48', iron: '#55565e', horn: '#d8c9a2', shadow: '#1f2026',
+    basalt: ['#3c4350', '#4b5464', '#2d333e', '#5a6474'], basaltDark: '#232833', basaltTop: '#7b8796', ochre: ['#b58344', '#d09a55', '#8f6634'],
+    sand: '#a3854f', sandDark: '#775d37', iron: '#4b4c58', horn: '#e0d2ae', shadow: '#1b1e26', lichen: '#8a8f56', dust: '#c4b08a', rust: '#9a5f38',
   },
   crystal: {
     stone: ['#8c8fa0', '#787b8f', '#a0a3b6'], stoneDark: '#565a6e', moss: '#5f7d78',
@@ -120,13 +120,48 @@ export function buildLmCanyons(lod) {
   const p = P.canyons; const rnd = rng(4202);
   const vcol = new ColourMesh(); const glow = new ColourMesh();
   const strata = (t) => {
-    const band = Math.sin(t * 46 + 0.7) * 0.5 + 0.5;
-    const ochre = smooth(0.72, 0.9, band) * 0.75;
-    return vary(mixc(mixc(p.basalt[0], p.basalt[1], (Math.sin(t * 21) + 1) * 0.35), p.ochre[Math.floor(t * 37) % 3], ochre), rnd, 0.08);
+    const bandA = Math.sin(t * 43 + 0.7) * 0.5 + 0.5;
+    const bandB = Math.sin(t * 17.3 + 1.9) * 0.5 + 0.5;
+    const ochre = Math.min(1, smooth(0.68, 0.86, bandA) * 0.85 + smooth(0.84, 0.96, bandB) * 0.45);
+    const base = mixc(p.basalt[2], p.basalt[1], smooth(0.12, 0.78, bandB));
+    const litC = mixc(base, p.basalt[3], smooth(0.5, 0.95, bandA) * 0.55);
+    const oc = p.ochre[Math.floor(t * 59 + bandB * 2) % 3];
+    const seam = smooth(0.9, 1.0, Math.sin(t * 97 + 0.3) * 0.5 + 0.5);
+    return vary(scalec(mixc(litC, oc, ochre), 1 - 0.4 * seam), rnd, 0.09);
   };
-  // stepped sand/rock plinth
-  addLathe(vcol, { profile: [[7.4, 0], [7.0, 0.4], [6.2, 0.9], [5.0, 1.5], [4.2, 2.0]], sides: 9, colFn: (t) => vary(mixc(p.sand, p.basalt[2], 0.35 + 0.3 * t), rnd, 0.08), capTop: true, capBottom: false });
-  // 7 columns: [x, z, r, height, tiers, leanX, leanZ]
+  const chip = (x, y, z, s, col, jit = 0.36) => addRock(vcol, rnd, { x, y: Math.max(0, y - s * 0.3), z, rx: s, ry: s * 0.62, rz: s * 0.8, color: vary(col, rnd, 0.14), seg: 5, rings: 3, jit, rot: [(rnd() - 0.5) * 28, rnd() * 360, (rnd() - 0.5) * 28] });
+
+  // stepped sand/rock plinth with worn edges, lichen patches + inner flagstones
+  addLathe(vcol, {
+    profile: [[7.4, 0], [7.1, 0.42], [6.3, 0.9], [6.15, 1.0], [5.05, 1.5], [4.9, 1.6], [4.2, 2.0], [3.4, 2.05]],
+    sides: 9, colFn: (t, u) => vary(mixc(mixc(p.sand, p.sandDark, 0.2 + 0.45 * t), p.basalt[2], smooth(0.45, 0.85, t) * 0.75 + 0.2 * Math.max(0, Math.sin(u * 18.8))), rnd, 0.08), capTop: true, capBottom: false,
+  });
+  if (!lod) {
+    // worn step edge blocks + lichen/sand drifts around the plinth skirts
+    for (let k = 0; k < 9; k += 1) {
+      const a = k * 40 + 12;
+      for (const [rr, yy, ss] of [[7.18, 0.4, 0.42], [6.3, 0.94, 0.34], [5.08, 1.52, 0.3]]) {
+        if (hash3(k, rr, yy) < 0.45) continue;
+        const [x, z] = pos(rr, a + (hash3(k, yy, rr) - 0.5) * 18);
+        chip(x, yy, z, ss * (0.7 + 0.6 * hash3(k, rr, 2)), mixc(p.basalt[2], p.sand, 0.4), 0.42);
+      }
+    }
+    for (let k = 0; k < 7; k += 1) {
+      const a = k * 51.4 + 24; const [x, z] = pos(7.9, a);
+      addBlob(vcol, { center: [x, 0.12, z], radii: [1.2 + (k % 2) * 0.5, 0.18, 0.8], seg: 6, rings: 3, color: vary(p.sand, rnd, 0.08), rot: [0, a, 0] });
+    }
+    for (let k = 0; k < 6; k += 1) {
+      const a = k * 60 + 8; const [x, z] = pos(4.95, a);
+      addBlob(vcol, { center: [x, 1.56, z], radii: [0.55, 0.1, 0.4], seg: 6, rings: 3, color: vary(p.lichen, rnd, 0.1), rot: [0, a, 0] });
+    }
+    // cracked flagstone court on the top tier
+    for (let k = 0; k < 6; k += 1) {
+      const a = k * 60 + 20; const [x, z] = pos(2.9, a);
+      addBox(vcol, { center: [x, 2.09, z], size: [1.15, 0.12, 0.9], bevel: 0.05, color: vary(k % 2 ? p.basalt[1] : p.sandDark, rnd, 0.1), basis: eulerBasis([0, 90 - a + 14, 0]) });
+    }
+  }
+
+  // 7 columns: [x, z, r, height, tiers, leanX, leanZ] — terraced hex drums, chipped rims, side stubs, fractures
   const cols = [
     [0, 0, 3.5, 47.0, 4, 0, 0],
     [-5.2, 1.8, 2.3, 31.0, 3, -0.6, 0.3],
@@ -139,50 +174,146 @@ export function buildLmCanyons(lod) {
   cols.forEach(([cx, cz, r, h, tiers, lx, lz], ci) => {
     if (lod && ci > 3) return;
     let y = 1.2; let ox = cx, oz = cz;
+    const outAng = ci === 0 ? 35 : Math.atan2(cz, cx) / DEG;
     for (let t = 0; t < tiers; t += 1) {
-      const hh = h / tiers * (t === tiers - 1 ? 1.0 : 0.92); const rr = r * (1 - 0.085 * t);
+      const hh = h / tiers * (t === tiers - 1 ? 1.0 : 0.9); const rr = r * (1 - 0.115 * t);
       const x = ox + lx * t * 0.6, z = oz + lz * t * 0.6;
+      const phase = ci * 0.5 + t * 0.22;
+      // shadow neck joint under each upper tier
+      addLathe(vcol, { x, y: y - 0.22, z, profile: [[rr * 0.92, 0], [rr * 0.86, 0.22]], sides: 6, phase, colFn: () => vary(p.basaltDark, rnd, 0.12), capTop: false, capBottom: false });
       addLathe(vcol, {
-        x, y, z, profile: [[rr, 0], [rr * 0.97, hh * 0.5], [rr * 0.93, hh - 0.12], [rr * 0.86, hh]], sides: 6, phase: (ci * 0.5 + t * 0.22),
-        colFn: (tt) => strata((y + tt * hh) / 47), capTop: true, capBottom: false,
+        x, y, z, profile: [[rr * 1.03, 0], [rr * 1.0, hh * 0.2], [rr * 0.97, hh * 0.5], [rr * 0.94, hh * 0.78], [rr * 0.85, hh], [rr * 0.7, hh + 0.16]],
+        sides: 6, phase, capTop: true, capBottom: false,
+        colFn: (tt, u) => {
+          const c = strata((y + tt * hh) / 47);
+          const lit = Math.max(0, Math.cos((u * 6.28 + phase) - 0.7));
+          return vary(mixc(c, p.basaltTop, 0.24 * lit + 0.1 * tt), rnd, 0.07);
+        },
       });
-      // ochre band ring
-      addRing(vcol, { x, y: y + hh * 0.62, z, R: rr * 0.95, r: 0.1 + r * 0.025, sides: 6, tube: 4, color: vary(p.ochre[(ci + t) % 3], rnd, 0.08) });
+      if (!lod) {
+        // ochre lip band + recessed dark crevice ring (stacked drum read)
+        addRing(vcol, { x, y: y + hh * 0.64, z, R: rr * 0.955, r: 0.085 + r * 0.02, sides: 6, tube: 4, color: vary(p.ochre[(ci + t) % 3], rnd, 0.1) });
+        addRing(vcol, { x, y: y + 0.24, z, R: rr * 0.99, r: 0.05 + r * 0.01, sides: 6, tube: 3, color: p.basaltDark });
+        // chipped rim blocks around the ledge at the top of each tier
+        const nChip = 4 + Math.round(3 * hash3(ci, t, 1));
+        for (let k = 0; k < nChip; k += 1) {
+          const a = (k / nChip) * 360 + ci * 17 + t * 29 + hash3(ci, t, k) * 20;
+          const [qx, qz] = pos(rr * (0.84 + 0.1 * hash3(ci, k, t)), a);
+          chip(x + qx, y + hh - 0.02, z + qz, 0.3 + 0.28 * rr * hash3(ci, t, k + 4), k % 2 ? p.basalt[2] : mixc(p.basalt[1], p.ochre[1], 0.35), 0.42);
+        }
+        // vertical fracture cracks on the lit facet + dark groove
+        for (let k = 0; k < 2; k += 1) {
+          const a = outAng + (k ? 62 : -24) + hash3(ci, t, k + 9) * 30;
+          const [fx, fz] = pos(rr * 0.955, a);
+          const fh = hh * (0.42 + 0.32 * hash3(ci, t, k + 3));
+          addBox(vcol, { center: [x + fx, y + hh * (0.3 + 0.28 * k), z + fz], size: [0.1 + 0.07 * rr, fh, 0.16], bevel: 0, color: p.basaltDark, basis: eulerBasis([(hash3(ci, k, t) - 0.5) * 16, 90 - a, (hash3(ci, k, t + 5) - 0.5) * 18]) });
+        }
+        // broken side stub column budding off the outer flank
+        if (t === 0 || (t === 1 && ci <= 2)) {
+          const sa = outAng + (ci % 2 ? 24 : -20) + t * 16;
+          const [sx, sz] = pos(rr * 0.92, sa);
+          const sh = (2.6 + 2.8 * hash3(ci, t, 2)) * (0.7 + 0.18 * r);
+          const sR = rr * (0.36 + 0.12 * hash3(ci, t, 7));
+          const sBase = [x + sx, y + hh * 0.06, z + sz];
+          const sTop = [x + sx * 1.28 + lx * 0.3, y + hh * 0.06 + sh, z + sz * 1.28 + lz * 0.3];
+          addTaper(vcol, { a: sBase, b: sTop, r0: sR, r1: sR * 0.86, sides: 6, phase: sa * DEG, color: vary(mixc(p.basalt[1], p.ochre[1], 0.25), rnd, 0.1), colorFn: (tt) => strata((y + tt * hh * 0.3 + tt * sh) / 47) });
+          chip(sTop[0], sTop[1] - 0.1, sTop[2], sR * 0.7, p.basalt[2], 0.45);
+        }
+      }
       y += hh; void ox; void oz;
     }
-    // crown cap + horns on the taller columns
-    const topX = cx + lx * (tiers - 1) * 0.6, topZ = cz + lz * (tiers - 1) * 0.6, topR = r * (1 - 0.085 * (tiers - 1));
+    // crown cap + horns on the taller columns (chipped cap blocks around the rim)
+    const topX = cx + lx * (tiers - 1) * 0.6, topZ = cz + lz * (tiers - 1) * 0.6, topR = r * (1 - 0.115 * (tiers - 1));
     if (ci <= 2) {
-      for (const s of [-1, 1]) addSpike(vcol, { at: [topX + s * topR * 0.62, y - 0.05, topZ], dir: [s * 0.55 + lx * 0.3, 1, lz * 0.4], len: 2.4 + (ci === 0 ? 1.4 : 0.2), r: topR * 0.26, sides: 6, color: vary(ci === 0 ? p.horn : p.basalt[2], rnd, 0.08), cap: false });
-      addSpike(vcol, { at: [topX, y - 0.05, topZ], dir: [lx * 0.4, 1, lz * 0.4], len: 1.6 + (ci === 0 ? 1.8 : 0.4), r: topR * 0.42, sides: 6, color: vary(p.basaltTop, rnd, 0.08), cap: false });
+      for (const s of [-1, 1]) addSpike(vcol, { at: [topX + s * topR * 0.62, y - 0.05, topZ], dir: [s * 0.55 + lx * 0.3, 1, lz * 0.4], len: 2.4 + (ci === 0 ? 1.4 : 0.2), r: topR * 0.26, sides: 6, color: vary(ci === 0 ? p.horn : p.basalt[2], rnd, 0.08), tipColor: ci === 0 ? p.dust : p.basaltTop, cap: false });
+      addSpike(vcol, { at: [topX, y - 0.05, topZ], dir: [lx * 0.4, 1, lz * 0.4], len: 1.6 + (ci === 0 ? 1.8 : 0.4), r: topR * 0.42, sides: 6, color: vary(p.basaltTop, rnd, 0.08), tipColor: p.dust, cap: false });
+      if (!lod) for (let k = 0; k < 3; k += 1) {
+        const a = k * 120 + ci * 40 + 15; const [bx, bz] = pos(topR * 0.72, a);
+        chip(topX + bx, y - 0.08, topZ + bz, topR * 0.24 + 0.16, k % 2 ? p.horn : p.basalt[3], 0.4);
+      }
       if (ci === 0) {
         // sentinel crown: glowing ochre beacon crystal ring around the tip
         addCrystal(glow, { at: [0, 44.0, 0], dir: [0, 1, 0], len: 4.2, r: 0.7, sides: 6, colors: [hex('#c98a2a'), hex('#ffb84a'), hex('#ffd982'), hex('#fff2cc')] });
         addRing(vcol, { x: 0, y: 41.5, z: 0, R: topR * 0.7, r: 0.2, sides: 6, tube: 4, color: p.iron });
+        if (!lod) for (let k = 0; k < 4; k += 1) {
+          const a = k * 90 + 25; const [ex, ez] = pos(topR * 0.92, a);
+          addTaper(vcol, { a: [ex, y - 0.4, ez], b: [ex * 1.35, y + 1.2, ez * 1.35], r0: topR * 0.2, r1: 0.05, sides: 4, phase: k, color: vary(p.basalt[3], rnd, 0.1) });
+        }
       }
+    } else if (!lod) {
+      // lower columns: chipped broken top + ragged shard
+      for (let k = 0; k < 3; k += 1) {
+        const a = k * 120 + ci * 35; const [bx, bz] = pos(topR * 0.6, a);
+        chip(topX + bx, y - 0.05, topZ + bz, topR * 0.3 + 0.14, k % 2 ? p.basalt[2] : p.basalt[3], 0.45);
+      }
+      addTaper(vcol, { a: [topX + topR * 0.25, y - 0.2, topZ - topR * 0.1], b: [topX + topR * 0.55, y + 1.5 + 0.8 * hash3(ci, 1, 1), topZ - topR * 0.2], r0: topR * 0.3, r1: 0.04, sides: 5, phase: ci, color: vary(p.basalt[2], rnd, 0.12) });
     }
   });
-  // fallen column drums around the base + boulders
-  const drums = [[-8.6, 5.6, 1.7, 5.5, 68], [8.2, 6.4, 1.4, 4.2, -58], [9.0, -5.2, 1.3, 3.6, 118], [-7.8, -6.6, 1.5, 4.6, -128]];
-  for (const [dx, dz, dr, dl, yaw] of drums) {
+
+  // fallen column drums (rest on ground exactly: hex vertex down, 4% embedded) + chipped ends + rubble
+  const drums = [
+    [-8.6, 5.6, 1.7, 5.4, 68, 0.1], [8.2, 6.4, 1.4, 4.2, -58, -0.04], [9.0, -5.2, 1.3, 3.6, 118, 0.06], [-7.8, -6.6, 1.5, 4.6, -128, 0],
+    [2.6, 8.7, 0.95, 2.9, 42, 0.12], [-3.2, 9.2, 0.85, 2.4, -26, -0.08], [7.6, 0.6, 1.05, 3.2, 155, 0],
+  ];
+  const addLyingDrum = (cx, cz, r, len, yawDeg, tone) => {
+    const yaw = yawDeg * DEG;
+    const sy = Math.sin(yaw), cy = Math.cos(yaw);
+    const dm = new ColourMesh();
+    addLathe(dm, {
+      profile: [[r * 0.95, 0], [r * 1.02, len * 0.14], [r * 1.0, len * 0.5], [r * 0.97, len * 0.84], [r * 0.86, len]], sides: 6, phase: Math.PI / 6,
+      colFn: (t, u) => { const c = strata(0.12 + tone + t * 0.22); const lit = Math.max(0, Math.cos(u * 6.28 - 0.9)); return vary(mixc(c, p.basaltTop, 0.22 * lit), rnd, 0.08); }, capTop: true, capBottom: true,
+    });
+    const yoff = r * 0.96;
+    for (const t of dm.tris) {
+      dm.tris.indexOf(t); // no-op guard
+      const tv = t.v.map(([px, py, pz]) => [cx - px * sy + py * cy, Math.max(0.0, yoff + pz), cz + px * cy + py * sy]);
+      const tn = t.n.map(([nx, ny, nz]) => vnorm([-nx * sy + ny * cy, nz, nx * cy + ny * sy]));
+      vcol.tris.push({ v: tv, n: tn, c: t.c });
+    }
+    if (!lod) {
+      // end ring band + fracture seam + chips resting on the ground beside the drum
+      const ex = cx + cy * len * 0.5, ez = cz + sy * len * 0.5;
+      for (let k = 0; k < 3; k += 1) {
+        const t = k === 0 ? 0.08 : k === 1 ? 0.88 : 0.45;
+        const bx = cx + cy * len * t, bz = cz + sy * len * t;
+        const px = -sy, pz = cy;
+        const s = k === 2 ? 1 : (k % 2 ? (hash3(cx, cz, k) > 0.5 ? 1 : -1) : -1);
+        chip(bx + px * r * 1.02 * s, 0.1, bz + pz * r * 1.02 * s, 0.34 + 0.12 * hash3(cx, k, cz), k === 1 ? p.ochre[1] : p.basalt[2], 0.42);
+      }
+      // broken end chunk lying by the drum foot
+      chip(ex + cy * 0.7, 0.12, ez + sy * 0.7, r * 0.42, mixc(p.basalt[1], p.ochre[1], 0.3), 0.46);
+    }
+  };
+  for (const [dx, dz, dr, dl, yaw, tone] of drums) {
     if (lod && dz < 0) continue;
-    const nBefore = vcol.tris.length;
-    addLathe(vcol, { x: 0, y: 0, z: 0, profile: [[dr, 0], [dr * 0.97, dl * 0.5], [dr * 0.9, dl]], sides: 6, colFn: (t) => strata(t * 0.4 + 0.3), capTop: true, capBottom: true, rot: 0 });
-    // move last added faces: rotate around Y by yaw then lay on side and translate
-    const n = vcol.tris.length; const cnt = n - nBefore;
-    const M = eulerBasis([88, yaw, 0]);
-    for (let i = nBefore; i < n; i += 1) {
-      const t = vcol.tris[i];
-      t.v = t.v.map((pt) => { const q = applyBasis(M, [pt[0], pt[1], pt[2]]); return [q[0] + dx, Math.max(0, q[1] + dr * 0.92), q[2] + dz]; });
-      t.n = t.n.map((nn) => vnorm(applyBasis(M, nn)));
+    addLyingDrum(dx, dz, dr, dl, yaw, tone);
+  }
+  // base boulders + talus rubble pile around the plinth
+  if (!lod) {
+    for (let i = 0; i < 22; i += 1) {
+      const a = i * 16.4 + 7; const rr = 8.1 + (i % 4) * 0.75 + rnd() * 0.4; const [x, z] = pos(rr, a);
+      chip(x, 0.16, z, 0.28 + 0.42 * hash3(i, 2, 4), i % 3 === 0 ? mixc(p.basalt[1], p.sand, 0.35) : p.basalt[(i + 1) % 3], 0.34);
+    }
+    for (let i = 0; i < 9; i += 1) {
+      const a = i * 40 + 14; const [x, z] = pos(8.0 + (i % 2) * 0.9, a);
+      const bc = mixc(p.basalt[1], p.sand, 0.3);
+      addRock(vcol, rnd, { x, z, rx: 1.05 + rnd() * 0.5, ry: 0.72 + rnd() * 0.38, rz: 0.95, color: vary(mixc(p.basalt[1], p.sand, 0.3), rnd, 0.1), seg: 6, rings: 3, jit: 0.3, colorFn: (c, nn) => scalec(mixc(bc, p.basaltTop, clamp01(nn[1]) * 0.3), 0.8 + 0.25 * clamp01(nn[1] * 0.5 + 0.5)) });
+    }
+    for (let i = 0; i < 8; i += 1) {
+      const a = i * 45 + 22; const [x, z] = pos(9.6 + (i % 2) * 0.8, a);
+      addBlob(vcol, { center: [x, 0.1, z], radii: [1.0 + (i % 2) * 0.4, 0.16, 0.7], seg: 6, rings: 3, color: vary(p.sand, rnd, 0.08), rot: [0, a, 0] });
+    }
+    // dry lichen / scrub tufts
+    for (let i = 0; i < 12; i += 1) {
+      const a = i * 30 + 9; const [x, z] = pos(2.5 + (i % 4) * 1.6, a);
+      for (let k = 0; k < 3; k += 1) addSpike(vcol, { at: [x, 2.06, z], dir: [(k - 1) * 0.4, 1, (k % 2) * 0.3 - 0.15], len: 0.34, r: 0.04, sides: 4, color: vary(p.lichen, rnd, 0.12), cap: false });
     }
   }
-  if (!lod) for (let i = 0; i < 9; i += 1) {
-    const a = i * 40 + 14; const [x, z] = pos(8.0 + (i % 2) * 0.9, a);
-    addRock(vcol, rnd, { x, z, rx: 1.2 + rnd() * 0.5, ry: 0.8 + rnd() * 0.4, rz: 1.0, color: vary(mixc(p.basalt[1], p.sand, 0.3), rnd, 0.1), seg: 6, rings: 3 });
+  // carved banner poles at the approach (+Z) with ochre pennants on stone cairns
+  if (!lod) for (const s of [-1, 1]) {
+    addBanner(vcol, { x: s * 5.2, y: 0.8, z: 7.8, h: 4.6, faceDeg: 0, cloth: p.ochre[1], trim: p.basalt[1], pole: p.iron, w: 1.0, clothLen: 2.2, gold: p.horn });
+    for (let k = 0; k < 3; k += 1) chip(s * 5.2 + (k - 1) * 0.28, 0.1 + 0.02 * k, 7.8 + (k % 2) * 0.28, 0.4 - k * 0.06, k ? p.basalt[2] : p.sandDark, 0.38);
   }
-  // carved banner poles at the approach (+Z) with ochre pennants
-  if (!lod) for (const s of [-1, 1]) addBanner(vcol, { x: s * 5.2, y: 0.8, z: 7.8, h: 4.6, faceDeg: 0, cloth: p.ochre[1], trim: p.basalt[1], pole: p.iron, w: 1.0, clothLen: 2.2, gold: p.horn });
   const colliders = cols.filter((_, i) => i <= 4).map(([cx, cz, r], i) => ({ center: [cx, 5, cz], size: [r * 1.8, 10, r * 1.8], label: `column_${i}` }))
     .concat([{ center: [0, 2.0, 0], size: [11, 4, 11], label: 'plinth' }]);
   return { vcol, glow, colliders };

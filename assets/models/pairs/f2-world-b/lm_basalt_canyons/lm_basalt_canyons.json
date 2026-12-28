@@ -8,23 +8,23 @@
   "glb_lod0": "res://assets/models/pairs/f2-world-b/lm_basalt_canyons/lm_basalt_canyons_lod0.glb",
   "glb_lod1": "res://assets/models/pairs/f2-world-b/lm_basalt_canyons/lm_basalt_canyons_lod1.glb",
   "lod1_begin_distance_m": 260,
-  "lod0_triangles": 2257,
-  "lod1_triangles": 1199,
+  "lod0_triangles": 9323,
+  "lod1_triangles": 1203,
   "triangle_budget_lod0": 22000,
   "bounds_min": [
-    -12.254,
+    -11.512,
     0,
-    -10.494
+    -10.952
   ],
   "bounds_max": [
-    12.726,
-    48.73,
-    9.693
+    11.646,
+    48.2,
+    11.43
   ],
   "size": [
-    24.98,
-    48.73,
-    20.19
+    23.16,
+    48.2,
+    22.38
   ],
   "glow_emissive_factor": [
     1,

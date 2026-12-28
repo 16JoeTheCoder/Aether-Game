@@ -579,19 +579,19 @@
     },
     {
       "ok": true,
-      "msg": "lm_basalt_canyons: LOD0 triangles 2257 <= budget 22000"
+      "msg": "lm_basalt_canyons: LOD0 triangles 9323 <= budget 22000"
     },
     {
       "ok": true,
-      "msg": "lm_basalt_canyons: metadata lod0_triangles 2257 matches GLB 2257"
+      "msg": "lm_basalt_canyons: metadata lod0_triangles 9323 matches GLB 9323"
     },
     {
       "ok": true,
-      "msg": "lm_basalt_canyons: metadata lod1_triangles 1199 matches GLB 1199"
+      "msg": "lm_basalt_canyons: metadata lod1_triangles 1203 matches GLB 1203"
     },
     {
       "ok": true,
-      "msg": "lm_basalt_canyons: far LOD lighter (1199 vs 2257, <=75%)"
+      "msg": "lm_basalt_canyons: far LOD lighter (1203 vs 9323, <=75%)"
     },
     {
       "ok": true,
@@ -623,7 +623,7 @@
     },
     {
       "ok": true,
-      "msg": "lm_basalt_canyons: footprint centred on pivot (centre 0.24, -0.40)"
+      "msg": "lm_basalt_canyons: footprint centred on pivot (centre 0.07, 0.24)"
     },
     {
       "ok": true,
@@ -659,7 +659,7 @@
     },
     {
       "ok": true,
-      "msg": "lm_basalt_canyons: height 48.7 m >= 30 m (tall landmark)"
+      "msg": "lm_basalt_canyons: height 48.2 m >= 30 m (tall landmark)"
     },
     {
       "ok": true,
@@ -1839,10 +1839,10 @@
       "ok": true,
       "checks_passed": 32,
       "checks_total": 32,
-      "lod0_triangles": 2257,
-      "lod1_triangles": 1199,
+      "lod0_triangles": 9323,
+      "lod1_triangles": 1203,
       "budget": 22000,
-      "height_m": 48.73,
+      "height_m": 48.2,
       "colliders": 6,
       "materials": [
         {
