@@ -28,23 +28,23 @@
       "glb_lod0": "res://assets/models/pairs/c2-defence/wall_straight/wall_straight_under_construction_lod0.glb",
       "glb_lod1": "res://assets/models/pairs/c2-defence/wall_straight/wall_straight_under_construction_lod1.glb",
       "lod1_begin_distance_m": 45,
-      "triangles_lod0": 2260,
-      "triangles_lod1": 660,
+      "triangles_lod0": 2700,
+      "triangles_lod1": 780,
       "triangle_budget": 15000,
       "bounds_min": [
-        -2.715,
+        -2.662,
         0,
         -0.676
       ],
       "bounds_max": [
-        3.122,
+        3.123,
         2,
-        1.145
+        1.163
       ],
       "size": [
-        5.84,
+        5.79,
         2,
-        1.82
+        1.84
       ],
       "height": 2,
       "colliders": [
@@ -82,25 +82,25 @@
       "glb_lod0": "res://assets/models/pairs/c2-defence/wall_straight/wall_straight_intact_lod0.glb",
       "glb_lod1": "res://assets/models/pairs/c2-defence/wall_straight/wall_straight_intact_lod1.glb",
       "lod1_begin_distance_m": 45,
-      "triangles_lod0": 4362,
-      "triangles_lod1": 736,
+      "triangles_lod0": 5206,
+      "triangles_lod1": 844,
       "triangle_budget": 15000,
       "bounds_min": [
-        -2.003,
+        -2.016,
         0,
-        -0.614
+        -0.592
       ],
       "bounds_max": [
-        2.04,
-        3.37,
+        2.074,
+        3.445,
         0.86
       ],
       "size": [
-        4.04,
-        3.37,
-        1.47
+        4.09,
+        3.45,
+        1.45
       ],
-      "height": 3.37,
+      "height": 3.45,
       "colliders": [
         {
           "type": "box",
@@ -116,32 +116,32 @@
           ]
         }
       ],
-      "lod1_bounds_max_y": 3.28
+      "lod1_bounds_max_y": 3.29
     },
     "damaged": {
       "scene": "res://assets/models/pairs/c2-defence/wall_straight/wall_straight_damaged.tscn",
       "glb_lod0": "res://assets/models/pairs/c2-defence/wall_straight/wall_straight_damaged_lod0.glb",
       "glb_lod1": "res://assets/models/pairs/c2-defence/wall_straight/wall_straight_damaged_lod1.glb",
       "lod1_begin_distance_m": 45,
-      "triangles_lod0": 4076,
-      "triangles_lod1": 668,
+      "triangles_lod0": 4690,
+      "triangles_lod1": 740,
       "triangle_budget": 15000,
       "bounds_min": [
-        -2.003,
+        -2.228,
         0,
-        -1.371
+        -1.259
       ],
       "bounds_max": [
-        2.043,
-        3.37,
+        2.212,
+        3.445,
         1.27
       ],
       "size": [
-        4.05,
-        3.37,
-        2.64
+        4.44,
+        3.45,
+        2.53
       ],
-      "height": 3.37,
+      "height": 3.45,
       "colliders": [
         {
           "type": "box",
@@ -185,25 +185,25 @@
       "glb_lod0": "res://assets/models/pairs/c2-defence/wall_straight/wall_straight_destroyed_lod0.glb",
       "glb_lod1": "res://assets/models/pairs/c2-defence/wall_straight/wall_straight_destroyed_lod1.glb",
       "lod1_begin_distance_m": 45,
-      "triangles_lod0": 3460,
-      "triangles_lod1": 504,
+      "triangles_lod0": 3990,
+      "triangles_lod1": 476,
       "triangle_budget": 15000,
       "bounds_min": [
-        -2.15,
+        -2.445,
         0,
-        -1.34
+        -1.306
       ],
       "bounds_max": [
-        2.054,
-        1.954,
-        1.424
+        2.535,
+        1.956,
+        1.048
       ],
       "size": [
-        4.2,
-        1.95,
-        2.76
+        4.98,
+        1.96,
+        2.35
       ],
-      "height": 1.95,
+      "height": 1.96,
       "colliders": [
         {
           "type": "box",
