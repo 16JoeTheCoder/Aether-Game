@@ -132,8 +132,8 @@
       "glb_lod0": "res://assets/models/pairs/gate/house_01/house_01_intact_lod0.glb",
       "glb_lod1": "res://assets/models/pairs/gate/house_01/house_01_intact_lod1.glb",
       "lod1_begin_distance_m": 45,
-      "triangles_lod0": 13351,
-      "triangles_lod1": 6340,
+      "triangles_lod0": 13851,
+      "triangles_lod1": 6460,
       "bounds_min": [
         -3.035,
         0,
@@ -223,12 +223,12 @@
       "glb_lod0": "res://assets/models/pairs/gate/house_01/house_01_damaged_lod0.glb",
       "glb_lod1": "res://assets/models/pairs/gate/house_01/house_01_damaged_lod1.glb",
       "lod1_begin_distance_m": 45,
-      "triangles_lod0": 14668,
-      "triangles_lod1": 8039,
+      "triangles_lod0": 14933,
+      "triangles_lod1": 8092,
       "bounds_min": [
-        -3.06,
+        -3.035,
         0,
-        -4.025
+        -4.079
       ],
       "bounds_max": [
         3.535,
@@ -236,9 +236,9 @@
         3.844
       ],
       "size": [
-        6.6,
+        6.57,
         8.36,
-        7.87
+        7.92
       ],
       "height": 8.36,
       "colliders": [
@@ -327,24 +327,24 @@
       "glb_lod0": "res://assets/models/pairs/gate/house_01/house_01_destroyed_lod0.glb",
       "glb_lod1": "res://assets/models/pairs/gate/house_01/house_01_destroyed_lod1.glb",
       "lod1_begin_distance_m": 45,
-      "triangles_lod0": 9864,
-      "triangles_lod1": 2188,
+      "triangles_lod0": 11485,
+      "triangles_lod1": 2437,
       "bounds_min": [
-        -2.722,
+        -2.7,
         0,
-        -3.853
+        -3.891
       ],
       "bounds_max": [
-        3.679,
-        5.978,
+        3.423,
+        5.706,
         3.624
       ],
       "size": [
-        6.4,
-        5.98,
-        7.48
+        6.12,
+        5.71,
+        7.51
       ],
-      "height": 5.98,
+      "height": 5.71,
       "colliders": [
         {
           "type": "box",

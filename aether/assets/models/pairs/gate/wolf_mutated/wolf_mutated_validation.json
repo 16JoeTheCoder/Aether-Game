@@ -3,10 +3,10 @@
   "ok": true,
   "stats": {
     "lod0": {
-      "triangles": 3948,
-      "body": 3778,
-      "glow": 170,
-      "attachments_and_caps": 1986,
+      "triangles": 5048,
+      "body": 4834,
+      "glow": 214,
+      "attachments_and_caps": 3086,
       "materials": 2,
       "primitives": 2,
       "joints": 51,
@@ -36,23 +36,23 @@
         1.662,
         3.443
       ],
-      "kb": 1837.9
+      "kb": 2087.5
     },
     "lod1": {
-      "triangles": 1953,
+      "triangles": 2148,
       "materials": 2,
       "clips": 9,
-      "kb": 366.2
+      "kb": 382.4
     },
     "limbs": {
-      "triangles": 2492,
+      "triangles": 3136,
       "nodes": 6,
-      "kb": 416.3
+      "kb": 533.9
     },
     "dismembered_proof": {
-      "triangles": 4428,
+      "triangles": 6128,
       "meshes": 7,
-      "kb": 696.3
+      "kb": 986.6
     }
   },
   "checks": [
@@ -78,7 +78,7 @@
     },
     {
       "ok": true,
-      "msg": "wolf_mutated: triangles 3948 <= 15000"
+      "msg": "wolf_mutated: triangles 5048 <= 15000"
     },
     {
       "ok": true,
@@ -190,7 +190,7 @@
     },
     {
       "ok": true,
-      "msg": "wolf_mutated: metadata triangle count 3948 matches GLB 3948"
+      "msg": "wolf_mutated: metadata triangle count 5048 matches GLB 5048"
     },
     {
       "ok": true,
@@ -206,7 +206,7 @@
     },
     {
       "ok": true,
-      "msg": "wolf_mutated: limb head triangles 678, chain collapse 0.0743 m, IK speck 0 m"
+      "msg": "wolf_mutated: limb head triangles 822, chain collapse 0.0743 m, IK speck 0 m"
     },
     {
       "ok": true,
@@ -218,7 +218,7 @@
     },
     {
       "ok": true,
-      "msg": "wolf_mutated: limb tail triangles 518, chain collapse 0.1169 m, IK speck 0 m"
+      "msg": "wolf_mutated: limb tail triangles 618, chain collapse 0.1169 m, IK speck 0 m"
     },
     {
       "ok": true,
@@ -230,7 +230,7 @@
     },
     {
       "ok": true,
-      "msg": "wolf_mutated: limb leg_front_l triangles 330, chain collapse 0.151 m, IK speck 0.1066 m"
+      "msg": "wolf_mutated: limb leg_front_l triangles 430, chain collapse 0.151 m, IK speck 0.1066 m"
     },
     {
       "ok": true,
@@ -242,7 +242,7 @@
     },
     {
       "ok": true,
-      "msg": "wolf_mutated: limb leg_front_r triangles 326, chain collapse 0.1059 m, IK speck 0.1066 m"
+      "msg": "wolf_mutated: limb leg_front_r triangles 426, chain collapse 0.1059 m, IK speck 0.1066 m"
     },
     {
       "ok": true,
@@ -254,7 +254,7 @@
     },
     {
       "ok": true,
-      "msg": "wolf_mutated: limb leg_back_l triangles 320, chain collapse 0.181 m, IK speck 0.2111 m"
+      "msg": "wolf_mutated: limb leg_back_l triangles 420, chain collapse 0.181 m, IK speck 0.2111 m"
     },
     {
       "ok": true,
@@ -266,7 +266,7 @@
     },
     {
       "ok": true,
-      "msg": "wolf_mutated: limb leg_back_r triangles 320, chain collapse 0.181 m, IK speck 0.2111 m"
+      "msg": "wolf_mutated: limb leg_back_r triangles 420, chain collapse 0.181 m, IK speck 0.2111 m"
     },
     {
       "ok": true,
@@ -274,7 +274,7 @@
     },
     {
       "ok": true,
-      "msg": "wolf_mutated: far LOD lighter (1953 < 3948)"
+      "msg": "wolf_mutated: far LOD lighter (2148 < 5048)"
     },
     {
       "ok": true,
@@ -290,7 +290,7 @@
     },
     {
       "ok": true,
-      "msg": "wolf_mutated: metadata LOD1 triangle count matches (1953)"
+      "msg": "wolf_mutated: metadata LOD1 triangle count matches (2148)"
     },
     {
       "ok": true,
@@ -346,11 +346,11 @@
     },
     {
       "ok": true,
-      "msg": "wolf_mutated_limbs: triangles 2492 match cut table sum"
+      "msg": "wolf_mutated_limbs: triangles 3136 match cut table sum"
     },
     {
       "ok": true,
-      "msg": "wolf_mutated_limbs: every limb origin sits inside its geometry (pivot at cut socket) head:[-0.29,-0.30,-0.18]..[0.29,0.41,0.62] tail:[-0.23,-0.28,-1.35]..[0.23,0.26,0.04] leg_front_l:[-0.25,-0.90,-0.29]..[0.24,0.28,0.33] leg_front_r:[-0.24,-0.90,-0.29]..[0.14,0.28,0.33] leg_back_l:[-0.13,-1.09,-0.45]..[0.18,0.19,0.37] leg_back_r:[-0.18,-1.09,-0.45]..[0.13,0.19,0.37]"
+      "msg": "wolf_mutated_limbs: every limb origin sits inside its geometry (pivot at cut socket) head:[-0.29,-0.30,-0.23]..[0.29,0.41,0.62] tail:[-0.23,-0.28,-1.35]..[0.23,0.28,0.10] leg_front_l:[-0.25,-0.90,-0.29]..[0.24,0.28,0.35] leg_front_r:[-0.24,-0.90,-0.29]..[0.14,0.28,0.35] leg_back_l:[-0.13,-1.09,-0.45]..[0.18,0.19,0.37] leg_back_r:[-0.18,-1.09,-0.45]..[0.13,0.19,0.37]"
     },
     {
       "ok": true,
