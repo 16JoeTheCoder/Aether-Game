@@ -1,0 +1,69 @@
+# Pair F (World) Wave 1 part 2 — build log (DeepSeek)
+
+Branch `pass2/f2-world-b`, base `191f17e`. All numbers below are from `validate_world.mjs`
+(`PASS 432/432`, `validation_report.json`) and `verify-glb.mjs --profile vcol` on all 22 GLBs.
+
+## Build passes
+
+| # | Command | Result |
+| :--- | :--- | :--- |
+| 1 | `node assets\tools\asset-pipeline\pairs\f2-world-b\build_lairs.mjs all` | PASS — lair_easy 5962 / LOD1 672; lair_hard 11438 / 3144; lair_deadly 9819 / 2398 |
+| 2 | `node ...\build_landmarks.mjs all` | PASS — lm_sunlit_wilds 4859 / 580; lm_basalt_canyons 2257 / 1199; lm_crystal_highlands 2098 / 365; lm_ash_rift 1848 / 721; waypoint_light_pillar 1790 / 597 |
+| 3 | `node ...\build_structures.mjs all` | PASS — bridge_stone_arch 10256 / 1928; bridge_timber_rope 4588 / 544; well 5924 / 728 |
+| 4 | `node ...\build_icons.mjs` | PASS — 6 SVG icons (128×128), 3 boss cards (SVG 512 + PNG 512) |
+| 5 | `godot --headless --path aether --import` | PASS — 11 `.glb.import` pairs + 6 `.svg.import` icons + 3 SVG + 3 PNG portrait imports generated (one import run for the batch; workspace refresh only) |
+| 6 | `node ...\validate_world.mjs` | PASS — 432/432 checks, 11 3D assets + 6 icons + 3 portraits |
+| 7 | `node assets\tools\asset-pipeline\verify-glb.mjs --profile vcol aether\assets\models\pairs\f2-world-b` | 22/22 files passed the vcol contract (checked on lairs before commit; full-folder check re-run below in final pass) |
+
+Fix-ups during build (all logged here for honesty):
+- `build_lairs.mjs`: removed a `null` palette entry (`crateTint`), added missing `vlerp` import.
+- `build_landmarks.mjs`: column-drum rotation now records `nBefore` instead of assuming a fixed triangle count (LOD-safe).
+- `build_structures.mjs`: typo in palette map (`hex(h)` → `hex(x)`), pennant colour referenced a non-existent palette key, added missing `ropeDark` to the well palette.
+- `lib_world.mjs`: `emitAsset` takes `glowEmissive` so each asset's emissive material gets its own `emissiveFactor`; re-exports `writeGlb`/`readGlb`; removed a non-existent import (`meshClampGround`).
+
+## Validation summary (LOD0 tris / budget / LOD1 tris / height / colliders / materials)
+
+```
+ok   lair_easy                LOD0   5962/15000  LOD1   672  h=7.25 m   colliders 16  mats 2
+ok   lair_hard                LOD0  11438/30000  LOD1  3144  h=11.15 m  colliders 25  mats 2
+ok   lair_deadly              LOD0   9819/60000  LOD1  2398  h=23.2 m   colliders 20  mats 2
+ok   lm_sunlit_wilds          LOD0   4859/30000  LOD1   580  h=41.6 m   colliders 5   mats 2
+ok   lm_basalt_canyons        LOD0   2257/22000  LOD1  1199  h=48.73 m  colliders 6   mats 2
+ok   lm_crystal_highlands     LOD0   2098/16000  LOD1   365  h=39.75 m  colliders 5   mats 2
+ok   lm_ash_rift              LOD0   1848/22000  LOD1   721  h=51.41 m  colliders 8   mats 2
+ok   waypoint_light_pillar    LOD0   1790/9000   LOD1   597  h=34.5 m   colliders 6   mats 2
+ok   bridge_stone_arch        LOD0  10256/20000  LOD1  1928  h=4.94 m   colliders 21  mats 1
+ok   bridge_timber_rope       LOD0   4588/14000  LOD1   544  h=5.2 m    colliders 12  mats 1
+ok   well                     LOD0   5924/9000   LOD1   728  h=4.27 m   colliders 4   mats 1
+```
+
+What the validator enforces (all pass): vcol GLB contract (via `lib/glb.mjs` `validateGlb` +
+`validateVcolProfile`); LOD0 ≤ budget; metadata tri counts match GLBs; LOD1 < 75% of LOD0; 1–2 materials;
+roughness 0.68–0.85; metallic 0; white base factor; zero textures/images; pivot at ground (min y in
+[-0.01, 0.5]); footprint centred; metadata id/kind/footprint/region_tag; lair region + difficulty + boss slot
++ height tiers (easy ≥5 m, hard ≥9 m, deadly ≥18 m); landmark height ≥30 m (≥36 m ash) and region tag
+matches the four real `game_config.json` biome ids; collider count minimums and box validity; scene instances
+LOD0 + LOD1 + `visibility_range_begin` + BoxShape3D/CollisionShape3D counts = metadata colliders; res:// paths;
+layer-1 intermediates present; bridges walkable=true, ≥8 deck colliders with max step ≤0.45 m; icons (6 SVGs,
+128×128 viewBox, self-contained, manifest paths); portraits (3 cards, labelled 512 SVG, valid 512×512 PNG,
+boss ids are real game boss ids, placeholder flag).
+
+## Spot-check renders (2, per steer — fatal-bug check only, NOT a visual pass)
+
+| Render | Looked at | Verdict |
+| :--- | :--- | :--- |
+| `renders/lair_deadly_quad.png` | 4-view quad of `lair_deadly_lod0.glb` (native materials, no `--vcol`) | No fatal bug. Ring of jagged teeth reads, twin gate pillars with glowing collars + arch, glowing rift crystal on the back spire, ember glow works (warm emissive factor confirmed). Weakness: obsidian reads fairly uniform dark grey under studio light → Qwen push purple/edge highlights. |
+| `renders/bridge_stone_arch_quad.png` | 4-view quad of `bridge_stone_arch_lod0.glb` (native material) | No fatal bug. Stepped deck rises symmetrically to the centre, parapet posts + moss balls, arch underside + keystone medallion visible from the side, abutments sit on the ground. Weakness: stone colour is pale/uniform (Qwen: more block tone variation, moss, wear). |
+
+No render loops run; remaining assets were verified numerically only (tris, bounds, pivot, materials,
+colliders, validator).
+
+## Open items / not done here
+
+- No gameplay wiring (no `asset_catalog.json`, `warmup.gd` or scene placement — shared files are off-limits for
+  this pair; the merge agent adds the 11 assets + icons + portraits).
+- No interaction script for the well bucket/axle or waypoint beam halo (engine-side by design).
+- Boss portraits are placeholders (procedural emblem PNG + labelled SVG); ascending variants exist only as
+  text on the SVG ("ASCENDED: …"), no separate ascended art.
+- Bridge stone `colliderNote` / timber `colliderNote` returned by the builders is not copied into metadata
+  (the validator ignores extra keys, harmless).

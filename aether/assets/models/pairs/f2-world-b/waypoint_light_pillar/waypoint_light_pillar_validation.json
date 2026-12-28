@@ -1,0 +1,134 @@
+{
+  "asset_id": "waypoint_light_pillar",
+  "ok": true,
+  "checks": [
+    {
+      "ok": true,
+      "msg": "waypoint_light_pillar_lod0: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "waypoint_light_pillar_lod1: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "waypoint_light_pillar: LOD0 triangles 1790 <= budget 9000"
+    },
+    {
+      "ok": true,
+      "msg": "waypoint_light_pillar: metadata lod0_triangles 1790 matches GLB 1790"
+    },
+    {
+      "ok": true,
+      "msg": "waypoint_light_pillar: metadata lod1_triangles 597 matches GLB 597"
+    },
+    {
+      "ok": true,
+      "msg": "waypoint_light_pillar: far LOD lighter (597 vs 1790, <=75%)"
+    },
+    {
+      "ok": true,
+      "msg": "waypoint_light_pillar: material count 2 (1 matte + optional 1 emissive)"
+    },
+    {
+      "ok": true,
+      "msg": "waypoint_light_pillar: roughness in 0.68..0.85 (0.8, 0.72)"
+    },
+    {
+      "ok": true,
+      "msg": "waypoint_light_pillar: metallic 0 (matte)"
+    },
+    {
+      "ok": true,
+      "msg": "waypoint_light_pillar: white base factor, untextured"
+    },
+    {
+      "ok": true,
+      "msg": "waypoint_light_pillar: zero textures/images"
+    },
+    {
+      "ok": true,
+      "msg": "waypoint_light_pillar: pivot at ground plane (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "waypoint_light_pillar: LOD1 on ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "waypoint_light_pillar: footprint centred on pivot (centre -0.01, -0.01)"
+    },
+    {
+      "ok": true,
+      "msg": "waypoint_light_pillar: metadata id/kind (waypoint_marker)"
+    },
+    {
+      "ok": true,
+      "msg": "waypoint_light_pillar: metadata has 'region_tag'"
+    },
+    {
+      "ok": true,
+      "msg": "waypoint_light_pillar: metadata has 'landmark_type'"
+    },
+    {
+      "ok": true,
+      "msg": "waypoint_light_pillar: metadata has 'footprint'"
+    },
+    {
+      "ok": true,
+      "msg": "waypoint_light_pillar: metadata has 'beam'"
+    },
+    {
+      "ok": true,
+      "msg": "waypoint_light_pillar: metadata has 'silhouette_note'"
+    },
+    {
+      "ok": true,
+      "msg": "waypoint_light_pillar: footprint width/depth positive"
+    },
+    {
+      "ok": true,
+      "msg": "waypoint_light_pillar: region_tag any"
+    },
+    {
+      "ok": true,
+      "msg": "waypoint_light_pillar: height 34.5 m >= 25 m (tall landmark)"
+    },
+    {
+      "ok": true,
+      "msg": "waypoint_light_pillar: colliders 6 >= 2"
+    },
+    {
+      "ok": true,
+      "msg": "waypoint_light_pillar: colliders are valid boxes"
+    },
+    {
+      "ok": true,
+      "msg": "waypoint_light_pillar: scene instances LOD0 and LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "waypoint_light_pillar: scene sets LOD1 visibility_range_begin"
+    },
+    {
+      "ok": true,
+      "msg": "waypoint_light_pillar: scene has 6 box colliders (6 shapes / 6 nodes)"
+    },
+    {
+      "ok": true,
+      "msg": "waypoint_light_pillar: scene res:// path is correct"
+    },
+    {
+      "ok": true,
+      "msg": "waypoint_light_pillar: layer-1 intermediate present (waypoint_light_pillar.glb)"
+    },
+    {
+      "ok": true,
+      "msg": "waypoint_light_pillar: layer-1 intermediate present (waypoint_light_pillar.tscn)"
+    },
+    {
+      "ok": true,
+      "msg": "waypoint_light_pillar: layer-1 intermediate present (waypoint_light_pillar.json)"
+    }
+  ]
+}

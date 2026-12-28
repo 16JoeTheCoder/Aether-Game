@@ -1,0 +1,122 @@
+{
+  "asset_id": "well",
+  "ok": true,
+  "checks": [
+    {
+      "ok": true,
+      "msg": "well_lod0: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "well_lod1: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "well: LOD0 triangles 5924 <= budget 9000"
+    },
+    {
+      "ok": true,
+      "msg": "well: metadata lod0_triangles 5924 matches GLB 5924"
+    },
+    {
+      "ok": true,
+      "msg": "well: metadata lod1_triangles 728 matches GLB 728"
+    },
+    {
+      "ok": true,
+      "msg": "well: far LOD lighter (728 vs 5924, <=75%)"
+    },
+    {
+      "ok": true,
+      "msg": "well: material count 1 (1 matte + optional 1 emissive)"
+    },
+    {
+      "ok": true,
+      "msg": "well: roughness in 0.68..0.85 (0.8)"
+    },
+    {
+      "ok": true,
+      "msg": "well: metallic 0 (matte)"
+    },
+    {
+      "ok": true,
+      "msg": "well: white base factor, untextured"
+    },
+    {
+      "ok": true,
+      "msg": "well: zero textures/images"
+    },
+    {
+      "ok": true,
+      "msg": "well: pivot at ground plane (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "well: LOD1 on ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "well: footprint centred on pivot (centre -0.05, -0.10)"
+    },
+    {
+      "ok": true,
+      "msg": "well: metadata id/kind (prop)"
+    },
+    {
+      "ok": true,
+      "msg": "well: metadata has 'region_tag'"
+    },
+    {
+      "ok": true,
+      "msg": "well: metadata has 'footprint'"
+    },
+    {
+      "ok": true,
+      "msg": "well: metadata has 'interact'"
+    },
+    {
+      "ok": true,
+      "msg": "well: footprint width/depth positive"
+    },
+    {
+      "ok": true,
+      "msg": "well: region_tag temperate_village"
+    },
+    {
+      "ok": true,
+      "msg": "well: colliders 4 >= 3"
+    },
+    {
+      "ok": true,
+      "msg": "well: colliders are valid boxes"
+    },
+    {
+      "ok": true,
+      "msg": "well: scene instances LOD0 and LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "well: scene sets LOD1 visibility_range_begin"
+    },
+    {
+      "ok": true,
+      "msg": "well: scene has 4 box colliders (4 shapes / 4 nodes)"
+    },
+    {
+      "ok": true,
+      "msg": "well: scene res:// path is correct"
+    },
+    {
+      "ok": true,
+      "msg": "well: layer-1 intermediate present (well.glb)"
+    },
+    {
+      "ok": true,
+      "msg": "well: layer-1 intermediate present (well.tscn)"
+    },
+    {
+      "ok": true,
+      "msg": "well: layer-1 intermediate present (well.json)"
+    }
+  ]
+}

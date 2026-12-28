@@ -1,0 +1,134 @@
+{
+  "asset_id": "lm_sunlit_wilds",
+  "ok": true,
+  "checks": [
+    {
+      "ok": true,
+      "msg": "lm_sunlit_wilds_lod0: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_sunlit_wilds_lod1: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_sunlit_wilds: LOD0 triangles 4859 <= budget 30000"
+    },
+    {
+      "ok": true,
+      "msg": "lm_sunlit_wilds: metadata lod0_triangles 4859 matches GLB 4859"
+    },
+    {
+      "ok": true,
+      "msg": "lm_sunlit_wilds: metadata lod1_triangles 580 matches GLB 580"
+    },
+    {
+      "ok": true,
+      "msg": "lm_sunlit_wilds: far LOD lighter (580 vs 4859, <=75%)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_sunlit_wilds: material count 2 (1 matte + optional 1 emissive)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_sunlit_wilds: roughness in 0.68..0.85 (0.8, 0.72)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_sunlit_wilds: metallic 0 (matte)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_sunlit_wilds: white base factor, untextured"
+    },
+    {
+      "ok": true,
+      "msg": "lm_sunlit_wilds: zero textures/images"
+    },
+    {
+      "ok": true,
+      "msg": "lm_sunlit_wilds: pivot at ground plane (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_sunlit_wilds: LOD1 on ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_sunlit_wilds: footprint centred on pivot (centre 0.62, 0.62)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_sunlit_wilds: metadata id/kind (region_landmark)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_sunlit_wilds: metadata has 'region_tag'"
+    },
+    {
+      "ok": true,
+      "msg": "lm_sunlit_wilds: metadata has 'landmark_type'"
+    },
+    {
+      "ok": true,
+      "msg": "lm_sunlit_wilds: metadata has 'footprint'"
+    },
+    {
+      "ok": true,
+      "msg": "lm_sunlit_wilds: metadata has 'silhouette_note'"
+    },
+    {
+      "ok": true,
+      "msg": "lm_sunlit_wilds: footprint width/depth positive"
+    },
+    {
+      "ok": true,
+      "msg": "lm_sunlit_wilds: region_tag SUNLIT_WILDS"
+    },
+    {
+      "ok": true,
+      "msg": "lm_sunlit_wilds: region_tag is SUNLIT_WILDS (got SUNLIT_WILDS)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_sunlit_wilds: height 41.6 m >= 30 m (tall landmark)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_sunlit_wilds: colliders 5 >= 3"
+    },
+    {
+      "ok": true,
+      "msg": "lm_sunlit_wilds: colliders are valid boxes"
+    },
+    {
+      "ok": true,
+      "msg": "lm_sunlit_wilds: scene instances LOD0 and LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "lm_sunlit_wilds: scene sets LOD1 visibility_range_begin"
+    },
+    {
+      "ok": true,
+      "msg": "lm_sunlit_wilds: scene has 5 box colliders (5 shapes / 5 nodes)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_sunlit_wilds: scene res:// path is correct"
+    },
+    {
+      "ok": true,
+      "msg": "lm_sunlit_wilds: layer-1 intermediate present (lm_sunlit_wilds.glb)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_sunlit_wilds: layer-1 intermediate present (lm_sunlit_wilds.tscn)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_sunlit_wilds: layer-1 intermediate present (lm_sunlit_wilds.json)"
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "asset_id": "lm_ash_rift",
+  "ok": true,
+  "checks": [
+    {
+      "ok": true,
+      "msg": "lm_ash_rift_lod0: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_ash_rift_lod1: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_ash_rift: LOD0 triangles 1848 <= budget 22000"
+    },
+    {
+      "ok": true,
+      "msg": "lm_ash_rift: metadata lod0_triangles 1848 matches GLB 1848"
+    },
+    {
+      "ok": true,
+      "msg": "lm_ash_rift: metadata lod1_triangles 721 matches GLB 721"
+    },
+    {
+      "ok": true,
+      "msg": "lm_ash_rift: far LOD lighter (721 vs 1848, <=75%)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_ash_rift: material count 2 (1 matte + optional 1 emissive)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_ash_rift: roughness in 0.68..0.85 (0.8, 0.72)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_ash_rift: metallic 0 (matte)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_ash_rift: white base factor, untextured"
+    },
+    {
+      "ok": true,
+      "msg": "lm_ash_rift: zero textures/images"
+    },
+    {
+      "ok": true,
+      "msg": "lm_ash_rift: pivot at ground plane (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_ash_rift: LOD1 on ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_ash_rift: footprint centred on pivot (centre 0.00, -0.09)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_ash_rift: metadata id/kind (region_landmark)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_ash_rift: metadata has 'region_tag'"
+    },
+    {
+      "ok": true,
+      "msg": "lm_ash_rift: metadata has 'landmark_type'"
+    },
+    {
+      "ok": true,
+      "msg": "lm_ash_rift: metadata has 'footprint'"
+    },
+    {
+      "ok": true,
+      "msg": "lm_ash_rift: metadata has 'silhouette_note'"
+    },
+    {
+      "ok": true,
+      "msg": "lm_ash_rift: footprint width/depth positive"
+    },
+    {
+      "ok": true,
+      "msg": "lm_ash_rift: region_tag ASH_RIFT"
+    },
+    {
+      "ok": true,
+      "msg": "lm_ash_rift: region_tag is ASH_RIFT (got ASH_RIFT)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_ash_rift: height 51.4 m >= 36 m (tall landmark)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_ash_rift: colliders 8 >= 3"
+    },
+    {
+      "ok": true,
+      "msg": "lm_ash_rift: colliders are valid boxes"
+    },
+    {
+      "ok": true,
+      "msg": "lm_ash_rift: scene instances LOD0 and LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "lm_ash_rift: scene sets LOD1 visibility_range_begin"
+    },
+    {
+      "ok": true,
+      "msg": "lm_ash_rift: scene has 8 box colliders (8 shapes / 8 nodes)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_ash_rift: scene res:// path is correct"
+    },
+    {
+      "ok": true,
+      "msg": "lm_ash_rift: layer-1 intermediate present (lm_ash_rift.glb)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_ash_rift: layer-1 intermediate present (lm_ash_rift.tscn)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_ash_rift: layer-1 intermediate present (lm_ash_rift.json)"
+    }
+  ]
+}
