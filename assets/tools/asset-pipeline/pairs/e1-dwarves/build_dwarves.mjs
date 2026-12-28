@@ -185,8 +185,8 @@ export const BOLTS = {
     for (const u of [-58, 64]) pouch(m, 'pelvis', T, u, beltY - 0.055, 0.03, [0.046, 0.058, 0.03], 0.012, P.leather, P.brass);
     // left shoulder guard (mirrored)
     const sh = J.get('upperarm_l')[1], from = m.faces.length;
-    m.begin('clavicle_l').wrap(A, [[-62, sh - 0.055], [86, sh - 0.055], [70, sh + 0.058], [-46, sh + 0.058]], 0.032, P.leather, { nu: 7, nt: 4, bevel: 0.1, edge: P.brass });
-    m.begin('upperarm_l').wrap(A, [[-40, sh + 0.015], [62, sh + 0.015], [48, sh + 0.085], [-28, sh + 0.085]], 0.024, P.iron, { nu: 6, nt: 3, bevel: 0.1, edge: P.brass });
+    m.begin('clavicle_l').wrap(A, [[-62, -0.055], [86, -0.055], [70, 0.055], [-46, 0.055]], 0.032, P.leather, { nu: 7, nt: 4, bevel: 0.1, edge: P.brass });
+    m.begin('upperarm_l').wrap(A, [[-40, 0.015], [62, 0.015], [48, 0.08], [-28, 0.08]], 0.024, P.iron, { nu: 6, nt: 3, bevel: 0.1, edge: P.brass });
     m.mirror(from);
     // knee patches on the leggings
     for (const [u0, u1] of [[-34, 34]]) panel(m, 'calf_l', L, u0, u1, w(0.40), w(0.56), 0.02, P.leather, { nu: 5, nt: 3 });
@@ -214,8 +214,8 @@ export const BOLTS = {
     }
     // left iron pauldron with brass ridge + rivets
     const sh = J.get('upperarm_l')[1], from = m.faces.length;
-    m.begin('clavicle_l').wrap(A, [[-68, sh - 0.07], [92, sh - 0.07], [74, sh + 0.065], [-50, sh + 0.065]], 0.04, P.iron, { nu: 8, nt: 4, bevel: 0.1, edge: P.steel });
-    m.begin('upperarm_l').wrap(A, [[-48, sh + 0.02], [70, sh + 0.02], [54, sh + 0.1], [-32, sh + 0.1]], 0.03, P.steel, { nu: 7, nt: 3, bevel: 0.1, edge: P.brass });
+    m.begin('clavicle_l').wrap(A, [[-68, -0.055], [92, -0.055], [74, 0.06], [-50, 0.06]], 0.04, P.iron, { nu: 8, nt: 4, bevel: 0.1, edge: P.steel });
+    m.begin('upperarm_l').wrap(A, [[-48, 0.02], [70, 0.02], [54, 0.09], [-32, 0.09]], 0.03, P.steel, { nu: 7, nt: 3, bevel: 0.1, edge: P.brass });
     m.mirror(from);
     // gloved cuff rings (thick leather bands round the upper arm surface is not possible on ARM for forearms, so use wrist-wraps on the torso-free arm via lathe on hand/lowerarm bones)
     const lh = J.get('lowerarm_l'), rh = J.get('lowerarm_r');
@@ -249,7 +249,7 @@ export const BOLTS = {
     panel(m, 'pelvis', T, -6, 6, beltY - 0.034, beltY + 0.034, 0.06, P.brass, { nu: 2, nt: 2, edge: P.gem });
     pouch(m, 'pelvis', T, -58, beltY - 0.06, 0.05, [0.044, 0.06, 0.03], 0.012, hex('#3a2c1e'), P.brass);
     // left shoulder capelet ridge
-    const from = m.faces.length; m.begin('clavicle_l').wrap(A, [[-66, J.get('upperarm_l')[1] - 0.01], [88, J.get('upperarm_l')[1] - 0.01], [72, J.get('upperarm_l')[1] + 0.06], [-48, J.get('upperarm_l')[1] + 0.06]], 0.03, P.robe, { nu: 7, nt: 3, bevel: 0.1, edge: P.shawl }); m.mirror(from);
+    const from = m.faces.length; m.begin('clavicle_l').wrap(A, [[-66, -0.01], [88, -0.01], [72, 0.055], [-48, 0.055]], 0.03, P.robe, { nu: 7, nt: 3, bevel: 0.1, edge: P.shawl }); m.mirror(from);
   },
 
   /** Guard: steel skull helm with brow band and nasal bar, twin layered pauldrons, breastplate with brass crest, heavy belt + tassets, knee cops. */
@@ -265,9 +265,9 @@ export const BOLTS = {
     m.begin('Head').box([0, crest[1], crest[2] - 0.004], [0.018, 0.03, 0.04], 0.01, P.plume, [X, Y, Z], P.brass);
     // twin layered pauldrons (mirrored)
     const sh = J.get('upperarm_l')[1], from = m.faces.length;
-    m.begin('clavicle_l').wrap(A, [[-72, sh - 0.075], [92, sh - 0.075], [76, sh + 0.06], [-54, sh + 0.06]], 0.04, P.steel, { nu: 8, nt: 4, bevel: 0.1, edge: P.brass });
-    m.begin('upperarm_l').wrap(A, [[-50, sh + 0.015], [72, sh + 0.015], [56, sh + 0.095], [-34, sh + 0.095]], 0.03, P.steelD, { nu: 7, nt: 3, bevel: 0.1, edge: P.steel });
-    m.begin('clavicle_l').wrap(A, [[-30, sh + 0.07], [40, sh + 0.07], [24, sh + 0.12], [-18, sh + 0.12]], 0.026, P.brass, { nu: 4, nt: 2, bevel: 0.12, edge: P.brass });
+    m.begin('clavicle_l').wrap(A, [[-72, -0.06], [92, -0.06], [76, 0.05], [-54, 0.05]], 0.04, P.steel, { nu: 8, nt: 4, bevel: 0.1, edge: P.brass });
+    m.begin('upperarm_l').wrap(A, [[-50, 0.012], [72, 0.012], [56, 0.08], [-34, 0.08]], 0.03, P.steelD, { nu: 7, nt: 3, bevel: 0.1, edge: P.steel });
+    m.begin('clavicle_l').wrap(A, [[-30, 0.06], [40, 0.06], [24, 0.1], [-18, 0.1]], 0.026, P.brass, { nu: 4, nt: 2, bevel: 0.12, edge: P.brass });
     m.mirror(from);
     // breastplate front + back plate with brass crest
     panel(m, 'spine_03', T, -52, 52, w(1.20), w(1.43), 0.03, P.steel, { nu: 9, nt: 6, bevel: 0.07, edge: P.steelD });
@@ -384,7 +384,7 @@ async function buildLook(key) {
     const r = spawnSync('gltfpack', ['-i', raw, '-o', source, '-noq', '-kn', '-km', '-si', ratio.toFixed(4)], { encoding: 'utf8' });
     if (r.status !== 0) throw new Error(`gltfpack simplify failed: ${r.stderr || r.stdout}`);
   }
-  const runLod = spawnSync(process.execPath, [path.join(ASSETS, 'tools', 'asset-pipeline', 'lod.mjs'), '--in', source, '--out-dir', dir, '--id', look.id, '--ratios', '1.0,0.55,0.25'], { encoding: 'utf8' });
+  const runLod = spawnSync(process.execPath, [path.join(ASSETS, 'tools', 'asset-pipeline', 'lod.mjs'), '--in', source, '--out-dir', dir, '--id', look.id, '--ratios', '1.0,0.62,0.25'], { encoding: 'utf8' });
   process.stdout.write(runLod.stdout || ''); if (runLod.status !== 0) { process.stderr.write(runLod.stderr || ''); throw new Error(`lod.mjs failed for ${look.id}`); }
 
   // sync to Godot (validated copy)

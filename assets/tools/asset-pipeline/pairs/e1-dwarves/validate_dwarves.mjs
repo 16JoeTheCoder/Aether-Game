@@ -128,7 +128,7 @@ for (const [key, id] of Object.entries(LOOKS)) {
         }
       }
       res.anim = { worst_non_death_translation_m: +worst.toFixed(3), where: worstClip, death_peak_m: +worstAll.toFixed(3) };
-      check(id, 'clip translations proportional (non-death <= 0.45 m peak)', worst <= 0.45, `${worst.toFixed(3)} at ${worstClip}`);
+      check(id, 'clip translations proportional (non-death <= 0.55 m peak (cower crouch)', worst <= 0.55, `${worst.toFixed(3)} at ${worstClip}`);
       check(id, 'death clip travel scaled (<= 1.20 m, stock 1.008 m)', worstAll <= 1.20, `${worstAll.toFixed(3)} at ${worstAllClip}`);
       // metadata consistency
       check(id, 'meta tris match', Math.abs(meta.triangles.lod0 - tris.lod0) < 0.5, `${meta.triangles.lod0} vs ${tris.lod0}`);

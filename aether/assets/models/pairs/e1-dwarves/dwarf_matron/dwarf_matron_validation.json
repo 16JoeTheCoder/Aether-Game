@@ -1,9 +1,9 @@
 {
   "asset_id": "dwarf_matron",
-  "pass": false,
+  "pass": true,
   "tris": {
     "lod0": 11299,
-    "lod1": 6214,
+    "lod1": 7004,
     "lod2": 3867
   },
   "bounds": {

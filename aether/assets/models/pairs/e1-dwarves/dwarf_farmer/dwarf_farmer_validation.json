@@ -1,9 +1,9 @@
 {
   "asset_id": "dwarf_farmer",
-  "pass": false,
+  "pass": true,
   "tris": {
     "lod0": 11299,
-    "lod1": 6214,
+    "lod1": 7005,
     "lod2": 3198
   },
   "bounds": {

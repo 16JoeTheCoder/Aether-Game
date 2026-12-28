@@ -62,7 +62,7 @@
   },
   "triangles": {
     "lod0": 11299,
-    "lod1": 6214,
+    "lod1": 7004,
     "lod2": 3867,
     "budget": 12000,
     "raw_before_simplify": 17072,
@@ -83,7 +83,7 @@
       1.44,
       0.227
     ],
-    "lod1_tris": 6214,
+    "lod1_tris": 7004,
     "lod2_tris": 3867
   },
   "clips": {

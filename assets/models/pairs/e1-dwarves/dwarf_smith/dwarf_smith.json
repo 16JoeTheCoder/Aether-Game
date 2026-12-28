@@ -34,7 +34,7 @@
     }
   },
   "footprint": {
-    "width_m": 2.214,
+    "width_m": 1.832,
     "depth_m": 0.502,
     "height_m": 1.379
   },
@@ -62,8 +62,8 @@
   },
   "triangles": {
     "lod0": 11296,
-    "lod1": 6212,
-    "lod2": 3305,
+    "lod1": 7002,
+    "lod2": 4065,
     "budget": 12000,
     "raw_before_simplify": 16990,
     "simplify_ratio": 0.6651
@@ -74,17 +74,17 @@
   },
   "bounds": {
     "lod0_min": [
-      -1.107,
+      -0.916,
       0,
       -0.269
     ],
     "lod0_max": [
-      1.107,
+      0.916,
       1.379,
       0.233
     ],
-    "lod1_tris": 6212,
-    "lod2_tris": 3305
+    "lod1_tris": 7002,
+    "lod2_tris": 4065
   },
   "clips": {
     "idle": {
