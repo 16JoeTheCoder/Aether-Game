@@ -2,9 +2,9 @@
   "asset_id": "dwarf_matron",
   "pass": true,
   "tris": {
-    "lod0": 11299,
+    "lod0": 11298,
     "lod1": 7004,
-    "lod2": 3867
+    "lod2": 3816
   },
   "bounds": {
     "lod0": {
@@ -28,7 +28,7 @@
       "max": [
         0.867,
         1.44,
-        0.218
+        0.227
       ]
     },
     "lod2": {
@@ -52,9 +52,9 @@
     "arm_len": 0.488
   },
   "anim": {
-    "worst_non_death_translation_m": 0.505,
-    "where": "cower:pelvis",
-    "death_peak_m": 1.021
+    "worst_non_death_translation_m": 0.303,
+    "where": "repair:pelvis",
+    "death_peak_m": 0.84
   },
   "clips": [
     "idle",

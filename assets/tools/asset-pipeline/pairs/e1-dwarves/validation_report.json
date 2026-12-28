@@ -1,6 +1,6 @@
 {
   "pair": "e1-dwarves",
-  "generated_at": "2026-12-28T05:54:48.625Z",
+  "generated_at": "2026-12-28T13:47:53.736Z",
   "budget_tris": 12000,
   "checks_total": 522,
   "checks_failed": 0,
@@ -15,14 +15,14 @@
         "arm_len": 0.488
       },
       "anim": {
-        "worst_non_death_translation_m": 0.482,
-        "where": "cower:pelvis",
-        "death_peak_m": 0.975
+        "worst_non_death_translation_m": 0.283,
+        "where": "repair:pelvis",
+        "death_peak_m": 0.797
       },
       "tris": {
-        "lod0": 11288,
-        "lod1": 6994,
-        "lod2": 5652
+        "lod0": 11300,
+        "lod1": 7004,
+        "lod2": 4015
       },
       "bounds": {
         "lod0": {
@@ -44,19 +44,19 @@
             -0.234
           ],
           "max": [
-            0.936,
+            0.939,
             1.424,
-            0.219
+            0.228
           ]
         },
         "lod2": {
           "min": [
-            -0.93,
+            -0.934,
             0,
             -0.234
           ],
           "max": [
-            0.936,
+            0.937,
             1.424,
             0.219
           ]
@@ -88,14 +88,14 @@
         "arm_len": 0.51
       },
       "anim": {
-        "worst_non_death_translation_m": 0.473,
+        "worst_non_death_translation_m": 0.275,
         "where": "cower:pelvis",
-        "death_peak_m": 0.962
+        "death_peak_m": 0.788
       },
       "tris": {
-        "lod0": 11296,
-        "lod1": 7002,
-        "lod2": 4065
+        "lod0": 11294,
+        "lod1": 7001,
+        "lod2": 3868
       },
       "bounds": {
         "lod0": {
@@ -106,7 +106,7 @@
           ],
           "max": [
             0.916,
-            1.379,
+            1.365,
             0.233
           ]
         },
@@ -118,7 +118,7 @@
           ],
           "max": [
             0.916,
-            1.379,
+            1.365,
             0.231
           ]
         },
@@ -130,7 +130,7 @@
           ],
           "max": [
             0.916,
-            1.379,
+            1.365,
             0.223
           ]
         }
@@ -161,14 +161,14 @@
         "arm_len": 0.477
       },
       "anim": {
-        "worst_non_death_translation_m": 0.468,
-        "where": "cower:pelvis",
-        "death_peak_m": 0.948
+        "worst_non_death_translation_m": 0.273,
+        "where": "repair:pelvis",
+        "death_peak_m": 0.771
       },
       "tris": {
         "lod0": 11295,
-        "lod1": 7001,
-        "lod2": 4180
+        "lod1": 7002,
+        "lod2": 4033
       },
       "bounds": {
         "lod0": {
@@ -199,7 +199,7 @@
           "min": [
             -0.915,
             0,
-            -0.258
+            -0.256
           ],
           "max": [
             0.913,
@@ -234,14 +234,14 @@
         "arm_len": 0.51
       },
       "anim": {
-        "worst_non_death_translation_m": 0.503,
-        "where": "cower:pelvis",
-        "death_peak_m": 1.015
+        "worst_non_death_translation_m": 0.303,
+        "where": "repair:pelvis",
+        "death_peak_m": 0.832
       },
       "tris": {
-        "lod0": 11298,
+        "lod0": 11297,
         "lod1": 7004,
-        "lod2": 6570
+        "lod2": 4374
       },
       "bounds": {
         "lod0": {
@@ -252,20 +252,20 @@
           ],
           "max": [
             0.908,
-            1.468,
-            0.229
+            1.465,
+            0.231
           ]
         },
         "lod1": {
           "min": [
             -0.908,
             0,
-            -0.26
+            -0.262
           ],
           "max": [
             0.908,
-            1.468,
-            0.229
+            1.465,
+            0.231
           ]
         },
         "lod2": {
@@ -276,8 +276,8 @@
           ],
           "max": [
             0.908,
-            1.468,
-            0.229
+            1.465,
+            0.221
           ]
         }
       },
@@ -307,14 +307,14 @@
         "arm_len": 0.477
       },
       "anim": {
-        "worst_non_death_translation_m": 0.494,
-        "where": "cower:pelvis",
-        "death_peak_m": 1.001
+        "worst_non_death_translation_m": 0.294,
+        "where": "repair:pelvis",
+        "death_peak_m": 0.822
       },
       "tris": {
-        "lod0": 11299,
-        "lod1": 7005,
-        "lod2": 3198
+        "lod0": 11298,
+        "lod1": 7003,
+        "lod2": 3312
       },
       "bounds": {
         "lod0": {
@@ -380,14 +380,14 @@
         "arm_len": 0.488
       },
       "anim": {
-        "worst_non_death_translation_m": 0.505,
-        "where": "cower:pelvis",
-        "death_peak_m": 1.021
+        "worst_non_death_translation_m": 0.303,
+        "where": "repair:pelvis",
+        "death_peak_m": 0.84
       },
       "tris": {
-        "lod0": 11299,
+        "lod0": 11298,
         "lod1": 7004,
-        "lod2": 3867
+        "lod2": 3816
       },
       "bounds": {
         "lod0": {
@@ -411,7 +411,7 @@
           "max": [
             0.867,
             1.44,
-            0.218
+            0.227
           ]
         },
         "lod2": {

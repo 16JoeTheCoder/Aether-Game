@@ -256,6 +256,14 @@ export function writeDwarfCharacter(file, { name, meshes, sockets = [], clips, r
           const J = rig.warp.jac(f.p), R = f.parentR, Rt = m3t(R);
           rows = rows.map((r) => { const d = [r[0] - old[0], r[1] - old[1], r[2] - old[2]], dw = m3v(R, d), dj = m3v(J, dw), dl = m3v(Rt, dj); return [rest[0] + dl[0], rest[1] + dl[1], rest[2] + dl[2]]; });
         }
+        // authored pose delta: ground-contact lift per clip (the warped leg reach no longer matches
+        // the stock clip's pelvis drop; measured with probe_pose.mjs, feet must stay on the ground)
+        const lift = rig.clipLift && rig.clipLift[clipName];
+        if (lift && targetName === 'pelvis') {
+          const tt = getAccessorRows(json, bin, s.input).map((r) => r[0]);
+          const Rt = m3t(f.parentR); // world +Y lift expressed in the pelvis' parent-local space
+          rows = rows.map((r, i) => { const dl = m3v(Rt, [0, lift(tt[i]), 0]); return [r[0] + dl[0], r[1] + dl[1], r[2] + dl[2]]; });
+        }
       } else if (kind === 'rotation' && rig.pose && rig.pose[targetName]) {
         const f = rig.frames.get(targetName), P = quatFromAxes(...f.parentR), Q = qFromAxisAngle(rig.pose[targetName][0], (rig.pose[targetName][1] * Math.PI) / 180);
         const localQ = qMul(qMul(qConj(P), Q), P);

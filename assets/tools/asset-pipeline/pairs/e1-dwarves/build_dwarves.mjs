@@ -35,6 +35,19 @@ export const CLIPS = {
 };
 const CLIP_TRACKS = Object.fromEntries(Object.entries(CLIPS).map(([k, [lib, src]]) => [k, [lib, src]]));
 
+// Authored ground-contact pose deltas (pelvis Y lift per clip time), measured with probe_pose.mjs on
+// the warped rig: stock UAL pelvis drops no longer match the shortened leg reach, so feet sank
+// 5 cm (idle) to 35 cm (cower/death). Constant lifts centre the stride dip; envelopes match the
+// kneel / lie-down windows. Pose-delta curves only — no skinning or rest-pose changes.
+const smooth01 = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+export const CLIP_LIFT = {
+  idle: () => 0.045, talk: () => 0.045, cheer: () => 0.045, hit: () => 0.05, mine: () => 0.05,
+  walk: () => 0.12, carry: () => 0.12, run: () => 0.16, attack: () => 0.15,
+  cower: () => 0.33,
+  repair: (t) => 0.29 * smooth01(0.35, 0.75, t) * (1 - smooth01(4.5, 5.15, t)),
+  death: (t) => 0.34 * smooth01(0.55, 1.15, t),
+};
+
 // ---- shared helpers ---------------------------------------------------------------------------------
 const X = [1, 0, 0], Y = [0, 1, 0], Z = [0, 0, 1];
 const lum = (c) => c[0] * 0.3 + c[1] * 0.6 + c[2] * 0.1;
@@ -106,7 +119,7 @@ export const LOOKS = {
     id: 'dwarf_miner', scene: 'DwarfMiner', display: 'Dwarf Miner', role: 'miner', female: false,
     bodyKeep: { feet: false, legs: false, torso: false, hands: true, arms: true },
     outfit: [
-      ['Male_Peasant_Body', 'tunic', { k: 5.2, base: 0.44 }], ['Male_Peasant_Legs', 'pants', { k: 4.5, base: 0.42 }], ['Male_Peasant_Feet', 'boot', { k: 4.2, base: 0.42 }],
+      ['Male_Peasant_Body', 'tunic', { k: 3.0, base: 0.34 }], ['Male_Peasant_Legs', 'pants', { k: 4.5, base: 0.42 }], ['Male_Peasant_Feet', 'boot', { k: 4.2, base: 0.42 }],
     ],
     hair: [['Hair_Beard', 'beard', { k: 2.6, base: 0.44 }], ['Hair_Buzzed', 'beard', { k: 2.2, base: 0.38 }]],
     bolts: 'miner',
@@ -183,14 +196,16 @@ export const BOLTS = {
     ring(m, 'pelvis', T, beltY, 0.034, 0.03, P.leather, { nu: 24, nt: 2 });
     panel(m, 'pelvis', T, -7, 7, beltY - 0.04, beltY + 0.04, 0.04, P.brass, { nu: 2, nt: 2, edge: P.hot });
     for (const u of [-58, 64]) pouch(m, 'pelvis', T, u, beltY - 0.055, 0.03, [0.046, 0.058, 0.03], 0.012, P.leather, P.brass);
-    // left shoulder guard (mirrored)
-    const sh = J.get('upperarm_l')[1], from = m.faces.length;
-    m.begin('clavicle_l').wrap(A, [[-62, -0.055], [86, -0.055], [70, 0.055], [-46, 0.055]], 0.032, P.leather, { nu: 7, nt: 4, bevel: 0.1, edge: P.brass });
-    m.begin('upperarm_l').wrap(A, [[-40, 0.015], [62, 0.015], [48, 0.08], [-28, 0.08]], 0.024, P.iron, { nu: 6, nt: 3, bevel: 0.1, edge: P.brass });
+    // left shoulder guard (mirrored): compact cap on the shoulder ball, skinned to clavicle so it
+    // stays seated in every clip (arm-sleeve wraps authored on the bind arm floated at head height)
+    const shp = J.get('upperarm_l'), from = m.faces.length;
+    m.begin('clavicle_l').box([shp[0] * 0.94, shp[1] + 0.035, shp[2]], [0.085, 0.05, 0.105], 0.028, P.leather, [X, Y, Z], P.brass);
+    m.begin('clavicle_l').box([shp[0] * 0.94, shp[1] + 0.075, shp[2]], [0.07, 0.028, 0.085], 0.02, P.iron, [X, Y, Z], P.brass);
     m.mirror(from);
-    // knee patches on the leggings
+    // knee patches on the leggings (mirror ONLY the patches, not the whole bolt set)
+    const kf = m.faces.length;
     for (const [u0, u1] of [[-34, 34]]) panel(m, 'calf_l', L, u0, u1, w(0.40), w(0.56), 0.02, P.leather, { nu: 5, nt: 3 });
-    m.mirror(0);
+    m.mirror(kf);
   },
 
   /** Smith: heavy leather apron bib with chest strap, thick leather gloves cuffs, forehead goggles, single left iron pauldron, belt with tongs loop. */
@@ -206,16 +221,16 @@ export const BOLTS = {
       m.begin('spine_03').wrap(T, [[u0 - 4, chest], [u0 + 4, chest], [u0 + 4 + Math.sign(u0) * 30, w(1.52)], [u0 - 4 + Math.sign(u0) * 30, w(1.52)]], 0.028, P.leather, { nu: 1, nt: 4, bevel: 0.05 });
     }
     // goggles pushed up on the forehead + strap
-    const gy = w(1.728);
+    const gy = w(1.706);
     ring(m, 'Head', H, gy, 0.013, 0.026, P.leather, { nu: 14, nt: 1 });
     for (const sx of [-1, 1]) {
       const c = H.point(sx * 24, gy, 0.036), p = [c[0] + sx * 0.018, c[1], c[2]];
       boss(m, 'Head', [p[0], p[1], p[2] - 0.022], Z, [[-0.008, 0.034, P.iron], [0.01, 0.038, P.brass], [0.024, 0.032, P.iron], [0.022, 0.026, hex('#31485a')], [0.027, 0.012, P.ember]], 10);
     }
-    // left iron pauldron with brass ridge + rivets
-    const sh = J.get('upperarm_l')[1], from = m.faces.length;
-    m.begin('clavicle_l').wrap(A, [[-68, -0.055], [92, -0.055], [74, 0.06], [-50, 0.06]], 0.04, P.iron, { nu: 8, nt: 4, bevel: 0.1, edge: P.steel });
-    m.begin('upperarm_l').wrap(A, [[-48, 0.02], [70, 0.02], [54, 0.09], [-32, 0.09]], 0.03, P.steel, { nu: 7, nt: 3, bevel: 0.1, edge: P.brass });
+    // left iron pauldron: compact layered cap on the shoulder ball (clavicle-skinned, pose-stable)
+    const shp = J.get('upperarm_l'), from = m.faces.length;
+    m.begin('clavicle_l').box([shp[0] * 0.94, shp[1] + 0.035, shp[2]], [0.09, 0.05, 0.11], 0.028, P.iron, [X, Y, Z], P.steel);
+    m.begin('clavicle_l').box([shp[0] * 0.94, shp[1] + 0.078, shp[2]], [0.075, 0.03, 0.09], 0.022, P.steel, [X, Y, Z], P.brass);
     m.mirror(from);
     // gloved cuff rings (thick leather bands round the upper arm surface is not possible on ARM for forearms, so use wrist-wraps on the torso-free arm via lathe on hand/lowerarm bones)
     const lh = J.get('lowerarm_l'), rh = J.get('lowerarm_r');
@@ -233,9 +248,11 @@ export const BOLTS = {
     const chinY = w(1.585), chin = H.point(0, chinY, 0.01);
     m.begin('Head').lathe([0, chinY + 0.02, chin[2] - 0.01], [0, -1, 0.14], [[0, 0.07, P.beard], [0.07, 0.08, P.beard], [0.15, 0.066, P.beard], [0.24, 0.04, P.beard], [0.31, 0.016, P.beard], [0.34, 0.004, P.beard]], 10);
     for (const t of [0.09, 0.18]) m.begin('Head').lathe([0, chinY + 0.02 - t * 0.99, chin[2] - 0.01 + t * 0.14], [0, -1, 0.14], [[-0.012, 0.086 - t * 0.1, P.brass], [0, 0.092 - t * 0.1, P.brass], [0.012, 0.086 - t * 0.1, P.brass]], 10);
-    // shawl / mantle over the shoulders and upper back
+    // braid groove bands between the brass rings so the cone reads as a braided beard
+    for (const [t, r] of [[0.13, 0.076], [0.22, 0.052]]) m.begin('Head').lathe([0, chinY + 0.02 - t * 0.99, chin[2] - 0.01 + t * 0.14], [0, -1, 0.14], [[-0.008, r, P.beard.map((v) => v * 0.55)], [0.008, r, P.beard.map((v) => v * 0.55)]], 10);
+    // shawl / mantle over the shoulders and upper back: partial drape with a sloped hem, not a barrel ring
     const sh = w(1.50);
-    m.begin('spine_03').wrap(T, [[-180, sh], [180, sh], [180, w(1.34)], [-180, w(1.34)]], 0.03, P.shawl, { nu: 20, nt: 4, bevel: 0.06, edge: hex('#b09a74') });
+    m.begin('spine_03').wrap(T, [[-150, sh], [150, sh], [150, w(1.30)], [-150, w(1.38)]], 0.02, P.shawl, { nu: 20, nt: 4, bevel: 0.06, edge: hex('#b09a74') });
     m.begin('spine_03').wrap(T, [[-44, w(1.47)], [44, w(1.47)], [26, w(1.25)], [-26, w(1.25)]], 0.038, P.shawl, { nu: 8, nt: 5, bevel: 0.08, edge: hex('#b09a74') });
     // gem clasp
     const cp = T.point(0, w(1.455), 0.05);
@@ -248,8 +265,9 @@ export const BOLTS = {
     ring(m, 'pelvis', T, beltY, 0.032, 0.05, P.leather ?? hex('#3a2c1e'), { nu: 24, nt: 2 });
     panel(m, 'pelvis', T, -6, 6, beltY - 0.034, beltY + 0.034, 0.06, P.brass, { nu: 2, nt: 2, edge: P.gem });
     pouch(m, 'pelvis', T, -58, beltY - 0.06, 0.05, [0.044, 0.06, 0.03], 0.012, hex('#3a2c1e'), P.brass);
-    // left shoulder capelet ridge
-    const from = m.faces.length; m.begin('clavicle_l').wrap(A, [[-66, -0.01], [88, -0.01], [72, 0.055], [-48, 0.055]], 0.03, P.robe, { nu: 7, nt: 3, bevel: 0.1, edge: P.shawl }); m.mirror(from);
+    // left shoulder capelet: small robe cap on the shoulder ball (clavicle-skinned, pose-stable)
+    const shp = J.get('upperarm_l');
+    const from = m.faces.length; m.begin('clavicle_l').box([shp[0] * 0.94, shp[1] + 0.04, shp[2]], [0.085, 0.045, 0.1], 0.026, P.robe, [X, Y, Z], P.shawl); m.mirror(from);
   },
 
   /** Guard: steel skull helm with brow band and nasal bar, twin layered pauldrons, breastplate with brass crest, heavy belt + tassets, knee cops. */
@@ -261,13 +279,13 @@ export const BOLTS = {
     ring(m, 'Head', H, w(1.675), 0.016, 0.048, P.brass, { nu: 16, nt: 1 });
     const np = H.point(0, w(1.66), 0.05);
     m.begin('Head').box([0, np[1] - 0.045, np[2]], [0.016, 0.07, 0.013], 0.006, P.steel, [X, Y, Z], P.steelD);
-    const crest = H.point(0, w(1.76), 0.055);
-    m.begin('Head').box([0, crest[1], crest[2] - 0.004], [0.018, 0.03, 0.04], 0.01, P.plume, [X, Y, Z], P.brass);
-    // twin layered pauldrons (mirrored)
-    const sh = J.get('upperarm_l')[1], from = m.faces.length;
-    m.begin('clavicle_l').wrap(A, [[-72, -0.06], [92, -0.06], [76, 0.05], [-54, 0.05]], 0.04, P.steel, { nu: 8, nt: 4, bevel: 0.1, edge: P.brass });
-    m.begin('upperarm_l').wrap(A, [[-50, 0.012], [72, 0.012], [56, 0.08], [-34, 0.08]], 0.03, P.steelD, { nu: 7, nt: 3, bevel: 0.1, edge: P.steel });
-    m.begin('clavicle_l').wrap(A, [[-30, 0.06], [40, 0.06], [24, 0.1], [-18, 0.1]], 0.026, P.brass, { nu: 4, nt: 2, bevel: 0.12, edge: P.brass });
+    const crest = H.point(0, w(1.795), 0.0);
+    m.begin('Head').box([0, crest[1], crest[2]], [0.016, 0.028, 0.075], 0.01, P.plume, [X, Y, Z], P.brass);
+    // twin layered pauldrons (mirrored): compact caps on the shoulder balls, clavicle-skinned
+    const shp = J.get('upperarm_l'), from = m.faces.length;
+    m.begin('clavicle_l').box([shp[0] * 0.94, shp[1] + 0.03, shp[2]], [0.095, 0.045, 0.115], 0.028, P.steel, [X, Y, Z], P.brass);
+    m.begin('clavicle_l').box([shp[0] * 0.94, shp[1] + 0.068, shp[2]], [0.08, 0.03, 0.095], 0.022, P.steelD, [X, Y, Z], P.steel);
+    m.begin('clavicle_l').box([shp[0] * 0.94, shp[1] + 0.096, shp[2]], [0.06, 0.022, 0.07], 0.018, P.brass, [X, Y, Z], P.brass);
     m.mirror(from);
     // breastplate front + back plate with brass crest
     panel(m, 'spine_03', T, -52, 52, w(1.20), w(1.43), 0.03, P.steel, { nu: 9, nt: 6, bevel: 0.07, edge: P.steelD });
@@ -278,9 +296,10 @@ export const BOLTS = {
     const beltY = w(1.095);
     ring(m, 'pelvis', T, beltY, 0.04, 0.036, P.glove, { nu: 24, nt: 2, edge: P.brass });
     panel(m, 'pelvis', T, -8, 8, beltY - 0.046, beltY + 0.046, 0.046, P.brass, { nu: 2, nt: 2, edge: P.brass });
+    const tf = m.faces.length;
     m.begin('thigh_l').wrap(L, [[14, w(1.03)], [78, w(1.03)], [72, w(0.78)], [22, w(0.78)]], 0.03, P.steel, { nu: 5, nt: 5, bevel: 0.1, edge: P.brass });
     m.begin('calf_l').wrap(L, [[24, w(0.56)], [66, w(0.56)], [62, w(0.42)], [30, w(0.42)]], 0.028, P.brass, { nu: 4, nt: 3, bevel: 0.12, edge: P.brass });
-    m.mirror(0);
+    m.mirror(tf);
   },
 
   /** Farmer: wide-brim straw hat with ribbon, front apron panel, belt with seed pouch, rolled neck kerchief, one patched hip pocket. */
@@ -295,11 +314,14 @@ export const BOLTS = {
     // apron front from waist to above the knee
     panel(m, 'pelvis', T, -30, 30, w(0.96), w(1.10), 0.045, P.apron, { nu: 6, nt: 5, edge: hex('#e6dab4') });
     panel(m, 'spine_01', T, -26, 26, w(1.09), w(1.28), 0.04, P.apron, { nu: 6, nt: 4, edge: hex('#e6dab4') });
+    // halter straps from the apron corners to the neck + a hem band: authored garment, not a stuck plate
+    for (const sx of [-1, 1]) m.begin('spine_01').wrap(T, [[sx * 20 - 3, w(1.28)], [sx * 20 + 3, w(1.28)], [sx * 8 + 3, w(1.44)], [sx * 8 - 3, w(1.44)]], 0.03, P.apron, { nu: 1, nt: 3, bevel: 0.04, edge: hex('#e6dab4') });
+    panel(m, 'pelvis', T, -30, 30, w(0.96), w(0.99), 0.05, hex('#b09a6a'), { nu: 6, nt: 1, edge: hex('#e6dab4') });
     const beltY = w(1.115);
     ring(m, 'pelvis', T, beltY, 0.03, 0.055, hex('#5a4028'), { nu: 24, nt: 2 });
     pouch(m, 'pelvis', T, 60, beltY - 0.07, 0.055, [0.05, 0.06, 0.032], 0.014, hex('#7a6a3a'), P.straw);
-    // little shoulder cape / sun shawl at the back
-    m.begin('spine_03').wrap(T, [[112, w(1.49)], [248, w(1.49)], [236, w(1.3)], [124, w(1.3)]], 0.032, P.straw, { nu: 8, nt: 4, bevel: 0.08, edge: P.strawD });
+    // little shoulder cape / sun shawl at the back: sloped hem so it drapes, not a plank
+    m.begin('spine_03').wrap(T, [[112, w(1.49)], [248, w(1.49)], [236, w(1.28)], [124, w(1.34)]], 0.022, P.straw, { nu: 8, nt: 4, bevel: 0.08, edge: P.strawD });
   },
 
   /** Matron: braided silver beard rings, gold circlet with gem, fur-trimmed shawl collar, cream apron with gold trim, wide belt + brooch, hip satchel. */
@@ -313,9 +335,9 @@ export const BOLTS = {
     // beard braid rings
     const chinY = w(1.59), chin = H.point(0, chinY, 0.012);
     for (const t of [0.03, 0.075]) m.begin('Head').lathe([0, chinY - t, chin[2] + 0.012 * t * 4], [0, -1, 0.1], [[-0.012, 0.07 - t * 0.3, P.gold], [0, 0.078 - t * 0.3, P.gold], [0.012, 0.07 - t * 0.3, P.gold]], 10);
-    // shawl collar + fur trim across shoulders
-    m.begin('spine_03').wrap(T, [[-180, w(1.515)], [180, w(1.515)], [180, w(1.375)], [-180, w(1.375)]], 0.032, P.shawl, { nu: 20, nt: 4, bevel: 0.06, edge: hex('#e8c878') });
-    m.begin('spine_03').wrap(T, [[-150, w(1.50)], [150, w(1.50)], [128, w(1.25)], [-128, w(1.25)]], 0.036, P.apron, { nu: 14, nt: 6, bevel: 0.07, edge: hex('#f2ead8') });
+    // shawl collar + fur trim across shoulders: partial drape, sloped hem, hugs the body
+    m.begin('spine_03').wrap(T, [[-160, w(1.515)], [160, w(1.515)], [160, w(1.36)], [-160, w(1.42)]], 0.022, P.shawl, { nu: 20, nt: 4, bevel: 0.06, edge: hex('#e8c878') });
+    m.begin('spine_03').wrap(T, [[-150, w(1.50)], [150, w(1.50)], [128, w(1.25)], [-128, w(1.25)]], 0.026, P.apron, { nu: 14, nt: 6, bevel: 0.07, edge: hex('#f2ead8') });
     const bp = T.point(0, w(1.46), 0.052);
     boss(m, 'spine_03', [bp[0], bp[1], bp[2] - 0.012], Z, [[-0.008, 0.04, P.gold], [0.01, 0.044, P.gold], [0.016, 0.03, P.gold]], 12);
     boss(m, 'spine_03', [bp[0], bp[1], bp[2] + 0.004], Z, [[0, 0.024, P.gem], [0.012, 0.012, P.gem], [0.018, 0.004, hex('#d8f4ff')]], 8);
@@ -341,6 +363,7 @@ async function buildLook(key) {
   const dir = path.join(OUT_ROOT, look.id); fs.mkdirSync(dir, { recursive: true });
   const rigPath = path.join(dir, 'dwarf_rig.glb');
   const rig = makeDwarfRig(prof, rigPath);
+  rig.clipLift = CLIP_LIFT;
   const w = (origY) => rig.warp.warp([0, origY, 0])[1];
   const deform = (file) => loadWarped(rig, file);
 

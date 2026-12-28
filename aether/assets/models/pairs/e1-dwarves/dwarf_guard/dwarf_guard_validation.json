@@ -2,9 +2,9 @@
   "asset_id": "dwarf_guard",
   "pass": true,
   "tris": {
-    "lod0": 11298,
+    "lod0": 11297,
     "lod1": 7004,
-    "lod2": 6570
+    "lod2": 4374
   },
   "bounds": {
     "lod0": {
@@ -15,20 +15,20 @@
       ],
       "max": [
         0.908,
-        1.468,
-        0.229
+        1.465,
+        0.231
       ]
     },
     "lod1": {
       "min": [
         -0.908,
         0,
-        -0.26
+        -0.262
       ],
       "max": [
         0.908,
-        1.468,
-        0.229
+        1.465,
+        0.231
       ]
     },
     "lod2": {
@@ -39,8 +39,8 @@
       ],
       "max": [
         0.908,
-        1.468,
-        0.229
+        1.465,
+        0.221
       ]
     }
   },
@@ -52,9 +52,9 @@
     "arm_len": 0.51
   },
   "anim": {
-    "worst_non_death_translation_m": 0.503,
-    "where": "cower:pelvis",
-    "death_peak_m": 1.015
+    "worst_non_death_translation_m": 0.303,
+    "where": "repair:pelvis",
+    "death_peak_m": 0.832
   },
   "clips": [
     "idle",

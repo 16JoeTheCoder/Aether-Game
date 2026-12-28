@@ -2,9 +2,9 @@
   "asset_id": "dwarf_farmer",
   "pass": true,
   "tris": {
-    "lod0": 11299,
-    "lod1": 7005,
-    "lod2": 3198
+    "lod0": 11298,
+    "lod1": 7003,
+    "lod2": 3312
   },
   "bounds": {
     "lod0": {
@@ -52,9 +52,9 @@
     "arm_len": 0.477
   },
   "anim": {
-    "worst_non_death_translation_m": 0.494,
-    "where": "cower:pelvis",
-    "death_peak_m": 1.001
+    "worst_non_death_translation_m": 0.294,
+    "where": "repair:pelvis",
+    "death_peak_m": 0.822
   },
   "clips": [
     "idle",
