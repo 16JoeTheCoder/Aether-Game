@@ -64,3 +64,14 @@ Note: `godot --headless --path aether --import` has already been run once after 
   metallic 0, ≤2 materials); trigger `godot --headless --path aether --import` after any asset change, run
   `validate_world.mjs` (must print PASS and exit 0), and add the per-asset validation JSON + `.import` files
   to the commit.
+
+
+## Wave 2 hand-off (DeepSeek V4.1 Flash)
+
+7 new single-state placeables are built, imported, validated (707/707) and committed on `pass2/f2-world-b`:
+`rock_arch`, `giant_roots`, `crystal_field`, `campsite`, `beast_nest`, `bone_pile`, `dwarf_workbench`.
+Builders are `build_<id>.mjs` (CLI works directly on Linux + Windows), shared helpers in `lib_props.mjs`.
+For the merge agent: register the 7 ids in `asset_catalog.json` (`.tscn` at `res://assets/models/pairs/f2-world-b/<id>/<id>.tscn`),
+add them to `warmup.gd` if placed in the open world, and use the region tags / placement notes in `QWEN_NOTES.md`
+(Wave 2 section). Glow assets: `crystal_field`, `campsite`, `dwarf_workbench` (world_glow factor documented); the other
+four are pure vcol. No occupancy/swap states (all `states: ['intact']`); no interaction scripts.

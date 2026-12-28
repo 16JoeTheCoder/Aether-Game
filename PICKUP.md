@@ -1,3 +1,34 @@
+# PICKUP — f2-world-b (DeepSeek W4 Wave 1 + DeepSeek V4.1 Flash Wave 2 — COMPLETE)
+
+Branch `pass2/f2-world-b`, worktree `/home/main/Documents/Aether-Game-worktrees/f2-world-b`.
+Validator **PASS 707/707** (432 Wave 1 baseline checks preserved + 275 Wave 2 checks), `verify-glb --profile vcol` **36/36 PASS**.
+
+## Wave 2 (CURRENT) — static world objects + dwarf props & beast nests — ALL 7 DONE
+Each has builder (`build_<id>.mjs`), layer-1 dir `assets/models/pairs/f2-world-b/<id>/`, Godot dir
+`aether/assets/models/pairs/f2-world-b/<id>/` (`_lod0.glb`, `_lod1.glb`, `.import`, `.tscn`, `<id>.json`,
+`<id>_validation.json`), LOD0 + LOD1 quad renders in `renders/`, entry in `log.md`, full table + weaknesses in
+`QWEN_NOTES.md`, contract addendum in `decision.md` §7. Shared helper: `lib_props.mjs` (additive; Wave 1 untouched).
+
+| Asset | Kind / Region | LOD0 tris | Budget | LOD1 | Height | Bounds X×Z | Colliders | Mats (glow) | Renders | Commit |
+| :--- | :--- | ---: | ---: | ---: | ---: | :--- | ---: | :--- | :--- | :--- |
+| rock_arch | world_object / SUNLIT_WILDS | 10456 | 12000 | 1424 | 9.50 m | 13.7 × 6.2 m | 4 | vcol | `rock_arch_quad.png`, `rock_arch_lod1_quad.png` (--vcol) | see git log |
+| giant_roots | world_object / SUNLIT_WILDS | 5645 | 8000 | 679 | 4.47 m | 9.3 × 8.7 m | 3 | vcol | `giant_roots_quad.png`, `giant_roots_lod1_quad.png` (--vcol) | see git log |
+| crystal_field | world_object / CRYSTAL_HIGHLANDS | 4644 | 5000 | 752 | 4.29 m | 5.8 × 5.3 m | 2 | vcol+glow [0.45,0.86,1.0] | `crystal_field_quad.png`, `crystal_field_lod1_quad.png` (no --vcol) | see git log |
+| campsite | world_object / any | 5873 | 6000 | 1028 | 2.50 m | 6.2 × 6.7 m | 4 | vcol+glow [1.0,0.62,0.28] | `campsite_quad.png`, `campsite_lod1_quad.png` (no --vcol) | see git log |
+| beast_nest | world_object / SUNLIT_WILDS | 3782 | 4000 | 1029 | 0.76 m | 4.6 × 4.5 m | 1 | vcol | `beast_nest_quad.png`, `beast_nest_lod1_quad.png` (--vcol) | see git log |
+| bone_pile | world_object / BASALT_CANYONS | 2393 | 2500 | 631 | 1.27 m | 3.8 × 2.8 m | 1 | vcol | `bone_pile_quad.png`, `bone_pile_lod1_quad.png` (--vcol) | see git log |
+| dwarf_workbench | prop / BASALT_CANYONS | 3327 | 3500 | 667 | 1.91 m | 4.0 × 2.0 m | 2 | vcol+glow [0.45,0.86,1.0] | `dwarf_workbench_quad.png`, `dwarf_workbench_lod1_quad.png` (no --vcol) | see git log |
+
+- All 14 renders inspected (verify-png 14/14 VALID, 1280×800 truecolor). Colliders/metadata in each `<id>.json`; placement
+  notes + remaining weaknesses in `QWEN_NOTES.md` (Wave 2 section).
+- Rebuild: `node assets/tools/asset-pipeline/pairs/f2-world-b/build_<id>.mjs` (all 7 have a working Linux+Windows CLI
+  guard — no importer needed). Then `godot --headless --path aether --import`, `node .../validate_world.mjs` (707/707),
+  `node assets/tools/asset-pipeline/verify-glb.mjs --profile vcol aether/assets/models/pairs/f2-world-b` (36/36).
+- Not wired into `asset_catalog.json` / `warmup.gd` / world scatter (out of scope for this pair; merge agent to register 7 ids).
+- Tree clean except untracked reference `deepseek.md` / `qwen.md` (never commit).
+
+---
+
 # PICKUP — f2-world-b (DeepSeek W4 visual wrap-up, Wave 1 — COMPLETE)
 
 Branch `pass2/f2-world-b`, HEAD after this doc commit (pushed). Worktree `/home/main/Documents/Aether-Game-worktrees/f2-world-b`.

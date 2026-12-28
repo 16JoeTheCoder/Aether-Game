@@ -197,3 +197,18 @@ node assets\tools\asset-pipeline\verify-glb.mjs --profile vcol aether\assets\mod
 # 5. spot render (non-headless viewer, ~10 s each; omit --vcol to keep the emissive material)
 godot --path aether res://tools/viewer.tscn -- --model res://assets/models/pairs/f2-world-b/lair_deadly/lair_deadly_lod0.glb --camera quad --out <abs>.png
 ```
+
+## 7. Wave 2 addendum — static world objects, dwarf props & beast nests (DeepSeek V4.1 Flash)
+
+Same branch, same contract as §3/§5: vertex-colour GLB (`world_vcol` roughness 0.8, white base factor, metallic 0,
+zero textures), optional second `world_glow` primitive (roughness 0.72, per-asset `emissiveFactor`), ≤2 materials,
+gltfpack `-noq -kn -km -si 1.0`, authored LOD1 via `LOD.simple`, pivot at footprint centre y = 0, +Z approach where
+meaningful, box colliders in `.tscn` + metadata. New single-state placeables carry `states: ['intact']`; colliders
+and metadata are listed in `QWEN_NOTES.md` (Wave 2 section) and each asset's `<id>.json`.
+
+New files: `lib_props.mjs` (shared Wave 2 helpers; Wave 1 builders untouched) and one `build_<id>.mjs` per asset.
+`validate_world.mjs` keeps all 432 Wave 1/2D checks and adds 7 specs (275 checks) for the new assets: budget,
+richness floor (`minTris`), collider min/max, height band, pure-vcol vs documented glow factor match, `states`,
+and the `rock_arch` walk-through opening clearance rule (no collider in |x| < 2.4 m, y < 3.2 m; clearance metadata).
+Glow factors: `crystal_field` [0.45, 0.86, 1.0], `campsite` [1.0, 0.62, 0.28], `dwarf_workbench` [0.45, 0.86, 1.0].
+Render protocol: pure-vcol objects WITH `--vcol`; the three glow objects WITHOUT `--vcol`.
