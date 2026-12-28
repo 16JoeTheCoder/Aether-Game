@@ -327,24 +327,24 @@
       "glb_lod0": "res://assets/models/pairs/gate/house_01/house_01_destroyed_lod0.glb",
       "glb_lod1": "res://assets/models/pairs/gate/house_01/house_01_destroyed_lod1.glb",
       "lod1_begin_distance_m": 45,
-      "triangles_lod0": 12508,
-      "triangles_lod1": 2999,
+      "triangles_lod0": 14136,
+      "triangles_lod1": 4542,
       "bounds_min": [
-        -2.7,
+        -2.449,
         0,
-        -3.891
+        -3.84
       ],
       "bounds_max": [
-        3.224,
-        5.506,
-        3.624
+        3.153,
+        2.498,
+        3.976
       ],
       "size": [
-        5.92,
-        5.51,
-        7.51
+        5.6,
+        2.5,
+        7.82
       ],
-      "height": 5.51,
+      "height": 2.5,
       "colliders": [
         {
           "type": "box",
