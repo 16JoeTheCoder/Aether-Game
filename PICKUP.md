@@ -1,40 +1,45 @@
-# PICKUP — gate worktree (branch gate/house-wolf) · HEAD 792c66b
+# PICKUP — gate worktree (branch gate/house-wolf)
 
 Read ONLY: this file + `assets/tools/asset-pipeline/gate/decision.md` §5 + `gate/LEAD_REVIEW.md`
-+ `gate/QWEN_NOTES.md` + `pairs/d-creatures/decision.md` §5. Everything else is here.
++ `gate/QWEN_NOTES.md` + `pairs/d-creatures/log.md`. Everything else is here.
 
-## DONE (committed, validated)
-- house_01 4 states + wolf_mutated rebuilt; destroyed pivot drift FIXED; `validate_gate.mjs`
-  **190/190 PASS** (`792c66b`). Scripts: `gate/build_house_01.mjs`, `gate/build_wolf_mutated.mjs`.
-- d-creatures: all 12 stage GLBs + limbs/dismembered + .import, `validate_creatures.mjs`
-  **748/748 PASS** (`87c653e`). Script: `pairs/d-creatures/build_creature.mjs --species all`.
-- Notes: QWEN_NOTES.md (palette/changes), LEAD_REVIEW.md (peak-bar orders).
+## State (Qwen visual pass, 2026-12-28)
+- house_01: rounds 2–3 fixes built (destroyed chimney stump, lower dressed stubs, second fallen
+  roof plane on props, ash bed + sooty rubble, streaks/brick cores). 12 508/15 000 tris destroyed.
+- wolf_mutated: stalk tail low (Tail1–8 deltas), flank rust push. 5048 tris.
+- d-creatures: round-3 fixes built (caps v2 hidden, stag antlers welded at 70%, saturated crystal
+  ramps + trimmed emissive, fur 3-tone, LOD1 keeps glow+antlers). All 12 stages rebuilt.
+- Validators last run: gate 190/190, creatures 748/748, verify-glb vcol 12/12 (gate).
+- Renders: gate round-3 + creatures round-3 + e1 baseline pending in background chain
+  (`render_gate.mjs all && render_creatures.mjs all && e1 import && render_dwarves.mjs all`).
+  Round-2 gate renders inspected; round-3 inspection + PASS/FAIL + commits still to do.
 
-## NOT DONE (your scope, in order)
-1. List `assets/tools/asset-pipeline/gate/renders/` — only DeepSeek checkpoint renders exist.
-   Render house_01 ×4 states quad `--vcol`; wolf quad + 9-clip frame strips (idle, stalk, run,
-   howl, charge, pounce, hit, knockdown, death) **WITHOUT --vcol** (native emissive). Inspect ALL.
-2. house_01 peak bar per LEAD_REVIEW: destroyed = collapsed roof planes leaning on stubs/rubble
-   (NO triangular sails), graded sooty rubble, weathered red-brown roof, graded moss, real
-   side-window frames. Wolf: mutation flush-placement at clip extremes, shaped gore caps.
-3. d-creatures: quad per stage + 9-clip strips WITHOUT --vcol; fix floating/intersecting mutation
-   pieces (horns/antlers/ears/tails), fur contrast, stage escalation s1→s2→s3 = same individual.
-4. Continuity audits (states/stages as causal sequence) + collapse/mutation-story notes; log.md
-   PASS/FAIL per asset; commit+push per asset; keep this PICKUP.md current.
+## NEXT (in order)
+1. When chain finishes: gate import already done pre-chain? NO — re-run
+   `godot --headless --path aether --import` (gate) AFTER chain (round-3 GLBs rebuilt mid-chain),
+   then `validate_gate.mjs` (190/190) + `validate_creatures.mjs` (748/748) + verify-glb vcol gate dirs.
+2. Re-render gate (`render_gate.mjs all`) + creatures (`render_creatures.mjs all`) from final GLBs;
+   inspect EVERY PNG (house 4 states quad/iso + lod1 iso; wolf quad/iso/side/lod1/dismembered/limbs +
+   9 strips; creatures 12 × quad/lod1/dismembered + 9 strips).
+3. Fill log.md PASS/FAIL per asset (gate/log.md addendum, pairs/d-creatures/log.md), QWEN_NOTES,
+   continuity notes; commit+push per asset (house, wolf, then 12 creature stages or per species);
+   keep this file current.
+4. Then e1-dwarves worktree: its PICKUP.md; baseline renders land from the chain; fix weak list
+   (bolts authored-not-bolted, palettes, silhouettes), ≤3 rounds/look, commit per look.
 
 ## Commands (cwd = worktree root)
-node assets\tools\asset-pipeline\gate\build_house_01.mjs
-node assets\tools\asset-pipeline\gate\build_wolf_mutated.mjs
-node assets\tools\asset-pipeline\pairs\d-creatures\build_creature.mjs --species all
+node assets/tools/asset-pipeline/gate/build_house_01.mjs
+node assets/tools/asset-pipeline/gate/build_wolf_mutated.mjs
+node assets/tools/asset-pipeline/pairs/d-creatures/build_creature.mjs --species all
 godot --headless --path aether --import
-node assets\tools\asset-pipeline\gate\validate_gate.mjs
-node assets\tools\asset-pipeline\pairs\d-creatures\validate_creatures.mjs
-godot --path aether res://tools/viewer.tscn -- --model res://assets/models/pairs/gate/house_01/house_01_intact_lod0.glb --camera quad --vcol --out <abs>.png
-(wolf/creatures: same without --vcol; --clip <name> --time <sec> for strips)
+node assets/tools/asset-pipeline/gate/validate_gate.mjs
+node assets/tools/asset-pipeline/pairs/d-creatures/validate_creatures.mjs
+node assets/tools/asset-pipeline/gate/render_gate.mjs all
+node assets/tools/asset-pipeline/pairs/d-creatures/render_creatures.mjs all
 
-## Forbidden (decision.md §5 is authoritative)
+## Forbidden (decision.md §5 authoritative)
 Layout/footprints/pivot math, colliders/clearance, CUTS/REGIONS/split tables, skinning/LBS, LOD
-logic, metadata/scene writers, validator thresholds, budgets (house 15k / animal 15k), gltfpack
-flags, sync/emit. Shape/material/pose-delta steps only. vcol contract except documented emissive.
-Git by name via `& 'C:\Program Files\Git\cmd\git.exe'`; never commit qwen.md/deepseek.md; push per
-asset; tree clean. Never run Godot in the main checkout. Then proceed to e1-dwarves (its PICKUP.md).
+logic (content composition per wolf precedent only), metadata/scene writers, validator thresholds,
+budgets (house 15k / animal 15k), gltfpack flags, sync/emit. Shape/material/pose-delta steps only.
+vcol contract except documented emissive (wolf + creatures render WITHOUT --vcol).
+Never commit qwen.md/deepseek.md; push per asset; tree clean. Never run Godot in the main checkout.

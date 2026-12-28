@@ -77,7 +77,7 @@ Everything here was rebuilt from the scripts; no hand-edited GLBs.
 ## Checks
 
 - `validate_gate.mjs` 190/190 PASS; `verify-glb --profile vcol` 12/12 PASS.
-- Tris: uc 9753/3313, intact 13851/6460, damaged 14933/8092, destroyed 11485/2437; wolf 5048/2148.
+- Tris: uc 9753/3313, intact 13851/6460, damaged 14933/8092, destroyed 12508/2999; wolf 5048/2148.
 - Renders: `renders/` re-rendered from the final GLBs (house with --vcol, wolf native emissive).
 
 ## Still weak (handed on)
@@ -86,3 +86,17 @@ Everything here was rebuilt from the scripts; no hand-edited GLBs.
 - Destroyed remnant is one sagging plane; a second smaller fallen plane could sell the collapse more
   (budget headroom ~3.5k tris) — left for a later pass to keep this commit tight.
 - d-creatures + e1-dwarves visual passes NOT started this run (see PICKUP.md at worktree root).
+
+---
+
+## Addendum — rounds 2–3 (same day, after full render inspection)
+
+- The "second fallen plane" above is NOW BUILT: a right-slope roof patch tipped 28° onto the main
+  mound, eave buried in rubble, upper edge propped on three charred stubs (causal contact, no sail).
+- Destroyed chimney is a snapped 2.4 m stump (jagged cut + brick lips + charred face streaks +
+  dedicated scorch), not the former full-height monolith; stubs cut lower and dressed (brick core,
+  stud ends, soot streaks, exposed stone patches on the left wall); ash bed + deeper soot on rubble.
+- Wolf stalk tail now streams low (Tail1–8 deltas −44…−16°); flank rust pushed 0.5→0.62.
+- Checks after round 3: `validate_gate.mjs` 190/190, verify-glb vcol 12/12; destroyed 12 508 tris.
+- Remaining weakness: studio tonemap lifts the destroyed stubs' dark albedo; dressing carries the
+  read. d-creatures visual pass done in this run (see pairs/d-creatures/log.md); e1-dwarves next.

@@ -215,7 +215,7 @@ function bodyColour(matName, p) {
     col = mixc(col, W.furMid, low * 0.65);                      // dirty lower legs
   } else {
     col = mixc(W.furMid, W.furDark, clampc([top * 1.3 + 0.05])[0]);
-    col = mixc(col, W.furRust, clampc([0.25 + h * 0.9])[0] * 0.5 * (1 - top * 0.5));
+    col = mixc(col, W.furRust, clampc([0.25 + h * 0.9])[0] * 0.62 * (1 - top * 0.5));
     // worn guard-hair sheen along the spine (3rd tone above the dark dorsal base)
     if (top > 0.86) col = mixc(col, scalec(W.furMid, 1.4), 0.22);
     // darker mask around the eyes / muzzle top (mutated brow), paler throat
@@ -526,10 +526,10 @@ function buildClips() {
   clips.push(makeClip('stalk', SRC_CLIP.Walk, 32 / FPS, {
     rot: {
       Neck1: () => [pitch(-10)], Neck2: () => [pitch(-8)], Neck3: () => [pitch(-5)], Head: () => [pitch(8)],
-      Tail1: () => [pitch(-20)], Tail2: () => [pitch(-14)], Tail3: () => [pitch(-10)], Tail4: () => [pitch(-6)],
+      Tail1: () => [pitch(-44)], Tail2: () => [pitch(-36)], Tail3: () => [pitch(-30)], Tail4: () => [pitch(-26)], Tail5: () => [pitch(-22)], Tail6: () => [pitch(-24)], Tail7: () => [pitch(-20)], Tail8: () => [pitch(-16)],
       'Ear1.L': () => [pitch(-12)], 'Ear1.R': () => [pitch(-12)],
     },
-    trans: { Body: () => [0, -0.045, 0.01] },
+    trans: { Body: () => [0, -0.055, 0.01] },
   }));
 
   // --- charge: Gallop + head down and thrust forward, tail streaming, shoulders driving ---
