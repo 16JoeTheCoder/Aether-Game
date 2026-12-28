@@ -8,23 +8,23 @@
   "glb_lod0": "res://assets/models/pairs/f2-world-b/lair_easy/lair_easy_lod0.glb",
   "glb_lod1": "res://assets/models/pairs/f2-world-b/lair_easy/lair_easy_lod1.glb",
   "lod1_begin_distance_m": 70,
-  "lod0_triangles": 5962,
+  "lod0_triangles": 7210,
   "lod1_triangles": 672,
   "triangle_budget_lod0": 15000,
   "bounds_min": [
-    -14.436,
+    -14.564,
     0,
-    -15.144
+    -15.077
   ],
   "bounds_max": [
-    14.465,
-    7.252,
-    14.013
+    14.395,
+    7.144,
+    14.237
   ],
   "size": [
-    28.9,
-    7.25,
-    29.16
+    28.96,
+    7.14,
+    29.31
   ],
   "difficulty_tag": "easy",
   "region_tag": "SUNLIT_WILDS",

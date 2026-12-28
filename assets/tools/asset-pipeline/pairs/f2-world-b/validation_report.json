@@ -11,11 +11,11 @@
     },
     {
       "ok": true,
-      "msg": "lair_easy: LOD0 triangles 5962 <= budget 15000"
+      "msg": "lair_easy: LOD0 triangles 7210 <= budget 15000"
     },
     {
       "ok": true,
-      "msg": "lair_easy: metadata lod0_triangles 5962 matches GLB 5962"
+      "msg": "lair_easy: metadata lod0_triangles 7210 matches GLB 7210"
     },
     {
       "ok": true,
@@ -23,7 +23,7 @@
     },
     {
       "ok": true,
-      "msg": "lair_easy: far LOD lighter (672 vs 5962, <=75%)"
+      "msg": "lair_easy: far LOD lighter (672 vs 7210, <=75%)"
     },
     {
       "ok": true,
@@ -55,7 +55,7 @@
     },
     {
       "ok": true,
-      "msg": "lair_easy: footprint centred on pivot (centre 0.01, -0.57)"
+      "msg": "lair_easy: footprint centred on pivot (centre -0.08, -0.42)"
     },
     {
       "ok": true,
@@ -107,7 +107,7 @@
     },
     {
       "ok": true,
-      "msg": "lair_easy: lair height 7.3 m >= 5 m for 'easy' tier"
+      "msg": "lair_easy: lair height 7.1 m >= 5 m for 'easy' tier"
     },
     {
       "ok": true,
@@ -1735,10 +1735,10 @@
       "ok": true,
       "checks_passed": 36,
       "checks_total": 36,
-      "lod0_triangles": 5962,
+      "lod0_triangles": 7210,
       "lod1_triangles": 672,
       "budget": 15000,
-      "height_m": 7.25,
+      "height_m": 7.14,
       "colliders": 16,
       "materials": [
         {

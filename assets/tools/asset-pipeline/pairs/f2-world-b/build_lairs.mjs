@@ -16,9 +16,9 @@ import {
 // ────────────────────────────────────────────────────────────────────────────────────────────────
 export const PAL_LAIR = {
   easy: {
-    earth: ['#5e4c33', '#6d5839', '#54452f'], moss: ['#5c7a36', '#72913f', '#8aa84c'], stone: ['#8a866f', '#77735f', '#9a947c'],
-    stoneDark: '#55523f', wood: '#6a4a2c', woodDark: '#4a3320', hide: '#a8875a', hideLight: '#c4a473', bone: '#d9cfb2',
-    ember: '#ff8a2a', flower: ['#e0a53a', '#c96a8a', '#e6d27a'], dirt: '#6b5a3e', dirtDark: '#4c3f2b',
+    earth: ['#5e4c33', '#6d5839', '#54452f'], moss: ['#556b3a', '#64793f', '#75884a'], stone: ['#7a7668', '#6b675c', '#878274'],
+    stoneDark: '#4e4b40', wood: '#6a4a2c', woodDark: '#4a3320', hide: '#9a7c52', hideLight: '#b39468', bone: '#cfc4a8',
+    ember: '#ff8a2a', flower: ['#d09a34', '#b95f7c', '#d6c26e'], dirt: '#6b5a3e', dirtDark: '#4c3f2b',
   },
   hard: {
     basalt: ['#2c2e35', '#383b44', '#454956', '#30323a'], basaltTop: '#5a5f6c', iron: '#3c3e46', ironLight: '#6c707b',
@@ -70,24 +70,32 @@ export function buildLairEasy(lod) {
     addBlob(vcol, { center: [px, 0.2, pz], radii: [1.1 + rnd() * 0.9, 0.06, 0.8 + rnd() * 0.7], seg: 7, rings: 3, color: vary(P.moss[Math.floor(rnd() * 3)], rnd, 0.12), rot: [0, rnd() * 360, 0] });
   }
 
-  // earthen berm ring (gap at gate 68..112)
+  // earthen berm ring (gap at gate 68..112): shaped mounds with rock outcrops + inner terrace step
   const mounds = lod ? 8 : 13;
   for (let i = 0; i < mounds; i += 1) {
     const a = 114 + (i / (mounds - 1)) * (360 - 48);
     const [x, z] = pos(R + 1.3, a);
     const col = mixc(P.earth[i % 3], P.moss[i % 3], 0.3 + 0.25 * hash3(x, 1, z));
     addRock(vcol, rnd, { x, z, rx: 3.1 + rnd() * 0.7, ry: 1.5 + rnd() * 0.7, rz: 2.3 + rnd() * 0.5, color: col, seg: lod ? 5 : 8, rings: lod ? 3 : 5, jit: 0.18, rot: [0, -(a) + 90, 0] });
-    // moss cushion on top
-    if (!lod) addRock(vcol, rnd, { x: x * 0.99, z: z * 0.99, y: 1.15 + rnd() * 0.5, rx: 1.9 + rnd() * 0.5, ry: 0.55, rz: 1.5 + rnd() * 0.4, color: vary(P.moss[1 + (i % 2)], rnd, 0.1), seg: 7, rings: 3, jit: 0.15, rot: [0, -(a) + 90, 0] });
+    if (!lod) {
+      // rock outcrop breaking the blob silhouette + terrace step on the arena side
+      const [ox, oz] = pos(R + 2.2, a + 6);
+      addRock(vcol, rnd, { x: ox, z: oz, y: 0.5, rx: 1.0 + rnd() * 0.4, ry: 0.9 + rnd() * 0.4, rz: 0.8 + rnd() * 0.3, color: vary(P.stone[i % 3], rnd, 0.1), seg: 6, rings: 3, jit: 0.24, rot: [10, -(a) + 40, 8] });
+      const [tx, tz] = pos(R - 0.4, a - 4);
+      addRock(vcol, rnd, { x: tx, z: tz, y: 0.1, rx: 1.5, ry: 0.55, rz: 1.1, color: mixc(col, P.dirtDark, 0.3), seg: 6, rings: 3, jit: 0.16, rot: [0, -(a) + 90, 0] });
+      // moss cushion on top, graded into earth at its skirt
+      addRock(vcol, rnd, { x: x * 0.99, z: z * 0.99, y: 1.15 + rnd() * 0.5, rx: 1.9 + rnd() * 0.5, ry: 0.55, rz: 1.5 + rnd() * 0.4, color: vary(P.moss[1 + (i % 2)], rnd, 0.1), seg: 7, rings: 3, jit: 0.15, rot: [0, -(a) + 90, 0], colorFn: (c, n) => scalec(mixc(P.moss[1 + (i % 2)], P.earth[i % 3], clamp01(0.55 - n[1] * 0.5)), 0.8 + 0.35 * clamp01(n[1] * 0.5 + 0.5)) });
+    }
   }
 
   // standing stones (menhirs) + 3 lintels (trilithons), 11 stones at radius 12.3
   const nStones = lod ? 7 : 11;
-  const stoneAngles = [];
+  const stoneAngles = []; const stoneH = [];
   for (let i = 0; i < nStones; i += 1) stoneAngles.push(124 + (i / (nStones - 1)) * (360 - 68));
   stoneAngles.forEach((a, i) => {
     const [x, z] = pos(12.4, a);
     const h = 2.7 + 0.9 * Math.abs(Math.sin(i * 1.9 + 0.4)) + (i % 3 === 0 ? 0.5 : 0);
+    stoneH.push(h);
     const w = 1.25 + 0.35 * hash3(i, 2, 1); const d = 0.72 + 0.2 * hash3(i, 5, 3);
     const lean = (hash3(i, 7, 2) - 0.5) * 14; const yaw = rnd() * 8 - 4;
     const tiltB = eulerBasis([lean, 90 - a, (hash3(i, 3, 9) - 0.5) * 8]);
@@ -107,7 +115,7 @@ export function buildLairEasy(lod) {
       if (pair + 1 >= stoneAngles.length) continue;
       const a0 = stoneAngles[pair], a1 = stoneAngles[pair + 1]; const am = (a0 + a1) / 2;
       const [x0, z0] = pos(12.4, a0), [x1, z1] = pos(12.4, a1);
-      const mid = [(x0 + x1) / 2, 4.25, (z0 + z1) / 2]; const len = Math.hypot(x1 - x0, z1 - z0) + 1.5;
+      const mid = [(x0 + x1) / 2, Math.min(stoneH[pair], stoneH[pair + 1]) + 0.32, (z0 + z1) / 2]; const len = Math.hypot(x1 - x0, z1 - z0) + 1.5;
       addBox(vcol, { center: mid, size: [len, 0.7, 0.85], bevel: 0.12, color: (f) => (f.axis === 1 && f.s === 1 ? mixc(P.stone[2], P.moss[1], 0.4) : P.stone[(pair + 1) % 3]), basis: eulerBasis([0, 90 - am, 0]) });
     }
   }
@@ -119,6 +127,16 @@ export function buildLairEasy(lod) {
   const jambs = [[-1.85, 1.75], [1.85, 1.75]];
   for (const [jx, jh] of jambs) addBox(vcol, { center: [denX + jx, jh / 2, denZ + 0.8], size: [1.25, jh, 1.3], bevel: 0.14, color: vary(P.stone[1], rnd, 0.08), basis: eulerBasis([0, jx * 6, jx * 2]) });
   addBox(vcol, { center: [denX, 3.85, denZ + 0.8], size: [5.4, 0.95, 1.5], bevel: 0.16, color: (f) => (f.axis === 1 && f.s === 1 ? mixc(P.stone[0], P.moss[1], 0.5) : P.stone[0]) });
+  if (!lod) {
+    // carved wedge arch over the mouth + hide awning strip shed outward
+    for (const [wx, wr] of [[-1.5, -14], [0, 0], [1.5, 14]]) addBox(vcol, { center: [denX + wx, 3.35, denZ + 0.95], size: [1.15, 0.5, 0.5], bevel: 0.06, color: vary(P.stone[2], rnd, 0.08), basis: eulerBasis([0, 0, wr]) });
+    for (let k = 0; k < 4; k += 1) {
+      const x0 = -1.7 + k * 0.85, x1 = x0 + 0.85;
+      const hc = vary(k % 2 ? P.hide : P.hideLight, rnd, 0.1);
+      vcol.quad([x0, 3.5, denZ + 1.0], [x1, 3.5, denZ + 1.0], [x1, 2.9, denZ + 2.0], [x0, 2.9, denZ + 2.0], hc);
+      vcol.quad([x1, 3.5, denZ + 1.0], [x0, 3.5, denZ + 1.0], [x0, 2.9, denZ + 2.0], [x1, 2.9, denZ + 2.0], scalec(hc, 0.78));
+    }
+  }
   // boulder mound over the den
   const denRocks = [[0, 4.7, -0.9, 3.6, 1.5, 2.4], [-2.9, 2.6, -1.3, 2.4, 1.8, 2.2], [2.9, 2.9, -1.2, 2.5, 1.9, 2.3], [-1.6, 5.8, -1.9, 2.2, 1.2, 1.8], [1.9, 5.6, -2.0, 2.0, 1.2, 1.7], [0.2, 6.3, -2.6, 2.4, 1.1, 1.6]];
   for (const [dx, dy, dz, rx, ry, rz] of denRocks) {
@@ -142,8 +160,9 @@ export function buildLairEasy(lod) {
     const gx = s * 2.7, gz = 10.4;
     addBox(vcol, { center: [gx, 2.1, gz], size: [0.42, 4.2, 0.42], bevel: 0.06, color: vary(P.wood, rnd, 0.1), basis: eulerBasis([0, 0, -s * 3]) });
     addBox(vcol, { center: [gx, 3.5, gz], size: [0.62, 0.5, 0.62], bevel: 0.06, color: P.woodDark });
-    // skull block + horns
-    addBlob(vcol, { center: [gx, 4.45, gz + 0.1], radii: [0.3, 0.34, 0.34], seg: 7, rings: 4, color: P.bone, rot: [8, 0, 0] });
+    // skull block + horns + socket eyes
+    addBlob(vcol, { center: [gx, 4.45, gz + 0.1], radii: [0.36, 0.4, 0.4], seg: 7, rings: 4, color: P.bone, rot: [8, 0, 0], colorFn: (c, n) => scalec(P.bone, 0.72 + 0.4 * clamp01(n[1] * 0.5 + 0.5)) });
+    if (!lod) for (const es of [-1, 1]) addBox(vcol, { center: [gx + es * 0.14, 4.5, gz + 0.42], size: [0.1, 0.12, 0.06], bevel: 0.01, color: hex('#241c14') });
     for (const hs of [-1, 1]) {
       addSpike(vcol, { at: [gx + hs * 0.2, 4.62, gz + 0.08], dir: [hs * 0.85, 0.65, 0.25], len: 0.85, r: 0.11, sides: 6, color: vary(P.bone, rnd, 0.08), cap: false });
       addSpike(vcol, { at: [gx + hs * 0.12, 4.42, gz + 0.3], dir: [hs * 0.55, 0.1, 0.95], len: 0.35, r: 0.07, sides: 5, color: P.bone, cap: false });
@@ -168,13 +187,22 @@ export function buildLairEasy(lod) {
     const a = i * 72 + 20; const [lx, lz] = pos(0.3, a);
     addBeam(vcol, { from: [fb[0] + lx, 0.3, fb[2] + lz], to: [fb[0] - lx * 0.6, 0.95, fb[2] - lz * 0.6], width: 0.17, height: 0.17, bevel: 0.03, color: mixc(P.woodDark, hex('#1a1410'), 0.5) });
   }
-  addBlob(glow, { center: [fb[0], 0.42, fb[2]], radii: [0.55, 0.2, 0.55], seg: 7, rings: 3, color: P.ember });
+  if (!lod) for (let i = 0; i < 3; i += 1) {
+    const a = i * 120 + 45; const [lx, lz] = pos(0.55, a);
+    addBeam(vcol, { from: [fb[0] + lx, 0.24, fb[2] + lz], to: [fb[0], 1.15, fb[2]], width: 0.13, height: 0.13, bevel: 0.02, color: mixc(P.wood, hex('#1a1410'), 0.55) });
+  }
+  addBlob(glow, { center: [fb[0], 0.42, fb[2]], radii: [0.7, 0.24, 0.7], seg: 7, rings: 3, color: P.ember });
   addBlob(glow, { center: [fb[0] + 0.12, 0.62, fb[2] - 0.08], radii: [0.32, 0.22, 0.32], seg: 6, rings: 3, color: hex('#ffb23c') });
   if (!lod) for (let i = 0; i < 4; i += 1) addBlob(glow, { center: [fb[0] + (rnd() - 0.5) * 0.4, 0.78 + rnd() * 0.2, fb[2] + (rnd() - 0.5) * 0.4], radii: [0.1, 0.14, 0.1], seg: 5, rings: 3, color: hex('#ffc65a') });
 
   // loose boulders, logs, flowers, kit crate
   const dress = [[-6.2, 5.2, 1.3, 0.8], [6.4, 4.6, 1.1, 0.7], [-7.4, -3.6, 1.6, 0.9], [7.6, -3.2, 1.4, 0.85], [3.1, -6.9, 1.0, 0.6], [-3.4, -7.2, 1.2, 0.7]];
   for (const [dx, dz, rx, ry] of dress) addRock(vcol, rnd, { x: dx, z: dz, rx, ry, rz: rx * 0.8, color: vary(P.stone[1], rnd, 0.1), seg: lod ? 5 : 7, rings: lod ? 3 : 4 });
+  // grass tufts around the arena floor edge
+  if (!lod) for (let i = 0; i < 14; i += 1) {
+    const a = i * 25.7 + 8; const [gx2, gz2] = pos(8.6 + (i % 3) * 0.7, a);
+    for (let k = 0; k < 3; k += 1) addSpike(vcol, { at: [gx2, 0.16, gz2], dir: [(k - 1) * 0.35, 1, (k % 2) * 0.3 - 0.15], len: 0.34 + (k % 2) * 0.12, r: 0.035, sides: 4, color: vary(P.moss[i % 3], rnd, 0.12), cap: false });
+  }
   // fallen log bench
   addBeam(vcol, { from: [4.6, 0.42, -1.2], to: [6.3, 0.4, 0.9], width: 0.5, height: 0.48, bevel: 0.1, color: vary(P.wood, rnd, 0.08) });
   if (!lod) {

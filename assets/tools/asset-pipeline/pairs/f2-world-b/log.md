@@ -67,3 +67,7 @@ colliders, validator).
   text on the SVG ("ASCENDED: …"), no separate ascended art.
 - Bridge stone `colliderNote` / timber `colliderNote` returned by the builders is not copied into metadata
   (the validator ignores extra keys, harmless).
+
+## Qwen visual pass (Wave 1, Q5) — partial per wrap-up order
+- lair_easy: seated lintels (were floating at 4.25), berm outcrops+terraces, graded moss, den wedge arch+hide awning, skull totems+eyes, teepee logs+bigger ember, grass tufts, desaturated palette. 7210/15000 tris, 16 colliders. Validator 432/432 PASS, verify-glb 2/2. Render renders/lair_easy_quad.png inspected (no --vcol). Details: QWEN_NOTES.md.
+- All other f2 assets untouched (DeepSeek backbone); remaining scope + priorities in QWEN_NOTES.md.
