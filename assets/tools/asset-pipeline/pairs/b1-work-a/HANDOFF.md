@@ -1,7 +1,41 @@
 # HANDOFF — Pair B (Work) Wave 1 first half · DeepSeek pass
 
-**Status: `forge` DONE and validated. `aether_mine` and `refinery` NOT BUILT** (DeepSeek discount window closed
-at ~13:00 before they could be written). Everything is committed and pushed on branch `pass1/b1-work-a`.
+**Status: `forge` and `aether_mine` DONE and validated (185/185 checks). `refinery` NOT BUILT** (DeepSeek
+discount window closed at 13:00). Everything is committed and pushed on branch `pass1/b1-work-a` (commits
+`d4b5d87`, `e16cd1d`, `e6cf011` + this docs commit).
+
+## aether_mine (added after the first hand-off — build_aether_mine.mjs, same rebuild/validate commands)
+- 6 × 4 m rock-face + tunnel module, mouth on +Z: dark walkable tunnel (x ±1.28, 2.9 m high, back z −2.3)
+  with 2 timber sets and 5 aether crystal clusters (blue + violet), timber portal at z 1.5 (posts x ±1.62,
+  3.5 m, lintel at 3.82, knee braces, king post + cap beam, 5-plank tilted awning, crystal sign board, iron
+  lantern, iron straps, stone pads), 20 jittered rock blobs forming the mound (crown to ~7.0 m) + back fill,
+  two MegaKit `Wall_UnevenBrick_Straight` wing walls at x ±2.65, z 1.25 with plinths/caps/iron rings,
+  flank crystals, narrow-gauge track (gauge 0.62) from z 0.9 to 5.6 with sleepers + buffer stop, loaded mine
+  cart at (0, 0.15, 3.15), crates/barrels/ore heap/timber stack.
+- Numbers (LOD0/LOD1 tris, colliders, bounds min→max, height):
+  under_construction 5976/1372, 6 col, [−5.20,0,−3.42]→[5.21,6.92,5.70], 6.92 m (portal frame + king post,
+  wings: left built + right stud frame, sparse rock boulders, sleepers only to z 3.5 + rails 3.5→5.6, rail
+  stack, scaffold right, ladder left, no cart, no awning); intact 7694/1748, 6 col, [−5.01,0,−3.53]→[5.12,
+  7.04,5.71], 7.04 m; damaged 6918/1250, 7 col, [−5.22,0,−3.39]→[5.10,7.00,5.71], 7.00 m (left post leaning
+  7.5°, lintel tilted/dropped, awning 3 planks, left wing breached, cart tipped 7° + shifted, fallen planks,
+  rubble, extra crystals, scorch); destroyed 7511/1179, 5 col, [−5.48,0,−3.55]→[5.39,3.69,5.90], 3.69 m
+  (mound slumped, wings stubs, left post snapped low, right post toppled, lintel fallen diagonally across the
+  mouth, cave-in rocks block the tunnel, bent/broken track, twisted rail, smashed cart on its side with ore,
+  spilled crystals, rubble).
+- Cheeks: `verify-glb --profile vcol aether_mine` 8/8 PASS; `validate_pair.mjs` 185/185 PASS; one spot
+  render `renders/aether_mine_intact_spot_quad.png` inspected — reads as a timber-framed mine adit in a rock
+  mound with a dark crystal-lit tunnel, track + cart, brick wings, crates. Weak points for Qwen:
+  1. rock blobs are spiky and quite blue/violet (jitter 0.74–1.22 + strong aether bounce in `addRock`) —
+     calm the jitter, grade more grey-slate with a subtler violet under-light; 2. back view shows the flat dark
+     blue back wall of the tunnel box poking through the rock at z ≈ −2.3 — add 2–3 rear rocks or lower tone;
+  3. brick wing walls read pale/cream next to the dark rock (`kitTint matGrade`), 4. tunnel interior is very
+     dark blue except the crystals — check it reads at 60 m; 5. under_construction/damaged/destroyed unrendered.
+- Validator note: `aether_mine` centre tolerance is 1.35 m (track exit to z 5.7 + tunnel back z −3.5 make the
+  bounds centre sit at z ≈ 1.1–1.25; pivot is still the footprint centre x=0, z=0).
+
+## refinery — NOT BUILT
+See `decision.md` §6 + the spec at the bottom of this file (unchanged). Helpers `addVat`, `addPipe`,
+`addCrystalCluster` are ready in `lib_pair.mjs`; `validate_pair.mjs` already lists `refinery` (6 × 6).
 
 ## Delivered
 - `assets/tools/asset-pipeline/pairs/b1-work-a/`: `lib_gate.mjs`, `lib_megakit.mjs` (copies, paths fixed),

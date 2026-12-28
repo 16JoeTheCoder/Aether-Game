@@ -1,10 +1,45 @@
 # Pair B — Work, Wave 1 first half (DeepSeek pass) — decisions, budgets, Qwen hand-off
 
 Scope assigned: FORGE, AETHER MINE, REFINERY (3 buildings, 4 swap-in-place states each).
-**Delivered in this pass: `forge` only** (complete, validated, 93/93 checks). `aether_mine` and `refinery` were
-NOT built before the DeepSeek discount window closed — see `HANDOFF.md` for the exact spec and the ready
-helpers in `lib_pair.mjs` (`addRailTrack`, `addMineCart`, `addVat`, `addPipe`, `addCrystalCluster`, `addPlinth`,
-`addPostsAndBeams`, `addAnvilLog`, `addRubblePile`). `validate_pair.mjs` already knows their ids/footprints.
+**Delivered in this pass: `forge` and `aether_mine`** (both complete, validated, 185/185 checks).
+`refinery` was NOT built before the discount window closed — see `HANDOFF.md` for its spec and the ready
+helpers in `lib_pair.mjs` (`addVat`, `addPipe`, `addCrystalCluster`, `addPlinth`, `addPostsAndBeams`, ...).
+`validate_pair.mjs` already knows its id/footprint (6 × 6) and will check it as soon as its metadata exists.
+
+## 3b. aether_mine — design (6 × 4 m rock-face + tunnel module; pivot at ground footprint centre; mouth + track on +Z)
+- Mouth on +Z at z 1.15, walkable tunnel x ±1.28, 2.9 m high, back z −2.3 (dark double-sided interior planes
+  with violet/blue bounce, 2 timber sets at z −0.35 / −1.35, 5 crystal clusters in `P.aether` / `P.aetherViolet`).
+- Portal at z 1.5: posts x ±1.62 (0.40 m sq, 3.5 m) on stone pads, iron straps, lintel 4.16 m at y 3.82,
+  knee braces, king post + cap beam + rafters, 17° tilted 5-plank awning on 2 purlins, crystal sign board,
+  hanging iron lantern (aether glow box). MegaKit `Wall_UnevenBrick_Straight` wings at x ±2.65, z 1.25 with
+  stone plinth/cap and iron ring plates. 20 jittered rock blobs (`addRock`, 8×5, jitter 0.74–1.22, aether bounce
+  in colour) form the mound to 7.0 m; back-fill blobs around (never inside) the tunnel void.
+- Track `addRailTrack`: gauge 0.62, sleepers z 0.9→5.6, rails 0.9→5.6, buffer stop at 5.52. `addMineCart`
+  loaded with crystal clusters at (0, 0.15, 3.15) (wheels sit on rail head y 0.16).
+- States: intact (all above + crates, barrels, ore heap with crystals, timber stack, flank crystals).
+  under_construction (portal frame + king-post truss, no awning/sign, left wing built + right wing stud
+  framing on plinth, sparse crown/flank boulders + full back fill, sleepers to z 3.5 + rails 3.5→5.6, loose
+  rail stack, 2-bay scaffold right, ladder left, trestle, crates, barrel, timber pile, no cart).
+  damaged (left post leaning 7.5°, lintel tilted −2.2° dropped 0.12, 3 awning planks, left wing cut to
+  ragged stub + scorch, cart shifted 0.18 / rotY 8° / tipped 7°, fallen planks, rubble piles, rock debris,
+  extra violet crystal burst, knocked crate + tilted box, charred barrel). destroyed (mound slumped to low
+  flanks, wings cut to 0.85 m stubs, left post snapped at 1.1 m leaning, right post toppled on the ground,
+  fallen lintel diagonally across the mouth at z ≈ 1.6–1.95, cave-in rock blobs inside the mouth + big rubble
+  mound, track only from z 2.3 broken + lifted/kinked, twisted rail, thrown sleepers, cart smashed on its side
+  (tipped 76°, rotY 34°, ore load) at (1.25, 0.34, 3.85), 5 spilled crystal clusters in front, door-open
+  tunnel back plane, rubble fields).
+- Colliders: intact 6 (left wing, right wing, rock left mass, rock right mass, rock back wall, cart),
+  under_construction 6 (wings, rock masses, back wall, right scaffold), damaged 7 (+ leaning post, low left
+  wing), destroyed 5 (cave-in block across the mouth [0,0.9,1.15] 3.5×1.8×2.1, left/right flank rock, back
+  rock, cart wreck). Mouth clearance x −1.18..1.18 at z 1.3 is walkable on intact / damaged (validator).
+  Validator centre tolerance for this asset is 1.35 m because the bounds span z −3.5..+5.9 (track exit).
+- Qwen edit points in `build_aether_mine.mjs`: `P` palette (`rock`, `rockWarm`, `aether*`, `timberPost`),
+  `addRock` (jitter + bounce mix), `buildTunnel` (interior tones + crystals), `buildPortal` (awning planks,
+  sign, lantern), `buildWings`, `addFlankCrystals`, the four `build*` builders. Do not touch LAYOUT, colliders,
+  emitAsset metadata. Weak points: see `HANDOFF.md` aether_mine list (spiky/blue rock, dark back-plane poke
+  through at the rear, pale wings, very dark tunnel, three unrendered states).
+
+## 3c. refinery — NOT BUILT (see HANDOFF.md § refinery for the full spec)
 
 ## 1. File map
 

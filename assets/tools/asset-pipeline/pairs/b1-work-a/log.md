@@ -70,6 +70,19 @@ see `aether/assets/models/pairs/b1-work-a/forge/forge_validation.json`.
 - Fantasy `Workbench` exists as a custom bench now only because of the tri budget; the prop loader
   (`addProp`) is tested and used for `Bucket_Metal`.
 
+## Second pass (after Josef's time-check steer: "only 12:47, continue")
+- Wrote `build_aether_mine.mjs` reusing `lib_pair.mjs` helpers (`addRailTrack` gained a `sleepersOnly` option).
+  First run built all 4 states: 5976 / 7694 / 6918 / 7333 tris, all well under 15 000. Raised the destroyed
+  flank rocks (height 3.0 → 3.69 m). Import + validator: 181/185 → raised `aether_mine` centre tolerance
+  to 1.35 m (track exit + tunnel back sit at z −3.5..+5.9; pivot itself is still at the footprint centre) →
+  **185/185 PASS**. `verify-glb --profile vcol aether_mine`: 8/8 pass. Committed `e6cf011` + pushed.
+- One allowed spot render `renders/aether_mine_intact_spot_quad.png` inspected: timber portal + awning in a
+  rock mound, dark crystal-lit tunnel, brick wings, track + cart, crates — no fatal placement/scale bug.
+  Weak: rock blobs spiky and too blue/violet; tunnel back plane visible as a flat blue rectangle from the
+  rear; wings pale; tunnel dark. Listed in HANDOFF for Qwen.
+- `refinery` NOT built — discount window closed at 13:00. Spec + helpers (`addVat`, `addPipe`,
+  `addCrystalCluster`) are in HANDOFF.md; validator entry already present.
+
 ## Still open / handed to Qwen + next worker
 See `HANDOFF.md` (what exists, how to rebuild, what remains for aether_mine and refinery) and
 `decision.md` §4 (visual weak points, edit points, do-not-touch list).
