@@ -53,10 +53,10 @@ Not rendered by DeepSeek (per time-box steer: no full state strips): all `under_
 | `1cddac2` | chapel (4 states, LODs, scenes, metadata); slate roof grade fix |
 | `ccd75b2` | bell tower (4 states, LODs, scenes, metadata); church slate regrade |
 | `3f3f719` | validator (440/440) + collider walkability fixes (chapel door/altar, bell tower doorjamb) |
-| final commit | `.import` files, spot renders, `decision.md`, `log.md`, `HANDOFF.md` |
+| `8827a92` | `.import` files, 3 spot renders, `decision.md`, `log.md`, `HANDOFF.md`; drops `_probe.mjs` |
 
 ## 6. Notes / honest caveats
 
 - Base pack is low-poly; the church's tiled roof is the pack's 4 300-tri `Roof_RoundTiles_6x10` (limited to flat per-face colours, no texture), tower masonry is block geometry with flat-shaded colours — layered but stylised; Qwen should push materials/colour and silhouette details.
-- `_probe.mjs` (temporary kit measurement script) was accidentally committed with the validator commit; harmless, can be deleted.
+- `_probe.mjs` (temporary kit measurement script) was accidentally committed with `3f3f719` and deleted in `8827a92`.
 - No shared files edited; no gameplay scripts; gate files untouched; source packs only read.
