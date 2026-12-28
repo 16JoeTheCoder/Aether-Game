@@ -4,28 +4,23 @@ Read ONLY: this file + `assets/tools/asset-pipeline/gate/decision.md` §5 + `gat
 + `gate/QWEN_NOTES.md` + `pairs/d-creatures/log.md`. Everything else is here.
 
 ## State (Qwen visual pass, 2026-12-28)
-- house_01: rounds 2–3 fixes built (destroyed chimney stump, lower dressed stubs, second fallen
-  roof plane on props, ash bed + sooty rubble, streaks/brick cores). 12 508/15 000 tris destroyed.
-- wolf_mutated: stalk tail low (Tail1–8 deltas), flank rust push. 5048 tris.
-- d-creatures: round-3 fixes built (caps v2 hidden, stag antlers welded at 70%, saturated crystal
-  ramps + trimmed emissive, fur 3-tone, LOD1 keeps glow+antlers). All 12 stages rebuilt.
-- Validators last run: gate 190/190, creatures 748/748, verify-glb vcol 12/12 (gate).
-- Renders: gate round-3 + creatures round-3 + e1 baseline pending in background chain
-  (`render_gate.mjs all && render_creatures.mjs all && e1 import && render_dwarves.mjs all`).
-  Round-2 gate renders inspected; round-3 inspection + PASS/FAIL + commits still to do.
+- **gate pair DONE + PUSHED**: house_01 `3eaf838`, wolf_mutated `330226a`. All 24 final renders
+  inspected, PASS at peak bar; validate_gate 190/190, verify-glb vcol 12/12.
+- d-creatures: fix iteration 3 built (caps v3 hidden in body mass, crystal ramps v3 saturated).
+  748/748 + 48/48 vcol PASS. Final renders (`creatures_render4.log`) in background chain, then
+  e1 import + round-2 dwarf renders. Inspection + per-species commits still to do.
+- e1-dwarves (other worktree): round-2 fixes built, 522/522; renders pending in same chain.
 
 ## NEXT (in order)
-1. When chain finishes: gate import already done pre-chain? NO — re-run
-   `godot --headless --path aether --import` (gate) AFTER chain (round-3 GLBs rebuilt mid-chain),
-   then `validate_gate.mjs` (190/190) + `validate_creatures.mjs` (748/748) + verify-glb vcol gate dirs.
-2. Re-render gate (`render_gate.mjs all`) + creatures (`render_creatures.mjs all`) from final GLBs;
-   inspect EVERY PNG (house 4 states quad/iso + lod1 iso; wolf quad/iso/side/lod1/dismembered/limbs +
-   9 strips; creatures 12 × quad/lod1/dismembered + 9 strips).
-3. Fill log.md PASS/FAIL per asset (gate/log.md addendum, pairs/d-creatures/log.md), QWEN_NOTES,
-   continuity notes; commit+push per asset (house, wolf, then 12 creature stages or per species);
-   keep this file current.
-4. Then e1-dwarves worktree: its PICKUP.md; baseline renders land from the chain; fix weak list
-   (bolts authored-not-bolted, palettes, silhouettes), ≤3 rounds/look, commit per look.
+1. When the background chain finishes: inspect EVERY final creature PNG (12 stages × quad/lod1/
+   dismembered + 9 strips) and every dwarf PNG (6 × quad/lod2 + 12 strips). Fix only if a fatal
+   remains (creature fix iterations already 3/3 — anything left is a documented weakness).
+2. Fill pairs/d-creatures/log.md PASS/FAIL per stage; commit+push per species (bull, stag, fox,
+   husky — script rides with bull) including GLBs/scenes/metadata/.import/renders/notes; keep this
+   file current.
+3. e1-dwarves worktree: its PICKUP.md; inspect round-2 renders, ≤3 fix iterations/look, commit per
+   look, push.
+4. Final report: per worktree assets/changes/tris/validators/render lists/weaknesses/HEAD hashes.
 
 ## Commands (cwd = worktree root)
 node assets/tools/asset-pipeline/gate/build_house_01.mjs

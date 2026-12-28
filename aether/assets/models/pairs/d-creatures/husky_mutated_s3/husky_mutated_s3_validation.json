@@ -17,7 +17,7 @@
       ]
     },
     "lod1": {
-      "triangles": 1913,
+      "triangles": 2198,
       "clips": 9
     },
     "limbs": {
@@ -225,7 +225,7 @@
     },
     {
       "ok": true,
-      "m": "husky_mutated_s3: LOD1 lighter (1913 < 4046)"
+      "m": "husky_mutated_s3: LOD1 lighter (2198 < 4046)"
     },
     {
       "ok": true,
@@ -237,7 +237,7 @@
     },
     {
       "ok": true,
-      "m": "husky_mutated_s3: metadata LOD1 tris 1913 == 1913"
+      "m": "husky_mutated_s3: metadata LOD1 tris 2198 == 2198"
     },
     {
       "ok": true,
