@@ -94,11 +94,12 @@ export function addStoneRing(mesh, rnd, { sides, y0 = 0, courses = 2, courseH = 
   let count = 0;
   for (const s of sides) {
     const half = s.len / 2;
+    const off0 = s.offset ?? 0;
     const a0 = -half - wrap, a1 = half + wrap;
     const cH = courseH * courses;
     // mortar core
     if (!skip || !skip(s.name, 0, -1)) {
-      const core = s.axis === 'x' ? { center: [0, y0 + cH / 2, s.fixed + s.out * -0.02], size: [a1 - a0, cH, 0.10] } : { center: [s.fixed + s.out * -0.02, y0 + cH / 2, 0], size: [0.10, cH, a1 - a0] };
+      const core = s.axis === 'x' ? { center: [off0, y0 + cH / 2, s.fixed + s.out * -0.02], size: [a1 - a0, cH, 0.10] } : { center: [s.fixed + s.out * -0.02, y0 + cH / 2, off0], size: [0.10, cH, a1 - a0] };
       addBox(mesh, { ...core, bevel: 0, color: scalec(P.mortar, 1 - darken * 0.4) });
     }
     for (let course = 0; course < courses; course += 1) {
@@ -114,7 +115,7 @@ export function addStoneRing(mesh, rnd, { sides, y0 = 0, courses = 2, courseH = 
         const outOff = protrude + rnd() * 0.03;
         const size = s.axis === 'x' ? [w, courseH * (0.94 + rnd() * 0.1), d] : [d, courseH * (0.94 + rnd() * 0.1), w];
         const off = s.fixed + s.out * (inset + outOff);
-        const center = s.axis === 'x' ? [centreAlong, y + (rnd() - 0.5) * 0.012, off] : [off, y + (rnd() - 0.5) * 0.012, centreAlong];
+        const center = s.axis === 'x' ? [off0 + centreAlong, y + (rnd() - 0.5) * 0.012, off] : [off, y + (rnd() - 0.5) * 0.012, off0 + centreAlong];
         addStone(mesh, rnd, { center, size, rotY: (rnd() - 0.5) * 2.5, darken, tiltX: (rnd() - 0.5) * 1.6, color });
         count += 1;
       }
