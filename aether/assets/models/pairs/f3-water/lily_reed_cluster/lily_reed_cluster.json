@@ -1,0 +1,69 @@
+{
+  "asset_id": "lily_reed_cluster",
+  "name": "Lily Pad & Reed Cluster",
+  "kind": "water_prop",
+  "units": "metres, +Y up, y = 0 is the water surface (waterline)",
+  "pivot": "waterline plane (y = 0) at footprint centre; +Z = front / approach side",
+  "waterline_y": 0,
+  "submerged_depth_m": 0.47,
+  "height_above_water_m": 1.51,
+  "scene": "res://assets/models/pairs/f3-water/lily_reed_cluster/lily_reed_cluster.tscn",
+  "glb_lod0": "res://assets/models/pairs/f3-water/lily_reed_cluster/lily_reed_cluster_lod0.glb",
+  "glb_lod1": "res://assets/models/pairs/f3-water/lily_reed_cluster/lily_reed_cluster_lod1.glb",
+  "lod1_begin_distance_m": 45,
+  "lod0_triangles": 3474,
+  "lod1_triangles": 672,
+  "triangle_budget_lod0": 3500,
+  "bounds_min": [
+    -2.316,
+    -0.472,
+    -2.313
+  ],
+  "bounds_max": [
+    2.555,
+    1.512,
+    1.249
+  ],
+  "size": [
+    4.87,
+    1.98,
+    3.56
+  ],
+  "materials": [
+    "world_vcol"
+  ],
+  "region_tag": "SUNLIT_WILDS",
+  "placement": "shallow ponds, inlets and calm shoreline water; floats at WATER_Y = -2.0 (y = 0 is the surface)",
+  "footprint": {
+    "width": 4.9,
+    "depth": 3.6,
+    "note": "lily pads out to r ~1.9 m; reed clumps at (-1.55,-1.15), (1.02,-1.55), (1.86,0.28) and small tuft (-1.72,0.78)"
+  },
+  "silhouette_note": "flat mosaic of 10 notched lily pads in green/teal/yellow-green/olive with pale radial veins, 3 open pink/white water-lily blossoms with gold hearts + 1 bud + 2 bud stalks, and 4 reed/cattail clumps (up to 1.5 m) with brown seedheads",
+  "waterline_story": "pads float at y +0.03..+0.06 with darker submerged rims and stems to -0.5 m; reeds root at -0.34 m with dark green base collars",
+  "colliders_note": "1 box collider around the largest reed bed root (top y = +0.28, low enough to step over). All pads, flowers, stems, cattails are non-colliding decoration.",
+  "swim_through": [
+    "lily pads",
+    "flowers",
+    "stems",
+    "cattail stalks",
+    "remaining reed clumps"
+  ],
+  "lod_note": "LOD1 authored: 7-wedge pads without undersides/veins/stems, flowers = single ring of 6 petals, reeds = 6 single-sided blades + 1 cattail per clump",
+  "colliders": [
+    {
+      "type": "box",
+      "center": [
+        -1.55,
+        -0.15,
+        -1.15
+      ],
+      "size": [
+        1.45,
+        0.85,
+        1.25
+      ],
+      "label": "reed_bed"
+    }
+  ]
+}

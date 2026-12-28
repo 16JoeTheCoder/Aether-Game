@@ -1,0 +1,210 @@
+{
+  "asset_id": "lily_reed_cluster",
+  "ok": true,
+  "checks": [
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster_lod0: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster_lod1: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: LOD0 triangles 3474 <= budget 3500"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: metadata lod0_triangles 3474 matches GLB 3474"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: metadata lod1_triangles 672 matches GLB 672"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: far LOD lighter (672 vs 3474, <=80%)"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: material count 1 (single vcol material)"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: roughness in 0.68..0.85 (0.8)"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: metallic 0 (matte)"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: white base factor, untextured"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: zero textures/images/samplers"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: world_vcol roughness 0.8, no emissive"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: pure vcol — no emissive material"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: metadata materials list matches"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: geometry straddles the waterline (y -0.47 .. +1.51)"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: submerged depth 0.47 m >= 0.3 m"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: submerged depth 0.47 m <= 4.4 m seabed guard"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: height above water +1.51 m >= 1 m"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: metadata units/pivot state the waterline convention"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: footprint centred on pivot (centre 0.12, -0.53; size 4.9 x 3.6)"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: metadata waterline_y === 0"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: metadata submerged_depth_m 0.47 matches GLB 0.47"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: metadata height_above_water_m 1.51 matches GLB 1.51"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: metadata footprint width/depth positive"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: metadata footprint 4.9 x 3.6 tracks GLB 4.9 x 3.6"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: LOD1 still spans the waterline (y -0.34 .. +1.50)"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: metadata id/kind (water_prop)"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: metadata name"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: region_tag 'SUNLIT_WILDS' valid"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: region_tag is SUNLIT_WILDS"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: metadata silhouette_note"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: metadata waterline_story"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: metadata colliders_note"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: metadata placement mentions WATER_Y"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: metadata res:// paths"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: colliders 1 in [1, 1]"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: colliders are labelled boxes"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: colliders stay in range and reach above water"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: colliders sit inside the footprint"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: scene instances LOD0 and LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: scene sets LOD1 visibility_range_begin"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: scene has 1 box colliders (1 shapes / 1 nodes)"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: scene res:// paths correct"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: scene load_steps matches collider count"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: layer-1 lod0 present"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: layer-1 lod1 present"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: layer-1 scene present"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: layer-1 meta present"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: godot meta present"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: godot lod0 import present"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: godot lod1 import present"
+    }
+  ]
+}
