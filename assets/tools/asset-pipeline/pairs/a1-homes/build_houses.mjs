@@ -120,7 +120,7 @@ export function buildHouse(spec, { noLod = false, quiet = false } = {}) {
       colliders: built.colliders.map((c) => ({ type: 'box', center: c.center.map((v) => +(+v).toFixed(3)), size: c.size.map((v) => +(+v).toFixed(3)) })),
     };
     report.push({ state, tris0, tris1, bounds: [b.min.map((v) => +v.toFixed(2)), b.max.map((v) => +v.toFixed(2))] });
-    if (!quiet && state === 'intact') {
+    if (state === 'intact') {
       meta.footprint = { width: size[0], depth: size[2], wall_w: +(2 * b0.halfW).toFixed(2), wall_d: +(2 * b0.halfD).toFixed(2), note: 'width/depth from intact bounds incl. roof overhang and clutter; wall_w/wall_d = main block wall centre planes' };
     }
   }

@@ -70,12 +70,12 @@
         {
           "type": "box",
           "center": [
-            -0.925,
+            -0.935,
             1.85,
             4
           ],
           "size": [
-            2.65,
+            2.63,
             3.7,
             0.5
           ]
@@ -83,12 +83,12 @@
         {
           "type": "box",
           "center": [
-            1.925,
+            1.935,
             1.85,
             4
           ],
           "size": [
-            0.65,
+            0.63,
             3.7,
             0.5
           ]
@@ -200,12 +200,12 @@
         {
           "type": "box",
           "center": [
-            -0.925,
+            -0.935,
             1.85,
             4
           ],
           "size": [
-            2.65,
+            2.63,
             3.7,
             0.5
           ]
@@ -213,12 +213,12 @@
         {
           "type": "box",
           "center": [
-            1.925,
+            1.935,
             1.85,
             4
           ],
           "size": [
-            0.65,
+            0.63,
             3.7,
             0.5
           ]
@@ -269,20 +269,20 @@
       "glb_lod0": "res://assets/models/pairs/a1-homes/house_longhouse/house_longhouse_damaged_lod0.glb",
       "glb_lod1": "res://assets/models/pairs/a1-homes/house_longhouse/house_longhouse_damaged_lod1.glb",
       "lod1_begin_distance_m": 45,
-      "triangles_lod0": 12358,
-      "triangles_lod1": 6771,
+      "triangles_lod0": 11982,
+      "triangles_lod1": 6697,
       "bounds_min": [
-        -3.266,
+        -3.269,
         0,
         -4.91
       ],
       "bounds_max": [
-        3.081,
+        3.295,
         8.15,
         5.122
       ],
       "size": [
-        6.35,
+        6.56,
         8.15,
         10.03
       ],
@@ -291,12 +291,12 @@
         {
           "type": "box",
           "center": [
-            -0.925,
+            -0.935,
             1.85,
             4
           ],
           "size": [
-            2.65,
+            2.63,
             3.7,
             0.5
           ]
@@ -304,12 +304,12 @@
         {
           "type": "box",
           "center": [
-            1.925,
+            1.935,
             1.85,
             4
           ],
           "size": [
-            0.65,
+            0.63,
             3.7,
             0.5
           ]

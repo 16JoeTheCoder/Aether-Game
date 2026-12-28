@@ -33,7 +33,7 @@
   ],
   "footprint": {
     "width": 7.47,
-    "depth": 6.06,
+    "depth": 6.05,
     "wall_w": 4,
     "wall_d": 4,
     "note": "width/depth from intact bounds incl. roof overhang and clutter; wall_w/wall_d = main block wall centre planes"
@@ -48,10 +48,10 @@
       "glb_lod0": "res://assets/models/pairs/a1-homes/house_cottage_small/house_cottage_small_under_construction_lod0.glb",
       "glb_lod1": "res://assets/models/pairs/a1-homes/house_cottage_small/house_cottage_small_under_construction_lod1.glb",
       "lod1_begin_distance_m": 45,
-      "triangles_lod0": 8740,
-      "triangles_lod1": 2519,
+      "triangles_lod0": 8784,
+      "triangles_lod1": 2531,
       "bounds_min": [
-        -2.908,
+        -4.6,
         0,
         -2.74
       ],
@@ -61,7 +61,7 @@
         4.099
       ],
       "size": [
-        5.66,
+        7.35,
         7.26,
         6.84
       ],
@@ -70,12 +70,12 @@
         {
           "type": "box",
           "center": [
-            -0.925,
+            -0.935,
             1.85,
             2
           ],
           "size": [
-            2.65,
+            2.63,
             3.7,
             0.5
           ]
@@ -83,12 +83,12 @@
         {
           "type": "box",
           "center": [
-            1.925,
+            1.935,
             1.85,
             2
           ],
           "size": [
-            0.65,
+            0.63,
             3.7,
             0.5
           ]
@@ -178,12 +178,12 @@
       "glb_lod0": "res://assets/models/pairs/a1-homes/house_cottage_small/house_cottage_small_intact_lod0.glb",
       "glb_lod1": "res://assets/models/pairs/a1-homes/house_cottage_small/house_cottage_small_intact_lod1.glb",
       "lod1_begin_distance_m": 45,
-      "triangles_lod0": 13173,
+      "triangles_lod0": 12121,
       "triangles_lod1": 4615,
       "bounds_min": [
         -4.6,
         0,
-        -2.89
+        -2.88
       ],
       "bounds_max": [
         2.869,
@@ -193,19 +193,19 @@
       "size": [
         7.47,
         8.35,
-        6.06
+        6.05
       ],
       "height": 8.35,
       "colliders": [
         {
           "type": "box",
           "center": [
-            -0.925,
+            -0.935,
             1.85,
             2
           ],
           "size": [
-            2.65,
+            2.63,
             3.7,
             0.5
           ]
@@ -213,12 +213,12 @@
         {
           "type": "box",
           "center": [
-            1.925,
+            1.935,
             1.85,
             2
           ],
           "size": [
-            0.65,
+            0.63,
             3.7,
             0.5
           ]
@@ -269,34 +269,34 @@
       "glb_lod0": "res://assets/models/pairs/a1-homes/house_cottage_small/house_cottage_small_damaged_lod0.glb",
       "glb_lod1": "res://assets/models/pairs/a1-homes/house_cottage_small/house_cottage_small_damaged_lod1.glb",
       "lod1_begin_distance_m": 45,
-      "triangles_lod0": 13346,
-      "triangles_lod1": 5648,
+      "triangles_lod0": 12126,
+      "triangles_lod1": 5574,
       "bounds_min": [
         -4.6,
         0,
-        -2.89
+        -2.88
       ],
       "bounds_max": [
-        3.145,
+        3.156,
         8.35,
         3.165
       ],
       "size": [
-        7.74,
+        7.76,
         8.35,
-        6.06
+        6.05
       ],
       "height": 8.35,
       "colliders": [
         {
           "type": "box",
           "center": [
-            -0.925,
+            -0.935,
             1.85,
             2
           ],
           "size": [
-            2.65,
+            2.63,
             3.7,
             0.5
           ]
@@ -304,12 +304,12 @@
         {
           "type": "box",
           "center": [
-            1.925,
+            1.935,
             1.85,
             2
           ],
           "size": [
-            0.65,
+            0.63,
             3.7,
             0.5
           ]

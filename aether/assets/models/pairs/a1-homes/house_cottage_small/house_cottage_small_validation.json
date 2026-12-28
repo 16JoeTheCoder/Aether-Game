@@ -1,0 +1,507 @@
+{
+  "asset_id": "house_cottage_small",
+  "ok": true,
+  "stats": {
+    "states": {
+      "under_construction": {
+        "triangles_lod0": 8784,
+        "triangles_lod1": 2531,
+        "materials": 1,
+        "roughness": [
+          0.8
+        ],
+        "primitives": 1,
+        "colliders": 8,
+        "height": 7.26,
+        "bounds_min": [
+          -4.6,
+          0,
+          -2.74
+        ],
+        "bounds_max": [
+          2.747,
+          7.264,
+          4.099
+        ],
+        "size": [
+          7.35,
+          7.26,
+          6.84
+        ],
+        "glb_lod0_kb": 1203.4,
+        "glb_lod1_kb": 170.9
+      },
+      "intact": {
+        "triangles_lod0": 12121,
+        "triangles_lod1": 4615,
+        "materials": 1,
+        "roughness": [
+          0.8
+        ],
+        "primitives": 1,
+        "colliders": 5,
+        "height": 8.35,
+        "bounds_min": [
+          -4.6,
+          0,
+          -2.88
+        ],
+        "bounds_max": [
+          2.869,
+          8.35,
+          3.165
+        ],
+        "size": [
+          7.47,
+          8.35,
+          6.05
+        ],
+        "glb_lod0_kb": 1874.1,
+        "glb_lod1_kb": 367.6
+      },
+      "damaged": {
+        "triangles_lod0": 12126,
+        "triangles_lod1": 5574,
+        "materials": 1,
+        "roughness": [
+          0.8
+        ],
+        "primitives": 1,
+        "colliders": 7,
+        "height": 8.35,
+        "bounds_min": [
+          -4.6,
+          0,
+          -2.88
+        ],
+        "bounds_max": [
+          3.156,
+          8.35,
+          3.165
+        ],
+        "size": [
+          7.76,
+          8.35,
+          6.05
+        ],
+        "glb_lod0_kb": 1854.6,
+        "glb_lod1_kb": 430.2
+      },
+      "destroyed": {
+        "triangles_lod0": 7765,
+        "triangles_lod1": 1311,
+        "materials": 1,
+        "roughness": [
+          0.8
+        ],
+        "primitives": 1,
+        "colliders": 4,
+        "height": 5.14,
+        "bounds_min": [
+          -4.6,
+          0,
+          -2.698
+        ],
+        "bounds_max": [
+          3.242,
+          5.144,
+          3.159
+        ],
+        "size": [
+          7.84,
+          5.14,
+          5.86
+        ],
+        "glb_lod0_kb": 1155.1,
+        "glb_lod1_kb": 90.1
+      }
+    },
+    "centre_spread_m": 0.54
+  },
+  "checks": [
+    {
+      "ok": true,
+      "msg": "house_cottage_small: metadata id/kind"
+    },
+    {
+      "ok": true,
+      "msg": "house_cottage_small: door_direction +Z"
+    },
+    {
+      "ok": true,
+      "msg": "house_cottage_small: region_tag temperate_village"
+    },
+    {
+      "ok": true,
+      "msg": "house_cottage_small: pivot documented"
+    },
+    {
+      "ok": true,
+      "msg": "house_cottage_small: footprint in metadata"
+    },
+    {
+      "ok": true,
+      "msg": "house_cottage_small: far-LOD distance 45 m"
+    },
+    {
+      "ok": true,
+      "msg": "house_cottage_small: extra_doors recorded (0)"
+    },
+    {
+      "ok": true,
+      "msg": "house_cottage_small_under_construction_lod0: verify-glb vcol contract (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "house_cottage_small_under_construction_lod1: verify-glb vcol contract (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "house_cottage_small_under_construction: triangles 8784 <= 15000"
+    },
+    {
+      "ok": true,
+      "msg": "house_cottage_small_under_construction: one shared material (1)"
+    },
+    {
+      "ok": true,
+      "msg": "house_cottage_small_under_construction: one mesh / one primitive (1/1)"
+    },
+    {
+      "ok": true,
+      "msg": "house_cottage_small_under_construction: roughness 0.8 in 0.68..0.85"
+    },
+    {
+      "ok": true,
+      "msg": "house_cottage_small_under_construction: texture-free vertex-colour GLB"
+    },
+    {
+      "ok": true,
+      "msg": "house_cottage_small_under_construction: far LOD lighter (2531 < 8784)"
+    },
+    {
+      "ok": true,
+      "msg": "house_cottage_small_under_construction: LOD1 shares the single material"
+    },
+    {
+      "ok": true,
+      "msg": "house_cottage_small_under_construction: pivot at ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "house_cottage_small_under_construction: LOD1 grounded at same height (0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "house_cottage_small_under_construction: metadata triangle counts match GLBs (8784/2531)"
+    },
+    {
+      "ok": true,
+      "msg": "house_cottage_small_under_construction: metadata height 7.26 ~ bounds max y 7.26"
+    },
+    {
+      "ok": true,
+      "msg": "house_cottage_small_under_construction: metadata bounds match GLB bounds"
+    },
+    {
+      "ok": true,
+      "msg": "house_cottage_small_under_construction: scene exists res://assets/models/pairs/a1-homes/house_cottage_small/house_cottage_small_under_construction.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "house_cottage_small_under_construction: scene instances LOD0 + LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "house_cottage_small_under_construction: scene LOD1 starts at 45 m"
+    },
+    {
+      "ok": true,
+      "msg": "house_cottage_small_under_construction: scene has 8 box colliders (metadata 8)"
+    },
+    {
+      "ok": true,
+      "msg": "house_cottage_small_under_construction: metadata colliders well formed (8)"
+    },
+    {
+      "ok": true,
+      "msg": "house_cottage_small_under_construction: door opening x 0.42..1.58 at z=2 is walkable (no collider overlaps)"
+    },
+    {
+      "ok": true,
+      "msg": "house_cottage_small_under_construction: layer-1 intermediates present"
+    },
+    {
+      "ok": true,
+      "msg": "house_cottage_small_under_construction: Godot .import sidecars present for both LOD GLBs"
+    },
+    {
+      "ok": true,
+      "msg": "house_cottage_small_intact_lod0: verify-glb vcol contract (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "house_cottage_small_intact_lod1: verify-glb vcol contract (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "house_cottage_small_intact: triangles 12121 <= 15000"
+    },
+    {
+      "ok": true,
+      "msg": "house_cottage_small_intact: one shared material (1)"
+    },
+    {
+      "ok": true,
+      "msg": "house_cottage_small_intact: one mesh / one primitive (1/1)"
+    },
+    {
+      "ok": true,
+      "msg": "house_cottage_small_intact: roughness 0.8 in 0.68..0.85"
+    },
+    {
+      "ok": true,
+      "msg": "house_cottage_small_intact: texture-free vertex-colour GLB"
+    },
+    {
+      "ok": true,
+      "msg": "house_cottage_small_intact: far LOD lighter (4615 < 12121)"
+    },
+    {
+      "ok": true,
+      "msg": "house_cottage_small_intact: LOD1 shares the single material"
+    },
+    {
+      "ok": true,
+      "msg": "house_cottage_small_intact: pivot at ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "house_cottage_small_intact: LOD1 grounded at same height (0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "house_cottage_small_intact: metadata triangle counts match GLBs (12121/4615)"
+    },
+    {
+      "ok": true,
+      "msg": "house_cottage_small_intact: metadata height 8.35 ~ bounds max y 8.35"
+    },
+    {
+      "ok": true,
+      "msg": "house_cottage_small_intact: metadata bounds match GLB bounds"
+    },
+    {
+      "ok": true,
+      "msg": "house_cottage_small_intact: scene exists res://assets/models/pairs/a1-homes/house_cottage_small/house_cottage_small_intact.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "house_cottage_small_intact: scene instances LOD0 + LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "house_cottage_small_intact: scene LOD1 starts at 45 m"
+    },
+    {
+      "ok": true,
+      "msg": "house_cottage_small_intact: scene has 5 box colliders (metadata 5)"
+    },
+    {
+      "ok": true,
+      "msg": "house_cottage_small_intact: metadata colliders well formed (5)"
+    },
+    {
+      "ok": true,
+      "msg": "house_cottage_small_intact: door opening x 0.42..1.58 at z=2 is walkable (no collider overlaps)"
+    },
+    {
+      "ok": true,
+      "msg": "house_cottage_small_intact: layer-1 intermediates present"
+    },
+    {
+      "ok": true,
+      "msg": "house_cottage_small_intact: Godot .import sidecars present for both LOD GLBs"
+    },
+    {
+      "ok": true,
+      "msg": "house_cottage_small_damaged_lod0: verify-glb vcol contract (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "house_cottage_small_damaged_lod1: verify-glb vcol contract (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "house_cottage_small_damaged: triangles 12126 <= 15000"
+    },
+    {
+      "ok": true,
+      "msg": "house_cottage_small_damaged: one shared material (1)"
+    },
+    {
+      "ok": true,
+      "msg": "house_cottage_small_damaged: one mesh / one primitive (1/1)"
+    },
+    {
+      "ok": true,
+      "msg": "house_cottage_small_damaged: roughness 0.8 in 0.68..0.85"
+    },
+    {
+      "ok": true,
+      "msg": "house_cottage_small_damaged: texture-free vertex-colour GLB"
+    },
+    {
+      "ok": true,
+      "msg": "house_cottage_small_damaged: far LOD lighter (5574 < 12126)"
+    },
+    {
+      "ok": true,
+      "msg": "house_cottage_small_damaged: LOD1 shares the single material"
+    },
+    {
+      "ok": true,
+      "msg": "house_cottage_small_damaged: pivot at ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "house_cottage_small_damaged: LOD1 grounded at same height (0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "house_cottage_small_damaged: metadata triangle counts match GLBs (12126/5574)"
+    },
+    {
+      "ok": true,
+      "msg": "house_cottage_small_damaged: metadata height 8.35 ~ bounds max y 8.35"
+    },
+    {
+      "ok": true,
+      "msg": "house_cottage_small_damaged: metadata bounds match GLB bounds"
+    },
+    {
+      "ok": true,
+      "msg": "house_cottage_small_damaged: scene exists res://assets/models/pairs/a1-homes/house_cottage_small/house_cottage_small_damaged.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "house_cottage_small_damaged: scene instances LOD0 + LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "house_cottage_small_damaged: scene LOD1 starts at 45 m"
+    },
+    {
+      "ok": true,
+      "msg": "house_cottage_small_damaged: scene has 7 box colliders (metadata 7)"
+    },
+    {
+      "ok": true,
+      "msg": "house_cottage_small_damaged: metadata colliders well formed (7)"
+    },
+    {
+      "ok": true,
+      "msg": "house_cottage_small_damaged: door opening x 0.42..1.58 at z=2 is walkable (no collider overlaps)"
+    },
+    {
+      "ok": true,
+      "msg": "house_cottage_small_damaged: layer-1 intermediates present"
+    },
+    {
+      "ok": true,
+      "msg": "house_cottage_small_damaged: Godot .import sidecars present for both LOD GLBs"
+    },
+    {
+      "ok": true,
+      "msg": "house_cottage_small_destroyed_lod0: verify-glb vcol contract (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "house_cottage_small_destroyed_lod1: verify-glb vcol contract (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "house_cottage_small_destroyed: triangles 7765 <= 15000"
+    },
+    {
+      "ok": true,
+      "msg": "house_cottage_small_destroyed: one shared material (1)"
+    },
+    {
+      "ok": true,
+      "msg": "house_cottage_small_destroyed: one mesh / one primitive (1/1)"
+    },
+    {
+      "ok": true,
+      "msg": "house_cottage_small_destroyed: roughness 0.8 in 0.68..0.85"
+    },
+    {
+      "ok": true,
+      "msg": "house_cottage_small_destroyed: texture-free vertex-colour GLB"
+    },
+    {
+      "ok": true,
+      "msg": "house_cottage_small_destroyed: far LOD lighter (1311 < 7765)"
+    },
+    {
+      "ok": true,
+      "msg": "house_cottage_small_destroyed: LOD1 shares the single material"
+    },
+    {
+      "ok": true,
+      "msg": "house_cottage_small_destroyed: pivot at ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "house_cottage_small_destroyed: LOD1 grounded at same height (0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "house_cottage_small_destroyed: metadata triangle counts match GLBs (7765/1311)"
+    },
+    {
+      "ok": true,
+      "msg": "house_cottage_small_destroyed: metadata height 5.14 ~ bounds max y 5.14"
+    },
+    {
+      "ok": true,
+      "msg": "house_cottage_small_destroyed: metadata bounds match GLB bounds"
+    },
+    {
+      "ok": true,
+      "msg": "house_cottage_small_destroyed: scene exists res://assets/models/pairs/a1-homes/house_cottage_small/house_cottage_small_destroyed.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "house_cottage_small_destroyed: scene instances LOD0 + LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "house_cottage_small_destroyed: scene LOD1 starts at 45 m"
+    },
+    {
+      "ok": true,
+      "msg": "house_cottage_small_destroyed: scene has 4 box colliders (metadata 4)"
+    },
+    {
+      "ok": true,
+      "msg": "house_cottage_small_destroyed: metadata colliders well formed (4)"
+    },
+    {
+      "ok": true,
+      "msg": "house_cottage_small_destroyed: layer-1 intermediates present"
+    },
+    {
+      "ok": true,
+      "msg": "house_cottage_small_destroyed: Godot .import sidecars present for both LOD GLBs"
+    },
+    {
+      "ok": true,
+      "msg": "house_cottage_small: four states share the footprint centre (max offset 0.54 m, rubble/clutter spill allowed)"
+    },
+    {
+      "ok": true,
+      "msg": "house_cottage_small: layer-1 metadata copy present"
+    }
+  ]
+}

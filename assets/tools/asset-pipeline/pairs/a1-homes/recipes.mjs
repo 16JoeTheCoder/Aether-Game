@@ -33,7 +33,7 @@ function addLeanTo(mesh, rnd, { side = 'right', z0, z1, depth = 1.05, yWall = 2.
       const x = sx * (halfW + depth * t);
       const y = yPost + (yWall - yPost) * t + 0.09;
       const c = i % 2 ? P.plankPale : P.timberLight;
-      addBox(mesh, { center: [x, y, (z0 + z1) / 2], size: [depth / n + 0.05, 0.055, len], bevel: 0.012, color: c, basis: eulerBasis([0, 0, sx * slope * 180 / Math.PI]) });
+      addBox(mesh, { center: [x, y, (z0 + z1) / 2], size: [depth / n + 0.05, 0.055, len], bevel: 0, color: c, basis: eulerBasis([0, 0, sx * slope * 180 / Math.PI]) });
     }
   }
   if (fill) fill(sx, px);
@@ -108,6 +108,7 @@ export const RECIPES = [
       },
       damaged(mesh, rnd) { addBox(mesh, { center: [-3.95, 0.09, 0.35], size: [1.3, 0.18, 3.0], bevel: 0.04, color: hex('#4b3a2a') }); },
       destroyed(mesh, rnd) { addBox(mesh, { center: [-3.95, 0.09, 0.35], size: [1.3, 0.18, 3.0], bevel: 0.04, color: hex('#4b3a2a') }); },
+      under(mesh, rnd) { addBox(mesh, { center: [-3.95, 0.09, 0.35], size: [1.3, 0.18, 3.0], bevel: 0.04, color: hex('#4b3a2a') }); },
     },
     damage: { hole: { block: 0, x: 1.22, y: 3.47 + 2.05, z: -1.15, rx: 1.05, ry: 0.95, rz: 1.15 }, breach: { block: 0, side: 'right', bay: 0, level: 0 }, door: 'ajar' },
     destroy: { keep: 'back_left' },
@@ -254,41 +255,40 @@ export const RECIPES = [
           front: [T.bWW, T.bD, T.bS],
           back: [T.bS, T.bWW, T.bS],
           right: [T.bS, T.bWT, 'none', 'none'],
-          left: [T.bWT, T.bS, T.bS, T.bWW],
+          left: [T.bS, T.bS, T.bS, T.bS],
         }],
         doors: [{ bay: 1, type: 'peasant', steps: true }],
         chimneys: [{ x: -1.45, z: -2.2, kit: 'Prop_Chimney2' }],
         plinthCourses: 1,
-        plinthStone: [1.0, 1.6],
+        plinthStone: [1.2, 2.0],
+        braces: false,
       },
       {
         halfW: 2, halfD: 2, offset: [5, 2], roof: { name: 'Roof_RoundTiles_4x4', rise: 3.73, eaveX: 2.76, overZ: 2.82 }, gable: 'Roof_Front_Brick4',
         levels: [{
-          front: [T.pWT, T.pD],
-          back: [T.pS, T.pWT],
+          front: [T.pS, T.pD],
+          back: [T.pS, T.pS],
           right: [T.pS, T.pS],
           left: ['none', 'none'],
         }],
-        doors: [{ bay: 1, type: 'peasant', steps: true }],
-        chimneys: [{ x: -1.1, z: -0.8, kit: 'Prop_Chimney2' }],
+        doors: [{ bay: 1, type: 'peasant', frame: 'flat', steps: true }],
+        chimneys: [],
         skipCorners: ['-1,1'],
         noPlinthSides: ['left'],
         plinthCourses: 1,
+        plinthStone: [1.2, 2.0],
+        braces: false,
       },
     ],
     dressing: {
-      kitWide: { front: true, back: false, sides: false }, kitThin: { front: false, back: false, sides: false },
-      flower: [{ block: 0, level: 0, side: 'front', bay: 0 }, { block: 1, level: 0, side: 'front', bay: 0 }],
+      kitWide: { front: false, back: false, sides: false }, kitThin: { front: false, back: false, sides: false },
+      flower: [],
     },
     clutter: [
-      { kind: 'crate', x: -3.55, z: 4.3, rotY: 14 },
       { kind: 'barrel', x: -3.66, z: 3.55, rot: 0.25 },
       { kind: 'barrel', x: 1.45, z: 4.72, r: 0.28, h: 0.68, rot: 0.1 },
       { kind: 'crate', x: 7.55, z: 3.55, rotY: 20 },
-      { kind: 'bench', x: 7.62, z: 1.0, rotY: 0 },
-      { kind: 'pot', x: -0.62, z: 4.75, s: 0.8 },
-      { kind: 'woodpile', x: -3.25, z: -2.4, axis: 'z', logs: 8, len: 0.8, r: 0.07 },
-      { kind: 'fence', x: -5.15, z: 2.6, x2: -5.15, z2: -1.6 },
+      { kind: 'woodpile', x: -3.25, z: -2.4, axis: 'z', logs: 6, len: 0.8, r: 0.07 },
     ],
     extras: {
       intact(mesh, rnd) {
@@ -401,12 +401,9 @@ export const RECIPES = [
       { kind: 'barrel', x: 4.66, z: 4.4, rot: 0.2 },
       { kind: 'barrel', x: -4.66, z: 4.45, rot: 0.5 },
       { kind: 'crate', x: 4.55, z: 3.55, rotY: 12 },
-      { kind: 'crate', x: -4.6, z: 3.5, rotY: -10 },
       { kind: 'bench', x: -4.66, z: 0.4, rotY: 0 },
-      { kind: 'bench', x: 4.66, z: 0.5, rotY: 0 },
-      { kind: 'woodpile', x: 4.7, z: -2.6, axis: 'z', logs: 9, len: 1.0, r: 0.075 },
+      { kind: 'woodpile', x: 4.7, z: -2.6, axis: 'z', logs: 7, len: 1.0, r: 0.075 },
       { kind: 'pot', x: 0.12, z: 5.86, s: 0.85 },
-      { kind: 'pot', x: 1.95, z: 5.95, s: 0.7, col: hex('#c28252') },
     ],
     extras: {
       intact(mesh, rnd) {

@@ -291,7 +291,7 @@ export function buildPostsAndBeams(mesh, rnd, { y0 = floorY, top = wallTop, post
 export function buildRoofTrim(mesh, rnd, { barge = true, ridge = true, finial = true, moss = true, burnZ = null, mossDensity = 1, finialSize = 1 } = {}) {
   const yPeak = ridgeTop - 0.10;
   const xEave = roofEaveX - 0.08, yEave = wallTop - 0.16;
-  const large = roofOverZ > 4.2;
+  const large = roofOverZ > 2.7;
   for (const sz of [-1, 1]) {
     const gz = sz * (halfD + (roofOverZ - halfD) - 0.05);
     if (barge) for (const sx of [-1, 1]) {
@@ -493,15 +493,15 @@ export function addFence(mesh, rnd, from, to, { posts = true, pickets = true, pi
   const n = Math.max(1, Math.round(len / 1.9));
   for (let i = 0; i <= n; i += 1) {
     const t = i / n, x = from[0] + (to[0] - from[0]) * t, z = from[2] + (to[2] - from[2]) * t;
-    if (posts) addBox(mesh, { center: [x, 0.55, z], size: [0.14, 1.1, 0.14], bevel: 0.025, color: vary(P.timber, rnd, 0.08) });
+    if (posts) addBox(mesh, { center: [x, 0.55, z], size: [0.14, 1.1, 0.14], bevel: 0, color: vary(P.timber, rnd, 0.08) });
   }
-  for (const y of [0.38, 0.82]) addBeam(mesh, { from: [from[0], y, from[2]], to: [to[0], y, to[2]], width: 0.07, height: 0.09, bevel: 0.014, color: vary(P.timberLight, rnd, 0.08) });
+  for (const y of [0.38, 0.82]) addBeam(mesh, { from: [from[0], y, from[2]], to: [to[0], y, to[2]], width: 0.07, height: 0.09, bevel: 0, color: vary(P.timberLight, rnd, 0.08) });
   if (pickets && !LOD1) {
     const m = Math.floor(len / 0.34);
     for (let i = 0; i < m; i += 1) {
       const t = (i + 0.5) / m, x = from[0] + (to[0] - from[0]) * t, z = from[2] + (to[2] - from[2]) * t;
       const dx = (to[0] - from[0]) / len, dz = (to[2] - from[2]) / len;
-      addBox(mesh, { center: [x, picketH * 0.5 + 0.05, z], size: [0.09, picketH * (0.85 + rnd() * 0.3), 0.045], bevel: 0.015, color: vary(P.timberGrey, rnd, 0.1), basis: eulerBasis([(rnd() - 0.5) * 5, Math.atan2(dx, dz) * 180 / Math.PI, (rnd() - 0.5) * 6]) });
+      addBox(mesh, { center: [x, picketH * 0.5 + 0.05, z], size: [0.09, picketH * (0.85 + rnd() * 0.3), 0.045], bevel: 0, color: vary(P.timberGrey, rnd, 0.1), basis: eulerBasis([(rnd() - 0.5) * 5, Math.atan2(dx, dz) * 180 / Math.PI, (rnd() - 0.5) * 6]) });
     }
   }
 }
@@ -689,7 +689,7 @@ function wallBoxes(block, { gaps = {}, lowGaps = {}, height = null } = {}) {
   return out;
 }
 function doorGaps(block) {
-  return { front: (block.doors || []).map((d) => ({ c: bayCentre(block.halfW, d.bay), h: 0.60 })) };
+  return { front: (block.doors || []).map((d) => ({ c: bayCentre(block.halfW, d.bay), h: d.type === 'double' ? 0.66 : 0.62 })) };
 }
 
 // ═════════════════════════════════════════════════════════════════════════════════════════════
@@ -834,12 +834,12 @@ function buildDamaged(mesh, rnd) {
     if (isHoleBlock) {
       const burn = (p) => mixc(vary(P.timberDark, rnd, 0.06), P.char, 0.75 + 0.2 * clamp01(vlen(vsub(p, hole)) / 1.3));
       const xs = roofSurfaceY(0.01) > 0 ? null : null; void xs;
-      for (const [dz, reach] of [[-0.75, Math.max(0.9, hole.x + 0.7)], [-1.25, Math.max(0.5, hole.x - 0.4)], [0.7, Math.max(0.8, hole.x + 0.55)]]) {
+      for (const [dz, reach] of [[-0.75, Math.max(0.9, hole.x + 0.7)], [0.7, Math.max(0.8, hole.x + 0.55)]]) {
         const z = hole.z + dz; const xEnd = Math.min(roofEaveX - 0.2, reach); const yEnd = roofSurfaceY(xEnd) - 0.12;
         addBeam(sub, { from: [0.10, ridgeTop - 0.16, z], to: [xEnd, yEnd, z], width: 0.12, height: 0.16, bevel: 0.022, color: burn([xEnd, yEnd, z]) });
         addSpike(sub, { at: [xEnd, yEnd, z], dir: [0.9, -0.5, 0.05], len: 0.28, r: 0.055, sides: 4, color: P.charMid });
       }
-      for (const [dz, xEnd] of [[-0.9, -Math.min(roofEaveX - 0.4, Math.max(1.0, hole.x + 0.5))], [-1.5, -Math.min(roofEaveX - 0.6, Math.max(1.6, hole.x + 1.2))]]) {
+      for (const [dz, xEnd] of [[-1.2, -Math.min(roofEaveX - 0.5, Math.max(1.2, hole.x + 0.8))]]) {
         const z = hole.z + dz; const yEnd = roofSurfaceY(xEnd) - 0.12;
         addBeam(sub, { from: [-0.08, ridgeTop - 0.16, z], to: [xEnd, yEnd, z], width: 0.12, height: 0.16, bevel: 0.022, color: burn([xEnd, yEnd, z]) });
         addSpike(sub, { at: [xEnd, yEnd, z], dir: [-0.9, -0.5, 0.05], len: 0.26, r: 0.05, sides: 4, color: P.charMid });
@@ -847,13 +847,13 @@ function buildDamaged(mesh, rnd) {
       addSpike(sub, { at: [0, ridgeTop - 0.1, hole.z - Math.min(1.6, hole.rz)], dir: [0.05, -0.1, 1], len: 0.95, r: 0.085, sides: 6, color: P.charMid });
       addSpike(sub, { at: [0, ridgeTop - 0.1, hole.z + Math.min(1.2, hole.rz * 0.8)], dir: [-0.2, -0.2, -1], len: 0.9, r: 0.08, sides: 6, color: P.char });
       // fallen roof tiles under the hole (outside the wall on the hole side)
-      addRubblePile(sub, rnd, { cx: hole.x > 0 ? halfW + 0.2 : -halfW - 0.2, cz: hole.z - 0.3, rx: 0.7, rz: 0.6, count: 4, yMax: 0.2, big: 0.2, small: 0.1, darken: 0.5, tiles: 6 });
+      addRubblePile(sub, rnd, { cx: hole.x > 0 ? halfW + 0.2 : -halfW - 0.2, cz: hole.z - 0.3, rx: 0.7, rz: 0.6, count: 3, yMax: 0.2, big: 0.2, small: 0.1, darken: 0.5, tiles: 4 });
     }
     // breach dressing: broken studs, plaster chunk, fallen stones on the breach side
     if (isBreachBlock) {
       const base = floorY + (breach.level ?? 0) * 3.12;
       const c0 = bayCentre(breach.side === 'front' || breach.side === 'back' ? halfW : halfD, breach.bay);
-      const n = [-1, 0, 1];
+      const n = breach.stubH === 0 ? [] : [-1, 1];
       for (const k of n) {
         const brk = base + 0.28; const h = 1.75 - Math.abs(k) * 0.35;
         const d = breakerDir(breach.side);
@@ -868,7 +868,7 @@ function buildDamaged(mesh, rnd) {
       const rot = breach.side === 'right' || breach.side === 'left' ? [0, 90, 14] : [0, 0, 14];
       addBox(sub, { center: chunk, size: [0.16, 0.2, 0.42], bevel: 0.03, color: mixc(P.plasterDirty, P.char, 0.35), basis: eulerBasis(rot) });
       const outP = addAlong(d, breach.side, c0, 0.15, 0.75);
-      addRubblePile(sub, rnd, { cx: outP[0], cz: outP[2], rx: 0.6, rz: 0.9, count: 9, yMax: 0.35, big: 0.26, small: 0.11, darken: 0.45, tiles: 0 });
+      addRubblePile(sub, rnd, { cx: outP[0], cz: outP[2], rx: 0.6, rz: 0.9, count: 7, yMax: 0.35, big: 0.26, small: 0.11, darken: 0.45, tiles: 0 });
       // interior broken trestle visible through the breach
       if (breach.level === 0) {
         const ip = addAlong(d, breach.side, c0, floorY + 0.74, -0.9);

@@ -33,7 +33,7 @@
   ],
   "footprint": {
     "width": 6.14,
-    "depth": 7.78,
+    "depth": 7.77,
     "wall_w": 4,
     "wall_d": 6,
     "note": "width/depth from intact bounds incl. roof overhang and clutter; wall_w/wall_d = main block wall centre planes"
@@ -70,12 +70,12 @@
         {
           "type": "box",
           "center": [
-            -0.925,
+            -0.935,
             3.41,
             3
           ],
           "size": [
-            2.65,
+            2.63,
             6.82,
             0.5
           ]
@@ -83,12 +83,12 @@
         {
           "type": "box",
           "center": [
-            1.925,
+            1.935,
             3.41,
             3
           ],
           "size": [
-            0.65,
+            0.63,
             6.82,
             0.5
           ]
@@ -178,12 +178,12 @@
       "glb_lod0": "res://assets/models/pairs/a1-homes/house_townhouse/house_townhouse_intact_lod0.glb",
       "glb_lod1": "res://assets/models/pairs/a1-homes/house_townhouse/house_townhouse_intact_lod1.glb",
       "lod1_begin_distance_m": 45,
-      "triangles_lod0": 13387,
+      "triangles_lod0": 12731,
       "triangles_lod1": 6330,
       "bounds_min": [
         -3.203,
         0,
-        -3.86
+        -3.85
       ],
       "bounds_max": [
         2.935,
@@ -193,19 +193,19 @@
       "size": [
         6.14,
         11.46,
-        7.78
+        7.77
       ],
       "height": 11.46,
       "colliders": [
         {
           "type": "box",
           "center": [
-            -0.925,
+            -0.935,
             3.41,
             3
           ],
           "size": [
-            2.65,
+            2.63,
             6.82,
             0.5
           ]
@@ -213,12 +213,12 @@
         {
           "type": "box",
           "center": [
-            1.925,
+            1.935,
             3.41,
             3
           ],
           "size": [
-            0.65,
+            0.63,
             6.82,
             0.5
           ]
@@ -269,34 +269,34 @@
       "glb_lod0": "res://assets/models/pairs/a1-homes/house_townhouse/house_townhouse_damaged_lod0.glb",
       "glb_lod1": "res://assets/models/pairs/a1-homes/house_townhouse/house_townhouse_damaged_lod1.glb",
       "lod1_begin_distance_m": 45,
-      "triangles_lod0": 13783,
-      "triangles_lod1": 7516,
+      "triangles_lod0": 12941,
+      "triangles_lod1": 7438,
       "bounds_min": [
         -3.203,
         0,
-        -3.86
+        -3.85
       ],
       "bounds_max": [
-        3.322,
+        3.282,
         11.46,
-        3.86
+        3.85
       ],
       "size": [
-        6.53,
+        6.48,
         11.46,
-        7.72
+        7.7
       ],
       "height": 11.46,
       "colliders": [
         {
           "type": "box",
           "center": [
-            -0.925,
+            -0.935,
             3.41,
             3
           ],
           "size": [
-            2.65,
+            2.63,
             6.82,
             0.5
           ]
@@ -304,12 +304,12 @@
         {
           "type": "box",
           "center": [
-            1.925,
+            1.935,
             3.41,
             3
           ],
           "size": [
-            0.65,
+            0.63,
             6.82,
             0.5
           ]

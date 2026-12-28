@@ -1,0 +1,507 @@
+{
+  "asset_id": "house_longhouse",
+  "ok": true,
+  "stats": {
+    "states": {
+      "under_construction": {
+        "triangles_lod0": 9083,
+        "triangles_lod1": 2750,
+        "materials": 1,
+        "roughness": [
+          0.8
+        ],
+        "primitives": 1,
+        "colliders": 8,
+        "height": 7.24,
+        "bounds_min": [
+          -2.908,
+          0,
+          -4.829
+        ],
+        "bounds_max": [
+          2.686,
+          7.243,
+          6.099
+        ],
+        "size": [
+          5.59,
+          7.24,
+          10.93
+        ],
+        "glb_lod0_kb": 1253,
+        "glb_lod1_kb": 190.4
+      },
+      "intact": {
+        "triangles_lod0": 11850,
+        "triangles_lod1": 5697,
+        "materials": 1,
+        "roughness": [
+          0.8
+        ],
+        "primitives": 1,
+        "colliders": 5,
+        "height": 8.15,
+        "bounds_min": [
+          -3.264,
+          0,
+          -4.91
+        ],
+        "bounds_max": [
+          2.93,
+          8.15,
+          5.17
+        ],
+        "size": [
+          6.19,
+          8.15,
+          10.08
+        ],
+        "glb_lod0_kb": 1845.6,
+        "glb_lod1_kb": 468.4
+      },
+      "damaged": {
+        "triangles_lod0": 11982,
+        "triangles_lod1": 6697,
+        "materials": 1,
+        "roughness": [
+          0.8
+        ],
+        "primitives": 1,
+        "colliders": 7,
+        "height": 8.15,
+        "bounds_min": [
+          -3.269,
+          0,
+          -4.91
+        ],
+        "bounds_max": [
+          3.295,
+          8.15,
+          5.122
+        ],
+        "size": [
+          6.56,
+          8.15,
+          10.03
+        ],
+        "glb_lod0_kb": 1852.3,
+        "glb_lod1_kb": 533.6
+      },
+      "destroyed": {
+        "triangles_lod0": 7428,
+        "triangles_lod1": 1204,
+        "materials": 1,
+        "roughness": [
+          0.8
+        ],
+        "primitives": 1,
+        "colliders": 4,
+        "height": 5.15,
+        "bounds_min": [
+          -3.214,
+          0,
+          -4.787
+        ],
+        "bounds_max": [
+          3.251,
+          5.148,
+          5.112
+        ],
+        "size": [
+          6.46,
+          5.15,
+          9.9
+        ],
+        "glb_lod0_kb": 1107.1,
+        "glb_lod1_kb": 84.7
+      }
+    },
+    "centre_spread_m": 0.508
+  },
+  "checks": [
+    {
+      "ok": true,
+      "msg": "house_longhouse: metadata id/kind"
+    },
+    {
+      "ok": true,
+      "msg": "house_longhouse: door_direction +Z"
+    },
+    {
+      "ok": true,
+      "msg": "house_longhouse: region_tag temperate_village"
+    },
+    {
+      "ok": true,
+      "msg": "house_longhouse: pivot documented"
+    },
+    {
+      "ok": true,
+      "msg": "house_longhouse: footprint in metadata"
+    },
+    {
+      "ok": true,
+      "msg": "house_longhouse: far-LOD distance 45 m"
+    },
+    {
+      "ok": true,
+      "msg": "house_longhouse: extra_doors recorded (0)"
+    },
+    {
+      "ok": true,
+      "msg": "house_longhouse_under_construction_lod0: verify-glb vcol contract (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "house_longhouse_under_construction_lod1: verify-glb vcol contract (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "house_longhouse_under_construction: triangles 9083 <= 15000"
+    },
+    {
+      "ok": true,
+      "msg": "house_longhouse_under_construction: one shared material (1)"
+    },
+    {
+      "ok": true,
+      "msg": "house_longhouse_under_construction: one mesh / one primitive (1/1)"
+    },
+    {
+      "ok": true,
+      "msg": "house_longhouse_under_construction: roughness 0.8 in 0.68..0.85"
+    },
+    {
+      "ok": true,
+      "msg": "house_longhouse_under_construction: texture-free vertex-colour GLB"
+    },
+    {
+      "ok": true,
+      "msg": "house_longhouse_under_construction: far LOD lighter (2750 < 9083)"
+    },
+    {
+      "ok": true,
+      "msg": "house_longhouse_under_construction: LOD1 shares the single material"
+    },
+    {
+      "ok": true,
+      "msg": "house_longhouse_under_construction: pivot at ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "house_longhouse_under_construction: LOD1 grounded at same height (0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "house_longhouse_under_construction: metadata triangle counts match GLBs (9083/2750)"
+    },
+    {
+      "ok": true,
+      "msg": "house_longhouse_under_construction: metadata height 7.24 ~ bounds max y 7.24"
+    },
+    {
+      "ok": true,
+      "msg": "house_longhouse_under_construction: metadata bounds match GLB bounds"
+    },
+    {
+      "ok": true,
+      "msg": "house_longhouse_under_construction: scene exists res://assets/models/pairs/a1-homes/house_longhouse/house_longhouse_under_construction.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "house_longhouse_under_construction: scene instances LOD0 + LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "house_longhouse_under_construction: scene LOD1 starts at 45 m"
+    },
+    {
+      "ok": true,
+      "msg": "house_longhouse_under_construction: scene has 8 box colliders (metadata 8)"
+    },
+    {
+      "ok": true,
+      "msg": "house_longhouse_under_construction: metadata colliders well formed (8)"
+    },
+    {
+      "ok": true,
+      "msg": "house_longhouse_under_construction: door opening x 0.42..1.58 at z=4 is walkable (no collider overlaps)"
+    },
+    {
+      "ok": true,
+      "msg": "house_longhouse_under_construction: layer-1 intermediates present"
+    },
+    {
+      "ok": true,
+      "msg": "house_longhouse_under_construction: Godot .import sidecars present for both LOD GLBs"
+    },
+    {
+      "ok": true,
+      "msg": "house_longhouse_intact_lod0: verify-glb vcol contract (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "house_longhouse_intact_lod1: verify-glb vcol contract (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "house_longhouse_intact: triangles 11850 <= 15000"
+    },
+    {
+      "ok": true,
+      "msg": "house_longhouse_intact: one shared material (1)"
+    },
+    {
+      "ok": true,
+      "msg": "house_longhouse_intact: one mesh / one primitive (1/1)"
+    },
+    {
+      "ok": true,
+      "msg": "house_longhouse_intact: roughness 0.8 in 0.68..0.85"
+    },
+    {
+      "ok": true,
+      "msg": "house_longhouse_intact: texture-free vertex-colour GLB"
+    },
+    {
+      "ok": true,
+      "msg": "house_longhouse_intact: far LOD lighter (5697 < 11850)"
+    },
+    {
+      "ok": true,
+      "msg": "house_longhouse_intact: LOD1 shares the single material"
+    },
+    {
+      "ok": true,
+      "msg": "house_longhouse_intact: pivot at ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "house_longhouse_intact: LOD1 grounded at same height (0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "house_longhouse_intact: metadata triangle counts match GLBs (11850/5697)"
+    },
+    {
+      "ok": true,
+      "msg": "house_longhouse_intact: metadata height 8.15 ~ bounds max y 8.15"
+    },
+    {
+      "ok": true,
+      "msg": "house_longhouse_intact: metadata bounds match GLB bounds"
+    },
+    {
+      "ok": true,
+      "msg": "house_longhouse_intact: scene exists res://assets/models/pairs/a1-homes/house_longhouse/house_longhouse_intact.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "house_longhouse_intact: scene instances LOD0 + LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "house_longhouse_intact: scene LOD1 starts at 45 m"
+    },
+    {
+      "ok": true,
+      "msg": "house_longhouse_intact: scene has 5 box colliders (metadata 5)"
+    },
+    {
+      "ok": true,
+      "msg": "house_longhouse_intact: metadata colliders well formed (5)"
+    },
+    {
+      "ok": true,
+      "msg": "house_longhouse_intact: door opening x 0.42..1.58 at z=4 is walkable (no collider overlaps)"
+    },
+    {
+      "ok": true,
+      "msg": "house_longhouse_intact: layer-1 intermediates present"
+    },
+    {
+      "ok": true,
+      "msg": "house_longhouse_intact: Godot .import sidecars present for both LOD GLBs"
+    },
+    {
+      "ok": true,
+      "msg": "house_longhouse_damaged_lod0: verify-glb vcol contract (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "house_longhouse_damaged_lod1: verify-glb vcol contract (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "house_longhouse_damaged: triangles 11982 <= 15000"
+    },
+    {
+      "ok": true,
+      "msg": "house_longhouse_damaged: one shared material (1)"
+    },
+    {
+      "ok": true,
+      "msg": "house_longhouse_damaged: one mesh / one primitive (1/1)"
+    },
+    {
+      "ok": true,
+      "msg": "house_longhouse_damaged: roughness 0.8 in 0.68..0.85"
+    },
+    {
+      "ok": true,
+      "msg": "house_longhouse_damaged: texture-free vertex-colour GLB"
+    },
+    {
+      "ok": true,
+      "msg": "house_longhouse_damaged: far LOD lighter (6697 < 11982)"
+    },
+    {
+      "ok": true,
+      "msg": "house_longhouse_damaged: LOD1 shares the single material"
+    },
+    {
+      "ok": true,
+      "msg": "house_longhouse_damaged: pivot at ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "house_longhouse_damaged: LOD1 grounded at same height (0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "house_longhouse_damaged: metadata triangle counts match GLBs (11982/6697)"
+    },
+    {
+      "ok": true,
+      "msg": "house_longhouse_damaged: metadata height 8.15 ~ bounds max y 8.15"
+    },
+    {
+      "ok": true,
+      "msg": "house_longhouse_damaged: metadata bounds match GLB bounds"
+    },
+    {
+      "ok": true,
+      "msg": "house_longhouse_damaged: scene exists res://assets/models/pairs/a1-homes/house_longhouse/house_longhouse_damaged.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "house_longhouse_damaged: scene instances LOD0 + LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "house_longhouse_damaged: scene LOD1 starts at 45 m"
+    },
+    {
+      "ok": true,
+      "msg": "house_longhouse_damaged: scene has 7 box colliders (metadata 7)"
+    },
+    {
+      "ok": true,
+      "msg": "house_longhouse_damaged: metadata colliders well formed (7)"
+    },
+    {
+      "ok": true,
+      "msg": "house_longhouse_damaged: door opening x 0.42..1.58 at z=4 is walkable (no collider overlaps)"
+    },
+    {
+      "ok": true,
+      "msg": "house_longhouse_damaged: layer-1 intermediates present"
+    },
+    {
+      "ok": true,
+      "msg": "house_longhouse_damaged: Godot .import sidecars present for both LOD GLBs"
+    },
+    {
+      "ok": true,
+      "msg": "house_longhouse_destroyed_lod0: verify-glb vcol contract (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "house_longhouse_destroyed_lod1: verify-glb vcol contract (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "house_longhouse_destroyed: triangles 7428 <= 15000"
+    },
+    {
+      "ok": true,
+      "msg": "house_longhouse_destroyed: one shared material (1)"
+    },
+    {
+      "ok": true,
+      "msg": "house_longhouse_destroyed: one mesh / one primitive (1/1)"
+    },
+    {
+      "ok": true,
+      "msg": "house_longhouse_destroyed: roughness 0.8 in 0.68..0.85"
+    },
+    {
+      "ok": true,
+      "msg": "house_longhouse_destroyed: texture-free vertex-colour GLB"
+    },
+    {
+      "ok": true,
+      "msg": "house_longhouse_destroyed: far LOD lighter (1204 < 7428)"
+    },
+    {
+      "ok": true,
+      "msg": "house_longhouse_destroyed: LOD1 shares the single material"
+    },
+    {
+      "ok": true,
+      "msg": "house_longhouse_destroyed: pivot at ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "house_longhouse_destroyed: LOD1 grounded at same height (0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "house_longhouse_destroyed: metadata triangle counts match GLBs (7428/1204)"
+    },
+    {
+      "ok": true,
+      "msg": "house_longhouse_destroyed: metadata height 5.15 ~ bounds max y 5.15"
+    },
+    {
+      "ok": true,
+      "msg": "house_longhouse_destroyed: metadata bounds match GLB bounds"
+    },
+    {
+      "ok": true,
+      "msg": "house_longhouse_destroyed: scene exists res://assets/models/pairs/a1-homes/house_longhouse/house_longhouse_destroyed.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "house_longhouse_destroyed: scene instances LOD0 + LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "house_longhouse_destroyed: scene LOD1 starts at 45 m"
+    },
+    {
+      "ok": true,
+      "msg": "house_longhouse_destroyed: scene has 4 box colliders (metadata 4)"
+    },
+    {
+      "ok": true,
+      "msg": "house_longhouse_destroyed: metadata colliders well formed (4)"
+    },
+    {
+      "ok": true,
+      "msg": "house_longhouse_destroyed: layer-1 intermediates present"
+    },
+    {
+      "ok": true,
+      "msg": "house_longhouse_destroyed: Godot .import sidecars present for both LOD GLBs"
+    },
+    {
+      "ok": true,
+      "msg": "house_longhouse: four states share the footprint centre (max offset 0.51 m, rubble/clutter spill allowed)"
+    },
+    {
+      "ok": true,
+      "msg": "house_longhouse: layer-1 metadata copy present"
+    }
+  ]
+}

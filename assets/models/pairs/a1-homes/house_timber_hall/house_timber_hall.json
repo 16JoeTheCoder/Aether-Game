@@ -1,0 +1,463 @@
+{
+  "asset_id": "house_timber_hall",
+  "name": "Timber hall",
+  "kind": "building",
+  "style": "timber_hall",
+  "description": "Largest Wave 1 home: 8 x 10 m timber-and-plaster hall under a tall 8 m eave-to-eave roof, porch with banners flanking the double door, twin chimneys, ridge finials.",
+  "source_pack": "Medieval Village MegaKit (Quaternius, CC0) + procedural trim/clutter",
+  "units": "metres, +Y up, +Z = door side",
+  "pivot": "ground centre of the main block wall rectangle",
+  "door_direction": "+Z",
+  "region_tag": "temperate_village",
+  "material": "one shared white PBR vertex-colour material (roughness 0.8, metallic 0)",
+  "door_clearance": {
+    "x_min": 0.38,
+    "x_max": 1.62,
+    "z": 5,
+    "height": 2.3,
+    "note": "main door opening on the +Z face, centre x=1.00"
+  },
+  "extra_doors": [],
+  "blocks": [
+    {
+      "halfW": 4,
+      "halfD": 5,
+      "offset": [
+        0,
+        0
+      ],
+      "storeys": 1,
+      "roof": "Roof_RoundTiles_8x10",
+      "gable": "Roof_Front_Brick8"
+    }
+  ],
+  "footprint": {
+    "width": 10.17,
+    "depth": 12.87,
+    "wall_w": 8,
+    "wall_d": 10,
+    "note": "width/depth from intact bounds incl. roof overhang and clutter; wall_w/wall_d = main block wall centre planes"
+  },
+  "lod": {
+    "far_lod": "authored LOD1 (plain boxes, dropped detail, heavy kit parts swapped) packed with gltfpack -noq -kn -km -si 1.0",
+    "begin_distance_m": 45
+  },
+  "states": {
+    "under_construction": {
+      "scene": "res://assets/models/pairs/a1-homes/house_timber_hall/house_timber_hall_under_construction.tscn",
+      "glb_lod0": "res://assets/models/pairs/a1-homes/house_timber_hall/house_timber_hall_under_construction_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/a1-homes/house_timber_hall/house_timber_hall_under_construction_lod1.glb",
+      "lod1_begin_distance_m": 45,
+      "triangles_lod0": 9386,
+      "triangles_lod1": 2951,
+      "bounds_min": [
+        -4.974,
+        0,
+        -5.9
+      ],
+      "bounds_max": [
+        4.903,
+        9.531,
+        7.099
+      ],
+      "size": [
+        9.88,
+        9.53,
+        13
+      ],
+      "height": 9.53,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            -1.955,
+            1.85,
+            5
+          ],
+          "size": [
+            4.59,
+            3.7,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            2.955,
+            1.85,
+            5
+          ],
+          "size": [
+            2.59,
+            3.7,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            0,
+            1.85,
+            -5
+          ],
+          "size": [
+            8.5,
+            3.7,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            4,
+            1.85,
+            0
+          ],
+          "size": [
+            0.5,
+            3.7,
+            10.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -4,
+            1.85,
+            0
+          ],
+          "size": [
+            0.5,
+            3.7,
+            10.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            0.15,
+            2.25,
+            6
+          ],
+          "size": [
+            6.4,
+            4.5,
+            0.9
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -3.2,
+            0.45,
+            0.45
+          ],
+          "size": [
+            0.9,
+            0.9,
+            2.3
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            3.15,
+            0.45,
+            -1.6
+          ],
+          "size": [
+            1,
+            0.9,
+            2
+          ]
+        }
+      ]
+    },
+    "intact": {
+      "scene": "res://assets/models/pairs/a1-homes/house_timber_hall/house_timber_hall_intact.tscn",
+      "glb_lod0": "res://assets/models/pairs/a1-homes/house_timber_hall/house_timber_hall_intact_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/a1-homes/house_timber_hall/house_timber_hall_intact_lod1.glb",
+      "lod1_begin_distance_m": 45,
+      "triangles_lod0": 14701,
+      "triangles_lod1": 7963,
+      "bounds_min": [
+        -4.981,
+        0,
+        -6.08
+      ],
+      "bounds_max": [
+        5.193,
+        10.44,
+        6.794
+      ],
+      "size": [
+        10.17,
+        10.44,
+        12.87
+      ],
+      "height": 10.44,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            -1.955,
+            1.85,
+            5
+          ],
+          "size": [
+            4.59,
+            3.7,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            2.955,
+            1.85,
+            5
+          ],
+          "size": [
+            2.59,
+            3.7,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            0,
+            1.85,
+            -5
+          ],
+          "size": [
+            8.5,
+            3.7,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            4,
+            1.85,
+            0
+          ],
+          "size": [
+            0.5,
+            3.7,
+            10.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -4,
+            1.85,
+            0
+          ],
+          "size": [
+            0.5,
+            3.7,
+            10.5
+          ]
+        }
+      ]
+    },
+    "damaged": {
+      "scene": "res://assets/models/pairs/a1-homes/house_timber_hall/house_timber_hall_damaged.tscn",
+      "glb_lod0": "res://assets/models/pairs/a1-homes/house_timber_hall/house_timber_hall_damaged_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/a1-homes/house_timber_hall/house_timber_hall_damaged_lod1.glb",
+      "lod1_begin_distance_m": 45,
+      "triangles_lod0": 14297,
+      "triangles_lod1": 8993,
+      "bounds_min": [
+        -4.981,
+        0,
+        -6.08
+      ],
+      "bounds_max": [
+        5.193,
+        10.44,
+        7.425
+      ],
+      "size": [
+        10.17,
+        10.44,
+        13.51
+      ],
+      "height": 10.44,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            -1.955,
+            1.85,
+            5
+          ],
+          "size": [
+            4.59,
+            3.7,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            2.955,
+            1.85,
+            5
+          ],
+          "size": [
+            2.59,
+            3.7,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            0,
+            1.85,
+            -5
+          ],
+          "size": [
+            8.5,
+            3.7,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            4,
+            1.85,
+            -3.115
+          ],
+          "size": [
+            0.5,
+            3.7,
+            4.27
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            4,
+            1.85,
+            3.115
+          ],
+          "size": [
+            0.5,
+            3.7,
+            4.27
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            4,
+            0.6,
+            0
+          ],
+          "size": [
+            0.65,
+            1.2,
+            1.96
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -4,
+            1.85,
+            0
+          ],
+          "size": [
+            0.5,
+            3.7,
+            10.5
+          ]
+        }
+      ]
+    },
+    "destroyed": {
+      "scene": "res://assets/models/pairs/a1-homes/house_timber_hall/house_timber_hall_destroyed.tscn",
+      "glb_lod0": "res://assets/models/pairs/a1-homes/house_timber_hall/house_timber_hall_destroyed_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/a1-homes/house_timber_hall/house_timber_hall_destroyed_lod1.glb",
+      "lod1_begin_distance_m": 45,
+      "triangles_lod0": 9760,
+      "triangles_lod1": 1710,
+      "bounds_min": [
+        -5.044,
+        0,
+        -5.828
+      ],
+      "bounds_max": [
+        5.383,
+        6.052,
+        6.189
+      ],
+      "size": [
+        10.43,
+        6.05,
+        12.02
+      ],
+      "height": 6.05,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0.8,
+            0.65,
+            0.75
+          ],
+          "size": [
+            3.6,
+            1.3,
+            4.8
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -3.45,
+            0.75,
+            -4.4
+          ],
+          "size": [
+            1.9,
+            1.5,
+            1.4
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -3.75,
+            0.5,
+            -3.25
+          ],
+          "size": [
+            0.7,
+            1,
+            3.6
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            4.35,
+            0.35,
+            1.75
+          ],
+          "size": [
+            1.1,
+            0.7,
+            2.4
+          ]
+        }
+      ]
+    }
+  }
+}

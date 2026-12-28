@@ -4,10 +4,10 @@
 [ext_resource type="PackedScene" path="res://assets/models/pairs/a1-homes/house_cottage_small/house_cottage_small_damaged_lod1.glb" id="2_lod1"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_0"]
-size = Vector3(2.65, 3.7, 0.5)
+size = Vector3(2.63, 3.7, 0.5)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_1"]
-size = Vector3(0.65, 3.7, 0.5)
+size = Vector3(0.63, 3.7, 0.5)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_2"]
 size = Vector3(4.5, 3.7, 0.5)
@@ -34,11 +34,11 @@ visibility_range_begin = 45.0
 [node name="StaticBody3D" type="StaticBody3D" parent="."]
 
 [node name="Collider0" type="CollisionShape3D" parent="StaticBody3D"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.925, 1.85, 2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.935, 1.85, 2)
 shape = SubResource("BoxShape3D_0")
 
 [node name="Collider1" type="CollisionShape3D" parent="StaticBody3D"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.925, 1.85, 2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.935, 1.85, 2)
 shape = SubResource("BoxShape3D_1")
 
 [node name="Collider2" type="CollisionShape3D" parent="StaticBody3D"]
