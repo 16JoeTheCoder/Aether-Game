@@ -86,3 +86,55 @@ Godot `--headless --path aether --import` run clean; 40 `.import` files staged p
 
 ### Remaining weaknesses
 See `QWEN_NOTES.md` §3 (flat-shaded pack tile banding; smooth bastion stump; watchtower ash pit slightly boxy; block-grid pier plugs; faceted knocker ring; LOD1 boxes/colour patches).
+
+
+---
+
+## 9. Barricades (W3 follow-up) — PASS
+
+New builder `build_barricades.mjs` produces `barricade_stakes`, `barricade_cheval`, `barricade_cart` via
+`finalizeAsset` (pack from `lib_def.mjs` + `mulBasis` from `lib_c2.mjs`). `validate_c2.mjs` SPECS extended
+with the 3 barricades incl. destroyed `clear` bands; full validator now **769/769 PASS** (was 484/484, all
+existing checks still pass). Barricades were the deferred Wave 1 scope (HANDOFF §Still weak item 1).
+
+### Final numbers (LOD0 / LOD1 tris)
+| Asset | Budget | under_construction | intact | damaged | destroyed |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| barricade_stakes | 3 000 | 1 380 / 451 | 1 668 / 448 | 1 344 / 472 | 1 360 / 524 |
+| barricade_cheval | 2 500 | 1 208 / 443 | 1 292 / 400 | 1 204 / 460 | 1 392 / 532 |
+| barricade_cart | 5 000 | 2 448 / 180 | 2 842 / 180 | 2 688 / 192 | 3 862 / 180 |
+
+- `validate_c2.mjs`: **769/769 PASS**, exit 0.
+- `verify-glb.mjs --profile vcol` → 8/8 GLBs (4 states × LOD0/LOD1) pass per barricade asset.
+- Godot `--headless --path aether --import` clean; 24 new `.import` files staged.
+- 24 renders (`renders/barricade_<kind>_<state>_quad.png` + `_lod1_quad.png`), every PNG opened and
+  inspected, all `verify-png.mjs` VALID.
+
+### Visual verdict per render (all PASS after 2 rounds)
+| Asset / state | LOD0 | LOD1 | Notes |
+| :--- | :--- | :--- | :--- |
+| barricade_stakes under_construction | PASS | PASS | left 7 stakes set on sill beams, ledger on trestle posts, loose stakes/planks/coil/mallet/stones |
+| barricade_stakes intact | PASS | PASS | 15 sharpened split/charred-tipped stakes, twin ledger rails, diagonal brace, 2 riveted iron bands, rope lashings, foot stones, red streamer |
+| barricade_stakes damaged | PASS | PASS | left run holds, centre snapped stump, right stakes leaning outward, broken ledger halves, torn band, rubble, fallen stakes |
+| barricade_stakes destroyed | PASS | PASS | charred stumps + fallen/split stakes, 3 ledger pieces, torn band/rope, ash patches, charcoal + graded sooty stones, chips; height 0.56 m |
+| barricade_cheval under_construction | PASS | PASS | spine on 2 stone trestles, 3 crossed pairs lashed, loose leaning/lying stakes, runner half laid, coil/mallet/chips |
+| barricade_cheval intact | PASS | PASS | 6 crossed pairs X-frame on central spine + 2 runners, rope lashings at crossings, iron straps, chock stones, marker strips |
+| barricade_cheval damaged | PASS | PASS | spine snapped at ~0.05, left pairs hold, right pair toppled/snapped, torn band, rubble/chips |
+| barricade_cheval destroyed | PASS | PASS | charred stumps, fallen crossed shafts, broken spine/runner pieces, torn band, ash patches, graded stones + chips; height 0.55 m |
+| barricade_cart under_construction | PASS | PASS | kit wagon upright on wheels angled across, staged planks, half-made crate, sacks, blocking stones, mallet/coil |
+| barricade_cart intact | PASS | PASS | kit Prop_Wagon rolled 90° onto its side across X, driven stakes + brace, stacked crates, 3 sacks, iron band + lashings, stones/coil/streamer |
+| barricade_cart damaged | PASS | PASS | one wheel filtered out of kit wagon + detached broken lying wheel, smashed crate + planks, burst sack w/ grain spill, charred patch, rubble |
+| barricade_cart destroyed | PASS | PASS | squashed/charred wagon wreck (0.56Y) + charred beams, burst wheel, splintered crates, burst sacks + grain spill, fallen stakes, ash patches; height 0.81 m |
+
+### Round-2 polish
+Darkened ropes/sacks/grain (less neon), darker weathered stones on intact states and sooty dark
+stones/charcoal + ash patches on destroyed states, stronger charred timbers on destroyed stakes/cheval/cart,
+charred beams across crushed cart; destroyed clear bands raised to actual debris top (stakes/cheval 0.6 m,
+cart 0.9 m); cart LOD1 got a shaped wagon stand-in (ribs, wheel discs, axle, cargo).
+
+### Remaining weaknesses
+- Small budgets (2.5k/3k) keep these stylised-mid-poly; no fine plank grain on stakes/cheval beams.
+- Cart uses the 1672-tri kit wagon in LOD0 only; LOD1 is a box stand-in (see `QWEN_NOTES.md`).
+- Squashed wagon in destroyed reads slightly as a plank bed from straight above; destroyed stones still
+  render lighter than charcoal under key light.
+- Rope lashings are simple 2-wrap collars; wheel is a faceted 10-segment ring.

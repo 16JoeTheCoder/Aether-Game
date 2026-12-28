@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // validate_c2.mjs - validator for Pair C2 "Faith & defence" Wave 1 (watchtower, wall_straight, wall_corner,
-// gate_house, gate_leaf). Exits non-zero on any failure. Writes validation_report.json beside this script
+// gate_house, gate_leaf, barricade_stakes, barricade_cheval, barricade_cart). Exits non-zero on any failure. Writes validation_report.json beside this script
 // and <asset_id>_validation.json into each deliverable folder (aether + layer-1 copy).
 //
 //   node assets/tools/asset-pipeline/pairs/c2-defence/validate_c2.mjs
@@ -56,6 +56,21 @@ const SPECS = [
     footprint: [2.4, 0.22], footTol: 1.0, spill: 1.5,
     clear: { destroyed: [{ a: [-1.0, 0.4, -0.5], b: [1.0, 2.2, 0.5], label: 'air above the fallen leaf x -1.0..1.0, z -0.5..0.5, y 0.4..2.2 (walkable step)' }] },
     closed: { intact: true, under_construction: true, damaged: true },
+  },
+  {
+    id: 'barricade_stakes', kind: 'defence_barricade', budget: 3000, centreTol: 0.45,
+    footprint: [3.0, 0.6], footTol: 1.2, spill: 1.0,
+    clear: { destroyed: [{ a: [-1.5, 0.6, -0.65], b: [1.5, 2.0, 0.65], label: 'air above collapsed palisade debris x -1.5..1.5, z -0.65..0.65, y 0.6..2.0' }] },
+  },
+  {
+    id: 'barricade_cheval', kind: 'defence_barricade', budget: 2500, centreTol: 0.45,
+    footprint: [3.0, 1.0], footTol: 1.2, spill: 1.0,
+    clear: { destroyed: [{ a: [-1.5, 0.6, -0.8], b: [1.5, 2.0, 0.8], label: 'air above collapsed cheval debris x -1.5..1.5, z -0.8..0.8, y 0.6..2.0' }] },
+  },
+  {
+    id: 'barricade_cart', kind: 'defence_barricade', budget: 5000, centreTol: 0.55,
+    footprint: [3.2, 1.8], footTol: 1.4, spill: 1.4,
+    clear: { destroyed: [{ a: [-1.55, 0.9, -0.9], b: [1.55, 2.0, 0.9], label: 'air above crushed cart wreck x -1.55..1.55, z -0.9..0.9, y 0.9..2.0' }] },
   },
 ];
 

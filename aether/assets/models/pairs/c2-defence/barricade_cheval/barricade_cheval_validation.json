@@ -1,0 +1,466 @@
+{
+  "asset_id": "barricade_cheval",
+  "ok": true,
+  "stats": {
+    "states": {
+      "under_construction": {
+        "triangles_lod0": 1208,
+        "triangles_lod1": 443,
+        "materials": 1,
+        "colliders": 1,
+        "height": 1.49,
+        "bounds_min": [
+          -1.504,
+          0,
+          -0.634
+        ],
+        "bounds_max": [
+          1.569,
+          1.491,
+          0.71
+        ],
+        "glb_lod0_kb": 161.2,
+        "glb_lod1_kb": 29.4
+      },
+      "intact": {
+        "triangles_lod0": 1292,
+        "triangles_lod1": 400,
+        "materials": 1,
+        "colliders": 1,
+        "height": 1.51,
+        "bounds_min": [
+          -1.494,
+          0,
+          -0.672
+        ],
+        "bounds_max": [
+          1.49,
+          1.51,
+          0.66
+        ],
+        "glb_lod0_kb": 175.2,
+        "glb_lod1_kb": 27.1
+      },
+      "damaged": {
+        "triangles_lod0": 1204,
+        "triangles_lod1": 460,
+        "materials": 1,
+        "colliders": 1,
+        "height": 1.49,
+        "bounds_min": [
+          -1.516,
+          0,
+          -0.829
+        ],
+        "bounds_max": [
+          1.569,
+          1.491,
+          0.767
+        ],
+        "glb_lod0_kb": 162.3,
+        "glb_lod1_kb": 30.7
+      },
+      "destroyed": {
+        "triangles_lod0": 1392,
+        "triangles_lod1": 532,
+        "materials": 1,
+        "colliders": 1,
+        "height": 0.55,
+        "bounds_min": [
+          -1.618,
+          0,
+          -0.829
+        ],
+        "bounds_max": [
+          1.531,
+          0.554,
+          1.099
+        ],
+        "glb_lod0_kb": 189.5,
+        "glb_lod1_kb": 35.7
+      }
+    }
+  },
+  "checks": [
+    {
+      "ok": true,
+      "msg": "barricade_cheval: metadata id/kind (barricade_cheval/defence_barricade)"
+    },
+    {
+      "ok": true,
+      "msg": "barricade_cheval: region_tag \"temperate_village\""
+    },
+    {
+      "ok": true,
+      "msg": "barricade_cheval: pivot documented"
+    },
+    {
+      "ok": true,
+      "msg": "barricade_cheval: facing + door_direction documented"
+    },
+    {
+      "ok": true,
+      "msg": "barricade_cheval: footprint 3 x 1 m documented"
+    },
+    {
+      "ok": true,
+      "msg": "barricade_cheval: lod documented"
+    },
+    {
+      "ok": true,
+      "msg": "barricade_cheval_under_construction_lod0: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "barricade_cheval_under_construction_lod1: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "barricade_cheval_under_construction: triangles 1208 <= budget 2500"
+    },
+    {
+      "ok": true,
+      "msg": "barricade_cheval_under_construction: one shared material LOD0/LOD1 (1/1)"
+    },
+    {
+      "ok": true,
+      "msg": "barricade_cheval_under_construction: one mesh / one primitive"
+    },
+    {
+      "ok": true,
+      "msg": "barricade_cheval_under_construction: material roughness 0.8 in 0.68..0.85, metallic 0"
+    },
+    {
+      "ok": true,
+      "msg": "barricade_cheval_under_construction: texture-free vertex-colour GLB"
+    },
+    {
+      "ok": true,
+      "msg": "barricade_cheval_under_construction: far LOD lighter (443 < 1208)"
+    },
+    {
+      "ok": true,
+      "msg": "barricade_cheval_under_construction: pivot at ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "barricade_cheval_under_construction: LOD1 pivot at ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "barricade_cheval_under_construction: pivot near footprint centre (centre 0.03, 0.04)"
+    },
+    {
+      "ok": true,
+      "msg": "barricade_cheval_under_construction: metadata triangle counts match GLBs (1208/443 vs 1208/443; builder count includes degenerate tris dropped on pack)"
+    },
+    {
+      "ok": true,
+      "msg": "barricade_cheval_under_construction: metadata budget 2500"
+    },
+    {
+      "ok": true,
+      "msg": "barricade_cheval_under_construction: metadata height 1.49 ~ bounds max y 1.49"
+    },
+    {
+      "ok": true,
+      "msg": "barricade_cheval_under_construction: metadata bounds match GLB"
+    },
+    {
+      "ok": true,
+      "msg": "barricade_cheval_under_construction: GLB size covers tile without runaway spill (3.07 x 1.34 m vs tile 3 x 1 + spill 1 m)"
+    },
+    {
+      "ok": true,
+      "msg": "barricade_cheval_under_construction: scene exists res://assets/models/pairs/c2-defence/barricade_cheval/barricade_cheval_under_construction.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "barricade_cheval_under_construction: scene instances LOD0 + LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "barricade_cheval_under_construction: scene LOD1 distance 40 m"
+    },
+    {
+      "ok": true,
+      "msg": "barricade_cheval_under_construction: scene has 1 box colliders (metadata 1)"
+    },
+    {
+      "ok": true,
+      "msg": "barricade_cheval_under_construction: metadata colliders well formed (1)"
+    },
+    {
+      "ok": true,
+      "msg": "barricade_cheval_under_construction: layer-1 copies present"
+    },
+    {
+      "ok": true,
+      "msg": "barricade_cheval_intact_lod0: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "barricade_cheval_intact_lod1: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "barricade_cheval_intact: triangles 1292 <= budget 2500"
+    },
+    {
+      "ok": true,
+      "msg": "barricade_cheval_intact: one shared material LOD0/LOD1 (1/1)"
+    },
+    {
+      "ok": true,
+      "msg": "barricade_cheval_intact: one mesh / one primitive"
+    },
+    {
+      "ok": true,
+      "msg": "barricade_cheval_intact: material roughness 0.8 in 0.68..0.85, metallic 0"
+    },
+    {
+      "ok": true,
+      "msg": "barricade_cheval_intact: texture-free vertex-colour GLB"
+    },
+    {
+      "ok": true,
+      "msg": "barricade_cheval_intact: far LOD lighter (400 < 1292)"
+    },
+    {
+      "ok": true,
+      "msg": "barricade_cheval_intact: pivot at ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "barricade_cheval_intact: LOD1 pivot at ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "barricade_cheval_intact: pivot near footprint centre (centre -0.00, -0.01)"
+    },
+    {
+      "ok": true,
+      "msg": "barricade_cheval_intact: metadata triangle counts match GLBs (1292/400 vs 1292/400; builder count includes degenerate tris dropped on pack)"
+    },
+    {
+      "ok": true,
+      "msg": "barricade_cheval_intact: metadata budget 2500"
+    },
+    {
+      "ok": true,
+      "msg": "barricade_cheval_intact: metadata height 1.51 ~ bounds max y 1.51"
+    },
+    {
+      "ok": true,
+      "msg": "barricade_cheval_intact: metadata bounds match GLB"
+    },
+    {
+      "ok": true,
+      "msg": "barricade_cheval_intact: GLB size covers tile without runaway spill (2.98 x 1.33 m vs tile 3 x 1 + spill 1 m)"
+    },
+    {
+      "ok": true,
+      "msg": "barricade_cheval_intact: scene exists res://assets/models/pairs/c2-defence/barricade_cheval/barricade_cheval_intact.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "barricade_cheval_intact: scene instances LOD0 + LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "barricade_cheval_intact: scene LOD1 distance 40 m"
+    },
+    {
+      "ok": true,
+      "msg": "barricade_cheval_intact: scene has 1 box colliders (metadata 1)"
+    },
+    {
+      "ok": true,
+      "msg": "barricade_cheval_intact: metadata colliders well formed (1)"
+    },
+    {
+      "ok": true,
+      "msg": "barricade_cheval_intact: layer-1 copies present"
+    },
+    {
+      "ok": true,
+      "msg": "barricade_cheval_damaged_lod0: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "barricade_cheval_damaged_lod1: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "barricade_cheval_damaged: triangles 1204 <= budget 2500"
+    },
+    {
+      "ok": true,
+      "msg": "barricade_cheval_damaged: one shared material LOD0/LOD1 (1/1)"
+    },
+    {
+      "ok": true,
+      "msg": "barricade_cheval_damaged: one mesh / one primitive"
+    },
+    {
+      "ok": true,
+      "msg": "barricade_cheval_damaged: material roughness 0.8 in 0.68..0.85, metallic 0"
+    },
+    {
+      "ok": true,
+      "msg": "barricade_cheval_damaged: texture-free vertex-colour GLB"
+    },
+    {
+      "ok": true,
+      "msg": "barricade_cheval_damaged: far LOD lighter (460 < 1204)"
+    },
+    {
+      "ok": true,
+      "msg": "barricade_cheval_damaged: pivot at ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "barricade_cheval_damaged: LOD1 pivot at ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "barricade_cheval_damaged: pivot near footprint centre (centre 0.03, -0.03)"
+    },
+    {
+      "ok": true,
+      "msg": "barricade_cheval_damaged: metadata triangle counts match GLBs (1204/460 vs 1204/460; builder count includes degenerate tris dropped on pack)"
+    },
+    {
+      "ok": true,
+      "msg": "barricade_cheval_damaged: metadata budget 2500"
+    },
+    {
+      "ok": true,
+      "msg": "barricade_cheval_damaged: metadata height 1.49 ~ bounds max y 1.49"
+    },
+    {
+      "ok": true,
+      "msg": "barricade_cheval_damaged: metadata bounds match GLB"
+    },
+    {
+      "ok": true,
+      "msg": "barricade_cheval_damaged: GLB size covers tile without runaway spill (3.08 x 1.60 m vs tile 3 x 1 + spill 1 m)"
+    },
+    {
+      "ok": true,
+      "msg": "barricade_cheval_damaged: scene exists res://assets/models/pairs/c2-defence/barricade_cheval/barricade_cheval_damaged.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "barricade_cheval_damaged: scene instances LOD0 + LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "barricade_cheval_damaged: scene LOD1 distance 40 m"
+    },
+    {
+      "ok": true,
+      "msg": "barricade_cheval_damaged: scene has 1 box colliders (metadata 1)"
+    },
+    {
+      "ok": true,
+      "msg": "barricade_cheval_damaged: metadata colliders well formed (1)"
+    },
+    {
+      "ok": true,
+      "msg": "barricade_cheval_damaged: layer-1 copies present"
+    },
+    {
+      "ok": true,
+      "msg": "barricade_cheval_destroyed_lod0: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "barricade_cheval_destroyed_lod1: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "barricade_cheval_destroyed: triangles 1392 <= budget 2500"
+    },
+    {
+      "ok": true,
+      "msg": "barricade_cheval_destroyed: one shared material LOD0/LOD1 (1/1)"
+    },
+    {
+      "ok": true,
+      "msg": "barricade_cheval_destroyed: one mesh / one primitive"
+    },
+    {
+      "ok": true,
+      "msg": "barricade_cheval_destroyed: material roughness 0.8 in 0.68..0.85, metallic 0"
+    },
+    {
+      "ok": true,
+      "msg": "barricade_cheval_destroyed: texture-free vertex-colour GLB"
+    },
+    {
+      "ok": true,
+      "msg": "barricade_cheval_destroyed: far LOD lighter (532 < 1392)"
+    },
+    {
+      "ok": true,
+      "msg": "barricade_cheval_destroyed: pivot at ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "barricade_cheval_destroyed: LOD1 pivot at ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "barricade_cheval_destroyed: metadata triangle counts match GLBs (1392/532 vs 1392/532; builder count includes degenerate tris dropped on pack)"
+    },
+    {
+      "ok": true,
+      "msg": "barricade_cheval_destroyed: metadata budget 2500"
+    },
+    {
+      "ok": true,
+      "msg": "barricade_cheval_destroyed: metadata height 0.55 ~ bounds max y 0.55"
+    },
+    {
+      "ok": true,
+      "msg": "barricade_cheval_destroyed: metadata bounds match GLB"
+    },
+    {
+      "ok": true,
+      "msg": "barricade_cheval_destroyed: GLB size covers tile without runaway spill (3.15 x 1.93 m vs tile 3 x 1 + spill 1 m)"
+    },
+    {
+      "ok": true,
+      "msg": "barricade_cheval_destroyed: scene exists res://assets/models/pairs/c2-defence/barricade_cheval/barricade_cheval_destroyed.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "barricade_cheval_destroyed: scene instances LOD0 + LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "barricade_cheval_destroyed: scene LOD1 distance 40 m"
+    },
+    {
+      "ok": true,
+      "msg": "barricade_cheval_destroyed: scene has 1 box colliders (metadata 1)"
+    },
+    {
+      "ok": true,
+      "msg": "barricade_cheval_destroyed: metadata colliders well formed (1)"
+    },
+    {
+      "ok": true,
+      "msg": "barricade_cheval_destroyed: layer-1 copies present"
+    },
+    {
+      "ok": true,
+      "msg": "barricade_cheval_destroyed: air above collapsed cheval debris x -1.5..1.5, z -0.8..0.8, y 0.6..2.0 is free of colliders"
+    },
+    {
+      "ok": true,
+      "msg": "barricade_cheval: four states share the footprint centre (max offset from intact 0.15 m)"
+    }
+  ]
+}

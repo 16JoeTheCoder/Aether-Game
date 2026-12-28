@@ -64,3 +64,20 @@ Note: `lib_def.mjs` gained `stoneLight`, `roofTileGrey` palette entries; `addSto
 stump up close; watchtower destroyed ash pit slightly boxy; pier plugs still block-grid silhouette;
 knocker ring faceted; LOD1 boxes/colour patches; wall_straight UC thin core band). Open build order:
 `build_watchtower.mjs`, `build_walls.mjs`, `build_gate.mjs`, `validate_c2.mjs`, then Godot import.
+
+
+---
+
+## 6. Barricades (W3 follow-up) — DONE
+
+- `build_barricades.mjs` added: `barricade_stakes` (budget 3000, footprint 3.0 × 0.6), `barricade_cheval`
+  (budget 2500, 3.0 × 1.0), `barricade_cart` (budget 5000, 3.2 × 1.8); 4 states each, LOD0/LOD1, scenes,
+  metadata + validation JSONs. Helpers: `stake`, `stump`, `fallenStake`, `ironBand`, `lash`, `clothStrip`,
+  `smallCrate`, `lyingWheel`, `grainSpill`, `chip`, `ropeCoil`, `mallet`, `wagonKit` (Prop_Wagon via
+  `addKit` + basis transform + squash/centred bounds), `wagonLod1` stand-in.
+- `validate_c2.mjs`: 3 new SPECS incl. `destroyed` clear bands (`stakes`/`cheval` y 0.6…2.0, `cart` y 0.9…2.0);
+  total checks 484 → **769 (769/769 PASS)**; all earlier assets untouched and still PASS.
+- Destroyed colliders: one low box each (heights 0.34 / 0.36 / 0.74); standing states block the lane width.
+- Remaining weaknesses: listed in `log.md` §9 and `QWEN_NOTES.md` §5 (stylised budget detail; LOD1 cart box
+  stand-in; destroyed stones render lighter than charcoal; squashed wagon reads plank-bed-like from above;
+  rope collars/wheel faceted).

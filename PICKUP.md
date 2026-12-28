@@ -1,6 +1,6 @@
 # PICKUP — c2-defence (branch `pass2/c2-defence`)
 
-**State: DONE (Wave 1 visual finish for watchtower, wall_straight, wall_corner, gate_house, gate_leaf).**
+**State: DONE (Wave 1 visual finish for watchtower, wall_straight, wall_corner, gate_house, gate_leaf, AND barricades).**
 DeepSeek W3, 2026-12-28. All work committed + pushed; tree clean except untracked reference `deepseek.md` / `qwen.md`.
 
 ## Result
@@ -32,3 +32,25 @@ DeepSeek W3, 2026-12-28. All work committed + pushed; tree clean except untracke
 
 ## Scope note
 Barricades (`barricade_stakes`, `barricade_cheval`, `barricade_cart`) were explicitly out of scope and are not built.
+
+
+---
+
+## Barricades (W3 follow-up) — DONE
+
+Built `build_barricades.mjs` → `barricade_stakes` (budget 3 000), `barricade_cheval` (2 500), `barricade_cart`
+(5 000): 4 states each × LOD0/LOD1 + `.tscn` + metadata + validation JSON + `.import`s.
+
+| Asset | Budget | UC | Intact | Damaged | Destroyed (LOD0/LOD1) |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| barricade_stakes | 3 000 | 1 380 / 451 | 1 668 / 448 | 1 344 / 472 | 1 360 / 524 |
+| barricade_cheval | 2 500 | 1 208 / 443 | 1 292 / 400 | 1 204 / 460 | 1 392 / 532 |
+| barricade_cart | 5 000 | 2 448 / 180 | 2 842 / 180 | 2 688 / 192 | 3 862 / 180 |
+
+- `validate_c2.mjs` extended with 3 SPECS incl. destroyed clear bands → **769/769 PASS**, exit 0.
+- `verify-glb.mjs --profile vcol` → 8/8 GLBs per barricade asset PASS.
+- Godot headless import clean; 24 renders (`renders/barricade_<kind>_<state>_quad.png` / `_lod1_quad.png`)
+  opened/inspected, all `verify-png.mjs` VALID.
+- Colliders / pivot / collapse story for barricades: `QWEN_NOTES.md` §5; `log.md` §9; `decision.md` §6.
+- Remaining weaknesses: stylised mid-poly budgets; cart LOD1 box stand-in; destroyed stones lighter than
+  charcoal; squashed cart slightly plank-bed-like from above; faceted wheel/rope collars.

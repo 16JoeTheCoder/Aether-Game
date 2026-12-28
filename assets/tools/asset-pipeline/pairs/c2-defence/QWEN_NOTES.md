@@ -96,3 +96,68 @@ Snap note: straight A centre (6.0, 0, 0.42), straight B centre (0.42, 0, 6.0) ro
 ## 4. Commands / next
 Rebuild: `node assets/tools/asset-pipeline/pairs/c2-defence/build_watchtower.mjs`, `build_walls.mjs`, `build_gate.mjs`, `validate_c2.mjs`.
 Not built (out of scope): `barricade_stakes`, `barricade_cheval`, `barricade_cart` (spec in `HANDOFF.md`).
+
+
+---
+
+## 5. Barricades (W3 follow-up, 2026-12-28)
+
+Three new assets via `build_barricades.mjs` + 3 SPECS added to `validate_c2.mjs` (full validator 769/769 PASS,
+verify-glb vcol 8/8 per barricade, 24 renders inspected). Colliders/pivot/collapse notes for the runtime
+transition pass:
+
+### 5.1 barricade_stakes (pivot = ground centre of 3.0 × 0.6 m; palisade along X; iron bands + streamer face +Z)
+- **Footprint:** 3.0 × 0.6 m (foot stones / debris spill to ~3.2 × 1.2 m); intact height 1.64 m (stake tips).
+- **Colliders:** UC `[-0.5, 0.66, 0] size [2.42, 1.32, 0.5]`; intact `[0, 0.78, 0] [3.0, 1.56, 0.62]`;
+  damaged `[0, 0.72, 0] [2.92, 1.44, 0.62]`; destroyed `[0, 0.17, 0] [2.95, 0.34, 0.86]`.
+- **Collapse story:** UC has 7 stakes set on twin sill beams (x −1.38…0.0), ledger propped on trestle posts,
+  loose stakes/planks/coil/mallet/stones to the right. Intact: 15 stakes (r ~0.09–0.11, heights 1.17–1.33 +
+  0.27–0.34 tips), 2 rear ledger rails (z −0.16, y 0.46/1.04) + diagonal brace, 2 front iron bands (y 0.40/0.96),
+  6 rope lashings, 5 foot stones, red streamer (x 0.88). Damaged: left 5 stakes hold, centre snapped at 0.58 m
+  (stump at x −0.2), right stakes (x 0.44 / 0.88) lean outward ±0.3 m with snapped stump at x 1.33; ledger left
+  section sagging, right section dropped to ground; band left half + hanging torn strip; fallen stakes at
+  (0.25, 0.4) / (1.08, −0.36); rubble + chips. Destroyed: 5 charred stumps (x −1.25…1.38, h 0.2–0.42), 4 fallen
+  split stakes across the field, 3 broken ledger pieces, torn band + 5 rivets, rope scrap, rag, 2 ash patches,
+  6 sooty stones + 2 charcoal chunks + 2 anchors + 12 chips; max debris height 0.56 m.
+- **Clear band:** destroyed `x −1.5…1.5, z −0.65…0.65, y 0.6…2.0` free of colliders (walkable over debris).
+
+### 5.2 barricade_cheval (pivot = ground centre of 3.0 × 1.0 m; spine along X, crossed pairs in Y-Z plane, symmetric in Z)
+- **Footprint:** 3.0 × 1.0 m (rubble spill to ~3.2 × 1.9 m); intact height 1.51 m (tip tops).
+- **Colliders:** UC `[-0.28, 0.64, 0] [2.42, 1.28, 0.86]`; intact `[0, 0.72, 0] [3.0, 1.44, 0.92]`;
+  damaged `[0, 0.62, 0] [2.95, 1.24, 0.9]`; destroyed `[0, 0.18, 0] [2.95, 0.36, 0.98]`.
+- **Collapse story:** UC: one runner laid (z +0.41), second runner on ground at z −0.55; spine resting on two
+  stone trestles (x −0.95 / 0.05, y 0.56); 3 crossed pairs at x −1.28/−0.76/−0.26 (2 lashed); loose leaning
+  stakes at x 0.36/0.6 + 2 lying; coil/mallet/chips. Intact: 2 ground runners (z ±0.41), central spine at
+  y 0.72–0.74, 6 crossed pairs at x −1.28/−0.77/−0.26/0.25/0.76/1.27 (each two beams from z ±0.41 ground to
+  tips near z ∓0.30, heights 1.22–1.34 + tips), 6 rope lashings, 2 iron staples, spine band, 4 chock stones,
+  red strips on right pair. Damaged: spine snapped at x ≈ 0.05; left 3 pairs hold (x −1.28/−0.76/−0.26, two
+  lashed); right pair at x 0.72 snapped to 0.6 m stump, companion beam leaning outward; 2 fallen stakes
+  (0.98, −0.42) / (1.28, 0.18); torn band + 4 rivets; chock stones displaced. Destroyed: 4 charred stumps
+  (h 0.22–0.34), 5 fallen shafts across field, 4 broken spine/runner pieces, torn band + rivets, rope scrap,
+  rag, 2 ash patches, 6 sooty stones + 2 charcoal + 2 anchors + 12 chips; max height 0.55 m.
+- **Clear band:** destroyed `x −1.5…1.5, z −0.8…0.8, y 0.6…2.0` free of colliders.
+
+### 5.3 barricade_cart (pivot = ground centre of 3.2 × 1.8 m; wagon long axis along X, crates/sacks on +Z shoulder)
+- **Footprint:** 3.2 × 1.8 m (debris spill to ~3.4 × 2.4 m); intact height 1.63 m.
+- **Colliders:** UC `[-0.15, 0.68, 0.12] [2.95, 1.36, 1.7]`; intact `[0, 0.8, 0] [3.05, 1.6, 1.35]` +
+  `[0.9, 0.42, 0.68] [1.0, 0.84, 0.72]`; damaged `[0, 0.74, 0] [2.95, 1.48, 1.3]` +
+  `[0.86, 0.4, 0.68] [1.0, 0.8, 0.76]`; destroyed `[0, 0.37, 0] [3.05, 0.74, 1.55]`.
+- **Collapse story:** UC: kit `Prop_Wagon` upright on wheels (scale 0.68, yaw 78°, centred x −0.35), 3 planks
+  leaned on the front, half-made crate at (1.05, 0.48), 2 sacks + rope coil + mallet + 5 blocking stones.
+  Intact: `Prop_Wagon` (1672 tris) scaled 0.75, rolled 90° onto its side, long axis along X (height 1.46,
+  depth 1.15, length 3.02); 2 driven stakes + vertical brace on the left/right; crates at (0.76/1.24/0.84,
+  z 0.52–0.78); 3 sacks at (−0.74…−1.14, z 0.66–0.72); front iron band (y 0.64) + 2 lashings; stones/coil/
+  streamer. Damaged: wagon askew (yaw 84°, roll 86°) with the **upper/right wheel triangles filtered out of
+  the kit part**; detached broken lying wheel (r 0.44, 10-seg rim, 4 spokes, hub, iron tyre strips) at
+  (1.15, 0.75, 0.98); one crate smashed (+2 loose boards), second crate survives; 1 sack burst with grain
+  mound/spill at (−0.35, 0.78) + kernels; torn band pieces + lashing; charred treatment 0.38; rubble/chips.
+  Destroyed: same kit wagon squashed vertically (squashY 0.56 → height ~0.80, char 0.62) with 2 charred
+  beams across the bed; detached broken wheel at (1.1, 0.84); broken wheel/board pieces; 3 crate slabs +
+  smashed crate box; 2 burst sacks + grain spill; 3 fallen stakes; torn bands + 5 rivets; rope; rag;
+  2 ash patches; 7 sooty stones + 2 charcoal + 2 anchors + 14 chips; max height 0.81 m.
+- **Clear band:** destroyed `x −1.55…1.55, z −0.9…0.9, y 0.9…2.0` free of colliders (climbable rubble low step).
+
+### 5.4 Audit
+All 24 barricade renders (12 LOD0 + 12 LOD1) opened and inspected; LOD1 state cues match LOD0 (stakes count
+and gap; cheval crossing/snap pattern; cart upright vs rolled vs crushed/low + cargo). Destroyed states
+contain no upright sheets/sails; all debris rests on the ground (min y 0).
