@@ -1,0 +1,413 @@
+{
+  "asset_id": "market_stalls",
+  "name": "Market stalls row (greengrocer, clothier, baker)",
+  "kind": "market_set",
+  "pair": "b2-work-b",
+  "source_pack": "Medieval Village MegaKit (Quaternius, CC0)",
+  "units": "metres, +Y up, +Z = door / customer side",
+  "pivot": "ground centre of the footprint",
+  "door_direction": "+Z",
+  "footprint": {
+    "width": 9.3,
+    "depth": 2.75,
+    "note": "three 2.84 m stalls in a row at x = -3.15, 0, +3.15; awning z -1.04..+1.26, ground stock to x ±4.75, z -0.95..+1.95"
+  },
+  "region_tag": "temperate_village",
+  "material": "one shared white PBR vertex-colour material (roughness 0.8, metallic 0)",
+  "door_clearance": {
+    "note": "no door: customers stand on the +Z side of the counters; back frames block from behind; 0.3 m gaps between stalls are not walk-through"
+  },
+  "states": {
+    "under_construction": {
+      "scene": "res://assets/models/pairs/b2-work-b/market_stalls/market_stalls_under_construction.tscn",
+      "glb_lod0": "res://assets/models/pairs/b2-work-b/market_stalls/market_stalls_under_construction_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/b2-work-b/market_stalls/market_stalls_under_construction_lod1.glb",
+      "lod1_begin_distance_m": 45,
+      "triangles_lod0": 2772,
+      "triangles_lod1": 900,
+      "bounds_min": [
+        -4.73,
+        0,
+        -1.09
+      ],
+      "bounds_max": [
+        4.74,
+        2.96,
+        1.814
+      ],
+      "size": [
+        9.47,
+        2.96,
+        2.9
+      ],
+      "height": 2.96,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            -3.15,
+            1.4,
+            0
+          ],
+          "size": [
+            2.9,
+            2.8,
+            1.9
+          ],
+          "note": "stall 0 frame + half awning"
+        },
+        {
+          "type": "box",
+          "center": [
+            0,
+            1.4,
+            -0.92
+          ],
+          "size": [
+            2.9,
+            2.8,
+            0.3
+          ],
+          "note": "stall 1 posts + back beam"
+        },
+        {
+          "type": "box",
+          "center": [
+            3.15,
+            0.4,
+            0.5
+          ],
+          "size": [
+            1.4,
+            0.8,
+            2
+          ],
+          "note": "stall 2 timber stack"
+        },
+        {
+          "type": "box",
+          "center": [
+            0.6,
+            0.3,
+            1.45
+          ],
+          "size": [
+            2.2,
+            0.6,
+            0.7
+          ],
+          "note": "cloth rolls + crate"
+        }
+      ]
+    },
+    "intact": {
+      "scene": "res://assets/models/pairs/b2-work-b/market_stalls/market_stalls_intact.tscn",
+      "glb_lod0": "res://assets/models/pairs/b2-work-b/market_stalls/market_stalls_intact_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/b2-work-b/market_stalls/market_stalls_intact_lod1.glb",
+      "lod1_begin_distance_m": 45,
+      "triangles_lod0": 10848,
+      "triangles_lod1": 2414,
+      "bounds_min": [
+        -5.228,
+        0,
+        -1.092
+      ],
+      "bounds_max": [
+        5.062,
+        2.96,
+        1.474
+      ],
+      "size": [
+        10.29,
+        2.96,
+        2.57
+      ],
+      "height": 2.96,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            -3.15,
+            0.55,
+            0.25
+          ],
+          "size": [
+            2.7,
+            1.1,
+            1.55
+          ],
+          "note": "greengrocer counter + stock"
+        },
+        {
+          "type": "box",
+          "center": [
+            0,
+            0.55,
+            0.25
+          ],
+          "size": [
+            2.7,
+            1.1,
+            1.55
+          ],
+          "note": "clothier counter + stock"
+        },
+        {
+          "type": "box",
+          "center": [
+            3.15,
+            0.55,
+            0.25
+          ],
+          "size": [
+            2.7,
+            1.1,
+            1.55
+          ],
+          "note": "baker counter + stock"
+        },
+        {
+          "type": "box",
+          "center": [
+            -3.15,
+            1.45,
+            -0.82
+          ],
+          "size": [
+            2.8,
+            2.9,
+            0.32
+          ],
+          "note": "greengrocer back frame"
+        },
+        {
+          "type": "box",
+          "center": [
+            0,
+            1.45,
+            -0.82
+          ],
+          "size": [
+            2.8,
+            2.9,
+            0.32
+          ],
+          "note": "clothier back frame"
+        },
+        {
+          "type": "box",
+          "center": [
+            3.15,
+            1.45,
+            -0.82
+          ],
+          "size": [
+            2.8,
+            2.9,
+            0.32
+          ],
+          "note": "baker back frame"
+        }
+      ]
+    },
+    "damaged": {
+      "scene": "res://assets/models/pairs/b2-work-b/market_stalls/market_stalls_damaged.tscn",
+      "glb_lod0": "res://assets/models/pairs/b2-work-b/market_stalls/market_stalls_damaged_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/b2-work-b/market_stalls/market_stalls_damaged_lod1.glb",
+      "lod1_begin_distance_m": 45,
+      "triangles_lod0": 11860,
+      "triangles_lod1": 2492,
+      "bounds_min": [
+        -5.228,
+        0,
+        -1.109
+      ],
+      "bounds_max": [
+        5.062,
+        2.96,
+        1.7
+      ],
+      "size": [
+        10.29,
+        2.96,
+        2.81
+      ],
+      "height": 2.96,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            -3.15,
+            0.5,
+            0.3
+          ],
+          "size": [
+            2.7,
+            1,
+            1.5
+          ],
+          "note": "greengrocer counter (damaged)"
+        },
+        {
+          "type": "box",
+          "center": [
+            0,
+            0.5,
+            0.3
+          ],
+          "size": [
+            2.7,
+            1,
+            1.5
+          ],
+          "note": "clothier collapsed counter"
+        },
+        {
+          "type": "box",
+          "center": [
+            3.15,
+            0.5,
+            0.3
+          ],
+          "size": [
+            2.7,
+            1,
+            1.5
+          ],
+          "note": "baker counter (damaged)"
+        },
+        {
+          "type": "box",
+          "center": [
+            -3.15,
+            1.45,
+            -0.82
+          ],
+          "size": [
+            2.8,
+            2.9,
+            0.32
+          ],
+          "note": "greengrocer back frame"
+        },
+        {
+          "type": "box",
+          "center": [
+            0,
+            1.45,
+            -0.82
+          ],
+          "size": [
+            2.8,
+            2.9,
+            0.32
+          ],
+          "note": "clothier back frame"
+        },
+        {
+          "type": "box",
+          "center": [
+            3.15,
+            1.45,
+            -0.82
+          ],
+          "size": [
+            2.8,
+            2.9,
+            0.32
+          ],
+          "note": "baker back frame"
+        }
+      ]
+    },
+    "destroyed": {
+      "scene": "res://assets/models/pairs/b2-work-b/market_stalls/market_stalls_destroyed.tscn",
+      "glb_lod0": "res://assets/models/pairs/b2-work-b/market_stalls/market_stalls_destroyed_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/b2-work-b/market_stalls/market_stalls_destroyed_lod1.glb",
+      "lod1_begin_distance_m": 45,
+      "triangles_lod0": 5304,
+      "triangles_lod1": 1324,
+      "bounds_min": [
+        -5.154,
+        0,
+        -1.35
+      ],
+      "bounds_max": [
+        5.018,
+        1.85,
+        1.9
+      ],
+      "size": [
+        10.17,
+        1.85,
+        3.25
+      ],
+      "height": 1.85,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            -3.15,
+            0.4,
+            0.3
+          ],
+          "size": [
+            2.7,
+            0.8,
+            1.7
+          ],
+          "note": "greengrocer broken counter + debris"
+        },
+        {
+          "type": "box",
+          "center": [
+            0,
+            0.4,
+            0.3
+          ],
+          "size": [
+            2.7,
+            0.8,
+            1.7
+          ],
+          "note": "clothier broken counter + debris"
+        },
+        {
+          "type": "box",
+          "center": [
+            3.15,
+            0.4,
+            0.3
+          ],
+          "size": [
+            2.7,
+            0.8,
+            1.7
+          ],
+          "note": "baker broken counter + debris"
+        },
+        {
+          "type": "box",
+          "center": [
+            0,
+            0.5,
+            -0.85
+          ],
+          "size": [
+            2.8,
+            1,
+            0.4
+          ],
+          "note": "fallen back beams"
+        }
+      ]
+    }
+  },
+  "lod": {
+    "far_lod_begin_distance_m": 45,
+    "method": "authored LOD1 (bevelled boxes -> plain boxes, detail dropped, heavy kit parts swapped) packed with gltfpack -noq -kn -km -si 1.0",
+    "swap": "LOD1 node visibility_range_begin in the .tscn"
+  },
+  "palette_note": "three colour identities: green/cream + gold (greengrocer), crimson/gold/cream + teal/plum/rose hanging cloths (clothier), blue/cream + rose (baker); warm timber, wicker, burlap",
+  "states_note": "combined market row asset (3 stalls). intact: all stalls dressed. under_construction: stall 0 frame + half awning + bare counter, stall 1 posts + back beam, stall 2 pad stones + timber stack, cloth rolls on ground. damaged: torn/fallen awnings, leaning posts, broken counters, goods on the ground. destroyed: charred post stubs, collapsed counters, torn striped cloths + banners on the ground, scattered produce/bread, ash + rubble."
+}
