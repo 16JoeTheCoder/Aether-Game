@@ -1,0 +1,210 @@
+{
+  "asset_id": "driftwood_debris",
+  "ok": true,
+  "checks": [
+    {
+      "ok": true,
+      "msg": "driftwood_debris_lod0: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris_lod1: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: LOD0 triangles 2098 <= budget 3000"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: metadata lod0_triangles 2098 matches GLB 2098"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: metadata lod1_triangles 520 matches GLB 520"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: far LOD lighter (520 vs 2098, <=80%)"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: material count 1 (single vcol material)"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: roughness in 0.68..0.85 (0.8)"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: metallic 0 (matte)"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: white base factor, untextured"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: zero textures/images/samplers"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: world_vcol roughness 0.8, no emissive"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: pure vcol — no emissive material"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: metadata materials list matches"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: geometry straddles the waterline (y -0.69 .. +0.78)"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: submerged depth 0.69 m >= 0.4 m"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: submerged depth 0.69 m <= 4.4 m seabed guard"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: height above water +0.78 m >= 0.5 m"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: metadata units/pivot state the waterline convention"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: footprint centred on pivot (centre 0.25, 0.26; size 5.3 x 4.3)"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: metadata waterline_y === 0"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: metadata submerged_depth_m 0.69 matches GLB 0.69"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: metadata height_above_water_m 0.78 matches GLB 0.78"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: metadata footprint width/depth positive"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: metadata footprint 4.6 x 4.3 tracks GLB 5.3 x 4.3"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: LOD1 still spans the waterline (y -0.69 .. +0.64)"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: metadata id/kind (water_prop)"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: metadata name"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: region_tag 'any' valid"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: region_tag is any"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: metadata silhouette_note"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: metadata waterline_story"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: metadata colliders_note"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: metadata placement mentions WATER_Y"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: metadata res:// paths"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: colliders 3 in [2, 5]"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: colliders are labelled boxes"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: colliders stay in range and reach above water"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: colliders sit inside the footprint"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: scene instances LOD0 and LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: scene sets LOD1 visibility_range_begin"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: scene has 3 box colliders (3 shapes / 3 nodes)"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: scene res:// paths correct"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: scene load_steps matches collider count"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: layer-1 lod0 present"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: layer-1 lod1 present"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: layer-1 scene present"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: layer-1 meta present"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: godot meta present"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: godot lod0 import present"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: godot lod1 import present"
+    }
+  ]
+}
