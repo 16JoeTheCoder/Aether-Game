@@ -1,0 +1,82 @@
+{
+  "asset_id": "sky_aurora_arc",
+  "name": "Sky Aurora Arc",
+  "kind": "sky_prop",
+  "sky_role": "aurora",
+  "units": "metres, +Y up, +Z = front (viewer-facing side)",
+  "pivot": "visual centre (0, 0, 0)",
+  "scene": "res://assets/models/pairs/f3-sky/sky_aurora_arc/sky_aurora_arc.tscn",
+  "glb_lod0": "res://assets/models/pairs/f3-sky/sky_aurora_arc/sky_aurora_arc_lod0.glb",
+  "glb_lod1": "res://assets/models/pairs/f3-sky/sky_aurora_arc/sky_aurora_arc_lod1.glb",
+  "lod1_begin_distance_m": 240,
+  "lod0_triangles": 3014,
+  "lod1_triangles": 656,
+  "triangle_budget_lod0": 4000,
+  "triangle_budget_lod1": 1800,
+  "bounds_min": [
+    -12.727,
+    -11.706,
+    -3.603
+  ],
+  "bounds_max": [
+    13.355,
+    9.834,
+    3.04
+  ],
+  "size": [
+    26.08,
+    21.54,
+    6.64
+  ],
+  "footprint": {
+    "width": 26.08,
+    "depth": 6.64,
+    "height": 21.54
+  },
+  "materials": [
+    "sky_vcol",
+    "sky_glow"
+  ],
+  "glow_emissive_factor": [
+    0.42,
+    0.95,
+    0.88
+  ],
+  "glow_material": "sky_glow",
+  "glow_triangles_lod0": 380,
+  "colliders": [],
+  "usage_note": "Aurora arc: a 24 m wide arch of five faceted light curtains (teal-mint → cyan → violet) with serrated hems, vertical ray fins, two emissive accent ribbons and drifting star glints.",
+  "placement": {
+    "distance_m": [
+      110,
+      340
+    ],
+    "scale": [
+      0.8,
+      2.6
+    ],
+    "height_m": [
+      110,
+      260
+    ],
+    "rotation_note": "Arch plane is XY facing +Z; the curtain hems hang toward the horizon when placed upright."
+  },
+  "mood_palette": {
+    "best": [
+      "arcane",
+      "storm",
+      "lowg",
+      "cataclysm"
+    ],
+    "ok": [
+      "golden",
+      "fractured",
+      "blood",
+      "ash"
+    ],
+    "note": "Mint/cyan/violet curtains pop against dark storm/arcane skies and still read in golden as a high-altitude banner."
+  },
+  "silhouette_note": "Rainbow-like arch of layered pleated curtains, bright emissive hems, icicle fringes and scattered glints.",
+  "lod_note": "LOD0: 5 curtains x 30 arc stations x 3 tiers + ray fins + 2 glow ribbons + 14 glints. LOD1: 3 curtains x 14 stations, 1 glow ribbon, 6 glints.",
+  "palette_note": "Palette is authored for golden → fractured → storm/cataclysm; check per-asset fit in SKY_OBJECTS.md."
+}
