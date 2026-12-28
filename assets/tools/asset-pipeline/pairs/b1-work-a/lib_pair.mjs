@@ -200,28 +200,36 @@ export function addStone(mesh, rnd, { center, size, color = null, bevel = 0.026,
 /** Rubble pile: stones + jittered rock blobs (+ optional fallen roof tiles). */
 export function addRubblePile(mesh, rnd, { cx, cz, rx, rz, count, yMax = 0.9, big = 0.36, small = 0.12, darken = 0.3, tiles = 0, y0 = 0, palette = PAL, tileCol = null, ash = false }) {
   if (isLod1()) { count = Math.ceil(count * 0.5); tiles = Math.ceil(tiles * 0.5); }
+  const D = clamp01(darken);
   for (let i = 0; i < count; i += 1) {
     const a = rnd() * Math.PI * 2, rr = Math.sqrt(rnd());
     const x = cx + Math.cos(a) * rx * rr, z = cz + Math.sin(a) * rz * rr;
     const mound = Math.max(0.0, 1 - rr) * yMax;
-    const s = small + rnd() * (big - small) * (0.55 + 0.45 * (1 - rr));
+    // size gradation: mostly small chips + a few large blocks
+    const s = small + (big - small) * Math.pow(rnd(), 1.5) * (0.5 + 0.5 * (1 - rr));
+    const sizeT = (s - small) / Math.max(1e-3, big - small);
     const y = y0 + mound * 0.55 + s * 0.35;
-    if (rnd() < 0.62) addStone(mesh, rnd, { center: [x, y, z], size: [s * (0.8 + rnd() * 0.5), s * (0.55 + rnd() * 0.35), s * (0.7 + rnd() * 0.5)], rotY: rnd() * 180, tiltX: (rnd() - 0.5) * 30, tiltZ: (rnd() - 0.5) * 30, darken, palette });
+    // graded sooty rubble: dark/mid stone base, charred chunks, size-correlated tone
+    let c = mixc(pick(palette.stone, rnd()), palette.stoneDark, 0.52 + rnd() * 0.36);
+    if (rnd() < 0.28) c = mixc(c, palette.charMid, 0.5 + 0.3 * rnd());
+    c = mixc(c, palette.char, 0.16 + D * (0.45 + 0.35 * rnd()));
+    c = scalec(c, 0.7 + 0.22 * sizeT + 0.12 * rnd());
+    if (rnd() < 0.12) c = mixc(c, palette.ash, 0.4);
+    if (rnd() < 0.62) addStone(mesh, rnd, { center: [x, y, z], size: [s * (0.8 + rnd() * 0.5), s * (0.55 + rnd() * 0.35), s * (0.7 + rnd() * 0.5)], rotY: rnd() * 180, tiltX: (rnd() - 0.5) * 30, tiltZ: (rnd() - 0.5) * 30, color: c, palette, darken: 0 });
     else {
-      const c = mixc(vary(rnd() < 0.5 ? palette.stone[0] : palette.stone[2], rnd, 0.1), palette.char, darken * 0.6);
-      addBlob(mesh, { center: [x, y, z], radii: [s * 0.62, s * 0.4, s * 0.55], seg: 7, rings: 4, rot: [rnd() * 40, rnd() * 180, rnd() * 40], color: c, colorFn: (p, n) => scalec(c, 0.8 + 0.3 * clamp01(n[1] * 0.5 + 0.5)), jitter: () => 0.82 + rnd() * 0.34 });
+      addBlob(mesh, { center: [x, y, z], radii: [s * 0.62, s * 0.4, s * 0.55], seg: 7, rings: 4, rot: [rnd() * 40, rnd() * 180, rnd() * 40], color: c, colorFn: (p, n) => scalec(c, 0.78 + 0.3 * clamp01(n[1] * 0.5 + 0.5)), jitter: () => 0.82 + rnd() * 0.34 });
     }
   }
   for (let i = 0; i < tiles; i += 1) {
     const a = rnd() * Math.PI * 2, rr = Math.sqrt(rnd());
     const x = cx + Math.cos(a) * rx * 1.15 * rr, z = cz + Math.sin(a) * rz * 1.15 * rr;
-    const c = vary(rnd() < 0.4 ? palette.roofTileDark : palette.roofTile, rnd, 0.12);
-    addBox(mesh, { center: [x, y0 + 0.05 + rnd() * 0.08, z], size: [0.2 + rnd() * 0.08, 0.07, 0.24 + rnd() * 0.08], bevel: 0.028, color: mixc(c, palette.soot, rnd() * 0.45), basis: eulerBasis([(rnd() - 0.5) * 40, rnd() * 180, (rnd() - 0.5) * 40]) });
+    const c = vary(rnd() < 0.55 ? palette.roofTileDark : palette.roofTile, rnd, 0.12);
+    addBox(mesh, { center: [x, y0 + 0.05 + rnd() * 0.08, z], size: [0.2 + rnd() * 0.08, 0.07, 0.24 + rnd() * 0.08], bevel: 0.028, color: mixc(c, palette.soot, 0.22 + rnd() * 0.45), edgeColor: clampc(scalec(c, 0.9)), basis: eulerBasis([(rnd() - 0.5) * 40, rnd() * 180, (rnd() - 0.5) * 40]) });
   }
   if (ash && !isLod1()) {
     for (let i = 0; i < 4; i += 1) {
       const a = rnd() * Math.PI * 2, rr = Math.sqrt(rnd()) * 0.7;
-      const c = mixc(palette.ash, palette.soot, rnd() * 0.5);
+      const c = mixc(palette.ash, palette.soot, rnd() * 0.6);
       addBlob(mesh, { center: [cx + Math.cos(a) * rx * rr, y0 + 0.045, cz + Math.sin(a) * rz * rr], radii: [rx * (0.35 + rnd() * 0.25), 0.03, rz * (0.3 + rnd() * 0.2)], seg: 7, rings: 3, color: c });
     }
   }

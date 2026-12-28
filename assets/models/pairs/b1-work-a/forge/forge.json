@@ -61,8 +61,8 @@
       "glb_lod0": "res://assets/models/pairs/b1-work-a/forge/forge_under_construction_lod0.glb",
       "glb_lod1": "res://assets/models/pairs/b1-work-a/forge/forge_under_construction_lod1.glb",
       "lod1_begin_distance_m": 45,
-      "triangles_lod0": 9552,
-      "triangles_lod1": 3628,
+      "triangles_lod0": 9554,
+      "triangles_lod1": 3620,
       "bounds_min": [
         -4.832,
         0,
@@ -272,9 +272,9 @@
       "triangles_lod0": 14947,
       "triangles_lod1": 5340,
       "bounds_min": [
-        -5.018,
+        -5.068,
         0,
-        -3.353
+        -3.285
       ],
       "bounds_max": [
         5.067,
@@ -282,9 +282,9 @@
         3.555
       ],
       "size": [
-        10.08,
+        10.14,
         9.54,
-        6.91
+        6.84
       ],
       "height": 9.54,
       "colliders": [
@@ -386,8 +386,8 @@
       "glb_lod0": "res://assets/models/pairs/b1-work-a/forge/forge_destroyed_lod0.glb",
       "glb_lod1": "res://assets/models/pairs/b1-work-a/forge/forge_destroyed_lod1.glb",
       "lod1_begin_distance_m": 45,
-      "triangles_lod0": 12469,
-      "triangles_lod1": 3841,
+      "triangles_lod0": 13261,
+      "triangles_lod1": 3909,
       "bounds_min": [
         -4.669,
         0,
@@ -395,15 +395,15 @@
       ],
       "bounds_max": [
         4.896,
-        5.577,
+        5.922,
         3.722
       ],
       "size": [
         9.57,
-        5.58,
+        5.92,
         6.07
       ],
-      "height": 5.58,
+      "height": 5.92,
       "colliders": [
         {
           "type": "box",
