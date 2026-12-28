@@ -1,0 +1,214 @@
+{
+  "asset_id": "shipwreck_boat",
+  "ok": true,
+  "checks": [
+    {
+      "ok": true,
+      "msg": "shipwreck_boat_lod0: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat_lod1: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: LOD0 triangles 7777 <= budget 8000"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: metadata lod0_triangles 7777 matches GLB 7777"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: metadata lod1_triangles 1266 matches GLB 1266"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: LOD1 triangles 1266 <= LOD1 budget 2500"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: far LOD lighter (1266 vs 7777, <=80%)"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: material count 1 (single vcol material)"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: roughness in 0.68..0.85 (0.8)"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: metallic 0 (matte)"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: white base factor, untextured"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: zero textures/images/samplers"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: world_vcol roughness 0.8, no emissive"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: pure vcol — no emissive material"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: metadata materials list matches"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: geometry straddles the waterline (y -1.79 .. +3.34)"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: submerged depth 1.79 m >= 1.2 m"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: submerged depth 1.79 m <= 4.4 m seabed guard"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: height above water +3.34 m >= 2.5 m"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: metadata units/pivot state the waterline convention"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: footprint centred on pivot (centre -0.21, 0.38; size 9.6 x 5.4)"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: metadata waterline_y === 0"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: metadata submerged_depth_m 1.79 matches GLB 1.79"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: metadata height_above_water_m 3.34 matches GLB 3.34"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: metadata footprint width/depth positive"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: metadata footprint 11.4 x 6.4 tracks GLB 9.6 x 5.4"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: LOD1 still spans the waterline (y -1.60 .. +3.34)"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: metadata id/kind (water_prop)"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: metadata name"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: region_tag 'SUNLIT_WILDS' valid"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: region_tag is SUNLIT_WILDS"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: metadata silhouette_note"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: metadata waterline_story"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: metadata colliders_note"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: metadata placement mentions WATER_Y"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: metadata res:// paths"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: colliders 6 in [5, 8]"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: colliders are labelled boxes"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: colliders stay in range and reach above water"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: colliders sit inside the footprint"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: scene instances LOD0 and LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: scene sets LOD1 visibility_range_begin"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: scene has 6 box colliders (6 shapes / 6 nodes)"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: scene res:// paths correct"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: scene load_steps matches collider count"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: layer-1 lod0 present"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: layer-1 lod1 present"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: layer-1 scene present"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: layer-1 meta present"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: godot meta present"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: godot lod0 import present"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: godot lod1 import present"
+    }
+  ]
+}
