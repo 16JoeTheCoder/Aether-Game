@@ -1,0 +1,432 @@
+{
+  "asset_id": "wolf_mutated",
+  "ok": true,
+  "stats": {
+    "lod0": {
+      "triangles": 3948,
+      "body": 3778,
+      "glow": 170,
+      "attachments_and_caps": 1986,
+      "materials": 2,
+      "primitives": 2,
+      "joints": 51,
+      "clips": [
+        "idle@3.333333",
+        "run@0.566667",
+        "pounce@0.933333",
+        "hit@0.666667",
+        "death@1.066667",
+        "stalk@1.066667",
+        "charge@0.566667",
+        "howl@3.2",
+        "knockdown@1.6"
+      ],
+      "bounds_min": [
+        -0.382,
+        -0.006,
+        -1.855
+      ],
+      "bounds_max": [
+        0.382,
+        1.656,
+        1.588
+      ],
+      "size_m": [
+        0.764,
+        1.662,
+        3.443
+      ],
+      "kb": 1837.9
+    },
+    "lod1": {
+      "triangles": 1953,
+      "materials": 2,
+      "clips": 9,
+      "kb": 366.2
+    },
+    "limbs": {
+      "triangles": 2492,
+      "nodes": 6,
+      "kb": 416.3
+    },
+    "dismembered_proof": {
+      "triangles": 4428,
+      "meshes": 7,
+      "kb": 696.3
+    }
+  },
+  "checks": [
+    {
+      "ok": true,
+      "msg": "wolf_mutated: metadata id/kind/stage 1"
+    },
+    {
+      "ok": true,
+      "msg": "wolf_mutated: region_tag temperate_village"
+    },
+    {
+      "ok": true,
+      "msg": "wolf_mutated: colliders 7"
+    },
+    {
+      "ok": true,
+      "msg": "wolf_mutated_lod0: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "wolf_mutated_lod1: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "wolf_mutated: triangles 3948 <= 15000"
+    },
+    {
+      "ok": true,
+      "msg": "wolf_mutated: material count 2 <= 2 (body vcol + emissive glow)"
+    },
+    {
+      "ok": true,
+      "msg": "wolf_mutated: roughness 0.78,0.6 (matte; emissive accent 0.6)"
+    },
+    {
+      "ok": true,
+      "msg": "wolf_mutated: one skin (1)"
+    },
+    {
+      "ok": true,
+      "msg": "wolf_mutated: keeps the pack's 51-joint skeleton in source order (51 joints)"
+    },
+    {
+      "ok": true,
+      "msg": "wolf_mutated: texture-free (vcol + emissive factor only)"
+    },
+    {
+      "ok": true,
+      "msg": "wolf_mutated: clip 'idle' present (3.333333s, 153 channels)"
+    },
+    {
+      "ok": true,
+      "msg": "wolf_mutated: clip 'idle' metadata duration 3.333 matches GLB 3.333333"
+    },
+    {
+      "ok": true,
+      "msg": "wolf_mutated: clip 'stalk' present (1.066667s, 153 channels)"
+    },
+    {
+      "ok": true,
+      "msg": "wolf_mutated: clip 'stalk' metadata duration 1.067 matches GLB 1.066667"
+    },
+    {
+      "ok": true,
+      "msg": "wolf_mutated: clip 'run' present (0.566667s, 153 channels)"
+    },
+    {
+      "ok": true,
+      "msg": "wolf_mutated: clip 'run' metadata duration 0.567 matches GLB 0.566667"
+    },
+    {
+      "ok": true,
+      "msg": "wolf_mutated: clip 'howl' present (3.2s, 153 channels)"
+    },
+    {
+      "ok": true,
+      "msg": "wolf_mutated: clip 'howl' metadata duration 3.2 matches GLB 3.2"
+    },
+    {
+      "ok": true,
+      "msg": "wolf_mutated: clip 'charge' present (0.566667s, 153 channels)"
+    },
+    {
+      "ok": true,
+      "msg": "wolf_mutated: clip 'charge' metadata duration 0.567 matches GLB 0.566667"
+    },
+    {
+      "ok": true,
+      "msg": "wolf_mutated: clip 'pounce' present (0.933333s, 153 channels)"
+    },
+    {
+      "ok": true,
+      "msg": "wolf_mutated: clip 'pounce' metadata duration 0.933 matches GLB 0.933333"
+    },
+    {
+      "ok": true,
+      "msg": "wolf_mutated: clip 'hit' present (0.666667s, 153 channels)"
+    },
+    {
+      "ok": true,
+      "msg": "wolf_mutated: clip 'hit' metadata duration 0.667 matches GLB 0.666667"
+    },
+    {
+      "ok": true,
+      "msg": "wolf_mutated: clip 'knockdown' present (1.6s, 153 channels)"
+    },
+    {
+      "ok": true,
+      "msg": "wolf_mutated: clip 'knockdown' metadata duration 1.6 matches GLB 1.6"
+    },
+    {
+      "ok": true,
+      "msg": "wolf_mutated: clip 'death' present (1.066667s, 153 channels)"
+    },
+    {
+      "ok": true,
+      "msg": "wolf_mutated: clip 'death' metadata duration 1.067 matches GLB 1.066667"
+    },
+    {
+      "ok": true,
+      "msg": "wolf_mutated: exactly the 9 gameplay clips (9)"
+    },
+    {
+      "ok": true,
+      "msg": "wolf_mutated: pivot at ground (min y -0.006)"
+    },
+    {
+      "ok": true,
+      "msg": "wolf_mutated: size 0.76 x 1.66 x 3.44 m (w x h x l; expect ~0.76 [body 0.66 + shoulder crystals] x 1.66 x 3.44)"
+    },
+    {
+      "ok": true,
+      "msg": "wolf_mutated: metadata footprint 0.76 x 1.66 x 3.44 matches GLB bounds"
+    },
+    {
+      "ok": true,
+      "msg": "wolf_mutated: metadata triangle count 3948 matches GLB 3948"
+    },
+    {
+      "ok": true,
+      "msg": "wolf_mutated: material path recorded (custom vertex-colour GLB (profile vcol) + one emissive accent material)"
+    },
+    {
+      "ok": true,
+      "msg": "wolf_mutated: shrink scale 0.02"
+    },
+    {
+      "ok": true,
+      "msg": "wolf_mutated: cut table head -> Neck3 (cap on Neck2)"
+    },
+    {
+      "ok": true,
+      "msg": "wolf_mutated: limb head triangles 678, chain collapse 0.0743 m, IK speck 0 m"
+    },
+    {
+      "ok": true,
+      "msg": "wolf_mutated: limb head socket 0,1.245,0.969"
+    },
+    {
+      "ok": true,
+      "msg": "wolf_mutated: cut table tail -> Tail1 (cap on Back)"
+    },
+    {
+      "ok": true,
+      "msg": "wolf_mutated: limb tail triangles 518, chain collapse 0.1169 m, IK speck 0 m"
+    },
+    {
+      "ok": true,
+      "msg": "wolf_mutated: limb tail socket 0,1.158,-0.501"
+    },
+    {
+      "ok": true,
+      "msg": "wolf_mutated: cut table leg_front_l -> FrontShoulder.L+IKFrontLeg.L (cap on Torso2)"
+    },
+    {
+      "ok": true,
+      "msg": "wolf_mutated: limb leg_front_l triangles 330, chain collapse 0.151 m, IK speck 0.1066 m"
+    },
+    {
+      "ok": true,
+      "msg": "wolf_mutated: limb leg_front_l socket 0.138,0.896,0.585"
+    },
+    {
+      "ok": true,
+      "msg": "wolf_mutated: cut table leg_front_r -> FrontShoulder.R+IKFrontLeg.R (cap on Torso2)"
+    },
+    {
+      "ok": true,
+      "msg": "wolf_mutated: limb leg_front_r triangles 326, chain collapse 0.1059 m, IK speck 0.1066 m"
+    },
+    {
+      "ok": true,
+      "msg": "wolf_mutated: limb leg_front_r socket -0.138,0.896,0.585"
+    },
+    {
+      "ok": true,
+      "msg": "wolf_mutated: cut table leg_back_l -> BackShoulder.L+IKBackLeg.L (cap on Back)"
+    },
+    {
+      "ok": true,
+      "msg": "wolf_mutated: limb leg_back_l triangles 320, chain collapse 0.181 m, IK speck 0.2111 m"
+    },
+    {
+      "ok": true,
+      "msg": "wolf_mutated: limb leg_back_l socket 0.133,1.084,-0.377"
+    },
+    {
+      "ok": true,
+      "msg": "wolf_mutated: cut table leg_back_r -> BackShoulder.R+IKBackLeg.R (cap on Back)"
+    },
+    {
+      "ok": true,
+      "msg": "wolf_mutated: limb leg_back_r triangles 320, chain collapse 0.181 m, IK speck 0.2111 m"
+    },
+    {
+      "ok": true,
+      "msg": "wolf_mutated: limb leg_back_r socket -0.133,1.084,-0.377"
+    },
+    {
+      "ok": true,
+      "msg": "wolf_mutated: far LOD lighter (1953 < 3948)"
+    },
+    {
+      "ok": true,
+      "msg": "wolf_mutated: LOD1 keeps the 51-joint skin"
+    },
+    {
+      "ok": true,
+      "msg": "wolf_mutated: LOD1 keeps all 9 clips (9)"
+    },
+    {
+      "ok": true,
+      "msg": "wolf_mutated: LOD1 height 1.66 m"
+    },
+    {
+      "ok": true,
+      "msg": "wolf_mutated: metadata LOD1 triangle count matches (1953)"
+    },
+    {
+      "ok": true,
+      "msg": "wolf_mutated: scene exists res://assets/models/pairs/gate/wolf_mutated/wolf_mutated.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "wolf_mutated: scene instances LOD0 + LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "wolf_mutated: scene LOD1 starts at 38 m"
+    },
+    {
+      "ok": true,
+      "msg": "wolf_mutated: scene has 7 box colliders (metadata 7)"
+    },
+    {
+      "ok": true,
+      "msg": "wolf_mutated: colliders well formed"
+    },
+    {
+      "ok": true,
+      "msg": "wolf_mutated_limbs: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "wolf_mutated_limbs: 6 limb mesh nodes (6)"
+    },
+    {
+      "ok": true,
+      "msg": "wolf_mutated_limbs: limb_head present"
+    },
+    {
+      "ok": true,
+      "msg": "wolf_mutated_limbs: limb_tail present"
+    },
+    {
+      "ok": true,
+      "msg": "wolf_mutated_limbs: limb_leg_front_l present"
+    },
+    {
+      "ok": true,
+      "msg": "wolf_mutated_limbs: limb_leg_front_r present"
+    },
+    {
+      "ok": true,
+      "msg": "wolf_mutated_limbs: limb_leg_back_l present"
+    },
+    {
+      "ok": true,
+      "msg": "wolf_mutated_limbs: limb_leg_back_r present"
+    },
+    {
+      "ok": true,
+      "msg": "wolf_mutated_limbs: triangles 2492 match cut table sum"
+    },
+    {
+      "ok": true,
+      "msg": "wolf_mutated_limbs: every limb origin sits inside its geometry (pivot at cut socket) head:[-0.29,-0.30,-0.18]..[0.29,0.41,0.62] tail:[-0.23,-0.28,-1.35]..[0.23,0.26,0.04] leg_front_l:[-0.25,-0.90,-0.29]..[0.24,0.28,0.33] leg_front_r:[-0.24,-0.90,-0.29]..[0.14,0.28,0.33] leg_back_l:[-0.13,-1.09,-0.45]..[0.18,0.19,0.37] leg_back_r:[-0.18,-1.09,-0.45]..[0.13,0.19,0.37]"
+    },
+    {
+      "ok": true,
+      "msg": "wolf_mutated_dismembered: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "wolf_mutated_dismembered: body + 6 limbs (7 meshes)"
+    },
+    {
+      "ok": true,
+      "msg": "wolf_mutated_dismembered: grounded (min y 0.020)"
+    },
+    {
+      "ok": true,
+      "msg": "wolf_mutated: render wolf_mutated_idle_quad.png is a valid PNG (1280x800)"
+    },
+    {
+      "ok": true,
+      "msg": "wolf_mutated: render wolf_mutated_idle_iso.png is a valid PNG (1280x800)"
+    },
+    {
+      "ok": true,
+      "msg": "wolf_mutated: render wolf_mutated_lod1_quad.png is a valid PNG (1280x800)"
+    },
+    {
+      "ok": true,
+      "msg": "wolf_mutated: render wolf_mutated_dismembered_quad.png is a valid PNG (1280x800)"
+    },
+    {
+      "ok": true,
+      "msg": "wolf_mutated: render wolf_mutated_dismembered_iso.png is a valid PNG (1280x800)"
+    },
+    {
+      "ok": true,
+      "msg": "wolf_mutated: render wolf_mutated_limbs_quad.png is a valid PNG (1280x800)"
+    },
+    {
+      "ok": true,
+      "msg": "wolf_mutated/idle: render wolf_clip_idle_strip.png is a valid PNG (2130x266)"
+    },
+    {
+      "ok": true,
+      "msg": "wolf_mutated/stalk: render wolf_clip_stalk_strip.png is a valid PNG (2130x266)"
+    },
+    {
+      "ok": true,
+      "msg": "wolf_mutated/run: render wolf_clip_run_strip.png is a valid PNG (2130x266)"
+    },
+    {
+      "ok": true,
+      "msg": "wolf_mutated/howl: render wolf_clip_howl_strip.png is a valid PNG (2130x266)"
+    },
+    {
+      "ok": true,
+      "msg": "wolf_mutated/charge: render wolf_clip_charge_strip.png is a valid PNG (2130x266)"
+    },
+    {
+      "ok": true,
+      "msg": "wolf_mutated/pounce: render wolf_clip_pounce_strip.png is a valid PNG (2130x266)"
+    },
+    {
+      "ok": true,
+      "msg": "wolf_mutated/hit: render wolf_clip_hit_strip.png is a valid PNG (2130x266)"
+    },
+    {
+      "ok": true,
+      "msg": "wolf_mutated/knockdown: render wolf_clip_knockdown_strip.png is a valid PNG (2130x266)"
+    },
+    {
+      "ok": true,
+      "msg": "wolf_mutated/death: render wolf_clip_death_strip.png is a valid PNG (2130x266)"
+    },
+    {
+      "ok": true,
+      "msg": "house_01/lod1: render house_01_intact_lod1_iso.png is a valid PNG (1280x800)"
+    }
+  ]
+}

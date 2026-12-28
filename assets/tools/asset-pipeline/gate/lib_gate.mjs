@@ -139,6 +139,8 @@ export const vlen = (a) => Math.hypot(a[0], a[1], a[2]);
 export const vnorm = (a) => { const l = vlen(a) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
 export const vlerp = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
 export const DEG = Math.PI / 180;
+/** Far-LOD mode: primitives drop bevels and halve their segment counts (set by the gate builders). */
+export const LOD = { simple: false };
 
 export function rng(seed) {
   let s = seed >>> 0;
@@ -208,7 +210,7 @@ export function boxCorners(center, half, basis = [[1, 0, 0], [0, 1, 0], [0, 0, 1
  */
 export function addBox(mesh, { center = [0, 0, 0], size, bevel = 0.02, color, edgeColor = null, basis = [[1, 0, 0], [0, 1, 0], [0, 0, 1]], colorFn = null, skipBottom = false }) {
   const half = size.map((s) => s / 2);
-  const b = Math.min(bevel, ...half.map((x) => x * 0.45));
+  const b = LOD.simple ? 0 : Math.min(bevel, ...half.map((x) => x * 0.45));
   const at = (x, y, z) => vadd(center, vadd(vmul(basis[0], x), vadd(vmul(basis[1], y), vmul(basis[2], z))));
   const V = (v) => at(v[0], v[1], v[2]);
   // point near corner (signs sx,sy,sz) lying on the face whose normal axis is `on` (full extent there)
@@ -266,6 +268,7 @@ export function addBeam(mesh, { from, to, width, height, bevel = 0.015, color, e
 
 /** Cone / spike (faceted), base center `at`, tip `at + dir*len`, base radius r. */
 export function addSpike(mesh, { at, dir, len, r, sides = 6, color, tipColor = null, basisRef = null, cap = true, phase = 0 }) {
+  if (LOD.simple) sides = Math.min(4, sides);
   const w = vnorm(dir);
   const ref = basisRef ?? (Math.abs(w[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0]);
   const u = vnorm(vcross(ref, w)); const v = vcross(w, u);
@@ -280,6 +283,7 @@ export function addSpike(mesh, { at, dir, len, r, sides = 6, color, tipColor = n
 
 /** Faceted ellipsoid / rock (lat-long). Flat-shaded. `colorFn(x,y,z,n)` optional. `jitter(x,y,z)` optional radius jitter. */
 export function addBlob(mesh, { center = [0, 0, 0], radii, seg = 8, rings = 5, color, colorFn = null, rot = [0, 0, 0], floor = null, jitter = null }) {
+  if (LOD.simple) { seg = Math.max(4, Math.round(seg / 2)); rings = Math.max(2, Math.round(rings / 2)); }
   const M = eulerBasis(rot);
   const R = Array.isArray(radii) ? radii : [radii, radii, radii];
   const pt = (i, j) => {
@@ -313,6 +317,7 @@ export function addBlob(mesh, { center = [0, 0, 0], radii, seg = 8, rings = 5, c
  * `sides` facets with alternating bright/dark colours (cut-crystal read). Returns nothing.
  */
 export function addCrystal(mesh, { at, dir, len, r, sides = 6, colors, phase = 0, taper = 0.62, baseLen = 0.0, twist = 0 }) {
+  if (LOD.simple) sides = Math.min(4, sides);
   const w = vnorm(dir);
   const ref = Math.abs(w[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0];
   const u = vnorm(vcross(ref, w)); const v = vcross(w, u);
@@ -339,6 +344,7 @@ export function addCrystal(mesh, { at, dir, len, r, sides = 6, colors, phase = 0
 
 /** Polyline tube (roof ridge log, beam, rope): rings around each point with parallel transport, flat shaded. */
 export function addTube(mesh, { points, radii, sides = 8, color, colorFn = null, cap = true, phase = 0 }) {
+  if (LOD.simple) sides = Math.min(4, sides);
   const dirs = points.map((p, i) => vnorm(vadd(i > 0 ? vnorm(vsub(p, points[i - 1])) : [0, 0, 0], i + 1 < points.length ? vnorm(vsub(points[i + 1], p)) : [0, 0, 0])));
   let side = null;
   const loops = points.map((p, i) => {

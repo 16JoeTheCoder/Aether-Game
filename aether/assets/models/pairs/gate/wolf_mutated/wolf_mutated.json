@@ -1,0 +1,374 @@
+{
+  "asset_id": "wolf_mutated",
+  "name": "Mutated wolf (stage 1)",
+  "kind": "creature",
+  "stage": 1,
+  "source": "ultimate animal pack/Wolf.gltf (Quaternius, CC0) — original 51-joint skeleton, skin weights and pack clips kept; no retarget, no remesh, no subdivision",
+  "scale_applied": 0.62,
+  "units": "metres, +Y up, forward = +Z",
+  "pivot": "ground between the paws, footprint centre",
+  "footprint": {
+    "width": 0.76,
+    "depth": 3.44,
+    "height": 1.66,
+    "body_width": 0.66,
+    "note": "body 0.66 m wide; shoulder crystals widen the bind-pose box; ear tips 1.66 m; nose-to-tail 3.44 m"
+  },
+  "bounds_min": [
+    -0.382,
+    -0.006,
+    -1.855
+  ],
+  "bounds_max": [
+    0.382,
+    1.656,
+    1.588
+  ],
+  "region_tag": "temperate_village",
+  "material": {
+    "path": "custom vertex-colour GLB (profile vcol) + one emissive accent material",
+    "materials": 2,
+    "note": "primitives: wolf_vcol (body, fur, bone plates, caps) and wolf_glow (crystals + eyes, emissiveFactor [0.28,0.24,0.7])"
+  },
+  "scene": "res://assets/models/pairs/gate/wolf_mutated/wolf_mutated.tscn",
+  "glb_lod0": "res://assets/models/pairs/gate/wolf_mutated/wolf_mutated_lod0.glb",
+  "glb_lod1": "res://assets/models/pairs/gate/wolf_mutated/wolf_mutated_lod1.glb",
+  "lod1_begin_distance_m": 38,
+  "triangles_lod0": 3948,
+  "triangles_body": 3778,
+  "triangles_glow": 170,
+  "triangles_attachments": 1986,
+  "triangles_lod1": 1953,
+  "bones": 51,
+  "colliders": [
+    {
+      "type": "box",
+      "center": [
+        0,
+        0.72,
+        0
+      ],
+      "size": [
+        0.62,
+        0.72,
+        1.5
+      ]
+    },
+    {
+      "type": "box",
+      "center": [
+        0,
+        0.78,
+        -0.62
+      ],
+      "size": [
+        0.58,
+        0.62,
+        0.75
+      ]
+    },
+    {
+      "type": "box",
+      "center": [
+        0,
+        1.24,
+        0.98
+      ],
+      "size": [
+        0.42,
+        0.46,
+        0.62
+      ]
+    },
+    {
+      "type": "box",
+      "center": [
+        0.2,
+        0.3,
+        0.62
+      ],
+      "size": [
+        0.2,
+        0.62,
+        0.3
+      ]
+    },
+    {
+      "type": "box",
+      "center": [
+        -0.2,
+        0.3,
+        0.62
+      ],
+      "size": [
+        0.2,
+        0.62,
+        0.3
+      ]
+    },
+    {
+      "type": "box",
+      "center": [
+        0.22,
+        0.3,
+        -0.62
+      ],
+      "size": [
+        0.2,
+        0.62,
+        0.34
+      ]
+    },
+    {
+      "type": "box",
+      "center": [
+        -0.22,
+        0.3,
+        -0.62
+      ],
+      "size": [
+        0.2,
+        0.62,
+        0.34
+      ]
+    }
+  ],
+  "clips": {
+    "idle": {
+      "source": "Idle",
+      "kind": "reused",
+      "loop": true,
+      "duration": 3.333,
+      "keys": 101
+    },
+    "stalk": {
+      "source": "Walk",
+      "kind": "derived (Walk + lowered head/neck, crouch, low tail)",
+      "loop": true,
+      "duration": 1.067,
+      "keys": 33
+    },
+    "run": {
+      "source": "Gallop",
+      "kind": "reused",
+      "loop": true,
+      "duration": 0.567,
+      "keys": 18
+    },
+    "howl": {
+      "source": "Idle base",
+      "kind": "authored (chest/neck/head skyward curve, tremor hold, settle)",
+      "loop": false,
+      "duration": 3.2,
+      "keys": 97
+    },
+    "charge": {
+      "source": "Gallop",
+      "kind": "derived (Gallop + head low/forward, tail streaming)",
+      "loop": true,
+      "duration": 0.567,
+      "keys": 18
+    },
+    "pounce": {
+      "source": "Gallop_Jump",
+      "kind": "reused",
+      "loop": false,
+      "duration": 0.933,
+      "keys": 29
+    },
+    "hit": {
+      "source": "Idle_HitReact1",
+      "kind": "reused",
+      "loop": false,
+      "duration": 0.667,
+      "keys": 21
+    },
+    "knockdown": {
+      "source": "Death",
+      "kind": "authored from Death (speed x1.45, downed-alive head lift)",
+      "loop": false,
+      "duration": 1.6,
+      "keys": 49
+    },
+    "death": {
+      "source": "Death",
+      "kind": "reused",
+      "loop": false,
+      "duration": 1.067,
+      "keys": 33
+    }
+  },
+  "dismemberment": {
+    "shrink_scale": 0.02,
+    "method": "Scale each limb cut bone (and the IK bones weighted to that limb) to shrink_scale on Skeleton3D; the limb collapses to the cut-bone origin behind a stump cap welded to the parent bone. Spawn the matching static limb from wolf_mutated_limbs.glb at the socket and give it a physics impulse.",
+    "note_godot": "The glTF clips contain scale tracks (value 1) for every joint, so an active AnimationPlayer would overwrite a pose scale set once; set the cut bone scales after animation or disable the scale tracks / remove the limbs via a separate mesh instance if your animation layer cannot be overridden.",
+    "limbs": {
+      "head": {
+        "cut_bones": [
+          "Neck3"
+        ],
+        "parent_bone": "Neck2",
+        "cap_bone": "Neck2",
+        "socket_local": [
+          0,
+          1.245,
+          0.969
+        ],
+        "triangles": 678,
+        "chain_max_collapsed_offset_m": 0.0743,
+        "ik_paw_max_collapsed_offset_m": 0,
+        "ik_paw_speck_center": null,
+        "distance_socket_to_ik_speck_m": 0,
+        "collapsed_verts": 1778,
+        "seam_verts": 16,
+        "cap_radius_m": [
+          0.186,
+          0.158,
+          0.053
+        ]
+      },
+      "tail": {
+        "cut_bones": [
+          "Tail1"
+        ],
+        "parent_bone": "Back",
+        "cap_bone": "Back",
+        "socket_local": [
+          0,
+          1.158,
+          -0.501
+        ],
+        "triangles": 518,
+        "chain_max_collapsed_offset_m": 0.1169,
+        "ik_paw_max_collapsed_offset_m": 0,
+        "ik_paw_speck_center": null,
+        "distance_socket_to_ik_speck_m": 0,
+        "collapsed_verts": 1292,
+        "seam_verts": 22,
+        "cap_radius_m": [
+          0.133,
+          0.127,
+          0.05
+        ]
+      },
+      "leg_front_l": {
+        "cut_bones": [
+          "FrontShoulder.L",
+          "IKFrontLeg.L"
+        ],
+        "parent_bone": "Torso2",
+        "cap_bone": "Torso2",
+        "socket_local": [
+          0.138,
+          0.896,
+          0.585
+        ],
+        "triangles": 330,
+        "chain_max_collapsed_offset_m": 0.151,
+        "ik_paw_max_collapsed_offset_m": 0.1066,
+        "ik_paw_speck_center": [
+          0.203,
+          0.134,
+          0.65
+        ],
+        "distance_socket_to_ik_speck_m": 0.767,
+        "collapsed_verts": 735,
+        "seam_verts": 15,
+        "cap_radius_m": [
+          0.046,
+          0.121,
+          0.115
+        ]
+      },
+      "leg_front_r": {
+        "cut_bones": [
+          "FrontShoulder.R",
+          "IKFrontLeg.R"
+        ],
+        "parent_bone": "Torso2",
+        "cap_bone": "Torso2",
+        "socket_local": [
+          -0.138,
+          0.896,
+          0.585
+        ],
+        "triangles": 326,
+        "chain_max_collapsed_offset_m": 0.1059,
+        "ik_paw_max_collapsed_offset_m": 0.1066,
+        "ik_paw_speck_center": [
+          -0.203,
+          0.134,
+          0.65
+        ],
+        "distance_socket_to_ik_speck_m": 0.767,
+        "collapsed_verts": 720,
+        "seam_verts": 18,
+        "cap_radius_m": [
+          0.046,
+          0.121,
+          0.115
+        ]
+      },
+      "leg_back_l": {
+        "cut_bones": [
+          "BackShoulder.L",
+          "IKBackLeg.L"
+        ],
+        "parent_bone": "Back",
+        "cap_bone": "Back",
+        "socket_local": [
+          0.133,
+          1.084,
+          -0.377
+        ],
+        "triangles": 320,
+        "chain_max_collapsed_offset_m": 0.181,
+        "ik_paw_max_collapsed_offset_m": 0.2111,
+        "ik_paw_speck_center": [
+          0.212,
+          0.126,
+          -0.635
+        ],
+        "distance_socket_to_ik_speck_m": 0.995,
+        "collapsed_verts": 706,
+        "seam_verts": 14,
+        "cap_radius_m": [
+          0.056,
+          0.14,
+          0.127
+        ]
+      },
+      "leg_back_r": {
+        "cut_bones": [
+          "BackShoulder.R",
+          "IKBackLeg.R"
+        ],
+        "parent_bone": "Back",
+        "cap_bone": "Back",
+        "socket_local": [
+          -0.133,
+          1.084,
+          -0.377
+        ],
+        "triangles": 320,
+        "chain_max_collapsed_offset_m": 0.181,
+        "ik_paw_max_collapsed_offset_m": 0.2111,
+        "ik_paw_speck_center": [
+          -0.212,
+          0.126,
+          -0.635
+        ],
+        "distance_socket_to_ik_speck_m": 0.995,
+        "collapsed_verts": 703,
+        "seam_verts": 17,
+        "cap_radius_m": [
+          0.056,
+          0.14,
+          0.127
+        ]
+      }
+    },
+    "proof_glb": "res://assets/models/pairs/gate/wolf_mutated/wolf_mutated_dismembered.glb",
+    "limbs_glb": "res://assets/models/pairs/gate/wolf_mutated/wolf_mutated_limbs.glb"
+  }
+}

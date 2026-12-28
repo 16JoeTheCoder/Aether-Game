@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://siea2jntkd2h"
-path="res://.godot/imported/_source_wolf.glb-58aa76f445b006abdf67938610504d10.scn"
+uid="uid://bsol6itmfv18k"
+path="res://.godot/imported/house_01_damaged_lod1.glb-23189bc3328f5c3bfdf8f8980af2e176.scn"
 
 [deps]
 
-source_file="res://assets/models/pairs/gate/wolf_mutated/_source_wolf.glb"
-dest_files=["res://.godot/imported/_source_wolf.glb-58aa76f445b006abdf67938610504d10.scn"]
+source_file="res://assets/models/pairs/gate/house_01/house_01_damaged_lod1.glb"
+dest_files=["res://.godot/imported/house_01_damaged_lod1.glb-23189bc3328f5c3bfdf8f8980af2e176.scn"]
 
 [params]
 

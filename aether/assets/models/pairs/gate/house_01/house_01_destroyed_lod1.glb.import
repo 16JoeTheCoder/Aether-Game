@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://cuhnskhcg8i5f"
-path="res://.godot/imported/_probe.glb-c823a4c052ec071a8b9bbb3f0c8ab521.scn"
+uid="uid://da83ha6us57qn"
+path="res://.godot/imported/house_01_destroyed_lod1.glb-855bf3d8c36419ce586eedb24ede8fc0.scn"
 
 [deps]
 
-source_file="res://assets/models/pairs/gate/house_01/_probe.glb"
-dest_files=["res://.godot/imported/_probe.glb-c823a4c052ec071a8b9bbb3f0c8ab521.scn"]
+source_file="res://assets/models/pairs/gate/house_01/house_01_destroyed_lod1.glb"
+dest_files=["res://.godot/imported/house_01_destroyed_lod1.glb-855bf3d8c36419ce586eedb24ede8fc0.scn"]
 
 [params]
 

@@ -20,7 +20,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {
-  HERE, GATE_MODELS, GODOT_MODELS, writeColourGlb, gltfpack, meshBounds, addBox, addBeam, addBlob, addSpike, addCrystal, addTube, ColourMesh, hex, mixc, scalec, srgb8, clampc, hash3, rng, eulerBasis, vadd, vsub, vmul, vlen, vnorm, vcross, vdot, vlerp, DEG,
+  HERE, GATE_MODELS, GODOT_MODELS, LOD, writeColourGlb, gltfpack, meshBounds, addBox, addBeam, addBlob, addSpike, addCrystal, addTube, ColourMesh, hex, mixc, scalec, srgb8, clampc, hash3, rng, eulerBasis, vadd, vsub, vmul, vlen, vnorm, vcross, vdot, vlerp, DEG,
 } from './lib_gate.mjs';
 import { addKit, kitTris } from './lib_megakit.mjs';
 
@@ -62,6 +62,8 @@ const STONE_KEYS = ['stoneA', 'stoneB', 'stoneC', 'stoneD', 'stoneMoss']; // re-
 
 // ── small helpers ────────────────────────────────────────────────────────────────────────────
 let STATS = null;
+/** Far-LOD pass: same composition with bevelled boxes -> plain boxes, detail pieces dropped, heavy pack parts swapped. */
+let LOD1 = false;
 const mark = (mesh, label) => { if (STATS) STATS.push([label, mesh.tris.length]); };
 const clamp01 = (x) => Math.min(1, Math.max(0, x));
 const smooth = (a, b, x) => { const t = clamp01((x - a) / (b - a)); return t * t * (3 - 2 * t); };
@@ -69,6 +71,7 @@ const pick = (arr, r) => arr[Math.min(arr.length - 1, Math.floor(r * arr.length)
 const vary = (c, rnd, amt = 0.12) => scalec(c, 1 - amt + rnd() * amt * 2);
 
 function addLathe(mesh, { x = 0, y = 0, z = 0, profile, sides = 10, phase = 0, colFn, capTop = true, capBottom = true }) {
+  if (LOD.simple) sides = Math.min(6, sides);
   const ring = (r, py) => Array.from({ length: sides }, (_, i) => { const a = phase + (i / sides) * Math.PI * 2; return [x + r * Math.sin(a), y + py, z + r * Math.cos(a)]; });
   const rings = profile.map(([r, py]) => ring(r, py));
   for (let b = 0; b + 1 < profile.length; b += 1) for (let i = 0; i < sides; i += 1) {
@@ -81,6 +84,7 @@ function addLathe(mesh, { x = 0, y = 0, z = 0, profile, sides = 10, phase = 0, c
   }
 }
 function addDiamond(mesh, c, r, col) {
+  if (LOD1) return;
   const [x, y, z] = c;
   const pts = [[x + r, y, z], [x - r, y, z], [x, y + r * 1.2, z], [x, y - r * 1.2, z], [x, y, z + r], [x, y, z - r]];
   const faces = [[0, 2, 4], [4, 2, 1], [1, 2, 5], [5, 2, 0], [4, 3, 0], [1, 3, 4], [5, 3, 1], [0, 3, 5]];
@@ -88,6 +92,16 @@ function addDiamond(mesh, c, r, col) {
 }
 /** Roof tile surface height at |x| (approx: ridge at ridgeTop, eave at wallTop-0.39 at |x|=2.76). */
 const roofSurfaceY = (x) => ridgeTop - 1.489 * Math.abs(x);
+
+/** Add a kit part; in the far-LOD pass heavy parts are swapped for cheap stand-ins. */
+function addKitLod(mesh, name, place, extra, tint) {
+  if (LOD1) {
+    if (name === 'Door_4_Round') { addBox(mesh, { center: [(place.x ?? 0) + 0.555, (place.y ?? 0) + 1.10, (place.z ?? 0) + 0.03], size: [1.08, 2.12, 0.08], bevel: 0, color: P.timberDark }); return 1; }
+    if (name === 'Window_Wide_Round1') { addGlassPane(mesh, { x: place.x ?? 0, y: (place.y ?? 0) + 1.84, z: (place.z ?? 0) + 0.01, w: 0.92, h: 1.05, rotY: 0, cols: 1, rows: 1 }); return 1; }
+    if (name === 'Prop_Chimney') { addBox(mesh, { center: [place.x ?? 0, (place.y ?? 0) + 1.55, place.z ?? 0], size: [0.92, 3.1, 0.92], bevel: 0, color: mixc(P.stone[1], hex('#8a5a48'), 0.35) }); return 1; }
+  }
+  return addKit(mesh, name, place, { colorFn: tint, ...extra });
+}
 
 // ── kit colour grading: moss fix + ground AO + noise + optional scorch callback ──────────────
 function kitColor(scorch = null) {
@@ -221,7 +235,7 @@ function buildPostsAndBeams(mesh, rnd, { y0 = floorY, top = wallTop, posts = tru
   if (beamSides.includes('back')) addBeam(mesh, { from: [-halfW - 0.16, beamY, -halfD - 0.06], to: [halfW + 0.16, beamY, -halfD - 0.06], width: 0.15, height: 0.20, bevel: 0.022, color: vary(bc, rnd, 0.05) });
   if (beamSides.includes('right')) addBeam(mesh, { from: [halfW + 0.06, beamY, -halfD - 0.16], to: [halfW + 0.06, beamY, halfD + 0.16], width: 0.15, height: 0.20, bevel: 0.022, color: vary(bc, rnd, 0.05) });
   if (beamSides.includes('left')) addBeam(mesh, { from: [-halfW - 0.06, beamY, -halfD - 0.16], to: [-halfW - 0.06, beamY, halfD + 0.16], width: 0.15, height: 0.20, bevel: 0.022, color: vary(bc, rnd, 0.05) });
-  if (braces) {
+  if (braces && !LOD1) {
     const braceC = charred > 0 ? mixc(P.timberDark, P.char, clamp01(charred)) : P.timberDark;
     for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
       const px = sx * halfW, pz = sz * halfD;
@@ -253,10 +267,12 @@ function buildRoofTrim(mesh, rnd, { barge = true, ridge = true, finial = true, m
       addBox(mesh, { center: [0, yPeak + 0.18, fz], size: [0.16, 0.42, 0.14], bevel: 0.03, color: c });
       addSpike(mesh, { at: [0, yPeak + 0.38, fz], dir: [0, 1, 0], len: 0.42, r: 0.085, sides: 6, color: c, tipColor: scalec(c, 1.25) });
       // small carved collar
-      addBox(mesh, { center: [0, yPeak + 0.24, fz], size: [0.24, 0.07, 0.20], bevel: 0.02, color: scalec(c, 1.15) });
+      if (!LOD1) addBox(mesh, { center: [0, yPeak + 0.24, fz], size: [0.24, 0.07, 0.20], bevel: 0.02, color: scalec(c, 1.15) });
     }
   }
-  if (ridge) {
+  if (ridge && LOD1) {
+    addBox(mesh, { center: [0, ridgeTop - 0.04, 0], size: [0.34, 0.16, 2 * halfD + 1.24], bevel: 0, color: P.roofTileDark });
+  } else if (ridge) {
     // ridge cap row: short overlapping bevelled ridge blocks down the peak
     const n = 7;
     for (let i = 0; i < n; i += 1) {
@@ -266,7 +282,7 @@ function buildRoofTrim(mesh, rnd, { barge = true, ridge = true, finial = true, m
       addBox(mesh, { center: [0, ridgeTop - 0.04, z], size: [0.34, 0.16, (2 * halfD + 1.24) / n + 0.04], bevel: 0.045, color: c, edgeColor: scalec(c, 1.2), basis: eulerBasis([0, 0, (rnd() - 0.5) * 1.5]) });
     }
   }
-  if (moss) {
+  if (moss && !LOD1) {
     const patches = [[-1.85, 1.9, 0.36], [-1.3, 2.65, 0.22], [1.6, 0.5, 0.32], [-2.05, -1.15, 0.26]];
     for (const [x, z, r] of patches) {
       if (burnZ !== null && Math.abs(z - burnZ) < 1.5 && x > 0.3) continue;
@@ -279,6 +295,7 @@ function buildRoofTrim(mesh, rnd, { barge = true, ridge = true, finial = true, m
 
 /** Chimney top: our own bevelled stone cap + two clay pots with soot gradient. */
 function buildChimneyTop(mesh, rnd, x, yTop, z, { ruined = false, charred = 0 } = {}) {
+  if (LOD1) return;
   const stone = mixc(vary(P.stone[1], rnd, 0.08), P.char, clamp01(charred));
   if (!ruined) {
     addBox(mesh, { center: [x, yTop + 0.06, z], size: [1.06, 0.13, 1.06], bevel: 0.035, color: stone, edgeColor: scalec(stone, 1.2) });
@@ -320,6 +337,7 @@ function buildFlowerBox(mesh, rnd, x, y, z) {
   // window box under the front window (wall exterior at z = halfD)
   addBox(mesh, { center: [x, y, z + 0.24], size: [1.22, 0.22, 0.26], bevel: 0.028, color: vary(P.timber, rnd, 0.05) });
   addBox(mesh, { center: [x, y + 0.105, z + 0.24], size: [1.12, 0.04, 0.20], bevel: 0.01, color: hex('#3a2c1e') });
+  if (LOD1) return;
   // two diagonal brackets
   for (const sx of [-0.45, 0.45]) addBeam(mesh, { from: [x + sx, y - 0.04, z + 0.02], to: [x + sx, y - 0.30, z + 0.20], width: 0.06, height: 0.06, bevel: 0.012, color: P.timberDark });
   // foliage
@@ -337,6 +355,7 @@ function buildFlowerBox(mesh, rnd, x, y, z) {
 }
 
 function buildLantern(mesh, x, y, z) {
+  if (LOD1) return;
   addBeam(mesh, { from: [x, y + 0.26, z], to: [x, y + 0.26, z + 0.34], width: 0.045, height: 0.045, bevel: 0.01, color: P.iron });
   addBeam(mesh, { from: [x, y + 0.06, z + 0.30], to: [x, y + 0.26, z + 0.30], width: 0.03, height: 0.03, bevel: 0.008, color: P.iron });
   // glass core + iron cage roof/floor
@@ -390,11 +409,13 @@ function addWoodPile(mesh, rnd, x, z, { logs = 7, len = 0.62, r = 0.07, axis = '
 }
 
 function addPot(mesh, rnd, x, z, s = 1, col = P.clay) {
+  if (LOD1) return;
   const c = vary(col, rnd, 0.08);
   addLathe(mesh, { x, y: 0, z, sides: 8, profile: [[0.09 * s, 0], [0.14 * s, 0.1 * s], [0.17 * s, 0.22 * s], [0.14 * s, 0.28 * s], [0.11 * s, 0.29 * s], [0.10 * s, 0.24 * s]], colFn: (b, i) => (b < 0 ? scalec(c, 0.5) : i % 2 ? c : scalec(c, 0.88)) });
 }
 
 function addRubblePile(mesh, rnd, { cx, cz, rx, rz, count, yMax = 0.9, big = 0.36, small = 0.12, darken = 0.3, tiles = 0 }) {
+  if (LOD1) { count = Math.ceil(count * 0.5); tiles = Math.ceil(tiles * 0.5); }
   for (let i = 0; i < count; i += 1) {
     const a = rnd() * Math.PI * 2, rr = Math.sqrt(rnd());
     const x = cx + Math.cos(a) * rx * rr, z = cz + Math.sin(a) * rz * rr;
@@ -435,7 +456,7 @@ function buildIntact() {
   const mesh = new ColourMesh();
   const rnd = rng(101);
   const tint = kitColor();
-  const K = (name, place, extra = {}) => addKit(mesh, name, place, { colorFn: tint, ...extra });
+  const K = (name, place, extra = {}) => addKitLod(mesh, name, place, extra, tint);
 
   // --- walls: 2 bays front/back, 3 bays per side (interior floor is omitted while the door is shut) ---
   K('Wall_Plaster_Window_Wide_Round', { x: -1, y: floorY, z: halfD });          // front-left window
@@ -547,7 +568,7 @@ function buildDamaged() {
     if (dB < 1.2 && mat === 'MI_Plaster') out = mixc(out, P.plasterDirty, 0.4);
     return out;
   });
-  const K = (name, place, extra = {}) => addKit(mesh, name, place, { colorFn: tint, ...extra });
+  const K = (name, place, extra = {}) => addKitLod(mesh, name, place, extra, tint);
   const holeRadius = (c) => {
     // ragged ellipsoid centred on the roof breach; hole grows toward the ridge
     const dx = (c[0] - hole[0]) / 1.05, dz = (c[2] - hole[2]) / 1.25, dy = (c[1] - hole[1]) / 0.95;
@@ -689,7 +710,7 @@ function buildDestroyed() {
     const soot = 0.55 + 0.3 * hash3(c[0] * 1.9, c[1] * 1.4, c[2] * 1.9);
     return mixc(scalec(col, 0.8), P.char, clamp01(soot) * 0.8);
   });
-  const K = (name, place, extra = {}) => addKit(mesh, name, place, { colorFn: tint, ...extra });
+  const K = (name, place, extra = {}) => addKitLod(mesh, name, place, extra, tint);
   // ragged height field for the surviving wall stubs
   const stubH = (x, z) => 0.62 + 0.42 * hash3(x * 1.7 + 3, 2.2, z * 1.7) + 0.30 * hash3(x * 4.3, 5.1, z * 4.3) + 0.42 * smooth(-1.0, -3.0, z);
 
@@ -800,7 +821,7 @@ function buildUnderConstruction() {
     const ao = 0.86 + 0.14 * smooth(0, 0.8, c[1]);
     return scalec(col, ao * (1.04 + 0.06 * hash3(c[0], c[1], c[2])));
   });
-  const K = (name, place, extra = {}) => addKit(mesh, name, place, { colorFn: tint, ...extra });
+  const K = (name, place, extra = {}) => addKitLod(mesh, name, place, extra, tint);
 
   // full foundation
   buildPlinth(mesh, rnd, { courses: 2 });
@@ -991,6 +1012,8 @@ async function main() {
     STATS = [];
     const built = fn();
     const mesh = built.mesh;
+    // snap anything that pokes a hair under the ground plane (rubble/moss blobs) back onto y = 0
+    for (const t of mesh.tris) for (const p of t.v) if (p[1] < 0) p[1] = 0;
     if (process.argv.includes('--stats')) { let prev = 0; console.log(`  [${state}] ` + STATS.map(([l, n]) => { const d = n - prev; prev = n; return `${l}:${d}`; }).join(' ')); }
     // pivot sanity: nothing under ground, footprint centred
     const b = meshBounds(mesh);
@@ -1006,11 +1029,19 @@ async function main() {
     fs.copyFileSync(lod0, path.join(OUT_L1, `${name}_lod0.glb`));
     let tris1 = null;
     if (!NO_LOD) {
-      gltfpack(lod0, lod1, 0.42);
+      // Far LOD: authored in the builder (bevel-free boxes, detail pieces dropped, heavy pack parts
+      // swapped for cheap stand-ins), written as its own vertex-colour GLB and packed by gltfpack.
+      LOD1 = true; LOD.simple = true;
+      const low = fn().mesh;
+      LOD1 = false; LOD.simple = false;
+      for (const t of low.tris) for (const pt of t.v) if (pt[1] < 0) pt[1] = 0;
+      const raw1 = path.join(OUT_L1, `${name}_lod1_raw.glb`);
+      writeColourGlb(raw1, name, [{ name, mesh: low }], { roughness: 0.8, generator: 'aether gate build_house_01 LOD1' });
+      gltfpack(raw1, lod1, 1.0);
       fs.copyFileSync(lod1, path.join(OUT_L1, `${name}_lod1.glb`));
       const { readGlb } = await import('./lib_gate.mjs');
       const j1 = readGlb(lod1).json;
-      tris1 = j1.meshes.reduce((s, m) => s + m.primitives.reduce((q, p) => q + j1.accessors[p.indices].count / 3, 0), 0);
+      tris1 = j1.meshes.reduce((s, m) => s + m.primitives.reduce((q, pp) => q + j1.accessors[pp.indices].count / 3, 0), 0);
     }
     fs.writeFileSync(path.join(OUT_GODOT, `${name}.tscn`), tscn(state, built.colliders));
     fs.copyFileSync(path.join(OUT_GODOT, `${name}.tscn`), path.join(OUT_L1, `${name}.tscn`));

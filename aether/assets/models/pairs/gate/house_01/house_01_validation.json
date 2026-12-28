@@ -1,0 +1,470 @@
+{
+  "asset_id": "house_01",
+  "ok": true,
+  "stats": {
+    "states": {
+      "under_construction": {
+        "triangles_lod0": 9753,
+        "triangles_lod1": 3313,
+        "materials": 1,
+        "primitives": 1,
+        "bounds_min": [
+          -3.208,
+          0,
+          -3.786
+        ],
+        "bounds_max": [
+          3.346,
+          7.248,
+          4.286
+        ],
+        "glb_lod0_kb": 1313.7,
+        "glb_lod1_kb": 224.6
+      },
+      "intact": {
+        "triangles_lod0": 13351,
+        "triangles_lod1": 6340,
+        "materials": 1,
+        "primitives": 1,
+        "bounds_min": [
+          -3.035,
+          0,
+          -3.83
+        ],
+        "bounds_max": [
+          3.303,
+          8.36,
+          3.83
+        ],
+        "glb_lod0_kb": 2060.4,
+        "glb_lod1_kb": 515.1
+      },
+      "damaged": {
+        "triangles_lod0": 14668,
+        "triangles_lod1": 8039,
+        "materials": 1,
+        "primitives": 1,
+        "bounds_min": [
+          -3.06,
+          0,
+          -4.025
+        ],
+        "bounds_max": [
+          3.535,
+          8.36,
+          3.844
+        ],
+        "glb_lod0_kb": 2239.9,
+        "glb_lod1_kb": 637.5
+      },
+      "destroyed": {
+        "triangles_lod0": 9864,
+        "triangles_lod1": 2188,
+        "materials": 1,
+        "primitives": 1,
+        "bounds_min": [
+          -2.722,
+          0,
+          -3.853
+        ],
+        "bounds_max": [
+          3.679,
+          5.978,
+          3.624
+        ],
+        "glb_lod0_kb": 1468.9,
+        "glb_lod1_kb": 160.1
+      }
+    }
+  },
+  "checks": [
+    {
+      "ok": true,
+      "msg": "house_01: metadata id/kind"
+    },
+    {
+      "ok": true,
+      "msg": "house_01: door_direction +Z"
+    },
+    {
+      "ok": true,
+      "msg": "house_01: region_tag temperate_village"
+    },
+    {
+      "ok": true,
+      "msg": "house_01: footprint 4.0 x 6.0 m wall rectangle"
+    },
+    {
+      "ok": true,
+      "msg": "house_01: roof footprint 5.52 x 7.58"
+    },
+    {
+      "ok": true,
+      "msg": "house_01_under_construction_lod0: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "house_01_under_construction_lod1: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "house_01_under_construction: triangles 9753 <= 15000"
+    },
+    {
+      "ok": true,
+      "msg": "house_01_under_construction: one shared material (1)"
+    },
+    {
+      "ok": true,
+      "msg": "house_01_under_construction: one mesh / one primitive (1/1)"
+    },
+    {
+      "ok": true,
+      "msg": "house_01_under_construction: material roughness 0.8 in 0.68..0.85"
+    },
+    {
+      "ok": true,
+      "msg": "house_01_under_construction: texture-free vertex-colour GLB"
+    },
+    {
+      "ok": true,
+      "msg": "house_01_under_construction: far LOD lighter (3313 < 9753)"
+    },
+    {
+      "ok": true,
+      "msg": "house_01_under_construction: LOD1 shares the single material"
+    },
+    {
+      "ok": true,
+      "msg": "house_01_under_construction: pivot at ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "house_01_under_construction: LOD1 grounded at same height"
+    },
+    {
+      "ok": true,
+      "msg": "house_01_under_construction: pivot centred on footprint (centre 0.07, 0.25)"
+    },
+    {
+      "ok": true,
+      "msg": "house_01_under_construction: metadata triangle counts match GLBs (9753/3313)"
+    },
+    {
+      "ok": true,
+      "msg": "house_01_under_construction: metadata height 7.25 ~ bounds max y 7.25"
+    },
+    {
+      "ok": true,
+      "msg": "house_01_under_construction: size fits footprint (6.55 x 8.07 m)"
+    },
+    {
+      "ok": true,
+      "msg": "house_01_under_construction: scene exists res://assets/models/pairs/gate/house_01/house_01_under_construction.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "house_01_under_construction: scene instances LOD0 + LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "house_01_under_construction: scene LOD1 starts at 45 m"
+    },
+    {
+      "ok": true,
+      "msg": "house_01_under_construction: scene has 6 box colliders (metadata 6)"
+    },
+    {
+      "ok": true,
+      "msg": "house_01_under_construction: metadata colliders well formed (6)"
+    },
+    {
+      "ok": true,
+      "msg": "house_01_under_construction: door opening x 0.42..1.58 at z=3 is walkable (no collider overlaps)"
+    },
+    {
+      "ok": true,
+      "msg": "house_01/under_construction: render house_01_under_construction_quad.png is a valid PNG (1280x800)"
+    },
+    {
+      "ok": true,
+      "msg": "house_01/under_construction: render house_01_under_construction_iso.png is a valid PNG (1280x800)"
+    },
+    {
+      "ok": true,
+      "msg": "house_01_intact_lod0: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "house_01_intact_lod1: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "house_01_intact: triangles 13351 <= 15000"
+    },
+    {
+      "ok": true,
+      "msg": "house_01_intact: one shared material (1)"
+    },
+    {
+      "ok": true,
+      "msg": "house_01_intact: one mesh / one primitive (1/1)"
+    },
+    {
+      "ok": true,
+      "msg": "house_01_intact: material roughness 0.8 in 0.68..0.85"
+    },
+    {
+      "ok": true,
+      "msg": "house_01_intact: texture-free vertex-colour GLB"
+    },
+    {
+      "ok": true,
+      "msg": "house_01_intact: far LOD lighter (6340 < 13351)"
+    },
+    {
+      "ok": true,
+      "msg": "house_01_intact: LOD1 shares the single material"
+    },
+    {
+      "ok": true,
+      "msg": "house_01_intact: pivot at ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "house_01_intact: LOD1 grounded at same height"
+    },
+    {
+      "ok": true,
+      "msg": "house_01_intact: pivot centred on footprint (centre 0.13, 0.00)"
+    },
+    {
+      "ok": true,
+      "msg": "house_01_intact: metadata triangle counts match GLBs (13351/6340)"
+    },
+    {
+      "ok": true,
+      "msg": "house_01_intact: metadata height 8.36 ~ bounds max y 8.36"
+    },
+    {
+      "ok": true,
+      "msg": "house_01_intact: size fits footprint (6.34 x 7.66 m)"
+    },
+    {
+      "ok": true,
+      "msg": "house_01_intact: scene exists res://assets/models/pairs/gate/house_01/house_01_intact.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "house_01_intact: scene instances LOD0 + LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "house_01_intact: scene LOD1 starts at 45 m"
+    },
+    {
+      "ok": true,
+      "msg": "house_01_intact: scene has 5 box colliders (metadata 5)"
+    },
+    {
+      "ok": true,
+      "msg": "house_01_intact: metadata colliders well formed (5)"
+    },
+    {
+      "ok": true,
+      "msg": "house_01_intact: door opening x 0.42..1.58 at z=3 is walkable (no collider overlaps)"
+    },
+    {
+      "ok": true,
+      "msg": "house_01/intact: render house_01_intact_quad.png is a valid PNG (1280x800)"
+    },
+    {
+      "ok": true,
+      "msg": "house_01/intact: render house_01_intact_iso.png is a valid PNG (1280x800)"
+    },
+    {
+      "ok": true,
+      "msg": "house_01_damaged_lod0: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "house_01_damaged_lod1: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "house_01_damaged: triangles 14668 <= 15000"
+    },
+    {
+      "ok": true,
+      "msg": "house_01_damaged: one shared material (1)"
+    },
+    {
+      "ok": true,
+      "msg": "house_01_damaged: one mesh / one primitive (1/1)"
+    },
+    {
+      "ok": true,
+      "msg": "house_01_damaged: material roughness 0.8 in 0.68..0.85"
+    },
+    {
+      "ok": true,
+      "msg": "house_01_damaged: texture-free vertex-colour GLB"
+    },
+    {
+      "ok": true,
+      "msg": "house_01_damaged: far LOD lighter (8039 < 14668)"
+    },
+    {
+      "ok": true,
+      "msg": "house_01_damaged: LOD1 shares the single material"
+    },
+    {
+      "ok": true,
+      "msg": "house_01_damaged: pivot at ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "house_01_damaged: LOD1 grounded at same height"
+    },
+    {
+      "ok": true,
+      "msg": "house_01_damaged: pivot centred on footprint (centre 0.24, -0.09)"
+    },
+    {
+      "ok": true,
+      "msg": "house_01_damaged: metadata triangle counts match GLBs (14668/8039)"
+    },
+    {
+      "ok": true,
+      "msg": "house_01_damaged: metadata height 8.36 ~ bounds max y 8.36"
+    },
+    {
+      "ok": true,
+      "msg": "house_01_damaged: size fits footprint (6.60 x 7.87 m)"
+    },
+    {
+      "ok": true,
+      "msg": "house_01_damaged: scene exists res://assets/models/pairs/gate/house_01/house_01_damaged.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "house_01_damaged: scene instances LOD0 + LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "house_01_damaged: scene LOD1 starts at 45 m"
+    },
+    {
+      "ok": true,
+      "msg": "house_01_damaged: scene has 6 box colliders (metadata 6)"
+    },
+    {
+      "ok": true,
+      "msg": "house_01_damaged: metadata colliders well formed (6)"
+    },
+    {
+      "ok": true,
+      "msg": "house_01_damaged: door opening x 0.42..1.58 at z=3 is walkable (no collider overlaps)"
+    },
+    {
+      "ok": true,
+      "msg": "house_01/damaged: render house_01_damaged_quad.png is a valid PNG (1280x800)"
+    },
+    {
+      "ok": true,
+      "msg": "house_01/damaged: render house_01_damaged_iso.png is a valid PNG (1280x800)"
+    },
+    {
+      "ok": true,
+      "msg": "house_01_destroyed_lod0: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "house_01_destroyed_lod1: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "house_01_destroyed: triangles 9864 <= 15000"
+    },
+    {
+      "ok": true,
+      "msg": "house_01_destroyed: one shared material (1)"
+    },
+    {
+      "ok": true,
+      "msg": "house_01_destroyed: one mesh / one primitive (1/1)"
+    },
+    {
+      "ok": true,
+      "msg": "house_01_destroyed: material roughness 0.8 in 0.68..0.85"
+    },
+    {
+      "ok": true,
+      "msg": "house_01_destroyed: texture-free vertex-colour GLB"
+    },
+    {
+      "ok": true,
+      "msg": "house_01_destroyed: far LOD lighter (2188 < 9864)"
+    },
+    {
+      "ok": true,
+      "msg": "house_01_destroyed: LOD1 shares the single material"
+    },
+    {
+      "ok": true,
+      "msg": "house_01_destroyed: pivot at ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "house_01_destroyed: LOD1 grounded at same height"
+    },
+    {
+      "ok": true,
+      "msg": "house_01_destroyed: pivot centred on footprint (centre 0.48, -0.11)"
+    },
+    {
+      "ok": true,
+      "msg": "house_01_destroyed: metadata triangle counts match GLBs (9864/2188)"
+    },
+    {
+      "ok": true,
+      "msg": "house_01_destroyed: metadata height 5.98 ~ bounds max y 5.98"
+    },
+    {
+      "ok": true,
+      "msg": "house_01_destroyed: size fits footprint (6.40 x 7.48 m)"
+    },
+    {
+      "ok": true,
+      "msg": "house_01_destroyed: scene exists res://assets/models/pairs/gate/house_01/house_01_destroyed.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "house_01_destroyed: scene instances LOD0 + LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "house_01_destroyed: scene LOD1 starts at 45 m"
+    },
+    {
+      "ok": true,
+      "msg": "house_01_destroyed: scene has 4 box colliders (metadata 4)"
+    },
+    {
+      "ok": true,
+      "msg": "house_01_destroyed: metadata colliders well formed (4)"
+    },
+    {
+      "ok": true,
+      "msg": "house_01/destroyed: render house_01_destroyed_quad.png is a valid PNG (1280x800)"
+    },
+    {
+      "ok": true,
+      "msg": "house_01/destroyed: render house_01_destroyed_iso.png is a valid PNG (1280x800)"
+    },
+    {
+      "ok": true,
+      "msg": "house_01: four states share the footprint centre (max offset from intact 0.36 m, rubble spill allowed)"
+    }
+  ]
+}

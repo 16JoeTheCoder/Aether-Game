@@ -29,10 +29,10 @@
       "glb_lod1": "res://assets/models/pairs/gate/house_01/house_01_under_construction_lod1.glb",
       "lod1_begin_distance_m": 45,
       "triangles_lod0": 9753,
-      "triangles_lod1": null,
+      "triangles_lod1": 3313,
       "bounds_min": [
         -3.208,
-        -0.034,
+        0,
         -3.786
       ],
       "bounds_max": [
@@ -42,7 +42,7 @@
       ],
       "size": [
         6.55,
-        7.28,
+        7.25,
         8.07
       ],
       "height": 7.25,
@@ -133,10 +133,10 @@
       "glb_lod1": "res://assets/models/pairs/gate/house_01/house_01_intact_lod1.glb",
       "lod1_begin_distance_m": 45,
       "triangles_lod0": 13351,
-      "triangles_lod1": null,
+      "triangles_lod1": 6340,
       "bounds_min": [
         -3.035,
-        -0.009,
+        0,
         -3.83
       ],
       "bounds_max": [
@@ -146,7 +146,7 @@
       ],
       "size": [
         6.34,
-        8.37,
+        8.36,
         7.66
       ],
       "height": 8.36,
@@ -224,10 +224,10 @@
       "glb_lod1": "res://assets/models/pairs/gate/house_01/house_01_damaged_lod1.glb",
       "lod1_begin_distance_m": 45,
       "triangles_lod0": 14668,
-      "triangles_lod1": null,
+      "triangles_lod1": 8039,
       "bounds_min": [
         -3.06,
-        -0.021,
+        0,
         -4.025
       ],
       "bounds_max": [
@@ -237,7 +237,7 @@
       ],
       "size": [
         6.6,
-        8.38,
+        8.36,
         7.87
       ],
       "height": 8.36,
@@ -328,10 +328,10 @@
       "glb_lod1": "res://assets/models/pairs/gate/house_01/house_01_destroyed_lod1.glb",
       "lod1_begin_distance_m": 45,
       "triangles_lod0": 9864,
-      "triangles_lod1": null,
+      "triangles_lod1": 2188,
       "bounds_min": [
         -2.722,
-        -0.019,
+        0,
         -3.853
       ],
       "bounds_max": [
@@ -341,7 +341,7 @@
       ],
       "size": [
         6.4,
-        6,
+        5.98,
         7.48
       ],
       "height": 5.98,
