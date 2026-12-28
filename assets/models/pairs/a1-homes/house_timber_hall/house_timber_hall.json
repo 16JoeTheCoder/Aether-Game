@@ -48,8 +48,8 @@
       "glb_lod0": "res://assets/models/pairs/a1-homes/house_timber_hall/house_timber_hall_under_construction_lod0.glb",
       "glb_lod1": "res://assets/models/pairs/a1-homes/house_timber_hall/house_timber_hall_under_construction_lod1.glb",
       "lod1_begin_distance_m": 45,
-      "triangles_lod0": 9386,
-      "triangles_lod1": 2951,
+      "triangles_lod0": 9268,
+      "triangles_lod1": 2963,
       "bounds_min": [
         -4.974,
         0,
@@ -269,8 +269,8 @@
       "glb_lod0": "res://assets/models/pairs/a1-homes/house_timber_hall/house_timber_hall_damaged_lod0.glb",
       "glb_lod1": "res://assets/models/pairs/a1-homes/house_timber_hall/house_timber_hall_damaged_lod1.glb",
       "lod1_begin_distance_m": 45,
-      "triangles_lod0": 14417,
-      "triangles_lod1": 8993,
+      "triangles_lod0": 14233,
+      "triangles_lod1": 9005,
       "bounds_min": [
         -4.981,
         0,
@@ -386,24 +386,24 @@
       "glb_lod0": "res://assets/models/pairs/a1-homes/house_timber_hall/house_timber_hall_destroyed_lod0.glb",
       "glb_lod1": "res://assets/models/pairs/a1-homes/house_timber_hall/house_timber_hall_destroyed_lod1.glb",
       "lod1_begin_distance_m": 45,
-      "triangles_lod0": 10347,
-      "triangles_lod1": 1823,
+      "triangles_lod0": 8830,
+      "triangles_lod1": 2831,
       "bounds_min": [
-        -5.065,
+        -5.119,
         0,
-        -5.872
+        -5.219
       ],
       "bounds_max": [
-        5.396,
-        5.238,
-        6.15
+        5.358,
+        4.488,
+        6.206
       ],
       "size": [
-        10.46,
-        5.24,
-        12.02
+        10.48,
+        4.49,
+        11.42
       ],
-      "height": 5.24,
+      "height": 4.49,
       "colliders": [
         {
           "type": "box",
