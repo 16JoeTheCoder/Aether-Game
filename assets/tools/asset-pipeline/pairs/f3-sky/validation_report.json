@@ -1,0 +1,3344 @@
+{
+  "generated_by": "validate_f3_sky.mjs",
+  "checks": [
+    {
+      "ok": true,
+      "msg": "rift_moon_lod0: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon_lod1: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: LOD0 triangles 9202 <= budget 12000"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: LOD1 triangles 2286 <= LOD1 budget 3000"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: far LOD lighter (2286 vs 9202, <=75%)"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: metadata lod0_triangles 9202 matches GLB 9202"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: metadata lod1_triangles 2286 matches GLB 2286"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: metadata budgets 12000/3000"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: material count 2/2 (expected 2)"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon_lod0: only sky_vcol / sky_glow materials (sky_vcol, sky_glow)"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon_lod0: roughness in 0.68..0.85 (0.8, 0.72)"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon_lod0: metallic 0"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon_lod0: white base factor, untextured"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon_lod0: zero textures/images"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon_lod0: first material sky_vcol roughness 0.8"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon_lod0: second material sky_glow roughness 0.72"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon_lod0: documented emissiveFactor [0.55,0.9,1] (got [0.55,0.9,1])"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon_lod1: only sky_vcol / sky_glow materials (sky_vcol, sky_glow)"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon_lod1: roughness in 0.68..0.85 (0.800000012, 0.720000029)"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon_lod1: metallic 0"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon_lod1: white base factor, untextured"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon_lod1: zero textures/images"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon_lod1: first material sky_vcol roughness 0.8"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon_lod1: second material sky_glow roughness 0.72"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon_lod1: documented emissiveFactor [0.55,0.9,1] (got [0.550000012,0.899999976,1])"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: vcol richness — 292 distinct colours >= 60"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: vcol luminance span 0.99 >= 0.55 (3-tone grading)"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: near-white vertex fraction 0.8% <= 35%"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: mean vertex luminance 0.31 in 0.04..0.62"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: max dimension 13.39 m in 11.5..16 m"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: height 12.36 m >= 10.5 m"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: not flat (min dimension 12.36 m >= 1.2 m)"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: pivot centred on visual centre, axis x offset -0.02 m (<= 1.76 m)"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: pivot centred on visual centre, axis y offset -0.02 m (<= 1.63 m)"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: pivot centred on visual centre, axis z offset 1.26 m (<= 1.75 m)"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: LOD1 stays within the LOD0 envelope (±0.8 m)"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: metadata id/kind/sky_role (moon)"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: metadata 'name' present"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: metadata 'units' present"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: metadata 'pivot' present"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: metadata 'usage_note' present"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: metadata 'silhouette_note' present"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: metadata 'lod_note' present"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: metadata 'palette_note' present"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: units declare +Y up"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: pivot documented ('visual centre (0, 0, 0)…')"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: metadata scene res:// path"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: metadata GLB res:// paths"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: metadata lod1_begin_distance_m 200"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: metadata bounds match LOD0 GLB"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: metadata size [13.39,12.36,13.32] matches GLB"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: metadata footprint matches bounds (13.39 x 13.32 x 12.36)"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: placement.distance_m [150,420]"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: placement.scale [0.8,2.6]"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: placement.height_m [120,260]"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: placement.rotation_note present"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: mood_palette.best within the 8 moods ([\"golden\",\"fractured\",\"lowg\",\"arcane\",\"storm\"])"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: mood_palette covers all 8 moods"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: mood_palette.note present"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: sky object has no colliders"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: metadata materials [\"sky_vcol\",\"sky_glow\"] (2)"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: metadata documents glow_emissive_factor [0.55,0.9,1]"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: glow primitive non-empty (608 tris)"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: scene instances LOD0 + LOD1 via res://"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: scene sets LOD1 visibility_range_begin = 200.0"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: both LOD instances cast_shadow = 0 (sky object)"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: scene has no colliders"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: scene header load_steps=3"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: layer-1 mirror rift_moon_lod0.glb identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: layer-1 mirror rift_moon_lod1.glb identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: layer-1 mirror rift_moon.tscn identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: layer-1 mirror rift_moon.json identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: _lod0.glb.import sidecar present (godot --import)"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: _lod1.glb.import sidecar present (godot --import)"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon_quad: render is 1280x800 (1280x800)"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon_quad: render shows a subject (82.3% non-background pixels)"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon_quad: render has tonal range (506 colour buckets)"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon_quad: render has highlight detail (143736 bright pixels)"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon_lod1_quad: render is 1280x800 (1280x800)"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon_lod1_quad: render shows a subject (82.7% non-background pixels)"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon_lod1_quad: render has tonal range (339 colour buckets)"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon_lod1_quad: render has highlight detail (147969 bright pixels)"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse_lod0: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse_lod1: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: LOD0 triangles 4774 <= budget 5000"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: LOD1 triangles 1184 <= LOD1 budget 2400"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: far LOD lighter (1184 vs 4774, <=75%)"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: metadata lod0_triangles 4774 matches GLB 4774"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: metadata lod1_triangles 1184 matches GLB 1184"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: metadata budgets 5000/2400"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: material count 2/2 (expected 2)"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse_lod0: only sky_vcol / sky_glow materials (sky_vcol, sky_glow)"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse_lod0: roughness in 0.68..0.85 (0.8, 0.72)"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse_lod0: metallic 0"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse_lod0: white base factor, untextured"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse_lod0: zero textures/images"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse_lod0: first material sky_vcol roughness 0.8"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse_lod0: second material sky_glow roughness 0.72"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse_lod0: documented emissiveFactor [1,0.74,0.36] (got [1,0.74,0.36])"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse_lod1: only sky_vcol / sky_glow materials (sky_vcol, sky_glow)"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse_lod1: roughness in 0.68..0.85 (0.800000012, 0.720000029)"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse_lod1: metallic 0"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse_lod1: white base factor, untextured"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse_lod1: zero textures/images"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse_lod1: first material sky_vcol roughness 0.8"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse_lod1: second material sky_glow roughness 0.72"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse_lod1: documented emissiveFactor [1,0.74,0.36] (got [1,0.74000001,0.360000014])"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: vcol richness — 137 distinct colours >= 40"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: vcol luminance span 1.00 >= 0.5 (3-tone grading)"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: near-white vertex fraction 0.1% <= 20%"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: mean vertex luminance 0.29 in 0.04..0.62"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: max dimension 13.38 m in 11.5..16 m"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: height 12.79 m >= 10.5 m"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: not flat (min dimension 2.94 m >= 1.2 m)"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: pivot centred on visual centre, axis x offset -0.15 m (<= 1.76 m)"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: pivot centred on visual centre, axis y offset 0.44 m (<= 1.68 m)"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: pivot centred on visual centre, axis z offset 0.22 m (<= 0.50 m)"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: LOD1 stays within the LOD0 envelope (±0.8 m)"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: metadata id/kind/sky_role (eclipse)"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: metadata 'name' present"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: metadata 'units' present"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: metadata 'pivot' present"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: metadata 'usage_note' present"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: metadata 'silhouette_note' present"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: metadata 'lod_note' present"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: metadata 'palette_note' present"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: units declare +Y up"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: pivot documented ('visual centre (0, 0, 0)…')"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: metadata scene res:// path"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: metadata GLB res:// paths"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: metadata lod1_begin_distance_m 220"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: metadata bounds match LOD0 GLB"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: metadata size [13.38,12.79,2.94] matches GLB"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: metadata footprint matches bounds (13.38 x 2.94 x 12.79)"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: placement.distance_m [180,460]"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: placement.scale [0.9,2.4]"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: placement.height_m [140,300]"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: placement.rotation_note present"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: mood_palette.best within the 8 moods ([\"cataclysm\",\"blood\",\"fractured\",\"storm\"])"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: mood_palette covers all 8 moods"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: mood_palette.note present"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: sky object has no colliders"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: metadata materials [\"sky_vcol\",\"sky_glow\"] (2)"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: metadata documents glow_emissive_factor [1,0.74,0.36]"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: glow primitive non-empty (726 tris)"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: scene instances LOD0 + LOD1 via res://"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: scene sets LOD1 visibility_range_begin = 220.0"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: both LOD instances cast_shadow = 0 (sky object)"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: scene has no colliders"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: scene header load_steps=3"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: layer-1 mirror moon_eclipse_lod0.glb identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: layer-1 mirror moon_eclipse_lod1.glb identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: layer-1 mirror moon_eclipse.tscn identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: layer-1 mirror moon_eclipse.json identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: _lod0.glb.import sidecar present (godot --import)"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: _lod1.glb.import sidecar present (godot --import)"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse_quad: render is 1280x800 (1280x800)"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse_quad: render shows a subject (82.1% non-background pixels)"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse_quad: render has tonal range (499 colour buckets)"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse_quad: render has highlight detail (136619 bright pixels)"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse_lod1_quad: render is 1280x800 (1280x800)"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse_lod1_quad: render shows a subject (82.0% non-background pixels)"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse_lod1_quad: render has tonal range (438 colour buckets)"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse_lod1_quad: render has highlight detail (136469 bright pixels)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear_lod0: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear_lod1: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: LOD0 triangles 3596 <= budget 4000"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: LOD1 triangles 1178 <= LOD1 budget 1900"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: far LOD lighter (1178 vs 3596, <=75%)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: metadata lod0_triangles 3596 matches GLB 3596"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: metadata lod1_triangles 1178 matches GLB 1178"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: metadata budgets 4000/1900"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: material count 2/2 (expected 2)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear_lod0: only sky_vcol / sky_glow materials (sky_vcol, sky_glow)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear_lod0: roughness in 0.68..0.85 (0.8, 0.72)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear_lod0: metallic 0"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear_lod0: white base factor, untextured"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear_lod0: zero textures/images"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear_lod0: first material sky_vcol roughness 0.8"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear_lod0: second material sky_glow roughness 0.72"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear_lod0: documented emissiveFactor [0.6,0.92,1] (got [0.6,0.92,1])"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear_lod1: only sky_vcol / sky_glow materials (sky_vcol, sky_glow)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear_lod1: roughness in 0.68..0.85 (0.800000012, 0.720000029)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear_lod1: metallic 0"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear_lod1: white base factor, untextured"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear_lod1: zero textures/images"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear_lod1: first material sky_vcol roughness 0.8"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear_lod1: second material sky_glow roughness 0.72"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear_lod1: documented emissiveFactor [0.6,0.92,1] (got [0.600000024,0.920000017,1])"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: vcol richness — 184 distinct colours >= 40"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: vcol luminance span 1.00 >= 0.5 (3-tone grading)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: near-white vertex fraction 2.8% <= 30%"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: mean vertex luminance 0.31 in 0.04..0.62"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: max dimension 14.54 m in 12..17 m"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: height 11.09 m >= 8.5 m"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: not flat (min dimension 3.25 m >= 1.2 m)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: pivot centred on visual centre, axis x offset -0.12 m (<= 1.89 m)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: pivot centred on visual centre, axis y offset 0.03 m (<= 1.48 m)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: pivot centred on visual centre, axis z offset 0.05 m (<= 0.54 m)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: LOD1 stays within the LOD0 envelope (±0.8 m)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: metadata id/kind/sky_role (rift)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: metadata 'name' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: metadata 'units' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: metadata 'pivot' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: metadata 'usage_note' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: metadata 'silhouette_note' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: metadata 'lod_note' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: metadata 'palette_note' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: units declare +Y up"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: pivot documented ('visual centre (0, 0, 0)…')"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: metadata scene res:// path"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: metadata GLB res:// paths"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: metadata lod1_begin_distance_m 170"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: metadata bounds match LOD0 GLB"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: metadata size [14.54,11.09,3.25] matches GLB"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: metadata footprint matches bounds (14.54 x 3.25 x 11.09)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: placement.distance_m [100,320]"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: placement.scale [0.7,2.2]"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: placement.height_m [70,220]"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: placement.rotation_note present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: mood_palette.best within the 8 moods ([\"storm\",\"cataclysm\",\"arcane\",\"fractured\",\"blood\"])"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: mood_palette covers all 8 moods"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: mood_palette.note present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: sky object has no colliders"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: metadata materials [\"sky_vcol\",\"sky_glow\"] (2)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: metadata documents glow_emissive_factor [0.6,0.92,1]"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: glow primitive non-empty (864 tris)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: scene instances LOD0 + LOD1 via res://"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: scene sets LOD1 visibility_range_begin = 170.0"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: both LOD instances cast_shadow = 0 (sky object)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: scene has no colliders"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: scene header load_steps=3"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: layer-1 mirror sky_rift_tear_lod0.glb identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: layer-1 mirror sky_rift_tear_lod1.glb identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: layer-1 mirror sky_rift_tear.tscn identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: layer-1 mirror sky_rift_tear.json identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: _lod0.glb.import sidecar present (godot --import)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: _lod1.glb.import sidecar present (godot --import)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear_quad: render is 1280x800 (1280x800)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear_quad: render shows a subject (82.8% non-background pixels)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear_quad: render has tonal range (389 colour buckets)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear_quad: render has highlight detail (145456 bright pixels)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear_lod1_quad: render is 1280x800 (1280x800)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear_lod1_quad: render shows a subject (82.9% non-background pixels)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear_lod1_quad: render has tonal range (342 colour buckets)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear_lod1_quad: render has highlight detail (146934 bright pixels)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank_lod0: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank_lod1: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: LOD0 triangles 3366 <= budget 4500"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: LOD1 triangles 504 <= LOD1 budget 2100"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: far LOD lighter (504 vs 3366, <=75%)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: metadata lod0_triangles 3366 matches GLB 3366"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: metadata lod1_triangles 504 matches GLB 504"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: metadata budgets 4500/2100"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: material count 1/1 (expected 1)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank_lod0: only sky_vcol / sky_glow materials (sky_vcol)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank_lod0: roughness in 0.68..0.85 (0.8)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank_lod0: metallic 0"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank_lod0: white base factor, untextured"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank_lod0: zero textures/images"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank_lod0: first material sky_vcol roughness 0.8"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank_lod1: only sky_vcol / sky_glow materials (sky_vcol)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank_lod1: roughness in 0.68..0.85 (0.800000012)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank_lod1: metallic 0"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank_lod1: white base factor, untextured"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank_lod1: zero textures/images"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank_lod1: first material sky_vcol roughness 0.8"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: vcol richness — 164 distinct colours >= 40"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: vcol luminance span 0.49 >= 0.45 (3-tone grading)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: near-white vertex fraction 0.0% <= 28%"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: mean vertex luminance 0.15 in 0.04..0.62"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: max dimension 27.95 m in 23..32 m"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: height 7.60 m >= 6 m"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: not flat (min dimension 7.60 m >= 1.2 m)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: pivot centred on visual centre, axis x offset 0.04 m (<= 3.50 m)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: pivot centred on visual centre, axis y offset 0.13 m (<= 1.06 m)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: pivot centred on visual centre, axis z offset -0.30 m (<= 1.09 m)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: LOD1 stays within the LOD0 envelope (±0.8 m)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: metadata id/kind/sky_role (cloud)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: metadata 'name' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: metadata 'units' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: metadata 'pivot' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: metadata 'usage_note' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: metadata 'silhouette_note' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: metadata 'lod_note' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: metadata 'palette_note' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: units declare +Y up"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: pivot documented ('visual centre (0, 0, 0)…')"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: metadata scene res:// path"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: metadata GLB res:// paths"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: metadata lod1_begin_distance_m 260"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: metadata bounds match LOD0 GLB"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: metadata size [27.95,7.6,7.84] matches GLB"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: metadata footprint matches bounds (27.95 x 7.84 x 7.6)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: placement.distance_m [80,300]"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: placement.scale [0.8,2.8]"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: placement.height_m [45,160]"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: placement.rotation_note present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: mood_palette.best within the 8 moods ([\"golden\",\"lowg\",\"fractured\",\"blood\"])"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: mood_palette covers all 8 moods"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: mood_palette.note present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: sky object has no colliders"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: metadata materials [\"sky_vcol\"] (1)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: pure vcol — no glow material documented"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: scene instances LOD0 + LOD1 via res://"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: scene sets LOD1 visibility_range_begin = 260.0"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: both LOD instances cast_shadow = 0 (sky object)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: scene has no colliders"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: scene header load_steps=3"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: layer-1 mirror sky_cloud_bank_lod0.glb identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: layer-1 mirror sky_cloud_bank_lod1.glb identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: layer-1 mirror sky_cloud_bank.tscn identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: layer-1 mirror sky_cloud_bank.json identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: _lod0.glb.import sidecar present (godot --import)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: _lod1.glb.import sidecar present (godot --import)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank_quad: render is 1280x800 (1280x800)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank_quad: render shows a subject (80.5% non-background pixels)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank_quad: render has tonal range (183 colour buckets)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank_quad: render has highlight detail (133277 bright pixels)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank_lod1_quad: render is 1280x800 (1280x800)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank_lod1_quad: render shows a subject (83.5% non-background pixels)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank_lod1_quad: render has tonal range (140 colour buckets)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank_lod1_quad: render has highlight detail (163461 bright pixels)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm_lod0: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm_lod1: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: LOD0 triangles 4794 <= budget 5000"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: LOD1 triangles 726 <= LOD1 budget 2400"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: far LOD lighter (726 vs 4794, <=75%)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: metadata lod0_triangles 4794 matches GLB 4794"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: metadata lod1_triangles 726 matches GLB 726"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: metadata budgets 5000/2400"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: material count 1/1 (expected 1)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm_lod0: only sky_vcol / sky_glow materials (sky_vcol)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm_lod0: roughness in 0.68..0.85 (0.8)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm_lod0: metallic 0"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm_lod0: white base factor, untextured"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm_lod0: zero textures/images"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm_lod0: first material sky_vcol roughness 0.8"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm_lod1: only sky_vcol / sky_glow materials (sky_vcol)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm_lod1: roughness in 0.68..0.85 (0.800000012)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm_lod1: metallic 0"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm_lod1: white base factor, untextured"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm_lod1: zero textures/images"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm_lod1: first material sky_vcol roughness 0.8"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: vcol richness — 75 distinct colours >= 40"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: vcol luminance span 0.96 >= 0.45 (3-tone grading)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: near-white vertex fraction 0.0% <= 22%"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: mean vertex luminance 0.06 in 0.04..0.62"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: max dimension 33.83 m in 28..38 m"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: height 18.09 m >= 14.5 m"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: not flat (min dimension 9.59 m >= 1.2 m)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: pivot centred on visual centre, axis x offset 0.46 m (<= 4.21 m)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: pivot centred on visual centre, axis y offset -0.50 m (<= 2.32 m)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: pivot centred on visual centre, axis z offset 0.31 m (<= 1.30 m)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: LOD1 stays within the LOD0 envelope (±0.8 m)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: metadata id/kind/sky_role (cloud)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: metadata 'name' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: metadata 'units' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: metadata 'pivot' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: metadata 'usage_note' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: metadata 'silhouette_note' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: metadata 'lod_note' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: metadata 'palette_note' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: units declare +Y up"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: pivot documented ('visual centre (0, 0, 0)…')"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: metadata scene res:// path"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: metadata GLB res:// paths"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: metadata lod1_begin_distance_m 280"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: metadata bounds match LOD0 GLB"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: metadata size [33.83,18.09,9.59] matches GLB"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: metadata footprint matches bounds (33.83 x 9.59 x 18.09)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: placement.distance_m [90,340]"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: placement.scale [0.8,2.8]"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: placement.height_m [55,190]"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: placement.rotation_note present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: mood_palette.best within the 8 moods ([\"storm\",\"cataclysm\",\"blood\",\"ash\",\"arcane\",\"fractured\"])"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: mood_palette covers all 8 moods"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: mood_palette.note present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: sky object has no colliders"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: metadata materials [\"sky_vcol\"] (1)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: pure vcol — no glow material documented"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: scene instances LOD0 + LOD1 via res://"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: scene sets LOD1 visibility_range_begin = 280.0"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: both LOD instances cast_shadow = 0 (sky object)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: scene has no colliders"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: scene header load_steps=3"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: layer-1 mirror sky_cloud_storm_lod0.glb identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: layer-1 mirror sky_cloud_storm_lod1.glb identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: layer-1 mirror sky_cloud_storm.tscn identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: layer-1 mirror sky_cloud_storm.json identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: _lod0.glb.import sidecar present (godot --import)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: _lod1.glb.import sidecar present (godot --import)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm_quad: render is 1280x800 (1280x800)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm_quad: render shows a subject (77.3% non-background pixels)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm_quad: render has tonal range (253 colour buckets)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm_quad: render has highlight detail (89626 bright pixels)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm_lod1_quad: render is 1280x800 (1280x800)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm_lod1_quad: render shows a subject (78.6% non-background pixels)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm_lod1_quad: render has tonal range (192 colour buckets)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm_lod1_quad: render has highlight detail (104286 bright pixels)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular_lod0: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular_lod1: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: LOD0 triangles 1608 <= budget 3000"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: LOD1 triangles 134 <= LOD1 budget 1400"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: far LOD lighter (134 vs 1608, <=75%)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: metadata lod0_triangles 1608 matches GLB 1608"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: metadata lod1_triangles 134 matches GLB 134"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: metadata budgets 3000/1400"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: material count 1/1 (expected 1)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular_lod0: only sky_vcol / sky_glow materials (sky_vcol)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular_lod0: roughness in 0.68..0.85 (0.8)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular_lod0: metallic 0"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular_lod0: white base factor, untextured"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular_lod0: zero textures/images"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular_lod0: first material sky_vcol roughness 0.8"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular_lod1: only sky_vcol / sky_glow materials (sky_vcol)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular_lod1: roughness in 0.68..0.85 (0.800000012)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular_lod1: metallic 0"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular_lod1: white base factor, untextured"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular_lod1: zero textures/images"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular_lod1: first material sky_vcol roughness 0.8"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: vcol richness — 133 distinct colours >= 30"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: vcol luminance span 0.47 >= 0.45 (3-tone grading)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: near-white vertex fraction 0.0% <= 30%"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: mean vertex luminance 0.23 in 0.04..0.62"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: max dimension 15.34 m in 12.5..18 m"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: height 7.54 m >= 6 m"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: not flat (min dimension 7.54 m >= 1.2 m)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: pivot centred on visual centre, axis x offset -0.06 m (<= 1.99 m)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: pivot centred on visual centre, axis y offset 0.22 m (<= 1.05 m)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: pivot centred on visual centre, axis z offset 0.15 m (<= 1.14 m)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: LOD1 stays within the LOD0 envelope (±0.8 m)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: metadata id/kind/sky_role (cloud)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: metadata 'name' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: metadata 'units' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: metadata 'pivot' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: metadata 'usage_note' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: metadata 'silhouette_note' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: metadata 'lod_note' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: metadata 'palette_note' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: units declare +Y up"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: pivot documented ('visual centre (0, 0, 0)…')"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: metadata scene res:// path"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: metadata GLB res:// paths"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: metadata lod1_begin_distance_m 260"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: metadata bounds match LOD0 GLB"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: metadata size [15.34,7.54,8.29] matches GLB"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: metadata footprint matches bounds (15.34 x 8.29 x 7.54)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: placement.distance_m [120,380]"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: placement.scale [0.8,2.6]"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: placement.height_m [90,240]"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: placement.rotation_note present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: mood_palette.best within the 8 moods ([\"golden\",\"fractured\",\"lowg\",\"arcane\"])"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: mood_palette covers all 8 moods"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: mood_palette.note present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: sky object has no colliders"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: metadata materials [\"sky_vcol\"] (1)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: pure vcol — no glow material documented"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: scene instances LOD0 + LOD1 via res://"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: scene sets LOD1 visibility_range_begin = 260.0"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: both LOD instances cast_shadow = 0 (sky object)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: scene has no colliders"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: scene header load_steps=3"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: layer-1 mirror sky_cloud_lenticular_lod0.glb identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: layer-1 mirror sky_cloud_lenticular_lod1.glb identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: layer-1 mirror sky_cloud_lenticular.tscn identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: layer-1 mirror sky_cloud_lenticular.json identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: _lod0.glb.import sidecar present (godot --import)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: _lod1.glb.import sidecar present (godot --import)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular_quad: render is 1280x800 (1280x800)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular_quad: render shows a subject (84.1% non-background pixels)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular_quad: render has tonal range (193 colour buckets)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular_quad: render has highlight detail (168477 bright pixels)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular_lod1_quad: render is 1280x800 (1280x800)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular_lod1_quad: render shows a subject (84.1% non-background pixels)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular_lod1_quad: render has tonal range (115 colour buckets)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular_lod1_quad: render has highlight detail (171559 bright pixels)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle_lod0: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle_lod1: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: LOD0 triangles 6550 <= budget 8000"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: LOD1 triangles 1122 <= LOD1 budget 3600"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: far LOD lighter (1122 vs 6550, <=75%)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: metadata lod0_triangles 6550 matches GLB 6550"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: metadata lod1_triangles 1122 matches GLB 1122"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: metadata budgets 8000/3600"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: material count 1/1 (expected 1)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle_lod0: only sky_vcol / sky_glow materials (sky_vcol)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle_lod0: roughness in 0.68..0.85 (0.8)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle_lod0: metallic 0"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle_lod0: white base factor, untextured"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle_lod0: zero textures/images"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle_lod0: first material sky_vcol roughness 0.8"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle_lod1: only sky_vcol / sky_glow materials (sky_vcol)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle_lod1: roughness in 0.68..0.85 (0.800000012)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle_lod1: metallic 0"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle_lod1: white base factor, untextured"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle_lod1: zero textures/images"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle_lod1: first material sky_vcol roughness 0.8"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: vcol richness — 234 distinct colours >= 60"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: vcol luminance span 0.99 >= 0.5 (3-tone grading)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: near-white vertex fraction 1.2% <= 20%"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: mean vertex luminance 0.27 in 0.04..0.62"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: max dimension 17.55 m in 14..20 m"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: height 17.55 m >= 15 m"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: not flat (min dimension 14.60 m >= 1.2 m)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: horizontal centre near pivot (-0.03, -0.06)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: keel/debris hang below pivot and tree/shrine rise above (y -13.0 .. 4.6)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: plateau surface lies on the pivot plane y≈0 (544 vertices)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: LOD1 stays within the LOD0 envelope (±0.8 m)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: metadata id/kind/sky_role (island)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: metadata 'name' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: metadata 'units' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: metadata 'pivot' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: metadata 'usage_note' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: metadata 'silhouette_note' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: metadata 'lod_note' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: metadata 'palette_note' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: units declare +Y up"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: pivot documented ('plateau top centre (y = 0): grass plateau ≈ y 0.…')"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: metadata scene res:// path"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: metadata GLB res:// paths"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: metadata lod1_begin_distance_m 130"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: metadata bounds match LOD0 GLB"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: metadata size [14.6,17.55,15.87] matches GLB"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: metadata footprint matches bounds (14.6 x 15.87 x 17.55)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: placement.distance_m [35,160]"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: placement.scale [0.7,2.4]"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: placement.height_m [18,90]"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: placement.rotation_note present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: mood_palette.best within the 8 moods ([\"golden\",\"lowg\",\"fractured\",\"arcane\"])"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: mood_palette covers all 8 moods"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: mood_palette.note present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: sky object has no colliders"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: metadata materials [\"sky_vcol\"] (1)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: pure vcol — no glow material documented"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: scene instances LOD0 + LOD1 via res://"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: scene sets LOD1 visibility_range_begin = 130.0"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: both LOD instances cast_shadow = 0 (sky object)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: scene has no colliders"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: scene header load_steps=3"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: layer-1 mirror sky_floating_isle_lod0.glb identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: layer-1 mirror sky_floating_isle_lod1.glb identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: layer-1 mirror sky_floating_isle.tscn identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: layer-1 mirror sky_floating_isle.json identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: _lod0.glb.import sidecar present (godot --import)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: _lod1.glb.import sidecar present (godot --import)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle_quad: render is 1280x800 (1280x800)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle_quad: render shows a subject (80.6% non-background pixels)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle_quad: render has tonal range (476 colour buckets)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle_quad: render has highlight detail (126131 bright pixels)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle_lod1_quad: render is 1280x800 (1280x800)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle_lod1_quad: render shows a subject (81.0% non-background pixels)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle_lod1_quad: render has tonal range (320 colour buckets)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle_lod1_quad: render has highlight detail (132269 bright pixels)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc_lod0: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc_lod1: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: LOD0 triangles 3014 <= budget 4000"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: LOD1 triangles 656 <= LOD1 budget 1800"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: far LOD lighter (656 vs 3014, <=75%)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: metadata lod0_triangles 3014 matches GLB 3014"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: metadata lod1_triangles 656 matches GLB 656"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: metadata budgets 4000/1800"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: material count 2/2 (expected 2)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc_lod0: only sky_vcol / sky_glow materials (sky_vcol, sky_glow)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc_lod0: roughness in 0.68..0.85 (0.8, 0.72)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc_lod0: metallic 0"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc_lod0: white base factor, untextured"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc_lod0: zero textures/images"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc_lod0: first material sky_vcol roughness 0.8"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc_lod0: second material sky_glow roughness 0.72"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc_lod0: documented emissiveFactor [0.42,0.95,0.88] (got [0.42,0.95,0.88])"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc_lod1: only sky_vcol / sky_glow materials (sky_vcol, sky_glow)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc_lod1: roughness in 0.68..0.85 (0.800000012, 0.720000029)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc_lod1: metallic 0"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc_lod1: white base factor, untextured"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc_lod1: zero textures/images"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc_lod1: first material sky_vcol roughness 0.8"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc_lod1: second material sky_glow roughness 0.72"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc_lod1: documented emissiveFactor [0.42,0.95,0.88] (got [0.419999987,0.949999988,0.879999995])"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: vcol richness — 329 distinct colours >= 40"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: vcol luminance span 0.99 >= 0.5 (3-tone grading)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: near-white vertex fraction 0.5% <= 30%"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: mean vertex luminance 0.31 in 0.04..0.62"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: max dimension 26.08 m in 22..30 m"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: height 21.54 m >= 17 m"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: not flat (min dimension 6.64 m >= 1.2 m)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: pivot centred on visual centre, axis x offset 0.31 m (<= 3.28 m)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: pivot centred on visual centre, axis y offset -0.94 m (<= 2.73 m)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: pivot centred on visual centre, axis z offset -0.28 m (<= 0.95 m)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: LOD1 stays within the LOD0 envelope (±0.8 m)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: metadata id/kind/sky_role (aurora)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: metadata 'name' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: metadata 'units' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: metadata 'pivot' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: metadata 'usage_note' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: metadata 'silhouette_note' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: metadata 'lod_note' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: metadata 'palette_note' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: units declare +Y up"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: pivot documented ('visual centre (0, 0, 0)…')"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: metadata scene res:// path"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: metadata GLB res:// paths"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: metadata lod1_begin_distance_m 240"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: metadata bounds match LOD0 GLB"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: metadata size [26.08,21.54,6.64] matches GLB"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: metadata footprint matches bounds (26.08 x 6.64 x 21.54)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: placement.distance_m [110,340]"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: placement.scale [0.8,2.6]"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: placement.height_m [110,260]"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: placement.rotation_note present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: mood_palette.best within the 8 moods ([\"arcane\",\"storm\",\"lowg\",\"cataclysm\"])"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: mood_palette covers all 8 moods"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: mood_palette.note present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: sky object has no colliders"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: metadata materials [\"sky_vcol\",\"sky_glow\"] (2)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: metadata documents glow_emissive_factor [0.42,0.95,0.88]"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: glow primitive non-empty (380 tris)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: scene instances LOD0 + LOD1 via res://"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: scene sets LOD1 visibility_range_begin = 240.0"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: both LOD instances cast_shadow = 0 (sky object)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: scene has no colliders"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: scene header load_steps=3"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: layer-1 mirror sky_aurora_arc_lod0.glb identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: layer-1 mirror sky_aurora_arc_lod1.glb identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: layer-1 mirror sky_aurora_arc.tscn identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: layer-1 mirror sky_aurora_arc.json identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: _lod0.glb.import sidecar present (godot --import)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: _lod1.glb.import sidecar present (godot --import)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc_quad: render is 1280x800 (1280x800)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc_quad: render shows a subject (79.3% non-background pixels)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc_quad: render has tonal range (490 colour buckets)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc_quad: render has highlight detail (108925 bright pixels)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc_lod1_quad: render is 1280x800 (1280x800)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc_lod1_quad: render shows a subject (79.9% non-background pixels)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc_lod1_quad: render has tonal range (392 colour buckets)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc_lod1_quad: render has highlight detail (114877 bright pixels)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards_lod0: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards_lod1: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: LOD0 triangles 2340 <= budget 3000"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: LOD1 triangles 510 <= LOD1 budget 1400"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: far LOD lighter (510 vs 2340, <=75%)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: metadata lod0_triangles 2340 matches GLB 2340"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: metadata lod1_triangles 510 matches GLB 510"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: metadata budgets 3000/1400"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: material count 2/2 (expected 2)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards_lod0: only sky_vcol / sky_glow materials (sky_vcol, sky_glow)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards_lod0: roughness in 0.68..0.85 (0.8, 0.72)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards_lod0: metallic 0"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards_lod0: white base factor, untextured"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards_lod0: zero textures/images"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards_lod0: first material sky_vcol roughness 0.8"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards_lod0: second material sky_glow roughness 0.72"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards_lod0: documented emissiveFactor [0.66,0.88,1] (got [0.66,0.88,1])"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards_lod1: only sky_vcol / sky_glow materials (sky_vcol, sky_glow)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards_lod1: roughness in 0.68..0.85 (0.800000012, 0.720000029)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards_lod1: metallic 0"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards_lod1: white base factor, untextured"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards_lod1: zero textures/images"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards_lod1: first material sky_vcol roughness 0.8"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards_lod1: second material sky_glow roughness 0.72"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards_lod1: documented emissiveFactor [0.66,0.88,1] (got [0.660000026,0.879999995,1])"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: vcol richness — 35 distinct colours >= 30"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: vcol luminance span 0.97 >= 0.45 (3-tone grading)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: near-white vertex fraction 12.6% <= 35%"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: mean vertex luminance 0.53 in 0.04..0.62"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: max dimension 15.39 m in 12..18 m"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: height 9.47 m >= 8.5 m"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: not flat (min dimension 2.59 m >= 1.2 m)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: pivot centred on visual centre, axis x offset 0.21 m (<= 2.00 m)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: pivot centred on visual centre, axis y offset 0.28 m (<= 1.29 m)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: pivot centred on visual centre, axis z offset -0.28 m (<= 0.46 m)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: LOD1 stays within the LOD0 envelope (±0.8 m)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: metadata id/kind/sky_role (star)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: metadata 'name' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: metadata 'units' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: metadata 'pivot' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: metadata 'usage_note' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: metadata 'silhouette_note' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: metadata 'lod_note' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: metadata 'palette_note' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: units declare +Y up"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: pivot documented ('visual centre (0, 0, 0)…')"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: metadata scene res:// path"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: metadata GLB res:// paths"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: metadata lod1_begin_distance_m 240"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: metadata bounds match LOD0 GLB"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: metadata size [15.39,9.47,2.59] matches GLB"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: metadata footprint matches bounds (15.39 x 2.59 x 9.47)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: placement.distance_m [140,420]"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: placement.scale [0.9,2.8]"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: placement.height_m [130,280]"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: placement.rotation_note present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: mood_palette.best within the 8 moods ([\"arcane\",\"storm\",\"blood\",\"lowg\",\"fractured\"])"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: mood_palette covers all 8 moods"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: mood_palette.note present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: sky object has no colliders"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: metadata materials [\"sky_vcol\",\"sky_glow\"] (2)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: metadata documents glow_emissive_factor [0.66,0.88,1]"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: glow primitive non-empty (1010 tris)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: scene instances LOD0 + LOD1 via res://"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: scene sets LOD1 visibility_range_begin = 240.0"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: both LOD instances cast_shadow = 0 (sky object)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: scene has no colliders"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: scene header load_steps=3"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: layer-1 mirror sky_constellation_shards_lod0.glb identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: layer-1 mirror sky_constellation_shards_lod1.glb identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: layer-1 mirror sky_constellation_shards.tscn identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: layer-1 mirror sky_constellation_shards.json identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: _lod0.glb.import sidecar present (godot --import)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: _lod1.glb.import sidecar present (godot --import)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards_quad: render is 1280x800 (1280x800)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards_quad: render shows a subject (82.8% non-background pixels)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards_quad: render has tonal range (327 colour buckets)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards_quad: render has highlight detail (160914 bright pixels)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards_lod1_quad: render is 1280x800 (1280x800)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards_lod1_quad: render shows a subject (82.9% non-background pixels)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards_lod1_quad: render has tonal range (193 colour buckets)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards_lod1_quad: render has highlight detail (162049 bright pixels)"
+    },
+    {
+      "ok": true,
+      "msg": "asset count 9 >= 6"
+    },
+    {
+      "ok": true,
+      "msg": "every spec has an allowed sky_role"
+    }
+  ],
+  "assets": {
+    "rift_moon": {
+      "ok": true,
+      "checks_passed": 82,
+      "checks_total": 82,
+      "sky_role": "moon",
+      "lod0_triangles": 9202,
+      "lod1_triangles": 2286,
+      "budget": 12000,
+      "lod1_budget": 3000,
+      "size_m": [
+        13.39,
+        12.36,
+        13.32
+      ],
+      "max_dim_m": 13.39,
+      "pivot": "visual centre",
+      "materials": [
+        {
+          "name": "sky_vcol",
+          "roughness": 0.8,
+          "emissive": null
+        },
+        {
+          "name": "sky_glow",
+          "roughness": 0.72,
+          "emissive": [
+            0.55,
+            0.9,
+            1
+          ]
+        }
+      ],
+      "vcol": {
+        "distinct": 292,
+        "lum_span": 0.988,
+        "mean_lum": 0.309,
+        "white_frac": 0.008
+      },
+      "render_mode": "native (documented emissive)",
+      "renders": {
+        "lod0": {
+          "width": 1280,
+          "height": 800,
+          "subject": 0.823,
+          "buckets": 506
+        },
+        "lod1": {
+          "width": 1280,
+          "height": 800,
+          "subject": 0.827,
+          "buckets": 339
+        }
+      }
+    },
+    "moon_eclipse": {
+      "ok": true,
+      "checks_passed": 82,
+      "checks_total": 82,
+      "sky_role": "eclipse",
+      "lod0_triangles": 4774,
+      "lod1_triangles": 1184,
+      "budget": 5000,
+      "lod1_budget": 2400,
+      "size_m": [
+        13.38,
+        12.79,
+        2.94
+      ],
+      "max_dim_m": 13.38,
+      "pivot": "visual centre",
+      "materials": [
+        {
+          "name": "sky_vcol",
+          "roughness": 0.8,
+          "emissive": null
+        },
+        {
+          "name": "sky_glow",
+          "roughness": 0.72,
+          "emissive": [
+            1,
+            0.74,
+            0.36
+          ]
+        }
+      ],
+      "vcol": {
+        "distinct": 137,
+        "lum_span": 0.998,
+        "mean_lum": 0.288,
+        "white_frac": 0.001
+      },
+      "render_mode": "native (documented emissive)",
+      "renders": {
+        "lod0": {
+          "width": 1280,
+          "height": 800,
+          "subject": 0.821,
+          "buckets": 499
+        },
+        "lod1": {
+          "width": 1280,
+          "height": 800,
+          "subject": 0.82,
+          "buckets": 438
+        }
+      }
+    },
+    "sky_rift_tear": {
+      "ok": true,
+      "checks_passed": 82,
+      "checks_total": 82,
+      "sky_role": "rift",
+      "lod0_triangles": 3596,
+      "lod1_triangles": 1178,
+      "budget": 4000,
+      "lod1_budget": 1900,
+      "size_m": [
+        14.54,
+        11.09,
+        3.25
+      ],
+      "max_dim_m": 14.54,
+      "pivot": "visual centre",
+      "materials": [
+        {
+          "name": "sky_vcol",
+          "roughness": 0.8,
+          "emissive": null
+        },
+        {
+          "name": "sky_glow",
+          "roughness": 0.72,
+          "emissive": [
+            0.6,
+            0.92,
+            1
+          ]
+        }
+      ],
+      "vcol": {
+        "distinct": 184,
+        "lum_span": 0.997,
+        "mean_lum": 0.314,
+        "white_frac": 0.028
+      },
+      "render_mode": "native (documented emissive)",
+      "renders": {
+        "lod0": {
+          "width": 1280,
+          "height": 800,
+          "subject": 0.828,
+          "buckets": 389
+        },
+        "lod1": {
+          "width": 1280,
+          "height": 800,
+          "subject": 0.829,
+          "buckets": 342
+        }
+      }
+    },
+    "sky_cloud_bank": {
+      "ok": true,
+      "checks_passed": 77,
+      "checks_total": 77,
+      "sky_role": "cloud",
+      "lod0_triangles": 3366,
+      "lod1_triangles": 504,
+      "budget": 4500,
+      "lod1_budget": 2100,
+      "size_m": [
+        27.95,
+        7.6,
+        7.84
+      ],
+      "max_dim_m": 27.95,
+      "pivot": "visual centre",
+      "materials": [
+        {
+          "name": "sky_vcol",
+          "roughness": 0.8,
+          "emissive": null
+        }
+      ],
+      "vcol": {
+        "distinct": 164,
+        "lum_span": 0.491,
+        "mean_lum": 0.154,
+        "white_frac": 0
+      },
+      "render_mode": "--vcol",
+      "renders": {
+        "lod0": {
+          "width": 1280,
+          "height": 800,
+          "subject": 0.805,
+          "buckets": 183
+        },
+        "lod1": {
+          "width": 1280,
+          "height": 800,
+          "subject": 0.835,
+          "buckets": 140
+        }
+      }
+    },
+    "sky_cloud_storm": {
+      "ok": true,
+      "checks_passed": 77,
+      "checks_total": 77,
+      "sky_role": "cloud",
+      "lod0_triangles": 4794,
+      "lod1_triangles": 726,
+      "budget": 5000,
+      "lod1_budget": 2400,
+      "size_m": [
+        33.83,
+        18.09,
+        9.59
+      ],
+      "max_dim_m": 33.83,
+      "pivot": "visual centre",
+      "materials": [
+        {
+          "name": "sky_vcol",
+          "roughness": 0.8,
+          "emissive": null
+        }
+      ],
+      "vcol": {
+        "distinct": 75,
+        "lum_span": 0.963,
+        "mean_lum": 0.06,
+        "white_frac": 0
+      },
+      "render_mode": "--vcol",
+      "renders": {
+        "lod0": {
+          "width": 1280,
+          "height": 800,
+          "subject": 0.773,
+          "buckets": 253
+        },
+        "lod1": {
+          "width": 1280,
+          "height": 800,
+          "subject": 0.786,
+          "buckets": 192
+        }
+      }
+    },
+    "sky_cloud_lenticular": {
+      "ok": true,
+      "checks_passed": 77,
+      "checks_total": 77,
+      "sky_role": "cloud",
+      "lod0_triangles": 1608,
+      "lod1_triangles": 134,
+      "budget": 3000,
+      "lod1_budget": 1400,
+      "size_m": [
+        15.34,
+        7.54,
+        8.29
+      ],
+      "max_dim_m": 15.34,
+      "pivot": "visual centre",
+      "materials": [
+        {
+          "name": "sky_vcol",
+          "roughness": 0.8,
+          "emissive": null
+        }
+      ],
+      "vcol": {
+        "distinct": 133,
+        "lum_span": 0.466,
+        "mean_lum": 0.23,
+        "white_frac": 0
+      },
+      "render_mode": "--vcol",
+      "renders": {
+        "lod0": {
+          "width": 1280,
+          "height": 800,
+          "subject": 0.841,
+          "buckets": 193
+        },
+        "lod1": {
+          "width": 1280,
+          "height": 800,
+          "subject": 0.841,
+          "buckets": 115
+        }
+      }
+    },
+    "sky_floating_isle": {
+      "ok": true,
+      "checks_passed": 77,
+      "checks_total": 77,
+      "sky_role": "island",
+      "lod0_triangles": 6550,
+      "lod1_triangles": 1122,
+      "budget": 8000,
+      "lod1_budget": 3600,
+      "size_m": [
+        14.6,
+        17.55,
+        15.87
+      ],
+      "max_dim_m": 17.55,
+      "pivot": "plateau top centre",
+      "materials": [
+        {
+          "name": "sky_vcol",
+          "roughness": 0.8,
+          "emissive": null
+        }
+      ],
+      "vcol": {
+        "distinct": 234,
+        "lum_span": 0.992,
+        "mean_lum": 0.268,
+        "white_frac": 0.012
+      },
+      "render_mode": "--vcol",
+      "renders": {
+        "lod0": {
+          "width": 1280,
+          "height": 800,
+          "subject": 0.806,
+          "buckets": 476
+        },
+        "lod1": {
+          "width": 1280,
+          "height": 800,
+          "subject": 0.81,
+          "buckets": 320
+        }
+      }
+    },
+    "sky_aurora_arc": {
+      "ok": true,
+      "checks_passed": 82,
+      "checks_total": 82,
+      "sky_role": "aurora",
+      "lod0_triangles": 3014,
+      "lod1_triangles": 656,
+      "budget": 4000,
+      "lod1_budget": 1800,
+      "size_m": [
+        26.08,
+        21.54,
+        6.64
+      ],
+      "max_dim_m": 26.08,
+      "pivot": "visual centre",
+      "materials": [
+        {
+          "name": "sky_vcol",
+          "roughness": 0.8,
+          "emissive": null
+        },
+        {
+          "name": "sky_glow",
+          "roughness": 0.72,
+          "emissive": [
+            0.42,
+            0.95,
+            0.88
+          ]
+        }
+      ],
+      "vcol": {
+        "distinct": 329,
+        "lum_span": 0.994,
+        "mean_lum": 0.312,
+        "white_frac": 0.005
+      },
+      "render_mode": "native (documented emissive)",
+      "renders": {
+        "lod0": {
+          "width": 1280,
+          "height": 800,
+          "subject": 0.793,
+          "buckets": 490
+        },
+        "lod1": {
+          "width": 1280,
+          "height": 800,
+          "subject": 0.799,
+          "buckets": 392
+        }
+      }
+    },
+    "sky_constellation_shards": {
+      "ok": true,
+      "checks_passed": 82,
+      "checks_total": 82,
+      "sky_role": "star",
+      "lod0_triangles": 2340,
+      "lod1_triangles": 510,
+      "budget": 3000,
+      "lod1_budget": 1400,
+      "size_m": [
+        15.39,
+        9.47,
+        2.59
+      ],
+      "max_dim_m": 15.39,
+      "pivot": "visual centre",
+      "materials": [
+        {
+          "name": "sky_vcol",
+          "roughness": 0.8,
+          "emissive": null
+        },
+        {
+          "name": "sky_glow",
+          "roughness": 0.72,
+          "emissive": [
+            0.66,
+            0.88,
+            1
+          ]
+        }
+      ],
+      "vcol": {
+        "distinct": 35,
+        "lum_span": 0.972,
+        "mean_lum": 0.531,
+        "white_frac": 0.126
+      },
+      "render_mode": "native (documented emissive)",
+      "renders": {
+        "lod0": {
+          "width": 1280,
+          "height": 800,
+          "subject": 0.828,
+          "buckets": 327
+        },
+        "lod1": {
+          "width": 1280,
+          "height": 800,
+          "subject": 0.829,
+          "buckets": 193
+        }
+      }
+    }
+  },
+  "ok": true,
+  "summary": {
+    "assets": 9,
+    "checks": 720,
+    "passed": 720,
+    "failed": 0
+  }
+}
