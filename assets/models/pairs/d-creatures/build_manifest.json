@@ -1,13 +1,13 @@
 {
   "built": [
     {
-      "asset_id": "bull_mutated_s1",
-      "triangles_lod0": 3348,
-      "triangles_lod1": 2412,
+      "asset_id": "stag_mutated_s1",
+      "triangles_lod0": 2984,
+      "triangles_lod1": 2048,
       "footprint": {
-        "width": 1.01,
-        "depth": 3.25,
-        "height": 1.95,
+        "width": 0.78,
+        "depth": 2.58,
+        "height": 2.23,
         "note": "bind-pose bounds incl. mutation pieces; body width/height without growths is smaller"
       },
       "clips": [
@@ -23,13 +23,13 @@
       ]
     },
     {
-      "asset_id": "bull_mutated_s2",
-      "triangles_lod0": 3866,
-      "triangles_lod1": 2412,
+      "asset_id": "stag_mutated_s2",
+      "triangles_lod0": 3502,
+      "triangles_lod1": 2048,
       "footprint": {
-        "width": 1.12,
-        "depth": 3.27,
-        "height": 2.03,
+        "width": 0.8,
+        "depth": 2.58,
+        "height": 2.36,
         "note": "bind-pose bounds incl. mutation pieces; body width/height without growths is smaller"
       },
       "clips": [
@@ -45,13 +45,145 @@
       ]
     },
     {
-      "asset_id": "bull_mutated_s3",
-      "triangles_lod0": 4400,
-      "triangles_lod1": 2412,
+      "asset_id": "stag_mutated_s3",
+      "triangles_lod0": 3984,
+      "triangles_lod1": 2048,
       "footprint": {
-        "width": 1.18,
-        "depth": 3.28,
-        "height": 2.25,
+        "width": 0.97,
+        "depth": 2.6,
+        "height": 2.44,
+        "note": "bind-pose bounds incl. mutation pieces; body width/height without growths is smaller"
+      },
+      "clips": [
+        "idle",
+        "run",
+        "pounce",
+        "hit",
+        "death",
+        "stalk",
+        "charge",
+        "howl",
+        "knockdown"
+      ]
+    },
+    {
+      "asset_id": "fox_mutated_s1",
+      "triangles_lod0": 2874,
+      "triangles_lod1": 1845,
+      "footprint": {
+        "width": 0.42,
+        "depth": 2.31,
+        "height": 1.05,
+        "note": "bind-pose bounds incl. mutation pieces; body width/height without growths is smaller"
+      },
+      "clips": [
+        "idle",
+        "run",
+        "pounce",
+        "hit",
+        "death",
+        "stalk",
+        "charge",
+        "howl",
+        "knockdown"
+      ]
+    },
+    {
+      "asset_id": "fox_mutated_s2",
+      "triangles_lod0": 3416,
+      "triangles_lod1": 1845,
+      "footprint": {
+        "width": 0.44,
+        "depth": 2.31,
+        "height": 1.05,
+        "note": "bind-pose bounds incl. mutation pieces; body width/height without growths is smaller"
+      },
+      "clips": [
+        "idle",
+        "run",
+        "pounce",
+        "hit",
+        "death",
+        "stalk",
+        "charge",
+        "howl",
+        "knockdown"
+      ]
+    },
+    {
+      "asset_id": "fox_mutated_s3",
+      "triangles_lod0": 3974,
+      "triangles_lod1": 1845,
+      "footprint": {
+        "width": 0.5,
+        "depth": 2.31,
+        "height": 1.13,
+        "note": "bind-pose bounds incl. mutation pieces; body width/height without growths is smaller"
+      },
+      "clips": [
+        "idle",
+        "run",
+        "pounce",
+        "hit",
+        "death",
+        "stalk",
+        "charge",
+        "howl",
+        "knockdown"
+      ]
+    },
+    {
+      "asset_id": "husky_mutated_s1",
+      "triangles_lod0": 2946,
+      "triangles_lod1": 1913,
+      "footprint": {
+        "width": 0.45,
+        "depth": 1.77,
+        "height": 1.45,
+        "note": "bind-pose bounds incl. mutation pieces; body width/height without growths is smaller"
+      },
+      "clips": [
+        "idle",
+        "run",
+        "pounce",
+        "hit",
+        "death",
+        "stalk",
+        "charge",
+        "howl",
+        "knockdown"
+      ]
+    },
+    {
+      "asset_id": "husky_mutated_s2",
+      "triangles_lod0": 3488,
+      "triangles_lod1": 1913,
+      "footprint": {
+        "width": 0.55,
+        "depth": 1.77,
+        "height": 1.46,
+        "note": "bind-pose bounds incl. mutation pieces; body width/height without growths is smaller"
+      },
+      "clips": [
+        "idle",
+        "run",
+        "pounce",
+        "hit",
+        "death",
+        "stalk",
+        "charge",
+        "howl",
+        "knockdown"
+      ]
+    },
+    {
+      "asset_id": "husky_mutated_s3",
+      "triangles_lod0": 4046,
+      "triangles_lod1": 1913,
+      "footprint": {
+        "width": 0.64,
+        "depth": 1.77,
+        "height": 1.49,
         "note": "bind-pose bounds incl. mutation pieces; body width/height without growths is smaller"
       },
       "clips": [
