@@ -4,8 +4,8 @@
   "stats": {
     "states": {
       "under_construction": {
-        "triangles_lod0": 9083,
-        "triangles_lod1": 2750,
+        "triangles_lod0": 8903,
+        "triangles_lod1": 2758,
         "materials": 1,
         "roughness": [
           0.8
@@ -19,17 +19,17 @@
           -4.829
         ],
         "bounds_max": [
-          2.686,
+          3.001,
           7.243,
           6.099
         ],
         "size": [
-          5.59,
+          5.91,
           7.24,
           10.93
         ],
-        "glb_lod0_kb": 1253.1,
-        "glb_lod1_kb": 189.5
+        "glb_lod0_kb": 1220.8,
+        "glb_lod1_kb": 189.4
       },
       "intact": {
         "triangles_lod0": 11946,
@@ -56,12 +56,12 @@
           8.15,
           10.24
         ],
-        "glb_lod0_kb": 1859.8,
-        "glb_lod1_kb": 466.5
+        "glb_lod0_kb": 1859.4,
+        "glb_lod1_kb": 465.7
       },
       "damaged": {
-        "triangles_lod0": 12030,
-        "triangles_lod1": 6697,
+        "triangles_lod0": 11790,
+        "triangles_lod1": 6705,
         "materials": 1,
         "roughness": [
           0.8
@@ -70,26 +70,26 @@
         "colliders": 7,
         "height": 8.15,
         "bounds_min": [
-          -3.269,
+          -3.264,
           0,
           -4.91
         ],
         "bounds_max": [
-          3.295,
+          3.342,
           8.15,
           5.122
         ],
         "size": [
-          6.56,
+          6.61,
           8.15,
           10.03
         ],
-        "glb_lod0_kb": 1862.3,
-        "glb_lod1_kb": 536.7
+        "glb_lod0_kb": 1817.8,
+        "glb_lod1_kb": 536.1
       },
       "destroyed": {
-        "triangles_lod0": 8042,
-        "triangles_lod1": 1304,
+        "triangles_lod0": 7236,
+        "triangles_lod1": 2532,
         "materials": 1,
         "roughness": [
           0.8
@@ -98,25 +98,25 @@
         "colliders": 4,
         "height": 4.25,
         "bounds_min": [
-          -3.124,
+          -2.999,
           0,
-          -4.739
+          -4.208
         ],
         "bounds_max": [
-          3.051,
-          4.254,
-          5.021
+          3.348,
+          4.249,
+          5.186
         ],
         "size": [
-          6.17,
+          6.35,
           4.25,
-          9.76
+          9.39
         ],
-        "glb_lod0_kb": 1178.3,
-        "glb_lod1_kb": 88.9
+        "glb_lod0_kb": 1004.1,
+        "glb_lod1_kb": 157.1
       }
     },
-    "centre_spread_m": 0.429
+    "centre_spread_m": 0.476
   },
   "checks": [
     {
@@ -157,7 +157,7 @@
     },
     {
       "ok": true,
-      "msg": "house_longhouse_under_construction: triangles 9083 <= 15000"
+      "msg": "house_longhouse_under_construction: triangles 8903 <= 15000"
     },
     {
       "ok": true,
@@ -177,7 +177,7 @@
     },
     {
       "ok": true,
-      "msg": "house_longhouse_under_construction: far LOD lighter (2750 < 9083)"
+      "msg": "house_longhouse_under_construction: far LOD lighter (2758 < 8903)"
     },
     {
       "ok": true,
@@ -193,7 +193,7 @@
     },
     {
       "ok": true,
-      "msg": "house_longhouse_under_construction: metadata triangle counts match GLBs (9083/2750)"
+      "msg": "house_longhouse_under_construction: metadata triangle counts match GLBs (8903/2758)"
     },
     {
       "ok": true,
@@ -333,7 +333,7 @@
     },
     {
       "ok": true,
-      "msg": "house_longhouse_damaged: triangles 12030 <= 15000"
+      "msg": "house_longhouse_damaged: triangles 11790 <= 15000"
     },
     {
       "ok": true,
@@ -353,7 +353,7 @@
     },
     {
       "ok": true,
-      "msg": "house_longhouse_damaged: far LOD lighter (6697 < 12030)"
+      "msg": "house_longhouse_damaged: far LOD lighter (6705 < 11790)"
     },
     {
       "ok": true,
@@ -369,7 +369,7 @@
     },
     {
       "ok": true,
-      "msg": "house_longhouse_damaged: metadata triangle counts match GLBs (12030/6697)"
+      "msg": "house_longhouse_damaged: metadata triangle counts match GLBs (11790/6705)"
     },
     {
       "ok": true,
@@ -421,7 +421,7 @@
     },
     {
       "ok": true,
-      "msg": "house_longhouse_destroyed: triangles 8042 <= 15000"
+      "msg": "house_longhouse_destroyed: triangles 7236 <= 15000"
     },
     {
       "ok": true,
@@ -441,7 +441,7 @@
     },
     {
       "ok": true,
-      "msg": "house_longhouse_destroyed: far LOD lighter (1304 < 8042)"
+      "msg": "house_longhouse_destroyed: far LOD lighter (2532 < 7236)"
     },
     {
       "ok": true,
@@ -457,7 +457,7 @@
     },
     {
       "ok": true,
-      "msg": "house_longhouse_destroyed: metadata triangle counts match GLBs (8042/1304)"
+      "msg": "house_longhouse_destroyed: metadata triangle counts match GLBs (7236/2532)"
     },
     {
       "ok": true,
@@ -497,7 +497,7 @@
     },
     {
       "ok": true,
-      "msg": "house_longhouse: four states share the footprint centre (max offset 0.43 m, rubble/clutter spill allowed)"
+      "msg": "house_longhouse: four states share the footprint centre (max offset 0.48 m, rubble/clutter spill allowed)"
     },
     {
       "ok": true,

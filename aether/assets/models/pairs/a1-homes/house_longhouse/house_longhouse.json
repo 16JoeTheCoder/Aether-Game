@@ -48,20 +48,20 @@
       "glb_lod0": "res://assets/models/pairs/a1-homes/house_longhouse/house_longhouse_under_construction_lod0.glb",
       "glb_lod1": "res://assets/models/pairs/a1-homes/house_longhouse/house_longhouse_under_construction_lod1.glb",
       "lod1_begin_distance_m": 45,
-      "triangles_lod0": 9083,
-      "triangles_lod1": 2750,
+      "triangles_lod0": 8903,
+      "triangles_lod1": 2758,
       "bounds_min": [
         -2.908,
         0,
         -4.829
       ],
       "bounds_max": [
-        2.686,
+        3.001,
         7.243,
         6.099
       ],
       "size": [
-        5.59,
+        5.91,
         7.24,
         10.93
       ],
@@ -269,20 +269,20 @@
       "glb_lod0": "res://assets/models/pairs/a1-homes/house_longhouse/house_longhouse_damaged_lod0.glb",
       "glb_lod1": "res://assets/models/pairs/a1-homes/house_longhouse/house_longhouse_damaged_lod1.glb",
       "lod1_begin_distance_m": 45,
-      "triangles_lod0": 12030,
-      "triangles_lod1": 6697,
+      "triangles_lod0": 11790,
+      "triangles_lod1": 6705,
       "bounds_min": [
-        -3.269,
+        -3.264,
         0,
         -4.91
       ],
       "bounds_max": [
-        3.295,
+        3.342,
         8.15,
         5.122
       ],
       "size": [
-        6.56,
+        6.61,
         8.15,
         10.03
       ],
@@ -386,22 +386,22 @@
       "glb_lod0": "res://assets/models/pairs/a1-homes/house_longhouse/house_longhouse_destroyed_lod0.glb",
       "glb_lod1": "res://assets/models/pairs/a1-homes/house_longhouse/house_longhouse_destroyed_lod1.glb",
       "lod1_begin_distance_m": 45,
-      "triangles_lod0": 8042,
-      "triangles_lod1": 1304,
+      "triangles_lod0": 7236,
+      "triangles_lod1": 2532,
       "bounds_min": [
-        -3.124,
+        -2.999,
         0,
-        -4.739
+        -4.208
       ],
       "bounds_max": [
-        3.051,
-        4.254,
-        5.021
+        3.348,
+        4.249,
+        5.186
       ],
       "size": [
-        6.17,
+        6.35,
         4.25,
-        9.76
+        9.39
       ],
       "height": 4.25,
       "colliders": [
