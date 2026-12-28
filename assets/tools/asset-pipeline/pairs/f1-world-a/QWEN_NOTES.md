@@ -102,3 +102,9 @@ outpost_signal_post_{broken,rebuilt}_quad.png — 12 PNGs, all `--vcol` (f1 has 
 - (W4 polish) Glow palette toned down (lamp #c8741b, lampCore #e09a34, aether #5ec6de, rune #7dd4ea) — reads lit without clipping to white; still 1 vcol material.
 - (W4 polish) Shrine moss pads enlarged to 6 irregular cushions + satellite lobes; bell-cote rebuilt non-boxy (frame/braces/tile courses/bargeboards/ridge cap/twin finials).
 - (W4 polish) Rebuilt LOD1 upgraded: watchpost 1022 (braces + roof tile bands), depot 1128 (3 battens/slope), signal 984 (buttresses + ward band); depot LOD0 11924/12000 (76 headroom).
+
+
+## DeepSeek W4 afternoon addendum — deferred F pieces delivered
+- `ruined_church` (landmark, DWARF_VILLAGE site tag, state `ruined`, +Z tower portal / -Z apse): 6×14 m nave on the 2 m grid, 4×4×4-bay tower stump with jagged Y-filtered walls, broken bell jib + bronze bell, ragged apse roof from filtered `Roof_RoundTiles_6x14`, one sagging roof bay leaning on the collapsed +X wall stubs, broken front-gable wedge, 10 buttresses, apse dais with rune stones + aether crystals readable through the low +X breach, rubble (30 tiles) + scorch gradient + lantern post/clutter. LOD0 29 933 / LOD1 4 483 tris; 8 colliders; rendered quad + LOD1 quad inspected. Value note: kit vines (`Prop_Vine*`) render as pale blue-white splotches under the vcol palette → replaced with custom moss clumps.
+- `village_dwarf`: 22-instance layout around the well/lantern green with 5 gate house_01 states, shrine, watchpost (+Z entrance), depot (inner ring), 3 banners, 6 barricade chain segments with +Z and -X road gaps, 3 swap-in plots (A/B/C) and a 8-layout plan doc (`VILLAGE_LAYOUTS.md`). 60 merged colliders, 146 114 / 150 000 tris incl. LODs, baked proof GLB LOD0/LOD1, scene + JSON + docs committed.
+- Continuity: gate house_01 references are stable res:// scene paths; source GLBs read from the worktree gate checkpoint only for baking; no gate/f1 asset bytes edited.

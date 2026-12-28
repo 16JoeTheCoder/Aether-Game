@@ -1,6 +1,6 @@
 {
   "pair": "f1-world-a",
-  "generated": "2026-12-28T12:07:09.439Z",
+  "generated": "2026-12-28T12:29:35.813Z",
   "assets": {
     "dwarf_shrine": {
       "ok": true,
@@ -114,6 +114,29 @@
           "height": 3.63,
           "roughness": 0.82
         }
+      }
+    },
+    "ruined_church": {
+      "ok": true,
+      "checks": 26,
+      "states": {
+        "ruined": {
+          "lod0": 29933,
+          "lod1": 4483,
+          "height": 14.42,
+          "roughness": 0.82
+        }
+      }
+    },
+    "village_dwarf": {
+      "ok": true,
+      "checks": 36,
+      "states": {
+        "instances": 22,
+        "colliders": 60,
+        "lod0": 109718,
+        "lod1": 36396,
+        "total": 146114
       }
     }
   },
@@ -1295,14 +1318,386 @@
       "detail": ""
     },
     {
+      "asset": "ruined_church",
+      "name": "metadata json exists",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "ruined_church",
+      "name": "metadata has footprint/height/region/states",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "ruined_church",
+      "name": "layer-1 copy of metadata + folder",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "ruined_church",
+      "name": "ruined: scene exists (ruined_church/ruined_church_ruined.tscn)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "ruined_church",
+      "name": "ruined: glb_lod0 exists (ruined_church/ruined_church_ruined_lod0.glb)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "ruined_church",
+      "name": "ruined: glb_lod1 exists (ruined_church/ruined_church_ruined_lod1.glb)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "ruined_church",
+      "name": "ruined: LOD0 tri count matches metadata (29933)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "ruined_church",
+      "name": "ruined: LOD1 tri count matches metadata (4483)",
+      "ok": true,
+      "detail": "meta 4483"
+    },
+    {
+      "asset": "ruined_church",
+      "name": "ruined: LOD1 lighter than LOD0 (4483 < 29933)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "ruined_church",
+      "name": "ruined: exactly 1 material, 1 mesh, 0 textures (shared vcol mat)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "ruined_church",
+      "name": "ruined: roughness 0.68-0.85, metallic 0",
+      "ok": true,
+      "detail": "roughness 0.82 metallic 0"
+    },
+    {
+      "asset": "ruined_church",
+      "name": "ruined: pivot at ground (min y 0.000)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "ruined_church",
+      "name": "ruined: bounds match metadata",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "ruined_church",
+      "name": "ruined: height matches bounds (14.42 m)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "ruined_church",
+      "name": "ruined: colliders present (8)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "ruined_church",
+      "name": "ruined: lod1 distance documented",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "ruined_church",
+      "name": "ruined: scene references LOD0+LOD1 scenes and has colliders",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "ruined_church",
+      "name": "landmark: kind is landmark",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "ruined_church",
+      "name": "landmark: region_tag is DWARF_VILLAGE or SUNLIT_WILDS",
+      "ok": true,
+      "detail": "DWARF_VILLAGE"
+    },
+    {
+      "asset": "ruined_church",
+      "name": "landmark: door/apse axis on +Z",
+      "ok": true,
+      "detail": "+Z"
+    },
+    {
+      "asset": "ruined_church",
+      "name": "landmark: has states",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "ruined_church",
+      "name": "landmark: ruined state present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "ruined_church",
+      "name": "landmark ruined: LOD0 <= 30k budget (29933)",
+      "ok": true,
+      "detail": "29933"
+    },
+    {
+      "asset": "ruined_church",
+      "name": "landmark ruined: LOD1 lighter and <= 30% of LOD0 (4483/29933)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "ruined_church",
+      "name": "landmark ruined: 5-8 colliders (8)",
+      "ok": true,
+      "detail": "8"
+    },
+    {
+      "asset": "ruined_church",
+      "name": "landmark ruined: height >= 9 m (14.42)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "village_dwarf",
+      "name": "metadata json exists",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "village_dwarf",
+      "name": "schema/asset_id village_dwarf",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "village_dwarf",
+      "name": "region_tag present (DWARF_VILLAGE)",
+      "ok": true,
+      "detail": "DWARF_VILLAGE"
+    },
+    {
+      "asset": "village_dwarf",
+      "name": "narrative present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "village_dwarf",
+      "name": "2 roads defined",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "village_dwarf",
+      "name": "green has well + 4 lanterns",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "village_dwarf",
+      "name": "swap-in plots >= 3 (pairs A/B/C)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "village_dwarf",
+      "name": "VILLAGE_LAYOUTS.md exists",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "village_dwarf",
+      "name": "layer-1 copies exist (json/tscn/glbs/md)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "village_dwarf",
+      "name": "instances present (>= 20)",
+      "ok": true,
+      "detail": "22"
+    },
+    {
+      "asset": "village_dwarf",
+      "name": "instance ids unique",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "village_dwarf",
+      "name": "instance node names unique",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "village_dwarf",
+      "name": "composition: houses 3 intact + 1 damaged + 1 destroyed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "village_dwarf",
+      "name": "composition: shrine 1, watchpost 1, depot 1",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "village_dwarf",
+      "name": "composition: 4 lanterns, 3 banners, 1 well, 6 barricades",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "village_dwarf",
+      "name": "every instance scene + source GLBs exist and scene matches source",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "village_dwarf",
+      "name": "every instance tri count matches source metadata + GLB",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "village_dwarf",
+      "name": "instance rotated footprints match source bounds",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "village_dwarf",
+      "name": "all instance footprints inside lot",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "village_dwarf",
+      "name": "colliders transformed exactly (xfBox) and match merged list",
+      "ok": true,
+      "detail": "60/60"
+    },
+    {
+      "asset": "village_dwarf",
+      "name": "tri accounting matches instances",
+      "ok": true,
+      "detail": "109718/36396"
+    },
+    {
+      "asset": "village_dwarf",
+      "name": "village budget <= 150000 incl. LODs",
+      "ok": true,
+      "detail": "146114"
+    },
+    {
+      "asset": "village_dwarf",
+      "name": "baked proof GLBs exist + tri counts match proofs",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "village_dwarf",
+      "name": "baked proof GLBs pass vcol contract + roughness",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "village_dwarf",
+      "name": "tscn references every instance node + unique scenes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "village_dwarf",
+      "name": "tscn transform count matches instances",
+      "ok": true,
+      "detail": "82 vs 82"
+    },
+    {
+      "asset": "village_dwarf",
+      "name": "tscn merged StaticBody colliders count matches",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "village_dwarf",
+      "name": "tscn references stable gate house_01 + f1 shrine/watchpost/depot res:// scenes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "village_dwarf",
+      "name": "no footprint overlaps between instances",
+      "ok": true,
+      "detail": "0 overlaps"
+    },
+    {
+      "asset": "village_dwarf",
+      "name": "no instance footprint intersects a road strip",
+      "ok": true,
+      "detail": "0 hits"
+    },
+    {
+      "asset": "village_dwarf",
+      "name": "roads inside lot",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "village_dwarf",
+      "name": "central green clear except well + 4 lanterns",
+      "ok": true,
+      "detail": "0 blocked"
+    },
+    {
+      "asset": "village_dwarf",
+      "name": "in-green props are exactly 1 well + 4 lanterns",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "village_dwarf",
+      "name": "door clearances present for 3 intact + 1 damaged house + shrine (5)",
+      "ok": true,
+      "detail": "5"
+    },
+    {
+      "asset": "village_dwarf",
+      "name": "door clearances clear of other footprints / roads / green and inside lot",
+      "ok": true,
+      "detail": "0 issues"
+    },
+    {
+      "asset": "village_dwarf",
+      "name": "swap-in plots inside lot, clear of instances/roads/green/other plots, with pair + assets + status",
+      "ok": true,
+      "detail": "0 issues"
+    },
+    {
       "asset": "pair",
       "name": "verify-glb.mjs --profile vcol (all pair GLBs)",
       "ok": true,
-      "detail": "22/22 file(s) passed the asset contract."
+      "detail": "26/26 file(s) passed the asset contract."
     }
   ],
-  "passed": 197,
+  "passed": 259,
   "failed": 0,
   "ok": true,
-  "verify_glb": " | 22/22 file(s) passed the asset contract."
+  "verify_glb": " | 26/26 file(s) passed the asset contract."
 }

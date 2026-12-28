@@ -1,29 +1,32 @@
-# PICKUP — f1-world-a (Qwen Q5 visual pass, Wave 1)
+# PICKUP — f1-world-a (Qwen Q5 visual pass + DeepSeek W4 polish + afternoon F pieces)
 
-Branch `pass2/f1-world-a`, HEAD `aef3fde` (pushed). Worktree `C:\Users\Josef\Documents\Aether-Game-worktrees\f1-world-a`.
-DONE (committed + pushed, per asset): dwarf_shrine, prop_lantern_post, prop_banner_post, prop_well,
-prop_barricade, outpost_watchpost / outpost_supply_depot / outpost_signal_post (broken+rebuilt each).
-All 11 states rendered (`--vcol` quad) + shrine side diag = 12 PNGs in `assets/tools/asset-pipeline/pairs/f1-world-a/renders/`, all inspected.
-Validator `node assets/tools/asset-pipeline/pairs/f1-world-a/validate_f1.mjs` = 197/197 PASS.
-`node assets/tools/asset-pipeline/verify-glb.mjs --profile vcol aether/assets/models/pairs/f1-world-a` = 22/22 PASS.
-Rebuild: `node assets/tools/asset-pipeline/pairs/f1-world-a/build_props.mjs` then `build_outposts.mjs` (cwd = worktree root), then `godot --headless --path aether --import`.
-Fixes: inverted watchpost/depot roofs + kitLodSwap signs; single-sided banners/pennants/runes; signal-broken floaters;
-paper-slab collapse heaps → structural debris; jagged depot breach; repair scars/patches for broken↔rebuilt continuity
-(story + continuity PASS per outpost in `pairs/f1-world-a/QWEN_NOTES.md`); weathered palette + per-vertex kit repaint
-(`gradeKit`), top-face/chamfer grading; well shingles seated + fascia + moss; shrine back-gable framing + proud bricks.
-Tri counts LOD0/LOD1: shrine 13759/3141; lantern 708/110; banner 284/106; well 2300/524; barricade 570/96;
-watchpost 4324/602 + 8948/878; depot 4314/804 + 11968/1056; signal 3286/736 + 3124/924. All under budget.
-UNCOMMITTED WIP: none (tree clean except `qwen.md`, which must NEVER be committed).
-NEXT ACTIONS (afternoon pass, not mine): `ruined_church` + `village_dwarf` layout per HANDOFF.md "FOR THE AFTERNOON PASS";
-do NOT build them in this wave. If polishing f1 further: depot_rebuilt has only 32 tris headroom (11968/12000) — remove before adding.
-FORBIDDEN SYMBOLS: `emitVariant`, `writeMeta`, `tscn`, `readVcolTriangles`, `*_COLS`, `WO_*`/lot bounds, state names,
-verify-glb/gltfpack calls (decision.md §3). Shape/material steps only.
-POLISH PASS DONE (DeepSeek W4): bell-cote rebuilt (timber frame/braces/bell rope/tile courses/eave lips/bargeboards/ridge cap/twin finials;
-LOD1 keeps slabs+ridge); shrine moss pads 6 larger irregular cushions + satellite lobes; rebuilt LOD1 upgraded
-(watchpost 878→1022, depot 1056→1128, signal 924→984; LOD1 quads spot-checked); depot rebuilt 3→2 tarp ropes
-(11924/12000, 76 tris headroom); glow palette toned down to stop studio-key white clipping (lamp/lampCore/aether/rune).
-All 12 renders re-inspected, validator 197/197, verify-glb 22/22.
-REMAINING DEFECTS (accepted): bell-cote is small at far distance; LOD1 still simplified vs LOD0 by design; no emissive material
-(vcol contract); broken-state LOD1 mirrors rebuilt LOD1 counts except simple base swaps.
-Viewer note: studio key 2.2 + rim 0.7 + ambient 0.55 filmic lifts lit faces ~2.5-3x; judge matte tones from pixel samples, not thumbnails.
-If import seems stale: touch the pair GLBs (`LastWriteTime = Get-Date`) then re-run headless import.
+Branch `pass2/f1-world-a`, HEAD after this commit (pushed). Worktree `/home/main/Documents/Aether-Game-worktrees/f1-world-a`.
+STATUS: **COMPLETE** — 8 Wave-1 assets polished + deferred F pieces (`ruined_church`, `village_dwarf`) delivered, inspected, pushed.
+Validator `node assets/tools/asset-pipeline/pairs/f1-world-a/validate_f1.mjs` = **259/259 PASS**; verify-glb `--profile vcol aether/assets/models/pairs/f1-world-a` = **26/26 PASS**.
+
+## Scripts (cwd = worktree root)
+```
+node assets/tools/asset-pipeline/pairs/f1-world-a/build_props.mjs      # dwarf_shrine + 4 props
+node assets/tools/asset-pipeline/pairs/f1-world-a/build_outposts.mjs    # 3 outposts x broken/rebuilt
+node assets/tools/asset-pipeline/pairs/f1-world-a/build_church.mjs     # ruined_church landmark (30k budget)
+node assets/tools/asset-pipeline/pairs/f1-world-a/build_village.mjs    # village_dwarf layout + baked proof + VILLAGE_LAYOUTS.md
+godot --headless --path aether --import
+node assets/tools/asset-pipeline/pairs/f1-world-a/validate_f1.mjs
+node assets/tools/asset-pipeline/verify-glb.mjs --profile vcol aether/assets/models/pairs/f1-world-a
+```
+
+## Assets (LOD0 / LOD1 tris)
+- `dwarf_shrine` 14857/3141 (K=bell-cote rebuilt frame/braces/tile courses/bargeboards/twin finials; 6 larger moss cushions)
+- `prop_lantern_post` 708/110 · `prop_banner_post` 284/106 · `prop_well` 2300/524 · `prop_barricade` 570/96
+- `outpost_watchpost` broken 4324/602 · rebuilt 8948/1022; `outpost_supply_depot` broken 4314/840 · rebuilt 11924/1128 (76 headroom); `outpost_signal_post` broken 3286/736 · rebuilt 3124/984
+- `ruined_church` (landmark, DWARF_VILLAGE, state `ruined`) **29933/4483**, h 14.42 m, 8 colliders — `renders/ruined_church_quad.png`, `renders/ruined_church_lod1_quad.png` inspected.
+- `village_dwarf` (layout, DWARF_VILLAGE): 22 instances, 60 merged colliders, **146 114/150 000 tris incl. LODs** — `aether/assets/models/pairs/f1-world-a/village_dwarf/village_dwarf.{tscn,json}` + baked proof GLBs + `aether/assets/models/pairs/f1-world-a/VILLAGE_LAYOUTS.md`; renders `village_dwarf_quad.png`, `village_dwarf_lod1_quad.png` inspected.
+
+## Renders (all `--vcol --camera quad`)
+`renders/`: 12 Wave-1 PNGs (shrine quad + side_diag, 4 props, 6 outpost states) + `ruined_church_quad.png`, `ruined_church_lod1_quad.png`, `village_dwarf_quad.png`, `village_dwarf_lod1_quad.png` — all inspected; verify-png VALID on the 4 new ones.
+
+## Notes / accepted weaknesses
+- `ruined_church` budget 29933/30000 (tight); tower/nave walls still read smooth kit panels between brick-patch clusters (kit panel geometry is low-tri); sagging roof bay is a simplified two-plane wedge; aether crystals visible only from the +X collapsed side / inside apse.
+- `village_dwarf`: layout intentionally has no terrain/road mesh (ground plane cleared by coordinates); baked proof GLB has 146 107 tris vs 146 114 instance sum because ColourMesh skips 7 degenerate tris in depot_rebuilt LOD0; gate house_01 checkpoint GLBs are referenced by stable `res://` paths (Qwen/gate branch may regenerate them later; rebuild village only if scene paths or tri budgets change). Swap-in plots A/B/C are reserved only — pairs a2/b1/b2/c1/c2 assets not present in this worktree.
+- All 8 Wave-1 assets: earlier accepted weaknesses remain (no emissive material; LOD1 simplified by design; glow palette lowered to stop studio-key clipping).
+- `deepseek.md` / `qwen.md` untracked reference files — never commit.
