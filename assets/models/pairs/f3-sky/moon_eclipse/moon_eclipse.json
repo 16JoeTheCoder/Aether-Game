@@ -1,0 +1,82 @@
+{
+  "asset_id": "moon_eclipse",
+  "name": "Moon Eclipse",
+  "kind": "sky_prop",
+  "sky_role": "eclipse",
+  "units": "metres, +Y up, +Z = front (viewer-facing side)",
+  "pivot": "visual centre (0, 0, 0)",
+  "scene": "res://assets/models/pairs/f3-sky/moon_eclipse/moon_eclipse.tscn",
+  "glb_lod0": "res://assets/models/pairs/f3-sky/moon_eclipse/moon_eclipse_lod0.glb",
+  "glb_lod1": "res://assets/models/pairs/f3-sky/moon_eclipse/moon_eclipse_lod1.glb",
+  "lod1_begin_distance_m": 220,
+  "lod0_triangles": 4774,
+  "lod1_triangles": 1184,
+  "triangle_budget_lod0": 5000,
+  "triangle_budget_lod1": 2400,
+  "bounds_min": [
+    -6.844,
+    -5.951,
+    -1.247
+  ],
+  "bounds_max": [
+    6.537,
+    6.836,
+    1.689
+  ],
+  "size": [
+    13.38,
+    12.79,
+    2.94
+  ],
+  "footprint": {
+    "width": 13.38,
+    "depth": 2.94,
+    "height": 12.79
+  },
+  "materials": [
+    "sky_vcol",
+    "sky_glow"
+  ],
+  "glow_emissive_factor": [
+    1,
+    0.74,
+    0.36
+  ],
+  "glow_material": "sky_glow",
+  "glow_triangles_lod0": 726,
+  "colliders": [],
+  "usage_note": "Dramatic sky-event object: near-black relief moon disc eclipsing a blazing corona ring, diamond-ring flare on the lower-right limb, orbiting ember shards.",
+  "placement": {
+    "distance_m": [
+      180,
+      460
+    ],
+    "scale": [
+      0.9,
+      2.4
+    ],
+    "height_m": [
+      140,
+      300
+    ],
+    "rotation_note": "Face +Z toward the play area; the flare is authored at -38 deg (lower-right), matching the studio key light."
+  },
+  "mood_palette": {
+    "best": [
+      "cataclysm",
+      "blood",
+      "fractured",
+      "storm"
+    ],
+    "ok": [
+      "ash",
+      "golden",
+      "lowg",
+      "arcane"
+    ],
+    "note": "Ember/gold corona + dark aubergine disc; strongest in the rift/escalation moods, still readable in golden (gold ring on blue)."
+  },
+  "silhouette_note": "8 m dark disc rimmed by layered gold-to-coral corona rays, a melting-hot emissive ring + star flare, and a tilted orbit of ember shards.",
+  "lod_note": "LOD0: 52-seg relief disc + 70 ray kites, 64-seg glow ring, 15 beads, 4 flares, 10 shards. LOD1: 20-seg disc, 26 rays, 28-seg ring, 6 beads, 1 flare, 5 shards.",
+  "palette_note": "Palette is authored for golden → fractured → storm/cataclysm; check per-asset fit in SKY_OBJECTS.md."
+}
