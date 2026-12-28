@@ -1,0 +1,334 @@
+{
+  "asset_id": "sky_rift_tear",
+  "ok": true,
+  "checks": [
+    {
+      "ok": true,
+      "msg": "sky_rift_tear_lod0: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear_lod1: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: LOD0 triangles 3596 <= budget 4000"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: LOD1 triangles 1178 <= LOD1 budget 1900"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: far LOD lighter (1178 vs 3596, <=75%)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: metadata lod0_triangles 3596 matches GLB 3596"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: metadata lod1_triangles 1178 matches GLB 1178"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: metadata budgets 4000/1900"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: material count 2/2 (expected 2)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear_lod0: only sky_vcol / sky_glow materials (sky_vcol, sky_glow)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear_lod0: roughness in 0.68..0.85 (0.8, 0.72)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear_lod0: metallic 0"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear_lod0: white base factor, untextured"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear_lod0: zero textures/images"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear_lod0: first material sky_vcol roughness 0.8"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear_lod0: second material sky_glow roughness 0.72"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear_lod0: documented emissiveFactor [0.6,0.92,1] (got [0.6,0.92,1])"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear_lod1: only sky_vcol / sky_glow materials (sky_vcol, sky_glow)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear_lod1: roughness in 0.68..0.85 (0.800000012, 0.720000029)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear_lod1: metallic 0"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear_lod1: white base factor, untextured"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear_lod1: zero textures/images"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear_lod1: first material sky_vcol roughness 0.8"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear_lod1: second material sky_glow roughness 0.72"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear_lod1: documented emissiveFactor [0.6,0.92,1] (got [0.600000024,0.920000017,1])"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: vcol richness — 184 distinct colours >= 40"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: vcol luminance span 1.00 >= 0.5 (3-tone grading)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: near-white vertex fraction 2.8% <= 30%"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: mean vertex luminance 0.31 in 0.04..0.62"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: max dimension 14.54 m in 12..17 m"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: height 11.09 m >= 8.5 m"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: not flat (min dimension 3.25 m >= 1.2 m)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: pivot centred on visual centre, axis x offset -0.12 m (<= 1.89 m)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: pivot centred on visual centre, axis y offset 0.03 m (<= 1.48 m)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: pivot centred on visual centre, axis z offset 0.05 m (<= 0.54 m)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: LOD1 stays within the LOD0 envelope (±0.8 m)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: metadata id/kind/sky_role (rift)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: metadata 'name' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: metadata 'units' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: metadata 'pivot' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: metadata 'usage_note' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: metadata 'silhouette_note' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: metadata 'lod_note' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: metadata 'palette_note' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: units declare +Y up"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: pivot documented ('visual centre (0, 0, 0)…')"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: metadata scene res:// path"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: metadata GLB res:// paths"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: metadata lod1_begin_distance_m 170"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: metadata bounds match LOD0 GLB"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: metadata size [14.54,11.09,3.25] matches GLB"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: metadata footprint matches bounds (14.54 x 3.25 x 11.09)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: placement.distance_m [100,320]"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: placement.scale [0.7,2.2]"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: placement.height_m [70,220]"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: placement.rotation_note present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: mood_palette.best within the 8 moods ([\"storm\",\"cataclysm\",\"arcane\",\"fractured\",\"blood\"])"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: mood_palette covers all 8 moods"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: mood_palette.note present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: sky object has no colliders"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: metadata materials [\"sky_vcol\",\"sky_glow\"] (2)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: metadata documents glow_emissive_factor [0.6,0.92,1]"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: glow primitive non-empty (864 tris)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: scene instances LOD0 + LOD1 via res://"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: scene sets LOD1 visibility_range_begin = 170.0"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: both LOD instances cast_shadow = 0 (sky object)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: scene has no colliders"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: scene header load_steps=3"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: layer-1 mirror sky_rift_tear_lod0.glb identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: layer-1 mirror sky_rift_tear_lod1.glb identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: layer-1 mirror sky_rift_tear.tscn identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: layer-1 mirror sky_rift_tear.json identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: _lod0.glb.import sidecar present (godot --import)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear: _lod1.glb.import sidecar present (godot --import)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear_quad: render is 1280x800 (1280x800)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear_quad: render shows a subject (82.8% non-background pixels)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear_quad: render has tonal range (389 colour buckets)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear_quad: render has highlight detail (145456 bright pixels)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear_lod1_quad: render is 1280x800 (1280x800)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear_lod1_quad: render shows a subject (82.9% non-background pixels)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear_lod1_quad: render has tonal range (342 colour buckets)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_rift_tear_lod1_quad: render has highlight detail (146934 bright pixels)"
+    }
+  ]
+}
