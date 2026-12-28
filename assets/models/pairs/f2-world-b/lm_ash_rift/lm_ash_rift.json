@@ -8,23 +8,23 @@
   "glb_lod0": "res://assets/models/pairs/f2-world-b/lm_ash_rift/lm_ash_rift_lod0.glb",
   "glb_lod1": "res://assets/models/pairs/f2-world-b/lm_ash_rift/lm_ash_rift_lod1.glb",
   "lod1_begin_distance_m": 260,
-  "lod0_triangles": 1848,
-  "lod1_triangles": 721,
+  "lod0_triangles": 8056,
+  "lod1_triangles": 1457,
   "triangle_budget_lod0": 22000,
   "bounds_min": [
-    -8.818,
+    -10.09,
     0,
-    -8.698
+    -9.938
   ],
   "bounds_max": [
     8.818,
-    51.406,
-    8.526
+    51.902,
+    9.395
   ],
   "size": [
-    17.64,
-    51.41,
-    17.22
+    18.91,
+    51.9,
+    19.33
   ],
   "glow_emissive_factor": [
     1,

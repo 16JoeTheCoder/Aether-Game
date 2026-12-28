@@ -835,19 +835,19 @@
     },
     {
       "ok": true,
-      "msg": "lm_ash_rift: LOD0 triangles 1848 <= budget 22000"
+      "msg": "lm_ash_rift: LOD0 triangles 8056 <= budget 22000"
     },
     {
       "ok": true,
-      "msg": "lm_ash_rift: metadata lod0_triangles 1848 matches GLB 1848"
+      "msg": "lm_ash_rift: metadata lod0_triangles 8056 matches GLB 8056"
     },
     {
       "ok": true,
-      "msg": "lm_ash_rift: metadata lod1_triangles 721 matches GLB 721"
+      "msg": "lm_ash_rift: metadata lod1_triangles 1457 matches GLB 1457"
     },
     {
       "ok": true,
-      "msg": "lm_ash_rift: far LOD lighter (721 vs 1848, <=75%)"
+      "msg": "lm_ash_rift: far LOD lighter (1457 vs 8056, <=75%)"
     },
     {
       "ok": true,
@@ -879,7 +879,7 @@
     },
     {
       "ok": true,
-      "msg": "lm_ash_rift: footprint centred on pivot (centre 0.00, -0.09)"
+      "msg": "lm_ash_rift: footprint centred on pivot (centre -0.64, -0.27)"
     },
     {
       "ok": true,
@@ -915,7 +915,7 @@
     },
     {
       "ok": true,
-      "msg": "lm_ash_rift: height 51.4 m >= 36 m (tall landmark)"
+      "msg": "lm_ash_rift: height 51.9 m >= 36 m (tall landmark)"
     },
     {
       "ok": true,
@@ -1891,10 +1891,10 @@
       "ok": true,
       "checks_passed": 32,
       "checks_total": 32,
-      "lod0_triangles": 1848,
-      "lod1_triangles": 721,
+      "lod0_triangles": 8056,
+      "lod1_triangles": 1457,
       "budget": 22000,
-      "height_m": 51.41,
+      "height_m": 51.9,
       "colliders": 8,
       "materials": [
         {

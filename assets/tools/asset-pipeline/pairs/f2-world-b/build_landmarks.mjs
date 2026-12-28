@@ -30,8 +30,8 @@ export const LM_PAL = {
     glowA: '#5fe0ff', glowB: '#a67cff', rune: '#d8f4ff', ice: '#bfe8ff',
   },
   ash: {
-    obsidian: ['#1c1720', '#282030', '#352a40'], obsidianHi: '#5a4a72', iron: '#34313c', ironHi: '#67617e',
-    blade: ['#3a3346', '#4c4360', '#6a5e86'], char: '#100d14', ember: '#ff7a2a', emberHot: '#ffc45a', bone: '#cfc4a8', ash: '#4a4248',
+    obsidian: ['#1d1826', '#2a2136', '#3a2e4c'], obsidianHi: '#7560a0', iron: '#34303e', ironHi: '#7a7098',
+    blade: ['#2f2a40', '#463e60', '#655a86', '#9386b8'], char: '#100d14', ember: '#ff7a2a', emberHot: '#ffd064', bone: '#d8ccae', ash: ['#4c444c', '#3a343c', '#5e545c'],
   },
   waypoint: {
     stone: ['#9a978c', '#84817a', '#b0ada0'], stoneDark: '#5e5c58', bronze: '#b78a3c', bronzeHi: '#e0b45c', gold: '#ffd98a',
@@ -619,72 +619,213 @@ export function buildLmAsh(lod) {
   const p = P.ash; const rnd = rng(4404);
   const vcol = new ColourMesh(); const glow = new ColourMesh();
   const TILT = -7; // lean back 7° (top toward -Z)
-  const M = eulerBasis([0, 0, 0]);
   const blade = new ColourMesh();
-  // guard slabs (crossguard at y≈6.2) built around origin then tilted with the blade
-  addBox(blade, { center: [0, 6.0, 0], size: [11.2, 1.9, 2.2], bevel: 0.24, color: (f) => (f.axis === 1 && f.s === 1 ? mixc(p.blade[1], p.ash, 0.35) : vary(p.blade[0], rnd, 0.06)) });
-  for (const s of [-1, 1]) {
-    addBox(blade, { center: [s * 5.9, 6.0, 0], size: [1.5, 3.0, 2.6], bevel: 0.22, color: p.blade[1] });
-    addSpike(blade, { at: [s * 6.4, 6.2, 0], dir: [s * 0.75, 0.65, 0], len: 3.2, r: 0.55, sides: 6, color: p.blade[2], cap: false });
-    addSpike(blade, { at: [s * 5.3, 5.2, 0], dir: [s * 0.25, -1, 0], len: 1.7, r: 0.34, sides: 5, color: p.blade[1], cap: false });
-  }
-  // blade: 6-sided lathe flattened in Z (scale z after build) with jagged nicks
-  const bm = new ColourMesh();
-  addLathe(bm, {
-    profile: [[2.35, 0], [2.5, 4.0], [2.35, 12.0], [2.1, 20.0], [1.85, 28.0], [1.5, 35.0], [1.05, 40.0], [0.55, 43.0]], sides: 6, phase: 30 * DEG,
-    colFn: (t, u) => vary(mixc(p.blade[0], p.blade[2], 0.15 + 0.6 * t + 0.25 * Math.sin(u * 6.28 * 3 + t * 24)), rnd, 0.08), capTop: true, capBottom: true,
-  });
-  // squash to a blade cross-section (X wide, Z thin) and stack on the guard, then tilt
   const bl = new ColourMesh();
-  for (const t of bm.tris) bl.tris.push({ v: t.v.map((q) => [q[0] * 1.15, q[1] + 6.8, q[2] * 0.42]), n: t.n.map((nn) => vnorm([nn[0] * 0.42, nn[1], nn[2] * 1.15])), c: t.c });
-  // fuller groove (dark strip both faces) + rune glow strips
-  for (const s of [-1, 1]) {
-    addBox(bl, { center: [0, 24.5, s * 0.62], size: [0.78, 23.0, 0.3], bevel: 0.07, color: p.char, basis: eulerBasis([0, 0, 0]) });
-    // rune glyphs: 5 glowing bars along the fuller
-    for (let g = 0; g < 5; g += 1) {
-      if (lod && g % 2 === 1) continue;
-      const gy = 14.5 + g * 4.6;
-      addBox(glow, { center: [0, gy, s * 0.82], size: [g % 2 ? 0.28 : 0.5, 1.5 + (g % 3) * 0.4, 0.1], bevel: 0.02, color: mixc(p.ember, p.emberHot, 0.35 + 0.1 * g) });
-    }
-  }
-  // broken tip: jagged crown shards
-  addSpike(bl, { at: [0, 49.6, 0], dir: [0.04, 1, -0.02], len: 2.2, r: 0.95, sides: 5, color: p.blade[2], cap: false });
-  for (const s of [-1, 1]) addSpike(bl, { at: [s * 0.8, 48.6, 0], dir: [s * 0.55, 1, 0.1], len: 1.6, r: 0.42, sides: 5, color: p.blade[1], cap: false });
-  // jagged edge nicks: 6 sharp shards along the blade edges
-  for (let k = 0; k < 6; k += 1) {
-    const s = k % 2 ? 1 : -1; const y = 14 + k * 5.4; const w = 2.5 - y * 0.028;
-    addSpike(bl, { at: [s * w * 0.86, y, 0], dir: [s * 0.8, 0.55, 0], len: 1.1, r: 0.34, sides: 4, color: p.blade[2], cap: false });
-  }
-  // apply tilt about pivot (0, 0, 0) and add to vcol
+  const gl = new ColourMesh(); // local glow mesh, tilted with the blade
   const TL = eulerBasis([TILT, 0, 0]);
   const tf = (q) => applyBasis(TL, q);
   const addT = (dst, src) => { for (const t of src.tris) dst.tris.push({ v: t.v.map(tf), n: t.n.map((nn) => vnorm(tf(nn))), c: t.c }); };
-  addT(vcol, blade); addT(vcol, bl);
-  // glowing seams along the blade edges near the guard (emissive thin wedges)
-  if (!lod) for (const s of [-1, 1]) for (let g = 0; g < 3; g += 1) {
-    const y = 10 + g * 6.5;
-    addTaper(glow, { a: tf([s * (2.3 - y * 0.02), y, 0.15]), b: tf([s * (2.0 - y * 0.02), y + 3.2, 0.15]), r0: 0.12, r1: 0.04, sides: 4, color: mixc(p.ember, p.emberHot, 0.3 + g * 0.15) });
+  const chipLocal = (dst, x, y, z, s, col) => addBlob(dst, { center: [x, y, z], radii: [s, s * 0.62, s * 0.8], seg: 5, rings: 3, color: vary(col, rnd, 0.14), rot: [(rnd() - 0.5) * 40, rnd() * 360, (rnd() - 0.5) * 40], jitter: (sx, sy, sz) => 1 + 0.3 * Math.sin(sx * 4 + sy * 3 + sz * 2) });
+  // blade radius profile (local y from guard top 0 → 43.2), used to seat fullers/runes/edges flush on the surface
+  const PROF = [[0, 2.35], [4.2, 2.56], [9.0, 2.48], [14.0, 2.32], [20.0, 2.12], [26.0, 1.9], [32.0, 1.64], [37.0, 1.32], [40.5, 0.92], [43.2, 0.5]];
+  const rAt = (y) => {
+    if (y <= PROF[0][0]) return PROF[0][1];
+    for (let k = 0; k + 1 < PROF.length; k += 1) { const [y0, r0] = PROF[k], [y1, r1] = PROF[k + 1]; if (y <= y1) return r0 + (r1 - r0) * ((y - y0) / (y1 - y0)); }
+    return PROF[PROF.length - 1][1];
+  };
+  const halfW = (y) => 1.15 * rAt(y), halfT = (y) => 0.42 * rAt(y);
+
+  // ── CROSSGUARD (local around y = 6.0, tilted with blade) ──────────────────────────────────────
+  addBox(blade, { center: [0, 6.0, 0], size: [11.2, 1.9, 2.2], bevel: 0.24, color: (f) => (f.axis === 1 && f.s === 1 ? mixc(p.blade[1], p.ash[2], 0.35) : f.axis === 1 && f.s === -1 ? scalec(p.blade[0], 0.7) : vary(p.blade[0], rnd, 0.08)) });
+  // iron straps + bevel highlight lips along the guard top/bottom
+  for (const sx of [-3.4, 0, 3.4]) addBox(blade, { center: [sx, 6.0, 0], size: [0.52, 2.04, 2.32], bevel: 0.1, color: (f) => (f.axis === 1 && f.s === 1 ? p.ironHi : p.iron) });
+  for (const sz of [-1, 1]) {
+    addBox(blade, { center: [0, 6.0, sz * 1.12], size: [2.15, 2.15, 0.34], bevel: 0.14, color: vary(p.blade[2], rnd, 0.08), basis: eulerBasis([0, 0, 45]) });
+    addCrystal(gl, { at: [0, 6.0, sz * 1.24], dir: [0, 0, sz], len: 0.5, r: 0.42, sides: 6, colors: [p.ember, mixc(p.ember, p.emberHot, 0.45), p.emberHot, hex('#fff0b0')], phase: 0.3 });
+    // glow inlay strips along the guard face either side of the boss
+    for (const sx of [-1, 1]) addBox(gl, { center: [sx * 2.05, 6.0, sz * 1.13], size: [1.5, 0.2, 0.1], bevel: 0.03, color: mixc(p.ember, p.emberHot, 0.35) });
+    // top/bottom chamfer wear strips
+    addBox(blade, { center: [0, 6.0 + (sz > 0 ? 0.98 : -0.98), sz * 0.55], size: [8.6, 0.16, 0.85], bevel: 0.06, color: vary(p.blade[3], rnd, 0.08) });
   }
-  // crater hole / base mound
-  addLathe(vcol, { profile: [[8.4, 0], [8.0, 0.5], [6.6, 1.0], [4.6, 1.5], [2.8, 2.3], [0.5, 2.6]], sides: 12, colFn: (t, u) => vary(mixc(p.ash, p.obsidian[1], 0.3 + 0.45 * t + 0.2 * Math.sin(u * 18.8)), rnd, 0.1), capTop: true, capBottom: false });
-  addLathe(glow, { x: 0, z: 0, profile: [[2.6, 2.42], [2.2, 2.6], [0.0, 2.72]], sides: 9, colFn: (t) => mixc(p.ember, p.emberHot, 0.25 + 0.4 * t), capTop: false, capBottom: false });
-  // 4 ground anchor obelisks + chains to the blade (emissive-free iron tubes)
-  for (let i = 0; i < 4; i += 1) {
-    const a = i * 90 + 45; const [x, z] = pos(9.4, a);
-    addLathe(vcol, { x, z, profile: [[1.15, 0], [0.95, 0.5], [0.72, 2.6], [0.5, 3.5], [0.02, 4.4]], sides: 5, phase: i, colFn: (t) => vary(mixc(p.obsidian[1], p.obsidianHi, 0.3 * t), rnd, 0.1), capTop: false, capBottom: false });
-    addBox(vcol, { center: [x, 2.2, z], size: [1.35, 0.45, 1.35], bevel: 0.09, color: p.ironHi, basis: eulerBasis([0, 45 + i * 90, 0]) });
-    if (!lod || i % 2 === 0) {
-      const anchor = [x * 0.62, 3.6, z * 0.62];
-      const top = tf([i % 2 ? 1.6 : -1.6, 24.0 + i * 2.5, 0]);
-      const mid = vlerp(anchor, top, 0.5); mid[1] -= 3.0;
-      const pts = []; for (let k = 0; k <= 6; k += 1) { const t = k / 6; const q = vlerp(vlerp(anchor, mid, t), vlerp(mid, top, t), t); pts.push(q); }
-      addTube(vcol, { points: pts, radii: 0.13, sides: 5, color: vary(p.iron, rnd, 0.12), colorFn: (l) => vary(l % 2 ? p.ironHi : p.iron, rnd, 0.12), cap: false });
+  // quillons: horned blocks + spikes + chips + dangling ring links
+  for (const s of [-1, 1]) {
+    addBox(blade, { center: [s * 5.9, 6.0, 0], size: [1.5, 3.0, 2.6], bevel: 0.22, color: (f) => (f.axis === 1 && f.s === 1 ? p.blade[2] : p.blade[1]) });
+    addBox(blade, { center: [s * 6.15, 6.0, 0], size: [0.55, 1.5, 2.86], bevel: 0.12, color: p.iron });
+    addSpike(blade, { at: [s * 6.4, 6.2, 0], dir: [s * 0.75, 0.65, 0], len: 3.2, r: 0.55, sides: 6, color: p.blade[2], tipColor: p.blade[3], cap: false });
+    addSpike(blade, { at: [s * 5.3, 5.2, 0], dir: [s * 0.25, -1, 0], len: 1.7, r: 0.34, sides: 5, color: p.blade[1], tipColor: p.blade[3], cap: false });
+    if (!lod) {
+      addSpike(blade, { at: [s * 5.6, 7.1, 0.6], dir: [s * 0.4, 0.9, 0.2], len: 1.35, r: 0.3, sides: 5, color: p.blade[2], tipColor: p.blade[3], cap: false });
+      addSpike(blade, { at: [s * 5.6, 7.1, -0.6], dir: [s * 0.4, 0.9, -0.2], len: 1.15, r: 0.26, sides: 5, color: p.blade[1], tipColor: p.blade[2], cap: false });
+      chipLocal(blade, s * 6.4, 7.35, 0.5, 0.34, p.blade[0]);
+      chipLocal(blade, s * 6.25, 4.65, -0.5, 0.3, p.blade[0]);
+      chipLocal(blade, s * 5.2, 6.9, 1.05, 0.28, p.iron);
+      // hanging broken chain + ring below each quillon
+      addRing(blade, { x: s * 5.45, y: 3.55, z: 0, R: 0.34, r: 0.075, sides: 8, tube: 4, color: p.ironHi });
+      for (let k = 0; k < 3; k += 1) addCrystal(blade, { at: [s * 5.45, 4.75 - k * 0.44, 0], dir: [0, -1, 0], len: 0.44, r: 0.15, sides: 4, taper: 0.5, colors: [p.iron, p.iron, p.ironHi, p.ironHi], phase: k * 0.7 });
     }
   }
-  // obsidian shards and charred rocks at base
-  for (let i = 0; i < (lod ? 6 : 14); i += 1) {
-    const a = i * 25.7 + 12; const rr = 6.2 + (i % 3) * 1.4; const [x, z] = pos(rr, a); const h = 1.4 + (i % 4) * 0.9;
-    addTaper(vcol, { a: [x, 0.4, z], b: [x + (hash3(i, 2, 1) - 0.5) * 1.2, 0.4 + h, z + (hash3(i, 3, 2) - 0.5) * 1.2], r0: 0.55, r1: 0.04, sides: 5, phase: i, color: vary(p.obsidian[2], rnd, 0.12) });
+  // ── BLADE (6-sided lathe, squashed to blade section, jagged taper, fuller + edge rails) ────────
+  addLathe(bl, {
+    profile: PROF.map(([y, r]) => [r, y]), sides: 6, phase: 30 * DEG,
+    colFn: (t, u) => {
+      const band = Math.sin(t * 21 + 0.4) * 0.5 + 0.5;
+      const c = mixc(mixc(p.blade[0], p.blade[2], 0.2 + 0.55 * t + 0.2 * Math.sin(u * 6.28 * 3 + t * 24)), p.obsidian[2], 0.25 * (1 - band));
+      return vary(c, rnd, 0.08);
+    }, capTop: true, capBottom: true,
+  });
+  const bm2 = new ColourMesh();
+  for (const t of bl.tris) bm2.tris.push({ v: t.v.map((q) => [q[0] * 1.15, q[1] + 6.8, q[2] * 0.42]), n: t.n.map((nn) => vnorm([nn[0] * 0.42, nn[1], nn[2] * 1.15])), c: t.c });
+  bl.tris = [];
+  for (const t of bm2.tris) bl.tris.push(t);
+
+  // fuller channel (4 tapered dark segments per face) + glow rune glyphs seated flush + pale rails
+  for (const s of [-1, 1]) {
+    const segs = [[11.5, 19.0], [19.0, 26.5], [26.5, 33.0], [33.0, 38.0]];
+    for (const [y0, y1] of segs) {
+      const yc = (y0 + y1) / 2; const ym = (y0 + y1) / 2;
+      const zT = halfT(ym) * 0.985;
+      addBox(bl, { center: [0, yc, s * zT], size: [0.86 - (yc - 11) * 0.018, y1 - y0, 0.14], bevel: 0.05, color: p.char });
+      if (!lod) for (const rx of [-1, 1]) addBox(bl, { center: [rx * (0.5 - (yc - 11) * 0.008), yc, s * (zT - 0.02)], size: [0.16, (y1 - y0) * 0.96, 0.18], bevel: 0.05, color: vary(p.blade[2], rnd, 0.08) });
+    }
+    // 5 rune glyphs along the fuller (each a bar + crossbar / chevron / diamond, scaled with blade width)
+    for (let g = 0; g < 5; g += 1) {
+      if (lod && g % 2 === 1) continue;
+      const gy = 14.6 + g * 4.6; const sc = 0.7 + 0.3 * (1 - g / 6); const zT = halfT(gy) * 0.985 + 0.1;
+      const gc = mixc(p.ember, p.emberHot, 0.35 + 0.1 * g);
+      addBox(gl, { center: [0, gy + 6.8, s * zT], size: [0.26 * sc, 1.45 * sc, 0.09], bevel: 0.02, color: gc });
+      if (g % 3 === 0) addBox(gl, { center: [0, gy + 6.8 + 0.42, s * zT], size: [0.82 * sc, 0.2, 0.09], bevel: 0.02, color: gc });
+      else if (g % 3 === 1) {
+        addBox(gl, { center: [-0.24 * sc, gy + 6.8, s * zT], size: [0.2, 0.72 * sc, 0.09], bevel: 0.02, color: gc, basis: eulerBasis([0, 0, 28]) });
+        addBox(gl, { center: [0.24 * sc, gy + 6.8, s * zT], size: [0.2, 0.72 * sc, 0.09], bevel: 0.02, color: gc, basis: eulerBasis([0, 0, -28]) });
+      } else addBox(gl, { center: [0, gy + 6.8 + 0.36, s * zT], size: [0.5 * sc, 0.5 * sc, 0.09], bevel: 0.02, color: gc, basis: eulerBasis([0, 0, 45]) });
+    }
+  }
+  // bright edge-wear rails + nicked edge chips (alternating chipped-in wedges + protruding burrs)
+  for (const s of [-1, 1]) {
+    for (let k = 0; k < 5; k += 1) {
+      const y0 = 10.5 + k * 6.1, y1 = y0 + 5.7; const yc = (y0 + y1) / 2; const ym = yc + 6.8;
+      const wEdge = halfW(yc - 6.8) * 0.955;
+      addBox(bl, { center: [s * wEdge, yc, 0], size: [0.24 + 0.05 * (1 - k / 5), y1 - y0, halfT(yc) * 1.5], bevel: 0.07, color: vary(p.blade[3], rnd, 0.08) });
+    }
+    if (!lod) for (let k = 0; k < 4; k += 1) {
+      const yc = 13.4 + k * 7.6; const ym = yc + 6.8; const wEdge = halfW(yc);
+      // notch wedge cut + bright burr chip
+      addBox(bl, { center: [s * (wEdge - 0.16), ym, 0], size: [0.42, 0.9 + 0.3 * (k % 2), halfT(yc) * 1.2], bevel: 0.05, color: p.char, basis: eulerBasis([0, 0, s * 24]) });
+      addSpike(bl, { at: [s * (wEdge - 0.08), ym + 0.44, 0], dir: [s * 0.82, 0.5, 0.05], len: 0.95 + 0.4 * (k % 2), r: 0.32, sides: 4, color: p.blade[2], tipColor: p.blade[3], cap: false });
+    }
+  }
+  // broken tip: jagged crown shards (stepped fracture, 4 uneven shards)
+  addSpike(bl, { at: [0, 49.95, 0], dir: [0.04, 1, -0.02], len: 2.35, r: 0.62, sides: 5, color: p.blade[2], tipColor: p.blade[3], cap: false });
+  if (!lod) {
+    addSpike(bl, { at: [-0.55, 49.3, 0.1], dir: [-0.5, 1, 0.15], len: 1.75, r: 0.36, sides: 5, color: p.blade[1], tipColor: p.blade[3], cap: false });
+    addSpike(bl, { at: [0.5, 49.25, -0.08], dir: [0.48, 1, -0.12], len: 1.5, r: 0.32, sides: 5, color: p.blade[2], tipColor: p.blade[3], cap: false });
+    addSpike(bl, { at: [0.08, 49.0, 0.36], dir: [0.1, 1, 0.55], len: 1.15, r: 0.24, sides: 4, color: p.blade[1], tipColor: p.emberHot, cap: false });
+    chipLocal(bl, -0.35, 49.4, -0.15, 0.3, p.blade[0]);
+    chipLocal(bl, 0.3, 49.5, 0.15, 0.26, p.blade[0]);
+  }
+  // glowing edge seams near the guard (thin wedges hugging the cutting edges)
+  if (!lod) for (const s of [-1, 1]) for (let g = 0; g < 3; g += 1) {
+    const y = 10.5 + g * 6.4; const wE = halfW(y - 6.8) * 0.99;
+    addTaper(gl, { a: [s * wE, y + 6.8, 0.1], b: [s * (wE - 0.12), y + 3.6 + 6.8, 0.1], r0: 0.12, r1: 0.04, sides: 4, color: mixc(p.ember, p.emberHot, 0.3 + g * 0.18) });
+  }
+  // add tilted blade + guard + local glow
+  addT(vcol, blade); addT(vcol, bl); addT(glow, gl);
+
+  // ── crater base mound (terraced ash + ember core + glowing cracks + obelisk anchors) ──────────
+  addLathe(vcol, {
+    profile: [[8.4, 0], [8.1, 0.4], [7.4, 0.62], [6.6, 1.0], [5.6, 1.3], [4.6, 1.52], [3.4, 1.9], [2.3, 2.32], [1.2, 2.52], [0.4, 2.6]],
+    sides: 12, colFn: (t, u) => vary(mixc(mixc(p.ash[0], p.ash[1], 0.3 + 0.4 * t + 0.2 * Math.sin(u * 18.8)), p.ash[2], 0.35 * Math.max(0, Math.sin(u * 31.4 + t * 6))), rnd, 0.1), capTop: true, capBottom: false,
+  });
+  addLathe(glow, { x: 0, z: 0, profile: [[2.65, 2.42], [2.3, 2.6], [1.5, 2.72], [0.6, 2.76], [0.0, 2.78]], sides: 9, colFn: (t) => mixc(mixc(p.ember, p.emberHot, 0.3 + 0.4 * t), hex('#fff0b0'), 0.35 * (1 - t)), capTop: false, capBottom: false });
+  if (!lod) {
+    addRing(glow, { x: 0, y: 2.52, z: 0, R: 2.22, r: 0.09, sides: 14, tube: 4, color: mixc(p.ember, p.emberHot, 0.6) });
+    // radial glowing cracks + raised obsidian lips in the crater bowl
+    for (let k = 0; k < 6; k += 1) {
+      const a = k * 60 + 18; const [x0, z0] = pos(2.9, a); const [x1, z1] = pos(5.4, a + 12);
+      const ang = Math.atan2(z1 - z0, x1 - x0) / DEG; const len = Math.hypot(x1 - x0, z1 - z0);
+      const mid = [(x0 + x1) / 2, 1.75, (z0 + z1) / 2];
+      addBox(glow, { center: mid, size: [len, 0.1, 0.28], bevel: 0.03, color: mixc(p.ember, p.emberHot, 0.45), basis: eulerBasis([0, -ang, -8]) });
+      addBox(vcol, { center: [mid[0], mid[1] + 0.08, mid[2] + 0.24], size: [len * 0.9, 0.2, 0.2], bevel: 0.06, color: vary(p.obsidian[1], rnd, 0.12), basis: eulerBasis([0, -ang, -8]) });
+    }
+    // ash drifts + charred obsidian rim chunks
+    for (let k = 0; k < 9; k += 1) {
+      const a = k * 40 + 11; const [x, z] = pos(7.9 + (k % 2) * 0.7, a);
+      addBlob(vcol, { center: [x, 0.14, z], radii: [1.15 + (k % 2) * 0.5, 0.2, 0.72], seg: 6, rings: 3, color: vary(k % 2 ? p.ash[1] : p.ash[0], rnd, 0.08), rot: [0, a, 0] });
+    }
+    for (let k = 0; k < 14; k += 1) {
+      const a = k * 25.7 + 6; const rr = 7.2 + (k % 4) * 0.55; const [x, z] = pos(rr, a);
+      addRock(vcol, rnd, { x, z, y: 0.05, rx: 0.55 + 0.4 * hash3(k, 1, 4), ry: 0.5 + 0.25 * hash3(k, 2, 5), rz: 0.5, color: vary(p.obsidian[k % 3], rnd, 0.14), seg: 5, rings: 3, jit: 0.34, colorFn: (c, n) => scalec(mixc(vary(p.obsidian[1 + (k % 2)], rnd, 0.1), p.obsidianHi, clamp01(n[1]) * 0.4), 0.75 + 0.4 * clamp01(n[1] * 0.5 + 0.5)) });
+    }
+  }
+  // 4 ground anchor obelisks + chains to the blade (rune slit + iron collar + base rubble; chains routed clear of the blade)
+  for (let i = 0; i < 4; i += 1) {
+    const a = i * 90 + 45; const [x, z] = pos(9.4, a);
+    addLathe(vcol, { x, z, profile: [[1.25, 0], [1.1, 0.45], [0.95, 0.7], [0.76, 2.5], [0.52, 3.6], [0.24, 4.2], [0.02, 4.6]], sides: 5, phase: i, colFn: (t, u) => vary(mixc(mixc(p.obsidian[1], p.obsidian[2], t * 0.8), p.obsidianHi, 0.45 * Math.max(0, Math.sin(u * 6.28 + t * 5))), rnd, 0.1), capTop: false, capBottom: false });
+    addBox(vcol, { center: [x, 2.2, z], size: [1.5, 0.46, 1.5], bevel: 0.1, color: p.ironHi, basis: eulerBasis([0, 45 + i * 90, 0]) });
+    addBox(vcol, { center: [x, 0.25, z], size: [1.9, 0.5, 1.9], bevel: 0.12, color: vary(p.obsidian[1], rnd, 0.1), basis: eulerBasis([0, 45 + i * 90, 0]) });
+    if (!lod) {
+      // glowing rune slit on the face toward the blade + rubble around the foot
+      const toC = Math.atan2(-z, -x) / DEG;
+      const [rx, rz] = pos(1.02, toC);
+      addBox(glow, { center: [x + rx * 0.82, 2.15, z + rz * 0.82], size: [0.16, 1.25, 0.1], bevel: 0.02, color: mixc(p.ember, p.emberHot, 0.5), basis: eulerBasis([0, 90 - toC, 0]) });
+      for (let k = 0; k < 3; k += 1) {
+        const ra = i * 90 + 45 + k * 50 + 15; const [qx, qz] = pos(1.55 + 0.2 * k, ra);
+        addRock(vcol, rnd, { x: x + qx, z: z + qz, y: 0.05, rx: 0.42 + 0.14 * k, ry: 0.34, rz: 0.36, color: vary(p.obsidian[(k + i) % 3], rnd, 0.14), seg: 5, rings: 3, jit: 0.34 });
+      }
+    }
+    if (!lod || i % 2 === 0) {
+      const anchor = [x * 0.62, 3.6, z * 0.62];
+      const topLocal = [i % 2 ? 1.45 : -1.45, 23.5 + i * 2.5, -0.2];
+      const top = tf(topLocal);
+      const mid = vlerp(anchor, top, 0.5); mid[1] -= 3.0;
+      // push mid outward (away from blade axis) so the catenary bows away from the monolith
+      const outAng = Math.atan2(z, x); mid[0] += Math.cos(outAng) * 2.6; mid[2] += Math.sin(outAng) * 2.6;
+      const pts = [];
+      for (let k = 0; k <= 8; k += 1) {
+        const t = k / 8; const q = vlerp(vlerp(anchor, mid, t), vlerp(mid, top, t), t);
+        // keep every sample outside the blade cross-section at its local height
+        if (k > 0 && k < 8) {
+          // inverse-tilt world point into the local blade frame (rotate X by +7°)
+          const c7 = Math.cos(7 * DEG), s7 = Math.sin(7 * DEG);
+          const lx = q[0], lyRaw = q[1] * c7 - q[2] * s7, lzRaw = q[1] * s7 + q[2] * c7;
+          const yl = lyRaw - 6.8;
+          const wL = halfW(Math.max(0, Math.min(43, yl))) * 1.06, tL = halfT(Math.max(0, Math.min(43, yl))) * 1.08;
+          if (Math.abs(lx) < wL && Math.abs(lzRaw) < tL) {
+            // push out through the front/back face, then tilt back to world
+            const sign = lzRaw >= 0 ? 1 : -1; const nlz = sign * (tL + 0.2);
+            q[0] = lx; q[1] = lyRaw * c7 + nlz * s7; q[2] = -lyRaw * s7 + nlz * c7;
+          }
+        }
+        pts.push(q);
+      }
+      addTube(vcol, { points: pts, radii: 0.15, sides: 5, color: vary(p.iron, rnd, 0.12), colorFn: (l) => vary(l % 2 ? p.ironHi : p.iron, rnd, 0.12), cap: false });
+      if (!lod) for (let k = 1; k < 8; k += 2) {
+        const q = pts[k]; const q2 = pts[k + 1]; const tan = vnorm(vsub(q2, q));
+        addCrystal(vcol, { at: vsub(q, vmul(tan, 0.2)), dir: tan, len: 0.4, r: 0.15, sides: 4, taper: 0.5, colors: l_kOdd(k) ? [p.iron, p.iron, p.ironHi, p.ironHi] : [p.iron, p.ironHi, p.obsidianHi, p.obsidianHi], phase: k });
+      }
+      // clamp ring where the chain meets the blade face
+      const cl = tf(topLocal);
+      const front = i % 2 ? 1 : -1;
+      addBox(vcol, { center: tf([topLocal[0], topLocal[1], topLocal[2] + front * 0.18]), size: [0.6, 0.6, 0.34], bevel: 0.1, color: p.ironHi, basis: TL });
+      void cl;
+    }
+  }
+  // obsidian shards + basal rubble ring
+  for (let i = 0; i < (lod ? 8 : 22); i += 1) {
+    const a = i * 16.4 + 12; const rr = 6.0 + (i % 4) * 1.15; const [x, z] = pos(rr, a); const h = 1.2 + (i % 5) * 0.72 + 0.5 * hash3(i, 5, 3);
+    addTaper(vcol, { a: [x, 0.35, z], b: [x + (hash3(i, 2, 1) - 0.5) * 1.4, 0.35 + h, z + (hash3(i, 3, 2) - 0.5) * 1.4], r0: 0.5 + 0.18 * (i % 3), r1: 0.04, sides: 5, phase: i, colorFn: (t) => mixc(vary(p.obsidian[1 + (i % 2)], rnd, 0.1), p.obsidianHi, 0.4 * t) });
+  }
+  if (!lod) {
+    // bone / skull debris on the crater rim
+    for (let i = 0; i < 7; i += 1) {
+      const a = i * 51 + 30; const [x, z] = pos(6.1 + (i % 2) * 0.9, a);
+      addBlob(vcol, { center: [x, 1.15 + (i % 3) * 0.18, z], radii: [0.3, 0.32, 0.36], seg: 6, rings: 3, color: vary(i % 3 === 0 ? p.bone : mixc(p.bone, p.ash[0], 0.45), rnd, 0.1), rot: [rnd() * 20, rnd() * 360, 0] });
+    }
+    // curved bone rib arcs poking from the ash near the front (weathered)
+    for (const s of [-1, 1]) {
+      const pts = [[s * 4.6, 1.3, 4.2], [s * 3.9, 2.3, 4.9], [s * 2.9, 2.8, 5.2], [s * 1.8, 2.6, 5.3]];
+      for (let j = 0; j + 1 < pts.length; j += 1) addTaper(vcol, { a: pts[j], b: pts[j + 1], r0: 0.26 - j * 0.05, r1: 0.21 - j * 0.05, sides: 5, color: vary(mixc(p.bone, p.bone, 0.3 + j * 0.18), rnd, 0.09), capStart: j === 0, capEnd: j === 0 });
+    }
   }
   const colliders = [
     { center: [0, 2, 0], size: [13.0, 4.0, 13.0], label: 'crater_base' },
@@ -695,6 +836,7 @@ export function buildLmAsh(lod) {
   ];
   return { vcol, glow, colliders };
 }
+function l_kOdd(k) { return k % 2 === 1; }
 
 // ════════════════════════════════════════════════════════════════════════════════════════════════
 // 5. WAYPOINT LIGHT PILLAR (~35 m beam, cyan emissive; footprint ~5 m)
