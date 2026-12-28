@@ -12,19 +12,19 @@
     },
     {
       "ok": true,
-      "msg": "well: LOD0 triangles 5924 <= budget 9000"
+      "msg": "well: LOD0 triangles 8893 <= budget 9000"
     },
     {
       "ok": true,
-      "msg": "well: metadata lod0_triangles 5924 matches GLB 5924"
+      "msg": "well: metadata lod0_triangles 8893 matches GLB 8893"
     },
     {
       "ok": true,
-      "msg": "well: metadata lod1_triangles 728 matches GLB 728"
+      "msg": "well: metadata lod1_triangles 808 matches GLB 808"
     },
     {
       "ok": true,
-      "msg": "well: far LOD lighter (728 vs 5924, <=75%)"
+      "msg": "well: far LOD lighter (808 vs 8893, <=75%)"
     },
     {
       "ok": true,

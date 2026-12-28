@@ -8,8 +8,8 @@
   "glb_lod0": "res://assets/models/pairs/f2-world-b/well/well_lod0.glb",
   "glb_lod1": "res://assets/models/pairs/f2-world-b/well/well_lod1.glb",
   "lod1_begin_distance_m": 55,
-  "lod0_triangles": 5924,
-  "lod1_triangles": 728,
+  "lod0_triangles": 8893,
+  "lod1_triangles": 808,
   "triangle_budget_lod0": 9000,
   "bounds_min": [
     -2.767,
@@ -17,13 +17,13 @@
     -2.773
   ],
   "bounds_max": [
-    2.666,
-    4.27,
+    2.667,
+    5.021,
     2.57
   ],
   "size": [
     5.43,
-    4.27,
+    5.02,
     5.34
   ],
   "region_tag": "temperate_village",

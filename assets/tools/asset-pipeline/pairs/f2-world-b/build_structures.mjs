@@ -20,9 +20,9 @@ export const PAL_STRUCT = {
     rope: '#d2b478', ropeDark: '#96794a', ropeLight: '#e8cf9c', stone: ['#8f8a7c', '#787366', '#a19b8c'], moss: '#6c8a42', iron: '#3a3b42', ironHi: '#5f616b', grass: '#6f9345', plankEnd: '#c2a070', weather: '#8a8578',
   },
   well: {
-    stone: ['#9a9486', '#858072', '#a8a292', '#767165'], stoneDark: '#57534a', wood: ['#7a5530', '#8a6238', '#654627'], beam: '#4c3520',
-    roof: ['#7a4a34', '#8a5840', '#6a3f2d', '#96634a'], roofDark: '#4a2c20', rope: '#c2a36a', ropeDark: '#917448', iron: '#3d3e45', water: '#2a4658', waterHi: '#3d6a80',
-    bucket: '#8a6238', bucketBand: '#4a4b52', moss: '#6f8f45', latch: '#b8893c',
+    stone: ['#8f8a7c', '#7b7669', '#a19c8c', '#69645a'], stoneDark: '#4e4a42', wood: ['#7d5a34', '#8f6a3e', '#684a2b'], beam: '#523a22', woodHi: '#a17a48',
+    roof: ['#7f4e37', '#8f5c42', '#6d4130', '#9a684c', '#75503a'], roofDark: '#452a1e', rope: '#d2b478', ropeDark: '#96794a', ropeLight: '#e8cf9c',
+    iron: '#35363d', ironHi: '#5e606a', water: '#28465a', waterHi: '#4a7d94', bucket: '#8f6a3e', bucketBand: '#3f4047', moss: '#6f8f45', mossDark: '#4f6833', latch: '#c09545', leaf: '#6b8a3f',
   },
 };
 const P = Object.fromEntries(Object.entries(PAL_STRUCT).map(([k, v]) => [k, Object.fromEntries(Object.entries(v).map(([n, x]) => [n, Array.isArray(x) ? x.map((h) => hex(h)) : hex(x)]))]));
@@ -462,107 +462,205 @@ export function buildWell(lod) {
   const p = P.well; const rnd = rng(5303);
   const vcol = new ColourMesh(); const glow = new ColourMesh();
   const sides = 8, phase = Math.PI / 8;
-  // outer stone ring (8 facets = 8 big stone courses, 2 bands)
+  const chip = (x, y, z, s, col) => addRock(vcol, rnd, { x, y: Math.max(0, y - s * 0.32), z, rx: s, ry: s * 0.56, rz: s * 0.8, color: vary(col, rnd, 0.12), seg: 5, rings: 3, jit: 0.36, rot: [(rnd() - 0.5) * 24, rnd() * 360, (rnd() - 0.5) * 24] });
+  const mossBlob = (cx, cy, cz, rx, ry, rz, rotY = 0) => addBlob(vcol, { center: [cx, cy, cz], radii: [rx, ry, rz], seg: 6, rings: 3, color: vary(p.moss, rnd, 0.1), rot: [0, rotY, 0], colorFn: (c, n) => scalec(mixc(p.mossDark, p.moss, clamp01(n[1] * 0.5 + 0.5)), 0.82 + 0.3 * clamp01(n[1] * 0.5 + 0.5)) });
+
+  // ── STONE RING: 2 stone courses × 8 facets with per-facet tone variation, mortar joints, chips, wear notch ──
   addLathe(vcol, {
-    profile: [[1.38, 0], [1.46, 0.3], [1.4, 0.62], [1.5, 0.92], [1.5, 1.02]], sides,
-    phase, colFn: (t, u) => vary(p.stone[Math.floor(u * sides + t * 1.4) % 4], rnd, 0.07), capTop: false, capBottom: false,
+    profile: [[1.4, 0], [1.47, 0.06], [1.46, 0.3], [1.4, 0.34], [1.4, 0.6], [1.5, 0.66], [1.5, 0.92], [1.54, 1.0], [1.5, 1.04]], sides, phase,
+    colFn: (t, u) => {
+      const fi = Math.round(u * sides) % sides;
+      const lowTone = p.stone[(fi * 3 + Math.floor(t * 8)) % 4];
+      const c = mixc(vary(lowTone, rnd, 0.08), p.stoneDark, 0.3 * (Math.abs(Math.sin(u * 3.14 * sides * 2)) > 0.92 ? 1 : 0));
+      return scalec(c, 0.82 + 0.22 * clamp01(t * 1.2));
+    }, capTop: false, capBottom: false,
   });
-  // top rim annulus (outward 1.5 → 0.98) + inner lip ring
-  addAnnulus(vcol, { y: 1.02, Ro: 1.5, Ri: 0.98, sides, phase, colFn: (i, k) => vary(p.stone[(i + k) % 4], rnd, 0.07) });
-  // rim cap stones (8 blocks)
+  // vertical mortar seams between facets + a mossy/lichen band at the base + chipped base stones
+  if (!lod) {
+    for (let i = 0; i < sides; i += 1) {
+      const a = (i / sides) * 360 + 22.5;
+      const [sx, sz] = pos(1.45, a);
+      addBox(vcol, { center: [sx, 0.52, sz], size: [0.07, 0.94, 0.1], bevel: 0, color: p.stoneDark, basis: eulerBasis([0, 90 - a, 0]) });
+      if (i % 2 === 0) chip(1.58 * Math.cos((a + 20) * DEG), 0.08, 1.58 * Math.sin((a + 20) * DEG), 0.26, p.stone[(i + 1) % 4]);
+      if (i % 3 === 0) mossBlob(1.44 * Math.cos((a + 16) * DEG), 0.26 + (i % 2) * 0.34, 1.44 * Math.sin((a + 16) * DEG), 0.2, 0.2, 0.28, a);
+    }
+    // rope-worn notch in the rim front + a cracked rim stone
+    const [nx, nz] = pos(1.24, 55);
+    addBox(vcol, { center: [nx, 1.1, nz], size: [0.5, 0.12, 0.4], bevel: 0.03, color: p.stoneDark, basis: eulerBasis([0, -55, 0]) });
+    const [kx, kz] = pos(1.24, 190);
+    addBox(vcol, { center: [kx, 1.1, kz], size: [0.9, 0.06, 0.08], bevel: 0, color: p.stoneDark, basis: eulerBasis([0, 100, 0]) });
+  }
+  // top rim annulus + inner lip ring
+  addAnnulus(vcol, { y: 1.02, Ro: 1.5, Ri: 0.98, sides, phase, colFn: (i, k) => vary(mixc(p.stone[(i + k) % 4], p.stoneDark, k ? 0.25 : 0), rnd, 0.07) });
+  // rim cap stones (8 + 4 split blocks), alternating tones/heights + moss
   for (let i = 0; i < sides; i += 1) {
     const a = (i + 0.5) / sides * 360; const [x, z] = pos(1.26, a);
-    addBox(vcol, { center: [x, 1.09, z], size: [0.62, 0.16, 1.06], bevel: 0.05, color: vary(p.stone[(i + 2) % 4], rnd, 0.06), basis: eulerBasis([0, 90 - a, 0]) });
+    addBox(vcol, { center: [x, 1.09 + 0.01 * (i % 2), z], size: [0.62, 0.17, 1.06], bevel: 0.055, color: (f) => (f.axis === 1 && f.s === 1 ? mixc(vary(p.stone[(i + 2) % 4], rnd, 0.06), p.stone[2], 0.25) : vary(p.stone[(i + 2) % 4], rnd, 0.06)), basis: eulerBasis([(hash3(i, 2, 4) - 0.5) * 2.4, 90 - a, (hash3(i, 4, 1) - 0.5) * 2]) });
+    if (!lod) {
+      if (i % 3 === 1) mossBlob(x * 0.94, 1.19, z * 0.94, 0.34, 0.07, 0.42, a);
+      if (i % 2 === 0) chip(x * 1.04, 1.16, z * 1.04, 0.16, p.stone[(i + 1) % 4]);
+    }
   }
-  // inner shaft wall (faces inward: build reversed) + water disc
+  // inner shaft wall (faces inward) + water disc with ripple rings
   if (!lod) {
     for (let i = 0; i < sides; i += 1) {
       const a0 = phase + (i / sides) * Math.PI * 2, a1 = phase + ((i + 1) / sides) * Math.PI * 2;
       const r = 0.97; const p0 = [Math.cos(a0) * r, 0.15, Math.sin(a0) * r], p1 = [Math.cos(a1) * r, 0.15, Math.sin(a1) * r];
       const p2 = [Math.cos(a1) * r, 1.0, Math.sin(a1) * r], p3 = [Math.cos(a0) * r, 1.0, Math.sin(a0) * r];
-      vcol.quad(p0, p1, p2, p3, vary(p.stoneDark, rnd, 0.1));
+      vcol.quad(p0, p1, p2, p3, scalec(vary(mixc(p.stoneDark, p.mossDark, 0.3 * (i % 3 === 0 ? 1 : 0)), rnd, 0.1), 0.85 + 0.2 * (i % 2)));
     }
   }
-  addLathe(vcol, { x: 0, z: 0, profile: [[0.96, 0.5], [0.7, 0.52], [0.0, 0.54]], sides: lod ? 6 : 10, colFn: (t) => mixc(p.water, p.waterHi, 0.15 + 0.35 * (1 - t)), capTop: false, capBottom: false });
-  // moss clumps on outer base + 6 paving slabs
-  if (!lod) for (let i = 0; i < 5; i += 1) {
-    const a = i * 71 + 20; const [x, z] = pos(1.5, a);
-    addBlob(vcol, { center: [x, 0.22 + (i % 2) * 0.34, z], radii: [0.26, 0.16, 0.3], seg: 6, rings: 3, color: vary(p.moss, rnd, 0.1) });
+  addLathe(vcol, { x: 0, z: 0, profile: [[0.96, 0.5], [0.7, 0.52], [0.35, 0.53], [0.0, 0.535]], sides: lod ? 6 : 12, colFn: (t) => mixc(p.water, p.waterHi, 0.15 + 0.4 * (1 - t)), capTop: false, capBottom: false });
+  if (!lod) addRing(vcol, { x: 0.1, y: 0.545, z: -0.05, R: 0.52, r: 0.035, sides: 10, tube: 3, color: mixc(p.water, p.waterHi, 0.65) });
+  // outer moss clumps + 7 paving slabs (worn, chipped) + grass tufts
+  if (!lod) {
+    for (let i = 0; i < 7; i += 1) {
+      const a = i * 51.4 + 20; const [x, z] = pos(1.5, a);
+      mossBlob(x, 0.18 + (i % 2) * 0.3, z, 0.28, 0.16, 0.32, a);
+    }
+    for (let i = 0; i < 6; i += 1) {
+      const a = i * 60 + 32; const [gx, gz] = pos(1.75, a);
+      for (let k = 0; k < 3; k += 1) addSpike(vcol, { at: [gx, 0.12, gz], dir: [(k - 1) * 0.35, 1, (k % 2) * 0.3 - 0.15], len: 0.32 + (k % 2) * 0.1, r: 0.035, sides: 4, color: vary(p.leaf, rnd, 0.12), cap: false });
+    }
   }
   for (let i = 0; i < 7; i += 1) {
     if (lod && i % 2 === 1) continue;
     const a = i * 51.4 + 12; const [x, z] = pos(2.15, a);
-    addBox(vcol, { center: [x, 0.05, z], size: [1.05, 0.1, 0.82 + 0.15 * hash3(i, 1, 2)], bevel: 0.04, color: vary(p.stone[(i + 1) % 4], rnd, 0.08), basis: eulerBasis([0, -a + 18, 0]) });
+    const sc = vary(p.stone[(i + 1) % 4], rnd, 0.08);
+    addBox(vcol, { center: [x, 0.045, z], size: [1.05, 0.1, 0.82 + 0.15 * hash3(i, 1, 2)], bevel: 0.04, color: (f) => (f.axis === 1 && f.s === 1 ? mixc(sc, p.stone[2], 0.2) : sc), basis: eulerBasis([(hash3(i, 2, 5) - 0.5) * 2.5, -a + 18, (hash3(i, 5, 3) - 0.5) * 2.5]) });
   }
-  // timber posts at x = ±1.62 (with stone footings), tie beam, rake braces
+
+  // ── TIMBER FRAME at x = ±1.62: stone footings, posts with grain + iron bands + pegs, rake braces ──
   for (const s of [-1, 1]) {
-    addBox(vcol, { center: [s * 1.62, 0.16, 0], size: [0.62, 0.32, 0.62], bevel: 0.07, color: vary(p.stone[1], rnd, 0.06) });
-    addBox(vcol, { center: [s * 1.62, 1.68, 0], size: [0.24, 2.75, 0.24], bevel: 0.045, color: vary(p.wood[s > 0 ? 0 : 2], rnd, 0.06) });
+    addBox(vcol, { center: [s * 1.62, 0.16, 0], size: [0.68, 0.32, 0.68], bevel: 0.075, color: vary(p.stone[1], rnd, 0.06) });
+    if (!lod) addBox(vcol, { center: [s * 1.62, 0.35, 0], size: [0.52, 0.12, 0.52], bevel: 0.04, color: p.stone[2] });
+    addBox(vcol, { center: [s * 1.62, 1.7, 0], size: [0.24, 2.74, 0.24], bevel: 0.045, color: (f) => (f.axis === 0 && f.s === s ? mixc(p.wood[s > 0 ? 0 : 2], p.woodHi, 0.35) : vary(p.wood[s > 0 ? 0 : 2], rnd, 0.07)) });
     if (!lod) {
+      // grain grooves + iron straps + wooden pegs
+      for (const gx of [-0.07, 0.05]) addBox(vcol, { center: [s * 1.62 + gx, 1.72, 0.122], size: [0.035, 2.25, 0.016], bevel: 0, color: p.beam });
+      for (const ry of [0.78, 2.24, 2.86]) addBox(vcol, { center: [s * 1.62, ry, 0], size: [0.29, 0.09, 0.29], bevel: 0.025, color: ry === 0.78 ? p.iron : p.ironHi });
+      for (const py of [1.45, 2.07]) addBox(vcol, { center: [s * 1.62, py, 0.14], size: [0.09, 0.09, 0.06], bevel: 0.02, color: p.woodHi });
+      // rake braces to tie beam
       addBeam(vcol, { from: [s * 1.62, 2.3, 0.34], to: [s * 1.5, 2.95, 1.0], width: 0.12, height: 0.12, bevel: 0.03, color: p.beam });
       addBeam(vcol, { from: [s * 1.62, 2.3, -0.34], to: [s * 1.5, 2.95, -1.0], width: 0.12, height: 0.12, bevel: 0.03, color: p.beam });
       addBox(vcol, { center: [s * 1.62, 2.62, 0], size: [0.34, 0.2, 0.34], bevel: 0.04, color: p.beam });
+      addBox(vcol, { center: [s * 1.62, 2.62, 0.18], size: [0.14, 0.12, 0.05], bevel: 0.02, color: p.woodHi });
     }
   }
-  // top tie beam + ridge beam
+  // top tie beam + proper ridge beam (along Z under ridge cap) + carved beam ends
   addBox(vcol, { center: [0, 3.0, 0], size: [4.05, 0.24, 0.26], bevel: 0.05, color: vary(p.beam, rnd, 0.05) });
-  addBox(vcol, { center: [0, 3.98, 0], size: [4.5, 0.2, 0.2], bevel: 0.04, color: vary(p.beam, rnd, 0.05) });
-  // pitched shingle roof: 2 slopes, eave y 2.92 at |x| 2.2, ridge y 4.0; spans z -1.55..1.55
   if (!lod) {
     for (const s of [-1, 1]) {
-      const ang = Math.atan2(4.0 - 2.92, 2.2) / DEG; // ~26°
+      addBox(vcol, { center: [s * 2.08, 3.0, 0], size: [0.14, 0.34, 0.36], bevel: 0.04, color: p.beam });
+      addBox(vcol, { center: [s * 1.7, 3.0, 0.145], size: [0.1, 0.1, 0.05], bevel: 0.02, color: p.woodHi });
+    }
+    addBox(vcol, { center: [0, 3.03, 0.14], size: [0.16, 0.16, 0.05], bevel: 0.03, color: p.woodHi });
+  }
+  addBox(vcol, { center: [0, 3.9, 0], size: [0.2, 0.24, 3.56], bevel: 0.045, color: (f) => (f.axis === 2 && Math.abs(f.s) === 1 ? p.woodHi : vary(p.beam, rnd, 0.05)) });
+
+  // ── PITCHED SHINGLE ROOF: 2 slopes meeting at ridge, rafters/purlins, flush lapped rows, ridge cap, finials, moss ──
+  if (!lod) {
+    const ang = Math.atan2(4.0 - 2.92, 2.2) / DEG; // ~26°
+    // rafters under each slope (4 per side) + ridge purlin + eave purlin
+    for (const s of [-1, 1]) {
+      for (const rz of [-1.45, -0.5, 0.5, 1.45]) {
+        addBeam(vcol, { from: [s * 2.12, 2.94, rz], to: [s * 0.04, 3.94, rz], width: 0.12, height: 0.15, bevel: 0.028, color: vary(p.beam, rnd, 0.07) });
+      }
+      addBeam(vcol, { from: [s * 2.06, 2.98, -1.55], to: [s * 2.06, 2.98, 1.55], width: 0.13, height: 0.14, bevel: 0.03, color: p.beam });
+    }
+    for (const e of [-1, 1]) addBox(vcol, { center: [0, 3.9, e * 1.58], size: [0.26, 0.24, 0.16], bevel: 0.04, color: p.beam });
+    for (const s of [-1, 1]) {
       const cx = s * 1.1, cy = 3.46;
-      addBox(vcol, { center: [cx, cy, 0], size: [2.86, 0.1, 3.3], bevel: 0.03, color: p.roofDark, basis: eulerBasis([0, 0, -s * ang]) });
-      // shingle rows (5 rows × 6 shingles) — staggered, 3 tones
+      // NOTE: addBox basis rows are the world axes of local X/Y/Z -> eulerBasis([0,0,s*ang]) gives a proper /\ gable (peak at centre)
+      const RB = eulerBasis([0, 0, s * ang]);
+      const rToWorld = (lx, ly) => [cx + RB[0][0] * lx + RB[1][0] * ly, cy + RB[0][1] * lx + RB[1][1] * ly];
+      // roof deck slab
+      addBox(vcol, { center: [cx, cy, 0], size: [2.9, 0.1, 3.32], bevel: 0.03, color: vary(p.roofDark, rnd, 0.06), basis: RB });
+      // shingle rows: 5 rows × 6 cols, staggered, lapped (ridge rows sit proud), flush on deck (no gap)
       for (let r = 0; r < 5; r += 1) {
         for (let c = 0; c < 6; c += 1) {
-          const u = (r + 0.5) / 5; const z = -1.4 + (c + 0.5 + (r % 2 ? 0.25 : 0)) * (2.8 / 6);
-          const lx = (u - 0.5) * 2.78; const ly = 0.085;
-          const q = applyBasis(eulerBasis([0, 0, -s * ang]), [lx, ly, 0]);
-          addBox(vcol, { center: [cx + q[0] + s * 0.02, cy + q[1] + 0.006 * r, z], size: [0.62, 0.07, 0.5], bevel: 0.025, color: vary(p.roof[(r + c + (s > 0 ? 1 : 0)) % 4], rnd, 0.09), basis: eulerBasis([0, 0, -s * ang]) });
+          if (hash3(r * 7 + c, s + 2, 9) > 0.94) continue; // missing shingle reveals dark deck
+          const u = (r + 0.5) / 5;
+          const zOff = (c - 2.5 + (r % 2 ? 0.25 : 0)) * (2.84 / 6);
+          const lx = (u - 0.5) * 2.78; const ly = 0.086 + (4 - r) * 0.006;
+          const q = rToWorld(lx, ly);
+          const rc = vary(p.roof[(r + c + (s > 0 ? 1 : 0)) % 5], rnd, 0.09);
+          addBox(vcol, { center: [q[0], q[1], zOff], size: [0.66, 0.07, 0.5], bevel: 0.028, color: (f) => (f.axis === 2 && f.s * s < 0 ? scalec(rc, 0.74) : f.axis === 1 && f.s === 1 ? mixc(rc, p.roof[3], 0.25 * hash3(r, c, 5)) : rc), basis: RB });
         }
       }
       // bargeboards + eave fascia
-      for (const e of [-1, 1]) addBeam(vcol, { from: [s * 2.24, 2.94, e * 1.58], to: [0.02, 4.0, e * 1.58], width: 0.1, height: 0.2, bevel: 0.025, color: p.beam });
-      addBeam(vcol, { from: [s * 2.24, 2.93, -1.6], to: [s * 2.24, 2.93, 1.6], width: 0.1, height: 0.22, bevel: 0.025, color: p.beam });
+      for (const e of [-1, 1]) addBeam(vcol, { from: [s * 2.24, 2.94, e * 1.6], to: [0.02, 4.0, e * 1.6], width: 0.1, height: 0.2, bevel: 0.025, color: p.beam });
+      addBeam(vcol, { from: [s * 2.24, 2.93, -1.62], to: [s * 2.24, 2.93, 1.62], width: 0.1, height: 0.22, bevel: 0.025, color: p.beam });
+      // moss patches tucked along the lower rows + one chipped shingle
+      mossBlob(s * 1.72, 3.12, -0.85, 0.3, 0.08, 0.36, 20);
+      mossBlob(s * 1.5, 3.24, 0.95, 0.24, 0.07, 0.3, -15);
     }
-    // ridge cap
-    addBox(vcol, { center: [0, 4.06, 0], size: [0.3, 0.16, 3.5], bevel: 0.05, color: p.roofDark });
-    for (const e of [-1, 1]) addBox(vcol, { center: [0, 4.14, e * 1.68], size: [0.42, 0.26, 0.2], bevel: 0.05, color: vary(p.beam, rnd, 0.05) });
+    // ridge cap + finials at both gable ends
+    addBox(vcol, { center: [0, 4.19, 0], size: [0.5, 0.17, 3.6], bevel: 0.05, color: (f) => (f.axis === 1 && f.s === 1 ? mixc(p.roofDark, p.roof[2], 0.4) : p.roofDark) });
+    for (const e of [-1, 1]) {
+      addBox(vcol, { center: [0, 4.3, e * 1.7], size: [0.64, 0.3, 0.24], bevel: 0.06, color: vary(p.beam, rnd, 0.05) });
+      addSpike(vcol, { at: [0, 4.42, e * 1.7], dir: [0, 1, e * 0.25], len: 0.62, r: 0.14, sides: 5, color: p.woodHi, cap: false });
+    }
   } else {
-    for (const s of [-1, 1]) addBox(vcol, { center: [s * 1.1, 3.46, 0], size: [2.86, 0.12, 3.3], bevel: 0, color: p.roofDark, basis: eulerBasis([0, 0, -s * 26.1]) });
+    addBox(vcol, { center: [1.1, 3.46, 0], size: [2.9, 0.1, 3.32], bevel: 0, color: p.roofDark, basis: eulerBasis([0, 0, 26]) });
+    addBox(vcol, { center: [-1.1, 3.46, 0], size: [2.9, 0.1, 3.32], bevel: 0, color: p.roofDark, basis: eulerBasis([0, 0, -26]) });
+    addBox(vcol, { center: [0, 4.16, 0], size: [0.44, 0.16, 3.56], bevel: 0, color: p.roofDark });
   }
-  // winch: axle (lathe rotated → build as tube along X), crank handle, rope, bucket
+
+  // ── WINCH: axle + iron rings + crank + grip; rope coils + drop rope; hanging bucket with staves, water, handle ──
   const axlePts = [[-1.72, 2.15, 0], [-1.0, 2.15, 0], [1.0, 2.15, 0], [1.72, 2.15, 0]];
-  addTube(vcol, { points: axlePts, radii: [0.07, 0.1, 0.13, 0.09], sides: 8, color: vary(p.wood[1], rnd, 0.06), colorFn: (l) => vary(l === 1 ? p.beam : p.wood[1], rnd, 0.06) });
+  addTube(vcol, { points: axlePts, radii: [0.075, 0.105, 0.135, 0.095], sides: 8, color: vary(p.wood[1], rnd, 0.06), colorFn: (l) => vary(l === 1 ? p.beam : p.wood[1], rnd, 0.06) });
   addRing(vcol, { x: 1.72, y: 2.15, z: 0, R: 0.17, r: 0.045, sides: 6, tube: 4, color: p.iron });
-  if (!lod) addRing(vcol, { x: -1.72, y: 2.15, z: 0, R: 0.17, r: 0.045, sides: 6, tube: 4, color: p.iron });
-  // crank arm (vertical in YZ plane) + grip along X
+  if (!lod) {
+    addRing(vcol, { x: -1.72, y: 2.15, z: 0, R: 0.17, r: 0.045, sides: 6, tube: 4, color: p.iron });
+    addBox(vcol, { center: [1.76, 2.15, 0], size: [0.12, 0.2, 0.2], bevel: 0.03, color: p.ironHi });
+    addBox(vcol, { center: [1.78, 1.62, 0], size: [0.12, 0.12, 0.12], bevel: 0.025, color: p.iron });
+  }
   addBeam(vcol, { from: [1.78, 2.15, 0], to: [1.78, 1.62, 0], width: 0.075, height: 0.085, bevel: 0.02, color: p.iron });
-  addTube(vcol, { points: [[1.78, 1.62, 0], [2.08, 1.62, 0]], radii: 0.055, sides: 6, color: vary(p.wood[2], rnd, 0.08) });
-  // rope wound on axle + drop to bucket
-  for (let k = 0; k < (lod ? 2 : 5); k += 1) addRing(vcol, { x: -0.42 + k * 0.2, y: 2.15, z: 0, R: 0.135, r: 0.036, sides: 8, tube: 4, color: vary(p.rope, rnd, 0.07) });
-  addTube(vcol, { points: [[0.05, 2.15, 0.12], [0.05, 1.95, 0.14], [0.08, 1.55, 0.1]], radii: 0.034, sides: 5, color: p.rope, colorFn: (l) => vary(l % 2 ? p.rope : p.ropeDark, rnd, 0.08), cap: false });
-  // bucket (lathe, 8 sides) with 2 iron bands, hanging at ~y 1.05..1.45
+  addTube(vcol, { points: [[1.78, 1.62, 0], [2.06, 1.62, 0], [2.12, 1.62, 0]], radii: [0.055, 0.06, 0.04], sides: 6, color: vary(p.wood[2], rnd, 0.08), colorFn: (l) => vary(l === 0 ? p.woodHi : p.wood[2], rnd, 0.08) });
+  for (let k = 0; k < (lod ? 2 : 6); k += 1) addRing(vcol, { x: -0.45 + k * 0.18, y: 2.15, z: 0, R: 0.14, r: 0.038, sides: 8, tube: 4, color: vary(k % 2 ? p.rope : p.ropeDark, rnd, 0.07) });
+  addTube(vcol, { points: [[0.05, 2.15, 0.12], [0.05, 1.95, 0.14], [0.08, 1.55, 0.1]], radii: 0.036, sides: 5, color: p.rope, colorFn: (l) => vary(l % 2 ? p.rope : p.ropeDark, rnd, 0.08), cap: false });
+  // bucket (turned staves via facet coloring, 2 iron bands, water inside, handle arc)
   const bx = 0.1, bz = 0.08, by = 0.78;
-  addLathe(vcol, { x: bx, z: bz, y: 0, profile: [[0.2, by], [0.26, by + 0.2], [0.29, by + 0.42]], sides: 8, colFn: (t) => vary(mixc(p.bucket, p.wood[2], t * 0.5), rnd, 0.06), capTop: false, capBottom: true });
+  addLathe(vcol, { x: bx, z: bz, y: 0, profile: [[0.2, by], [0.23, by + 0.1], [0.26, by + 0.22], [0.29, by + 0.42]], sides: 8, colFn: (t, u) => vary(mixc(p.bucket, p.wood[2], 0.25 + 0.5 * (Math.round(u * 8) % 2) * 0.5 + t * 0.25), rnd, 0.07), capTop: false, capBottom: true });
   addAnnulus(vcol, { x: bx, y: by + 0.42, z: bz, Ro: 0.29, Ri: 0.24, sides: 8, colFn: () => p.bucket });
-  addLathe(vcol, { x: bx, z: bz, profile: [[0.235, by + 0.1], [0.238, by + 0.16]], sides: 8, colFn: () => p.bucketBand, capTop: false, capBottom: false });
-  addLathe(vcol, { x: bx, z: bz, profile: [[0.278, by + 0.34], [0.282, by + 0.4]], sides: 8, colFn: () => p.bucketBand, capTop: false, capBottom: false });
-  // bucket handle arc
+  addLathe(vcol, { x: bx, z: bz, y: 0, profile: [[0.235, by + 0.34], [0.24, by + 0.41]], sides: 8, colFn: () => p.bucketBand, capTop: false, capBottom: false });
+  addLathe(vcol, { x: bx, z: bz, y: 0, profile: [[0.278, by + 0.335], [0.285, by + 0.405]], sides: 8, colFn: () => p.bucketBand, capTop: false, capBottom: false });
+  if (!lod) {
+    addLathe(vcol, { x: bx, z: bz, y: 0, profile: [[0.245, by + 0.345], [0.0, by + 0.35]], sides: 8, colFn: () => mixc(p.water, p.waterHi, 0.45), capTop: false, capBottom: false });
+    addBox(vcol, { center: [bx + 0.29, by + 0.38, bz], size: [0.05, 0.09, 0.09], bevel: 0.015, color: p.iron });
+    addBox(vcol, { center: [bx - 0.29, by + 0.38, bz], size: [0.05, 0.09, 0.09], bevel: 0.015, color: p.iron });
+  }
   for (const s of [-1, 1]) addBeam(vcol, { from: [bx + s * 0.28, by + 0.4, bz], to: [bx + s * 0.12, by + 0.62, bz], width: 0.03, height: 0.03, bevel: 0.008, color: p.iron });
   addBeam(vcol, { from: [bx - 0.14, by + 0.62, bz], to: [bx + 0.14, by + 0.62, bz], width: 0.035, height: 0.035, bevel: 0.008, color: p.iron });
-  if (!lod) addBeam(vcol, { from: [bx, by + 0.62, bz], to: [0.08, 1.56, 0.1], width: 0.03, height: 0.03, bevel: 0.008, color: p.rope });
-  // rope coil on ground + ladle bucket + kit crate
-  addRing(vcol, { x: -1.9, y: 0.06, z: 1.25, R: 0.3, r: 0.07, sides: 9, tube: 5, color: p.rope, });
+  if (!lod) {
+    addBlob(vcol, { center: [bx, by + 0.63, bz], radii: [0.07, 0.06, 0.07], seg: 5, rings: 3, color: p.ropeDark });
+    addBeam(vcol, { from: [bx, by + 0.62, bz], to: [0.08, 1.56, 0.1], width: 0.03, height: 0.03, bevel: 0.008, color: p.rope });
+  }
+  // rope coil on ground + small second coil + grass tufts + flowers
+  addRing(vcol, { x: -1.9, y: 0.06, z: 1.25, R: 0.3, r: 0.07, sides: 9, tube: 5, color: p.rope });
   addRing(vcol, { x: -1.9, y: 0.15, z: 1.25, R: 0.26, r: 0.065, sides: 9, tube: 5, color: p.ropeDark });
+  if (!lod) {
+    addRing(vcol, { x: -1.88, y: 0.235, z: 1.24, R: 0.23, r: 0.06, sides: 8, tube: 5, color: p.ropeLight });
+    addRing(vcol, { x: -1.82, y: 0.06, z: 1.52, R: 0.2, r: 0.06, sides: 8, tube: 5, color: p.rope });
+    for (const [fx, fz] of [[-1.2, 1.6], [1.05, 1.55], [1.5, -0.6], [-1.45, -0.75], [0.35, 1.7]]) {
+      for (let k = 0; k < 3; k += 1) addSpike(vcol, { at: [fx, 0.05, fz], dir: [(k - 1) * 0.35, 1, (k % 2) * 0.25 - 0.1], len: 0.3 + 0.1 * (k % 2), r: 0.03, sides: 4, color: vary(p.leaf, rnd, 0.12), cap: false });
+      if (fx > 0.2) for (let k = 0; k < 4; k += 1) { const fa = k * 90; addBlob(vcol, { center: [fx + Math.cos(fa * DEG) * 0.16, 0.26, fz + Math.sin(fa * DEG) * 0.16], radii: [0.085, 0.07, 0.085], seg: 5, rings: 3, color: k % 2 ? hex('#e0b040') : hex('#f0e090') }); }
+    }
+    // small fallen pail near the crate
+    addLathe(vcol, { x: 1.55, z: -0.55, y: 0.04, profile: [[0.16, 0], [0.21, 0.12], [0.23, 0.3]], sides: 7, colFn: (t) => vary(mixc(p.wood[2], p.bucket, 0.4 + 0.3 * t), rnd, 0.07), capTop: false, capBottom: true });
+    addLathe(vcol, { x: 1.55, z: -0.55, y: 0.04, profile: [[0.215, 0.2], [0.228, 0.27]], sides: 7, colFn: () => p.iron, capTop: false, capBottom: false });
+  }
   if (!lod) { addCrate(vcol, { x: 2.05, y: 0, z: -1.35, rotY: 24, scale: 0.72 }); }
   else addBox(vcol, { center: [2.05, 0.35, -1.35], size: [0.78, 0.7, 0.78], bevel: 0, color: p.wood[1] });
-  // hanging lantern hook on post (small glow-less brass lamp)
+  // hanging lantern on bracket (post, hook, iron cage + brass body + top cap)
   if (!lod) {
-    addBox(vcol, { center: [-1.62, 2.72, 0.36], size: [0.05, 0.05, 0.5], bevel: 0.012, color: p.iron });
-    addBox(vcol, { center: [-1.62, 2.5, 0.58], size: [0.2, 0.28, 0.2], bevel: 0.03, color: p.latch });
-    addBox(vcol, { center: [-1.62, 2.67, 0.58], size: [0.26, 0.06, 0.26], bevel: 0.02, color: p.iron });
+    addBox(vcol, { center: [-1.62, 2.72, 0.36], size: [0.05, 0.05, 0.62], bevel: 0.012, color: p.iron });
+    addBox(vcol, { center: [-1.62, 2.78, 0.66], size: [0.05, 0.16, 0.05], bevel: 0.012, color: p.iron });
+    addBox(vcol, { center: [-1.62, 2.5, 0.66], size: [0.21, 0.28, 0.21], bevel: 0.03, color: p.latch });
+    addBox(vcol, { center: [-1.62, 2.67, 0.66], size: [0.28, 0.07, 0.28], bevel: 0.025, color: p.iron });
+    addBox(vcol, { center: [-1.62, 2.34, 0.66], size: [0.24, 0.05, 0.24], bevel: 0.02, color: p.iron });
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) addBox(vcol, { center: [-1.62 + sx * 0.1, 2.5, 0.66 + sz * 0.1], size: [0.022, 0.28, 0.022], bevel: 0, color: p.iron });
   }
 
   const colliders = [
