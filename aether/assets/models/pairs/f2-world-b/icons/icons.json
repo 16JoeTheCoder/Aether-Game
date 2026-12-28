@@ -1,0 +1,117 @@
+{
+  "schema": "f2-world-b/icons/1",
+  "kind": "map_icons",
+  "format": "SVG 1.1, 128x128 viewBox, no external refs, importable by Godot 4 as Texture2D",
+  "generated_by": "build_icons.mjs",
+  "icons": [
+    {
+      "id": "house",
+      "name": "House / home",
+      "kind": "map_icon",
+      "file": "res://assets/models/pairs/f2-world-b/icons/house.svg",
+      "format": "svg",
+      "size_px": [
+        128,
+        128
+      ],
+      "badge_colors": [
+        "#c8763a",
+        "#7d4320"
+      ],
+      "foreground": "#fff3df",
+      "accent": "#5a2f14",
+      "map_usage": "billboard/UI marker, scale 24–48 px on minimap, 64 px on world map"
+    },
+    {
+      "id": "mine",
+      "name": "Mine / aether mine",
+      "kind": "map_icon",
+      "file": "res://assets/models/pairs/f2-world-b/icons/mine.svg",
+      "format": "svg",
+      "size_px": [
+        128,
+        128
+      ],
+      "badge_colors": [
+        "#5b6472",
+        "#2c323c"
+      ],
+      "foreground": "#ffe2a8",
+      "accent": "#ffb43a",
+      "map_usage": "billboard/UI marker, scale 24–48 px on minimap, 64 px on world map"
+    },
+    {
+      "id": "church",
+      "name": "Church",
+      "kind": "map_icon",
+      "file": "res://assets/models/pairs/f2-world-b/icons/church.svg",
+      "format": "svg",
+      "size_px": [
+        128,
+        128
+      ],
+      "badge_colors": [
+        "#5560a8",
+        "#2a2f63"
+      ],
+      "foreground": "#fff4e0",
+      "accent": "#ffd772",
+      "map_usage": "billboard/UI marker, scale 24–48 px on minimap, 64 px on world map"
+    },
+    {
+      "id": "lair",
+      "name": "Boss lair",
+      "kind": "map_icon",
+      "file": "res://assets/models/pairs/f2-world-b/icons/lair.svg",
+      "format": "svg",
+      "size_px": [
+        128,
+        128
+      ],
+      "badge_colors": [
+        "#8a2222",
+        "#2a0c0f"
+      ],
+      "foreground": "#ffe8d6",
+      "accent": "#ff8a2a",
+      "map_usage": "billboard/UI marker, scale 24–48 px on minimap, 64 px on world map"
+    },
+    {
+      "id": "landmark",
+      "name": "Region landmark",
+      "kind": "map_icon",
+      "file": "res://assets/models/pairs/f2-world-b/icons/landmark.svg",
+      "format": "svg",
+      "size_px": [
+        128,
+        128
+      ],
+      "badge_colors": [
+        "#2f8a6e",
+        "#123f39"
+      ],
+      "foreground": "#eafff4",
+      "accent": "#ffd45a",
+      "map_usage": "billboard/UI marker, scale 24–48 px on minimap, 64 px on world map"
+    },
+    {
+      "id": "outpost",
+      "name": "Outpost",
+      "kind": "map_icon",
+      "file": "res://assets/models/pairs/f2-world-b/icons/outpost.svg",
+      "format": "svg",
+      "size_px": [
+        128,
+        128
+      ],
+      "badge_colors": [
+        "#7c8a4a",
+        "#333d1c"
+      ],
+      "foreground": "#f6f0d8",
+      "accent": "#e0553a",
+      "map_usage": "billboard/UI marker, scale 24–48 px on minimap, 64 px on world map"
+    }
+  ],
+  "count": 6
+}

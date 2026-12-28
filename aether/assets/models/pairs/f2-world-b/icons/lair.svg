@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <radialGradient id="bg_lair" cx="50%" cy="38%" r="72%"><stop offset="0" stop-color="#8a2222"/><stop offset="1" stop-color="#2a0c0f"/></radialGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="24" fill="url(#bg_lair)" stroke="#f6ecd8" stroke-width="5" stroke-opacity="0.9"/>
+  <g><path d="M30 104 L22 46 Q30 58 40 60 Q36 42 46 30 Q54 48 64 50 Q74 48 82 30 Q92 42 88 60 Q98 58 106 46 L98 104 Z" fill="#ffe8d6"/><path d="M46 104 V84 a18 18 0 0 1 36 0 V104 Z" fill="#2a0c0f"/><polygon points="46,84 52,92 58,82 64,94 70,82 76,92 82,84 82,104 46,104" fill="#ffe8d6"/><circle cx="54" cy="68" r="4.5" fill="#ff8a2a"/><circle cx="74" cy="68" r="4.5" fill="#ff8a2a"/></g>
+</svg>

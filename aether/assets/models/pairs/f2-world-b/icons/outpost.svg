@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <radialGradient id="bg_outpost" cx="50%" cy="38%" r="72%"><stop offset="0" stop-color="#7c8a4a"/><stop offset="1" stop-color="#333d1c"/></radialGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="24" fill="url(#bg_outpost)" stroke="#f6ecd8" stroke-width="5" stroke-opacity="0.9"/>
+  <g><polygon points="40,104 46,46 82,46 88,104" fill="#f6f0d8"/><rect x="38" y="30" width="52" height="20" rx="3" fill="#f6f0d8"/><rect x="38" y="30" width="52" height="8" fill="#e0553a"/><rect x="58" y="66" width="12" height="18" rx="2" fill="#333d1c"/><polygon points="64,8 64,30 92,19" fill="#e0553a"/><rect x="22" y="74" width="10" height="30" fill="#f6f0d8"/><polygon points="27,62 22,74 32,74" fill="#f6f0d8"/><rect x="96" y="74" width="10" height="30" fill="#f6f0d8"/><polygon points="101,62 96,74 106,74" fill="#f6f0d8"/></g>
+</svg>

@@ -1,0 +1,218 @@
+{
+  "asset_id": "bridge_timber_rope",
+  "name": "Timber Rope Bridge",
+  "kind": "bridge",
+  "units": "metres, +Y up, +Z = entrance / approach side",
+  "pivot": "ground plane (y = 0) at footprint centre",
+  "scene": "res://assets/models/pairs/f2-world-b/bridge_timber_rope/bridge_timber_rope.tscn",
+  "glb_lod0": "res://assets/models/pairs/f2-world-b/bridge_timber_rope/bridge_timber_rope_lod0.glb",
+  "glb_lod1": "res://assets/models/pairs/f2-world-b/bridge_timber_rope/bridge_timber_rope_lod1.glb",
+  "lod1_begin_distance_m": 100,
+  "lod0_triangles": 4588,
+  "lod1_triangles": 544,
+  "triangle_budget_lod0": 14000,
+  "bounds_min": [
+    -2.527,
+    0,
+    -11.765
+  ],
+  "bounds_max": [
+    2.238,
+    5.2,
+    11.966
+  ],
+  "size": [
+    4.77,
+    5.2,
+    23.73
+  ],
+  "region_tag": "any",
+  "bridge_type": "timber_rope",
+  "walkable": true,
+  "orientation": "span along Z, walk on +Z/-Z ends; Y up",
+  "footprint": {
+    "width": 5,
+    "depth": 23.2,
+    "deck_width_walkable": 3.2,
+    "span_walkable": 19,
+    "end_deck_height_m": 0.62,
+    "sag_center_m": 0.28
+  },
+  "crossing": {
+    "from_end": "-Z",
+    "to_end": "+Z",
+    "deck_profile": "21 planks on 2 sagging stringers; 8 flat deck colliders",
+    "gate_clear_width_m": 3.2,
+    "deck_colliders": 8
+  },
+  "colliders": [
+    {
+      "type": "box",
+      "center": [
+        0,
+        0.45,
+        -8.313
+      ],
+      "size": [
+        3.45,
+        0.3,
+        2.515
+      ],
+      "label": "deck_0"
+    },
+    {
+      "type": "box",
+      "center": [
+        0,
+        0.328,
+        -5.938
+      ],
+      "size": [
+        3.45,
+        0.3,
+        2.515
+      ],
+      "label": "deck_1"
+    },
+    {
+      "type": "box",
+      "center": [
+        0,
+        0.24,
+        -3.563
+      ],
+      "size": [
+        3.45,
+        0.3,
+        2.515
+      ],
+      "label": "deck_2"
+    },
+    {
+      "type": "box",
+      "center": [
+        0,
+        0.187,
+        -1.188
+      ],
+      "size": [
+        3.45,
+        0.3,
+        2.515
+      ],
+      "label": "deck_3"
+    },
+    {
+      "type": "box",
+      "center": [
+        0,
+        0.187,
+        1.188
+      ],
+      "size": [
+        3.45,
+        0.3,
+        2.515
+      ],
+      "label": "deck_4"
+    },
+    {
+      "type": "box",
+      "center": [
+        0,
+        0.24,
+        3.563
+      ],
+      "size": [
+        3.45,
+        0.3,
+        2.515
+      ],
+      "label": "deck_5"
+    },
+    {
+      "type": "box",
+      "center": [
+        0,
+        0.328,
+        5.938
+      ],
+      "size": [
+        3.45,
+        0.3,
+        2.515
+      ],
+      "label": "deck_6"
+    },
+    {
+      "type": "box",
+      "center": [
+        0,
+        0.45,
+        8.313
+      ],
+      "size": [
+        3.45,
+        0.3,
+        2.515
+      ],
+      "label": "deck_7"
+    },
+    {
+      "type": "box",
+      "center": [
+        -1.78,
+        1.85,
+        -9.65
+      ],
+      "size": [
+        0.5,
+        3.7,
+        0.5
+      ],
+      "label": "tower_post"
+    },
+    {
+      "type": "box",
+      "center": [
+        1.78,
+        1.85,
+        -9.65
+      ],
+      "size": [
+        0.5,
+        3.7,
+        0.5
+      ],
+      "label": "tower_post"
+    },
+    {
+      "type": "box",
+      "center": [
+        -1.78,
+        1.85,
+        9.65
+      ],
+      "size": [
+        0.5,
+        3.7,
+        0.5
+      ],
+      "label": "tower_post"
+    },
+    {
+      "type": "box",
+      "center": [
+        1.78,
+        1.85,
+        9.65
+      ],
+      "size": [
+        0.5,
+        3.7,
+        0.5
+      ],
+      "label": "tower_post"
+    }
+  ]
+}
