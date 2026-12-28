@@ -3,10 +3,10 @@
   "assets": {
     "bull_mutated_s1": {
       "lod0": {
-        "triangles": 3348,
-        "body": 3238,
+        "triangles": 4036,
+        "body": 3926,
         "glow": 110,
-        "growth_and_caps": 930,
+        "growth_and_caps": 1618,
         "materials": 2,
         "primitives": 2,
         "joints": 42,
@@ -21,27 +21,27 @@
         "clips": 9
       },
       "limbs": {
-        "triangles": 2655,
+        "triangles": 3327,
         "nodes": 6
       },
       "proof": {
-        "triangles": 3828,
+        "triangles": 5188,
         "meshes": 7
       },
       "ok": true
     },
     "bull_mutated_s2": {
       "lod0": {
-        "triangles": 3866,
-        "body": 3646,
+        "triangles": 4554,
+        "body": 4334,
         "glow": 220,
-        "growth_and_caps": 1448,
+        "growth_and_caps": 2136,
         "materials": 2,
         "primitives": 2,
         "joints": 42,
         "size_m": [
           1.12,
-          2.03,
+          2.06,
           3.27
         ]
       },
@@ -50,27 +50,27 @@
         "clips": 9
       },
       "limbs": {
-        "triangles": 2745,
+        "triangles": 3417,
         "nodes": 6
       },
       "proof": {
-        "triangles": 4346,
+        "triangles": 5706,
         "meshes": 7
       },
       "ok": true
     },
     "bull_mutated_s3": {
       "lod0": {
-        "triangles": 4400,
-        "body": 4070,
+        "triangles": 5088,
+        "body": 4758,
         "glow": 330,
-        "growth_and_caps": 1982,
+        "growth_and_caps": 2670,
         "materials": 2,
         "primitives": 2,
         "joints": 42,
         "size_m": [
           1.18,
-          2.25,
+          2.26,
           3.28
         ]
       },
@@ -79,21 +79,21 @@
         "clips": 9
       },
       "limbs": {
-        "triangles": 2873,
+        "triangles": 3545,
         "nodes": 6
       },
       "proof": {
-        "triangles": 4880,
+        "triangles": 6240,
         "meshes": 7
       },
       "ok": true
     },
     "stag_mutated_s1": {
       "lod0": {
-        "triangles": 4600,
-        "body": 4490,
+        "triangles": 5261,
+        "body": 5151,
         "glow": 110,
-        "growth_and_caps": 2546,
+        "growth_and_caps": 3207,
         "materials": 2,
         "primitives": 2,
         "joints": 38,
@@ -108,21 +108,21 @@
         "clips": 9
       },
       "limbs": {
-        "triangles": 3879,
+        "triangles": 4540,
         "nodes": 6
       },
       "proof": {
-        "triangles": 5080,
+        "triangles": 6402,
         "meshes": 7
       },
       "ok": true
     },
     "stag_mutated_s2": {
       "lod0": {
-        "triangles": 5118,
-        "body": 4898,
+        "triangles": 5779,
+        "body": 5559,
         "glow": 220,
-        "growth_and_caps": 3064,
+        "growth_and_caps": 3725,
         "materials": 2,
         "primitives": 2,
         "joints": 38,
@@ -137,26 +137,26 @@
         "clips": 9
       },
       "limbs": {
-        "triangles": 3969,
+        "triangles": 4630,
         "nodes": 6
       },
       "proof": {
-        "triangles": 5598,
+        "triangles": 6920,
         "meshes": 7
       },
       "ok": true
     },
     "stag_mutated_s3": {
       "lod0": {
-        "triangles": 5600,
-        "body": 5270,
+        "triangles": 6261,
+        "body": 5931,
         "glow": 330,
-        "growth_and_caps": 3546,
+        "growth_and_caps": 4207,
         "materials": 2,
         "primitives": 2,
         "joints": 38,
         "size_m": [
-          1,
+          1.01,
           2.64,
           2.6
         ]
@@ -166,21 +166,21 @@
         "clips": 9
       },
       "limbs": {
-        "triangles": 4045,
+        "triangles": 4706,
         "nodes": 6
       },
       "proof": {
-        "triangles": 6080,
+        "triangles": 7402,
         "meshes": 7
       },
       "ok": true
     },
     "fox_mutated_s1": {
       "lod0": {
-        "triangles": 2874,
-        "body": 2800,
+        "triangles": 3744,
+        "body": 3670,
         "glow": 74,
-        "growth_and_caps": 1026,
+        "growth_and_caps": 1896,
         "materials": 2,
         "primitives": 2,
         "joints": 51,
@@ -195,21 +195,21 @@
         "clips": 9
       },
       "limbs": {
-        "triangles": 2225,
+        "triangles": 3095,
         "nodes": 6
       },
       "proof": {
-        "triangles": 3354,
+        "triangles": 5094,
         "meshes": 7
       },
       "ok": true
     },
     "fox_mutated_s2": {
       "lod0": {
-        "triangles": 3416,
-        "body": 3232,
+        "triangles": 4286,
+        "body": 4102,
         "glow": 184,
-        "growth_and_caps": 1568,
+        "growth_and_caps": 2438,
         "materials": 2,
         "primitives": 2,
         "joints": 51,
@@ -224,21 +224,21 @@
         "clips": 9
       },
       "limbs": {
-        "triangles": 2323,
+        "triangles": 3193,
         "nodes": 6
       },
       "proof": {
-        "triangles": 3896,
+        "triangles": 5636,
         "meshes": 7
       },
       "ok": true
     },
     "fox_mutated_s3": {
       "lod0": {
-        "triangles": 3974,
-        "body": 3680,
+        "triangles": 4844,
+        "body": 4550,
         "glow": 294,
-        "growth_and_caps": 2126,
+        "growth_and_caps": 2996,
         "materials": 2,
         "primitives": 2,
         "joints": 51,
@@ -253,21 +253,21 @@
         "clips": 9
       },
       "limbs": {
-        "triangles": 2459,
+        "triangles": 3329,
         "nodes": 6
       },
       "proof": {
-        "triangles": 4454,
+        "triangles": 6194,
         "meshes": 7
       },
       "ok": true
     },
     "husky_mutated_s1": {
       "lod0": {
-        "triangles": 2946,
-        "body": 2856,
+        "triangles": 3728,
+        "body": 3638,
         "glow": 90,
-        "growth_and_caps": 1026,
+        "growth_and_caps": 1808,
         "materials": 2,
         "primitives": 2,
         "joints": 49,
@@ -282,21 +282,21 @@
         "clips": 9
       },
       "limbs": {
-        "triangles": 2193,
+        "triangles": 2975,
         "nodes": 6
       },
       "proof": {
-        "triangles": 3426,
+        "triangles": 4990,
         "meshes": 7
       },
       "ok": true
     },
     "husky_mutated_s2": {
       "lod0": {
-        "triangles": 3488,
-        "body": 3288,
+        "triangles": 4270,
+        "body": 4070,
         "glow": 200,
-        "growth_and_caps": 1568,
+        "growth_and_caps": 2350,
         "materials": 2,
         "primitives": 2,
         "joints": 49,
@@ -311,26 +311,26 @@
         "clips": 9
       },
       "limbs": {
-        "triangles": 2291,
+        "triangles": 3073,
         "nodes": 6
       },
       "proof": {
-        "triangles": 3968,
+        "triangles": 5532,
         "meshes": 7
       },
       "ok": true
     },
     "husky_mutated_s3": {
       "lod0": {
-        "triangles": 4046,
-        "body": 3736,
+        "triangles": 4828,
+        "body": 4518,
         "glow": 310,
-        "growth_and_caps": 2126,
+        "growth_and_caps": 2908,
         "materials": 2,
         "primitives": 2,
         "joints": 49,
         "size_m": [
-          0.64,
+          0.65,
           1.49,
           1.77
         ]
@@ -340,11 +340,11 @@
         "clips": 9
       },
       "limbs": {
-        "triangles": 2427,
+        "triangles": 3209,
         "nodes": 6
       },
       "proof": {
-        "triangles": 4526,
+        "triangles": 6090,
         "meshes": 7
       },
       "ok": true
@@ -373,7 +373,7 @@
     },
     {
       "ok": true,
-      "m": "bull_mutated_s1: triangles 3348 <= 15000"
+      "m": "bull_mutated_s1: triangles 4036 <= 15000"
     },
     {
       "ok": true,
@@ -485,7 +485,7 @@
     },
     {
       "ok": true,
-      "m": "bull_mutated_s1: metadata tris 3348 == GLB 3348"
+      "m": "bull_mutated_s1: metadata tris 4036 == GLB 4036"
     },
     {
       "ok": true,
@@ -501,7 +501,7 @@
     },
     {
       "ok": true,
-      "m": "bull_mutated_s1: limb head tris 1076 chain 0.1005 ik 0"
+      "m": "bull_mutated_s1: limb head tris 1210 chain 0.1005 ik 0"
     },
     {
       "ok": true,
@@ -509,7 +509,7 @@
     },
     {
       "ok": true,
-      "m": "bull_mutated_s1: limb tail tris 274 chain 0.0206 ik 0"
+      "m": "bull_mutated_s1: limb tail tris 364 chain 0.0206 ik 0"
     },
     {
       "ok": true,
@@ -517,7 +517,7 @@
     },
     {
       "ok": true,
-      "m": "bull_mutated_s1: limb leg_front_l tris 313 chain 0.3672 ik 0.3387"
+      "m": "bull_mutated_s1: limb leg_front_l tris 425 chain 0.3672 ik 0.3387"
     },
     {
       "ok": true,
@@ -525,7 +525,7 @@
     },
     {
       "ok": true,
-      "m": "bull_mutated_s1: limb leg_front_r tris 311 chain 0.3672 ik 0.3387"
+      "m": "bull_mutated_s1: limb leg_front_r tris 423 chain 0.3672 ik 0.3387"
     },
     {
       "ok": true,
@@ -533,7 +533,7 @@
     },
     {
       "ok": true,
-      "m": "bull_mutated_s1: limb leg_back_l tris 337 chain 0.4964 ik 0.2671"
+      "m": "bull_mutated_s1: limb leg_back_l tris 449 chain 0.4964 ik 0.2671"
     },
     {
       "ok": true,
@@ -541,11 +541,11 @@
     },
     {
       "ok": true,
-      "m": "bull_mutated_s1: limb leg_back_r tris 344 chain 0.4964 ik 0.2671"
+      "m": "bull_mutated_s1: limb leg_back_r tris 456 chain 0.4964 ik 0.2671"
     },
     {
       "ok": true,
-      "m": "bull_mutated_s1: LOD1 lighter (2478 < 3348)"
+      "m": "bull_mutated_s1: LOD1 lighter (2478 < 4036)"
     },
     {
       "ok": true,
@@ -585,7 +585,7 @@
     },
     {
       "ok": true,
-      "m": "bull_mutated_s1_limbs: tris 2655 == cut table sum"
+      "m": "bull_mutated_s1_limbs: tris 3327 == cut table sum"
     },
     {
       "ok": true,
@@ -621,7 +621,7 @@
     },
     {
       "ok": true,
-      "m": "bull_mutated_s2: triangles 3866 <= 15000"
+      "m": "bull_mutated_s2: triangles 4554 <= 15000"
     },
     {
       "ok": true,
@@ -725,15 +725,15 @@
     },
     {
       "ok": true,
-      "m": "bull_mutated_s2: footprint 1.12 x 2.03 x 3.27 matches GLB (1.12 x 2.03 x 3.27)"
+      "m": "bull_mutated_s2: footprint 1.12 x 2.06 x 3.27 matches GLB (1.12 x 2.06 x 3.27)"
     },
     {
       "ok": true,
-      "m": "bull_mutated_s2: plausible animal size 1.12 x 2.03 x 3.27 m"
+      "m": "bull_mutated_s2: plausible animal size 1.12 x 2.06 x 3.27 m"
     },
     {
       "ok": true,
-      "m": "bull_mutated_s2: metadata tris 3866 == GLB 3866"
+      "m": "bull_mutated_s2: metadata tris 4554 == GLB 4554"
     },
     {
       "ok": true,
@@ -749,7 +749,7 @@
     },
     {
       "ok": true,
-      "m": "bull_mutated_s2: limb head tris 1098 chain 0.1005 ik 0"
+      "m": "bull_mutated_s2: limb head tris 1232 chain 0.1005 ik 0"
     },
     {
       "ok": true,
@@ -757,7 +757,7 @@
     },
     {
       "ok": true,
-      "m": "bull_mutated_s2: limb tail tris 326 chain 0.0206 ik 0"
+      "m": "bull_mutated_s2: limb tail tris 416 chain 0.0206 ik 0"
     },
     {
       "ok": true,
@@ -765,7 +765,7 @@
     },
     {
       "ok": true,
-      "m": "bull_mutated_s2: limb leg_front_l tris 321 chain 0.3672 ik 0.3387"
+      "m": "bull_mutated_s2: limb leg_front_l tris 433 chain 0.3672 ik 0.3387"
     },
     {
       "ok": true,
@@ -773,7 +773,7 @@
     },
     {
       "ok": true,
-      "m": "bull_mutated_s2: limb leg_front_r tris 319 chain 0.3672 ik 0.3387"
+      "m": "bull_mutated_s2: limb leg_front_r tris 431 chain 0.3672 ik 0.3387"
     },
     {
       "ok": true,
@@ -781,7 +781,7 @@
     },
     {
       "ok": true,
-      "m": "bull_mutated_s2: limb leg_back_l tris 337 chain 0.4964 ik 0.2671"
+      "m": "bull_mutated_s2: limb leg_back_l tris 449 chain 0.4964 ik 0.2671"
     },
     {
       "ok": true,
@@ -789,11 +789,11 @@
     },
     {
       "ok": true,
-      "m": "bull_mutated_s2: limb leg_back_r tris 344 chain 0.4964 ik 0.2671"
+      "m": "bull_mutated_s2: limb leg_back_r tris 456 chain 0.4964 ik 0.2671"
     },
     {
       "ok": true,
-      "m": "bull_mutated_s2: LOD1 lighter (2588 < 3866)"
+      "m": "bull_mutated_s2: LOD1 lighter (2588 < 4554)"
     },
     {
       "ok": true,
@@ -833,7 +833,7 @@
     },
     {
       "ok": true,
-      "m": "bull_mutated_s2_limbs: tris 2745 == cut table sum"
+      "m": "bull_mutated_s2_limbs: tris 3417 == cut table sum"
     },
     {
       "ok": true,
@@ -869,7 +869,7 @@
     },
     {
       "ok": true,
-      "m": "bull_mutated_s3: triangles 4400 <= 15000"
+      "m": "bull_mutated_s3: triangles 5088 <= 15000"
     },
     {
       "ok": true,
@@ -973,15 +973,15 @@
     },
     {
       "ok": true,
-      "m": "bull_mutated_s3: footprint 1.18 x 2.25 x 3.28 matches GLB (1.18 x 2.25 x 3.28)"
+      "m": "bull_mutated_s3: footprint 1.18 x 2.26 x 3.28 matches GLB (1.18 x 2.26 x 3.28)"
     },
     {
       "ok": true,
-      "m": "bull_mutated_s3: plausible animal size 1.18 x 2.25 x 3.28 m"
+      "m": "bull_mutated_s3: plausible animal size 1.18 x 2.26 x 3.28 m"
     },
     {
       "ok": true,
-      "m": "bull_mutated_s3: metadata tris 4400 == GLB 4400"
+      "m": "bull_mutated_s3: metadata tris 5088 == GLB 5088"
     },
     {
       "ok": true,
@@ -997,7 +997,7 @@
     },
     {
       "ok": true,
-      "m": "bull_mutated_s3: limb head tris 1142 chain 0.1005 ik 0"
+      "m": "bull_mutated_s3: limb head tris 1276 chain 0.1005 ik 0"
     },
     {
       "ok": true,
@@ -1005,7 +1005,7 @@
     },
     {
       "ok": true,
-      "m": "bull_mutated_s3: limb tail tris 378 chain 0.0206 ik 0"
+      "m": "bull_mutated_s3: limb tail tris 468 chain 0.0206 ik 0"
     },
     {
       "ok": true,
@@ -1013,7 +1013,7 @@
     },
     {
       "ok": true,
-      "m": "bull_mutated_s3: limb leg_front_l tris 329 chain 0.3672 ik 0.3387"
+      "m": "bull_mutated_s3: limb leg_front_l tris 441 chain 0.3672 ik 0.3387"
     },
     {
       "ok": true,
@@ -1021,7 +1021,7 @@
     },
     {
       "ok": true,
-      "m": "bull_mutated_s3: limb leg_front_r tris 327 chain 0.3672 ik 0.3387"
+      "m": "bull_mutated_s3: limb leg_front_r tris 439 chain 0.3672 ik 0.3387"
     },
     {
       "ok": true,
@@ -1029,7 +1029,7 @@
     },
     {
       "ok": true,
-      "m": "bull_mutated_s3: limb leg_back_l tris 345 chain 0.4964 ik 0.2671"
+      "m": "bull_mutated_s3: limb leg_back_l tris 457 chain 0.4964 ik 0.2671"
     },
     {
       "ok": true,
@@ -1037,11 +1037,11 @@
     },
     {
       "ok": true,
-      "m": "bull_mutated_s3: limb leg_back_r tris 352 chain 0.4964 ik 0.2671"
+      "m": "bull_mutated_s3: limb leg_back_r tris 464 chain 0.4964 ik 0.2671"
     },
     {
       "ok": true,
-      "m": "bull_mutated_s3: LOD1 lighter (2698 < 4400)"
+      "m": "bull_mutated_s3: LOD1 lighter (2698 < 5088)"
     },
     {
       "ok": true,
@@ -1081,7 +1081,7 @@
     },
     {
       "ok": true,
-      "m": "bull_mutated_s3_limbs: tris 2873 == cut table sum"
+      "m": "bull_mutated_s3_limbs: tris 3545 == cut table sum"
     },
     {
       "ok": true,
@@ -1097,7 +1097,7 @@
     },
     {
       "ok": true,
-      "m": "bull: stages escalate in triangles 3348 < 3866 < 4400"
+      "m": "bull: stages escalate in triangles 4036 < 4554 < 5088"
     },
     {
       "ok": true,
@@ -1121,7 +1121,7 @@
     },
     {
       "ok": true,
-      "m": "stag_mutated_s1: triangles 4600 <= 15000"
+      "m": "stag_mutated_s1: triangles 5261 <= 15000"
     },
     {
       "ok": true,
@@ -1233,7 +1233,7 @@
     },
     {
       "ok": true,
-      "m": "stag_mutated_s1: metadata tris 4600 == GLB 4600"
+      "m": "stag_mutated_s1: metadata tris 5261 == GLB 5261"
     },
     {
       "ok": true,
@@ -1249,7 +1249,7 @@
     },
     {
       "ok": true,
-      "m": "stag_mutated_s1: limb head tris 2424 chain 0.0786 ik 0"
+      "m": "stag_mutated_s1: limb head tris 2536 chain 0.0786 ik 0"
     },
     {
       "ok": true,
@@ -1257,7 +1257,7 @@
     },
     {
       "ok": true,
-      "m": "stag_mutated_s1: limb tail tris 223 chain 0.0851 ik 0"
+      "m": "stag_mutated_s1: limb tail tris 324 chain 0.0851 ik 0"
     },
     {
       "ok": true,
@@ -1265,7 +1265,7 @@
     },
     {
       "ok": true,
-      "m": "stag_mutated_s1: limb leg_front_l tris 304 chain 0.4624 ik 0.1903"
+      "m": "stag_mutated_s1: limb leg_front_l tris 416 chain 0.4624 ik 0.1903"
     },
     {
       "ok": true,
@@ -1273,7 +1273,7 @@
     },
     {
       "ok": true,
-      "m": "stag_mutated_s1: limb leg_front_r tris 304 chain 0.4624 ik 0.1903"
+      "m": "stag_mutated_s1: limb leg_front_r tris 416 chain 0.4624 ik 0.1903"
     },
     {
       "ok": true,
@@ -1281,7 +1281,7 @@
     },
     {
       "ok": true,
-      "m": "stag_mutated_s1: limb leg_back_l tris 312 chain 0.319 ik 0.247"
+      "m": "stag_mutated_s1: limb leg_back_l tris 424 chain 0.319 ik 0.247"
     },
     {
       "ok": true,
@@ -1289,11 +1289,11 @@
     },
     {
       "ok": true,
-      "m": "stag_mutated_s1: limb leg_back_r tris 312 chain 0.319 ik 0.247"
+      "m": "stag_mutated_s1: limb leg_back_r tris 424 chain 0.319 ik 0.247"
     },
     {
       "ok": true,
-      "m": "stag_mutated_s1: LOD1 lighter (3730 < 4600)"
+      "m": "stag_mutated_s1: LOD1 lighter (3730 < 5261)"
     },
     {
       "ok": true,
@@ -1333,7 +1333,7 @@
     },
     {
       "ok": true,
-      "m": "stag_mutated_s1_limbs: tris 3879 == cut table sum"
+      "m": "stag_mutated_s1_limbs: tris 4540 == cut table sum"
     },
     {
       "ok": true,
@@ -1369,7 +1369,7 @@
     },
     {
       "ok": true,
-      "m": "stag_mutated_s2: triangles 5118 <= 15000"
+      "m": "stag_mutated_s2: triangles 5779 <= 15000"
     },
     {
       "ok": true,
@@ -1481,7 +1481,7 @@
     },
     {
       "ok": true,
-      "m": "stag_mutated_s2: metadata tris 5118 == GLB 5118"
+      "m": "stag_mutated_s2: metadata tris 5779 == GLB 5779"
     },
     {
       "ok": true,
@@ -1497,7 +1497,7 @@
     },
     {
       "ok": true,
-      "m": "stag_mutated_s2: limb head tris 2446 chain 0.0786 ik 0"
+      "m": "stag_mutated_s2: limb head tris 2558 chain 0.0786 ik 0"
     },
     {
       "ok": true,
@@ -1505,7 +1505,7 @@
     },
     {
       "ok": true,
-      "m": "stag_mutated_s2: limb tail tris 275 chain 0.0851 ik 0"
+      "m": "stag_mutated_s2: limb tail tris 376 chain 0.0851 ik 0"
     },
     {
       "ok": true,
@@ -1513,7 +1513,7 @@
     },
     {
       "ok": true,
-      "m": "stag_mutated_s2: limb leg_front_l tris 312 chain 0.4624 ik 0.1903"
+      "m": "stag_mutated_s2: limb leg_front_l tris 424 chain 0.4624 ik 0.1903"
     },
     {
       "ok": true,
@@ -1521,7 +1521,7 @@
     },
     {
       "ok": true,
-      "m": "stag_mutated_s2: limb leg_front_r tris 312 chain 0.4624 ik 0.1903"
+      "m": "stag_mutated_s2: limb leg_front_r tris 424 chain 0.4624 ik 0.1903"
     },
     {
       "ok": true,
@@ -1529,7 +1529,7 @@
     },
     {
       "ok": true,
-      "m": "stag_mutated_s2: limb leg_back_l tris 312 chain 0.319 ik 0.247"
+      "m": "stag_mutated_s2: limb leg_back_l tris 424 chain 0.319 ik 0.247"
     },
     {
       "ok": true,
@@ -1537,11 +1537,11 @@
     },
     {
       "ok": true,
-      "m": "stag_mutated_s2: limb leg_back_r tris 312 chain 0.319 ik 0.247"
+      "m": "stag_mutated_s2: limb leg_back_r tris 424 chain 0.319 ik 0.247"
     },
     {
       "ok": true,
-      "m": "stag_mutated_s2: LOD1 lighter (3840 < 5118)"
+      "m": "stag_mutated_s2: LOD1 lighter (3840 < 5779)"
     },
     {
       "ok": true,
@@ -1581,7 +1581,7 @@
     },
     {
       "ok": true,
-      "m": "stag_mutated_s2_limbs: tris 3969 == cut table sum"
+      "m": "stag_mutated_s2_limbs: tris 4630 == cut table sum"
     },
     {
       "ok": true,
@@ -1617,7 +1617,7 @@
     },
     {
       "ok": true,
-      "m": "stag_mutated_s3: triangles 5600 <= 15000"
+      "m": "stag_mutated_s3: triangles 6261 <= 15000"
     },
     {
       "ok": true,
@@ -1721,15 +1721,15 @@
     },
     {
       "ok": true,
-      "m": "stag_mutated_s3: footprint 1 x 2.64 x 2.6 matches GLB (1.00 x 2.64 x 2.60)"
+      "m": "stag_mutated_s3: footprint 1.01 x 2.64 x 2.6 matches GLB (1.01 x 2.64 x 2.60)"
     },
     {
       "ok": true,
-      "m": "stag_mutated_s3: plausible animal size 1.00 x 2.64 x 2.60 m"
+      "m": "stag_mutated_s3: plausible animal size 1.01 x 2.64 x 2.60 m"
     },
     {
       "ok": true,
-      "m": "stag_mutated_s3: metadata tris 5600 == GLB 5600"
+      "m": "stag_mutated_s3: metadata tris 6261 == GLB 6261"
     },
     {
       "ok": true,
@@ -1745,7 +1745,7 @@
     },
     {
       "ok": true,
-      "m": "stag_mutated_s3: limb head tris 2490 chain 0.0786 ik 0"
+      "m": "stag_mutated_s3: limb head tris 2602 chain 0.0786 ik 0"
     },
     {
       "ok": true,
@@ -1753,7 +1753,7 @@
     },
     {
       "ok": true,
-      "m": "stag_mutated_s3: limb tail tris 275 chain 0.0851 ik 0"
+      "m": "stag_mutated_s3: limb tail tris 376 chain 0.0851 ik 0"
     },
     {
       "ok": true,
@@ -1761,7 +1761,7 @@
     },
     {
       "ok": true,
-      "m": "stag_mutated_s3: limb leg_front_l tris 320 chain 0.4624 ik 0.1903"
+      "m": "stag_mutated_s3: limb leg_front_l tris 432 chain 0.4624 ik 0.1903"
     },
     {
       "ok": true,
@@ -1769,7 +1769,7 @@
     },
     {
       "ok": true,
-      "m": "stag_mutated_s3: limb leg_front_r tris 320 chain 0.4624 ik 0.1903"
+      "m": "stag_mutated_s3: limb leg_front_r tris 432 chain 0.4624 ik 0.1903"
     },
     {
       "ok": true,
@@ -1777,7 +1777,7 @@
     },
     {
       "ok": true,
-      "m": "stag_mutated_s3: limb leg_back_l tris 320 chain 0.319 ik 0.247"
+      "m": "stag_mutated_s3: limb leg_back_l tris 432 chain 0.319 ik 0.247"
     },
     {
       "ok": true,
@@ -1785,11 +1785,11 @@
     },
     {
       "ok": true,
-      "m": "stag_mutated_s3: limb leg_back_r tris 320 chain 0.319 ik 0.247"
+      "m": "stag_mutated_s3: limb leg_back_r tris 432 chain 0.319 ik 0.247"
     },
     {
       "ok": true,
-      "m": "stag_mutated_s3: LOD1 lighter (3950 < 5600)"
+      "m": "stag_mutated_s3: LOD1 lighter (3950 < 6261)"
     },
     {
       "ok": true,
@@ -1829,7 +1829,7 @@
     },
     {
       "ok": true,
-      "m": "stag_mutated_s3_limbs: tris 4045 == cut table sum"
+      "m": "stag_mutated_s3_limbs: tris 4706 == cut table sum"
     },
     {
       "ok": true,
@@ -1845,7 +1845,7 @@
     },
     {
       "ok": true,
-      "m": "stag: stages escalate in triangles 4600 < 5118 < 5600"
+      "m": "stag: stages escalate in triangles 5261 < 5779 < 6261"
     },
     {
       "ok": true,
@@ -1869,7 +1869,7 @@
     },
     {
       "ok": true,
-      "m": "fox_mutated_s1: triangles 2874 <= 15000"
+      "m": "fox_mutated_s1: triangles 3744 <= 15000"
     },
     {
       "ok": true,
@@ -1981,7 +1981,7 @@
     },
     {
       "ok": true,
-      "m": "fox_mutated_s1: metadata tris 2874 == GLB 2874"
+      "m": "fox_mutated_s1: metadata tris 3744 == GLB 3744"
     },
     {
       "ok": true,
@@ -1997,7 +1997,7 @@
     },
     {
       "ok": true,
-      "m": "fox_mutated_s1: limb head tris 602 chain 0.0461 ik 0"
+      "m": "fox_mutated_s1: limb head tris 802 chain 0.0461 ik 0"
     },
     {
       "ok": true,
@@ -2005,7 +2005,7 @@
     },
     {
       "ok": true,
-      "m": "fox_mutated_s1: limb tail tris 354 chain 0.0723 ik 0"
+      "m": "fox_mutated_s1: limb tail tris 576 chain 0.0723 ik 0"
     },
     {
       "ok": true,
@@ -2013,7 +2013,7 @@
     },
     {
       "ok": true,
-      "m": "fox_mutated_s1: limb leg_front_l tris 318 chain 0.0969 ik 0.0701"
+      "m": "fox_mutated_s1: limb leg_front_l tris 430 chain 0.0969 ik 0.0701"
     },
     {
       "ok": true,
@@ -2021,7 +2021,7 @@
     },
     {
       "ok": true,
-      "m": "fox_mutated_s1: limb leg_front_r tris 315 chain 0.0969 ik 0.0701"
+      "m": "fox_mutated_s1: limb leg_front_r tris 427 chain 0.0969 ik 0.0701"
     },
     {
       "ok": true,
@@ -2029,7 +2029,7 @@
     },
     {
       "ok": true,
-      "m": "fox_mutated_s1: limb leg_back_l tris 318 chain 0.0842 ik 0.184"
+      "m": "fox_mutated_s1: limb leg_back_l tris 430 chain 0.0842 ik 0.184"
     },
     {
       "ok": true,
@@ -2037,11 +2037,11 @@
     },
     {
       "ok": true,
-      "m": "fox_mutated_s1: limb leg_back_r tris 318 chain 0.0809 ik 0.184"
+      "m": "fox_mutated_s1: limb leg_back_r tris 430 chain 0.0809 ik 0.184"
     },
     {
       "ok": true,
-      "m": "fox_mutated_s1: LOD1 lighter (1906 < 2874)"
+      "m": "fox_mutated_s1: LOD1 lighter (1906 < 3744)"
     },
     {
       "ok": true,
@@ -2081,7 +2081,7 @@
     },
     {
       "ok": true,
-      "m": "fox_mutated_s1_limbs: tris 2225 == cut table sum"
+      "m": "fox_mutated_s1_limbs: tris 3095 == cut table sum"
     },
     {
       "ok": true,
@@ -2117,7 +2117,7 @@
     },
     {
       "ok": true,
-      "m": "fox_mutated_s2: triangles 3416 <= 15000"
+      "m": "fox_mutated_s2: triangles 4286 <= 15000"
     },
     {
       "ok": true,
@@ -2229,7 +2229,7 @@
     },
     {
       "ok": true,
-      "m": "fox_mutated_s2: metadata tris 3416 == GLB 3416"
+      "m": "fox_mutated_s2: metadata tris 4286 == GLB 4286"
     },
     {
       "ok": true,
@@ -2245,7 +2245,7 @@
     },
     {
       "ok": true,
-      "m": "fox_mutated_s2: limb head tris 632 chain 0.0461 ik 0"
+      "m": "fox_mutated_s2: limb head tris 832 chain 0.0461 ik 0"
     },
     {
       "ok": true,
@@ -2253,7 +2253,7 @@
     },
     {
       "ok": true,
-      "m": "fox_mutated_s2: limb tail tris 406 chain 0.0723 ik 0"
+      "m": "fox_mutated_s2: limb tail tris 628 chain 0.0723 ik 0"
     },
     {
       "ok": true,
@@ -2261,7 +2261,7 @@
     },
     {
       "ok": true,
-      "m": "fox_mutated_s2: limb leg_front_l tris 326 chain 0.0969 ik 0.0701"
+      "m": "fox_mutated_s2: limb leg_front_l tris 438 chain 0.0969 ik 0.0701"
     },
     {
       "ok": true,
@@ -2269,7 +2269,7 @@
     },
     {
       "ok": true,
-      "m": "fox_mutated_s2: limb leg_front_r tris 323 chain 0.0969 ik 0.0701"
+      "m": "fox_mutated_s2: limb leg_front_r tris 435 chain 0.0969 ik 0.0701"
     },
     {
       "ok": true,
@@ -2277,7 +2277,7 @@
     },
     {
       "ok": true,
-      "m": "fox_mutated_s2: limb leg_back_l tris 318 chain 0.0842 ik 0.184"
+      "m": "fox_mutated_s2: limb leg_back_l tris 430 chain 0.0842 ik 0.184"
     },
     {
       "ok": true,
@@ -2285,11 +2285,11 @@
     },
     {
       "ok": true,
-      "m": "fox_mutated_s2: limb leg_back_r tris 318 chain 0.0809 ik 0.184"
+      "m": "fox_mutated_s2: limb leg_back_r tris 430 chain 0.0809 ik 0.184"
     },
     {
       "ok": true,
-      "m": "fox_mutated_s2: LOD1 lighter (2016 < 3416)"
+      "m": "fox_mutated_s2: LOD1 lighter (2016 < 4286)"
     },
     {
       "ok": true,
@@ -2329,7 +2329,7 @@
     },
     {
       "ok": true,
-      "m": "fox_mutated_s2_limbs: tris 2323 == cut table sum"
+      "m": "fox_mutated_s2_limbs: tris 3193 == cut table sum"
     },
     {
       "ok": true,
@@ -2365,7 +2365,7 @@
     },
     {
       "ok": true,
-      "m": "fox_mutated_s3: triangles 3974 <= 15000"
+      "m": "fox_mutated_s3: triangles 4844 <= 15000"
     },
     {
       "ok": true,
@@ -2477,7 +2477,7 @@
     },
     {
       "ok": true,
-      "m": "fox_mutated_s3: metadata tris 3974 == GLB 3974"
+      "m": "fox_mutated_s3: metadata tris 4844 == GLB 4844"
     },
     {
       "ok": true,
@@ -2493,7 +2493,7 @@
     },
     {
       "ok": true,
-      "m": "fox_mutated_s3: limb head tris 684 chain 0.0461 ik 0"
+      "m": "fox_mutated_s3: limb head tris 884 chain 0.0461 ik 0"
     },
     {
       "ok": true,
@@ -2501,7 +2501,7 @@
     },
     {
       "ok": true,
-      "m": "fox_mutated_s3: limb tail tris 458 chain 0.0723 ik 0"
+      "m": "fox_mutated_s3: limb tail tris 680 chain 0.0723 ik 0"
     },
     {
       "ok": true,
@@ -2509,7 +2509,7 @@
     },
     {
       "ok": true,
-      "m": "fox_mutated_s3: limb leg_front_l tris 334 chain 0.0969 ik 0.0701"
+      "m": "fox_mutated_s3: limb leg_front_l tris 446 chain 0.0969 ik 0.0701"
     },
     {
       "ok": true,
@@ -2517,7 +2517,7 @@
     },
     {
       "ok": true,
-      "m": "fox_mutated_s3: limb leg_front_r tris 331 chain 0.0969 ik 0.0701"
+      "m": "fox_mutated_s3: limb leg_front_r tris 443 chain 0.0969 ik 0.0701"
     },
     {
       "ok": true,
@@ -2525,7 +2525,7 @@
     },
     {
       "ok": true,
-      "m": "fox_mutated_s3: limb leg_back_l tris 326 chain 0.0842 ik 0.184"
+      "m": "fox_mutated_s3: limb leg_back_l tris 438 chain 0.0842 ik 0.184"
     },
     {
       "ok": true,
@@ -2533,11 +2533,11 @@
     },
     {
       "ok": true,
-      "m": "fox_mutated_s3: limb leg_back_r tris 326 chain 0.0809 ik 0.184"
+      "m": "fox_mutated_s3: limb leg_back_r tris 438 chain 0.0809 ik 0.184"
     },
     {
       "ok": true,
-      "m": "fox_mutated_s3: LOD1 lighter (2126 < 3974)"
+      "m": "fox_mutated_s3: LOD1 lighter (2126 < 4844)"
     },
     {
       "ok": true,
@@ -2577,7 +2577,7 @@
     },
     {
       "ok": true,
-      "m": "fox_mutated_s3_limbs: tris 2459 == cut table sum"
+      "m": "fox_mutated_s3_limbs: tris 3329 == cut table sum"
     },
     {
       "ok": true,
@@ -2593,7 +2593,7 @@
     },
     {
       "ok": true,
-      "m": "fox: stages escalate in triangles 2874 < 3416 < 3974"
+      "m": "fox: stages escalate in triangles 3744 < 4286 < 4844"
     },
     {
       "ok": true,
@@ -2617,7 +2617,7 @@
     },
     {
       "ok": true,
-      "m": "husky_mutated_s1: triangles 2946 <= 15000"
+      "m": "husky_mutated_s1: triangles 3728 <= 15000"
     },
     {
       "ok": true,
@@ -2729,7 +2729,7 @@
     },
     {
       "ok": true,
-      "m": "husky_mutated_s1: metadata tris 2946 == GLB 2946"
+      "m": "husky_mutated_s1: metadata tris 3728 == GLB 3728"
     },
     {
       "ok": true,
@@ -2745,7 +2745,7 @@
     },
     {
       "ok": true,
-      "m": "husky_mutated_s1: limb head tris 724 chain 0.1157 ik 0"
+      "m": "husky_mutated_s1: limb head tris 946 chain 0.1157 ik 0"
     },
     {
       "ok": true,
@@ -2753,7 +2753,7 @@
     },
     {
       "ok": true,
-      "m": "husky_mutated_s1: limb tail tris 314 chain 0.0715 ik 0"
+      "m": "husky_mutated_s1: limb tail tris 426 chain 0.0715 ik 0"
     },
     {
       "ok": true,
@@ -2761,7 +2761,7 @@
     },
     {
       "ok": true,
-      "m": "husky_mutated_s1: limb leg_front_l tris 296 chain 0.1182 ik 0.0625"
+      "m": "husky_mutated_s1: limb leg_front_l tris 408 chain 0.1182 ik 0.0625"
     },
     {
       "ok": true,
@@ -2769,7 +2769,7 @@
     },
     {
       "ok": true,
-      "m": "husky_mutated_s1: limb leg_front_r tris 293 chain 0.0836 ik 0.0625"
+      "m": "husky_mutated_s1: limb leg_front_r tris 405 chain 0.0836 ik 0.0625"
     },
     {
       "ok": true,
@@ -2777,7 +2777,7 @@
     },
     {
       "ok": true,
-      "m": "husky_mutated_s1: limb leg_back_l tris 283 chain 0.1535 ik 0.1804"
+      "m": "husky_mutated_s1: limb leg_back_l tris 395 chain 0.1535 ik 0.1804"
     },
     {
       "ok": true,
@@ -2785,11 +2785,11 @@
     },
     {
       "ok": true,
-      "m": "husky_mutated_s1: limb leg_back_r tris 283 chain 0.1535 ik 0.1804"
+      "m": "husky_mutated_s1: limb leg_back_r tris 395 chain 0.1535 ik 0.1804"
     },
     {
       "ok": true,
-      "m": "husky_mutated_s1: LOD1 lighter (1978 < 2946)"
+      "m": "husky_mutated_s1: LOD1 lighter (1978 < 3728)"
     },
     {
       "ok": true,
@@ -2829,7 +2829,7 @@
     },
     {
       "ok": true,
-      "m": "husky_mutated_s1_limbs: tris 2193 == cut table sum"
+      "m": "husky_mutated_s1_limbs: tris 2975 == cut table sum"
     },
     {
       "ok": true,
@@ -2865,7 +2865,7 @@
     },
     {
       "ok": true,
-      "m": "husky_mutated_s2: triangles 3488 <= 15000"
+      "m": "husky_mutated_s2: triangles 4270 <= 15000"
     },
     {
       "ok": true,
@@ -2977,7 +2977,7 @@
     },
     {
       "ok": true,
-      "m": "husky_mutated_s2: metadata tris 3488 == GLB 3488"
+      "m": "husky_mutated_s2: metadata tris 4270 == GLB 4270"
     },
     {
       "ok": true,
@@ -2993,7 +2993,7 @@
     },
     {
       "ok": true,
-      "m": "husky_mutated_s2: limb head tris 754 chain 0.1157 ik 0"
+      "m": "husky_mutated_s2: limb head tris 976 chain 0.1157 ik 0"
     },
     {
       "ok": true,
@@ -3001,7 +3001,7 @@
     },
     {
       "ok": true,
-      "m": "husky_mutated_s2: limb tail tris 366 chain 0.0715 ik 0"
+      "m": "husky_mutated_s2: limb tail tris 478 chain 0.0715 ik 0"
     },
     {
       "ok": true,
@@ -3009,7 +3009,7 @@
     },
     {
       "ok": true,
-      "m": "husky_mutated_s2: limb leg_front_l tris 304 chain 0.1182 ik 0.0625"
+      "m": "husky_mutated_s2: limb leg_front_l tris 416 chain 0.1182 ik 0.0625"
     },
     {
       "ok": true,
@@ -3017,7 +3017,7 @@
     },
     {
       "ok": true,
-      "m": "husky_mutated_s2: limb leg_front_r tris 301 chain 0.0836 ik 0.0625"
+      "m": "husky_mutated_s2: limb leg_front_r tris 413 chain 0.0836 ik 0.0625"
     },
     {
       "ok": true,
@@ -3025,7 +3025,7 @@
     },
     {
       "ok": true,
-      "m": "husky_mutated_s2: limb leg_back_l tris 283 chain 0.1535 ik 0.1804"
+      "m": "husky_mutated_s2: limb leg_back_l tris 395 chain 0.1535 ik 0.1804"
     },
     {
       "ok": true,
@@ -3033,11 +3033,11 @@
     },
     {
       "ok": true,
-      "m": "husky_mutated_s2: limb leg_back_r tris 283 chain 0.1535 ik 0.1804"
+      "m": "husky_mutated_s2: limb leg_back_r tris 395 chain 0.1535 ik 0.1804"
     },
     {
       "ok": true,
-      "m": "husky_mutated_s2: LOD1 lighter (2088 < 3488)"
+      "m": "husky_mutated_s2: LOD1 lighter (2088 < 4270)"
     },
     {
       "ok": true,
@@ -3077,7 +3077,7 @@
     },
     {
       "ok": true,
-      "m": "husky_mutated_s2_limbs: tris 2291 == cut table sum"
+      "m": "husky_mutated_s2_limbs: tris 3073 == cut table sum"
     },
     {
       "ok": true,
@@ -3113,7 +3113,7 @@
     },
     {
       "ok": true,
-      "m": "husky_mutated_s3: triangles 4046 <= 15000"
+      "m": "husky_mutated_s3: triangles 4828 <= 15000"
     },
     {
       "ok": true,
@@ -3217,15 +3217,15 @@
     },
     {
       "ok": true,
-      "m": "husky_mutated_s3: footprint 0.64 x 1.49 x 1.77 matches GLB (0.64 x 1.49 x 1.77)"
+      "m": "husky_mutated_s3: footprint 0.65 x 1.49 x 1.77 matches GLB (0.65 x 1.49 x 1.77)"
     },
     {
       "ok": true,
-      "m": "husky_mutated_s3: plausible animal size 0.64 x 1.49 x 1.77 m"
+      "m": "husky_mutated_s3: plausible animal size 0.65 x 1.49 x 1.77 m"
     },
     {
       "ok": true,
-      "m": "husky_mutated_s3: metadata tris 4046 == GLB 4046"
+      "m": "husky_mutated_s3: metadata tris 4828 == GLB 4828"
     },
     {
       "ok": true,
@@ -3241,7 +3241,7 @@
     },
     {
       "ok": true,
-      "m": "husky_mutated_s3: limb head tris 806 chain 0.1157 ik 0"
+      "m": "husky_mutated_s3: limb head tris 1028 chain 0.1157 ik 0"
     },
     {
       "ok": true,
@@ -3249,7 +3249,7 @@
     },
     {
       "ok": true,
-      "m": "husky_mutated_s3: limb tail tris 418 chain 0.0715 ik 0"
+      "m": "husky_mutated_s3: limb tail tris 530 chain 0.0715 ik 0"
     },
     {
       "ok": true,
@@ -3257,7 +3257,7 @@
     },
     {
       "ok": true,
-      "m": "husky_mutated_s3: limb leg_front_l tris 312 chain 0.1182 ik 0.0625"
+      "m": "husky_mutated_s3: limb leg_front_l tris 424 chain 0.1182 ik 0.0625"
     },
     {
       "ok": true,
@@ -3265,7 +3265,7 @@
     },
     {
       "ok": true,
-      "m": "husky_mutated_s3: limb leg_front_r tris 309 chain 0.0836 ik 0.0625"
+      "m": "husky_mutated_s3: limb leg_front_r tris 421 chain 0.0836 ik 0.0625"
     },
     {
       "ok": true,
@@ -3273,7 +3273,7 @@
     },
     {
       "ok": true,
-      "m": "husky_mutated_s3: limb leg_back_l tris 291 chain 0.1535 ik 0.1804"
+      "m": "husky_mutated_s3: limb leg_back_l tris 403 chain 0.1535 ik 0.1804"
     },
     {
       "ok": true,
@@ -3281,11 +3281,11 @@
     },
     {
       "ok": true,
-      "m": "husky_mutated_s3: limb leg_back_r tris 291 chain 0.1535 ik 0.1804"
+      "m": "husky_mutated_s3: limb leg_back_r tris 403 chain 0.1535 ik 0.1804"
     },
     {
       "ok": true,
-      "m": "husky_mutated_s3: LOD1 lighter (2198 < 4046)"
+      "m": "husky_mutated_s3: LOD1 lighter (2198 < 4828)"
     },
     {
       "ok": true,
@@ -3325,7 +3325,7 @@
     },
     {
       "ok": true,
-      "m": "husky_mutated_s3_limbs: tris 2427 == cut table sum"
+      "m": "husky_mutated_s3_limbs: tris 3209 == cut table sum"
     },
     {
       "ok": true,
@@ -3341,7 +3341,7 @@
     },
     {
       "ok": true,
-      "m": "husky: stages escalate in triangles 2946 < 3488 < 4046"
+      "m": "husky: stages escalate in triangles 3728 < 4270 < 4828"
     }
   ],
   "ok": true,

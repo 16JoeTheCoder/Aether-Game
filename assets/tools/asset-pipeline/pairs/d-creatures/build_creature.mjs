@@ -41,10 +41,11 @@ const SPECIES = {
   bull: {
     src: 'Bull.gltf', label: 'Mutated bull', targetH: 1.85, region: 'temperate_village',
     matClass: { Main: 'main', Main_Light: 'light', Hooves: 'hoof', Muzzle: 'dark', Eye_Black: 'eye', Eye_White: 'eyeWhite', Horns: 'horn' },
-    fur: { dark: '#2b1d16', mid: '#4c3324', light: '#7d5b40', pale: '#a98d70', paw: '#1c1614', tailTip: '#221712', accent: '#6b2c1c' },
+    fur: { dark: '#2b1d16', mid: '#4f3626', light: '#8a6749', pale: '#b89b7c', paw: '#1c1614', tailTip: '#221712', accent: '#6b2c1c' },
     bone: { base: '#463c34', mid: '#6e604d', edge: '#b5a386', tip: '#ddcfb2' },
-    crystal: ['#3a1408', '#7a2c0c', '#a84410', '#c85a18'], emissive: [0.4, 0.06, 0.02], glowCol: '#ffb25a',
+    crystal: ['#3a1408', '#7a2c0c', '#a84410', '#c85a18'], emissive: [0.4, 0.06, 0.02], glowCol: '#ffb25a', eyeCol: '#d9862e',
     hornTint: hex('#d8c9a6'),
+    bellyTop: 0.36, bellyBand: 0.52, bellyPale: 0.28, facets: true,
     hackles: false, claws: false, fangs: false, hooves: true,
     heavy: 0.75, howl: 0.74, prowl: 0.72, chargeFrom: 'Attack_Headbutt', chargeKind: 'reused Attack_Headbutt (head-down rush)',
   },
@@ -53,7 +54,7 @@ const SPECIES = {
     matClass: { Material: 'main', 'Material.003': 'light', 'Material.001': 'dark', 'Material.010': 'hoof', 'Material.011': 'eye' },
     fur: { dark: '#2f2219', mid: '#573e2c', light: '#8f7152', pale: '#c4ad8b', paw: '#1d1714', tailTip: '#d8cdbd', accent: '#6e4a2a' },
     bone: { base: '#463d33', mid: '#6f6250', edge: '#b7a78a', tip: '#e0d3b6' },
-    crystal: ['#0c342e', '#1b8672', '#3fbfa4', '#63dcc0'], emissive: [0.08, 0.44, 0.36], glowCol: '#8ff5dc',
+    crystal: ['#05241f', '#0a6554', '#10937b', '#1bb898'], emissive: [0.05, 0.30, 0.24], glowCol: '#8ff5dc',
     hackles: false, claws: false, fangs: false, hooves: true,
     heavy: 0.82, howl: 0.86, prowl: 0.8, chargeFrom: 'Attack_Headbutt', chargeKind: 'reused Attack_Headbutt (antler charge)',
   },
@@ -62,7 +63,7 @@ const SPECIES = {
     matClass: { Main: 'main', Main_Light: 'light', Black: 'dark', Grey: 'grey', Eyes: 'eye' },
     fur: { dark: '#3a1f14', mid: '#9c461b', light: '#db883c', pale: '#efdcc0', paw: '#261812', tailTip: '#efe4d2', accent: '#c85a1e' },
     bone: { base: '#4a4038', mid: '#6f6250', edge: '#b3a386', tip: '#dccfb4' },
-    crystal: ['#221a4a', '#3a2c86', '#4636a0', '#5b49b8'], emissive: [0.12, 0.08, 0.45], glowCol: '#9ff2ff',
+    crystal: ['#1a143d', '#241a6e', '#30208a', '#3e2aa8'], emissive: [0.085, 0.05, 0.30], glowCol: '#9ff2ff',
     hackles: true, claws: true, fangs: true, hooves: false,
     heavy: 1.12, howl: 1.12, prowl: 1.1, chargeFrom: null, chargeKind: 'derived Gallop (head low/forward, tail streaming)',
   },
@@ -191,30 +192,13 @@ function buildAsset(cfg, speciesKey, stage) {
     leg_back_r: { cutBones: ['BackShoulder.R', 'IKBackLeg.R'], parentBone: 'Back', collapsible: REGIONS.leg_back_r },
   };
   const IK_BONES = new Set(['IKFrontLeg.L', 'FF.L', 'IKFrontLeg.R', 'FF.R', 'IKBackLeg.L', 'FFB.L', 'IKBackLeg.R', 'FFB.R']);
-  // caps: radii derived from source height (pre-scale), flattened on the collapse axis.
-  // jointPos() returns SCALED metres; CAPS.at is authored PRE-scale (addAttachment scales by S),
-  // so joint anchors must be divided by S first or the caps land double-scaled mid-leg.
-  const CAPS = (() => {
-    const jp = (n) => vmul(jointPos(n), 1 / S);
-    const h3 = jp('Neck3'), n2 = jp('Neck2');
-    const dz = h3[2] - n2[2], dy = h3[1] - n2[1];
-    const rotX = -(Math.atan2(dy, dz) / DEG);
-    return {
-      head: { bone: 'Neck2', at: [h3[0], h3[1] + 0.02 * Hs, h3[2] - 0.02 * Hs], radius: [0.075 * Hs, 0.04 * Hs, 0.03 * Hs], rot: [rotX, 0, 0] },
-      tail: { bone: 'Back', at: [jp('Tail1')[0], jp('Tail1')[1] + 0.004 * Hs, jp('Tail1')[2] - 0.01 * Hs], radius: [0.06 * Hs, 0.05 * Hs, 0.025 * Hs], rot: [8, 0, 0] },
-      leg_front_l: { bone: 'Torso2', at: [jp('FrontShoulder.L')[0] + 0.006 * Hs, jp('FrontShoulder.L')[1] + 0.02 * Hs, jp('FrontShoulder.L')[2] + 0.015 * Hs], radius: [0.024 * Hs, 0.022 * Hs, 0.022 * Hs], rot: [0, 0, 0] },
-      leg_front_r: { bone: 'Torso2', at: [jp('FrontShoulder.R')[0] - 0.006 * Hs, jp('FrontShoulder.R')[1] + 0.02 * Hs, jp('FrontShoulder.R')[2] + 0.015 * Hs], radius: [0.024 * Hs, 0.022 * Hs, 0.022 * Hs], rot: [0, 0, 0] },
-      leg_back_l: { bone: 'Back', at: [jp('BackShoulder.L')[0] + 0.004 * Hs, jp('BackShoulder.L')[1] + 0.02 * Hs, jp('BackShoulder.L')[2] - 0.015 * Hs], radius: [0.028 * Hs, 0.024 * Hs, 0.024 * Hs], rot: [0, 0, 0] },
-      leg_back_r: { bone: 'Back', at: [jp('BackShoulder.R')[0] - 0.004 * Hs, jp('BackShoulder.R')[1] + 0.02 * Hs, jp('BackShoulder.R')[2] - 0.015 * Hs], radius: [0.028 * Hs, 0.024 * Hs, 0.024 * Hs], rot: [0, 0, 0] },
-    };
-  })();
   // convert helper: pre-scale coords -> scaled
   const sc = (p) => vmul(p, S);
 
   // ── palettes ─────────────────────────────────────────────────────────────────────────────
   const W = {
     furDark: hex(cfg.fur.dark), furMid: hex(cfg.fur.mid), furLight: hex(cfg.fur.light), furPale: hex(cfg.fur.pale), paw: hex(cfg.fur.paw), tailTip: hex(cfg.fur.tailTip), accent: hex(cfg.fur.accent),
-    nose: hex('#1b1717'), eyeGlow: hex(cfg.glowCol), eyeWhite: hex('#e9e4d6'),
+    nose: hex('#1b1717'), eyeGlow: hex(cfg.eyeCol || cfg.glowCol), eyeWhite: hex('#e9e4d6'),
     boneBase: hex(cfg.bone.base), boneMid: hex(cfg.bone.mid), boneEdge: hex(cfg.bone.edge), boneTip: hex(cfg.bone.tip),
     ivory: hex('#c9bea3'), ivoryTip: hex('#efe7d2'), claw: hex('#2b2725'), clawTip: hex('#6f665c'),
     hackle: mixc(hex(cfg.fur.dark), hex('#141211'), 0.4), hackleTip: mixc(hex(cfg.fur.mid), hex('#9a9288'), 0.3),
@@ -242,7 +226,9 @@ function buildAsset(cfg, speciesKey, stage) {
       col = mixc(W.furMid, W.furDark, clampc([top * 1.3 + 0.08])[0]);
       col = mixc(col, W.accent, clampc([0.25 + h * 0.9])[0] * 0.45 * (1 - top * 0.5));
       // belly/flank light band + darker dorsal saddle so the coat reads in >=3 tones
-      if (top < 0.3) col = mixc(col, W.furLight, ((0.3 - top) / 0.3) * 0.4);
+      const bTop = cfg.bellyTop ?? 0.3, bBand = cfg.bellyBand ?? 0.4, bPale = cfg.bellyPale ?? 0;
+      if (top < bTop) col = mixc(col, W.furLight, ((bTop - top) / bTop) * bBand);
+      if (bPale > 0 && top < bTop * 0.42) col = mixc(col, W.furPale, ((bTop * 0.42 - top) / (bTop * 0.42)) * bPale);
       if (top > 0.85) col = mixc(col, scalec(W.furDark, 0.8), ((top - 0.85) / 0.15) * 0.5);
       if (cls === 'main' && cfg.fur.maskHead && p[2] > srcMax[2] * 0.62 && p[1] > srcMin[1] + 0.68 * Hs) col = mixc(col, W.furDark, 0.35);
       col = mixc(col, W.paw, low * 0.8);
@@ -267,6 +253,178 @@ function buildAsset(cfg, speciesKey, stage) {
     }
     for (let i = 0; i < idx.length; i += 3) store.tris.push({ v: [base + idx[i], base + idx[i + 1], base + idx[i + 2]], glow: cls === 'eye' });
   }
+  const bodyTriCount = store.tris.length;
+  // ── CUT FACE CROSS-SECTIONS: measured from the existing region seam (shape only) ──────────
+  // The region split itself is untouched; we only read the closed loop of vertices where the
+  // body-side and limb-side triangles meet so each cut face is a membrane conformal to that
+  // loop (fur/skin rim -> torn gore -> clotted dark centre) instead of a generic ovoid blob.
+  const bodyTriRegions = store.tris.slice(0, bodyTriCount).map((t) => {
+    const c = {}; for (const vi of t.v) { const r = store.verts[vi].region; c[r] = (c[r] || 0) + 1; }
+    let best = 'body', n = 0; for (const [r, k] of Object.entries(c)) if (k > n) { best = r; n = k; }
+    return best;
+  });
+  const seamLoopOf = (region) => {
+    const pkey = (vi) => { const q = store.verts[vi].pre; return `${Math.round(q[0] * 1e3)},${Math.round(q[1] * 1e3)},${Math.round(q[2] * 1e3)}`; };
+    const edges = new Map(); const byKey = new Map();
+    for (let ti = 0; ti < bodyTriCount; ti += 1) {
+      const v = store.tris[ti].v, tr = bodyTriRegions[ti];
+      for (let k = 0; k < 3; k += 1) {
+        const ia = v[k], ib = v[(k + 1) % 3];
+        const ka = pkey(ia), kb = pkey(ib);
+        if (!byKey.has(ka)) byKey.set(ka, store.verts[ia]);
+        if (!byKey.has(kb)) byKey.set(kb, store.verts[ib]);
+        const key = ka < kb ? `${ka}|${kb}` : `${kb}|${ka}`;
+        const e = edges.get(key); if (e) e.regions.add(tr); else edges.set(key, { ka, kb, regions: new Set([tr]) });
+      }
+    }
+    const adj = new Map();
+    for (const e of edges.values()) {
+      if (!(e.regions.size === 2 && e.regions.has(region))) continue;
+      if (!adj.has(e.ka)) adj.set(e.ka, []); if (!adj.has(e.kb)) adj.set(e.kb, []);
+      adj.get(e.ka).push(e.kb); adj.get(e.kb).push(e.ka);
+    }
+    if (!adj.size) return [];
+    // walk the closed loop
+    const start = adj.keys().next().value; const order = [start]; const seen = new Set([start]);
+    let prev = null, cur = start;
+    for (let guard = 0; guard < adj.size + 4; guard += 1) {
+      const nexts = (adj.get(cur) || []).filter((k) => k !== prev && (!seen.has(k) || (k === start && order.length > 2)));
+      if (!nexts.length) break;
+      const nx = nexts.find((k) => !seen.has(k)) ?? nexts[0];
+      if (nx === start) break;
+      order.push(nx); seen.add(nx); prev = cur; cur = nx;
+    }
+    return order.map((k) => byKey.get(k));
+  };
+  const NEXT_JOINT = { head: 'Head', tail: 'Tail2', leg_front_l: 'FrontUpperLeg.L', leg_front_r: 'FrontUpperLeg.R', leg_back_l: 'BackLeg.L', leg_back_r: 'BackLeg.R' };
+  const CAPS = {};
+  for (const region of Object.keys(CUTS)) {
+    const cut = CUTS[region];
+    const sv = seamLoopOf(region);
+    const pts = sv.map((v) => v.pre);
+    const c0 = pts.reduce((acc, q) => vadd(acc, q), [0, 0, 0]).map((x) => x / pts.length);
+    const sock = vmul(jointPos(cut.cutBones[0]), 1 / S);
+    const nj = NEXT_JOINT[region];
+    let axis = JOINT_INDEX.has(nj) ? vsub(vmul(jointPos(nj), 1 / S), sock) : (region === 'head' ? [0, 0, 1] : region === 'tail' ? [0, 0, -1] : [0, -1, 0]);
+    if (vlen(axis) < 1e-5) axis = [0, 0, 1];
+    const nrm = vnorm(axis);
+    const ref = Math.abs(nrm[1]) < 0.85 ? [0, 1, 0] : [1, 0, 0];
+    const u0 = vnorm(vcross(ref, nrm)); const v0 = vcross(nrm, u0);
+    const proj = pts.map((q) => { const d = vsub(q, c0); return [vdot(d, u0), vdot(d, v0)]; });
+    let saa = 0, sbb = 0, sab = 0; for (const [a, b] of proj) { saa += a * a; sbb += b * b; sab += a * b; }
+    const phi = 0.5 * Math.atan2(2 * sab, saa - sbb);
+    const e1 = vnorm(vadd(vmul(u0, Math.cos(phi)), vmul(v0, Math.sin(phi))));
+    const e2 = vnorm(vadd(vmul(u0, -Math.sin(phi)), vmul(v0, Math.cos(phi))));
+    let r1 = 0, r2 = 0; for (const q of pts) { const d = vsub(q, c0); r1 = Math.max(r1, Math.abs(vdot(d, e1))); r2 = Math.max(r2, Math.abs(vdot(d, e2))); }
+    const rimCol = sv.reduce((acc, v) => vadd(acc, v.c), [0, 0, 0]).map((x) => x / sv.length);
+    const q2 = pts.map((q) => { const d = vsub(q, c0); return [vdot(d, e1), vdot(d, e2)]; });
+    const lc = q2.reduce((acc, q) => [acc[0] + q[0] / q2.length, acc[1] + q[1] / q2.length], [0, 0]);
+    CAPS[region] = { bone: cut.parentBone, center: c0, e1, e2, n: nrm, r1, r2, rimCol, socket: sock, q2, lc, loopCols: sv.map((v) => v.c) };
+  }
+  // Conformal cut faces. Head & tail use the actual seam loop projected onto its cut plane, so
+  // the fur/skin rim follows the true body cross-section; leg sockets use a flat ellipse sized
+  // to the stump radius (flush, never a bulbous teardrop). Smooth per-vertex wound gradient:
+  // clotted dark-red centre -> gore -> bright torn rim -> fur/skin rim (no radial spokes / grey
+  // fan / red cherry), with angular clump noise and two tiny clot lumps so the centre reads
+  // clotted, not as a target ring.
+  const buildCutFace = (region, { limb = false } = {}) => {
+    const cap = CAPS[region]; const m = new ColourMesh();
+    const isLeg = region.startsWith('leg_');
+    const minR = Math.min(cap.r1, cap.r2);
+    const clotC = mixc(W.goreDark, hex('#2b0709'), 0.55);
+    const goreMid = mixc(W.gore, W.goreDark, 0.28);
+    const goreRimD = mixc(W.goreRim, W.gore, 0.45);
+    const fur = mixc(cap.rimCol, W.goreDark, 0.1);
+    const colAt = (k, noise) => {
+      if (k < 0.26) return mixc(clotC, W.goreDark, (k / 0.26) * 0.85);
+      if (k < 0.5) return mixc(W.goreDark, goreMid, (k - 0.26) / 0.24);
+      if (k < 0.68) return mixc(goreMid, goreRimD, (k - 0.5) / 0.18);
+      if (k < 0.8) return mixc(goreRimD, fur, (k - 0.68) / 0.12);
+      return mixc(fur, cap.rimCol, clampc([(k - 0.8) / 0.2 + (noise - 0.5) * 0.35])[0]);
+    };
+    const mottle = (c, k, th, h1, h2) => {
+      const bl = hash3(Math.cos(th) * 2.6 + k * 6, Math.sin(th) * 2.6, k * 3 + h1);
+      const clump = hash3(Math.round(Math.cos(th) * 3) * 0.7 + 2, Math.round(Math.sin(th) * 3) * 0.9, k * 2.2 + h2);
+      let out = c;
+      if (k < 0.7) out = mixc(out, clotC, 0.75 * clampc([Math.max(bl - 0.15, clump - 0.55) * 1.4])[0] * (1 - smooth(0.58, 0.74, k)));
+      if (k > 0.18 && k < 0.78) out = mixc(out, mixc(goreMid, W.gore, clump), 0.42 * clampc([clump - 0.45])[0] * smooth(0.18, 0.34, k) * (1 - smooth(0.62, 0.78, k)));
+      if (k >= 0.4 && k < 0.78) out = mixc(out, mixc(W.goreDark, clotC, 0.35), 0.45 * clampc([0.42 - clump])[0] * (1 - smooth(0.62, 0.78, k)));
+      return out;
+    };
+    const lobe = (O, c1, c2, n, a1, b1, c1h, cc) => {
+      const pts = [vadd(O, vmul(c1, a1)), vadd(O, vmul(c1, -a1)), vadd(O, vmul(c2, b1)), vadd(O, vmul(c2, -b1)), vadd(O, vmul(n, c1h)), vadd(O, vmul(n, -c1h * 0.15))];
+      for (const [i, j, k] of [[0, 2, 4], [2, 1, 4], [1, 3, 4], [3, 0, 4], [2, 0, 5], [1, 2, 5], [3, 1, 5], [0, 3, 5]]) {
+        const p0 = pts[i], p1 = pts[j], p2 = pts[k]; const cen = vmul(vadd(vadd(p0, p1), p2), 1 / 3);
+        if (vdot(vcross(vsub(p1, p0), vsub(p2, p0)), vsub(cen, O)) < 0) m.tri(p0, p2, p1, cc); else m.tri(p0, p1, p2, cc);
+      }
+    };
+    if (!isLeg) {
+      // loop-conformal cap (head / tail): rim follows the ordered seam polygon
+      const N = cap.q2.length;
+      const rimScale = limb ? 1.015 : (region === 'tail' ? 0.93 : 0.972);
+      const nOff = limb ? 0.004 * minR * 2 : (region === 'tail' ? -0.22 : -0.07) * minR;
+      const O = vadd(cap.center, vmul(cap.n, nOff));
+      const kList = [0.2, 0.38, 0.55, 0.7, 0.85, 1.0];
+      const pt = (k, i) => {
+        const q = cap.q2[i]; const th = Math.atan2(q[1], q[0]) + 2.4;
+        const noise = hash3(i * 1.37 + k * 5.1 + cap.r1 * 7, k * 3.7 + cap.r2 * 5, i * 0.71);
+        const sc = k * rimScale * (k > 0.86 ? 1 + (noise - 0.5) * 0.06 : 1);
+        const px = cap.lc[0] + (q[0] - cap.lc[0]) * sc, py = cap.lc[1] + (q[1] - cap.lc[1]) * sc;
+        const p = vadd(O, vadd(vmul(cap.e1, px), vmul(cap.e2, py)));
+        let c;
+        if (k >= 1.0) c = mixc(cap.loopCols[i], W.goreDark, 0.14 + 0.1 * noise);
+        else c = mottle(colAt(k, noise), k, th, cap.r1, cap.r2);
+        return { p, c };
+      };
+      const emit = (a, b, c) => {
+        const nc = vcross(vsub(b.p, a.p), vsub(c.p, a.p));
+        if (vdot(nc, cap.n) < 0) m.tri(a.p, c.p, b.p, [a.c, c.c, b.c]); else m.tri(a.p, b.p, c.p, [a.c, b.c, c.c]);
+      };
+      const centerPt = { p: O, c: clotC };
+      const ringPts = kList.map((k) => Array.from({ length: N }, (_, i) => pt(k, i)));
+      for (let i = 0; i < N; i += 1) emit(centerPt, ringPts[0][i], ringPts[0][(i + 1) % N]);
+      for (let r = 0; r + 1 < ringPts.length; r += 1) for (let i = 0; i < N; i += 1) {
+        const j = (i + 1) % N;
+        emit(ringPts[r][i], ringPts[r + 1][i], ringPts[r + 1][j]);
+        emit(ringPts[r][i], ringPts[r + 1][j], ringPts[r][j]);
+      }
+      lobe(O, cap.e1, cap.e2, cap.n, -0.10 * cap.r1 * 0.9, 0.1 * cap.r2 * 0.9, 0.045 * minR, mixc(clotC, W.goreDark, 0.35));
+      lobe(O, cap.e1, cap.e2, cap.n, 0.12 * cap.r1 * 0.8, -0.11 * cap.r2 * 0.8, 0.035 * minR, clotC);
+      return m;
+    }
+    // leg socket: flat ellipse disc sized to the stump radius
+    const scale = limb ? 0.72 : 0.62;
+    const r1 = cap.r1 * scale, r2 = cap.r2 * scale;
+    const nOff = limb ? 0.004 * (cap.r1 + cap.r2) / 2 : -0.12 * Math.min(r1, r2);
+    const O = vadd(cap.center, vmul(cap.n, nOff));
+    const seg = 16;
+    const ringsK = [0.2, 0.36, 0.52, 0.66, 0.8, 1.0];
+    const ptAt = (k, i) => {
+      const th = (i / seg) * Math.PI * 2;
+      const noise = hash3(Math.cos(th) * 2.3 + k * 5.1 + cap.r1 * 7, Math.sin(th) * 2.3, k * 3.7 + cap.r2 * 5);
+      const torn = 1 + (noise - 0.5) * 0.16 * smooth(0.68, 1.0, k) + 0.035 * Math.sin(th * 5 + cap.r1);
+      const rr = k * torn;
+      const p = vadd(O, vadd(vmul(cap.e1, Math.cos(th) * rr * r1), vmul(cap.e2, Math.sin(th) * rr * r2)));
+      const c = k >= 1.0 ? mixc(fur, cap.rimCol, 0.4 + 0.3 * (noise - 0.5)) : mottle(colAt(k, noise), k, th, cap.r1, cap.r2);
+      return { p, c };
+    };
+    const emit = (a, b, c) => {
+      const nc = vcross(vsub(b.p, a.p), vsub(c.p, a.p));
+      if (vdot(nc, cap.n) < 0) m.tri(a.p, c.p, b.p, [a.c, c.c, b.c]); else m.tri(a.p, b.p, c.p, [a.c, b.c, c.c]);
+    };
+    const centerPt = { p: O, c: clotC };
+    const ringPts = ringsK.map((k) => Array.from({ length: seg }, (_, i) => ptAt(k, i)));
+    for (let i = 0; i < seg; i += 1) emit(centerPt, ringPts[0][i], ringPts[0][(i + 1) % seg]);
+    for (let r = 0; r + 1 < ringPts.length; r += 1) for (let i = 0; i < seg; i += 1) {
+      const j = (i + 1) % seg;
+      emit(ringPts[r][i], ringPts[r + 1][i], ringPts[r + 1][j]);
+      emit(ringPts[r][i], ringPts[r + 1][j], ringPts[r][j]);
+    }
+    lobe(O, cap.e1, cap.e2, cap.n, -0.10 * r1, 0.10 * r2, 0.045 * minR * scale, mixc(clotC, W.goreDark, 0.35));
+    lobe(O, cap.e1, cap.e2, cap.n, 0.12 * r1, -0.12 * r2, 0.035 * minR * scale, clotC);
+    return m;
+  };
+
   // per-bone vertex boxes (pre-scale) of the body → automatic anchors for mutation pieces
   const boxOf = (bones) => {
     const mn = [Infinity, Infinity, Infinity], mx = [-Infinity, -Infinity, -Infinity]; let n = 0;
@@ -432,9 +590,9 @@ function buildAsset(cfg, speciesKey, stage) {
       const lf = [1, 0.68, 0.54, 0.42, 0.46, 0.36, 0.40];
       const offs = [[0, 0, 0], [0.07, -0.06, -0.08], [-0.07, 0.02, 0.10], [0.08, -0.08, 0.10], [-0.06, -0.04, -0.06], [0.10, -0.02, 0.0], [-0.02, 0.06, -0.04]];
       const n = [3, 5, 7][stage - 1];
-      const mainLen = [0.40, 0.52, 0.68][stage - 1] * U * G;
+      const mainLen = [0.47, 0.56, 0.70][stage - 1] * U * G;
       const bnP = JOINT_INDEX.has('Torso2') && stage >= 2 && offs[1][2] < 0 ? 'Torso3' : 'Torso3';
-      for (let i = 0; i < n && i < dirs.length; i += 1) push(i < 2 ? bnP : (JOINT_INDEX.has('Torso2') && i >= 3 ? 'Torso2' : bnP), vadd(base, vmul(offs[i], U)), dirs[i], mainLen * lf[i], mainLen * lf[i] * 0.145);
+      for (let i = 0; i < n && i < dirs.length; i += 1) push(i < 2 ? bnP : (JOINT_INDEX.has('Torso2') && i >= 3 ? 'Torso2' : bnP), vadd(base, vmul(offs[i], U)), dirs[i], mainLen * lf[i], mainLen * lf[i] * 0.152);
     }
     if (bk && stage >= 2) {
       const base = [bk.c[0] - 0.12 * U, bk.mx[1] - 0.14 * U, bk.c[2] - 0.06 * U];
@@ -495,6 +653,31 @@ function buildAsset(cfg, speciesKey, stage) {
     }
     add(list);
   }
+  // 6b. shoulder/haunch facet planes (bull): flat angular hide facets on both sides, fur-toned
+  if (cfg.facets) {
+    const list = [];
+    for (const [bn, zShift, sK] of [['Torso3', 0.02, 1.0], ['Back', -0.03, 0.88]]) {
+      const bx = boxOf([bn]); if (!bx) continue;
+      for (const sx of [1, -1]) {
+        const m = new ColourMesh();
+        const xOut = sx > 0 ? bx.mx[0] : bx.mn[0];
+        const cx = xOut - sx * 0.006 * U, cy = bx.c[1] + 0.04 * U, cz = bx.c[2] + zShift * U;
+        const a = 0.17 * U * sK, b = 0.27 * U * sK, bulge = 0.045 * U * sK;
+        const pts = [[cx + sx * bulge * 0.35, cy + a, cz], [cx + sx * bulge, cy + 0.01 * U, cz + b], [cx + sx * bulge * 0.35, cy - a, cz], [cx + sx * bulge * 0.3, cy - 0.01 * U, cz - b]];
+        const ctr = [cx + sx * bulge * 1.15, cy, cz + 0.03 * U];
+        const cA = mixc(W.furLight, W.furMid, 0.3), cB = mixc(W.furMid, W.furDark, 0.32), cC = mixc(W.furLight, W.furMid, 0.55);
+        const cols = [cA, cB, cB, cC];
+        const outDir = [sx, 0, 0];
+        for (let k = 0; k < 4; k += 1) {
+          const p0 = pts[k], p1 = pts[(k + 1) % 4];
+          const nv = vcross(vsub(p1, p0), vsub(ctr, p0));
+          if (vdot(nv, outDir) < 0) m.tri(p0, p1, ctr, cols[k]); else m.tri(p0, ctr, p1, cols[k]);
+        }
+        list.push([m, bn]);
+      }
+    }
+    add(list);
+  }
   // 7. scars on the right flank (Torso2)
   {
     const list = [];
@@ -513,23 +696,8 @@ function buildAsset(cfg, speciesKey, stage) {
   }
 
   // ── STUMP CAPS welded to the parent bones (hidden inside the intact body) ────────────────
-  const makeCap = (region) => {
-    const cap = CAPS[region]; const m = new ColourMesh();
-    addBlob(m, {
-      center: cap.at, radii: cap.radius, seg: 10, rings: 5, rot: cap.rot, color: W.gore,
-      jitter: (x, y, z) => 0.88 + 0.2 * hash3(x * 5.1 + cap.at[0], y * 5.7 + cap.at[1], z * 5.3 + cap.at[2]),
-      colorFn: (p, n) => {
-        // graded wound: clotted centre -> mid gore -> bright torn rim, crevice shading
-        const d = Math.hypot((p[0] - cap.at[0]) / cap.radius[0], (p[1] - cap.at[1]) / cap.radius[1], (p[2] - cap.at[2]) / cap.radius[2]);
-        const crevice = 1 - 0.25 * Math.min(1, Math.abs(n[1]) * 0.6);
-        if (d < 0.42) return scalec(mixc(W.goreDark, W.gore, (d / 0.42) * 0.5), crevice);
-        if (d < 0.78) return scalec(mixc(W.gore, scalec(W.gore, 1.15), (d - 0.42) / 0.36), crevice);
-        return scalec(mixc(scalec(W.gore, 1.15), W.goreRim, (d - 0.78) / 0.22), crevice);
-      },
-    });
-    return m;
-  };
-  for (const [region, cap] of Object.entries(CAPS)) { const m = makeCap(region); attTris += m.tris.length; addAttachment(m, cap.bone); }
+  // body-side cut faces (conformal to the seam, fur/skin rim blended into the coat)
+  for (const [region, cap] of Object.entries(CAPS)) { const m = buildCutFace(region, { limb: false }); attTris += m.tris.length; addAttachment(m, cap.bone); }
 
   // ═════════════════════════════════════════════════════════════════════════════════════════
   // CLIPS: reuse pack clips first, derive / author what is missing
@@ -789,7 +957,7 @@ function buildAsset(cfg, speciesKey, stage) {
       const vs = t.v.map((vi) => store.verts[vi]);
       mesh.tri(vs[0].p, vs[1].p, vs[2].p, [vs[0].c, vs[1].c, vs[2].c]);
     });
-    const capMesh = makeCap(region);
+    const capMesh = buildCutFace(region, { limb: true });
     for (const t of capMesh.tris) mesh.tris.push({ v: t.v.map((p) => vmul(p, S)), n: t.n, c: t.c });
     const sock = jointPos(CUTS[region].cutBones[0]);
     limbs[region] = { mesh, socket: sock };
@@ -805,20 +973,41 @@ function buildAsset(cfg, speciesKey, stage) {
   // proof GLB: LBS-collapsed body + limbs laid on the ground around it
   const proofBody = new ColourMesh();
   store.tris.forEach((t, ti) => { if (triRegion[ti] !== 'body') return; const vs = t.v.map((vi) => store.verts[vi]); proofBody.tri(skinVert(vs[0]), skinVert(vs[1]), skinVert(vs[2]), [vs[0].c, vs[1].c, vs[2].c]); });
+  // seat the trunk chunk on the ground (belly/chest down) so it lies flat instead of hovering at
+  // its standing height with the leg sockets in mid-air
+  {
+    let bodyMinY = Infinity; for (const t of proofBody.tris) for (const p of t.v) bodyMinY = Math.min(bodyMinY, p[1]);
+    const dyBody = 0.02 - bodyMinY; for (const t of proofBody.tris) for (const p of t.v) p[1] += dyBody;
+  }
   const proofParts = [{ name: 'body_dismembered', mesh: proofBody }];
   const Lz = srcMax[2] - srcMin[2], Ls = Lz * S;
+  // limbs laid flat around the trunk: rot = [rx, ry, yaw], with Rz rolling the limb from its
+  // hanging -Y axis onto the ground so every piece lies on its side (cut faces up/out)
   const LAY = {
-    head: { at: [0.24 * Ls, 0, 0.30 * Ls], rot: [8, 30, 74] }, tail: { at: [-0.26 * Ls, 0, 0.24 * Ls], rot: [0, 22, 86] },
-    leg_front_l: { at: [0.30 * Ls, 0, -0.02 * Ls], rot: [0, 68, 88] }, leg_front_r: { at: [0.36 * Ls, 0, -0.18 * Ls], rot: [0, 104, 90] },
-    leg_back_l: { at: [-0.24 * Ls, 0, -0.15 * Ls], rot: [0, -62, 88] }, leg_back_r: { at: [-0.31 * Ls, 0, -0.30 * Ls], rot: [0, -98, 90] },
+    head: { at: [0.34 * Ls, 0, 0.18 * Ls], rot: [0, 26, 78] },
+    tail: { at: [-0.26 * Ls, 0, 0.02 * Ls], rot: [0, 152, 86] },
+    leg_front_l: { at: [0.34 * Ls, 0, 0.02 * Ls], rot: [0, -24, 88] },
+    leg_front_r: { at: [-0.34 * Ls, 0, 0.06 * Ls], rot: [0, -152, 88] },
+    leg_back_l: { at: [0.24 * Ls, 0, -0.30 * Ls], rot: [0, 30, 88] },
+    leg_back_r: { at: [-0.26 * Ls, 0, -0.36 * Ls], rot: [0, 152, 88] },
   };
   for (const region of Object.keys(CUTS)) {
     const { mesh, socket } = limbs[region]; const lay = LAY[region]; const B = eulerBasis(lay.rot);
-    const rot = (t, lift) => t.v.map((p) => { const l = vsub(p, socket); return [lay.at[0] + B[0][0] * l[0] + B[1][0] * l[1] + B[2][0] * l[2], lift + B[0][1] * l[0] + B[1][1] * l[1] + B[2][1] * l[2], lay.at[2] + B[0][2] * l[0] + B[1][2] * l[1] + B[2][2] * l[2]]; });
+    // standard basis * local (B rows), so Rz(88) really rolls the hanging limb axis horizontal
+    const rot = (t, lift) => t.v.map((p) => { const l = vsub(p, socket); return [
+      lay.at[0] + B[0][0] * l[0] + B[0][1] * l[1] + B[0][2] * l[2],
+      lift + B[1][0] * l[0] + B[1][1] * l[1] + B[1][2] * l[2],
+      lay.at[2] + B[2][0] * l[0] + B[2][1] * l[1] + B[2][2] * l[2]]; });
     let minY = Infinity; for (const t of mesh.tris) for (const p of rot(t, 0)) minY = Math.min(minY, p[1]);
     const lift = 0.02 - minY; const local = new ColourMesh();
     for (const t of mesh.tris) { const pts = rot(t, lift); local.tri(pts[0], pts[1], pts[2], t.c); }
     proofParts.push({ name: `limb_${region}`, mesh: local });
+  }
+  // turn the whole proof layout 90 deg about Y so the trunk chunk lies sideways: front/back quads
+  // show the anatomical profile, side quads look straight at the neck/tail cut faces
+  {
+    const a90 = 90 * DEG, ca = Math.cos(a90), sa = Math.sin(a90);
+    for (const part of proofParts) for (const t of part.mesh.tris) for (const q of t.v) { const nx = q[0] * ca + q[2] * sa, nz = -q[0] * sa + q[2] * ca; q[0] = nx; q[2] = nz; }
   }
   writeColourGlb(path.join(outG, `${assetId}_dismembered.glb`), `${assetId}_dismembered_proof`, proofParts, { roughness: 0.78, generator: 'aether d-creatures proof' });
   fs.copyFileSync(path.join(outG, `${assetId}_dismembered.glb`), path.join(outL1, `${assetId}_dismembered.glb`));
@@ -878,7 +1067,7 @@ ${cols}`;
       socket_local: limbs[region].socket.map((x) => +x.toFixed(3)), triangles: limbs[region].mesh.tris.length,
       chain_max_collapsed_offset_m: p.chain_max, ik_paw_max_collapsed_offset_m: p.ik_max, ik_paw_speck_center: p.ik_center,
       distance_socket_to_ik_speck_m: p.dist, collapsed_verts: p.chain_verts + p.ik_verts, seam_verts: p.seam_verts,
-      cap_radius_m: CAPS[region].radius.map((x) => +(x * S).toFixed(3)),
+      cap_radius_m: [CAPS[region].r1 * S, CAPS[region].r2 * S, Math.min(CAPS[region].r1, CAPS[region].r2) * S].map((x) => +x.toFixed(3)),
     };
   }
   const meta = {

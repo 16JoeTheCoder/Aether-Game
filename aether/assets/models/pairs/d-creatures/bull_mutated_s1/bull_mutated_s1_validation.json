@@ -3,10 +3,10 @@
   "ok": true,
   "stats": {
     "lod0": {
-      "triangles": 3348,
-      "body": 3238,
+      "triangles": 4036,
+      "body": 3926,
       "glow": 110,
-      "growth_and_caps": 930,
+      "growth_and_caps": 1618,
       "materials": 2,
       "primitives": 2,
       "joints": 42,
@@ -21,11 +21,11 @@
       "clips": 9
     },
     "limbs": {
-      "triangles": 2655,
+      "triangles": 3327,
       "nodes": 6
     },
     "proof": {
-      "triangles": 3828,
+      "triangles": 5188,
       "meshes": 7
     },
     "ok": true
@@ -53,7 +53,7 @@
     },
     {
       "ok": true,
-      "m": "bull_mutated_s1: triangles 3348 <= 15000"
+      "m": "bull_mutated_s1: triangles 4036 <= 15000"
     },
     {
       "ok": true,
@@ -165,7 +165,7 @@
     },
     {
       "ok": true,
-      "m": "bull_mutated_s1: metadata tris 3348 == GLB 3348"
+      "m": "bull_mutated_s1: metadata tris 4036 == GLB 4036"
     },
     {
       "ok": true,
@@ -181,7 +181,7 @@
     },
     {
       "ok": true,
-      "m": "bull_mutated_s1: limb head tris 1076 chain 0.1005 ik 0"
+      "m": "bull_mutated_s1: limb head tris 1210 chain 0.1005 ik 0"
     },
     {
       "ok": true,
@@ -189,7 +189,7 @@
     },
     {
       "ok": true,
-      "m": "bull_mutated_s1: limb tail tris 274 chain 0.0206 ik 0"
+      "m": "bull_mutated_s1: limb tail tris 364 chain 0.0206 ik 0"
     },
     {
       "ok": true,
@@ -197,7 +197,7 @@
     },
     {
       "ok": true,
-      "m": "bull_mutated_s1: limb leg_front_l tris 313 chain 0.3672 ik 0.3387"
+      "m": "bull_mutated_s1: limb leg_front_l tris 425 chain 0.3672 ik 0.3387"
     },
     {
       "ok": true,
@@ -205,7 +205,7 @@
     },
     {
       "ok": true,
-      "m": "bull_mutated_s1: limb leg_front_r tris 311 chain 0.3672 ik 0.3387"
+      "m": "bull_mutated_s1: limb leg_front_r tris 423 chain 0.3672 ik 0.3387"
     },
     {
       "ok": true,
@@ -213,7 +213,7 @@
     },
     {
       "ok": true,
-      "m": "bull_mutated_s1: limb leg_back_l tris 337 chain 0.4964 ik 0.2671"
+      "m": "bull_mutated_s1: limb leg_back_l tris 449 chain 0.4964 ik 0.2671"
     },
     {
       "ok": true,
@@ -221,11 +221,11 @@
     },
     {
       "ok": true,
-      "m": "bull_mutated_s1: limb leg_back_r tris 344 chain 0.4964 ik 0.2671"
+      "m": "bull_mutated_s1: limb leg_back_r tris 456 chain 0.4964 ik 0.2671"
     },
     {
       "ok": true,
-      "m": "bull_mutated_s1: LOD1 lighter (2478 < 3348)"
+      "m": "bull_mutated_s1: LOD1 lighter (2478 < 4036)"
     },
     {
       "ok": true,
@@ -265,7 +265,7 @@
     },
     {
       "ok": true,
-      "m": "bull_mutated_s1_limbs: tris 2655 == cut table sum"
+      "m": "bull_mutated_s1_limbs: tris 3327 == cut table sum"
     },
     {
       "ok": true,

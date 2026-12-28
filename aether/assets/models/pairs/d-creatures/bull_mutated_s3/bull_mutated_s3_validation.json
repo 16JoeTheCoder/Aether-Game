@@ -3,16 +3,16 @@
   "ok": true,
   "stats": {
     "lod0": {
-      "triangles": 4400,
-      "body": 4070,
+      "triangles": 5088,
+      "body": 4758,
       "glow": 330,
-      "growth_and_caps": 1982,
+      "growth_and_caps": 2670,
       "materials": 2,
       "primitives": 2,
       "joints": 42,
       "size_m": [
         1.18,
-        2.25,
+        2.26,
         3.28
       ]
     },
@@ -21,11 +21,11 @@
       "clips": 9
     },
     "limbs": {
-      "triangles": 2873,
+      "triangles": 3545,
       "nodes": 6
     },
     "proof": {
-      "triangles": 4880,
+      "triangles": 6240,
       "meshes": 7
     },
     "ok": true
@@ -53,7 +53,7 @@
     },
     {
       "ok": true,
-      "m": "bull_mutated_s3: triangles 4400 <= 15000"
+      "m": "bull_mutated_s3: triangles 5088 <= 15000"
     },
     {
       "ok": true,
@@ -157,15 +157,15 @@
     },
     {
       "ok": true,
-      "m": "bull_mutated_s3: footprint 1.18 x 2.25 x 3.28 matches GLB (1.18 x 2.25 x 3.28)"
+      "m": "bull_mutated_s3: footprint 1.18 x 2.26 x 3.28 matches GLB (1.18 x 2.26 x 3.28)"
     },
     {
       "ok": true,
-      "m": "bull_mutated_s3: plausible animal size 1.18 x 2.25 x 3.28 m"
+      "m": "bull_mutated_s3: plausible animal size 1.18 x 2.26 x 3.28 m"
     },
     {
       "ok": true,
-      "m": "bull_mutated_s3: metadata tris 4400 == GLB 4400"
+      "m": "bull_mutated_s3: metadata tris 5088 == GLB 5088"
     },
     {
       "ok": true,
@@ -181,7 +181,7 @@
     },
     {
       "ok": true,
-      "m": "bull_mutated_s3: limb head tris 1142 chain 0.1005 ik 0"
+      "m": "bull_mutated_s3: limb head tris 1276 chain 0.1005 ik 0"
     },
     {
       "ok": true,
@@ -189,7 +189,7 @@
     },
     {
       "ok": true,
-      "m": "bull_mutated_s3: limb tail tris 378 chain 0.0206 ik 0"
+      "m": "bull_mutated_s3: limb tail tris 468 chain 0.0206 ik 0"
     },
     {
       "ok": true,
@@ -197,7 +197,7 @@
     },
     {
       "ok": true,
-      "m": "bull_mutated_s3: limb leg_front_l tris 329 chain 0.3672 ik 0.3387"
+      "m": "bull_mutated_s3: limb leg_front_l tris 441 chain 0.3672 ik 0.3387"
     },
     {
       "ok": true,
@@ -205,7 +205,7 @@
     },
     {
       "ok": true,
-      "m": "bull_mutated_s3: limb leg_front_r tris 327 chain 0.3672 ik 0.3387"
+      "m": "bull_mutated_s3: limb leg_front_r tris 439 chain 0.3672 ik 0.3387"
     },
     {
       "ok": true,
@@ -213,7 +213,7 @@
     },
     {
       "ok": true,
-      "m": "bull_mutated_s3: limb leg_back_l tris 345 chain 0.4964 ik 0.2671"
+      "m": "bull_mutated_s3: limb leg_back_l tris 457 chain 0.4964 ik 0.2671"
     },
     {
       "ok": true,
@@ -221,11 +221,11 @@
     },
     {
       "ok": true,
-      "m": "bull_mutated_s3: limb leg_back_r tris 352 chain 0.4964 ik 0.2671"
+      "m": "bull_mutated_s3: limb leg_back_r tris 464 chain 0.4964 ik 0.2671"
     },
     {
       "ok": true,
-      "m": "bull_mutated_s3: LOD1 lighter (2698 < 4400)"
+      "m": "bull_mutated_s3: LOD1 lighter (2698 < 5088)"
     },
     {
       "ok": true,
@@ -265,7 +265,7 @@
     },
     {
       "ok": true,
-      "m": "bull_mutated_s3_limbs: tris 2873 == cut table sum"
+      "m": "bull_mutated_s3_limbs: tris 3545 == cut table sum"
     },
     {
       "ok": true,
