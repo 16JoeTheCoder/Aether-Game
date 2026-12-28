@@ -20,7 +20,7 @@
       "glb_lod0": "res://assets/models/pairs/f1-world-a/prop_well/prop_well_lod0.glb",
       "glb_lod1": "res://assets/models/pairs/f1-world-a/prop_well/prop_well_lod1.glb",
       "lod1_begin_distance_m": 45,
-      "triangles_lod0": 1788,
+      "triangles_lod0": 2300,
       "triangles_lod1": 524,
       "bounds_min": [
         -1.341,
