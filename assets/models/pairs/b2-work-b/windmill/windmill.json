@@ -1,0 +1,492 @@
+{
+  "asset_id": "windmill",
+  "name": "Windmill (stone tower windmill with 4 lattice sails)",
+  "kind": "building",
+  "pair": "b2-work-b",
+  "source_pack": "Medieval Village MegaKit (Quaternius, CC0)",
+  "units": "metres, +Y up, +Z = door / customer side",
+  "pivot": "ground centre of the footprint",
+  "door_direction": "+Z",
+  "footprint": {
+    "width": 7.62,
+    "depth": 6.4,
+    "tower_base_d": 5.3,
+    "gallery_d": 5.86,
+    "note": "intact bounds 7.62 x 6.40 m (x -3.81..+3.81, z -3.10..+3.30), total height 13.86 m. Base footprint is the plinth/tower (diameter ~5.3-5.8 m): the 4 lattice sails sweep 7.62 m wide x 13.86 m tall in the static 45 deg X pose, overhanging the tower footprint. Windshaft hub at (0, 10.05, +2.44), arm length 4.35 m + 1.06 m lattice offset; +Z side carries the ladder foot (z 3.1) and door steps (z 3.30)."
+  },
+  "region_tag": "temperate_village",
+  "material": "one shared white PBR vertex-colour material (roughness 0.8, metallic 0)",
+  "door_clearance": {
+    "x_min": -0.48,
+    "x_max": 0.48,
+    "z": 2.2,
+    "floor_y": 0.36,
+    "height": 2.05,
+    "note": "arched timber door on +Z between stone jambs; threshold step (walkable 0.20 m) and door bay kept free of colliders"
+  },
+  "states": {
+    "under_construction": {
+      "scene": "res://assets/models/pairs/b2-work-b/windmill/windmill_under_construction.tscn",
+      "glb_lod0": "res://assets/models/pairs/b2-work-b/windmill/windmill_under_construction_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/b2-work-b/windmill/windmill_under_construction_lod1.glb",
+      "lod1_begin_distance_m": 45,
+      "triangles_lod0": 10654,
+      "triangles_lod1": 3392,
+      "bounds_min": [
+        -3.117,
+        0,
+        -2.937
+      ],
+      "bounds_max": [
+        3.54,
+        10.83,
+        3.87
+      ],
+      "size": [
+        6.66,
+        10.83,
+        6.81
+      ],
+      "height": 10.83,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            2.5,
+            0
+          ],
+          "size": [
+            3.3,
+            5,
+            3.3
+          ],
+          "note": "partial tower courses"
+        },
+        {
+          "type": "box",
+          "center": [
+            3,
+            2.5,
+            0
+          ],
+          "size": [
+            1,
+            5,
+            3.6
+          ],
+          "note": "right-side scaffold"
+        },
+        {
+          "type": "box",
+          "center": [
+            1.7,
+            0.55,
+            -2.5
+          ],
+          "size": [
+            1.3,
+            1.1,
+            1.1
+          ],
+          "note": "dressed stone stack"
+        },
+        {
+          "type": "box",
+          "center": [
+            -1.9,
+            0.4,
+            -1.1
+          ],
+          "size": [
+            1.4,
+            0.8,
+            1.8
+          ],
+          "note": "timber stack"
+        },
+        {
+          "type": "box",
+          "center": [
+            1.6,
+            0.5,
+            2.45
+          ],
+          "size": [
+            1.7,
+            1,
+            1
+          ],
+          "note": "sacks + crate (door bay stays clear)"
+        }
+      ]
+    },
+    "intact": {
+      "scene": "res://assets/models/pairs/b2-work-b/windmill/windmill_intact.tscn",
+      "glb_lod0": "res://assets/models/pairs/b2-work-b/windmill/windmill_intact_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/b2-work-b/windmill/windmill_intact_lod1.glb",
+      "lod1_begin_distance_m": 45,
+      "triangles_lod0": 12284,
+      "triangles_lod1": 4224,
+      "bounds_min": [
+        -3.81,
+        0,
+        -3.103
+      ],
+      "bounds_max": [
+        3.81,
+        13.86,
+        3.299
+      ],
+      "size": [
+        7.62,
+        13.86,
+        6.4
+      ],
+      "height": 13.86,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            2.35,
+            0
+          ],
+          "size": [
+            3.3,
+            4.7,
+            3.3
+          ],
+          "note": "tower base (round tower approximated by a box)"
+        },
+        {
+          "type": "box",
+          "center": [
+            0,
+            6.85,
+            0
+          ],
+          "size": [
+            2.7,
+            4.3,
+            2.7
+          ],
+          "note": "tower upper shaft"
+        },
+        {
+          "type": "box",
+          "center": [
+            -1.7,
+            0.55,
+            2.25
+          ],
+          "size": [
+            1.3,
+            1.1,
+            1.1
+          ],
+          "note": "millstone pallet + leaning millstone"
+        },
+        {
+          "type": "box",
+          "center": [
+            1.95,
+            0.65,
+            2.1
+          ],
+          "size": [
+            1.5,
+            1.3,
+            1.4
+          ],
+          "note": "sack stack + barrels (door bay x -0.48..0.48 stays clear)"
+        },
+        {
+          "type": "box",
+          "center": [
+            2.75,
+            2.4,
+            2.4
+          ],
+          "size": [
+            0.9,
+            4.8,
+            1.3
+          ],
+          "note": "ladder"
+        }
+      ]
+    },
+    "damaged": {
+      "scene": "res://assets/models/pairs/b2-work-b/windmill/windmill_damaged.tscn",
+      "glb_lod0": "res://assets/models/pairs/b2-work-b/windmill/windmill_damaged_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/b2-work-b/windmill/windmill_damaged_lod1.glb",
+      "lod1_begin_distance_m": 45,
+      "triangles_lod0": 13506,
+      "triangles_lod1": 4080,
+      "bounds_min": [
+        -3.81,
+        0,
+        -3.103
+      ],
+      "bounds_max": [
+        3.866,
+        13.86,
+        3.808
+      ],
+      "size": [
+        7.68,
+        13.86,
+        6.91
+      ],
+      "height": 13.86,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            2.35,
+            0
+          ],
+          "size": [
+            3.3,
+            4.7,
+            3.3
+          ],
+          "note": "tower base (breach at y 5.1..6.6 above)"
+        },
+        {
+          "type": "box",
+          "center": [
+            0,
+            6.85,
+            0
+          ],
+          "size": [
+            2.7,
+            4.3,
+            2.7
+          ],
+          "note": "tower upper shaft"
+        },
+        {
+          "type": "box",
+          "center": [
+            -1.7,
+            0.55,
+            2.25
+          ],
+          "size": [
+            1.3,
+            1.1,
+            1.1
+          ],
+          "note": "millstone pallet"
+        },
+        {
+          "type": "box",
+          "center": [
+            1.95,
+            0.65,
+            2.15
+          ],
+          "size": [
+            1.5,
+            1.3,
+            1.4
+          ],
+          "note": "sack stack + broken barrel (door bay stays clear)"
+        },
+        {
+          "type": "box",
+          "center": [
+            2.65,
+            0.35,
+            0.85
+          ],
+          "size": [
+            1.6,
+            0.7,
+            2.4
+          ],
+          "note": "fallen sail half + rubble"
+        }
+      ]
+    },
+    "destroyed": {
+      "scene": "res://assets/models/pairs/b2-work-b/windmill/windmill_destroyed.tscn",
+      "glb_lod0": "res://assets/models/pairs/b2-work-b/windmill/windmill_destroyed_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/b2-work-b/windmill/windmill_destroyed_lod1.glb",
+      "lod1_begin_distance_m": 45,
+      "triangles_lod0": 11654,
+      "triangles_lod1": 2752,
+      "bounds_min": [
+        -4.462,
+        0,
+        -3.302
+      ],
+      "bounds_max": [
+        3.632,
+        3.869,
+        3.741
+      ],
+      "size": [
+        8.09,
+        3.87,
+        7.04
+      ],
+      "height": 3.87,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            1.7,
+            0
+          ],
+          "size": [
+            3.9,
+            3.4,
+            3.9
+          ],
+          "note": "broken tower stump + rubble infill"
+        },
+        {
+          "type": "box",
+          "center": [
+            1.45,
+            0.55,
+            1.35
+          ],
+          "size": [
+            2.7,
+            1.1,
+            2.9
+          ],
+          "note": "fallen sail + cap chunk + rubble"
+        },
+        {
+          "type": "box",
+          "center": [
+            -2.1,
+            0.45,
+            -0.6
+          ],
+          "size": [
+            2.3,
+            0.9,
+            2.6
+          ],
+          "note": "fallen sail + tile chunk left"
+        },
+        {
+          "type": "box",
+          "center": [
+            1.55,
+            0.45,
+            -1.5
+          ],
+          "size": [
+            2.2,
+            0.9,
+            1.5
+          ],
+          "note": "collapsed cap roof shell"
+        },
+        {
+          "type": "box",
+          "center": [
+            0.1,
+            0.35,
+            2.75
+          ],
+          "size": [
+            2.2,
+            0.7,
+            1
+          ],
+          "note": "fallen door leaf + front rubble"
+        }
+      ]
+    }
+  },
+  "lod": {
+    "far_lod_begin_distance_m": 45,
+    "method": "authored LOD1 (bevelled boxes -> plain boxes, detail dropped, heavy kit parts swapped) packed with gltfpack -noq -kn -km -si 1.0",
+    "swap": "LOD1 node visibility_range_begin in the .tscn"
+  },
+  "palette_note": "weathered red-brown tile cone, fieldstone tower (warm grey ashlar courses with recessed mortar joints + moss), heavy dark timber gallery/cap/sails, weathered cream canvas sail cloth with a red patch, wrought iron hub/vane",
+  "colliders": [
+    {
+      "type": "box",
+      "center": [
+        0,
+        2.35,
+        0
+      ],
+      "size": [
+        3.3,
+        4.7,
+        3.3
+      ],
+      "note": "tower base (round tower approximated by a box)"
+    },
+    {
+      "type": "box",
+      "center": [
+        0,
+        6.85,
+        0
+      ],
+      "size": [
+        2.7,
+        4.3,
+        2.7
+      ],
+      "note": "tower upper shaft"
+    },
+    {
+      "type": "box",
+      "center": [
+        -1.7,
+        0.55,
+        2.25
+      ],
+      "size": [
+        1.3,
+        1.1,
+        1.1
+      ],
+      "note": "millstone pallet + leaning millstone"
+    },
+    {
+      "type": "box",
+      "center": [
+        1.95,
+        0.65,
+        2.1
+      ],
+      "size": [
+        1.5,
+        1.3,
+        1.4
+      ],
+      "note": "sack stack + barrels (door bay x -0.48..0.48 stays clear)"
+    },
+    {
+      "type": "box",
+      "center": [
+        2.75,
+        2.4,
+        2.4
+      ],
+      "size": [
+        0.9,
+        4.8,
+        1.3
+      ],
+      "note": "ladder"
+    }
+  ],
+  "states_note": "under_construction: 2-course plinth + partial tower courses to 5.4 m (ragged top, infill), open timber cap frame (eave ring + ribs + purlins), 2 unclothed sail frames on hub, cap stand with half-built sail lattice, side scaffold + ladder, stone/timber stacks, sacks/crate. intact: full tower + arched door, 4 windows, octagonal gallery with rails + posts, conical tiled cap with finial + weather vane, iron hub + 4 lattice/cloth sails (X pose), millstones, grain sacks/barrels, ladder. damaged: roof hole on +X flank of cap with charred ribs + scorch, tower breach front-right mid-height with soot, snapped 315 deg sail (inner stub + dangling rungs, outer half grounded on rubble), torn sail cloth bays, open door, broken gallery rail, broken ladder, grain spill, broken barrel, rubble/tiles. destroyed: ragged broken tower stump 2.5-4.0 m with infill + toppled blocks, charred gallery post stubs + fallen deck planks, 2 grounded cap shell chunks + eave segments + charred rafters, 2 grounded fallen sail lattices + stub, broken hub plate + toothed brake gear + windshaft on rubble, fallen charred door, burst sacks + grain + ash + graded sooty rubble."
+}
