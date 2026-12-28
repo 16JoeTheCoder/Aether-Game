@@ -6,8 +6,8 @@
   "failures": [],
   "states": {
     "default": {
-      "lod0": 254,
-      "lod1": 80,
+      "lod0": 284,
+      "lod1": 106,
       "height": 4.85,
       "roughness": 0.82
     }
