@@ -16,8 +16,8 @@ export const PAL_STRUCT = {
     keystone: '#bdb69f', deck: ['#777168', '#655f56', '#847e72', '#6d675c'], post: '#8f897a', postCap: '#b6b09c', moss: '#6f8f45', mossDark: '#4f6833', iron: '#34353c', puddle: '#3c4c58', wear: '#9d988a',
   },
   timber: {
-    plank: ['#8a6238', '#7a5530', '#9a7044', '#6e4c2b'], beam: '#5a3e24', beamDark: '#3f2b19', tower: '#6b4a2a', rope: '#c2a36a', ropeDark: '#917448',
-    stone: ['#8a8578', '#757065'], moss: '#6c8a42', iron: '#3a3b42', grass: '#6f9345',
+    plank: ['#9a7042', '#845c35', '#a87c4c', '#6f4e2d', '#7d5a38', '#b08654'], beam: '#5c4128', beamDark: '#3c2a18', tower: '#73522f', towerHi: '#8c673c',
+    rope: '#d2b478', ropeDark: '#96794a', ropeLight: '#e8cf9c', stone: ['#8f8a7c', '#787366', '#a19b8c'], moss: '#6c8a42', iron: '#3a3b42', ironHi: '#5f616b', grass: '#6f9345', plankEnd: '#c2a070', weather: '#8a8578',
   },
   well: {
     stone: ['#9a9486', '#858072', '#a8a292', '#767165'], stoneDark: '#57534a', wood: ['#7a5530', '#8a6238', '#654627'], beam: '#4c3520',
@@ -282,85 +282,166 @@ export function buildBridgeTimber(lod) {
   const vcol = new ColourMesh(); const glow = new ColourMesh();
   const { halfSpan, deckHalfW, deckY } = TIMBER_BRIDGE;
   const nPlanks = lod ? 10 : 21; const segP = (2 * halfSpan) / nPlanks;
-  // deck planks (slight yaw jitter, alternating timber tones, gaps show dark stringers)
+  const chip = (x, y, z, s, col) => addRock(vcol, rnd, { x, y: Math.max(0, y - s * 0.32), z, rx: s, ry: s * 0.56, rz: s * 0.8, color: vary(col, rnd, 0.12), seg: 5, rings: 3, jit: 0.36, rot: [(rnd() - 0.5) * 24, rnd() * 360, (rnd() - 0.5) * 24] });
+  const mossBlob = (cx, cy, cz, rx, ry, rz) => addBlob(vcol, { center: [cx, cy, cz], radii: [rx, ry, rz], seg: 6, rings: 3, color: vary(rnd() > 0.5 ? p.moss : mixc(p.moss, p.weather, 0.3), rnd, 0.12), colorFn: (c, n) => scalec(mixc(p.moss, p.ropeDark, clamp01(-n[1] * 0.5 + 0.5) * 0.35), 0.82 + 0.3 * clamp01(n[1] * 0.5 + 0.5)) });
+
+  // ── DECK PLANKS: alternating woods, grain strips, worn centre, knots, split ends, nails + weather moss ──
   for (let i = 0; i < nPlanks; i += 1) {
     const z = -halfSpan + (i + 0.5) * segP; const y = deckY(z) - 0.06;
     const yaw = (hash3(i, 1, 1) - 0.5) * 5; const len = 3.24 + (hash3(i, 2, 3) - 0.5) * 0.16;
-    addBox(vcol, { center: [(hash3(i, 3, 5) - 1) * 0.06, y, z], size: [len, 0.12, segP - 0.045], bevel: 0.03, color: (f) => (f.axis === 1 && f.s === 1 ? vary(p.plank[i % 4], rnd, 0.07) : vary(p.plank[(i + 1) % 4], rnd, 0.08)), basis: eulerBasis([0, yaw, 0]) });
-    // plank nails / end battens
-    if (!lod && i % 3 === 0) for (const s of [-1, 1]) addBox(vcol, { center: [s * 1.28, y + 0.075, z], size: [0.2, 0.05, 0.14], bevel: 0.015, color: p.iron, basis: eulerBasis([0, yaw, 0]) });
+    const base = vary(p.plank[i % 6], rnd, 0.08);
+    const B = eulerBasis([(hash3(i, 4, 6) - 0.5) * 1.6, yaw, (hash3(i, 6, 2) - 0.5) * 1.2]);
+    addBox(vcol, { center: [(hash3(i, 3, 5) - 1) * 0.06, y, z], size: [len, 0.12, segP - 0.045], bevel: 0.03, color: (f) => {
+      if (f.axis === 1 && f.s === 1) return mixc(base, p.weather, 0.18 + 0.12 * hash3(i, 7, 1));
+      if (f.axis === 2 && Math.abs(f.s) === 1) return vary(base, rnd, 0.1);
+      if (f.axis === 0 && Math.abs(f.s) === 1) return mixc(p.plankEnd, base, 0.45);
+      return scalec(base, 0.72);
+    }, basis: B });
+    if (!lod) {
+      // grain strips (long lines along the plank) + lighter worn middle strip
+      for (let g = 0; g < 2; g += 1) {
+        const gz = (g ? 0.3 : -0.26) * (segP - 0.05);
+        const gc = mixc(base, g ? p.beamDark : p.plankEnd, g ? 0.45 : 0.4);
+        addBox(vcol, { center: [(hash3(i, 3, g + 4) - 1) * 2 * 0.06, y + 0.062, z + gz], size: [len * (0.72 + 0.18 * hash3(i, g, 2)), 0.016, 0.055], bevel: 0, color: vary(gc, rnd, 0.1), basis: B });
+      }
+      // worn walking centre strip (sun-bleached) + knot
+      addBox(vcol, { center: [(hash3(i, 3, 5) - 1) * 2 * 0.06, y + 0.064, z + segP * 0.08], size: [1.55, 0.014, 0.42], bevel: 0, color: mixc(base, p.weather, 0.42), basis: B });
+      if (hash3(i, 5, 8) > 0.55) addBlob(vcol, { center: [1.28 * (hash3(i, 1, 9) > 0.5 ? 1 : -1) * 0.8, y + 0.068, z - segP * 0.18], radii: [0.11, 0.02, 0.08], seg: 5, rings: 3, color: p.beamDark });
+      // split/crack at plank end
+      if (hash3(i, 2, 9) > 0.6) addBox(vcol, { center: [len * 0.42, y + 0.066, z + (hash3(i, 4, 3) - 0.5) * segP * 0.4], size: [0.46, 0.018, 0.05], bevel: 0, color: p.beamDark, basis: eulerBasis([0, (hash3(i, 8, 2) - 0.5) * 28, 0]) });
+      // nails / bolt heads (2-4 per plank)
+      const ny = y + 0.075;
+      for (const s of [-1, 1]) {
+        if (i % 2 === 0 || s > 0) addBox(vcol, { center: [s * 1.28, ny, z], size: [0.18, 0.036, 0.13], bevel: 0, color: p.iron, basis: B });
+        if (hash3(i, s + 3, 4) > 0.45) addBox(vcol, { center: [s * 0.58, ny, z + segP * 0.1], size: [0.13, 0.036, 0.12], bevel: 0, color: p.ironHi, basis: B });
+      }
+      // edge moss / lichen on weathered outer planks
+      if (i % 4 === 1) mossBlob((i % 8 === 1 ? 1 : -1) * 1.42, y + 0.022, z + segP * 0.12, 0.2, 0.045, 0.26);
+    } else if (i % 3 === 0) for (const s of [-1, 1]) addBox(vcol, { center: [s * 1.28, y + 0.075, z], size: [0.2, 0.05, 0.14], bevel: 0, color: p.iron });
   }
-  // 2 longitudinal stringers under the planks (3 sagging segments each) + cross joists
+  // longitudinal stringers under the planks (3 sagging segments each) + cross joists + iron saddles
   for (const s of [-1, 1]) {
     for (let k = 0; k < (lod ? 1 : 3); k += 1) {
       const z0 = -halfSpan + (k / 3) * 2 * halfSpan, z1 = -halfSpan + ((k + 1) / 3) * 2 * halfSpan;
-      addBeam(vcol, { from: [s * 1.15, deckY(z0) - 0.2, z0], to: [s * 1.15, deckY(z1) - 0.2, z1], width: 0.22, height: 0.26, bevel: 0.04, color: vary(p.beam, rnd, 0.06) });
+      addBeam(vcol, { from: [s * 1.15, deckY(z0) - 0.2, z0], to: [s * 1.15, deckY(z1) - 0.2, z1], width: 0.24, height: 0.28, bevel: 0.045, color: vary(p.beam, rnd, 0.06) });
+      if (!lod) addBox(vcol, { center: [s * 1.15, deckY((z0 + z1) / 2) - 0.33, (z0 + z1) / 2], size: [0.32, 0.06, 0.5], bevel: 0.02, color: p.iron });
     }
   }
   if (!lod) for (let i = 1; i < 9; i += 1) {
     const z = -halfSpan + (i / 9) * 2 * halfSpan;
     addBox(vcol, { center: [0, deckY(z) - 0.19, z], size: [3.1, 0.14, 0.16], bevel: 0.025, color: vary(p.beamDark, rnd, 0.08) });
   }
-  // trestle towers at both ends: 2 posts + cap beam + diagonal braces + stone footings + flag
+
+  // ── TRESTLE TOWERS: plumb posts with iron straps, plinths, braces, cap beam, pulleys/pegs, wavy pennants ──
   for (const e of [-1, 1]) {
     const tz = e * (halfSpan + 0.15);
     for (const s of [-1, 1]) {
-      addBox(vcol, { center: [s * 1.78, 1.72, tz], size: [0.3, 3.6, 0.3], bevel: 0.05, color: vary(p.tower, rnd, 0.06) });
-      addBox(vcol, { center: [s * 1.78, 0.2, tz], size: [0.72, 0.4, 0.72], bevel: 0.08, color: vary(p.stone[s > 0 ? 0 : 1], rnd, 0.07) });
-      addBox(vcol, { center: [s * 1.78, 3.62, tz], size: [0.42, 0.18, 0.42], bevel: 0.04, color: p.beamDark });
+      // footing + post (kept strictly vertical for plumb alignment + matching tower colliders)
+      addBox(vcol, { center: [s * 1.78, 0.2, tz], size: [0.78, 0.4, 0.78], bevel: 0.09, color: vary(p.stone[s > 0 ? 0 : 1], rnd, 0.07) });
       if (!lod) {
-        // knee braces to deck
+        addBox(vcol, { center: [s * 1.78, 0.46, tz], size: [0.56, 0.14, 0.56], bevel: 0.05, color: p.stone[2] });
+        addBox(vcol, { center: [s * 1.78, 1.72, tz], size: [0.3, 3.5, 0.3], bevel: 0.055, color: (f) => (f.axis === 0 && f.s === s ? mixc(p.tower, p.towerHi, 0.35) : vary(p.tower, rnd, 0.07)) });
+        addBox(vcol, { center: [s * 1.78, 3.62, tz], size: [0.44, 0.2, 0.44], bevel: 0.045, color: p.beamDark });
+        for (const ry of [0.72, 2.86, 3.42]) addBox(vcol, { center: [s * 1.78, ry, tz], size: [0.36, 0.1, 0.36], bevel: 0.025, color: p.iron });
+        // knee braces to deck + horizontal rail tie
         addBeam(vcol, { from: [s * 1.78, 2.2, tz], to: [s * 1.25, deckY(e * halfSpan) - 0.1, e * (halfSpan - 0.55)], width: 0.15, height: 0.17, bevel: 0.03, color: p.beam });
         addBeam(vcol, { from: [s * 1.78, 3.35, tz], to: [s * 1.78, 3.35, e * (halfSpan - 1.3)], width: 0.15, height: 0.15, bevel: 0.03, color: p.beam });
+        // diagonal brace from post to cap beam end + pulley block
+        addBeam(vcol, { from: [s * 1.78, 2.6, tz], to: [s * 0.42, 3.38, tz], width: 0.12, height: 0.14, bevel: 0.028, color: p.tower });
+        addBox(vcol, { center: [s * 1.62, 2.42, tz + e * 0.22], size: [0.24, 0.3, 0.16], bevel: 0.05, color: p.beamDark });
+        addBox(vcol, { center: [s * 1.62, 2.42, tz + e * 0.29], size: [0.13, 0.13, 0.07], bevel: 0.03, color: p.ironHi });
+        chip(s * 1.95, 0.12, tz + e * 0.32, 0.2, p.stone[1]);
+      } else {
+        addBox(vcol, { center: [s * 1.78, 1.72, tz], size: [0.3, 3.6, 0.3], bevel: 0.05, color: vary(p.tower, rnd, 0.06) });
       }
     }
+    // cap beam + under-beam cross ties + protruding end caps
     addBox(vcol, { center: [0, 3.52, tz], size: [4.3, 0.3, 0.32], bevel: 0.06, color: vary(p.tower, rnd, 0.05) });
-    addBox(vcol, { center: [0, 0.42, tz], size: [3.2, 0.2, 0.5], bevel: 0.05, color: vary(p.beam, rnd, 0.06) });
-    // cross brace X
     if (!lod) {
-      addBeam(vcol, { from: [-1.78, 0.7, tz], to: [1.78, 3.2, tz], width: 0.14, height: 0.12, bevel: 0.025, color: p.beamDark });
-      addBeam(vcol, { from: [1.78, 0.7, tz], to: [-1.78, 3.2, tz], width: 0.14, height: 0.12, bevel: 0.025, color: p.beamDark });
+      addBox(vcol, { center: [0, 3.69, tz], size: [3.2, 0.08, 0.38], bevel: 0.03, color: p.towerHi });
+      for (const s of [-1, 1]) addBox(vcol, { center: [s * 2.18, 3.52, tz], size: [0.22, 0.38, 0.4], bevel: 0.05, color: p.beamDark });
+      addBox(vcol, { center: [0, 3.33, tz + e * 0.18], size: [3.1, 0.12, 0.12], bevel: 0.03, color: p.beamDark });
     }
-    // pennant on outer side
+    addBox(vcol, { center: [0, 0.42, tz], size: [3.2, 0.2, 0.5], bevel: 0.05, color: vary(p.beam, rnd, 0.06) });
+    // cross brace X + iron centre plate (only when not LOD1)
     if (!lod) {
-      addBox(vcol, { center: [0, 4.35, tz], size: [0.1, 1.7, 0.1], bevel: 0.02, color: p.beamDark });
-      for (let k = 0; k < 3; k += 1) {
-        const x0 = 0.05, x1 = 0.85 - k * 0.12, y0 = 5.05 - k * 0.28, y1 = y0 - 0.33;
-        const pen = vary(mixc(p.rope, p.moss, 0.35 + 0.15 * k), rnd, 0.08);
-        vcol.quad([x0, y0, tz], [x1, y0 - 0.05, tz + 0.05], [x1, y1 - 0.05, tz + 0.05], [x0, y1, tz], pen);
-        vcol.quad([x1, y0 - 0.05, tz + 0.05], [x0, y0, tz], [x0, y1, tz], [x1, y1 - 0.05, tz + 0.05], scalec(pen, 0.8));
+      addBeam(vcol, { from: [-1.78, 0.86, tz], to: [1.78, 3.26, tz], width: 0.14, height: 0.12, bevel: 0.025, color: p.beamDark });
+      addBeam(vcol, { from: [1.78, 0.86, tz], to: [-1.78, 3.26, tz], width: 0.14, height: 0.12, bevel: 0.025, color: p.beamDark });
+      addBox(vcol, { center: [0, 2.06, tz + e * 0.08], size: [0.34, 0.34, 0.1], bevel: 0.04, color: p.iron, basis: eulerBasis([0, 0, 45]) });
+      addBox(vcol, { center: [0, 2.06, tz + e * 0.13], size: [0.14, 0.14, 0.06], bevel: 0.02, color: p.ironHi, basis: eulerBasis([0, 0, 45]) });
+      // pennant pole + 2-tone wavy swallow-tail flag (double-sided quads)
+      addBox(vcol, { center: [0, 4.35, tz], size: [0.11, 1.6, 0.11], bevel: 0.02, color: p.beamDark });
+      addBox(vcol, { center: [0, 5.18, tz], size: [0.17, 0.1, 0.17], bevel: 0.025, color: p.ironHi });
+      const ry0 = 5.06;
+      for (let k = 0; k < 4; k += 1) {
+        const x0 = 0.06 + k * 0.24, x1 = x0 + 0.24; const y0a = ry0 - k * 0.14, y0b = y0a - 0.34;
+        const wav = (k % 2 ? 1 : -1) * 0.05;
+        const pen = vary(mixc(k % 2 ? p.rope : p.moss, p.beamDark, 0.1 + 0.1 * k), rnd, 0.08);
+        vcol.quad([x0, y0a, tz + wav], [x1, y0a - 0.07, tz + wav * 0.4], [x1, y0b - 0.07, tz + wav * 0.4], [x0, y0b, tz + wav], pen);
+        vcol.quad([x1, y0a - 0.07, tz + wav * 0.4], [x0, y0a, tz + wav], [x0, y0b, tz + wav], [x1, y0b - 0.07, tz + wav * 0.4], scalec(pen, 0.82));
       }
+      // little roof shingle strip over the cap beam
+      for (let k = -2; k <= 2; k += 1) addBox(vcol, { center: [k * 0.8, 3.78, tz], size: [0.74, 0.08, 0.46], bevel: 0.025, color: vary(p.towerHi, rnd, 0.07), basis: eulerBasis([k * 4, 0, 0]) });
     }
   }
-  // rope handrails: 2 heights per side, sagging catenary tubes, + vertical hangers + end lashings
-  const ropeHeights = [1.08, 0.62];
+
+  // ── ROPE HANDRAILS: 2 sagging catenary lines per side, thicker, twisted 3-tone, hangers + lashings at posts ──
+  const ropeHeights = [1.12, 0.62];
   for (const s of [-1, 1]) {
     for (const [ri, rh] of ropeHeights.entries()) {
       const pts = [];
-      const nPts = lod ? 5 : 9;
+      const nPts = lod ? 5 : 13;
+      const sagAmt = rh > 0.9 ? 0.5 : 0.42;
       for (let k = 0; k <= nPts; k += 1) {
         const z = -halfSpan - 0.15 + (k / nPts) * (2 * halfSpan + 0.3);
-        const sagR = (1 - Math.min(1, Math.abs(z) / (halfSpan + 0.15)) ** 2);
+        const tt = (z + halfSpan + 0.15) / (2 * halfSpan + 0.3);
+        const sagR = Math.sin(Math.PI * tt); // 0 at supports, 1 mid-span → hangs down
         const towerLift = (Math.abs(z) > halfSpan - 0.2) ? 0.85 : 0;
-        pts.push([s * 1.8, deckY(Math.max(-halfSpan, Math.min(halfSpan, z))) + rh + 0.28 * sagR + towerLift * (rh > 0.9 ? 1.0 : 0.45), z]);
+        pts.push([s * 1.8, deckY(Math.max(-halfSpan, Math.min(halfSpan, z))) + rh + towerLift * (rh > 0.9 ? 1.0 : 0.45) - sagAmt * sagR * (rh > 0.9 ? 1.0 : 0.72), z]);
       }
-      addTube(vcol, { points: pts, radii: rh > 0.9 ? 0.062 : 0.05, sides: 5, color: vary(p.rope, rnd, 0.06), colorFn: (l, i) => vary(i % 2 ? p.rope : p.ropeDark, rnd, 0.08), cap: true });
-      // hangers
+      const rr = rh > 0.9 ? 0.078 : 0.062;
+      addTube(vcol, { points: pts, radii: rr, sides: 6, color: vary(p.rope, rnd, 0.06), colorFn: (l, i) => vary(i < 4 ? p.rope : (i % 5 === 0 ? p.ropeLight : p.ropeDark), rnd, 0.08), cap: true });
+      // second thin twist strand wound around the main rope (reads as braided rope)
+      if (!lod) addTube(vcol, { points: pts.map((q, idx) => [q[0] + (idx % 2 ? 0.035 : -0.035), q[1] + (idx % 2 ? 0.02 : -0.02) * (idx % 3 === 0 ? 0.6 : 1), q[2]]), radii: rr * 0.55, sides: 4, color: p.ropeLight, colorFn: (l, i) => vary(i % 2 ? p.ropeDark : p.ropeLight, rnd, 0.1), cap: false });
+      // hangers + knots on the top rope
       if (!lod && rh > 0.9) for (let k = 1; k < nPts; k += 1) {
-        const pt = pts[k]; const dz = pt[2]; const dy0 = deckY(dz) + 0.05;
-        addTube(vcol, { points: [[pt[0], dy0, dz], [pt[0] * 1.0, pt[1], dz]], radii: 0.026, sides: 4, color: vary(p.ropeDark, rnd, 0.1), cap: false });
+        const pt = pts[k]; const dz = pt[2]; const dy0 = deckY(dz) + 0.07;
+        addTube(vcol, { points: [[pt[0], dy0, dz], [pt[0] * 1.0, pt[1], dz]], radii: [0.03, 0.038], sides: 5, color: vary(p.ropeDark, rnd, 0.1), cap: false });
+        addBox(vcol, { center: [pt[0], pt[1], dz], size: [0.13, 0.11, 0.13], bevel: 0.03, color: p.rope, basis: eulerBasis([0, 30 * k, 0]) });
+        addBox(vcol, { center: [pt[0], dy0 + 0.02, dz], size: [0.1, 0.05, 0.1], bevel: 0.015, color: p.ropeDark });
       }
     }
+    if (!lod) for (const e of [-1, 1]) {
+      // lashings / rope wraps around both tower posts (extra turns + tie-off knot)
+      for (let k = 0; k < 4; k += 1) addRing(vcol, { x: s * 1.78, y: 1.08 + k * 0.16, z: e * (halfSpan + 0.15), R: 0.215, r: 0.052, sides: 7, tube: 4, color: vary(k % 2 ? p.rope : p.ropeDark, rnd, 0.08) });
+      addRing(vcol, { x: s * 1.78, y: 2.56, z: e * (halfSpan + 0.15), R: 0.22, r: 0.055, sides: 7, tube: 4, color: p.rope });
+      addBlob(vcol, { center: [s * 1.78 + s * 0.16, 1.48, e * (halfSpan + 0.15) + 0.16], radii: [0.11, 0.14, 0.11], seg: 5, rings: 3, color: p.ropeDark });
+    }
   }
-  if (!lod) for (const e of [-1, 1]) for (const s of [-1, 1]) {
-    // rope coils / lashings on tower posts
-    addRing(vcol, { x: s * 1.78, y: 1.25, z: e * (halfSpan + 0.15), R: 0.2, r: 0.055, sides: 6, tube: 4, color: p.rope });
-    addRing(vcol, { x: s * 1.78, y: 1.42, z: e * (halfSpan + 0.15), R: 0.2, r: 0.055, sides: 6, tube: 4, color: p.ropeDark });
+
+  // ── LANDINGS: timber sleepers, grassy bank stones, ferns, pebbles ──────────────────────────────
+  for (const e of [-1, 1]) {
+    // ground sleeper beams across the approach
+    addBox(vcol, { center: [0, 0.28, e * (halfSpan + 1.05)], size: [4.4, 0.22, 0.34], bevel: 0.05, color: vary(p.beam, rnd, 0.07) });
+    if (!lod) {
+      addBox(vcol, { center: [0, 0.16, e * (halfSpan + 1.55)], size: [3.8, 0.18, 0.3], bevel: 0.045, color: vary(p.tower, rnd, 0.08) });
+      for (const s of [-1, 1]) addBox(vcol, { center: [s * 1.82, 0.44, e * (halfSpan + 1.05)], size: [0.36, 0.1, 0.4], bevel: 0.03, color: p.iron });
+    }
+    for (let k = 0; k < (lod ? 3 : 7); k += 1) {
+      const x = (hash3(k, e + 3, 1) - 0.5) * 5.2; const z = e * (halfSpan + 0.8 + hash3(k, 2, e + 5) * 1.7);
+      const isGrass = k % 3 === 0;
+      addRock(vcol, rnd, { x, z, rx: 0.48 + hash3(k, 4, 1) * 0.45, ry: 0.3 + 0.1 * (k % 2), rz: 0.44 + 0.2 * hash3(k, 6, 1), color: vary(isGrass ? p.moss : p.stone[k % 3], rnd, 0.1), seg: 6, rings: 3, jit: 0.32 });
+      if (!lod && k % 2 === 0) for (let g = 0; g < 3; g += 1) addSpike(vcol, { at: [x + (g - 1) * 0.15, 0.28, z], dir: [(g - 1) * 0.35, 1, (g % 2) * 0.25 - 0.1], len: 0.34, r: 0.04, sides: 4, color: vary(p.grass, rnd, 0.12), cap: false });
+    }
+    if (!lod) for (let k = 0; k < 10; k += 1) {
+      const x = (hash3(k, e + 7, 2) - 0.5) * 6.0; const z = e * (halfSpan + 0.7 + hash3(k, 9, e + 1) * 2.1);
+      chip(x, 0.05, z, 0.14 + 0.12 * hash3(k, 3, e + 8), vary(k % 2 ? p.stone[1] : p.stone[0], rnd, 0.12));
+    }
   }
-  // grassy bank stones at both landings
-  for (const e of [-1, 1]) for (let k = 0; k < (lod ? 2 : 4); k += 1) {
-    const x = (hash3(k, e + 3, 1) - 0.5) * 4.6; const z = e * (halfSpan + 0.9 + hash3(k, 2, e + 5) * 1.2);
-    addRock(vcol, rnd, { x, z, rx: 0.55 + hash3(k, 4, 1) * 0.45, ry: 0.34, rz: 0.5, color: vary(k % 2 ? p.stone[k % 2] : p.grass, rnd, 0.08), seg: 6, rings: 3 });
+  // moss / grass tufts trailing along the bank near the bridge sides
+  if (!lod) for (let k = 0; k < 8; k += 1) {
+    const e = k % 2 ? 1 : -1; const x = (k % 4 < 2 ? -1 : 1) * (2.1 + 0.5 * (k % 3)); const z = e * (halfSpan + 0.6 + 0.4 * (k % 3));
+    mossBlob(x, 0.2, z, 0.42, 0.16, 0.34);
   }
 
   // COLLIDERS: 8 deck boxes (flat-ish, top follows sag within 7 cm) + 4 tower footings

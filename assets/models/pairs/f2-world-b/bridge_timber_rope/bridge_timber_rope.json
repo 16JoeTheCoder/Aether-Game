@@ -8,23 +8,23 @@
   "glb_lod0": "res://assets/models/pairs/f2-world-b/bridge_timber_rope/bridge_timber_rope_lod0.glb",
   "glb_lod1": "res://assets/models/pairs/f2-world-b/bridge_timber_rope/bridge_timber_rope_lod1.glb",
   "lod1_begin_distance_m": 100,
-  "lod0_triangles": 4588,
-  "lod1_triangles": 544,
+  "lod0_triangles": 13424,
+  "lod1_triangles": 632,
   "triangle_budget_lod0": 14000,
   "bounds_min": [
-    -2.527,
+    -3.464,
     0,
-    -11.765
+    -12.439
   ],
   "bounds_max": [
-    2.238,
-    5.2,
-    11.966
+    3.464,
+    5.23,
+    12.387
   ],
   "size": [
-    4.77,
-    5.2,
-    23.73
+    6.93,
+    5.23,
+    24.83
   ],
   "region_tag": "any",
   "bridge_type": "timber_rope",
