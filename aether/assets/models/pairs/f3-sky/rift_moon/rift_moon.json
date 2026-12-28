@@ -1,0 +1,82 @@
+{
+  "asset_id": "rift_moon",
+  "name": "Rift Moon",
+  "kind": "sky_prop",
+  "sky_role": "moon",
+  "units": "metres, +Y up, +Z = front (viewer-facing side)",
+  "pivot": "visual centre (0, 0, 0)",
+  "scene": "res://assets/models/pairs/f3-sky/rift_moon/rift_moon.tscn",
+  "glb_lod0": "res://assets/models/pairs/f3-sky/rift_moon/rift_moon_lod0.glb",
+  "glb_lod1": "res://assets/models/pairs/f3-sky/rift_moon/rift_moon_lod1.glb",
+  "lod1_begin_distance_m": 200,
+  "lod0_triangles": 9202,
+  "lod1_triangles": 2286,
+  "triangle_budget_lod0": 12000,
+  "triangle_budget_lod1": 3000,
+  "bounds_min": [
+    -6.72,
+    -6.202,
+    -5.403
+  ],
+  "bounds_max": [
+    6.671,
+    6.158,
+    7.917
+  ],
+  "size": [
+    13.39,
+    12.36,
+    13.32
+  ],
+  "footprint": {
+    "width": 13.39,
+    "depth": 13.32,
+    "height": 12.36
+  },
+  "materials": [
+    "sky_vcol",
+    "sky_glow"
+  ],
+  "glow_emissive_factor": [
+    0.55,
+    0.9,
+    1
+  ],
+  "glow_material": "sky_glow",
+  "glow_triangles_lod0": 608,
+  "colliders": [],
+  "usage_note": "Hero far-sky moon orbited by a broken halo ring. Front (+Z) carries the glowing rift fissure, craters and shards; the far side is a cool, cratered dark hemisphere.",
+  "placement": {
+    "distance_m": [
+      150,
+      420
+    ],
+    "scale": [
+      0.8,
+      2.6
+    ],
+    "height_m": [
+      120,
+      260
+    ],
+    "rotation_note": "Face +Z toward the play area; slow Y spin optional (keep the fissure on the visible hemisphere)."
+  },
+  "mood_palette": {
+    "best": [
+      "golden",
+      "fractured",
+      "lowg",
+      "arcane",
+      "storm"
+    ],
+    "ok": [
+      "cataclysm",
+      "blood",
+      "ash"
+    ],
+    "note": "Ivory/lavender rock + cyan-violet fissure read against every zenith; the fissure glow is strongest against storm/cataclysm/arcane skies."
+  },
+  "silhouette_note": "10 m faceted lunar globe, diagonal glowing rift with drifting shards, crystals and a broken shard-halo ring.",
+  "lod_note": "LOD0: 84x44 faceted displaced sphere + fissure ribbon, glow core, teeth, shards, crystals, halo. LOD1: 40x22 sphere, simplified ribbon/core, 3 shards, 2 crystals, 12 halo glints.",
+  "palette_note": "Palette is authored for golden → fractured → storm/cataclysm; check per-asset fit in SKY_OBJECTS.md."
+}
