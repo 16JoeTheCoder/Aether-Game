@@ -56,7 +56,7 @@ function watchRebuilt() {
   if (!W.lod1) { beam(m, [-2.3, 5.0, -2.32], [2.3, 5.9, -2.32], 0.08, P.timberGrey); beam(m, [2.3, 5.0, -2.32], [-2.3, 5.9, -2.32], 0.08, P.timberGrey); beam(m, [2.32, 5.0, -2.3], [2.32, 5.9, 2.3], 0.08, P.timberGrey); }
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) beam(m, [sx * 1.62, 4.96, sz * 1.62], [sx * 1.62, 6.42, sz * 1.62], 0.17, P.timber);
   for (const s of [-1, 1]) { beam(m, [-1.8, 6.38, s * 1.62], [1.8, 6.38, s * 1.62], 0.16, P.timberDark); beam(m, [s * 1.62, 6.38, -1.8], [s * 1.62, 6.38, 1.8], 0.16, P.timberDark); }
-  addLadder(m, rnd, { from: [0, 0.03, 3.3], to: [0, 5.05, 2.42], width: 0.52, rungs: 11 });
+  addLadder(m, rnd, { from: [0, 0.03, 3.18], to: [0, 5.05, 2.42], width: 0.52, rungs: 11 });
   wpRoof(m, rnd);
   addLantern(m, [0, 6.32, 2.52], { s: 1.0 });
   beam(m, [0, 6.36, 2.3], [0, 6.36, 2.56], 0.07, P.iron);
@@ -81,7 +81,7 @@ function watchBroken() {
   addSpike(m, { at: [1.93, 2.2, -1.95], dir: [-0.25, 1, 0.1], len: 0.3, r: 0.07, sides: 4, color: charMix(P.cutWood, 0.3) });
   beam(m, [-2, 0.4, 2], [-2.3, 3.05, 2.16], 0.24, P.timber, 0.03);
   addSpike(m, { at: [-2.3, 3.0, 2.16], dir: [0.12, 1, -0.1], len: 0.4, r: 0.1, sides: 5, color: P.cutWood });
-  beam(m, [1.45, 0.15, 2.6], [3.0, 0.2, 0.5], 0.24, P.timberGrey, 0.03);
+  beam(m, [1.35, 0.15, 2.55], [2.82, 0.2, 0.55], 0.24, P.timberGrey, 0.03);
   // girt stub + hanging brace
   beam(m, [-2, 2.45, -2], [2, 2.45, -2], 0.15, charMix(P.timberDark, 0.3));
   beam(m, [-2, 0.8, 2.03], [-2.15, 2.6, 2.08], 0.1, P.timberGrey);
@@ -89,17 +89,17 @@ function watchBroken() {
   for (const lx of [-2.35, -1.75, -1.15, -0.55]) slab(m, [lx, 3.72, 0.1], [0.36, 0.08, 4.2], [-24, 0, 5], vary(P.plankPale, rnd, 0.1), 0.02);
   beam(m, [-2.55, 3.52, 0], [-0.35, 4.12, -0.15], 0.2, P.timberDark, 0.03);
   beam(m, [-2.5, 3.3, 1.85], [-0.42, 3.95, -1.9], 0.14, P.timberGrey);
-  for (const [px, pz, ry, rx] of [[0.5, 1.9, 24, 6], [0.2, 0.9, -38, -4], [-0.9, 2.6, 72, 3], [1.6, 0.6, 12, 0], [-1.2, -2.6, 40, 5]]) slab(m, [px, 0.065, pz], [0.36, 0.08, 2.6 + rnd() * 0.8], [rx, ry, 0], vary(P.plankPale, rnd, 0.12), 0.02);
+  for (const [px, pz, ry, rx] of [[0.5, 1.9, 24, 6], [0.2, 0.9, -38, -4], [-0.9, 2.6, 72, 3], [1.6, 0.6, 12, 0], [-0.9, -1.8, 68, 5]]) slab(m, [px, 0.065, pz], [0.36, 0.08, 2.6 + rnd() * 0.8], [rx, ry, 0], vary(P.plankPale, rnd, 0.12), 0.02);
   // collapsed roof: 3 slabs heaped toward -X / +Z, plus rafters, tiles, rubble
-  slab(m, [-1.1, 1.0, 1.55], [4.8, 0.16, 3.2], [55, 18, -20], P.roofTileDark, 0.03, P.roofTile);
-  slab(m, [0.85, 0.5, 1.15], [4.2, 0.16, 2.9], [-13, -30, 11], P.roofTileDark, 0.03, P.roofTile);
-  slab(m, [-1.75, 0.36, -0.45], [3.4, 0.16, 2.6], [9, 62, 13], charMix(P.roofTileDark, 0.45), 0.03, P.roofTile);
+  slab(m, [-0.7, 0.95, 1.4], [3.8, 0.16, 2.7], [52, 14, -18], P.roofTileDark, 0.03, P.roofTile);
+  slab(m, [0.7, 0.5, 0.9], [3.7, 0.16, 2.4], [-12, -28, 10], P.roofTileDark, 0.03, P.roofTile);
+  slab(m, [-1.25, 0.36, -0.35], [2.7, 0.16, 2.2], [9, 62, 13], charMix(P.roofTileDark, 0.45), 0.03, P.roofTile);
   for (const [a, b] of [[[-2.65, 0.1, 2.35], [0.9, 0.2, 2.6]], [[-2.3, 0.12, 0.6], [1.2, 0.16, 1.8]], [[0.4, 0.1, -0.5], [2.4, 0.18, 1.9]], [[-2.4, 0.14, -1.6], [-0.2, 0.46, -0.4]]]) beam(m, a, b, 0.12, charMix(P.timber, 0.3, rnd()), 0.018);
   // snapped ladder on the ground in front, torn banner, tipped stores
-  beam(m, [-0.9, 0.09, 2.95], [1.6, 0.11, 3.05], 0.07, P.timber, 0.012); beam(m, [-0.8, 0.09, 2.5], [1.3, 0.12, 2.72], 0.07, P.timber, 0.012);
-  for (const rx of [-0.35, 0.25, 0.85, 1.3]) slab(m, [rx, 0.1, 2.72 + rx * 0.05], [0.06, 0.05, 0.55], [0, rx * 22, 0], P.timberLight, 0.008);
+  beam(m, [-0.9, 0.09, 2.8], [1.45, 0.11, 2.9], 0.07, P.timber, 0.012); beam(m, [-0.8, 0.09, 2.42], [1.25, 0.12, 2.6], 0.07, P.timber, 0.012);
+  for (const rx of [-0.35, 0.25, 0.85, 1.3]) slab(m, [rx, 0.1, 2.62 + rx * 0.05], [0.06, 0.05, 0.5], [0, rx * 22, 0], P.timberLight, 0.008);
   for (const dz of [0.0, 0.04]) { const c = dz ? scalec(P.clothRed, 0.76) : P.clothRed; m.quad([0.2, 0.03, 1.0 + dz], [1.3, 0.04, 0.75 + dz], [1.5, 0.05, 1.5 + dz], [0.45, 0.04, 1.75 + dz], c); }
-  addRubble(m, rnd, { cx: -0.5, cz: 1.3, rx: 2.3, rz: 1.9, count: 14, big: 0.28, small: 0.1, soot: 0.45, tiles: 16 });
+  addRubble(m, rnd, { cx: -0.5, cz: 1.0, rx: 2.2, rz: 1.7, count: 14, big: 0.28, small: 0.1, soot: 0.45, tiles: 16 });
   addRubble(m, rnd, { cx: -1.7, cz: -1.2, rx: 1.1, rz: 1.0, count: 6, big: 0.24, small: 0.09, soot: 0.5 });
   addCrate(m, rnd, 1.45, 0, 2.15, { w: 0.62, h: 0.5, d: 0.58, rotY: 28, col: charMix(P.plankPale, 0.45) });
   addSack(m, rnd, 2.2, 1.3, { s: 0.9, rotY: 40 });
@@ -114,7 +114,7 @@ const SD_COLS = [
   { center: [0, 2.95, 0.05], size: [5.4, 0.8, 5.5] }, { center: [0, 1.55, -2.05], size: [4.2, 2.5, 0.42] },
   { center: [0, 0.55, -0.55], size: [3.2, 1.1, 1.7] },
 ];
-const SD_ANG = Math.atan2(3.3 - 2.32, 2.8), SD_LEN = Math.hypot(2.8, 2.11) + 0.3, SD_DEG = SD_ANG * 180 / Math.PI;
+const SD_ANG = Math.atan2(3.3 - 2.32, 2.8), SD_LEN = Math.hypot(2.8, 2.11) + 0.06, SD_DEG = SD_ANG * 180 / Math.PI;
 function sdRoofSide(m, rnd, s, { dy = 0, dz = 0, sag = 0, battens = 6, col = null } = {}) {
   const rz = (-s * SD_DEG + sag), r = rz * Math.PI / 180, cx = s * 1.4 + dz, cy = 2.81 + dy + s * 0.0;
   const ox = -Math.sin(r) * 0.085 * s, oy = Math.cos(r) * 0.085;
@@ -161,7 +161,7 @@ function depotRebuilt() {
   fp(m, 'Crate_Wooden', { x: -2.4, y: 0, z: 1.35, rotY: 16, scale: 0.8 });
   fp(m, 'Cauldron', { x: 2.25, y: 0, z: 1.1, rotY: 0, scale: 0.7 });
   fp(m, 'Torch_Metal', { x: -2.0, y: 1.9, z: 2.24, scale: 1.2 });
-  addBannerPost(m, rnd, 2.62, 2.55, { h: 4.4, rotY: 190, cloth: P.clothBlue, emblem: P.clothMustard, base: false });
+  addBannerPost(m, rnd, 2.3, 2.45, { h: 4.4, rotY: 190, cloth: P.clothBlue, emblem: P.clothMustard, base: false });
   return { mesh: m, colliders: SD_COLS };
 }
 function depotBroken() {
@@ -177,9 +177,9 @@ function depotBroken() {
   addSpike(m, { at: [2.12, 1.1, 2.04], dir: [0.2, 1, -0.1], len: 0.35, r: 0.095, sides: 5, color: charMix(P.cutWood, 0.4) });
   // left roof half sagging but standing, right half collapsed onto the ground (+X)
   sdRoofSide(m, rnd, -1, { dy: -0.38, sag: 6, battens: 5 });
-  slab(m, [1.62, 1.02, 0.55], [SD_LEN, 0.1, 5.3], [7, 14, -46], charMix(P.timberGrey, 0.25), 0.025);
-  slab(m, [2.25, 0.42, -1.3], [SD_LEN * 0.8, 0.1, 2.6], [-8, -52, -9], P.timberGrey, 0.025);
-  for (let i = 0; i < 4; i += 1) slab(m, [1.9 + rnd() * 0.4, 1.08 + i * 0.04, -1.3 + i * 1.15], [SD_LEN * 0.9, 0.06, 0.68], [7, 14 + i * 4, -46], vary(P.timberLight, rnd, 0.14), 0.018);
+  slab(m, [1.42, 1.02, 0.55], [SD_LEN, 0.1, 4.8], [7, 14, -46], charMix(P.timberGrey, 0.25), 0.025);
+  slab(m, [1.1, 0.42, -1.45], [2.6, 0.1, 2.0], [-8, -35, -9], P.timberGrey, 0.025);
+  for (let i = 0; i < 4; i += 1) slab(m, [1.5 + rnd() * 0.25, 1.08 + i * 0.04, -1.3 + i * 1.0], [SD_LEN * 0.86, 0.06, 0.68], [7, 14 + i * 4, -46], vary(P.timberLight, rnd, 0.14), 0.018);
   // ridge beam snapped hanging + rafters snapped / fallen
   beam(m, [0, 3.3, -2.3], [-0.15, 2.6, 0.4], 0.2, charMix(P.timberDark, 0.35), 0.03);
   for (const [a, b] of [[[-0.1, 2.55, 0.35], [1.4, 2.3, 0.6]], [[0.5, 0.14, 1.9], [2.7, 0.2, 0.6]], [[0.3, 0.12, -0.7], [2.5, 0.16, -1.6]], [[-1.9, 0.1, 2.6], [-2.55, 0.25, 0.9]]]) beam(m, a, b, 0.12, charMix(P.timberGrey, 0.25, rnd()), 0.018);

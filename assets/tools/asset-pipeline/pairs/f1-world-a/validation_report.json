@@ -1,0 +1,1308 @@
+{
+  "pair": "f1-world-a",
+  "generated": "2026-12-28T05:55:43.829Z",
+  "assets": {
+    "dwarf_shrine": {
+      "ok": true,
+      "checks": 17,
+      "states": {
+        "ruined_stone": {
+          "lod0": 13115,
+          "lod1": 3113,
+          "height": 9.62,
+          "roughness": 0.82
+        }
+      }
+    },
+    "outpost_signal_post": {
+      "ok": true,
+      "checks": 37,
+      "states": {
+        "broken": {
+          "lod0": 3014,
+          "lod1": 702,
+          "height": 3.91,
+          "roughness": 0.82
+        },
+        "rebuilt": {
+          "lod0": 2994,
+          "lod1": 886,
+          "height": 5.26,
+          "roughness": 0.82
+        }
+      }
+    },
+    "outpost_supply_depot": {
+      "ok": true,
+      "checks": 37,
+      "states": {
+        "broken": {
+          "lod0": 3830,
+          "lod1": 780,
+          "height": 3.71,
+          "roughness": 0.82
+        },
+        "rebuilt": {
+          "lod0": 11762,
+          "lod1": 1006,
+          "height": 4.95,
+          "roughness": 0.82
+        }
+      }
+    },
+    "outpost_watchpost": {
+      "ok": true,
+      "checks": 37,
+      "states": {
+        "broken": {
+          "lod0": 3436,
+          "lod1": 584,
+          "height": 4.8,
+          "roughness": 0.82
+        },
+        "rebuilt": {
+          "lod0": 8068,
+          "lod1": 878,
+          "height": 9.9,
+          "roughness": 0.82
+        }
+      }
+    },
+    "prop_banner_post": {
+      "ok": true,
+      "checks": 17,
+      "states": {
+        "default": {
+          "lod0": 254,
+          "lod1": 80,
+          "height": 4.85,
+          "roughness": 0.82
+        }
+      }
+    },
+    "prop_barricade": {
+      "ok": true,
+      "checks": 17,
+      "states": {
+        "default": {
+          "lod0": 570,
+          "lod1": 96,
+          "height": 1.47,
+          "roughness": 0.82
+        }
+      }
+    },
+    "prop_lantern_post": {
+      "ok": true,
+      "checks": 17,
+      "states": {
+        "default": {
+          "lod0": 600,
+          "lod1": 90,
+          "height": 3.44,
+          "roughness": 0.82
+        }
+      }
+    },
+    "prop_well": {
+      "ok": true,
+      "checks": 17,
+      "states": {
+        "default": {
+          "lod0": 1788,
+          "lod1": 524,
+          "height": 3.63,
+          "roughness": 0.82
+        }
+      }
+    }
+  },
+  "checks": [
+    {
+      "asset": "dwarf_shrine",
+      "name": "metadata json exists",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "dwarf_shrine",
+      "name": "metadata has footprint/height/region/states",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "dwarf_shrine",
+      "name": "layer-1 copy of metadata + folder",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "dwarf_shrine",
+      "name": "ruined_stone: scene exists (dwarf_shrine/dwarf_shrine_ruined_stone.tscn)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "dwarf_shrine",
+      "name": "ruined_stone: glb_lod0 exists (dwarf_shrine/dwarf_shrine_ruined_stone_lod0.glb)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "dwarf_shrine",
+      "name": "ruined_stone: glb_lod1 exists (dwarf_shrine/dwarf_shrine_ruined_stone_lod1.glb)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "dwarf_shrine",
+      "name": "ruined_stone: LOD0 tri count matches metadata (13115)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "dwarf_shrine",
+      "name": "ruined_stone: LOD1 tri count matches metadata (3113)",
+      "ok": true,
+      "detail": "meta 3113"
+    },
+    {
+      "asset": "dwarf_shrine",
+      "name": "ruined_stone: LOD1 lighter than LOD0 (3113 < 13115)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "dwarf_shrine",
+      "name": "ruined_stone: exactly 1 material, 1 mesh, 0 textures (shared vcol mat)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "dwarf_shrine",
+      "name": "ruined_stone: roughness 0.68-0.85, metallic 0",
+      "ok": true,
+      "detail": "roughness 0.82 metallic 0"
+    },
+    {
+      "asset": "dwarf_shrine",
+      "name": "ruined_stone: pivot at ground (min y 0.000)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "dwarf_shrine",
+      "name": "ruined_stone: bounds match metadata",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "dwarf_shrine",
+      "name": "ruined_stone: height matches bounds (9.62 m)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "dwarf_shrine",
+      "name": "ruined_stone: colliders present (7)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "dwarf_shrine",
+      "name": "ruined_stone: lod1 distance documented",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "dwarf_shrine",
+      "name": "ruined_stone: scene references LOD0+LOD1 scenes and has colliders",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "outpost_signal_post",
+      "name": "metadata json exists",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "outpost_signal_post",
+      "name": "metadata has footprint/height/region/states",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "outpost_signal_post",
+      "name": "layer-1 copy of metadata + folder",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "outpost_signal_post",
+      "name": "broken: scene exists (outpost_signal_post/outpost_signal_post_broken.tscn)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "outpost_signal_post",
+      "name": "broken: glb_lod0 exists (outpost_signal_post/outpost_signal_post_broken_lod0.glb)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "outpost_signal_post",
+      "name": "broken: glb_lod1 exists (outpost_signal_post/outpost_signal_post_broken_lod1.glb)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "outpost_signal_post",
+      "name": "broken: LOD0 tri count matches metadata (3014)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "outpost_signal_post",
+      "name": "broken: LOD1 tri count matches metadata (702)",
+      "ok": true,
+      "detail": "meta 702"
+    },
+    {
+      "asset": "outpost_signal_post",
+      "name": "broken: LOD1 lighter than LOD0 (702 < 3014)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "outpost_signal_post",
+      "name": "broken: exactly 1 material, 1 mesh, 0 textures (shared vcol mat)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "outpost_signal_post",
+      "name": "broken: roughness 0.68-0.85, metallic 0",
+      "ok": true,
+      "detail": "roughness 0.82 metallic 0"
+    },
+    {
+      "asset": "outpost_signal_post",
+      "name": "broken: pivot at ground (min y 0.000)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "outpost_signal_post",
+      "name": "broken: bounds match metadata",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "outpost_signal_post",
+      "name": "broken: height matches bounds (3.91 m)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "outpost_signal_post",
+      "name": "broken: colliders present (5)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "outpost_signal_post",
+      "name": "broken: lod1 distance documented",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "outpost_signal_post",
+      "name": "broken: scene references LOD0+LOD1 scenes and has colliders",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "outpost_signal_post",
+      "name": "rebuilt: scene exists (outpost_signal_post/outpost_signal_post_rebuilt.tscn)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "outpost_signal_post",
+      "name": "rebuilt: glb_lod0 exists (outpost_signal_post/outpost_signal_post_rebuilt_lod0.glb)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "outpost_signal_post",
+      "name": "rebuilt: glb_lod1 exists (outpost_signal_post/outpost_signal_post_rebuilt_lod1.glb)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "outpost_signal_post",
+      "name": "rebuilt: LOD0 tri count matches metadata (2994)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "outpost_signal_post",
+      "name": "rebuilt: LOD1 tri count matches metadata (886)",
+      "ok": true,
+      "detail": "meta 886"
+    },
+    {
+      "asset": "outpost_signal_post",
+      "name": "rebuilt: LOD1 lighter than LOD0 (886 < 2994)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "outpost_signal_post",
+      "name": "rebuilt: exactly 1 material, 1 mesh, 0 textures (shared vcol mat)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "outpost_signal_post",
+      "name": "rebuilt: roughness 0.68-0.85, metallic 0",
+      "ok": true,
+      "detail": "roughness 0.82 metallic 0"
+    },
+    {
+      "asset": "outpost_signal_post",
+      "name": "rebuilt: pivot at ground (min y 0.000)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "outpost_signal_post",
+      "name": "rebuilt: bounds match metadata",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "outpost_signal_post",
+      "name": "rebuilt: height matches bounds (5.26 m)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "outpost_signal_post",
+      "name": "rebuilt: colliders present (5)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "outpost_signal_post",
+      "name": "rebuilt: lod1 distance documented",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "outpost_signal_post",
+      "name": "rebuilt: scene references LOD0+LOD1 scenes and has colliders",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "outpost_signal_post",
+      "name": "outpost: broken + rebuilt states exist",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "outpost_signal_post",
+      "name": "outpost: broken/rebuilt share identical collider table",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "outpost_signal_post",
+      "name": "outpost: broken/rebuilt share LOD1 distance",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "outpost_signal_post",
+      "name": "outpost: rebuilt LOD0 <= 40k (target 20-40k)",
+      "ok": true,
+      "detail": "2994"
+    },
+    {
+      "asset": "outpost_signal_post",
+      "name": "outpost: broken stays inside the 6.6 x 6.6 m lot (incl. roof/ladder overhang)",
+      "ok": true,
+      "detail": "[[-2.871,0,-2.564],[2.818,3.909,2.585]]"
+    },
+    {
+      "asset": "outpost_signal_post",
+      "name": "outpost: rebuilt stays inside the 6.6 x 6.6 m lot (incl. roof/ladder overhang)",
+      "ok": true,
+      "detail": "[[-2.702,0,-2.09],[2.948,5.256,2.593]]"
+    },
+    {
+      "asset": "outpost_supply_depot",
+      "name": "metadata json exists",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "outpost_supply_depot",
+      "name": "metadata has footprint/height/region/states",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "outpost_supply_depot",
+      "name": "layer-1 copy of metadata + folder",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "outpost_supply_depot",
+      "name": "broken: scene exists (outpost_supply_depot/outpost_supply_depot_broken.tscn)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "outpost_supply_depot",
+      "name": "broken: glb_lod0 exists (outpost_supply_depot/outpost_supply_depot_broken_lod0.glb)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "outpost_supply_depot",
+      "name": "broken: glb_lod1 exists (outpost_supply_depot/outpost_supply_depot_broken_lod1.glb)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "outpost_supply_depot",
+      "name": "broken: LOD0 tri count matches metadata (3830)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "outpost_supply_depot",
+      "name": "broken: LOD1 tri count matches metadata (780)",
+      "ok": true,
+      "detail": "meta 780"
+    },
+    {
+      "asset": "outpost_supply_depot",
+      "name": "broken: LOD1 lighter than LOD0 (780 < 3830)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "outpost_supply_depot",
+      "name": "broken: exactly 1 material, 1 mesh, 0 textures (shared vcol mat)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "outpost_supply_depot",
+      "name": "broken: roughness 0.68-0.85, metallic 0",
+      "ok": true,
+      "detail": "roughness 0.82 metallic 0"
+    },
+    {
+      "asset": "outpost_supply_depot",
+      "name": "broken: pivot at ground (min y 0.000)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "outpost_supply_depot",
+      "name": "broken: bounds match metadata",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "outpost_supply_depot",
+      "name": "broken: height matches bounds (3.71 m)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "outpost_supply_depot",
+      "name": "broken: colliders present (7)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "outpost_supply_depot",
+      "name": "broken: lod1 distance documented",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "outpost_supply_depot",
+      "name": "broken: scene references LOD0+LOD1 scenes and has colliders",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "outpost_supply_depot",
+      "name": "rebuilt: scene exists (outpost_supply_depot/outpost_supply_depot_rebuilt.tscn)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "outpost_supply_depot",
+      "name": "rebuilt: glb_lod0 exists (outpost_supply_depot/outpost_supply_depot_rebuilt_lod0.glb)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "outpost_supply_depot",
+      "name": "rebuilt: glb_lod1 exists (outpost_supply_depot/outpost_supply_depot_rebuilt_lod1.glb)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "outpost_supply_depot",
+      "name": "rebuilt: LOD0 tri count matches metadata (11762)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "outpost_supply_depot",
+      "name": "rebuilt: LOD1 tri count matches metadata (1006)",
+      "ok": true,
+      "detail": "meta 1006"
+    },
+    {
+      "asset": "outpost_supply_depot",
+      "name": "rebuilt: LOD1 lighter than LOD0 (1006 < 11762)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "outpost_supply_depot",
+      "name": "rebuilt: exactly 1 material, 1 mesh, 0 textures (shared vcol mat)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "outpost_supply_depot",
+      "name": "rebuilt: roughness 0.68-0.85, metallic 0",
+      "ok": true,
+      "detail": "roughness 0.82 metallic 0"
+    },
+    {
+      "asset": "outpost_supply_depot",
+      "name": "rebuilt: pivot at ground (min y 0.000)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "outpost_supply_depot",
+      "name": "rebuilt: bounds match metadata",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "outpost_supply_depot",
+      "name": "rebuilt: height matches bounds (4.95 m)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "outpost_supply_depot",
+      "name": "rebuilt: colliders present (7)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "outpost_supply_depot",
+      "name": "rebuilt: lod1 distance documented",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "outpost_supply_depot",
+      "name": "rebuilt: scene references LOD0+LOD1 scenes and has colliders",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "outpost_supply_depot",
+      "name": "outpost: broken + rebuilt states exist",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "outpost_supply_depot",
+      "name": "outpost: broken/rebuilt share identical collider table",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "outpost_supply_depot",
+      "name": "outpost: broken/rebuilt share LOD1 distance",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "outpost_supply_depot",
+      "name": "outpost: rebuilt LOD0 <= 40k (target 20-40k)",
+      "ok": true,
+      "detail": "11762"
+    },
+    {
+      "asset": "outpost_supply_depot",
+      "name": "outpost: broken stays inside the 6.6 x 6.6 m lot (incl. roof/ladder overhang)",
+      "ok": true,
+      "detail": "[[-3.024,0,-2.98],[3.042,3.707,3.188]]"
+    },
+    {
+      "asset": "outpost_supply_depot",
+      "name": "outpost: rebuilt stays inside the 6.6 x 6.6 m lot (incl. roof/ladder overhang)",
+      "ok": true,
+      "detail": "[[-3.092,0,-2.7],[3.092,4.95,2.8]]"
+    },
+    {
+      "asset": "outpost_watchpost",
+      "name": "metadata json exists",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "outpost_watchpost",
+      "name": "metadata has footprint/height/region/states",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "outpost_watchpost",
+      "name": "layer-1 copy of metadata + folder",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "outpost_watchpost",
+      "name": "broken: scene exists (outpost_watchpost/outpost_watchpost_broken.tscn)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "outpost_watchpost",
+      "name": "broken: glb_lod0 exists (outpost_watchpost/outpost_watchpost_broken_lod0.glb)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "outpost_watchpost",
+      "name": "broken: glb_lod1 exists (outpost_watchpost/outpost_watchpost_broken_lod1.glb)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "outpost_watchpost",
+      "name": "broken: LOD0 tri count matches metadata (3436)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "outpost_watchpost",
+      "name": "broken: LOD1 tri count matches metadata (584)",
+      "ok": true,
+      "detail": "meta 584"
+    },
+    {
+      "asset": "outpost_watchpost",
+      "name": "broken: LOD1 lighter than LOD0 (584 < 3436)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "outpost_watchpost",
+      "name": "broken: exactly 1 material, 1 mesh, 0 textures (shared vcol mat)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "outpost_watchpost",
+      "name": "broken: roughness 0.68-0.85, metallic 0",
+      "ok": true,
+      "detail": "roughness 0.82 metallic 0"
+    },
+    {
+      "asset": "outpost_watchpost",
+      "name": "broken: pivot at ground (min y 0.000)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "outpost_watchpost",
+      "name": "broken: bounds match metadata",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "outpost_watchpost",
+      "name": "broken: height matches bounds (4.80 m)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "outpost_watchpost",
+      "name": "broken: colliders present (6)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "outpost_watchpost",
+      "name": "broken: lod1 distance documented",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "outpost_watchpost",
+      "name": "broken: scene references LOD0+LOD1 scenes and has colliders",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "outpost_watchpost",
+      "name": "rebuilt: scene exists (outpost_watchpost/outpost_watchpost_rebuilt.tscn)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "outpost_watchpost",
+      "name": "rebuilt: glb_lod0 exists (outpost_watchpost/outpost_watchpost_rebuilt_lod0.glb)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "outpost_watchpost",
+      "name": "rebuilt: glb_lod1 exists (outpost_watchpost/outpost_watchpost_rebuilt_lod1.glb)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "outpost_watchpost",
+      "name": "rebuilt: LOD0 tri count matches metadata (8068)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "outpost_watchpost",
+      "name": "rebuilt: LOD1 tri count matches metadata (878)",
+      "ok": true,
+      "detail": "meta 878"
+    },
+    {
+      "asset": "outpost_watchpost",
+      "name": "rebuilt: LOD1 lighter than LOD0 (878 < 8068)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "outpost_watchpost",
+      "name": "rebuilt: exactly 1 material, 1 mesh, 0 textures (shared vcol mat)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "outpost_watchpost",
+      "name": "rebuilt: roughness 0.68-0.85, metallic 0",
+      "ok": true,
+      "detail": "roughness 0.82 metallic 0"
+    },
+    {
+      "asset": "outpost_watchpost",
+      "name": "rebuilt: pivot at ground (min y 0.000)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "outpost_watchpost",
+      "name": "rebuilt: bounds match metadata",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "outpost_watchpost",
+      "name": "rebuilt: height matches bounds (9.90 m)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "outpost_watchpost",
+      "name": "rebuilt: colliders present (6)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "outpost_watchpost",
+      "name": "rebuilt: lod1 distance documented",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "outpost_watchpost",
+      "name": "rebuilt: scene references LOD0+LOD1 scenes and has colliders",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "outpost_watchpost",
+      "name": "outpost: broken + rebuilt states exist",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "outpost_watchpost",
+      "name": "outpost: broken/rebuilt share identical collider table",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "outpost_watchpost",
+      "name": "outpost: broken/rebuilt share LOD1 distance",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "outpost_watchpost",
+      "name": "outpost: rebuilt LOD0 <= 40k (target 20-40k)",
+      "ok": true,
+      "detail": "8068"
+    },
+    {
+      "asset": "outpost_watchpost",
+      "name": "outpost: broken stays inside the 6.6 x 6.6 m lot (incl. roof/ladder overhang)",
+      "ok": true,
+      "detail": "[[-2.811,0,-2.576],[2.9,4.799,3.247]]"
+    },
+    {
+      "asset": "outpost_watchpost",
+      "name": "outpost: rebuilt stays inside the 6.6 x 6.6 m lot (incl. roof/ladder overhang)",
+      "ok": true,
+      "detail": "[[-2.822,0,-2.804],[2.996,9.9,3.208]]"
+    },
+    {
+      "asset": "prop_banner_post",
+      "name": "metadata json exists",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "prop_banner_post",
+      "name": "metadata has footprint/height/region/states",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "prop_banner_post",
+      "name": "layer-1 copy of metadata + folder",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "prop_banner_post",
+      "name": "default: scene exists (prop_banner_post/prop_banner_post.tscn)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "prop_banner_post",
+      "name": "default: glb_lod0 exists (prop_banner_post/prop_banner_post_lod0.glb)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "prop_banner_post",
+      "name": "default: glb_lod1 exists (prop_banner_post/prop_banner_post_lod1.glb)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "prop_banner_post",
+      "name": "default: LOD0 tri count matches metadata (254)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "prop_banner_post",
+      "name": "default: LOD1 tri count matches metadata (80)",
+      "ok": true,
+      "detail": "meta 80"
+    },
+    {
+      "asset": "prop_banner_post",
+      "name": "default: LOD1 lighter than LOD0 (80 < 254)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "prop_banner_post",
+      "name": "default: exactly 1 material, 1 mesh, 0 textures (shared vcol mat)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "prop_banner_post",
+      "name": "default: roughness 0.68-0.85, metallic 0",
+      "ok": true,
+      "detail": "roughness 0.82 metallic 0"
+    },
+    {
+      "asset": "prop_banner_post",
+      "name": "default: pivot at ground (min y 0.000)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "prop_banner_post",
+      "name": "default: bounds match metadata",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "prop_banner_post",
+      "name": "default: height matches bounds (4.85 m)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "prop_banner_post",
+      "name": "default: colliders present (1)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "prop_banner_post",
+      "name": "default: lod1 distance documented",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "prop_banner_post",
+      "name": "default: scene references LOD0+LOD1 scenes and has colliders",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "prop_barricade",
+      "name": "metadata json exists",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "prop_barricade",
+      "name": "metadata has footprint/height/region/states",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "prop_barricade",
+      "name": "layer-1 copy of metadata + folder",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "prop_barricade",
+      "name": "default: scene exists (prop_barricade/prop_barricade.tscn)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "prop_barricade",
+      "name": "default: glb_lod0 exists (prop_barricade/prop_barricade_lod0.glb)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "prop_barricade",
+      "name": "default: glb_lod1 exists (prop_barricade/prop_barricade_lod1.glb)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "prop_barricade",
+      "name": "default: LOD0 tri count matches metadata (570)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "prop_barricade",
+      "name": "default: LOD1 tri count matches metadata (96)",
+      "ok": true,
+      "detail": "meta 96"
+    },
+    {
+      "asset": "prop_barricade",
+      "name": "default: LOD1 lighter than LOD0 (96 < 570)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "prop_barricade",
+      "name": "default: exactly 1 material, 1 mesh, 0 textures (shared vcol mat)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "prop_barricade",
+      "name": "default: roughness 0.68-0.85, metallic 0",
+      "ok": true,
+      "detail": "roughness 0.82 metallic 0"
+    },
+    {
+      "asset": "prop_barricade",
+      "name": "default: pivot at ground (min y 0.000)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "prop_barricade",
+      "name": "default: bounds match metadata",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "prop_barricade",
+      "name": "default: height matches bounds (1.47 m)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "prop_barricade",
+      "name": "default: colliders present (1)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "prop_barricade",
+      "name": "default: lod1 distance documented",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "prop_barricade",
+      "name": "default: scene references LOD0+LOD1 scenes and has colliders",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "prop_lantern_post",
+      "name": "metadata json exists",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "prop_lantern_post",
+      "name": "metadata has footprint/height/region/states",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "prop_lantern_post",
+      "name": "layer-1 copy of metadata + folder",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "prop_lantern_post",
+      "name": "default: scene exists (prop_lantern_post/prop_lantern_post.tscn)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "prop_lantern_post",
+      "name": "default: glb_lod0 exists (prop_lantern_post/prop_lantern_post_lod0.glb)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "prop_lantern_post",
+      "name": "default: glb_lod1 exists (prop_lantern_post/prop_lantern_post_lod1.glb)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "prop_lantern_post",
+      "name": "default: LOD0 tri count matches metadata (600)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "prop_lantern_post",
+      "name": "default: LOD1 tri count matches metadata (90)",
+      "ok": true,
+      "detail": "meta 90"
+    },
+    {
+      "asset": "prop_lantern_post",
+      "name": "default: LOD1 lighter than LOD0 (90 < 600)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "prop_lantern_post",
+      "name": "default: exactly 1 material, 1 mesh, 0 textures (shared vcol mat)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "prop_lantern_post",
+      "name": "default: roughness 0.68-0.85, metallic 0",
+      "ok": true,
+      "detail": "roughness 0.82 metallic 0"
+    },
+    {
+      "asset": "prop_lantern_post",
+      "name": "default: pivot at ground (min y 0.000)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "prop_lantern_post",
+      "name": "default: bounds match metadata",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "prop_lantern_post",
+      "name": "default: height matches bounds (3.44 m)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "prop_lantern_post",
+      "name": "default: colliders present (1)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "prop_lantern_post",
+      "name": "default: lod1 distance documented",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "prop_lantern_post",
+      "name": "default: scene references LOD0+LOD1 scenes and has colliders",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "prop_well",
+      "name": "metadata json exists",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "prop_well",
+      "name": "metadata has footprint/height/region/states",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "prop_well",
+      "name": "layer-1 copy of metadata + folder",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "prop_well",
+      "name": "default: scene exists (prop_well/prop_well.tscn)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "prop_well",
+      "name": "default: glb_lod0 exists (prop_well/prop_well_lod0.glb)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "prop_well",
+      "name": "default: glb_lod1 exists (prop_well/prop_well_lod1.glb)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "prop_well",
+      "name": "default: LOD0 tri count matches metadata (1788)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "prop_well",
+      "name": "default: LOD1 tri count matches metadata (524)",
+      "ok": true,
+      "detail": "meta 524"
+    },
+    {
+      "asset": "prop_well",
+      "name": "default: LOD1 lighter than LOD0 (524 < 1788)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "prop_well",
+      "name": "default: exactly 1 material, 1 mesh, 0 textures (shared vcol mat)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "prop_well",
+      "name": "default: roughness 0.68-0.85, metallic 0",
+      "ok": true,
+      "detail": "roughness 0.82 metallic 0"
+    },
+    {
+      "asset": "prop_well",
+      "name": "default: pivot at ground (min y 0.000)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "prop_well",
+      "name": "default: bounds match metadata",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "prop_well",
+      "name": "default: height matches bounds (3.63 m)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "prop_well",
+      "name": "default: colliders present (2)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "prop_well",
+      "name": "default: lod1 distance documented",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "prop_well",
+      "name": "default: scene references LOD0+LOD1 scenes and has colliders",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "asset": "pair",
+      "name": "verify-glb.mjs --profile vcol (all pair GLBs)",
+      "ok": true,
+      "detail": "22/22 file(s) passed the asset contract."
+    }
+  ],
+  "passed": 197,
+  "failed": 0,
+  "ok": true,
+  "verify_glb": " | 22/22 file(s) passed the asset contract."
+}

@@ -1,0 +1,15 @@
+{
+  "asset_id": "prop_banner_post",
+  "kind": "prop",
+  "region_tag": "DWARF_VILLAGE",
+  "checks": 17,
+  "failures": [],
+  "states": {
+    "default": {
+      "lod0": 254,
+      "lod1": 80,
+      "height": 4.85,
+      "roughness": 0.82
+    }
+  }
+}

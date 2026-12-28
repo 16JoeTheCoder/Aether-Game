@@ -1,0 +1,15 @@
+{
+  "asset_id": "prop_barricade",
+  "kind": "prop",
+  "region_tag": "DWARF_VILLAGE",
+  "checks": 17,
+  "failures": [],
+  "states": {
+    "default": {
+      "lod0": 570,
+      "lod1": 96,
+      "height": 1.47,
+      "roughness": 0.82
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "asset_id": "prop_lantern_post",
+  "kind": "prop",
+  "region_tag": "DWARF_VILLAGE",
+  "checks": 17,
+  "failures": [],
+  "states": {
+    "default": {
+      "lod0": 600,
+      "lod1": 90,
+      "height": 3.44,
+      "roughness": 0.82
+    }
+  }
+}

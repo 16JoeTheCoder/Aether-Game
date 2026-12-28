@@ -1,0 +1,21 @@
+{
+  "asset_id": "outpost_watchpost",
+  "kind": "outpost",
+  "region_tag": "FRONTIER_OUTPOST",
+  "checks": 37,
+  "failures": [],
+  "states": {
+    "broken": {
+      "lod0": 3436,
+      "lod1": 584,
+      "height": 4.8,
+      "roughness": 0.82
+    },
+    "rebuilt": {
+      "lod0": 8068,
+      "lod1": 878,
+      "height": 9.9,
+      "roughness": 0.82
+    }
+  }
+}

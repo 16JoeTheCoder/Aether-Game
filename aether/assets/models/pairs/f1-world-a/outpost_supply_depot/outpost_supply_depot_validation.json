@@ -1,0 +1,21 @@
+{
+  "asset_id": "outpost_supply_depot",
+  "kind": "outpost",
+  "region_tag": "FRONTIER_OUTPOST",
+  "checks": 37,
+  "failures": [],
+  "states": {
+    "broken": {
+      "lod0": 3830,
+      "lod1": 780,
+      "height": 3.71,
+      "roughness": 0.82
+    },
+    "rebuilt": {
+      "lod0": 11762,
+      "lod1": 1006,
+      "height": 4.95,
+      "roughness": 0.82
+    }
+  }
+}

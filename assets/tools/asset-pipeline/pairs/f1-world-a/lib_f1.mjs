@@ -334,7 +334,7 @@ export function addRubble(mesh, rnd, { cx = 0, cz = 0, rx = 1.2, rz = 1.2, count
   }
   const nt = W.lod1 ? 0 : tiles;
   for (let i = 0; i < nt; i += 1) {
-    const a = rnd() * Math.PI * 2, d = Math.sqrt(rnd()); const x = cx + Math.cos(a) * d * rx * 1.1, z = cz + Math.sin(a) * d * rz * 1.1;
+    const a = rnd() * Math.PI * 2, d = Math.sqrt(rnd()); const x = cx + Math.cos(a) * d * rx, z = cz + Math.sin(a) * d * rz;
     addBox(mesh, { center: [x, 0.035 + rnd() * 0.04, z], size: [0.26 + rnd() * 0.1, 0.06, 0.3 + rnd() * 0.1], bevel: 0.015, color: mixc(vary(tileCol, rnd, 0.12), P.char, soot * rnd()), basis: eulerBasis([(rnd() - 0.5) * 18, rnd() * 360, (rnd() - 0.5) * 16]) });
   }
 }
