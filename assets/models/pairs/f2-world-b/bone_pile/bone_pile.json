@@ -1,0 +1,56 @@
+{
+  "asset_id": "bone_pile",
+  "name": "Half-Buried Beast Remains",
+  "kind": "world_object",
+  "units": "metres, +Y up, +Z = entrance / approach side",
+  "pivot": "ground plane (y = 0) at footprint centre",
+  "scene": "res://assets/models/pairs/f2-world-b/bone_pile/bone_pile.tscn",
+  "glb_lod0": "res://assets/models/pairs/f2-world-b/bone_pile/bone_pile_lod0.glb",
+  "glb_lod1": "res://assets/models/pairs/f2-world-b/bone_pile/bone_pile_lod1.glb",
+  "lod1_begin_distance_m": 45,
+  "lod0_triangles": 2393,
+  "lod1_triangles": 631,
+  "triangle_budget_lod0": 2500,
+  "bounds_min": [
+    -1.906,
+    0,
+    -1.416
+  ],
+  "bounds_max": [
+    1.89,
+    1.268,
+    1.417
+  ],
+  "size": [
+    3.8,
+    1.27,
+    2.83
+  ],
+  "region_tag": "BASALT_CANYONS",
+  "states": [
+    "intact"
+  ],
+  "footprint": {
+    "width": 3.4,
+    "depth": 2.3,
+    "note": "ribcage arc 1.5 m long x 1.3 m wide (top ~1.1 m), horned skull at +X reaching ~1.25 m, earth mound 3.2 x 2.1 m"
+  },
+  "silhouette_note": "half-buried ribcage arc (6 rib pairs, two snapped) with a spined vertebra row, horned skull with dark eye sockets and teeth at the +X end, scattered longbones and earth drifts with grass tufts; bleached bone whites against warm dirt",
+  "placement_note": "single-state placeable; BASALT_CANYONS / ash-edge wasteland dressing (works in any dry biome); 1 collider over the ribcage + skull spine; no glow",
+  "colliders": [
+    {
+      "type": "box",
+      "center": [
+        0.15,
+        0.62,
+        0.05
+      ],
+      "size": [
+        2.9,
+        1.24,
+        1.9
+      ],
+      "label": "bone_pile"
+    }
+  ]
+}
