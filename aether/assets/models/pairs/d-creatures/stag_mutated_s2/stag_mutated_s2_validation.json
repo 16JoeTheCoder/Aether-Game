@@ -3,10 +3,10 @@
   "ok": true,
   "stats": {
     "lod0": {
-      "triangles": 5118,
-      "body": 4898,
+      "triangles": 5779,
+      "body": 5559,
       "glow": 220,
-      "growth_and_caps": 3064,
+      "growth_and_caps": 3725,
       "materials": 2,
       "primitives": 2,
       "joints": 38,
@@ -21,11 +21,11 @@
       "clips": 9
     },
     "limbs": {
-      "triangles": 3969,
+      "triangles": 4630,
       "nodes": 6
     },
     "proof": {
-      "triangles": 5598,
+      "triangles": 6920,
       "meshes": 7
     },
     "ok": true
@@ -53,7 +53,7 @@
     },
     {
       "ok": true,
-      "m": "stag_mutated_s2: triangles 5118 <= 15000"
+      "m": "stag_mutated_s2: triangles 5779 <= 15000"
     },
     {
       "ok": true,
@@ -165,7 +165,7 @@
     },
     {
       "ok": true,
-      "m": "stag_mutated_s2: metadata tris 5118 == GLB 5118"
+      "m": "stag_mutated_s2: metadata tris 5779 == GLB 5779"
     },
     {
       "ok": true,
@@ -181,7 +181,7 @@
     },
     {
       "ok": true,
-      "m": "stag_mutated_s2: limb head tris 2446 chain 0.0786 ik 0"
+      "m": "stag_mutated_s2: limb head tris 2558 chain 0.0786 ik 0"
     },
     {
       "ok": true,
@@ -189,7 +189,7 @@
     },
     {
       "ok": true,
-      "m": "stag_mutated_s2: limb tail tris 275 chain 0.0851 ik 0"
+      "m": "stag_mutated_s2: limb tail tris 376 chain 0.0851 ik 0"
     },
     {
       "ok": true,
@@ -197,7 +197,7 @@
     },
     {
       "ok": true,
-      "m": "stag_mutated_s2: limb leg_front_l tris 312 chain 0.4624 ik 0.1903"
+      "m": "stag_mutated_s2: limb leg_front_l tris 424 chain 0.4624 ik 0.1903"
     },
     {
       "ok": true,
@@ -205,7 +205,7 @@
     },
     {
       "ok": true,
-      "m": "stag_mutated_s2: limb leg_front_r tris 312 chain 0.4624 ik 0.1903"
+      "m": "stag_mutated_s2: limb leg_front_r tris 424 chain 0.4624 ik 0.1903"
     },
     {
       "ok": true,
@@ -213,7 +213,7 @@
     },
     {
       "ok": true,
-      "m": "stag_mutated_s2: limb leg_back_l tris 312 chain 0.319 ik 0.247"
+      "m": "stag_mutated_s2: limb leg_back_l tris 424 chain 0.319 ik 0.247"
     },
     {
       "ok": true,
@@ -221,11 +221,11 @@
     },
     {
       "ok": true,
-      "m": "stag_mutated_s2: limb leg_back_r tris 312 chain 0.319 ik 0.247"
+      "m": "stag_mutated_s2: limb leg_back_r tris 424 chain 0.319 ik 0.247"
     },
     {
       "ok": true,
-      "m": "stag_mutated_s2: LOD1 lighter (3840 < 5118)"
+      "m": "stag_mutated_s2: LOD1 lighter (3840 < 5779)"
     },
     {
       "ok": true,
@@ -265,7 +265,7 @@
     },
     {
       "ok": true,
-      "m": "stag_mutated_s2_limbs: tris 3969 == cut table sum"
+      "m": "stag_mutated_s2_limbs: tris 4630 == cut table sum"
     },
     {
       "ok": true,
