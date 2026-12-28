@@ -14,9 +14,14 @@ import { HERE, GATE_MODELS, GODOT_MODELS } from './lib_b.mjs';
 const STATES = ['under_construction', 'intact', 'damaged', 'destroyed'];
 const BUDGET = 15000;
 const ASSETS = [
+  // Wave 1 (unchanged: 445 checks)
   { id: 'workshop', kind: 'building', door: { x: [-2.78, 2.78], y: [0.0, 2.2], z: [1.8, 2.2], note: 'open front between the front posts' }, centreTol: 0.6 },
   { id: 'market_stalls', kind: 'market_set', door: { x: [-4.5, 4.5], y: [0.0, 2.0], z: [1.15, 2.6], note: 'customer standing strip on the +Z side of the counters' }, centreTol: 0.5 },
   { id: 'granary', kind: 'building', door: { x: [0.46, 1.54], y: [0.9, 3.25], z: [1.85, 2.2], note: 'door bay opening above the landing' }, centreTol: 0.6 },
+  // Wave 2 additions
+  { id: 'windmill', kind: 'building', door: { x: [-0.46, 0.46], y: [0.0, 2.2], z: [2.0, 2.75], note: 'arched door bay on +Z between the stone jambs' }, centreTol: 0.6, heightMax: 15 },
+  { id: 'sawmill', kind: 'building', door: { x: [0.35, 3.65], y: [0.0, 2.2], z: [2.25, 2.9], note: 'open front-right bay of the open-sided sawshed' }, centreTol: 0.6, heightMax: 8 },
+  { id: 'mine_cart', kind: 'prop', states: ['intact'], budget: 3000, minTris: 1200, colliders: [1, 2], heightMax: 4, minHeight: 1.0, centreTol: 0.5, door: null, aliasScene: true },
 ];
 
 const all = [];
@@ -64,16 +69,18 @@ for (const def of ASSETS) {
   ctx.expect(meta.asset_id === def.id, `${def.id}: asset_id`);
   ctx.expect(meta.kind === def.kind, `${def.id}: kind = ${def.kind}`);
   ctx.expect(meta.footprint && typeof meta.footprint.width === 'number' && typeof meta.footprint.depth === 'number', `${def.id}: footprint width/depth`);
-  ctx.expect(typeof meta.door_direction === 'string' && meta.door_direction === '+Z', `${def.id}: door_direction '+Z'`);
+  ctx.expect(def.kind === 'prop' ? (typeof meta.door_direction === 'string' && meta.door_direction.length > 0) : (typeof meta.door_direction === 'string' && meta.door_direction === '+Z'), def.kind === 'prop' ? `${def.id}: door_direction documented` : `${def.id}: door_direction '+Z'`);
   ctx.expect(typeof meta.region_tag === 'string' && meta.region_tag.length > 0, `${def.id}: region_tag`);
   ctx.expect(meta.lod && typeof meta.lod.far_lod_begin_distance_m === 'number', `${def.id}: lod block (far_lod_begin_distance_m)`);
-  ctx.expect(Array.isArray(meta.colliders) && meta.colliders.length >= 3 && meta.colliders.length <= 8, `${def.id}: top-level colliders array referencing the intact state (${(meta.colliders || []).length})`);
-  ctx.expect(meta.states && STATES.every((s) => meta.states[s]), `${def.id}: all 4 states present in metadata`);
+  const colRange = def.colliders || [3, 8];
+  ctx.expect(Array.isArray(meta.colliders) && meta.colliders.length >= colRange[0] && meta.colliders.length <= colRange[1], `${def.id}: top-level colliders array referencing the intact state (${(meta.colliders || []).length}, ${colRange[0]}..${colRange[1]})`);
+  const states = def.states || STATES;
+  ctx.expect(meta.states && states.every((s) => meta.states[s]), `${def.id}: ${def.kind === 'prop' ? 'intact state' : 'all 4 states'} present in metadata`);
 
   const intact = meta.states?.intact;
   let intactBoxes = null;
   const stateStats = {};
-  for (const st of STATES) {
+  for (const st of states) {
     const name = `${def.id}_${st}`;
     const l0 = glbInfo(path.join(dir, `${name}_lod0.glb`), ctx, `${name}_lod0`);
     const l1g = glbInfo(path.join(dir, `${name}_lod1.glb`), ctx, `${name}_lod1`);
@@ -85,8 +92,9 @@ for (const def of ASSETS) {
     ctx.expect(l0.matCount === 1 && l1g.matCount === 1, `${name}: one shared material per state (${l0.matCount}/${l1g.matCount})`);
     ctx.expect(l0.roughness >= 0.68 && l0.roughness <= 0.85 && l0.metallic === 0, `${name}_lod0: matte material roughness ${l0.roughness} in 0.68..0.85, metallic 0`);
     ctx.expect(l0.base.every((v) => Math.abs(v - 1) < 1e-6), `${name}_lod0: white baseColorFactor (vertex colours carry albedo)`);
-    ctx.expect(l0.tris <= BUDGET, `${name}_lod0: ${l0.tris} tris <= ${BUDGET}`);
-    ctx.expect(l0.tris >= 3500, `${name}_lod0: not an empty/placeholder state (${l0.tris} tris >= 3500)`);
+    const budget = def.budget ?? BUDGET, minTris = def.minTris ?? 3500;
+    ctx.expect(l0.tris <= budget, `${name}_lod0: ${l0.tris} tris <= ${budget}`);
+    ctx.expect(l0.tris >= minTris, `${name}_lod0: not an empty/placeholder state (${l0.tris} tris >= ${minTris})`);
     ctx.expect(l1g.tris < l0.tris * 0.45 && l1g.tris > 0, `${name}_lod1: far LOD ${l1g.tris} tris < 45% of LOD0 (${l0.tris})`);
     ctx.expect(l0.mn[1] >= -0.02 && l0.mn[1] <= 0.06, `${name}_lod0: pivot on ground (min y ${l0.mn[1].toFixed(3)})`);
     ctx.expect(l1g.mn[1] >= -0.05 && l1g.mn[1] <= 0.08, `${name}_lod1: pivot on ground (min y ${l1g.mn[1].toFixed(3)})`);
@@ -117,7 +125,7 @@ for (const def of ASSETS) {
       ctx.expect(t.includes('type="StaticBody3D"'), `${name}.tscn: has StaticBody3D`);
       const boxes = (t.match(/type="BoxShape3D"/g) || []).length;
       const nodes = (t.match(/type="CollisionShape3D"/g) || []).length;
-      ctx.expect(boxes === nodes && boxes >= 3 && boxes <= 8, `${name}.tscn: ${boxes} BoxShape3D box colliders (3..8)`);
+      ctx.expect(boxes === nodes && boxes >= colRange[0] && boxes <= colRange[1], `${name}.tscn: ${boxes} BoxShape3D box colliders (${colRange[0]}..${colRange[1]})`);
       const metaCols = Array.isArray(ms.colliders) ? ms.colliders.length : 0;
       ctx.expect(boxes === metaCols, `${name}: tscn colliders (${boxes}) == metadata colliders (${metaCols})`);
       // collect collider boxes from the scene and test the door/customer opening
@@ -132,12 +140,12 @@ for (const def of ASSETS) {
       if (ms.colliders) for (const c of ms.colliders) {
         ctx.expect(Array.isArray(c.center) && Array.isArray(c.size) && c.size.every((v) => v > 0), `${name}: collider entry is a positive box ${JSON.stringify(c.center)}`);
       }
-      const doorBox = { min: [def.door.x[0], def.door.y[0], def.door.z[0]], max: [def.door.x[1], def.door.y[1], def.door.z[1]] };
-      if (st === 'intact' || st === 'damaged') {
+      const doorBox = def.door ? { min: [def.door.x[0], def.door.y[0], def.door.z[0]], max: [def.door.x[1], def.door.y[1], def.door.z[1]] } : null;
+      if (doorBox && (st === 'intact' || st === 'damaged')) {
         const blocked = cols.filter((c) => overlap(c, doorBox));
         ctx.expect(blocked.length === 0, `${name}: door/customer opening free of colliders (${blocked.length} blocker(s), ${def.door.note})`);
       }
-      if (def.id === 'granary' && (st === 'intact' || st === 'damaged')) {
+      if (def.id === 'granary' && doorBox && (st === 'intact' || st === 'damaged')) {
         // the landing + stair colliders must stay inside / below the door bay so the approach is walkable
         const doorCols = cols.filter((c) => overlap(c, doorBox));
         ctx.expect(doorCols.length === 0, `${name}: granary door bay has no collider inside the doorway`);
@@ -145,12 +153,24 @@ for (const def of ASSETS) {
       stateStats[st] = { tris_lod0: l0.tris, tris_lod1: l1g.tris, colliders: boxes, height: +l0.mx[1].toFixed(2), size: [+(l0.mx[0] - l0.mn[0]).toFixed(2), +(l0.mx[1] - l0.mn[1]).toFixed(2), +(l0.mx[2] - l0.mn[2]).toFixed(2)], bounds_min: l0.mn.map((v) => +v.toFixed(2)), bounds_max: l0.mx.map((v) => +v.toFixed(2)), material_roughness: l0.roughness };
     }
   }
+  if (def.aliasScene) {
+    for (const [tag, dir2] of [['godot', dir], ['layer-1', l1]]) {
+      const af = path.join(dir2, `${def.id}.tscn`);
+      const ok = fs.existsSync(af);
+      ctx.expect(ok, `${def.id}: ${tag} prop alias scene ${def.id}.tscn exists`);
+      if (ok) {
+        const at = fs.readFileSync(af, 'utf8');
+        ctx.expect(at.includes(`res://assets/models/pairs/b2-work-b/${def.id}/${def.id}_intact_lod0.glb`) && at.includes('visibility_range_begin = 45.0') && at.includes('type="StaticBody3D"'), `${def.id}: ${tag} alias scene references intact LOD0 + LOD1 visibility range + StaticBody3D`);
+      }
+    }
+  }
   // footprint sanity: intact bounds fit the declared footprint (with 15% slack for hanging cloth/stock)
   if (intact && intactBoxes) {
     const w = intactBoxes.max[0] - intactBoxes.min[0], d = intactBoxes.max[2] - intactBoxes.min[2];
     ctx.expect(Math.abs(w - meta.footprint.width) / meta.footprint.width < 0.15, `${def.id}: intact width ${w.toFixed(2)} matches declared footprint.width ${meta.footprint.width} (±15%)`);
     ctx.expect(Math.abs(d - meta.footprint.depth) / meta.footprint.depth < 0.15, `${def.id}: intact depth ${d.toFixed(2)} matches declared footprint.depth ${meta.footprint.depth} (±15%)`);
-    ctx.expect(intactBoxes.max[1] > 2.5 && intactBoxes.max[1] < 12, `${def.id}: intact height ${intactBoxes.max[1].toFixed(2)} plausible (2.5..12 m)`);
+    const minH = def.minHeight ?? 2.5, maxH = def.heightMax ?? 12;
+    ctx.expect(intactBoxes.max[1] > minH && intactBoxes.max[1] < maxH, `${def.id}: intact height ${intactBoxes.max[1].toFixed(2)} plausible (${minH}..${maxH} m)`);
     ctx.expect(typeof meta.material === 'string' && meta.material.length > 0, `${def.id}: material documented in metadata`);
   }
   const failed = ctx.checks.filter((c) => !c.ok);
@@ -162,7 +182,7 @@ for (const def of ASSETS) {
 report.ok = report.assets.every((a) => a.ok);
 report.totals = { assets: report.assets.length, passed: report.checks.filter((c) => c.ok).length, failed: report.checks.filter((c) => !c.ok).length };
 fs.writeFileSync(path.join(HERE, 'validation_report.json'), JSON.stringify(report, null, 2) + '\n');
-console.log('Pair B (Work) Wave 1 validation:');
+console.log('Pair B (Work) Wave 1 + Wave 2 validation:');
 for (const a of report.assets) console.log(`  ${a.ok ? 'PASS' : 'FAIL'}  ${a.asset.padEnd(14)} ${a.passed} passed, ${a.failed} failed  ` + Object.entries(a.states).map(([s, v]) => `${s}:${v.tris_lod0}/${v.tris_lod1}/${v.colliders}c`).join('  '));
 for (const c of report.checks.filter((x) => !x.ok).slice(0, 20)) console.log(`  FAIL: ${c.asset}: ${c.msg}`);
 console.log(`TOTAL assets=${report.totals.assets} passed=${report.totals.passed} failed=${report.totals.failed}`);

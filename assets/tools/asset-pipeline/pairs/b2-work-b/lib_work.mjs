@@ -8,13 +8,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {
   HERE, GATE_MODELS, GODOT_MODELS, LOD, writeColourGlb, gltfpack, meshBounds, addBox, addBeam, addBlob, addSpike, addTube, addPoly, addMesh, ColourMesh,
-  hex, mixc, scalec, addc, clampc, hash3, rng, eulerBasis, vadd, vsub, vmul, vlen, vnorm, vcross, vdot, vlerp, DEG, readGlb,
+  hex, mixc, scalec, addc, clampc, hash3, rng, eulerBasis, applyBasis, vadd, vsub, vmul, vlen, vnorm, vcross, vdot, vlerp, DEG, readGlb, addCrystal,
 } from './lib_b.mjs';
 import { addKit, kitTris } from './lib_megakit.mjs';
 
 export {
   HERE, GATE_MODELS, GODOT_MODELS, LOD, writeColourGlb, gltfpack, meshBounds, addBox, addBeam, addBlob, addSpike, addTube, addPoly, addMesh, ColourMesh,
-  hex, mixc, scalec, addc, clampc, hash3, rng, eulerBasis, vadd, vsub, vmul, vlen, vnorm, vcross, vdot, vlerp, DEG, readGlb, addKit, kitTris,
+  hex, mixc, scalec, addc, clampc, hash3, rng, eulerBasis, applyBasis, vadd, vsub, vmul, vlen, vnorm, vcross, vdot, vlerp, DEG, readGlb, addKit, kitTris, addCrystal,
 };
 
 // ── PAIR B / WORK PALETTE (sRGB hex -> linear). Qwen: retune here first. ────────────────────────
@@ -668,6 +668,110 @@ export function addKitLod(mesh, name, place, colorFn, { roof = null, extra = {} 
   return addKit(mesh, name, place, { colorFn, ...extra });
 }
 
+// ── WAVE 2 HELPERS: logs, discs/blades/wheels, gears, grounded sub-assemblies ─────────────────────
+/** Cylinder log along `axis` ('x' | 'z'), centred at (x,y,z): bark sides + pale cut end grain. */
+export function addLog(mesh, rnd, { x = 0, y = 0.2, z = 0, len = 2.4, r = 0.22, axis = 'x', yaw = 0, tilt = 0, sides = 8, bark = P.timber, cut = P.cutWood, darken = 0, taper = 0.9 }) {
+  const sub = new ColourMesh();
+  const nb = mixc(bark, P.timberDark, 0.25 + darken * 0.4);
+  const nc = mixc(cut, P.charMid, darken * 0.5);
+  addLathe(sub, {
+    x: 0, y: 0, z: 0, sides: LOD.simple ? 6 : sides,
+    profile: [[r * taper, 0], [r * 0.97, len * 0.1], [r, len * 0.5], [r * 0.96, len * 0.9], [r * taper, len]],
+    colFn: (b, i) => vary(mixc(nb, P.timberGrey, 0.16 + 0.22 * hash3(i + 1, b + 1, x * 0.7 + z)), rnd, 0.08),
+    topCol: vary(mixc(nc, P.cutWood, 0.35), rnd, 0.06),
+    bottomCol: vary(mixc(nc, P.timberLight, 0.22), rnd, 0.06),
+  });
+  const cy = Math.cos(yaw * DEG), sy = Math.sin(yaw * DEG), ct = Math.cos(tilt * DEG), st = Math.sin(tilt * DEG);
+  const fn = (p) => {
+    const lx0 = p[0], ly0 = p[1] - len / 2, lz0 = p[2];
+    let vx, vy, vz;
+    if (axis === 'x') { vx = ly0; vy = -lx0; vz = lz0; } else { vx = lx0; vy = -lz0; vz = ly0; }
+    const ty = vy * ct - vz * st, tz = vy * st + vz * ct;
+    return [x + vx * cy + tz * sy, y + ty, z - vx * sy + tz * cy];
+  };
+  addMesh(mesh, sub, fn);
+}
+
+/** Flat faceted disc / blade / solid cart wheel in the plane perpendicular to `axis` (z: XY, x: ZY, y: XZ). */
+export function addDisc(mesh, { x = 0, y = 0, z = 0, R = 0.4, thick = 0.08, axis = 'z', sides = 12, phase = 0, faceCol = null, faceColFn = null, rimCol = null, rimColFn = null, teeth = 0, toothLen = 0.09, toothR = 0.055, toothCol = null, hubR = 0, hubCol = null, hubThick = 0.035 }) {
+  const n = axis === 'x' ? [1, 0, 0] : axis === 'y' ? [0, 1, 0] : [0, 0, 1];
+  const u = axis === 'z' ? [1, 0, 0] : axis === 'x' ? [0, 0, 1] : [1, 0, 0];
+  const v = axis === 'y' ? [0, 0, 1] : [0, 1, 0];
+  if (LOD.simple) sides = Math.max(6, Math.round(sides / 2));
+  const h = thick / 2;
+  const pt = (a, r, s, off = 0) => [
+    x + (u[0] * Math.cos(a) + v[0] * Math.sin(a)) * r + n[0] * (s * (h + off)),
+    y + (u[1] * Math.cos(a) + v[1] * Math.sin(a)) * r + n[1] * (s * (h + off)),
+    z + (u[2] * Math.cos(a) + v[2] * Math.sin(a)) * r + n[2] * (s * (h + off)),
+  ];
+  const triOut = (a, b, c, col, out) => {
+    const nn = vcross(vsub(b, a), vsub(c, a));
+    if (vdot(nn, out) < 0) mesh.tri(a, c, b, col); else mesh.tri(a, b, c, col);
+  };
+  const quadOut = (a, b, c, d, col, out) => { triOut(a, b, c, col, out); triOut(a, c, d, col, out); };
+  for (let i = 0; i < sides; i += 1) {
+    const a0 = phase + (i / sides) * Math.PI * 2, a1 = phase + ((i + 1) / sides) * Math.PI * 2, am = (a0 + a1) / 2;
+    const fc = faceColFn ? faceColFn(i, sides) : (faceCol ?? P.iron);
+    const rc = rimColFn ? rimColFn(i, sides) : (rimCol ?? scalec(fc, 0.72));
+    for (const s of [1, -1]) {
+      const c0 = [x + n[0] * s * h, y + n[1] * s * h, z + n[2] * s * h];
+      triOut(c0, pt(a0, R, s), pt(a1, R, s), fc, vmul(n, s));
+    }
+    const rad = vadd(vmul(u, Math.cos(am)), vmul(v, Math.sin(am)));
+    quadOut(pt(a0, R, 1), pt(a1, R, 1), pt(a1, R, -1), pt(a0, R, -1), rc, rad);
+  }
+  if (hubR > 0) {
+    for (const s of [1, -1]) {
+      const hc = hubCol ?? scalec(faceColFn ? faceColFn(0, sides) : (faceCol ?? P.iron), 0.8);
+      const c0 = [x, y, z];
+      const cOff = [x + n[0] * s * (h + hubThick), y + n[1] * s * (h + hubThick), z + n[2] * s * (h + hubThick)];
+      for (let i = 0; i < 6; i += 1) {
+        const a0 = phase + (i / 6) * Math.PI * 2, a1 = phase + ((i + 1) / 6) * Math.PI * 2;
+        const p0 = (a, r) => [x + (u[0] * Math.cos(a) + v[0] * Math.sin(a)) * r + n[0] * s * (h + hubThick), y + (u[1] * Math.cos(a) + v[1] * Math.sin(a)) * r + n[1] * s * (h + hubThick), z + (u[2] * Math.cos(a) + v[2] * Math.sin(a)) * r + n[2] * s * (h + hubThick)];
+        triOut(cOff, p0(a0, hubR), p0(a1, hubR), hc, vmul(n, s));
+        const am = (a0 + a1) / 2;
+        if (s > 0) quadOut(pt(a0, hubR, s, hubThick), pt(a1, hubR, s, hubThick), pt(a1, hubR, s, 0), pt(a0, hubR, s, 0), hc, vadd(vmul(u, Math.cos(am)), vmul(v, Math.sin(am))));
+      }
+      void c0;
+    }
+  }
+  if (teeth > 0) {
+    const tc = toothCol ?? (faceColFn ? faceColFn(0, sides) : (faceCol ?? P.ironLight));
+    for (let i = 0; i < teeth; i += 1) {
+      const a = phase + (i / teeth) * Math.PI * 2;
+      const at = [x + (u[0] * Math.cos(a) + v[0] * Math.sin(a)) * R * 0.97, y + (u[1] * Math.cos(a) + v[1] * Math.sin(a)) * R * 0.97, z + (u[2] * Math.cos(a) + v[2] * Math.sin(a)) * R * 0.97];
+      const dir = vadd(vmul(u, Math.cos(a)), vmul(v, Math.sin(a)));
+      addSpike(mesh, { at, dir, len: toothLen, r: toothR, sides: 4, color: tc, cap: false, phase: 0.4 });
+    }
+  }
+}
+
+/** Toothed wooden gear wheel in the XY plane (axis Z) with optional missing teeth (broken wreckage). */
+export function addGear(mesh, rnd, { x = 0, y = 0, z = 0, R = 0.6, thick = 0.16, teeth = 12, toothH = 0.14, toothW = 0.17, faceColFn = null, toothCol = null, rimCol = null, hubR = 0.16, hubCol = P.iron, missing = null, phase = 0 }) {
+  const cols = [P.timber, P.timberDark, P.timberLight, P.timberDark];
+  const ffn = faceColFn ?? ((i) => vary(cols[i % cols.length], rnd, 0.08));
+  addDisc(mesh, { x, y, z, R, thick, axis: 'z', sides: LOD.simple ? 8 : 12, phase, faceColFn: ffn, rimCol: rimCol ?? P.iron, hubR, hubCol, hubThick: 0.05 });
+  const n = Math.min(teeth, LOD.simple ? 8 : teeth);
+  for (let i = 0; i < teeth; i += 1) {
+    if (missing && missing(i)) continue;
+    const a = phase + ((i + 0.5) / teeth) * Math.PI * 2;
+    const rad = [Math.cos(a), Math.sin(a), 0], tan = [-Math.sin(a), Math.cos(a), 0], nz = [0, 0, 1];
+    const c = [x + Math.cos(a) * (R + toothH * 0.42), y + Math.sin(a) * (R + toothH * 0.42), z];
+    addBox(mesh, { center: c, size: [toothH, toothW, thick * 0.94], bevel: 0.014, color: toothCol ?? vary(cols[(i + 1) % cols.length], rnd, 0.08), edgeColor: P.timberLight, basis: [rad, tan, nz] });
+  }
+}
+
+/** Add a sub-mesh rotated by `rot` [tiltX, rotY, tiltZ] about its own origin, then shifted so its lowest
+ *  point sits at `minY` and its centre at (x, z). Used for grounded wreckage (sails, roof panels, gears). */
+export function addGrounded(mesh, sub, { minY = 0.02, x = 0, z = 0, rot = [0, 0, 0] } = {}) {
+  const M = eulerBasis(rot);
+  let mn = Infinity;
+  for (const t of sub.tris) for (const p of t.v) { const q = applyBasis(M, p); if (q[1] < mn) mn = q[1]; }
+  if (!Number.isFinite(mn)) return;
+  const dy = minY - mn;
+  addMesh(mesh, sub, (p) => { const q = applyBasis(M, p); return [q[0] + x, q[1] + dy, q[2] + z]; });
+}
+
 // ── COMMON PIPELINE: GLBs, LOD1, .tscn, metadata, layer-1 copies ────────────────────────────────
 export function tscnFor({ assetId, state, rootName, colliders, lod1Begin = 45.0 }) {
   const name = `${assetId}_${state}`;
@@ -722,6 +826,7 @@ export async function writeAsset(spec) {
     for (const t of mesh.tris) for (const p of t.v) if (p[1] < 0) p[1] = 0;
     const b = meshBounds(mesh);
     if (b.min[1] < -0.02) throw new Error(`${assetId}/${state}: geometry below ground (min y ${b.min[1].toFixed(3)})`);
+    if (process.env.PAIR_DEBUG) console.log(`  [tris] ${assetId}/${state} mesh=${mesh.tris.length}`);
     if (mesh.tris.length > 15000) throw new Error(`${assetId}/${state}: ${mesh.tris.length} tris exceeds 15000 budget`);
     const name = `${assetId}_${state}`;
     const lod0 = path.join(outGodot, `${name}_lod0.glb`);

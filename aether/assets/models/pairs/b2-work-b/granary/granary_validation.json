@@ -129,7 +129,7 @@
     },
     {
       "ok": true,
-      "msg": "granary: top-level colliders array referencing the intact state (7)"
+      "msg": "granary: top-level colliders array referencing the intact state (7, 3..8)"
     },
     {
       "ok": true,

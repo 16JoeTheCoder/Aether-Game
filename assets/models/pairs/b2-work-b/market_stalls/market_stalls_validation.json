@@ -129,7 +129,7 @@
     },
     {
       "ok": true,
-      "msg": "market_stalls: top-level colliders array referencing the intact state (6)"
+      "msg": "market_stalls: top-level colliders array referencing the intact state (6, 3..8)"
     },
     {
       "ok": true,
