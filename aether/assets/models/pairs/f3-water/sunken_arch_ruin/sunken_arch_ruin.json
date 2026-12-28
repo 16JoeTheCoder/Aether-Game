@@ -1,0 +1,170 @@
+{
+  "asset_id": "sunken_arch_ruin",
+  "name": "Half-Submerged Ruined Arch Colonnade",
+  "kind": "water_prop",
+  "units": "metres, +Y up, y = 0 is the water surface (waterline)",
+  "pivot": "waterline plane (y = 0) at footprint centre; +Z = front / approach side",
+  "waterline_y": 0,
+  "submerged_depth_m": 1.64,
+  "height_above_water_m": 7.94,
+  "scene": "res://assets/models/pairs/f3-water/sunken_arch_ruin/sunken_arch_ruin.tscn",
+  "glb_lod0": "res://assets/models/pairs/f3-water/sunken_arch_ruin/sunken_arch_ruin_lod0.glb",
+  "glb_lod1": "res://assets/models/pairs/f3-water/sunken_arch_ruin/sunken_arch_ruin_lod1.glb",
+  "lod1_begin_distance_m": 90,
+  "lod0_triangles": 6655,
+  "lod1_triangles": 764,
+  "triangle_budget_lod0": 8000,
+  "bounds_min": [
+    -4.954,
+    -1.644,
+    -2.95
+  ],
+  "bounds_max": [
+    5.305,
+    7.943,
+    4.387
+  ],
+  "size": [
+    10.26,
+    9.59,
+    7.34
+  ],
+  "materials": [
+    "world_vcol"
+  ],
+  "region_tag": "SUNLIT_WILDS",
+  "placement": "coastal shallows / flooded ruin near sunken_citadel & ruin_arches POIs; sits at WATER_Y = -2.0",
+  "footprint": {
+    "width": 9.6,
+    "depth": 6.9,
+    "note": "3-step plinth 9.1 x 5.4 m; toppled column + fallen lintel extend to +Z and +X"
+  },
+  "silhouette_note": "3-step plinth with 3 leaning/broken fluted columns; 6-voussoir semicircular arch ending mid-air past the keystone (~7.8 m); toppled column sliding into the water; coral + cyan/violet aether crystals at the waterline",
+  "orientation": "front (colonnade face) = +Z; arch spans X from column A (left, -X) past the keystone toward snapped column B",
+  "waterline_story": "bottom two plinth courses submerged (-1.6 m), top course +0.55 m proud of water; algae/slime band, barnacle crust, coral and kelp at the waterline; toppled drums half submerged",
+  "colliders_note": "8 box colliders: top plinth slab (walkable top at y = +0.55), 3 columns, surviving arch ring, toppled column above-water span, fallen lintel and fallen voussoir. Lower plinth courses, deep end of the toppled column, coral, crystals, kelp are swim-through / non-colliding.",
+  "swim_through": [
+    "lower plinth courses below y = 0",
+    "toppled column end below y = 0",
+    "rubble chips",
+    "coral",
+    "crystals",
+    "kelp",
+    "grass tufts"
+  ],
+  "lod_note": "LOD1 authored: 2-block courses, 2-segment columns, 4-voussoir arch without mouldings, 2 lying drums, 4 rubble rocks; no coral/crystal/kelp/moss detail",
+  "colliders": [
+    {
+      "type": "box",
+      "center": [
+        0,
+        -0.2,
+        0
+      ],
+      "size": [
+        7.6,
+        1.5,
+        4.1
+      ],
+      "label": "plinth_top"
+    },
+    {
+      "type": "box",
+      "center": [
+        -2.6,
+        2.9,
+        -0.1
+      ],
+      "size": [
+        1.1,
+        4.7,
+        1.1
+      ],
+      "label": "column_a"
+    },
+    {
+      "type": "box",
+      "center": [
+        0.25,
+        2,
+        0.25
+      ],
+      "size": [
+        1.1,
+        2.9,
+        1.1
+      ],
+      "label": "column_b"
+    },
+    {
+      "type": "box",
+      "center": [
+        2.8,
+        1.15,
+        0
+      ],
+      "size": [
+        1.1,
+        1.2,
+        1.1
+      ],
+      "label": "column_c_stump"
+    },
+    {
+      "type": "box",
+      "center": [
+        -1.4,
+        6.85,
+        0
+      ],
+      "size": [
+        2.9,
+        2,
+        1
+      ],
+      "label": "arch_ring"
+    },
+    {
+      "type": "box",
+      "center": [
+        3.78,
+        0.42,
+        2.42
+      ],
+      "size": [
+        1.7,
+        1.15,
+        2.1
+      ],
+      "label": "toppled_column"
+    },
+    {
+      "type": "box",
+      "center": [
+        -3,
+        -0.05,
+        2.42
+      ],
+      "size": [
+        2.35,
+        0.72,
+        1.2
+      ],
+      "label": "fallen_lintel"
+    },
+    {
+      "type": "box",
+      "center": [
+        0.82,
+        0.86,
+        0.72
+      ],
+      "size": [
+        0.85,
+        0.6,
+        0.85
+      ],
+      "label": "fallen_voussoir"
+    }
+  ]
+}
