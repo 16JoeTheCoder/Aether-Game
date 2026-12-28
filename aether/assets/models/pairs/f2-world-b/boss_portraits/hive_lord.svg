@@ -1,20 +1,75 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
   <defs>
-    <radialGradient id="g_hive_lord" cx="50%" cy="46%" r="78%"><stop offset="0" stop-color="#2a1240"/><stop offset="1" stop-color="#0b0614"/></radialGradient>
-    <radialGradient id="glow_hive_lord" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#9b4dff" stop-opacity="0.55"/><stop offset="1" stop-color="#9b4dff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="g_hive_lord" cx="50%" cy="42%" r="80%"><stop offset="0" stop-color="#2a1240"/><stop offset="1" stop-color="#090512"/></radialGradient>
+    <radialGradient id="glow_hive" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#9b4dff" stop-opacity="0.55"/><stop offset="1" stop-color="#9b4dff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="edge_hive_lord" cx="50%" cy="46%" r="78%"><stop offset="0.72" stop-color="#000000" stop-opacity="0"/><stop offset="1" stop-color="#000000" stop-opacity="0.55"/></radialGradient>
   </defs>
   <rect width="512" height="512" fill="url(#g_hive_lord)"/>
-  <circle cx="256" cy="256" r="236" fill="none" stroke="#c45aff" stroke-opacity="0.55" stroke-width="8"/>
-  <circle cx="256" cy="222" r="150" fill="url(#glow_hive_lord)"/>
-  <rect x="20" y="20" width="472" height="472" fill="none" stroke="#ff7ad9" stroke-opacity="0.75" stroke-width="6"/>
-  <rect x="20" y="424" width="472" height="68" fill="#0a080e" fill-opacity="0.74"/>
-  <rect x="20" y="424" width="472" height="5" fill="#c45aff"/>
-  <rect x="20" y="486" width="472" height="6" fill="#ff7ad9"/>
-  <text x="38" y="456" font-family="Georgia, 'Times New Roman', serif" font-size="34" font-weight="700" fill="#fff4e4">The Hive-Lord</text>
-  <text x="38" y="480" font-family="Verdana, Arial, sans-serif" font-size="15" fill="#ff7ad9">HIVE_LORD · Winged swarm-tyrant of the wilds</text>
-  <text x="474" y="52" text-anchor="end" font-family="Verdana, Arial, sans-serif" font-size="13" fill="#ffffff" fill-opacity="0.75">PLACEHOLDER · hive_lord</text>
-  <circle cx="256" cy="248" r="92" fill="none" stroke="#c45aff" stroke-width="10" stroke-opacity="0.85" stroke-dasharray="18 10"/>
-  <path d="M256 168 L286 210 L256 314 L226 210 Z" fill="#ff7ad9" fill-opacity="0.9"/>
-  <path d="M256 168 L286 210 L256 240 Z" fill="#ffffff" fill-opacity="0.75"/>
-  <text x="474" y="472" text-anchor="end" font-family="Verdana, Arial, sans-serif" font-size="13" fill="#ffffff" fill-opacity="0.8">ASCENDED: ASCENDED HIVE-LORD</text>
+  <circle cx="256" cy="250" r="330" fill="#c45aff" fill-opacity="0.08"/>
+  <g>
+  <g fill="none" stroke="#8258c8" stroke-opacity="0.22" stroke-width="4">
+    <polygon points="52,96 69,106 69,126 52,136 35,126 35,106"/><polygon points="84,150 101,160 101,180 84,190 67,180 67,160"/>
+    <polygon points="462,86 479,96 479,116 462,126 445,116 445,96"/><polygon points="436,146 453,156 453,176 436,186 419,176 419,156"/>
+  </g>
+  <circle cx="256" cy="232" r="202" fill="none" stroke="#c45aff" stroke-opacity="0.4" stroke-width="8"/>
+  <circle cx="256" cy="250" r="192" fill="url(#glow_hive)"/>
+  <ellipse cx="256" cy="428" rx="176" ry="24" fill="#05030a" fill-opacity="0.6"/>
+  <polygon points="240,252 188,176 120,108 46,96 28,168 70,238 150,272" fill="#442470" fill-opacity="0.93"/>
+  <polygon points="74,128 136,160 196,226 232,248 164,254 94,214" fill="#663c9e" fill-opacity="0.55"/>
+  <polygon points="272,252 324,176 392,108 466,96 484,168 442,238 362,272" fill="#3a1e62" fill-opacity="0.93"/>
+  <polygon points="438,128 376,160 316,226 280,248 348,254 418,214" fill="#58328a" fill-opacity="0.55"/>
+  <polyline points="236,248 60,116" fill="none" stroke="#b07cf0" stroke-opacity="0.6" stroke-width="3"/>
+  <polyline points="276,248 452,116" fill="none" stroke="#9668d6" stroke-opacity="0.6" stroke-width="3"/>
+  <polygon points="232,296 150,300 62,348 82,396 158,386 224,344" fill="#341c58" fill-opacity="0.92"/>
+  <polygon points="280,296 362,300 450,348 430,396 354,386 288,344" fill="#2c184c" fill-opacity="0.92"/>
+  <ellipse cx="256" cy="412" rx="34" ry="30" fill="#281842"/>
+  <ellipse cx="256" cy="384" rx="42" ry="34" fill="#341e54"/>
+  <ellipse cx="256" cy="350" rx="50" ry="38" fill="#3e2462"/>
+  <ellipse cx="256" cy="314" rx="56" ry="42" fill="#482a70"/>
+  <ellipse cx="256" cy="332" rx="52" ry="7" fill="#221238" fill-opacity="0.85"/>
+  <ellipse cx="256" cy="364" rx="46" ry="7" fill="#221238" fill-opacity="0.85"/>
+  <ellipse cx="256" cy="396" rx="38" ry="7" fill="#221238" fill-opacity="0.85"/>
+  <polygon points="256,440 270,468 256,496 242,468" fill="#3a225c"/>
+  <polygon points="256,452 263,470 256,488 249,470" fill="#7e4eb8" fill-opacity="0.8"/>
+  <ellipse cx="256" cy="270" rx="54" ry="50" fill="#4e3076"/>
+  <polygon points="212,250 238,224 256,220 256,306 214,300" fill="#6c449e" fill-opacity="0.9"/>
+  <polygon points="256,220 276,224 300,250 298,300 256,306" fill="#362054" fill-opacity="0.95"/>
+  <circle cx="256" cy="286" r="56" fill="#c45aff" fill-opacity="0.26"/>
+  <circle cx="256" cy="286" r="26" fill="#ff5ad0" fill-opacity="0.9"/>
+  <circle cx="256" cy="286" r="11" fill="#ffe0fa"/>
+  <polygon points="256,178 270,128 256,84 242,128" fill="#6c44a0" stroke="#321c50" stroke-width="3"/>
+  <polygon points="256,100 262,132 256,160 250,132" fill="#b880f0" fill-opacity="0.8"/>
+  <polygon points="224,186 190,150 166,100 192,108 222,154" fill="#603c90"/>
+  <polygon points="288,186 322,150 346,100 320,108 290,154" fill="#4e307a"/>
+  <polygon points="206,200 150,178 112,142 136,132 184,166" fill="#482c72"/>
+  <polygon points="306,200 362,178 400,142 376,132 328,166" fill="#3a2460"/>
+  <polyline points="240,182 202,148 186,118" fill="none" stroke="#784cb0" stroke-width="3"/>
+  <polyline points="272,182 310,148 326,118" fill="none" stroke="#603c94" stroke-width="3"/>
+  <ellipse cx="256" cy="214" rx="42" ry="36" fill="#56367e"/>
+  <polygon points="222,204 242,186 256,182 256,238 226,232" fill="#784eac" fill-opacity="0.9"/>
+  <polygon points="256,182 272,186 292,204 288,232 256,238" fill="#3c245c" fill-opacity="0.95"/>
+  <polygon points="236,234 250,244 246,262 232,250" fill="#281840"/>
+  <polygon points="276,234 262,244 266,262 280,250" fill="#201232"/>
+  <circle cx="238" cy="212" r="20" fill="url(#glow_hive)"/>
+  <circle cx="274" cy="212" r="20" fill="url(#glow_hive)"/>
+  <ellipse cx="238" cy="212" rx="12" ry="14" fill="#ff5ad0"/>
+  <ellipse cx="274" cy="212" rx="12" ry="14" fill="#ff5ad0"/>
+  <circle cx="238" cy="212" r="5" fill="#ffe0fa"/>
+  <circle cx="274" cy="212" r="5" fill="#ffe0fa"/>
+  <circle cx="88" cy="288" r="3.5" fill="#ff5ad0" fill-opacity="0.85"/>
+  <circle cx="430" cy="272" r="3" fill="#ff7ad9" fill-opacity="0.8"/>
+  <circle cx="180" cy="214" r="2.5" fill="#c45aff" fill-opacity="0.8"/>
+  <circle cx="336" cy="206" r="2.5" fill="#ff5ad0" fill-opacity="0.8"/>
+</g>
+  <rect width="512" height="512" fill="url(#edge_hive_lord)"/>
+  <rect x="20" y="20" width="472" height="472" fill="none" stroke="#ff7ad9" stroke-opacity="0.7" stroke-width="6"/>
+  <rect x="30" y="30" width="452" height="452" fill="none" stroke="#c45aff" stroke-opacity="0.35" stroke-width="2"/>
+  <circle cx="256" cy="256" r="228" fill="none" stroke="#c45aff" stroke-opacity="0.45" stroke-width="5"/>
+  <rect x="20" y="404" width="472" height="88" fill="#08060d" fill-opacity="0.82"/>
+  <rect x="20" y="404" width="472" height="5" fill="#c45aff" fill-opacity="0.92"/>
+  <rect x="20" y="486" width="472" height="6" fill="#ff7ad9" fill-opacity="0.82"/>
+  <text x="38" y="440" font-family="Georgia, 'Times New Roman', serif" font-size="32" font-weight="700" fill="#fff4e4">The Hive-Lord</text>
+  <text x="38" y="463" font-family="Verdana, Arial, sans-serif" font-size="11.5" fill="#ff7ad9">HIVE_LORD · Winged swarm-tyrant of the wilds</text>
+  <text x="476" y="432" text-anchor="end" font-family="Verdana, Arial, sans-serif" font-size="10.5" fill="#ffffff" fill-opacity="0.78">ASCENDED: ASCENDED HIVE-LORD</text>
+  <text x="476" y="463" text-anchor="end" font-family="Verdana, Arial, sans-serif" font-size="9.5" fill="#c45aff" fill-opacity="0.85">LAIR · lair_easy</text>
 </svg>

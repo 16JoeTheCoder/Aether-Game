@@ -16,10 +16,10 @@
       ],
       "badge_colors": [
         "#c8763a",
-        "#7d4320"
+        "#6f3a1a"
       ],
-      "foreground": "#fff3df",
-      "accent": "#5a2f14",
+      "foreground": "#fff3e2",
+      "accent": "#ffd772",
       "map_usage": "billboard/UI marker, scale 24–48 px on minimap, 64 px on world map"
     },
     {
@@ -34,7 +34,7 @@
       ],
       "badge_colors": [
         "#5b6472",
-        "#2c323c"
+        "#252b35"
       ],
       "foreground": "#ffe2a8",
       "accent": "#ffb43a",
@@ -52,7 +52,7 @@
       ],
       "badge_colors": [
         "#5560a8",
-        "#2a2f63"
+        "#242a5c"
       ],
       "foreground": "#fff4e0",
       "accent": "#ffd772",
@@ -70,7 +70,7 @@
       ],
       "badge_colors": [
         "#8a2222",
-        "#2a0c0f"
+        "#260a0d"
       ],
       "foreground": "#ffe8d6",
       "accent": "#ff8a2a",
@@ -88,7 +88,7 @@
       ],
       "badge_colors": [
         "#2f8a6e",
-        "#123f39"
+        "#0f3a34"
       ],
       "foreground": "#eafff4",
       "accent": "#ffd45a",
@@ -106,7 +106,7 @@
       ],
       "badge_colors": [
         "#7c8a4a",
-        "#333d1c"
+        "#2f3919"
       ],
       "foreground": "#f6f0d8",
       "accent": "#e0553a",

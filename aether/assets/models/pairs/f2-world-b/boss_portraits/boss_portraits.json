@@ -1,8 +1,8 @@
 {
   "schema": "f2-world-b/boss_portraits/1",
   "kind": "boss_portraits",
-  "status": "PLACEHOLDER CARDS — procedural emblems, not final painted art",
-  "format": "SVG (framed card with name labels) + PNG 512x512 (emblem only, no text; font-free raster)",
+  "status": "composed procedural emblem art (512 PNG) + matched vector labelled SVG card",
+  "format": "SVG (framed card with name labels + vector emblem) + PNG 512x512 (emblem art, no text; font-free raster)",
   "generated_by": "build_icons.mjs",
   "portraits": [
     {

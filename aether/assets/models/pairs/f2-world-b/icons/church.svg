@@ -1,7 +1,43 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
   <defs>
-    <radialGradient id="bg_church" cx="50%" cy="38%" r="72%"><stop offset="0" stop-color="#5560a8"/><stop offset="1" stop-color="#2a2f63"/></radialGradient>
+    <radialGradient id="bg_church" cx="50%" cy="34%" r="78%"><stop offset="0" stop-color="#5560a8"/><stop offset="1" stop-color="#242a5c"/></radialGradient>
+    <radialGradient id="halo_church" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffd772" stop-opacity="0.42"/><stop offset="1" stop-color="#ffd772" stop-opacity="0"/></radialGradient>
+    <linearGradient id="sheen_church" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0.26"/><stop offset="0.5" stop-color="#ffffff" stop-opacity="0.04"/><stop offset="1" stop-color="#000000" stop-opacity="0.28"/></linearGradient>
   </defs>
-  <rect x="4" y="4" width="120" height="120" rx="24" fill="url(#bg_church)" stroke="#f6ecd8" stroke-width="5" stroke-opacity="0.9"/>
-  <g><rect x="70" y="14" width="8" height="34" rx="2" fill="#fff4e0"/><rect x="61" y="23" width="26" height="8" rx="2" fill="#fff4e0"/><polygon points="86,44 86,104 34,104 34,56 74,34 74,44" fill="#fff4e0"/><path d="M52 104 V82 a10 10 0 0 1 20 0 V104 Z" fill="#2a2f63"/><circle cx="62" cy="66" r="8" fill="#ffd772"/><rect x="40" y="92" width="84" height="10" rx="3" fill="#ffd772" opacity="0.001"/></g>
+  <rect x="4" y="4" width="120" height="120" rx="24" fill="url(#bg_church)"/>
+  <circle cx="64" cy="60" r="46" fill="url(#halo_church)"/>
+  <ellipse cx="64" cy="105" rx="38" ry="6.5" fill="#000000" opacity="0.26"/>
+  <g stroke="#1e2148" stroke-opacity="0.6" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="76" y="14" width="9" height="40" rx="2" fill="#fff4e0"/>
+  <rect x="68" y="22" width="25" height="9" rx="2" fill="#fff4e0"/>
+  <rect x="76" y="14" width="4" height="40" fill="#e4d4b6" stroke="none"/>
+  <polygon points="70,54 70,104 26,104 26,62 34,54" fill="#e4d6bc"/>
+  <polygon points="70,54 88,64 88,104 70,104" fill="#b9a988" stroke="none"/>
+  <polygon points="34,54 52,32 70,54" fill="#4a5488"/>
+  <polygon points="34,54 52,32 52,54" fill="#6c79b0" stroke="none"/>
+  <rect x="82" y="34" width="22" height="70" fill="#fff4e0"/>
+  <rect x="96" y="34" width="8" height="70" fill="#cbbd9e" stroke="none"/>
+  <polygon points="80,36 93,10 106,36" fill="#404a7e"/>
+  <polygon points="80,36 93,10 93,36" fill="#6470a8" stroke="none"/>
+  <line x1="93" y1="10" x2="93" y2="2" stroke="#ffd772" stroke-width="2.5"/>
+  <line x1="88" y1="6" x2="98" y2="6" stroke="#ffd772" stroke-width="2.5"/>
+  <path d="M88 58 a7 7 0 0 1 12 0 v0 h-12 Z" fill="#2a2f63"/>
+  <rect x="84" y="62" width="20" height="22" rx="2" fill="#2a2f63"/>
+  <path d="M94 62 V84 M84 73 h20" stroke="#6c79b0" stroke-width="2"/>
+  <path d="M40 104 V84 a9 9 0 0 1 18 0 V104 Z" fill="#2a2f63"/>
+  <path d="M43 104 V84.5 a6 6 0 0 1 12 0 V104 Z" fill="#7b4520" stroke="none"/>
+  <line x1="49" y1="85" x2="49" y2="102" stroke="#2a2f63" stroke-width="1.4"/>
+  <circle cx="59" cy="66" r="7.5" fill="#ffd772"/>
+  <circle cx="59" cy="66" r="4" fill="#4a5488" stroke="none"/>
+  <path d="M59 59 v14 M52 66 h14" stroke="#b08a2e" stroke-width="1.6"/>
+  <rect x="31" y="68" width="9" height="16" rx="4" fill="#ffd772"/>
+  <rect x="31" y="68" width="9" height="6" rx="3" fill="#9fd0ff" stroke="none"/>
+  <rect x="15" y="95" width="14" height="9" fill="#d2c3a4"/>
+  <rect x="8" y="100" width="24" height="4" fill="#a99a7c"/>
+  <rect x="90" y="92" width="26" height="12" fill="#41508f"/>
+  <rect x="90" y="92" width="26" height="3" fill="#7182c0" stroke="none"/>
+</g>
+  <rect x="4" y="4" width="120" height="120" rx="24" fill="url(#sheen_church)"/>
+  <rect x="4" y="4" width="120" height="120" rx="24" fill="none" stroke="#f6ecd8" stroke-width="5" stroke-opacity="0.92"/>
+  <rect x="9.5" y="9.5" width="109" height="109" rx="19" fill="none" stroke="#000000" stroke-opacity="0.3" stroke-width="2.5"/>
 </svg>

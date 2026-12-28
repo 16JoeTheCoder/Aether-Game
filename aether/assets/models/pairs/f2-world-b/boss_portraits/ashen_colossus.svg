@@ -1,20 +1,70 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
   <defs>
-    <radialGradient id="g_ashen_colossus" cx="50%" cy="46%" r="78%"><stop offset="0" stop-color="#2a1410"/><stop offset="1" stop-color="#0d0706"/></radialGradient>
-    <radialGradient id="glow_ashen_colossus" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ff5a1c" stop-opacity="0.55"/><stop offset="1" stop-color="#ff5a1c" stop-opacity="0"/></radialGradient>
+    <radialGradient id="g_ashen_colossus" cx="50%" cy="42%" r="80%"><stop offset="0" stop-color="#2c1610"/><stop offset="1" stop-color="#0b0605"/></radialGradient>
+    <radialGradient id="glow_ashen" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ff5a1c" stop-opacity="0.55"/><stop offset="1" stop-color="#ff5a1c" stop-opacity="0"/></radialGradient>
+    <radialGradient id="edge_ashen_colossus" cx="50%" cy="46%" r="78%"><stop offset="0.72" stop-color="#000000" stop-opacity="0"/><stop offset="1" stop-color="#000000" stop-opacity="0.55"/></radialGradient>
   </defs>
   <rect width="512" height="512" fill="url(#g_ashen_colossus)"/>
-  <circle cx="256" cy="256" r="236" fill="none" stroke="#ff7a2a" stroke-opacity="0.55" stroke-width="8"/>
-  <circle cx="256" cy="222" r="150" fill="url(#glow_ashen_colossus)"/>
-  <rect x="20" y="20" width="472" height="472" fill="none" stroke="#ffc45a" stroke-opacity="0.75" stroke-width="6"/>
-  <rect x="20" y="424" width="472" height="68" fill="#0a080e" fill-opacity="0.74"/>
-  <rect x="20" y="424" width="472" height="5" fill="#ff7a2a"/>
-  <rect x="20" y="486" width="472" height="6" fill="#ffc45a"/>
-  <text x="38" y="456" font-family="Georgia, 'Times New Roman', serif" font-size="34" font-weight="700" fill="#fff4e4">Ashen Colossus</text>
-  <text x="38" y="480" font-family="Verdana, Arial, sans-serif" font-size="15" fill="#ffc45a">ASHEN_COLOSSUS · Cinder titan of the basalt canyons</text>
-  <text x="474" y="52" text-anchor="end" font-family="Verdana, Arial, sans-serif" font-size="13" fill="#ffffff" fill-opacity="0.75">PLACEHOLDER · ashen_colossus</text>
-  <circle cx="256" cy="248" r="92" fill="none" stroke="#ff7a2a" stroke-width="10" stroke-opacity="0.85" stroke-dasharray="18 10"/>
-  <path d="M256 168 L286 210 L256 314 L226 210 Z" fill="#ffc45a" fill-opacity="0.9"/>
-  <path d="M256 168 L286 210 L256 240 Z" fill="#ffffff" fill-opacity="0.75"/>
-  <text x="474" y="472" text-anchor="end" font-family="Verdana, Arial, sans-serif" font-size="13" fill="#ffffff" fill-opacity="0.8">ASCENDED: ASCENDED COLOSSUS</text>
+  <circle cx="256" cy="250" r="330" fill="#ff7a2a" fill-opacity="0.08"/>
+  <g>
+  <circle cx="256" cy="232" r="202" fill="none" stroke="#ffb04a" stroke-opacity="0.32" stroke-width="8"/>
+  <circle cx="256" cy="300" r="175" fill="url(#glow_ashen)"/>
+  <ellipse cx="256" cy="424" rx="192" ry="26" fill="#050307" fill-opacity="0.6"/>
+  <polygon points="152,240 86,150 170,200" fill="#281e30"/>
+  <polygon points="360,240 426,150 342,200" fill="#221a2a"/>
+  <polygon points="196,262 116,250 74,300 98,352 162,330" fill="#4a3e5a"/>
+  <polygon points="98,352 66,424 116,446 160,396" fill="#382e46"/>
+  <polygon points="170,330 126,374 140,422 176,384" fill="#64567a" fill-opacity="0.9"/>
+  <polygon points="316,262 396,250 438,300 414,352 350,330" fill="#322840"/>
+  <polygon points="414,352 446,424 396,446 352,396" fill="#261e32"/>
+  <polygon points="150,266 118,234 176,222 214,254 186,300" fill="#564a6a"/>
+  <polygon points="362,266 394,234 336,222 298,254 326,300" fill="#3e3352"/>
+  <polygon points="150,266 118,234 176,222 196,244" fill="#7a6c90" fill-opacity="0.85"/>
+  <polygon points="166,432 146,332 190,244 256,216 322,244 366,332 346,432" fill="#403650"/>
+  <polygon points="166,432 146,332 190,244 232,226 228,432" fill="#5c5074" fill-opacity="0.92"/>
+  <polygon points="322,244 366,332 346,432 288,432 300,248" fill="#282034" fill-opacity="0.95"/>
+  <circle cx="256" cy="318" r="86" fill="#ff7a2a" fill-opacity="0.3"/>
+  <circle cx="256" cy="318" r="48" fill="#ff7a2a" fill-opacity="0.65"/>
+  <circle cx="256" cy="318" r="26" fill="#ffd27a" fill-opacity="0.95"/>
+  <circle cx="256" cy="318" r="12" fill="#fff2c4"/>
+  <polyline points="256,318 212,366 196,402" fill="none" stroke="#ff7a2a" stroke-width="6" stroke-linejoin="round"/>
+  <polyline points="256,318 300,356 330,398" fill="none" stroke="#ff7a2a" stroke-width="6" stroke-linejoin="round"/>
+  <polyline points="256,318 250,380 246,430" fill="none" stroke="#ffd27a" stroke-width="5" stroke-linejoin="round"/>
+  <polyline points="256,318 204,290" fill="none" stroke="#ff7a2a" stroke-width="3"/>
+  <polyline points="256,318 308,286" fill="none" stroke="#ff7a2a" stroke-width="3"/>
+  <polygon points="228,250 284,250 276,272 236,272" fill="#282034"/>
+  <polygon points="216,184 176,150 144,96 168,92 198,138 232,164" fill="#50426a"/>
+  <polygon points="168,92 144,96 156,120 178,112" fill="#827096"/>
+  <polygon points="296,184 336,150 368,96 344,92 314,138 280,164" fill="#403452"/>
+  <polygon points="344,92 368,96 356,120 334,112" fill="#665880"/>
+  <ellipse cx="256" cy="204" rx="56" ry="54" fill="#3a304a"/>
+  <polygon points="200,200 214,158 256,146 256,252 214,248" fill="#5e5278" fill-opacity="0.95"/>
+  <polygon points="256,146 298,158 312,200 298,248 256,252" fill="#2c243c" fill-opacity="0.95"/>
+  <polygon points="222,160 256,146 290,160 256,172" fill="#7c6c94" fill-opacity="0.8"/>
+  <polygon points="256,126 276,158 256,178 236,158" fill="#62547c"/>
+  <polygon points="226,224 286,224 278,250 256,260 234,250" fill="#5a4c70"/>
+  <circle cx="234" cy="204" r="22" fill="url(#glow_ashen)"/>
+  <circle cx="278" cy="204" r="22" fill="url(#glow_ashen)"/>
+  <polygon points="222,200 246,196 246,206 224,208" fill="#ffd27a"/>
+  <polygon points="266,196 290,200 288,208 266,206" fill="#ffd27a"/>
+  <polygon points="176,238 138,176 190,250" fill="#5e5074" stroke="#2e243c" stroke-width="3"/>
+  <polygon points="336,238 374,176 322,250" fill="#5e5074" stroke="#2e243c" stroke-width="3"/>
+  <polygon points="148,264 104,224 162,274" fill="#5e5074" stroke="#2e243c" stroke-width="3"/>
+  <polygon points="364,264 408,224 350,274" fill="#5e5074" stroke="#2e243c" stroke-width="3"/>
+  <circle cx="196" cy="160" r="4" fill="#ff7a2a" fill-opacity="0.8"/>
+  <circle cx="330" cy="122" r="3" fill="#ffd27a" fill-opacity="0.85"/>
+  <circle cx="286" cy="86" r="2.5" fill="#ff7a2a" fill-opacity="0.8"/>
+  <circle cx="224" cy="108" r="2.5" fill="#ffb04a" fill-opacity="0.8"/>
+</g>
+  <rect width="512" height="512" fill="url(#edge_ashen_colossus)"/>
+  <rect x="20" y="20" width="472" height="472" fill="none" stroke="#ffc45a" stroke-opacity="0.7" stroke-width="6"/>
+  <rect x="30" y="30" width="452" height="452" fill="none" stroke="#ff7a2a" stroke-opacity="0.35" stroke-width="2"/>
+  <circle cx="256" cy="256" r="228" fill="none" stroke="#ff7a2a" stroke-opacity="0.45" stroke-width="5"/>
+  <rect x="20" y="404" width="472" height="88" fill="#08060d" fill-opacity="0.82"/>
+  <rect x="20" y="404" width="472" height="5" fill="#ff7a2a" fill-opacity="0.92"/>
+  <rect x="20" y="486" width="472" height="6" fill="#ffc45a" fill-opacity="0.82"/>
+  <text x="38" y="440" font-family="Georgia, 'Times New Roman', serif" font-size="32" font-weight="700" fill="#fff4e4">Ashen Colossus</text>
+  <text x="38" y="463" font-family="Verdana, Arial, sans-serif" font-size="11.5" fill="#ffc45a">ASHEN_COLOSSUS · Cinder titan of the basalt canyons</text>
+  <text x="476" y="432" text-anchor="end" font-family="Verdana, Arial, sans-serif" font-size="10.5" fill="#ffffff" fill-opacity="0.78">ASCENDED: ASCENDED COLOSSUS</text>
+  <text x="476" y="463" text-anchor="end" font-family="Verdana, Arial, sans-serif" font-size="9.5" fill="#ff7a2a" fill-opacity="0.85">LAIR · lair_hard</text>
 </svg>
