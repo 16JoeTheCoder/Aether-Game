@@ -22,13 +22,13 @@ export const P = {
   timber: hex('#5a3d24'), timberDark: hex('#372515'), timberLight: hex('#75552f'), timberGrey: hex('#5f564a'),
   char: hex('#221b17'), charMid: hex('#3a2c22'), soot: hex('#16130f'),
   cutWood: hex('#a98551'), plankPale: hex('#8a6c44'),
-  stone: [hex('#7f7869'), hex('#6d675c'), hex('#8b8375'), hex('#767064'), hex('#5f5a50')],
-  stoneLight: hex('#989080'), stoneMoss: hex('#5f6a4e'), stoneDark: hex('#4e4a42'), mortar: hex('#3b3730'), step: hex('#7c7568'),
-  slate: hex('#3a4351'), slateDark: hex('#242b35'), slateLight: hex('#5b6573'), slateMoss: hex('#4a5540'),
-  roofTile: hex('#7a3a2a'), roofTileDark: hex('#52251b'), moss: hex('#4f5c34'), mossLight: hex('#61703c'),
+  stone: [hex('#7e786a'), hex('#69645a'), hex('#8c8576'), hex('#716b60'), hex('#56524a')],
+  stoneLight: hex('#9d9687'), stoneMoss: hex('#586347'), stoneDark: hex('#423e38'), mortar: hex('#26231e'), step: hex('#7d7669'),
+  slate: hex('#1f2c3c'), slateDark: hex('#101923'), slateLight: hex('#324459'), slateMoss: hex('#2d4034'),
+  roofTile: hex('#7a3a2a'), roofTileDark: hex('#52251b'), moss: hex('#4a5632'), mossLight: hex('#5c6c3a'),
   iron: hex('#2e3036'), ironLight: hex('#6a6d74'),
-  gold: hex('#c9a34a'), goldLight: hex('#ecd184'), goldDark: hex('#7d6128'),
-  bronze: hex('#7d5f33'), bronzeLight: hex('#b98c4c'), bronzeDark: hex('#40301c'),
+  gold: hex('#cfa64a'), goldLight: hex('#f2d98c'), goldDark: hex('#80622a'),
+  bronze: hex('#8c6931'), bronzeLight: hex('#d2a858'), bronzeDark: hex('#44311a'),
   glass: hex('#22344a'), glassGlow: hex('#f0b24a'),
   clay: hex('#a5673f'), clayLight: hex('#c28252'), clayDark: hex('#7a4a2c'),
   leaf: hex('#4f7a36'), leafLight: hex('#6e9a44'), leafDark: hex('#36592a'),
@@ -54,19 +54,24 @@ export function localAt(x, y, z, rot = [0, 0, 0]) {
 export function faithKitColor(scorch = null, opts = {}) {
   const roof = opts.roof ?? P.slate;
   const roofDark = opts.roofDark ?? P.slateDark;
-  const roofMix = opts.roofMix ?? 0.72;
+  const roofLight = opts.roofLight ?? P.slateLight;
   return (col, mat, c) => {
     let out = col;
     if (mat === 'MI_RoundTiles') {
-      if (out[1] > out[0] * 0.72 && out[1] > out[2] * 1.5) out = mixc(opts.moss ?? P.slateMoss, roofDark, 0.4);
-      else out = mixc(scalec(out, 0.35), roof, Math.max(roofMix, 0.9));
-      // per-tile value variation + course banding + occasional moss/grime tile
-      const n = hash3(c[0] * 1.7, c[1] * 1.7, c[2] * 1.7);
-      const tile = hash3(Math.floor(c[0] * 3.4), Math.floor(c[2] * 3.4), 7.7);
-      const row = hash3(Math.floor((c[1] + Math.abs(c[0]) * 1.19) * 2.6), 3.3, 1.9);
-      out = scalec(out, 0.66 + n * 0.42 + tile * 0.22 + row * 0.14);
-      if (hash3(Math.floor(c[0] * 1.3), Math.floor(c[2] * 1.3), 9.1) > 0.87) out = mixc(out, P.slateMoss, 0.45);
-      if (tile > 0.93) out = mixc(out, roofDark, 0.5);
+      // Deep blue-grey slate: ignore the pack tile hue (pink/orange/green) and grade per tile with
+      // three-tone value spread, course/streak banding, tucked moss/lichen and occasional dark tiles.
+      const n = hash3(c[0] * 1.9 + 1.3, c[1] * 1.7, c[2] * 1.9);
+      const tile = hash3(Math.floor(c[0] * 3.1 + 0.5), Math.floor(c[1] * 2.4), Math.floor(c[2] * 3.1 + 0.5));
+      const row = hash3(Math.floor(c[1] * 2.6 + Math.abs(c[0]) * 1.17), 3.3, 1.9);
+      const streak = hash3(Math.floor(c[2] * 1.5 + 0.4), 4.1, Math.floor((Math.abs(c[0]) + 6) * 0.8));
+      let base = mixc(roofDark, roof, 0.4 + 0.6 * tile * (0.55 + 0.45 * n));
+      base = mixc(base, roofLight, 0.08 + 0.26 * row + 0.12 * n);
+      base = scalec(base, 0.88 + 0.24 * n);
+      if (streak > 0.82) base = mixc(base, roofDark, 0.3);
+      if (tile > 0.92) base = mixc(base, roofDark, 0.5);
+      const mossH = hash3(Math.floor(Math.abs(c[0]) * 1.15 + 2.1), 1.7, Math.floor(c[2] * 1.15 - 0.4));
+      if (mossH > 0.87) base = mixc(base, opts.moss ?? P.slateMoss, 0.38 + 0.22 * hash3(c[0] * 3, c[2] * 3, 5.1));
+      out = base;
     } else if (mat === 'MI_Plaster') {
       const n = hash3(c[0] * 1.3 + 4, c[1] * 1.3, c[2] * 1.3);
       out = scalec(mixc(out, P.plasterDirty, 0.35), 0.86 + n * 0.2);
@@ -176,20 +181,24 @@ export function addAtticShade(mesh, { x0, x1, z0, z1, y, col = hex('#241c17') })
 }
 
 /** Rain/weather streaks: thin graded quads running down a tower face below a string course. */
-export function addWeatherStreaks(mesh, { cx = 0, cz = 0, halfX, halfZ = halfX, ys, perFace = 2, len = 1.1, width = 0.12 }) {
+export function addWeatherStreaks(mesh, { cx = 0, cz = 0, halfX, halfZ = halfX, ys, perFace = 2, len = 1.1, width = 0.12, skip = null }) {
   if (LOD1) return;
   const sides = [
-    { dx: 0, dz: 1, tx: 1, tz: 0, h: halfX }, { dx: 1, dz: 0, tx: 0, tz: -1, h: halfZ },
-    { dx: 0, dz: -1, tx: -1, tz: 0, h: halfX }, { dx: -1, dz: 0, tx: 0, tz: 1, h: halfZ },
+    { name: 'front', dx: 0, dz: 1, tx: 1, tz: 0, h: halfX }, { name: 'right', dx: 1, dz: 0, tx: 0, tz: -1, h: halfZ },
+    { name: 'back', dx: 0, dz: -1, tx: -1, tz: 0, h: halfX }, { name: 'left', dx: -1, dz: 0, tx: 0, tz: 1, h: halfZ },
   ];
-  for (const s of sides) for (const y of ys) for (let k = 0; k < perFace; k += 1) {
+  for (const s of sides) {
+    if (skip && skip(s.name)) continue;
+    for (const y of ys) for (let k = 0; k < perFace; k += 1) {
     const t = (k + 0.5) / perFace - 0.5;
     const along = t * 1.5 * s.h;
     const px = cx + s.dx * (halfX + 0.045) + s.tx * along, pz = cz + s.dz * (halfZ + 0.045) + s.tz * along;
     const yTop = y - 0.06, yBot = yTop - len * (0.7 + 0.6 * hash3(px * 3.1, y, pz * 2.7));
-    const c = mixc(P.stoneDark, P.soot, 0.35);
+    const lime = hash3(px * 1.7 + 3, y * 1.3, pz * 1.9) > 0.72;
+    const c = lime ? mixc(mixc(P.stoneLight, P.stone[2], 0.4), P.soot, 0.18) : mixc(mixc(P.soot, P.stoneDark, 0.45), P.stone[1], 0.18);
     const w = width * (0.7 + 0.6 * hash3(px, y * 2, pz));
-    mesh.quad([px - s.tx * w, yTop, pz - s.tz * w], [px + s.tx * w, yTop, pz + s.tz * w], [px + s.tx * w * 0.6, yBot, pz + s.tz * w * 0.6], [px - s.tx * w * 0.6, yBot, pz - s.tz * w * 0.6], mixc(c, P.stone[1], 0.25));
+    mesh.quad([px - s.tx * w, yTop, pz - s.tz * w], [px + s.tx * w, yTop, pz + s.tz * w], [px + s.tx * w * 0.55, yBot, pz + s.tz * w * 0.55], [px - s.tx * w * 0.55, yBot, pz - s.tz * w * 0.55], c);
+    }
   }
 }
 /**
@@ -200,38 +209,55 @@ export function addWeatherStreaks(mesh, { cx = 0, cz = 0, halfX, halfZ = halfX, 
 export function addSpireBreakFaces(mesh, fn, { baseHalf, topHalf, height, rnd, base = true, top = true }) {
   if (LOD1) return;
   const ring = (h, y) => [[-h, -h], [h, -h], [h, h], [-h, h]].map(([lx, lz]) => fn([lx, y, lz]));
+  // ragged mid ring: per-corner radial + axial jitter so the snapped mouth is torn, not a clean box
+  const midRing = (h, y, which) => [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([sx, sz]) => {
+    const sc = 0.82 + 0.16 * rnd();
+    const ax = y + (which ? -1 : 1) * (0.07 + 0.26 * rnd());
+    return fn([sx * h * sc, ax, sz * h * sc]);
+  });
   const sootC = mixc(P.soot, P.char, 0.4);
-  const shell = mixc(P.slateDark, P.soot, 0.55);
+  const shell = mixc(P.slateDark, P.soot, 0.5);
+  const rimC = mixc(P.slate, P.slateDark, 0.45);
+  const capC = mixc(P.soot, P.slateDark, 0.35);
+  // torn break face: outer ring -> jagged mid ring -> recessed inner ring, plus dark inner shell
   const ends = [];
-  if (base) ends.push([ring(baseHalf, 0), ring(baseHalf * 0.7, 0.05), 0]);
-  if (top) ends.push([ring(topHalf, height), ring(topHalf * 0.66, height - 0.05), 1]);
-  for (const [outer, inner, which] of ends) {
+  if (base) ends.push([ring(baseHalf, 0), midRing(baseHalf, 0, 0), ring(baseHalf * 0.66, 0.42), 0]);
+  if (top) ends.push([ring(topHalf, height), midRing(topHalf, height, 1), ring(topHalf * 0.66, height - 0.38), 1]);
+  for (const [outer, mid, inner, which] of ends) {
     for (let k = 0; k < 4; k += 1) {
       const j = (k + 1) % 4;
-      // jagged rim: outer edge midpoint pushed in/out along the break plane
+      // jagged outer lip: pushed out/in along the break axis
       const om = vmul(vadd(outer[k], outer[j]), 0.5);
-      const im = vmul(vadd(inner[k], inner[j]), 0.5);
-      const jag = (rnd() - 0.5) * 0.16;
+      const jag = (rnd() - 0.5) * 0.28;
       const omj = vadd(om, [0, which ? -jag : jag, 0]);
-      mesh.tri(outer[k], outer[j], omj, mixc(sootC, P.slate, 0.3));
-      mesh.tri(outer[k], omj, inner[k], sootC);
-      mesh.tri(omj, outer[j], inner[j], sootC);
-      mesh.tri(omj, inner[j], im, shell);
-      mesh.tri(omj, im, inner[k], shell);
-      mesh.tri(inner[k], im, inner[j], shell);
+      const sm = vmul(vadd(mid[k], mid[j]), 0.5);
+      mesh.tri(outer[k], outer[j], omj, rimC);
+      mesh.tri(outer[k], omj, mid[k], rimC);
+      mesh.tri(omj, outer[j], mid[j], mixc(rimC, sootC, 0.5));
+      mesh.tri(omj, mid[j], sm, mixc(rimC, sootC, 0.4));
+      mesh.tri(omj, sm, mid[k], sootC);
+      mesh.tri(mid[k], mid[j], sm, mixc(shell, rimC, 0.35));
+      mesh.tri(mid[k], sm, inner[k], shell);
+      mesh.tri(mid[j], inner[j], sm, shell);
+      mesh.tri(sm, inner[j], inner[k], shell);
     }
+    // both-winding dark cap over the recessed inner ring (closes the hollow core)
+    if (which === 0) { mesh.quad(inner[1], inner[3], inner[2], inner[0], capC); mesh.quad(inner[0], inner[2], inner[3], inner[1], scalec(capC, 0.78)); }
+    else { mesh.quad(inner[0], inner[2], inner[3], inner[1], capC); mesh.quad(inner[1], inner[3], inner[2], inner[0], scalec(capC, 0.78)); }
   }
-  // dark inner shell between the two break rings (visible through the torn ends)
-  const ib = ring(baseHalf * 0.7, 0.05), it = ring(topHalf * 0.66, height - 0.05);
+  // dark inner shell between the two break rings (visible through the torn ends; wound inward)
+  const ib = ring(baseHalf * 0.66, 0.42), it = ring(topHalf * 0.66, height - 0.38);
   for (let k = 0; k < 4; k += 1) {
     const j = (k + 1) % 4;
-    mesh.quad(ib[k], ib[j], it[j], it[k], shell);
+    mesh.quad(ib[j], ib[k], it[k], it[j], shell);
   }
-  // a few splintered shingle spikes at the wide break
-  if (base) for (let k = 0; k < 4; k += 1) {
-    const p = ring(baseHalf, 0)[k];
-    const q = fn([(rnd() - 0.5) * baseHalf, -0.18 - rnd() * 0.2, (rnd() - 0.5) * baseHalf]);
-    mesh.tri(p, vadd(p, [0.05, 0, 0.05]), q, mixc(P.slateDark, P.char, 0.4));
+  // a couple of chunky snapped shingle shards hanging off the wide break
+  if (base) for (let k = 0; k < 2; k += 1) {
+    const p0 = ring(baseHalf, 0)[k === 0 ? 0 : 1];
+    const p1 = fn([(rnd() - 0.5) * baseHalf * 0.7, -0.16 - rnd() * 0.14, (k === 0 ? 1 : -1) * baseHalf * 0.35]);
+    const p2 = fn([(rnd() - 0.5) * baseHalf * 0.7, -0.14 - rnd() * 0.12, (k === 0 ? 1 : -1) * baseHalf * 0.55]);
+    mesh.tri(p0, p1, p2, mixc(P.slateDark, P.char, 0.35));
+    mesh.tri(p0, p2, p1, mixc(P.slateDark, P.char, 0.35));
   }
 }
 // ─── crosses, bells, spires ─────────────────────────────────────────────────────────────────
@@ -295,11 +321,11 @@ export function addSpire(mesh, { x = 0, z = 0, y0, baseHalf, topHalf = 0.14, hei
       let c = mixc(colDark, col, 0.35 + 0.45 * n);
       if (row === 0) c = mixc(c, colLight, 0.25);
       if (row === rows - 1) c = mixc(c, colLight, 0.35);
-      c = scalec(c, 0.86 + 0.26 * r());
-      // main shingle band + narrow lip shadow strip
-      mesh.quad(lo[k], lo[j], hi[j], hi[k], c);
+      c = scalec(c, 0.9 + 0.2 * r());
+      // main shingle band + narrow lip shadow strip (outward-facing windings)
+      mesh.quad(lo[j], lo[k], hi[k], hi[j], c);
       const lo2 = corners(halfAt(t0) - 0.01, y0 + height * t0 + 0.012);
-      mesh.quad(lo2[j], lo2[k], lo[k], lo[j], scalec(c, 0.62));
+      mesh.quad(lo2[k], lo2[j], lo[j], lo[k], scalec(c, 0.68));
     }
   }
   if (ribs && !LOD1) {
@@ -313,7 +339,7 @@ export function addSpire(mesh, { x = 0, z = 0, y0, baseHalf, topHalf = 0.14, hei
   if (apex) {
     const top = corners(topHalf, apexY);
     const tip = [x, apexY + Math.max(0.18, topHalf * 1.4), z];
-    for (let k = 0; k < 4; k += 1) mesh.tri(top[k], top[(k + 1) % 4], tip, scalec(colLight, 1.05));
+    for (let k = 0; k < 4; k += 1) mesh.tri(top[(k + 1) % 4], top[k], tip, scalec(colLight, 1.05));
     apexY = tip[1];
   }
   return apexY;
@@ -349,17 +375,23 @@ export function addMasonryCourse(mesh, rnd, { cx = 0, cz = 0, halfX, halfZ = hal
     for (let k = 0; k < blocks; k += 1) {
       const along = -s.half + quoin + (k + 0.5) * bw;
       if (skip && skip(s.name, yMid, k)) continue;
-      // per-block hue/value spread: occasional mossy or soot-dark stone, wider value noise
+      // per-block hue/value spread: mossy, sooty-dark, pale limestone and mid stone picks
       const r0 = rnd();
-      const base = skipQuoins ? P.stoneDark : r0 < 0.08 ? mixc(P.stoneMoss, P.stone[1], 0.45) : r0 < 0.2 ? P.stoneDark : pick(P.stone, rnd());
-      const c = vary(base, rnd, 0.14);
-      const col = darken > 0 ? mixc(c, P.char, clamp01(darken) * 0.7) : c;
+      const r1 = rnd();
+      const base = skipQuoins ? P.stoneDark : r0 < 0.1 ? mixc(P.stoneMoss, P.stone[1], 0.4)
+        : r0 < 0.24 ? mixc(P.stoneDark, P.stone[4], 0.45)
+        : r0 < 0.42 ? mixc(P.stone[2], P.stoneLight, 0.5)
+        : pick(P.stone, r1);
+      const c = vary(base, rnd, 0.18);
+      let col = darken > 0 ? mixc(c, P.char, clamp01(darken) * 0.7) : c;
+      // soot/grime staining on a few blocks (weathering read from afar)
+      if (!skipQuoins && r0 > 0.86) col = mixc(col, mixc(P.soot, P.stoneDark, 0.5), 0.22);
       // recessed blocks read as shadowed joints; protruding ones catch the key light
-      const rec = rnd() < 0.22 ? -0.03 : 0;
-      const out = protrude + rec + (rnd() < 0.3 ? 0.025 : 0);
+      const rec = rnd() < 0.26 ? -0.035 : 0;
+      const out = protrude + rec + (rnd() < 0.32 ? 0.03 : 0);
       const d = wallT * (0.94 + rnd() * 0.1);
-      const w = bw - 0.05;
-      const h = courseH * (0.9 + rnd() * 0.05);
+      const w = bw - 0.085;
+      const h = courseH * (0.84 + rnd() * 0.06);
       const off = s.fixed + (s.name === 'front' || s.name === 'right' ? out : -out);
       const mk = (cx2, cz2, ww, cc) => {
         const center = s.axis === 'x' ? [cx2, yMid, off] : [off, yMid, cz2];
@@ -395,6 +427,17 @@ export function addMasonryTower(mesh, rnd, { cx = 0, cz = 0, halfX, halfZ = half
     const darken = darkenFn ? darkenFn(y + h / 2) : 0;
     addMasonryCourse(mesh, rnd, { cx, cz, halfX, halfZ, y, courseH: h, wallT, quoin, blocks, bevelled, skip: skipFn ? (side, ym, k) => skipFn(side, ym, k) || (skip ? skip(side, ym, k) : false) : skip, darken, quoinCol, skipQuoins: quoinSkip ? quoinSkip(y + h / 2) : false, quoinBevel, splitChance });
     n += 1;
+  }
+  // dark mortar backing shell just inside the outer block faces so the widened joints read as
+  // deep shadow lines (and the hollow shaft never shows sky through a gap). LOD0 only.
+  {
+    const bh = y1 - y0, my = (y0 + y1) / 2;
+    const bc = mixc(P.mortar, P.stoneDark, 0.55);
+    const gapOut = 0.02;
+    addBox(mesh, { center: [cx, my, cz + halfZ - wallT + gapOut], size: [2 * halfX - 0.1, bh, 0.07], bevel: 0, color: bc });
+    addBox(mesh, { center: [cx, my, cz - halfZ + wallT - gapOut], size: [2 * halfX - 0.1, bh, 0.07], bevel: 0, color: scalec(bc, 0.88) });
+    addBox(mesh, { center: [cx + halfX - wallT + gapOut, my, cz], size: [0.07, bh, 2 * halfZ - 0.1], bevel: 0, color: scalec(bc, 0.94) });
+    addBox(mesh, { center: [cx - halfX + wallT - gapOut, my, cz], size: [0.07, bh, 2 * halfZ - 0.1], bevel: 0, color: scalec(bc, 0.82) });
   }
   return n;
 }
@@ -679,6 +722,93 @@ export function addRectPlinth(mesh, rnd, { x0, x1, z0, z1, h = 0.42, skip = null
   return count;
 }
 
+// ─── destroyed-state authored rubble: ragged ruin walls + collapsed slate roof sheets ──────
+/**
+ * Ragged surviving masonry wall run (destroyed states): staggered courses with a broken top
+ * profile and soot-darkened cap stones. Runs along the longer of X/Z between (x0,z0)-(x1,z1).
+ */
+export function addRuinWall(mesh, rnd, { x0, x1, z0, z1, y0 = 0, hMin = 0.45, hMax = 1.9, darken = 0.35, wallT = 0.42, col = null, seed = 0, blockL = 0.74, courseH = 0.38 }) {
+  const dx = x1 - x0, dz = z1 - z0, len = Math.hypot(dx, dz) || 1;
+  const alongX = Math.abs(dx) >= Math.abs(dz);
+  const n = Math.max(2, Math.round(len / blockL));
+  const bl = len / n;
+  const baseCol = col ?? mixc(P.stone[1], P.stone[0], 0.45);
+  for (let i = 0; i < n; i += 1) {
+    const t = (i + 0.5) / n;
+    const px = x0 + dx * t, pz = z0 + dz * t;
+    const edge = Math.min(t, 1 - t) * 2;
+    const h = hMin + (hMax - hMin) * (0.3 + 0.55 * hash3(px * 1.7 + seed, 2.2, pz * 1.7)) * (0.5 + 0.5 * edge);
+    const nC = Math.max(1, Math.round(h / courseH));
+    const ch = h / nC;
+    for (let k = 0; k < nC; k += 1) {
+      const y = y0 + ch * (k + 0.5);
+      const w = bl * (0.86 + rnd() * 0.16) - 0.045;
+      const d = wallT * (0.9 + rnd() * 0.16);
+      const off = (rnd() - 0.5) * 0.055;
+      const raw = vary(baseCol, rnd, 0.18);
+      const c = k === nC - 1 ? mixc(raw, mixc(P.soot, P.char, 0.4), 0.25 + 0.3 * hash3(px, y, pz)) : raw;
+      const cc = mixc(c, P.char, clamp01(darken) * 0.62);
+      const jit = [(rnd() - 0.5) * 3, (rnd() - 0.5) * 5, (rnd() - 0.5) * 3];
+      if (alongX) {
+        addBox(mesh, { center: [px + (rnd() - 0.5) * 0.05, y, pz + off], size: [w, ch * 0.86, d], bevel: 0.026, color: faceTones(cc, 1.06, 0.6), edgeColor: scalec(cc, 1.12), basis: eulerBasis(jit) });
+      } else {
+        addBox(mesh, { center: [px + off, y, pz + (rnd() - 0.5) * 0.05], size: [d, ch * 0.86, w], bevel: 0.026, color: faceTones(cc, 1.06, 0.6), edgeColor: scalec(cc, 1.12), basis: eulerBasis(jit) });
+      }
+    }
+    if (rnd() < 0.42) {
+      addStone(mesh, rnd, { center: [px + (rnd() - 0.5) * 0.12, y0 + h + 0.06, pz + (rnd() - 0.5) * 0.12], size: [bl * 0.32, 0.17, wallT * 0.5], rotY: rnd() * 70, tiltX: (rnd() - 0.5) * 40, tiltZ: (rnd() - 0.5) * 40, darken: darken + 0.3, bevel: 0.02 });
+    }
+  }
+}
+/**
+ * Collapsed roof sheet lying on the rubble: overlapping slate tiles on a sagging tilted plane
+ * with exposed charred rafters/battens. Low edge rests on the ground, high edge props on rubble.
+ */
+export function addSlateHeap(mesh, rnd, { cx = 0, cz = 0, w = 1.9, d = 2.2, yaw = 0, rise = 0.85, yLow = 0.1, rows = 5, cols = 5, seed = 0, moss = 0.16, soot = 0.35 }) {
+  const bp = eulerBasis([0, yaw, 0]);
+  const pitch = Math.atan2(rise, w);
+  const cp = Math.cos(pitch), sp = Math.sin(pitch);
+  const U = [bp[0][0] * cp, sp, bp[0][2] * cp];        // up-slope direction
+  const V = [bp[2][0], 0, bp[2][2]];                  // along ridge
+  const N = vnorm(vcross(V, U));                      // plane normal (up)
+  const ox = cx - bp[0][0] * (w / 2) * cp, oz = cz - bp[0][2] * (w / 2) * cp;
+  const O = [ox, yLow, oz];
+  const at = (u, v, lift = 0) => vadd(O, vadd(vmul(U, u), vadd(vmul(V, v - d / 2), vmul(N, lift))));
+  const du = (w / rows) * 1.18, dv = (d / cols) * 1.2;
+  const basis = [U, N, V];
+  for (let i = 0; i < rows; i += 1) for (let j = 0; j < cols; j += 1) {
+    const u = (i + 0.5) * (w / rows), v = (j + 0.5) * (d / cols);
+    const h = hash3(i * 1.7 + seed, j * 2.3 + 0.5, seed * 0.7 + 3);
+    // torn outline: skip corner tiles so the sheet has a ragged footprint
+    const corner = (i === 0 || i === rows - 1) && (j === 0 || j === cols - 1);
+    if ((corner && h < 0.7) || h < 0.05) continue;
+    const tH = hash3(Math.floor(u * 2.6 + seed), Math.floor(v * 2.6), 4.2);
+    let c = mixc(P.slateDark, P.slate, 0.35 + 0.55 * tH);
+    c = mixc(c, P.slateLight, 0.14 + 0.26 * h);
+    if (hash3(Math.floor(u * 1.3), Math.floor(v * 1.3), 9.1 + seed) < moss) c = mixc(c, P.slateMoss, 0.4);
+    c = mixc(c, P.soot, soot * (0.2 + 0.5 * (1 - i / rows)));
+    c = scalec(c, 0.86 + 0.26 * h);
+    addBox(mesh, { center: at(u + (rnd() - 0.5) * 0.04, v + (rnd() - 0.5) * 0.05, 0.05 + 0.045 * (i % 2)), size: [du, 0.06, dv], bevel: 0, color: faceTones(c, 1.22, 0.62), basis });
+  }
+  if (LOD1) return;
+  // exposed charred battens under the tiles + a snapped ridge pole
+  const bat = mixc(P.timberDark, P.char, 0.65);
+  for (const uf of [0.18, 0.52, 0.86]) {
+    const a = at(w * uf, 0.05, -0.055), b = at(w * uf, d - 0.05, -0.055);
+    addBeam(mesh, { from: a, to: b, width: 0.085, height: 0.085, bevel: 0.012, color: vary(bat, rnd, 0.08) });
+  }
+  addBeam(mesh, { from: at(w + 0.1, -0.1, 0.02), to: at(w + 0.72, -0.42, 0.3), width: 0.14, height: 0.16, bevel: 0.02, color: bat });
+  addSpike(mesh, { at: at(w + 0.72, -0.42, 0.3), dir: [U[0] * 0.8, 0.25, U[2] * 0.8], len: 0.3, r: 0.065, sides: 4, color: mixc(P.charMid, P.soot, 0.3) });
+  // a few loose tiles scattered off the low edge
+  for (let k = 0; k < 5; k += 1) {
+    const u = 0.12 + rnd() * 0.45, v = -0.25 - rnd() * 0.5;
+    const p = at(u, v, 0.03);
+    p[1] = Math.max(0.04, p[1] - 0.12);
+    const c = mixc(mixc(P.slateDark, P.slate, 0.3 + rnd() * 0.5), P.soot, 0.3);
+    addBox(mesh, { center: p, size: [0.34 + rnd() * 0.1, 0.05, 0.3 + rnd() * 0.1], bevel: 0, color: c, basis: eulerBasis([(rnd() - 0.5) * 16, yaw + (rnd() - 0.5) * 60, (rnd() - 0.5) * 16]) });
+  }
+}
+
 // ─── far-LOD slab roof (cheap stand-in for the 4-5k-tri kit tiled roofs) ────────────────────
 export function addSlabRoof(mesh, { cx = 0, yRidge, yEave, xEave, z0, z1, col = P.slate, colDark = P.slateDark, sides = 'both', thick = 0.24 }) {
   const dx = xEave, dy = yEave - yRidge;            // eave relative to ridge
@@ -722,24 +852,26 @@ export function addBelfry(mesh, rnd, { cx = 0, cz, half, y0, y1, bellS = 1.25, s
         const off = sgn * (inner - 0.14);
         addBox(mesh, { center: [px + tx * off, y1 - 0.56, pz + tz * off], size: [0.24, 0.24, 0.46], bevel: 0.03, color: scalec(P.stone[1], 0.95), basis });
       }
-      // true pointed arch: two raking voussoir beams + keystone over the opening
-      const spring = y1 - 0.78, apex = y1 - 0.44;
+      // true pointed arch: two pale raking voussoir beams (broad, proud of the face) + keystone
+      const spring = y1 - 0.80, apex = y1 - 0.46;
+      const vc = () => vary(mixc(P.stoneLight, P.stone[2], 0.35), rnd, 0.07);
       for (const sgn of [-1, 1]) {
-        addBeam(mesh, { from: [px + tx * sgn * (inner - 0.02), spring, pz + tz * sgn * (inner - 0.02)], to: [px, apex, pz], width: 0.15, height: 0.34, bevel: 0, color: vary(mixc(P.stone[2], P.stoneLight, 0.3), rnd, 0.06), up: [0, 0, 1].map((_, k) => basis[k][2]) });
+        addBeam(mesh, { from: [px + tx * sgn * (inner + 0.02), spring, pz + tz * sgn * (inner + 0.02)], to: [px, apex, pz], width: 0.2, height: 0.42, bevel: 0, color: vc(), up: [0, 0, 1].map((_, k) => basis[k][2]) });
+        // shadowed inner order under the voussoir so the arch reads with depth
+        addBeam(mesh, { from: [px + tx * sgn * (inner - 0.08), spring - 0.02, pz + tz * sgn * (inner - 0.08) - s.dx * 0.06], to: [px, apex - 0.05, pz - s.dz * 0.06], width: 0.09, height: 0.26, bevel: 0, color: mixc(P.stone[1], P.char, 0.35), up: [0, 0, 1].map((_, k) => basis[k][2]) });
       }
-      addBox(mesh, { center: [px, apex + 0.02, pz], size: [0.2, 0.24, 0.4], bevel: 0, color: vary(P.stoneLight, rnd, 0.05), basis });
+      addBox(mesh, { center: [px, apex + 0.03, pz], size: [0.24, 0.28, 0.46], bevel: 0, color: vary(P.stoneLight, rnd, 0.05), edgeColor: P.stoneLight, basis });
       // dark interior backing so the bell silhouette pops against shadow, not sky
       const bk = 0.34;
       mesh.quad([px - tx * inner - s.dx * bk, y0 + 0.6, pz - tz * inner - s.dz * bk], [px + tx * inner - s.dx * bk, y0 + 0.6, pz + tz * inner - s.dz * bk], [px + tx * inner - s.dx * bk, y1 - 0.4, pz + tz * inner - s.dz * bk], [px - tx * inner - s.dx * bk, y1 - 0.4, pz - tz * inner - s.dz * bk], mixc(P.soot, P.char, 0.45));
     }
-    // louvre slats: two, low in the opening so the bell + arch read above them
-    for (let k = 0; k < 2; k += 1) {
-      if (damage > 0.3 && (s.name === 'left' || (damage > 0.6 && s.name === 'right')) && k === 1) continue;
-      addBox(mesh, { center: [px - s.dx * 0.05, y0 + 0.92 + k * 0.42, pz - s.dz * 0.05], size: [span - 0.04, 0.07, 0.38], bevel: 0.02, color: vary(P.timberDark, rnd, 0.08), basis: eulerBasis([-32, s.rotY, 0]) });
+    // single louvre slat low in the opening so the bell + arch read cleanly above it
+    if (!(damage > 0.3 && s.name === 'left')) {
+      addBox(mesh, { center: [px - s.dx * 0.05, y0 + 0.86, pz - s.dz * 0.05], size: [span - 0.04, 0.075, 0.38], bevel: 0.02, color: vary(P.timberDark, rnd, 0.08), basis: eulerBasis([-32, s.rotY, 0]) });
     }
   }
   if (bell) {
-    const hb = y0 + bH - 0.72;
+    const hb = y0 + bH - 0.56;
     if (damage < 0.9) {
       addBeam(mesh, { from: [cx - inner - 0.1, hb, cz], to: [cx + inner + 0.1, hb, cz], width: 0.2, height: 0.24, bevel: 0.03, color: P.timberDark, up: [0, 0, 1] });
       addBeam(mesh, { from: [cx, hb + 0.12, cz - inner - 0.1], to: [cx, hb + 0.12, cz + inner + 0.1], width: 0.18, height: 0.2, bevel: 0.03, color: P.timber, up: [1, 0, 0] });

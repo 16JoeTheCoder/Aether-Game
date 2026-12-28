@@ -15,6 +15,7 @@ import {
   addLathe, addStone, addLancet, addPew, addAltar, addBanner, addCandle, addLadder, addScaffoldX, addScaffoldZ,
   addSiteStacks, addRectPlinth, addSlabRoof, addMasonryTower, addStringCourse, addButtress, addBelfry, addTowerTop,
   addKit, kitTris, addMesh, faithKitColor, scorchAt, addAtticShade, addWeatherStreaks, addSpireBreakFaces,
+  addRuinWall, addSlateHeap,
   clamp01, smooth, pick, vary, hex, mixc, scalec, hash3, rng, eulerBasis, vadd, vsub, vmul, vlen, DEG, setLod1, runBuilding, getLod1,
 } from './lib_faith.mjs';
 import { mulBasis } from './lib_gate.mjs';
@@ -53,14 +54,14 @@ const NAVE_WALLS = [
 // ─────────────────────────────────────────────────────────────────────────────────────────────
 // small helpers specific to the church
 // ─────────────────────────────────────────────────────────────────────────────────────────────
-function addNaveFloor(mesh, rnd, { skip = null } = {}) {
+function addNaveFloor(mesh, rnd, { skip = null, darken = 0, soot = 0 } = {}) {
   for (let i = 0; i < 3; i += 1) for (let j = 0; j < 5; j += 1) {
     const x = -2 + i * 2, z = -4 + j * 2;
     if (skip && skip(x, z)) continue;
-    addKit(mesh, 'Floor_Brick', { x, y: floorY + 0.004, z }, { colorFn: (col, mat, c) => mixc(scalec(col, 0.66), P.stoneDark, 0.35) });
+    addKit(mesh, 'Floor_Brick', { x, y: floorY + 0.004, z }, { colorFn: (col, mat, c) => mixc(mixc(scalec(col, 0.66 - darken * 0.28), P.stoneDark, 0.35), P.char, soot) });
   }
   // tower vestibule floor (two brick slabs clipped inside the tower shell)
-  for (const z of [TW.cz - 0.85, TW.cz + 0.85]) addKit(mesh, 'Floor_Brick', { x: 0, y: floorY + 0.004, z }, { colorFn: (col, mat, c) => mixc(scalec(col, 0.62), P.stoneDark, 0.4) });
+  for (const z of [TW.cz - 0.85, TW.cz + 0.85]) addKit(mesh, 'Floor_Brick', { x: 0, y: floorY + 0.004, z }, { colorFn: (col, mat, c) => mixc(mixc(scalec(col, 0.62 - darken * 0.28), P.stoneDark, 0.4), P.char, soot) });
 }
 function kitWall(mesh, tint, w, { filter = null, lod = 'full', lodH = null, darken = 0 } = {}) {
   if (getLod1()) {
@@ -239,7 +240,7 @@ function buildIntact() {
   addRoseWindow(mesh, { x: 0, y: 10.45, z: frontZ + 0.03, rotY: 0, r: 0.68, seed: 3 });
   addTowerLantern(mesh, 1.18, floorY + 2.1, frontZ + 0.03);
   // belfry + spire + cross
-  addBelfry(mesh, rnd, { cz: TW.cz, half: TW.hx, y0: TW.shaftTop, y1: TW.belfryTop, bellS: 1.42 });
+  addBelfry(mesh, rnd, { cz: TW.cz, half: TW.hx, y0: TW.shaftTop, y1: TW.belfryTop, bellS: 1.62 });
   addTowerTop(mesh, rnd, { cz: TW.cz, half: TW.hx, yTop: TW.belfryTop, spireHalf: TW.spireHalf, spireH: TW.spireH, crossH: 1.9, spireRows: 9 });
 
   // banners on the facade beyond the tower
@@ -333,6 +334,11 @@ function buildDamaged() {
     addKit(mesh, 'Roof_Front_Brick6', { x: 0, y: wallTop, z: halfD }, { colorFn: tint });
   }
   addAtticShade(mesh, { x0: -halfW + 0.1, x1: halfW - 0.1, z0: -halfD + 0.1, z1: TW.cz - TW.hx, y: wallTop + 0.12, col: hex('#1f1814') });
+  if (getLod1()) {
+    // far LOD: dark torn roof hole + scorched right slope so damaged reads apart from intact
+    addBox(mesh, { center: [1.7, roofY(1.7) + 0.08, -1.6], size: [1.7, 0.06, 2.1], bevel: 0, color: mixc(P.soot, P.char, 0.4), basis: eulerBasis([0, 0, -Math.atan2(ridgeTop - (wallTop - 0.78), 4.12) / DEG]) });
+    addBox(mesh, { center: [1.75, roofY(1.75) - 0.02, 0.9], size: [1.6, 0.04, 2.2], bevel: 0, color: mixc(P.soot, P.stoneDark, 0.5), basis: eulerBasis([0, 0, -Math.atan2(ridgeTop - (wallTop - 0.78), 4.12) / DEG]) });
+  }
   // charred cross-beams under the opened roof so the hole reads as a burnt attic, not a flat void
   if (!getLod1()) for (const [z, x0, x1] of [[-2.4, -2.2, 1.6], [-1.0, -1.8, 2.0], [0.4, -2.4, 1.2]]) {
     addBeam(mesh, { from: [x0, wallTop + 0.2, z], to: [x1, wallTop + 0.34, z + 0.3], width: 0.12, height: 0.15, bevel: 0.02, color: mixc(P.timberDark, P.char, 0.7) });
@@ -366,7 +372,7 @@ function buildDamaged() {
   addLancet(mesh, { x: TW.hx + 0.035, y: 6.25, z: TW.cz, rotY: 90, w: 0.92, h: 2.5, rows: 4, cols: 2, glow: 0.5, seed: 53, broken: 0.75 });
   addRoseWindow(mesh, { x: 0, y: 10.45, z: frontZ + 0.03, rotY: 0, r: 0.68, seed: 3 });
   addTowerLantern(mesh, 1.18, floorY + 2.1, frontZ + 0.03);
-  addBelfry(mesh, rnd, { cz: TW.cz, half: TW.hx, y0: TW.shaftTop, y1: TW.belfryTop, bellS: 1.42, damage: 0.55 });
+  addBelfry(mesh, rnd, { cz: TW.cz, half: TW.hx, y0: TW.shaftTop, y1: TW.belfryTop, bellS: 1.62, damage: 0.55 });
   addTowerTop(mesh, rnd, { cz: TW.cz, half: TW.hx, yTop: TW.belfryTop, spireHalf: TW.spireHalf, spireH: TW.spireH, crossH: 1.9, spireRows: 9 });
 
   // exposed charred rafters in the roof hole
@@ -436,30 +442,30 @@ function buildDamaged() {
 function buildDestroyed() {
   const mesh = new ColourMesh();
   const rnd = rng(1303);
-  const tint = faithKitColor((col, mat, c) => {
-    const soot = 0.5 + 0.32 * hash3(c[0] * 1.9, c[1] * 1.4, c[2] * 1.9);
-    let out = mixc(scalec(col, 0.78), P.char, clamp01(soot) * 0.8);
-    // scorch intensifies at the SAME centres as the damaged state (wall breach, tower hit, roof hole)
-    out = scorchAt([-halfW - 0.05, floorY + 1.3, 0.0], 2.6, 0.9)(out, mat, c);
-    out = scorchAt([TW.hx + 0.2, 4.4, TW.cz - 0.4], 2.4, 0.85)(out, mat, c);
-    out = scorchAt([1.7, 1.1, -1.7], 2.6, 0.8)(out, mat, c);
-    return out;
-  });
-  const stubH = (x, z) => 0.66 + 0.44 * hash3(x * 1.7 + 3, 2.2, z * 1.7) + 0.32 * hash3(x * 4.3, 5.1, z * 4.3) + 0.55 * smooth(-1.0, -5.0, z);
-  // surviving wall stubs (kit panels cut by a noisy height field)
-  const stubPanels = [
-    { w: NAVE_WALLS[10], extra: 0.5 }, { w: NAVE_WALLS[11], extra: 0.25 }, { w: NAVE_WALLS[12], extra: 0.4 },
-    { w: NAVE_WALLS[5], extra: 0.4 }, { w: NAVE_WALLS[6], extra: 0.1 }, { w: NAVE_WALLS[7], extra: -0.2 }, { w: NAVE_WALLS[8], extra: -0.15 },
-    { w: NAVE_WALLS[3], extra: 0.0 }, { w: NAVE_WALLS[13], extra: -0.2 }, { w: NAVE_WALLS[14], extra: -0.25 },
-  ];
-  const wallCut = (c, extra) => c[1] < floorY + stubH(c[0], c[2]) + extra;
-  for (const s of stubPanels) {
-    if (getLod1()) { kitWall(mesh, tint, s.w, { lod: s.w.side === 'right' || s.w.side === 'front' ? 'skip' : 'low', lodH: 1.0, darken: 0.6 }); continue; }
-    kitWall(mesh, tint, s.w, { filter: (c) => wallCut(c, s.extra) });
+  // ── surviving ruin walls: ragged masonry stubs (no filtered kit triangles -> no cream sails)
+  if (getLod1()) {
+    const sc = mixc(P.stone[1], P.char, 0.55);
+    addBox(mesh, { center: [0, 1.0, -5.0], size: [5.9, 1.9, 0.44], bevel: 0, color: sc });
+    addBox(mesh, { center: [-2.95, 0.65, -2.7], size: [0.42, 1.3, 4.4], bevel: 0, color: scalec(sc, 0.92) });
+    addBox(mesh, { center: [2.95, 0.45, 1.9], size: [0.42, 0.9, 2.4], bevel: 0, color: scalec(sc, 0.88) });
+    addBox(mesh, { center: [2.1, 0.35, 4.95], size: [1.7, 0.7, 0.42], bevel: 0, color: scalec(sc, 0.86) });
+    addBox(mesh, { center: [-1.2, 0.45, -2.6], size: [2.2, 2.0, 2.9], bevel: 0, color: P.slateDark, basis: eulerBasis([10, -25, 22]) });
+    addBox(mesh, { center: [1.8, 0.3, 1.0], size: [1.4, 1.0, 1.8], bevel: 0, color: scalec(P.slateDark, 0.9), basis: eulerBasis([8, 35, 16]) });
+  } else {
+    addRuinWall(mesh, rnd, { x0: -3.0, x1: 3.0, z0: -5.0, z1: -5.0, hMin: 0.85, hMax: 2.15, wallT: 0.44, darken: 0.45, seed: 3.1 });
+    addRuinWall(mesh, rnd, { x0: -3.0, x1: -3.0, z0: -4.85, z1: -0.35, hMin: 0.55, hMax: 1.65, wallT: 0.44, darken: 0.42, seed: 7.7 });
+    addRuinWall(mesh, rnd, { x0: 3.0, x1: 3.0, z0: 0.55, z1: 3.1, hMin: 0.4, hMax: 1.05, wallT: 0.44, darken: 0.5, seed: 5.2 });
+    addRuinWall(mesh, rnd, { x0: 1.05, x1: 3.0, z0: 4.95, z1: 4.95, hMin: 0.35, hMax: 0.85, wallT: 0.44, darken: 0.52, seed: 9.4 });
+    // charred timber studs still standing in the wall breaks + splinters
+    const charCol = () => mixc(vary(P.timberDark, rnd, 0.06), P.char, 0.78);
+    for (const [x, z, h, lean, lz] of [[-2.98, -0.15, 2.1, 4, -2.5], [-2.9, -4.85, 2.35, -3, 3], [2.95, 0.32, 1.45, 2, 4], [0.9, 4.92, 1.3, -4, -2.5]]) {
+      addBox(mesh, { center: [x, floorY + h / 2, z], size: [0.22, h, 0.22], bevel: 0.03, color: charCol(), basis: eulerBasis([lean, 0, lz]) });
+      addSpike(mesh, { at: [x, floorY + h, z], dir: [lean * 0.02, 1, -lz * 0.02], len: 0.34, r: 0.085, sides: 5, color: P.charMid, phase: rnd() });
+    }
   }
   // surviving interior floor patches
-  addNaveFloor(mesh, rnd, { skip: (x, z) => z > -2 && (x > 0 || z > 1.5) });
-  // broken tower stump: ragged top between y 3.6 and 5.6
+  addNaveFloor(mesh, rnd, { skip: (x, z) => x > -0.5 || z > -1.5, darken: 0.5, soot: 0.35 });
+  // broken tower stump: ragged top between y 3.5 and 5.6 (soot rising toward the break)
   const stumpSkip = (side, ym, k) => {
     const n = hash3(ym * 2.7 + k * 1.9, side.length * 3.1, ym * 0.7);
     const top = 3.5 + 1.9 * hash3(k * 3.3 + side.length, 0.8, 2.4);
@@ -467,69 +473,54 @@ function buildDestroyed() {
     if (ym > 2.6 && n > 0.82) return true;
     return false;
   };
-  const towerDark = (y) => 0.25 + 0.4 * smooth(1.5, 5.0, y);
+  const towerDark = (y) => 0.25 + 0.42 * smooth(1.5, 5.0, y);
   addMasonryTower(mesh, rnd, { cz: TW.cz, halfX: TW.hx, y0: floorY, y1: 5.72, courseH: 0.44, wallT: 0.44, quoin: 0.46, blocks: 2, quoinBevel: true, darkenFn: towerDark, skip: stumpSkip });
-  // jagged splinters on top of the stump
+  if (getLod1()) {
+    for (const [dx2, dz2, hh] of [[-1.0, -1.2, 1.5], [0.6, -1.0, 1.0], [1.1, 0.7, 1.3], [-0.5, 1.2, 0.8]]) {
+      addBox(mesh, { center: [dx2, 5.72 + hh / 2 - 0.3, TW.cz + dz2], size: [1.15, hh, 1.15], bevel: 0, color: mixc(P.stone[2], P.char, 0.35), basis: eulerBasis([(rnd() - 0.5) * 8, rnd() * 30, (rnd() - 0.5) * 8]) });
+    }
+  }
   if (!getLod1()) for (let i = 0; i < 7; i += 1) {
     const a = (i / 7) * Math.PI * 2 + 0.4, rr = 1.45;
     const x = Math.cos(a) * rr, z = TW.cz + Math.sin(a) * rr;
-    addStone(mesh, rnd, { center: [x, 5.35 + rnd() * 0.45, z], size: [0.55, 0.5 + rnd() * 0.3, 0.42], darken: 0.5 + rnd() * 0.3, rotY: rnd() * 60, tiltX: (rnd() - 0.5) * 26, tiltZ: (rnd() - 0.5) * 26 });
+    addStone(mesh, rnd, { center: [x, 5.35 + rnd() * 0.45, z], size: [0.55, 0.5 + rnd() * 0.3, 0.42], darken: 0.55 + rnd() * 0.3, rotY: rnd() * 60, tiltX: (rnd() - 0.5) * 26, tiltZ: (rnd() - 0.5) * 26 });
   }
-  // broken spire: lower segment on its side resting against the stump, east side
+  // broken spire: lower burst section on its side against the stump, upper section fallen further east
   {
     const seg = new ColourMesh();
-    addSpire(seg, { x: 0, z: 0, y0: 0, baseHalf: 1.72, topHalf: 0.82, height: 2.25, rows: 5, col: P.slate, colDark: P.slateDark, colLight: P.slateLight, rnd: rng(77), ribs: true, apex: false });
-    const ang = -82 * DEG, c = Math.cos(ang), s = Math.sin(ang);
+    addSpire(seg, { x: 0, z: 0, y0: 0, baseHalf: 1.72, topHalf: 0.82, height: 2.25, rows: 9, col: P.slate, colDark: P.slateDark, colLight: P.slateLight, rnd: rng(77), ribs: false, apex: false });
+    // lies down-slope along +X so BOTH the wide broken base and narrow top rest on ground/rubble
+    const ang = -116 * DEG, c = Math.cos(ang), s = Math.sin(ang);
     const fn = (p) => {
       const x1 = p[0] * c - p[1] * s, y1 = p[0] * s + p[1] * c;
-      return [2.15 + x1, Math.max(0.06, 1.62 + y1), 5.85 + p[2]];
+      return [2.15 + x1, Math.max(0.02, 1.78 + y1), 5.85 + p[2]];
     };
-    addMesh(mesh, seg, fn, (t, k) => mixc(t.c[k], mixc(P.soot, P.char, hash3(t.v[0][0], t.v[0][1], t.v[0][2])), 0.3));
-    // torn break faces + dark inner shell so the snapped section reads as a broken hollow shell
+    addMesh(mesh, seg, fn, (t, k) => mixc(t.c[k], mixc(P.soot, P.char, hash3(t.v[0][0], t.v[0][1], t.v[0][2])), 0.16 + 0.14 * hash3(t.v[0][2] * 1.7, 2.1, 0.5)));
     addSpireBreakFaces(mesh, fn, { baseHalf: 1.72, topHalf: 0.82, height: 2.25, rnd: rng(770) });
-    // upper segment lying further east (proper -90 deg roll: axis along +X, section in Y/Z)
     const seg2 = new ColourMesh();
-    addSpire(seg2, { x: 0, z: 0, y0: 0, baseHalf: 0.8, topHalf: 0.12, height: 2.4, rows: 5, col: P.slate, colDark: P.slateDark, colLight: P.slateLight, rnd: rng(78), ribs: true, apex: true });
-    const a2 = -90 * DEG, c2 = Math.cos(a2), s2 = Math.sin(a2);
-    const fn2 = (p) => [5.15 + p[0] * c2 - p[1] * s2, Math.max(0.06, 0.72 + p[0] * s2 + p[1] * c2), 6.15 + p[2]];
-    addMesh(mesh, seg2, fn2, (t, k) => mixc(t.c[k], P.soot, 0.25));
+    addSpire(seg2, { x: 0, z: 0, y0: 0, baseHalf: 0.8, topHalf: 0.12, height: 2.4, rows: 8, col: P.slate, colDark: P.slateDark, colLight: P.slateLight, rnd: rng(78), ribs: false, apex: true });
+    const a2 = -106 * DEG, c2 = Math.cos(a2), s2 = Math.sin(a2);
+    const fn2 = (p) => [5.15 + p[0] * c2 - p[1] * s2, Math.max(0.02, 0.85 + p[0] * s2 + p[1] * c2), 6.15 + p[2]];
+    addMesh(mesh, seg2, fn2, (t, k) => mixc(t.c[k], P.soot, 0.14 + 0.14 * hash3(t.v[0][2] * 1.9, 1.3, 0.8)));
     addSpireBreakFaces(mesh, fn2, { baseHalf: 0.8, topHalf: 0.12, height: 2.4, rnd: rng(780), top: false });
   }
   // fallen gold cross + orb on the ground east of the tower
   addDiamond(mesh, [2.6, 0.24, 2.5], 0.2, P.gold, 1.0);
   addCross(mesh, { x: 2.65, y: 0.2, z: 2.35, h: 1.9, w: 0.98, thick: 0.14, color: P.gold, edgeColor: P.goldLight, rot: [84, 38, 0] });
   // fallen bell lying on its side in front of the tower
-  addBell(mesh, { x: -1.15, y: 0.62, z: 7.65, s: 1.3, tilt: [78, 0, 24] });
-  // nave roof remnant: a sagging slate strip on the back-left clinging to the gable
-  {
-    const seg = new ColourMesh();
-    addKit(seg, 'Roof_RoundTiles_6x10', { x: 0, y: 0, z: 0 }, {
-      colorFn: (col, mat, c) => mixc(tint(col, mat, [c[0], c[1] + wallTop, c[2]]), P.char, 0.14 + 0.22 * hash3(c[0] * 3.1, c[1] * 3.1, c[2] * 3.1)),
-      filter: (c) => c[0] < 0.4 && c[2] < -1.8 + 1.3 * hash3(c[0] * 2.1 + 7, c[1] * 2.1, c[2] * 2.1) && c[2] > -5.2 && c[1] < 3.6,
-    });
-    // collapsed, not standing: roll the slope down ~34 deg so it lies as a tilted sheet propped
-    // on the back-left stubs and the rubble mound (eave edge ~1.1 m, ridge edge ~2.4 m)
-    const sag = -34 * DEG, lean = 9 * DEG, drop = -4.05, zPivot = -3.6;
-    const fn = (p) => {
-      const x = p[0], y = p[1], dz = p[2] - zPivot;
-      const X1 = x * Math.cos(sag) - y * Math.sin(sag), Y1 = x * Math.sin(sag) + y * Math.cos(sag);
-      return [X1, Math.max(0.1, wallTop + Y1 * Math.cos(lean) - dz * Math.sin(lean) + drop), Y1 * Math.sin(lean) + dz * Math.cos(lean) + zPivot];
-    };
-    addMesh(mesh, seg, fn);
-    // charred props holding the sheet up off the rubble
-    if (!getLod1()) for (const [px, pz, h] of [[-2.6, -3.3, 1.7], [-0.6, -2.5, 2.1]]) {
-      addBeam(mesh, { from: [px, 0.15, pz], to: [px + 0.3, h, pz + 0.2], width: 0.14, height: 0.17, bevel: 0.022, color: mixc(P.timberDark, P.char, 0.75) });
-    }
-  }
-  // charred beams: fallen ridge pole, leaning rafters, upright splinters
+  addBell(mesh, { x: -1.15, y: 0.62, z: 7.65, s: 1.35, tilt: [78, 0, 24] });
+  // nave roof remnants: collapsed slate sheets lying over the rubble (low edge on the ground)
+  addSlateHeap(mesh, rnd, { cx: -0.45, cz: -2.15, w: 2.9, d: 3.5, yaw: -20, rise: 1.2, yLow: 0.12, rows: getLod1() ? 2 : 7, cols: getLod1() ? 2 : 7, seed: 11, soot: 0.42 });
+  addSlateHeap(mesh, rnd, { cx: 1.6, cz: 0.45, w: 1.8, d: 2.1, yaw: 36, rise: 0.72, yLow: 0.09, rows: getLod1() ? 2 : 5, cols: getLod1() ? 2 : 5, seed: 23, soot: 0.48 });
+  // charred beams: fallen ridge pole, lower rafters, leaning splinters
   if (!getLod1()) {
     const charCol = () => mixc(vary(P.timberDark, rnd, 0.06), P.char, 0.78);
-    for (const [a, b] of [[[-2.2, 0.45, 1.9], [1.4, 1.75, -1.5]], [[-1.9, 1.3, -2.4], [-0.3, 2.7, -0.5]], [[0.9, 0.3, 0.3], [2.3, 1.55, -1.3]], [[-0.5, 0.35, 2.5], [1.35, 1.3, 1.05]], [[-1.4, 0.35, -3.6], [-2.6, 1.5, -2.2]]]) {
+    for (const [a, b] of [[[-2.3, 0.24, 1.2], [1.2, 0.72, 0.55]], [[-1.7, 0.3, -0.4], [0.6, 1.35, -1.5]], [[0.5, 0.22, 2.1], [1.9, 0.9, 1.15]], [[-2.6, 0.2, -1.8], [-0.5, 1.15, -2.6]]]) {
       addBeam(mesh, { from: a, to: b, width: 0.16, height: 0.2, bevel: 0.026, color: charCol() });
     }
-    for (const [x, z, h, lean] of [[-halfW, -0.3, 2.35, [3, -2]], [-halfW + 1.0, -halfD, 2.3, [-2, 4]], [0.4, -halfD, 2.0, [5, -3]]]) {
-      addBox(mesh, { center: [x, floorY + h / 2, z], size: [0.26, h, 0.26], bevel: 0.03, color: charCol(), basis: eulerBasis([lean[0], 0, lean[1]]) });
-      addSpike(mesh, { at: [x, floorY + h, z], dir: [lean[0] * 0.02, 1, -lean[1] * 0.02], len: 0.36, r: 0.09, sides: 5, color: P.charMid, phase: rnd() });
+    for (const [x, z, h, lean] of [[0.9, -3.6, 1.85, [5, -3]], [-0.4, -1.55, 1.65, [-4, 4]]]) {
+      addBeam(mesh, { from: [x, 0.2, z], to: [x + lean[0] * 0.12, h, z + lean[1] * 0.12], width: 0.15, height: 0.18, bevel: 0.024, color: charCol() });
+      addSpike(mesh, { at: [x + lean[0] * 0.12, h, z + lean[1] * 0.12], dir: [lean[0] * 0.06, 1, lean[1] * 0.06], len: 0.32, r: 0.07, sides: 5, color: P.charMid, phase: rnd() });
     }
   }
   // plinth: gapped foundation
@@ -544,9 +535,10 @@ function buildDestroyed() {
       return n > 0.86;
     },
   });
-  // rubble fields
+  // rubble fields: interior heap, fallen spire bed, bell patch, wall-line spills (graded stone + slate tiles)
   addRubblePile(mesh, rnd, { cx: 0.3, cz: -0.9, rx: 2.5, rz: 3.5, count: 38, yMax: 1.25, big: 0.5, small: 0.17, darken: 0.5, tiles: 16 });
-  addRubblePile(mesh, rnd, { cx: 3.6, cz: 5.3, rx: 1.5, rz: 1.9, count: 20, yMax: 0.6, big: 0.42, small: 0.14, darken: 0.4, tiles: 18 });
+  addRubblePile(mesh, rnd, { cx: 3.6, cz: 5.3, rx: 1.5, rz: 1.9, count: 18, yMax: 0.85, big: 0.42, small: 0.14, darken: 0.4, tiles: 16 });
+  addRubblePile(mesh, rnd, { cx: 5.9, cz: 6.1, rx: 1.1, rz: 1.2, count: 11, yMax: 0.4, big: 0.36, small: 0.13, darken: 0.42, tiles: 8 });
   addRubblePile(mesh, rnd, { cx: -1.2, cz: 7.6, rx: 1.2, rz: 0.85, count: 10, yMax: 0.35, big: 0.34, small: 0.13, darken: 0.5, tiles: 5 });
   addRubblePile(mesh, rnd, { cx: -3.6, cz: -2.6, rx: 0.8, rz: 1.8, count: 14, yMax: 0.5, big: 0.36, small: 0.13, darken: 0.4, tiles: 6 });
   addRubblePile(mesh, rnd, { cx: 0.6, cz: 3.9, rx: 1.0, rz: 0.75, count: 8, yMax: 0.3, big: 0.3, small: 0.12, darken: 0.55, tiles: 4 });
@@ -579,6 +571,7 @@ function buildUnderConstruction() {
   addMasonryTower(mesh, rnd, { cz: TW.cz, halfX: TW.hx, y0: floorY, y1: 7.9, courseH: 0.44, wallT: 0.44, quoin: 0.46, blocks: 2, quoinBevel: true });
   addStringCourse(mesh, rnd, { cz: TW.cz, halfX: TW.hx, y: 4.62, h: 0.2, out: 0.14 });
   addStringCourse(mesh, rnd, { cz: TW.cz, halfX: TW.hx, y: 7.82, h: 0.28, out: 0.17 });
+  addBox(mesh, { center: [0, 7.5, TW.cz], size: [2.5, 0.06, 2.5], bevel: 0, color: mixc(P.soot, P.stoneDark, 0.35) });
   // first-floor timber deck inside the tower (visible through the door opening) + door frame only
   addKit(mesh, 'DoorFrame_Round_WoodDark', { x: 0, y: floorY, z: frontZ }, { colorFn: tint });
   // tower scaffolds: front + left side, with planks
@@ -593,7 +586,7 @@ function buildUnderConstruction() {
     addBeam(mesh, { from: [0, 8.35, frontZ + 1.05], to: [0, 8.62, TW.cz - 1.2], width: 0.2, height: 0.24, bevel: 0.03, color: vary(P.timber, rnd, 0.06) });
     addBeam(mesh, { from: [0, 8.5, 3.9], to: [0, 7.92, TW.cz - TW.hx + 0.1], width: 0.16, height: 0.2, bevel: 0.026, color: P.timberDark, up: [0, 0, 1] });
     addBox(mesh, { center: [0, 8.52, TW.cz - 1.1], size: [0.34, 0.34, 0.34], bevel: 0.04, color: P.iron });
-    addBox(mesh, { center: [0, 7.6, TW.cz - 1.1], size: [0.06, 1.85, 0.06], bevel: 0.012, color: P.straw });
+    addBox(mesh, { center: [0, 7.02, TW.cz - 1.1], size: [0.06, 1.62, 0.06], bevel: 0.012, color: P.straw });
     // stone block on a rope sling
     addBox(mesh, { center: [0, 6.6, TW.cz - 1.1], size: [0.62, 0.42, 0.48], bevel: 0.04, color: vary(P.stone[1], rnd, 0.07), edgeColor: P.stoneLight });
   }

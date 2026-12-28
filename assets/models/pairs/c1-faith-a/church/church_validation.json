@@ -41,11 +41,11 @@
     },
     {
       "ok": true,
-      "msg": "church_under_construction: triangles 18989 <= 30000"
+      "msg": "church_under_construction: triangles 19077 <= 30000"
     },
     {
       "ok": true,
-      "msg": "church_under_construction: triangles 18989 >= 4000 (not a placeholder)"
+      "msg": "church_under_construction: triangles 19077 >= 4000 (not a placeholder)"
     },
     {
       "ok": true,
@@ -69,11 +69,11 @@
     },
     {
       "ok": true,
-      "msg": "church_under_construction: far LOD lighter (2660 < 18989)"
+      "msg": "church_under_construction: far LOD lighter (2672 < 19077)"
     },
     {
       "ok": true,
-      "msg": "church_under_construction: far LOD cheap enough (2660 <= 35% / 3500)"
+      "msg": "church_under_construction: far LOD cheap enough (2672 <= 35% / 3500)"
     },
     {
       "ok": true,
@@ -93,7 +93,7 @@
     },
     {
       "ok": true,
-      "msg": "church_under_construction: x-centred on pivot (cx 0.22)"
+      "msg": "church_under_construction: x-centred on pivot (cx 0.13)"
     },
     {
       "ok": true,
@@ -101,7 +101,7 @@
     },
     {
       "ok": true,
-      "msg": "church_under_construction: metadata triangle counts match GLBs (18989/2660)"
+      "msg": "church_under_construction: metadata triangle counts match GLBs (19077/2672)"
     },
     {
       "ok": true,
@@ -113,7 +113,7 @@
     },
     {
       "ok": true,
-      "msg": "church_under_construction: size fits footprint (9.30 x 8.74 x 13.78 m vs 9.6 x 14.6)"
+      "msg": "church_under_construction: size fits footprint (9.08 x 8.74 x 13.78 m vs 9.6 x 14.6)"
     },
     {
       "ok": true,
@@ -157,11 +157,11 @@
     },
     {
       "ok": true,
-      "msg": "church_intact: triangles 28760 <= 30000"
+      "msg": "church_intact: triangles 28776 <= 30000"
     },
     {
       "ok": true,
-      "msg": "church_intact: triangles 28760 >= 4000 (not a placeholder)"
+      "msg": "church_intact: triangles 28776 >= 4000 (not a placeholder)"
     },
     {
       "ok": true,
@@ -185,11 +185,11 @@
     },
     {
       "ok": true,
-      "msg": "church_intact: far LOD lighter (2493 < 28760)"
+      "msg": "church_intact: far LOD lighter (2445 < 28776)"
     },
     {
       "ok": true,
-      "msg": "church_intact: far LOD cheap enough (2493 <= 35% / 3500)"
+      "msg": "church_intact: far LOD cheap enough (2445 <= 35% / 3500)"
     },
     {
       "ok": true,
@@ -217,7 +217,7 @@
     },
     {
       "ok": true,
-      "msg": "church_intact: metadata triangle counts match GLBs (28760/2493)"
+      "msg": "church_intact: metadata triangle counts match GLBs (28776/2445)"
     },
     {
       "ok": true,
@@ -277,11 +277,11 @@
     },
     {
       "ok": true,
-      "msg": "church_damaged: triangles 29358 <= 30000"
+      "msg": "church_damaged: triangles 29332 <= 30000"
     },
     {
       "ok": true,
-      "msg": "church_damaged: triangles 29358 >= 4000 (not a placeholder)"
+      "msg": "church_damaged: triangles 29332 >= 4000 (not a placeholder)"
     },
     {
       "ok": true,
@@ -305,11 +305,11 @@
     },
     {
       "ok": true,
-      "msg": "church_damaged: far LOD lighter (2605 < 29358)"
+      "msg": "church_damaged: far LOD lighter (2585 < 29332)"
     },
     {
       "ok": true,
-      "msg": "church_damaged: far LOD cheap enough (2605 <= 35% / 3500)"
+      "msg": "church_damaged: far LOD cheap enough (2585 <= 35% / 3500)"
     },
     {
       "ok": true,
@@ -329,7 +329,7 @@
     },
     {
       "ok": true,
-      "msg": "church_damaged: metadata triangle counts match GLBs (29358/2605)"
+      "msg": "church_damaged: metadata triangle counts match GLBs (29332/2585)"
     },
     {
       "ok": true,
@@ -385,11 +385,11 @@
     },
     {
       "ok": true,
-      "msg": "church_destroyed: triangles 12569 <= 30000"
+      "msg": "church_destroyed: triangles 16478 <= 30000"
     },
     {
       "ok": true,
-      "msg": "church_destroyed: triangles 12569 >= 4000 (not a placeholder)"
+      "msg": "church_destroyed: triangles 16478 >= 4000 (not a placeholder)"
     },
     {
       "ok": true,
@@ -413,11 +413,11 @@
     },
     {
       "ok": true,
-      "msg": "church_destroyed: far LOD lighter (1870 < 12569)"
+      "msg": "church_destroyed: far LOD lighter (1576 < 16478)"
     },
     {
       "ok": true,
-      "msg": "church_destroyed: far LOD cheap enough (1870 <= 35% / 3500)"
+      "msg": "church_destroyed: far LOD cheap enough (1576 <= 35% / 3500)"
     },
     {
       "ok": true,
@@ -437,11 +437,11 @@
     },
     {
       "ok": true,
-      "msg": "church_destroyed: metadata triangle counts match GLBs (12569/1870)"
+      "msg": "church_destroyed: metadata triangle counts match GLBs (16478/1576)"
     },
     {
       "ok": true,
-      "msg": "church_destroyed: metadata height 6.17 ~ bounds max y 6.17"
+      "msg": "church_destroyed: metadata height 6.04 ~ bounds max y 6.04"
     },
     {
       "ok": true,
@@ -481,7 +481,7 @@
     },
     {
       "ok": true,
-      "msg": "church: intact and under_construction share the pivot (bbox-centre delta 0.77 m <= 0.95)"
+      "msg": "church: intact and under_construction share the pivot (bbox-centre delta 0.68 m <= 0.95)"
     },
     {
       "ok": true,
@@ -586,37 +586,37 @@
   ],
   "stats": {
     "under_construction": {
-      "triangles_lod0": 18989,
-      "triangles_lod1": 2660,
+      "triangles_lod0": 19077,
+      "triangles_lod1": 2672,
       "budget": 30000,
       "materials": 1,
       "roughness": 0.8,
       "primitives": 1,
       "nodes": 1,
       "bounds_min": [
-        -4.432,
+        -4.411,
         0,
         -5.898
       ],
       "bounds_max": [
-        4.872,
+        4.671,
         8.738,
         7.885
       ],
       "size": [
-        9.3,
+        9.08,
         8.74,
         13.78
       ],
       "height": 8.74,
       "colliders": 8,
       "lod1_begin_distance_m": 60,
-      "glb_lod0_kb": 2550.2,
-      "glb_lod1_kb": 168.8
+      "glb_lod0_kb": 2556.6,
+      "glb_lod1_kb": 169.5
     },
     "intact": {
-      "triangles_lod0": 28760,
-      "triangles_lod1": 2493,
+      "triangles_lod0": 28776,
+      "triangles_lod1": 2445,
       "budget": 30000,
       "materials": 1,
       "roughness": 0.8,
@@ -640,66 +640,66 @@
       "height": 22.56,
       "colliders": 12,
       "lod1_begin_distance_m": 60,
-      "glb_lod0_kb": 4049.5,
-      "glb_lod1_kb": 151.7
+      "glb_lod0_kb": 4044.3,
+      "glb_lod1_kb": 148.8
     },
     "damaged": {
-      "triangles_lod0": 29358,
-      "triangles_lod1": 2605,
+      "triangles_lod0": 29332,
+      "triangles_lod1": 2585,
       "budget": 30000,
       "materials": 1,
       "roughness": 0.8,
       "primitives": 1,
       "nodes": 1,
       "bounds_min": [
-        -4.518,
+        -4.35,
         0,
         -6.03
       ],
       "bounds_max": [
-        4.563,
+        4.611,
         22.562,
         7.595
       ],
       "size": [
-        9.08,
+        8.96,
         22.56,
         13.62
       ],
       "height": 22.56,
       "colliders": 14,
       "lod1_begin_distance_m": 60,
-      "glb_lod0_kb": 4146.4,
-      "glb_lod1_kb": 159.6
+      "glb_lod0_kb": 4130.7,
+      "glb_lod1_kb": 158.2
     },
     "destroyed": {
-      "triangles_lod0": 12569,
-      "triangles_lod1": 1870,
+      "triangles_lod0": 16478,
+      "triangles_lod1": 1576,
       "budget": 30000,
       "materials": 1,
       "roughness": 0.8,
       "primitives": 1,
       "nodes": 1,
       "bounds_min": [
-        -4.482,
+        -4.498,
         0,
-        -5.453
+        -5.307
       ],
       "bounds_max": [
-        7.73,
-        6.166,
-        8.52
+        7.63,
+        6.041,
+        8.397
       ],
       "size": [
-        12.21,
-        6.17,
-        13.97
+        12.13,
+        6.04,
+        13.7
       ],
-      "height": 6.17,
+      "height": 6.04,
       "colliders": 6,
       "lod1_begin_distance_m": 60,
-      "glb_lod0_kb": 1716.9,
-      "glb_lod1_kb": 129.3
+      "glb_lod0_kb": 2208.6,
+      "glb_lod1_kb": 100.5
     }
   }
 }

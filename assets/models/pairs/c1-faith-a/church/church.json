@@ -45,21 +45,21 @@
       "glb_lod0": "res://assets/models/pairs/c1-faith-a/church/church_under_construction_lod0.glb",
       "glb_lod1": "res://assets/models/pairs/c1-faith-a/church/church_under_construction_lod1.glb",
       "lod1_begin_distance_m": 60,
-      "triangles_lod0": 18989,
-      "triangles_lod1": 2660,
+      "triangles_lod0": 19077,
+      "triangles_lod1": 2672,
       "budget": 30000,
       "bounds_min": [
-        -4.432,
+        -4.411,
         0,
         -5.898
       ],
       "bounds_max": [
-        4.872,
+        4.671,
         8.738,
         7.885
       ],
       "size": [
-        9.3,
+        9.08,
         8.74,
         13.78
       ],
@@ -176,8 +176,8 @@
       "glb_lod0": "res://assets/models/pairs/c1-faith-a/church/church_intact_lod0.glb",
       "glb_lod1": "res://assets/models/pairs/c1-faith-a/church/church_intact_lod1.glb",
       "lod1_begin_distance_m": 60,
-      "triangles_lod0": 28760,
-      "triangles_lod1": 2493,
+      "triangles_lod0": 28776,
+      "triangles_lod1": 2445,
       "budget": 30000,
       "bounds_min": [
         -5.14,
@@ -359,21 +359,21 @@
       "glb_lod0": "res://assets/models/pairs/c1-faith-a/church/church_damaged_lod0.glb",
       "glb_lod1": "res://assets/models/pairs/c1-faith-a/church/church_damaged_lod1.glb",
       "lod1_begin_distance_m": 60,
-      "triangles_lod0": 29358,
-      "triangles_lod1": 2605,
+      "triangles_lod0": 29332,
+      "triangles_lod1": 2585,
       "budget": 30000,
       "bounds_min": [
-        -4.518,
+        -4.35,
         0,
         -6.03
       ],
       "bounds_max": [
-        4.563,
+        4.611,
         22.562,
         7.595
       ],
       "size": [
-        9.08,
+        8.96,
         22.56,
         13.62
       ],
@@ -568,25 +568,25 @@
       "glb_lod0": "res://assets/models/pairs/c1-faith-a/church/church_destroyed_lod0.glb",
       "glb_lod1": "res://assets/models/pairs/c1-faith-a/church/church_destroyed_lod1.glb",
       "lod1_begin_distance_m": 60,
-      "triangles_lod0": 12569,
-      "triangles_lod1": 1870,
+      "triangles_lod0": 16478,
+      "triangles_lod1": 1576,
       "budget": 30000,
       "bounds_min": [
-        -4.482,
+        -4.498,
         0,
-        -5.453
+        -5.307
       ],
       "bounds_max": [
-        7.73,
-        6.166,
-        8.52
+        7.63,
+        6.041,
+        8.397
       ],
       "size": [
-        12.21,
-        6.17,
-        13.97
+        12.13,
+        6.04,
+        13.7
       ],
-      "height": 6.17,
+      "height": 6.04,
       "colliders": [
         {
           "type": "box",
