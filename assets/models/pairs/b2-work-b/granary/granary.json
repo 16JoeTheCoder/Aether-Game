@@ -8,11 +8,11 @@
   "pivot": "ground centre of the footprint",
   "door_direction": "+Z",
   "footprint": {
-    "width": 5.9,
-    "depth": 7.2,
+    "width": 6.2,
+    "depth": 7.1,
     "wall_w": 4,
     "wall_d": 4,
-    "note": "wall centre planes 4.0 x 4.0; roof overhang to x ±2.76, z ±2.8; stairs + landing to z +3.0; stock pallet to x -2.8"
+    "note": "intact bounds 6.20 x 7.10 (x -2.92..+3.28, z -2.79..+4.31): wall centre planes 4.0 x 4.0, roof eaves x ±2.76, z ±2.79, stairs to z +3.0 + grain spill, stock pallet/pots to x -2.92, barrels to x +3.01"
   },
   "region_tag": "temperate_village",
   "material": "one shared white PBR vertex-colour material (roughness 0.8, metallic 0)",
@@ -140,7 +140,7 @@
       "glb_lod0": "res://assets/models/pairs/b2-work-b/granary/granary_intact_lod0.glb",
       "glb_lod1": "res://assets/models/pairs/b2-work-b/granary/granary_intact_lod1.glb",
       "lod1_begin_distance_m": 45,
-      "triangles_lod0": 14631,
+      "triangles_lod0": 14599,
       "triangles_lod1": 3937,
       "bounds_min": [
         -2.918,
@@ -458,5 +458,105 @@
     "swap": "LOD1 node visibility_range_begin in the .tscn"
   },
   "palette_note": "warm plaster + uneven brick, heavy timber frame on pale stone piers, clay tile roof with ridge cupola, golden wheat/grain + burlap accents",
+  "colliders": [
+    {
+      "type": "box",
+      "center": [
+        0,
+        1.97,
+        -2
+      ],
+      "size": [
+        4.5,
+        3.94,
+        0.5
+      ],
+      "note": "back wall"
+    },
+    {
+      "type": "box",
+      "center": [
+        -2,
+        1.97,
+        0.05
+      ],
+      "size": [
+        0.5,
+        3.94,
+        4.4
+      ],
+      "note": "left wall"
+    },
+    {
+      "type": "box",
+      "center": [
+        2,
+        1.97,
+        0.05
+      ],
+      "size": [
+        0.5,
+        3.94,
+        4.4
+      ],
+      "note": "right wall"
+    },
+    {
+      "type": "box",
+      "center": [
+        -0.95,
+        1.97,
+        2
+      ],
+      "size": [
+        2.5,
+        3.94,
+        0.5
+      ],
+      "note": "front-left window bay"
+    },
+    {
+      "type": "box",
+      "center": [
+        1.94,
+        1.97,
+        2
+      ],
+      "size": [
+        0.62,
+        3.94,
+        0.5
+      ],
+      "note": "front-right door jamb (door opening x 0.42..1.58 stays walkable)"
+    },
+    {
+      "type": "box",
+      "center": [
+        1,
+        0.38999999999999996,
+        2.25
+      ],
+      "size": [
+        1.4,
+        0.7799999999999999,
+        0.5
+      ],
+      "note": "stair landing (walkable top at 0.80)"
+    },
+    {
+      "type": "box",
+      "center": [
+        1,
+        0.2,
+        3.15
+      ],
+      "size": [
+        1.36,
+        0.4,
+        1.4
+      ],
+      "note": "stair treads"
+    }
+  ],
   "states_note": "intact: raised storehouse on 8 capped stone piers, timber stairs + rail, full walls + closed door, vented roof cupola, palm of sacks, grain barrels, wheat-sheaf board. under_construction: piers/joists + half deck, 3 built wall panels + studs, roof skeleton + half tile patch, cupola frame, side scaffold, ladder, material stacks. damaged: roof hole front-right + charred rafters, right-front wall bay breached, door swung open, window bay charred, broken stairs (missing treads, bent rail), torn sacks with grain spill, scorched tint. destroyed: toppled piers, broken joists, wall stubs, sagging roof remnant, fallen ridge + cupola pyramid, burst sacks + grain heaps, ash + rubble."
 }

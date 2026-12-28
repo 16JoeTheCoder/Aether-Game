@@ -449,7 +449,7 @@ function buildDestroyed() {
 
 writeAsset({
   assetId: ASSET_ID, title: 'Granary (raised storehouse with vented roof)', kind: 'building', rootBase: 'Granary',
-  footprint: { width: 5.9, depth: 7.2, wall_w: 4.0, wall_d: 4.0, note: 'wall centre planes 4.0 x 4.0; roof overhang to x ±2.76, z ±2.8; stairs + landing to z +3.0; stock pallet to x -2.8' },
+  footprint: { width: 6.2, depth: 7.1, wall_w: 4.0, wall_d: 4.0, note: 'intact bounds 6.20 x 7.10 (x -2.92..+3.28, z -2.79..+4.31): wall centre planes 4.0 x 4.0, roof eaves x ±2.76, z ±2.79, stairs to z +3.0 + grain spill, stock pallet/pots to x -2.92, barrels to x +3.01' },
   doorDirection: '+Z', doorClearance: { x_min: 0.42, x_max: 1.58, z: 2.0, floor_y: floorY, height: 2.36, note: 'door bay centre x=+1.0, reachable by the timber stairs/landing on +Z; opening kept free of colliders' },
   regionTag: 'temperate_village', lod1Begin: 45.0,
   paletteNote: 'warm plaster + uneven brick, heavy timber frame on pale stone piers, clay tile roof with ridge cupola, golden wheat/grain + burlap accents',

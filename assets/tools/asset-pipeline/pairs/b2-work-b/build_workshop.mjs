@@ -459,7 +459,7 @@ function buildUnderConstruction() {
 
 writeAsset({
   assetId: ASSET_ID, title: 'Craftsman workshop (open-fronted shed)', kind: 'building', rootBase: 'Workshop',
-  footprint: { width: 8.6, depth: 8.6, wall_w: 6.0, wall_d: 4.0, note: 'wall centre planes 6.0 x 4.0; awning to z=+3.73, hanging sign to z=+4.3, grindstone/log pile flank to x=±4.35' },
+  footprint: { width: 8.6, depth: 7.1, wall_w: 6.0, wall_d: 4.0, note: 'intact bounds 8.58 x 7.06 (x -4.42..+4.16, z -2.76..+4.30): wall centre planes 6.0 x 4.0, roof eaves z ±2.76, awning to z=+3.73, hanging sign to z=+4.30, grindstone/log pile flank to x -4.42 / +4.16' },
   doorDirection: '+Z', doorClearance: { note: 'no door: open front between the two front posts (x -2.9..+2.9, z=+2.0) above the low side walls; workbench sits inside along the back wall', region: 'front' },
   regionTag: 'temperate_village', lod1Begin: 45.0,
   paletteNote: 'burnt orange / cream / deep green striped awning, warm timber, aged plaster + uneven brick, clay roof tiles; single vertex-colour material',

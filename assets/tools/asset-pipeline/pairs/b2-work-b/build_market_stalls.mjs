@@ -10,7 +10,7 @@
 import {
   P, LOD, ColourMesh, rng, mixc, scalec, clamp01, vary, lerp, hash3, vadd, eulerBasis,
   addBox, addBeam, addBlob, addTube, addLathe, addClothAwning, addValance, addBanner, addSack, addBarrel, addCrate,
-  addProduceHeap, addBasket, addRubblePile, addAshMound, addLantern, addLanternBracket, writeAsset,
+  addProduceHeap, addBasket, addRubblePile, addAshMound, addLantern, addLanternBracket, addBale, writeAsset,
 } from './lib_work.mjs';
 
 const ASSET_ID = 'market_stalls';
@@ -191,8 +191,18 @@ function buildUnderConstruction() {
   for (const s of [-1, 1]) beam(mesh, [2.0 + s * 0.45, 0.02, 1.42], [2.0 + s * 0.32, 0.72, 1.32], 0.06, 0.075, vary(P.timber, rnd, 0.06), [0, 0, 1]);
   addBarrel(mesh, rnd, 3.2, 1.0, { r: 0.26, h: 0.62, rot: 0.3 });
   addSack(mesh, rnd, { x: 4.3, y: 0, z: 0.9, s: 0.85 });
+  // more site dressing: straw bales, folded cloth bolts on a second crate, striped cloth draped over the sawhorse, chalk pad stones
+  addBale(mesh, rnd, { x: 4.25, y: 0, z: -0.35, rotY: 84, w: 0.86, h: 0.46, d: 0.52 });
+  addBale(mesh, rnd, { x: 4.3, y: 0.46, z: -0.32, rotY: 78, w: 0.8, h: 0.42, d: 0.5 });
+  addCrate(mesh, rnd, { x: 1.95, y: 0, z: 0.75, w: 0.56, h: 0.5, d: 0.56, rotY: -8, color: P.plankPale });
+  for (let k = 0; k < 4; k += 1) bx(mesh, 1.95, 0.545 + k * 0.05, 0.75, 0.44 - (k % 2) * 0.06, 0.05, 0.36, STALLS[(k + 1) % 3].stripes[(k * 2) % 6], 0.02, [0, -8 + k * 6, 0]);
+  addClothAwning(mesh, { x0: 1.45, x1: 2.55, z0: 1.22, z1: 1.5, yBack: 0.74, yFront: 0.5, stripes: STALLS[2].stripes, nAcross: 4, nDeep: 2, sag: 0.03, sagZ: 0.02 });
+  for (const [px, pz] of [[-SW, -D], [SW, -D], [-SW, D], [SW, D]]) bx(mesh, STALL_X[1] + px, 0.07, pz, 0.34, 0.14, 0.34, vary(P.stone[1], rnd, 0.07), 0.03);
+  addSack(mesh, rnd, { x: -4.25, y: 0, z: -0.45, s: 0.88, rotY: 18 });
+  addSack(mesh, rnd, { x: -4.3, y: 0, z: -0.1, s: 0.8, rotY: -24, lying: true });
+  addLantern(mesh, STALL_X[0] + SW - 0.05, 1.65, -D + 0.12, { glow: true });
   return {
-    mesh, height: 3.2,
+    mesh, height: 3.0,
     colliders: [
       { center: [STALL_X[0], 1.4, 0], size: [2.9, 2.8, 1.9], note: 'stall 0 frame + half awning' },
       { center: [STALL_X[1], 1.4, -D], size: [2.9, 2.8, 0.3], note: 'stall 1 posts + back beam' },
@@ -305,7 +315,7 @@ function buildDestroyed() {
 
 writeAsset({
   assetId: ASSET_ID, title: 'Market stalls row (greengrocer, clothier, baker)', kind: 'market_set', rootBase: 'MarketStalls',
-  footprint: { width: 9.3, depth: 2.75, note: 'three 2.84 m stalls in a row at x = -3.15, 0, +3.15; awning z -1.04..+1.26, ground stock to x ±4.75, z -0.95..+1.95' },
+  footprint: { width: 10.3, depth: 2.6, note: 'three 2.84 m stalls in a row at x = -3.15, 0, +3.15; awning z -1.09..+1.26, side stock to x ±5.2; intact bounds 10.29 x 2.56' },
   doorDirection: '+Z', doorClearance: { note: 'no door: customers stand on the +Z side of the counters; back frames block from behind; 0.3 m gaps between stalls are not walk-through' },
   regionTag: 'temperate_village', lod1Begin: 45.0,
   paletteNote: 'three colour identities: green/cream + gold (greengrocer), crimson/gold/cream + teal/plum/rose hanging cloths (clothier), blue/cream + rose (baker); warm timber, wicker, burlap',

@@ -635,6 +635,8 @@ export async function writeAsset(spec) {
     const lod1 = path.join(outGodot, `${name}_lod1.glb`);
     writeColourGlb(lod0, name, [{ name, mesh }], { roughness: 0.8, generator: `aether b2-work-b build_${assetId}` });
     fs.copyFileSync(lod0, path.join(outL1, `${name}_lod0.glb`));
+    const j0 = readGlb(lod0).json;
+    const tris0 = j0.meshes.reduce((s, m) => s + m.primitives.reduce((q, pp) => q + j0.accessors[pp.indices].count / 3, 0), 0);
     let tris1 = null;
     if (!NO_LOD) {
       LOD.simple = true;
@@ -656,7 +658,7 @@ export async function writeAsset(spec) {
       glb_lod0: `res://assets/models/pairs/b2-work-b/${assetId}/${name}_lod0.glb`,
       glb_lod1: `res://assets/models/pairs/b2-work-b/${assetId}/${name}_lod1.glb`,
       lod1_begin_distance_m: lod1Begin,
-      triangles_lod0: mesh.tris.length,
+      triangles_lod0: tris0,
       triangles_lod1: tris1,
       bounds_min: b.min.map((v) => +v.toFixed(3)),
       bounds_max: b.max.map((v) => +v.toFixed(3)),
@@ -666,8 +668,9 @@ export async function writeAsset(spec) {
       ...(built.note ? { note: built.note } : {}),
     };
     if (built.meta) meta.states[state] = { ...meta.states[state], ...built.meta };
-    report.push({ state, tris: mesh.tris.length, tris1, min: b.min, max: b.max, cols: built.colliders.length });
+    report.push({ state, tris: tris0, meshTris: mesh.tris.length, tris1, min: b.min, max: b.max, cols: built.colliders.length });
   }
+  if (meta.states.intact) meta.colliders = meta.states.intact.colliders; // top-level collider entry = intact state (swap-in-place default)
   if (spec.statesNote) meta.states_note = spec.statesNote;
   if (Object.keys(notes).length) meta.notes = notes;
   const metaText = JSON.stringify(meta, null, 2) + '\n';

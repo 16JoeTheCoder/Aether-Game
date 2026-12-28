@@ -9,10 +9,10 @@
   "door_direction": "+Z",
   "footprint": {
     "width": 8.6,
-    "depth": 8.6,
+    "depth": 7.1,
     "wall_w": 6,
     "wall_d": 4,
-    "note": "wall centre planes 6.0 x 4.0; awning to z=+3.73, hanging sign to z=+4.3, grindstone/log pile flank to x=±4.35"
+    "note": "intact bounds 8.58 x 7.06 (x -4.42..+4.16, z -2.76..+4.30): wall centre planes 6.0 x 4.0, roof eaves z ±2.76, awning to z=+3.73, hanging sign to z=+4.30, grindstone/log pile flank to x -4.42 / +4.16"
   },
   "region_tag": "temperate_village",
   "material": "one shared white PBR vertex-colour material (roughness 0.8, metallic 0)",
@@ -440,5 +440,91 @@
     "swap": "LOD1 node visibility_range_begin in the .tscn"
   },
   "palette_note": "burnt orange / cream / deep green striped awning, warm timber, aged plaster + uneven brick, clay roof tiles; single vertex-colour material",
+  "colliders": [
+    {
+      "type": "box",
+      "center": [
+        0,
+        1.71,
+        -2
+      ],
+      "size": [
+        6.5,
+        3.42,
+        0.6
+      ],
+      "note": "back wall"
+    },
+    {
+      "type": "box",
+      "center": [
+        -3,
+        2.21,
+        -0.5
+      ],
+      "size": [
+        0.45,
+        4.42,
+        3.6
+      ],
+      "note": "left wall + low side wall"
+    },
+    {
+      "type": "box",
+      "center": [
+        3,
+        2.21,
+        -0.5
+      ],
+      "size": [
+        0.45,
+        4.42,
+        3.6
+      ],
+      "note": "right wall + low side wall"
+    },
+    {
+      "type": "box",
+      "center": [
+        0,
+        0.8,
+        -1.24
+      ],
+      "size": [
+        3.9,
+        1.5,
+        0.92
+      ],
+      "note": "workbench"
+    },
+    {
+      "type": "box",
+      "center": [
+        -3,
+        1.71,
+        2
+      ],
+      "size": [
+        0.36,
+        3.42,
+        0.36
+      ],
+      "note": "front-left post"
+    },
+    {
+      "type": "box",
+      "center": [
+        3,
+        1.71,
+        2
+      ],
+      "size": [
+        0.36,
+        3.42,
+        0.36
+      ],
+      "note": "front-right post"
+    }
+  ],
   "states_note": "intact: full shed with awning, sign, workbench, grindstone, log pile, chimney. under_construction: plinth/joists, 2 wall panels + stud framing, roof skeleton + half tiles, scaffold. damaged: roof hole front-left + charred rafters, right low side wall smashed, right awning third torn, sign askew, broken workbench. destroyed: wall stubs, sagging back-left roof remnant, fallen ridge/rafters, rubble + ash + torn cloth."
 }
