@@ -137,8 +137,8 @@
       "glb_lod0": "res://assets/models/pairs/c1-faith-a/chapel/chapel_intact_lod0.glb",
       "glb_lod1": "res://assets/models/pairs/c1-faith-a/chapel/chapel_intact_lod1.glb",
       "lod1_begin_distance_m": 45,
-      "triangles_lod0": 13675,
-      "triangles_lod1": 1061,
+      "triangles_lod0": 13937,
+      "triangles_lod1": 1073,
       "budget": 15000,
       "bounds_min": [
         -3.41,
@@ -147,15 +147,15 @@
       ],
       "bounds_max": [
         2.785,
-        9.26,
+        9.73,
         3.88
       ],
       "size": [
         6.19,
-        9.26,
+        9.73,
         7.67
       ],
-      "height": 9.26,
+      "height": 9.73,
       "colliders": [
         {
           "type": "box",
@@ -242,8 +242,8 @@
       "glb_lod0": "res://assets/models/pairs/c1-faith-a/chapel/chapel_damaged_lod0.glb",
       "glb_lod1": "res://assets/models/pairs/c1-faith-a/chapel/chapel_damaged_lod1.glb",
       "lod1_begin_distance_m": 45,
-      "triangles_lod0": 14163,
-      "triangles_lod1": 1165,
+      "triangles_lod0": 14433,
+      "triangles_lod1": 1189,
       "budget": 15000,
       "bounds_min": [
         -2.757,
@@ -251,16 +251,16 @@
         -3.794
       ],
       "bounds_max": [
-        3.249,
-        9.257,
+        3.408,
+        9.729,
         3.87
       ],
       "size": [
-        6.01,
-        9.26,
+        6.16,
+        9.73,
         7.66
       ],
-      "height": 9.26,
+      "height": 9.73,
       "colliders": [
         {
           "type": "box",
@@ -373,25 +373,25 @@
       "glb_lod0": "res://assets/models/pairs/c1-faith-a/chapel/chapel_destroyed_lod0.glb",
       "glb_lod1": "res://assets/models/pairs/c1-faith-a/chapel/chapel_destroyed_lod1.glb",
       "lod1_begin_distance_m": 45,
-      "triangles_lod0": 5623,
-      "triangles_lod1": 1521,
+      "triangles_lod0": 8620,
+      "triangles_lod1": 876,
       "budget": 15000,
       "bounds_min": [
-        -2.709,
+        -2.305,
         0,
-        -3.876
+        -3.301
       ],
       "bounds_max": [
-        3.259,
-        6.194,
+        3.105,
+        2.109,
         4.54
       ],
       "size": [
-        5.97,
-        6.19,
-        8.42
+        5.41,
+        2.11,
+        7.84
       ],
-      "height": 6.19,
+      "height": 2.11,
       "colliders": [
         {
           "type": "box",

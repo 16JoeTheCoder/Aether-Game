@@ -7,7 +7,7 @@
 import {
   ColourMesh, P, addBox, addBeam, addBlob, addSpike, addDiamond, addCross, addBell, addRubblePile, addLathe, addStone,
   addLancet, addPew, addAltar, addBanner, addLadder, addScaffoldX, addSiteStacks, addRectPlinth, addSlabRoof, addButtress,
-  addKit, addMesh, kitTris, faithKitColor, scorchAt, addAtticShade, clamp01, smooth, pick, vary, hex, mixc, scalec, hash3, rng,
+  addKit, addMesh, kitTris, faithKitColor, scorchAt, addAtticShade, addRuinWall, addSlateHeap, clamp01, smooth, pick, vary, hex, mixc, scalec, hash3, rng,
   eulerBasis, vadd, vsub, vmul, vlen, DEG, setLod1, runBuilding, getLod1, addAtticShade as shade,
 } from './lib_faith.mjs';
 
@@ -72,29 +72,38 @@ function addSteps(mesh, rnd) {
   addBox(mesh, { center: [-1, floorY - 0.14, halfD + 0.36], size: [1.8, 0.16, 0.32], bevel: 0.035, color: vary(P.step, rnd, 0.05) });
   addBox(mesh, { center: [-1, floorY - 0.28, halfD + 0.64], size: [2.05, 0.16, 0.32], bevel: 0.035, color: vary(P.stone[1], rnd, 0.05) });
 }
-/** Stone ridge bell-cote: base block, 2 posts, lintel + arch, small slate gable cap, bronze bell, gold cross. */
-function addBellCote(mesh, rnd, { bell = true, bellOnGround = false, lean = 0, skip = false } = {}) {
+/** Stone ridge bell-cote: saddle, tall posts, pointed arch, slate gable cap, big bronze bell, gold cross. */
+function addBellCote(mesh, rnd, { bell = true, lean = 0, skip = false } = {}) {
   if (skip) return;
-  const z = COTE.z, px = COTE.postX, y0 = COTE.y0, y1 = COTE.y1;
+  const z = COTE.z, y0 = COTE.y0, y1 = COTE.y1;
+  // posts raised clear of the gable apex so the bell reads from the front; fixed height stays < 10 m
+  const px = 0.58, yb = y1 + 0.78;
   const st = mixc(P.stone[2], P.stone[0], 0.5);
-  // saddle block straddling the ridge
-  addBox(mesh, { center: [0, y0 - 0.28, z], size: [1.36, 0.6, 0.72], bevel: 0.04, color: vary(st, rnd, 0.05), edgeColor: scalec(st, 1.15) });
-  for (const sx of [-1, 1]) addBox(mesh, { center: [sx * px, (y0 + y1) / 2, z], size: [0.34, y1 - y0, 0.5], bevel: 0.04, color: vary(st, rnd, 0.06), edgeColor: scalec(st, 1.15), basis: eulerBasis([0, 0, lean * sx]) });
-  // lintel + arch wedge
-  addBox(mesh, { center: [0, y1 + 0.12, z], size: [px * 2 + 0.52, 0.26, 0.58], bevel: 0.04, color: vary(st, rnd, 0.05), edgeColor: P.stoneLight });
-  if (!getLod1()) {
-    // small gable cap: two slate slabs
-    addBox(mesh, { center: [0.34, y1 + 0.44, z], size: [0.98, 0.1, 0.78], bevel: 0.025, color: P.slate, edgeColor: P.slateLight, basis: eulerBasis([0, 0, -42]) });
-    addBox(mesh, { center: [-0.34, y1 + 0.44, z], size: [0.98, 0.1, 0.78], bevel: 0.025, color: P.slateDark, edgeColor: P.slate, basis: eulerBasis([0, 0, 42]) });
-    addBox(mesh, { center: [0, y1 + 0.78, z], size: [0.14, 0.16, 0.86], bevel: 0.035, color: P.slateDark });
-  } else {
-    addBox(mesh, { center: [0, y1 + 0.42, z], size: [1.3, 0.3, 0.78], bevel: 0, color: P.slate });
+  // saddle block straddling the ridge + base step
+  addBox(mesh, { center: [0, y0 - 0.28, z], size: [1.42, 0.6, 0.74], bevel: 0.04, color: vary(st, rnd, 0.05), edgeColor: scalec(st, 1.15) });
+  addBox(mesh, { center: [0, y0 + 0.06, z], size: [1.28, 0.16, 0.62], bevel: 0.035, color: vary(P.stone[2], rnd, 0.05), edgeColor: P.stoneLight });
+  for (const sx of [-1, 1]) {
+    addBox(mesh, { center: [sx * px, (y0 + yb) / 2 + 0.04, z], size: [0.3, yb - y0, 0.46], bevel: 0.04, color: vary(st, rnd, 0.06), edgeColor: scalec(st, 1.15), basis: eulerBasis([0, 0, lean * sx]) });
+    if (!getLod1()) addBox(mesh, { center: [sx * px, yb - 0.38, z], size: [0.4, 0.13, 0.54], bevel: 0.03, color: vary(P.stoneLight, rnd, 0.05), edgeColor: P.stoneLight, basis: eulerBasis([0, 0, lean * sx]) });
   }
-  // bell hangs between the posts
-  if (bell) addBell(mesh, { x: 0, y: y1 - 0.04, z, s: 0.62, tilt: [0, 0, lean * 2] });
+  // lintel + small pointed braces under it
+  addBox(mesh, { center: [0, yb + 0.13, z], size: [px * 2 + 0.5, 0.26, 0.58], bevel: 0.04, color: vary(st, rnd, 0.05), edgeColor: P.stoneLight });
+  if (!getLod1()) {
+    for (const sx of [-1, 1]) addBeam(mesh, { from: [sx * (px - 0.05), yb - 0.32, z], to: [sx * 0.12, yb + 0.0, z], width: 0.14, height: 0.24, bevel: 0.02, color: vary(mixc(P.stone[2], P.stoneLight, 0.35), rnd, 0.06), up: [0, 0, 1] });
+    // slate gable cap
+    addBox(mesh, { center: [0.34, yb + 0.44, z], size: [0.98, 0.1, 0.82], bevel: 0.025, color: P.slate, edgeColor: P.slateLight, basis: eulerBasis([0, 0, -42]) });
+    addBox(mesh, { center: [-0.34, yb + 0.44, z], size: [0.98, 0.1, 0.82], bevel: 0.025, color: P.slateDark, edgeColor: P.slate, basis: eulerBasis([0, 0, 42]) });
+    addBox(mesh, { center: [0, yb + 0.78, z], size: [0.14, 0.16, 0.88], bevel: 0.035, color: P.slateDark });
+  } else {
+    addBox(mesh, { center: [0, yb + 0.42, z], size: [1.3, 0.3, 0.8], bevel: 0, color: P.slate });
+  }
+  // bronze bell hanging from a timber headstock between the posts
+  if (bell) {
+    if (!getLod1()) addBox(mesh, { center: [0, yb - 0.02, z], size: [px * 2 - 0.2, 0.14, 0.26], bevel: 0.03, color: P.timberDark });
+    addBell(mesh, { x: 0, y: yb - 0.03, z, s: 0.86, tilt: [0, 0, lean * 2] });
+  }
   // gold cross on the apex
-  addCross(mesh, { x: 0, y: y1 + 0.84, z, h: 0.95, w: 0.5, thick: 0.085, rot: [0, 0, lean * 2], color: P.gold, edgeColor: P.goldLight });
-  void bellOnGround;
+  addCross(mesh, { x: 0, y: yb + 0.86, z, h: 0.62, w: 0.34, thick: 0.075, rot: [0, 0, lean * 2], color: P.gold, edgeColor: P.goldLight });
 }
 function addRoofTrim(mesh, rnd, { burnZ = null, moss = true } = {}) {
   if (getLod1()) return;
@@ -115,7 +124,9 @@ function addRoofTrim(mesh, rnd, { burnZ = null, moss = true } = {}) {
     }
     const burnt = burnZ !== null && Math.abs(zB - burnZ) < 1.6;
     addBox(mesh, { center: [0, ridgeTop + 0.1, zB], size: [0.16, 0.36, 0.13], bevel: 0.03, color: P.timberDark });
-    addSpike(mesh, { at: [0, ridgeTop + 0.26, zB], dir: [0, 1, 0], len: 0.4, r: 0.08, sides: 6, color: burnt ? P.charMid : P.gold, tipColor: burnt ? P.char : P.goldLight });
+    // tall finial only on the rear bargeboard; the front one would cross the raised bell-cote
+    if (sz < 0) addSpike(mesh, { at: [0, ridgeTop + 0.26, zB], dir: [0, 1, 0], len: 0.4, r: 0.08, sides: 6, color: burnt ? P.charMid : P.gold, tipColor: burnt ? P.char : P.goldLight });
+    else if (!getLod1()) addDiamond(mesh, [0, ridgeTop + 0.34, zB], 0.09, P.goldLight, 1.0);
   }
   if (moss) {
     for (const [x, z, r] of [[-1.75, -1.6, 0.34], [-1.35, 1.1, 0.24], [1.9, -0.4, 0.28]]) {
@@ -141,10 +152,10 @@ function addLancets(mesh, { broken = 0, glow = 1 } = {}) {
 function addButtresses(mesh, rnd, { darken = 0 } = {}) {
   for (const sx of [-1, 1]) for (const z of [-1.0, 1.0]) addButtress(mesh, rnd, { x: sx * (halfW + 0.02), z, sx, sz: 0, h: 2.05, w: 0.44, d: 0.38, darken });
 }
-function addFloor(mesh, { skip = null } = {}) {
+function addFloor(mesh, { skip = null, darken = 0, soot = 0 } = {}) {
   for (const tx of [-1, 1]) for (const tz of [-2, 0, 2]) {
     if (skip && skip(tx, tz)) continue;
-    addKit(mesh, 'Floor_Brick', { x: tx, y: floorY + 0.004, z: tz }, { colorFn: (col) => mixc(scalec(col, 0.68), P.stoneDark, 0.35) });
+    addKit(mesh, 'Floor_Brick', { x: tx, y: floorY + 0.004, z: tz }, { colorFn: (col) => mixc(mixc(scalec(col, 0.66 - darken * 0.28), P.stoneDark, 0.36), P.char, soot) });
   }
 }
 function addLantern(mesh, x, y, z) {
@@ -243,6 +254,10 @@ function buildDamaged() {
     K('Roof_Front_Brick4', { x: 0, y: wallTop, z: -halfD, rotY: 180 }, { filter: (c) => !(c[0] > 0.2 && c[0] < 1.9 && c[1] > wallTop + 1.5 && c[2] < -2.75) });
   }
   addAtticShade(mesh, { x0: -halfW + 0.1, x1: halfW - 0.1, z0: -halfD + 0.1, z1: halfD - 0.1, y: wallTop + 0.08, col: hex('#1f1814') });
+  if (getLod1()) {
+    const cSlope = (ridgeTop - (wallTop - 0.52)) / 2.76;
+    addBox(mesh, { center: [1.05, roofY(1.05) + 0.09, -1.15], size: [1.45, 0.06, 1.85], bevel: 0, color: mixc(P.soot, P.char, 0.4), basis: eulerBasis([0, 0, -Math.atan(cSlope) / DEG]) });
+  }
   addRoofTrim(mesh, rnd, { burnZ: -1.15, moss: false });
   addRectPlinth(mesh, rnd, { x0: -halfW - 0.06, x1: halfW + 0.06, z0: -halfD - 0.06, z1: halfD + 0.06, h: floorY, skip: (side, along) => (side === 'front' && along > -1.75 && along < -0.25) || (side === 'right' && Math.abs(along) < 0.45), gapMask: (side, along) => side === 'front' && (along === null || (along > -1.8 && along < -0.2)), blockW: 0.8, darken: 0.12 });
   addLancets(mesh, { broken: 0.5, glow: 0.6 });
@@ -292,45 +307,44 @@ function buildDamaged() {
 // ═════════════════════════════════════════════════════════════════════════════════════════════
 function buildDestroyed() {
   const mesh = new ColourMesh(); const rnd = rng(2303);
-  const tint = faithKitColor((col, mat, c) => { const soot = 0.5 + 0.32 * hash3(c[0] * 1.9, c[1] * 1.4, c[2] * 1.9); return mixc(scalec(col, 0.78), P.char, clamp01(soot) * 0.8); });
-  const stubH = (x, z) => 0.55 + 0.4 * hash3(x * 1.7 + 3, 2.2, z * 1.7) + 0.3 * hash3(x * 4.3, 5.1, z * 4.3) + 0.5 * smooth(-1.0, -3.0, z);
-  const stubPanels = [
-    { w: WALLS[6], extra: 0.55 }, { w: WALLS[7], extra: 0.2 }, { w: WALLS[3], extra: 0.35 }, { w: WALLS[4], extra: 0.0 },
-    { w: WALLS[5], extra: -0.22 }, { w: WALLS[9], extra: -0.2 }, { w: WALLS[1], extra: -0.25 },
-  ];
-  for (const s of stubPanels) {
-    if (getLod1()) { kitWall(mesh, tint, s.w, { lod: s.w.side === 'right' || s.w.side === 'front' ? 'skip' : 'low', lodH: 0.9, darken: 0.6 }); continue; }
-    kitWall(mesh, tint, s.w, { filter: (c) => c[1] < floorY + stubH(c[0], c[2]) + s.extra });
+  // ragged surviving ruin walls (masonry stubs, no filtered kit triangles -> no cream sails)
+  if (getLod1()) {
+    const sc = mixc(P.stone[1], P.char, 0.55);
+    addBox(mesh, { center: [0, 0.75, -3.0], size: [3.9, 1.45, 0.44], bevel: 0, color: sc });
+    addBox(mesh, { center: [-1.95, 0.5, -1.8], size: [0.42, 1.0, 2.4], bevel: 0, color: scalec(sc, 0.92) });
+    addBox(mesh, { center: [1.95, 0.4, 0.8], size: [0.42, 0.8, 1.8], bevel: 0, color: scalec(sc, 0.88) });
+    addBox(mesh, { center: [-0.35, 0.4, -0.4], size: [2.1, 1.4, 2.7], bevel: 0, color: P.slateDark, basis: eulerBasis([12, -22, 22]) });
+    addBox(mesh, { center: [1.1, 0.25, 1.3], size: [1.2, 0.7, 1.5], bevel: 0, color: scalec(P.slateDark, 0.9), basis: eulerBasis([8, 36, 16]) });
+  } else {
+    addRuinWall(mesh, rnd, { x0: -2.0, x1: 2.0, z0: -3.0, z1: -3.0, hMin: 0.6, hMax: 1.95, wallT: 0.44, darken: 0.45, seed: 2.3, blockL: 0.68, courseH: 0.36 });
+    addRuinWall(mesh, rnd, { x0: -2.0, x1: -2.0, z0: -2.9, z1: -0.5, hMin: 0.45, hMax: 1.5, wallT: 0.44, darken: 0.42, seed: 6.1, blockL: 0.68, courseH: 0.36 });
+    addRuinWall(mesh, rnd, { x0: 2.0, x1: 2.0, z0: -0.2, z1: 1.8, hMin: 0.35, hMax: 0.95, wallT: 0.44, darken: 0.5, seed: 4.4, blockL: 0.68, courseH: 0.36 });
+    addRuinWall(mesh, rnd, { x0: 0.15, x1: 2.0, z0: 3.0, z1: 3.0, hMin: 0.3, hMax: 0.7, wallT: 0.44, darken: 0.52, seed: 8.2, blockL: 0.68, courseH: 0.36 });
+    // charred studs left standing in the wall breaks
+    const charCol = () => mixc(vary(P.timberDark, rnd, 0.06), P.char, 0.78);
+    for (const [x, z, h, lean, lz] of [[-1.96, -0.35, 1.42, 4, -2.5], [-1.86, -2.85, 1.55, -3, 3], [0.08, 2.96, 1.0, -4, -2.5]]) {
+      addBox(mesh, { center: [x, floorY + h / 2, z], size: [0.25, h, 0.25], bevel: 0.03, color: charCol(), basis: eulerBasis([lean, 0, lz]) });
+      addSpike(mesh, { at: [x, floorY + h, z], dir: [lean * 0.02, 1, -lz * 0.02], len: 0.26, r: 0.085, sides: 5, color: P.charMid, phase: rnd() });
+    }
   }
-  addFloor(mesh, { skip: (x, z) => z > 0 || x > 0 });
-  // collapsed roof remnant: rear-left slope corner sagging down
-  {
-    const seg = new ColourMesh();
-    addKit(seg, 'Roof_RoundTiles_4x6', { x: 0, y: 0, z: 0 }, {
-      colorFn: (col, mat, c) => mixc(tint(col, mat, [c[0], c[1] + wallTop, c[2]]), P.char, 0.14 + 0.22 * hash3(c[0] * 3.1, c[1] * 3.1, c[2] * 3.1)),
-      filter: (c) => (c[0] < 0.3 ? c[2] < -1.15 + 0.7 * hash3(c[0] * 2.1, c[1] * 2.1, c[2] * 2.1) : c[2] < -2.4 && c[0] < 1.7),
-    });
-    const sag = 8 * DEG, lean = 7 * DEG, drop = -1.05, zPivot = -2.2;
-    const fn = (p) => {
-      const x = p[0], y = p[1], dz = p[2] - zPivot;
-      const X1 = x * Math.cos(sag) - y * Math.sin(sag), Y1 = x * Math.sin(sag) + y * Math.cos(sag);
-      return [X1, Math.max(0.1, wallTop + Y1 * Math.cos(lean) - dz * Math.sin(lean) + drop), Y1 * Math.sin(lean) + dz * Math.cos(lean) + zPivot];
-    };
-    addMesh(mesh, seg, fn);
-  }
-  // fallen bell-cote: bell on its side by the front steps, slate cap slabs, cross in the grass
-  addBell(mesh, { x: 1.35, y: 0.52, z: 3.75, s: 0.62, tilt: [80, 0, 20] });
+  addFloor(mesh, { skip: (x, z) => x > -0.5 || z > -1.5, darken: 0.5, soot: 0.35 });
+  // collapsed roof remnants: overlapping slate sheets lying over the rubble
+  addSlateHeap(mesh, rnd, { cx: -0.25, cz: -0.5, w: 2.5, d: 2.85, yaw: -20, rise: 1.08, yLow: 0.12, rows: getLod1() ? 2 : 6, cols: getLod1() ? 2 : 6, seed: 31, soot: 0.42 });
+  addSlateHeap(mesh, rnd, { cx: 1.15, cz: 1.35, w: 1.35, d: 1.65, yaw: 34, rise: 0.55, yLow: 0.09, rows: getLod1() ? 2 : 5, cols: getLod1() ? 2 : 5, seed: 43, soot: 0.48 });
+  // fallen bell-cote: bell on its side by the front steps, slate cap slabs, cross, saddle/post blocks
+  addBell(mesh, { x: 1.35, y: 0.5, z: 3.75, s: 0.78, tilt: [80, 0, 20] });
   addBox(mesh, { center: [0.25, 0.12, 4.05], size: [0.9, 0.1, 0.6], bevel: 0.03, color: P.slate, basis: eulerBasis([8, 34, 6]) });
   addBox(mesh, { center: [2.25, 0.1, 3.2], size: [0.82, 0.1, 0.56], bevel: 0.03, color: P.slateDark, basis: eulerBasis([-6, -28, 5]) });
   addCross(mesh, { x: -1.75, y: 0.2, z: 3.55, h: 1.1, w: 0.56, thick: 0.1, color: P.gold, edgeColor: P.goldLight, rot: [84, 40, 0] });
-  // charred timbers + diagonals
   if (!getLod1()) {
-    const charCol = () => mixc(vary(P.timberDark, rnd, 0.06), P.char, 0.78);
-    for (const [a, b] of [[[-1.55, 0.4, 1.2], [1.25, 1.35, -0.9]], [[-1.3, 1.15, -1.7], [-0.2, 2.25, -0.3]], [[0.55, 0.25, 0.4], [1.65, 1.25, -0.9]], [[-0.35, 0.3, 1.85], [1.0, 1.05, 0.75]]]) addBeam(mesh, { from: a, to: b, width: 0.14, height: 0.17, bevel: 0.024, color: charCol() });
-    for (const [x, z, h, lean] of [[-halfW, -0.4, 1.95, [3, -2]], [-0.9, -halfD, 2.0, [-2, 4]]]) {
-      addBox(mesh, { center: [x, floorY + h / 2, z], size: [0.22, h, 0.22], bevel: 0.028, color: charCol(), basis: eulerBasis([lean[0], 0, lean[1]]) });
-      addSpike(mesh, { at: [x, floorY + h, z], dir: [lean[0] * 0.02, 1, -lean[1] * 0.02], len: 0.3, r: 0.08, sides: 5, color: P.charMid, phase: rnd() });
-    }
+    addStone(mesh, rnd, { center: [0.45, 0.2, 3.72], size: [0.82, 0.32, 0.5], rotY: 24, tiltX: 12, tiltZ: -18, darken: 0.35, bevel: 0.035 });
+    addStone(mesh, rnd, { center: [-0.5, 0.16, 4.0], size: [0.56, 0.28, 0.4], rotY: -32, tiltX: -8, tiltZ: 10, darken: 0.4, bevel: 0.03 });
+    // charred timbers + diagonals
+    const charCol2 = () => mixc(vary(P.timberDark, rnd, 0.06), P.char, 0.78);
+    for (const [a, b] of [[[-1.55, 0.22, 1.2], [1.25, 0.62, -0.75]], [[-1.0, 0.25, -1.5], [-0.1, 1.15, -0.35]], [[0.55, 0.2, 0.35], [1.55, 0.85, -0.75]], [[-0.35, 0.2, 1.75], [0.95, 0.7, 0.75]]]) addBeam(mesh, { from: a, to: b, width: 0.14, height: 0.17, bevel: 0.024, color: charCol2() });
+    const [lx, lh] = [-1.7, 1.55];
+    addBeam(mesh, { from: [lx, 0.2, 0.35], to: [lx - 0.4, lh, 0.05], width: 0.14, height: 0.16, bevel: 0.022, color: charCol2() });
+    addSpike(mesh, { at: [lx - 0.4, lh, 0.05], dir: [-0.24, 1, -0.18], len: 0.26, r: 0.065, sides: 5, color: P.charMid, phase: rnd() });
   }
   addRectPlinth(mesh, rnd, {
     x0: -halfW - 0.06, x1: halfW + 0.06, z0: -halfD - 0.06, z1: halfD + 0.06, h: floorY, darken: 0.28, blockW: 0.8,
@@ -343,9 +357,10 @@ function buildDestroyed() {
       return n > 0.85;
     },
   });
-  addRubblePile(mesh, rnd, { cx: 0.25, cz: -0.4, rx: 1.75, rz: 2.15, count: 28, yMax: 1.0, big: 0.42, small: 0.14, darken: 0.5, tiles: 12 });
-  addRubblePile(mesh, rnd, { cx: 2.45, cz: 0.35, rx: 0.75, rz: 1.3, count: 12, yMax: 0.4, big: 0.3, small: 0.11, darken: 0.45, tiles: 8 });
-  addRubblePile(mesh, rnd, { cx: -0.4, cz: 3.5, rx: 1.3, rz: 0.7, count: 10, yMax: 0.32, big: 0.3, small: 0.12, darken: 0.5, tiles: 5 });
+  addRubblePile(mesh, rnd, { cx: 0.15, cz: -0.5, rx: 1.75, rz: 2.1, count: 26, yMax: 0.95, big: 0.42, small: 0.14, darken: 0.5, tiles: 12 });
+  addRubblePile(mesh, rnd, { cx: 2.35, cz: 0.35, rx: 0.7, rz: 1.2, count: 11, yMax: 0.38, big: 0.3, small: 0.11, darken: 0.45, tiles: 8 });
+  addRubblePile(mesh, rnd, { cx: -0.35, cz: 3.55, rx: 1.25, rz: 0.7, count: 10, yMax: 0.3, big: 0.3, small: 0.12, darken: 0.5, tiles: 5 });
+  addRubblePile(mesh, rnd, { cx: 1.25, cz: 1.45, rx: 0.9, rz: 0.9, count: 9, yMax: 0.32, big: 0.28, small: 0.11, darken: 0.48, tiles: 5 });
   return {
     mesh,
     colliders: [

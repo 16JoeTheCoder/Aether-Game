@@ -157,11 +157,11 @@
     },
     {
       "ok": true,
-      "msg": "chapel_intact: triangles 13675 <= 15000"
+      "msg": "chapel_intact: triangles 13937 <= 15000"
     },
     {
       "ok": true,
-      "msg": "chapel_intact: triangles 13675 >= 4000 (not a placeholder)"
+      "msg": "chapel_intact: triangles 13937 >= 4000 (not a placeholder)"
     },
     {
       "ok": true,
@@ -185,11 +185,11 @@
     },
     {
       "ok": true,
-      "msg": "chapel_intact: far LOD lighter (1061 < 13675)"
+      "msg": "chapel_intact: far LOD lighter (1073 < 13937)"
     },
     {
       "ok": true,
-      "msg": "chapel_intact: far LOD cheap enough (1061 <= 35% / 3500)"
+      "msg": "chapel_intact: far LOD cheap enough (1073 <= 35% / 3500)"
     },
     {
       "ok": true,
@@ -217,11 +217,11 @@
     },
     {
       "ok": true,
-      "msg": "chapel_intact: metadata triangle counts match GLBs (13675/1061)"
+      "msg": "chapel_intact: metadata triangle counts match GLBs (13937/1073)"
     },
     {
       "ok": true,
-      "msg": "chapel_intact: metadata height 9.26 ~ bounds max y 9.26"
+      "msg": "chapel_intact: metadata height 9.73 ~ bounds max y 9.73"
     },
     {
       "ok": true,
@@ -229,7 +229,7 @@
     },
     {
       "ok": true,
-      "msg": "chapel_intact: size fits footprint (6.19 x 9.26 x 7.67 m vs 5.7 x 7.9)"
+      "msg": "chapel_intact: size fits footprint (6.19 x 9.73 x 7.67 m vs 5.7 x 7.9)"
     },
     {
       "ok": true,
@@ -277,11 +277,11 @@
     },
     {
       "ok": true,
-      "msg": "chapel_damaged: triangles 14163 <= 15000"
+      "msg": "chapel_damaged: triangles 14433 <= 15000"
     },
     {
       "ok": true,
-      "msg": "chapel_damaged: triangles 14163 >= 4000 (not a placeholder)"
+      "msg": "chapel_damaged: triangles 14433 >= 4000 (not a placeholder)"
     },
     {
       "ok": true,
@@ -305,11 +305,11 @@
     },
     {
       "ok": true,
-      "msg": "chapel_damaged: far LOD lighter (1165 < 14163)"
+      "msg": "chapel_damaged: far LOD lighter (1189 < 14433)"
     },
     {
       "ok": true,
-      "msg": "chapel_damaged: far LOD cheap enough (1165 <= 35% / 3500)"
+      "msg": "chapel_damaged: far LOD cheap enough (1189 <= 35% / 3500)"
     },
     {
       "ok": true,
@@ -329,11 +329,11 @@
     },
     {
       "ok": true,
-      "msg": "chapel_damaged: metadata triangle counts match GLBs (14163/1165)"
+      "msg": "chapel_damaged: metadata triangle counts match GLBs (14433/1189)"
     },
     {
       "ok": true,
-      "msg": "chapel_damaged: metadata height 9.26 ~ bounds max y 9.26"
+      "msg": "chapel_damaged: metadata height 9.73 ~ bounds max y 9.73"
     },
     {
       "ok": true,
@@ -385,11 +385,11 @@
     },
     {
       "ok": true,
-      "msg": "chapel_destroyed: triangles 5623 <= 15000"
+      "msg": "chapel_destroyed: triangles 8620 <= 15000"
     },
     {
       "ok": true,
-      "msg": "chapel_destroyed: triangles 5623 >= 4000 (not a placeholder)"
+      "msg": "chapel_destroyed: triangles 8620 >= 4000 (not a placeholder)"
     },
     {
       "ok": true,
@@ -413,11 +413,11 @@
     },
     {
       "ok": true,
-      "msg": "chapel_destroyed: far LOD lighter (1521 < 5623)"
+      "msg": "chapel_destroyed: far LOD lighter (876 < 8620)"
     },
     {
       "ok": true,
-      "msg": "chapel_destroyed: far LOD cheap enough (1521 <= 35% / 3500)"
+      "msg": "chapel_destroyed: far LOD cheap enough (876 <= 35% / 3500)"
     },
     {
       "ok": true,
@@ -437,11 +437,11 @@
     },
     {
       "ok": true,
-      "msg": "chapel_destroyed: metadata triangle counts match GLBs (5623/1521)"
+      "msg": "chapel_destroyed: metadata triangle counts match GLBs (8620/876)"
     },
     {
       "ok": true,
-      "msg": "chapel_destroyed: metadata height 6.19 ~ bounds max y 6.19"
+      "msg": "chapel_destroyed: metadata height 2.11 ~ bounds max y 2.11"
     },
     {
       "ok": true,
@@ -611,12 +611,12 @@
       "height": 7.18,
       "colliders": 5,
       "lod1_begin_distance_m": 45,
-      "glb_lod0_kb": 1154.4,
+      "glb_lod0_kb": 1154.3,
       "glb_lod1_kb": 80.3
     },
     "intact": {
-      "triangles_lod0": 13675,
-      "triangles_lod1": 1061,
+      "triangles_lod0": 13937,
+      "triangles_lod1": 1073,
       "budget": 15000,
       "materials": 1,
       "roughness": 0.8,
@@ -629,23 +629,23 @@
       ],
       "bounds_max": [
         2.785,
-        9.26,
+        9.73,
         3.88
       ],
       "size": [
         6.19,
-        9.26,
+        9.73,
         7.67
       ],
-      "height": 9.26,
+      "height": 9.73,
       "colliders": 6,
       "lod1_begin_distance_m": 45,
-      "glb_lod0_kb": 2019,
-      "glb_lod1_kb": 65.6
+      "glb_lod0_kb": 2052.5,
+      "glb_lod1_kb": 66.3
     },
     "damaged": {
-      "triangles_lod0": 14163,
-      "triangles_lod1": 1165,
+      "triangles_lod0": 14433,
+      "triangles_lod1": 1189,
       "budget": 15000,
       "materials": 1,
       "roughness": 0.8,
@@ -657,49 +657,49 @@
         -3.794
       ],
       "bounds_max": [
-        3.249,
-        9.257,
+        3.408,
+        9.729,
         3.87
       ],
       "size": [
-        6.01,
-        9.26,
+        6.16,
+        9.73,
         7.66
       ],
-      "height": 9.26,
+      "height": 9.73,
       "colliders": 8,
       "lod1_begin_distance_m": 45,
-      "glb_lod0_kb": 2089.3,
-      "glb_lod1_kb": 72.7
+      "glb_lod0_kb": 2119.1,
+      "glb_lod1_kb": 74.2
     },
     "destroyed": {
-      "triangles_lod0": 5623,
-      "triangles_lod1": 1521,
+      "triangles_lod0": 8620,
+      "triangles_lod1": 876,
       "budget": 15000,
       "materials": 1,
       "roughness": 0.8,
       "primitives": 1,
       "nodes": 1,
       "bounds_min": [
-        -2.709,
+        -2.305,
         0,
-        -3.876
+        -3.301
       ],
       "bounds_max": [
-        3.259,
-        6.194,
+        3.105,
+        2.109,
         4.54
       ],
       "size": [
-        5.97,
-        6.19,
-        8.42
+        5.41,
+        2.11,
+        7.84
       ],
-      "height": 6.19,
+      "height": 2.11,
       "colliders": 4,
       "lod1_begin_distance_m": 45,
-      "glb_lod0_kb": 805,
-      "glb_lod1_kb": 112.8
+      "glb_lod0_kb": 1156,
+      "glb_lod1_kb": 55.8
     }
   }
 }
