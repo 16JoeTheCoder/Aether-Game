@@ -48,21 +48,21 @@
       "glb_lod0": "res://assets/models/pairs/c2-defence/gate_house/gate_house_under_construction_lod0.glb",
       "glb_lod1": "res://assets/models/pairs/c2-defence/gate_house/gate_house_under_construction_lod1.glb",
       "lod1_begin_distance_m": 55,
-      "triangles_lod0": 3792,
-      "triangles_lod1": 1044,
+      "triangles_lod0": 3708,
+      "triangles_lod1": 1020,
       "triangle_budget": 15000,
       "bounds_min": [
-        -3.037,
+        -3.066,
         0,
-        -2.426
+        -2.431
       ],
       "bounds_max": [
-        3.204,
+        3.205,
         3.4,
         2.8
       ],
       "size": [
-        6.24,
+        6.27,
         3.4,
         5.23
       ],
@@ -163,23 +163,23 @@
       "glb_lod0": "res://assets/models/pairs/c2-defence/gate_house/gate_house_intact_lod0.glb",
       "glb_lod1": "res://assets/models/pairs/c2-defence/gate_house/gate_house_intact_lod1.glb",
       "lod1_begin_distance_m": 55,
-      "triangles_lod0": 8296,
-      "triangles_lod1": 1692,
+      "triangles_lod0": 9660,
+      "triangles_lod1": 1980,
       "triangle_budget": 15000,
       "bounds_min": [
-        -3.032,
+        -3.054,
         0,
-        -1.539
+        -1.605
       ],
       "bounds_max": [
-        3.043,
+        3.078,
         4.97,
         2.12
       ],
       "size": [
-        6.07,
+        6.13,
         4.97,
-        3.66
+        3.73
       ],
       "height": 4.97,
       "colliders": [
@@ -239,23 +239,23 @@
       "glb_lod0": "res://assets/models/pairs/c2-defence/gate_house/gate_house_damaged_lod0.glb",
       "glb_lod1": "res://assets/models/pairs/c2-defence/gate_house/gate_house_damaged_lod1.glb",
       "lod1_begin_distance_m": 55,
-      "triangles_lod0": 10106,
-      "triangles_lod1": 1880,
+      "triangles_lod0": 11028,
+      "triangles_lod1": 2020,
       "triangle_budget": 15000,
       "bounds_min": [
-        -3.039,
+        -3.05,
         0,
-        -2.548
+        -2.423
       ],
       "bounds_max": [
-        3.032,
+        3.056,
         4.97,
-        2.591
+        2.653
       ],
       "size": [
-        6.07,
+        6.11,
         4.97,
-        5.14
+        5.08
       ],
       "height": 4.97,
       "colliders": [
@@ -315,25 +315,25 @@
       "glb_lod0": "res://assets/models/pairs/c2-defence/gate_house/gate_house_destroyed_lod0.glb",
       "glb_lod1": "res://assets/models/pairs/c2-defence/gate_house/gate_house_destroyed_lod1.glb",
       "lod1_begin_distance_m": 55,
-      "triangles_lod0": 5028,
-      "triangles_lod1": 968,
+      "triangles_lod0": 6526,
+      "triangles_lod1": 1032,
       "triangle_budget": 15000,
       "bounds_min": [
-        -3.301,
+        -3.446,
         0,
-        -2.743
+        -2.63
       ],
       "bounds_max": [
-        3.308,
-        3.006,
-        2.684
+        3.602,
+        3.09,
+        2.618
       ],
       "size": [
-        6.61,
-        3.01,
-        5.43
+        7.05,
+        3.09,
+        5.25
       ],
-      "height": 3.01,
+      "height": 3.09,
       "colliders": [
         {
           "type": "box",

@@ -43,6 +43,45 @@ function lintelFace(mesh, rnd, { sgn, y0 = G.lintelY, courses = 2, courseH = 0.5
     skip: (s, a, c) => (skip ? skip(a, c) : false),
   });
 }
+/** Relieving arch of pale wedge voussoirs + raised keystone on a gate face (over the flat lintel course). */
+function archFace(mesh, rnd, { sgn = 1, skip = null, darken = 0, ySpring = G.lintelY + 0.02, rise = 0.9 } = {}) {
+  const halfSpan = G.pierIn;                     // 1.2
+  const R = (halfSpan * halfSpan + rise * rise) / (2 * rise);
+  const yc = ySpring + rise - R;
+  const ths = Math.asin(halfSpan / R);
+  const N = 7;
+  const zf = sgn * (G.halfD - 0.20 + 0.045);
+  for (let i = 0; i < N; i += 1) {
+    if (skip && skip(i, N)) continue;
+    const th = -ths + ((i + 0.5) / N) * 2 * ths;
+    const len = R * (2 * ths / N) * 0.9;
+    const keystone = i === (N - 1) / 2;
+    const rr = keystone ? 0.36 : 0.25;
+    const radial = keystone ? 0.62 : 0.42;
+    const px = (R - rr) * Math.sin(th), py = yc + (R - rr) * Math.cos(th);
+    const ex = [Math.cos(th), -Math.sin(th), 0], ey = [Math.sin(th), Math.cos(th), 0], ez = [0, 0, 1];
+    const hv = hash3(i * 2.3 + sgn, 1.7, 4.1);
+    let c = mixc(P.stoneLight, P.stone[2], 0.25 + 0.4 * hv);
+    if (keystone) c = mixc(P.stoneLight, P.stone[1], 0.25);
+    c = mixc(scalec(c, 0.9 + 0.2 * hv), P.char, darken * (keystone ? 0.5 : 0.9));
+    addBox(mesh, { center: [px, py, zf + (keystone ? sgn * 0.05 : 0)], size: [len, radial, keystone ? 0.42 : 0.32], bevel: 0.032, color: ({ axis, s: sg }) => (axis === 1 ? scalec(c, sg > 0 ? 1.1 : 0.72) : c), edgeColor: scalec(c, 1.22), basis: [ex, ey, ez] });
+  }
+  // carved keystone boss on the raised keystone
+  if (!LOD1) {
+    const kx = 0, ky = yc + R - 0.36;
+    addBox(mesh, { center: [kx, ky, zf + sgn * 0.075], size: [0.16, 0.24, 0.12], bevel: 0.022, color: mixc(P.stoneLight, P.clothGold, 0.3), edgeColor: P.stoneLight, basis: eulerBasis([0, 0, 45]) });
+  }
+}
+/** Solid masonry plug closing the top of a hollow pier stump + loose cap stones. */
+function pierPlug(mesh, rnd, sgn, y, { darken = 0.35, capStones = 3 } = {}) {
+  const cx = sgn * (G.pierIn + G.halfW) / 2;
+  const cc = mixc(mixc(P.stone[1], P.stone[3], 0.45), P.char, darken * 0.55);
+  addBox(mesh, { center: [cx, y, 0], size: [1.44, 0.16, 2.34], bevel: 0, color: cc });
+  addBox(mesh, { center: [cx, y + 0.09, 0], size: [1.3, 0.1, 2.1], bevel: 0, color: mixc(cc, P.mortar, 0.5) });
+  if (!LOD1) for (let i = 0; i < capStones; i += 1) {
+    addStone(mesh, rnd, { center: [cx + (rnd() - 0.5) * 0.7, y + 0.2 + rnd() * 0.12, (rnd() - 0.5) * 1.6], size: [0.56 + rnd() * 0.2, 0.26 + rnd() * 0.12, 0.44 + rnd() * 0.16], rotY: rnd() * 180, tiltX: (rnd() - 0.5) * 26, tiltZ: (rnd() - 0.5) * 26, darken: darken + 0.1 });
+  }
+}
 /** Crenellation merlons along X on the front (+halfD) / back (-halfD) parapet. */
 function houseMerlons(mesh, rnd, { faces = [1, -1], darken = 0, skip = null, h = 0.62, w = 0.72, y = G.pierH + 0.06, positions = [-2.55, -1.55, -0.52, 0.52, 1.55, 2.55] }) {
   for (const sgn of faces) for (const px of positions) {
@@ -76,12 +115,14 @@ function houseTop(mesh, rnd, { darken = 0, gaps = [] } = {}) {
   }
 }
 /** Iron portcullis teeth hanging from the lintel (above head height, not a collider). */
-function portcullis(mesh, { z = G.halfD - 0.32, y = G.lintelY - 0.02, n = 7, dark = 0 } = {}) {
+function portcullis(mesh, { z = G.halfD - 0.32, y = G.lintelY - 0.02, n = 7, dark = 0, bent = false } = {}) {
   const c = mixc(P.iron, P.char, dark);
-  addBeam(mesh, { from: [-1.05, y - 0.06, z], to: [1.05, y - 0.06, z], width: 0.09, height: 0.09, bevel: 0.016, color: c });
+  addBeam(mesh, { from: [-1.08, y - 0.06, z], to: [1.08, y - 0.06, z], width: 0.1, height: 0.1, bevel: 0.016, color: c });
+  if (!LOD1) addBeam(mesh, { from: [-1.05, y - 0.42, z + 0.01], to: [1.05, y - 0.42, z + 0.01], width: 0.07, height: 0.075, bevel: 0.014, color: mixc(c, P.ironRust, 0.3) });
   for (let i = 0; i < n; i += 1) {
     const x = -1.02 + (i / (n - 1)) * 2.04;
-    addSpike(mesh, { at: [x, y - 0.08, z], dir: [0, -1, 0], len: LOD1 ? 0.34 : 0.44, r: 0.045, sides: 4, color: c, tipColor: P.ironLight, cap: false });
+    const bx = bent && i < 3 ? -0.08 * (3 - i) : 0, by = bent && i < 3 ? 0.12 * (3 - i) : 0;
+    addSpike(mesh, { at: [x + bx, y - 0.08 - by, z], dir: bent && i < 2 ? [0.55, -0.8, 0] : [0, -1, 0], len: LOD1 ? 0.34 : 0.46, r: 0.05, sides: 4, color: mixc(c, P.ironRust, i % 2 ? 0.25 : 0.08), tipColor: P.ironLight, cap: false });
   }
 }
 /** Hinge brackets on the inner passage walls at the front. */
@@ -89,6 +130,18 @@ function hinges(mesh, { y = [0.55, 2.3], z = [0.75, 1.15] } = {}) {
   if (LOD1) return;
   for (const sx of [-1, 1]) for (const hy of y) for (const hz of z) {
     addBox(mesh, { center: [sx * (G.pierIn - 0.04), hy, hz], size: [0.10, 0.20, 0.12], bevel: 0.02, color: P.iron });
+  }
+}
+/** Flagstone threshold slabs + dark ceiling joists inside the passage. */
+function passageDressing(mesh, rnd, { darken = 0, skipZ = [] } = {}) {
+  for (let i = 0; i < 5; i += 1) {
+    const z = -1.14 + i * 0.58;
+    if (skipZ.some(([a, b]) => z > a && z < b)) continue;
+    const c = mixc(vary(pick(P.stone, rnd()), rnd, 0.12), P.char, darken);
+    addBox(mesh, { center: [(rnd() - 0.5) * 0.12, 0.045, z], size: [2.28, 0.07, 0.52], bevel: 0.022, color: ({ axis, s: sg }) => (axis === 1 ? scalec(c, sg > 0 ? 1.12 : 0.7) : c), edgeColor: scalec(c, 1.16), basis: eulerBasis([0, (rnd() - 0.5) * 2, 0]) });
+  }
+  if (!LOD1) for (const z of [-1.05, -0.35, 0.35, 1.05]) {
+    addBox(mesh, { center: [0, G.lintelY - 0.14, z], size: [2.36, 0.16, 0.14], bevel: 0.02, color: mixc(vary(P.timberDark, rnd, 0.08), P.char, 0.2 + darken) });
   }
 }
 function gateDressing(mesh, rnd, { tatter = 0, rightOnly = false, charred = 0, skipBanner = false } = {}) {
@@ -111,6 +164,8 @@ function gateHouseIntact() {
   // passage ceiling + lintel cornice faces + timber lintel beams
   addBox(mesh, { center: [0, (G.lintelY + G.pierH) / 2, 0], size: [2 * G.pierIn, G.pierH - G.lintelY, 2 * G.halfD - 0.3], bevel: 0, color: scalec(P.mortar, 0.85) });
   for (const sgn of [1, -1]) lintelFace(mesh, rnd, { sgn });
+  for (const sgn of [1, -1]) archFace(mesh, rnd, { sgn });
+  passageDressing(mesh, rnd, {});
   mark(mesh, 'lintel');
   for (const sgn of [1, -1]) {
     addBeam(mesh, { from: [-G.pierIn - 0.12, G.clearance + 0.10, sgn * (G.halfD - 0.14)], to: [G.pierIn + 0.12, G.clearance + 0.10, sgn * (G.halfD - 0.14)], width: 0.22, height: 0.20, bevel: 0.026, color: P.timberDark });
@@ -139,6 +194,8 @@ function gateHouseUnderConstruction() {
   const mesh = new ColourMesh(); const rnd = rng(602);
   pier(mesh, rnd, 1, { courses: 4 });
   pier(mesh, rnd, -1, { courses: 3, skip: (s, a, c) => c === 2 && s !== 'front' && hash3(a * 2.4, 3.1, ch(s, 1)) < 0.3 });
+  pierPlug(mesh, rnd, 1, 2.32, { darken: 0.15, capStones: 1 });
+  pierPlug(mesh, rnd, -1, 1.74, { darken: 0.18, capStones: 2 });
   // shoring frame in the opening + ramps of stone/planks
   const tc = vary(P.timberGrey, rnd, 0.06);
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) addBox(mesh, { center: [sx * 1.02, 1.5, sz * 1.05], size: [0.13, 3.0, 0.13], bevel: 0.02, color: vary(tc, rnd, 0.06) });
@@ -181,6 +238,9 @@ function gateHouseDamaged() {
   addBox(mesh, { center: [0, (G.lintelY + G.pierH) / 2, 0], size: [2 * G.pierIn, G.pierH - G.lintelY - 0.25, 2 * G.halfD - 0.3], bevel: 0, color: scalec(P.mortar, 0.8) });
   lintelFace(mesh, rnd, { sgn: 1, skip: (a, c) => a < -0.25 && (c >= 1 || a < -0.6) });
   lintelFace(mesh, rnd, { sgn: -1, skip: (a, c) => a < -0.25 && c >= 1 });
+  archFace(mesh, rnd, { sgn: 1, darken: 0.12, skip: (i) => i <= 1 || (i === 2 && hash3(i, 3, 1) < 0.5) });
+  archFace(mesh, rnd, { sgn: -1, darken: 0.15, skip: (i) => i === 0 || (i === 1 && hash3(i, 7, 1) < 0.45) });
+  passageDressing(mesh, rnd, { darken: 0.12, skipZ: [[-1.3, -0.7]] });
   // cracked timber lintel: right half solid, left broken stub charred
   addBeam(mesh, { from: [-0.35, G.clearance + 0.10, G.halfD - 0.14], to: [G.pierIn + 0.14, G.clearance + 0.10, G.halfD - 0.14], width: 0.22, height: 0.20, bevel: 0.026, color: P.timberDark });
   addBeam(mesh, { from: [-(G.pierIn + 0.12), G.clearance + 0.10, G.halfD - 0.14], to: [-0.5, G.clearance + 0.06, G.halfD - 0.14], width: 0.22, height: 0.20, bevel: 0.026, color: mixc(P.timberDark, P.char, 0.65), basisRef: null });
@@ -189,7 +249,7 @@ function gateHouseDamaged() {
   addBox(mesh, { center: [-(G.pierIn - 0.12), G.clearance + 0.02, G.halfD - 0.18], size: [0.3, 0.26, 0.34], bevel: 0.03, color: mixc(P.stone[2], P.char, 0.4), basis: eulerBasis([0, 12, -14]) });
   for (const [bx, bz, bh] of [[-0.7, G.halfD - 0.3, 0.55], [-0.3, G.halfD - 0.45, 0.35], [-1.0, G.halfD - 0.12, 0.42]]) addBox(mesh, { center: [bx, G.clearance + 0.28 - bh / 2, bz], size: [0.13, bh, 0.13], bevel: 0.02, color: mixc(P.timberDark, P.char, 0.6), basis: eulerBasis([10, 0, -16]) });
   // portcullis: right half only, bent
-  portcullis(mesh, { dark: 0.2 });
+  portcullis(mesh, { dark: 0.2, bent: true });
   hinges(mesh);
   mark(mesh, 'lintel+portcullis');
   houseTop(mesh, rnd, { darken: 0.32, gaps: [[-G.halfW, 2.95], [-2.95, -2.25], [-1.55, 2.75], [2.75, 2.95]] });
@@ -217,17 +277,27 @@ function gateHouseDestroyed() {
   // jagged stumps of both piers (2-3 courses)
   pier(mesh, rnd, 1, { darken: 0.32, courses: 4, skip: (s, a, c) => (c === 3 && !(s === 'front' && a > 0.6) && !(s === 'outer' && a < 0.3)) || (c === 2 && s === 'back' && a < -0.3) });
   pier(mesh, rnd, -1, { darken: 0.36, courses: 4, skip: (s, a, c) => (c >= 2 && !(s === 'front' && a < 0.25 && c === 2)) });
-  // fallen lintel beam + broken ceiling stones lying in the passage rear (front half stays walkable)
-  addFallenBeam(mesh, rnd, [-2.5, 0.2, -1.1], [1.9, 0.28, -1.25], { color: P.timberDark, darken: 0.6, w: 0.24, h: 0.24 });
-  addBeam(mesh, { from: [0.6, 0.14, -1.15], to: [2.7, 0.42, -0.55], width: 0.22, height: 0.22, bevel: 0.024, color: mixc(P.timberDark, P.char, 0.5) });
+  pierPlug(mesh, rnd, 1, 2.3, { darken: 0.35, capStones: 4 });
+  pierPlug(mesh, rnd, -1, 1.72, { darken: 0.4, capStones: 4 });
+  passageDressing(mesh, rnd, { darken: 0.35, skipZ: [[-1.3, 0.9]] });
+  // fallen lintel: snapped into two charred pieces across the passage rear (front half stays walkable)
+  addFallenBeam(mesh, rnd, [-2.5, 0.2, -1.1], [-0.35, 0.26, -1.22], { color: P.timberDark, darken: 0.62, w: 0.24, h: 0.24 });
+  addFallenBeam(mesh, rnd, [0.15, 0.18, -1.2], [2.55, 0.42, -0.7], { color: P.timberDark, darken: 0.55, w: 0.23, h: 0.23 });
   if (!LOD1) {
     addStone(mesh, rnd, { center: [-0.9, 0.2, -0.9], size: [0.8, 0.38, 0.55], rotY: 22, darken: 0.4 });
     addStone(mesh, rnd, { center: [0.2, 0.16, -1.6], size: [0.7, 0.3, 0.5], rotY: -38, darken: 0.4 });
+    // snapped lintel splinters + fallen arch voussoirs / keystone outside the front
+    for (const [sx2, sy2, sz2, ln2, rz2] of [[-0.25, 0.3, -1.2, 0.5, 0.15], [0.05, 0.24, -1.05, 0.42, -0.3], [2.6, 0.36, -0.6, 0.5, 0.2]]) {
+      addBox(mesh, { center: [sx2, sy2, sz2], size: [ln2, 0.14, 0.16], bevel: 0.02, color: mixc(P.charMid, P.char, 0.3), basis: eulerBasis([0, 0, rz2 * 60]) });
+    }
+    for (const [vx, vy, vz, ry, tx2, tz2] of [[-2.35, 0.16, 2.05, 28, 12, -16], [-1.55, 0.15, 2.2, -34, -8, 10], [0.95, 0.14, 2.05, 64, 8, 14]]) {
+      addBox(mesh, { center: [vx, vy, vz], size: [0.4, 0.24, 0.3], bevel: 0.03, color: mixc(mixc(P.stoneLight, P.stone[1], 0.4), P.char, 0.35), basis: eulerBasis([tx2, ry, tz2]) });
+    }
   }
   // charred stubs where the lintel met the piers
   for (const [x, y, z, h] of [[-1.25, 1.6, 1.3, 0.8], [1.25, 2.3, 1.3, 0.7], [-1.3, 1.6, -1.3, 0.6], [1.3, 2.3, -1.3, 0.55]]) addBox(mesh, { center: [x, y + h / 2, z], size: [0.15, h, 0.15], bevel: 0.022, color: mixc(P.timberDark, P.char, 0.6), basis: eulerBasis([(rnd() - 0.5) * 24, 0, (rnd() - 0.5) * 24]) });
-  addRubblePile(mesh, rnd, { cx: -2.3, cz: 1.9, rx: 1.1, rz: 0.8, count: 20, yMax: 0.55, big: 0.4, small: 0.12, darken: 0.38 });
-  addRubblePile(mesh, rnd, { cx: 2.3, cz: -1.9, rx: 1.1, rz: 0.8, count: 20, yMax: 0.55, big: 0.4, small: 0.12, darken: 0.4 });
+  addRubblePile(mesh, rnd, { cx: -2.3, cz: 1.9, rx: 1.1, rz: 0.8, count: 18, yMax: 0.55, big: 0.42, small: 0.12, darken: 0.4, chips: 6 });
+  addRubblePile(mesh, rnd, { cx: 2.3, cz: -1.9, rx: 1.1, rz: 0.8, count: 18, yMax: 0.55, big: 0.42, small: 0.12, darken: 0.42, chips: 6 });
   addRubblePile(mesh, rnd, { cx: 0, cz: -0.2, rx: 0.9, rz: 0.55, count: 12, yMax: 0.3, big: 0.3, small: 0.1, darken: 0.45 });
   addRubblePile(mesh, rnd, { cx: -1.6, cz: -1.6, rx: 0.8, rz: 0.7, count: 14, yMax: 0.4, big: 0.36, small: 0.11, darken: 0.38 });
   mark(mesh, 'stumps+wreckage');
@@ -246,42 +316,70 @@ function gateHouseDestroyed() {
 
 // ---------------------------------------------------------------- gate_leaf states
 const LEAF = { w: G.leafW, h: G.leafH, t: G.leafT };
-function leafPlank(mesh, rnd, x, y, z, { w = 0.36, h = 2.8, rot = [0, 0, 0], col = null, bevel = 0.022 } = {}) {
-  const c = vary(col ?? P.timber, rnd, 0.08);
-  addBox(mesh, { center: [x, y, z], size: [w, h, LEAF.t * 0.72], bevel, color: c, edgeColor: scalec(c, 1.18), basis: eulerBasis(rot) });
+function leafPlank(mesh, rnd, x, y, z, { w = 0.36, h = 2.8, rot = [0, 0, 0], col = null, bevel = 0.022, grain = true } = {}) {
+  const base = col ?? mixc(P.timber, rnd() < 0.5 ? P.timberLight : P.timberGrey, 0.38);
+  const c = vary(base, rnd, 0.11);
+  const b = eulerBasis(rot);
+  const tone = ({ axis, s: sg }) => (axis === 1 ? scalec(c, sg > 0 ? 1.1 : 0.7) : c);
+  addBox(mesh, { center: [x, y, z], size: [w, h, LEAF.t * 0.72], bevel, color: tone, edgeColor: scalec(c, 1.18), basis: b });
+  if (!LOD1 && grain) {
+    // grain streaks: one darker lath strip + one pale streak on the face
+    const gx = (rnd() - 0.5) * w * 0.35;
+    const m = eulerBasis(rot);
+    const at = (lx, ly, lz) => [x + m[0][0] * lx + m[1][0] * ly + m[2][0] * lz, y + m[0][1] * lx + m[1][1] * ly + m[2][1] * lz, z + m[0][2] * lx + m[1][2] * ly + m[2][2] * lz];
+    const fz = LEAF.t * 0.36 + 0.004;
+    addBox(mesh, { center: at(gx, (rnd() - 0.5) * h * 0.05, fz), size: [w * 0.15, h * (0.68 + rnd() * 0.2), 0.012], bevel: 0, color: scalec(c, 0.8), basis: b });
+    if (w > 0.34) addBox(mesh, { center: at(-gx * 0.7, (rnd() - 0.5) * h * 0.08, fz - 0.001), size: [w * 0.09, h * (0.42 + rnd() * 0.22), 0.01], bevel: 0, color: mixc(c, P.timberPale, 0.45), basis: b });
+  }
 }
-function leafBands(mesh, rnd, { ys = [0.42, 1.5, 2.58], x0 = -LEAF.w / 2 + 0.08, x1 = LEAF.w / 2 - 0.08, missing = [], z = 0.095, rot = 0 }) {
+function leafBands(mesh, rnd, { ys = [0.42, 1.5, 2.58], x0 = -LEAF.w / 2 + 0.08, x1 = LEAF.w / 2 - 0.08, missing = [], z = 0.095, rust = 0.22, hooks = true, darken = 0 } = {}) {
   for (const y of ys) {
     if (missing.includes(y)) continue;
-    const c = vary(P.iron, rnd, 0.08);
-    addBeam(mesh, { from: [x0, y, z], to: [x1, y, z], width: 0.14, height: 0.055, bevel: 0.014, color: c, up: [0, 0, 1] });
-    if (!LOD1) for (let i = 0; i <= 6; i += 1) addDiamond(mesh, [x0 + 0.1 + (i / 6) * (x1 - x0 - 0.2), y, z + 0.035], 0.035, P.ironLight);
+    const segs = 3;
+    for (let k = 0; k < segs; k += 1) {
+      const a0 = x0 + (k / segs) * (x1 - x0), a1 = x0 + ((k + 1) / segs) * (x1 - x0) + 0.025;
+      const hv = hash3(k * 1.7 + y, 2.1, 3.3);
+      const c = mixc(mixc(vary(P.iron, rnd, 0.12), P.ironRust, rust * (0.25 + 0.75 * hv)), P.char, darken);
+      addBox(mesh, { center: [(a0 + a1) / 2, y, z], size: [a1 - a0, 0.14, 0.046], bevel: 0.012, color: ({ axis, s: sg }) => (axis === 1 ? scalec(c, sg > 0 ? 1.16 : 0.74) : c), edgeColor: scalec(c, 1.3) });
+    }
+    if (!LOD1) {
+      for (let i = 0; i <= 5; i += 1) {
+        const rx = x0 + 0.08 + (i / 5) * (x1 - x0 - 0.16);
+        addDiamond(mesh, [rx, y, z + 0.033], 0.031, mixc(P.ironLight, P.ironRust, i % 2 ? 0.35 : 0.08));
+      }
+      if (hooks) for (const [ex2, dir] of [[x0, -1], [x1, 1]]) {
+        addBox(mesh, { center: [ex2 + dir * 0.015, y, z - 0.045], size: [0.036, 0.15, 0.13], bevel: 0.01, color: mixc(P.iron, P.ironRust, 0.25) });
+      }
+    }
   }
-  void rot;
 }
 function leafIntact() {
   const mesh = new ColourMesh(); const rnd = rng(611);
   const n = 6, pw = LEAF.w / n;
-  for (let i = 0; i < n; i += 1) leafPlank(mesh, rnd, -LEAF.w / 2 + (i + 0.5) * pw, LEAF.h / 2, 0, { w: pw - 0.012, h: LEAF.h, col: i % 2 ? P.timber : mixc(P.timber, P.timberLight, 0.35) });
+  const tones = [P.timber, mixc(P.timber, P.timberLight, 0.4), mixc(P.timber, P.timberGrey, 0.35), mixc(P.timber, P.timberLight, 0.22), mixc(P.timber, P.timberDark, 0.15), mixc(P.timber, P.timberLight, 0.5)];
+  for (let i = 0; i < n; i += 1) leafPlank(mesh, rnd, -LEAF.w / 2 + (i + 0.5) * pw, LEAF.h / 2, 0, { w: pw - 0.02, h: LEAF.h, col: tones[i] });
   // horizontal battens + diagonal brace on the back, iron straps on the front
-  for (const y of [0.45, 1.5, 2.55]) addBeam(mesh, { from: [-LEAF.w / 2 + 0.06, y, -0.085], to: [LEAF.w / 2 - 0.06, y, -0.085], width: 0.18, height: 0.05, bevel: 0.014, color: P.timberDark, up: [0, 0, 1] });
-  addBeam(mesh, { from: [1.0, 0.5, -0.11], to: [-1.0, 2.5, -0.11], width: 0.16, height: 0.05, bevel: 0.014, color: P.timberDark, up: [0, 0, 1] });
+  for (const y of [0.45, 1.5, 2.55]) addBeam(mesh, { from: [-LEAF.w / 2 + 0.06, y, -0.085], to: [LEAF.w / 2 - 0.06, y, -0.085], width: 0.18, height: 0.05, bevel: 0.014, color: mixc(P.timberDark, P.char, 0.2), up: [0, 0, 1] });
+  addBeam(mesh, { from: [1.0, 0.5, -0.11], to: [-1.0, 2.5, -0.11], width: 0.16, height: 0.05, bevel: 0.014, color: mixc(P.timberDark, P.char, 0.2), up: [0, 0, 1] });
   leafBands(mesh, rnd, {});
-  // vertical edge straps + knocker ring + studs
-  for (const sx of [-1, 1]) addBox(mesh, { center: [sx * (LEAF.w / 2 - 0.06), LEAF.h / 2, 0.085], size: [0.1, LEAF.h - 0.06, 0.04], bevel: 0.012, color: P.iron });
-  addBox(mesh, { center: [LEAF.w / 2 - 0.26, 1.42, 0.115], size: [0.2, 0.3, 0.04], bevel: 0.02, color: P.ironLight });
-  if (!LOD1) addLathe(mesh, { x: 0, y: 0, z: 0, sides: 8, profile: [[0.1, 0], [0.1, 0.04]], colFn: () => P.iron }); // placeholder replaced below
-  mark(mesh, 'leaf');
-  // remove the placeholder lathe at origin if added (keeps geometry clean)
-  if (!LOD1) mesh.tris = mesh.tris.filter((t) => { const c = vmul(vadd(vadd(t.v[0], t.v[1]), t.v[2]), 1 / 3); return !(Math.abs(c[0]) < 0.2 && c[1] < 0.1 && Math.abs(c[2]) < 0.2); });
-  // iron ring knocker (octagon) at handle height
+  // vertical edge straps + hinge knuckles on the -X edge
+  for (const sx of [-1, 1]) addBox(mesh, { center: [sx * (LEAF.w / 2 - 0.055), LEAF.h / 2, 0.085], size: [0.1, LEAF.h - 0.06, 0.045], bevel: 0.012, color: mixc(P.iron, P.ironRust, 0.15 + (sx > 0 ? 0.2 : 0)) });
+  if (!LOD1) for (const hy of [0.42, 1.5, 2.58]) {
+    addBox(mesh, { center: [-LEAF.w / 2 - 0.04, hy, 0], size: [0.08, 0.27, 0.09], bevel: 0.016, color: mixc(P.iron, P.ironRust, 0.3) });
+    addBox(mesh, { center: [-LEAF.w / 2 - 0.082, hy, 0], size: [0.05, 0.06, 0.05], bevel: 0.01, color: P.iron });
+  }
+  // knocker: iron mounting plate + boss + heavier 12-segment ring
+  const hx = LEAF.w / 2 - 0.27, hy = 1.3, rr = 0.13, zz = 0.15;
+  addBox(mesh, { center: [hx, hy + 0.02, 0.108], size: [0.22, 0.3, 0.045], bevel: 0.02, color: mixc(P.ironLight, P.ironRust, 0.2), edgeColor: P.ironLight });
   if (!LOD1) {
-    const hx = LEAF.w / 2 - 0.26, hy = 1.28, rr = 0.13, zz = 0.135;
-    for (let i = 0; i < 8; i += 1) {
-      const a0 = (i / 8) * Math.PI * 2, a1 = ((i + 1) / 8) * Math.PI * 2;
-      addBeam(mesh, { from: [hx + Math.cos(a0) * rr, hy + Math.sin(a0) * rr, zz], to: [hx + Math.cos(a1) * rr, hy + Math.sin(a1) * rr, zz], width: 0.04, height: 0.04, bevel: 0.008, color: P.ironLight, up: [0, 0, 1] });
+    addBlob(mesh, { center: [hx, hy - 0.03, zz - 0.01], radii: [0.05, 0.05, 0.035], seg: 6, rings: 4, color: mixc(P.ironLight, P.ironRust, 0.3) });
+    for (let i = 0; i < 12; i += 1) {
+      const a0 = (i / 12) * Math.PI * 2, a1 = ((i + 1) / 12) * Math.PI * 2;
+      const rc = mixc(P.ironLight, P.ironRust, i % 3 === 0 ? 0.45 : 0.12);
+      addBeam(mesh, { from: [hx + Math.cos(a0) * rr, hy - 0.03 + Math.sin(a0) * rr, zz], to: [hx + Math.cos(a1) * rr, hy - 0.03 + Math.sin(a1) * rr, zz], width: 0.045, height: 0.05, bevel: 0.01, color: rc, up: [0, 0, 1] });
     }
   }
+  mark(mesh, 'leaf');
   return { mesh, colliders: [{ center: [0, LEAF.h / 2, 0], size: [LEAF.w, LEAF.h, 0.22] }], meta: { closed: true, walkable: false } };
 }
 function leafUnderConstruction() {
@@ -290,46 +388,81 @@ function leafUnderConstruction() {
   for (const sx of [-1, 1]) addBox(mesh, { center: [sx * (LEAF.w / 2 - 0.09), LEAF.h / 2, 0], size: [0.17, LEAF.h, 0.15], bevel: 0.022, color: vary(P.timber, rnd, 0.07) });
   for (const y of [0.1, 1.0, 2.0, LEAF.h - 0.1]) addBox(mesh, { center: [0, y, -0.01], size: [LEAF.w - 0.3, 0.16, 0.11], bevel: 0.02, color: vary(P.timberDark, rnd, 0.07) });
   const n = 6, pw = (LEAF.w - 0.34) / n;
-  for (const i of [0, 1, 5]) leafPlank(mesh, rnd, -LEAF.w / 2 + 0.17 + (i + 0.5) * pw, LEAF.h / 2, 0.02, { w: pw - 0.012, h: LEAF.h - 0.1, col: mixc(P.timber, P.timberLight, 0.4) });
+  for (const i of [0, 1, 5]) leafPlank(mesh, rnd, -LEAF.w / 2 + 0.17 + (i + 0.5) * pw, LEAF.h / 2, 0.02, { w: pw - 0.018, h: LEAF.h - 0.1, col: mixc(P.timber, P.timberLight, 0.4) });
   // leaning spare planks + saw-horse trestle at the foot
   leafPlank(mesh, rnd, 0.55, 0.5, 0.42, { w: 0.34, h: 2.9, rot: [0, 0, -12], col: P.timberPale, bevel: 0.018 });
   leafPlank(mesh, rnd, 0.95, 0.48, 0.48, { w: 0.34, h: 2.8, rot: [0, 0, -17], col: P.timberLight, bevel: 0.018 });
   addBox(mesh, { center: [-0.4, 0.32, 0.3], size: [1.1, 0.1, 0.24], bevel: 0.02, color: P.timberLight });
   for (const sx of [-0.85, 0.05]) addBox(mesh, { center: [sx, 0.16, 0.3], size: [0.1, 0.32, 0.22], bevel: 0.02, color: P.timberDark });
-  addBox(mesh, { center: [-0.4, 0.385, 0.3], size: [0.26, 0.035, 0.3], bevel: 0.008, color: P.ironLight, basis: eulerBasis([0, 0, 0]) });
+  if (!LOD1) {
+    // mallet, loose iron strap + rivets, shavings on the bench
+    addBox(mesh, { center: [-0.72, 0.42, 0.3], size: [0.085, 0.28, 0.085], bevel: 0.012, color: P.timber, basis: eulerBasis([0, 0, 58]) });
+    addBox(mesh, { center: [-0.83, 0.48, 0.3], size: [0.2, 0.12, 0.13], bevel: 0.02, color: mixc(P.timberDark, P.char, 0.2), basis: eulerBasis([0, 0, 58]) });
+    addBox(mesh, { center: [-0.28, 0.383, 0.31], size: [0.46, 0.032, 0.075], bevel: 0.008, color: mixc(P.iron, P.ironRust, 0.3), basis: eulerBasis([0, 8, 0]) });
+    for (let i = 0; i < 4; i += 1) addDiamond(mesh, [-0.45 + i * 0.12, 0.4, 0.36], 0.022, mixc(P.ironLight, P.ironRust, i % 2 ? 0.3 : 0.05));
+    for (let i = 0; i < 7; i += 1) {
+      addBox(mesh, { center: [-0.95 + i * 0.21, 0.38 + (i % 2) * 0.005, 0.24 + (i % 3) * 0.05], size: [0.14 + rnd() * 0.1, 0.018, 0.03], bevel: 0, color: vary(i % 2 ? P.timberPale : P.cutWood, rnd, 0.1), basis: eulerBasis([0, rnd() * 180, 0]) });
+    }
+  }
   mark(mesh, 'frame+planks');
   return { mesh, colliders: [{ center: [0, 1.25, 0], size: [LEAF.w, 2.5, 0.34] }], meta: { closed: false, walkable: false, note: 'unfinished leaf blocks the opening' } };
 }
 function leafDamaged() {
   const mesh = new ColourMesh(); const rnd = rng(613);
   const n = 6, pw = LEAF.w / n;
-  // planks 0..3 full, plank 4 half (broken), plank 5 gone; leaf leans 5 deg
+  // planks 0..3 full, plank 4 snapped half (jagged top), plank 5 gone
   for (let i = 0; i < n; i += 1) {
     const cx = -LEAF.w / 2 + (i + 0.5) * pw;
-    if (i <= 3) leafPlank(mesh, rnd, cx, LEAF.h / 2, 0, { w: pw - 0.012, h: LEAF.h, col: mixc(i % 2 ? P.timber : mixc(P.timber, P.timberLight, 0.3), P.char, 0.12 + (i === 3 ? 0.25 : 0)) });
-    else if (i === 4) leafPlank(mesh, rnd, cx, LEAF.h * 0.62, 0, { w: pw - 0.012, h: LEAF.h * 0.74, col: mixc(P.timber, P.char, 0.3) });
+    if (i <= 3) leafPlank(mesh, rnd, cx, LEAF.h / 2, 0, { w: pw - 0.02, h: LEAF.h, col: mixc(mixc(i % 2 ? P.timber : mixc(P.timber, P.timberLight, 0.3), P.timberGrey, 0.15), P.char, 0.08 + (i === 3 ? 0.22 : 0)) });
+    else if (i === 4) {
+      leafPlank(mesh, rnd, cx, LEAF.h * 0.62, 0, { w: pw - 0.02, h: LEAF.h * 0.74, col: mixc(P.timber, P.char, 0.28) });
+      if (!LOD1) {
+        // jagged splinter teeth on the snapped end
+        for (const [dx2, hh, tw, rz] of [[-0.07, 0.32, 0.09, 14], [0.02, 0.45, 0.11, -6], [0.09, 0.26, 0.08, -22]]) {
+          addBox(mesh, { center: [cx + dx2, LEAF.h * 0.62 + LEAF.h * 0.37 + hh * 0.35, 0.0], size: [tw, hh, LEAF.t * 0.55], bevel: 0.012, color: mixc(P.timber, P.char, 0.32), basis: eulerBasis([0, 0, rz]) });
+        }
+      }
+    }
   }
-  for (const y of [0.45, 1.5, 2.55]) addBeam(mesh, { from: [-LEAF.w / 2 + 0.06, y, -0.085], to: [LEAF.w / 2 - 0.06 - (y < 1 ? 0.8 : 0), y, -0.085], width: 0.18, height: 0.05, bevel: 0.014, color: mixc(P.timberDark, P.char, 0.25), up: [0, 0, 1] });
-  leafBands(mesh, rnd, { missing: [0.42], x1: LEAF.w / 2 - 0.28 });
-  // torn iron band hanging loose + splinters on the ground
-  addBeam(mesh, { from: [0.5, 0.42, 0.12], to: [1.0, 0.08, 0.3], width: 0.14, height: 0.05, bevel: 0.014, color: P.iron, up: [0, 0, 1] });
-  addBox(mesh, { center: [1.02, 1.2, 0.02], size: [0.05, 1.7, 0.04], bevel: 0.01, color: mixc(P.iron, P.char, 0.3), basis: eulerBasis([0, 0, -8]) });
-  addBox(mesh, { center: [0.72, 0.1, 0.4], size: [0.3, 0.06, 0.34], bevel: 0.015, color: mixc(P.timberPale, P.char, 0.35), basis: eulerBasis([4, 24, 6]) });
-  addBox(mesh, { center: [0.42, 0.08, 0.22], size: [0.16, 0.05, 0.6], bevel: 0.012, color: mixc(P.timber, P.char, 0.4), basis: eulerBasis([0, 52, 0]) });
-  if (!LOD1) for (let i = 0; i < 5; i += 1) addDiamond(mesh, [0.55 + i * 0.11, 0.06 + (i % 2) * 0.05, 0.35 + (i % 3) * 0.14], 0.055, mixc(P.timberPale, P.char, 0.3));
+  for (const y of [0.45, 1.5, 2.55]) addBeam(mesh, { from: [-LEAF.w / 2 + 0.06, y, -0.085], to: [LEAF.w / 2 - 0.06 - (y < 1 ? 0.85 : 0.42), y, -0.085], width: 0.18, height: 0.05, bevel: 0.014, color: mixc(P.timberDark, P.char, 0.28), up: [0, 0, 1] });
+  leafBands(mesh, rnd, { missing: [0.42], x1: LEAF.w / 2 - 0.28, rust: 0.35 });
+  // torn iron band hanging loose (two bent segments) + dangling rivet
+  addBeam(mesh, { from: [0.5, 0.42, 0.12], to: [0.86, 0.28, 0.17], width: 0.14, height: 0.05, bevel: 0.012, color: mixc(P.iron, P.ironRust, 0.35), up: [0, 0, 1] });
+  addBeam(mesh, { from: [0.86, 0.28, 0.17], to: [1.02, 0.06, 0.24], width: 0.13, height: 0.045, bevel: 0.012, color: mixc(P.iron, P.ironRust, 0.45), up: [0, 0, 1] });
+  if (!LOD1) addDiamond(mesh, [1.0, 0.02, 0.25], 0.03, P.ironLight);
+  addBox(mesh, { center: [1.02, 1.2, 0.02], size: [0.05, 1.7, 0.04], bevel: 0.01, color: mixc(P.iron, P.ironRust, 0.3), basis: eulerBasis([0, 0, -8]) });
+  addBox(mesh, { center: [0.72, 0.1, 0.4], size: [0.3, 0.06, 0.34], bevel: 0.015, color: mixc(P.timber, P.timberPale, 0.25), basis: eulerBasis([4, 24, 6]) });
+  addBox(mesh, { center: [0.42, 0.08, 0.22], size: [0.16, 0.05, 0.6], bevel: 0.012, color: mixc(P.timber, P.char, 0.35), basis: eulerBasis([0, 52, 0]) });
+  if (!LOD1) for (let i = 0; i < 6; i += 1) {
+    addBox(mesh, { center: [0.48 + i * 0.1, 0.045 + (i % 2) * 0.03, 0.3 + (i % 3) * 0.14], size: [0.16 + (i % 3) * 0.05, 0.028, 0.045], bevel: 0, color: mixc(vary(i % 2 ? P.timberPale : P.timber, rnd, 0.1), P.char, 0.35), basis: eulerBasis([0, i * 37, 0]) });
+  }
   mark(mesh, 'leaf');
   return { mesh, colliders: [{ center: [-0.1, LEAF.h / 2, 0], size: [LEAF.w - 0.2, LEAF.h, 0.24] }], meta: { closed: false, walkable: false, note: 'lower-right corner broken away; collider kept for gameplay unless the state is swapped to destroyed' } };
 }
 function leafDestroyed() {
   const mesh = new ColourMesh(); const rnd = rng(614);
-  // 3 broken plank pieces + stumps lying flat, hinge post stub
-  leafPlank(mesh, rnd, -0.55, 0.07, -0.1, { w: 1.0, h: 0.36, rot: [0, 6, 86], col: mixc(P.timber, P.char, 0.35), bevel: 0.03 });
-  leafPlank(mesh, rnd, 0.35, 0.08, 0.28, { w: 0.82, h: 0.34, rot: [0, 24, 80], col: mixc(P.timberLight, P.char, 0.3), bevel: 0.03 });
-  leafPlank(mesh, rnd, 0.1, 0.12, -0.4, { w: 0.72, h: 0.32, rot: [0, -32, 76], col: mixc(P.timber, P.char, 0.45), bevel: 0.03 });
-  leafPlank(mesh, rnd, -0.9, 0.1, 0.32, { w: 0.5, h: 0.3, rot: [0, 62, 70], col: mixc(P.timber, P.char, 0.4), bevel: 0.03 });
-  addBox(mesh, { center: [-LEAF.w / 2 + 0.1, 0.3, 0], size: [0.16, 0.6, 0.15], bevel: 0.022, color: mixc(P.timberDark, P.char, 0.4), basis: eulerBasis([0, 0, 9]) });
-  addBeam(mesh, { from: [0.2, 0.05, 0.15], to: [1.02, 0.09, 0.05], width: 0.14, height: 0.05, bevel: 0.014, color: mixc(P.iron, P.char, 0.35), up: [0, 0, 1] });
-  if (!LOD1) for (let i = 0; i < 9; i += 1) addDiamond(mesh, [-0.9 + rnd() * 1.9, 0.05 + rnd() * 0.04, -0.6 + rnd() * 1.2], 0.05 + rnd() * 0.03, mixc(P.timberPale, P.char, 0.3));
+  // fallen broken planks lying flat on the ground (slight tilt, snapped lengths)
+  const pieces = [
+    [-0.55, 0.06, -0.12, 1.02, 0.34, 8, 88, 4, P.timber],
+    [0.36, 0.07, 0.28, 0.84, 0.32, 24, 92, -3, mixc(P.timber, P.timberLight, 0.3)],
+    [0.06, 0.06, -0.42, 0.7, 0.3, -32, 86, 2, mixc(P.timber, P.char, 0.3)],
+    [-0.86, 0.06, 0.34, 0.56, 0.3, 62, 90, -4, mixc(P.timber, P.timberGrey, 0.25)],
+    [0.82, 0.055, -0.38, 0.46, 0.28, -62, 94, 3, mixc(P.timber, P.char, 0.25)],
+  ];
+  for (const [px, py, pz, ln, pw2, yaw, zr, tilt, col] of pieces) leafPlank(mesh, rnd, px, py, pz, { w: pw2, h: ln, rot: [tilt, yaw, zr], col, bevel: 0.024, grain: false });
+  // hinge stub still anchored at the hinge edge + bent strap hanging off it
+  addBox(mesh, { center: [-LEAF.w / 2 + 0.06, 0.24, 0], size: [0.15, 0.44, 0.14], bevel: 0.022, color: mixc(P.timberDark, P.char, 0.4), basis: eulerBasis([0, 0, 8]) });
+  addBeam(mesh, { from: [-LEAF.w / 2 + 0.06, 0.42, 0.06], to: [-0.72, 0.08, 0.34], width: 0.13, height: 0.045, bevel: 0.012, color: mixc(P.iron, P.ironRust, 0.3), up: [0, 0, 1] });
+  // torn iron band + loose rivets + wood shards
+  addBeam(mesh, { from: [0.15, 0.06, 0.24], to: [0.98, 0.07, 0.06], width: 0.13, height: 0.045, bevel: 0.012, color: mixc(P.iron, P.ironRust, 0.4), up: [0, 0, 1] });
+  addBeam(mesh, { from: [0.35, 0.05, -0.2], to: [-0.25, 0.06, -0.55], width: 0.11, height: 0.04, bevel: 0.01, color: mixc(P.iron, P.ironRust, 0.25), up: [0, 0, 1] });
+  if (!LOD1) {
+    for (let i = 0; i < 5; i += 1) addDiamond(mesh, [-0.2 + i * 0.22, 0.045, 0.42 - (i % 2) * 0.3], 0.028, mixc(P.ironLight, P.ironRust, i % 2 ? 0.4 : 0.1));
+    for (let i = 0; i < 14; i += 1) {
+      const px = -1.05 + rnd() * 2.1, pz = -0.62 + rnd() * 1.24;
+      addBox(mesh, { center: [px, 0.03 + rnd() * 0.03, pz], size: [0.16 + rnd() * 0.2, 0.024, 0.04 + rnd() * 0.035], bevel: 0, color: mixc(vary(i % 2 ? P.timberPale : P.timberLight, rnd, 0.14), P.char, 0.22 + rnd() * 0.35), basis: eulerBasis([(rnd() - 0.5) * 16, rnd() * 180, (rnd() - 0.5) * 12]) });
+    }
+  }
   mark(mesh, 'wreck');
   return { mesh, colliders: [{ center: [0, 0.14, 0], size: [2.2, 0.28, 1.2] }], meta: { closed: false, walkable: false, note: 'opening walkable over the debris: top of debris 0.24 m, collider is a low step (game may drop it)' } };
 }
