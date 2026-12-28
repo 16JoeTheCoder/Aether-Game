@@ -12,6 +12,7 @@ import {
   roofSurfaceY, buildChimneyTop, addGlassPane, buildFlowerBox, buildLantern, addBarrel, addBench, addWoodPile, addPot, addRubblePile, addAtticShade,
   addPlankDoor, addHangingSign, addHerbBed, addHerbBundle, addSack, addStool, addLadder, addScaffold, addTimberStack, addBlockStack,
   addRoundKiln, addWallShield, addQuoins, addDiamond, emitAsset, addKit,
+  addCollapsedRoof, addKitClipped, addFallenPlankDoor, destroyedScorch, destroyedGrade,
 } from './lib_civic_parts.mjs';
 
 const ASSET_ID = 'healer_hut';
@@ -31,7 +32,7 @@ const WR = (z) => ({ x: halfW, y: floorY, z, rotY: 90 });
 const WL = (z) => ({ x: -halfW, y: floorY, z, rotY: -90 });
 const DOOR_X = 1.0;
 const CHIMNEY = { x: -1.15, y: 4.42, z: -0.85 };
-const KILN = { x: -2.92, z: -0.55, r: 0.70, rotY: 38 };
+const KILN = { x: -2.92, z: -0.55, r: 0.70, rotY: -38 };
 
 function layWalls(mesh, tint, omit = {}) {
   const K = (name, place, extra = {}) => addKitLod(mesh, name, place, extra, tint);
@@ -230,7 +231,9 @@ function buildDamaged() {
 function buildDestroyed() {
   const mesh = new ColourMesh();
   const rnd = rng(3303);
-  const tint = kitColor(L, (col) => mixc(col, P.char, 0.42));
+  const EPIC = [[1.6, wallTop + 2.0, 0.9], [2.1, 1.4, 1.2]];
+  const tint = kitColor(L, destroyedScorch(EPIC));
+  const gradeC = destroyedGrade(EPIC);
   const K = (name, place, extra = {}) => addKitLod(mesh, name, place, extra, tint);
   const charC = (c, k = 0.7) => mixc(vary(c, rnd, 0.08), P.char, k);
 
@@ -247,7 +250,7 @@ function buildDestroyed() {
   });
   mark(mesh, 'plinth');
 
-  const stub = (name, place, hFn) => addKit(mesh, name, place, { colorFn: tint, filter: (c) => c[1] < floorY + hFn(c[0], c[2]) });
+  const stub = (name, place, hFn) => addKitClipped(mesh, name, place, tint, (x, z) => floorY + hFn(x, z));
   stub('Wall_Plaster_Window_Wide_Round', WF(-1), (x) => 1.75 + 0.95 * smooth(-2.1, -0.1, x) + 0.3 * (hash3(x * 2.1, 1, 2) - 0.5));
   stub('Wall_Plaster_Door_Round', WF(1), (x) => 2.2 - 1.75 * smooth(0.95, 2.05, x) + 0.25 * (hash3(x * 2.3, 2, 2) - 0.5));
   stub('Wall_Plaster_Straight', WL(-1), (x, z) => 1.55 - 0.9 * smooth(-1.9, 0.0, z) + 0.35 * (hash3(x * 2.5, 3, z) - 0.5));
@@ -255,21 +258,22 @@ function buildDestroyed() {
   stub('Wall_Plaster_Window_Wide_Round', WB(-1), (x) => 1.35 - 0.75 * smooth(-2.0, -0.2, x) + 0.3 * (hash3(x * 2.9, 5, 2) - 0.5));
   mark(mesh, 'wall stubs');
 
-  // roof remnant: back-left lower slope sagging on the left/back stubs
+  // collapsed roof planes (round 3): primary plane leans from the surviving left wall stub onto the
+  // rubble field, secondary broken plane rests on the main mound (kiln remains the landmark). No sails.
   {
-    const sub = new ColourMesh();
-    addKit(sub, L.roofKit, { x: 0, y: 0, z: 0 }, {
-      colorFn: (col, mat, c) => tint(col, mat, [c[0], c[1] + wallTop, c[2]]),
-      filter: (c) => c[0] < 0.05 && c[1] < 2.0 && c[2] < 0.3 + 1.6 * hash3(c[0] * 1.7 + 3, c[1] * 1.7, c[2] * 1.7) && c[2] > -2.4,
+    const r1 = addCollapsedRoof(mesh, rnd, {
+      high: [-halfW + 0.1, 1.8, -1.5], dx: 0.92, dz: 0.39, len: 2.4, wid: 1.7, lowY: 0.22, grade: gradeC,
+      rows: LOD1.on ? 2 : 3, cols: LOD1.on ? 1 : 3, rafters: LOD1.on ? 1 : 3,
     });
-    const sag = (p) => {
-      const tz = clamp01((0.3 - p[2]) / 2.6);
-      const k = tz * tz;
-      return [p[0] - 0.4 * k * (1 - Math.abs(p[0]) / 2.8), wallTop + p[1] - 2.35 * k - 0.4 * (1 - tz), p[2] + 0.25 * k];
-    };
-    for (const t of sub.tris) mesh.tri(sag(t.v[0]), sag(t.v[1]), sag(t.v[2]), t.c[0]);
+    const r2 = addCollapsedRoof(mesh, rnd, {
+      high: [0.6, 1.02, 0.3], dx: 0.6, dz: 0.8, len: 1.7, wid: 1.3, lowY: 0.17, grade: gradeC,
+      rows: LOD1.on ? 1 : 2, cols: LOD1.on ? 1 : 2, rafters: LOD1.on ? 1 : 2,
+    });
+    addRubblePile(mesh, rnd, { cx: 0.6, cz: 0.3, rx: 0.95, rz: 1.0, count: LOD1.on ? 4 : 7, yMax: 0.85, big: 0.4, small: 0.14, darken: 0.55, tiles: 3, grade: gradeC });
+    addRubblePile(mesh, rnd, { cx: r1.low[0], cz: r1.low[2], rx: 0.8, rz: 0.8, count: LOD1.on ? 3 : 6, yMax: 0.45, big: 0.34, small: 0.12, darken: 0.5, tiles: 4, grade: gradeC });
+    addRubblePile(mesh, rnd, { cx: r2.low[0], cz: r2.low[2], rx: 0.75, rz: 0.65, count: LOD1.on ? 2 : 4, yMax: 0.35, big: 0.32, small: 0.12, darken: 0.55, tiles: 2, grade: gradeC });
   }
-  mark(mesh, 'roof remnant');
+  mark(mesh, 'collapsed roof');
 
   for (const [x, z, h, lean] of [[-halfW, halfD, 2.15, [3, -2]], [-halfW, -halfD, 2.5, [-2, 4]], [halfW - 0.2, halfD, 0.85, [3, -2]]]) {
     addBox(mesh, { center: [x, floorY + h / 2, z], size: [0.25, h, 0.25], bevel: 0.028, color: charC(P.timber, 0.72), basis: eulerBasis([lean[0], 0, lean[1]]) });
@@ -282,14 +286,14 @@ function buildDestroyed() {
   K('Prop_Chimney', { x: CHIMNEY.x, y: chY, z: CHIMNEY.z });
   buildChimneyTop(mesh, rnd, CHIMNEY.x, chY + 3.18, CHIMNEY.z, { ruined: true, charred: 0.8 });
   addRoundKiln(mesh, rnd, KILN.x, KILN.z, { r: KILN.r, h: 1.12, rotY: KILN.rotY });
-  if (!LOD1.on) addPlankDoor(mesh, rnd, { x: 0.25, y: 0.32, z: halfD + 0.35, w: 1.04, h: 2.14, rotY: 84, planks: 4, strapRows: 2, color: mixc(P.herb, P.char, 0.55) });
+  if (!LOD1.on) addFallenPlankDoor(mesh, rnd, { x: 0.55, z: halfD + 0.42, w: 1.04, h: 2.14, yaw: 82, y: 0.17, planks: 4, strapRows: 2, color: mixc(P.herb, P.char, 0.55) });
   for (const z of [-0.9, 0.15]) addBeam(mesh, { from: [-halfW + 0.1, floorY - 0.03, z], to: [halfW - 0.1, floorY - 0.03, z + (rnd() - 0.5) * 0.2], width: 0.11, height: 0.14, bevel: 0.018, color: charC(P.timberDark, 0.68) });
   mark(mesh, 'charred timbers');
 
-  addRubblePile(mesh, rnd, { cx: 0.7, cz: 0.35, rx: 1.35, rz: 1.45, count: 20, yMax: 1.0, big: 0.46, small: 0.15, darken: 0.46, tiles: 11 });
-  addRubblePile(mesh, rnd, { cx: -1.15, cz: -1.0, rx: 0.8, rz: 1.0, count: 8, yMax: 0.5, big: 0.34, small: 0.13, darken: 0.36, tiles: 5 });
-  addRubblePile(mesh, rnd, { cx: 1.9, cz: -1.7, rx: 0.85, rz: 0.75, count: 7, yMax: 0.42, big: 0.32, small: 0.12, darken: 0.48, tiles: 4 });
-  addRubblePile(mesh, rnd, { cx: 0.8, cz: 2.55, rx: 1.4, rz: 0.7, count: 9, yMax: 0.38, big: 0.32, small: 0.12, darken: 0.38, tiles: 6 });
+  addRubblePile(mesh, rnd, { cx: 0.7, cz: 0.35, rx: 1.35, rz: 1.45, count: 17, yMax: 1.0, big: 0.46, small: 0.15, darken: 0.55, tiles: 11, grade: gradeC, ash: true });
+  addRubblePile(mesh, rnd, { cx: -1.15, cz: -1.0, rx: 0.8, rz: 1.0, count: 7, yMax: 0.5, big: 0.34, small: 0.13, darken: 0.48, tiles: 5, grade: gradeC });
+  addRubblePile(mesh, rnd, { cx: 1.9, cz: -1.7, rx: 0.85, rz: 0.75, count: 6, yMax: 0.42, big: 0.32, small: 0.12, darken: 0.55, tiles: 4, grade: gradeC });
+  addRubblePile(mesh, rnd, { cx: 0.8, cz: 2.55, rx: 1.4, rz: 0.7, count: 8, yMax: 0.38, big: 0.32, small: 0.12, darken: 0.48, tiles: 6, grade: gradeC });
   mark(mesh, 'rubble');
 
   return {

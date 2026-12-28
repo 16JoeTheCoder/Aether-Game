@@ -133,22 +133,22 @@
       "glb_lod0": "res://assets/models/pairs/a2-civic/healer_hut/healer_hut_intact_lod0.glb",
       "glb_lod1": "res://assets/models/pairs/a2-civic/healer_hut/healer_hut_intact_lod1.glb",
       "lod1_begin_distance_m": 45,
-      "triangles_lod0": 14798,
-      "triangles_lod1": 3644,
+      "triangles_lod0": 14966,
+      "triangles_lod1": 3692,
       "bounds_min": [
-        -3.611,
+        -3.651,
         0,
         -2.87
       ],
       "bounds_max": [
         3.476,
         8.19,
-        3.615
+        3.602
       ],
       "size": [
-        7.09,
+        7.13,
         8.19,
-        6.48
+        6.47
       ],
       "height": 8.19,
       "colliders": [
@@ -224,20 +224,20 @@
       "glb_lod0": "res://assets/models/pairs/a2-civic/healer_hut/healer_hut_damaged_lod0.glb",
       "glb_lod1": "res://assets/models/pairs/a2-civic/healer_hut/healer_hut_damaged_lod1.glb",
       "lod1_begin_distance_m": 45,
-      "triangles_lod0": 11997,
-      "triangles_lod1": 3115,
+      "triangles_lod0": 11819,
+      "triangles_lod1": 3183,
       "bounds_min": [
-        -3.611,
+        -3.651,
         0,
         -2.87
       ],
       "bounds_max": [
-        3.724,
+        3.569,
         8.19,
         3.577
       ],
       "size": [
-        7.34,
+        7.22,
         8.19,
         6.45
       ],
@@ -341,24 +341,24 @@
       "glb_lod0": "res://assets/models/pairs/a2-civic/healer_hut/healer_hut_destroyed_lod0.glb",
       "glb_lod1": "res://assets/models/pairs/a2-civic/healer_hut/healer_hut_destroyed_lod1.glb",
       "lod1_begin_distance_m": 45,
-      "triangles_lod0": 6897,
-      "triangles_lod1": 1497,
+      "triangles_lod0": 7785,
+      "triangles_lod1": 1533,
       "bounds_min": [
-        -3.611,
+        -3.651,
         0,
-        -2.424
+        -2.273
       ],
       "bounds_max": [
-        2.321,
-        5.092,
-        3.391
+        2.65,
+        4.926,
+        3.219
       ],
       "size": [
-        5.93,
-        5.09,
-        5.82
+        6.3,
+        4.93,
+        5.49
       ],
-      "height": 5.09,
+      "height": 4.93,
       "colliders": [
         {
           "type": "box",
@@ -440,7 +440,7 @@
       "x": -2.92,
       "z": -0.55,
       "r": 0.7,
-      "rotY": 38
+      "rotY": -38
     }
   },
   "lod": {
