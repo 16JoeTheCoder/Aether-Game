@@ -86,3 +86,48 @@ re-render, re-inspect.
   frozen); canine `stalk` retains the pack Walk tail carriage (raised tail) — head/crouch deltas
   applied, tail left as pack-authored for fox/husky; bull coat compresses at distance under the
   studio key.
+
+## Round 6 — DeepSeek takeover pass (2026-12-28, lead dismemberment audit)
+
+Lead audit of the Qwen final renders: dismembered chunks read as crude upright ovoids, bull cut
+face as a grey radial wheel + red cherry, bull coat compressed to one umber, stag/fox crystal tips
+bleached, s1 shards faint. Fixed from `build_creature.mjs` (no hand-edited GLBs; no edits to
+CUTS/REGIONS/split tables, skinning/LBS math, validator thresholds or budgets):
+
+- Cut faces: seam loop measured from the untouched region split (position-keyed edge adjacency);
+  head/tail caps are loop-conformal projected membranes, leg-socket caps flat ellipse discs sized
+  to the stump radius; smooth per-vertex wound gradient clotted dark-red centre → gore → muted
+  torn rim → fur/skin rim (sampled from seam colours), angular clump noise + 2 tiny clot lumps.
+  No radial spokes, no grey fan, no red cherry; body-side caps seat slightly inside so all 12
+  intact/native renders stay clean (checked all species).
+- Proof layout: trunk grounded (min y 0.02, rests on belly/chest), limbs laid flat using the
+  standard rotation basis (old transpose stood leg chunks on their cut faces) and fanned around
+  the trunk; proof rotated 90° about Y so front/back quads show the profile and side quads face
+  the neck/tail cut discs. LBS stretch threads remain texture-inherent (weights frozen).
+- Bull: flank/belly light band raised (bellyTop 0.36 / bellyBand 0.52 / bellyPale 0.28; fur mid
+  #4f3626, light #8a6749, pale #b89b7c), eye glow darkened (#d9862e), 4 shoulder/haunch facet
+  plates added on Torso3/Back.
+- Crystals: stag ramp #05241f/#0a6554/#10937b/#1bb898, emissive [0.05, 0.30, 0.24]; fox ramp
+  #1a143d/#241a6e/#30208a/#3e2aa8, emissive [0.085, 0.05, 0.30]; s1 growth enlarged
+  (mainLen 0.47/0.56/0.70, shard radius 0.152); LOD1 glow unchanged.
+- Rebuild → import → `validate_creatures.mjs` **748/748 PASS**, `verify-glb --profile vcol`
+  **48/48 PASS**. Tris (LOD0/LOD1): bull 4036/2478, 4554/2588, 5088/2698; stag 5261/3730,
+  5779/3840, 6261/3950; fox 3744/1906, 4286/2016, 4844/2126; husky 3728/1978, 4270/2088,
+  4828/2198. All <= 15 000.
+- Final renders: `render_creatures.mjs all` (all 12 stages × quad/LOD1/dismembered + 9 clip
+  strips, native materials, no --vcol) re-rendered sequentially; inspected all 12 dismembered
+  quads, all 12 quads, LOD1 quads and key clip strips — PASS at peak bar.
+
+Per-asset final verdict (round 6):
+- **bull s1/s2/s3 PASS** — 4036/4554/5088 tris; 2-tone flank/belly band reads, dark amber eye,
+  subtle shoulder/haunch facets, conformal gore cut faces (no wheel), grounded proof layout.
+- **stag s1/s2/s3 PASS** — 5261/5779/6261 tris; deeper saturated teal crystals, larger s1 shards,
+  antlers present in LOD1/head limb, conformal cut faces.
+- **fox s1/s2/s3 PASS** — 3744/4286/4844 tris; deeper violet crystals, s1 growth enlarged,
+  conformal cut faces.
+- **husky s1/s2/s3 PASS** — 3728/4270/4828 tris; ice-blue glow kept, conformal cut faces.
+
+Remaining weaknesses: LBS stretch threads at shoulder seams (skin weights frozen); proof layout
+is a static dismemberment display; stag/fox crystal tips still brighten under the ~3× studio key
+(emissive trimmed, vertex ramps deepened, glow contract kept); bull coat remains faceted (pack
+mesh, no remesh).

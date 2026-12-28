@@ -3,24 +3,30 @@
 Read ONLY: this file + `assets/tools/asset-pipeline/gate/decision.md` §5 + `gate/LEAD_REVIEW.md`
 + `gate/QWEN_NOTES.md` + `pairs/d-creatures/log.md`. Everything else is here.
 
-## State (Qwen visual pass, 2026-12-28)
-- **gate pair DONE + PUSHED**: house_01 `3eaf838`, wolf_mutated `330226a`. All 24 final renders
-  inspected, PASS at peak bar; validate_gate 190/190, verify-glb vcol 12/12.
-- d-creatures: fix iteration 3 built (caps v3 hidden in body mass, crystal ramps v3 saturated).
-  748/748 + 48/48 vcol PASS. Final renders (`creatures_render4.log`) in background chain, then
-  e1 import + round-2 dwarf renders. Inspection + per-species commits still to do.
-- e1-dwarves (other worktree): round-2 fixes built, 522/522; renders pending in same chain.
+## State (DeepSeek V4.1 Flash takeover pass, 2026-12-28)
+
+- **house_01 destroyed rebuilt (FATAL fixed)** — commit `e7a5af5`. Route: grounded collapsed
+  tile planes (`addGroundedRoofPlane`, 3 planes leaning 25–27° on stubs/rubble, red-brown tile
+  rows + charred underside/rafters), wall height-field `stubH` frozen with kit triangles clipped
+  and banded (no tombstone slabs), door laid flat, pointed upright posts removed for fallen
+  timbers, chimney grounded + clipped, burnt rubble/plinth palettes (`burn: 1`), ash bed raised.
+  `validate_gate.mjs` **190/190 PASS**, `verify-glb --profile vcol` house **9/9 PASS**;
+  destroyed 14 136 / 4 542 tris; all 9 house renders re-rendered + inspected PASS.
+- **d-creatures round 6 (DeepSeek takeover)** — built + validated: `validate_creatures.mjs`
+  **748/748 PASS**, `verify-glb --profile vcol` crops **48/48 PASS**. Cut faces are now conformal
+  gore/fur-rim caps (loop-projected head/tail, stump-sized leg ellipses), proof trunk grounded
+  and rotated sideways with limbs lying flat; bull belly band/eyes/facets, deeper stag/fox
+  crystal ramps + trimmed emissive, larger s1 crystals. Full `render_creatures.mjs all` re-render
+  in progress (quads/LOD1/dismembered + 9 clip strips × 12 stages); quads/LOD1/dismembered
+  inspected PASS, strips being inspected as they finish, then commit per species + push.
 
 ## NEXT (in order)
-1. When the background chain finishes: inspect EVERY final creature PNG (12 stages × quad/lod1/
-   dismembered + 9 strips) and every dwarf PNG (6 × quad/lod2 + 12 strips). Fix only if a fatal
-   remains (creature fix iterations already 3/3 — anything left is a documented weakness).
-2. Fill pairs/d-creatures/log.md PASS/FAIL per stage; commit+push per species (bull, stag, fox,
-   husky — script rides with bull) including GLBs/scenes/metadata/.import/renders/notes; keep this
-   file current.
-3. e1-dwarves worktree: its PICKUP.md; inspect round-2 renders, ≤3 fix iterations/look, commit per
-   look, push.
-4. Final report: per worktree assets/changes/tris/validators/render lists/weaknesses/HEAD hashes.
+1. Wait for the running `render_creatures.mjs all` to finish; verify-png all renders; inspect
+   clip strips (key clips at minimum: idle, stalk, howl, charge/knockdown) — strips geometry
+   unchanged except re-render.
+2. Stage by name (never `git add -A`, never `deepseek.md`/`qwen.md`) and commit per species
+   (bull, stag, fox, husky — build_creature.mjs + validation_report.json ride with bull), then
+   docs/PICKUP commit; `git push` origin gate/house-wolf; tree clean except those two files.
 
 ## Commands (cwd = worktree root)
 node assets/tools/asset-pipeline/gate/build_house_01.mjs

@@ -56,3 +56,47 @@ the mutation signature survives the 38 m switch; scutes/caps/spurs drop (wolf pr
 - Dismember stretch threads (weights frozen by contract) — see above.
 - Bull coat stays fairly uniform at distance despite the 3-tone grade (pack mesh is faceted and
   the dark umber palette compresses under the studio key); silhouette + crystals carry it.
+
+---
+
+## Addendum — DeepSeek takeover pass (2026-12-28)
+
+Lead audit of the Qwen pass flagged the dismemberment proof (crude upright ovoid chunks, bull cut
+face reading as a grey radial wheel + red centre) and asked for bull coat/eye/facet polish and
+deeper stag/fox crystal saturation. Rebuilt from `build_creature.mjs` (no skinning/LBS, CUTS,
+REGIONS, split tables or validator thresholds touched):
+
+- **Conformal cut faces** (`seamLoopOf` + `CAPS` + `buildCutFace`): the region seam is measured
+  (position-keyed edge adjacency, ordered closed loop) without changing the region split.
+  - head & tail: the cap is a flat membrane whose rim follows the ordered seam loop projected on
+    the cut plane, so it matches the true body cross-section; a smooth per-vertex gradient runs
+    clotted dark-red centre (`#2b0709`/`goreDark`) → gore → muted torn rim → fur/skin rim sampled
+    from the seam vertex colours (`loopCols`), with angular clump noise + two tiny dark clot lumps
+    (no radial colour spokes, no grey see-through fan, no red cherry blob).
+  - leg sockets: flat ellipse discs fitted to the seam PCA, sized to the stump radius (body plug
+    0.62×, limb cap 0.72× of the seam ellipse), coplanar triangles → one normal, smooth radial
+    gradient, torn edge, fur rim. Body-side discs seat slightly inside the parent so intact
+    renders stay clean (verified all 4 species); limb-side discs cap the detached stump.
+  - `dismemberment.limbs[*].cap_radius_m` now reports the fitted ellipse radii (r1, r2, min).
+- **Proof layout re-seated** (`buildDismemberment` proof section): the trunk chunk is shifted
+  down to `min y = 0.02` so it rests on belly/chest instead of hovering at standing height; limb
+  layout uses the standard basis transform (the old code applied the transpose, standing leg
+  chunks on their cut faces); limbs lie flat/fanned around the trunk; the whole proof is turned
+  90° about Y so front/back quads show the anatomical profile and side quads face the neck/tail
+  cuts. (CUTS/REGIONS/skinning/LBS proof math unchanged.)
+- **Bull**: flank/belly light band raised (`bellyTop` 0.36, `bellyBand` 0.52, `bellyPale` 0.28;
+  fur light `#8a6749`, pale `#b89b7c`, mid `#4f3626`); eye glow darkened
+  (`eyeCol #d9862e`); shoulder/haunch facet planes added (4 flat hide facets welded to Torso3 /
+  Back, fur-toned, `cfg.facets`). Budget still 4036 / 4554 / 5088 tris.
+- **Stag crystals**: ramp `#05241f / #0a6554 / #10937b / #1bb898`, emissive `[0.05, 0.30, 0.24]`.
+- **Fox crystals**: ramp `#1a143d / #241a6e / #30208a / #3e2aa8`, emissive `[0.085, 0.05, 0.30]`.
+- **All species**: s1 crystal growth enlarged (`mainLen` s1 0.40→0.47, s2 0.52→0.56, s3 0.68→0.70;
+  shard radius 0.145→0.152) so s1 shards read; LOD1 still keeps the glow primitive (unchanged).
+- **Tris after pass** (LOD0 / LOD1): bull 4036/2478, 4554/2588, 5088/2698; stag 5261/3730,
+  5779/3840, 6261/3950; fox 3744/1906, 4286/2016, 4844/2126; husky 3728/1978, 4270/2088,
+  4828/2198. Validators: `validate_creatures.mjs` **748/748 PASS**, `verify-glb --profile vcol`
+  **48/48 PASS**.
+- **Still weak / documented**: LBS stretch threads from partially-blended seam verts are
+  skin-inherent (weights frozen); caps cover the sockets but threads can still show at the
+  shoulder seam on bull; the proof layout is a proof-of-dismemberment display, not an animation.
+  Emissive factors changed (documented above; metadata carries the new values).

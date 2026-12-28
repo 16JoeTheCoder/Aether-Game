@@ -100,3 +100,49 @@ Everything here was rebuilt from the scripts; no hand-edited GLBs.
 - Checks after round 3: `validate_gate.mjs` 190/190, verify-glb vcol 12/12; destroyed 12 508 tris.
 - Remaining weakness: studio tonemap lifts the destroyed stubs' dark albedo; dressing carries the
   read. d-creatures visual pass done in this run (see pairs/d-creatures/log.md); e1-dwarves next.
+
+---
+
+## Addendum 2 — DeepSeek takeover pass (2026-12-28, house_01 destroyed rebuild)
+
+Lead review of the Qwen final renders still flagged the destroyed state fatals: a steep A-frame
+roof remnant ("vertical/floating sails"), tall upright wall/gable triangles ("tombstone slabs"),
+an upright lattice door leaf, tall pointed timber posts, and rubble that read bright cream/grey
+with salmon tiles. Rebuilt from `build_house_01.mjs` only (no hand-edited GLBs):
+
+- **Roof planes replaced**: the kit `Roof_RoundTiles_4x6` remnant is gone (the kit shingles are
+  deep 3D petals and fall apart into spikes when isolated). New `addGroundedRoofPlane()` builds
+  three grounded collapsed planes (A left-slope over back-left, B right-slope torn from the damage
+  roof-hole side, C front-right eave patch), leaning 25–27° on the surviving stubs/rubble. Each is
+  a thin charred deck with rows of rounded red-brown tile ridges (weathered `roofTileDark → roofTile`
+  ramp + ~16% grey-brown worn faces + soot near the hole/breach, no orange), jagged row ends, a
+  charred underside and attached charred rafters poking past the high edge. Every plane's lowest
+  vertex is shifted to `groundY` 0.03–0.035; broken charred stub props carry high edges that are
+  not against a wall.
+- **Wall height-field frozen, geometry clipped**: `stubH(x,z)` is unchanged, but kit wall
+  triangles are now clipped against the cut height (`cutWall`) instead of centroid-filtered —
+  the old filter let big apex triangles reach 3.3 m (upright plaster slabs). Clipped panels are
+  sliced into 0.42 m horizontal bands so the char/soot gradient climbs each stub. Cut tops get
+  dark embedded brick-core stones, short charred stud ends and soot streaks on the wall face.
+- **Door and posts**: `Door_4_Round` is rotated flat onto the ground in front of the threshold
+  (yaw 64°, slight settle, min y 0.02, charred wood/metal grade); the three tall pointed upright
+  posts were removed and replaced by grounded fallen charred timbers/rafters resting on the rubble
+  and planes. Chimney shaft now starts at ground level (y 0.02), is clipped at 2.22 m + 0.2 noise
+  (the old centroid filter also left it at 3.0 m), seated on a broken stone base course.
+- **Rubble re-graded**: `addRubblePile(..., burn: 1)` uses a burnt stone palette (dark grey
+  `#332d28`, umber `#2a211b`, black core `#191614`, ash-grey `#3d322a`) with power-law size
+  gradation, deep red-brown tile chips (soot 30–70%, no salmon), and `buildPlinth(..., burn: 1)`
+  recolours foundation stones + mortar core to the same char palette (front/right mortar core
+  removed with the missing wall stones). Ash bed lifted to y 0.01 (no ground z-fight), tiles y
+  offset 0.055+, extra small chip/dust scatter in the bare centre. Rear debris piles added behind
+  the back wall so the ruin keeps the cottage's depth and the footprint centre stays in tolerance.
+- **Continuity**: damaged state untouched; scorch centres identical (`scorchAt` at breach
+  2.15,1.70,-2.0 / roof hole 1.25, wallTop+0.6, -2.05 / chimney -1.15,1.5,-1.6); tile debris pile
+  under the damaged roof hole kept at (1.3, -2.3); colliders and `stubH` unchanged.
+
+Checks after rebuild: `validate_gate.mjs` **190/190 PASS**; `verify-glb --profile vcol
+aether/assets/models/pairs/gate/house_01` **9/9 PASS**. Tris: uc 9753/3313, intact 13851/6460,
+damaged 14933/8092, **destroyed 14136/4542**. All 9 house renders re-rendered and inspected:
+destroyed quad/iso PASS at peak bar (grounded tile planes, dark soot rubble/plinth, flat door,
+no floating sails/slabs; back view is still a broad dark wall because the stub height field is
+frozen). Added palette entries: `charStoneA/B/C/D`, `sootUmber`.
