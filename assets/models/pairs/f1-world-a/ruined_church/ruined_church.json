@@ -1,0 +1,180 @@
+{
+  "asset_id": "ruined_church",
+  "name": "Ruined church (dwarf village parish ruin)",
+  "kind": "landmark",
+  "source_pack": "Medieval Village MegaKit (Quaternius, CC0) + custom bevelled geometry",
+  "units": "metres, +Y up, +Z = door / apse axis (tower portal +Z, altar apse -Z)",
+  "pivot": "ground centre of the 6 x 14 m nave footprint",
+  "door_direction": "+Z",
+  "apse_direction": "-Z",
+  "footprint": {
+    "width": 10.7,
+    "depth": 19.93,
+    "note": "axis-aligned bounds at rotY 0 incl. roof overhang, tower + steps",
+    "nave": {
+      "width": 6,
+      "depth": 14,
+      "wall_height": 3.12,
+      "grid_m": 2
+    },
+    "tower": {
+      "width": 4,
+      "depth": 4,
+      "bays": 4,
+      "z_range": [
+        7,
+        11
+      ]
+    }
+  },
+  "region_tag": "DWARF_VILLAGE",
+  "region_note": "DWARF_VILLAGE site tag; place in the SUNLIT_WILDS ring (game_config.json world.biome_rings[0], 45-250 m).",
+  "material": "one shared white PBR vertex-colour material (roughness 0.82, metallic 0)",
+  "door_clearance": {
+    "x_min": -0.75,
+    "x_max": 0.75,
+    "z": 11,
+    "height": 2.3,
+    "note": "arched tower portal on the +Z face (centre x = 0)"
+  },
+  "states": {
+    "ruined": {
+      "suffix": "ruined_church_ruined",
+      "scene": "res://assets/models/pairs/f1-world-a/ruined_church/ruined_church_ruined.tscn",
+      "glb_lod0": "res://assets/models/pairs/f1-world-a/ruined_church/ruined_church_ruined_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/f1-world-a/ruined_church/ruined_church_ruined_lod1.glb",
+      "lod1_begin_distance_m": 110,
+      "triangles_lod0": 29933,
+      "triangles_lod1": 4483,
+      "bounds_min": [
+        -5.366,
+        0,
+        -7.877
+      ],
+      "bounds_max": [
+        5.334,
+        14.419,
+        12.05
+      ],
+      "size": [
+        10.7,
+        14.419,
+        19.927
+      ],
+      "height": 14.42,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            -3,
+            1.9,
+            -3
+          ],
+          "size": [
+            0.65,
+            3.8,
+            8
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -3,
+            0.95,
+            4
+          ],
+          "size": [
+            0.65,
+            1.9,
+            6
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            3,
+            1.9,
+            -4
+          ],
+          "size": [
+            0.65,
+            3.8,
+            6
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            3,
+            0.95,
+            2.5
+          ],
+          "size": [
+            0.65,
+            1.9,
+            7
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            0,
+            1.9,
+            -7
+          ],
+          "size": [
+            6.8,
+            3.8,
+            0.65
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            0,
+            1.15,
+            7
+          ],
+          "size": [
+            6.8,
+            2.3,
+            0.65
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            0,
+            6.4,
+            9
+          ],
+          "size": [
+            4.5,
+            12.8,
+            4.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            1.4,
+            0.85,
+            2.6
+          ],
+          "size": [
+            3.4,
+            1.7,
+            3.6
+          ]
+        }
+      ]
+    }
+  },
+  "budget_tris_lod0": 30000,
+  "ruin_story": {
+    "survival": "apse (-Z) and the left (west) nave wall with 4 bays survive; apse roof section survives with a ragged broken edge; 3 aether rune stones + crystal cluster remain lit on the apse dais",
+    "collapse": "fire started at the front-right tower corner and spread into the right/east nave bays; tower top and right wall cut to jagged stubs; one roof bay (z 1.95..4.45) sags into the nave, its collapsed eave resting on the broken right wall stub; 30 tiles + charred rafters scattered across the floor",
+    "function": "landmark / navigation silhouette for the dwarf village: 14 m broken tower stump, surviving apse roof, bell still hanging in the broken timber bell frame"
+  },
+  "notes": "Landmark ruin of the dwarf village. Use kit walls on the 2 m grid, filtered roofs/tower for authored damage, addStoneRun stubs, rubble field with 30 tiles, scorch gradient, aether rune stones + crystals in the apse, buttresses, lantern post + clutter."
+}
