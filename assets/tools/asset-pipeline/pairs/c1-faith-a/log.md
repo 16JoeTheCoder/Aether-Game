@@ -55,6 +55,32 @@ Not rendered by DeepSeek (per time-box steer: no full state strips): all `under_
 | `3f3f719` | validator (440/440) + collider walkability fixes (chapel door/altar, bell tower doorjamb) |
 | `8827a92` | `.import` files, 3 spot renders, `decision.md`, `log.md`, `HANDOFF.md`; drops `_probe.mjs` |
 
+## 6b. Qwen visual takeover (Wave 1 looks pass) — baseline renders + defect list
+
+Baseline: all 12 states rendered `--camera quad --vcol` (sequential), every PNG opened and inspected.
+Renders: `renders/<asset>_<state>_quad.png` (12 new; DeepSeek spot renders kept).
+
+| Asset / state | Baseline verdict | Defects |
+| :--- | :--- | :--- |
+| church intact | FAIL (peak bar) | pale lavender slate roof; clean cream tower blocks; rectangular belfry, bell tiny; moss blob floats on slope |
+| church under_construction | FAIL (minor) | hoist rope pokes ~1 m above jib like a flagpole; else scaffolds/hoist/frame read well |
+| church damaged | FAIL (peak bar) | same palette/belfry issues; roof hole + rafters read well; attic shade flat |
+| church destroyed | FAIL (fatal) | upper spire segment transform degenerate → flat ribbon on ground; lower segment open hollow tube → sail/panel; roof remnant stands vertical as dark sail; rubble uniform |
+| chapel intact | FAIL (fatal+peak) | bell fully occluded from front by gable+bargeboard+finial; lavender roof; floating moss blobs |
+| chapel under_construction | PASS-ish | frame/scaffold/patch read well; palette weak |
+| chapel damaged | FAIL (peak) | same palette; bell occluded; hole+rafters good |
+| chapel destroyed | FAIL (fatal) | roof remnant stands as vertical tent/sail; rubble gradation weak |
+| bell_tower intact | FAIL (peak) | cream masonry; plain gallery railing; rectangular belfry, bell small |
+| bell_tower under_construction | FAIL (minor) | rope above jib; back face flat in shadow |
+| bell_tower damaged | FAIL (peak) | palette/belfry; breach+broken gallery read well |
+| bell_tower destroyed | FAIL (fatal-ish) | spire segments open tubes read as panels/grilles; rubble uniform; stump good |
+
+Fix plan (shape/material steps only): deepen+de-purple slate & stone palettes with per-face 3-tone grading;
+mortar joints + weather streaks + split-face blocks; true pointed belfry arches + dark interior + bigger bells;
+seat moss into slopes; fix destroyed spire transforms + add break faces/interiors; lay roof remnants down with
+charred props; lift chapel bell-cote superstructure + drop front finial so the bell reads; shorten hoist ropes;
+in-pane glass gradient (reinvest hidden pane back-faces); gallery pegs/corner posts; rubble size gradation.
+
 ## 6. Notes / honest caveats
 
 - Base pack is low-poly; the church's tiled roof is the pack's 4 300-tri `Roof_RoundTiles_6x10` (limited to flat per-face colours, no texture), tower masonry is block geometry with flat-shaded colours — layered but stylised; Qwen should push materials/colour and silhouette details.
