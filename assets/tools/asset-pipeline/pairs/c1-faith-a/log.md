@@ -158,6 +158,7 @@ Extends Pair C with **crypt** (4 states + LOD1, budget 15 000), **graveyard** (s
 | crypt | damaged | 14 010 | 15 000 | 1 382 | 5.97 | 6.27 × 5.97 × 8.07 | 6 |
 | crypt | destroyed | 12 132 | 15 000 | 336 | 3.20 | 7.19 × 3.20 × 8.09 | 5 |
 | graveyard | ruined | 5 992 | 6 000 | 546 | 5.17 | 9.98 × 5.17 × 7.65 | 3 |
+| ruined_castle | ruined | 29 722 | 30 000 | 396 | 12.30 | 19.78 × 12.30 × 21.31 | 8 |
 
 ### 8.2 Renders (all in `renders/`, `verify-png.mjs` VALID, every PNG opened and inspected)
 - `crypt_<state>_lod0_quad.png` (4) + `crypt_<state>_lod1_quad.png` (4) — inspected: all PASS.
@@ -169,8 +170,14 @@ Extends Pair C with **crypt** (4 states + LOD1, budget 15 000), **graveyard** (s
 - `crypt_continuity_strip.png` (iso panels: UC → intact → damaged → destroyed) — PASS.
 - `graveyard_ruined_quad.png` + `graveyard_ruined_lod1_quad.png` — inspected: PASS (walled yard ~10×8 m, gate posts + lantern + iron leaf ajar, 14 varied markers, 4 mounds, ledger tomb, urn, dead tree, tufts; cool grey weathered stone; LOD1 walled yard with box markers/tree).
 
-### 8.3 Optional landmark ruin
-`ruined_castle` built after crypt + graveyard were verified, pushed and clean (see §8.4 for the result).
+### 8.3 Optional landmark ruin — `ruined_castle` (single `ruined` state + LOD1, budget 30 000)
+Built after crypt + graveyard were verified, pushed and clean. ~20 × 20 m walled bailey: broken curtain walls with ragged stepped tops on all four sides (local efficient `addCastleWall`: plain 12-tri courses + bevelled top stones + dark mortar core per column; back breach x≈4.4, left breach z≈2.8, right wall mostly low with one tall fragment z≈-1.5, front-left breach x≈-6.5, front-right mostly down), **gatehouse** on +Z at z 8.3..10.3 (two ragged masonry piers via local `addRaggedTower`, double-face 11-block voussoir arch spring y 2.8 / inner r 1.5 / outer r 1.85, jamb pillars, broken spandrel — left two thirds stand, right third collapsed — dark tunnel ceiling, fallen blocks + charred portcullis arm at the foot), **tall tower stump** at back-left (-7.2,-7.2) 4.4 m square to ~9–11.4 m ragged crown (same `addRaggedTower`, dark interior plug, arrow slits front/right, gapped plinth on visible faces, charred beams poking out top + leaning rafter), dark earth courtyard slab + worn paving slabs/patch flags, 6 graded sooty rubble fields, 2 grounded collapsed slate heaps, 6 charred beams, 8 colliders (back/left/right/front-left/front-right walls, tower stump, both gate piers; gate passage x -1.5..1.5 clear). Renders: `ruined_castle_ruined_quad.png`, `ruined_castle_ruined_lod1_quad.png`, `ruined_castle_continuity_strip.png` (front | iso | side, 1920×400) — all inspected PASS & `verify-png` VALID. Round-1 fix: replaced `addMasonryTower` on the ragged piers/tower (its full-height dark backing poked above the broken crowns) with `addRaggedTower` (per-column cores + top-grounded rim stones; floating crown stones removed; 29,722 tris).
 
-### 8.4 Tombstone
-(see commit list at the end of this section)
+### 8.4 Validator total & tombstone
+`node tools/asset-pipeline/pairs/c1-faith-a/validate_faith.mjs` → **676/676 checks PASS, exit 0** (old 440 Wave 1 checks unchanged + 147 crypt + 45 graveyard + 44 ruined_castle). `verify-glb.mjs --profile vcol` profile embedded for every new GLB; `verify-png.mjs` VALID on all 14 new PNGs (8 crypt + 2 graveyard + 2 ruined_castle + 2 strips).
+
+| Commit | Content |
+| :--- | :--- |
+| `b5d0ca6` | crypt: builder + `lib_wave2.mjs`, 4 states + LOD1, 8 renders + `crypt_continuity_strip.png` |
+| `1e347d9` | graveyard: builder + prop, renders; extended `validate_faith.mjs` (632/632); Wave 2 docs |
+| (this commit) | ruined_castle: builder + landmark ruin, 2 renders + strip, validator 676/676, docs updated |

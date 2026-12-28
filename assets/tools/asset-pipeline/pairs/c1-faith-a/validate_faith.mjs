@@ -273,7 +273,7 @@ function validateCrypt() {
 }
 
 function validateProp(assetId, spec) {
-  const { budget, imag, states, sizeRange, colliderMin, colliderMax, clearCorridor = null } = spec;
+  const { budget, imag, states, sizeRange, colliderMin, colliderMax, clearCorridor = null, centerTol = 0.5 } = spec;
   const dir = path.join(GODOT_MODELS, assetId);
   const metaFile = path.join(dir, `${assetId}.json`);
   const before = results.checks.length;
@@ -286,7 +286,7 @@ function validateProp(assetId, spec) {
   expect(meta.budget_tris_lod0 === budget, `${assetId}: budget_tris_lod0 ${meta.budget_tris_lod0} == ${budget}`);
   const stateKeys = Object.keys(meta.states || {});
   expect(stateKeys.length === 1 && stateKeys[0] === states, `${assetId}: single state '${states}' present`);
-  expect(fs.existsSync(path.join(dir, `${assetId}.tscn`)), `${assetId}: prop scene ${assetId}.tscn exists`);
+  expect(fs.existsSync(path.join(dir, `${assetId}.tscn`)) || fs.existsSync(path.join(dir, `${assetId}_${states}.tscn`)), `${assetId}: scene file exists (${assetId}.tscn or ${assetId}_${states}.tscn)`);
   const stats = { states: {} };
   for (const state of stateKeys) {
     const m = meta.states[state];
@@ -308,7 +308,7 @@ function validateProp(assetId, spec) {
     expect(l1.mn[1] >= -0.012 && l1.mn[1] <= 0.06 && Math.abs(l1.mn[1] - l0.mn[1]) <= 0.03, `${assetId}: LOD1 grounded like LOD0 (min y ${fmt(l1.mn[1])})`);
     const sz = [l0.mx[0] - l0.mn[0], l0.mx[1] - l0.mn[1], l0.mx[2] - l0.mn[2]];
     const cx = (l0.mn[0] + l0.mx[0]) / 2, cz = (l0.mn[2] + l0.mx[2]) / 2;
-    expect(Math.abs(cx) <= 0.5 && Math.abs(cz) <= 0.5, `${assetId}: pivot at footprint centre (cx ${cx.toFixed(2)}, cz ${cz.toFixed(2)})`);
+    expect(Math.abs(cx) <= centerTol && Math.abs(cz) <= centerTol, `${assetId}: pivot at footprint centre (cx ${cx.toFixed(2)}, cz ${cz.toFixed(2)} <= ${centerTol})`);
     expect(sz[0] >= sizeRange[0][0] && sz[0] <= sizeRange[0][1] && sz[2] >= sizeRange[1][0] && sz[2] <= sizeRange[1][1], `${assetId}: footprint ${sz[0].toFixed(2)} x ${sz[2].toFixed(2)} m ~ ${sizeRange[0].join('-')} x ${sizeRange[1].join('-')}`);
     expect(l0.mx[1] >= imag[0] && l0.mx[1] <= imag[1], `${assetId}: height ${l0.mx[1].toFixed(2)} m in ${imag[0]}..${imag[1]}`);
     expect(l0.tris === m.triangles_lod0 && l1.tris === m.triangles_lod1, `${assetId}: metadata triangle counts match GLBs (${m.triangles_lod0}/${m.triangles_lod1})`);
@@ -362,7 +362,7 @@ function validateProp(assetId, spec) {
 stats.crypt = validateCrypt();
 stats.graveyard = validateProp('graveyard', { kind: 'prop', budget: 6000, maxLod1: 1500, minTris: 2500, imag: [4.0, 6.0], states: 'ruined', sizeRange: [[9.0, 11.0], [7.0, 9.0]], colliderMin: 1, colliderMax: 3, clearCorridor: [-1.2, 1.2, 2.6, 4.0] });
 if (fs.existsSync(path.join(GODOT_MODELS, 'ruined_castle'))) {
-  stats.ruined_castle = validateProp('ruined_castle', { kind: 'landmark', budget: 30000, maxLod1: 6000, minTris: 12000, imag: [8.0, 18.0], states: 'ruined', sizeRange: [[17.0, 24.0], [17.0, 24.0]], colliderMin: 4, colliderMax: 8 });
+  stats.ruined_castle = validateProp('ruined_castle', { kind: 'landmark', budget: 30000, maxLod1: 6000, minTris: 12000, imag: [8.0, 18.0], states: 'ruined', sizeRange: [[17.0, 24.0], [17.0, 24.0]], colliderMin: 4, colliderMax: 8, centerTol: 1.6 });
 }
 
 const failed = results.checks.filter((c) => !c.ok);

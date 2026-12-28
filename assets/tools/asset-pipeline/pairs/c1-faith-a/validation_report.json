@@ -2376,7 +2376,7 @@
     },
     {
       "ok": true,
-      "msg": "graveyard: prop scene graveyard.tscn exists"
+      "msg": "graveyard: scene file exists (graveyard.tscn or graveyard_ruined.tscn)"
     },
     {
       "ok": true,
@@ -2436,7 +2436,7 @@
     },
     {
       "ok": true,
-      "msg": "graveyard: pivot at footprint centre (cx 0.00, cz -0.16)"
+      "msg": "graveyard: pivot at footprint centre (cx 0.00, cz -0.16 <= 0.5)"
     },
     {
       "ok": true,
@@ -2529,6 +2529,182 @@
     {
       "ok": true,
       "msg": "graveyard: layer-1 graveyard_lod1.glb identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "ruined_castle: metadata id/kind (landmark)"
+    },
+    {
+      "ok": true,
+      "msg": "ruined_castle: region_tag temperate_village"
+    },
+    {
+      "ok": true,
+      "msg": "ruined_castle: pivot documented"
+    },
+    {
+      "ok": true,
+      "msg": "ruined_castle: footprint 19.78 x 21.31"
+    },
+    {
+      "ok": true,
+      "msg": "ruined_castle: budget_tris_lod0 30000 == 30000"
+    },
+    {
+      "ok": true,
+      "msg": "ruined_castle: single state 'ruined' present"
+    },
+    {
+      "ok": true,
+      "msg": "ruined_castle: scene file exists (ruined_castle.tscn or ruined_castle_ruined.tscn)"
+    },
+    {
+      "ok": true,
+      "msg": "ruined_castle_lod0: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "ruined_castle_lod1: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "ruined_castle: triangles 29722 <= 30000"
+    },
+    {
+      "ok": true,
+      "msg": "ruined_castle: triangles 29722 >= 12000 (not a placeholder)"
+    },
+    {
+      "ok": true,
+      "msg": "ruined_castle: one shared material (1)"
+    },
+    {
+      "ok": true,
+      "msg": "ruined_castle: one mesh / one primitive / one node"
+    },
+    {
+      "ok": true,
+      "msg": "ruined_castle: material roughness 0.8 in 0.68..0.85"
+    },
+    {
+      "ok": true,
+      "msg": "ruined_castle: material metallic 0"
+    },
+    {
+      "ok": true,
+      "msg": "ruined_castle: texture-free vertex-colour GLB"
+    },
+    {
+      "ok": true,
+      "msg": "ruined_castle: far LOD lighter (396 < 29722)"
+    },
+    {
+      "ok": true,
+      "msg": "ruined_castle: far LOD cheap enough (396 <= 35% / 6000)"
+    },
+    {
+      "ok": true,
+      "msg": "ruined_castle: LOD1 one mesh + shared material"
+    },
+    {
+      "ok": true,
+      "msg": "ruined_castle: pivot at ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "ruined_castle: LOD1 grounded like LOD0 (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "ruined_castle: pivot at footprint centre (cx -0.00, cz 0.76 <= 1.6)"
+    },
+    {
+      "ok": true,
+      "msg": "ruined_castle: footprint 19.78 x 21.31 m ~ 17-24 x 17-24"
+    },
+    {
+      "ok": true,
+      "msg": "ruined_castle: height 12.30 m in 8..18"
+    },
+    {
+      "ok": true,
+      "msg": "ruined_castle: metadata triangle counts match GLBs (29722/396)"
+    },
+    {
+      "ok": true,
+      "msg": "ruined_castle: metadata height 12.3 ~ bounds max y 12.30"
+    },
+    {
+      "ok": true,
+      "msg": "ruined_castle: metadata bounds x/z match GLB"
+    },
+    {
+      "ok": true,
+      "msg": "ruined_castle: 8 box colliders in 4..8"
+    },
+    {
+      "ok": true,
+      "msg": "ruined_castle: every collider reaches the ground"
+    },
+    {
+      "ok": true,
+      "msg": "ruined_castle: scene exists res://assets/models/pairs/c1-faith-a/ruined_castle/ruined_castle_ruined.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "ruined_castle: scene instances LOD0 + LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "ruined_castle: scene LOD1 starts at 60 m"
+    },
+    {
+      "ok": true,
+      "msg": "ruined_castle: scene has StaticBody3D + BoxShape3D colliders"
+    },
+    {
+      "ok": true,
+      "msg": "ruined_castle: scene has 8 box colliders (metadata 8)"
+    },
+    {
+      "ok": true,
+      "msg": "ruined_castle: scene paths stay inside the pair folder"
+    },
+    {
+      "ok": true,
+      "msg": "ruined_castle: Godot .import sidecars present"
+    },
+    {
+      "ok": true,
+      "msg": "ruined_castle: Godot .import sidecars present"
+    },
+    {
+      "ok": true,
+      "msg": "ruined_castle: layer-1 copy exists for ruined_castle.json"
+    },
+    {
+      "ok": true,
+      "msg": "ruined_castle: layer-1 copy exists for ruined_castle_ruined.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "ruined_castle: layer-1 ruined_castle_ruined.tscn identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "ruined_castle: layer-1 copy exists for ruined_castle_ruined_lod0.glb"
+    },
+    {
+      "ok": true,
+      "msg": "ruined_castle: layer-1 ruined_castle_ruined_lod0.glb identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "ruined_castle: layer-1 copy exists for ruined_castle_ruined_lod1.glb"
+    },
+    {
+      "ok": true,
+      "msg": "ruined_castle: layer-1 ruined_castle_ruined_lod1.glb identical to Godot copy"
     }
   ],
   "stats": {
@@ -3072,12 +3248,50 @@
         "passed": 45,
         "failed": 0
       }
+    },
+    "ruined_castle": {
+      "states": {
+        "ruined": {
+          "triangles_lod0": 29722,
+          "triangles_lod1": 396,
+          "budget": 30000,
+          "materials": 1,
+          "roughness": 0.8,
+          "primitives": 1,
+          "nodes": 1,
+          "bounds_min": [
+            -9.895,
+            0,
+            -9.896
+          ],
+          "bounds_max": [
+            9.886,
+            12.298,
+            11.412
+          ],
+          "size": [
+            19.78,
+            12.3,
+            21.31
+          ],
+          "height": 12.3,
+          "colliders": 8,
+          "lod1_begin_distance_m": 60,
+          "glb_lod0_kb": 3847.9,
+          "glb_lod1_kb": 26.4
+        }
+      },
+      "ok": true,
+      "checks": {
+        "passed": 44,
+        "failed": 0
+      }
     }
   },
   "ok": true,
   "summary": {
-    "total": 632,
-    "passed": 632,
+    "total": 676,
+    "passed": 676,
     "failed": 0
   }
 }

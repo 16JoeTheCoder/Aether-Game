@@ -1,0 +1,155 @@
+{
+  "asset_id": "ruined_castle",
+  "name": "Ruined castle (landmark ruin)",
+  "kind": "landmark",
+  "family": "faith_defence_wave2",
+  "pair": "c1-faith-a",
+  "source_pack": "custom vertex-colour geometry (no MegaKit parts)",
+  "units": "metres, +Y up, +Z = gatehouse / entrance side",
+  "pivot": "ground centre of the ~20 x 20 m curtain-wall courtyard",
+  "door_direction": "+Z",
+  "footprint": {
+    "width": 19.78,
+    "depth": 21.31,
+    "note": "curtain walls at x/z ±9.4 m (0.9 m thick), gatehouse on +Z at z 8.3..10.3, tower stump at back-left (-7.2,-7.2); debris spills slightly beyond walls"
+  },
+  "region_tag": "temperate_village",
+  "material": "one shared white PBR vertex-colour material (roughness 0.8, metallic 0)",
+  "landmark": "landmark",
+  "silhouette": "broken walled bailey (~20 m square) with a ragged gatehouse arch, tall ~11 m tower stump at the back-left corner, ragged curtain-wall tops, rubble heaps and charred timbers",
+  "states": {
+    "ruined": {
+      "suffix": "ruined_castle_ruined",
+      "scene": "res://assets/models/pairs/c1-faith-a/ruined_castle/ruined_castle_ruined.tscn",
+      "glb_lod0": "res://assets/models/pairs/c1-faith-a/ruined_castle/ruined_castle_ruined_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/c1-faith-a/ruined_castle/ruined_castle_ruined_lod1.glb",
+      "lod1_begin_distance_m": 60,
+      "triangles_lod0": 29722,
+      "triangles_lod1": 396,
+      "bounds_min": [
+        -9.895,
+        0,
+        -9.896
+      ],
+      "bounds_max": [
+        9.886,
+        12.298,
+        11.412
+      ],
+      "size": [
+        19.78,
+        12.3,
+        21.31
+      ],
+      "height": 12.3,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0.2,
+            1.6,
+            -9.4
+          ],
+          "size": [
+            14.8,
+            3.2,
+            1.05
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -9.4,
+            1.65,
+            2.2
+          ],
+          "size": [
+            1.05,
+            3.3,
+            14.6
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            9.4,
+            1.35,
+            0
+          ],
+          "size": [
+            1.05,
+            2.7,
+            19
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -6.55,
+            1.55,
+            9.4
+          ],
+          "size": [
+            5.75,
+            3.1,
+            1
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            6.55,
+            1.05,
+            9.4
+          ],
+          "size": [
+            5.75,
+            2.1,
+            1
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -7.2,
+            5.5,
+            -7.2
+          ],
+          "size": [
+            4.4,
+            11,
+            4.4
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -2.775,
+            3.15,
+            9.3
+          ],
+          "size": [
+            1.85,
+            6.3,
+            2
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            2.775,
+            2.65,
+            9.3
+          ],
+          "size": [
+            1.85,
+            5.3,
+            2
+          ]
+        }
+      ]
+    }
+  },
+  "budget_tris_lod0": 30000,
+  "notes": "Single ruined state. Gatehouse on +Z (arched passage clear x -1.5..1.5), broken curtain walls on all four sides, tall tower stump back-left, courtyard earth pavement + worn slabs, graded sooty rubble, two grounded slate heaps, charred beams. 8 box colliders on surviving walls/piers/tower; gate passage clear."
+}

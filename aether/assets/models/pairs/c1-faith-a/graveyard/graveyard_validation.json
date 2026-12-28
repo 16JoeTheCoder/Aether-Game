@@ -29,7 +29,7 @@
     },
     {
       "ok": true,
-      "msg": "graveyard: prop scene graveyard.tscn exists"
+      "msg": "graveyard: scene file exists (graveyard.tscn or graveyard_ruined.tscn)"
     },
     {
       "ok": true,
@@ -89,7 +89,7 @@
     },
     {
       "ok": true,
-      "msg": "graveyard: pivot at footprint centre (cx 0.00, cz -0.16)"
+      "msg": "graveyard: pivot at footprint centre (cx 0.00, cz -0.16 <= 0.5)"
     },
     {
       "ok": true,
