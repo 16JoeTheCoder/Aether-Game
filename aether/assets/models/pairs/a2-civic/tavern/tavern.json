@@ -133,7 +133,7 @@
       "glb_lod0": "res://assets/models/pairs/a2-civic/tavern/tavern_intact_lod0.glb",
       "glb_lod1": "res://assets/models/pairs/a2-civic/tavern/tavern_intact_lod1.glb",
       "lod1_begin_distance_m": 45,
-      "triangles_lod0": 17604,
+      "triangles_lod0": 17632,
       "triangles_lod1": 5633,
       "bounds_min": [
         -2.936,
@@ -224,12 +224,12 @@
       "glb_lod0": "res://assets/models/pairs/a2-civic/tavern/tavern_damaged_lod0.glb",
       "glb_lod1": "res://assets/models/pairs/a2-civic/tavern/tavern_damaged_lod1.glb",
       "lod1_begin_distance_m": 45,
-      "triangles_lod0": 17745,
-      "triangles_lod1": 5425,
+      "triangles_lod0": 17709,
+      "triangles_lod1": 5437,
       "bounds_min": [
         -2.757,
         0,
-        -5.336
+        -5.364
       ],
       "bounds_max": [
         3.265,
@@ -239,7 +239,7 @@
       "size": [
         6.02,
         11.32,
-        10.78
+        10.81
       ],
       "height": 11.32,
       "colliders": [
@@ -328,24 +328,24 @@
       "glb_lod0": "res://assets/models/pairs/a2-civic/tavern/tavern_destroyed_lod0.glb",
       "glb_lod1": "res://assets/models/pairs/a2-civic/tavern/tavern_destroyed_lod1.glb",
       "lod1_begin_distance_m": 45,
-      "triangles_lod0": 8511,
-      "triangles_lod1": 1811,
+      "triangles_lod0": 9012,
+      "triangles_lod1": 1733,
       "bounds_min": [
-        -2.76,
+        -2.227,
         0,
-        -5.125
+        -5.46
       ],
       "bounds_max": [
-        3.318,
-        8.584,
-        5.468
+        3.613,
+        5.838,
+        5.453
       ],
       "size": [
-        6.08,
-        8.58,
-        10.59
+        5.84,
+        5.84,
+        10.91
       ],
-      "height": 8.58,
+      "height": 5.84,
       "colliders": [
         {
           "type": "box",
