@@ -39,10 +39,10 @@
   "glb_lod0": "res://assets/models/pairs/d-creatures/husky_mutated_s1/husky_mutated_s1_lod0.glb",
   "glb_lod1": "res://assets/models/pairs/d-creatures/husky_mutated_s1/husky_mutated_s1_lod1.glb",
   "lod1_begin_distance_m": 38,
-  "triangles_lod0": 2946,
-  "triangles_body": 2856,
+  "triangles_lod0": 3728,
+  "triangles_body": 3638,
   "triangles_glow": 90,
-  "triangles_attachments": 1026,
+  "triangles_attachments": 1808,
   "triangles_lod1": 1978,
   "bones": 49,
   "mutation_stage": {
@@ -225,7 +225,7 @@
           1.097,
           0.747
         ],
-        "triangles": 724,
+        "triangles": 946,
         "chain_max_collapsed_offset_m": 0.1157,
         "ik_paw_max_collapsed_offset_m": 0,
         "ik_paw_speck_center": null,
@@ -233,9 +233,9 @@
         "collapsed_verts": 1908,
         "seam_verts": 24,
         "cap_radius_m": [
-          0.109,
-          0.058,
-          0.043
+          0.184,
+          0.14,
+          0.14
         ]
       },
       "tail": {
@@ -249,7 +249,7 @@
           0.82,
           -0.368
         ],
-        "triangles": 314,
+        "triangles": 426,
         "chain_max_collapsed_offset_m": 0.0715,
         "ik_paw_max_collapsed_offset_m": 0,
         "ik_paw_speck_center": null,
@@ -257,9 +257,9 @@
         "collapsed_verts": 684,
         "seam_verts": 18,
         "cap_radius_m": [
-          0.087,
-          0.073,
-          0.036
+          0.169,
+          0.173,
+          0.169
         ]
       },
       "leg_front_l": {
@@ -274,7 +274,7 @@
           0.637,
           0.446
         ],
-        "triangles": 296,
+        "triangles": 408,
         "chain_max_collapsed_offset_m": 0.1182,
         "ik_paw_max_collapsed_offset_m": 0.0625,
         "ik_paw_speck_center": [
@@ -286,9 +286,9 @@
         "collapsed_verts": 635,
         "seam_verts": 13,
         "cap_radius_m": [
-          0.035,
-          0.032,
-          0.032
+          0.281,
+          0.153,
+          0.153
         ]
       },
       "leg_front_r": {
@@ -303,7 +303,7 @@
           0.637,
           0.446
         ],
-        "triangles": 293,
+        "triangles": 405,
         "chain_max_collapsed_offset_m": 0.0836,
         "ik_paw_max_collapsed_offset_m": 0.0625,
         "ik_paw_speck_center": [
@@ -315,9 +315,9 @@
         "collapsed_verts": 625,
         "seam_verts": 14,
         "cap_radius_m": [
-          0.035,
-          0.032,
-          0.032
+          0.319,
+          0.102,
+          0.102
         ]
       },
       "leg_back_l": {
@@ -332,7 +332,7 @@
           0.761,
           -0.279
         ],
-        "triangles": 283,
+        "triangles": 395,
         "chain_max_collapsed_offset_m": 0.1535,
         "ik_paw_max_collapsed_offset_m": 0.1804,
         "ik_paw_speck_center": [
@@ -344,9 +344,9 @@
         "collapsed_verts": 593,
         "seam_verts": 16,
         "cap_radius_m": [
-          0.041,
-          0.035,
-          0.035
+          0.229,
+          0.179,
+          0.179
         ]
       },
       "leg_back_r": {
@@ -361,7 +361,7 @@
           0.761,
           -0.279
         ],
-        "triangles": 283,
+        "triangles": 395,
         "chain_max_collapsed_offset_m": 0.1535,
         "ik_paw_max_collapsed_offset_m": 0.1804,
         "ik_paw_speck_center": [
@@ -373,9 +373,9 @@
         "collapsed_verts": 593,
         "seam_verts": 16,
         "cap_radius_m": [
-          0.041,
-          0.035,
-          0.035
+          0.229,
+          0.179,
+          0.179
         ]
       }
     }

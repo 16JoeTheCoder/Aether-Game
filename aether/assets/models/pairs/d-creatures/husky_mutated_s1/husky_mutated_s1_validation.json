@@ -3,10 +3,10 @@
   "ok": true,
   "stats": {
     "lod0": {
-      "triangles": 2946,
-      "body": 2856,
+      "triangles": 3728,
+      "body": 3638,
       "glow": 90,
-      "growth_and_caps": 1026,
+      "growth_and_caps": 1808,
       "materials": 2,
       "primitives": 2,
       "joints": 49,
@@ -21,11 +21,11 @@
       "clips": 9
     },
     "limbs": {
-      "triangles": 2193,
+      "triangles": 2975,
       "nodes": 6
     },
     "proof": {
-      "triangles": 3426,
+      "triangles": 4990,
       "meshes": 7
     },
     "ok": true
@@ -53,7 +53,7 @@
     },
     {
       "ok": true,
-      "m": "husky_mutated_s1: triangles 2946 <= 15000"
+      "m": "husky_mutated_s1: triangles 3728 <= 15000"
     },
     {
       "ok": true,
@@ -165,7 +165,7 @@
     },
     {
       "ok": true,
-      "m": "husky_mutated_s1: metadata tris 2946 == GLB 2946"
+      "m": "husky_mutated_s1: metadata tris 3728 == GLB 3728"
     },
     {
       "ok": true,
@@ -181,7 +181,7 @@
     },
     {
       "ok": true,
-      "m": "husky_mutated_s1: limb head tris 724 chain 0.1157 ik 0"
+      "m": "husky_mutated_s1: limb head tris 946 chain 0.1157 ik 0"
     },
     {
       "ok": true,
@@ -189,7 +189,7 @@
     },
     {
       "ok": true,
-      "m": "husky_mutated_s1: limb tail tris 314 chain 0.0715 ik 0"
+      "m": "husky_mutated_s1: limb tail tris 426 chain 0.0715 ik 0"
     },
     {
       "ok": true,
@@ -197,7 +197,7 @@
     },
     {
       "ok": true,
-      "m": "husky_mutated_s1: limb leg_front_l tris 296 chain 0.1182 ik 0.0625"
+      "m": "husky_mutated_s1: limb leg_front_l tris 408 chain 0.1182 ik 0.0625"
     },
     {
       "ok": true,
@@ -205,7 +205,7 @@
     },
     {
       "ok": true,
-      "m": "husky_mutated_s1: limb leg_front_r tris 293 chain 0.0836 ik 0.0625"
+      "m": "husky_mutated_s1: limb leg_front_r tris 405 chain 0.0836 ik 0.0625"
     },
     {
       "ok": true,
@@ -213,7 +213,7 @@
     },
     {
       "ok": true,
-      "m": "husky_mutated_s1: limb leg_back_l tris 283 chain 0.1535 ik 0.1804"
+      "m": "husky_mutated_s1: limb leg_back_l tris 395 chain 0.1535 ik 0.1804"
     },
     {
       "ok": true,
@@ -221,11 +221,11 @@
     },
     {
       "ok": true,
-      "m": "husky_mutated_s1: limb leg_back_r tris 283 chain 0.1535 ik 0.1804"
+      "m": "husky_mutated_s1: limb leg_back_r tris 395 chain 0.1535 ik 0.1804"
     },
     {
       "ok": true,
-      "m": "husky_mutated_s1: LOD1 lighter (1978 < 2946)"
+      "m": "husky_mutated_s1: LOD1 lighter (1978 < 3728)"
     },
     {
       "ok": true,
@@ -265,7 +265,7 @@
     },
     {
       "ok": true,
-      "m": "husky_mutated_s1_limbs: tris 2193 == cut table sum"
+      "m": "husky_mutated_s1_limbs: tris 2975 == cut table sum"
     },
     {
       "ok": true,
