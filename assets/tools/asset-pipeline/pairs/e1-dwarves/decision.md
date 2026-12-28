@@ -31,17 +31,22 @@
   (r = 11300 / raw) on the raw GLB, then `lod.mjs --ratios 1.0,0.62,0.25` packs LOD0/1/2 (all keep 12 clips, 65 joints,
   COLOR_0, 1 material, roughness 0.8, metallic 0). LOD1/2 were also simplified by gltfpack (ratio 0.62/0.25).
 - One material (`*_VertexColor`, white baseColorFactor, metallic 0, roughness 0.8) — passes `verify-glb.mjs --profile vcol`.
+- Ground-contact pose deltas: `CLIP_LIFT` (per-clip pelvis-Y lift tables, plus per-look scale for the repair kneel
+  plateau and death lying height) keep the planted foot on the floor without touching skinning/LBS math; sampled
+  from the unlifted lowest-vertex height with the corrected `probe_pose.mjs` rotation matrix (`qToM3` used to hold
+  a sign typo in the pair diagnostics — fixed in round 3). Shoulder guards are clavicle-skinned compact caps seated
+  on the shoulder balls; `probe_shards.mjs` (also fixed) reports no high/lateral shards at idle.
 
 ## Per-look breakdown
 
 | Look | Warp profile highlights (legY/torsoY/headY, sxShoulder, arm) | Worn parts | Bolt-ons (`BOLTS.*`) |
 | :--- | :--- | :--- | :--- |
-| `dwarf_miner` (M) | 0.68/0.78/1.05, sxSh 1.25, armX 0.88, arm 1.18, belly 0.018 | Peasant body tunic, legs, feet; Beard + Buzzed | hard cap crown+brim+brow band, forehead brass/iron lamp with glow lens, belt+buckle, 2 hip pouches, leather+iron left shoulder guard, knee patches |
-| `dwarf_smith` (M) | 0.66/0.78/1.03, sxSh 1.32, armX 0.92, arm 1.27 (widest) | Ranger body, Ranger arms, Peasant legs, Peasant feet; Beard + Buzzed | two-piece leather apron bib + shoulder straps, belt+buckle+pouch, forehead strap + two brass goggles, layered iron/steel left pauldron, lathe glove cuffs on both forearms |
-| `dwarf_elder` (M) | 0.66/0.76/1.02, hunch 0.03, sxSh 1.21 | Ranger hood, Ranger body, Ranger legs, Peasant feet; Beard | lathe long beard cone (0.34 m) with 2 brass rings, shawl mantle ring + front panel, gem clasp (brass + cyan gem), head trim ring, belt+buckle+pouch, left capelet |
-| `dwarf_guard` (M) | 0.72/0.80/1.04, sxSh 1.28, arm 1.20 | Ranger body, Ranger arms, Ranger legs, Peasant feet; Beard + SimpleParted | steel skull helm + brass brow band + nasal bar + red crest, 3-layer pauldrons (mirrored), front breastplate + brass crest + lower plate + back plate, belt+buckle, thigh tassets + knee cops (mirrored) |
-| `dwarf_farmer` (F) | 0.70/0.78/1.05, belly 0.03 (roundest) | Female Peasant body, legs, feet; Beard + BuzzedFemale | wide-brim straw hat with ribbon, neck kerchief, apron front (waist + chest panels), belt + seed pouch, straw back shawl |
-| `dwarf_matron` (F) | 0.72/0.80/1.05, hips 1.18/1.19 | Female Ranger body, arms, legs, Female Peasant feet; Beard + BuzzedFemale | gold circlet + brow gem, two gold beard rings, shawl collar + cream front panel, gold brooch with gem, apron panels, wide gold belt + gem buckle + satchel |
+| `dwarf_miner` (M) | 0.68/0.78/1.05, sxSh 1.25, armX 0.88, arm 1.18, belly 0.018 | Peasant body slate tunic, legs, feet; Beard + Buzzed | hard cap crown+brim+brow band, larger iron/brass forehead headlamp with glow lens, authored leather apron/vest (front bib, back panel, hanging pelvis panel, shoulder straps + brass rivets, chest pocket), belt+buckle+2 hip pouches, leather/iron shoulder guards (clavicle-skinned, mirrored), leather glove-painted hands + forearm cuffs, knee patches |
+| `dwarf_smith` (M) | 0.66/0.78/1.03, sxSh 1.32, armX 0.92, arm 1.27 (widest) | Ranger body (charcoal shirt), Ranger arms (charcoal gloves), Peasant legs (charcoal), Peasant feet; Beard + Buzzed | two-piece buff-tan apron bib + chest pouch + shoulder straps, belt+buckle+pouch, forehead strap + two brass goggles, layered iron/steel left+right pauldrons, lathe glove cuffs on both forearms |
+| `dwarf_elder` (M) | 0.66/0.76/1.02, hunch 0.03, sxSh 1.21 | Ranger hood, Ranger body, Ranger legs, Peasant feet; Beard | lathe long beard cone (0.34 m) with 2 brass rings + braid grooves, shawl mantle drape + front panel, gem clasp (brass + cyan gem), head trim ring, belt+buckle+pouch, left/right capelets |
+| `dwarf_guard` (M) | 0.72/0.80/1.04, sxSh 1.28, arm 1.20 | Ranger body (navy tunic), Ranger arms, Ranger legs, Peasant feet; Beard + SimpleParted (auburn) | open-face steel skull helm raised above the eyes with side/back skirt, brass brow band, nasal bar, red crest; 3-layer pauldrons (mirrored); two-tone warm-grey/cream breastplate with raised ridge + darker lower third + brass crest, back plate, belt+buckle, thigh tassets + knee cops (mirrored) |
+| `dwarf_farmer` (F) | 0.70/0.78/1.05, belly 0.03 (roundest) | Female Peasant body, legs, feet; Beard + BuzzedFemale | wide-brim straw hat with ribbon, neck kerchief, apron front (waist + chest panels + halter straps + hem band), belt + seed pouch, straw back shawl |
+| `dwarf_matron` (F) | 0.72/0.80/1.05, hips 1.18/1.19 | Female Ranger body, arms, legs, Female Peasant feet; Beard + BuzzedFemale | gold circlet + brow gem, two compact gold beard rings flush inside the beard tip, gold shawl collar + two-tone bodice (warm off-white upper, darker lower third), gold brooch with gem, cream apron panels with gold trim + dark hem, wide gold belt + gem buckle + satchel |
 
 ## Validator (`validate_dwarves.mjs`)
 

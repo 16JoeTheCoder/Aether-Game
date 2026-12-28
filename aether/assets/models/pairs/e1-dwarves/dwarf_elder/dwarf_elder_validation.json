@@ -52,9 +52,9 @@
     "arm_len": 0.477
   },
   "anim": {
-    "worst_non_death_translation_m": 0.273,
-    "where": "repair:pelvis",
-    "death_peak_m": 0.771
+    "worst_non_death_translation_m": 0.361,
+    "where": "cower:pelvis",
+    "death_peak_m": 0.764
   },
   "clips": [
     "idle",
