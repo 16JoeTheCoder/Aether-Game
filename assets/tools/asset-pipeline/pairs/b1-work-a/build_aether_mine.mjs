@@ -38,16 +38,16 @@ const P = {
   rock: [hex('#5a5650'), hex('#4a4741'), hex('#6b655c'), hex('#3b3833'), hex('#524c46')],
   rockWarm: hex('#6a5a52'), tunnel: hex('#15141b'), tunnelMid: hex('#23212e'), tunnelLight: hex('#2f2c3c'),
   timberPost: hex('#5a412b'), timberDark: hex('#3c2a1b'),
-  aether: [hex('#243a8c'), hex('#3f7fe0'), hex('#8fe0ff'), hex('#e8fbff')],
-  aetherViolet: [hex('#3f2178'), hex('#8452d8'), hex('#cdabff'), hex('#f4eaff')],
-  aetherGlow: hex('#7fe0ff'),
+  aether: [hex('#1f2f78'), hex('#3a78e8'), hex('#8ee6ff'), hex('#f4fdff')],
+  aetherViolet: [hex('#311a6e'), hex('#7a45d4'), hex('#c79eff'), hex('#fbf2ff')],
+  aetherGlow: hex('#8feaff'),
 };
 
 // ── helpers ──────────────────────────────────────────────────────────────────────────────────
 const K = (mesh, name, place, tint, extra = {}) => addKit(mesh, name, place, { colorFn: tint, ...extra });
 
 /** One jittered rock lump; `r` is the mean radius. */
-function addRock(mesh, rnd, { x, y, z, r = 1.1, sy = 0.82, sx = 1.12, sz = 1.0, glow = 0, charred = 0, warm = 0.15 }) {
+function addRock(mesh, rnd, { x, y, z, r = 1.1, sy = 0.82, sx = 1.12, sz = 1.0, glow = 0, charred = 0, warm = 0.15, fractured = 0 }) {
   const base = pick(P.rock, rnd());
   let c = warm ? mixc(base, P.rockWarm, warm) : base;
   if (charred) c = mixc(c, P.soot, charred);
@@ -57,17 +57,36 @@ function addRock(mesh, rnd, { x, y, z, r = 1.1, sy = 0.82, sx = 1.12, sz = 1.0, 
     rot: [(rnd() - 0.5) * 18, rnd() * 180, (rnd() - 0.5) * 18],
     color: c,
     colorFn: (p, n) => {
-      // believable basalt: warm top light + crevice facet shading + grain, subtle aether under-bounce
+      // believable basalt: per-face tone variation (warm/cool facets) + crevice shading + grain
       const g = hash3(p[0] * 3.1, p[1] * 3.1, p[2] * 3.1);
+      const fg = hash3(p[0] * 7.3 + 2.1, p[1] * 6.7, p[2] * 7.1 + 1.3);
       const facet = 0.5 + 0.5 * Math.sin(p[0] * 4.3 + p[1] * 3.7 + p[2] * 4.1);
-      let o = scalec(c, 0.8 + 0.3 * clamp01(n[1] * 0.5 + 0.5) + (g - 0.5) * 0.22);
-      o = mixc(o, scalec(c, 1.16), clamp01(n[1] - 0.3) * 0.5);          // warm top-side light
-      o = mixc(o, scalec(c, 0.62), clamp01(0.3 - facet) * 0.4);          // crevice / facet shadow
-      o = mixc(o, P.aether[0], clamp01(-0.15 - n[1]) * (0.1 + glow * 0.35)); // subtle violet under-light
+      let o = scalec(c, 0.72 + 0.3 * clamp01(n[1] * 0.5 + 0.5) + (g - 0.5) * 0.24 + (fg - 0.5) * 0.36);
+      o = mixc(o, scalec(c, 1.24), clamp01(n[1] - 0.3) * 0.5);            // warm top-side light
+      o = mixc(o, scalec(c, 0.56), clamp01(0.3 - facet) * 0.45);           // crevice / facet shadow
+      o = mixc(o, mixc(P.rockWarm, c, 0.35), clamp01(fg - 0.62) * 0.45);   // sun-bleached warm facets
+      o = mixc(o, P.rock[3], clamp01(0.34 - fg) * 0.35);                   // cool dark faces
+      o = mixc(o, P.aether[0], clamp01(-0.15 - n[1]) * (0.1 + glow * 0.35)); // subtle aether under-bounce
       return o;
     },
     jitter: () => 0.88 + rnd() * 0.22,
   });
+  // chip / fracture cuts: angular broken plates + dark seams embedded on the surface
+  if (fractured > 0 && !isLod1()) {
+    const nChips = r >= 1.15 ? 2 : 1;
+    for (let ci = 0; ci < nChips; ci += 1) {
+      const th = rnd() * Math.PI * 2, ph = 0.35 + rnd() * 1.4;
+      const nx = Math.sin(ph) * Math.cos(th), ny = Math.cos(ph), nz = Math.sin(ph) * Math.sin(th);
+      const cs = r * (0.24 + rnd() * 0.2);
+      const px = x + nx * r * sx * 0.83, py = Math.max(cs * 0.35, cy + ny * r * sy * 0.8), pz = z + nz * r * sz * 0.83;
+      const chipC = scalec(mixc(mixc(P.rock[2], P.rock[1], rnd()), P.rockWarm, 0.2 + 0.35 * rnd()), 0.78 + 0.24 * rnd());
+      addBox(mesh, { center: [px, py, pz], size: [cs * 1.35, cs * (0.65 + rnd() * 0.45), cs * 1.05], bevel: 0.035, color: chipC, edgeColor: clampc(scalec(chipC, 1.22)), basis: eulerBasis([(rnd() - 0.5) * 70, rnd() * 180, (rnd() - 0.5) * 70]) });
+      if (rnd() < 0.72) {
+        const seam = mixc(P.soot, P.rock[3], 0.4);
+        addBox(mesh, { center: [px + (rnd() - 0.5) * cs, py + cs * 0.12, pz + (rnd() - 0.5) * cs], size: [cs * (1.3 + rnd() * 0.8), 0.045, 0.07 + rnd() * 0.05], bevel: 0.012, color: seam, edgeColor: P.rock[3], basis: eulerBasis([(rnd() - 0.5) * 40, rnd() * 180, (rnd() - 0.5) * 50]) });
+      }
+    }
+  }
 }
 
 /** Tunnel interior (double-sided planes: dark floor, walls, ceiling, back wall) + timber sets and crystals. */
@@ -125,14 +144,16 @@ function buildRockFace(mesh, rnd, { full = true, collapsed = false, glow = 0.2 }
     R(1.65, 4.6, -1.6, 1.35, { sy: 0.9 }); R(-3.4, 2.3, -1.7, 1.3); R(3.45, 2.35, -1.65, 1.3);
     // rear cover: hide the tunnel back plane from behind (front reach stays behind z -2.3)
     R(0, 1.45, -2.95, 1.3, { sy: 1.15, sz: 0.5 }); R(-1.2, 2.3, -2.9, 1.0, { sy: 0.85, sz: 0.5 }); R(1.25, 2.25, -2.9, 1.0, { sy: 0.85, sz: 0.5 }); R(0, 0.5, -2.85, 0.95, { sy: 0.75, sz: 0.55 });
+    R(0, 0.98, -2.98, 1.2, { sy: 1.0, sz: 0.5 });
   } else {
     // destroyed: the mound has slumped; only low flanks behind the wing stubs remain
-    const R = (x, y, z, r, o = {}) => addRock(mesh, rnd, { x, y, z, r, glow: 0.05, charred: 0.14, ...o });
+    const R = (x, y, z, r, o = {}) => addRock(mesh, rnd, { x, y, z, r, glow: 0.05, charred: 0.14, fractured: 1, ...o });
     R(-3.2, 1.0, -0.35, 1.4, { sy: 1.15 }); R(3.25, 0.95, -0.25, 1.4, { sy: 1.15 }); R(-3.7, 2.0, -0.9, 1.45, { sy: 1.0 });
     R(3.75, 1.95, -0.85, 1.45, { sy: 1.0 }); R(-2.55, 0.55, 0.35, 0.95); R(2.6, 0.52, 0.4, 0.95); R(-2.85, 1.35, -0.55, 1.25); R(2.9, 1.3, -0.5, 1.25);
     R(0, 1.55, -1.8, 1.5, { sy: 0.9 }); R(-1.9, 1.1, -1.5, 1.15); R(1.95, 1.15, -1.45, 1.15);
     // rear cover + cave-in fill: the collapsed tunnel reads as a rock mound from every side
     R(0, 1.3, -2.9, 1.2, { sy: 0.95, sz: 0.5 }); R(-1.2, 1.8, -2.85, 1.0, { sy: 0.85, sz: 0.5 }); R(1.2, 1.8, -2.85, 1.0, { sy: 0.85, sz: 0.5 }); R(0, 0.5, -2.8, 0.95, { sy: 0.75, sz: 0.55 });
+    R(0, 0.98, -2.98, 1.2, { sy: 1.0, sz: 0.5 });
     if (collapsed) {
       R(-0.7, 0.95, 0.45, 1.05, { sy: 0.95 }); R(0.55, 0.8, 0.6, 1.0, { sy: 0.95 }); R(0.0, 1.75, 0.25, 1.05, { sy: 0.9 }); R(-1.15, 0.35, 0.85, 0.6); R(1.2, 0.32, 0.9, 0.55);
       R(-0.5, 0.9, -0.2, 1.0, { sy: 0.9 }); R(0.6, 0.8, -0.9, 0.95, { sy: 0.9 }); R(0, 1.5, -1.6, 1.05, { sy: 0.85 }); R(0, 0.9, -2.1, 0.95, { sy: 0.8, sz: 0.6 });
@@ -345,11 +366,23 @@ function buildDestroyed() {
   addMineCart(mesh, rnd, { x: 1.25, y: 0.34, z: 3.85, rotY: 34, tipped: 76, load: 'ore', palette: P });
   addRubblePile(mesh, rnd, { cx: 1.1, cz: 3.35, rx: 0.65, rz: 0.6, count: 9, yMax: 0.32, big: 0.24, small: 0.1, darken: 0.1, palette: P });
   addFlankCrystals(mesh, rnd, { spill: true });
+  // glowing crystal veins along the cave-in / fracture lines (bright tip contrast on the dark rock; vcol only)
+  for (const [x, y, z, n, col, dir] of [
+    [-0.85, 1.05, 1.12, 3, P.aether, [0.1, 0.45, 0.9]],
+    [0.62, 1.15, 1.16, 3, P.aetherViolet, [-0.2, 0.4, 0.9]],
+    [0.05, 2.02, 1.0, 2, P.aether, [0.05, 0.3, 0.95]],
+    [-1.28, 0.56, 1.06, 2, P.aether, [-0.35, 0.5, 0.8]],
+    [1.16, 0.56, 1.06, 2, P.aetherViolet, [0.35, 0.5, 0.8]],
+    [-1.92, 0.78, 0.76, 2, P.aether, [-0.15, 0.55, 0.82]],
+    [1.95, 0.8, 0.7, 2, P.aetherViolet, [0.15, 0.55, 0.82]],
+    [-0.35, 1.55, 1.05, 2, P.aether, [0.1, 0.45, 0.88]],
+    [0.35, 0.72, 1.28, 2, P.aetherViolet, [-0.1, 0.5, 0.86]],
+  ]) addCrystalCluster(mesh, rnd, { x, y, z, dir, count: isLod1() ? 1 : n, len: 0.36 + (y > 1.4 ? 0.12 : 0), r: 0.072, colors: col, spread: 0.78 });
   // rubble fields: cave-in at the mouth, spill in front, wing debris
-  addRubblePile(mesh, rnd, { cx: 0.0, cz: 1.75, rx: 1.95, rz: 1.0, count: 22, yMax: 0.95, big: 0.62, small: 0.18, darken: 0.15, palette: P });
-  addRubblePile(mesh, rnd, { cx: -2.55, cz: 2.15, rx: 0.95, rz: 0.75, count: 13, yMax: 0.55, big: 0.36, small: 0.12, darken: 0.3, palette: P });
-  addRubblePile(mesh, rnd, { cx: 2.75, cz: 2.2, rx: 0.9, rz: 0.8, count: 12, yMax: 0.5, big: 0.34, small: 0.12, darken: 0.3, palette: P });
-  addRubblePile(mesh, rnd, { cx: 0.2, cz: 4.7, rx: 1.1, rz: 0.7, count: 9, yMax: 0.3, big: 0.26, small: 0.1, darken: 0.15, palette: P });
+  addRubblePile(mesh, rnd, { cx: 0.0, cz: 1.75, rx: 1.95, rz: 1.0, count: 22, yMax: 0.95, big: 0.62, small: 0.18, darken: 0.36, palette: P });
+  addRubblePile(mesh, rnd, { cx: -2.55, cz: 2.15, rx: 0.95, rz: 0.75, count: 13, yMax: 0.55, big: 0.36, small: 0.12, darken: 0.34, palette: P });
+  addRubblePile(mesh, rnd, { cx: 2.75, cz: 2.2, rx: 0.9, rz: 0.8, count: 12, yMax: 0.5, big: 0.34, small: 0.12, darken: 0.34, palette: P });
+  addRubblePile(mesh, rnd, { cx: 0.2, cz: 4.7, rx: 1.1, rz: 0.7, count: 9, yMax: 0.3, big: 0.26, small: 0.1, darken: 0.3, palette: P });
   return {
     mesh, height: 5.4,
     colliders: [

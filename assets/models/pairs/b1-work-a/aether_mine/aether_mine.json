@@ -174,22 +174,22 @@
       "glb_lod0": "res://assets/models/pairs/b1-work-a/aether_mine/aether_mine_intact_lod0.glb",
       "glb_lod1": "res://assets/models/pairs/b1-work-a/aether_mine/aether_mine_intact_lod1.glb",
       "lod1_begin_distance_m": 45,
-      "triangles_lod0": 8272,
-      "triangles_lod1": 1836,
+      "triangles_lod0": 8338,
+      "triangles_lod1": 1832,
       "bounds_min": [
         -4.939,
         0,
-        -4.024
+        -4.312
       ],
       "bounds_max": [
         5.007,
         6.914,
-        5.703
+        5.689
       ],
       "size": [
         9.95,
         6.91,
-        9.73
+        10
       ],
       "height": 6.91,
       "colliders": [
@@ -278,8 +278,8 @@
       "glb_lod0": "res://assets/models/pairs/b1-work-a/aether_mine/aether_mine_damaged_lod0.glb",
       "glb_lod1": "res://assets/models/pairs/b1-work-a/aether_mine/aether_mine_damaged_lod1.glb",
       "lod1_begin_distance_m": 45,
-      "triangles_lod0": 7498,
-      "triangles_lod1": 1338,
+      "triangles_lod0": 7564,
+      "triangles_lod1": 1342,
       "bounds_min": [
         -5.095,
         0,
@@ -288,12 +288,12 @@
       "bounds_max": [
         5.021,
         6.895,
-        5.706
+        5.689
       ],
       "size": [
         10.12,
         6.89,
-        10.19
+        10.17
       ],
       "height": 6.89,
       "colliders": [
@@ -395,22 +395,22 @@
       "glb_lod0": "res://assets/models/pairs/b1-work-a/aether_mine/aether_mine_destroyed_lod0.glb",
       "glb_lod1": "res://assets/models/pairs/b1-work-a/aether_mine/aether_mine_destroyed_lod1.glb",
       "lod1_begin_distance_m": 45,
-      "triangles_lod0": 7793,
-      "triangles_lod1": 1227,
+      "triangles_lod0": 11191,
+      "triangles_lod1": 1357,
       "bounds_min": [
-        -5.317,
+        -5.236,
         0,
-        -3.901
+        -4.061
       ],
       "bounds_max": [
-        5.28,
-        3.556,
-        5.898
+        5.131,
+        3.558,
+        5.891
       ],
       "size": [
-        10.6,
+        10.37,
         3.56,
-        9.8
+        9.95
       ],
       "height": 3.56,
       "colliders": [

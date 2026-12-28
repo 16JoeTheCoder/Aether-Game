@@ -147,3 +147,31 @@ aether_mine_{...}_quad.png + _lod1_quad.png. (+ 2 earlier spot renders retained.
 - forge roof reads slightly light terracotta on the key-lit slope (studio light); in-game lighting will differ.
 - aether_mine rear has a small dark crown notch + a side crystal-glow peek beside the wing (reads as cave shadow / glow).
 - LOD1 chimney is a plain box; LOD1 mine rocks coarser/spikier (authored far-LOD) — recognizable, no shape pop.
+
+## DeepSeek finish pass (lead-review polish) — 185/185 PASS, 18/18 renders PASS
+
+Lead review closed (shape/material only): forge destroyed chimney stump now soot-graded base→rim,
+authored 2/3-block bond with mortar tone variation, jagged broken rim (no flat cap), hollow flue,
+lantern-dark plinth; mine destroyed rock mounds get per-face warm/cool tone variation + chipped
+plates/fracture seams, rubble graded down in size+brightness, crystal palette brightened + 9 crack-line
+crystal veins added; extra rear boulder masks tunnel back plane.
+
+| Check | Result |
+| :--- | :--- |
+| `node .../build_forge.mjs` | PASS 9554 / 14884 / 14947 / 13261 tris (LOD1 3620 / 6026 / 5340 / 3909) |
+| `node .../build_aether_mine.mjs` | PASS 6560 / 8338 / 7564 / 11191 tris (LOD1 1460 / 1832 / 1342 / 1357) |
+| `node .../validate_pair.mjs` | **PASS 185/185** (exit 0) |
+| `verify-glb --profile vcol forge aether_mine` | 16/16 PASS |
+| `verify-png.mjs renders/*.png` | 18/18 VALID |
+| Renders opened + inspected | forge UC/intact/damaged/destroyed LOD0+LOD1 + intact spot = PASS; aether_mine UC/intact/damaged/destroyed LOD0+LOD1 + intact spot = PASS |
+
+Final tri numbers (LOD0/LOD1):
+- forge: under_construction 9554/3620 · intact 14884/6026 · damaged 14947/5340 · destroyed 13261/3909
+- aether_mine: under_construction 6560/1460 · intact 8338/1832 · damaged 7564/1342 · destroyed 11191/1357
+
+Renders committed (18): `forge_{under_construction,intact,damaged,destroyed}_quad.png` +
+`_lod1_quad.png` + `forge_intact_spot_quad.png`; same for `aether_mine` (incl. `aether_mine_intact_spot_quad.png`).
+
+Remaining weaknesses: forge damaged 14947/15000 (53 headroom), intact 14884 (116 headroom); roof lit
+slope still warm terracotta; LOD1 chimney plain 2-box shaft; mine rear narrow dark crevice between
+rear boulders from behind; LOD1 rocks coarse cones; crystal glow is vcol highlight contrast only.

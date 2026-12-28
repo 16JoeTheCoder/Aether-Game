@@ -86,3 +86,89 @@ Destroyed: tunnel `collapsed` mode (tilted sets, cave-in rock fill mouth→back)
 
 Triage: forge 9552/14884/14947/12469; aether_mine 6560/8272/7498/7793 (LOD0). validate_pair 185/185;
 verify-glb 8/8 each. 16 quads (8 LOD0 + 8 LOD1) rendered + inspected.
+
+---
+
+## DeepSeek finish pass (Wave 1 lead-review polish) — 185/185 PASS, 18 renders inspected
+
+Lead review (`LEAD_REVIEW.md`) verdicts were PASS on both destroyed states with polish notes; all notes
+are now closed (shape/material steps only; LAYOUT/colliders/emitAsset/LOD logic untouched).
+
+### What changed
+
+**lib_pair.mjs**
+- `addRubblePile`: graded sooty rubble — mid/dark stone base (`stone → stoneDark` 0.52–0.88 mix),
+  28% charred chunks, char mix `0.16 + D*(0.45–0.80)`, size-correlated tone (`0.70 + 0.22*sizeT`),
+  ash-dusted 12%, small-chip-biased size distribution (`rnd^1.5`), darker edge-highlighted blocks,
+  tiles biased 55% to dark tile with soot 0.22–0.67. Applied to forge + mine damaged/destroyed (and
+  the tiny UC rubble piles).
+
+**build_forge.mjs**
+- `buildForgeStack` gained `ragged` (passed only for destroyed; damaged 9.3 m stump keeps the previous
+  cheaper path so its 15000 budget stays intact).
+- Destroyed chimney stump (broken at 5.35 m): core stops 0.2 m below the rim so the flue reads
+  recessed/hollow; soot gradient is now heaviest at the base / furnace-mouth side (`smooth(0.62→0)`)
+  easing up to the fracture edge, plus last-course char; courses split into an authored bond
+  (2 blocks split on X on even courses / 3 blocks split on Z on odd courses) with per-block tone
+  jitter; recessed mortar bands at every course joint with varied mortar/ash/soot tone; corner quoins
+  darkened to sit close in value.
+- Flat dark cap replaced by a jagged broken top course: ragged ring of half-charred/half-brick rim
+  blocks with varying heights and tilt, two rim positions missing (notched silhouette), recessed
+  charred flue floor, 3 loose tumbling bricks on the rim. LOD1 gets the soot-graded 2-box shaft plus
+  two broken-crown boxes (no flat top).
+- Destroyed broken plinth darkened (`darken 0.3 → 0.62`) so foundation chunks read soot/stone
+  mid-tones instead of pale cream.
+
+**build_aether_mine.mjs**
+- `addRock`: stronger per-face tone variation (per-face hash + warm/cool facet split + top light +
+  crevice shadow + subtle aether under-bounce); new `fractured` option adds angular chipped plates
+  (fresh broken-rock tone, bevelled) + dark fracture seam strips embedded along the surface.
+  Passed `fractured: 1` for all destroyed rock-face rocks (not on intact/UC/damaged, so their 60 m
+  silhouette / budget are unchanged).
+- Crystal palette boosted for glow contrast: deeper base blue/violet (`#1f2f78` / `#311a6e`), brighter
+  mid/light/tip (`#8ee6ff` / `#f4fdff` blue, `#c79eff` / `#fbf2ff` violet), `aetherGlow #8feaff`.
+  Destroyed adds 9 crack-line crystal veins along the cave-in and flank fracture faces (small clusters,
+  33–45 cm, bright tips, blue alternating with violet) on top of the 5 spilled front clusters;
+  crystal geometry is vertex-coloured only (no emissive extension/material — documented vcol contract).
+- Rear cover: extra low-wide rear boulder added on both full and destroyed paths to further mask the
+  tunnel back plane from behind.
+- Mine destroyed rubble fields graded down via new `addRubblePile` + raised darken values
+  (cave-in 0.15→0.36, flanks 0.30→0.34, spill 0.15→0.30).
+
+### Final numbers (LOD0 / LOD1 tris, budget 15000; colliders unchanged)
+
+| state | forge | aether_mine |
+| :--- | :--- | :--- |
+| under_construction | 9554 / 3620 (6) | 6560 / 1460 (6) |
+| intact | 14884 / 6026 (6) | 8338 / 1832 (6) |
+| damaged | 14947 / 5340 (7) | 7564 / 1342 (7) |
+| destroyed | 13261 / 3909 (5) | 11191 / 1357 (5) |
+
+### Checks / render verdicts (all PASS)
+
+| Check | Result |
+| :--- | :--- |
+| `validate_pair.mjs` | PASS 185/185, exit 0 |
+| `verify-glb --profile vcol` forge + aether_mine | PASS 16/16 (8 each) |
+| `verify-png.mjs` renders | PASS 18/18 VALID |
+| forge quads (UC / intact / damaged / destroyed × LOD0+LOD1) | PASS / PASS / PASS / PASS |
+| forge intact spot quad | PASS |
+| aether_mine quads (UC / intact / damaged / destroyed × LOD0+LOD1) | PASS / PASS / PASS / PASS |
+| aether_mine intact spot quad | PASS |
+
+Lead-review closure: forge destroyed chimney stump = soot-graded base→rim, jagged broken top course
+(no flat cap), mortar tone variation, graded mid-tone rubble with size gradation — PASS. Mine destroyed
+= per-face tone variation + chip/fracture cuts on rock mounds, graded soot/stone rubble, stronger
+crystal glow contrast at crack lines — PASS. Continuity unchanged: same collapse story; new details
+extend it: forge stump flue open at y≈5.35–5.9 m (rim blocks) with soot heaviest at y 0–2.4 / mouth
+side; mine destroyed fracture seams + crystal veins sit on the cave-in front face (z≈0.9–1.3,
+x −1.9..+2.0, y 0.5–2.1) and flank rocks.
+
+### Remaining weaknesses (honest, non-blocking)
+
+- Forge damaged is at 14947/15000 tris (53 headroom); intact 14884 (116 headroom). Future additions must
+  remove hidden geometry first.
+- Forge key-lit roof slope still reads warm terracotta; LOD1 chimney is a plain 2-box shaft + crown.
+- Mine rear still shows a narrow dark crevice between rear boulders from directly behind (reads as a
+  cave shadow); LOD1 rocks are coarse faceted cones (authored far LOD, silhouette correct).
+- Crystal glow is vertex-colour highlight contrast only (no emissive material by contract).
