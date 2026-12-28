@@ -1,0 +1,93 @@
+# Pair C (Faith & defence) — Wave 1 first half: church, chapel, bell tower
+
+DeepSeek V4.1 Flash (base: scripts, proportions, splits, colliders, LODs, budgets, metadata, validator) → Qwen 4 Max (looks pass: shapes, materials, colour, wear, glow, poses, renders; final say on looks).
+
+Branch `pass1/c1-faith-a` (worktree `Aether-Game-worktrees\c1-faith-a`), based on gate commit `191f17e`.
+Everything lives in Pair C's own folders: `assets/tools/asset-pipeline/pairs/c1-faith-a/`, `assets/models/pairs/c1-faith-a/<asset>/`, `aether/assets/models/pairs/c1-faith-a/<asset>/`. Nothing shared (`asset_catalog.json`, `warmup.gd`, gameplay scripts, `gate/`) was touched.
+
+## 1. File map
+
+| What | Where |
+| :--- | :--- |
+| Libraries | `lib_gate.mjs`, `lib_megakit.mjs` (copied from `gate/`, only the 3 path constants changed: `PAIR_ID='c1-faith-a'`, 4-up root), `lib_faith.mjs` (palette `P`, `STAINED`, `faithKitColor`, `addLancet`, `addSpire`, `addTowerTop`/`addBelfry`, `addMasonryTower`, `addBell`, `addCross`, `addBanner`, `addPew`, `addAltar`, `addScaffoldX/Z`, `addSiteStacks`, `addRectPlinth`, `addSlabRoof`, pipeline `runBuilding` + `tscnStr`) |
+| Builders | `build_church.mjs`, `build_chapel.mjs`, `build_bell_tower.mjs` (each `node build_<asset>.mjs [--no-lod] [--stats]`) |
+| Validator | `validate_faith.mjs` → `validation_report.json` + `<asset>_validation.json` (in tool folder, layer-1 and Godot folders); exits non-zero on failure |
+| Layer-1 | `assets/models/pairs/c1-faith-a/<asset>/` — `<asset>_<state>_lod0.glb`, `_lod1.glb`, `_lod1_raw.glb`, `.tscn`, `<asset>.json`, `<asset>_validation.json` |
+| Godot-ready | `aether/assets/models/pairs/c1-faith-a/<asset>/` — same GLBs + `.import`, `.tscn`, `<asset>.json`, `<asset>_validation.json` |
+| Spot renders (DeepSeek, 3 PNGs only) | `renders/church_intact_lod0_quad.png`, `renders/chapel_intact_lod0_quad.png`, `renders/bell_tower_intact_lod0_quad.png` |
+| Notes | `decision.md`, `log.md`, `HANDOFF.md` |
+
+## 2. Material & format strategy (same contract as gate `house_01`)
+
+- **Vertex-colour GLB (`verify-glb.mjs --profile vcol`), one mesh, one primitive, one node, one material per state** (`roughnessFactor 0.8`, `metallicFactor 0`, white `baseColorFactor`, zero textures). Every state swaps in place without texture dependencies.
+- MegaKit parts are read-only: typed-baked walls, gables, doors, floors are loaded through `lib_megakit.mjs`, their base-colour PNGs sampled per triangle and graded by `faithKitColor()` into a **slate blue-grey roof** (the pack tiles are orange/green, mixed at 0.86 toward `P.slate`), warm limestone plaster, dark timber, iron-green glass.
+- Custom geometry carries the identity: masonry towers (course-by-course blocks + bevelled quoins), buttresses, string courses, slate spires with shingle rows and corner ribs, open belfries with bronze bells, gothic lancet windows with stained glass, rose window (church), carved roundel (bell tower), gold crosses, banners, pews, altars, scaffolding, hoists, rubble.
+- **Far LOD is authored in the builder** (`setLod1(true)` + `LOD.simple`), not decimated: masonry towers collapse to 4 slabs, kit roofs to `addSlabRoof`, walls to plain boxes, lancets to one glass quad, detail pieces dropped; then `gltfpack -noq -kn -km -si 1.0`. LOD1 begins at 60 m (church), 55 m (bell tower), 45 m (chapel).
+
+## 3. Budgets & results (all states, LOD0 ≤ budget, LOD1 far cheaper)
+
+| Asset | Budget | under_construction | intact | damaged | destroyed | LOD1 range | Height (intact) |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `church` | 30 000 | 18 949 | 28 604 | 29 090 | 12 065 | 1 844–2 660 | **22.56 m** |
+| `chapel` | 15 000 | 8 434 | 13 675 | 14 163 | 5 623 | 1 061–1 521 | 9.26 m |
+| `bell_tower` | 15 000 |11 398 | 14 596 | 14 190 | 8 598 | 876–1 396 | 21.91 m |
+
+Budget justification: church uses the full 30k (roof 4 300 tris, 27-course tower ~4.5k on intact, 11 stained lancets + rose, 8 nav buttresses, pews/altar, 12–14 box colliders). Chapel and bell tower stay under 15k as briefed. Damaged states are the heaviest (extra debris + exposed rafters) — church damaged has ~900 tris headroom, chapel damaged ~840, bell tower intact ~400: **Qwen must free tris before adding to those states**. Hierarchy verified by the validator: church 22.56 m > bell tower 21.91 m > chapel 9.26 m; church footprint 9.26 × 13.57 m (intact bbox) vs tower 5.43 × 5.43 (gallery included) vs chapel 6.19 × 7.67.
+
+## 4. Design
+
+### `church` — largest landmark (`region_landmark`)
+- Pivot = ground centre of the 6 × 10 m nave wall rectangle. Nave: MegaKit 3 × 5 bays (`Wall_Plaster_Straight` / `_Base` / `Wall_UnevenBrick_Straight`, floor `Floor_Brick`), `Roof_RoundTiles_6x10`, `Roof_Front_Brick6` gables, ridge caps, back bargeboards + gold finial, moss patches.
+- Tower: 3.5 × 3.5 m (half 1.75), centre z = +4.95, front face z = +6.70, courses 0.44 m from y 0.42 to 12.2 (lower 22 courses plain quoins, top 5 bevelled quoins), string courses at 4.62 / 8.05 / 12.14, 4 corner buttresses to 7.4 m, pack `DoorFrame_Round_WoodDark` + `Door_4_Round`, 3 lancets at y 6.25, **rose window** at y 10.45 (16 stone ring blocks, 8 stained petals, gold spokes), lantern; open belfry 12.2–14.95 (4 piers, parapets, lintels, 3 louvres per side, headstock + bronze bell s=1.3 + rope); cornice, 8 merlons, 4 corner pinnacles, **slate spire** 15.19 → ~20.8 (9 shingle rows), gold orb + cross → top 22.56.
+- Nave: 8 side lancets (z −4,−2,0,2 each side) + 2 back lancets, 8 side buttresses (z −3,−1,1,3), 2 facade banners (blue/gold), interior 4 pews + stone altar with candlesticks, pots, stone way-cross at (−4.75, 4.3), barrels.
+- States: `under_construction` tower built to 7.9 m with front + left scaffolds, hoist beam/rope/stone block, ladder, floor joists + partial boards, 7 rear wall bays, timber frame on open bays, full roof skeleton + back-left tiled patch + gable truss, stacks/trestle/bricks. `intact` as above (12 colliders: nave walls, facade stubs either side of tower, tower walls, front jambs leave 1.12 m door clear, tower rear doorway 1.16 m leads into nave, altar). `damaged` ragged hole in roof right slope around (1.7, 5.8, −1.7) with charred rafters + attic shade, left wall bay z=0 breached to a ragged stub + charred studs, tower right-face breach at y≈9.4 with missing blocks + soot gradient, shattered lancets, door hanging 46°, toppled merlon, rubble. `destroyed` tower stump to y 5.72 with ragged top + splinters, broken spire lower segment on its side leaning on the stump toward +X (x 2.15→~4.5) + tip segment further east, fallen cross + orb, fallen bell at (−1.15, 7.65), sagging back-left roof remnant, kit wall stubs cut by noise height field, charred timbers, 5 rubble fields, gapped plinth.
+
+### `chapel` — small and simple (`local_landmark`)
+- Nave 4 × 6 m, floor y 0.30, wall top 3.42, ridge 7.14. MegaKit `Roof_RoundTiles_4x6`, `Roof_Front_Brick4` gables, 10 wall bays (door bay `Wall_Plaster_Door_Round` at x=−1, z=+3), `DoorFrame_Round_WoodDark` + `Door_4_Round` (door clear x −1.68..−0.32), 9 lancets (3 per side at z −2,0,2; 2 back; 1 front right), 4 buttresses (z ±1), stone plinth with door gap, steps, lantern, flower box, gold bargeboard finials, 2 interior pews + small altar, barrel/woodpile/pot/way-cross.
+- **Ridge bell-cote** at z = 2.65: stone saddle block on the ridge, 2 posts (x ±0.46, y 6.47..7.47), lintel, two slate cap slabs, bronze bell (s=0.62), gold cross → top 9.26 m.
+- States: `under_construction` plinth, joists + partial boards, 3 wall bays built + stud frame on the rest, roof skeleton + back-left tiled patch + gable trusses, front scaffold 2 lifts, ladder, door frame only, stacks. `damaged` roof hole right slope, right wall bay z=0 breached, charred rafters, hanging door 44°, leant bell-cote, broken lancets, rubble (2 fields), scorched banner scrap, 1 pew. `destroyed` kit stubs by noise field, rear-left sagging roof remnant, **fallen bell-cote**: bell on its side at (1.35, 3.75), two slate cap slabs, gold cross in the grass, charred timbers, gapped plinth, 3 rubble fields.
+
+### `bell_tower` — tall and narrow (`defence_landmark`)
+- Shaft 3.0 × 3.0 m (half 1.5), floor y 0.40, 21 courses (lower to 8.4 plain quoins, upper 5 bevelled), strings at 4.15 / 8.3 / 10.92, 4 stepped corner buttresses to 6.8 m, `DoorFrame_Round_WoodDark` + lighter `Door_1_Round` (door clear ±0.60), 4 staggered lancet slits (front y 5.75, sides y 6.05, back y 5.45), **carved stone roundel** on the front at y 3.35 (temple/clock-less gold cross relief; 12 ring blocks + 8 gold studs + cross), steps.
+- **Timber fighting gallery** at y 10.58 (3 plank rings per side out to half+0.64, 8 diagonal brackets, railing posts + top/mid rails), blue/gold banner on the front rail.
+- Open belfry 11.0–13.8 (half 1.5, quad 0.62, bell s=1.1, rope), cornice, 8 merlons, 4 pinnacles, slate spire 14.04 → ~20.2 with 11 shingle rows, gold orb + cross → top 21.91. Two barrels, rope coil, pot at the base.
+- States: `under_construction` shaft to 6.9 m, front + right scaffolds, jib hoist with rope + stone block, ladder, door frame only, timber/brick/stone stacks + tub + trestle. `damaged` ragged breach on the right face at y≈6.0 (blocks skipped by noise) with soot gradient rising, snapped louvres, charred beam poking out, broken gallery planks + broken rail on the right side, one dropped plank + fallen block on the ground, shattered lancets, door hanging 42°, rubble. `destroyed` ragged stump to y ≤ 4.9 + jagged top stones, broken spire lower segment lying toward +X against the stump (x 2.0→4.4) and tip segment further east, fallen cross + orb, fallen bell at (−1.55, 2.3) + yoke beam, scattered gallery planks, charred beams, gapped plinth, 4 rubble fields.
+
+## 5. Metadata (every placeable asset, `<asset>.json`)
+
+`asset_id, name, kind, family, pair, source_pack, units, pivot, door_direction (+Z), footprint {width, depth, wall_w, wall_d, note}, region_tag ("temperate_village"), material, door_clearance {x_min, x_max, z, height, note}, triangle_budget_per_state, lod1_begin_distance_m, landmark, silhouette, kit_parts_used, states { under_construction | intact | damaged | destroyed: { scene, glb_lod0, glb_lod1, lod1_begin_distance_m, triangles_lod0, triangles_lod1, budget, bounds_min, bounds_max, size, height, colliders:[{type:'box', center, size}] } }`.
+Every box collider reaches the ground (`center.y - size.y/2 <= 0.05`), door corridors of intact + damaged are collider-free (validated).
+
+## 6. What Qwen should focus on (looks pass)
+
+**Edit only:** `lib_faith.mjs` palette/helpers + the `build*` functions inside the three `build_*.mjs`. Re-run the builder then `validate_faith.mjs`; splits, LODs, colliders, metadata regenerate.
+
+- **Palette & grading (highest impact):**
+  - `P` in `lib_faith.mjs` (`slate`, `slateDark`, `slateLight`, `stone[]`, `stoneLight`, `gold*`, `bronze*`, `cloth*`, `plasterDirty`); `STAINED` (stained glass).
+  - `faithKitColor()` — roof grade (pack tiles are orange/green; currently mixed 0.86 into slate → renders pale lavender-grey in the viewer studio, could be deeper/bluer with more per-face variation/moss), plaster warm tone, brick darkening.
+  - `addSpire()` row colours, `addTowerTop()` cornice/merlon/pinnacle colours, `addMasonryCourse()` block colour picking/variation, `addLancet()` glass colours and glow mix, `addBelfry()`/`addBell()` tones, `addCross()`, `addGallery()` timber tones, `addAltar()`, `addPew()`, `addBanner()`.
+- **Shape polish:**
+  - `addSpire` (shingle row read — currently smooth frustum bands + 4 corner ribs; could add staggered overlay plates or thicker hips), `addTowerTop` (merlons/pinnacles), `addBelfry` (arch heads are plain lintels + corbels — pointed arch voussoirs would help), `addMasonryCourse` (stone texture read is colour-only per block; add a few split-face blocks / chipped corners on visible faces), `addLancet` (tracery, hood mould, stone tracery bars), church `addRoseWindow`, bell tower `addMedallion`, `addGallery` (plank ends, pegs), chapel `addBellCote`.
+  - State storytelling: damaged/destroyed soot gradients (`scorchAt` calls at the top of `buildDamaged`/`buildDestroyed`), rubble shapes, the collapsed spire segments (currently plain truncated `addSpire` pieces on their side; torn shingle edges / dark interior would sell them), under-construction scaffolding/hoist readability.
+- **What is still weak / placeholder-ish (fix these first):**
+  1. **Roof colour** still pale lavender-grey under the studio key light (slate mix too light / too purple); deepen and de-purple the kit-roof grade, add stronger row/value variation and tuck moss patches tighter into the slopes (they read as floating green blobs in the viewer).
+  2. **Tower masonry** reads as clean cream blocks with little stone texture; add stronger per-block value/ hue variation, darker mortar joints (or thin shadow gaps), and weather streaks under string courses and the belfry.
+  3. **Belfry arches** are rectangular openings with three slats + corbels; add pointed arch voussoirs / darker interior so the bell silhouette pops; bell currently reads small from far away — consider scaling up slightly (room inside the 1.82 m / 1.76 m openings).
+  4. **Destroyed states** were only spot-checked numerically, never rendered by DeepSeek: the lying spire segments are untested visually (check they rest on the ground, look snapped, and do not hover); rubble stones are uniform bevelled boxes/rocks.
+  5. **Damaged roof holes** rely on kit-triangle filtering, so the ragged edge is triangle-granular; verify from the quad/iso cameras and add charred roof-batten stubs around the hole if it reads too clean. `addAtticShade` is a flat dark quad — consider a few charred cross-beams.
+  6. **Stained glass** only changes per pane (flat quads) — add lead cames / colour gradient within the lancet if budget allows; church lancets are ~260 tris each (9 of them + rose ≈ 2.8k) so simplify elsewhere if needed.
+  7. **Church damaged (29 090)** and **chapel damaged (14 163)** are close to budget; free triangles (e.g. drop a few facade stones/pew/pot, or the chapel's 3rd window row) before adding. Bell tower intact 14 596 also only ~400 headroom.
+  8. Chapel front gable bargeboards cross in front of the bell-cote base — check framing; the pack roof eave line is very straight, could use a little sag/variation.
+  9. `under_construction` states were not rendered; check scaffolding poles don't intersect kit walls badly and the hoist ropes read.
+- **Do NOT touch:** `LAYOUT` / `halfW,halfD,floorY,storey,wallTop,ridgeTop`, `TW`/`COTE`/`shaftTop`/`belfryTop` constants; the **collider arrays** returned by each state; `kitWall` / `kitRoof` LOD1 branches (they feed the far LOD); `addMasonryTower`'s `LOD1` early-out; `tscnStr`; `runBuilding`; metadata blocks; `validate_faith.mjs` thresholds; `gltfpack` arguments. Only edit vertex colours, materials-in-palette, and LOD0 shapes — and when adding LOD0 pieces give them an `if (getLod1())` branch or drop them in LOD1.
+
+## 7. Rebuild commands (from `assets/`)
+
+```powershell
+node tools/asset-pipeline/pairs/c1-faith-a/build_church.mjs
+node tools/asset-pipeline/pairs/c1-faith-a/build_chapel.mjs
+node tools/asset-pipeline/pairs/c1-faith-a/build_bell_tower.mjs
+node tools/asset-pipeline/pairs/c1-faith-a/validate_faith.mjs      # exits non-zero on failure
+node tools/asset-pipeline/verify-glb.mjs --profile vcol models/pairs/c1-faith-a/church   # and chapel / bell_tower
+```
+After touching geometry, `godot --headless --path aether --import` refreshes `.import` files (if new GLBs are added; existing names regenerate in place). Renders (Qwen): `godot --path aether res://tools/viewer.tscn -- --model res://assets/models/pairs/c1-faith-a/church/church_intact_lod0.glb --camera quad --vcol --out <abs>.png`.
