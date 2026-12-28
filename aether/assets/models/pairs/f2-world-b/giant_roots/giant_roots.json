@@ -1,0 +1,84 @@
+{
+  "asset_id": "giant_roots",
+  "name": "Giant Buttress Root Tangle",
+  "kind": "world_object",
+  "units": "metres, +Y up, +Z = entrance / approach side",
+  "pivot": "ground plane (y = 0) at footprint centre",
+  "scene": "res://assets/models/pairs/f2-world-b/giant_roots/giant_roots.tscn",
+  "glb_lod0": "res://assets/models/pairs/f2-world-b/giant_roots/giant_roots_lod0.glb",
+  "glb_lod1": "res://assets/models/pairs/f2-world-b/giant_roots/giant_roots_lod1.glb",
+  "lod1_begin_distance_m": 70,
+  "lod0_triangles": 5645,
+  "lod1_triangles": 679,
+  "triangle_budget_lod0": 8000,
+  "bounds_min": [
+    -5.025,
+    0,
+    -3.856
+  ],
+  "bounds_max": [
+    4.321,
+    4.465,
+    4.843
+  ],
+  "size": [
+    9.35,
+    4.47,
+    8.7
+  ],
+  "region_tag": "SUNLIT_WILDS",
+  "states": [
+    "intact"
+  ],
+  "footprint": {
+    "width": 9,
+    "depth": 8.8,
+    "note": "trunk ~2.9 m wide, 5 buttress roots sweeping out to r ~4.0 m; root arches reach ~2.3 m high"
+  },
+  "silhouette_note": "uprooted hollow bark-fluted stump (about 4.9 m with splintered rim) with five thick buttress roots arching out like tentacles to grip mossy soil/rock clumps; fern/grass skirt; warm bark browns + graded moss green",
+  "placement_note": "single-state placeable; clusters in forest clearings / SUNLIT_WILDS edges, rotate freely (radial); colliders on trunk + two root masses",
+  "colliders": [
+    {
+      "type": "box",
+      "center": [
+        0,
+        2.05,
+        0
+      ],
+      "size": [
+        2.75,
+        4.1,
+        2.75
+      ],
+      "label": "trunk_base"
+    },
+    {
+      "type": "box",
+      "center": [
+        2,
+        0.55,
+        0.75
+      ],
+      "size": [
+        3.1,
+        1.1,
+        2.5
+      ],
+      "label": "roots_east"
+    },
+    {
+      "type": "box",
+      "center": [
+        -2.05,
+        0.55,
+        -0.45
+      ],
+      "size": [
+        3.2,
+        1.1,
+        2.5
+      ],
+      "label": "roots_west"
+    }
+  ]
+}
