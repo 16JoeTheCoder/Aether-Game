@@ -1,0 +1,74 @@
+{
+  "asset_id": "sky_cloud_lenticular",
+  "name": "Sky Cloud Lenticular",
+  "kind": "sky_prop",
+  "sky_role": "cloud",
+  "units": "metres, +Y up, +Z = front (viewer-facing side)",
+  "pivot": "visual centre (0, 0, 0)",
+  "scene": "res://assets/models/pairs/f3-sky/sky_cloud_lenticular/sky_cloud_lenticular.tscn",
+  "glb_lod0": "res://assets/models/pairs/f3-sky/sky_cloud_lenticular/sky_cloud_lenticular_lod0.glb",
+  "glb_lod1": "res://assets/models/pairs/f3-sky/sky_cloud_lenticular/sky_cloud_lenticular_lod1.glb",
+  "lod1_begin_distance_m": 260,
+  "lod0_triangles": 1608,
+  "lod1_triangles": 134,
+  "triangle_budget_lod0": 3000,
+  "triangle_budget_lod1": 1400,
+  "bounds_min": [
+    -7.728,
+    -3.544,
+    -4
+  ],
+  "bounds_max": [
+    7.616,
+    3.992,
+    4.291
+  ],
+  "size": [
+    15.34,
+    7.54,
+    8.29
+  ],
+  "footprint": {
+    "width": 15.34,
+    "depth": 8.29,
+    "height": 7.54
+  },
+  "materials": [
+    "sky_vcol"
+  ],
+  "colliders": [],
+  "usage_note": "Stacked lenticular (saucer) cloud: 5 smooth lens lobes with faceted rims, stacked and offset in a rising stack, plus small side eddies. Pure vertex colour.",
+  "placement": {
+    "distance_m": [
+      120,
+      380
+    ],
+    "scale": [
+      0.8,
+      2.6
+    ],
+    "height_m": [
+      90,
+      240
+    ],
+    "rotation_note": "Stack rises along +Y and leans toward +X; front/back silhouettes are symmetric."
+  },
+  "mood_palette": {
+    "best": [
+      "golden",
+      "fractured",
+      "lowg",
+      "arcane"
+    ],
+    "ok": [
+      "storm",
+      "ash",
+      "blood",
+      "cataclysm"
+    ],
+    "note": "Cream/gold crown, lavender-pink shadow underside: paints well in golden and arcane light."
+  },
+  "silhouette_note": "Stack of 5 faceted lens discs (widest 13 m) leaning slightly, each with a bright rim ring and cool shadow belly, plus 4 side eddies.",
+  "lod_note": "LOD0: 5 lenses at 18x6 with rim band + 4 eddies. LOD1: 3 lenses at 9x3.",
+  "palette_note": "Palette is authored for golden → fractured → storm/cataclysm; check per-asset fit in SKY_OBJECTS.md."
+}
