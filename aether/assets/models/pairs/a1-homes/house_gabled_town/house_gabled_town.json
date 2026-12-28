@@ -48,8 +48,8 @@
       "glb_lod0": "res://assets/models/pairs/a1-homes/house_gabled_town/house_gabled_town_under_construction_lod0.glb",
       "glb_lod1": "res://assets/models/pairs/a1-homes/house_gabled_town/house_gabled_town_under_construction_lod1.glb",
       "lod1_begin_distance_m": 45,
-      "triangles_lod0": 9144,
-      "triangles_lod1": 2862,
+      "triangles_lod0": 8934,
+      "triangles_lod1": 2866,
       "bounds_min": [
         -4.123,
         0,
@@ -269,20 +269,20 @@
       "glb_lod0": "res://assets/models/pairs/a1-homes/house_gabled_town/house_gabled_town_damaged_lod0.glb",
       "glb_lod1": "res://assets/models/pairs/a1-homes/house_gabled_town/house_gabled_town_damaged_lod1.glb",
       "lod1_begin_distance_m": 45,
-      "triangles_lod0": 14686,
-      "triangles_lod1": 8614,
+      "triangles_lod0": 14478,
+      "triangles_lod1": 8622,
       "bounds_min": [
         -4.233,
         0,
         -6.01
       ],
       "bounds_max": [
-        4.783,
+        4.781,
         9.33,
         6.085
       ],
       "size": [
-        9.02,
+        9.01,
         9.33,
         12.1
       ],
@@ -386,24 +386,24 @@
       "glb_lod0": "res://assets/models/pairs/a1-homes/house_gabled_town/house_gabled_town_destroyed_lod0.glb",
       "glb_lod1": "res://assets/models/pairs/a1-homes/house_gabled_town/house_gabled_town_destroyed_lod1.glb",
       "lod1_begin_distance_m": 45,
-      "triangles_lod0": 9424,
-      "triangles_lod1": 1642,
+      "triangles_lod0": 8220,
+      "triangles_lod1": 2811,
       "bounds_min": [
-        -4.081,
+        -4.119,
         0,
-        -5.886
+        -5.211
       ],
       "bounds_max": [
-        4.292,
-        4.351,
-        5.908
+        4.325,
+        4.362,
+        6.205
       ],
       "size": [
-        8.37,
-        4.35,
-        11.79
+        8.44,
+        4.36,
+        11.42
       ],
-      "height": 4.35,
+      "height": 4.36,
       "colliders": [
         {
           "type": "box",
