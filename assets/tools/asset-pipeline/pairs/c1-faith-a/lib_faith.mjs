@@ -57,9 +57,9 @@ export function faithKitColor(scorch = null, opts = {}) {
     let out = col;
     if (mat === 'MI_RoundTiles') {
       if (out[1] > out[0] * 0.72 && out[1] > out[2] * 1.5) out = mixc(opts.moss ?? P.slateMoss, roofDark, 0.4);
-      else out = mixc(scalec(out, 0.55), roof, roofMix);
+      else out = mixc(scalec(out, 0.40), roof, Math.max(roofMix, 0.86));
       const n = hash3(c[0] * 1.7, c[1] * 1.7, c[2] * 1.7);
-      out = scalec(out, 0.84 + n * 0.30);
+      out = scalec(out, 0.78 + n * 0.40);
     } else if (mat === 'MI_Plaster') {
       const n = hash3(c[0] * 1.3 + 4, c[1] * 1.3, c[2] * 1.3);
       out = scalec(mixc(out, P.plasterDirty, 0.3), 0.9 + n * 0.14);
