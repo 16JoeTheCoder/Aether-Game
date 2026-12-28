@@ -21,7 +21,7 @@
       "glb_lod1": "res://assets/models/pairs/f1-world-a/outpost_supply_depot/outpost_supply_depot_broken_lod1.glb",
       "lod1_begin_distance_m": 45,
       "triangles_lod0": 4314,
-      "triangles_lod1": 804,
+      "triangles_lod1": 840,
       "bounds_min": [
         -3.142,
         0,
@@ -138,8 +138,8 @@
       "glb_lod0": "res://assets/models/pairs/f1-world-a/outpost_supply_depot/outpost_supply_depot_rebuilt_lod0.glb",
       "glb_lod1": "res://assets/models/pairs/f1-world-a/outpost_supply_depot/outpost_supply_depot_rebuilt_lod1.glb",
       "lod1_begin_distance_m": 45,
-      "triangles_lod0": 11968,
-      "triangles_lod1": 1056,
+      "triangles_lod0": 11924,
+      "triangles_lod1": 1128,
       "bounds_min": [
         -3.092,
         0,

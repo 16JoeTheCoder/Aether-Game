@@ -29,7 +29,7 @@
       "glb_lod0": "res://assets/models/pairs/f1-world-a/dwarf_shrine/dwarf_shrine_ruined_stone_lod0.glb",
       "glb_lod1": "res://assets/models/pairs/f1-world-a/dwarf_shrine/dwarf_shrine_ruined_stone_lod1.glb",
       "lod1_begin_distance_m": 45,
-      "triangles_lod0": 13759,
+      "triangles_lod0": 14857,
       "triangles_lod1": 3141,
       "bounds_min": [
         -3.062,
@@ -38,15 +38,15 @@
       ],
       "bounds_max": [
         3.434,
-        9.619,
+        9.661,
         4.539
       ],
       "size": [
         6.496,
-        9.619,
+        9.661,
         8.333
       ],
-      "height": 9.62,
+      "height": 9.66,
       "colliders": [
         {
           "type": "box",

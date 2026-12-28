@@ -36,6 +36,14 @@ function wpRoof(m, rnd, dy = 0) {
       const size = ax ? [0.42, 0.05, 4.6] : [4.6, 0.05, 0.42];
       slab(m, c, size, rot, vary(P.roofTile, rnd, 0.14), 0.015);
     }
+  } else {
+    // LOD1: two tile bands per slope keep the shingled read at 45 m
+    for (const [, , , , rot, ax, az] of faces) for (const t of [0.3, 0.65]) {
+      const y = ay - t * (ay - ey) + 0.1;
+      const c = ax ? [ax * t * e, y, 0] : [0, y, az * t * e];
+      const size = ax ? [0.42, 0.05, 4.6] : [4.6, 0.05, 0.42];
+      slab(m, c, size, rot, vary(P.roofTile, rnd, 0.12), 0.015);
+    }
   }
   addBox(m, { center: [0, ay + 0.12, 0], size: [0.34, 0.3, 0.34], bevel: 0.04, color: P.iron });
   addSpike(m, { at: [0, ay + 0.2, 0], dir: [0, 1, 0], len: 0.6, r: 0.11, sides: 5, color: P.gold });
@@ -52,6 +60,9 @@ function watchRebuilt() {
     if (!W.lod1) {
       beam(m, [-2, 0.8, s * 2.03], [2, 4.0, s * 2.03], 0.1, P.timberGrey); beam(m, [2, 0.8, s * 2.03], [-2, 4.0, s * 2.03], 0.1, P.timberGrey);
       beam(m, [s * 2.03, 0.8, -2], [s * 2.03, 4.0, 2], 0.1, P.timberGrey); beam(m, [s * 2.03, 0.8, 2], [s * 2.03, 4.0, -2], 0.1, P.timberGrey);
+    } else {
+      // LOD1: one X-brace pair on front + back faces
+      beam(m, [-2, 0.8, s * 2.03], [2, 4.0, s * 2.03], 0.11, P.timberGrey); beam(m, [2, 0.8, s * 2.03], [-2, 4.0, s * 2.03], 0.11, P.timberGrey);
     }
   }
   for (const sz of [-1.75, 1.75]) beam(m, [-2.65, 4.66, sz], [2.65, 4.66, sz], 0.24, P.timberDark, 0.03);
@@ -147,6 +158,7 @@ function sdRoofSide(m, rnd, s, { dy = 0, dz = 0, sag = 0, battens = 6, col = nul
   const ox = Math.sin(r) * 0.085, oy = Math.cos(r) * 0.085;
   slab(m, [cx, cy, 0.05], [SD_LEN, 0.1, 5.5], [0, 0, rz], col ?? P.timberGrey, 0.025);
   if (!W.lod1) for (let i = 0; i < battens; i += 1) slab(m, [s * 1.6 + dz + ox, cy + oy, -2.25 + i * (4.5 / (battens - 1))], [2.9, 0.06, 0.7], [0, 0, rz], vary(P.timberLight, rnd, 0.13), 0.018);
+  else for (const bz2 of [-1.6, 0, 1.6]) slab(m, [s * 1.6 + dz + ox, cy + oy, bz2], [2.9, 0.06, 0.72], [0, 0, rz], vary(P.timberLight, rnd, 0.11), 0.018);
 }
 function sdSkeleton(m, rnd, h) {
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) addStone(m, rnd, { center: [sx * 2, 0.2, sz * 2], size: [0.62, 0.4, 0.62], color: P.stone[1] });
@@ -184,7 +196,7 @@ function depotRebuilt() {
   }
   // tarp over the left roof half with rope ties
   addTarp(m, [[-2.86, 2.42, 2.4], [-0.1, 3.42, 2.4], [-0.1, 3.42, -0.6], [-2.86, 2.42, -0.6]], { col: P.clothBlue, sag: 0.1, cells: 4 });
-  if (!W.lod1) for (const z of [-0.4, 0.9, 2.2]) beam(m, [-2.8, 2.5, z], [-2.05, 1.55, z], 0.035, P.rope);
+  if (!W.lod1) for (const z of [-0.4, 1.8]) beam(m, [-2.8, 2.5, z], [-2.05, 1.55, z], 0.035, P.rope);
   addLantern(m, [0, 2.42, 2.32], { s: 0.95 });
   // stores: crate pyramid, barrel row, sacks, Fantasy Props workbench / anvil / crates
   addCrate(m, rnd, -1.15, 0, -1.2, { w: 0.86, h: 0.86, d: 0.86, rotY: 4 });
@@ -288,6 +300,10 @@ function signalRebuilt() {
     addLathe(m, { sides: 12, profile: [[1.32, 1.05], [1.32, 1.12]], colFn: () => P.mortar, capTop: false, capBottom: false });
     // replacement block in the ring course the broken state lost (+X/+Z breach)
     const a = 0.9; addStone(m, rnd, { center: [Math.sin(a) * 1.74, 0.31, Math.cos(a) * 1.74], size: [0.84, 0.62, 0.66], rotY: a / (Math.PI / 180), color: P.stone[0] });
+  } else {
+    // LOD1: 4 cardinal buttress blocks round the pillar foot + cyan ward band for far-read detail
+    for (const a of [0.3, 1.87, 3.44, 5.01]) addStone(m, rnd, { center: [Math.sin(a) * 1.05, 1.42, Math.cos(a) * 1.05], size: [0.36, 0.55, 0.3], rotY: a / (Math.PI / 180), color: P.stone[2] });
+    addLathe(m, { sides: 8, profile: [[0.64, 2.02], [0.65, 2.14]], colFn: () => P.aether, capTop: false, capBottom: false });
   }
   sgBrazier(m, rnd, 0, 3.32, 0, 1.0);
   addRuneStone(m, rnd, { x: 0, z: 2.38, h: 2.05, w: 0.66, rotY: 0 });

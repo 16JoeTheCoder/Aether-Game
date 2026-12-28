@@ -1,15 +1,15 @@
 {
   "pair": "f1-world-a",
-  "generated": "2026-12-28T07:09:41.544Z",
+  "generated": "2026-12-28T12:06:47.918Z",
   "assets": {
     "dwarf_shrine": {
       "ok": true,
       "checks": 17,
       "states": {
         "ruined_stone": {
-          "lod0": 13759,
+          "lod0": 14857,
           "lod1": 3141,
-          "height": 9.62,
+          "height": 9.66,
           "roughness": 0.82
         }
       }
@@ -26,7 +26,7 @@
         },
         "rebuilt": {
           "lod0": 3124,
-          "lod1": 924,
+          "lod1": 984,
           "height": 5.26,
           "roughness": 0.82
         }
@@ -38,13 +38,13 @@
       "states": {
         "broken": {
           "lod0": 4314,
-          "lod1": 804,
+          "lod1": 840,
           "height": 3.42,
           "roughness": 0.82
         },
         "rebuilt": {
-          "lod0": 11968,
-          "lod1": 1056,
+          "lod0": 11924,
+          "lod1": 1128,
           "height": 4.95,
           "roughness": 0.82
         }
@@ -62,7 +62,7 @@
         },
         "rebuilt": {
           "lod0": 8948,
-          "lod1": 878,
+          "lod1": 1022,
           "height": 9.9,
           "roughness": 0.82
         }
@@ -156,7 +156,7 @@
     },
     {
       "asset": "dwarf_shrine",
-      "name": "ruined_stone: LOD0 tri count matches metadata (13759)",
+      "name": "ruined_stone: LOD0 tri count matches metadata (14857)",
       "ok": true,
       "detail": ""
     },
@@ -168,7 +168,7 @@
     },
     {
       "asset": "dwarf_shrine",
-      "name": "ruined_stone: LOD1 lighter than LOD0 (3141 < 13759)",
+      "name": "ruined_stone: LOD1 lighter than LOD0 (3141 < 14857)",
       "ok": true,
       "detail": ""
     },
@@ -198,7 +198,7 @@
     },
     {
       "asset": "dwarf_shrine",
-      "name": "ruined_stone: height matches bounds (9.62 m)",
+      "name": "ruined_stone: height matches bounds (9.66 m)",
       "ok": true,
       "detail": ""
     },
@@ -348,13 +348,13 @@
     },
     {
       "asset": "outpost_signal_post",
-      "name": "rebuilt: LOD1 tri count matches metadata (924)",
+      "name": "rebuilt: LOD1 tri count matches metadata (984)",
       "ok": true,
-      "detail": "meta 924"
+      "detail": "meta 984"
     },
     {
       "asset": "outpost_signal_post",
-      "name": "rebuilt: LOD1 lighter than LOD0 (924 < 3124)",
+      "name": "rebuilt: LOD1 lighter than LOD0 (984 < 3124)",
       "ok": true,
       "detail": ""
     },
@@ -486,13 +486,13 @@
     },
     {
       "asset": "outpost_supply_depot",
-      "name": "broken: LOD1 tri count matches metadata (804)",
+      "name": "broken: LOD1 tri count matches metadata (840)",
       "ok": true,
-      "detail": "meta 804"
+      "detail": "meta 840"
     },
     {
       "asset": "outpost_supply_depot",
-      "name": "broken: LOD1 lighter than LOD0 (804 < 4314)",
+      "name": "broken: LOD1 lighter than LOD0 (840 < 4314)",
       "ok": true,
       "detail": ""
     },
@@ -564,19 +564,19 @@
     },
     {
       "asset": "outpost_supply_depot",
-      "name": "rebuilt: LOD0 tri count matches metadata (11968)",
+      "name": "rebuilt: LOD0 tri count matches metadata (11924)",
       "ok": true,
       "detail": ""
     },
     {
       "asset": "outpost_supply_depot",
-      "name": "rebuilt: LOD1 tri count matches metadata (1056)",
+      "name": "rebuilt: LOD1 tri count matches metadata (1128)",
       "ok": true,
-      "detail": "meta 1056"
+      "detail": "meta 1128"
     },
     {
       "asset": "outpost_supply_depot",
-      "name": "rebuilt: LOD1 lighter than LOD0 (1056 < 11968)",
+      "name": "rebuilt: LOD1 lighter than LOD0 (1128 < 11924)",
       "ok": true,
       "detail": ""
     },
@@ -650,7 +650,7 @@
       "asset": "outpost_supply_depot",
       "name": "outpost: rebuilt LOD0 <= 40k (target 20-40k)",
       "ok": true,
-      "detail": "11968"
+      "detail": "11924"
     },
     {
       "asset": "outpost_supply_depot",
@@ -792,13 +792,13 @@
     },
     {
       "asset": "outpost_watchpost",
-      "name": "rebuilt: LOD1 tri count matches metadata (878)",
+      "name": "rebuilt: LOD1 tri count matches metadata (1022)",
       "ok": true,
-      "detail": "meta 878"
+      "detail": "meta 1022"
     },
     {
       "asset": "outpost_watchpost",
-      "name": "rebuilt: LOD1 lighter than LOD0 (878 < 8948)",
+      "name": "rebuilt: LOD1 lighter than LOD0 (1022 < 8948)",
       "ok": true,
       "detail": ""
     },

@@ -69,18 +69,45 @@ function buildShrine() {
   // ridge caps + eave bargeboards on gables
   for (let i = 0; i < 7; i += 1) addBox(mesh, { center: [0, ridgeTop + 0.1, -2.85 + i * 0.95], size: [0.42, 0.24, 0.9], bevel: 0.04, color: vary(P.stoneDark, rnd, 0.08) });
   for (const sz of [-1, 1]) for (const sx of [-1, 1]) addBeam(mesh, { from: [sx * 2.55, wallTop - 0.42, sz * (halfD + 0.06)], to: [sx * 0.12, ridgeTop + 0.02, sz * (halfD + 0.06)], width: 0.16, height: 0.2, bevel: 0.025, color: P.timberDark });
-  // bell-cote on the ridge near the front gable
+  // bell-cote on the ridge near the front gable: timber frame + tiled gable roof + bell + yoke + finial
   const bz = 1.35;
   if (!W.lod1) {
-    for (const sx of [-0.46, 0.46]) for (const zz of [bz - 0.55, bz + 0.55]) addBox(mesh, { center: [sx, ridgeTop + 0.55, zz], size: [0.18, 1.5, 0.18], bevel: 0.025, color: P.timber });
-    addBox(mesh, { center: [0, ridgeTop + 0.68, bz - 0.55], size: [1.1, 0.16, 0.16], bevel: 0.02, color: P.timberDark });
-    addBox(mesh, { center: [0, ridgeTop + 0.68, bz + 0.55], size: [1.1, 0.16, 0.16], bevel: 0.02, color: P.timberDark });
-    addLathe(mesh, { x: 0, y: ridgeTop + 0.42, z: bz, sides: 8, profile: [[0.29, 0], [0.25, 0.08], [0.19, 0.36], [0.12, 0.5], [0.08, 0.56]], colFn: (b, i) => vary(b < 2 ? P.gold : scalec(P.gold, 0.82), rnd, 0.08) });
-    addBox(mesh, { center: [0, ridgeTop + 0.2, bz], size: [0.07, 0.2, 0.07], bevel: 0.01, color: P.iron });
+    for (const sx of [-0.46, 0.46]) for (const zz of [bz - 0.55, bz + 0.55]) {
+      addBox(mesh, { center: [sx, ridgeTop + 0.48, zz], size: [0.2, 1.36, 0.2], bevel: 0.025, color: vary(P.timber, rnd, 0.07) });
+      addBox(mesh, { center: [sx, ridgeTop + 0.12, zz], size: [0.3, 0.2, 0.3], bevel: 0, color: P.stoneDark });
+    }
+    for (const zz of [bz - 0.55, bz + 0.55]) {
+      addBox(mesh, { center: [0, ridgeTop + 0.72, zz], size: [1.16, 0.15, 0.15], bevel: 0.02, color: P.timberDark });
+      for (const sx of [-1, 1]) addBeam(mesh, { from: [sx * 0.44, ridgeTop + 0.78, zz], to: [sx * 0.06, ridgeTop + 1.3, zz], width: 0.09, height: 0.1, bevel: 0.016, color: P.timber });
+    }
+    addBox(mesh, { center: [0, ridgeTop + 0.96, bz], size: [1.02, 0.12, 0.12], bevel: 0.02, color: P.timberDark });
+    addLathe(mesh, { x: 0, y: ridgeTop + 0.42, z: bz, sides: 10, profile: [[0.31, 0], [0.3, 0.06], [0.25, 0.2], [0.19, 0.38], [0.13, 0.52], [0.09, 0.58]], colFn: (b, i) => vary(b < 2 ? P.gold : scalec(P.gold, 0.76 + 0.08 * (b % 2)), rnd, 0.08) });
+    addBox(mesh, { center: [0, ridgeTop + 0.3, bz], size: [0.09, 0.26, 0.09], bevel: 0.012, color: P.iron });
+    addBlob(mesh, { center: [0, ridgeTop + 0.12, bz], radii: [0.09, 0.11, 0.09], seg: 5, rings: 3, color: P.iron });
+    addBox(mesh, { center: [0.04, ridgeTop + 0.02, bz + 0.04], size: [0.035, 0.38, 0.035], bevel: 0.008, color: P.rope });
   }
-  for (const sx of [-1, 1]) addBox(mesh, { center: [sx * 0.42, ridgeTop + 1.42, bz], size: [1.12, 0.12, 1.5], bevel: 0.025, color: P.roofTileDark, basis: eulerBasis([0, 0, sx * 38]) });
-  addBox(mesh, { center: [0, ridgeTop + 1.8, bz], size: [0.2, 0.2, 1.66], bevel: 0.03, color: P.iron });
-  if (!W.lod1) addSpike(mesh, { at: [0, ridgeTop + 1.88, bz + 0.8], dir: [0, 1, 0.35], len: 0.55, r: 0.09, sides: 4, color: P.gold });
+  // roof slabs stay in LOD1; tile courses, eave lips, bargeboards, ridge cap + twin finials only LOD0
+  for (const sx of [-1, 1]) {
+    addBox(mesh, { center: [sx * 0.42, ridgeTop + 1.42, bz], size: [1.14, 0.15, 1.52], bevel: 0.03, color: (f) => (f.axis === 1 && f.s > 0 ? mixc(P.roofTile, P.roofTileDark, 0.25) : P.roofTileDark), basis: eulerBasis([0, 0, sx * 38]) });
+    if (!W.lod1) {
+      const sa = 38 * Math.PI / 180, cs = Math.cos(sa), sn = Math.sin(sa);
+      const bp = (lx, ly) => [sx * 0.42 + cs * lx + sx * sn * ly, ridgeTop + 1.42 - sx * sn * lx + cs * ly];
+      for (const lx of [-0.4, 0.18]) {
+        const [tx, ty] = bp(lx, 0.115);
+        addBox(mesh, { center: [tx, ty, bz], size: [0.16, 0.055, 1.5], bevel: 0.018, color: vary(P.roofTile, rnd, 0.12), basis: eulerBasis([0, 0, sx * 38]) });
+      }
+      const [ex, ey] = bp(0.56, 0.05);
+      addBox(mesh, { center: [ex, ey, bz], size: [0.1, 0.18, 1.64], bevel: 0.025, color: P.timberDark, basis: eulerBasis([0, 0, sx * 38]) });
+      for (const e of [-1, 1]) addBeam(mesh, { from: [sx * 0.87, ridgeTop + 1.13, bz + e * 0.79], to: [sx * 0.02, ridgeTop + 1.88, bz + e * 0.79], width: 0.08, height: 0.16, bevel: 0.018, color: P.timberDark });
+    }
+  }
+  addBox(mesh, { center: [0, ridgeTop + 1.9, bz], size: [0.22, 0.18, 1.72], bevel: 0.03, color: P.timberDark });
+  if (!W.lod1) {
+    for (const e of [-1, 1]) {
+      addBox(mesh, { center: [0, ridgeTop + 1.9, bz + e * 0.86], size: [0.28, 0.24, 0.1], bevel: 0.025, color: P.iron });
+      addSpike(mesh, { at: [0, ridgeTop + 1.98, bz + e * 0.86], dir: [0, 1, e * 0.42], len: 0.5, r: 0.085, sides: 4, color: P.gold });
+    }
+  }
   // rune stones flanking the door bay + aether crystal cluster
   addRuneStone(mesh, rnd, { x: 0.0, z: halfD + 0.78, h: 1.55, w: 0.58, rotY: 8 });
   addRuneStone(mesh, rnd, { x: 2.05, z: halfD + 0.78, h: 1.55, w: 0.58, rotY: -6 });
@@ -99,9 +126,17 @@ function buildShrine() {
   addBox(mesh, { center: [-1.25, 0.42, halfD + 0.72], size: [1.3, 0.14, 0.46], bevel: 0.025, color: P.timber });
   for (const sx of [-0.48, 0.48]) addBox(mesh, { center: [-1.25 + sx, 0.2, halfD + 0.72], size: [0.14, 0.4, 0.4], bevel: 0.02, color: P.timberDark });
   addBarrel(mesh, rnd, -2.8, halfD + 0.95, { r: 0.27, h: 0.7 });
-  if (!W.lod1) for (const [mx, mz, mr] of [[1.3, 1.2, 0.4], [-1.4, -1.5, 0.46], [1.1, -2.2, 0.36], [-1.2, 2.5, 0.3]]) {
-    const mc = vary(P.moss, rnd, 0.1);
-    addBlob(mesh, { center: [mx, ridgeTop - 1.49 * Math.abs(mx) + 0.14, mz], radii: [mr, 0.14, mr * 0.8], seg: 6, rings: 3, color: mc, colorFn: (p, n) => scalec(mixc(mc, P.stoneMoss, 0.3), 0.72 + 0.4 * clamp01(n[1] * 0.5 + 0.5)) });
+  if (!W.lod1) {
+    // larger irregular moss cushions on the roof slopes + satellite lobes (worn top lit, dark fringe)
+    const patches = [[1.05, 1.05, 0.74, 0.52], [-1.3, -1.35, 0.86, 0.6], [0.78, -2.15, 0.64, 0.46], [-1.05, 2.15, 0.56, 0.42], [1.52, -0.5, 0.52, 0.4], [-0.55, 0.55, 0.46, 0.36]];
+    for (const [mx, mz, mr, mrz] of patches) {
+      const mc = vary(P.moss, rnd, 0.1);
+      addBlob(mesh, { center: [mx, ridgeTop - 1.49 * Math.abs(mx) + 0.13, mz], radii: [mr, 0.16, mrz], seg: 7, rings: 3, color: mc, colorFn: (p, n) => scalec(mixc(mc, P.stoneMoss, 0.4 - 0.22 * clamp01(n[1])), 0.72 + 0.4 * clamp01(n[1] * 0.5 + 0.5)) });
+      if (mr < 0.5) continue;
+      const sdx = mr * 0.6 * (rnd() > 0.5 ? 1 : -1), sdz = -mrz * 0.55;
+      const slx = mx + sdx;
+      addBlob(mesh, { center: [slx, ridgeTop - 1.49 * Math.abs(slx) + 0.1, mz + sdz], radii: [mr * 0.56, 0.11, mrz * 0.58], seg: 6, rings: 3, color: vary(P.mossLight, rnd, 0.12), colorFn: (p, n) => scalec(mixc(P.moss, P.mossLight, 0.45 + 0.3 * clamp01(n[1])), 0.78 + 0.32 * clamp01(n[1] * 0.5 + 0.5)) });
+    }
   }
   return {
     mesh,

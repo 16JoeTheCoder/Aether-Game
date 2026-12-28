@@ -6,9 +6,9 @@
   "failures": [],
   "states": {
     "ruined_stone": {
-      "lod0": 13759,
+      "lod0": 14857,
       "lod1": 3141,
-      "height": 9.62,
+      "height": 9.66,
       "roughness": 0.82
     }
   }

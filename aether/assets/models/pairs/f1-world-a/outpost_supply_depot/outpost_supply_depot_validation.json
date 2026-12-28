@@ -7,13 +7,13 @@
   "states": {
     "broken": {
       "lod0": 4314,
-      "lod1": 804,
+      "lod1": 840,
       "height": 3.42,
       "roughness": 0.82
     },
     "rebuilt": {
-      "lod0": 11968,
-      "lod1": 1056,
+      "lod0": 11924,
+      "lod1": 1128,
       "height": 4.95,
       "roughness": 0.82
     }

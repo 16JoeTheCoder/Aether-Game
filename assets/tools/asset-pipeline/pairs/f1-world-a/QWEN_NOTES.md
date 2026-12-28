@@ -99,5 +99,6 @@ outpost_signal_post_{broken,rebuilt}_quad.png — 12 PNGs, all `--vcol` (f1 has 
 - Bell-cote roof slabs read boxy edge-on; bell small from far (kit-free custom, cheap).
 - Rebuilt LOD1 878-1056 tris: silhouette correct (pyramid/gable/pyramid-stump) but detail drops hard at 45 m.
 - depot_rebuilt LOD0 11 968 / 12 000 budget — only 32 tris headroom; do not add without removing.
-- Lantern/aether glow clamps bright under the studio key (reads "lit"); no emissive material added (vcol contract).
-- Shrine moss cushions are small pads; roof moss is kit-triangle mottle, not geometry.
+- (W4 polish) Glow palette toned down (lamp #c8741b, lampCore #e09a34, aether #5ec6de, rune #7dd4ea) — reads lit without clipping to white; still 1 vcol material.
+- (W4 polish) Shrine moss pads enlarged to 6 irregular cushions + satellite lobes; bell-cote rebuilt non-boxy (frame/braces/tile courses/bargeboards/ridge cap/twin finials).
+- (W4 polish) Rebuilt LOD1 upgraded: watchpost 1022 (braces + roof tile bands), depot 1128 (3 battens/slope), signal 984 (buttresses + ward band); depot LOD0 11924/12000 (76 headroom).

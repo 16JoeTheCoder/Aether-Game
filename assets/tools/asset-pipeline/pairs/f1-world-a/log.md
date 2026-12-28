@@ -34,3 +34,11 @@ outpost_signal_post broken PASS / rebuilt PASS. Remaining weak spots listed in Q
 - outpost_signal_post broken 3 014 / 702, rebuilt 2 994 / 886 · 5 colliders both
 - materials: 1 per GLB (white vcol PBR, roughness 0.82, metallic 0, 0 textures); pivot min y = 0.000 on every GLB
 - Not built: ruined_church, village_dwarf layout (HANDOFF.md spec).
+
+## DeepSeek W4 optional polish pass (2026-12-28) — PASS
+- **dwarf_shrine** (14857/15000 LOD0, LOD1 3141): bell-cote rebuilt — timber frame with stone shoe blocks, gable tie beams + king-post braces, yoke beam + bell rope, aether bell lathe (10-sided, graded), tile-coursed roof slabs (thicker 0.15, 2 raised tile courses/slope, eave lip, front/back bargeboards, ridge cap, iron end caps + twin gold finials, gable louvre block). LOD1 keeps thick slabs + ridge cap. Roof moss pads enlarged to 6 irregular cushions (0.46-0.86 m) with offset satellite lobes (lit top/dark fringe), replacing the 4 tiny pads. LOD1 unchanged 3141 tris.
+- **outpost_watchpost_rebuilt LOD1** 878 → 1022 tris (packed): X-braces on front/back + 2 tile bands per roof slope; LOD0 unchanged 8948.
+- **outpost_supply_depot_rebuilt** LOD0 11968 → 11924 (removed one redundant tarp rope → 76 tris headroom; added 3 batten bands/slope in LOD1 1056 → 1128).
+- **outpost_signal_post_rebuilt LOD1** 924 → 984: 4 cardinal buttress blocks at pillar foot + cyan ward band.
+- **Glow palette** (lib_f1.mjs P): lamp #e08720→#c8741b, lampCore #f4b040→#e09a34, aether #7fe0ee→#5ec6de, rune #9fe9ff→#7dd4ea — reduces studio-key clipping to white while keeping amber/cyan read (vcol contract, still 1 material).
+- All 12 renders re-rendered (--vcol; shrine side_diag via iso yaw 20) + inspected; rebuilt LOD1 quads spot-checked in /tmp. Validator 197/197 PASS, verify-glb 22/22 PASS. Colliders/lots/state names/writers untouched.

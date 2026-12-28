@@ -18,7 +18,12 @@ NEXT ACTIONS (afternoon pass, not mine): `ruined_church` + `village_dwarf` layou
 do NOT build them in this wave. If polishing f1 further: depot_rebuilt has only 32 tris headroom (11968/12000) — remove before adding.
 FORBIDDEN SYMBOLS: `emitVariant`, `writeMeta`, `tscn`, `readVcolTriangles`, `*_COLS`, `WO_*`/lot bounds, state names,
 verify-glb/gltfpack calls (decision.md §3). Shape/material steps only.
-REMAINING DEFECTS (accepted): bell-cote slabs boxy edge-on; rebuilt LOD1 coarse (878-1056 tris) but silhouettes correct;
-glow clamps bright under studio key (vcol contract, no emissive material); shrine moss pads small.
+POLISH PASS DONE (DeepSeek W4): bell-cote rebuilt (timber frame/braces/bell rope/tile courses/eave lips/bargeboards/ridge cap/twin finials;
+LOD1 keeps slabs+ridge); shrine moss pads 6 larger irregular cushions + satellite lobes; rebuilt LOD1 upgraded
+(watchpost 878→1022, depot 1056→1128, signal 924→984; LOD1 quads spot-checked); depot rebuilt 3→2 tarp ropes
+(11924/12000, 76 tris headroom); glow palette toned down to stop studio-key white clipping (lamp/lampCore/aether/rune).
+All 12 renders re-inspected, validator 197/197, verify-glb 22/22.
+REMAINING DEFECTS (accepted): bell-cote is small at far distance; LOD1 still simplified vs LOD0 by design; no emissive material
+(vcol contract); broken-state LOD1 mirrors rebuilt LOD1 counts except simple base swaps.
 Viewer note: studio key 2.2 + rim 0.7 + ambient 0.55 filmic lifts lit faces ~2.5-3x; judge matte tones from pixel samples, not thumbnails.
 If import seems stale: touch the pair GLBs (`LastWriteTime = Get-Date`) then re-run headless import.

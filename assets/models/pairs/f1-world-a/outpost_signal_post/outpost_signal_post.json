@@ -113,7 +113,7 @@
       "glb_lod1": "res://assets/models/pairs/f1-world-a/outpost_signal_post/outpost_signal_post_rebuilt_lod1.glb",
       "lod1_begin_distance_m": 45,
       "triangles_lod0": 3124,
-      "triangles_lod1": 924,
+      "triangles_lod1": 984,
       "bounds_min": [
         -2.702,
         0,

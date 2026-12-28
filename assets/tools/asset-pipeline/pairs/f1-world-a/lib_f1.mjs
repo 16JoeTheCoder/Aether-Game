@@ -36,7 +36,7 @@ export const P = {
   stone: [hex('#5f584d'), hex('#524c43'), hex('#6a6357'), hex('#575148'), hex('#46413a')], stoneMoss: hex('#4d5642'), stoneDark: hex('#3a352e'), mortar: hex('#322d27'), step: hex('#5b554b'),
   roofTile: hex('#5f2c22'), roofTileDark: hex('#3f1d16'), moss: hex('#47523a'), mossLight: hex('#556040'),
   iron: hex('#33353b'), ironDark: hex('#23252a'), ironLight: hex('#63666d'),
-  glass: hex('#22344a'), lamp: hex('#e08720'), lampCore: hex('#f4b040'), aether: hex('#7fe0ee'), rune: hex('#9fe9ff'),
+  glass: hex('#22344a'), lamp: hex('#c8741b'), lampCore: hex('#e09a34'), aether: hex('#5ec6de'), rune: hex('#7dd4ea'),
   clay: hex('#a5673f'), clayLight: hex('#c28252'), clayDark: hex('#7a4a2c'), straw: hex('#7a6034'), strawDark: hex('#6a5430'),
   leaf: hex('#4f7a36'), leafLight: hex('#6e9a44'), leafDark: hex('#36592a'),
   flowerA: hex('#e0c44a'), flowerB: hex('#cc5f7c'), flowerC: hex('#ece4d2'),
