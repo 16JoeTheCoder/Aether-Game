@@ -214,3 +214,46 @@ Known weaknesses (budget-limited): intact/damaged sit at ~14.7k (headroom 260/27
 cream under the key light; roof front slope reads light red-brown in full sun (palette matches
 `house_gabled_town`); destroyed earth floor is a single flat box (dusty brown in the viewer); stall
 interiors are dark from the front so tack on the back wall is mostly an interior/iso detail.
+
+## Build 2 — `bathhouse` (stone-and-timber bathhouse, 8 × 7 m)
+
+Builder: `build_bathhouse.mjs` (outputs layer-1 `assets/models/pairs/a1-homes/bathhouse/` + Godot
+`aether/assets/models/pairs/a1-homes/bathhouse/`). Gabled `Roof_RoundTiles_8x8` + `Roof_Front_Brick8`
+gables, louvered vent cupola on the ridge, stone base walls with timber-framed cream plaster upper
+walls, covered front porch (two posts on pads under the deep gable overhang, eave beam, rafters,
+steps, bench, lanterns), centred double doors (kit frame + `Door_8_Round`), two front windows with
+weathered shutters, right-wall window, hanging bath sign, copper water tank on a timber stand with
+feed/tap/overflow pipes (right side), wooden bathing tub + bucket + towel (right-front), bench +
+woodpile + steam vent flue (left side), crate/barrel at the front-left.
+
+| state | tris LOD0 / 15 000 | tris LOD1 | bounds |
+| :--- | ---: | ---: | :--- |
+| under_construction | 8426 | 2934 | [[-5.78,0,-5],[5.73,9.37,5.35]] |
+| intact | 14208 | 6906 | [[-5.82,0,-5.22],[5.56,10.84,5.25]] |
+| damaged | 13647 | 6897 | [[-4.98,0,-5.22],[5.7,10.83,5.25]] |
+| destroyed | 11077 | 1798 | [[-5.39,0,-4.75],[5.63,3.02,5.11]] |
+
+| Check | Result |
+| :--- | :--- |
+| `build_bathhouse.mjs` | 4 states + LOD1 built, all ≤ 15 000, LOD1 < LOD0, min y = 0 |
+| `godot --headless --path aether --import` | exit 0, 8 `.glb.import` sidecars created |
+| `validate_homes.mjs` (full suite) | **PASS 768/768** (576 Wave 1 + 96 stable + 96 bathhouse), 0 failed |
+| `verify-glb.mjs --profile vcol aether/assets/models/pairs/a1-homes/bathhouse` | **8/8 PASS** |
+| `verify-png.mjs` new renders | 9/9 VALID (8 quads 1280×800 + strip 2560×400) |
+
+Renders (`renders/bathhouse_<state>_<lod>_quad.png`, 8 files + `renders/bathhouse_continuity_strip.png`):
+
+| asset | under | intact | damaged | destroyed | LOD1 (×4) | verdict |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| bathhouse | PASS — partial stone base + frame, back gable & half back wall, roof skeleton + back-left tile patch, scaffold/ladder, tank lying on its side, stacks | PASS — half-timbered gable front, double doors + steps + porch posts, shuttered windows + bath sign, cupola, copper tank + pipes right, wooden tub right-front, slate-brown roof | PASS — ragged roof hole right-rear with charred rafters + dangling overhang plank, breached right wall (torn plaster/stone, broken studs, rubble, fallen shutter/shutter leaf), tank knocked 31° askew with missing leg + burst pipes + wet leak patch | PASS — ragged sooty stone/plaster stubs (back-left + charred corner post 3.02 m), 3 collapsed tiled roof planes (26–32°), toppled copper tank on its side at right-front, broken stand, fallen doors/porch beam/cupola, graded rubble + ash | PASS (silhouette + state cues read; LOD1 roof slightly lighter/pinker, same gltfpack averaging as Wave 1) | **PASS** |
+
+Continuity: same 8 × 7 wall rectangle (roof overhang ±5.2 z), double-door opening x −0.66..0.66 at
+z 3.5 walkable in under/intact/damaged; shared scorch epicentres roof hole (2.1, 6.5, −0.9), right-wall
+breach (4.0, 1.75, 0.55), tank leak (4.68, 1.9, −1.25); collapse falls front-right, back-left corner
+survives. Full collapse-story in `QWEN_NOTES.md` (Wave 2 addendum).
+
+Known weaknesses: intact headroom 792 tris; destroyed earth floor is one flat box (dusty brown-mauve
+in the viewer, broken up with 5 ash patches + flagstones); back wall is plain plaster (only frame +
+one thin window); copper tank reads bright orange-copper under the key light; `bathhouse` LOD1 loses
+shutters/tub detail as intended; left side details (bench, woodpile, vent flue) are outside the
+quad's side view (visible in-game / from the left).

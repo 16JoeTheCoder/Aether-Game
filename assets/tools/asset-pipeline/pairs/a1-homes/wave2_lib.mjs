@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {
   L1_ROOT, GODOT_ROOT, LOD1_BEGIN_M, TRI_BUDGET, P,
-  setEnv, setTint, setBlockContext, makeTint, scorchAt, kit, isLod1,
+  setEnv, setTint, setBlockContext, makeTint, scorchAt, kit, isLod1, buildRoofTrim,
   addStone, addLathe, addRubblePile, addCollapsedRoof, addAtticShade, addLantern,
   addBarrel, addBench, addWoodPile, addPot, addGlassPane, addFlowerBox,
   writeColourGlb, gltfpack, meshBounds, readGlb,
@@ -644,5 +644,5 @@ export {
   P, makeTint, scorchAt, kit, isLod1, addStone, addLathe, addRubblePile, addCollapsedRoof,
   addAtticShade, addLantern, addBarrel, addBench, addWoodPile, addPot, addGlassPane, addFlowerBox,
   addBox, addBeam, addSpike, addBlob, addTube, eulerBasis, hex, mixc, scalec,
-  setBlockContext, setTint,
+  setBlockContext, setTint, buildRoofTrim,
 };

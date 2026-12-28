@@ -224,3 +224,78 @@ y = 2.95 (plate), ridge along X at z = 0, tile top ≈ 2.95 + 4.55 − 1.36·|z|
   fairly yellow in LOD0 before charring.
 - Interior tack on the back wall is mostly visible from iso/rear-through-openings; stall interiors are
   dark from the front.
+
+## `bathhouse` palette + collapse-story (Wave 2)
+
+Palette: roofTile `#63473c` (slate-brown), roofGrade `#4a3a33`, roofTileDark `#2d2420`; timber
+`#553a28`/`#38261a`/`#73553a`/`#61584c`; stone `#8e877a/#7d766a/#9b9488/#857e72/#6c665c`; plaster
+`#d9ceb8`/`#c2b49a`; copper `#8a5a3a` / `#5c3a24` / `#b07a4e`, verdigris `#55706a` (10% on tank
+bands), iron `#33353b`/`#63666d`, clothBlue `#3f5e86`, clothCream `#cfc3a8`. Kit gable plaster
+×0.84 toward `plasterDirty`; wood trim ×0.90; shutters = timber/grey blend + 10% clothBlue.
+
+Triangles (LOD0 / LOD1): under 8426 / 2934 · intact 14208 / 6906 · damaged 13647 / 6897 ·
+destroyed 11077 / 1798.
+
+Collapse story — `bathhouse` (world coords from pivot; +Z = front porch; pivot = ground centre of the
+8 × 7 m wall rectangle; wall planes x ±4, z ±3.5; eave/plate P = 3.47, ridge along Z at y = 9.47,
+roof overhang to z ±5.16, x ±4.98; cupola finial 10.84):
+
+- **Door / porch**: doorway x −0.73..0.73 at z 3.5 (clearance x −0.66..0.66, height 2.3); 3 steps at
+  z 3.62/4.02/4.42; porch posts x ±1.25 at z 4.62 (y 0.32..3.35) on stone pads, eave beam y 3.35;
+  porch bench at (2.6, 3.85) right, post lantern (-1.25, 2.55, 4.74).
+- **Damaged roof hole**: world centre `(2.1, 6.5, -0.9)` (right-rear slope), radii `(1.5, 1.15, 1.65)`;
+  attic shade board at y 3.53 fills the attic; ridge caps skipped |z+0.9|<1.15; charred rafter ends
+  around the hole; dangling eave plank at `(3.1, 4.05, 3.85)`; cupola tilted −7° about Z.
+  Scorch centre `(2.1, 6.5, -0.9)` radius 2.5 strength 1.0.
+- **Damaged wall breach**: right wall plane x = 4.0, opening z −0.38..0.78 (centre 0.55), y 1.24..2.58;
+  low plaster stub z 0.28..0.78 y 1.22..1.55; upper plaster z −0.38..0.78 y 2.58..3.33; right stone
+  base top course missing |z−0.55|<0.7; broken studs at (4.0, z −0.22) h 1.1 and (4.0, z 0.64) h 0.8;
+  fallen plaster shards + plank + rubble outside `(4.35..4.7, 0.15..1.2)`, 7-stone rubble pile at
+  `(4.65, 0.55)` rx 0.7 rz 0.85 with 3 tiles; tiles below the roof hole at `(3.35, -0.55)` rx 0.8
+  rz 0.65. Scorch centre `(4.0, 1.75, 0.55)` radius 2.2 strength 0.9. Right-wall window at z 1.35
+  loses its outer shutter (leaf lying at `(4.55, 0.1, 1.75)`). Porch post x 1.25 leans +5°.
+- **Damaged tank leak**: tank (r 0.56, h 1.42) on 1.32 m stand at `(4.68, -1.25)`; tilted rotZ −31°,
+  rotX 6°, front-right stand leg missing; burst feed-pipe stub from wall at `(4.2, 2.05, -1.15)`;
+  broken pipe pieces on ground `(4.4..5.4, z -1.8..-0.4)`; wet dark patch `(4.55, 0.056, -0.70)`
+  size 1.35 × 1.25; small rubble `(4.7, -0.65)`. Scorch epicentre `(4.68, 1.9, -1.25)`.
+- **Destroyed surviving stubs**: back stone stub `topFn` 1.79 (x −4) → 1.24 (x ≥ 1.6) + plaster
+  remnants to y 2.35 (x −4..−1.4), 1.72 (x −1.4..0.4), 1.48 (x 0.4..2.1); left stone stub 1.40 (z −3.5)
+  → 0.55 (z ≥ 1.8) + plaster to 2.15 (z −3.5..−0.9) and 1.65 (z −0.9..0.9); right stone 0.82 (z −3.5)
+  → 0.32 (z ≥ 0.2); front-right stone 0.7 (x 0.9) → 0.3 (x 3.4); front-left stone 0.74 (x −4) → 0.32
+  (x −1.6). Charred back-left corner post + splinter to y 3.02 at `(−3.96, −3.48)` (max height);
+  other corner/front posts snapped 0.6–1.35; porch posts snapped ~0.95–1.2 at ±1.25, z 4.62.
+- **Collapsed roof planes** (tile up, 20–45°, charred undersides + rafters):
+
+| plane | high edge (x,y,z) | low edge (x,z) | dir (dx,dz) | slope | len × wid | rests on |
+| :--- | :--- | :--- | :--- | ---: | :--- | :--- |
+| primary | (−2.75, 2.06, −2.55) | (−0.15, −0.74) | (0.82, 0.57) | 29.9° | 3.65 × 2.45 | back-left plaster/stone stub (~2.0) → rubble at low edge |
+| secondary | (0.45, 1.16, 0.35) | (1.95, 1.71) | (0.74, 0.67) | 26.1° | 2.25 × 1.50 | rubble pile (0.55, 0.45) → main mound |
+| tertiary | (2.95, 1.02, 0.75) | (3.42, 2.04) | (0.34, 0.94) | 32.1° | 1.62 × 1.15 | right-front rubble (3.05, 0.85) → breach rubble |
+
+- **Destroyed rubble / ash**: main mound `(1.45, 1.25)` rx 2.65 rz 1.95 yMax 1.12 (26 stones, 12 tiles,
+  ash); right/breach pile `(4.35, 0.55)` rx 1.1 rz 1.15; porch/front pile `(0.65, 4.1)` rx 1.7 rz 0.75;
+  back-left `(−3.25, −2.35)` rx 1.0 rz 0.85; outer-left `(−4.7, 1.55)` rx 0.68 rz 1.25; interior back
+  `(1.0, −2.2)` rx 1.3 rz 0.8; back outside `(0.3, −4.0)` rx 1.7 rz 0.75; plane supports `(0.55, 0.45)`,
+  `(3.05, 0.85)`, low edge p1 `(−0.5, −0.19)`; floor box y 0.06 with 5 ash patches + 4 broken flags.
+- **Toppled tank**: lying on its side at `(4.35, 0.54, 1.55)` (rotX −82°, rotZ 12°, length 1.42 along
+  −Z/+Y), empty broken stand remains at `(4.68, −1.25)`; broken pipe runs on the ground
+  `(3.9→5.6, z 1.0..2.5)`; fallen cupola box `(2.55, 0.35, 2.15)` + 2 cap boards `(2.1, 2.55)` /
+  `(3.0, 1.85)`; fallen porch eave beam `(−2.2, 0.42, 3.2) → (1.8, 0.3, 4.35)`; 3 charred door leaves
+  flat on the porch `(x −0.36..0.42, z 3.8..4.3)`; fallen back window? none.
+- **Colliders**: standing 5 boxes — back `(0,1.75,−3.5) 8.4×3.5×0.5`, left `(−4,1.75,0) 0.5×3.5×7.4`,
+  right `(4,1.75,0) 0.5×3.5×7.4`, front-left `(−2.45,1.75,3.5) 3.1×3.5×0.5`, front-right
+  `(2.45,1.75,3.5) 3.1×3.5×0.5` (door gap x −0.9..0.9). Damaged: right wall split into two boxes
+  (full above y 1.0 at the breach, low 1.0 m breach box `(4.0,0.5,0.55) 0.5×1.0×1.6`) + debris box
+  `(4.55,0.85,0.5) 1.4×1.7×1.8` → 7 boxes. Under-construction: 7 boxes (back, left, right-half
+  `(4.0,0.85,−1.95) 0.5×1.7×3.5`, front-left, front-right, scaffold `(2.55,2.2,4.65) 2.8×4.4×0.8`,
+  timber stack `(−5.05,0.45,0.25) 1.1×0.9×2.8`). Destroyed: 5 blockers — main mound
+  `(1.45,0.62,1.1) 4.8×1.25×3.2`, back-left stub `(−3.55,0.85,−2.4) 2.3×1.7×1.8`, right/breach rubble
+  `(4.3,0.5,0.7) 2.2×1.0×2.6`, outer-left `(−4.5,0.35,1.4) 1.2×0.7×2.3`, porch pile
+  `(0.6,0.35,4.05) 3.4×0.7×1.3`.
+
+## Remaining weaknesses (Wave 2)
+
+- `bathhouse` back wall is plain plaster (frame + one thin window only); porch posts moved to x ±1.25
+  to sit between door frame and window shutters (tight but clean).
+- Destroyed earth floor is a single flat box (rendered dusty mauve-grey under the blue ambient);
+  bright copper tank reads orange-copper in full key light.

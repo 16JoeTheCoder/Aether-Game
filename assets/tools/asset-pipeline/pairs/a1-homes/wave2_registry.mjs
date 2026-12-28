@@ -57,4 +57,6 @@ export const BATHHOUSE_SPEC = {
     pivot: 'ground centre of the 8 x 7 m wall rectangle, +Z = front porch',
   };
 
-export const WAVE2_BY_ID = Object.fromEntries([...WAVE2_SPECS, BATHHOUSE_SPEC].map((s) => [s.id, s]));
+WAVE2_SPECS.push(BATHHOUSE_SPEC);
+
+export const WAVE2_BY_ID = Object.fromEntries([...WAVE2_SPECS].map((s) => [s.id, s]));
