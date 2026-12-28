@@ -6,8 +6,8 @@
   "failed": 0,
   "states": {
     "under_construction": {
-      "tris_lod0": 11240,
-      "tris_lod1": 2972,
+      "tris_lod0": 10788,
+      "tris_lod1": 2764,
       "colliders": 6,
       "height": 7.06,
       "size": [
@@ -28,8 +28,8 @@
       "material_roughness": 0.8
     },
     "intact": {
-      "tris_lod0": 13535,
-      "tris_lod1": 3861,
+      "tris_lod0": 14919,
+      "tris_lod1": 4101,
       "colliders": 6,
       "height": 8.05,
       "size": [
@@ -50,8 +50,8 @@
       "material_roughness": 0.8
     },
     "damaged": {
-      "tris_lod0": 13855,
-      "tris_lod1": 4075,
+      "tris_lod0": 13835,
+      "tris_lod1": 3867,
       "colliders": 6,
       "height": 7.62,
       "size": [
@@ -72,23 +72,23 @@
       "material_roughness": 0.8
     },
     "destroyed": {
-      "tris_lod0": 6634,
-      "tris_lod1": 1337,
+      "tris_lod0": 8975,
+      "tris_lod1": 1715,
       "colliders": 4,
-      "height": 6.59,
+      "height": 2.91,
       "size": [
-        8.26,
-        6.59,
+        7.84,
+        2.91,
         7.61
       ],
       "bounds_min": [
-        -4.29,
+        -4.2,
         0,
         -3.12
       ],
       "bounds_max": [
-        3.98,
-        6.59,
+        3.64,
+        2.91,
         4.49
       ],
       "material_roughness": 0.8
@@ -181,15 +181,15 @@
     },
     {
       "ok": true,
-      "msg": "workshop_under_construction_lod0: 11240 tris <= 15000"
+      "msg": "workshop_under_construction_lod0: 10788 tris <= 15000"
     },
     {
       "ok": true,
-      "msg": "workshop_under_construction_lod0: not an empty/placeholder state (11240 tris >= 3500)"
+      "msg": "workshop_under_construction_lod0: not an empty/placeholder state (10788 tris >= 3500)"
     },
     {
       "ok": true,
-      "msg": "workshop_under_construction_lod1: far LOD 2972 tris < 45% of LOD0 (11240)"
+      "msg": "workshop_under_construction_lod1: far LOD 2764 tris < 45% of LOD0 (10788)"
     },
     {
       "ok": true,
@@ -205,7 +205,7 @@
     },
     {
       "ok": true,
-      "msg": "workshop_under_construction: metadata triangle counts match GLBs (11240/2972 vs 11240/2972)"
+      "msg": "workshop_under_construction: metadata triangle counts match GLBs (10788/2764 vs 10788/2764)"
     },
     {
       "ok": true,
@@ -309,15 +309,15 @@
     },
     {
       "ok": true,
-      "msg": "workshop_intact_lod0: 13535 tris <= 15000"
+      "msg": "workshop_intact_lod0: 14919 tris <= 15000"
     },
     {
       "ok": true,
-      "msg": "workshop_intact_lod0: not an empty/placeholder state (13535 tris >= 3500)"
+      "msg": "workshop_intact_lod0: not an empty/placeholder state (14919 tris >= 3500)"
     },
     {
       "ok": true,
-      "msg": "workshop_intact_lod1: far LOD 3861 tris < 45% of LOD0 (13535)"
+      "msg": "workshop_intact_lod1: far LOD 4101 tris < 45% of LOD0 (14919)"
     },
     {
       "ok": true,
@@ -333,7 +333,7 @@
     },
     {
       "ok": true,
-      "msg": "workshop_intact: metadata triangle counts match GLBs (13535/3861 vs 13535/3861)"
+      "msg": "workshop_intact: metadata triangle counts match GLBs (14919/4101 vs 14919/4101)"
     },
     {
       "ok": true,
@@ -449,15 +449,15 @@
     },
     {
       "ok": true,
-      "msg": "workshop_damaged_lod0: 13855 tris <= 15000"
+      "msg": "workshop_damaged_lod0: 13835 tris <= 15000"
     },
     {
       "ok": true,
-      "msg": "workshop_damaged_lod0: not an empty/placeholder state (13855 tris >= 3500)"
+      "msg": "workshop_damaged_lod0: not an empty/placeholder state (13835 tris >= 3500)"
     },
     {
       "ok": true,
-      "msg": "workshop_damaged_lod1: far LOD 4075 tris < 45% of LOD0 (13855)"
+      "msg": "workshop_damaged_lod1: far LOD 3867 tris < 45% of LOD0 (13835)"
     },
     {
       "ok": true,
@@ -473,7 +473,7 @@
     },
     {
       "ok": true,
-      "msg": "workshop_damaged: metadata triangle counts match GLBs (13855/4075 vs 13855/4075)"
+      "msg": "workshop_damaged: metadata triangle counts match GLBs (13835/3867 vs 13835/3867)"
     },
     {
       "ok": true,
@@ -589,15 +589,15 @@
     },
     {
       "ok": true,
-      "msg": "workshop_destroyed_lod0: 6634 tris <= 15000"
+      "msg": "workshop_destroyed_lod0: 8975 tris <= 15000"
     },
     {
       "ok": true,
-      "msg": "workshop_destroyed_lod0: not an empty/placeholder state (6634 tris >= 3500)"
+      "msg": "workshop_destroyed_lod0: not an empty/placeholder state (8975 tris >= 3500)"
     },
     {
       "ok": true,
-      "msg": "workshop_destroyed_lod1: far LOD 1337 tris < 45% of LOD0 (6634)"
+      "msg": "workshop_destroyed_lod1: far LOD 1715 tris < 45% of LOD0 (8975)"
     },
     {
       "ok": true,
@@ -609,15 +609,15 @@
     },
     {
       "ok": true,
-      "msg": "workshop_destroyed: LOD1 height roughly matches LOD0 (6.77 vs 6.59)"
+      "msg": "workshop_destroyed: LOD1 height roughly matches LOD0 (2.91 vs 2.91)"
     },
     {
       "ok": true,
-      "msg": "workshop_destroyed: metadata triangle counts match GLBs (6634/1337 vs 6634/1337)"
+      "msg": "workshop_destroyed: metadata triangle counts match GLBs (8975/1715 vs 8975/1715)"
     },
     {
       "ok": true,
-      "msg": "workshop_destroyed: metadata height 6.59 / size match GLB bounds"
+      "msg": "workshop_destroyed: metadata height 2.91 / size match GLB bounds"
     },
     {
       "ok": true,
@@ -625,11 +625,11 @@
     },
     {
       "ok": true,
-      "msg": "workshop_destroyed: swap-in-place footprint overlaps intact (96% x, 100% z)"
+      "msg": "workshop_destroyed: swap-in-place footprint overlaps intact (91% x, 100% z)"
     },
     {
       "ok": true,
-      "msg": "workshop_destroyed: footprint centre within 0.6 m of intact (dx -0.03, dz -0.08)"
+      "msg": "workshop_destroyed: footprint centre within 0.6 m of intact (dx -0.15, dz -0.08)"
     },
     {
       "ok": true,
