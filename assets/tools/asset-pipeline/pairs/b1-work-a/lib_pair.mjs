@@ -289,7 +289,7 @@ export function addAnvilLog(mesh, rnd, x, z, { rotY = 0, y0 = 0, h = 0.52, r = 0
 }
 
 /** Straight rail track along Z at x: 2 iron rails + sleepers; supports a gap (z0..z1). */
-export function addRailTrack(mesh, rnd, { x = 0, z0 = 0, z1 = 5, gauge = 0.62, y0 = 0, palette = PAL, liftZ = null, lift = 0, broken = false, skip = null, railsOnly = false } = {}) {
+export function addRailTrack(mesh, rnd, { x = 0, z0 = 0, z1 = 5, gauge = 0.62, y0 = 0, palette = PAL, liftZ = null, lift = 0, broken = false, skip = null, railsOnly = false, sleepersOnly = false } = {}) {
   const slopeY = (z) => (liftZ !== null && lift ? y0 + lift * clamp01((z - liftZ[0]) / (liftZ[1] - liftZ[0])) : y0);
   const SLEEP_LEN = gauge + 0.42;
   if (!railsOnly && !isLod1()) {
@@ -301,7 +301,7 @@ export function addRailTrack(mesh, rnd, { x = 0, z0 = 0, z1 = 5, gauge = 0.62, y
       addBox(mesh, { center: [x + (rnd() - 0.5) * 0.04, slopeY(z) + 0.04, z], size: [SLEEP_LEN, 0.08, 0.17], bevel: 0.018, color: c, edgeColor: scalec(c, 1.18), basis: eulerBasis([0, (rnd() - 0.5) * 5, 0]) });
     }
   }
-  if (isLod1()) return;
+  if (isLod1() || sleepersOnly) return;
   // rails in 1.1 m segments so they can follow a lift and be broken
   const segs = Math.max(1, Math.round((z1 - z0) / 1.1));
   for (const sx of [-1, 1]) for (let k = 0; k < segs; k += 1) {

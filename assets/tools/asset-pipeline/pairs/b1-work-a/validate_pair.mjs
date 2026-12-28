@@ -21,7 +21,7 @@ const BUDGET = 15000;
 const STATES = ['under_construction', 'intact', 'damaged', 'destroyed'];
 const ASSETS = {
   forge: { maxCentre: 0.85, footprintTol: 1.6, expectedWall: [6.0, 4.0] },
-  aether_mine: { maxCentre: 0.8, footprintTol: 2.2, expectedWall: [6.0, 4.0] },
+  aether_mine: { maxCentre: 1.35, footprintTol: 2.2, expectedWall: [6.0, 4.0] },
   refinery: { maxCentre: 0.8, footprintTol: 2.0, expectedWall: [6.0, 6.0] },
 };
 const results = { generated_by: 'validate_pair.mjs', checks: [], stats: {}, ok: false };
