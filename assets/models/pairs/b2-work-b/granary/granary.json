@@ -30,10 +30,10 @@
       "glb_lod0": "res://assets/models/pairs/b2-work-b/granary/granary_under_construction_lod0.glb",
       "glb_lod1": "res://assets/models/pairs/b2-work-b/granary/granary_under_construction_lod1.glb",
       "lod1_begin_distance_m": 45,
-      "triangles_lod0": 9734,
-      "triangles_lod1": 2736,
+      "triangles_lod0": 10534,
+      "triangles_lod1": 2976,
       "bounds_min": [
-        -3.068,
+        -3.067,
         0,
         -2.94
       ],
@@ -140,8 +140,8 @@
       "glb_lod0": "res://assets/models/pairs/b2-work-b/granary/granary_intact_lod0.glb",
       "glb_lod1": "res://assets/models/pairs/b2-work-b/granary/granary_intact_lod1.glb",
       "lod1_begin_distance_m": 45,
-      "triangles_lod0": 14599,
-      "triangles_lod1": 3937,
+      "triangles_lod0": 14743,
+      "triangles_lod1": 4013,
       "bounds_min": [
         -2.918,
         0,
@@ -264,20 +264,20 @@
       "glb_lod0": "res://assets/models/pairs/b2-work-b/granary/granary_damaged_lod0.glb",
       "glb_lod1": "res://assets/models/pairs/b2-work-b/granary/granary_damaged_lod1.glb",
       "lod1_begin_distance_m": 45,
-      "triangles_lod0": 14823,
-      "triangles_lod1": 3975,
+      "triangles_lod0": 14483,
+      "triangles_lod1": 3939,
       "bounds_min": [
         -2.775,
         0,
         -2.794
       ],
       "bounds_max": [
-        3.322,
+        3.655,
         9.08,
         4.322
       ],
       "size": [
-        6.1,
+        6.43,
         9.08,
         7.12
       ],
@@ -374,24 +374,24 @@
       "glb_lod0": "res://assets/models/pairs/b2-work-b/granary/granary_destroyed_lod0.glb",
       "glb_lod1": "res://assets/models/pairs/b2-work-b/granary/granary_destroyed_lod1.glb",
       "lod1_begin_distance_m": 45,
-      "triangles_lod0": 7123,
-      "triangles_lod1": 1378,
+      "triangles_lod0": 10105,
+      "triangles_lod1": 1962,
       "bounds_min": [
-        -3.004,
+        -2.774,
         0,
-        -3.04
+        -2.902
       ],
       "bounds_max": [
-        3.627,
-        7.054,
+        3.793,
+        2.149,
         3.761
       ],
       "size": [
-        6.63,
-        7.05,
-        6.8
+        6.57,
+        2.15,
+        6.66
       ],
-      "height": 7.05,
+      "height": 2.15,
       "colliders": [
         {
           "type": "box",

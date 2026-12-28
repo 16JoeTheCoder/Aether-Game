@@ -9,8 +9,8 @@
       "failed": 0,
       "states": {
         "under_construction": {
-          "tris_lod0": 11240,
-          "tris_lod1": 2972,
+          "tris_lod0": 10788,
+          "tris_lod1": 2764,
           "colliders": 6,
           "height": 7.06,
           "size": [
@@ -31,8 +31,8 @@
           "material_roughness": 0.8
         },
         "intact": {
-          "tris_lod0": 13535,
-          "tris_lod1": 3861,
+          "tris_lod0": 14919,
+          "tris_lod1": 4101,
           "colliders": 6,
           "height": 8.05,
           "size": [
@@ -53,8 +53,8 @@
           "material_roughness": 0.8
         },
         "damaged": {
-          "tris_lod0": 13855,
-          "tris_lod1": 4075,
+          "tris_lod0": 13835,
+          "tris_lod1": 3867,
           "colliders": 6,
           "height": 7.62,
           "size": [
@@ -75,23 +75,23 @@
           "material_roughness": 0.8
         },
         "destroyed": {
-          "tris_lod0": 6634,
-          "tris_lod1": 1337,
+          "tris_lod0": 8975,
+          "tris_lod1": 1715,
           "colliders": 4,
-          "height": 6.59,
+          "height": 2.91,
           "size": [
-            8.26,
-            6.59,
+            7.84,
+            2.91,
             7.61
           ],
           "bounds_min": [
-            -4.29,
+            -4.2,
             0,
             -3.12
           ],
           "bounds_max": [
-            3.98,
-            6.59,
+            3.64,
+            2.91,
             4.49
           ],
           "material_roughness": 0.8
@@ -105,17 +105,17 @@
       "failed": 0,
       "states": {
         "under_construction": {
-          "tris_lod0": 4094,
-          "tris_lod1": 1172,
+          "tris_lod0": 4594,
+          "tris_lod1": 1268,
           "colliders": 4,
           "height": 2.96,
           "size": [
-            9.47,
+            9.48,
             2.96,
             2.9
           ],
           "bounds_min": [
-            -4.73,
+            -4.74,
             0,
             -1.09
           ],
@@ -127,7 +127,7 @@
           "material_roughness": 0.8
         },
         "intact": {
-          "tris_lod0": 10848,
+          "tris_lod0": 11612,
           "tris_lod1": 2414,
           "colliders": 6,
           "height": 2.96,
@@ -149,7 +149,7 @@
           "material_roughness": 0.8
         },
         "damaged": {
-          "tris_lod0": 11860,
+          "tris_lod0": 12520,
           "tris_lod1": 2492,
           "colliders": 6,
           "height": 2.96,
@@ -171,8 +171,8 @@
           "material_roughness": 0.8
         },
         "destroyed": {
-          "tris_lod0": 5304,
-          "tris_lod1": 1324,
+          "tris_lod0": 5866,
+          "tris_lod1": 1522,
           "colliders": 4,
           "height": 1.85,
           "size": [
@@ -201,8 +201,8 @@
       "failed": 0,
       "states": {
         "under_construction": {
-          "tris_lod0": 9734,
-          "tris_lod1": 2736,
+          "tris_lod0": 10534,
+          "tris_lod1": 2976,
           "colliders": 6,
           "height": 8.8,
           "size": [
@@ -223,8 +223,8 @@
           "material_roughness": 0.8
         },
         "intact": {
-          "tris_lod0": 14599,
-          "tris_lod1": 3937,
+          "tris_lod0": 14743,
+          "tris_lod1": 4013,
           "colliders": 7,
           "height": 9.08,
           "size": [
@@ -245,12 +245,12 @@
           "material_roughness": 0.8
         },
         "damaged": {
-          "tris_lod0": 14823,
-          "tris_lod1": 3975,
+          "tris_lod0": 14483,
+          "tris_lod1": 3939,
           "colliders": 6,
           "height": 9.08,
           "size": [
-            6.1,
+            6.43,
             9.08,
             7.12
           ],
@@ -260,30 +260,30 @@
             -2.79
           ],
           "bounds_max": [
-            3.32,
+            3.65,
             9.08,
             4.32
           ],
           "material_roughness": 0.8
         },
         "destroyed": {
-          "tris_lod0": 7123,
-          "tris_lod1": 1378,
+          "tris_lod0": 10105,
+          "tris_lod1": 1962,
           "colliders": 4,
-          "height": 7.05,
+          "height": 2.15,
           "size": [
-            6.63,
-            7.05,
-            6.8
+            6.57,
+            2.15,
+            6.66
           ],
           "bounds_min": [
-            -3,
+            -2.77,
             0,
-            -3.04
+            -2.9
           ],
           "bounds_max": [
-            3.63,
-            7.05,
+            3.79,
+            2.15,
             3.76
           ],
           "material_roughness": 0.8
@@ -400,17 +400,17 @@
     {
       "asset": "workshop",
       "ok": true,
-      "msg": "workshop_under_construction_lod0: 11240 tris <= 15000"
+      "msg": "workshop_under_construction_lod0: 10788 tris <= 15000"
     },
     {
       "asset": "workshop",
       "ok": true,
-      "msg": "workshop_under_construction_lod0: not an empty/placeholder state (11240 tris >= 3500)"
+      "msg": "workshop_under_construction_lod0: not an empty/placeholder state (10788 tris >= 3500)"
     },
     {
       "asset": "workshop",
       "ok": true,
-      "msg": "workshop_under_construction_lod1: far LOD 2972 tris < 45% of LOD0 (11240)"
+      "msg": "workshop_under_construction_lod1: far LOD 2764 tris < 45% of LOD0 (10788)"
     },
     {
       "asset": "workshop",
@@ -430,7 +430,7 @@
     {
       "asset": "workshop",
       "ok": true,
-      "msg": "workshop_under_construction: metadata triangle counts match GLBs (11240/2972 vs 11240/2972)"
+      "msg": "workshop_under_construction: metadata triangle counts match GLBs (10788/2764 vs 10788/2764)"
     },
     {
       "asset": "workshop",
@@ -560,17 +560,17 @@
     {
       "asset": "workshop",
       "ok": true,
-      "msg": "workshop_intact_lod0: 13535 tris <= 15000"
+      "msg": "workshop_intact_lod0: 14919 tris <= 15000"
     },
     {
       "asset": "workshop",
       "ok": true,
-      "msg": "workshop_intact_lod0: not an empty/placeholder state (13535 tris >= 3500)"
+      "msg": "workshop_intact_lod0: not an empty/placeholder state (14919 tris >= 3500)"
     },
     {
       "asset": "workshop",
       "ok": true,
-      "msg": "workshop_intact_lod1: far LOD 3861 tris < 45% of LOD0 (13535)"
+      "msg": "workshop_intact_lod1: far LOD 4101 tris < 45% of LOD0 (14919)"
     },
     {
       "asset": "workshop",
@@ -590,7 +590,7 @@
     {
       "asset": "workshop",
       "ok": true,
-      "msg": "workshop_intact: metadata triangle counts match GLBs (13535/3861 vs 13535/3861)"
+      "msg": "workshop_intact: metadata triangle counts match GLBs (14919/4101 vs 14919/4101)"
     },
     {
       "asset": "workshop",
@@ -735,17 +735,17 @@
     {
       "asset": "workshop",
       "ok": true,
-      "msg": "workshop_damaged_lod0: 13855 tris <= 15000"
+      "msg": "workshop_damaged_lod0: 13835 tris <= 15000"
     },
     {
       "asset": "workshop",
       "ok": true,
-      "msg": "workshop_damaged_lod0: not an empty/placeholder state (13855 tris >= 3500)"
+      "msg": "workshop_damaged_lod0: not an empty/placeholder state (13835 tris >= 3500)"
     },
     {
       "asset": "workshop",
       "ok": true,
-      "msg": "workshop_damaged_lod1: far LOD 4075 tris < 45% of LOD0 (13855)"
+      "msg": "workshop_damaged_lod1: far LOD 3867 tris < 45% of LOD0 (13835)"
     },
     {
       "asset": "workshop",
@@ -765,7 +765,7 @@
     {
       "asset": "workshop",
       "ok": true,
-      "msg": "workshop_damaged: metadata triangle counts match GLBs (13855/4075 vs 13855/4075)"
+      "msg": "workshop_damaged: metadata triangle counts match GLBs (13835/3867 vs 13835/3867)"
     },
     {
       "asset": "workshop",
@@ -910,17 +910,17 @@
     {
       "asset": "workshop",
       "ok": true,
-      "msg": "workshop_destroyed_lod0: 6634 tris <= 15000"
+      "msg": "workshop_destroyed_lod0: 8975 tris <= 15000"
     },
     {
       "asset": "workshop",
       "ok": true,
-      "msg": "workshop_destroyed_lod0: not an empty/placeholder state (6634 tris >= 3500)"
+      "msg": "workshop_destroyed_lod0: not an empty/placeholder state (8975 tris >= 3500)"
     },
     {
       "asset": "workshop",
       "ok": true,
-      "msg": "workshop_destroyed_lod1: far LOD 1337 tris < 45% of LOD0 (6634)"
+      "msg": "workshop_destroyed_lod1: far LOD 1715 tris < 45% of LOD0 (8975)"
     },
     {
       "asset": "workshop",
@@ -935,17 +935,17 @@
     {
       "asset": "workshop",
       "ok": true,
-      "msg": "workshop_destroyed: LOD1 height roughly matches LOD0 (6.77 vs 6.59)"
+      "msg": "workshop_destroyed: LOD1 height roughly matches LOD0 (2.91 vs 2.91)"
     },
     {
       "asset": "workshop",
       "ok": true,
-      "msg": "workshop_destroyed: metadata triangle counts match GLBs (6634/1337 vs 6634/1337)"
+      "msg": "workshop_destroyed: metadata triangle counts match GLBs (8975/1715 vs 8975/1715)"
     },
     {
       "asset": "workshop",
       "ok": true,
-      "msg": "workshop_destroyed: metadata height 6.59 / size match GLB bounds"
+      "msg": "workshop_destroyed: metadata height 2.91 / size match GLB bounds"
     },
     {
       "asset": "workshop",
@@ -955,12 +955,12 @@
     {
       "asset": "workshop",
       "ok": true,
-      "msg": "workshop_destroyed: swap-in-place footprint overlaps intact (96% x, 100% z)"
+      "msg": "workshop_destroyed: swap-in-place footprint overlaps intact (91% x, 100% z)"
     },
     {
       "asset": "workshop",
       "ok": true,
-      "msg": "workshop_destroyed: footprint centre within 0.6 m of intact (dx -0.03, dz -0.08)"
+      "msg": "workshop_destroyed: footprint centre within 0.6 m of intact (dx -0.15, dz -0.08)"
     },
     {
       "asset": "workshop",
@@ -1140,17 +1140,17 @@
     {
       "asset": "market_stalls",
       "ok": true,
-      "msg": "market_stalls_under_construction_lod0: 4094 tris <= 15000"
+      "msg": "market_stalls_under_construction_lod0: 4594 tris <= 15000"
     },
     {
       "asset": "market_stalls",
       "ok": true,
-      "msg": "market_stalls_under_construction_lod0: not an empty/placeholder state (4094 tris >= 3500)"
+      "msg": "market_stalls_under_construction_lod0: not an empty/placeholder state (4594 tris >= 3500)"
     },
     {
       "asset": "market_stalls",
       "ok": true,
-      "msg": "market_stalls_under_construction_lod1: far LOD 1172 tris < 45% of LOD0 (4094)"
+      "msg": "market_stalls_under_construction_lod1: far LOD 1268 tris < 45% of LOD0 (4594)"
     },
     {
       "asset": "market_stalls",
@@ -1170,7 +1170,7 @@
     {
       "asset": "market_stalls",
       "ok": true,
-      "msg": "market_stalls_under_construction: metadata triangle counts match GLBs (4094/1172 vs 4094/1172)"
+      "msg": "market_stalls_under_construction: metadata triangle counts match GLBs (4594/1268 vs 4594/1268)"
     },
     {
       "asset": "market_stalls",
@@ -1290,17 +1290,17 @@
     {
       "asset": "market_stalls",
       "ok": true,
-      "msg": "market_stalls_intact_lod0: 10848 tris <= 15000"
+      "msg": "market_stalls_intact_lod0: 11612 tris <= 15000"
     },
     {
       "asset": "market_stalls",
       "ok": true,
-      "msg": "market_stalls_intact_lod0: not an empty/placeholder state (10848 tris >= 3500)"
+      "msg": "market_stalls_intact_lod0: not an empty/placeholder state (11612 tris >= 3500)"
     },
     {
       "asset": "market_stalls",
       "ok": true,
-      "msg": "market_stalls_intact_lod1: far LOD 2414 tris < 45% of LOD0 (10848)"
+      "msg": "market_stalls_intact_lod1: far LOD 2414 tris < 45% of LOD0 (11612)"
     },
     {
       "asset": "market_stalls",
@@ -1320,7 +1320,7 @@
     {
       "asset": "market_stalls",
       "ok": true,
-      "msg": "market_stalls_intact: metadata triangle counts match GLBs (10848/2414 vs 10848/2414)"
+      "msg": "market_stalls_intact: metadata triangle counts match GLBs (11612/2414 vs 11612/2414)"
     },
     {
       "asset": "market_stalls",
@@ -1465,17 +1465,17 @@
     {
       "asset": "market_stalls",
       "ok": true,
-      "msg": "market_stalls_damaged_lod0: 11860 tris <= 15000"
+      "msg": "market_stalls_damaged_lod0: 12520 tris <= 15000"
     },
     {
       "asset": "market_stalls",
       "ok": true,
-      "msg": "market_stalls_damaged_lod0: not an empty/placeholder state (11860 tris >= 3500)"
+      "msg": "market_stalls_damaged_lod0: not an empty/placeholder state (12520 tris >= 3500)"
     },
     {
       "asset": "market_stalls",
       "ok": true,
-      "msg": "market_stalls_damaged_lod1: far LOD 2492 tris < 45% of LOD0 (11860)"
+      "msg": "market_stalls_damaged_lod1: far LOD 2492 tris < 45% of LOD0 (12520)"
     },
     {
       "asset": "market_stalls",
@@ -1495,7 +1495,7 @@
     {
       "asset": "market_stalls",
       "ok": true,
-      "msg": "market_stalls_damaged: metadata triangle counts match GLBs (11860/2492 vs 11860/2492)"
+      "msg": "market_stalls_damaged: metadata triangle counts match GLBs (12520/2492 vs 12520/2492)"
     },
     {
       "asset": "market_stalls",
@@ -1640,17 +1640,17 @@
     {
       "asset": "market_stalls",
       "ok": true,
-      "msg": "market_stalls_destroyed_lod0: 5304 tris <= 15000"
+      "msg": "market_stalls_destroyed_lod0: 5866 tris <= 15000"
     },
     {
       "asset": "market_stalls",
       "ok": true,
-      "msg": "market_stalls_destroyed_lod0: not an empty/placeholder state (5304 tris >= 3500)"
+      "msg": "market_stalls_destroyed_lod0: not an empty/placeholder state (5866 tris >= 3500)"
     },
     {
       "asset": "market_stalls",
       "ok": true,
-      "msg": "market_stalls_destroyed_lod1: far LOD 1324 tris < 45% of LOD0 (5304)"
+      "msg": "market_stalls_destroyed_lod1: far LOD 1522 tris < 45% of LOD0 (5866)"
     },
     {
       "asset": "market_stalls",
@@ -1670,7 +1670,7 @@
     {
       "asset": "market_stalls",
       "ok": true,
-      "msg": "market_stalls_destroyed: metadata triangle counts match GLBs (5304/1324 vs 5304/1324)"
+      "msg": "market_stalls_destroyed: metadata triangle counts match GLBs (5866/1522 vs 5866/1522)"
     },
     {
       "asset": "market_stalls",
@@ -1870,17 +1870,17 @@
     {
       "asset": "granary",
       "ok": true,
-      "msg": "granary_under_construction_lod0: 9734 tris <= 15000"
+      "msg": "granary_under_construction_lod0: 10534 tris <= 15000"
     },
     {
       "asset": "granary",
       "ok": true,
-      "msg": "granary_under_construction_lod0: not an empty/placeholder state (9734 tris >= 3500)"
+      "msg": "granary_under_construction_lod0: not an empty/placeholder state (10534 tris >= 3500)"
     },
     {
       "asset": "granary",
       "ok": true,
-      "msg": "granary_under_construction_lod1: far LOD 2736 tris < 45% of LOD0 (9734)"
+      "msg": "granary_under_construction_lod1: far LOD 2976 tris < 45% of LOD0 (10534)"
     },
     {
       "asset": "granary",
@@ -1900,7 +1900,7 @@
     {
       "asset": "granary",
       "ok": true,
-      "msg": "granary_under_construction: metadata triangle counts match GLBs (9734/2736 vs 9734/2736)"
+      "msg": "granary_under_construction: metadata triangle counts match GLBs (10534/2976 vs 10534/2976)"
     },
     {
       "asset": "granary",
@@ -2030,17 +2030,17 @@
     {
       "asset": "granary",
       "ok": true,
-      "msg": "granary_intact_lod0: 14599 tris <= 15000"
+      "msg": "granary_intact_lod0: 14743 tris <= 15000"
     },
     {
       "asset": "granary",
       "ok": true,
-      "msg": "granary_intact_lod0: not an empty/placeholder state (14599 tris >= 3500)"
+      "msg": "granary_intact_lod0: not an empty/placeholder state (14743 tris >= 3500)"
     },
     {
       "asset": "granary",
       "ok": true,
-      "msg": "granary_intact_lod1: far LOD 3937 tris < 45% of LOD0 (14599)"
+      "msg": "granary_intact_lod1: far LOD 4013 tris < 45% of LOD0 (14743)"
     },
     {
       "asset": "granary",
@@ -2060,7 +2060,7 @@
     {
       "asset": "granary",
       "ok": true,
-      "msg": "granary_intact: metadata triangle counts match GLBs (14599/3937 vs 14599/3937)"
+      "msg": "granary_intact: metadata triangle counts match GLBs (14743/4013 vs 14743/4013)"
     },
     {
       "asset": "granary",
@@ -2215,17 +2215,17 @@
     {
       "asset": "granary",
       "ok": true,
-      "msg": "granary_damaged_lod0: 14823 tris <= 15000"
+      "msg": "granary_damaged_lod0: 14483 tris <= 15000"
     },
     {
       "asset": "granary",
       "ok": true,
-      "msg": "granary_damaged_lod0: not an empty/placeholder state (14823 tris >= 3500)"
+      "msg": "granary_damaged_lod0: not an empty/placeholder state (14483 tris >= 3500)"
     },
     {
       "asset": "granary",
       "ok": true,
-      "msg": "granary_damaged_lod1: far LOD 3975 tris < 45% of LOD0 (14823)"
+      "msg": "granary_damaged_lod1: far LOD 3939 tris < 45% of LOD0 (14483)"
     },
     {
       "asset": "granary",
@@ -2245,7 +2245,7 @@
     {
       "asset": "granary",
       "ok": true,
-      "msg": "granary_damaged: metadata triangle counts match GLBs (14823/3975 vs 14823/3975)"
+      "msg": "granary_damaged: metadata triangle counts match GLBs (14483/3939 vs 14483/3939)"
     },
     {
       "asset": "granary",
@@ -2265,7 +2265,7 @@
     {
       "asset": "granary",
       "ok": true,
-      "msg": "granary_damaged: footprint centre within 0.6 m of intact (dx 0.09, dz 0.01)"
+      "msg": "granary_damaged: footprint centre within 0.6 m of intact (dx 0.26, dz 0.01)"
     },
     {
       "asset": "granary",
@@ -2395,17 +2395,17 @@
     {
       "asset": "granary",
       "ok": true,
-      "msg": "granary_destroyed_lod0: 7123 tris <= 15000"
+      "msg": "granary_destroyed_lod0: 10105 tris <= 15000"
     },
     {
       "asset": "granary",
       "ok": true,
-      "msg": "granary_destroyed_lod0: not an empty/placeholder state (7123 tris >= 3500)"
+      "msg": "granary_destroyed_lod0: not an empty/placeholder state (10105 tris >= 3500)"
     },
     {
       "asset": "granary",
       "ok": true,
-      "msg": "granary_destroyed_lod1: far LOD 1378 tris < 45% of LOD0 (7123)"
+      "msg": "granary_destroyed_lod1: far LOD 1962 tris < 45% of LOD0 (10105)"
     },
     {
       "asset": "granary",
@@ -2420,17 +2420,17 @@
     {
       "asset": "granary",
       "ok": true,
-      "msg": "granary_destroyed: LOD1 height roughly matches LOD0 (7.23 vs 7.05)"
+      "msg": "granary_destroyed: LOD1 height roughly matches LOD0 (2.15 vs 2.15)"
     },
     {
       "asset": "granary",
       "ok": true,
-      "msg": "granary_destroyed: metadata triangle counts match GLBs (7123/1378 vs 7123/1378)"
+      "msg": "granary_destroyed: metadata triangle counts match GLBs (10105/1962 vs 10105/1962)"
     },
     {
       "asset": "granary",
       "ok": true,
-      "msg": "granary_destroyed: metadata height 7.05 / size match GLB bounds"
+      "msg": "granary_destroyed: metadata height 2.15 / size match GLB bounds"
     },
     {
       "asset": "granary",
@@ -2440,12 +2440,12 @@
     {
       "asset": "granary",
       "ok": true,
-      "msg": "granary_destroyed: swap-in-place footprint overlaps intact (100% x, 92% z)"
+      "msg": "granary_destroyed: swap-in-place footprint overlaps intact (98% x, 92% z)"
     },
     {
       "asset": "granary",
       "ok": true,
-      "msg": "granary_destroyed: footprint centre within 0.6 m of intact (dx 0.13, dz -0.40)"
+      "msg": "granary_destroyed: footprint centre within 0.6 m of intact (dx 0.33, dz -0.33)"
     },
     {
       "asset": "granary",

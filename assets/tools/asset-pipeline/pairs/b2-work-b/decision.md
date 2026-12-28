@@ -125,9 +125,14 @@ Edit only shape/material steps, then re-run the 3 builders + validator (commands
   triangle counts above 15000 (`writeAsset` throws), `writeAsset` / `tscnFor` / `validate_b.mjs` expectations,
   mesh-per-state count, material count (must stay 1), roughness range 0.68-0.85, `addKitLod` LOD1 swaps.
 
-## 5. For the afternoon pass (not started)
+## 5. For the afternoon pass (completed — see QWEN_NOTES.md / log.md)
 
-Nothing in Wave 1 second half was left unbuilt. Optional follow-ups: extra stall variants (fishmonger/potter),
-workshop under-construction cloth scaffold, granary stair-side sign, Wave 2 (windmill, watermill, sawmill, lumber
-yard, fishing dock, crane, mine carts and rails) - reuse `lib_work.mjs` helpers (`addClothAwning`, `addValance`,
-`addSack`, `addBarrel`, `addCrate`, `addRubblePile`, `addScaffold`, `addLadder`, `addKitLod`, `writeAsset`).
+Nothing in Wave 1 second half was left unbuilt. Completed in the DeepSeek finish pass: granary
+bell cupola + 2-course ashlar piers + damaged roof hole wiring + destroyed grounded brick stubs /
+fallen roof panels; market cloth folds (awnings/banners/rags lifted clear of ash); workshop 2-course
+plinth + gable half-timber + destroyed fallen roof/sign; shared weathered roof grade + graded sooty
+rubble + LOD1 roof slab fixes. Optional follow-ups remain: extra stall variants (fishmonger/potter),
+Wave 2 (windmill, watermill, sawmill, lumber yard, fishing dock, crane, mine carts and rails) - reuse
+`lib_work.mjs` helpers (`addClothAwning`, `addValance`, `addSack`, `addBarrel`, `addCrate`,
+`addRubblePile`, `addScaffold`, `addLadder`, `addFallenRoofPanel`, `addMasonryStub`, `addKitLod`,
+`writeAsset`).

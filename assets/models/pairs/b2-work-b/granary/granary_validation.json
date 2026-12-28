@@ -6,8 +6,8 @@
   "failed": 0,
   "states": {
     "under_construction": {
-      "tris_lod0": 9734,
-      "tris_lod1": 2736,
+      "tris_lod0": 10534,
+      "tris_lod1": 2976,
       "colliders": 6,
       "height": 8.8,
       "size": [
@@ -28,8 +28,8 @@
       "material_roughness": 0.8
     },
     "intact": {
-      "tris_lod0": 14599,
-      "tris_lod1": 3937,
+      "tris_lod0": 14743,
+      "tris_lod1": 4013,
       "colliders": 7,
       "height": 9.08,
       "size": [
@@ -50,12 +50,12 @@
       "material_roughness": 0.8
     },
     "damaged": {
-      "tris_lod0": 14823,
-      "tris_lod1": 3975,
+      "tris_lod0": 14483,
+      "tris_lod1": 3939,
       "colliders": 6,
       "height": 9.08,
       "size": [
-        6.1,
+        6.43,
         9.08,
         7.12
       ],
@@ -65,30 +65,30 @@
         -2.79
       ],
       "bounds_max": [
-        3.32,
+        3.65,
         9.08,
         4.32
       ],
       "material_roughness": 0.8
     },
     "destroyed": {
-      "tris_lod0": 7123,
-      "tris_lod1": 1378,
+      "tris_lod0": 10105,
+      "tris_lod1": 1962,
       "colliders": 4,
-      "height": 7.05,
+      "height": 2.15,
       "size": [
-        6.63,
-        7.05,
-        6.8
+        6.57,
+        2.15,
+        6.66
       ],
       "bounds_min": [
-        -3,
+        -2.77,
         0,
-        -3.04
+        -2.9
       ],
       "bounds_max": [
-        3.63,
-        7.05,
+        3.79,
+        2.15,
         3.76
       ],
       "material_roughness": 0.8
@@ -181,15 +181,15 @@
     },
     {
       "ok": true,
-      "msg": "granary_under_construction_lod0: 9734 tris <= 15000"
+      "msg": "granary_under_construction_lod0: 10534 tris <= 15000"
     },
     {
       "ok": true,
-      "msg": "granary_under_construction_lod0: not an empty/placeholder state (9734 tris >= 3500)"
+      "msg": "granary_under_construction_lod0: not an empty/placeholder state (10534 tris >= 3500)"
     },
     {
       "ok": true,
-      "msg": "granary_under_construction_lod1: far LOD 2736 tris < 45% of LOD0 (9734)"
+      "msg": "granary_under_construction_lod1: far LOD 2976 tris < 45% of LOD0 (10534)"
     },
     {
       "ok": true,
@@ -205,7 +205,7 @@
     },
     {
       "ok": true,
-      "msg": "granary_under_construction: metadata triangle counts match GLBs (9734/2736 vs 9734/2736)"
+      "msg": "granary_under_construction: metadata triangle counts match GLBs (10534/2976 vs 10534/2976)"
     },
     {
       "ok": true,
@@ -309,15 +309,15 @@
     },
     {
       "ok": true,
-      "msg": "granary_intact_lod0: 14599 tris <= 15000"
+      "msg": "granary_intact_lod0: 14743 tris <= 15000"
     },
     {
       "ok": true,
-      "msg": "granary_intact_lod0: not an empty/placeholder state (14599 tris >= 3500)"
+      "msg": "granary_intact_lod0: not an empty/placeholder state (14743 tris >= 3500)"
     },
     {
       "ok": true,
-      "msg": "granary_intact_lod1: far LOD 3937 tris < 45% of LOD0 (14599)"
+      "msg": "granary_intact_lod1: far LOD 4013 tris < 45% of LOD0 (14743)"
     },
     {
       "ok": true,
@@ -333,7 +333,7 @@
     },
     {
       "ok": true,
-      "msg": "granary_intact: metadata triangle counts match GLBs (14599/3937 vs 14599/3937)"
+      "msg": "granary_intact: metadata triangle counts match GLBs (14743/4013 vs 14743/4013)"
     },
     {
       "ok": true,
@@ -457,15 +457,15 @@
     },
     {
       "ok": true,
-      "msg": "granary_damaged_lod0: 14823 tris <= 15000"
+      "msg": "granary_damaged_lod0: 14483 tris <= 15000"
     },
     {
       "ok": true,
-      "msg": "granary_damaged_lod0: not an empty/placeholder state (14823 tris >= 3500)"
+      "msg": "granary_damaged_lod0: not an empty/placeholder state (14483 tris >= 3500)"
     },
     {
       "ok": true,
-      "msg": "granary_damaged_lod1: far LOD 3975 tris < 45% of LOD0 (14823)"
+      "msg": "granary_damaged_lod1: far LOD 3939 tris < 45% of LOD0 (14483)"
     },
     {
       "ok": true,
@@ -481,7 +481,7 @@
     },
     {
       "ok": true,
-      "msg": "granary_damaged: metadata triangle counts match GLBs (14823/3975 vs 14823/3975)"
+      "msg": "granary_damaged: metadata triangle counts match GLBs (14483/3939 vs 14483/3939)"
     },
     {
       "ok": true,
@@ -497,7 +497,7 @@
     },
     {
       "ok": true,
-      "msg": "granary_damaged: footprint centre within 0.6 m of intact (dx 0.09, dz 0.01)"
+      "msg": "granary_damaged: footprint centre within 0.6 m of intact (dx 0.26, dz 0.01)"
     },
     {
       "ok": true,
@@ -601,15 +601,15 @@
     },
     {
       "ok": true,
-      "msg": "granary_destroyed_lod0: 7123 tris <= 15000"
+      "msg": "granary_destroyed_lod0: 10105 tris <= 15000"
     },
     {
       "ok": true,
-      "msg": "granary_destroyed_lod0: not an empty/placeholder state (7123 tris >= 3500)"
+      "msg": "granary_destroyed_lod0: not an empty/placeholder state (10105 tris >= 3500)"
     },
     {
       "ok": true,
-      "msg": "granary_destroyed_lod1: far LOD 1378 tris < 45% of LOD0 (7123)"
+      "msg": "granary_destroyed_lod1: far LOD 1962 tris < 45% of LOD0 (10105)"
     },
     {
       "ok": true,
@@ -621,15 +621,15 @@
     },
     {
       "ok": true,
-      "msg": "granary_destroyed: LOD1 height roughly matches LOD0 (7.23 vs 7.05)"
+      "msg": "granary_destroyed: LOD1 height roughly matches LOD0 (2.15 vs 2.15)"
     },
     {
       "ok": true,
-      "msg": "granary_destroyed: metadata triangle counts match GLBs (7123/1378 vs 7123/1378)"
+      "msg": "granary_destroyed: metadata triangle counts match GLBs (10105/1962 vs 10105/1962)"
     },
     {
       "ok": true,
-      "msg": "granary_destroyed: metadata height 7.05 / size match GLB bounds"
+      "msg": "granary_destroyed: metadata height 2.15 / size match GLB bounds"
     },
     {
       "ok": true,
@@ -637,11 +637,11 @@
     },
     {
       "ok": true,
-      "msg": "granary_destroyed: swap-in-place footprint overlaps intact (100% x, 92% z)"
+      "msg": "granary_destroyed: swap-in-place footprint overlaps intact (98% x, 92% z)"
     },
     {
       "ok": true,
-      "msg": "granary_destroyed: footprint centre within 0.6 m of intact (dx 0.13, dz -0.40)"
+      "msg": "granary_destroyed: footprint centre within 0.6 m of intact (dx 0.33, dz -0.33)"
     },
     {
       "ok": true,

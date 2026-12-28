@@ -59,6 +59,56 @@ Branch `pass2/b2-work-b`, base gate commit `191f17e`. All numbers measured by `v
     barrels - no fatal defect found.
 - Not rendered by DeepSeek: all `damaged` / `destroyed` / `under_construction` states and all LOD1s (Qwen pass).
 
+## DeepSeek finish pass (Wave 1 completion) — 445/445 PASS, 24/24 renders inspected
+
+| Step | Command | Result |
+| :--- | :--- | :--- |
+| workshop | `node .../build_workshop.mjs` | PASS: UC 10788/2764, intact 14919/4101, damaged 13835/3867, destroyed 8975/1715 |
+| market_stalls | `node .../build_market_stalls.mjs` | PASS: UC 4594/1268, intact 11612/2414, damaged 12520/2492, destroyed 5866/1522 |
+| granary | `node .../build_granary.mjs` | PASS: UC 10534/2976, intact 14743/4013, damaged 14483/3939, destroyed 10105/1962 |
+| validator | `node .../validate_b.mjs` | **PASS 445 / FAIL 0** (exit 0) |
+| contract | `verify-glb.mjs --profile vcol workshop market_stalls granary` | 24/24 GLBs PASS (`--profile vcol`, white factor, roughness 0.8, no extensions) |
+| renders | `verify-png.mjs renders/*.png` | 24/24 PNGs VALID (12 LOD0 + 12 LOD1 quads, all opened and inspected) |
+
+What changed: granary bell cupola + 2-course split ashlar piers (was 4-face pyramid/box piers) + wired
+`roofFilter` so the damaged roof hole is actually cut + destroyed rebuilt with grounded brick stubs +
+auto-grounded fallen roof panels (no floating sail) + hidden interior deck planks/under-floor barrels
+removed for budget; market cloth folds (12×4 awning wave + valley shading, 3-column folded banners,
+lifted crumpled destroyed rags clear of ash, second-layer flaps + hem ridges) + UC pad stones/diagonal
+brace/half counter trestle; workshop 2-course ashlar plinth (duplicate plinth removed in damaged/UC),
+applied half-timber gable trim, deeper awning folds, destroyed rebuilt with grounded brick stubs +
+fallen roof panels + fallen sign lying flat (no mid-air roof/sign); shared roof palette/grade
+(weathered red-brown), darker size-graded sooty rubble, fixed LOD1 roof slabs (previously missing on
+intact) + granary LOD1 slab tilt sign + removed misplaced cream gable wedges.
+
+### Render inspection — PASS/FAIL (all 24 opened)
+
+| Asset | LOD0 quads (UC / intact / damaged / destroyed) | LOD1 quads (UC / intact / damaged / destroyed) |
+| :--- | :--- | :--- |
+| workshop | PASS / PASS / PASS / PASS | PASS / PASS / PASS / PASS |
+| market_stalls | PASS / PASS / PASS / PASS | PASS / PASS / PASS / PASS |
+| granary | PASS / PASS / PASS / PASS | PASS / PASS / PASS / PASS |
+
+### Continuity + peak-bar verdicts (details + collapse stories in QWEN_NOTES.md)
+
+- **workshop — peak-bar PASS.** UC→intact→damaged→destroyed continuity holds (plinth/posts/roof
+  ridge/chimney/workbench/sign all on the same planes; roof hole on +X half carries into the two
+  grounded fallen roof panels). Destroyed no longer has a mid-air roof sail or floating sign:
+  grounded brick stubs + near-horizontal charred roof panels + rafters + graded rubble. Weakness:
+  key-lit roof slope still warm terracotta, intact at 14919 tris.
+- **market_stalls — peak-bar PASS.** Folded drape reads on awnings/banners; destroyed rags lifted
+  clear of ash (no z-fight), layered folds/ridges, graded darker rubble; UC no longer sparse. Weakness:
+  fold detail is geometric cells (no normal maps).
+- **granary — peak-bar PASS.** Bell cupola (8-sided lathe) replaces pyramid; piers are 2-course
+  split bevelled ashlar with mortar core; damaged roof hole + rafters now visible; destroyed rebuilt
+  with grounded brick stubs + two near-horizontal charred roof panels + toppled cupola parts + graded
+  rubble (no floating sail/wall panels). Weakness: caveat on peer says plinth; roof still warm on
+  key-lit slope; damaged intact roofs share one tile grade.
+
+Remaining risks: none blocking. LOD1 coarse boxes by design (recognizable silhouettes in all 12
+LOD1 renders); granary pier detail small at 60 m; market destroyed cloth still stylised sheets.
+QWEN_NOTES.md has full collapse-story coordinates for the runtime transition pass.
+
 ## Remaining risks
 
 - Damaged/destroyed states were only checked numerically (bounds, tri count, collider overlap, overlaps of
