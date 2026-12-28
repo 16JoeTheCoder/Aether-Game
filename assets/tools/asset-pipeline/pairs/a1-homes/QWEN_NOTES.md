@@ -141,3 +141,86 @@ Fallen door lies flat centred at (door_x − 0.28, y≈0.14, halfD + 0.44), yaw 
 charred; flat scorched-earth ash patch centred at main mound (+0.2·halfW·(−sx0), +0.15·halfD·(−sz0)).
 All destroyed heights ≤ 4.53 m (lower than damaged), consistent with collapse progression from the
 damaged hole (right-rear / upper) and breach through the same side toward the front-right ruin.
+
+---
+
+# Wave 2 addendum — static buildings (DeepSeek V4.1 Flash, `stable` first)
+
+Same palette language as Wave 1 (weathered red-brown roof tiles graded by `makeTint`, warm stone,
+weathered brown timber, sooty graded rubble, collapsed roof planes 20–45°). `stable` palette:
+roofTile `#6e4433`, roofGrade `#52332a`, roofTileDark `#31201a`, moss `#4d543a`/`#5c6244`,
+timber `#5e4128`/`#3f2c1b`/`#7c5c38`/`#665c4e`, stone `#8d8679/#7b756a/#999184/#837c70/#6b665c`,
+clothRed `#8a3a2c`, clothBlue `#3f5e86`, leather `#5a3a26`. Kit gable plaster is graded ×0.86 toward
+`plasterDirty`; kit wood trim ×0.92; hay bales use `straw` mixed 0.38 toward `timberLight` ×0.86.
+
+## Triangle table (LOD0 / LOD1)
+
+| asset | under | intact | damaged | destroyed |
+| :--- | ---: | ---: | ---: | ---: |
+| stable | 8670 / 3682 | 14740 / 9180 | 14728 / 9176 | 11170 / 2338 |
+
+## Collapse-story — `stable` (world coords from pivot; +Z = open stall front)
+
+Pivot = ground centre of the 12 × 6 m wall rectangle. Wall planes x ±6, z ±3. Open front (+Z) has 5 bays:
+posts at x = −6, −3.6, −1.2, 1.2, 3.6, 6; centre bay x −1.2..1.2 = walkable open entry (door clearance
+x −0.6..0.6, z 3.0, height 2.3); stalls centred x = −4.8, −2.4, +2.4, +4.8 (half-doors at z 3.06,
+y 0.38..1.43; vertical partitions at x = −3.6, −1.2, 1.2, 3.6 from z 0.26..2.96, top rail y 1.82;
+stall rear barriers at z 0.30 with hay racks above). Roof `Roof_RoundTiles_6x12` rotY 90 placed at
+y = 2.95 (plate), ridge along X at z = 0, tile top ≈ 2.95 + 4.55 − 1.36·|z|; finial tips 8.64.
+
+- **Damaged hole**: world centre `(3.05, 5.35, 1.75)` (front-right roof slope above stall x 2.4),
+  radii `(1.55, 1.15, 1.55)` (ragged ellipsoid cut; attic ceiling clipped over the same footprint,
+  charred rafter stubs + broken ridge stub around the hole; ridge caps removed |x−3.05|<1.55).
+  Scorch centre `(3.05, 5.35, 1.75)` radius 2.4 strength 1.0 (kit) / 3.6 (custom grade).
+- **Damaged breach**: front stall bay centred `x = 2.4`, front plane `z = 3.0`, height 0..1.05:
+  half-door torn off one hinge and hanging skewed (hinge at x 1.53, model rotY 48° outward, sag 0.42),
+  partition x = 1.2 front half (z 1.55..2.96) torn out with a leaning top-rail stub, stall rear barrier
+  x 1.32..3.48 ragged to ~0.5 m, hay rack broken (3 bent bars), tipped trough at `(2.75, 0.16, 3.72)`
+  rotY 28°, 2 planks + hay spill `(2.25, 0.05, 3.35)` + plinth stones `(3.55..4.5, 3.35..3.8)`.
+  Scorch centre `(2.4, 1.05, 3.05)` radius 2.1 strength 0.85. Roof-fall zone: debris piles centred
+  `(3.15, 3.55)` rx 0.85 rz 0.62 (4 stones, 2 tiles) and `(4.3, 3.05)` rx 0.9 rz 0.7 (4 stones, 2 tiles);
+  front-right post x 3.6 tilted 4°.
+- **Destroyed surviving stubs**: back-left corner post charred to y 2.45 at (−6.02, −2.98); back wall
+  stone stubs `topFn` 1.5 (x −6) → ~0.42 (x ≥ 1.2) + boards to ~2.26 at x −5.9 tapering out by x −0.6;
+  left wall stone + boards tapering back → front (1.5 → 0.45); right wall low 0.3–0.76; front plinth
+  fragments x −6..−3.9 and x 4.3..6 only (entry threshold stone kept); charred post stubs heights
+  0.92 (x −3.6), 1.12 (−1.2), 0.52 (1.2), 0.38 (3.6), 0.78 (−6), 0.36 (6).
+- **Collapsed roof planes** (tile side up, charred undersides/rafters, `addCollapsedRoof`):
+
+| plane | high edge (x,y,z) | low edge (x,z) | dir (dx,dz) | slope | len × wid | rests on |
+| :--- | :--- | :--- | :--- | ---: | :--- | :--- |
+| primary | (−3.35, 2.02, −2.45) | (−0.48, −0.60) | (0.84, 0.54) | 27.5° | 3.85 × 2.35 | back-left board/stone stub top (~2.0) → rubble at low edge |
+| secondary | (0.25, 1.12, 0.20) | (1.80, 1.43) | (0.78, 0.62) | 25.6° | 2.20 × 1.45 | rubble pile (0.35, 0.35) → main mound |
+| tertiary | (3.75, 0.98, 0.30) | (4.18, 1.67) | (0.30, 0.95) | 29.8° | 1.65 × 1.15 | right-front rubble (3.85, 0.55) → breach rubble |
+
+  Low-edge y 0.24 (primary) / 0.17 / 0.16; attached rafters reach ~0.05–0.1 above ground.
+- **Destroyed rubble / ash**: main mound centre `(1.8, 1.25)` rx 2.9 rz 2.0, yMax 1.12, 26 stones +
+  12 tiles + ash patch; breach-side front pile `(2.6, 3.45)` rx 1.45 rz 0.78 (11 stones, 6 tiles);
+  back-left pile `(−4.5, −2.3)` rx 1.05 rz 0.85 (9 stones, 6 tiles); outer-left `(−6.1, 1.55)`
+  rx 0.68 rz 1.3 (8 stones, 4 tiles); outer-right `(6.45, 0.6)` rx 0.72 rz 1.25 (8 stones, 4 tiles);
+  interior stall-floor piles `(−2.0, 0.55)` rx 1.5 rz 0.95 (10 stones, 5 tiles) and `(0.9, −1.55)`
+  rx 1.4 rz 0.85 (8 stones, 4 tiles); plane-support piles `(0.35, 0.35)` and `(3.85, 0.55)`.
+  Fallen charred hoist beam `(4.1, 0.46, 1.1) → (6.35, 0.95, 1.9)`; broken wheel `(4.35, 0.36, 2.45)`;
+  charred hay bale `(−0.4, 0.42, 1.55)`; fallen half-door boards `(2.25, 0.07, 3.28..2.62)`.
+  Max destroyed height 2.91 m (far below damaged 8.64).
+- **Colliders**: standing states 5 boxes — back `(0,1.55,−3) 12.5×3.1×0.5`, left `(−6,1.55,0)
+  0.5×3.1×6.4`, right `(6,1.55,0) 0.5×3.1×6.4`, front-left `(−3.72,1.45,3) 4.56×2.9×0.45`,
+  front-right `(4.8,1.45,3) 2.4×2.9×0.45` (entry gap x −1.2..1.2). Damaged adds low breach box
+  `(2.4,0.5,3) 2.4×1.0×0.5`. Under-construction: 7 boxes (back, left, right half, front-left,
+  front-right, scaffold `(−3.72,2.15,3.95) 3.8×4.3×0.8`, material stack `(4.0,0.5,4.35) 2.4×1.0×1.0`).
+  Destroyed: 4 blockers — mound `(1.75,0.62,1.0) 5.2×1.25×3.4`, back-left stub `(−4.9,0.9,−2.2)
+  2.4×1.8×1.8`, front-right rubble `(4.7,0.5,1.7) 2.3×1.0×2.7`, outer-left rubble `(−6.35,0.35,1.4)
+  1.2×0.7×2.4`.
+
+## Remaining weaknesses (Wave 2)
+
+- `stable` intact/damaged headroom is only ~260/272 tris (kit 6×12 roof is 4 752 tris); LOD1 ~9.2k is
+  heavier than Wave 1 LOD1s (roof + gables survive simplification), roof reads slightly lighter/pinker
+  in LOD1 (same gltfpack colour averaging as Wave 1).
+- Destroyed earth floor is one flat box (dusty brown); viewer's strong blue ambient + glossy default
+  specular lifts very dark vertex colours toward grey, so dark earth is authored around 0.02–0.03
+  linear warm brown rather than near-black.
+- Gable plaster (kit `Roof_Front_Brick6`) reads bright cream in full key light; hay bales still read
+  fairly yellow in LOD0 before charring.
+- Interior tack on the back wall is mostly visible from iso/rear-through-openings; stall interiors are
+  dark from the front.

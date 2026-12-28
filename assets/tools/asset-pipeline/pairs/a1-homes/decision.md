@@ -172,3 +172,26 @@ godot --path aether res://tools/viewer.tscn -- --model res://assets/models/pairs
 Viewer facts: use `--camera quad` (front/top/iso/rear in one 1280×800 image) with `--vcol`; the
 cottage and farmhouse spot renders were produced with exactly this command. `godot` is a `.cmd` shim on
 Windows (PowerShell invokes it directly). Never run the GUI editor; `--import` headless only.
+
+---
+
+## Wave 2 addendum — static buildings (same pipeline, new assets)
+
+Wave 2 extends this pair with non-residential static buildings (`stable`, `bathhouse`, optional
+`library`) without touching Wave 1 recipes or outputs:
+
+| What | Where |
+| :--- | :--- |
+| Wave 2 descriptors (id, name, palette, footprint, door, pivot) | `wave2_registry.mjs` (`WAVE2_SPECS` = built assets; `BATHHOUSE_SPEC` / later library switched in when built) |
+| Wave 2 helpers (blocky stone runs, board walls, half-doors, troughs, hay, saddles, wheel, `ridgeXTrim`, scaffold, `emitAsset`) | `wave2_lib.mjs` |
+| Builder per asset | `build_<id>.mjs` (`build_stable.mjs`, …) — same CLI (`--no-lod`, `--quiet`, `--stats` on stable) |
+| Validator | `validate_homes.mjs` now runs Wave 1 recipes + `WAVE2_SPECS` (96 checks per asset; 672 checks with `stable`) |
+
+Additive exports in `homes_lib.mjs` (no Wave 1 behaviour change): `setEnv({palette,lod1,tint})`,
+`setTint(fn)`, `setBlockContext(block)` so custom builders reuse `makeTint`, `kit`, `addCollapsedRoof`,
+`addRubblePile`, `addStone`, `addLathe`, `addGlassPane`, etc. Wave 1 was re-validated 576/576 with the
+extended validator.
+
+Wave 2 render/verification conventions are identical to Wave 1: quad renders from `viewer.tscn`
+(`--camera quad --vcol`), LOD1 shots, 2560×400 continuity strips via `ffmpeg` hstack of the four
+640×400-scaled state quads, `verify-png.mjs`, `verify-glb.mjs --profile vcol`.

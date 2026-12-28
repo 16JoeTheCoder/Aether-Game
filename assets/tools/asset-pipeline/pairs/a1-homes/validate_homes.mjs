@@ -1,11 +1,12 @@
 #!/usr/bin/env node
-// validate_homes.mjs — Pair A (Homes) Wave 1 validator. Exits non-zero on any failed check.
+// validate_homes.mjs — Pair A (Homes) validator: Wave 1 recipes + Wave 2 static buildings. Exits non-zero on any failed check.
 //   node assets/tools/asset-pipeline/pairs/a1-homes/validate_homes.mjs [--house <id>]
 // Writes validation_report.json beside this script + <id>_validation.json into each Godot asset folder.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { RECIPES } from './recipes.mjs';
+import { WAVE2_SPECS } from './wave2_registry.mjs';
 import { L1_ROOT, GODOT_ROOT, TRI_BUDGET, LOD1_BEGIN_M } from './homes_lib.mjs';
 import { readGlb, validateGlb, validateVcolProfile } from '../../lib/glb.mjs';
 
@@ -17,8 +18,9 @@ const resToFile = (res) => path.join(AETHER, res.replace(/^res:\/\//, '').replac
 
 const argv = process.argv.slice(2);
 const only = argv.includes('--house') ? argv[argv.indexOf('--house') + 1] : null;
-const specs = only ? RECIPES.filter((r) => r.id === only) : RECIPES;
-if (!specs.length) { console.error(`validate_homes: unknown house '${only}'`); process.exit(2); }
+const ALL_SPECS = [...RECIPES, ...WAVE2_SPECS];
+const specs = only ? ALL_SPECS.filter((r) => r.id === only) : ALL_SPECS;
+if (!specs.length) { console.error(`validate_homes: unknown asset '${only}'`); process.exit(2); }
 
 const report = { generated_by: 'validate_homes.mjs', ok: false, summary: {}, assets: {} };
 
@@ -138,7 +140,7 @@ for (const spec of specs) {
   console.log(`${r.ok ? 'PASS' : 'FAIL'} ${spec.id}: ${r.checks.length - bad.length}/${r.checks.length} checks | ` + Object.entries(r.stats.states || {}).map(([s, v]) => `${s} ${v.triangles_lod0}/${v.triangles_lod1}`).join('  '));
   for (const b of bad) console.log(`   FAIL ${b.msg}`);
 }
-report.summary = { total_checks: total, failed, houses: specs.length };
+report.summary = { total_checks: total, failed, houses: specs.length, wave1: RECIPES.length, wave2: WAVE2_SPECS.length };
 report.ok = failed === 0;
 const prevFile = path.join(HERE, 'validation_report.json');
 if (only && fs.existsSync(prevFile)) {

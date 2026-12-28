@@ -1,0 +1,438 @@
+{
+  "asset_id": "stable",
+  "name": "Timber-framed stable",
+  "kind": "building",
+  "style": "stable",
+  "wave": 2,
+  "description": "12 x 6 m timber-framed livery stable: stone plinth and low stone rear/side walls, four open-front stalls with Dutch half-doors, hay racks and troughs, tack and blankets over the partitions, hayloft door + pulley hoist on the right gable, cart wheel, barrels, crates and hay bales.",
+  "source_pack": "Medieval Village MegaKit (Quaternius, CC0) + procedural trim/clutter",
+  "units": "metres, +Y up, +Z = door side",
+  "pivot": "ground centre of the 12 x 6 m wall rectangle, +Z = open stall front",
+  "door_direction": "+Z",
+  "region_tag": "temperate_village",
+  "material": "one shared white PBR vertex-colour material (roughness 0.8, metallic 0)",
+  "door_clearance": {
+    "x_min": -0.6,
+    "x_max": 0.6,
+    "z": 3,
+    "height": 2.3,
+    "note": "open centre stall bay (x -1.2..1.2) on the +Z front"
+  },
+  "extra_doors": [],
+  "blocks": [
+    {
+      "halfW": 6,
+      "halfD": 3,
+      "offset": [
+        0,
+        0
+      ],
+      "storeys": 1,
+      "roof": "Roof_RoundTiles_6x12 (rotY 90, ridge along X)",
+      "gable": "Roof_Front_Brick6 (left/right ends)"
+    }
+  ],
+  "footprint": {
+    "width": 14.77,
+    "depth": 8.73,
+    "wall_w": 12,
+    "wall_d": 6,
+    "note": "width/depth from intact bounds incl. roof overhang and clutter; wall_w/wall_d = wall centre planes"
+  },
+  "lod": {
+    "far_lod": "authored LOD1 (plain boxes, dropped detail, heavy kit parts swapped) packed with gltfpack -noq -kn -km -si 1.0",
+    "begin_distance_m": 45
+  },
+  "states": {
+    "under_construction": {
+      "scene": "res://assets/models/pairs/a1-homes/stable/stable_under_construction.tscn",
+      "glb_lod0": "res://assets/models/pairs/a1-homes/stable/stable_under_construction_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/a1-homes/stable/stable_under_construction_lod1.glb",
+      "lod1_begin_distance_m": 45,
+      "triangles_lod0": 8670,
+      "triangles_lod1": 3682,
+      "bounds_min": [
+        -6.829,
+        0,
+        -4.123
+      ],
+      "bounds_max": [
+        7.255,
+        7.381,
+        5.353
+      ],
+      "size": [
+        14.08,
+        7.38,
+        9.48
+      ],
+      "height": 7.38,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            1.5,
+            -3
+          ],
+          "size": [
+            12.5,
+            3,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -6,
+            1.5,
+            0
+          ],
+          "size": [
+            0.5,
+            3,
+            6.4
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            6,
+            0.8,
+            -1.65
+          ],
+          "size": [
+            0.5,
+            1.6,
+            3.2
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -3.72,
+            1.45,
+            3
+          ],
+          "size": [
+            4.56,
+            2.9,
+            0.45
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            4.8,
+            1.45,
+            3
+          ],
+          "size": [
+            2.4,
+            2.9,
+            0.45
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -3.72,
+            2.15,
+            3.95
+          ],
+          "size": [
+            3.8,
+            4.3,
+            0.8
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            4,
+            0.5,
+            4.35
+          ],
+          "size": [
+            2.4,
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    "intact": {
+      "scene": "res://assets/models/pairs/a1-homes/stable/stable_intact.tscn",
+      "glb_lod0": "res://assets/models/pairs/a1-homes/stable/stable_intact_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/a1-homes/stable/stable_intact_lod1.glb",
+      "lod1_begin_distance_m": 45,
+      "triangles_lod0": 14740,
+      "triangles_lod1": 9180,
+      "bounds_min": [
+        -7.003,
+        0,
+        -4.125
+      ],
+      "bounds_max": [
+        7.768,
+        8.64,
+        4.602
+      ],
+      "size": [
+        14.77,
+        8.64,
+        8.73
+      ],
+      "height": 8.64,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            1.55,
+            -3
+          ],
+          "size": [
+            12.5,
+            3.1,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -6,
+            1.55,
+            0
+          ],
+          "size": [
+            0.5,
+            3.1,
+            6.4
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            6,
+            1.55,
+            0
+          ],
+          "size": [
+            0.5,
+            3.1,
+            6.4
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -3.72,
+            1.45,
+            3
+          ],
+          "size": [
+            4.56,
+            2.9,
+            0.45
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            4.8,
+            1.45,
+            3
+          ],
+          "size": [
+            2.4,
+            2.9,
+            0.45
+          ]
+        }
+      ]
+    },
+    "damaged": {
+      "scene": "res://assets/models/pairs/a1-homes/stable/stable_damaged.tscn",
+      "glb_lod0": "res://assets/models/pairs/a1-homes/stable/stable_damaged_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/a1-homes/stable/stable_damaged_lod1.glb",
+      "lod1_begin_distance_m": 45,
+      "triangles_lod0": 14728,
+      "triangles_lod1": 9176,
+      "bounds_min": [
+        -7.003,
+        0,
+        -4.125
+      ],
+      "bounds_max": [
+        7.377,
+        8.64,
+        4.422
+      ],
+      "size": [
+        14.38,
+        8.64,
+        8.55
+      ],
+      "height": 8.64,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            1.55,
+            -3
+          ],
+          "size": [
+            12.5,
+            3.1,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -6,
+            1.55,
+            0
+          ],
+          "size": [
+            0.5,
+            3.1,
+            6.4
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            6,
+            1.55,
+            0
+          ],
+          "size": [
+            0.5,
+            3.1,
+            6.4
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -3.72,
+            1.45,
+            3
+          ],
+          "size": [
+            4.56,
+            2.9,
+            0.45
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            2.4,
+            0.5,
+            3
+          ],
+          "size": [
+            2.4,
+            1,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            4.8,
+            1.45,
+            3
+          ],
+          "size": [
+            2.4,
+            2.9,
+            0.45
+          ]
+        }
+      ]
+    },
+    "destroyed": {
+      "scene": "res://assets/models/pairs/a1-homes/stable/stable_destroyed.tscn",
+      "glb_lod0": "res://assets/models/pairs/a1-homes/stable/stable_destroyed_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/a1-homes/stable/stable_destroyed_lod1.glb",
+      "lod1_begin_distance_m": 45,
+      "triangles_lod0": 11170,
+      "triangles_lod1": 2338,
+      "bounds_min": [
+        -6.667,
+        0,
+        -3.387
+      ],
+      "bounds_max": [
+        7.502,
+        2.91,
+        4.333
+      ],
+      "size": [
+        14.17,
+        2.91,
+        7.72
+      ],
+      "height": 2.91,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            1.75,
+            0.62,
+            1
+          ],
+          "size": [
+            5.2,
+            1.25,
+            3.4
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -4.9,
+            0.9,
+            -2.2
+          ],
+          "size": [
+            2.4,
+            1.8,
+            1.8
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            4.7,
+            0.5,
+            1.7
+          ],
+          "size": [
+            2.3,
+            1,
+            2.7
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -6.35,
+            0.35,
+            1.4
+          ],
+          "size": [
+            1.2,
+            0.7,
+            2.4
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -159,3 +159,58 @@ Strips saved as `renders/<id>_continuity_strip.png` (4 quads side by side, 2560�
 Remaining weaknesses logged in `QWEN_NOTES.md` (LOD1 roofs slightly lighter/pinker from gltfpack
 colour averaging; destroyed wall stubs still broad panels due to frozen height field; farmhouse
 roof olive by palette). Round-3 tree committed + pushed per asset.
+
+---
+
+# Wave 2 — static buildings (Pair A, DeepSeek V4.1 Flash)
+
+Scope: new non-residential static buildings in the same a1-homes Medieval Village MegaKit / a1 palette
+language, each with 4 swap-in-place states (`under_construction`, `intact`, `damaged`, `destroyed`) +
+authored LOD1, box colliders, scenes, JSON metadata and the same 96-check validator suite.
+New shared code: `wave2_lib.mjs` (custom stone/timber/stall/roof-trim helpers + output emitter reusing
+`homes_lib.mjs` `setEnv`/`makeTint`/`kit`/`addCollapsedRoof`/`addRubblePile`), `wave2_registry.mjs`
+(asset descriptors; `validate_homes.mjs` now validates Wave 1 recipes + Wave 2 specs in one command).
+`homes_lib.mjs` only gained 3 additive exports (`setEnv`, `setTint`, `setBlockContext`); Wave 1 output
+is untouched (all six Wave 1 houses re-validated 576/576 without rebuilding).
+
+## Build 1 — `stable` (timber-framed livery stable, 12 × 6 m)
+
+Builder: `build_stable.mjs` (outputs layer-1 `assets/models/pairs/a1-homes/stable/` + Godot
+`aether/assets/models/pairs/a1-homes/stable/`). Roof `Roof_RoundTiles_6x12` rotY 90 (ridge along X),
+gables `Roof_Front_Brick6` at ±X, open 5-bay front (+Z): 4 stalls (Dutch half-doors, hay racks, troughs,
+saddles/blankets over partitions, bridles on back-wall pegs) + centre open entry bay (x −1.2..1.2);
+low fieldstone base (blocky 2-course base on back/sides + stone front plinth), board-and-batten upper
+walls, hayloft deck + bales, right-gable hayloft door with pent hood + projecting hoist beam/pulley/hay
+sling (x max 7.77), cart wheel, barrels, crate, hay bales, mounting block, lantern, bucket.
+
+| state | tris LOD0 / 15 000 | tris LOD1 | bounds |
+| :--- | ---: | ---: | :--- |
+| under_construction | 8670 | 3682 | [[-6.83,0,-4.12],[7.25,7.38,5.35]] |
+| intact | 14740 | 9180 | [[-7,0,-4.12],[7.77,8.64,4.6]] |
+| damaged | 14728 | 9176 | [[-7,0,-4.12],[7.38,8.64,4.42]] |
+| destroyed | 11170 | 2338 | [[-6.67,0,-3.39],[7.5,2.91,4.33]] |
+
+| Check | Result |
+| :--- | :--- |
+| `build_stable.mjs` | 4 states + LOD1 built, all ≤ 15 000, LOD1 < LOD0, min y = 0 |
+| `godot --headless --path aether --import` | exit 0, 8 `.glb.import` sidecars created |
+| `validate_homes.mjs` (full suite) | **PASS 672/672** (576 Wave 1 + 96 stable), 0 failed |
+| `verify-glb.mjs --profile vcol aether/assets/models/pairs/a1-homes/stable` | **8/8 PASS** |
+| `verify-png.mjs` new renders | 9/9 VALID (8 quads 1280×800 + strip 2560×400) |
+
+Renders (`renders/stable_<state>_<lod>_quad.png`, 8 files + `renders/stable_continuity_strip.png`):
+
+| asset | under | intact | damaged | destroyed | LOD1 (×4) | verdict |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| stable | PASS — stone base, posts, partial boards/partitions, roof skeleton + back-left tile patch, scaffold/ladder/stacks | PASS — long red-brown tile roof, 4 half-door stalls + open centre bay, hayloft door/hoist/hay sling on right gable, wheel/barrels/bales | PASS — ragged roof hole front-right with charred rafters, breached stall (hanging half-door, tipped trough, planks/hay/rubble/tiles), tilted post, snapped rope | PASS — ragged dark stone/board stubs (back-left tallest), 3 collapsed tiled roof planes leaning 26–30° on stubs/rubble, sooty graded rubble + ash, charred partition/trough/hoist beam/hay | PASS (silhouette + state cues read; LOD1 roof slightly lighter/pinker from gltfpack colour averaging, same as Wave 1) | **PASS** |
+
+Continuity: same 12 × 6 wall footprint, entry bay x −1.2..1.2 walkable in under/intact/damaged; roof hole
+(3.05, 5.35, 1.75) and breached stall bay (2.4, 1.05, 3.05) are the shared scorch epicentres in damaged
+and destroyed; collapse falls front-right, back-left stub survives. Full collapse-story numbers in
+`QWEN_NOTES.md` (Wave 2 addendum below).
+
+Known weaknesses (budget-limited): intact/damaged sit at ~14.7k (headroom 260/272 tris); LOD1 is ~9.2k
+(kit roof + gable survive simplification, less aggressive than Wave 1 LOD1s); gable plaster reads bright
+cream under the key light; roof front slope reads light red-brown in full sun (palette matches
+`house_gabled_town`); destroyed earth floor is a single flat box (dusty brown in the viewer); stall
+interiors are dark from the front so tack on the back wall is mostly an interior/iso detail.

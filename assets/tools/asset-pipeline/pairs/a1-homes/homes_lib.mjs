@@ -56,6 +56,24 @@ export function setPalette(overrides) {
 // deep copy of the defaults captured once at module load
 const BASE_DEFAULTS = JSON.parse(JSON.stringify(P));
 
+// ── Wave 2 static-building hooks (do not affect the Wave 1 buildState path) ─────────────────
+/** Set the shared palette / far-LOD flag / kit tint for a custom (Wave 2) builder. */
+export function setEnv({ palette = null, lod1 = false, tint = null } = {}) {
+  LOD1 = Boolean(lod1);
+  LOD.simple = LOD1;
+  SPEC = null;
+  STATS = null;
+  PROF = null;
+  CUR = null;
+  TINT = null;
+  setPalette(palette);
+  if (tint) TINT = tint;
+}
+/** Replace the kit colour-grade callback used by kit()/K() (Wave 2 builders). */
+export function setTint(fn) { TINT = fn; }
+/** Point the shared roof/trims context helpers (makeTint bleach, roofSurfaceY…) at one block. */
+export function setBlockContext(block) { setBlock(block); }
+
 // ── build context ────────────────────────────────────────────────────────────────────────────
 export let LOD1 = false;
 export let STATS = null;
