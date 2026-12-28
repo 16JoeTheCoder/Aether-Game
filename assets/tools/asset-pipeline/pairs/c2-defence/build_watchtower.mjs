@@ -10,7 +10,7 @@
 //   addLantern, addShield, addShield…), kitColor()/scorchAt() calls and the geometry builders below.
 // DO NOT EDIT (DeepSeek math): LAYOUT numbers, collider arrays, finalizeAsset call.
 import {
-  P, LOD1, setLod1, STATS, mark, finalizeAsset, addLathe, addDiamond, addStone, addStoneRing, addRubblePile, addFallenBeam,
+  P, LOD1, setLod1, STATS, mark, finalizeAsset, addLathe, addDiamond, addStone, addStoneRing, addRubblePile, addFallenBeam, addTileHeap,
   addLadder, addBanner, addLantern, addShield, addBarrel, addCrate, addSack, kitColor, scorchAt,
   ColourMesh, addBox, addBeam, addSpike, addBlob, addPoly, addMesh,
   hex, mixc, scalec, srgb8, clampc, hash3, rng, eulerBasis, applyBasis, vadd, vsub, vmul, vlen, vnorm, vcross, smooth, clamp01, vary, pick, DEG,
@@ -136,81 +136,111 @@ function addUpperStorey(mesh, rnd, tint, { panels = null, posts = true, beams = 
 
 /** Corbelled timber gallery ring at stoneH with railing; ladder gap on +Z at the ladder x. */
 function addGallery(mesh, rnd, { gap = true, skip = {}, charred = 0 } = {}) {
-  const y = stoneH;            // gallery floor top = upper storey floor
+  const y = stoneH;
   const out = half + L.galleryOut;
-  const w = (2 * half + 1.2) - (gap ? 0 : 0);
   const pc = charred > 0 ? mixc(P.timber, P.char, clamp01(charred * 0.7)) : P.timber;
-  // floor planks ring (0.14 thick, top at stoneH + 0.07)
-  const fy = y + 0.0;
-  const segs = [
-    { name: 'front_l', from: [-out, -0.0, out], to: [0.92, 0, out] },
-    { name: 'back', from: [-out, 0, -out], to: [out, 0, -out] },
-    { name: 'right', from: [out, 0, -out], to: [out, 0, out] },
-    { name: 'left', from: [-out, 0, -out], to: [-out, 0, out] },
+  const pcl = charred > 0 ? mixc(P.timberLight, P.char, clamp01(charred * 0.6)) : P.timberLight;
+  const pcD = charred > 0 ? mixc(P.timberDark, P.char, clamp01(charred)) : P.timberDark;
+  // deck: three staggered plank rows per side (alternating tones), ladder gap at front x 0.92..1.78
+  const rows = [
+    { k: 0, o: half + 0.10, w: 0.40 }, { k: 1, o: half + 0.40, w: 0.40 }, { k: 2, o: half + L.galleryOut - 0.09, w: 0.26 },
   ];
-  for (const s of segs) {
-    if (skip[s.name]) continue;
-    const len = Math.abs(s.to[0] - s.from[0]) + Math.abs(s.to[2] - s.from[2]) + 0.44;
-    if (s.name === 'front_l') {
-      const x1 = 0.92;
-      addBeam(mesh, { from: [-out - 0.22, fy, out], to: [x1, fy, out], width: 0.44, height: 0.14, bevel: 0.028, color: vary(pc, rnd, 0.06) });
-    } else if (s.name === 'front_r' && !gap) {
-      addBeam(mesh, { from: [1.78, fy, out], to: [out + 0.22, fy, out], width: 0.44, height: 0.14, bevel: 0.028, color: vary(pc, rnd, 0.06) });
-    } else if (s.name === 'back' || s.name === 'right' || s.name === 'left') {
-      addBeam(mesh, { from: s.from, to: s.to, width: 0.44, height: 0.14, bevel: 0.028, color: vary(pc, rnd, 0.06) });
-    }
-    void len;
-  }
-  if (gap) addBeam(mesh, { from: [1.78, fy, out], to: [out + 0.22, fy, out], width: 0.44, height: 0.14, bevel: 0.028, color: vary(pc, rnd, 0.06) });
-  // corbel brackets under the gallery
-  if (!LOD1) {
-    const cc = charred > 0 ? mixc(P.timberDark, P.char, clamp01(charred)) : P.timberDark;
-    for (const t of [-1.55, -0.75, 0.05, 0.85, 1.6]) {
-      addBeam(mesh, { from: [t, stoneH - 0.34, half + 0.02], to: [t, stoneH - 0.10, out - 0.04], width: 0.13, height: 0.15, bevel: 0.02, color: cc });
-      addBeam(mesh, { from: [t, stoneH - 0.34, -half - 0.02], to: [t, stoneH - 0.10, -out + 0.04], width: 0.13, height: 0.15, bevel: 0.02, color: cc });
-      addBeam(mesh, { from: [half + 0.02, stoneH - 0.34, t], to: [out - 0.04, stoneH - 0.10, t], width: 0.13, height: 0.15, bevel: 0.02, color: cc });
-      addBeam(mesh, { from: [-half - 0.02, stoneH - 0.34, t], to: [-out + 0.04, stoneH - 0.10, t], width: 0.13, height: 0.15, bevel: 0.02, color: cc });
-    }
-  }
-  // railing: posts + top/mid rails (front rail stops before the ladder gap)
-  const ry = y + 0.07;
-  const railTop = ry + 0.86, railMid = ry + 0.46;
-  const rc = vary(P.timberDark, rnd, 0.05);
-  const posts = [
-    [-out + 0.08, -out + 0.08], [out - 0.08, -out + 0.08], [-out + 0.08, out - 0.08], [out - 0.08, out - 0.08],
-    [0, -out + 0.08], [-out + 0.08, 0], [out - 0.08, 0],
-    [-out + 0.08, out - 0.08 - 0.0], [-0.55, out - 0.08], [0.85, out - 0.08],
+  const sides = [
+    { name: 'front', dx: 0, dz: 1, rotY: 0, segs: gap ? [[-out - 0.1, 0.92], [1.78, out + 0.1]] : [[-out - 0.1, out + 0.1]] },
+    { name: 'back', dx: 0, dz: -1, rotY: 180, segs: [[-out - 0.1, out + 0.1]] },
+    { name: 'right', dx: 1, dz: 0, rotY: 90, segs: [[-out - 0.1, out + 0.1]] },
+    { name: 'left', dx: -1, dz: 0, rotY: -90, segs: [[-out - 0.1, out + 0.1]] },
   ];
-  const postKeys = ['bl', 'br', 'fl', 'fr', 'backmid', 'leftmid', 'rightmid', 'frontL', 'front2', 'front3'];
-  posts.forEach(([px, pz], i) => {
-    if (skip[`post_${postKeys[i]}`] || skip[`post_${i}`]) return;
-    addBox(mesh, { center: [px, (ry + railTop + 0.08) / 2, pz], size: [0.10, railTop + 0.08 - ry, 0.10], bevel: 0.02, color: rc, edgeColor: scalec(rc, 1.2) });
+  for (const s of sides) {
+    const tx = s.dz, tz = -s.dx;
+    const skipDeck = s.name !== 'front' && skip[s.name];
+    let segs = s.segs;
+    if (s.name === 'front' && skip.front_l) segs = [[1.78, out + 0.1]];
+    if (!skipDeck) for (const r of rows) {
+      if (LOD1 && r.k !== 1) continue;
+      for (const [a0, a1] of segs) {
+        const len = a1 - a0, mid = (a0 + a1) / 2;
+        if (len < 0.15) continue;
+        const col = vary(r.k % 2 ? mixc(pcl, P.plankPale, 0.35) : pc, rnd, 0.07);
+        const cw = [s.dx * r.o + tx * mid, y - 0.005 + r.k * 0.006, s.dz * r.o + tz * mid];
+        addBox(mesh, { center: cw, size: LOD1 ? [len, 0.1, 0.46] : [len, 0.065, r.w], bevel: LOD1 ? 0 : 0.014, color: col, edgeColor: scalec(col, 1.16), basis: eulerBasis([0, s.rotY, 0]) });
+      }
+    }
+    if (!LOD1) {
+      // joists under the deck + diagonal support brackets + exposed plank ends
+      for (const po of [half + 0.13, out - 0.10]) {
+        addBox(mesh, { center: [s.dx * po, y - 0.085, s.dz * po], size: [2 * out + 0.12, 0.1, 0.09], bevel: 0, color: vary(pcD, rnd, 0.06), basis: eulerBasis([0, s.rotY, 0]) });
+      }
+      for (const sg of [-1, 1]) {
+        addBox(mesh, { center: [s.dx * out + tx * sg * (out - 0.02), y, s.dz * out + tz * sg * (out - 0.02)], size: [0.16, 0.075, 0.16], bevel: 0, color: vary(P.plankPale, rnd, 0.1), basis: eulerBasis([0, s.rotY, 0]) });
+      }
+      for (const t of [-1.55, -0.75, 0.05, 0.85, 1.6]) {
+        addBeam(mesh, { from: [s.dx === 0 ? t : s.dx * (half + 0.02), stoneH - 0.36, s.dz === 0 ? t : s.dz * (half + 0.02)], to: [s.dx === 0 ? t : s.dx * (out - 0.04), stoneH - 0.12, s.dz === 0 ? t : s.dz * (out - 0.04)], width: 0.12, height: 0.14, bevel: 0.02, color: pcD });
+      }
+    }
+  }
+  // railing: 10 posts (corner posts taller with caps), top + mid rails, balusters
+  const ry = y + 0.07, railTop = ry + 0.88, railMid = ry + 0.48;
+  const rc = vary(pcD, rnd, 0.05);
+  const railOff = out - 0.08;
+  const postList = [
+    ['bl', -railOff, -railOff], ['br', railOff, -railOff], ['fl', -railOff, railOff], ['fr', railOff, railOff],
+    ['backmid', 0, -railOff], ['leftmid', -railOff, 0], ['rightmid', railOff, 0],
+    ['frontL', -0.55, railOff], ['front2', 0.85, railOff], ['front3', 1.72, railOff],
+  ];
+  postList.forEach(([key, px, pz], i) => {
+    if (skip[`post_${key}`] || skip[`post_${i}`]) return;
+    const corner = key === 'bl' || key === 'br' || key === 'fl' || key === 'fr';
+    const top = railTop + (corner ? 0.16 : 0.04);
+    addBox(mesh, { center: [px, (ry + top) / 2, pz], size: [corner ? 0.12 : 0.095, top - ry, corner ? 0.12 : 0.095], bevel: LOD1 ? 0 : 0.018, color: corner ? rc : vary(pc, rnd, 0.07), edgeColor: scalec(rc, 1.22) });
+    if (!LOD1 && corner) addBox(mesh, { center: [px, top + 0.035, pz], size: [0.17, 0.07, 0.17], bevel: 0.016, color: rc, edgeColor: scalec(rc, 1.25) });
   });
   const rails = [
-    ['back', [-out + 0.08, 0, -out + 0.08], [out - 0.08, 0, -out + 0.08]],
-    ['left', [-out + 0.08, 0, -out + 0.08], [-out + 0.08, 0, out - 0.08]],
-    ['right', [out - 0.08, 0, -out + 0.08], [out - 0.08, 0, out - 0.08]],
-    ['frontA', [-out + 0.08, 0, out - 0.08], [0.85, 0, out - 0.08]],
-    ['frontB', [1.78, 0, out - 0.08], [out - 0.08, 0, out - 0.08]],
+    ['back', [-railOff, -railOff], [railOff, -railOff]],
+    ['left', [-railOff, -railOff], [-railOff, railOff]],
+    ['right', [railOff, -railOff], [railOff, railOff]],
+    ['frontA', [-railOff, railOff], [0.85, railOff]],
+    ['frontB', [1.78, railOff], [railOff, railOff]],
   ];
   for (const [name, a, b] of rails) {
     if (skip[`rail_${name}`]) continue;
-    const p0 = vadd(a, [0, railTop, 0]), p1 = vadd(b, [0, railTop, 0]);
-    addBeam(mesh, { from: p0, to: p1, width: 0.10, height: 0.085, bevel: 0.018, color: vary(rc, rnd, 0.05) });
-    if (!LOD1 && !skip[`railmid_${name}`]) addBeam(mesh, { from: vadd(a, [0, railMid, 0]), to: vadd(b, [0, railMid, 0]), width: 0.07, height: 0.07, bevel: 0.014, color: vary(rc, rnd, 0.05) });
+    addBeam(mesh, { from: [a[0], railTop, a[1]], to: [b[0], railTop, b[1]], width: 0.11, height: 0.09, bevel: 0.018, color: vary(rc, rnd, 0.05) });
+    if (!LOD1 && !skip[`railmid_${name}`]) {
+      addBeam(mesh, { from: [a[0], railMid, a[1]], to: [b[0], railMid, b[1]], width: 0.07, height: 0.075, bevel: 0.014, color: vary(rc, rnd, 0.05) });
+      const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+      const nb = Math.max(1, Math.floor(len / 0.72));
+      for (let bi = 1; bi <= nb; bi += 1) {
+        const t = bi / (nb + 1);
+        const bx = a[0] + (b[0] - a[0]) * t, bz = a[1] + (b[1] - a[1]) * t;
+        addBox(mesh, { center: [bx, (railMid + railTop) / 2, bz], size: [0.055, railTop - railMid, 0.055], bevel: 0, color: vary(pc, rnd, 0.08) });
+      }
+    }
   }
 }
 
-/** Roof: pack conical tiled roof (far LOD: 8-sided cone) + iron vane. */
+/** Roof: pack conical tiled roof (far LOD: 8-sided cone) + eave trim + iron vane. */
 function addRoof(mesh, rnd, tint, { hole = null, vane = true, charredVane = 0 } = {}) {
   if (LOD1) {
-    addLathe(mesh, { x: 0, y: wallTop, z: 0, sides: 8, phase: Math.PI / 8, profile: [[2.62, 0.0], [2.74, 0.16], [1.85, 1.9], [1.05, 3.55], [0.42, 5.2], [0.12, 6.0]], colFn: (band, i) => vary(i % 2 ? P.roofTile : P.roofTileDark, rnd, 0.08) });
+    addLathe(mesh, { x: 0, y: wallTop, z: 0, sides: 8, phase: Math.PI / 8, profile: [[2.62, 0.0], [2.74, 0.16], [1.85, 1.9], [1.05, 3.55], [0.42, 5.2], [0.12, 6.0]], colFn: (band, i) => vary(i % 2 ? mixc(P.roofTile, P.roofTileGrey, 0.42) : mixc(P.roofTileDark, P.roofTileGrey, 0.48), rnd, 0.12) });
   } else if (hole) {
-    addKitT(mesh, 'Roof_Tower_RoundTiles', { x: 0, y: wallTop, z: 0 }, tint, (c) => vlen(vsub(c, hole)) > 1.35 + hash3(c[0] * 3, c[1] * 3, c[2] * 3) * 0.45);
+    addKitT(mesh, 'Roof_Tower_RoundTiles', { x: 0, y: wallTop, z: 0 }, tint, (c) => vlen(vsub(c, hole)) > 1.15 + hash3(c[0] * 3, c[1] * 3, c[2] * 3) * 0.8);
+    // dark attic interior under the roof so the breach reads as a shadowed void, not the sky
+    const dark = mixc(P.soot, P.char, 0.45);
+    const oct = (r, yy, col) => { const pts = Array.from({ length: 8 }, (_, i) => { const a = (i / 8) * Math.PI * 2 + Math.PI / 8; return [Math.cos(a) * r, yy, Math.sin(a) * r]; }); for (let i = 0; i < 8; i += 1) { mesh.tri([0, yy, 0], pts[i], pts[(i + 1) % 8], col); mesh.tri([0, yy, 0], pts[(i + 1) % 8], pts[i], col); } };
+    oct(2.35, wallTop + 0.05, dark);
   } else {
     addKitT(mesh, 'Roof_Tower_RoundTiles', { x: 0, y: wallTop, z: 0 }, tint);
   }
-  if (vane && !hole) {
+  if (!LOD1 && !hole) {
+    // eave fascia ring + rafter tails under the roof overhang
+    addLathe(mesh, { x: 0, y: wallTop - 0.02, z: 0, sides: 16, profile: [[2.78, 0.0], [2.82, 0.05], [2.82, 0.12], [2.70, 0.14]], colFn: (b) => (b < 0 ? scalec(P.timberDark, 0.8) : b === 1 ? P.timberDark : scalec(P.roofTileDark, 0.85)), capTop: false, capBottom: false });
+    for (let i = 0; i < 8; i += 1) {
+      const a = (i / 8) * Math.PI * 2 + Math.PI / 8;
+      const cx = Math.cos(a), sz = Math.sin(a);
+      addBeam(mesh, { from: [cx * 1.95, wallTop + 0.08, sz * 1.95], to: [cx * 2.62, wallTop + 0.30, sz * 2.62], width: 0.09, height: 0.12, bevel: 0.016, color: vary(P.timberDark, rnd, 0.07), up: [0, 1, 0] });
+    }
+  }
+  if (vane) {
     const vc = charredVane > 0 ? mixc(P.iron, P.char, charredVane) : P.iron;
     const top = LOD1 ? wallTop + 6.0 : roofTop - 0.06;
     addBeam(mesh, { from: [0, top - 0.15, 0], to: [0, top + 1.05, 0], width: 0.06, height: 0.06, bevel: 0.012, color: vc });
@@ -221,24 +251,34 @@ function addRoof(mesh, rnd, tint, { hole = null, vane = true, charredVane = 0 } 
       addSpike(mesh, { at: [0.44, top + 0.86, 0], dir: [1, 0, 0], len: 0.2, r: 0.075, sides: 4, color: vc, tipColor: P.ironLight, phase: Math.PI / 4 });
       addPoly(mesh, [[-0.46, top + 0.86, 0], [-0.22, top + 0.86, 0], [-0.38, top + 1.02, 0], [-0.54, top + 1.02, 0]], vc, [0, 0, 1]);
       addPoly(mesh, [[-0.36, top + 0.86, 0], [-0.14, top + 0.86, 0], [-0.26, top + 0.63, 0], [-0.48, top + 0.63, 0]], vc, [0, 0, 1]);
+      // compass cross arms
+      addBeam(mesh, { from: [0, top + 0.62, 0], to: [0, top + 0.62, 0.38], width: 0.04, height: 0.04, bevel: 0.008, color: vc });
     }
   }
 }
-
 /** Banner hung outside the gallery on the +Z face (between door and roof). */
-function addTowerBanner(mesh, { tatter = 0, x = -0.55, y = 4.78, z = half + 0.50 } = {}) {
-  if (LOD1) { addBanner(mesh, { x, y, z, w: 0.95, h: 1.85, col: P.cloth, trim: P.clothGold, dark: P.clothDark, pole: false }); return; }
-  addBanner(mesh, { x, y, z, w: 0.95, h: 1.85, col: P.cloth, trim: P.clothGold, dark: P.clothDark, tatter, emblem: tatter < 0.3 });
+function addTowerBanner(mesh, { tatter = 0, x = -0.55, y = 5.02, z = half + 0.58 } = {}) {
+  if (LOD1) { addBanner(mesh, { x, y, z, w: 0.95, h: 1.5, col: P.cloth, trim: P.clothGold, dark: P.clothDark, pole: false }); return; }
+  addBanner(mesh, { x, y, z, w: 0.95, h: 1.5, col: P.cloth, trim: P.clothGold, dark: P.clothDark, tatter, emblem: tatter < 0.3 });
 }
 
 function addProps(mesh, rnd, tint) {
-  // barrel + crate + sack by the base (right of the door), wood pile at the back-left
+  // barrel + crate + sack by the base (right of the door)
   addBarrel(mesh, rnd, 1.86, half + 0.62, { rot: 0.3 });
   addCrate(mesh, rnd, 2.42, 0, half + 0.48, { s: 0.62, rotY: 14 });
   addSack(mesh, rnd, 2.46, 0.62, half + 0.5, { s: 0.36 });
   addShield(mesh, { x: -1.55, y: 1.62, z: half + 0.22, r: 0.40, col: P.clothBlue });
   addShield(mesh, { x: 1.62, y: 1.66, z: half + 0.22, r: 0.36, col: P.cloth });
   addLantern(mesh, 0.86, 1.98, half + 0.2, [0, 0, 1]);
+  if (!LOD1) {
+    // stacked firewood against the left wall + a small crate/coil at the back-left
+    for (let r = 0; r < 3; r += 1) for (let k = 0; k < 4 - (r % 2); k += 1) {
+      const c = vary(k % 2 ? P.timber : P.timberLight, rnd, 0.1);
+      addBox(mesh, { center: [-half - 0.34, 0.1 + r * 0.17, -0.75 + k * 0.22 + (r % 2) * 0.1], size: [0.5, 0.15, 0.19], bevel: 0.02, color: c, edgeColor: scalec(c, 1.18), basis: eulerBasis([0, (rnd() - 0.5) * 8, 0]) });
+    }
+    addCrate(mesh, rnd, -1.55, 0, -half - 0.62, { s: 0.54, rotY: -18 });
+    addSack(mesh, rnd, -1.05, 0.0, -half - 0.52, { s: 0.38, col: mixc(P.straw, P.timber, 0.25) });
+  }
   void tint;
 }
 
@@ -302,6 +342,23 @@ function buildUnderConstruction() {
     addBeam(mesh, { from, to, width: 0.11, height: 0.14, bevel: 0.018, color: vary(pc, rnd, 0.06) });
     if (i % 2 === 0) { const m = vadd(from, vmul(vsub(to, from), 0.5)); const p = [-sz, 0, cx]; addBeam(mesh, { from: vadd(m, vmul(p, 0.75)), to: vadd(m, vmul(p, -0.75)), width: 0.09, height: 0.1, bevel: 0.014, color: pc }); }
   }
+  if (!LOD1) {
+    // octagonal ring purlins tying the rafter cone together at two lifts
+    for (const frac of [0.32, 0.62]) {
+      const ringY = wallTop + (roofTop - 0.55 - wallTop) * frac;
+      const ringR = (half + 0.62) * (1 - frac * 0.86);
+      for (let i = 0; i < 8; i += 1) {
+        const a0 = (i / 8) * Math.PI * 2 + Math.PI / 8, a1 = ((i + 1) / 8) * Math.PI * 2 + Math.PI / 8;
+        addBeam(mesh, { from: [Math.cos(a0) * ringR, ringY, Math.sin(a0) * ringR], to: [Math.cos(a1) * ringR, ringY, Math.sin(a1) * ringR], width: 0.085, height: 0.1, bevel: 0.014, color: vary(P.timber, rnd, 0.06) });
+      }
+    }
+    // a few roof battens spanning adjacent rafters low on the visible front-right sector
+    for (let i = 0; i < 4; i += 1) {
+      const t = 0.14 + i * 0.1;
+      const rr = (half + 0.62) * (1 - t * 0.86), yy = wallTop + (roofTop - 0.55 - wallTop) * t;
+      addBeam(mesh, { from: [Math.cos(-0.1) * rr, yy, Math.sin(-0.1) * rr], to: [Math.cos(1.5) * rr, yy, Math.sin(1.5) * rr], width: 0.055, height: 0.055, bevel: 0.01, color: vary(P.plankPale, rnd, 0.08) });
+    }
+  }
   mark(mesh, 'roof skeleton');
   // scaffold along the front-right + material stacks
   const sc = vary(P.timberGrey, rnd, 0.06);
@@ -340,22 +397,40 @@ function buildDamaged() {
   const breach = [half + 0.1, stoneH + 0.7, 1.0]; // upper wall breach on the right-front bay
   const tint = kitColor((col, mat, c) => {
     const d = Math.min(vlen(vsub(c, hole)), vlen(vsub(c, breach)));
-    const k = 1 - smooth(1.0, 3.2, d);
-    return k > 0.01 ? mixc(col, mixc(P.char, P.soot, hash3(c[0] * 5, c[1] * 5, c[2] * 5)), k * 0.85) : col;
+    const k = 1 - smooth(0.9, 3.6, d);
+    let out = k > 0.01 ? mixc(col, mixc(P.char, P.soot, hash3(c[0] * 5, c[1] * 5, c[2] * 5)), k * 0.9) : col;
+    if (mat === 'MI_RoundTiles' && vlen(vsub(c, hole)) < 2.9) out = mixc(out, P.soot, 0.35);
+    return out;
   });
   addStoneBase(mesh, rnd, { extraSkip: (side, along, course) => side === 'right' && along > 0.35 && along < 1.7 && course >= 1, darken: 0.0 }); mark(mesh, 'stone base');
   addDoor(mesh, rnd, tint, { open: true, charred: 0.25 }); mark(mesh, 'door');
   addUpperStorey(mesh, rnd, tint, { panels: ['fl', 'fr', 'bl', 'br', 'l1', 'l2', 'r1'], charred: 0.25, brokenStuds: [[half, stoneH + 0.35, 0.55, 0.9], [half, stoneH + 0.45, 1.45, 1.1], [half, stoneH + 0.3, 2.6, 0.7]] });
   mark(mesh, 'upper storey');
   addGallery(mesh, rnd, { gap: true, charred: 0.3, skip: { rail_frontB: true, post_front3: true, post_fr: true, rail_right: true, railmid_right: true } }); mark(mesh, 'gallery');
-  addRoof(mesh, rnd, tint, { hole, vane: true, charredVane: 0.4 }); mark(mesh, 'roof');
+  addRoof(mesh, rnd, tint, { hole, vane: true, charredVane: 0.4 });
+  if (!LOD1) {
+    // charred rafters poking through the torn roof hole + ridge beam stub near the breach
+    const bc = () => mixc(vary(P.timberDark, rnd, 0.06), P.char, 0.72);
+    for (const [dx2, dz2, len2, ry] of [[0.35, 0.55, 1.0, -0.9], [0.55, -0.35, 0.9, 0.4], [0.2, 0.9, 0.85, 2.2], [0.45, 0.1, 1.1, 1.1]]) {
+      const from = [0.35, wallTop + 2.7, 0.35];
+      const to = [dx2 + Math.cos(ry) * 0.55, wallTop + 2.1 + len2 * 0.12, dz2 + Math.sin(ry) * 0.45];
+      addBeam(mesh, { from, to, width: 0.1, height: 0.13, bevel: 0.02, color: bc() });
+      addSpike(mesh, { at: to, dir: [Math.cos(ry) * 0.6, -0.5, Math.sin(ry) * 0.6], len: 0.26, r: 0.06, sides: 4, color: P.charMid });
+    }
+    // torn tile stubs around the hole lip
+    for (let i = 0; i < 5; i += 1) {
+      const a = 0.6 + i * 1.15;
+      addBox(mesh, { center: [hole[0] + Math.cos(a) * 1.35, hole[1] + 0.16 + Math.sin(a * 2) * 0.22, hole[2] + Math.sin(a) * 1.35], size: [0.34, 0.07, 0.3], bevel: 0.022, color: mixc(vary(P.roofTile, rnd, 0.12), P.soot, 0.45), basis: eulerBasis([(rnd() - 0.5) * 40, rnd() * 180, (rnd() - 0.5) * 40]) });
+    }
+  }
+  mark(mesh, 'roof');
   addTowerBanner(mesh, { tatter: 0.55 }); mark(mesh, 'banner');
   addProps(mesh, rnd, tint); mark(mesh, 'props');
   addLadder(mesh, { foot: [L.ladderX - 0.1, 0.02, half + 1.32], top: [L.ladderX, 2.72, half + 0.42], width: 0.56, broken: true });
   mark(mesh, 'ladder');
   // rubble + fallen tiles below the breach, charred rafters
-  addRubblePile(mesh, rnd, { cx: half + 0.75, cz: 1.0, rx: 1.0, rz: 1.35, count: 22, yMax: 0.55, big: 0.34, small: 0.12, darken: 0.45, tiles: 16 });
-  addRubblePile(mesh, rnd, { cx: 1.1, cz: 0.7, rx: 0.9, rz: 0.9, count: 10, yMax: 0.3, big: 0.26, small: 0.1, darken: 0.5, tiles: 8 });
+  addRubblePile(mesh, rnd, { cx: half + 0.75, cz: 1.0, rx: 1.0, rz: 1.35, count: 15, yMax: 0.55, big: 0.36, small: 0.12, darken: 0.45, tiles: 9, chips: 4 });
+  addRubblePile(mesh, rnd, { cx: 1.1, cz: 0.7, rx: 0.9, rz: 0.9, count: 6, yMax: 0.3, big: 0.28, small: 0.1, darken: 0.5, tiles: 4 });
   addFallenBeam(mesh, rnd, [half + 0.3, 0.1, 0.2], [half + 1.7, 0.45, -0.6], { darken: 0.6 });
   addFallenBeam(mesh, rnd, [half + 0.25, 0.08, 1.9], [half + 1.4, 0.16, 2.9], { darken: 0.55, w: 0.13, h: 0.14 });
   mark(mesh, 'rubble');
@@ -376,56 +451,83 @@ function buildDestroyed() {
   const mesh = new ColourMesh();
   const rnd = rng(304);
   const tint = kitColor((col, mat, c) => {
-    const k = 0.35 + 0.4 * hash3(c[0] * 2, c[1] * 2, c[2] * 2);
+    const k = 0.28 + 0.42 * hash3(c[0] * 2, c[1] * 2, c[2] * 2);
     return mixc(col, mixc(P.char, P.soot, hash3(c[0] * 5, c[1] * 5, c[2] * 5)), k);
   });
-  // jagged stone stump: courses 0..2 partial, a taller fragment at back-left
+  // jagged stone stump: courses 0..2 partial, taller broken corner fragment at back-left
   addStoneRing(mesh, rnd, {
-    sides: SIDES, y0: 0, courses: 5, courseH: 0.5, depth: 0.34, protrude: 0.05, blockMin: 0.95, blockMax: 1.45, wrap: 0.17, darken: 0.35,
+    sides: SIDES, y0: 0, courses: 3, courseH: 0.5, depth: 0.34, protrude: 0.05, blockMin: 0.95, blockMax: 1.45, wrap: 0.17, darken: 0.38, gap: 0.04, mossy: 0.08,
     skip: (side, along, course) => {
       if (course < 0) return false;
       if (side === 'front' && Math.abs(along) < 0.74) return true;
       const h = hash3(along * 1.7 + side.length, course * 2.3, side.charCodeAt(0));
-      if (course <= 1) return h < 0.18;
-      if (course === 2) return !(side === 'back' || (side === 'left' && along < 0.4)) || h < 0.3;
-      if (course === 3) return !(side === 'back' && along < 0.2) || h < 0.45;
-      return !(side === 'back' && along < -0.9) || h < 0.55;
+      if (course === 0) return h < 0.12;
+      if (course === 1) return h < 0.22 && !(side === 'back' || (side === 'left' && along < 0.6));
+      // course 2: only a broken back-left fragment remains
+      return !(side === 'back' && along < -0.35) || h < 0.5;
     },
   });
-  // interior rubble mound + charred floor
-  addBox(mesh, { center: [0.1, 0.05, 0.1], size: [3.3, 0.1, 3.3], bevel: 0, color: P.charMid, basis: eulerBasis([0, 6, 0]) });
+  // broken corner pillar fragment (two more jagged courses at back-left)
+  for (const [px, pz, yy, sx, sz] of [[-1.62, -1.62, 1.62, 0.72, 0.62], [-1.56, -1.60, 2.04, 0.58, 0.5], [-1.72, -1.5, 2.32, 0.36, 0.34]]) {
+    addStone(mesh, rnd, { center: [px, yy, pz], size: [sx, 0.44, sz], rotY: (rnd() - 0.5) * 8, tiltX: (rnd() - 0.5) * 8, tiltZ: (rnd() - 0.5) * 8, darken: 0.45 });
+  }
+  // loose rim stones / fallen cap blocks around the stump top
+  if (!LOD1) for (let i = 0; i < 7; i += 1) {
+    const a = (i / 7) * Math.PI * 2 + 0.5;
+    addStone(mesh, rnd, { center: [Math.cos(a) * 1.62, 1.38 + rnd() * 0.22, Math.sin(a) * 1.62], size: [0.52 + rnd() * 0.22, 0.3 + rnd() * 0.16, 0.42 + rnd() * 0.16], rotY: rnd() * 180, tiltX: (rnd() - 0.5) * 34, tiltZ: (rnd() - 0.5) * 34, darken: 0.42 });
+  }
+  // charred interior floor / ash bed
+  addBox(mesh, { center: [0.1, 0.04, 0.1], size: [2.15, 0.08, 2.15], bevel: 0, color: mixc(P.soot, P.char, 0.55), basis: eulerBasis([0, 6, 0]) });
+  if (!LOD1) for (const [px, pz, rot, len2] of [[-0.55, 0.45, 8, 1.5], [0.42, -0.5, -14, 1.3], [0.6, 0.65, 78, 1.1], [-0.65, -0.6, 96, 0.9]]) {
+    addBox(mesh, { center: [px, 0.115, pz], size: [len2, 0.055, 0.24], bevel: 0.012, color: mixc(vary(P.timberDark, rnd, 0.1), P.char, 0.55), basis: eulerBasis([0, rot, 0]) });
+  }
   mark(mesh, 'stone stump');
-  // broken charred framing on the stub
+  // broken charred framing standing on the stub
   const cc = mixc(P.timberDark, P.char, 0.55);
-  const stubs = [[-1.9, 2.5, -1.9, 1.3], [-1.9, 2.5, 1.85, 0.6], [1.9, 2.5, -1.9, 1.0], [1.9, 2.5, 0.2, 0.5], [-0.6, 2.5, -1.95, 0.8], [0.4, 2.5, -1.95, 0.45], [-1.95, 2.5, -0.5, 0.7]];
+  const stubs = [[-1.9, 2.3, -1.9, 1.25], [-1.9, 2.3, 1.85, 0.75], [1.9, 2.3, -1.9, 0.95], [1.9, 2.3, 0.2, 0.55], [-0.6, 2.3, -1.95, 0.85], [0.4, 2.3, -1.95, 0.5], [-1.95, 2.3, -0.5, 0.7], [1.2, 2.3, 1.9, 0.45]];
   for (const [sx, sy, sz, sh] of stubs) {
-    addBox(mesh, { center: [sx, sy + sh / 2, sz], size: [0.15, sh, 0.15], bevel: 0.022, color: vary(cc, rnd, 0.08), basis: eulerBasis([(rnd() - 0.5) * 22, 0, (rnd() - 0.5) * 22]) });
+    addBox(mesh, { center: [sx, sy + sh / 2, sz], size: [0.16, sh, 0.16], bevel: 0.024, color: vary(cc, rnd, 0.08), basis: eulerBasis([(rnd() - 0.5) * 22, 0, (rnd() - 0.5) * 22]) });
+    if (!LOD1) addSpike(mesh, { at: [sx, sy + sh, sz], dir: [(rnd() - 0.5) * 0.4, 1, (rnd() - 0.5) * 0.4], len: 0.22, r: 0.06, sides: 4, color: P.charMid });
   }
-  // fallen wall panels (flat on the ground, lying outside the stump)
-  addKitT(mesh, 'Wall_UnevenBrick_Straight', { x: -3.15, y: 0.16, z: 0.6, rotY: 14 }, tint);
-  mesh.tris.slice(-56).forEach(() => {}); // no-op; panel stays upright-leaning as a low wall stub outside
-  // fallen roof wedge: left half of the conical roof laid on the ground at the right-rear
+  // fallen upper-storey wall panel lying flat outside the stump (left side), not a standing billboard
   {
-    const temp = new ColourMesh();
-    addKitT(temp, 'Roof_Tower_RoundTiles', { x: 0, y: wallTop, z: 0 }, tint, (c) => c[0] > 0.95 && c[0] < 2.62 && c[1] < wallTop + 2.5 && c[2] > -1.25 && c[2] < 1.15);
-    // lay it down: a broken roof quarter lying beside the stump (stays within the tower's rubble field)
-    const B = eulerBasis([10, 118, -34]);
-    const src = [1.75, wallTop + 1.0, -0.05];
-    const dst = [2.85, 0.72, -1.45];
-    addMesh(mesh, temp, (p) => { const q = applyBasis(B, vsub(p, src)); return [dst[0] + q[0], Math.max(0.0, dst[1] + q[1]), dst[2] + q[2]]; });
+    const tmp = new ColourMesh();
+    addKitT(tmp, 'Wall_Plaster_Straight', { x: 0, y: 0, z: 0 }, tint);
+    const B = eulerBasis([-86, 10, 6]);
+    const T = [-2.1, 0.34, 1.05];
+    addMesh(mesh, tmp, (p) => { const q = applyBasis(B, p); return [T[0] + q[0], Math.max(0.04, T[1] + q[1] - 0.1), T[2] + q[2]]; });
   }
-  mark(mesh, 'roof wedge');
-  // wreckage: fallen ladder, broken banner, beam splinters, rubble field, crates
+  // collapsed conical roof: tiled sheet heap at the right-rear (matches collider 2) + spill
+  addTileHeap(mesh, rnd, { cx: 2.45, cz: -1.35, w: 2.0, d: 2.45, yaw: 116, rise: 0.86, yLow: 0.1, rows: 6, cols: 6, seed: 71, soot: 0.55, darken: 0.16 });
+  addTileHeap(mesh, rnd, { cx: -1.75, cz: 1.8, w: 1.25, d: 1.45, yaw: -32, rise: 0.42, yLow: 0.08, rows: 3, cols: 3, seed: 43, soot: 0.62 });
+  mark(mesh, 'roof heap');
+  // fallen rafters / king pole + bent weather vane lying on the debris
+  const rc = mixc(P.timber, P.char, 0.55);
+  addFallenBeam(mesh, rnd, [-0.4, 0.35, 0.9], [2.1, 1.15, -0.7], { w: 0.14, h: 0.16, color: rc });
+  addFallenBeam(mesh, rnd, [0.4, 0.2, -1.5], [2.5, 0.82, -2.1], { w: 0.12, h: 0.14, color: rc });
+  addFallenBeam(mesh, rnd, [1.3, 0.16, 0.2], [3.35, 0.5, -1.2], { w: 0.11, h: 0.14, color: mixc(P.timberDark, P.char, 0.6) });
+  addFallenBeam(mesh, rnd, [-1.9, 0.62, -1.35], [0.7, 0.2, -1.95], { w: 0.15, h: 0.17, color: rc });
+  addBeam(mesh, { from: [1.2, 0.1, -0.35], to: [3.15, 0.18, -1.85], width: 0.055, height: 0.055, bevel: 0.012, color: mixc(P.iron, P.char, 0.35) });
+  addSpike(mesh, { at: [3.15, 0.18, -1.85], dir: [0.78, 0.04, -0.6], len: 0.22, r: 0.07, sides: 4, color: mixc(P.iron, P.char, 0.3), tipColor: P.ironLight });
+  // wreckage: fallen ladder, broken banner, beams, crates, rubble fields
   addLadder(mesh, { foot: [2.9, 0.08, 1.6], top: [0.7, 0.22, 3.25], width: 0.52, broken: true, color: P.charMid });
   addBanner(mesh, { x: 1.6, y: 0.14, z: 3.1, rotY: 62, w: 0.95, h: 1.0, col: mixc(P.cloth, P.char, 0.45), trim: mixc(P.clothGold, P.char, 0.4), dark: P.clothDark, tatter: 0.8, emblem: false, clothOnly: true });
   addFallenBeam(mesh, rnd, [-0.6, 0.12, 2.35], [1.3, 0.3, 3.2], { darken: 0.65, w: 0.16, h: 0.16 });
   addFallenBeam(mesh, rnd, [-2.7, 0.1, -0.4], [-1.5, 0.22, 0.95], { darken: 0.6, w: 0.14, h: 0.15 });
   addFallenBeam(mesh, rnd, [0.3, 0.1, 0.7], [-0.9, 0.42, 1.2], { darken: 0.6, w: 0.13, h: 0.14 });
   addFallenBeam(mesh, rnd, [1.2, 0.08, -2.6], [2.6, 0.2, -2.1], { darken: 0.65, w: 0.15, h: 0.15 });
-  addRubblePile(mesh, rnd, { cx: 0.0, cz: 0.0, rx: 1.6, rz: 1.6, count: 34, yMax: 0.85, big: 0.42, small: 0.13, darken: 0.4, tiles: 26 });
-  addRubblePile(mesh, rnd, { cx: -1.9, cz: 2.1, rx: 1.1, rz: 1.0, count: 18, yMax: 0.4, big: 0.34, small: 0.11, darken: 0.35, tiles: 14 });
-  addRubblePile(mesh, rnd, { cx: 2.7, cz: 0.6, rx: 0.9, rz: 1.3, count: 16, yMax: 0.35, big: 0.3, small: 0.11, darken: 0.4, tiles: 10 });
-  if (!LOD1) { addStone(mesh, rnd, { center: [-2.55, 0.14, 1.9], size: [0.8, 0.3, 0.5], rotY: 25, darken: 0.3 }); addStone(mesh, rnd, { center: [2.45, 0.12, 2.55], size: [0.6, 0.26, 0.44], rotY: -40, darken: 0.35 }); }
+  // smashed crate planks + barrel staves
+  for (const [px, pz, rot, tl] of [[-2.3, 2.45, 28, 0.72], [-2.05, 2.72, -14, 0.62], [2.25, 2.35, 64, 0.58]]) {
+    addBox(mesh, { center: [px, 0.1, pz], size: [tl, 0.06, 0.2], bevel: 0.014, color: mixc(vary(P.timberLight, rnd, 0.1), P.char, 0.3), basis: eulerBasis([(rnd() - 0.5) * 12, rot, (rnd() - 0.5) * 10]) });
+  }
+  addRubblePile(mesh, rnd, { cx: 0.0, cz: 0.0, rx: 1.7, rz: 1.7, count: 34, yMax: 0.85, big: 0.44, small: 0.13, darken: 0.42, tiles: 22, chips: 8 });
+  addRubblePile(mesh, rnd, { cx: 0.05, cz: 0.05, rx: 0.95, rz: 0.95, count: 16, yMax: 0.55, big: 0.36, small: 0.11, darken: 0.5, tiles: 8, chips: 3, yBase: 0.06 });
+  addRubblePile(mesh, rnd, { cx: -1.9, cz: 2.1, rx: 1.1, rz: 1.0, count: 18, yMax: 0.42, big: 0.34, small: 0.11, darken: 0.38, tiles: 12, chips: 4 });
+  addRubblePile(mesh, rnd, { cx: 2.7, cz: 0.6, rx: 0.95, rz: 1.3, count: 16, yMax: 0.36, big: 0.3, small: 0.11, darken: 0.42, tiles: 12, chips: 4 });
+  if (!LOD1) {
+    addStone(mesh, rnd, { center: [-2.55, 0.14, 1.9], size: [0.8, 0.3, 0.5], rotY: 25, darken: 0.3 });
+    addStone(mesh, rnd, { center: [2.45, 0.12, 2.55], size: [0.6, 0.26, 0.44], rotY: -40, darken: 0.35 });
+  }
   mark(mesh, 'wreckage+rubble');
   return {
     mesh,
