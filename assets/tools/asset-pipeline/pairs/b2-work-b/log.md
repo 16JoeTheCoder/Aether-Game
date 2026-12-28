@@ -116,3 +116,94 @@ QWEN_NOTES.md has full collapse-story coordinates for the runtime transition pas
 - `market_stalls` destroyed cloth rags sit on the ground (`addClothAwning` y 0.05-0.09) - check for z-fighting with
   ash mounds in render.
 - Granary cupola pyramid is an `addSpike` 4-sided pyramid - stylised, could be tiled/hipped in polish.
+
+## Wave 2 (DeepSeek V4.1 Flash) — `windmill`, `sawmill`, `mine_cart` — 788/788 PASS, 20/20 renders + strips inspected
+
+Branch `pass2/b2-work-b`, new builders `build_windmill.mjs`, `build_sawmill.mjs`, `build_mine_cart.mjs`
+(+ shared `addLog`, `addDisc`, `addGear`, `addGrounded` appended to `lib_work.mjs`; no existing helper
+behaviour changed — the 3 Wave 1 builders were re-run and the 445 Wave 1 checks are unchanged).
+`validate_b.mjs` extended: windmill + sawmill (4-state buildings, 15000 budget, door/opening clearance)
+and mine_cart (prop branch: single `intact` state, 3000 budget, 1..2 colliders, `mine_cart.tscn` alias).
+Total check count: 445 Wave 1 + 146 windmill + 149 sawmill + 48 mine_cart = **788 checks, 0 failed**.
+
+| Step | Command | Result |
+| :--- | :--- | :--- |
+| lib_work helpers | appended `addLog`, `addDisc`, `addGear`, `addGrounded` | PASS (Wave 1 outputs byte-identical; validator 445 old checks PASS) |
+| windmill | `node .../build_windmill.mjs` | PASS after budget trim (damaged 15234 -> 13506 by dropping rung/joist/knee-bracket/baluster bevels; 3 visual rounds: fieldstone palette + weathered canvas, destroyed cap chunks laid flat as shallow domes, spare sail lattice laid flat on trestles in UC) |
+| sawmill | `node .../build_sawmill.mjs` | PASS first build (9.9-12.3k); 3 visual rounds: weathered pale-board/cut-wood palette + darker sawdust, ragged roof notch opened through the front eave, darker charred collapsed roof panels + rafter stubs, fallen blade moved to front-right rubble |
+| mine_cart | `node .../build_mine_cart.mjs` | PASS after trim 4038 -> 2510 (bevel-0 sleepers/rocks/straps/stiles/blocks, dropped flange discs, 2 planks/end) and LOD1 trim 1140 -> 794 (no hub caps/flanges/blobs in LOD1) |
+| validator | `node .../validate_b.mjs` | **PASS 788 / FAIL 0** (exit 0; 445 Wave 1 + 146 windmill + 149 sawmill + 48 mine_cart) |
+| GLB contract | `verify-glb.mjs --profile vcol windmill sawmill mine_cart` | **18 / 18 GLBs PASS** (14 windmill/sawmill = 2 x 4 states x LOD0/1; 2 mine_cart; white factor, roughness 0.8, metallic 0, zero textures/extensions) |
+| renders | `verify-png.mjs renders/{windmill,sawmill,mine_cart}_*_quad.png renders/*_continuity_strip.png` | **20 / 20 PNG VALID** (18 quads + 2 continuity strips) |
+| Godot import | `godot --headless --path aether --import` | PASS, `.import` sidecars generated for all 18 new GLBs |
+
+### Wave 2 final numbers (LOD0 / LOD1 tris, budgets 15000 / 15000 / 3000)
+
+| Asset | State | LOD0 | LOD1 | LOD1 % | Colliders | Height | Bounds XZ (m) |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: | :--- |
+| windmill | under_construction | 10654 | 3392 | 31.8% | 5 | 10.83 | x -3.12..3.54, z -2.94..3.87 |
+| windmill | intact | 12284 | 4224 | 34.4% | 5 | 13.86 | x -3.81..3.81, z -3.10..3.30 |
+| windmill | damaged | 13506 | 4080 | 30.2% | 5 | 13.86 | x -3.81..3.87, z -3.10..3.81 |
+| windmill | destroyed | 11654 | 2752 | 23.6% | 5 | 3.87 | x -4.46..3.63, z -3.30..3.74 |
+| sawmill | under_construction | 8290 | 2068 | 24.9% | 5 | 5.82 | x -5.39..5.98, z -3.15..3.15 |
+| sawmill | intact | 12284 | 3152 | 25.7% | 6 | 5.81 | x -5.39..5.39, z -3.15..3.78 |
+| sawmill | damaged | 10930 | 2682 | 24.5% | 6 | 5.82 | x -5.39..5.39, z -3.15..3.78 |
+| sawmill | destroyed | 10936 | 2866 | 26.2% | 6 | 2.19 | x -4.97..5.17, z -2.98..4.40 |
+| mine_cart | intact | 2510 | 794 | 31.6% | 2 | 1.68 | x -1.44..1.42, z -0.80..0.80 |
+
+Windmill footprint declared 7.62 x 6.40 m (sails overhang the 5.3 m tower base in the static 45 deg X
+pose: hub at (0, 10.05, +2.44), arm 4.35 m + 1.06 m lattice offset -> 7.62 m sweep, top 13.86 m).
+Sawmill footprint 10.78 x 6.93 m (roof caps x ±5.39, cart handles to z +3.78). Mine cart 2.86 x 1.60 m.
+Swap-in-place: both buildings overlap the intact XZ box 87-100% with centre shift <= 0.52 m.
+
+### Render inspection — PASS/FAIL (all 18 quads + 2 continuity strips opened)
+
+| Asset | LOD0 quads (UC / intact / damaged / destroyed) | LOD1 quads (UC / intact / damaged / destroyed) | Continuity strip |
+| :--- | :--- | :--- | :--- |
+| windmill | PASS / PASS / PASS / PASS | PASS / PASS / PASS / PASS | PASS (UC partial tower + 2 sail frames -> full 4-sail mill -> cap hole + tower breach + snapped sail -> stump + grounded cap shells + 2 fallen sails + gear) |
+| sawmill | PASS / PASS / PASS / PASS | PASS / PASS / PASS / PASS | PASS (5-post half frame + patch + scaffold -> full sawshed -> eave-notch roof hole + snapped post + broken bench + derailed carriage -> 3 grounded roof planes + charred stubs + scattered logs/planks) |
+| mine_cart | PASS (intact) | PASS (intact) | n/a (single-state prop) |
+
+### Peak-bar verdicts
+
+- **windmill — PASS.** Tapering 14-facet fieldstone tower with recessed mortar courses, 2-course 16-block
+  ashlar plinth ring, 22 protruding ashlar accents, octagonal timber gallery (8 posts/rails/joists/braces),
+  conical tiled cap with 4 tile-course ledges + weathervane, iron windshaft hub, 4 lattice/canvas sails
+  (5 bays + patch + torn bays), arched door + 4 windows, millstones/sacks/barrels/ladder. UC = partial
+  tower (ragged top + infill) + cap rib frame + 2 unclothed sails + flat spare lattice on trestles +
+  side scaffold. Damaged = cap hole on +X flank + 6 charred ribs + tower breach front-right + soot,
+  snapped 315 deg sail with dangling rungs + grounded outer half, torn cloth, open door, broken rail,
+  fallen ladder, grain spill, rubble. Destroyed = ragged thick-walled stump (2.0-3.9 m) with infill +
+  tumbled blocks, ruined charred door frame + fallen door leaf, 6 gallery post stubs + fallen deck
+  planks, 3 shallow grounded cap shell chunks (no standing wing), eave segments, charred rafters,
+  toothed brake gear + broken hub + windshaft, 2 grounded lattice sails + stub, burst sacks + ash +
+  graded sooty rubble. Weakness: sail cloth still fairly pale in the studio key; cap shell chunk
+  inner face reads salmon in back light; LOD1 sails are plain boards.
+- **sawmill — PASS.** 6 heavy posts on ashlar footings, gabled planked roof (7 rafter pairs, 6 purlins,
+  ridge, kingposts, knee braces, bargeboards, 6 rows/slope + 9 ridge caps + moss) in weathered red-brown
+  planks; belt-driven saw rig (toothed blade, hood guard, arbor pulley, line shaft + big pulley + belt,
+  riving knife, outfeed board); iron rails on 8 sleepers + flanged-wheel carriage clamping a 2.9 m log;
+  6-log stack on skids; 4-layer plank stack; 3 sawdust mounds; tool rack (crosscut + frame saws, mallet,
+  axe, pegs); hand cart with log + boards; barrel/crate/sacks; sawhorse + peavey. UC = 5 posts, half
+  frame, 4 purlins, patch on back-left slope, half rails, bench frame, leaning blade, stacks, scaffold
+  + ladder. Damaged = ragged notch through the front-right roof + charred rafters/purlins + scorch,
+  snapped front-right post (stub + leaning upper piece), broken bench leg + drooping top planks +
+  fallen guard, derailed carriage + dropped log, toppled log stack, slipped plank stack + 5 boards,
+  half-collapsed tool rack, rubble/ash. Destroyed = 5 footings + 1 toppled, 5 charred post stubs +
+  fallen column, 3 grounded collapsed planked roof planes with charred undersides/rafters + rafter
+  stubs, fallen ridge/rafters/purlins, smashed bench + legs, saw blade lying flat, big pulley on ground,
+  tossed carriage bunks/wheels, 2 logs left + 6 rolled, 9 strewn planks, collapsed tool rack, overturned
+  cart, burst sacks/barrel, ash + graded sooty rubble. Weakness: pale cut boards still bright on the
+  key-lit side; collapsed roof panels read a little flat in the back view; LOD1 shows the damaged roof
+  without the notch (silhouette kept by frame/posts).
+- **mine_cart — PASS (prop).** Single `intact` state: 5 sleepers, 2 iron rails, 6 graded ballast stones
+  + dark gravel base, 4 solid iron-tyred wheels with hubs + hub spikes, 2 axles + blocks, 4 chassis
+  beams, 1.5 x 0.9 m plank tub (3 flared side boards + 2 end boards), 4 iron corner stiles, 4 side straps
+  + 4 end straps + 8 bolts, 2 draw hooks with coupling rings, dark ore bed + 6 ore rocks, 10 fanning
+  aether crystals (cyan / violet / blue, hero crystal to 1.68 m) + 3 ground shards. 2510 / 794 tris
+  (budget 3000), 2 box colliders, `mine_cart.tscn` alias emitted (Godot + layer-1). Weakness: vertex
+  colours cannot self-illuminate — crystals read bright cyan/violet but rely on scene lighting; tub
+  planks still light tan in direct key; LOD1 crystals are 4-sided.
+
+Remaining risks: none blocking. LOD1 is coarse by design (plain boxes, no bevels). docs (collapse
+stories + epicentres) are in `QWEN_NOTES.md` / `decision.md` addendum.

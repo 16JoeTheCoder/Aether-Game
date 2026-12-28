@@ -136,3 +136,56 @@ Wave 2 (windmill, watermill, sawmill, lumber yard, fishing dock, crane, mine car
 `lib_work.mjs` helpers (`addClothAwning`, `addValance`, `addSack`, `addBarrel`, `addCrate`,
 `addRubblePile`, `addScaffold`, `addLadder`, `addFallenRoofPanel`, `addMasonryStub`, `addKitLod`,
 `writeAsset`).
+
+## 6. Wave 2 addendum (DeepSeek V4.1 Flash) — `windmill`, `sawmill`, `mine_cart`
+
+Added 3 assets with the same pipeline contract (one vcol mesh/material per state, white baseColorFactor,
+roughness 0.8, metallic 0, zero textures, `gltfpack -noq -kn -km -si 1.0`, `.tscn` with `visibility_range_begin
+= 45.0` + box colliders, metadata JSON, layer-1 + Godot copies, `.import` sidecars). New shared helpers in
+`lib_work.mjs` (`addLog`, `addDisc`, `addGear`, `addGrounded`) are additive only — Wave 1 builders re-run to
+identical geometry and the Wave 1 445 checks are unchanged. `validate_b.mjs` now also has a `prop` branch
+(single `intact` state, 3000 budget, 1..2 colliders, `<id>.tscn` alias). Validator: **788/788 PASS**.
+
+| Asset | Kind | under_construction | intact | damaged | destroyed | LOD1 % |
+| :--- | :--- | ---: | ---: | ---: | ---: | :--- |
+| windmill | building (4 states) | 10654 / 3392 | 12284 / 4224 | 13506 / 4080 | 11654 / 2752 | 23.6-34.4% |
+| sawmill | building (4 states) | 8290 / 2068 | 12284 / 3152 | 10930 / 2682 | 10936 / 2866 | 24.5-26.2% |
+| mine_cart | prop (1 state) | - | 2510 / 794 | - | - | 31.6% |
+
+- **windmill:** 14-facet tapering fieldstone tower (r 2.30 -> 1.58, y 0.36..8.90) on a 2-course 16-block
+  ashlar plinth ring (r 2.52, door gap at front), octagonal timber gallery at y 4.56 (r 2.86), conical
+  tiled cap (y 8.98..11.10) with 4 tile-course ledges + finial + weathervane, iron hub at (0, 10.05, 2.44)
+  driving 4 lattice/canvas sails at 45/135/225/315 deg (arm 4.35 m + 1.06 m lattice offset; static X pose
+  sweeps 7.62 m wide x 13.86 m tall, **overhangs the tower base** — declared footprint 7.62 x 6.40 m).
+  Arch door +Z with stone jambs/arch + 2 steps; 4 windows at (ang deg from +Z toward +X, y): (46, 3.15),
+  (-58, 6.45), (150, 6.60), (92, 7.25). Props: millstone pallet (-1.95, 2.2) + leaning millstone
+  (-1.32, 2.02), 4 sacks, 2 barrels, crate, grain mounds, ladder (2.62, 2.95) -> (1.98, 4.64, 2.08).
+  Colliders 5 (tower base 3.3^2, upper 2.7^2, millstone pallet, sack/barrel cluster, ladder); door bay
+  x ±0.46, z 2.0..2.75 kept clear. Destroyed bounds x -4.46..3.63, z -3.30..3.74, h 3.87.
+- **sawmill:** open-sided timber sawshed, posts x -4.6/0/+4.6, z ±2.4 on ashlar footings (top y 0.46);
+  plates y 3.46, ties y 3.40, ridge y 5.50, 7 rafter pairs (x -4.95..4.95), 6 purlins, 6-row planked roof
+  at SIGMA slope 3.52 -> 5.62 over z ±3.04 (weathered red-brown planks, 9 ridge caps, moss, bargeboards
+  x ±5.06). Saw bench top 0.98 (x -0.95..2.05, z -0.08..1.08, slot z 0.44..0.60), toothed blade centre
+  (0.95, 1.40, 0.52) R 0.54, hood guard, arbor pulley (0.95, 1.40, -0.05), line shaft y 3.02 z -0.62,
+  big drive pulley (0.95, 3.02, -0.62) R 0.42 + 2 belt runs. Rails z -1.38/-0.72, x -3.55..3.65, 8
+  sleepers; carriage x 1.55, wheels y 0.334, log centre (1.55, 0.745, -1.05) 2.9 x 0.54 m. 6-log stack
+  on skids (x -4.35/-2.45, z -0.95), 4-layer plank stack (x 3.5, z 0.86..2.0), 3 sawdust mounds, tool rack
+  on z -2.35 (x -3.95..-2.05, y 1.55..2.65), hand cart at (-3.72, z 2.02) handles to z 3.78, sawhorse
+  (-2.35, 0.35), barrel (4.35,-2.05), crate (-0.75,2.05), sacks (4.25,-1.35)/(4.38,-0.72), loose log
+  (-1.9, 2.62). Open front-right bay x 0.35..3.65, z 2.25..2.9 kept free of colliders (intact + damaged);
+  colliders 6 intact / 6 damaged / 5 UC / 6 destroyed. Destroyed bounds x -4.97..5.17, z -2.98..4.40, h 2.19.
+- **mine_cart:** static prop, single `intact` state (no swap states). Track along X: 5 sleepers (x -1.14..
+  1.14), rails z ±0.42 x ±1.31 (top y 0.175), 6 ballast stones + gravel bed; cart centred x 0.05: wheels
+  (x -0.31/0.41, y 0.365, z ±0.42, R 0.19), chassis, 1.5 x 0.9 m tub (3 flared side boards + 2 end boards,
+  top rim ~y 1.06-1.10), iron stiles/straps/bolts, draw hooks at x ±0.93 y 0.5; ore bed + 6 rocks + 10
+  aether crystals (Cyan `#0c6f8c/#22c9e6/#8ff4ff/#e8ffff`, Violet `#3d2470/#7350d8/#b79bff/#f0e8ff`,
+  Blue `#1c3f8f/#3d7bff/#9fc2ff/#e9f2ff`), hero crystal (0.0, 0.82) -> 1.68 m; 3 crystal shards spilled on
+  ballast at (-1.02, 0.10, 0.60), (-0.72, 0.10, 0.68), (0.95, 0.11, -0.66). One mesh/material, 2 box
+  colliders (cart body [0.05, 0.62, 0] 1.76 x 1.24 x 1.08; track bed [0, 0.10, 0] 2.64 x 0.20 x 1.30),
+  `mine_cart_intact.tscn` + top-level `mine_cart.tscn` alias (Godot + layer-1), `mine_cart_intact_lod0/1.glb`.
+  LOD1 = 794 tris (31.6%). Bounds 2.86 x 1.60 m, height 1.68 m.
+
+Remaining weaknesses: windmill/sawmill sail cloth / pale cut boards still bright under the studio key
+(vertex colours, no textures); mine_cart crystals cannot self-illuminate in a vcol-only contract (bright
+cyan/violet albedo only); LOD1s are plain boxes/boards by design. Full collapse-story coordinates for the
+runtime transition pass are in `QWEN_NOTES.md` (Wave 2 section).

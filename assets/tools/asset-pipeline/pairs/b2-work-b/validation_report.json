@@ -289,6 +289,228 @@
           "material_roughness": 0.8
         }
       }
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "passed": 146,
+      "failed": 0,
+      "states": {
+        "under_construction": {
+          "tris_lod0": 10654,
+          "tris_lod1": 3392,
+          "colliders": 5,
+          "height": 10.83,
+          "size": [
+            6.66,
+            10.83,
+            6.81
+          ],
+          "bounds_min": [
+            -3.12,
+            0,
+            -2.94
+          ],
+          "bounds_max": [
+            3.54,
+            10.83,
+            3.87
+          ],
+          "material_roughness": 0.8
+        },
+        "intact": {
+          "tris_lod0": 12284,
+          "tris_lod1": 4224,
+          "colliders": 5,
+          "height": 13.86,
+          "size": [
+            7.62,
+            13.86,
+            6.4
+          ],
+          "bounds_min": [
+            -3.81,
+            0,
+            -3.1
+          ],
+          "bounds_max": [
+            3.81,
+            13.86,
+            3.3
+          ],
+          "material_roughness": 0.8
+        },
+        "damaged": {
+          "tris_lod0": 13506,
+          "tris_lod1": 4080,
+          "colliders": 5,
+          "height": 13.86,
+          "size": [
+            7.68,
+            13.86,
+            6.91
+          ],
+          "bounds_min": [
+            -3.81,
+            0,
+            -3.1
+          ],
+          "bounds_max": [
+            3.87,
+            13.86,
+            3.81
+          ],
+          "material_roughness": 0.8
+        },
+        "destroyed": {
+          "tris_lod0": 11654,
+          "tris_lod1": 2752,
+          "colliders": 5,
+          "height": 3.87,
+          "size": [
+            8.09,
+            3.87,
+            7.04
+          ],
+          "bounds_min": [
+            -4.46,
+            0,
+            -3.3
+          ],
+          "bounds_max": [
+            3.63,
+            3.87,
+            3.74
+          ],
+          "material_roughness": 0.8
+        }
+      }
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "passed": 149,
+      "failed": 0,
+      "states": {
+        "under_construction": {
+          "tris_lod0": 8290,
+          "tris_lod1": 2068,
+          "colliders": 5,
+          "height": 5.82,
+          "size": [
+            11.37,
+            5.82,
+            6.3
+          ],
+          "bounds_min": [
+            -5.39,
+            0,
+            -3.15
+          ],
+          "bounds_max": [
+            5.98,
+            5.82,
+            3.15
+          ],
+          "material_roughness": 0.8
+        },
+        "intact": {
+          "tris_lod0": 12284,
+          "tris_lod1": 3152,
+          "colliders": 6,
+          "height": 5.81,
+          "size": [
+            10.78,
+            5.81,
+            6.93
+          ],
+          "bounds_min": [
+            -5.39,
+            0,
+            -3.15
+          ],
+          "bounds_max": [
+            5.39,
+            5.81,
+            3.78
+          ],
+          "material_roughness": 0.8
+        },
+        "damaged": {
+          "tris_lod0": 10930,
+          "tris_lod1": 2682,
+          "colliders": 6,
+          "height": 5.82,
+          "size": [
+            10.78,
+            5.82,
+            6.93
+          ],
+          "bounds_min": [
+            -5.39,
+            0,
+            -3.15
+          ],
+          "bounds_max": [
+            5.39,
+            5.82,
+            3.78
+          ],
+          "material_roughness": 0.8
+        },
+        "destroyed": {
+          "tris_lod0": 10936,
+          "tris_lod1": 2866,
+          "colliders": 6,
+          "height": 2.19,
+          "size": [
+            10.14,
+            2.19,
+            7.38
+          ],
+          "bounds_min": [
+            -4.97,
+            0,
+            -2.98
+          ],
+          "bounds_max": [
+            5.17,
+            2.19,
+            4.4
+          ],
+          "material_roughness": 0.8
+        }
+      }
+    },
+    {
+      "asset": "mine_cart",
+      "ok": true,
+      "passed": 48,
+      "failed": 0,
+      "states": {
+        "intact": {
+          "tris_lod0": 2510,
+          "tris_lod1": 794,
+          "colliders": 2,
+          "height": 1.68,
+          "size": [
+            2.86,
+            1.68,
+            1.6
+          ],
+          "bounds_min": [
+            -1.44,
+            0,
+            -0.8
+          ],
+          "bounds_max": [
+            1.42,
+            1.68,
+            0.8
+          ],
+          "material_roughness": 0.8
+        }
+      }
     }
   ],
   "checks": [
@@ -335,7 +557,7 @@
     {
       "asset": "workshop",
       "ok": true,
-      "msg": "workshop: top-level colliders array referencing the intact state (6)"
+      "msg": "workshop: top-level colliders array referencing the intact state (6, 3..8)"
     },
     {
       "asset": "workshop",
@@ -1075,7 +1297,7 @@
     {
       "asset": "market_stalls",
       "ok": true,
-      "msg": "market_stalls: top-level colliders array referencing the intact state (6)"
+      "msg": "market_stalls: top-level colliders array referencing the intact state (6, 3..8)"
     },
     {
       "asset": "market_stalls",
@@ -1805,7 +2027,7 @@
     {
       "asset": "granary",
       "ok": true,
-      "msg": "granary: top-level colliders array referencing the intact state (7)"
+      "msg": "granary: top-level colliders array referencing the intact state (7, 3..8)"
     },
     {
       "asset": "granary",
@@ -2516,12 +2738,1727 @@
       "asset": "granary",
       "ok": true,
       "msg": "granary: material documented in metadata"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill: metadata json exists"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill: layer-1 metadata copy exists"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill: asset_id"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill: kind = building"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill: footprint width/depth"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill: door_direction '+Z'"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill: region_tag"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill: lod block (far_lod_begin_distance_m)"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill: top-level colliders array referencing the intact state (5, 3..8)"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill: all 4 states present in metadata"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_under_construction_lod0: verify-glb vcol profile (0 error(s)) "
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_under_construction_lod0: no glTF extensions ()"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_under_construction_lod1: verify-glb vcol profile (0 error(s)) "
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_under_construction_lod1: no glTF extensions ()"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_under_construction: layer-1 GLB copies exist"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_under_construction: layer-1 tscn copy exists"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_under_construction_lod0: one mesh, one primitive (1/1)"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_under_construction_lod1: one mesh, one primitive (1/1)"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_under_construction: one shared material per state (1/1)"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_under_construction_lod0: matte material roughness 0.8 in 0.68..0.85, metallic 0"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_under_construction_lod0: white baseColorFactor (vertex colours carry albedo)"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_under_construction_lod0: 10654 tris <= 15000"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_under_construction_lod0: not an empty/placeholder state (10654 tris >= 3500)"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_under_construction_lod1: far LOD 3392 tris < 45% of LOD0 (10654)"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_under_construction_lod0: pivot on ground (min y 0.000)"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_under_construction_lod1: pivot on ground (min y 0.000)"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_under_construction: LOD1 height roughly matches LOD0 (10.83 vs 10.83)"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_under_construction: metadata triangle counts match GLBs (10654/3392 vs 10654/3392)"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_under_construction: metadata height 10.83 / size match GLB bounds"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_under_construction: metadata res:// paths"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_under_construction.tscn exists"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_under_construction.tscn: references LOD0 + LOD1 GLBs"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_under_construction.tscn: LOD1 visibility_range_begin = 45.0"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_under_construction.tscn: has StaticBody3D"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_under_construction.tscn: 5 BoxShape3D box colliders (3..8)"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_under_construction: tscn colliders (5) == metadata colliders (5)"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_under_construction: collider entry is a positive box [0,2.5,0]"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_under_construction: collider entry is a positive box [3,2.5,0]"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_under_construction: collider entry is a positive box [1.7,0.55,-2.5]"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_under_construction: collider entry is a positive box [-1.9,0.4,-1.1]"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_under_construction: collider entry is a positive box [1.6,0.5,2.45]"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_intact_lod0: verify-glb vcol profile (0 error(s)) "
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_intact_lod0: no glTF extensions ()"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_intact_lod1: verify-glb vcol profile (0 error(s)) "
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_intact_lod1: no glTF extensions ()"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_intact: layer-1 GLB copies exist"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_intact: layer-1 tscn copy exists"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_intact_lod0: one mesh, one primitive (1/1)"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_intact_lod1: one mesh, one primitive (1/1)"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_intact: one shared material per state (1/1)"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_intact_lod0: matte material roughness 0.8 in 0.68..0.85, metallic 0"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_intact_lod0: white baseColorFactor (vertex colours carry albedo)"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_intact_lod0: 12284 tris <= 15000"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_intact_lod0: not an empty/placeholder state (12284 tris >= 3500)"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_intact_lod1: far LOD 4224 tris < 45% of LOD0 (12284)"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_intact_lod0: pivot on ground (min y 0.000)"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_intact_lod1: pivot on ground (min y 0.000)"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_intact: LOD1 height roughly matches LOD0 (13.86 vs 13.86)"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_intact: metadata triangle counts match GLBs (12284/4224 vs 12284/4224)"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_intact: metadata height 13.86 / size match GLB bounds"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_intact: metadata res:// paths"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_intact: swap-in-place footprint overlaps intact (100% x, 100% z)"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_intact: footprint centre within 0.6 m of intact (dx 0.00, dz 0.00)"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_intact.tscn exists"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_intact.tscn: references LOD0 + LOD1 GLBs"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_intact.tscn: LOD1 visibility_range_begin = 45.0"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_intact.tscn: has StaticBody3D"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_intact.tscn: 5 BoxShape3D box colliders (3..8)"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_intact: tscn colliders (5) == metadata colliders (5)"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_intact: collider entry is a positive box [0,2.35,0]"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_intact: collider entry is a positive box [0,6.85,0]"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_intact: collider entry is a positive box [-1.7,0.55,2.25]"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_intact: collider entry is a positive box [1.95,0.65,2.1]"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_intact: collider entry is a positive box [2.75,2.4,2.4]"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_intact: door/customer opening free of colliders (0 blocker(s), arched door bay on +Z between the stone jambs)"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_damaged_lod0: verify-glb vcol profile (0 error(s)) "
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_damaged_lod0: no glTF extensions ()"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_damaged_lod1: verify-glb vcol profile (0 error(s)) "
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_damaged_lod1: no glTF extensions ()"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_damaged: layer-1 GLB copies exist"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_damaged: layer-1 tscn copy exists"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_damaged_lod0: one mesh, one primitive (1/1)"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_damaged_lod1: one mesh, one primitive (1/1)"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_damaged: one shared material per state (1/1)"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_damaged_lod0: matte material roughness 0.8 in 0.68..0.85, metallic 0"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_damaged_lod0: white baseColorFactor (vertex colours carry albedo)"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_damaged_lod0: 13506 tris <= 15000"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_damaged_lod0: not an empty/placeholder state (13506 tris >= 3500)"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_damaged_lod1: far LOD 4080 tris < 45% of LOD0 (13506)"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_damaged_lod0: pivot on ground (min y 0.000)"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_damaged_lod1: pivot on ground (min y 0.000)"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_damaged: LOD1 height roughly matches LOD0 (13.86 vs 13.86)"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_damaged: metadata triangle counts match GLBs (13506/4080 vs 13506/4080)"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_damaged: metadata height 13.86 / size match GLB bounds"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_damaged: metadata res:// paths"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_damaged: swap-in-place footprint overlaps intact (100% x, 100% z)"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_damaged: footprint centre within 0.6 m of intact (dx 0.03, dz 0.25)"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_damaged.tscn exists"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_damaged.tscn: references LOD0 + LOD1 GLBs"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_damaged.tscn: LOD1 visibility_range_begin = 45.0"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_damaged.tscn: has StaticBody3D"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_damaged.tscn: 5 BoxShape3D box colliders (3..8)"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_damaged: tscn colliders (5) == metadata colliders (5)"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_damaged: collider entry is a positive box [0,2.35,0]"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_damaged: collider entry is a positive box [0,6.85,0]"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_damaged: collider entry is a positive box [-1.7,0.55,2.25]"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_damaged: collider entry is a positive box [1.95,0.65,2.15]"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_damaged: collider entry is a positive box [2.65,0.35,0.85]"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_damaged: door/customer opening free of colliders (0 blocker(s), arched door bay on +Z between the stone jambs)"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_destroyed_lod0: verify-glb vcol profile (0 error(s)) "
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_destroyed_lod0: no glTF extensions ()"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_destroyed_lod1: verify-glb vcol profile (0 error(s)) "
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_destroyed_lod1: no glTF extensions ()"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_destroyed: layer-1 GLB copies exist"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_destroyed: layer-1 tscn copy exists"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_destroyed_lod0: one mesh, one primitive (1/1)"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_destroyed_lod1: one mesh, one primitive (1/1)"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_destroyed: one shared material per state (1/1)"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_destroyed_lod0: matte material roughness 0.8 in 0.68..0.85, metallic 0"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_destroyed_lod0: white baseColorFactor (vertex colours carry albedo)"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_destroyed_lod0: 11654 tris <= 15000"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_destroyed_lod0: not an empty/placeholder state (11654 tris >= 3500)"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_destroyed_lod1: far LOD 2752 tris < 45% of LOD0 (11654)"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_destroyed_lod0: pivot on ground (min y 0.000)"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_destroyed_lod1: pivot on ground (min y 0.000)"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_destroyed: LOD1 height roughly matches LOD0 (3.87 vs 3.87)"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_destroyed: metadata triangle counts match GLBs (11654/2752 vs 11654/2752)"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_destroyed: metadata height 3.87 / size match GLB bounds"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_destroyed: metadata res:// paths"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_destroyed: swap-in-place footprint overlaps intact (98% x, 100% z)"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_destroyed: footprint centre within 0.6 m of intact (dx -0.42, dz 0.12)"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_destroyed.tscn exists"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_destroyed.tscn: references LOD0 + LOD1 GLBs"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_destroyed.tscn: LOD1 visibility_range_begin = 45.0"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_destroyed.tscn: has StaticBody3D"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_destroyed.tscn: 5 BoxShape3D box colliders (3..8)"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_destroyed: tscn colliders (5) == metadata colliders (5)"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_destroyed: collider entry is a positive box [0,1.7,0]"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_destroyed: collider entry is a positive box [1.45,0.55,1.35]"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_destroyed: collider entry is a positive box [-2.1,0.45,-0.6]"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_destroyed: collider entry is a positive box [1.55,0.45,-1.5]"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill_destroyed: collider entry is a positive box [0.1,0.35,2.75]"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill: intact width 7.62 matches declared footprint.width 7.62 (±15%)"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill: intact depth 6.40 matches declared footprint.depth 6.4 (±15%)"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill: intact height 13.86 plausible (2.5..15 m)"
+    },
+    {
+      "asset": "windmill",
+      "ok": true,
+      "msg": "windmill: material documented in metadata"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill: metadata json exists"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill: layer-1 metadata copy exists"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill: asset_id"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill: kind = building"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill: footprint width/depth"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill: door_direction '+Z'"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill: region_tag"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill: lod block (far_lod_begin_distance_m)"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill: top-level colliders array referencing the intact state (6, 3..8)"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill: all 4 states present in metadata"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_under_construction_lod0: verify-glb vcol profile (0 error(s)) "
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_under_construction_lod0: no glTF extensions ()"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_under_construction_lod1: verify-glb vcol profile (0 error(s)) "
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_under_construction_lod1: no glTF extensions ()"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_under_construction: layer-1 GLB copies exist"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_under_construction: layer-1 tscn copy exists"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_under_construction_lod0: one mesh, one primitive (1/1)"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_under_construction_lod1: one mesh, one primitive (1/1)"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_under_construction: one shared material per state (1/1)"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_under_construction_lod0: matte material roughness 0.8 in 0.68..0.85, metallic 0"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_under_construction_lod0: white baseColorFactor (vertex colours carry albedo)"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_under_construction_lod0: 8290 tris <= 15000"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_under_construction_lod0: not an empty/placeholder state (8290 tris >= 3500)"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_under_construction_lod1: far LOD 2068 tris < 45% of LOD0 (8290)"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_under_construction_lod0: pivot on ground (min y 0.000)"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_under_construction_lod1: pivot on ground (min y 0.000)"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_under_construction: LOD1 height roughly matches LOD0 (5.81 vs 5.82)"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_under_construction: metadata triangle counts match GLBs (8290/2068 vs 8290/2068)"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_under_construction: metadata height 5.82 / size match GLB bounds"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_under_construction: metadata res:// paths"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_under_construction.tscn exists"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_under_construction.tscn: references LOD0 + LOD1 GLBs"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_under_construction.tscn: LOD1 visibility_range_begin = 45.0"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_under_construction.tscn: has StaticBody3D"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_under_construction.tscn: 5 BoxShape3D box colliders (3..8)"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_under_construction: tscn colliders (5) == metadata colliders (5)"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_under_construction: collider entry is a positive box [-3.4,0.55,-0.95]"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_under_construction: collider entry is a positive box [0.55,0.6,0.5]"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_under_construction: collider entry is a positive box [0.9,0.55,1.55]"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_under_construction: collider entry is a positive box [5.5,2,0]"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_under_construction: collider entry is a positive box [-3,1,-2.33]"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_intact_lod0: verify-glb vcol profile (0 error(s)) "
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_intact_lod0: no glTF extensions ()"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_intact_lod1: verify-glb vcol profile (0 error(s)) "
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_intact_lod1: no glTF extensions ()"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_intact: layer-1 GLB copies exist"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_intact: layer-1 tscn copy exists"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_intact_lod0: one mesh, one primitive (1/1)"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_intact_lod1: one mesh, one primitive (1/1)"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_intact: one shared material per state (1/1)"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_intact_lod0: matte material roughness 0.8 in 0.68..0.85, metallic 0"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_intact_lod0: white baseColorFactor (vertex colours carry albedo)"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_intact_lod0: 12284 tris <= 15000"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_intact_lod0: not an empty/placeholder state (12284 tris >= 3500)"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_intact_lod1: far LOD 3152 tris < 45% of LOD0 (12284)"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_intact_lod0: pivot on ground (min y 0.000)"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_intact_lod1: pivot on ground (min y 0.000)"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_intact: LOD1 height roughly matches LOD0 (5.82 vs 5.81)"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_intact: metadata triangle counts match GLBs (12284/3152 vs 12284/3152)"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_intact: metadata height 5.81 / size match GLB bounds"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_intact: metadata res:// paths"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_intact: swap-in-place footprint overlaps intact (100% x, 100% z)"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_intact: footprint centre within 0.6 m of intact (dx 0.00, dz 0.00)"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_intact.tscn exists"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_intact.tscn: references LOD0 + LOD1 GLBs"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_intact.tscn: LOD1 visibility_range_begin = 45.0"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_intact.tscn: has StaticBody3D"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_intact.tscn: 6 BoxShape3D box colliders (3..8)"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_intact: tscn colliders (6) == metadata colliders (6)"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_intact: collider entry is a positive box [-3.4,0.72,-0.95]"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_intact: collider entry is a positive box [0.55,0.72,0.5]"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_intact: collider entry is a positive box [0.1,0.45,-1.05]"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_intact: collider entry is a positive box [3.5,0.46,1.44]"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_intact: collider entry is a positive box [-3.72,0.62,3]"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_intact: collider entry is a positive box [-3,1.35,-2.33]"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_intact: door/customer opening free of colliders (0 blocker(s), open front-right bay of the open-sided sawshed)"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_damaged_lod0: verify-glb vcol profile (0 error(s)) "
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_damaged_lod0: no glTF extensions ()"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_damaged_lod1: verify-glb vcol profile (0 error(s)) "
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_damaged_lod1: no glTF extensions ()"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_damaged: layer-1 GLB copies exist"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_damaged: layer-1 tscn copy exists"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_damaged_lod0: one mesh, one primitive (1/1)"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_damaged_lod1: one mesh, one primitive (1/1)"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_damaged: one shared material per state (1/1)"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_damaged_lod0: matte material roughness 0.8 in 0.68..0.85, metallic 0"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_damaged_lod0: white baseColorFactor (vertex colours carry albedo)"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_damaged_lod0: 10930 tris <= 15000"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_damaged_lod0: not an empty/placeholder state (10930 tris >= 3500)"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_damaged_lod1: far LOD 2682 tris < 45% of LOD0 (10930)"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_damaged_lod0: pivot on ground (min y 0.000)"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_damaged_lod1: pivot on ground (min y 0.000)"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_damaged: LOD1 height roughly matches LOD0 (5.81 vs 5.82)"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_damaged: metadata triangle counts match GLBs (10930/2682 vs 10930/2682)"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_damaged: metadata height 5.82 / size match GLB bounds"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_damaged: metadata res:// paths"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_damaged: swap-in-place footprint overlaps intact (100% x, 100% z)"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_damaged: footprint centre within 0.6 m of intact (dx -0.00, dz 0.00)"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_damaged.tscn exists"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_damaged.tscn: references LOD0 + LOD1 GLBs"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_damaged.tscn: LOD1 visibility_range_begin = 45.0"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_damaged.tscn: has StaticBody3D"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_damaged.tscn: 6 BoxShape3D box colliders (3..8)"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_damaged: tscn colliders (6) == metadata colliders (6)"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_damaged: collider entry is a positive box [-3.3,0.55,-0.9]"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_damaged: collider entry is a positive box [0.55,0.65,0.5]"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_damaged: collider entry is a positive box [0.1,0.45,-1.05]"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_damaged: collider entry is a positive box [3.4,0.45,1.45]"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_damaged: collider entry is a positive box [-3.72,0.62,3]"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_damaged: collider entry is a positive box [4.45,0.4,2.65]"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_damaged: door/customer opening free of colliders (0 blocker(s), open front-right bay of the open-sided sawshed)"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_destroyed_lod0: verify-glb vcol profile (0 error(s)) "
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_destroyed_lod0: no glTF extensions ()"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_destroyed_lod1: verify-glb vcol profile (0 error(s)) "
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_destroyed_lod1: no glTF extensions ()"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_destroyed: layer-1 GLB copies exist"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_destroyed: layer-1 tscn copy exists"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_destroyed_lod0: one mesh, one primitive (1/1)"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_destroyed_lod1: one mesh, one primitive (1/1)"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_destroyed: one shared material per state (1/1)"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_destroyed_lod0: matte material roughness 0.8 in 0.68..0.85, metallic 0"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_destroyed_lod0: white baseColorFactor (vertex colours carry albedo)"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_destroyed_lod0: 10936 tris <= 15000"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_destroyed_lod0: not an empty/placeholder state (10936 tris >= 3500)"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_destroyed_lod1: far LOD 2866 tris < 45% of LOD0 (10936)"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_destroyed_lod0: pivot on ground (min y 0.000)"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_destroyed_lod1: pivot on ground (min y 0.000)"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_destroyed: LOD1 height roughly matches LOD0 (2.19 vs 2.19)"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_destroyed: metadata triangle counts match GLBs (10936/2866 vs 10936/2866)"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_destroyed: metadata height 2.19 / size match GLB bounds"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_destroyed: metadata res:// paths"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_destroyed: swap-in-place footprint overlaps intact (94% x, 98% z)"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_destroyed: footprint centre within 0.6 m of intact (dx 0.10, dz 0.40)"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_destroyed.tscn exists"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_destroyed.tscn: references LOD0 + LOD1 GLBs"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_destroyed.tscn: LOD1 visibility_range_begin = 45.0"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_destroyed.tscn: has StaticBody3D"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_destroyed.tscn: 6 BoxShape3D box colliders (3..8)"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_destroyed: tscn colliders (6) == metadata colliders (6)"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_destroyed: collider entry is a positive box [0.75,0.65,-0.35]"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_destroyed: collider entry is a positive box [-2.65,0.6,-0.55]"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_destroyed: collider entry is a positive box [-1.35,0.35,2.2]"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_destroyed: collider entry is a positive box [3.2,0.45,1.35]"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_destroyed: collider entry is a positive box [-3.55,0.55,2.85]"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill_destroyed: collider entry is a positive box [1.85,0.3,2]"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill: intact width 10.78 matches declared footprint.width 10.78 (±15%)"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill: intact depth 6.93 matches declared footprint.depth 6.93 (±15%)"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill: intact height 5.81 plausible (2.5..8 m)"
+    },
+    {
+      "asset": "sawmill",
+      "ok": true,
+      "msg": "sawmill: material documented in metadata"
+    },
+    {
+      "asset": "mine_cart",
+      "ok": true,
+      "msg": "mine_cart: metadata json exists"
+    },
+    {
+      "asset": "mine_cart",
+      "ok": true,
+      "msg": "mine_cart: layer-1 metadata copy exists"
+    },
+    {
+      "asset": "mine_cart",
+      "ok": true,
+      "msg": "mine_cart: asset_id"
+    },
+    {
+      "asset": "mine_cart",
+      "ok": true,
+      "msg": "mine_cart: kind = prop"
+    },
+    {
+      "asset": "mine_cart",
+      "ok": true,
+      "msg": "mine_cart: footprint width/depth"
+    },
+    {
+      "asset": "mine_cart",
+      "ok": true,
+      "msg": "mine_cart: door_direction documented"
+    },
+    {
+      "asset": "mine_cart",
+      "ok": true,
+      "msg": "mine_cart: region_tag"
+    },
+    {
+      "asset": "mine_cart",
+      "ok": true,
+      "msg": "mine_cart: lod block (far_lod_begin_distance_m)"
+    },
+    {
+      "asset": "mine_cart",
+      "ok": true,
+      "msg": "mine_cart: top-level colliders array referencing the intact state (2, 1..2)"
+    },
+    {
+      "asset": "mine_cart",
+      "ok": true,
+      "msg": "mine_cart: intact state present in metadata"
+    },
+    {
+      "asset": "mine_cart",
+      "ok": true,
+      "msg": "mine_cart_intact_lod0: verify-glb vcol profile (0 error(s)) "
+    },
+    {
+      "asset": "mine_cart",
+      "ok": true,
+      "msg": "mine_cart_intact_lod0: no glTF extensions ()"
+    },
+    {
+      "asset": "mine_cart",
+      "ok": true,
+      "msg": "mine_cart_intact_lod1: verify-glb vcol profile (0 error(s)) "
+    },
+    {
+      "asset": "mine_cart",
+      "ok": true,
+      "msg": "mine_cart_intact_lod1: no glTF extensions ()"
+    },
+    {
+      "asset": "mine_cart",
+      "ok": true,
+      "msg": "mine_cart_intact: layer-1 GLB copies exist"
+    },
+    {
+      "asset": "mine_cart",
+      "ok": true,
+      "msg": "mine_cart_intact: layer-1 tscn copy exists"
+    },
+    {
+      "asset": "mine_cart",
+      "ok": true,
+      "msg": "mine_cart_intact_lod0: one mesh, one primitive (1/1)"
+    },
+    {
+      "asset": "mine_cart",
+      "ok": true,
+      "msg": "mine_cart_intact_lod1: one mesh, one primitive (1/1)"
+    },
+    {
+      "asset": "mine_cart",
+      "ok": true,
+      "msg": "mine_cart_intact: one shared material per state (1/1)"
+    },
+    {
+      "asset": "mine_cart",
+      "ok": true,
+      "msg": "mine_cart_intact_lod0: matte material roughness 0.8 in 0.68..0.85, metallic 0"
+    },
+    {
+      "asset": "mine_cart",
+      "ok": true,
+      "msg": "mine_cart_intact_lod0: white baseColorFactor (vertex colours carry albedo)"
+    },
+    {
+      "asset": "mine_cart",
+      "ok": true,
+      "msg": "mine_cart_intact_lod0: 2510 tris <= 3000"
+    },
+    {
+      "asset": "mine_cart",
+      "ok": true,
+      "msg": "mine_cart_intact_lod0: not an empty/placeholder state (2510 tris >= 1200)"
+    },
+    {
+      "asset": "mine_cart",
+      "ok": true,
+      "msg": "mine_cart_intact_lod1: far LOD 794 tris < 45% of LOD0 (2510)"
+    },
+    {
+      "asset": "mine_cart",
+      "ok": true,
+      "msg": "mine_cart_intact_lod0: pivot on ground (min y 0.000)"
+    },
+    {
+      "asset": "mine_cart",
+      "ok": true,
+      "msg": "mine_cart_intact_lod1: pivot on ground (min y 0.000)"
+    },
+    {
+      "asset": "mine_cart",
+      "ok": true,
+      "msg": "mine_cart_intact: LOD1 height roughly matches LOD0 (1.68 vs 1.68)"
+    },
+    {
+      "asset": "mine_cart",
+      "ok": true,
+      "msg": "mine_cart_intact: metadata triangle counts match GLBs (2510/794 vs 2510/794)"
+    },
+    {
+      "asset": "mine_cart",
+      "ok": true,
+      "msg": "mine_cart_intact: metadata height 1.68 / size match GLB bounds"
+    },
+    {
+      "asset": "mine_cart",
+      "ok": true,
+      "msg": "mine_cart_intact: metadata res:// paths"
+    },
+    {
+      "asset": "mine_cart",
+      "ok": true,
+      "msg": "mine_cart_intact: swap-in-place footprint overlaps intact (100% x, 100% z)"
+    },
+    {
+      "asset": "mine_cart",
+      "ok": true,
+      "msg": "mine_cart_intact: footprint centre within 0.5 m of intact (dx 0.00, dz 0.00)"
+    },
+    {
+      "asset": "mine_cart",
+      "ok": true,
+      "msg": "mine_cart_intact.tscn exists"
+    },
+    {
+      "asset": "mine_cart",
+      "ok": true,
+      "msg": "mine_cart_intact.tscn: references LOD0 + LOD1 GLBs"
+    },
+    {
+      "asset": "mine_cart",
+      "ok": true,
+      "msg": "mine_cart_intact.tscn: LOD1 visibility_range_begin = 45.0"
+    },
+    {
+      "asset": "mine_cart",
+      "ok": true,
+      "msg": "mine_cart_intact.tscn: has StaticBody3D"
+    },
+    {
+      "asset": "mine_cart",
+      "ok": true,
+      "msg": "mine_cart_intact.tscn: 2 BoxShape3D box colliders (1..2)"
+    },
+    {
+      "asset": "mine_cart",
+      "ok": true,
+      "msg": "mine_cart_intact: tscn colliders (2) == metadata colliders (2)"
+    },
+    {
+      "asset": "mine_cart",
+      "ok": true,
+      "msg": "mine_cart_intact: collider entry is a positive box [0.05,0.62,0]"
+    },
+    {
+      "asset": "mine_cart",
+      "ok": true,
+      "msg": "mine_cart_intact: collider entry is a positive box [0,0.1,0]"
+    },
+    {
+      "asset": "mine_cart",
+      "ok": true,
+      "msg": "mine_cart: godot prop alias scene mine_cart.tscn exists"
+    },
+    {
+      "asset": "mine_cart",
+      "ok": true,
+      "msg": "mine_cart: godot alias scene references intact LOD0 + LOD1 visibility range + StaticBody3D"
+    },
+    {
+      "asset": "mine_cart",
+      "ok": true,
+      "msg": "mine_cart: layer-1 prop alias scene mine_cart.tscn exists"
+    },
+    {
+      "asset": "mine_cart",
+      "ok": true,
+      "msg": "mine_cart: layer-1 alias scene references intact LOD0 + LOD1 visibility range + StaticBody3D"
+    },
+    {
+      "asset": "mine_cart",
+      "ok": true,
+      "msg": "mine_cart: intact width 2.86 matches declared footprint.width 2.86 (±15%)"
+    },
+    {
+      "asset": "mine_cart",
+      "ok": true,
+      "msg": "mine_cart: intact depth 1.60 matches declared footprint.depth 1.6 (±15%)"
+    },
+    {
+      "asset": "mine_cart",
+      "ok": true,
+      "msg": "mine_cart: intact height 1.68 plausible (1..4 m)"
+    },
+    {
+      "asset": "mine_cart",
+      "ok": true,
+      "msg": "mine_cart: material documented in metadata"
     }
   ],
   "ok": true,
   "totals": {
-    "assets": 3,
-    "passed": 445,
+    "assets": 6,
+    "passed": 788,
     "failed": 0
   }
 }

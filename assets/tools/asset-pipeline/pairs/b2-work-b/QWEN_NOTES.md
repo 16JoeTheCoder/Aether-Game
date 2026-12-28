@@ -250,3 +250,180 @@ ridge 7.67; cupola cap top 9.08; door on +Z at x=+1.0; stairs landing z 2.02..2.
 - LOD1 roof slabs are plain boxes (by design, coarse far LOD); gable trim / ridge caps disappear at
   45 m+, silhouette stays correct. Granary destroyed LOD1 brick stubs become plain boxes.
 - Workshop destroyed sheaf/sign gotcha resolved by lying the sign flat; no remaining mid-air slabs.
+
+---
+
+# Wave 2 (DeepSeek V4.1 Flash) — windmill, sawmill, mine_cart
+
+New shared helpers appended to `lib_work.mjs`: `addLog` (bark sides + cut end grain), `addDisc` (faceted
+disc/blade/wooden wheel, optional teeth + hub), `addGear` (toothed wooden gear, optional missing teeth),
+`addGrounded` (rotate a sub-mesh and drop it to `minY` — used for fallen sails, cap shells, roof panels,
+blades, pulleys). Wave 1 assets re-run byte-identical; validator **788/788 PASS** (445 Wave 1 + 146
+windmill + 149 sawmill + 48 mine_cart); `verify-glb --profile vcol` 18/18 PASS; 20/20 PNGs valid.
+Renders in `renders/`: `windmill_*_quad.png` (8), `sawmill_*_quad.png` (8), `mine_cart_intact*_quad.png`
+(2), `windmill_continuity_strip.png`, `sawmill_continuity_strip.png` (4-state iso strips UC -> intact ->
+damaged -> destroyed, 2584x400). All 20 opened and inspected (PASS; details in `log.md`).
+
+## Tri table (LOD0 / LOD1)
+
+| Asset | State | LOD0 | LOD1 | Colliders | Height | Bounds XZ |
+| :--- | :--- | ---: | ---: | ---: | ---: | :--- |
+| windmill | under_construction | 10654 | 3392 | 5 | 10.83 | x -3.12..3.54, z -2.94..3.87 |
+| windmill | intact | 12284 | 4224 | 5 | 13.86 | x -3.81..3.81, z -3.10..3.30 |
+| windmill | damaged | 13506 | 4080 | 5 | 13.86 | x -3.81..3.87, z -3.10..3.81 |
+| windmill | destroyed | 11654 | 2752 | 5 | 3.87 | x -4.46..3.63, z -3.30..3.74 |
+| sawmill | under_construction | 8290 | 2068 | 5 | 5.82 | x -5.39..5.98, z -3.15..3.15 |
+| sawmill | intact | 12284 | 3152 | 6 | 5.81 | x -5.39..5.39, z -3.15..3.78 |
+| sawmill | damaged | 10930 | 2682 | 6 | 5.82 | x -5.39..5.39, z -3.15..3.78 |
+| sawmill | destroyed | 10936 | 2866 | 6 | 2.19 | x -4.97..5.17, z -2.98..4.40 |
+| mine_cart | intact | 2510 | 794 | 2 | 1.68 | x -1.44..1.42, z -0.80..0.80 |
+
+## Collapse story (metres from pivot; +Z = front / door; angles measured from +Z toward +X)
+
+### WINDMILL — pivot ground centre; tower r 2.30 @ y 0.36 -> 1.58 @ y 8.90 (14 facets, courses 0.54);
+plinth ring r 2.52 x 2 courses (y 0..0.36, 16 blocks/course, front gap blocks course0 k0 / course1 k0,k15);
+gallery deck top y 4.59, radius 2.86 (octagon, 8 posts r 2.82, rail top y 5.40); cap base y 8.98, apex
+11.10, vane to ~11.9; hub (0, 10.05, +2.44); 4 sails at 45/135/225/315 deg (plane z = 2.44, stock r 0.30..
+4.35, lattice v +0.14..+1.06, cloth bays 0..4); door frame z ~2.27 (leaf plane z 2.36, 0.96 x 2.0 m,
+threshold y 0.22, steps to z 3.30); ladder (2.62, 0, 2.95) -> (1.98, 4.64, 2.08). Windows (ang, y):
+(46, 3.15 shutters), (-58, 6.45), (150, 6.60 shutters), (92, 7.25).
+- **UC:** plinth complete; tower bands 0.36..5.42 with per-side ragged top 4.8..6.04 + rim + dark liner
+  (to 5.15) + infill dome (0, 5.57, 0) r 1.35; open timber cap frame at y 6.04 (eave ring + 8 ribs to
+  ~7.86 + 2 purlin rings + king post to ~8.45); temp windshaft/hub (0, 7.02, 2.44) with 2 unclothed sails
+  at 45/225 deg; spare lattice flat on 2 trestles at (-1.05, z 2.42) y ~0.9; scaffold +X x 2.62..3.44,
+  z -1.55..1.6, lifts 1.75/3.40/5.05; back ladder (-2.15,-2.75)->(-1.55,4.55,-1.95); stone stack
+  x 1.22..1.6 z -2.55..-1.7; timber stack x -2.55..-1.35 z -1.9..-0.35; crates/barrel/sacks front.
+  Colliders: partial tower (y 0..5.0), scaffold, stone stack, timber stack, front props.
+- **Intact:** as layout; colliders tower base [0,2.35,0] 3.3x4.7x3.3, upper [0,6.85,0] 2.7x4.3x2.7,
+  millstone pallet [-1.7,0.55,2.25], sack/barrel cluster [1.95,0.65,2.1], ladder [2.75,2.4,2.4];
+  door bay x ±0.46 z 2.0..2.75 free.
+- **Damaged epicentres / surviving causal links:**
+  - Cap roof hole on +X flank: cap sides 2..4 (mid angles 64/90/116 deg), bands 0..2 + partial band 3
+    (world x ~+0.7..+2.14, z ~-0.6..+1.2, y 9.2..10.1); 6 charred ribs exposed at angles 48..113 deg
+    from apex (0, 11.08, 0) to eave ring; rib k=2 broken/hanging down to y ~9.0. Scorch centre
+    (0.6, 10.5, 2.14) r 2.6 k 0.85.
+  - Tower breach front-right: sides 1..2 (mid 39/64 deg), courses cy 5.1..6.55 (world x ~1.1..1.7,
+    z ~1.1..1.7); soot centres (ang 43 deg, r~2.0, y 5.85) r 2.1 k 0.8, (1.2, 8.2, 1.2) r 1.6 k 0.45.
+  - Snapped sail: 315 deg (down-right) arm snaps at r 1.55 -> break point hub + (1.10, -1.10) =
+    (1.10, 8.95, 2.44); inner stub keeps 2 short lattice rungs + dangling loose rungs; outer half lies
+    grounded at (2.35, z 1.75) rot [-80, 62, 6] minY 0.24 (4.3 m long panel across front-right rubble).
+  - Torn cloth bays: 45 deg torn[2], 135 deg torn[1,4], 225 deg torn[0], stub torn[1]; charred 0.15-0.35.
+  - Door swung open 58 deg (hinge x -0.48); gallery deck side 0 (0..45 deg) missing + post 1 dropped;
+    broken ladder lying (2.65, 0.04, 2.55)->(2.05, 1.95, 1.25); broken barrel (2.5, 1.55) h 0.62;
+    grain spill (1.95, 2.7) rx 0.5 rz 0.32; rubble (2.55, 0.75) rx 1.05 rz 1.35 tiles 12 wood 3,
+    (1.95, -1.55) rx 1.0 rz 0.85 tiles 9 wood 2, (-1.1, 1.55) rx 0.6 rz 0.5 tiles 4; ash (2.0, 0.7)
+    rx 1.0 rz 1.1 h 0.07.
+- **Destroyed:** stump yTop 2.95 ± 1.0 ragged per side (cols ~2.0..3.9), soot centres (0.6, 3.0, 0.6)
+  r 3.0 k 0.55 + (-0.8, 1.2, 1.6) r 2.2 k 0.35; liner to y 2.7; infill dome (0.05, 2.35, 0.05)
+  r 1.72x0.72x1.72; tumbled blocks (-0.5,2.95,0.5), (0.75,2.55,-0.35), (0.1,2.98,-0.55),
+  (-0.9,2.4,-0.4). Plinth missing blocks on +X side (+ one front-right course-1) + 3 toppled blocks
+  (2.15,1.65), (-2.35,-1.3), (1.75,-2.0). Ruined door frame at front: left jamb x -0.62 h 1.72,
+  right stub x +0.64 h 1.14, fallen lintel at (0.15, y 1.72, z 2.42) rotZ -19, fallen block
+  (-0.4, z 2.84); fallen charred door leaf grounded at (-0.35, z 3.0) rot [88, 82, 2] (~1.95 m across
+  the front, ~2.0 m along X). 6 gallery post stubs at r ~2.15, angles 0.4/1.25/2.35/3.3/4.3/5.4 rad,
+  h 0.52-0.78 from y 2.55 (tops 3.1-3.3); fallen deck planks (2.35,0.09,1.45), (1.9,0.26,2.05),
+  (-2.5,0.08,0.9), (-1.95,0.62,1.35). Cap wreckage (grounded shallow shells, apex up, no standing
+  wing): shell A (r 2.14, 4 facets, 3 bands) at (1.35, z -1.3) minY 0.36 rot [-9,150,4]; shell B
+  (3 facets) at (-2.35, z 0.8) minY 0.10 rot [-14,46,-7]; apex crown chunk (r 1.38..0.06) at
+  (-0.65, z -1.95) minY 0.18 rot [-58,72,14]; eave ring segments at (1.0,0.2,2.45), (-1.7,0.18,-1.9),
+  (2.6,0.35,-0.6); 5 charred rafters from x -2.3..+1.7. Hub/gears: brake gear R 0.82 at (1.45, 2.35)
+  minY 0.17 rot [-74,24,6] (teeth 2/5/9/11 missing); broken hub plate at (-0.35, 2.15) minY 0.18;
+  windshaft beam (1.6,0.25,-0.4)->(2.9,0.2,0.45). Fallen sails (grounded, flat): sail A centre
+  (1.5, z 1.25) minY 0.34 rot [-86,24,3] (torn bays 1,3); sail B centre (-2.05, z -0.65) minY 0.20
+  rot [-87,108,-4] (torn 0,2,4); stub C (stock + 2 rungs) (0.35, z -2.45) minY 0.12 rot [-88,172,3];
+  cloth scraps (0.9, z 1.95) & (-2.6, z 1.6). Sacks (1.2,2.35), (1.85,2.65), (-1.2,-1.75); broken barrel
+  (2.65,1.35); crate (1.95,1.85); grain mounds (1.55,2.55) rx 0.8 rz 0.5 + (1.72,2.72 opp.) burned;
+  millstone pallet (-2.0, 2.25); ash (0.3,0.4) rx 2.6 rz 2.3 h 0.12; rubble (1.35,0.35) rx 1.85
+  rz 1.75 yMax 0.95 tiles 26 wood 7, (-1.65,1.0) rx 1.3 rz 1.45 tiles 12 wood 5, (2.45,-1.1)
+  rx 1.1 rz 1.2 tiles 10 wood 3, (0.0,2.35) rx 1.3 rz 0.75 tiles 8 wood 2.
+- **Swap masks:** UC->intact: scaffold + cap frame + temp hub/ribs vanish, roof skin + sails 2 close;
+  dust at (3.0, 2.5, 0). Intact->damaged: hole VFX at (1.5, 10.0, 0.3) (cap flank) + breach at
+  (1.4, 5.9, 1.4); dust around snapped sail hub (0.9, 8.9, 2.4). Damage->destroyed: collapse centre
+  (0.2, 3.0, 0.2) + front-right (1.5, 0.8, 1.2); debris masks at the rubble ellipses above.
+
+### SAWMILL — pivot ground centre; posts (x -4.6/0/+4.6, z ±2.4), footings 0.74x0.32 + cap (top y 0.46);
+plates y 3.46, ties y 3.40, ridge y 5.50; roof plane y(z) = 5.62 - |z| * 0.691 (eave y 3.52 at z ±3.04);
+planks x ±5.16, ridge caps to x ±5.39, top y 5.85; bargeboards x ±5.06; open front bay x 0.35..3.65,
+z 2.25..2.9. Saw bench top y 0.98 (x -0.95..2.05, z -0.08..1.08, slot z 0.44..0.60), blade centre
+(0.95, 1.40, 0.52) R 0.54 (top 1.94), guard R 0.64, arbor pulley (0.95, 1.40, -0.05) R 0.23, line shaft
+y 3.02 z -0.62, big pulley (0.95, 3.02, -0.62) R 0.42. Rails z -1.38/-0.72, x -3.55..3.65 (top 0.185),
+8 sleepers x -3.35..3.35; carriage x 1.55: bunks x 1.17/1.93 y 0.40, wheels y 0.334, log centre
+(1.55, 0.745, -1.05) 2.9 m x r 0.27. Log stack skids x -4.35/-2.45 z -0.95, 6 logs r 0.22 centred
+x -3.4 (rows z -1.5/-1.0/-0.5 y 0.35; z -1.25/-0.75 y 0.72; z -1.0 y 1.09). Plank stack x 3.5,
+z 0.86..2.0, layers y 0.165..0.447. Tool rack z -2.35 x -3.95..-2.05 y 1.55..2.65. Cart (-3.72, z 2.02),
+handles to z 3.78. Sawdust (1.55,1.72), (0.55,1.5), (2.35,0.95). Props: barrel (4.35,-2.05), crate
+(-0.75,2.05), sacks (4.25,-1.35)/(4.38,-0.72), sawhorse (-2.35,0.35), loose log (-1.9,2.62).
+- **UC:** all 6 footings; 5 posts (front-right x 4.6 z 2.4 not raised); ties at x -4.6/0; front + back
+  plates full; rafters stations 0..4 (x -4.95..1.65); purlins back-outer/back-mid/front-mid/front-outer;
+  left barge only; roof patch = back slope rows 1..5 left board (x -5.16..joint ~-1.25..0) + front slope
+  rows 4..5 left board; sleepers x -3.35..0.45 + back rail x -3.55..0.7, loose rails on ground
+  (-3.5..0.45 at z -0.35/-0.2); bench frame (3 legs, 2 top planks + short plank); saw blade leaning on
+  front-left post at (-4.12, 2.26, y 0.54); log stack 2 logs; plank stack 2 layers; timber stack
+  x -2.75..-1.05 z 0.85..2.15; stone stack x 1.35.. z 1.55..2.35; scaffold x 5.08..5.88, z ±2.1, deck
+  y 3.1; ladder (3.9,-2.95)->(4.45,4.05,-2.35); sack (3.85,-1.9), barrel (4.35,-2.05), crate (-0.6,2.0).
+- **Damaged epicentres / surviving causal links:**
+  - Roof notch on front (+Z) slope right of ridge, open to the eave: per-row removed x-range
+    [0.4,4.6], [0.7,4.4], [1.3,4.0], [1.7,3.85], [2.1,3.7], [2.5,3.5] for rows k=0..5 (ridge->eave);
+    world x ~0.4..4.6, z ~0..3.04, y roofY(z)..; scorch centres (2.2, roofY(1.6)+0.2 ~= 3.94, 1.6)
+    r 3.1 k 0.92 and (1.2, 4.0, 0.4) r 2.1 k 0.45. Exposed charred rafters at stations x 1.65
+    (lower stub only: (1.65, 3.54, 3.06)->(1.65, 4.42, 1.72) + splinter), x 3.3 and x 4.95 full;
+    2 hanging charred purlins (2.7, roofY(0.9)+0.05, 0.9) len 1.6 rot 4 deg, (2.9, roofY(1.8)+0.05,
+    1.8) len 1.1 rot -3 deg.
+  - Snapped front-right post (4.6, 2.4): lower stub y 0.46..1.71 with splinter; upper piece leaning
+    from (4.2, 0.06, 2.92) to (4.56, 3.36, 2.44). Back-middle post leans 2.5/1.8 deg.
+  - Bench broken: front-right leg (1.92, 0.98) snapped stub h 0.68 + splinter; front-right top plank
+    drooping (centre 1.05, y 0.86, rotZ -9 deg) + right end fallen (1.92, 0.42, z ~1.09, rotZ -58 deg);
+    shelf plank on ground (1.3, 1.5); blade + arbor + pulley still at (0.95, 1.40, 0.52); guard plank
+    fallen (1.75, 0.09, 1.42). Line shaft skewed y 2.95->3.12; belt dangling (0.95, 2.62, -0.62)->
+    (1.05, 2.05, -0.35).
+  - Carriage derailed at x 1.75: rear bunk tilted ([0.1,0.34,-1.03] rot [0,4,-8]), front bunk on
+    ground at (2.37, 0.16, -1.33) rot [0,-28,14]; wheels off rails at (1.85, 0.30, -1.38) & (2.25, 0.15,
+    -0.66); dropped log centre (2.0, 0.45, -0.95) yaw 5 tilt 7; sleeper x 2.35 missing.
+  - Log stack: 2 logs left on skids (z -1.4/-0.9), 3 rolled: (-2.85, y 0.24, z 0.55, yaw 22),
+    (-1.55, y 0.24, z 2.15, yaw -14), (-3.9, y 0.70, z -0.05, yaw 35, tilt 9).
+  - Plank stack layers 4/3/1 + 5 boards strewn (2.3,2.15), (3.05,2.35), (4.1,2.25), (1.55,2.55),
+    (2.75,2.05). Tool rack skewed/charred; crosscut saw knocked (2.9, 1.2, -2.1). Cart intact; one board
+    slid off (-3.4, 1.35). Broken barrel (4.35,-2.05); tipped sack (4.25,-1.35); crate (-0.75,2.05).
+    Rubble (2.25,1.95) rx 1.05 rz 0.8 wood 4, (4.35,2.65) rx 0.7 rz 0.65 wood 3; ash (2.3,0.9)
+    rx 1.2 rz 0.9 h 0.06.
+- **Destroyed:** 6 footings (front-right toppled at (4.88, 0.19, 2.25)); 5 charred post stubs:
+  (-4.6,2.4) h 1.85 lean -5, (0,2.4) h 1.05 lean 7, (-4.6,-2.4) h 1.35 lean 4, (0,-2.4) h 1.65 lean -6,
+  (4.6,-2.4) h 0.85 lean 8; fallen front-right column (-4.55,0.36,2.05)->(-2.0,0.18,1.15). Collapsed
+  planked roof planes (grounded, charred boards + undersides + rafters): P1 5.0x3.3 at (1.15,-0.55)
+  minY 0.42 rot [-82,18,3]; P2 4.2x2.7 at (-2.55,-0.75) minY 0.30 rot [-72,118,-6]; P3 3.0x2.3 at
+  (-1.1, 2.05) minY 0.10 rot [-86,-28,4]. Fallen ridge beam (-3.1,0.82,-1.75)->(2.6,0.56,-0.25);
+  grounded rafters (-2.9,0.3,1.55)->(-0.3,0.62,2.5), (0.4,0.5,-2.2)->(2.5,0.9,-0.9),
+  (1.8,0.26,1.4)->(3.9,0.5,2.25), (-4.2,0.3,-0.2)->(-2.2,0.7,-1.75); 2 purlins (1.6,0.62,1.85) &
+  (-2.2,0.72,-2.1); 4 charred rafter stubs poking up: (2.9,0.7,-0.9)->(3.4,1.5,-1.25),
+  (-2.9,0.55,0.2)->(-3.5,1.38,0.55), (0.4,0.62,0.9)->(1.0,1.28,1.35), (-0.4,0.36,2.2)->(-0.9,0.95,2.55).
+  Broken bench: 5 collapsed top planks around (0.3..1.85, z 0.35..1.25, y 0.14..0.5); 3 legs tossed
+  (-0.5,0.18,0.1) rotZ 72, (1.85,0.18,1.1) rotZ 78, (0.05,0.18,1.35) rotZ 84. Saw blade lying flat at
+  (2.25, z 2.35) minY 0.075 rot [-84,62,5] (R 0.54); arbor pulley (0.42, 0.26, 1.72); big drive pulley
+  at (2.75, 0.45) minY 0.12 rot [-78,32,6]; arbor shaft (0.6,0.16,1.3)->(1.9,0.2,1.65). Rails: sleepers
+  1,5,7 missing, rails dark. Carriage: tossed bunks (1.45,0.44,-1.1) rot [8,24,14] & (2.25,0.2,-0.55)
+  rot [12,-32,4]; wheels on ground (1.55,0.15,-0.5) & (3.05,0.13,-1.85). Logs: 2 left on skids
+  (z -1.35/-0.85) + 6 scattered: (-2.6,0.45,24 deg), (-0.9,2.25,-18), (0.15,-0.35,62), (2.55,2.45,-8),
+  (3.6, y 0.55, 1.0, 44), (-4.0, 1.15, 78). 9 planks strewn at (2.5,1.35), (3.15,1.65), (4.05,1.5),
+  (3.55,1.1), (2.9,2.1), (4.3,0.55), (1.85,2.55), (3.45,-0.15), (2.2,1.45). Collapsed tool rack boards
+  at z -2.1..-1.9 (x -3.8..-2.0) + tools (-2.4,0.12,-1.6), (-3.3,0.2,-2.0). Overturned hand cart at
+  (-3.55, 2.5) rot [0,28,76] minY 0.03 + log (-3.2, 0.26, 3.2) yaw 12. Broken barrel (4.35,-2.0); sacks
+  (4.15,-1.2), (-0.55,1.5); crate (0.35,0.16,1.95); blackened sawdust (1.7,1.85) darken 0.7, (0.1,1.9).
+  Ash (0.4,0.3) rx 3.0 rz 2.4 h 0.11; rubble (0.9,0.2) rx 2.5 rz 2.2 yMax 0.9 wood 13, (-2.5,1.3)
+  rx 1.5 rz 1.4 wood 7, (3.3,1.5) rx 1.35 rz 1.3 wood 6, (2.3,-1.7) rx 1.4 rz 1.0 wood 5.
+- **Swap masks:** UC->intact: scaffold + ladder + loose rails + blade/orphans vanish, right bay + roof
+  right half close; dust at (5.4, 2.2, 0). Intact->damaged: roof hole VFX at (2.4, 4.9, 1.7); post snap
+  at (4.5, 1.5, 2.6); dust at carriage (2.0, 1.0, -1.0). Damage->destroyed: collapse centre (0.6, 1.2,
+  0.0) with roof drop; debris masks at panels P1/P2/P3 centres.
+
+### MINE_CART — static prop (single `intact` state; no transition story)
+Pivot ground centre, track along X. Sleepers x -1.14/-0.57/0/0.57/1.14 (z ±0.57, top y 0.104); rails
+z ±0.42, x -1.31..1.31 (top y 0.175); 6 ballast stones (4 corners + extras) + gravel bed blob r 1.35x0.66.
+Cart centre x 0.05: 4 wheels (x -0.31/0.41, y 0.365, z ±0.42, R 0.19, thick 0.07); axles y 0.365; chassis
+y 0.47; tub floor y 0.545; side boards z ±0.455..0.50, x ±0.77; end boards x 0.05±0.75, z ±0.465; top
+rim y ~1.06-1.10; iron stiles at (±0.755, ±0.462); side straps y 0.72/0.90; draw hooks at x ±0.93,
+y 0.50; ore bed y 0.67 + 6 ore rocks y 0.76..0.98; 10 crystals from y ~0.77-0.82 (hero crystal at
+(0.0, 0.82) len 0.86 -> top 1.68; clusters at x -0.34/0.26, radius out to x ±0.62); spilled shards
+(-1.02, 0.10, 0.60), (-0.72, 0.10, 0.68), (0.95, 0.11, -0.66). Colliders (2): cart body centre
+[0.05, 0.62, 0] size [1.76, 1.24, 1.08]; track bed centre [0, 0.10, 0] size [2.64, 0.20, 1.30].
+Files: `mine_cart_intact_lod0.glb`, `mine_cart_intact_lod1.glb`, `mine_cart_intact.tscn`,
+`mine_cart.tscn` (prop alias), `mine_cart.json`, `mine_cart_validation.json` (+ layer-1 copies).
