@@ -30,9 +30,9 @@
     "materials": 2,
     "emissive_primitive": "fox_glow (crystals + eyes)",
     "emissive_factor": [
-      0.26,
-      0.22,
-      0.66
+      0.12,
+      0.08,
+      0.45
     ]
   },
   "scene": "res://assets/models/pairs/d-creatures/fox_mutated_s1/fox_mutated_s1.tscn",
@@ -43,7 +43,7 @@
   "triangles_body": 2800,
   "triangles_glow": 74,
   "triangles_attachments": 1026,
-  "triangles_lod1": 1845,
+  "triangles_lod1": 1906,
   "bones": 51,
   "mutation_stage": {
     "stage": 1,
@@ -233,9 +233,9 @@
         "collapsed_verts": 1550,
         "seam_verts": 16,
         "cap_radius_m": [
-          0.118,
-          0.1,
-          0.034
+          0.079,
+          0.042,
+          0.031
         ]
       },
       "tail": {
@@ -257,9 +257,9 @@
         "collapsed_verts": 802,
         "seam_verts": 20,
         "cap_radius_m": [
-          0.084,
-          0.081,
-          0.031
+          0.063,
+          0.052,
+          0.026
         ]
       },
       "leg_front_l": {
@@ -286,9 +286,9 @@
         "collapsed_verts": 702,
         "seam_verts": 12,
         "cap_radius_m": [
-          0.029,
-          0.077,
-          0.072
+          0.025,
+          0.023,
+          0.023
         ]
       },
       "leg_front_r": {
@@ -315,9 +315,9 @@
         "collapsed_verts": 692,
         "seam_verts": 13,
         "cap_radius_m": [
-          0.029,
-          0.077,
-          0.072
+          0.025,
+          0.023,
+          0.023
         ]
       },
       "leg_back_l": {
@@ -344,9 +344,9 @@
         "collapsed_verts": 699,
         "seam_verts": 15,
         "cap_radius_m": [
-          0.036,
-          0.088,
-          0.081
+          0.029,
+          0.025,
+          0.025
         ]
       },
       "leg_back_r": {
@@ -373,9 +373,9 @@
         "collapsed_verts": 697,
         "seam_verts": 17,
         "cap_radius_m": [
-          0.036,
-          0.088,
-          0.081
+          0.029,
+          0.025,
+          0.025
         ]
       }
     }

@@ -17,7 +17,7 @@
       ]
     },
     "lod1": {
-      "triangles": 1845,
+      "triangles": 2016,
       "clips": 9
     },
     "limbs": {
@@ -225,7 +225,7 @@
     },
     {
       "ok": true,
-      "m": "fox_mutated_s2: LOD1 lighter (1845 < 3416)"
+      "m": "fox_mutated_s2: LOD1 lighter (2016 < 3416)"
     },
     {
       "ok": true,
@@ -237,7 +237,7 @@
     },
     {
       "ok": true,
-      "m": "fox_mutated_s2: metadata LOD1 tris 1845 == 1845"
+      "m": "fox_mutated_s2: metadata LOD1 tris 2016 == 2016"
     },
     {
       "ok": true,
