@@ -24,7 +24,7 @@ export const P = {
   char: hex('#221b17'), charMid: hex('#3b2d23'), soot: hex('#15120f'), ash: hex('#4a4540'),
   stone: [hex('#918a7c'), hex('#7f796d'), hex('#9d9587'), hex('#878074'), hex('#6f6a5f')],
   stoneMoss: hex('#6a7558'), stoneDark: hex('#5a544b'), mortar: hex('#46413b'), step: hex('#8d8679'), stepLight: hex('#a59d8d'),
-  roofTile: hex('#96442f'), roofTileDark: hex('#642d21'), roofMoss: hex('#5c6a3c'),
+  roofTile: hex('#6b4a3a'), roofTileDark: hex('#3e2a22'), roofMoss: hex('#5d6850'),
   iron: hex('#34363c'), ironLight: hex('#6a6d76'), ironRust: hex('#7a4e36'),
   glass: hex('#22344a'), glow: hex('#f5b64c'), candle: hex('#ffe2a0'),
   clay: hex('#a96a42'), clayLight: hex('#c88a58'), clayDark: hex('#7c4b2d'),
@@ -173,15 +173,17 @@ function emitClothQuad(mesh, a, b, c, d, topCol, botCol) {
  * `stripes`: array of linear colours cycled across X. `sag`: mid-span droop (m). `tear(u,v)` drops cells.
  * Each cell is a thin double-sided quad (top + underside a bit darker).
  */
-export function addClothAwning(mesh, { x0, x1, z0, z1, yBack, yFront, stripes, nAcross = 8, nDeep = 4, stripeCount = 0, sag = 0.07, sagZ = 0.03, tear = null, shade = 1.0, botMul = 0.72, thickness = 0.02, scallopFront = 0 }) {
+export function addClothAwning(mesh, { x0, x1, z0, z1, yBack, yFront, stripes, nAcross = 8, nDeep = 4, stripeCount = 0, sag = 0.07, sagZ = 0.03, tear = null, shade = 1.0, botMul = 0.72, thickness = 0.02, scallopFront = 0, foldAmp = 0.045, folds = 0 }) {
   if (LOD.simple) { nAcross = Math.max(2, Math.round(nAcross / 2)); nDeep = Math.max(1, Math.round(nDeep / 2)); }
   const nS = stripeCount || Math.max(3, stripes.length);
   const segW = (x1 - x0) / nS;
   const cols = Math.max(nS, nAcross);
+  const nF = folds || Math.max(2, Math.round(nS / 2));
   const P3 = (u, v, dy = 0) => {
     const x = lerp(x0, x1, u), z = lerp(z0, z1, v);
     const s = Math.sin(Math.PI * clamp01(u)) ** 0.85 * Math.sin(Math.PI * clamp01(v));
-    const y = lerp(yBack, yFront, v) - sag * s - sagZ * Math.sin(Math.PI * clamp01(u)) * (0.4 + 0.6 * v) + dy;
+    const fold = Math.sin(u * Math.PI * 2 * nF) * Math.sin(Math.PI * clamp01(v));
+    const y = lerp(yBack, yFront, v) - sag * s - sagZ * Math.sin(Math.PI * clamp01(u)) * (0.4 + 0.6 * v) + foldAmp * fold + dy;
     return [x, y, z];
   };
   for (let i = 0; i < cols; i += 1) for (let j = 0; j < nDeep; j += 1) {
@@ -190,7 +192,8 @@ export function addClothAwning(mesh, { x0, x1, z0, z1, yBack, yFront, stripes, n
     const si = Math.min(nS - 1, Math.floor(((u0 + u1) / 2) * nS));
     const base = stripes[si % stripes.length];
     const n = 0.93 + 0.12 * hash3(i * 1.7, j * 1.3, si * 0.7);
-    const top = scalec(base, shade * n), bot = scalec(base, shade * n * botMul);
+    const valley = clamp01(-Math.sin(((u0 + u1) / 2) * Math.PI * 2 * nF)) * 0.22;
+    const top = scalec(base, shade * n * (1 - valley)), bot = scalec(base, shade * n * botMul * (1 - valley * 0.6));
     const a = P3(u0, v0), b = P3(u1, v0), c = P3(u1, v1), d = P3(u0, v1);
     const t = thickness;
     emitClothQuad(mesh, a, b, c, d, top, bot);
@@ -503,11 +506,24 @@ export function makeKitColor({ wallTop = 4, groundAO = 1.2, eave = 0.08, plaster
   return (col, mat, c) => {
     let out = col;
     if (mat === 'MI_RoundTiles') {
-      if (out[1] > out[0] * 0.72 && out[1] > out[2] * 1.5) out = mixc(P.roofMoss, P.roofTileDark, 0.35);
-      else out = mixc(scalec(out, 0.78 * tile), P.roofTileDark, 0.22);
-      out = scalec(out, 0.9 + 0.22 * hash3(c[0] * 1.7, c[1] * 1.7, c[2] * 1.7));
+      // weathered red-brown 3-tone course banding; kill green AND blue streaks; desaturated moss
+      const g = hash3(c[0] * 1.7, c[1] * 1.7, c[2] * 1.7);
+      const streak = (out[1] > out[0] * 0.72 && out[1] > out[2] * 1.5) || out[2] > out[0] * 0.85;
+      const lum = (out[0] + out[1] + out[2]) / 3;
+      const band = 0.5 + 0.5 * Math.sin(c[1] * 7.3 + c[0] * 1.1);
+      let target = mixc(P.roofTileDark, P.roofTile, clamp01(0.25 + lum * 1.6 + (g - 0.5) * 0.5));
+      target = mixc(target, mixc(P.roofTile, P.stone[1], 0.35), 0.3);
+      target = mixc(target, scalec(P.roofTile, 1.12), clamp01(band - 0.62) * 0.5);
+      target = mixc(target, scalec(P.roofTileDark, 0.62), clamp01(0.34 - band) * 0.6);
+      if (streak) target = g > 0.82 ? mixc(P.roofMoss, P.roofTileDark, 0.55) : mixc(target, P.roofMoss, 0.16);
+      out = mixc(out, target, 0.86 * tile);
+      out = scalec(out, 0.92 + g * 0.18);
     } else if (mat === 'MI_Plaster') {
-      out = scalec(mixc(out, P.plasterDirty, 0.22), (0.9 + 0.14 * hash3(c[0] * 1.3 + 4, c[1] * 1.3, c[2] * 1.3)) * plaster);
+      const g = hash3(c[0] * 1.3 + 4, c[1] * 1.3, c[2] * 1.3);
+      const aged = mixc(P.plasterDirty, P.stone[1], 0.3);
+      out = mixc(out, aged, 0.4);
+      out = mixc(out, scalec(aged, 0.6), clamp01(0.55 - c[1] * 0.16) * 0.35);
+      out = scalec(out, (0.88 + g * 0.16) * plaster);
     } else if (mat === 'MI_WindowGlass') {
       out = P.glass;
     } else if (mat === 'MI_WoodTrim' || mat === 'MI_WoodTrim_Wear') {
@@ -556,6 +572,47 @@ export function addRoofSlabLod(mesh, { cx = 0, cz = 0, halfSpan, halfLen, eaveY,
       addBox(mesh, { center: c2, size: [w, rise * (side > 0 ? 0.34 : 0.5), d], bevel: 0, color: gableCol });
     }
     void c;
+  }
+}
+/** Fallen roof panel: a filtered kit-roof chunk laid near-horizontal and auto-grounded on the rubble
+ *  (no vertical "sail"); rake/trim faces dropped. Used by destroyed states. */
+export function addFallenRoofPanel(mesh, rnd, tint, { name, keep, sag = -0.84, restY = 0.5, xShift = 0, zShift = 0, char = 0.4, lodSlab = null }) {
+  if (LOD.simple) { if (lodSlab) addBox(mesh, { center: [xShift, restY + 0.08, zShift], size: lodSlab, bevel: 0, color: P.roofTileDark }); return; }
+  const sub = new ColourMesh();
+  addKit(sub, name, { x: 0, y: 0, z: 0 }, {
+    colorFn: (col, mat, c) => (mat === 'MI_WoodTrim' || mat === 'MI_WoodTrim_Wear' ? [-1, -1, -1] : mixc(tint(col, mat, c), P.char, char + 0.25 * hash3(c[0] * 3.1, c[1] * 3.1, c[2] * 3.1))),
+    filter: keep,
+  });
+  const cs = Math.cos(sag), sn = Math.sin(sag);
+  const tv = [];
+  let minY = Infinity;
+  for (const t of sub.tris) {
+    if (t.c[0][0] < 0) continue;
+    const v = t.v.map((p) => [p[0] * cs - p[1] * sn, p[0] * sn + p[1] * cs, p[2]]);
+    for (const p of v) minY = Math.min(minY, p[1]);
+    tv.push({ c: t.c[0], v });
+  }
+  const dy = restY - minY;
+  for (const t of tv) mesh.tri([t.v[0][0] + xShift, t.v[0][1] + dy, t.v[0][2] + zShift], [t.v[1][0] + xShift, t.v[1][1] + dy, t.v[1][2] + zShift], [t.v[2][0] + xShift, t.v[2][1] + dy, t.v[2][2] + zShift], t.c);
+}
+/** Authored masonry wall stub: full bevelled blocks, ragged per-column tops (no half-quad sails). */
+export function addMasonryStub(mesh, rnd, x, z, rotY, h, seed, { y0 = 0, width = 2.0 } = {}) {
+  const b = eulerBasis([0, rotY, 0]);
+  const at = (lx, ly, lz) => [x + b[0][0] * lx + b[2][0] * lz, ly, z + b[0][2] * lx + b[2][2] * lz];
+  const cols = Math.max(2, Math.round(width / 0.7));
+  for (let c = 0; c < cols; c += 1) {
+    const lx = -width / 2 + 0.35 + c * (width / cols);
+    const colH = h * (0.55 + 0.45 * hash3(seed + c * 2.3, 1.7, 3.1));
+    const courses = Math.max(1, Math.round(colH / 0.3));
+    let y = y0;
+    for (let k = 0; k < courses; k += 1) {
+      const ch = Math.min(0.3, colH - (y - y0));
+      if (ch <= 0.02) break;
+      const tone = mixc(mixc(P.stone[4], P.stone[1], 0.3 + 0.4 * hash3(seed + c + k * 1.7, 2.2, 1.1)), P.char, 0.4 + 0.3 * hash3(seed + k, 3.3, c));
+      addBox(mesh, { center: at(lx + (rnd() - 0.5) * 0.04, y + ch / 2, 0), size: [width / cols * 0.9, ch * 0.92, 0.26], bevel: 0.025, color: tone, edgeColor: clampc(scalec(tone, 1.12)), basis: b });
+      y += ch;
+    }
+    if (rnd() < 0.6) addBox(mesh, { center: at(lx + (rnd() - 0.5) * 0.2, y + 0.06, (rnd() - 0.5) * 0.1), size: [0.3, 0.12, 0.2], bevel: 0.02, color: mixc(P.stoneDark, P.char, 0.5), basis: eulerBasis([0, rotY + (rnd() - 0.5) * 20, (rnd() - 0.5) * 10]) });
   }
 }
 /** Kit part with far-LOD swaps. `opts.roof` = stand-in descriptor for roof parts. */

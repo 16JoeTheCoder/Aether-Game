@@ -11,7 +11,7 @@ import {
   P, LOD, ColourMesh, rng, hex, mixc, scalec, clamp01, vary, lerp, hash3, eulerBasis, vadd, vlen, vsub,
   addBox, addBeam, addBlob, addSpike, addTube, addLathe, addStone, addPlinth, addPlankDeck, addPlank, addSack, addBarrel, addCrate,
   addBasket, addPot, addRubblePile, addAshMound, addGrainMound, addScaffold, addLadder, addLantern, addLanternBracket,
-  makeKitColor, scorchAt, addRoofSlabLod, addKitLod, addKit, writeAsset,
+  makeKitColor, scorchAt, addRoofSlabLod, addKitLod, addKit, addFallenRoofPanel, addMasonryStub, writeAsset,
 } from './lib_work.mjs';
 
 const ASSET_ID = 'granary';
@@ -137,8 +137,8 @@ function buildCupola(mesh, rnd, mode = 'full') {
   const topY = y0 + h + 0.04;
   bx(mesh, 0, topY, 0, 1.12, 0.1, 1.12, vary(P.timberDark, rnd, 0.05), 0.03);
   if (mode === 'full') {
-    // 4-sided tiled pyramid (spike) with overhang, alternating tile tone, + little finial
-    addSpike(mesh, { at: [0, topY + 0.04, 0], dir: [0, 1, 0], len: 0.52, r: 0.92, sides: 4, color: mixc(P.roofTile, P.roofTileDark, 0.25), tipColor: mixc(P.roofTile, P.roofTileDark, 0.5), phase: Math.PI / 4, cap: false });
+    // curved segmented bell cupola (8 facets, ogee profile) instead of a flat 4-face pyramid
+    addLathe(mesh, { x: 0, y: topY + 0.04, z: 0, sides: 8, profile: [[0.95, 0], [0.86, 0.1], [0.66, 0.24], [0.4, 0.38], [0.16, 0.48], [0.02, 0.56]], capTop: false, capBottom: false, colFn: (b, i) => mixc(mixc(P.roofTile, P.roofTileDark, 0.2 + 0.12 * b), P.roofTileDark, (i % 2) * 0.18) });
     addBox(mesh, { center: [0, topY + 0.015, 0], size: [1.42, 0.07, 1.42], bevel: 0.02, color: P.roofTileDark });
     addSpike(mesh, { at: [0, topY + 0.5, 0], dir: [0, 1, 0], len: 0.34, r: 0.07, sides: 5, color: P.iron });
   } else if (mode === 'frame') {
