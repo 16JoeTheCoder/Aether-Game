@@ -707,19 +707,19 @@
     },
     {
       "ok": true,
-      "msg": "lm_crystal_highlands: LOD0 triangles 2098 <= budget 16000"
+      "msg": "lm_crystal_highlands: LOD0 triangles 5664 <= budget 16000"
     },
     {
       "ok": true,
-      "msg": "lm_crystal_highlands: metadata lod0_triangles 2098 matches GLB 2098"
+      "msg": "lm_crystal_highlands: metadata lod0_triangles 5664 matches GLB 5664"
     },
     {
       "ok": true,
-      "msg": "lm_crystal_highlands: metadata lod1_triangles 365 matches GLB 365"
+      "msg": "lm_crystal_highlands: metadata lod1_triangles 699 matches GLB 699"
     },
     {
       "ok": true,
-      "msg": "lm_crystal_highlands: far LOD lighter (365 vs 2098, <=75%)"
+      "msg": "lm_crystal_highlands: far LOD lighter (699 vs 5664, <=75%)"
     },
     {
       "ok": true,
@@ -751,7 +751,7 @@
     },
     {
       "ok": true,
-      "msg": "lm_crystal_highlands: footprint centred on pivot (centre -0.01, 0.00)"
+      "msg": "lm_crystal_highlands: footprint centred on pivot (centre 0.54, -0.55)"
     },
     {
       "ok": true,
@@ -787,7 +787,7 @@
     },
     {
       "ok": true,
-      "msg": "lm_crystal_highlands: height 39.7 m >= 30 m (tall landmark)"
+      "msg": "lm_crystal_highlands: height 39.3 m >= 30 m (tall landmark)"
     },
     {
       "ok": true,
@@ -1865,10 +1865,10 @@
       "ok": true,
       "checks_passed": 32,
       "checks_total": 32,
-      "lod0_triangles": 2098,
-      "lod1_triangles": 365,
+      "lod0_triangles": 5664,
+      "lod1_triangles": 699,
       "budget": 16000,
-      "height_m": 39.75,
+      "height_m": 39.35,
       "colliders": 5,
       "materials": [
         {
@@ -1880,8 +1880,8 @@
           "name": "world_glow",
           "roughness": 0.72,
           "emissive": [
-            0.32,
-            0.78,
+            0.45,
+            0.86,
             1
           ]
         }

@@ -8,27 +8,27 @@
   "glb_lod0": "res://assets/models/pairs/f2-world-b/lm_crystal_highlands/lm_crystal_highlands_lod0.glb",
   "glb_lod1": "res://assets/models/pairs/f2-world-b/lm_crystal_highlands/lm_crystal_highlands_lod1.glb",
   "lod1_begin_distance_m": 260,
-  "lod0_triangles": 2098,
-  "lod1_triangles": 365,
+  "lod0_triangles": 5664,
+  "lod1_triangles": 699,
   "triangle_budget_lod0": 16000,
   "bounds_min": [
-    -8.137,
+    -8.723,
     0,
-    -7.607
+    -8.625
   ],
   "bounds_max": [
-    8.123,
-    39.745,
-    7.607
+    9.804,
+    39.346,
+    7.519
   ],
   "size": [
-    16.26,
-    39.75,
-    15.21
+    18.53,
+    39.35,
+    16.14
   ],
   "glow_emissive_factor": [
-    0.32,
-    0.78,
+    0.45,
+    0.86,
     1
   ],
   "glow_material": "world_glow",

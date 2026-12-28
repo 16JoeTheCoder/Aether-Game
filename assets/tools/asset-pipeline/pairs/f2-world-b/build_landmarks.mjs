@@ -22,9 +22,10 @@ export const LM_PAL = {
     sand: '#a3854f', sandDark: '#775d37', iron: '#4b4c58', horn: '#e0d2ae', shadow: '#1b1e26', lichen: '#8a8f56', dust: '#c4b08a', rust: '#9a5f38',
   },
   crystal: {
-    stone: ['#8c8fa0', '#787b8f', '#a0a3b6'], stoneDark: '#565a6e', moss: '#5f7d78',
-    crystal: ['#3b6f9c', '#5aa7d6', '#9fe0ff', '#e8fbff'], crystalViolet: ['#5a3f9a', '#8a62d6', '#c3a4ff', '#f2e8ff'],
-    glowA: '#4fd3ff', glowB: '#9b6cff', rune: '#bfeaff', ice: '#d6f2ff',
+    stone: ['#9498ad', '#7e8299', '#adb1c6'], stoneDark: '#52576c', moss: '#5f7d78',
+    crystal: ['#1f4f80', '#3b86c2', '#7fd0f5', '#e8fbff'], crystalViolet: ['#3a2470', '#5f3fb0', '#9a76e0', '#e6d8ff'],
+    crystalTeal: ['#15465e', '#2a7f9e', '#66c9dd', '#d8fbff'],
+    glowA: '#5fe0ff', glowB: '#a67cff', rune: '#d8f4ff', ice: '#bfe8ff',
   },
   ash: {
     obsidian: ['#1c1720', '#282030', '#352a40'], obsidianHi: '#5a4a72', iron: '#34313c', ironHi: '#67617e',
@@ -325,21 +326,61 @@ export function buildLmCanyons(lod) {
 export function buildLmCrystal(lod) {
   const p = P.crystal; const rnd = rng(4303);
   const vcol = new ColourMesh(); const glow = new ColourMesh();
-  // 3-tier octagonal stone plinth with rune inlays
+  const chip = (x, y, z, s, col, jit = 0.38) => addRock(vcol, rnd, { x, y: Math.max(0, y - s * 0.32), z, rx: s, ry: s * 0.6, rz: s * 0.82, color: vary(col, rnd, 0.13), seg: 5, rings: 3, jit, rot: [(rnd() - 0.5) * 26, rnd() * 360, (rnd() - 0.5) * 26] });
+  // helper: sliver crystal hugging a main crystal face (reads as a split secondary facet)
+  const sliver = (at, dir, len, r, cols, phase = 0) => addCrystal(vcol, { at, dir, len, r, sides: 4, colors: cols, phase, taper: 0.55 });
+
+  // 3-tier octagonal stone plinth with worn steps, chipped corners, carved rune ring + moss pads
   const nSides = 8;
-  addLathe(vcol, { profile: [[6.3, 0], [6.1, 0.5], [5.5, 0.55], [5.5, 0.6], [5.4, 1.1], [4.7, 1.15], [4.6, 1.2], [4.6, 1.75], [3.9, 1.8]], sides: nSides, phase: 22.5 * DEG, colFn: (t, u) => vary(mixc(p.stone[1], p.stone[0], clamp01(t) + 0.12 * Math.sin(u * 25)), rnd, 0.08), capTop: true, capBottom: false });
-  // 8 standing rune stones around the middle tier
+  addLathe(vcol, { profile: [[6.3, 0], [6.12, 0.46], [5.55, 0.55], [5.5, 0.68], [5.42, 1.12], [4.75, 1.2], [4.68, 1.32], [4.6, 1.76], [3.9, 1.82]], sides: nSides, phase: 22.5 * DEG, colFn: (t, u) => vary(mixc(mixc(p.stone[1], p.stone[0], clamp01(t) + 0.14 * Math.sin(u * 25)), p.stoneDark, 0.35 * Math.max(0, -Math.sin(u * 25 * 2 + t * 6))), rnd, 0.08), capTop: true, capBottom: false });
+  if (!lod) {
+    // step-face chips, frost/moss pads, cracked flagstones and a glowing rune band on the middle tier
+    for (let k = 0; k < 8; k += 1) {
+      const a = k * 45 + 8;
+      for (const [rr, yy, ss] of [[6.12, 0.42, 0.36], [5.44, 1.06, 0.3], [4.66, 1.62, 0.26]]) {
+        if (hash3(k, rr, yy) < 0.4) continue;
+        const [x, z] = pos(rr, a + (hash3(k, rr, yy) - 0.5) * 18);
+        chip(x, yy, z, ss * (0.8 + 0.7 * hash3(k, yy, rr)), mixc(p.stone[2], p.stoneDark, 0.4), 0.42);
+      }
+      const ma = k * 45 + 24; const [mx, mz] = pos(5.02, ma);
+      addBlob(vcol, { center: [mx, 1.26, mz], radii: [0.72, 0.14, 0.5], seg: 6, rings: 3, color: vary(p.moss, rnd, 0.1), rot: [0, ma, 0] });
+    }
+    // rune band segments set into the middle riser faces
+    for (let k = 0; k < 8; k += 1) {
+      const a = k * 45 + 22.5 + 22.5; const [rx, rz] = pos(5.62, a);
+      addBox(glow, { center: [rx, 0.84, rz], size: [1.18, 0.2, 0.1], bevel: 0.025, color: mixc(p.glowA, p.glowB, k % 2 ? 0.55 : 0.15), basis: eulerBasis([0, 90 - a, 0]) });
+      const [fx, fz] = pos(3.8, a + 12);
+      addBox(vcol, { center: [fx, 1.87, fz], size: [0.9, 0.12, 0.62], bevel: 0.045, color: vary(p.stone[k % 3], rnd, 0.1), basis: eulerBasis([0, 90 - a, 0]) });
+    }
+    for (let k = 0; k < 6; k += 1) {
+      const a = k * 60 + 18; const [fx, fz] = pos(2.7, a);
+      addBox(vcol, { center: [fx, 1.86, fz], size: [1.25, 0.11, 0.72], bevel: 0.04, color: vary(k % 2 ? p.stone[0] : p.stoneDark, rnd, 0.09), basis: eulerBasis([0, -a + 18, 0]) });
+    }
+  }
+  // 8 standing rune stones around the middle tier (chipped, moss caps, glow inlays + small flanking shards)
   for (let i = 0; i < nSides; i += 1) {
     if (lod && i % 2 === 1) continue;
     const a = i * 45 + 22.5; const [x, z] = pos(5.55, a);
-    addBox(vcol, { center: [x, 1.9, z], size: [0.95, 2.1, 0.55], bevel: 0.09, color: vary(p.stone[i % 3], rnd, 0.08), basis: eulerBasis([(hash3(i, 1, 1) - 0.5) * 8, 90 - a, 0]) });
+    const tilt = eulerBasis([(hash3(i, 1, 1) - 0.5) * 10, 90 - a, (hash3(i, 3, 2) - 0.5) * 6]);
+    addBox(vcol, { center: [x, 1.9, z], size: [0.95, 2.1, 0.55], bevel: 0.1, color: vary(p.stone[i % 3], rnd, 0.09), basis: tilt });
+    addBox(vcol, { center: [x * 1.03, 1.15, z * 1.03], size: [0.78, 0.38, 0.62], bevel: 0.07, color: vary(p.stone[1], rnd, 0.1), basis: eulerBasis([0, 90 - a, 0]) });
     addBox(glow, { center: [x * 0.93, 2.05, z * 0.93], size: [0.18, 1.1, 0.22], bevel: 0.03, color: mixc(p.glowA, p.glowB, (i % 3) / 3), basis: eulerBasis([0, 90 - a, 0]) });
+    addBox(glow, { center: [x * 0.93, 2.78, z * 0.93], size: [0.34, 0.14, 0.22], bevel: 0.03, color: p.rune, basis: eulerBasis([0, 90 - a, 0]) });
     addBlob(vcol, { center: [x * 0.97, 3.0, z * 0.97], radii: [0.5, 0.22, 0.42], seg: 6, rings: 3, color: vary(p.moss, rnd, 0.1) });
+    if (!lod) {
+      for (const s of [-1, 1]) {
+        const sa = a + s * 13; const [cx, cz] = pos(5.35, sa);
+        addCrystal(vcol, { at: [cx, 1.2, cz], dir: vnorm([Math.cos(sa * DEG) * 0.5, 1, Math.sin(sa * DEG) * 0.5]), len: 1.15 + 0.5 * hash3(i, s + 2, 4), r: 0.26, sides: 5, colors: i % 2 ? p.crystal : p.crystalViolet, phase: i + s });
+      }
+      chip(x * 1.05 + 0.3, 0.95, z * 1.05, 0.24, p.stoneDark, 0.42);
+    }
   }
-  // giant crystals: [at x, z, baseY, dir(tiltX?,yaw), len, r]
+  // giant crystals: main spire cluster + 6 leaning satellites (mixed deep cyan / violet, secondary facets)
+  const mainC = [p.crystal[0], p.crystal[1], p.crystal[2], p.crystal[3]];
+  const mainV = [p.crystalViolet[0], p.crystalViolet[1], p.crystalViolet[2], p.crystalViolet[3]];
+  const mainT = [p.crystalTeal[0], p.crystalTeal[1], p.crystalTeal[2], p.crystalTeal[3]];
   const cry = [
-    // main spire cluster (vcol outer)
-    { x: 0, z: 0, y: 1.8, dir: [0.05, 1, 0.02], len: 38.0, r: 3.1, c: p.crystal, sides: 6 },
+    { x: 0, z: 0, y: 1.8, dir: [0.05, 1, 0.02], len: 37.6, r: 3.05, c: p.crystal, sides: 7 },
     { x: -2.3, z: 1.2, y: 1.8, dir: [-0.24, 1, 0.1], len: 22.0, r: 1.55, c: p.crystalViolet, sides: 6 },
     { x: 2.4, z: 1.0, y: 1.8, dir: [0.26, 1, 0.08], len: 19.5, r: 1.35, c: p.crystal, sides: 6 },
     { x: 1.4, z: -2.4, y: 1.8, dir: [0.12, 1, -0.26], len: 17.0, r: 1.25, c: p.crystalViolet, sides: 6 },
@@ -349,32 +390,71 @@ export function buildLmCrystal(lod) {
   ];
   for (const [ci, k] of cry.entries()) {
     if (lod && ci > 4) continue;
-    const cols = [k.c[0], k.c[1], k.c[2], k.c[3]];
-    addCrystal(vcol, { at: [k.x, k.y, k.z], dir: vnorm(k.dir), len: k.len, r: k.r, sides: k.sides, colors: cols, phase: ci * 0.7, taper: 0.72 });
-    // small collar crystals where the main crystal leaves the plinth
-    if (!lod) for (let s = 0; s < 3; s += 1) {
-      const a = ci * 47 + s * 120 + 20; const [dx, dz] = pos(k.r * 0.9, a);
-      addCrystal(vcol, { at: [k.x + dx, k.y, k.z + dz], dir: vnorm([dx * 0.9, 1.8, dz * 0.9]), len: 3.2 + s * 0.9, r: 0.45, sides: 5, colors: s % 2 ? cols : [p.crystalViolet[0], p.crystalViolet[1], p.crystalViolet[2], p.crystalViolet[3]], phase: s });
+    addCrystal(vcol, { at: [k.x, k.y, k.z], dir: vnorm(k.dir), len: k.len, r: k.r, sides: k.sides, colors: k.c, phase: ci * 0.7, taper: 0.68 });
+    // dark root collar at the plinth socket
+    for (let s = 0; s < 3; s += 1) {
+      const a = ci * 47 + s * 120 + 20; const [dx, dz] = pos(k.r * 0.86, a);
+      addCrystal(vcol, { at: [k.x + dx, k.y - 0.05, k.z + dz], dir: vnorm([dx * 0.9, 1.8, dz * 0.9]), len: 2.4 + s * 0.8 + (ci === 0 ? 1.2 : 0), r: k.r * 0.25 + 0.16, sides: 5, colors: s % 2 ? k.c : mainV, phase: s + ci });
+    }
+    if (!lod) {
+      // secondary facets: slivers along the shaft + twin sprout partway up + mid-collar shards
+      const d = vnorm(k.dir);
+      const ref = Math.abs(d[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0];
+      const u = vnorm(vcross(ref, d)); const v = vcross(d, u);
+      for (let s = 0; s < 3; s += 1) {
+        const a = ci * 1.3 + s * 2.1 + 0.4;
+        const off = [u[0] * Math.cos(a) * k.r * 0.62 + v[0] * Math.sin(a) * k.r * 0.62, 0, u[2] * Math.cos(a) * k.r * 0.62 + v[2] * Math.sin(a) * k.r * 0.62];
+        const t0 = 0.16 + 0.16 * s;
+        const at = [k.x + d[0] * k.len * t0 + off[0], k.y + d[1] * k.len * t0 + off[1], k.z + d[2] * k.len * t0 + off[2]];
+        const sd = vnorm([d[0] + off[0] * 0.18, d[1], d[2] + off[2] * 0.18]);
+        sliver(at, sd, k.len * (0.2 + 0.09 * s), k.r * (0.34 - 0.05 * s), [k.c[0], k.c[1], k.c[2], k.c[3]], s + ci);
+      }
+      // twin sprout breaking out sideways from the shaft
+      const sa = ci * 70 + 40; const [sx, sz] = [Math.cos(sa * DEG), Math.sin(sa * DEG)];
+      const tSpr = 0.34 + 0.1 * (ci % 3);
+      const sprBase = [k.x + d[0] * k.len * tSpr + sx * k.r * 0.55, k.y + d[1] * k.len * tSpr, k.z + d[2] * k.len * tSpr + sz * k.r * 0.55];
+      addCrystal(vcol, { at: sprBase, dir: vnorm([d[0] * 1.2 + sx * 0.72, d[1], d[2] * 1.2 + sz * 0.72]), len: k.len * 0.26 + 1.4, r: k.r * 0.42, sides: 5, colors: k.c, phase: ci + 2 });
+      // glowing fissure sliver peeking along one facet of the two tallest crystals
+      if (ci <= 2) {
+        const ga = ci * 1.9 + 0.8;
+        const goff = [u[0] * Math.cos(ga) * k.r * 0.86 + v[0] * Math.sin(ga) * k.r * 0.86, 0, u[2] * Math.cos(ga) * k.r * 0.86 + v[2] * Math.sin(ga) * k.r * 0.86];
+        addCrystal(glow, { at: [k.x + d[0] * k.len * 0.22 + goff[0], k.y + d[1] * k.len * 0.22 + goff[1], k.z + d[2] * k.len * 0.22 + goff[2]], dir: d, len: k.len * 0.34, r: k.r * 0.22, sides: 4, colors: [p.glowA, mixc(p.glowA, hex('#ffffff'), 0.5), hex('#ffffff'), hex('#ffffff')], phase: ga });
+      }
     }
   }
-  // inner glow crystals: shorter shards growing between the big ones (emissive cyan → violet)
+  // inner glow crystals: bright emissive shards growing between the big ones (cyan → violet-white hot)
   const gl = [
-    { x: -0.4, z: 2.6, dir: [-0.1, 1, 0.3], len: 12.0, r: 0.95, c: p.glowA }, { x: 1.7, z: 2.6, dir: [0.3, 1, 0.28], len: 8.5, r: 0.75, c: p.glowB },
-    { x: -2.9, z: -0.6, dir: [-0.36, 1, -0.05], len: 8.0, r: 0.7, c: p.glowB }, { x: 0.2, z: -3.1, dir: [0.02, 1, -0.35], len: 9.0, r: 0.75, c: p.glowA },
-    { x: 3.0, z: 1.2, dir: [0.42, 1, 0.15], len: 6.0, r: 0.6, c: p.glowA },
+    { x: -0.4, z: 2.7, dir: [-0.1, 1, 0.3], len: 12.5, r: 0.86, c: p.glowA }, { x: 1.7, z: 2.7, dir: [0.3, 1, 0.28], len: 9.0, r: 0.68, c: p.glowB },
+    { x: -2.9, z: -0.6, dir: [-0.36, 1, -0.05], len: 8.5, r: 0.64, c: p.glowB }, { x: 0.2, z: -3.1, dir: [0.02, 1, -0.35], len: 9.5, r: 0.68, c: p.glowA },
+    { x: 3.0, z: 1.2, dir: [0.42, 1, 0.15], len: 6.4, r: 0.55, c: p.glowA },
+    { x: -1.1, z: 3.5, dir: [-0.28, 1, 0.36], len: 5.2, r: 0.44, c: p.glowA }, { x: 0.9, z: 3.7, dir: [0.18, 1, 0.42], len: 4.6, r: 0.4, c: p.glowB },
+    { x: -3.6, z: 1.6, dir: [-0.5, 1, 0.2], len: 4.8, r: 0.42, c: p.glowA }, { x: 3.8, z: -0.2, dir: [0.6, 1, -0.1], len: 4.2, r: 0.38, c: p.glowB },
   ];
   for (const [gi, k] of gl.entries()) {
     if (lod && gi % 2 === 1) continue;
-    addCrystal(glow, { at: [k.x, 1.8, k.z], dir: vnorm(k.dir), len: k.len, r: k.r, sides: 5, colors: [k.c, mixc(k.c, p.beamC ?? hex('#ffffff'), 0.35), mixc(k.c, hex('#ffffff'), 0.6), k.c], phase: gi * 1.3, taper: 0.7 });
+    addCrystal(glow, { at: [k.x, 1.8, k.z], dir: vnorm(k.dir), len: k.len, r: k.r, sides: 5, colors: [k.c, mixc(k.c, hex('#ffffff'), 0.5), hex('#ffffff'), hex('#ffffff')], phase: gi * 1.3, taper: 0.66 });
   }
-  // small base crystals + rubble stones
-  if (!lod) for (let i = 0; i < 12; i += 1) {
-    const a = i * 30 + 8; const [x, z] = pos(4.2 + (i % 3) * 0.7, a);
-    addCrystal(vcol, { at: [x, 1.15, z], dir: vnorm([x * 0.35, 1.4, z * 0.35]), len: 1.6 + (i % 3) * 0.8, r: 0.36, sides: 5, colors: i % 2 ? p.crystal : p.crystalViolet, phase: i });
+  // small base crystals (vcol, mixed cyan/violet/teal, graded sizes) + tiny glow needle shards + rubble stones
+  if (!lod) {
+    for (let i = 0; i < 22; i += 1) {
+      const a = i * 16.4 + 8; const rr = 4.1 + (i % 4) * 0.62 + 0.3 * hash3(i, 1, 3); const [x, z] = pos(rr, a);
+      const cc = i % 3 === 0 ? p.crystalViolet : (i % 3 === 1 ? p.crystal : p.crystalTeal);
+      const ln = 1.0 + (i % 4) * 0.62 + 0.5 * hash3(i, 2, 5);
+      addCrystal(vcol, { at: [x, 1.15, z], dir: vnorm([x * 0.34 + (hash3(i, 3, 1) - 0.5) * 0.5, 1.5, z * 0.34 + (hash3(i, 4, 2) - 0.5) * 0.5]), len: ln, r: 0.24 + 0.13 * (i % 3), sides: 5, colors: cc, phase: i * 0.8 });
+      if (i % 3 === 0) {
+        const sa = a + 9; const [gx, gz] = pos(rr + 0.35, sa);
+        addCrystal(glow, { at: [gx, 1.2, gz], dir: vnorm([gx * 0.4, 1.6, gz * 0.4]), len: 1.2 + 0.6 * hash3(i, 3, 7), r: 0.16, sides: 4, colors: [p.glowA, mixc(p.glowA, hex('#ffffff'), 0.6), hex('#ffffff'), hex('#ffffff')], phase: i });
+      }
+    }
+    for (let i = 0; i < 8; i += 1) {
+      const a = i * 45 + 30; const [x, z] = pos(3.55, a);
+      addCrystal(vcol, { at: [x, 1.82, z], dir: vnorm([x * 0.45, 1.1, z * 0.45]), len: 1.5 + 0.5 * (i % 2), r: 0.3, sides: 5, colors: i % 2 ? p.crystalViolet : p.crystalTeal, phase: i + 3 });
+    }
   }
-  for (let i = 0; i < (lod ? 5 : 12); i += 1) {
-    const a = i * 30 + 4; const [x, z] = pos(6.4, a);
-    addRock(vcol, rnd, { x, z, rx: 0.75 + rnd() * 0.4, ry: 0.5, rz: 0.7, color: vary(p.stoneDark, rnd, 0.12), seg: 5, rings: 3 });
+  for (let i = 0; i < (lod ? 5 : 16); i += 1) {
+    const a = i * 22.5 + 4; const [x, z] = pos(6.4, a);
+    const rk = mixc(p.stoneDark, i % 3 === 0 ? p.crystal[0] : p.stone[1], i % 3 === 0 ? 0.35 : 0.4);
+    addRock(vcol, rnd, { x, z, rx: 0.7 + rnd() * 0.45, ry: 0.48 + rnd() * 0.16, rz: 0.66, color: vary(rk, rnd, 0.13), seg: 5, rings: 3, jit: 0.32 });
   }
   const colliders = [
     { center: [0, 1.2, 0], size: [12.2, 2.4, 12.2], label: 'plinth' },
@@ -536,7 +616,7 @@ const DEFS = {
   },
   crystal: {
     id: 'lm_crystal_highlands', rootName: 'LmCrystalHighlands', kind: 'region_landmark', name: 'Highland Crystal Spire (CRYSTAL_HIGHLANDS)', build: buildLmCrystal, budget: 16000, lodDist: 260,
-    glowEmissive: [0.32, 0.78, 1.0],
+    glowEmissive: [0.45, 0.86, 1.0],
     meta: { region_tag: 'CRYSTAL_HIGHLANDS', landmark_type: 'crystal_spire', footprint: { width: 15.0, depth: 15.0, note: 'octagonal plinth radius 6.3 m + rune stones' }, silhouette_note: 'octagonal rune-stone plinth with a 40 m cyan/violet crystal fan; emissive inner shards and rune inlays (cyan glow)' },
   },
   ash: {
