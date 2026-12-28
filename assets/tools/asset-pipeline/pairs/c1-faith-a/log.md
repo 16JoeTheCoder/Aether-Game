@@ -141,3 +141,36 @@ All §6b fix-plan items executed (slate/stone palette, mortar/weathering, true p
 - Roof regrade is medium-deep steel blue; could go slightly greyer.
 - Chapel destroyed is a low rubble field (2.11 m) — low silhouette at distance.
 - LOD1 gables/roofs are simple slabs; windows are colour patches; weather streaks vanish in LOD1.
+
+---
+
+## 8. Wave 2 — static buildings/objects (DeepSeek V4.1 Flash, 2026-12-28)
+
+Extends Pair C with **crypt** (4 states + LOD1, budget 15 000), **graveyard** (single `ruined` prop state + LOD1, budget 6 000) and **ruined_castle** (landmark ruin, single `ruined` state + LOD1, budget 30 000 — see §8.3). New helpers live in `lib_wave2.mjs` (imports `lib_faith.mjs`; `lib_faith.mjs` itself was NOT modified, so church/chapel/bell_tower rebuilds are byte-identical). Single-state props use the f1/f2 convention (`<id>.tscn`, `<id>_lod0/1.glb`, `states.<state>`) via `emitSingle()`.
+
+### 8.1 Validator — PASS (all old 440 checks + new Wave 2 checks)
+`validate_faith.mjs` now also validates `crypt` (full 4-state building checks + height 5–6.5 m + destroyed collapse height) and single-state props (`graveyard`, and `ruined_castle` when present: budget/tris, vcol, one mesh/material, pivot/ground, metadata match, bounds/size, collider count/ground/path corridor, scene wiring, `.import` sidecars, layer-1 byte-identical copies).
+
+| Asset | State | LOD0 tris | Budget | LOD1 tris | Height (m) | Size W×H×D (m) | Colliders |
+| :--- | :--- | ---: | ---: | ---: | ---: | :--- | ---: |
+| crypt | under_construction | 8 928 | 15 000 | 1 176 | 5.17 | 6.82 × 5.17 × 7.44 | 5 |
+| crypt | intact | 13 046 | 15 000 | 1 170 | 5.97 | 6.14 × 5.97 × 7.55 | 6 |
+| crypt | damaged | 14 010 | 15 000 | 1 382 | 5.97 | 6.27 × 5.97 × 8.07 | 6 |
+| crypt | destroyed | 12 132 | 15 000 | 336 | 3.20 | 7.19 × 3.20 × 8.09 | 5 |
+| graveyard | ruined | 5 992 | 6 000 | 546 | 5.17 | 9.98 × 5.17 × 7.65 | 3 |
+
+### 8.2 Renders (all in `renders/`, `verify-png.mjs` VALID, every PNG opened and inspected)
+- `crypt_<state>_lod0_quad.png` (4) + `crypt_<state>_lod1_quad.png` (4) — inspected: all PASS.
+  - intact: gabled stone mausoleum, deep blue-grey staggered slate courses, heavy arch (jambs + 9 voussoirs + keystone), open iron double gate (walkable threshold), gold-rune roundel in gable, two urns on pedestals, lantern pedestal, 4 bollards, buttresses; no pale lavender, no gable poke-through (fixed round 1: gable blocks clipped to roof line).
+  - damaged: ragged slate roof hole with dark charred rafters + attic shade, narrow right-wall crack missing blocks, chipped emblem, bent gate leaf hanging ajar, right urn toppled, soot on right side, graded rubble.
+  - destroyed: ragged sooty wall stubs, broken left arch (jamb + 4 voussoirs) with fallen voussoirs/keystone/cross, grounded overlapping slate heaps, broken gate leaves/bars, urn shards, fallen lantern pedestal, charred beams/stubs, graded rubble piles.
+  - under_construction: full plinth/steps, 5-course back + 3-course left + 2-course right partial walls, quoin columns, jamb starters, timber arch centering, full roof skeleton (ridge, 6 rafter pairs, purlins, battens, trusses) + back-left slate patch, front + right scaffolds, ladder, hoist post/rope/block, site stacks.
+  - LOD1: masonry bands + quoins + simplified arch/emblem/roof; damaged LOD1 dark roof-hole + wall-breach patches; destroyed LOD1 ruin slabs + broken arch + slumped heaps; UC LOD1 partial walls + scaffold + frame + slate patch.
+- `crypt_continuity_strip.png` (iso panels: UC → intact → damaged → destroyed) — PASS.
+- `graveyard_ruined_quad.png` + `graveyard_ruined_lod1_quad.png` — inspected: PASS (walled yard ~10×8 m, gate posts + lantern + iron leaf ajar, 14 varied markers, 4 mounds, ledger tomb, urn, dead tree, tufts; cool grey weathered stone; LOD1 walled yard with box markers/tree).
+
+### 8.3 Optional landmark ruin
+`ruined_castle` built after crypt + graveyard were verified, pushed and clean (see §8.4 for the result).
+
+### 8.4 Tombstone
+(see commit list at the end of this section)

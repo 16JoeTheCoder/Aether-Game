@@ -123,3 +123,30 @@ metadata form; validator thresholds; gltfpack flags.
 
 **Remaining weaknesses:** flat-shaded tile bands at close range; destroyed spire chunks read sculptural;
 roof could be a touch greyer; chapel destroyed deliberately low (2.11 m); simple LOD1 gables/windows.
+
+---
+
+## 10. Wave 2 addendum — crypt, graveyard (+ ruined_castle): tri table, weaknesses, collapse story
+
+Builder helpers: `lib_wave2.mjs` (new; imports `lib_faith` unchanged) — `emitSingle`/`writeMeta` (f1/f2 single-state prop emitter), `addUrn`/`addUrnShards`, `addBollard`, `addIronLantern`/`addLanternPedestal`, `addGateLeaf`, `addSlateGableRoof` (staggered brick-bond slate courses, optional ragged hole + soot), `addGableBlocks`/`addGablePrism` (blocks clipped under the roof slope), `addLowStoneWall`, `addDeadTree`, `addGrassTuft`, `addGraveMound`, `sootAt`, `pickMasonry`.
+Builders: `build_crypt.mjs` (`runBuilding`, 4 states), `build_graveyard.mjs` (`emitSingle`, single `ruined` state), `build_ruined_castle.mjs` (see §8.3 of log.md).
+
+### Tri table (LOD0 / LOD1)
+| Asset | State | LOD0 | Budget | LOD1 | Height |
+| :--- | :--- | ---: | ---: | ---: | ---: |
+| crypt | under_construction / intact / damaged / destroyed | 8 928 / 13 046 / 14 010 / 12 132 | 15 000 | 1 176 / 1 170 / 1 382 / 336 | 5.17 / 5.97 / 5.97 / 3.20 m |
+| graveyard | ruined | 5 992 | 6 000 | 546 | 5.17 m |
+| ruined_castle | ruined | see log §8 | 30 000 | see log §8 | ~12 m |
+
+### Collapse story (runtime transition pass) — crypt
+Pivot = ground centre of the 5.2 × 5.6 m wall rectangle (+Z = door front, +Y up). Full coordinates, epicentres, stubs, heaps, rubble fields and swap cues are in `COLLAPSE_STORY.md` §5. Summary: damaged roof hole centred **(+1.15, ≈4.31, +0.55)**, masonry crack/breach at **(+2.6, 0.9–2.6, +1.35..2.25)**, emblem chipped, right urn toppled at (2.5, 0.33, 3.62), right gate leaf wrenched ajar from hinge (+0.74, 0.41, 2.68), right-front bollard toppled, soot epicentres (1.15, 4.31, 0.55) r 2.5 and (2.65, 1.35, 1.75) r 1.9. Destroyed collapses around those coordinates: roof spills right/front as two grounded `addSlateHeap` sheets (main at (0.3, 0.2), secondary at (1.78, 1.48)), back/left/front-left walls survive as ragged `addRuinWall` stubs (front-left carries the broken arch: left jamb + 4 voussoirs), front-right wall smashes to 0.34–0.86 m, fallen voussoirs/keystone/cross at z 2.9–4.1, broken gate leaves lying flat at z 3.4–3.6, urn shards and fallen lantern pedestal on the right. Swap cue: roof + gable vanish; surviving height 3.20 m (broken arch) above 1.2 m slate heaps; debris reaches x ≈ 4.2, z ≈ 4.9.
+
+### Collapse story — graveyard
+No state transitions (single `ruined` prop set). Pivot = ground centre of the walled yard (9.98 × 7.65 m bounding box). Gate posts at (±1.5, 3.16), gate path corridor x −1.2..1.2 clear, 3 colliders only on boundary walls (back z=−3.7, left/right x=±4.7). 14 markers, 4 mounds, ledger tomb (−2.3, 1.72), urn pedestal (−4.0, 2.42), lantern on right gate post (1.5, 1.66, 3.56), dead tree (4.08, −3.0).
+
+### Remaining weaknesses
+- Crypt masonry still uses the pair's light cream-grey stone palette (varied per block + soot in damaged/destroyed) under the strong studio key light; close-up stone texture is flat per-face (vertex colour only, no texture).
+- Crypt damaged blocked differently: the right-side crack is a narrow block-loss slit, not a large breach; roof hole reads best from side/iso cameras.
+- Crypt destroyed broken arch is a cantilevered stack of 4 voussoirs off the left jamb; readable at 60 m, slightly sculptural up close; slate heaps are overlapping square tiles, not individual shards.
+- Graveyard markers are low-poly bevelled boxes/prisms (by budget: 5 992/6 000 uses all six thousand; no headroom for extra props without removing something). Stone still reads pale warm-grey in direct sun; greenery is only small tufts.
+- LOD1 crypt walls are slabs with mortar bands and quoin strips; LOD1 graveyard markers are plain boxes.

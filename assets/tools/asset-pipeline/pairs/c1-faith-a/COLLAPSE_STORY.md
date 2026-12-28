@@ -107,3 +107,43 @@ Key heights: floor 0.40, shaft top 11.00, gallery deck y = 10.58 (ring 0.64 m ou
 - **Renders inspected (all 24):** 12 LOD0 quads + 12 LOD1 quads; PNG structure verified (`verify-png.mjs` all VALID).
 - **Continuity PASS** for all three assets: shared pivots/footprints; damaged & destroyed share epicentres (church roof 1.7/−1.7 & left breach z 0 & tower right 9.4; chapel roof 1.05/−1.15 & right breach z 0; bell tower right breach y≈6 & gallery right); no sails; rubble graded with anchor chunks; fallen parts rest on ground.
 - **Known visual limits:** spire chunks still read as stepped/corrugated wedges up close; LOD1 roof/gable forms are slabs; slate colours are flat per-face (no texture).
+
+---
+
+## 5. Crypt (Wave 2; pivot = ground centre of 5.2 × 5.6 m wall rectangle; +Z = arched door)
+
+Key heights: floor 0.36, wallTop 3.30, ridge 5.05, eaves y=3.02 at |x|=2.88; roof Z −3.12 … +3.18; stone cross finial top 5.97. Door clear x −0.75..+0.75; jambs x ±0.75..±0.99, spring y=2.18, inner arch apex 2.93, outer apex 3.17. Gate hinges (±0.74, 0.41, 2.68); intact leaves w 0.74 swung inward (left yaw 84°, right yaw 96° → 1.5 m threshold walkable).
+
+### Continuity (under_construction → intact)
+| Element | under_construction | intact |
+| :--- | :--- | :--- |
+| Walls | back 5 courses (to 2.46 m), left 3 (1.62), right 2 (1.20), corner quoin columns, door jamb starter 2 blocks each side; dark backing on built walls | 7 courses (floorY 0.36 → 3.30), 4 blocks/side + bevelled quoins, custom front masonry with arched opening + capstone, dark mortar backing, 8 stone gable blocks/row clipped under roof line, buttresses |
+| Door | timber arch centering (2 posts + 7 curved segments + tie) + jamb starters, no arch/gate yet | jamb blocks + 9 sandstone voussoirs + keystone, iron double gate, iron threshold strip |
+| Roof | ridge pole, 6 rafter pairs, 2 purlins/slope, battens, front/back trusses, back-left slate patch (rows 0–2, cols 0–3) | 6-row staggered slate courses (9 cols), ridge caps, eave fascia, bargeboards, cross finial |
+| Site | front scaffold z = 3.52 (lifts 1.35 / 2.65), right scaffold x = 3.32, ladder, hoist post at (2.95, 2.5) with jib/rope/slung block, timber/brick/stone/tub stacks, loose dressed stones | 2 urns on pedestals (±1.86, 3.24), lantern pedestal (2.62, 3.28), 4 bollards (±1.55, 3.74 / 4.12), steps, 2 interior sarcophagi (±1.65, −0.7) |
+
+### Damaged (single raid: fire in the right roof slope + crack at the front-right wall)
+| Epicentre (x, y, z) | Causal detail |
+| :--- | :--- |
+| Roof fire hole **(+1.15, ≈4.31 roof surface, +0.55)** | skips slate tiles in ragged ellipse rx 1.28 (x) × rz 1.45 (z) on right slope; ridge caps omitted for |z−0.55|<0.75; 4 charred exposed rafters (z −0.55 … 1.4) + 2 snapped stubs + batten; attic shade y 3.14; soot radius 2.5 |
+| Right wall crack **(+2.6, 0.9–2.6, +1.35..+2.25)** | 2–3 missing wall blocks in the front-most right bay (k=3 across y 0.9–2.6, k=2 above y 1.55) revealing the dark backing; LOD1 dark patch at (2.6, 1.55, 1.85); soot radius 1.9 centred (2.65, 1.35, 1.75) |
+| Emblem plaque | lower-right 2 ring blocks missing + 2 dark crack strokes |
+| Gate | left leaf still open; right leaf wrenched ajar (yaw 224°, tilt −8°, bent bars) |
+| Secondary | right urn toppled (broken base on pedestal; urn lying at (2.5, 0.33, 3.62)); front-right bollard toppled at (1.75, 4.28); 2 fallen wall blocks (2.42, 0.18, 1.72)/(2.86, 0.14, 1.35); right gable lower blocks clipped |
+| Rubble | right-front (2.5, 1.75) 9 stones + 3 tiles; interior under hole (1.25, 0.55) 8 stones + 7 tiles |
+
+### Destroyed (same raid: right-front wall gives way, roof collapses right/forward)
+| Collapse event | Result geometry (metres from pivot) |
+| :--- | :--- |
+| Roof falls at the hole and slides right/front | Grounded `addSlateHeap` main (0.3, 0.2), 3.1 × 3.65 m footprint, yaw −18°, rise 1.20, yLow 0.12; secondary (1.78, 1.48), 2.2 × 2.5 m, yaw 30°, rise 0.84, yLow 0.10; snapped ridge pole + loose tiles reach x ≈ 4.2, z ≈ 2.9 |
+| Walls stub out around the crack | Back z=−2.8, x −2.5..2.5, h 0.78–2.2; left x=−2.6, z −2.62..0.55, h 0.58–1.82; front-left z=+2.8, x −2.55..−1.02, h 0.72–2.05; front-right z=+2.8, x 1.02..2.52, h 0.34–0.86; right x=+2.6, z −0.15..1.15, h 0.34–0.96 |
+| Broken arch | Left jamb at x≈−0.87 full height to spring 2.18; 4 surviving voussoirs at θ 168°, 147°, 125°, 101° (top ≈3.2 m); right jamb bottom stub (0.88, 0.5) |
+| Fallen lintel / arch pieces | Voussoir/keystone blocks at (0.42, 0.2, 3.36), (−0.5, 0.17, 3.72), (1.22, 0.18, 3.1), (0.02, 0.15, 4.06); jamb block (1.68, 0.21, 2.92); stone cross finial lying at (−1.72, 0.16, 3.72) |
+| Gate + urns + lantern | Lying gate leaf hinge (1.35, 0.09, 3.42), yaw 26°, tilt −88°; half-leaf at (−1.45, 0.14, 3.62); loose bars (0.5..1.35, 3.75..4.05) & (−0.25..0.05, 3.2..3.86). Broken urn base on left pedestal (−1.86, 3.24) + shards (−1.5, 3.5); right pedestal stone at (1.9, 3.42) + shards (2.35, 3.55); lantern pedestal fallen stub (2.62, 3.28) + lantern on ground (3.24, 0.2, 3.63) |
+| Bollards | Left pair stands (−1.55, 3.74)/(−1.55, 4.12); right pair toppled at (1.7, 3.72)/(1.95, 4.38) |
+| Charred timbers | 5 beams draped across the heaps; 4 charred stubs standing at breaks (−2.52, 0.62), (−1.0, −2.78), (1.15, 2.76), (2.55, −0.22) |
+| Rubble fields | Interior/roof (0.35, 0.35) rx 2.15 rz 2.35: 24 stones + 14 tiles; front spill (0.5, 3.2) 13 + 8; right-front (2.4, 1.35) 10 + 6; back-left (−1.9, −1.9) 7 + 3 — all darken 0.58–0.62 |
+| Swap cue | Roof, gable and door arch vanish; surviving height 3.20 m (broken arch column) over ≤1.4 m slate heaps; debris extends x −2.95..4.24, z −3.15..4.94 |
+
+## 6. Graveyard (Wave 2; single `ruined` static prop set — no state transitions)
+Pivot ground centre of the walled yard; bounds x −4.99..4.99, z −3.99..3.66 (9.98 × 7.65 m), height 5.17 m (dead tree). Gate posts at (±1.5, 3.16) with lantern on the right post (1.5, 1.66, 3.56) and iron gate leaf ajar on the left post (hinge −1.26, 0.2, 3.16; yaw 122°). Path x −1.2..1.2 clear. 3 box colliders only on the boundary walls (back z=−3.7, left/right x=±4.7, heights 0.84). 14 markers (9 slab headstones round/pointed some leaning/nibbled, 3 stone crosses — one celtic ring, 1 iron cross, 1 obelisk, 1 broken stub with fallen chunk), 4 grave mounds, ledger tomb (−2.3, 1.72), urn pedestal (−4.0, 2.42), dead tree at (4.08, −3.0), 9 grass tufts.
