@@ -3,80 +3,80 @@
   "ok": true,
   "stats": {
     "under_construction": {
-      "triangles_lod0": 5976,
-      "triangles_lod1": 1372,
+      "triangles_lod0": 6560,
+      "triangles_lod1": 1460,
       "materials": 1,
       "primitives": 1,
       "colliders": 6,
       "bounds_min": [
-        -5.198,
+        -5.08,
         0,
-        -3.42
+        -4.055
       ],
       "bounds_max": [
-        5.206,
-        6.918,
-        5.7
+        5.102,
+        6.753,
+        5.692
       ],
-      "glb_lod0_kb": 845.3,
-      "glb_lod1_kb": 96.3
+      "glb_lod0_kb": 941.9,
+      "glb_lod1_kb": 103.3
     },
     "intact": {
-      "triangles_lod0": 7694,
-      "triangles_lod1": 1748,
+      "triangles_lod0": 8272,
+      "triangles_lod1": 1836,
       "materials": 1,
       "primitives": 1,
       "colliders": 6,
       "bounds_min": [
-        -5.01,
+        -4.939,
         0,
-        -3.534
+        -4.024
       ],
       "bounds_max": [
-        5.121,
-        7.037,
-        5.706
+        5.007,
+        6.914,
+        5.703
       ],
-      "glb_lod0_kb": 1105.3,
-      "glb_lod1_kb": 129.8
+      "glb_lod0_kb": 1202.9,
+      "glb_lod1_kb": 136.6
     },
     "damaged": {
-      "triangles_lod0": 6918,
-      "triangles_lod1": 1250,
+      "triangles_lod0": 7498,
+      "triangles_lod1": 1338,
       "materials": 1,
       "primitives": 1,
       "colliders": 7,
       "bounds_min": [
-        -5.216,
+        -5.095,
         0,
-        -3.388
+        -4.48
       ],
       "bounds_max": [
-        5.102,
-        6.997,
-        5.705
+        5.021,
+        6.895,
+        5.706
       ],
-      "glb_lod0_kb": 1002.6,
-      "glb_lod1_kb": 92.5
+      "glb_lod0_kb": 1098.7,
+      "glb_lod1_kb": 99.4
     },
     "destroyed": {
-      "triangles_lod0": 7511,
-      "triangles_lod1": 1179,
+      "triangles_lod0": 7793,
+      "triangles_lod1": 1227,
       "materials": 1,
       "primitives": 1,
       "colliders": 5,
       "bounds_min": [
-        -5.475,
+        -5.317,
         0,
-        -3.548
+        -3.901
       ],
       "bounds_max": [
-        5.39,
-        3.689,
-        5.901
+        5.28,
+        3.556,
+        5.898
       ],
-      "glb_lod0_kb": 1084.1,
-      "glb_lod1_kb": 80.9
+      "glb_lod0_kb": 1142.3,
+      "glb_lod1_kb": 86.2
     }
   },
   "checks": [
@@ -110,7 +110,7 @@
     },
     {
       "ok": true,
-      "msg": "aether_mine_under_construction: triangles 5976 <= 15000"
+      "msg": "aether_mine_under_construction: triangles 6560 <= 15000"
     },
     {
       "ok": true,
@@ -134,7 +134,7 @@
     },
     {
       "ok": true,
-      "msg": "aether_mine_under_construction: far LOD lighter (1372 < 5976)"
+      "msg": "aether_mine_under_construction: far LOD lighter (1460 < 6560)"
     },
     {
       "ok": true,
@@ -150,15 +150,15 @@
     },
     {
       "ok": true,
-      "msg": "aether_mine_under_construction: pivots near footprint centre (bounds centre 0.00, 1.14; spill allowed <= 1.35)"
+      "msg": "aether_mine_under_construction: pivots near footprint centre (bounds centre 0.01, 0.82; spill allowed <= 1.35)"
     },
     {
       "ok": true,
-      "msg": "aether_mine_under_construction: metadata triangle counts match GLBs (5976/1372)"
+      "msg": "aether_mine_under_construction: metadata triangle counts match GLBs (6560/1460)"
     },
     {
       "ok": true,
-      "msg": "aether_mine_under_construction: metadata height 6.92 ~ bounds max y 6.92"
+      "msg": "aether_mine_under_construction: metadata height 6.75 ~ bounds max y 6.75"
     },
     {
       "ok": true,
@@ -194,7 +194,7 @@
     },
     {
       "ok": true,
-      "msg": "aether_mine_intact: triangles 7694 <= 15000"
+      "msg": "aether_mine_intact: triangles 8272 <= 15000"
     },
     {
       "ok": true,
@@ -218,7 +218,7 @@
     },
     {
       "ok": true,
-      "msg": "aether_mine_intact: far LOD lighter (1748 < 7694)"
+      "msg": "aether_mine_intact: far LOD lighter (1836 < 8272)"
     },
     {
       "ok": true,
@@ -234,15 +234,15 @@
     },
     {
       "ok": true,
-      "msg": "aether_mine_intact: pivots near footprint centre (bounds centre 0.06, 1.09; spill allowed <= 1.35)"
+      "msg": "aether_mine_intact: pivots near footprint centre (bounds centre 0.03, 0.84; spill allowed <= 1.35)"
     },
     {
       "ok": true,
-      "msg": "aether_mine_intact: metadata triangle counts match GLBs (7694/1748)"
+      "msg": "aether_mine_intact: metadata triangle counts match GLBs (8272/1836)"
     },
     {
       "ok": true,
-      "msg": "aether_mine_intact: metadata height 7.04 ~ bounds max y 7.04"
+      "msg": "aether_mine_intact: metadata height 6.91 ~ bounds max y 6.91"
     },
     {
       "ok": true,
@@ -282,7 +282,7 @@
     },
     {
       "ok": true,
-      "msg": "aether_mine_damaged: triangles 6918 <= 15000"
+      "msg": "aether_mine_damaged: triangles 7498 <= 15000"
     },
     {
       "ok": true,
@@ -306,7 +306,7 @@
     },
     {
       "ok": true,
-      "msg": "aether_mine_damaged: far LOD lighter (1250 < 6918)"
+      "msg": "aether_mine_damaged: far LOD lighter (1338 < 7498)"
     },
     {
       "ok": true,
@@ -322,15 +322,15 @@
     },
     {
       "ok": true,
-      "msg": "aether_mine_damaged: pivots near footprint centre (bounds centre -0.06, 1.16; spill allowed <= 1.35)"
+      "msg": "aether_mine_damaged: pivots near footprint centre (bounds centre -0.04, 0.61; spill allowed <= 1.35)"
     },
     {
       "ok": true,
-      "msg": "aether_mine_damaged: metadata triangle counts match GLBs (6918/1250)"
+      "msg": "aether_mine_damaged: metadata triangle counts match GLBs (7498/1338)"
     },
     {
       "ok": true,
-      "msg": "aether_mine_damaged: metadata height 7 ~ bounds max y 7.00"
+      "msg": "aether_mine_damaged: metadata height 6.89 ~ bounds max y 6.89"
     },
     {
       "ok": true,
@@ -370,7 +370,7 @@
     },
     {
       "ok": true,
-      "msg": "aether_mine_destroyed: triangles 7511 <= 15000"
+      "msg": "aether_mine_destroyed: triangles 7793 <= 15000"
     },
     {
       "ok": true,
@@ -394,7 +394,7 @@
     },
     {
       "ok": true,
-      "msg": "aether_mine_destroyed: far LOD lighter (1179 < 7511)"
+      "msg": "aether_mine_destroyed: far LOD lighter (1227 < 7793)"
     },
     {
       "ok": true,
@@ -410,15 +410,15 @@
     },
     {
       "ok": true,
-      "msg": "aether_mine_destroyed: pivots near footprint centre (bounds centre -0.04, 1.18; spill allowed <= 1.35)"
+      "msg": "aether_mine_destroyed: pivots near footprint centre (bounds centre -0.02, 1.00; spill allowed <= 1.35)"
     },
     {
       "ok": true,
-      "msg": "aether_mine_destroyed: metadata triangle counts match GLBs (7511/1179)"
+      "msg": "aether_mine_destroyed: metadata triangle counts match GLBs (7793/1227)"
     },
     {
       "ok": true,
-      "msg": "aether_mine_destroyed: metadata height 3.69 ~ bounds max y 3.69"
+      "msg": "aether_mine_destroyed: metadata height 3.56 ~ bounds max y 3.56"
     },
     {
       "ok": true,
@@ -446,7 +446,7 @@
     },
     {
       "ok": true,
-      "msg": "aether_mine: four states share one footprint centre (max offset from intact 0.13 m)"
+      "msg": "aether_mine: four states share one footprint centre (max offset from intact 0.24 m)"
     }
   ]
 }

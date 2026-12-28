@@ -35,8 +35,8 @@ const LAYOUT = {
 // ── STYLE / PALETTE ──────────────────────────────────────────────────────────────────────────
 const P = {
   ...PAL,
-  rock: [hex('#4a464e'), hex('#3b3842'), hex('#575058'), hex('#2f2d36'), hex('#423c48')],
-  rockWarm: hex('#5a4a4e'), tunnel: hex('#15141b'), tunnelMid: hex('#23212e'), tunnelLight: hex('#2f2c3c'),
+  rock: [hex('#5a5650'), hex('#4a4741'), hex('#6b655c'), hex('#3b3833'), hex('#524c46')],
+  rockWarm: hex('#6a5a52'), tunnel: hex('#15141b'), tunnelMid: hex('#23212e'), tunnelLight: hex('#2f2c3c'),
   timberPost: hex('#5a412b'), timberDark: hex('#3c2a1b'),
   aether: [hex('#243a8c'), hex('#3f7fe0'), hex('#8fe0ff'), hex('#e8fbff')],
   aetherViolet: [hex('#3f2178'), hex('#8452d8'), hex('#cdabff'), hex('#f4eaff')],
@@ -47,40 +47,52 @@ const P = {
 const K = (mesh, name, place, tint, extra = {}) => addKit(mesh, name, place, { colorFn: tint, ...extra });
 
 /** One jittered rock lump; `r` is the mean radius. */
-function addRock(mesh, rnd, { x, y, z, r = 1.1, sy = 0.82, sx = 1.12, sz = 1.0, glow = 0, charred = 0, warm = 0 }) {
+function addRock(mesh, rnd, { x, y, z, r = 1.1, sy = 0.82, sx = 1.12, sz = 1.0, glow = 0, charred = 0, warm = 0.15 }) {
   const base = pick(P.rock, rnd());
   let c = warm ? mixc(base, P.rockWarm, warm) : base;
   if (charred) c = mixc(c, P.soot, charred);
   const cy = Math.max(y, r * sy * 0.72);
   addBlob(mesh, {
     center: [x, cy, z], radii: [r * sx, r * sy, r * sz], seg: isLod1() ? 7 : 8, rings: isLod1() ? 3 : 5,
-    rot: [(rnd() - 0.5) * 24, rnd() * 180, (rnd() - 0.5) * 24],
+    rot: [(rnd() - 0.5) * 18, rnd() * 180, (rnd() - 0.5) * 18],
     color: c,
     colorFn: (p, n) => {
-      // cool violet bounce from below (aether light under the rock) + top-side light + grain
+      // believable basalt: warm top light + crevice facet shading + grain, subtle aether under-bounce
       const g = hash3(p[0] * 3.1, p[1] * 3.1, p[2] * 3.1);
-      let o = scalec(c, 0.78 + 0.34 * clamp01(n[1] * 0.5 + 0.5) + (g - 0.5) * 0.18);
-      o = mixc(o, P.aether[0], clamp01(0.35 - n[1] * 0.5) * (0.25 + glow));
+      const facet = 0.5 + 0.5 * Math.sin(p[0] * 4.3 + p[1] * 3.7 + p[2] * 4.1);
+      let o = scalec(c, 0.8 + 0.3 * clamp01(n[1] * 0.5 + 0.5) + (g - 0.5) * 0.22);
+      o = mixc(o, scalec(c, 1.16), clamp01(n[1] - 0.3) * 0.5);          // warm top-side light
+      o = mixc(o, scalec(c, 0.62), clamp01(0.3 - facet) * 0.4);          // crevice / facet shadow
+      o = mixc(o, P.aether[0], clamp01(-0.15 - n[1]) * (0.1 + glow * 0.35)); // subtle violet under-light
       return o;
     },
-    jitter: () => 0.74 + rnd() * 0.48,
+    jitter: () => 0.88 + rnd() * 0.22,
   });
 }
 
 /** Tunnel interior (double-sided planes: dark floor, walls, ceiling, back wall) + timber sets and crystals. */
-function buildTunnel(mesh, rnd, { crystals = true, backOpen = false } = {}) {
+function buildTunnel(mesh, rnd, { crystals = true, backOpen = false, collapsed = false } = {}) {
   const x0 = -LAYOUT.mouthHalf, x1 = LAYOUT.mouthHalf, yT = LAYOUT.mouthH, zF = 1.15, zB = LAYOUT.tunnelBack;
   const quad2 = (a, b, c, d, col) => { mesh.quad(a, b, c, d, col); mesh.quad(b, a, d, c, scalec(col, 0.86)); };
-  // floor, left wall, right wall, ceiling, back wall
-  quad2([x0, 0.03, zB], [x1, 0.03, zB], [x1, 0.03, zF], [x0, 0.03, zF], mixc(P.tunnel, P.stoneDark, 0.35));
-  quad2([x0, 0, zB], [x0, 0, zF], [x0, yT, zF], [x0, yT, zB], mixc(P.tunnelMid, P.aether[0], 0.25));
-  quad2([x1, 0, zF], [x1, 0, zB], [x1, yT, zB], [x1, yT, zF], mixc(P.tunnelMid, P.aether[0], 0.22));
-  quad2([x0, yT, zF], [x1, yT, zF], [x1, yT, zB], [x0, yT, zB], P.tunnel);
-  if (!backOpen) quad2([x0, 0, zB], [x1, 0, zB], [x1, yT, zB], [x0, yT, zB], mixc(P.tunnel, P.aether[0], 0.42));
-  // timber sets inside the tunnel
+  // floor (kept even when collapsed); walls/ceiling/back only when the tunnel is still open
+  quad2([x0, 0.03, zB], [x1, 0.03, zB], [x1, 0.03, zF], [x0, 0.03, zF], scalec(mixc(P.tunnel, P.stoneDark, 0.4), 1.25));
+  if (!collapsed) {
+    quad2([x0, 0, zB], [x0, 0, zF], [x0, yT, zF], [x0, yT, zB], scalec(mixc(P.tunnelMid, P.aether[0], 0.3), 1.3));
+    quad2([x1, 0, zF], [x1, 0, zB], [x1, yT, zB], [x1, yT, zF], scalec(mixc(P.tunnelMid, P.aether[0], 0.27), 1.3));
+    quad2([x0, yT, zF], [x1, yT, zF], [x1, yT, zB], [x0, yT, zB], scalec(P.tunnel, 1.2));
+    // back wall reads as a crystal-bearing rock face (not a flat blue slab), with shallow rock depth
+    if (!backOpen) {
+      quad2([x0, 0, zB], [x1, 0, zB], [x1, yT, zB], [x0, yT, zB], mixc(P.rock[3], P.aether[0], 0.08));
+      addRock(mesh, rnd, { x: -0.6, y: 0.7, z: zB - 0.12, r: 0.62, sy: 0.8, sz: 0.42, glow: 0.3 });
+      addRock(mesh, rnd, { x: 0.7, y: 1.5, z: zB - 0.1, r: 0.55, sy: 0.85, sz: 0.4, glow: 0.3 });
+      addRock(mesh, rnd, { x: 0.05, y: 2.2, z: zB - 0.12, r: 0.6, sy: 0.7, sz: 0.4, glow: 0.25 });
+    }
+  }
+  // timber sets inside the tunnel (tilted / broken when collapsed)
   for (const z of [-0.35, -1.35]) {
-    for (const sx of [-1, 1]) addBox(mesh, { center: [sx * 1.18, 1.42, z], size: [0.2, 2.85, 0.2], bevel: 0.024, color: vary(P.timberPost, rnd, 0.07), edgeColor: scalec(P.timberPost, 1.2) });
-    addBox(mesh, { center: [0, 2.82, z], size: [2.75, 0.22, 0.22], bevel: 0.026, color: vary(P.timberDark, rnd, 0.07) });
+    const tilt = collapsed ? (z < -1 ? 16 : -11) : 0;
+    for (const sx of [-1, 1]) addBox(mesh, { center: [sx * 1.18, 1.42, z], size: [0.2, 2.85, 0.2], bevel: 0.024, color: vary(P.timberPost, rnd, 0.07), edgeColor: scalec(P.timberPost, 1.2), basis: eulerBasis([0, 0, tilt * sx]) });
+    addBox(mesh, { center: [0, collapsed ? 2.5 : 2.82, z], size: [2.75, 0.22, 0.22], bevel: 0.026, color: vary(P.timberDark, rnd, 0.07), basis: eulerBasis([0, 0, tilt]) });
   }
   if (!crystals) return;
   // glowing crystal veins inside the tunnel (aether blue + violet)
@@ -89,6 +101,9 @@ function buildTunnel(mesh, rnd, { crystals = true, backOpen = false } = {}) {
   addCrystalCluster(mesh, rnd, { x: 0.45, y: 0.1, z: -1.65, dir: [-0.15, 1, 0.12], count: isLod1() ? 2 : 5, len: 1.0, r: 0.16, colors: P.aether, spread: 0.42 });
   addCrystalCluster(mesh, rnd, { x: -0.72, y: 0.08, z: -1.15, dir: [0.2, 1, -0.1], count: isLod1() ? 1 : 3, len: 0.5, r: 0.09, colors: P.aetherViolet, spread: 0.5 });
   addCrystalCluster(mesh, rnd, { x: 1.05, y: 0.1, z: -1.6, dir: [-0.3, 1, 0.15], count: 2, len: 0.42, r: 0.08, colors: P.aether, spread: 0.5 });
+  // glow near the mouth so the opening reads crystal-lit from outside, plus a vein on the back face
+  addCrystalCluster(mesh, rnd, { x: -1.05, y: 0.5, z: 0.7, dir: [0.5, 0.6, 0.6], count: isLod1() ? 1 : 3, len: 0.4, r: 0.08, colors: P.aether, spread: 0.6 });
+  addCrystalCluster(mesh, rnd, { x: 0.5, y: 1.1, z: -2.05, dir: [-0.2, 0.4, 0.9], count: isLod1() ? 1 : 3, len: 0.5, r: 0.09, colors: P.aetherViolet, spread: 0.6 });
 }
 
 /** Rock face around the mouth. `full` = intact/under-construction/damaged mound; destroyed: only low flanks + rubble. */
@@ -108,13 +123,20 @@ function buildRockFace(mesh, rnd, { full = true, collapsed = false, glow = 0.2 }
     // back fill around the tunnel (keeps the walkable void clear)
     R(-2.7, 2.4, -1.6, 1.3); R(2.75, 2.5, -1.55, 1.3); R(0, 5.2, -1.55, 1.6, { sy: 0.95 }); R(-1.6, 4.55, -1.6, 1.35, { sy: 0.9 });
     R(1.65, 4.6, -1.6, 1.35, { sy: 0.9 }); R(-3.4, 2.3, -1.7, 1.3); R(3.45, 2.35, -1.65, 1.3);
+    // rear cover: hide the tunnel back plane from behind (front reach stays behind z -2.3)
+    R(0, 1.45, -2.95, 1.3, { sy: 1.15, sz: 0.5 }); R(-1.2, 2.3, -2.9, 1.0, { sy: 0.85, sz: 0.5 }); R(1.25, 2.25, -2.9, 1.0, { sy: 0.85, sz: 0.5 }); R(0, 0.5, -2.85, 0.95, { sy: 0.75, sz: 0.55 });
   } else {
     // destroyed: the mound has slumped; only low flanks behind the wing stubs remain
     const R = (x, y, z, r, o = {}) => addRock(mesh, rnd, { x, y, z, r, glow: 0.05, charred: 0.14, ...o });
     R(-3.2, 1.0, -0.35, 1.4, { sy: 1.15 }); R(3.25, 0.95, -0.25, 1.4, { sy: 1.15 }); R(-3.7, 2.0, -0.9, 1.45, { sy: 1.0 });
     R(3.75, 1.95, -0.85, 1.45, { sy: 1.0 }); R(-2.55, 0.55, 0.35, 0.95); R(2.6, 0.52, 0.4, 0.95); R(-2.85, 1.35, -0.55, 1.25); R(2.9, 1.3, -0.5, 1.25);
     R(0, 1.55, -1.8, 1.5, { sy: 0.9 }); R(-1.9, 1.1, -1.5, 1.15); R(1.95, 1.15, -1.45, 1.15);
-    if (collapsed) { R(-0.7, 0.95, 0.45, 1.05, { sy: 0.95 }); R(0.55, 0.8, 0.6, 1.0, { sy: 0.95 }); R(0.0, 1.75, 0.25, 1.05, { sy: 0.9 }); R(-1.15, 0.35, 0.85, 0.6); R(1.2, 0.32, 0.9, 0.55); }
+    // rear cover + cave-in fill: the collapsed tunnel reads as a rock mound from every side
+    R(0, 1.3, -2.9, 1.2, { sy: 0.95, sz: 0.5 }); R(-1.2, 1.8, -2.85, 1.0, { sy: 0.85, sz: 0.5 }); R(1.2, 1.8, -2.85, 1.0, { sy: 0.85, sz: 0.5 }); R(0, 0.5, -2.8, 0.95, { sy: 0.75, sz: 0.55 });
+    if (collapsed) {
+      R(-0.7, 0.95, 0.45, 1.05, { sy: 0.95 }); R(0.55, 0.8, 0.6, 1.0, { sy: 0.95 }); R(0.0, 1.75, 0.25, 1.05, { sy: 0.9 }); R(-1.15, 0.35, 0.85, 0.6); R(1.2, 0.32, 0.9, 0.55);
+      R(-0.5, 0.9, -0.2, 1.0, { sy: 0.9 }); R(0.6, 0.8, -0.9, 0.95, { sy: 0.9 }); R(0, 1.5, -1.6, 1.05, { sy: 0.85 }); R(0, 0.9, -2.1, 0.95, { sy: 0.8, sz: 0.6 });
+    }
   }
 }
 
@@ -175,17 +197,18 @@ function buildPortal(mesh, rnd, { lean = 0, lintelTilt = 0, lintelDrop = 0, post
 function buildWings(mesh, rnd, tint, { stub = 0, leftBroken = false } = {}) {
   const { wingX, wingZ } = LAYOUT;
   const panels = [[-wingX, 'L'], [wingX, 'R']];
+  const wt = (col, mat, c) => (mat === 'MI_UnevenBrick' ? mixc(tint(col, mat, c), P.brickDark, 0.32) : tint(col, mat, c));
   for (const [x, side] of panels) {
     if (stub) {
-      K(mesh, 'Wall_UnevenBrick_Straight', { x, y: 0, z: wingZ }, tint, { filter: (c) => c[1] < stub * (0.75 + 0.5 * hash3(c[0] * 3.1, side === 'L' ? 1.3 : 7.7, c[2] * 2.7)) });
+      K(mesh, 'Wall_UnevenBrick_Straight', { x, y: 0, z: wingZ }, wt, { filter: (c) => c[1] < stub * (0.75 + 0.5 * hash3(c[0] * 3.1, side === 'L' ? 1.3 : 7.7, c[2] * 2.7)) });
       // broken plinth bits under the stubs
       for (const dx of [-0.62, 0.1, 0.74]) addStone(mesh, rnd, { center: [x + dx, 0.15, wingZ + 0.02], size: [0.5 + rnd() * 0.24, 0.3, 0.58], rotY: (rnd() - 0.5) * 6, darken: 0.45, palette: P });
       continue;
     }
     if (side === 'L' && leftBroken) {
-      K(mesh, 'Wall_UnevenBrick_Straight', { x, y: 0, z: wingZ }, tint, { filter: (c) => c[1] < 0.75 + 0.65 * hash3(c[0] * 3.7, 2.1, c[2] * 2.9) });
+      K(mesh, 'Wall_UnevenBrick_Straight', { x, y: 0, z: wingZ }, wt, { filter: (c) => c[1] < 0.75 + 0.65 * hash3(c[0] * 3.7, 2.1, c[2] * 2.9) });
     } else {
-      K(mesh, 'Wall_UnevenBrick_Straight', { x, y: 0, z: wingZ }, tint);
+      K(mesh, 'Wall_UnevenBrick_Straight', { x, y: 0, z: wingZ }, wt);
     }
     // stone plinth under the panel + cap course on top
     addBox(mesh, { center: [x, 0.15, wingZ], size: [2.14, 0.30, 0.56], bevel: 0.035, color: vary(P.stone[1], rnd, 0.06), edgeColor: P.stone[2] });
@@ -298,7 +321,7 @@ function buildDestroyed() {
   const mesh = new ColourMesh(); const rnd = rng(7303);
   const tint = kitTint(P, { ao: [0.78, 1.0], matGrade: { MI_UnevenBrick: 0.84 }, scorch: charTint(P, 0.5) });
   buildRockFace(mesh, rnd, { full: false, collapsed: true });
-  buildTunnel(mesh, rnd, { crystals: true, backOpen: true });
+  buildTunnel(mesh, rnd, { crystals: true, backOpen: true, collapsed: true });
   // wing stubs
   buildWings(mesh, rnd, tint, { stub: 0.85 });
   // snaps: left post still standing but broken low & leaning; right post toppled forward on the ground
@@ -323,7 +346,7 @@ function buildDestroyed() {
   addRubblePile(mesh, rnd, { cx: 1.1, cz: 3.35, rx: 0.65, rz: 0.6, count: 9, yMax: 0.32, big: 0.24, small: 0.1, darken: 0.1, palette: P });
   addFlankCrystals(mesh, rnd, { spill: true });
   // rubble fields: cave-in at the mouth, spill in front, wing debris
-  addRubblePile(mesh, rnd, { cx: 0.0, cz: 1.75, rx: 1.95, rz: 1.0, count: 26, yMax: 0.95, big: 0.5, small: 0.17, darken: 0.15, palette: P });
+  addRubblePile(mesh, rnd, { cx: 0.0, cz: 1.75, rx: 1.95, rz: 1.0, count: 22, yMax: 0.95, big: 0.62, small: 0.18, darken: 0.15, palette: P });
   addRubblePile(mesh, rnd, { cx: -2.55, cz: 2.15, rx: 0.95, rz: 0.75, count: 13, yMax: 0.55, big: 0.36, small: 0.12, darken: 0.3, palette: P });
   addRubblePile(mesh, rnd, { cx: 2.75, cz: 2.2, rx: 0.9, rz: 0.8, count: 12, yMax: 0.5, big: 0.34, small: 0.12, darken: 0.3, palette: P });
   addRubblePile(mesh, rnd, { cx: 0.2, cz: 4.7, rx: 1.1, rz: 0.7, count: 9, yMax: 0.3, big: 0.26, small: 0.1, darken: 0.15, palette: P });
@@ -347,7 +370,7 @@ function buildUnderConstruction() {
   const tint = kitTint(P, { ao: [0.82, 1.0], matGrade: { MI_UnevenBrick: 1.04 } });
   const fresh = (col, mat, c) => scalec(col, (0.9 + 0.1 * smooth(0, 0.8, c[1])) * (1.03 + 0.05 * hash3(c[0], c[1], c[2])));
   // tunnel already cut into the rock; mound only partly dressed with boulders
-  buildTunnel(mesh, rnd, { crystals: true, backOpen: true });
+  buildTunnel(mesh, rnd, { crystals: true, backOpen: false });
   // sparse rock: flank pillars + some crown boulders (the rest is still bare rock face = implied)
   const R = (x, y, z, r, o = {}) => addRock(mesh, rnd, { x, y, z, r, glow: 0.15, ...o });
   R(-2.6, 1.05, 0.35, 1.25, { sx: 0.95, sy: 1.1 }); R(-3.45, 1.45, -0.15, 1.35, { sy: 1.3 }); R(-2.4, 2.6, 0.25, 1.15, { sx: 0.9 }); R(-3.7, 3.0, -0.45, 1.25);
@@ -355,6 +378,7 @@ function buildUnderConstruction() {
   R(-1.65, 4.2, 0.45, 1.05, { sy: 0.85 }); R(0.5, 4.5, 0.5, 1.05, { sy: 0.8 }); R(2.0, 4.25, 0.4, 1.05, { sy: 0.9 });
   // rock back fill (mass behind the tunnel, few boulders so the hill reads)
   R(-2.8, 2.5, -1.6, 1.4); R(2.85, 2.6, -1.55, 1.4); R(0, 5.0, -1.6, 1.75, { sy: 0.95 }); R(-1.7, 4.4, -1.7, 1.45); R(1.75, 4.45, -1.65, 1.45); R(-3.55, 2.4, -1.75, 1.4); R(3.6, 2.45, -1.7, 1.4);
+  R(0, 1.45, -2.95, 1.3, { sy: 1.15, sz: 0.5 }); R(-1.2, 2.3, -2.9, 1.0, { sy: 0.85, sz: 0.5 }); R(1.25, 2.25, -2.9, 1.0, { sy: 0.85, sz: 0.5 }); R(0, 0.5, -2.85, 0.95, { sy: 0.75, sz: 0.55 });
   // portal: posts + pads + lintel + king-post truss, no awning yet, no sign
   buildPortal(mesh, rnd, { awning: 0, sign: false });
   // wings: left fully built (fresh brick), right = stone plinth + stud framing only

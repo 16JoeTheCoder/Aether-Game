@@ -70,24 +70,24 @@
       "glb_lod0": "res://assets/models/pairs/b1-work-a/aether_mine/aether_mine_under_construction_lod0.glb",
       "glb_lod1": "res://assets/models/pairs/b1-work-a/aether_mine/aether_mine_under_construction_lod1.glb",
       "lod1_begin_distance_m": 45,
-      "triangles_lod0": 5976,
-      "triangles_lod1": 1372,
+      "triangles_lod0": 6560,
+      "triangles_lod1": 1460,
       "bounds_min": [
-        -5.198,
+        -5.08,
         0,
-        -3.42
+        -4.055
       ],
       "bounds_max": [
-        5.206,
-        6.918,
-        5.7
+        5.102,
+        6.753,
+        5.692
       ],
       "size": [
-        10.4,
-        6.92,
-        9.12
+        10.18,
+        6.75,
+        9.75
       ],
-      "height": 6.92,
+      "height": 6.75,
       "colliders": [
         {
           "type": "box",
@@ -174,24 +174,24 @@
       "glb_lod0": "res://assets/models/pairs/b1-work-a/aether_mine/aether_mine_intact_lod0.glb",
       "glb_lod1": "res://assets/models/pairs/b1-work-a/aether_mine/aether_mine_intact_lod1.glb",
       "lod1_begin_distance_m": 45,
-      "triangles_lod0": 7694,
-      "triangles_lod1": 1748,
+      "triangles_lod0": 8272,
+      "triangles_lod1": 1836,
       "bounds_min": [
-        -5.01,
+        -4.939,
         0,
-        -3.534
+        -4.024
       ],
       "bounds_max": [
-        5.121,
-        7.037,
-        5.706
+        5.007,
+        6.914,
+        5.703
       ],
       "size": [
-        10.13,
-        7.04,
-        9.24
+        9.95,
+        6.91,
+        9.73
       ],
-      "height": 7.04,
+      "height": 6.91,
       "colliders": [
         {
           "type": "box",
@@ -278,24 +278,24 @@
       "glb_lod0": "res://assets/models/pairs/b1-work-a/aether_mine/aether_mine_damaged_lod0.glb",
       "glb_lod1": "res://assets/models/pairs/b1-work-a/aether_mine/aether_mine_damaged_lod1.glb",
       "lod1_begin_distance_m": 45,
-      "triangles_lod0": 6918,
-      "triangles_lod1": 1250,
+      "triangles_lod0": 7498,
+      "triangles_lod1": 1338,
       "bounds_min": [
-        -5.216,
+        -5.095,
         0,
-        -3.388
+        -4.48
       ],
       "bounds_max": [
-        5.102,
-        6.997,
-        5.705
+        5.021,
+        6.895,
+        5.706
       ],
       "size": [
-        10.32,
-        7,
-        9.09
+        10.12,
+        6.89,
+        10.19
       ],
-      "height": 7,
+      "height": 6.89,
       "colliders": [
         {
           "type": "box",
@@ -395,24 +395,24 @@
       "glb_lod0": "res://assets/models/pairs/b1-work-a/aether_mine/aether_mine_destroyed_lod0.glb",
       "glb_lod1": "res://assets/models/pairs/b1-work-a/aether_mine/aether_mine_destroyed_lod1.glb",
       "lod1_begin_distance_m": 45,
-      "triangles_lod0": 7511,
-      "triangles_lod1": 1179,
+      "triangles_lod0": 7793,
+      "triangles_lod1": 1227,
       "bounds_min": [
-        -5.475,
+        -5.317,
         0,
-        -3.548
+        -3.901
       ],
       "bounds_max": [
-        5.39,
-        3.689,
-        5.901
+        5.28,
+        3.556,
+        5.898
       ],
       "size": [
-        10.87,
-        3.69,
-        9.45
+        10.6,
+        3.56,
+        9.8
       ],
-      "height": 3.69,
+      "height": 3.56,
       "colliders": [
         {
           "type": "box",
