@@ -3,10 +3,10 @@
   "ok": true,
   "stats": {
     "lod0": {
-      "triangles": 2874,
-      "body": 2800,
+      "triangles": 3744,
+      "body": 3670,
       "glow": 74,
-      "growth_and_caps": 1026,
+      "growth_and_caps": 1896,
       "materials": 2,
       "primitives": 2,
       "joints": 51,
@@ -21,11 +21,11 @@
       "clips": 9
     },
     "limbs": {
-      "triangles": 2225,
+      "triangles": 3095,
       "nodes": 6
     },
     "proof": {
-      "triangles": 3354,
+      "triangles": 5094,
       "meshes": 7
     },
     "ok": true
@@ -53,7 +53,7 @@
     },
     {
       "ok": true,
-      "m": "fox_mutated_s1: triangles 2874 <= 15000"
+      "m": "fox_mutated_s1: triangles 3744 <= 15000"
     },
     {
       "ok": true,
@@ -165,7 +165,7 @@
     },
     {
       "ok": true,
-      "m": "fox_mutated_s1: metadata tris 2874 == GLB 2874"
+      "m": "fox_mutated_s1: metadata tris 3744 == GLB 3744"
     },
     {
       "ok": true,
@@ -181,7 +181,7 @@
     },
     {
       "ok": true,
-      "m": "fox_mutated_s1: limb head tris 602 chain 0.0461 ik 0"
+      "m": "fox_mutated_s1: limb head tris 802 chain 0.0461 ik 0"
     },
     {
       "ok": true,
@@ -189,7 +189,7 @@
     },
     {
       "ok": true,
-      "m": "fox_mutated_s1: limb tail tris 354 chain 0.0723 ik 0"
+      "m": "fox_mutated_s1: limb tail tris 576 chain 0.0723 ik 0"
     },
     {
       "ok": true,
@@ -197,7 +197,7 @@
     },
     {
       "ok": true,
-      "m": "fox_mutated_s1: limb leg_front_l tris 318 chain 0.0969 ik 0.0701"
+      "m": "fox_mutated_s1: limb leg_front_l tris 430 chain 0.0969 ik 0.0701"
     },
     {
       "ok": true,
@@ -205,7 +205,7 @@
     },
     {
       "ok": true,
-      "m": "fox_mutated_s1: limb leg_front_r tris 315 chain 0.0969 ik 0.0701"
+      "m": "fox_mutated_s1: limb leg_front_r tris 427 chain 0.0969 ik 0.0701"
     },
     {
       "ok": true,
@@ -213,7 +213,7 @@
     },
     {
       "ok": true,
-      "m": "fox_mutated_s1: limb leg_back_l tris 318 chain 0.0842 ik 0.184"
+      "m": "fox_mutated_s1: limb leg_back_l tris 430 chain 0.0842 ik 0.184"
     },
     {
       "ok": true,
@@ -221,11 +221,11 @@
     },
     {
       "ok": true,
-      "m": "fox_mutated_s1: limb leg_back_r tris 318 chain 0.0809 ik 0.184"
+      "m": "fox_mutated_s1: limb leg_back_r tris 430 chain 0.0809 ik 0.184"
     },
     {
       "ok": true,
-      "m": "fox_mutated_s1: LOD1 lighter (1906 < 2874)"
+      "m": "fox_mutated_s1: LOD1 lighter (1906 < 3744)"
     },
     {
       "ok": true,
@@ -265,7 +265,7 @@
     },
     {
       "ok": true,
-      "m": "fox_mutated_s1_limbs: tris 2225 == cut table sum"
+      "m": "fox_mutated_s1_limbs: tris 3095 == cut table sum"
     },
     {
       "ok": true,
