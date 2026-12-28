@@ -1,0 +1,76 @@
+{
+  "asset_id": "crystal_field",
+  "name": "Highland Crystal Outcrop",
+  "kind": "world_object",
+  "units": "metres, +Y up, +Z = entrance / approach side",
+  "pivot": "ground plane (y = 0) at footprint centre",
+  "scene": "res://assets/models/pairs/f2-world-b/crystal_field/crystal_field.tscn",
+  "glb_lod0": "res://assets/models/pairs/f2-world-b/crystal_field/crystal_field_lod0.glb",
+  "glb_lod1": "res://assets/models/pairs/f2-world-b/crystal_field/crystal_field_lod1.glb",
+  "lod1_begin_distance_m": 80,
+  "lod0_triangles": 4644,
+  "lod1_triangles": 752,
+  "triangle_budget_lod0": 5000,
+  "bounds_min": [
+    -2.962,
+    0,
+    -2.554
+  ],
+  "bounds_max": [
+    2.839,
+    4.29,
+    2.74
+  ],
+  "size": [
+    5.8,
+    4.29,
+    5.29
+  ],
+  "glow_emissive_factor": [
+    0.45,
+    0.86,
+    1
+  ],
+  "glow_material": "world_glow",
+  "region_tag": "CRYSTAL_HIGHLANDS",
+  "states": [
+    "intact"
+  ],
+  "footprint": {
+    "width": 5.8,
+    "depth": 5.6,
+    "note": "dark slate outcrop base r ~2.4 m + satellite clusters out to r ~2.9 m; tallest shard ~4.3 m"
+  },
+  "silhouette_note": "fan of 12 faceted cyan/violet/teal shards rising from a dark stratified rock outcrop: a tall central cyan spear flanked by violet and teal twins, bright pale tips, glowing inner needles + base slivers, rock chips and lichen tufts",
+  "placement_note": "single-state placeable; CRYSTAL_HIGHLANDS biome dressing, rotate freely; glow material world_glow emissiveFactor [0.45, 0.86, 1.0] (cyan glow on top of vcol shards)",
+  "colliders": [
+    {
+      "type": "box",
+      "center": [
+        0,
+        1.15,
+        0
+      ],
+      "size": [
+        3.3,
+        2.3,
+        3
+      ],
+      "label": "crystal_core"
+    },
+    {
+      "type": "box",
+      "center": [
+        1.85,
+        0.5,
+        -1
+      ],
+      "size": [
+        1.5,
+        1,
+        1.5
+      ],
+      "label": "satellite_cluster"
+    }
+  ]
+}
