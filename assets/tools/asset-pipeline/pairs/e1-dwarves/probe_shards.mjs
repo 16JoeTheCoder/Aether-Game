@@ -13,7 +13,7 @@ const skin = json.skins[0];
 const ibm = getAccessorRows(json, bin, skin.inverseBindMatrices);
 const parentOf = new Map();
 json.nodes.forEach((n, i) => (n.children || []).forEach((c) => parentOf.set(c, i)));
-const qToM3 = (q) => { const [x, y, z, w] = q; return [[1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w)], [2 * (x * y + z * w), 1 - 2 * (x * x - z * z), 2 * (y * z - x * w)], [2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)]]; };
+const qToM3 = (q) => { const [x, y, z, w] = q; return [[1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w)], [2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w)], [2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)]]; };
 const m3v = (R, v) => [R[0][0] * v[0] + R[0][1] * v[1] + R[0][2] * v[2], R[1][0] * v[0] + R[1][1] * v[1] + R[1][2] * v[2], R[2][0] * v[0] + R[2][1] * v[1] + R[2][2] * v[2]];
 const m3m = (A, B) => A.map((r) => [0, 1, 2].map((c) => r[0] * B[0][c] + r[1] * B[1][c] + r[2] * B[2][c]));
 const a = json.animations.find((x) => x.name === 'idle');
@@ -26,14 +26,15 @@ for (const ch of a.channels) {
   t[ch.target.path] = { times: getAccessorRows(json, bin, s.input).map((r) => r[0]), rows: getAccessorRows(json, bin, s.output).map((r) => r.map((v) => v / div)) };
   tracks.set(ch.target.node, t);
 }
-const sample = (tr, t) => {
+const qslerp = (a, b, t) => { let d = a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3]; let bb = b; if (d < 0) { bb = b.map((v) => -v); d = -d; } if (d > 0.9995) { const o = a.map((v, i) => v + (bb[i] - v) * t); const l = Math.hypot(...o); return o.map((v) => v / l); } const th = Math.acos(Math.min(1, d)), s = Math.sin(th); return a.map((v, i) => (v * Math.sin((1 - t) * th) + bb[i] * Math.sin(t * th)) / s); };
+const sample = (tr, t, isQ = false) => {
   if (!tr) return null;
   const { times, rows } = tr;
   if (t <= times[0]) return rows[0];
   if (t >= times[times.length - 1]) return rows[rows.length - 1];
   let i = 0; while (i + 2 < times.length && times[i + 1] < t) i += 1;
   const u = (t - times[i]) / (times[i + 1] - times[i]);
-  return rows[i].map((v, k) => v + (rows[i + 1][k] - v) * u);
+  return isQ ? qslerp(rows[i], rows[i + 1], u) : rows[i].map((v, k) => v + (rows[i + 1][k] - v) * u);
 };
 const t = 0.375;
 const world = new Map();
@@ -41,7 +42,7 @@ const visit = (ni) => {
   if (world.has(ni)) return world.get(ni);
   const n = json.nodes[ni];
   const tr = tracks.get(ni) || {};
-  const R = qToM3(sample(tr.rotation, t) || (n.rotation || [0, 0, 0, 1]));
+  const R = qToM3(sample(tr.rotation, t, true) || (n.rotation || [0, 0, 0, 1]));
   const T = sample(tr.translation, t) || (n.translation || [0, 0, 0]);
   const par = parentOf.get(ni);
   const pw = par === undefined ? { R: [[1, 0, 0], [0, 1, 0], [0, 0, 1]], t: [0, 0, 0] } : visit(par);

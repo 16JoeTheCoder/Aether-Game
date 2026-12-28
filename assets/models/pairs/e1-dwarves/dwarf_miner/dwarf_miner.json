@@ -10,7 +10,7 @@
     "clips_embedded": 12
   },
   "proportions": {
-    "height_m": 1.424,
+    "height_m": 1.436,
     "shoulder_width_m": 0.68,
     "warp_profile": {
       "legY": 0.68,
@@ -34,9 +34,9 @@
     }
   },
   "footprint": {
-    "width_m": 1.878,
+    "width_m": 1.879,
     "depth_m": 0.462,
-    "height_m": 1.424
+    "height_m": 1.436
   },
   "pivot": "ground between the feet",
   "facing": "+Z",
@@ -45,7 +45,7 @@
   "colliders": {
     "type": "capsule (gameplay CharacterBody3D, not embedded)",
     "radius_m": 0.36,
-    "height_m": 1.32
+    "height_m": 1.34
   },
   "materials": {
     "count": 1,
@@ -62,11 +62,11 @@
   },
   "triangles": {
     "lod0": 11300,
-    "lod1": 7004,
-    "lod2": 4015,
+    "lod1": 7005,
+    "lod2": 4503,
     "budget": 12000,
-    "raw_before_simplify": 19086,
-    "simplify_ratio": 0.5921
+    "raw_before_simplify": 20076,
+    "simplify_ratio": 0.5629
   },
   "lod_begin_distance_m": {
     "lod1": 22,
@@ -74,17 +74,17 @@
   },
   "bounds": {
     "lod0_min": [
-      -0.939,
+      -0.94,
       0,
       -0.234
     ],
     "lod0_max": [
       0.939,
-      1.424,
+      1.436,
       0.228
     ],
-    "lod1_tris": 7004,
-    "lod2_tris": 4015
+    "lod1_tris": 7005,
+    "lod2_tris": 4503
   },
   "clips": {
     "idle": {

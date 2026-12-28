@@ -3,43 +3,43 @@
   "pass": true,
   "tris": {
     "lod0": 11300,
-    "lod1": 7004,
-    "lod2": 4015
+    "lod1": 7005,
+    "lod2": 4503
   },
   "bounds": {
     "lod0": {
       "min": [
-        -0.939,
+        -0.94,
         0,
         -0.234
       ],
       "max": [
         0.939,
-        1.424,
+        1.436,
         0.228
       ]
     },
     "lod1": {
       "min": [
-        -0.939,
+        -0.94,
         0,
         -0.234
       ],
       "max": [
-        0.939,
-        1.424,
+        0.933,
+        1.436,
         0.228
       ]
     },
     "lod2": {
       "min": [
-        -0.934,
+        -0.933,
         0,
         -0.234
       ],
       "max": [
-        0.937,
-        1.424,
+        0.933,
+        1.436,
         0.219
       ]
     }
@@ -52,9 +52,9 @@
     "arm_len": 0.488
   },
   "anim": {
-    "worst_non_death_translation_m": 0.283,
-    "where": "repair:pelvis",
-    "death_peak_m": 0.797
+    "worst_non_death_translation_m": 0.374,
+    "where": "cower:pelvis",
+    "death_peak_m": 0.803
   },
   "clips": [
     "idle",
