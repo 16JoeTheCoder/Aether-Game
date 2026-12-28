@@ -1,0 +1,62 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/pairs/d-creatures/bull_mutated_s1/bull_mutated_s1_lod0.glb" id="1_lod0"]
+[ext_resource type="PackedScene" path="res://assets/models/pairs/d-creatures/bull_mutated_s1/bull_mutated_s1_lod1.glb" id="2_lod1"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0"]
+size = Vector3(0.907, 1.033, 0.736)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1"]
+size = Vector3(0.706, 0.882, 1.094)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2"]
+size = Vector3(1.034, 0.43, 0.675)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3"]
+size = Vector3(0.514, 1.297, 0.669)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4"]
+size = Vector3(0.514, 1.297, 0.608)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5"]
+size = Vector3(0.366, 1.52, 0.707)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6"]
+size = Vector3(0.444, 1.52, 0.707)
+
+[node name="BullMutatedS1" type="Node3D"]
+
+[node name="LOD0" parent="." instance=ExtResource("1_lod0")]
+
+[node name="LOD1" parent="." instance=ExtResource("2_lod1")]
+visibility_range_begin = 38.0
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+
+[node name="Collider0" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.321, 0.334)
+shape = SubResource("BoxShape3D_0")
+
+[node name="Collider1" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.383, -0.544)
+shape = SubResource("BoxShape3D_1")
+
+[node name="Collider2" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.332, 1.724)
+shape = SubResource("BoxShape3D_2")
+
+[node name="Collider3" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.247, 0.631, 0.738)
+shape = SubResource("BoxShape3D_3")
+
+[node name="Collider4" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.247, 0.631, 0.707)
+shape = SubResource("BoxShape3D_4")
+
+[node name="Collider5" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.251, 0.728, -0.834)
+shape = SubResource("BoxShape3D_5")
+
+[node name="Collider6" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.212, 0.728, -0.834)
+shape = SubResource("BoxShape3D_6")

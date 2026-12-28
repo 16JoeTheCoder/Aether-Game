@@ -1,0 +1,70 @@
+{
+  "built": [
+    {
+      "asset_id": "bull_mutated_s1",
+      "triangles_lod0": 3348,
+      "triangles_lod1": 2412,
+      "footprint": {
+        "width": 1.01,
+        "depth": 3.25,
+        "height": 1.95,
+        "note": "bind-pose bounds incl. mutation pieces; body width/height without growths is smaller"
+      },
+      "clips": [
+        "idle",
+        "run",
+        "pounce",
+        "hit",
+        "death",
+        "stalk",
+        "charge",
+        "howl",
+        "knockdown"
+      ]
+    },
+    {
+      "asset_id": "bull_mutated_s2",
+      "triangles_lod0": 3866,
+      "triangles_lod1": 2412,
+      "footprint": {
+        "width": 1.12,
+        "depth": 3.27,
+        "height": 2.03,
+        "note": "bind-pose bounds incl. mutation pieces; body width/height without growths is smaller"
+      },
+      "clips": [
+        "idle",
+        "run",
+        "pounce",
+        "hit",
+        "death",
+        "stalk",
+        "charge",
+        "howl",
+        "knockdown"
+      ]
+    },
+    {
+      "asset_id": "bull_mutated_s3",
+      "triangles_lod0": 4400,
+      "triangles_lod1": 2412,
+      "footprint": {
+        "width": 1.18,
+        "depth": 3.28,
+        "height": 2.25,
+        "note": "bind-pose bounds incl. mutation pieces; body width/height without growths is smaller"
+      },
+      "clips": [
+        "idle",
+        "run",
+        "pounce",
+        "hit",
+        "death",
+        "stalk",
+        "charge",
+        "howl",
+        "knockdown"
+      ]
+    }
+  ]
+}

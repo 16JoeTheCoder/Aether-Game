@@ -1,0 +1,848 @@
+{
+  "generated_by": "validate_creatures.mjs",
+  "assets": {
+    "bull_mutated_s1": {
+      "lod0": {
+        "triangles": 3348,
+        "body": 3238,
+        "glow": 110,
+        "growth_and_caps": 930,
+        "materials": 2,
+        "primitives": 2,
+        "joints": 42,
+        "size_m": [
+          1.01,
+          1.95,
+          3.25
+        ]
+      },
+      "lod1": {
+        "triangles": 2412,
+        "clips": 9
+      },
+      "limbs": {
+        "triangles": 2655,
+        "nodes": 6
+      },
+      "proof": {
+        "triangles": 3828,
+        "meshes": 7
+      },
+      "ok": true
+    },
+    "bull_mutated_s2": {
+      "lod0": {
+        "triangles": 3866,
+        "body": 3646,
+        "glow": 220,
+        "growth_and_caps": 1448,
+        "materials": 2,
+        "primitives": 2,
+        "joints": 42,
+        "size_m": [
+          1.12,
+          2.03,
+          3.27
+        ]
+      },
+      "lod1": {
+        "triangles": 2412,
+        "clips": 9
+      },
+      "limbs": {
+        "triangles": 2745,
+        "nodes": 6
+      },
+      "proof": {
+        "triangles": 4346,
+        "meshes": 7
+      },
+      "ok": true
+    },
+    "bull_mutated_s3": {
+      "lod0": {
+        "triangles": 4400,
+        "body": 4070,
+        "glow": 330,
+        "growth_and_caps": 1982,
+        "materials": 2,
+        "primitives": 2,
+        "joints": 42,
+        "size_m": [
+          1.18,
+          2.25,
+          3.28
+        ]
+      },
+      "lod1": {
+        "triangles": 2412,
+        "clips": 9
+      },
+      "limbs": {
+        "triangles": 2873,
+        "nodes": 6
+      },
+      "proof": {
+        "triangles": 4880,
+        "meshes": 7
+      },
+      "ok": true
+    }
+  },
+  "checks": [
+    {
+      "ok": true,
+      "m": "bull_mutated_s1: metadata id/kind/stage/species"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s1: region_tag temperate_village"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s1: colliders 7"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s1_lod0: verify-glb vcol (0 errors) "
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s1_lod1: verify-glb vcol (0 errors) "
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s1: triangles 3348 <= 15000"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s1: materials 2 <= 2"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s1: roughness 0.78,0.6"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s1: one skin"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s1: keeps pack's 42-joint skeleton in source order"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s1: texture-free vcol + emissive factor"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s1: clip 'idle' (3.333333s, 126 ch)"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s1: clip 'idle' meta duration matches GLB"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s1: clip 'stalk' (1.166667s, 126 ch)"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s1: clip 'stalk' meta duration matches GLB"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s1: clip 'run' (0.6s, 126 ch)"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s1: clip 'run' meta duration matches GLB"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s1: clip 'howl' (3.2s, 126 ch)"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s1: clip 'howl' meta duration matches GLB"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s1: clip 'charge' (1.033333s, 126 ch)"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s1: clip 'charge' meta duration matches GLB"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s1: clip 'pounce' (1.466667s, 126 ch)"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s1: clip 'pounce' meta duration matches GLB"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s1: clip 'hit' (0.666667s, 126 ch)"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s1: clip 'hit' meta duration matches GLB"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s1: clip 'knockdown' (1.6s, 126 ch)"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s1: clip 'knockdown' meta duration matches GLB"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s1: clip 'death' (1s, 126 ch)"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s1: clip 'death' meta duration matches GLB"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s1: exactly 9 clips"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s1: pivot at ground (min y -0.022)"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s1: footprint 1.01 x 1.95 x 3.25 matches GLB (1.01 x 1.95 x 3.25)"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s1: plausible animal size 1.01 x 1.95 x 3.25 m"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s1: metadata tris 3348 == GLB 3348"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s1: material path recorded"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s1: shrink scale 0.02"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s1: cut head -> Neck3 (cap Neck2)"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s1: limb head tris 1076 chain 0.1005 ik 0"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s1: cut tail -> Tail1 (cap Back)"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s1: limb tail tris 274 chain 0.0206 ik 0"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s1: cut leg_front_l -> FrontShoulder.L+IKFrontLeg.L (cap Torso2)"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s1: limb leg_front_l tris 313 chain 0.3672 ik 0.3387"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s1: cut leg_front_r -> FrontShoulder.R+IKFrontLeg.R (cap Torso2)"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s1: limb leg_front_r tris 311 chain 0.3672 ik 0.3387"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s1: cut leg_back_l -> BackShoulder.L+IKBackLeg.L (cap Back)"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s1: limb leg_back_l tris 337 chain 0.4964 ik 0.2671"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s1: cut leg_back_r -> BackShoulder.R+IKBackLeg.R (cap Back)"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s1: limb leg_back_r tris 344 chain 0.4964 ik 0.2671"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s1: LOD1 lighter (2412 < 3348)"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s1: LOD1 keeps 42-joint skin"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s1: LOD1 keeps 9 clips"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s1: metadata LOD1 tris 2412 == 2412"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s1: scene exists"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s1: scene LOD0+LOD1 @38 m"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s1: scene colliders 7 == metadata 7"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s1_limbs: verify-glb vcol (0 errors) "
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s1_limbs: 6 limb nodes"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s1_limbs: every limb origin inside its bounds (pivot at cut socket)"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s1_limbs: tris 2655 == cut table sum"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s1_dismembered: verify-glb vcol (0 errors) "
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s1_dismembered: body + 6 limbs"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s1_dismembered: grounded (min y 0.020)"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s2: metadata id/kind/stage/species"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s2: region_tag temperate_village"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s2: colliders 7"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s2_lod0: verify-glb vcol (0 errors) "
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s2_lod1: verify-glb vcol (0 errors) "
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s2: triangles 3866 <= 15000"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s2: materials 2 <= 2"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s2: roughness 0.78,0.6"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s2: one skin"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s2: keeps pack's 42-joint skeleton in source order"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s2: texture-free vcol + emissive factor"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s2: clip 'idle' (3.333333s, 126 ch)"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s2: clip 'idle' meta duration matches GLB"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s2: clip 'stalk' (1.166667s, 126 ch)"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s2: clip 'stalk' meta duration matches GLB"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s2: clip 'run' (0.6s, 126 ch)"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s2: clip 'run' meta duration matches GLB"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s2: clip 'howl' (3.2s, 126 ch)"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s2: clip 'howl' meta duration matches GLB"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s2: clip 'charge' (1.033333s, 126 ch)"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s2: clip 'charge' meta duration matches GLB"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s2: clip 'pounce' (1.466667s, 126 ch)"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s2: clip 'pounce' meta duration matches GLB"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s2: clip 'hit' (0.666667s, 126 ch)"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s2: clip 'hit' meta duration matches GLB"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s2: clip 'knockdown' (1.6s, 126 ch)"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s2: clip 'knockdown' meta duration matches GLB"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s2: clip 'death' (1s, 126 ch)"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s2: clip 'death' meta duration matches GLB"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s2: exactly 9 clips"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s2: pivot at ground (min y -0.022)"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s2: footprint 1.12 x 2.03 x 3.27 matches GLB (1.12 x 2.03 x 3.27)"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s2: plausible animal size 1.12 x 2.03 x 3.27 m"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s2: metadata tris 3866 == GLB 3866"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s2: material path recorded"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s2: shrink scale 0.02"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s2: cut head -> Neck3 (cap Neck2)"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s2: limb head tris 1098 chain 0.1005 ik 0"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s2: cut tail -> Tail1 (cap Back)"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s2: limb tail tris 326 chain 0.0206 ik 0"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s2: cut leg_front_l -> FrontShoulder.L+IKFrontLeg.L (cap Torso2)"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s2: limb leg_front_l tris 321 chain 0.3672 ik 0.3387"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s2: cut leg_front_r -> FrontShoulder.R+IKFrontLeg.R (cap Torso2)"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s2: limb leg_front_r tris 319 chain 0.3672 ik 0.3387"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s2: cut leg_back_l -> BackShoulder.L+IKBackLeg.L (cap Back)"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s2: limb leg_back_l tris 337 chain 0.4964 ik 0.2671"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s2: cut leg_back_r -> BackShoulder.R+IKBackLeg.R (cap Back)"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s2: limb leg_back_r tris 344 chain 0.4964 ik 0.2671"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s2: LOD1 lighter (2412 < 3866)"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s2: LOD1 keeps 42-joint skin"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s2: LOD1 keeps 9 clips"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s2: metadata LOD1 tris 2412 == 2412"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s2: scene exists"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s2: scene LOD0+LOD1 @38 m"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s2: scene colliders 7 == metadata 7"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s2_limbs: verify-glb vcol (0 errors) "
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s2_limbs: 6 limb nodes"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s2_limbs: every limb origin inside its bounds (pivot at cut socket)"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s2_limbs: tris 2745 == cut table sum"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s2_dismembered: verify-glb vcol (0 errors) "
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s2_dismembered: body + 6 limbs"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s2_dismembered: grounded (min y 0.020)"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s3: metadata id/kind/stage/species"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s3: region_tag temperate_village"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s3: colliders 7"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s3_lod0: verify-glb vcol (0 errors) "
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s3_lod1: verify-glb vcol (0 errors) "
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s3: triangles 4400 <= 15000"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s3: materials 2 <= 2"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s3: roughness 0.78,0.6"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s3: one skin"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s3: keeps pack's 42-joint skeleton in source order"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s3: texture-free vcol + emissive factor"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s3: clip 'idle' (3.333333s, 126 ch)"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s3: clip 'idle' meta duration matches GLB"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s3: clip 'stalk' (1.166667s, 126 ch)"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s3: clip 'stalk' meta duration matches GLB"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s3: clip 'run' (0.6s, 126 ch)"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s3: clip 'run' meta duration matches GLB"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s3: clip 'howl' (3.2s, 126 ch)"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s3: clip 'howl' meta duration matches GLB"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s3: clip 'charge' (1.033333s, 126 ch)"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s3: clip 'charge' meta duration matches GLB"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s3: clip 'pounce' (1.466667s, 126 ch)"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s3: clip 'pounce' meta duration matches GLB"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s3: clip 'hit' (0.666667s, 126 ch)"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s3: clip 'hit' meta duration matches GLB"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s3: clip 'knockdown' (1.6s, 126 ch)"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s3: clip 'knockdown' meta duration matches GLB"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s3: clip 'death' (1s, 126 ch)"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s3: clip 'death' meta duration matches GLB"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s3: exactly 9 clips"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s3: pivot at ground (min y -0.022)"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s3: footprint 1.18 x 2.25 x 3.28 matches GLB (1.18 x 2.25 x 3.28)"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s3: plausible animal size 1.18 x 2.25 x 3.28 m"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s3: metadata tris 4400 == GLB 4400"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s3: material path recorded"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s3: shrink scale 0.02"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s3: cut head -> Neck3 (cap Neck2)"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s3: limb head tris 1142 chain 0.1005 ik 0"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s3: cut tail -> Tail1 (cap Back)"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s3: limb tail tris 378 chain 0.0206 ik 0"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s3: cut leg_front_l -> FrontShoulder.L+IKFrontLeg.L (cap Torso2)"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s3: limb leg_front_l tris 329 chain 0.3672 ik 0.3387"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s3: cut leg_front_r -> FrontShoulder.R+IKFrontLeg.R (cap Torso2)"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s3: limb leg_front_r tris 327 chain 0.3672 ik 0.3387"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s3: cut leg_back_l -> BackShoulder.L+IKBackLeg.L (cap Back)"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s3: limb leg_back_l tris 345 chain 0.4964 ik 0.2671"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s3: cut leg_back_r -> BackShoulder.R+IKBackLeg.R (cap Back)"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s3: limb leg_back_r tris 352 chain 0.4964 ik 0.2671"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s3: LOD1 lighter (2412 < 4400)"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s3: LOD1 keeps 42-joint skin"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s3: LOD1 keeps 9 clips"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s3: metadata LOD1 tris 2412 == 2412"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s3: scene exists"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s3: scene LOD0+LOD1 @38 m"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s3: scene colliders 7 == metadata 7"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s3_limbs: verify-glb vcol (0 errors) "
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s3_limbs: 6 limb nodes"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s3_limbs: every limb origin inside its bounds (pivot at cut socket)"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s3_limbs: tris 2873 == cut table sum"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s3_dismembered: verify-glb vcol (0 errors) "
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s3_dismembered: body + 6 limbs"
+    },
+    {
+      "ok": true,
+      "m": "bull_mutated_s3_dismembered: grounded (min y 0.020)"
+    },
+    {
+      "ok": true,
+      "m": "bull: stages escalate in triangles 3348 < 3866 < 4400"
+    }
+  ],
+  "ok": true,
+  "summary": {
+    "total": 187,
+    "passed": 187,
+    "failed": 0
+  }
+}
