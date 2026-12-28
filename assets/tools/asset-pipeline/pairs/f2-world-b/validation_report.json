@@ -1,0 +1,2008 @@
+{
+  "generated_by": "validate_world.mjs",
+  "checks": [
+    {
+      "ok": true,
+      "msg": "lair_easy_lod0: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "lair_easy_lod1: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "lair_easy: LOD0 triangles 5962 <= budget 15000"
+    },
+    {
+      "ok": true,
+      "msg": "lair_easy: metadata lod0_triangles 5962 matches GLB 5962"
+    },
+    {
+      "ok": true,
+      "msg": "lair_easy: metadata lod1_triangles 672 matches GLB 672"
+    },
+    {
+      "ok": true,
+      "msg": "lair_easy: far LOD lighter (672 vs 5962, <=75%)"
+    },
+    {
+      "ok": true,
+      "msg": "lair_easy: material count 2 (1 matte + optional 1 emissive)"
+    },
+    {
+      "ok": true,
+      "msg": "lair_easy: roughness in 0.68..0.85 (0.8, 0.72)"
+    },
+    {
+      "ok": true,
+      "msg": "lair_easy: metallic 0 (matte)"
+    },
+    {
+      "ok": true,
+      "msg": "lair_easy: white base factor, untextured"
+    },
+    {
+      "ok": true,
+      "msg": "lair_easy: zero textures/images"
+    },
+    {
+      "ok": true,
+      "msg": "lair_easy: pivot at ground plane (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "lair_easy: LOD1 on ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "lair_easy: footprint centred on pivot (centre 0.01, -0.57)"
+    },
+    {
+      "ok": true,
+      "msg": "lair_easy: metadata id/kind (boss_lair)"
+    },
+    {
+      "ok": true,
+      "msg": "lair_easy: metadata has 'difficulty_tag'"
+    },
+    {
+      "ok": true,
+      "msg": "lair_easy: metadata has 'region_tag'"
+    },
+    {
+      "ok": true,
+      "msg": "lair_easy: metadata has 'boss_slot'"
+    },
+    {
+      "ok": true,
+      "msg": "lair_easy: metadata has 'gate_direction'"
+    },
+    {
+      "ok": true,
+      "msg": "lair_easy: metadata has 'footprint'"
+    },
+    {
+      "ok": true,
+      "msg": "lair_easy: metadata has 'silhouette_note'"
+    },
+    {
+      "ok": true,
+      "msg": "lair_easy: footprint width/depth positive"
+    },
+    {
+      "ok": true,
+      "msg": "lair_easy: region_tag SUNLIT_WILDS"
+    },
+    {
+      "ok": true,
+      "msg": "lair_easy: region_tag is SUNLIT_WILDS (got SUNLIT_WILDS)"
+    },
+    {
+      "ok": true,
+      "msg": "lair_easy: difficulty_tag easy"
+    },
+    {
+      "ok": true,
+      "msg": "lair_easy: boss_slot HIVE_LORD"
+    },
+    {
+      "ok": true,
+      "msg": "lair_easy: lair height 7.3 m >= 5 m for 'easy' tier"
+    },
+    {
+      "ok": true,
+      "msg": "lair_easy: colliders 16 >= 8"
+    },
+    {
+      "ok": true,
+      "msg": "lair_easy: colliders are valid boxes"
+    },
+    {
+      "ok": true,
+      "msg": "lair_easy: scene instances LOD0 and LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "lair_easy: scene sets LOD1 visibility_range_begin"
+    },
+    {
+      "ok": true,
+      "msg": "lair_easy: scene has 16 box colliders (16 shapes / 16 nodes)"
+    },
+    {
+      "ok": true,
+      "msg": "lair_easy: scene res:// path is correct"
+    },
+    {
+      "ok": true,
+      "msg": "lair_easy: layer-1 intermediate present (lair_easy.glb)"
+    },
+    {
+      "ok": true,
+      "msg": "lair_easy: layer-1 intermediate present (lair_easy.tscn)"
+    },
+    {
+      "ok": true,
+      "msg": "lair_easy: layer-1 intermediate present (lair_easy.json)"
+    },
+    {
+      "ok": true,
+      "msg": "lair_hard_lod0: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "lair_hard_lod1: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "lair_hard: LOD0 triangles 11438 <= budget 30000"
+    },
+    {
+      "ok": true,
+      "msg": "lair_hard: metadata lod0_triangles 11438 matches GLB 11438"
+    },
+    {
+      "ok": true,
+      "msg": "lair_hard: metadata lod1_triangles 3144 matches GLB 3144"
+    },
+    {
+      "ok": true,
+      "msg": "lair_hard: far LOD lighter (3144 vs 11438, <=75%)"
+    },
+    {
+      "ok": true,
+      "msg": "lair_hard: material count 2 (1 matte + optional 1 emissive)"
+    },
+    {
+      "ok": true,
+      "msg": "lair_hard: roughness in 0.68..0.85 (0.8, 0.72)"
+    },
+    {
+      "ok": true,
+      "msg": "lair_hard: metallic 0 (matte)"
+    },
+    {
+      "ok": true,
+      "msg": "lair_hard: white base factor, untextured"
+    },
+    {
+      "ok": true,
+      "msg": "lair_hard: zero textures/images"
+    },
+    {
+      "ok": true,
+      "msg": "lair_hard: pivot at ground plane (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "lair_hard: LOD1 on ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "lair_hard: footprint centred on pivot (centre 0.03, 0.45)"
+    },
+    {
+      "ok": true,
+      "msg": "lair_hard: metadata id/kind (boss_lair)"
+    },
+    {
+      "ok": true,
+      "msg": "lair_hard: metadata has 'difficulty_tag'"
+    },
+    {
+      "ok": true,
+      "msg": "lair_hard: metadata has 'region_tag'"
+    },
+    {
+      "ok": true,
+      "msg": "lair_hard: metadata has 'boss_slot'"
+    },
+    {
+      "ok": true,
+      "msg": "lair_hard: metadata has 'gate_direction'"
+    },
+    {
+      "ok": true,
+      "msg": "lair_hard: metadata has 'footprint'"
+    },
+    {
+      "ok": true,
+      "msg": "lair_hard: metadata has 'silhouette_note'"
+    },
+    {
+      "ok": true,
+      "msg": "lair_hard: footprint width/depth positive"
+    },
+    {
+      "ok": true,
+      "msg": "lair_hard: region_tag BASALT_CANYONS"
+    },
+    {
+      "ok": true,
+      "msg": "lair_hard: region_tag is BASALT_CANYONS (got BASALT_CANYONS)"
+    },
+    {
+      "ok": true,
+      "msg": "lair_hard: difficulty_tag hard"
+    },
+    {
+      "ok": true,
+      "msg": "lair_hard: boss_slot ASHEN_COLOSSUS"
+    },
+    {
+      "ok": true,
+      "msg": "lair_hard: lair height 11.1 m >= 9 m for 'hard' tier"
+    },
+    {
+      "ok": true,
+      "msg": "lair_hard: colliders 25 >= 12"
+    },
+    {
+      "ok": true,
+      "msg": "lair_hard: colliders are valid boxes"
+    },
+    {
+      "ok": true,
+      "msg": "lair_hard: scene instances LOD0 and LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "lair_hard: scene sets LOD1 visibility_range_begin"
+    },
+    {
+      "ok": true,
+      "msg": "lair_hard: scene has 25 box colliders (25 shapes / 25 nodes)"
+    },
+    {
+      "ok": true,
+      "msg": "lair_hard: scene res:// path is correct"
+    },
+    {
+      "ok": true,
+      "msg": "lair_hard: layer-1 intermediate present (lair_hard.glb)"
+    },
+    {
+      "ok": true,
+      "msg": "lair_hard: layer-1 intermediate present (lair_hard.tscn)"
+    },
+    {
+      "ok": true,
+      "msg": "lair_hard: layer-1 intermediate present (lair_hard.json)"
+    },
+    {
+      "ok": true,
+      "msg": "lair_hard: gate tower/pillar collider present"
+    },
+    {
+      "ok": true,
+      "msg": "lair_deadly_lod0: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "lair_deadly_lod1: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "lair_deadly: LOD0 triangles 9819 <= budget 60000"
+    },
+    {
+      "ok": true,
+      "msg": "lair_deadly: metadata lod0_triangles 9819 matches GLB 9819"
+    },
+    {
+      "ok": true,
+      "msg": "lair_deadly: metadata lod1_triangles 2398 matches GLB 2398"
+    },
+    {
+      "ok": true,
+      "msg": "lair_deadly: far LOD lighter (2398 vs 9819, <=75%)"
+    },
+    {
+      "ok": true,
+      "msg": "lair_deadly: material count 2 (1 matte + optional 1 emissive)"
+    },
+    {
+      "ok": true,
+      "msg": "lair_deadly: roughness in 0.68..0.85 (0.8, 0.72)"
+    },
+    {
+      "ok": true,
+      "msg": "lair_deadly: metallic 0 (matte)"
+    },
+    {
+      "ok": true,
+      "msg": "lair_deadly: white base factor, untextured"
+    },
+    {
+      "ok": true,
+      "msg": "lair_deadly: zero textures/images"
+    },
+    {
+      "ok": true,
+      "msg": "lair_deadly: pivot at ground plane (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "lair_deadly: LOD1 on ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "lair_deadly: footprint centred on pivot (centre -0.27, -0.45)"
+    },
+    {
+      "ok": true,
+      "msg": "lair_deadly: metadata id/kind (boss_lair)"
+    },
+    {
+      "ok": true,
+      "msg": "lair_deadly: metadata has 'difficulty_tag'"
+    },
+    {
+      "ok": true,
+      "msg": "lair_deadly: metadata has 'region_tag'"
+    },
+    {
+      "ok": true,
+      "msg": "lair_deadly: metadata has 'boss_slot'"
+    },
+    {
+      "ok": true,
+      "msg": "lair_deadly: metadata has 'gate_direction'"
+    },
+    {
+      "ok": true,
+      "msg": "lair_deadly: metadata has 'footprint'"
+    },
+    {
+      "ok": true,
+      "msg": "lair_deadly: metadata has 'silhouette_note'"
+    },
+    {
+      "ok": true,
+      "msg": "lair_deadly: footprint width/depth positive"
+    },
+    {
+      "ok": true,
+      "msg": "lair_deadly: region_tag ASH_RIFT"
+    },
+    {
+      "ok": true,
+      "msg": "lair_deadly: region_tag is ASH_RIFT (got ASH_RIFT)"
+    },
+    {
+      "ok": true,
+      "msg": "lair_deadly: difficulty_tag deadly"
+    },
+    {
+      "ok": true,
+      "msg": "lair_deadly: boss_slot RIFT_ARCHON"
+    },
+    {
+      "ok": true,
+      "msg": "lair_deadly: lair height 23.2 m >= 18 m for 'deadly' tier"
+    },
+    {
+      "ok": true,
+      "msg": "lair_deadly: colliders 20 >= 12"
+    },
+    {
+      "ok": true,
+      "msg": "lair_deadly: colliders are valid boxes"
+    },
+    {
+      "ok": true,
+      "msg": "lair_deadly: scene instances LOD0 and LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "lair_deadly: scene sets LOD1 visibility_range_begin"
+    },
+    {
+      "ok": true,
+      "msg": "lair_deadly: scene has 20 box colliders (20 shapes / 20 nodes)"
+    },
+    {
+      "ok": true,
+      "msg": "lair_deadly: scene res:// path is correct"
+    },
+    {
+      "ok": true,
+      "msg": "lair_deadly: layer-1 intermediate present (lair_deadly.glb)"
+    },
+    {
+      "ok": true,
+      "msg": "lair_deadly: layer-1 intermediate present (lair_deadly.tscn)"
+    },
+    {
+      "ok": true,
+      "msg": "lair_deadly: layer-1 intermediate present (lair_deadly.json)"
+    },
+    {
+      "ok": true,
+      "msg": "lair_deadly: gate tower/pillar collider present"
+    },
+    {
+      "ok": true,
+      "msg": "lm_sunlit_wilds_lod0: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_sunlit_wilds_lod1: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_sunlit_wilds: LOD0 triangles 4859 <= budget 30000"
+    },
+    {
+      "ok": true,
+      "msg": "lm_sunlit_wilds: metadata lod0_triangles 4859 matches GLB 4859"
+    },
+    {
+      "ok": true,
+      "msg": "lm_sunlit_wilds: metadata lod1_triangles 580 matches GLB 580"
+    },
+    {
+      "ok": true,
+      "msg": "lm_sunlit_wilds: far LOD lighter (580 vs 4859, <=75%)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_sunlit_wilds: material count 2 (1 matte + optional 1 emissive)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_sunlit_wilds: roughness in 0.68..0.85 (0.8, 0.72)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_sunlit_wilds: metallic 0 (matte)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_sunlit_wilds: white base factor, untextured"
+    },
+    {
+      "ok": true,
+      "msg": "lm_sunlit_wilds: zero textures/images"
+    },
+    {
+      "ok": true,
+      "msg": "lm_sunlit_wilds: pivot at ground plane (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_sunlit_wilds: LOD1 on ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_sunlit_wilds: footprint centred on pivot (centre 0.62, 0.62)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_sunlit_wilds: metadata id/kind (region_landmark)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_sunlit_wilds: metadata has 'region_tag'"
+    },
+    {
+      "ok": true,
+      "msg": "lm_sunlit_wilds: metadata has 'landmark_type'"
+    },
+    {
+      "ok": true,
+      "msg": "lm_sunlit_wilds: metadata has 'footprint'"
+    },
+    {
+      "ok": true,
+      "msg": "lm_sunlit_wilds: metadata has 'silhouette_note'"
+    },
+    {
+      "ok": true,
+      "msg": "lm_sunlit_wilds: footprint width/depth positive"
+    },
+    {
+      "ok": true,
+      "msg": "lm_sunlit_wilds: region_tag SUNLIT_WILDS"
+    },
+    {
+      "ok": true,
+      "msg": "lm_sunlit_wilds: region_tag is SUNLIT_WILDS (got SUNLIT_WILDS)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_sunlit_wilds: height 41.6 m >= 30 m (tall landmark)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_sunlit_wilds: colliders 5 >= 3"
+    },
+    {
+      "ok": true,
+      "msg": "lm_sunlit_wilds: colliders are valid boxes"
+    },
+    {
+      "ok": true,
+      "msg": "lm_sunlit_wilds: scene instances LOD0 and LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "lm_sunlit_wilds: scene sets LOD1 visibility_range_begin"
+    },
+    {
+      "ok": true,
+      "msg": "lm_sunlit_wilds: scene has 5 box colliders (5 shapes / 5 nodes)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_sunlit_wilds: scene res:// path is correct"
+    },
+    {
+      "ok": true,
+      "msg": "lm_sunlit_wilds: layer-1 intermediate present (lm_sunlit_wilds.glb)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_sunlit_wilds: layer-1 intermediate present (lm_sunlit_wilds.tscn)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_sunlit_wilds: layer-1 intermediate present (lm_sunlit_wilds.json)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_basalt_canyons_lod0: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_basalt_canyons_lod1: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_basalt_canyons: LOD0 triangles 2257 <= budget 22000"
+    },
+    {
+      "ok": true,
+      "msg": "lm_basalt_canyons: metadata lod0_triangles 2257 matches GLB 2257"
+    },
+    {
+      "ok": true,
+      "msg": "lm_basalt_canyons: metadata lod1_triangles 1199 matches GLB 1199"
+    },
+    {
+      "ok": true,
+      "msg": "lm_basalt_canyons: far LOD lighter (1199 vs 2257, <=75%)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_basalt_canyons: material count 2 (1 matte + optional 1 emissive)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_basalt_canyons: roughness in 0.68..0.85 (0.8, 0.72)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_basalt_canyons: metallic 0 (matte)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_basalt_canyons: white base factor, untextured"
+    },
+    {
+      "ok": true,
+      "msg": "lm_basalt_canyons: zero textures/images"
+    },
+    {
+      "ok": true,
+      "msg": "lm_basalt_canyons: pivot at ground plane (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_basalt_canyons: LOD1 on ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_basalt_canyons: footprint centred on pivot (centre 0.24, -0.40)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_basalt_canyons: metadata id/kind (region_landmark)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_basalt_canyons: metadata has 'region_tag'"
+    },
+    {
+      "ok": true,
+      "msg": "lm_basalt_canyons: metadata has 'landmark_type'"
+    },
+    {
+      "ok": true,
+      "msg": "lm_basalt_canyons: metadata has 'footprint'"
+    },
+    {
+      "ok": true,
+      "msg": "lm_basalt_canyons: metadata has 'silhouette_note'"
+    },
+    {
+      "ok": true,
+      "msg": "lm_basalt_canyons: footprint width/depth positive"
+    },
+    {
+      "ok": true,
+      "msg": "lm_basalt_canyons: region_tag BASALT_CANYONS"
+    },
+    {
+      "ok": true,
+      "msg": "lm_basalt_canyons: region_tag is BASALT_CANYONS (got BASALT_CANYONS)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_basalt_canyons: height 48.7 m >= 30 m (tall landmark)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_basalt_canyons: colliders 6 >= 3"
+    },
+    {
+      "ok": true,
+      "msg": "lm_basalt_canyons: colliders are valid boxes"
+    },
+    {
+      "ok": true,
+      "msg": "lm_basalt_canyons: scene instances LOD0 and LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "lm_basalt_canyons: scene sets LOD1 visibility_range_begin"
+    },
+    {
+      "ok": true,
+      "msg": "lm_basalt_canyons: scene has 6 box colliders (6 shapes / 6 nodes)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_basalt_canyons: scene res:// path is correct"
+    },
+    {
+      "ok": true,
+      "msg": "lm_basalt_canyons: layer-1 intermediate present (lm_basalt_canyons.glb)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_basalt_canyons: layer-1 intermediate present (lm_basalt_canyons.tscn)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_basalt_canyons: layer-1 intermediate present (lm_basalt_canyons.json)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_crystal_highlands_lod0: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_crystal_highlands_lod1: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_crystal_highlands: LOD0 triangles 2098 <= budget 16000"
+    },
+    {
+      "ok": true,
+      "msg": "lm_crystal_highlands: metadata lod0_triangles 2098 matches GLB 2098"
+    },
+    {
+      "ok": true,
+      "msg": "lm_crystal_highlands: metadata lod1_triangles 365 matches GLB 365"
+    },
+    {
+      "ok": true,
+      "msg": "lm_crystal_highlands: far LOD lighter (365 vs 2098, <=75%)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_crystal_highlands: material count 2 (1 matte + optional 1 emissive)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_crystal_highlands: roughness in 0.68..0.85 (0.8, 0.72)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_crystal_highlands: metallic 0 (matte)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_crystal_highlands: white base factor, untextured"
+    },
+    {
+      "ok": true,
+      "msg": "lm_crystal_highlands: zero textures/images"
+    },
+    {
+      "ok": true,
+      "msg": "lm_crystal_highlands: pivot at ground plane (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_crystal_highlands: LOD1 on ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_crystal_highlands: footprint centred on pivot (centre -0.01, 0.00)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_crystal_highlands: metadata id/kind (region_landmark)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_crystal_highlands: metadata has 'region_tag'"
+    },
+    {
+      "ok": true,
+      "msg": "lm_crystal_highlands: metadata has 'landmark_type'"
+    },
+    {
+      "ok": true,
+      "msg": "lm_crystal_highlands: metadata has 'footprint'"
+    },
+    {
+      "ok": true,
+      "msg": "lm_crystal_highlands: metadata has 'silhouette_note'"
+    },
+    {
+      "ok": true,
+      "msg": "lm_crystal_highlands: footprint width/depth positive"
+    },
+    {
+      "ok": true,
+      "msg": "lm_crystal_highlands: region_tag CRYSTAL_HIGHLANDS"
+    },
+    {
+      "ok": true,
+      "msg": "lm_crystal_highlands: region_tag is CRYSTAL_HIGHLANDS (got CRYSTAL_HIGHLANDS)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_crystal_highlands: height 39.7 m >= 30 m (tall landmark)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_crystal_highlands: colliders 5 >= 3"
+    },
+    {
+      "ok": true,
+      "msg": "lm_crystal_highlands: colliders are valid boxes"
+    },
+    {
+      "ok": true,
+      "msg": "lm_crystal_highlands: scene instances LOD0 and LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "lm_crystal_highlands: scene sets LOD1 visibility_range_begin"
+    },
+    {
+      "ok": true,
+      "msg": "lm_crystal_highlands: scene has 5 box colliders (5 shapes / 5 nodes)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_crystal_highlands: scene res:// path is correct"
+    },
+    {
+      "ok": true,
+      "msg": "lm_crystal_highlands: layer-1 intermediate present (lm_crystal_highlands.glb)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_crystal_highlands: layer-1 intermediate present (lm_crystal_highlands.tscn)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_crystal_highlands: layer-1 intermediate present (lm_crystal_highlands.json)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_ash_rift_lod0: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_ash_rift_lod1: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_ash_rift: LOD0 triangles 1848 <= budget 22000"
+    },
+    {
+      "ok": true,
+      "msg": "lm_ash_rift: metadata lod0_triangles 1848 matches GLB 1848"
+    },
+    {
+      "ok": true,
+      "msg": "lm_ash_rift: metadata lod1_triangles 721 matches GLB 721"
+    },
+    {
+      "ok": true,
+      "msg": "lm_ash_rift: far LOD lighter (721 vs 1848, <=75%)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_ash_rift: material count 2 (1 matte + optional 1 emissive)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_ash_rift: roughness in 0.68..0.85 (0.8, 0.72)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_ash_rift: metallic 0 (matte)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_ash_rift: white base factor, untextured"
+    },
+    {
+      "ok": true,
+      "msg": "lm_ash_rift: zero textures/images"
+    },
+    {
+      "ok": true,
+      "msg": "lm_ash_rift: pivot at ground plane (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_ash_rift: LOD1 on ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_ash_rift: footprint centred on pivot (centre 0.00, -0.09)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_ash_rift: metadata id/kind (region_landmark)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_ash_rift: metadata has 'region_tag'"
+    },
+    {
+      "ok": true,
+      "msg": "lm_ash_rift: metadata has 'landmark_type'"
+    },
+    {
+      "ok": true,
+      "msg": "lm_ash_rift: metadata has 'footprint'"
+    },
+    {
+      "ok": true,
+      "msg": "lm_ash_rift: metadata has 'silhouette_note'"
+    },
+    {
+      "ok": true,
+      "msg": "lm_ash_rift: footprint width/depth positive"
+    },
+    {
+      "ok": true,
+      "msg": "lm_ash_rift: region_tag ASH_RIFT"
+    },
+    {
+      "ok": true,
+      "msg": "lm_ash_rift: region_tag is ASH_RIFT (got ASH_RIFT)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_ash_rift: height 51.4 m >= 36 m (tall landmark)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_ash_rift: colliders 8 >= 3"
+    },
+    {
+      "ok": true,
+      "msg": "lm_ash_rift: colliders are valid boxes"
+    },
+    {
+      "ok": true,
+      "msg": "lm_ash_rift: scene instances LOD0 and LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "lm_ash_rift: scene sets LOD1 visibility_range_begin"
+    },
+    {
+      "ok": true,
+      "msg": "lm_ash_rift: scene has 8 box colliders (8 shapes / 8 nodes)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_ash_rift: scene res:// path is correct"
+    },
+    {
+      "ok": true,
+      "msg": "lm_ash_rift: layer-1 intermediate present (lm_ash_rift.glb)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_ash_rift: layer-1 intermediate present (lm_ash_rift.tscn)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_ash_rift: layer-1 intermediate present (lm_ash_rift.json)"
+    },
+    {
+      "ok": true,
+      "msg": "waypoint_light_pillar_lod0: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "waypoint_light_pillar_lod1: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "waypoint_light_pillar: LOD0 triangles 1790 <= budget 9000"
+    },
+    {
+      "ok": true,
+      "msg": "waypoint_light_pillar: metadata lod0_triangles 1790 matches GLB 1790"
+    },
+    {
+      "ok": true,
+      "msg": "waypoint_light_pillar: metadata lod1_triangles 597 matches GLB 597"
+    },
+    {
+      "ok": true,
+      "msg": "waypoint_light_pillar: far LOD lighter (597 vs 1790, <=75%)"
+    },
+    {
+      "ok": true,
+      "msg": "waypoint_light_pillar: material count 2 (1 matte + optional 1 emissive)"
+    },
+    {
+      "ok": true,
+      "msg": "waypoint_light_pillar: roughness in 0.68..0.85 (0.8, 0.72)"
+    },
+    {
+      "ok": true,
+      "msg": "waypoint_light_pillar: metallic 0 (matte)"
+    },
+    {
+      "ok": true,
+      "msg": "waypoint_light_pillar: white base factor, untextured"
+    },
+    {
+      "ok": true,
+      "msg": "waypoint_light_pillar: zero textures/images"
+    },
+    {
+      "ok": true,
+      "msg": "waypoint_light_pillar: pivot at ground plane (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "waypoint_light_pillar: LOD1 on ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "waypoint_light_pillar: footprint centred on pivot (centre -0.01, -0.01)"
+    },
+    {
+      "ok": true,
+      "msg": "waypoint_light_pillar: metadata id/kind (waypoint_marker)"
+    },
+    {
+      "ok": true,
+      "msg": "waypoint_light_pillar: metadata has 'region_tag'"
+    },
+    {
+      "ok": true,
+      "msg": "waypoint_light_pillar: metadata has 'landmark_type'"
+    },
+    {
+      "ok": true,
+      "msg": "waypoint_light_pillar: metadata has 'footprint'"
+    },
+    {
+      "ok": true,
+      "msg": "waypoint_light_pillar: metadata has 'beam'"
+    },
+    {
+      "ok": true,
+      "msg": "waypoint_light_pillar: metadata has 'silhouette_note'"
+    },
+    {
+      "ok": true,
+      "msg": "waypoint_light_pillar: footprint width/depth positive"
+    },
+    {
+      "ok": true,
+      "msg": "waypoint_light_pillar: region_tag any"
+    },
+    {
+      "ok": true,
+      "msg": "waypoint_light_pillar: height 34.5 m >= 25 m (tall landmark)"
+    },
+    {
+      "ok": true,
+      "msg": "waypoint_light_pillar: colliders 6 >= 2"
+    },
+    {
+      "ok": true,
+      "msg": "waypoint_light_pillar: colliders are valid boxes"
+    },
+    {
+      "ok": true,
+      "msg": "waypoint_light_pillar: scene instances LOD0 and LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "waypoint_light_pillar: scene sets LOD1 visibility_range_begin"
+    },
+    {
+      "ok": true,
+      "msg": "waypoint_light_pillar: scene has 6 box colliders (6 shapes / 6 nodes)"
+    },
+    {
+      "ok": true,
+      "msg": "waypoint_light_pillar: scene res:// path is correct"
+    },
+    {
+      "ok": true,
+      "msg": "waypoint_light_pillar: layer-1 intermediate present (waypoint_light_pillar.glb)"
+    },
+    {
+      "ok": true,
+      "msg": "waypoint_light_pillar: layer-1 intermediate present (waypoint_light_pillar.tscn)"
+    },
+    {
+      "ok": true,
+      "msg": "waypoint_light_pillar: layer-1 intermediate present (waypoint_light_pillar.json)"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_stone_arch_lod0: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_stone_arch_lod1: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_stone_arch: LOD0 triangles 10256 <= budget 20000"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_stone_arch: metadata lod0_triangles 10256 matches GLB 10256"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_stone_arch: metadata lod1_triangles 1928 matches GLB 1928"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_stone_arch: far LOD lighter (1928 vs 10256, <=75%)"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_stone_arch: material count 1 (1 matte + optional 1 emissive)"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_stone_arch: roughness in 0.68..0.85 (0.8)"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_stone_arch: metallic 0 (matte)"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_stone_arch: white base factor, untextured"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_stone_arch: zero textures/images"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_stone_arch: pivot at ground plane (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_stone_arch: LOD1 on ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_stone_arch: footprint centred on pivot (centre -0.15, -0.31)"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_stone_arch: metadata id/kind (bridge)"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_stone_arch: metadata has 'region_tag'"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_stone_arch: metadata has 'bridge_type'"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_stone_arch: metadata has 'walkable'"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_stone_arch: metadata has 'footprint'"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_stone_arch: metadata has 'crossing'"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_stone_arch: footprint width/depth positive"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_stone_arch: region_tag any"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_stone_arch: colliders 21 >= 15"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_stone_arch: colliders are valid boxes"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_stone_arch: scene instances LOD0 and LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_stone_arch: scene sets LOD1 visibility_range_begin"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_stone_arch: scene has 21 box colliders (21 shapes / 21 nodes)"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_stone_arch: scene res:// path is correct"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_stone_arch: layer-1 intermediate present (bridge_stone_arch.glb)"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_stone_arch: layer-1 intermediate present (bridge_stone_arch.tscn)"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_stone_arch: layer-1 intermediate present (bridge_stone_arch.json)"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_stone_arch: walkable deck colliders 15 >= 8"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_stone_arch: max deck collider step 0.397 m <= 0.45 m player step-up"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_stone_arch: metadata walkable=true"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_timber_rope_lod0: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_timber_rope_lod1: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_timber_rope: LOD0 triangles 4588 <= budget 14000"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_timber_rope: metadata lod0_triangles 4588 matches GLB 4588"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_timber_rope: metadata lod1_triangles 544 matches GLB 544"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_timber_rope: far LOD lighter (544 vs 4588, <=75%)"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_timber_rope: material count 1 (1 matte + optional 1 emissive)"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_timber_rope: roughness in 0.68..0.85 (0.8)"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_timber_rope: metallic 0 (matte)"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_timber_rope: white base factor, untextured"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_timber_rope: zero textures/images"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_timber_rope: pivot at ground plane (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_timber_rope: LOD1 on ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_timber_rope: footprint centred on pivot (centre -0.14, 0.10)"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_timber_rope: metadata id/kind (bridge)"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_timber_rope: metadata has 'region_tag'"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_timber_rope: metadata has 'bridge_type'"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_timber_rope: metadata has 'walkable'"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_timber_rope: metadata has 'footprint'"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_timber_rope: metadata has 'crossing'"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_timber_rope: footprint width/depth positive"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_timber_rope: region_tag any"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_timber_rope: colliders 12 >= 8"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_timber_rope: colliders are valid boxes"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_timber_rope: scene instances LOD0 and LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_timber_rope: scene sets LOD1 visibility_range_begin"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_timber_rope: scene has 12 box colliders (12 shapes / 12 nodes)"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_timber_rope: scene res:// path is correct"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_timber_rope: layer-1 intermediate present (bridge_timber_rope.glb)"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_timber_rope: layer-1 intermediate present (bridge_timber_rope.tscn)"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_timber_rope: layer-1 intermediate present (bridge_timber_rope.json)"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_timber_rope: walkable deck colliders 8 >= 8"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_timber_rope: max deck collider step 0.122 m <= 0.45 m player step-up"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_timber_rope: metadata walkable=true"
+    },
+    {
+      "ok": true,
+      "msg": "well_lod0: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "well_lod1: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "well: LOD0 triangles 5924 <= budget 9000"
+    },
+    {
+      "ok": true,
+      "msg": "well: metadata lod0_triangles 5924 matches GLB 5924"
+    },
+    {
+      "ok": true,
+      "msg": "well: metadata lod1_triangles 728 matches GLB 728"
+    },
+    {
+      "ok": true,
+      "msg": "well: far LOD lighter (728 vs 5924, <=75%)"
+    },
+    {
+      "ok": true,
+      "msg": "well: material count 1 (1 matte + optional 1 emissive)"
+    },
+    {
+      "ok": true,
+      "msg": "well: roughness in 0.68..0.85 (0.8)"
+    },
+    {
+      "ok": true,
+      "msg": "well: metallic 0 (matte)"
+    },
+    {
+      "ok": true,
+      "msg": "well: white base factor, untextured"
+    },
+    {
+      "ok": true,
+      "msg": "well: zero textures/images"
+    },
+    {
+      "ok": true,
+      "msg": "well: pivot at ground plane (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "well: LOD1 on ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "well: footprint centred on pivot (centre -0.05, -0.10)"
+    },
+    {
+      "ok": true,
+      "msg": "well: metadata id/kind (prop)"
+    },
+    {
+      "ok": true,
+      "msg": "well: metadata has 'region_tag'"
+    },
+    {
+      "ok": true,
+      "msg": "well: metadata has 'footprint'"
+    },
+    {
+      "ok": true,
+      "msg": "well: metadata has 'interact'"
+    },
+    {
+      "ok": true,
+      "msg": "well: footprint width/depth positive"
+    },
+    {
+      "ok": true,
+      "msg": "well: region_tag temperate_village"
+    },
+    {
+      "ok": true,
+      "msg": "well: colliders 4 >= 3"
+    },
+    {
+      "ok": true,
+      "msg": "well: colliders are valid boxes"
+    },
+    {
+      "ok": true,
+      "msg": "well: scene instances LOD0 and LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "well: scene sets LOD1 visibility_range_begin"
+    },
+    {
+      "ok": true,
+      "msg": "well: scene has 4 box colliders (4 shapes / 4 nodes)"
+    },
+    {
+      "ok": true,
+      "msg": "well: scene res:// path is correct"
+    },
+    {
+      "ok": true,
+      "msg": "well: layer-1 intermediate present (well.glb)"
+    },
+    {
+      "ok": true,
+      "msg": "well: layer-1 intermediate present (well.tscn)"
+    },
+    {
+      "ok": true,
+      "msg": "well: layer-1 intermediate present (well.json)"
+    },
+    {
+      "ok": true,
+      "msg": "icon 'house': manifest entry"
+    },
+    {
+      "ok": true,
+      "msg": "icon 'house': file exists"
+    },
+    {
+      "ok": true,
+      "msg": "icon 'house': valid 128x128 SVG"
+    },
+    {
+      "ok": true,
+      "msg": "icon 'house': self-contained (no external refs / raster)"
+    },
+    {
+      "ok": true,
+      "msg": "icon 'house': balanced svg tags"
+    },
+    {
+      "ok": true,
+      "msg": "icon 'house': manifest res:// path"
+    },
+    {
+      "ok": true,
+      "msg": "icon 'mine': manifest entry"
+    },
+    {
+      "ok": true,
+      "msg": "icon 'mine': file exists"
+    },
+    {
+      "ok": true,
+      "msg": "icon 'mine': valid 128x128 SVG"
+    },
+    {
+      "ok": true,
+      "msg": "icon 'mine': self-contained (no external refs / raster)"
+    },
+    {
+      "ok": true,
+      "msg": "icon 'mine': balanced svg tags"
+    },
+    {
+      "ok": true,
+      "msg": "icon 'mine': manifest res:// path"
+    },
+    {
+      "ok": true,
+      "msg": "icon 'church': manifest entry"
+    },
+    {
+      "ok": true,
+      "msg": "icon 'church': file exists"
+    },
+    {
+      "ok": true,
+      "msg": "icon 'church': valid 128x128 SVG"
+    },
+    {
+      "ok": true,
+      "msg": "icon 'church': self-contained (no external refs / raster)"
+    },
+    {
+      "ok": true,
+      "msg": "icon 'church': balanced svg tags"
+    },
+    {
+      "ok": true,
+      "msg": "icon 'church': manifest res:// path"
+    },
+    {
+      "ok": true,
+      "msg": "icon 'lair': manifest entry"
+    },
+    {
+      "ok": true,
+      "msg": "icon 'lair': file exists"
+    },
+    {
+      "ok": true,
+      "msg": "icon 'lair': valid 128x128 SVG"
+    },
+    {
+      "ok": true,
+      "msg": "icon 'lair': self-contained (no external refs / raster)"
+    },
+    {
+      "ok": true,
+      "msg": "icon 'lair': balanced svg tags"
+    },
+    {
+      "ok": true,
+      "msg": "icon 'lair': manifest res:// path"
+    },
+    {
+      "ok": true,
+      "msg": "icon 'landmark': manifest entry"
+    },
+    {
+      "ok": true,
+      "msg": "icon 'landmark': file exists"
+    },
+    {
+      "ok": true,
+      "msg": "icon 'landmark': valid 128x128 SVG"
+    },
+    {
+      "ok": true,
+      "msg": "icon 'landmark': self-contained (no external refs / raster)"
+    },
+    {
+      "ok": true,
+      "msg": "icon 'landmark': balanced svg tags"
+    },
+    {
+      "ok": true,
+      "msg": "icon 'landmark': manifest res:// path"
+    },
+    {
+      "ok": true,
+      "msg": "icon 'outpost': manifest entry"
+    },
+    {
+      "ok": true,
+      "msg": "icon 'outpost': file exists"
+    },
+    {
+      "ok": true,
+      "msg": "icon 'outpost': valid 128x128 SVG"
+    },
+    {
+      "ok": true,
+      "msg": "icon 'outpost': self-contained (no external refs / raster)"
+    },
+    {
+      "ok": true,
+      "msg": "icon 'outpost': balanced svg tags"
+    },
+    {
+      "ok": true,
+      "msg": "icon 'outpost': manifest res:// path"
+    },
+    {
+      "ok": true,
+      "msg": "icons: 6 icons in manifest (6)"
+    },
+    {
+      "ok": true,
+      "msg": "portrait 'ashen_colossus': manifest entry"
+    },
+    {
+      "ok": true,
+      "msg": "portrait 'ashen_colossus': SVG exists"
+    },
+    {
+      "ok": true,
+      "msg": "portrait 'ashen_colossus': labelled 512 SVG card"
+    },
+    {
+      "ok": true,
+      "msg": "portrait 'ashen_colossus': SVG shows display name 'Ashen Colossus'"
+    },
+    {
+      "ok": true,
+      "msg": "portrait 'ashen_colossus': PNG exists"
+    },
+    {
+      "ok": true,
+      "msg": "portrait 'ashen_colossus': valid 512x512 PNG (512x512)"
+    },
+    {
+      "ok": true,
+      "msg": "portrait 'ashen_colossus': PNG non-trivial (26819 bytes)"
+    },
+    {
+      "ok": true,
+      "msg": "portrait 'ashen_colossus': boss_id ASHEN_COLOSSUS is a game boss id"
+    },
+    {
+      "ok": true,
+      "msg": "portrait 'ashen_colossus': flagged placeholder in manifest"
+    },
+    {
+      "ok": true,
+      "msg": "portrait 'hive_lord': manifest entry"
+    },
+    {
+      "ok": true,
+      "msg": "portrait 'hive_lord': SVG exists"
+    },
+    {
+      "ok": true,
+      "msg": "portrait 'hive_lord': labelled 512 SVG card"
+    },
+    {
+      "ok": true,
+      "msg": "portrait 'hive_lord': SVG shows display name 'The Hive-Lord'"
+    },
+    {
+      "ok": true,
+      "msg": "portrait 'hive_lord': PNG exists"
+    },
+    {
+      "ok": true,
+      "msg": "portrait 'hive_lord': valid 512x512 PNG (512x512)"
+    },
+    {
+      "ok": true,
+      "msg": "portrait 'hive_lord': PNG non-trivial (26293 bytes)"
+    },
+    {
+      "ok": true,
+      "msg": "portrait 'hive_lord': boss_id HIVE_LORD is a game boss id"
+    },
+    {
+      "ok": true,
+      "msg": "portrait 'hive_lord': flagged placeholder in manifest"
+    },
+    {
+      "ok": true,
+      "msg": "portrait 'rift_archon': manifest entry"
+    },
+    {
+      "ok": true,
+      "msg": "portrait 'rift_archon': SVG exists"
+    },
+    {
+      "ok": true,
+      "msg": "portrait 'rift_archon': labelled 512 SVG card"
+    },
+    {
+      "ok": true,
+      "msg": "portrait 'rift_archon': SVG shows display name 'The Rift-Archon'"
+    },
+    {
+      "ok": true,
+      "msg": "portrait 'rift_archon': PNG exists"
+    },
+    {
+      "ok": true,
+      "msg": "portrait 'rift_archon': valid 512x512 PNG (512x512)"
+    },
+    {
+      "ok": true,
+      "msg": "portrait 'rift_archon': PNG non-trivial (39057 bytes)"
+    },
+    {
+      "ok": true,
+      "msg": "portrait 'rift_archon': boss_id RIFT_ARCHON is a game boss id"
+    },
+    {
+      "ok": true,
+      "msg": "portrait 'rift_archon': flagged placeholder in manifest"
+    },
+    {
+      "ok": true,
+      "msg": "boss_portraits: 3 cards (3)"
+    }
+  ],
+  "assets": {
+    "lair_easy": {
+      "ok": true,
+      "checks_passed": 36,
+      "checks_total": 36,
+      "lod0_triangles": 5962,
+      "lod1_triangles": 672,
+      "budget": 15000,
+      "height_m": 7.25,
+      "colliders": 16,
+      "materials": [
+        {
+          "name": "world_vcol",
+          "roughness": 0.8,
+          "emissive": null
+        },
+        {
+          "name": "world_glow",
+          "roughness": 0.72,
+          "emissive": [
+            1,
+            0.62,
+            0.28
+          ]
+        }
+      ]
+    },
+    "lair_hard": {
+      "ok": true,
+      "checks_passed": 37,
+      "checks_total": 37,
+      "lod0_triangles": 11438,
+      "lod1_triangles": 3144,
+      "budget": 30000,
+      "height_m": 11.15,
+      "colliders": 25,
+      "materials": [
+        {
+          "name": "world_vcol",
+          "roughness": 0.8,
+          "emissive": null
+        },
+        {
+          "name": "world_glow",
+          "roughness": 0.72,
+          "emissive": [
+            1,
+            0.62,
+            0.28
+          ]
+        }
+      ]
+    },
+    "lair_deadly": {
+      "ok": true,
+      "checks_passed": 37,
+      "checks_total": 37,
+      "lod0_triangles": 9819,
+      "lod1_triangles": 2398,
+      "budget": 60000,
+      "height_m": 23.2,
+      "colliders": 20,
+      "materials": [
+        {
+          "name": "world_vcol",
+          "roughness": 0.8,
+          "emissive": null
+        },
+        {
+          "name": "world_glow",
+          "roughness": 0.72,
+          "emissive": [
+            1,
+            0.62,
+            0.28
+          ]
+        }
+      ]
+    },
+    "lm_sunlit_wilds": {
+      "ok": true,
+      "checks_passed": 32,
+      "checks_total": 32,
+      "lod0_triangles": 4859,
+      "lod1_triangles": 580,
+      "budget": 30000,
+      "height_m": 41.6,
+      "colliders": 5,
+      "materials": [
+        {
+          "name": "world_vcol",
+          "roughness": 0.8,
+          "emissive": null
+        },
+        {
+          "name": "world_glow",
+          "roughness": 0.72,
+          "emissive": [
+            1,
+            0.72,
+            0.26
+          ]
+        }
+      ]
+    },
+    "lm_basalt_canyons": {
+      "ok": true,
+      "checks_passed": 32,
+      "checks_total": 32,
+      "lod0_triangles": 2257,
+      "lod1_triangles": 1199,
+      "budget": 22000,
+      "height_m": 48.73,
+      "colliders": 6,
+      "materials": [
+        {
+          "name": "world_vcol",
+          "roughness": 0.8,
+          "emissive": null
+        },
+        {
+          "name": "world_glow",
+          "roughness": 0.72,
+          "emissive": [
+            1,
+            0.62,
+            0.24
+          ]
+        }
+      ]
+    },
+    "lm_crystal_highlands": {
+      "ok": true,
+      "checks_passed": 32,
+      "checks_total": 32,
+      "lod0_triangles": 2098,
+      "lod1_triangles": 365,
+      "budget": 16000,
+      "height_m": 39.75,
+      "colliders": 5,
+      "materials": [
+        {
+          "name": "world_vcol",
+          "roughness": 0.8,
+          "emissive": null
+        },
+        {
+          "name": "world_glow",
+          "roughness": 0.72,
+          "emissive": [
+            0.32,
+            0.78,
+            1
+          ]
+        }
+      ]
+    },
+    "lm_ash_rift": {
+      "ok": true,
+      "checks_passed": 32,
+      "checks_total": 32,
+      "lod0_triangles": 1848,
+      "lod1_triangles": 721,
+      "budget": 22000,
+      "height_m": 51.41,
+      "colliders": 8,
+      "materials": [
+        {
+          "name": "world_vcol",
+          "roughness": 0.8,
+          "emissive": null
+        },
+        {
+          "name": "world_glow",
+          "roughness": 0.72,
+          "emissive": [
+            1,
+            0.5,
+            0.2
+          ]
+        }
+      ]
+    },
+    "waypoint_light_pillar": {
+      "ok": true,
+      "checks_passed": 32,
+      "checks_total": 32,
+      "lod0_triangles": 1790,
+      "lod1_triangles": 597,
+      "budget": 9000,
+      "height_m": 34.5,
+      "colliders": 6,
+      "materials": [
+        {
+          "name": "world_vcol",
+          "roughness": 0.8,
+          "emissive": null
+        },
+        {
+          "name": "world_glow",
+          "roughness": 0.72,
+          "emissive": [
+            0.38,
+            0.86,
+            1
+          ]
+        }
+      ]
+    },
+    "bridge_stone_arch": {
+      "ok": true,
+      "checks_passed": 34,
+      "checks_total": 34,
+      "lod0_triangles": 10256,
+      "lod1_triangles": 1928,
+      "budget": 20000,
+      "height_m": 4.94,
+      "colliders": 21,
+      "materials": [
+        {
+          "name": "world_vcol",
+          "roughness": 0.8,
+          "emissive": null
+        }
+      ]
+    },
+    "bridge_timber_rope": {
+      "ok": true,
+      "checks_passed": 34,
+      "checks_total": 34,
+      "lod0_triangles": 4588,
+      "lod1_triangles": 544,
+      "budget": 14000,
+      "height_m": 5.2,
+      "colliders": 12,
+      "materials": [
+        {
+          "name": "world_vcol",
+          "roughness": 0.8,
+          "emissive": null
+        }
+      ]
+    },
+    "well": {
+      "ok": true,
+      "checks_passed": 29,
+      "checks_total": 29,
+      "lod0_triangles": 5924,
+      "lod1_triangles": 728,
+      "budget": 9000,
+      "height_m": 4.27,
+      "colliders": 4,
+      "materials": [
+        {
+          "name": "world_vcol",
+          "roughness": 0.8,
+          "emissive": null
+        }
+      ]
+    }
+  },
+  "ok": true,
+  "icons": {
+    "ok": true,
+    "count": 6
+  },
+  "boss_portraits": {
+    "ok": true,
+    "count": 3
+  },
+  "summary": {
+    "checks": 432,
+    "passed": 432,
+    "failed": 0
+  }
+}

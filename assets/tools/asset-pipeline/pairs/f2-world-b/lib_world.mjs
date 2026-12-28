@@ -12,7 +12,7 @@ import {
 } from '../../gate/lib_gate.mjs';
 import { addKit, kitTris, placement } from '../../gate/lib_megakit.mjs';
 
-export { ColourMesh, gltfpack, LOD, hex, mixc, scalec, clampc, addBox, addBeam, addBlob, addSpike, addCrystal, addTube, addPoly, meshBounds, rng, hash3, DEG, eulerBasis, applyBasis, vadd, vsub, vmul, vcross, vdot, vnorm, vlen, vlerp, srgb8, s2l, addKit, kitTris, placement };
+export { ColourMesh, gltfpack, LOD, hex, mixc, scalec, clampc, addBox, addBeam, addBlob, addSpike, addCrystal, addTube, addPoly, meshBounds, rng, hash3, DEG, eulerBasis, applyBasis, vadd, vsub, vmul, vcross, vdot, vnorm, vlen, vlerp, srgb8, s2l, addKit, kitTris, placement, writeGlb, readGlb };
 
 export const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const ASSETS = path.resolve(HERE, '..', '..', '..', '..');      // .../assets
