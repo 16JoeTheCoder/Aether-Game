@@ -8,23 +8,23 @@
   "glb_lod0": "res://assets/models/pairs/f2-world-b/bridge_stone_arch/bridge_stone_arch_lod0.glb",
   "glb_lod1": "res://assets/models/pairs/f2-world-b/bridge_stone_arch/bridge_stone_arch_lod1.glb",
   "lod1_begin_distance_m": 110,
-  "lod0_triangles": 10256,
-  "lod1_triangles": 1928,
+  "lod0_triangles": 19896,
+  "lod1_triangles": 1976,
   "triangle_budget_lod0": 20000,
   "bounds_min": [
-    -4.246,
+    -4.311,
     0,
-    -15.216
+    -15.253
   ],
   "bounds_max": [
-    3.952,
-    4.94,
-    14.591
+    4.342,
+    5.1,
+    15.074
   ],
   "size": [
-    8.2,
-    4.94,
-    29.81
+    8.65,
+    5.1,
+    30.33
   ],
   "region_tag": "any",
   "bridge_type": "stone_arch",

@@ -1091,19 +1091,19 @@
     },
     {
       "ok": true,
-      "msg": "bridge_stone_arch: LOD0 triangles 10256 <= budget 20000"
+      "msg": "bridge_stone_arch: LOD0 triangles 19896 <= budget 20000"
     },
     {
       "ok": true,
-      "msg": "bridge_stone_arch: metadata lod0_triangles 10256 matches GLB 10256"
+      "msg": "bridge_stone_arch: metadata lod0_triangles 19896 matches GLB 19896"
     },
     {
       "ok": true,
-      "msg": "bridge_stone_arch: metadata lod1_triangles 1928 matches GLB 1928"
+      "msg": "bridge_stone_arch: metadata lod1_triangles 1976 matches GLB 1976"
     },
     {
       "ok": true,
-      "msg": "bridge_stone_arch: far LOD lighter (1928 vs 10256, <=75%)"
+      "msg": "bridge_stone_arch: far LOD lighter (1976 vs 19896, <=75%)"
     },
     {
       "ok": true,
@@ -1135,7 +1135,7 @@
     },
     {
       "ok": true,
-      "msg": "bridge_stone_arch: footprint centred on pivot (centre -0.15, -0.31)"
+      "msg": "bridge_stone_arch: footprint centred on pivot (centre 0.02, -0.09)"
     },
     {
       "ok": true,
@@ -1943,10 +1943,10 @@
       "ok": true,
       "checks_passed": 34,
       "checks_total": 34,
-      "lod0_triangles": 10256,
-      "lod1_triangles": 1928,
+      "lod0_triangles": 19896,
+      "lod1_triangles": 1976,
       "budget": 20000,
-      "height_m": 4.94,
+      "height_m": 5.1,
       "colliders": 21,
       "materials": [
         {
