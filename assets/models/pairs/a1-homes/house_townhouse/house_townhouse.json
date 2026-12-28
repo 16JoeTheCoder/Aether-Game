@@ -48,20 +48,20 @@
       "glb_lod0": "res://assets/models/pairs/a1-homes/house_townhouse/house_townhouse_under_construction_lod0.glb",
       "glb_lod1": "res://assets/models/pairs/a1-homes/house_townhouse/house_townhouse_under_construction_lod1.glb",
       "lod1_begin_distance_m": 45,
-      "triangles_lod0": 7504,
-      "triangles_lod1": 2240,
+      "triangles_lod0": 7388,
+      "triangles_lod1": 2248,
       "bounds_min": [
         -3.008,
         0,
         -3.786
       ],
       "bounds_max": [
-        3.009,
+        3.093,
         10.368,
         5.099
       ],
       "size": [
-        6.02,
+        6.1,
         10.37,
         8.89
       ],
@@ -269,20 +269,20 @@
       "glb_lod0": "res://assets/models/pairs/a1-homes/house_townhouse/house_townhouse_damaged_lod0.glb",
       "glb_lod1": "res://assets/models/pairs/a1-homes/house_townhouse/house_townhouse_damaged_lod1.glb",
       "lod1_begin_distance_m": 45,
-      "triangles_lod0": 13109,
-      "triangles_lod1": 7438,
+      "triangles_lod0": 12959,
+      "triangles_lod1": 7442,
       "bounds_min": [
         -3.203,
         0,
         -3.85
       ],
       "bounds_max": [
-        3.282,
+        3.337,
         11.46,
         3.85
       ],
       "size": [
-        6.48,
+        6.54,
         11.46,
         7.7
       ],
@@ -386,24 +386,24 @@
       "glb_lod0": "res://assets/models/pairs/a1-homes/house_townhouse/house_townhouse_destroyed_lod0.glb",
       "glb_lod1": "res://assets/models/pairs/a1-homes/house_townhouse/house_townhouse_destroyed_lod1.glb",
       "lod1_begin_distance_m": 45,
-      "triangles_lod0": 7860,
-      "triangles_lod1": 1214,
+      "triangles_lod0": 7060,
+      "triangles_lod1": 2522,
       "bounds_min": [
-        -3.129,
+        -3.194,
         0,
-        -3.697
+        -3.211
       ],
       "bounds_max": [
-        2.94,
-        4.25,
-        4.068
+        3.35,
+        4.255,
+        4.186
       ],
       "size": [
-        6.07,
-        4.25,
-        7.77
+        6.54,
+        4.26,
+        7.4
       ],
-      "height": 4.25,
+      "height": 4.26,
       "colliders": [
         {
           "type": "box",
