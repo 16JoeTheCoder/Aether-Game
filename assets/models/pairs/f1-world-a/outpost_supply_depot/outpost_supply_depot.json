@@ -1,0 +1,263 @@
+{
+  "asset_id": "outpost_supply_depot",
+  "name": "Supply depot (open-front storehouse)",
+  "kind": "outpost",
+  "source_pack": "Medieval Village MegaKit + Fantasy Props MegaKit (Quaternius, CC0)",
+  "units": "metres, +Y up",
+  "pivot": "ground centre of the 5.6 x 5.6 m outpost lot (identical for broken and rebuilt)",
+  "footprint": {
+    "width": 5.6,
+    "depth": 5.6,
+    "note": "outpost lot; geometry stays inside approx +/-2.9 m; swap-in-place states share pivot + colliders"
+  },
+  "facing": "open front on +Z",
+  "region_tag": "FRONTIER_OUTPOST",
+  "material": "one shared white PBR vertex-colour material (roughness 0.82, metallic 0)",
+  "states": {
+    "broken": {
+      "suffix": "outpost_supply_depot_broken",
+      "scene": "res://assets/models/pairs/f1-world-a/outpost_supply_depot/outpost_supply_depot_broken.tscn",
+      "glb_lod0": "res://assets/models/pairs/f1-world-a/outpost_supply_depot/outpost_supply_depot_broken_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/f1-world-a/outpost_supply_depot/outpost_supply_depot_broken_lod1.glb",
+      "lod1_begin_distance_m": 45,
+      "triangles_lod0": 3830,
+      "triangles_lod1": 780,
+      "bounds_min": [
+        -3.132,
+        0,
+        -3.272
+      ],
+      "bounds_max": [
+        4.178,
+        3.707,
+        3.452
+      ],
+      "size": [
+        7.311,
+        3.707,
+        6.724
+      ],
+      "height": 3.71,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            -2,
+            1.45,
+            -2
+          ],
+          "size": [
+            0.5,
+            2.9,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            2,
+            1.45,
+            -2
+          ],
+          "size": [
+            0.5,
+            2.9,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -2,
+            1.25,
+            2
+          ],
+          "size": [
+            0.5,
+            2.5,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            2,
+            1.25,
+            2
+          ],
+          "size": [
+            0.5,
+            2.5,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            0,
+            2.95,
+            0.05
+          ],
+          "size": [
+            5.4,
+            0.8,
+            5.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            0,
+            1.55,
+            -2.05
+          ],
+          "size": [
+            4.2,
+            2.5,
+            0.42
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            0,
+            0.55,
+            -0.55
+          ],
+          "size": [
+            3.2,
+            1.1,
+            1.7
+          ]
+        }
+      ]
+    },
+    "rebuilt": {
+      "suffix": "outpost_supply_depot_rebuilt",
+      "scene": "res://assets/models/pairs/f1-world-a/outpost_supply_depot/outpost_supply_depot_rebuilt.tscn",
+      "glb_lod0": "res://assets/models/pairs/f1-world-a/outpost_supply_depot/outpost_supply_depot_rebuilt_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/f1-world-a/outpost_supply_depot/outpost_supply_depot_rebuilt_lod1.glb",
+      "lod1_begin_distance_m": 45,
+      "triangles_lod0": 11762,
+      "triangles_lod1": 1006,
+      "bounds_min": [
+        -3.205,
+        0,
+        -2.7
+      ],
+      "bounds_max": [
+        3.376,
+        4.95,
+        2.8
+      ],
+      "size": [
+        6.581,
+        4.95,
+        5.5
+      ],
+      "height": 4.95,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            -2,
+            1.45,
+            -2
+          ],
+          "size": [
+            0.5,
+            2.9,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            2,
+            1.45,
+            -2
+          ],
+          "size": [
+            0.5,
+            2.9,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -2,
+            1.25,
+            2
+          ],
+          "size": [
+            0.5,
+            2.5,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            2,
+            1.25,
+            2
+          ],
+          "size": [
+            0.5,
+            2.5,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            0,
+            2.95,
+            0.05
+          ],
+          "size": [
+            5.4,
+            0.8,
+            5.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            0,
+            1.55,
+            -2.05
+          ],
+          "size": [
+            4.2,
+            2.5,
+            0.42
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            0,
+            0.55,
+            -0.55
+          ],
+          "size": [
+            3.2,
+            1.1,
+            1.7
+          ]
+        }
+      ]
+    }
+  },
+  "swap": {
+    "same_footprint": true,
+    "same_pivot": true,
+    "same_colliders": true,
+    "same_lod1_distance_m": true,
+    "broken_ok_rebuilt_ok": true
+  },
+  "budget_tris_lod0_per_state": 12000,
+  "notes": "broken and rebuilt are built from the same lot constants and the same collider table; LOD1 authored in the builder and packed with gltfpack -noq -kn -km -si 1.0."
+}
