@@ -1,0 +1,205 @@
+{
+  "asset_id": "dwarf_smith",
+  "display_name": "Dwarf Smith",
+  "role": "smith",
+  "pair": "e1-dwarves",
+  "wave": 1,
+  "rig": {
+    "skeleton": "Quaternius UAL 65-joint (warped rest proportions, stock joint names/rotations)",
+    "joints": 65,
+    "clips_embedded": 12
+  },
+  "proportions": {
+    "height_m": 1.379,
+    "shoulder_width_m": 0.707,
+    "warp_profile": {
+      "legY": 0.66,
+      "torsoY": 0.78,
+      "headY": 1.03,
+      "sxFoot": 1.14,
+      "sxLeg": 1.14,
+      "sxHip": 1.18,
+      "sxChest": 1.27,
+      "sxShoulder": 1.32,
+      "sxHead": 1.15,
+      "szLeg": 1.1,
+      "szHip": 1.19,
+      "szChest": 1.23,
+      "szShoulder": 1.21,
+      "szHead": 1.14,
+      "armX": 0.92,
+      "armThick": 1.27,
+      "belly": 0.02,
+      "hunch": 0.014
+    }
+  },
+  "footprint": {
+    "width_m": 2.214,
+    "depth_m": 0.502,
+    "height_m": 1.379
+  },
+  "pivot": "ground between the feet",
+  "facing": "+Z",
+  "door_direction": null,
+  "region_tag": "dwarf_village",
+  "colliders": {
+    "type": "capsule (gameplay CharacterBody3D, not embedded)",
+    "radius_m": 0.36,
+    "height_m": 1.28
+  },
+  "materials": {
+    "count": 1,
+    "name": "DwarfSmith_VertexColor",
+    "baseColorFactor": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "metallicFactor": 0,
+    "roughnessFactor": 0.8,
+    "profile": "vcol"
+  },
+  "triangles": {
+    "lod0": 11296,
+    "lod1": 6212,
+    "lod2": 3305,
+    "budget": 12000,
+    "raw_before_simplify": 16990,
+    "simplify_ratio": 0.6651
+  },
+  "lod_begin_distance_m": {
+    "lod1": 22,
+    "lod2": 45
+  },
+  "bounds": {
+    "lod0_min": [
+      -1.107,
+      0,
+      -0.269
+    ],
+    "lod0_max": [
+      1.107,
+      1.379,
+      0.233
+    ],
+    "lod1_tris": 6212,
+    "lod2_tris": 3305
+  },
+  "clips": {
+    "idle": {
+      "ual_library": "UAL1",
+      "ual_clip": "Idle_Loop",
+      "loop": true,
+      "duration_s": 2.5,
+      "authored": false
+    },
+    "walk": {
+      "ual_library": "UAL1",
+      "ual_clip": "Walk_Loop",
+      "loop": true,
+      "duration_s": 1.333,
+      "authored": false
+    },
+    "run": {
+      "ual_library": "UAL1",
+      "ual_clip": "Jog_Fwd_Loop",
+      "loop": true,
+      "duration_s": 0.933,
+      "authored": false
+    },
+    "mine": {
+      "ual_library": "UAL2",
+      "ual_clip": "TreeChopping_Loop",
+      "loop": true,
+      "duration_s": 0.967,
+      "authored": false
+    },
+    "carry": {
+      "ual_library": "UAL2",
+      "ual_clip": "Walk_Carry_Loop",
+      "loop": true,
+      "duration_s": 2,
+      "authored": false
+    },
+    "cower": {
+      "ual_library": "UAL1",
+      "ual_clip": "Crouch_Idle_Loop",
+      "loop": true,
+      "duration_s": 2.933,
+      "authored": false
+    },
+    "cheer": {
+      "ual_library": "UAL2",
+      "ual_clip": "Yes",
+      "loop": false,
+      "duration_s": 2.5,
+      "authored": false
+    },
+    "repair": {
+      "ual_library": "UAL1",
+      "ual_clip": "Fixing_Kneeling",
+      "loop": false,
+      "duration_s": 5.2,
+      "authored": false
+    },
+    "talk": {
+      "ual_library": "UAL1",
+      "ual_clip": "Idle_Talking_Loop",
+      "loop": true,
+      "duration_s": 2.933,
+      "authored": false
+    },
+    "attack": {
+      "ual_library": "UAL2",
+      "ual_clip": "Sword_Regular_A",
+      "loop": false,
+      "duration_s": 0.433,
+      "authored": false
+    },
+    "hit": {
+      "ual_library": "UAL1",
+      "ual_clip": "Hit_Chest",
+      "loop": false,
+      "duration_s": 0.333,
+      "authored": false
+    },
+    "death": {
+      "ual_library": "UAL1",
+      "ual_clip": "Death01",
+      "loop": false,
+      "duration_s": 2.4,
+      "authored": false
+    }
+  },
+  "creature_anims_fallback": {
+    "Idle": "Idle_Loop",
+    "Walk": "Walk_Loop",
+    "Mine": "TreeChopping_Loop",
+    "Carry": "Walk_Carry_Loop",
+    "Cower": "Crouch_Idle_Loop",
+    "Cheer": "Yes",
+    "Repair": "Fixing_Kneeling"
+  },
+  "sources": {
+    "body": "Universal Base Characters/Superhero_Male_FullBody",
+    "outfit": [
+      "Male_Ranger_Body",
+      "Male_Ranger_Arms",
+      "Male_Peasant_Legs",
+      "Male_Peasant_Feet"
+    ],
+    "hair": [
+      "Hair_Beard",
+      "Hair_Buzzed"
+    ],
+    "clips": "UAL1 + UAL2 (CC0)"
+  },
+  "files": {
+    "scene": "res://assets/models/pairs/e1-dwarves/dwarf_smith/dwarf_smith.tscn",
+    "lod0": "res://assets/models/pairs/e1-dwarves/dwarf_smith/dwarf_smith_lod0.glb",
+    "lod1": "res://assets/models/pairs/e1-dwarves/dwarf_smith/dwarf_smith_lod1.glb",
+    "lod2": "res://assets/models/pairs/e1-dwarves/dwarf_smith/dwarf_smith_lod2.glb",
+    "metadata": "res://assets/models/pairs/e1-dwarves/dwarf_smith/dwarf_smith.json"
+  }
+}

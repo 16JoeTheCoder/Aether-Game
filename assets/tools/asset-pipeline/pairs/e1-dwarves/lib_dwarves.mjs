@@ -145,7 +145,7 @@ export function makeDwarfRig(profile, outFile) {
   const frames = new Map();
   for (const src of skin.joints) {
     const n = nodes[src], w = worldNew.get(src), par = parentOf.get(src);
-    frames.set(n.name, { p: w.t, R: w.R, parentR: jointSet.has(par) ? worldOld.get(par).R : [[1, 0, 0], [0, 1, 0], [0, 0, 1]], restLocal: null });
+    frames.set(n.name, { p: w.t, R: w.R, parentR: jointSet.has(par) ? worldOld.get(par).R : [[1, 0, 0], [0, 1, 0], [0, 0, 1]], restLocal: null, oldRestLocal: n.translation || [0, 0, 0] });
   }
   // warped rest local translation per joint (from outNodes)
   outNodes.forEach((n, i) => { frames.get(n.name).restLocal = n.translation; });
@@ -153,6 +153,25 @@ export function makeDwarfRig(profile, outFile) {
 }
 
 export function jointFrames(rig) { return new Map([...rig.frames].map(([k, v]) => [k, v.p])); }
+
+/**
+ * Loads a pack part onto the stock UAL rest pose (lib/bodykit.loadBody) and then applies the dwarf warp
+ * pointwise to every vertex and normal. Because the dwarf rig's joints sit at W(original joint), the warped
+ * mesh and the warped skeleton agree exactly and the original skin weights still hold.
+ */
+export async function loadWarped(rig, file) {
+  const { loadBody } = await import('../../lib/bodykit.mjs');
+  const W = rig.warp.warp, e = 1e-3;
+  return loadBody(file).map((part) => ({
+    name: part.name,
+    idx: part.idx,
+    verts: part.verts.map((v) => ({
+      ...v,
+      p: W(v.p),
+      n: norm(sub(W([v.p[0] + v.n[0] * e, v.p[1] + v.n[1] * e, v.p[2] + v.n[2] * e]), W(v.p))),
+    })),
+  }));
+}
 
 // ---- skinned writer (clone of lib/skinned.writeCharacter with a custom rig + warped translation tracks) ----
 const qConj = (q) => [-q[0], -q[1], -q[2], q[3]];
@@ -229,13 +248,13 @@ export function writeDwarfCharacter(file, { name, meshes, sockets = [], clips, r
       const kind = ch.target.path;
       if (kind === 'scale') { if (rows.every((r) => r.every((v) => Math.abs(v - 1) < 1e-3))) continue; }
       else if (kind === 'translation') {
-        const f = rig.frames.get(targetName), rest = f.restLocal;
+        const f = rig.frames.get(targetName), rest = f.restLocal, old = f.oldRestLocal;
         const varying = rows.some((r) => Math.hypot(r[0] - rows[0][0], r[1] - rows[0][1], r[2] - rows[0][2]) > 1e-5);
         if (!varying) rows = rows.map(() => [...rest]); // constant: re-express the rest offset on the dwarf rig
         else {
-          // delta in parent-local -> world -> warp Jacobian at the joint -> back to parent-local
+          // delta from the ORIGINAL UAL rest in parent-local -> world -> warp Jacobian at the joint -> back to parent-local, on the NEW rest
           const J = rig.warp.jac(f.p), R = f.parentR, Rt = m3t(R);
-          rows = rows.map((r) => { const d = [r[0] - rest[0], r[1] - rest[1], r[2] - rest[2]], dw = m3v(R, d), dj = m3v(J, dw), dl = m3v(Rt, dj); return [rest[0] + dl[0], rest[1] + dl[1], rest[2] + dl[2]]; });
+          rows = rows.map((r) => { const d = [r[0] - old[0], r[1] - old[1], r[2] - old[2]], dw = m3v(R, d), dj = m3v(J, dw), dl = m3v(Rt, dj); return [rest[0] + dl[0], rest[1] + dl[1], rest[2] + dl[2]]; });
         }
       } else if (kind === 'rotation' && rig.pose && rig.pose[targetName]) {
         const f = rig.frames.get(targetName), P = quatFromAxes(...f.parentR), Q = qFromAxisAngle(rig.pose[targetName][0], (rig.pose[targetName][1] * Math.PI) / 180);

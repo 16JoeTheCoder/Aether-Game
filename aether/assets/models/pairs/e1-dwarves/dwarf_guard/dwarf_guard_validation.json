@@ -1,0 +1,74 @@
+{
+  "asset_id": "dwarf_guard",
+  "pass": false,
+  "tris": {
+    "lod0": 11285,
+    "lod1": 6205,
+    "lod2": 5652
+  },
+  "bounds": {
+    "lod0": {
+      "min": [
+        -1.193,
+        0,
+        -0.262
+      ],
+      "max": [
+        1.193,
+        1.468,
+        0.229
+      ]
+    },
+    "lod1": {
+      "min": [
+        -1.193,
+        0,
+        -0.26
+      ],
+      "max": [
+        1.193,
+        1.468,
+        0.229
+      ]
+    },
+    "lod2": {
+      "min": [
+        -1.193,
+        0,
+        -0.26
+      ],
+      "max": [
+        1.193,
+        1.468,
+        0.229
+      ]
+    }
+  },
+  "rig": {
+    "pelvis_y": 0.659,
+    "head_y": 1.204,
+    "upperarm_x": 0.246,
+    "hand_x": 0.755,
+    "arm_len": 0.51
+  },
+  "anim": {
+    "worst_non_death_translation_m": 0.503,
+    "where": "cower:pelvis",
+    "death_peak_m": 1.015
+  },
+  "clips": [
+    "idle",
+    "walk",
+    "run",
+    "mine",
+    "carry",
+    "cower",
+    "cheer",
+    "repair",
+    "talk",
+    "attack",
+    "hit",
+    "death"
+  ],
+  "note": "see assets/tools/asset-pipeline/pairs/e1-dwarves/validation_report.json for the full check log"
+}

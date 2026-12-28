@@ -1,0 +1,204 @@
+{
+  "asset_id": "dwarf_farmer",
+  "display_name": "Dwarf Farmer",
+  "role": "farmer",
+  "pair": "e1-dwarves",
+  "wave": 1,
+  "rig": {
+    "skeleton": "Quaternius UAL 65-joint (warped rest proportions, stock joint names/rotations)",
+    "joints": 65,
+    "clips_embedded": 12
+  },
+  "proportions": {
+    "height_m": 1.41,
+    "shoulder_width_m": 0.668,
+    "warp_profile": {
+      "legY": 0.7,
+      "torsoY": 0.78,
+      "headY": 1.05,
+      "sxFoot": 1.1,
+      "sxLeg": 1.1,
+      "sxHip": 1.17,
+      "sxChest": 1.21,
+      "sxShoulder": 1.22,
+      "sxHead": 1.12,
+      "szLeg": 1.08,
+      "szHip": 1.19,
+      "szChest": 1.21,
+      "szShoulder": 1.17,
+      "szHead": 1.11,
+      "armX": 0.86,
+      "armThick": 1.15,
+      "belly": 0.03,
+      "hunch": 0.01
+    }
+  },
+  "footprint": {
+    "width_m": 1.84,
+    "depth_m": 0.441,
+    "height_m": 1.41
+  },
+  "pivot": "ground between the feet",
+  "facing": "+Z",
+  "door_direction": null,
+  "region_tag": "dwarf_village",
+  "colliders": {
+    "type": "capsule (gameplay CharacterBody3D, not embedded)",
+    "radius_m": 0.36,
+    "height_m": 1.31
+  },
+  "materials": {
+    "count": 1,
+    "name": "DwarfFarmer_VertexColor",
+    "baseColorFactor": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "metallicFactor": 0,
+    "roughnessFactor": 0.8,
+    "profile": "vcol"
+  },
+  "triangles": {
+    "lod0": 11299,
+    "lod1": 6214,
+    "lod2": 3198,
+    "budget": 12000,
+    "raw_before_simplify": 19080,
+    "simplify_ratio": 0.5922
+  },
+  "lod_begin_distance_m": {
+    "lod1": 22,
+    "lod2": 45
+  },
+  "bounds": {
+    "lod0_min": [
+      -0.921,
+      0,
+      -0.195
+    ],
+    "lod0_max": [
+      0.919,
+      1.41,
+      0.246
+    ],
+    "lod1_tris": 6214,
+    "lod2_tris": 3198
+  },
+  "clips": {
+    "idle": {
+      "ual_library": "UAL1",
+      "ual_clip": "Idle_Loop",
+      "loop": true,
+      "duration_s": 2.5,
+      "authored": false
+    },
+    "walk": {
+      "ual_library": "UAL1",
+      "ual_clip": "Walk_Loop",
+      "loop": true,
+      "duration_s": 1.333,
+      "authored": false
+    },
+    "run": {
+      "ual_library": "UAL1",
+      "ual_clip": "Jog_Fwd_Loop",
+      "loop": true,
+      "duration_s": 0.933,
+      "authored": false
+    },
+    "mine": {
+      "ual_library": "UAL2",
+      "ual_clip": "TreeChopping_Loop",
+      "loop": true,
+      "duration_s": 0.967,
+      "authored": false
+    },
+    "carry": {
+      "ual_library": "UAL2",
+      "ual_clip": "Walk_Carry_Loop",
+      "loop": true,
+      "duration_s": 2,
+      "authored": false
+    },
+    "cower": {
+      "ual_library": "UAL1",
+      "ual_clip": "Crouch_Idle_Loop",
+      "loop": true,
+      "duration_s": 2.933,
+      "authored": false
+    },
+    "cheer": {
+      "ual_library": "UAL2",
+      "ual_clip": "Yes",
+      "loop": false,
+      "duration_s": 2.5,
+      "authored": false
+    },
+    "repair": {
+      "ual_library": "UAL1",
+      "ual_clip": "Fixing_Kneeling",
+      "loop": false,
+      "duration_s": 5.2,
+      "authored": false
+    },
+    "talk": {
+      "ual_library": "UAL1",
+      "ual_clip": "Idle_Talking_Loop",
+      "loop": true,
+      "duration_s": 2.933,
+      "authored": false
+    },
+    "attack": {
+      "ual_library": "UAL2",
+      "ual_clip": "Sword_Regular_A",
+      "loop": false,
+      "duration_s": 0.433,
+      "authored": false
+    },
+    "hit": {
+      "ual_library": "UAL1",
+      "ual_clip": "Hit_Chest",
+      "loop": false,
+      "duration_s": 0.333,
+      "authored": false
+    },
+    "death": {
+      "ual_library": "UAL1",
+      "ual_clip": "Death01",
+      "loop": false,
+      "duration_s": 2.4,
+      "authored": false
+    }
+  },
+  "creature_anims_fallback": {
+    "Idle": "Idle_Loop",
+    "Walk": "Walk_Loop",
+    "Mine": "TreeChopping_Loop",
+    "Carry": "Walk_Carry_Loop",
+    "Cower": "Crouch_Idle_Loop",
+    "Cheer": "Yes",
+    "Repair": "Fixing_Kneeling"
+  },
+  "sources": {
+    "body": "Universal Base Characters/Superhero_Female_FullBody",
+    "outfit": [
+      "Female_Peasant_Body",
+      "Female_Peasant_Legs",
+      "Female_Peasant_Feet"
+    ],
+    "hair": [
+      "Hair_Beard",
+      "Hair_BuzzedFemale"
+    ],
+    "clips": "UAL1 + UAL2 (CC0)"
+  },
+  "files": {
+    "scene": "res://assets/models/pairs/e1-dwarves/dwarf_farmer/dwarf_farmer.tscn",
+    "lod0": "res://assets/models/pairs/e1-dwarves/dwarf_farmer/dwarf_farmer_lod0.glb",
+    "lod1": "res://assets/models/pairs/e1-dwarves/dwarf_farmer/dwarf_farmer_lod1.glb",
+    "lod2": "res://assets/models/pairs/e1-dwarves/dwarf_farmer/dwarf_farmer_lod2.glb",
+    "metadata": "res://assets/models/pairs/e1-dwarves/dwarf_farmer/dwarf_farmer.json"
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "asset_id": "dwarf_matron",
+  "pass": false,
+  "tris": {
+    "lod0": 11299,
+    "lod1": 6214,
+    "lod2": 3867
+  },
+  "bounds": {
+    "lod0": {
+      "min": [
+        -0.867,
+        0,
+        -0.243
+      ],
+      "max": [
+        0.867,
+        1.44,
+        0.227
+      ]
+    },
+    "lod1": {
+      "min": [
+        -0.867,
+        0,
+        -0.243
+      ],
+      "max": [
+        0.867,
+        1.44,
+        0.218
+      ]
+    },
+    "lod2": {
+      "min": [
+        -0.867,
+        0,
+        -0.243
+      ],
+      "max": [
+        0.867,
+        1.44,
+        0.218
+      ]
+    }
+  },
+  "rig": {
+    "pelvis_y": 0.659,
+    "head_y": 1.205,
+    "upperarm_x": 0.236,
+    "hand_x": 0.724,
+    "arm_len": 0.488
+  },
+  "anim": {
+    "worst_non_death_translation_m": 0.505,
+    "where": "cower:pelvis",
+    "death_peak_m": 1.021
+  },
+  "clips": [
+    "idle",
+    "walk",
+    "run",
+    "mine",
+    "carry",
+    "cower",
+    "cheer",
+    "repair",
+    "talk",
+    "attack",
+    "hit",
+    "death"
+  ],
+  "note": "see assets/tools/asset-pipeline/pairs/e1-dwarves/validation_report.json for the full check log"
+}

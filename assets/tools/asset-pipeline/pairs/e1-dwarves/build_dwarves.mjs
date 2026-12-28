@@ -16,7 +16,7 @@ import { fileURLToPath } from 'node:url';
 import { Model, hex, norm, cross } from '../../lib/meshkit.mjs';
 import { BodySurface, Merge, loadBody } from '../../lib/bodykit.mjs';
 import { readGlb } from '../../lib/glb.mjs';
-import { ASSETS, SRC, makeDwarfRig, jointFrames, writeDwarfCharacter } from './lib_dwarves.mjs';
+import { ASSETS, SRC, makeDwarfRig, jointFrames, loadWarped, writeDwarfCharacter } from './lib_dwarves.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const BASE = path.join(SRC, 'Universal Base Characters', 'Base Characters', 'Godot - UE');
@@ -93,11 +93,11 @@ export const PROFILES = {
 
 export const PALETTES = {
   miner: { skin: [1.0, 0.95, 0.88], eyes: '#3a5a8a', tunic: '#9a5a2a', pants: '#4a3a2c', boot: '#3a2a1c', leather: '#2e2218', brass: '#c8963c', iron: '#565b63', glow: '#ffb347', hot: '#ffe2a8', beard: '#b4642c', cap: '#5c5a52' },
-  smith: { skin: [0.92, 0.84, 0.76], eyes: '#4a3a2a', apron: '#5a3d26', pants: '#2e2c2c', boot: '#2c221a', glove: '#6a4a30', iron: '#4c5158', steel: '#7c838c', brass: '#c8963c', ember: '#ff7a2a', hot: '#ffd9a0', beard: '#3a2f2b' },
+  smith: { skin: [0.92, 0.84, 0.76], eyes: '#4a3a2a', apron: '#5a3d26', leather: '#3a2c20', pants: '#2e2c2c', boot: '#2c221a', glove: '#6a4a30', iron: '#4c5158', steel: '#7c838c', brass: '#c8963c', ember: '#ff7a2a', hot: '#ffd9a0', beard: '#3a2f2b' },
   elder: { skin: [0.98, 0.93, 0.88], eyes: '#5a7a9a', robe: '#3b4660', pants: '#2e3444', boot: '#3a2e22', shawl: '#8a7454', beard: '#d2d0c8', wood: '#7a5a36', brass: '#b99048', gem: '#6ad0e8' },
   guard: { skin: [1.0, 0.94, 0.86], eyes: '#3a5a8a', tunic: '#34506e', pants: '#3a3f48', boot: '#2e2a28', glove: '#5a4a3a', steel: '#8a93a0', steelD: '#5c6470', brass: '#c8963c', beard: '#6b4526', plume: '#a83a2c' },
   farmer: { skin: [1.0, 0.96, 0.9], eyes: '#4a7a4a', tunic: '#6b8a3a', pants: '#8a7a4a', boot: '#4a3626', apron: '#c9b98a', straw: '#d9b85a', strawD: '#b08e3a', ribbon: '#b04a3a', beard: '#a8642e' },
-  matron: { skin: [0.99, 0.94, 0.88], eyes: '#5a5a8a', robe: '#6e2f44', pants: '#4a2636', boot: '#3a2a22', shawl: '#c9a14a', apron: '#d8cfc0', gold: '#d8b04c', gem: '#46c8d8', beard: '#d8d4ca' },
+  matron: { skin: [0.99, 0.94, 0.88], eyes: '#5a5a8a', robe: '#6e2f44', glove: '#4a2636', pants: '#4a2636', boot: '#3a2a22', shawl: '#c9a14a', apron: '#d8cfc0', gold: '#d8b04c', gem: '#46c8d8', beard: '#d8d4ca' },
 };
 
 // Wear lists: [partName, paletteKey, params?]. Cloth parts use clothPaint; skin comes from the base body.
@@ -335,17 +335,17 @@ function inGroup(v, keep) {
   return true;
 }
 
-function buildLook(key) {
+async function buildLook(key) {
   const look = LOOKS[key], prof = PROFILES[key], pal = PALETTES[key];
   const P = Object.fromEntries(Object.entries(pal).filter(([, v]) => typeof v === 'string').map(([k, v]) => [k, hex(v)]));
   const dir = path.join(OUT_ROOT, look.id); fs.mkdirSync(dir, { recursive: true });
   const rigPath = path.join(dir, 'dwarf_rig.glb');
   const rig = makeDwarfRig(prof, rigPath);
   const w = (origY) => rig.warp.warp([0, origY, 0])[1];
-  const deform = (file) => loadBody(file, rig.file);
+  const deform = (file) => loadWarped(rig, file);
 
   // pack parts in dwarf space
-  const bodyParts = deform(bodyPath(look.female));
+  const bodyParts = await deform(bodyPath(look.female));
   const [baseHair, eyes, skin] = bodyParts;
   const worn = [];
   const m = new Merge();
@@ -353,10 +353,10 @@ function buildLook(key) {
   m.body(skin, (v) => (inGroup(v, look.bodyKeep) ? skinP(v) : null));
   m.body(eyes, eyePaint(pal.eyes));
   for (const [name, key2, opt] of look.outfit) {
-    for (const part of deform(outfitPath(name))) { worn.push(part); m.body(part, clothPaint(P[key2], opt.k, opt.base)); }
+    for (const part of await deform(outfitPath(name))) { worn.push(part); m.body(part, clothPaint(P[key2], opt.k, opt.base)); }
   }
   const hairParts = [];
-  for (const [name, key2, opt] of look.hair) for (const part of deform(hairPath(name))) { hairParts.push(part); m.body(part, hairPaint(P[key2], opt.k, opt.base)); }
+  for (const [name, key2, opt] of look.hair) for (const part of await deform(hairPath(name))) { hairParts.push(part); m.body(part, hairPaint(P[key2], opt.k, opt.base)); }
 
   // surfaces + bolt-ons (outer shell = worn outfit parts if any, plus skin / hair for the head)
   const J = jointFrames(rig);
@@ -365,7 +365,7 @@ function buildLook(key) {
     J,
     TORSO: new BodySurface(all, /^(pelvis|spine|clavicle|neck)/, [0, 0, -0.02], Y, Z, X, 0.42),
     HEAD: new BodySurface(all, /^(Head|neck)/, [0, 0, 0.0], Y, Z, X, 0.28),
-    ARM: new BodySurface(all, /^(upperarm_l|clavicle_l|lowerarm_l)$/, [0, J.get('upperarm_l')[1], J.get('upperarm_l')[2]], X, Y, Z, 0.22),
+    ARM: new BodySurface(all, /^(upperarm_l|clavicle_l|lowerarm_l)$/, [0, J.get('upperarm_l')[1], J.get('upperarm_l')[2]], X, Y, Z, 0.16), // reach 0.16: keep T-pose arm rays off the hand
     LEG: new BodySurface(all, /^(thigh_l|calf_l|pelvis)$/, [J.get('thigh_l')[0], 0, 0], Y, Z, X, 0.22),
   };
   const model = new Model(1);
@@ -384,7 +384,7 @@ function buildLook(key) {
     const r = spawnSync('gltfpack', ['-i', raw, '-o', source, '-noq', '-kn', '-km', '-si', ratio.toFixed(4)], { encoding: 'utf8' });
     if (r.status !== 0) throw new Error(`gltfpack simplify failed: ${r.stderr || r.stdout}`);
   }
-  const runLod = spawnSync(process.execPath, [path.join(ASSETS, 'tools', 'asset-pipeline', 'lod.mjs'), '--in', source, '--out-dir', dir, '--id', look.id, '--ratios', '1.0,0.5,0.25'], { encoding: 'utf8' });
+  const runLod = spawnSync(process.execPath, [path.join(ASSETS, 'tools', 'asset-pipeline', 'lod.mjs'), '--in', source, '--out-dir', dir, '--id', look.id, '--ratios', '1.0,0.55,0.25'], { encoding: 'utf8' });
   process.stdout.write(runLod.stdout || ''); if (runLod.status !== 0) { process.stderr.write(runLod.stderr || ''); throw new Error(`lod.mjs failed for ${look.id}`); }
 
   // sync to Godot (validated copy)
@@ -443,5 +443,5 @@ const keys = onlyArg > 0 ? [process.argv[onlyArg + 1]] : Object.keys(LOOKS);
 for (const k of keys) {
   if (!LOOKS[k]) throw new Error(`unknown look '${k}' (have: ${Object.keys(LOOKS).join(', ')})`);
   console.log(`\n=== ${k} ===`);
-  buildLook(k);
+  await buildLook(k);
 }
