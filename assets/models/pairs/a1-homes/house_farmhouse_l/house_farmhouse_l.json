@@ -262,8 +262,8 @@
       "glb_lod0": "res://assets/models/pairs/a1-homes/house_farmhouse_l/house_farmhouse_l_intact_lod0.glb",
       "glb_lod1": "res://assets/models/pairs/a1-homes/house_farmhouse_l/house_farmhouse_l_intact_lod1.glb",
       "lod1_begin_distance_m": 45,
-      "triangles_lod0": 14820,
-      "triangles_lod1": 9840,
+      "triangles_lod0": 14940,
+      "triangles_lod1": 9864,
       "bounds_min": [
         -4.125,
         0,
@@ -418,7 +418,7 @@
       "glb_lod0": "res://assets/models/pairs/a1-homes/house_farmhouse_l/house_farmhouse_l_damaged_lod0.glb",
       "glb_lod1": "res://assets/models/pairs/a1-homes/house_farmhouse_l/house_farmhouse_l_damaged_lod1.glb",
       "lod1_begin_distance_m": 45,
-      "triangles_lod0": 14870,
+      "triangles_lod0": 14918,
       "triangles_lod1": 10384,
       "bounds_min": [
         -4.125,
@@ -600,24 +600,24 @@
       "glb_lod0": "res://assets/models/pairs/a1-homes/house_farmhouse_l/house_farmhouse_l_destroyed_lod0.glb",
       "glb_lod1": "res://assets/models/pairs/a1-homes/house_farmhouse_l/house_farmhouse_l_destroyed_lod1.glb",
       "lod1_begin_distance_m": 45,
-      "triangles_lod0": 12593,
-      "triangles_lod1": 2255,
+      "triangles_lod0": 13825,
+      "triangles_lod1": 2431,
       "bounds_min": [
-        -4.173,
+        -4.035,
         0,
-        -4.825
+        -4.886
       ],
       "bounds_max": [
-        8.167,
-        5.432,
-        5.125
+        8.116,
+        4.377,
+        5.15
       ],
       "size": [
-        12.34,
-        5.43,
-        9.95
+        12.15,
+        4.38,
+        10.04
       ],
-      "height": 5.43,
+      "height": 4.38,
       "colliders": [
         {
           "type": "box",

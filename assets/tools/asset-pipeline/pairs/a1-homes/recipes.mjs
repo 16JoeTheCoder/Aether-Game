@@ -24,6 +24,9 @@ function addLeanTo(mesh, rnd, { side = 'right', z0, z1, depth = 1.05, yWall = 2.
     addBeam(mesh, { from: [sx * (halfW + 0.02), yWall, z], to: [px, yPost + 0.02, z], width: 0.09, height: 0.11, bevel: 0.018, color: timber(), up: [0, 0, 1] });
   }
   addBeam(mesh, { from: [px, yPost - 0.02, z0], to: [px, yPost - 0.02, z1], width: 0.1, height: 0.12, bevel: 0.018, color: dark() });
+  // fascia board at the low eave + ledger at the wall give the plank roof real edges (not a bare plane)
+  addBeam(mesh, { from: [px, yPost + 0.1, z0 - 0.06], to: [px, yPost + 0.1, z1 + 0.06], width: 0.06, height: 0.16, bevel: 0, color: dark() });
+  addBeam(mesh, { from: [sx * (halfW + 0.03), yWall + 0.06, z0 - 0.06], to: [sx * (halfW + 0.03), yWall + 0.06, z1 + 0.06], width: 0.07, height: 0.14, bevel: 0, color: dark() });
   if (planks) {
     const n = Math.max(2, Math.round(depth / 0.26));
     const len = Math.abs(z1 - z0) + 0.35;
@@ -33,7 +36,7 @@ function addLeanTo(mesh, rnd, { side = 'right', z0, z1, depth = 1.05, yWall = 2.
       const x = sx * (halfW + depth * t);
       const y = yPost + (yWall - yPost) * t + 0.09;
       const c = i % 2 ? P.plankPale : P.timberLight;
-      addBox(mesh, { center: [x, y, (z0 + z1) / 2], size: [depth / n + 0.05, 0.055, len], bevel: 0, color: c, basis: eulerBasis([0, 0, sx * slope * 180 / Math.PI]) });
+      addBox(mesh, { center: [x, y, (z0 + z1) / 2], size: [depth / n + 0.02, 0.055, len], bevel: 0, color: scalec(c, 0.92 + 0.12 * ((i * 7) % 3) / 2), basis: eulerBasis([0, 0, sx * slope * 180 / Math.PI]) });
     }
   }
   if (fill) fill(sx, px);
@@ -71,7 +74,7 @@ export const RECIPES = [
     description: 'Smallest home: 4 x 4 m single-room stone-and-plaster cottage, door front-right, chimney right-rear, kitchen-garden fence.',
     palette: {
       timber: hex('#4e3a28'), timberDark: hex('#33261a'), timberLight: hex('#6d5236'), timberGrey: hex('#5d564b'),
-      roofGrade: hex('#57382b'), roofTileDark: hex('#36241d'), roofTile: hex('#6e4632'), moss: hex('#4d5c34'), mossLight: hex('#5f703f'),
+      roofGrade: hex('#4f382b'), roofTileDark: hex('#2f221a'), roofTile: hex('#6a4a37'), moss: hex('#49513a'), mossLight: hex('#585f42'),
       plasterTint: hex('#d8cdb6'), plasterDirty: hex('#bfb094'), brickTint: hex('#8c8374'),
       stone: [hex('#8a857c'), hex('#79756c'), hex('#98938a'), hex('#827e75'), hex('#6a665d')],
     },
@@ -125,7 +128,7 @@ export const RECIPES = [
     description: 'Long single-storey 4 x 8 m hall-house: plaster front on a fieldstone shell, two chimneys, lean-to porch over the door, long woodpile.',
     palette: {
       timber: hex('#6a4526'), timberDark: hex('#442c18'), timberLight: hex('#8f6338'), timberGrey: hex('#6a5c48'),
-      roofGrade: hex('#7a4a26'), roofTileDark: hex('#4f2f1a'), roofTile: hex('#8a5730'), moss: hex('#5f6a3a'), mossLight: hex('#748048'),
+      roofGrade: hex('#5a3f2a'), roofTileDark: hex('#382a1c'), roofTile: hex('#7a5638'), moss: hex('#525a3c'), mossLight: hex('#626a46'),
       plasterTint: hex('#cdb892'), plasterDirty: hex('#b9a17c'), brickTint: hex('#8a7a62'),
       stone: [hex('#8f8676'), hex('#7e7667'), hex('#9c9282'), hex('#878071'), hex('#6e685c')],
     },
@@ -167,6 +170,9 @@ export const RECIPES = [
         for (let i = 0; i < 3; i += 1) {
           addBox(mesh, { center: [1.0, (yW + yP) / 2 + 0.2 + i * 0.005, z0 + d / 2 + 0.08], size: [2.5, 0.055, 0.42], bevel: 0.014, color: i % 2 ? P.plankPale : P.timberLight, basis: eulerBasis([-slope * 180 / Math.PI, 0, 0]) });
         }
+        // fascia at the low eave + ledger at the wall (built roof edges, not a bare plane)
+        addBeam(mesh, { from: [-0.2, yP + 0.16, z0 + d + 0.3], to: [2.2, yP + 0.16, z0 + d + 0.3], width: 0.06, height: 0.16, bevel: 0, color: P.timberDark });
+        addBeam(mesh, { from: [-0.2, yW + 0.2, z0 + 0.06], to: [2.2, yW + 0.2, z0 + 0.06], width: 0.07, height: 0.14, bevel: 0, color: P.timberDark });
       },
     },
     damage: { hole: { block: 0, x: 1.2, y: 3.47 + 2.05, z: -2.25, rx: 1.05, ry: 0.95, rz: 1.35 }, breach: { block: 0, side: 'right', bay: 1, level: 0 }, door: 'ajar' },
@@ -184,7 +190,7 @@ export const RECIPES = [
     description: 'Tall narrow 4 x 6 m townhouse: fieldstone ground floor, plaster-and-timber upper floor with belt beams, upper window boxes, shop sign, tall chimney.',
     palette: {
       timber: hex('#3d2c22'), timberDark: hex('#2a1e17'), timberLight: hex('#5c4632'), timberGrey: hex('#585048'),
-      roofGrade: hex('#4a4550'), roofTileDark: hex('#2c2a33'), roofTile: hex('#5c5662'), moss: hex('#4d5a3c'), mossLight: hex('#5e6c46'),
+      roofGrade: hex('#463833'), roofTileDark: hex('#2c2422'), roofTile: hex('#5e4a44'), moss: hex('#49513c'), mossLight: hex('#585f44'),
       plasterTint: hex('#d9c9a8'), plasterDirty: hex('#c2b08e'), brickTint: hex('#a37f6a'),
       stone: [hex('#8b8478'), hex('#7a7368'), hex('#9a9285'), hex('#837c70'), hex('#6b655c')],
       clothBlue: hex('#35547c'),
@@ -244,7 +250,7 @@ export const RECIPES = [
     description: 'L-shaped farmhouse: 6 x 8 m main range (door front-centre) plus a 4 x 4 m front-right wing (second door), cross-gable roofs, two stone chimneys, lean-to on the left.',
     palette: {
       timber: hex('#55391f'), timberDark: hex('#382514'), timberLight: hex('#74522f'), timberGrey: hex('#625748'),
-      roofGrade: hex('#56603f'), roofTileDark: hex('#333a29'), roofTile: hex('#6a7449'), moss: hex('#6a7a42'), mossLight: hex('#7f8f50'),
+      roofGrade: hex('#4f4a33'), roofTileDark: hex('#302d1f'), roofTile: hex('#6a6444'), moss: hex('#565f3c'), mossLight: hex('#666e46'),
       plasterTint: hex('#d6c8ac'), plasterDirty: hex('#c0af8f'), brickTint: hex('#93876f'),
       stone: [hex('#8d8678'), hex('#7c7568'), hex('#9a9284'), hex('#857e71'), hex('#6c665b')],
     },
@@ -297,6 +303,11 @@ export const RECIPES = [
           side: 'left', z0: -3.0, z1: -0.4, depth: 1.05, yWall: 2.62, yPost: 2.18,
           fill: (sx, px) => { if (!isLod1()) { addBox(mesh, { center: [px, 0.4, -1.7], size: [0.06, 0.08, 2.4], bevel: 0.012, color: P.timberDark }); } },
         });
+        if (!isLod1()) {
+          // valley flashing where the front-right wing roof cuts into the main roof (hides the cross-gable notch)
+          addBeam(mesh, { from: [3.11, 4.3, -0.85], to: [3.11, 4.3, 4.85], width: 0.18, height: 0.12, bevel: 0, color: mixc(P.roofTileDark, P.timberDark, 0.4) });
+          addBeam(mesh, { from: [3.0, 4.42, -0.85], to: [3.0, 4.42, 4.85], width: 0.1, height: 0.08, bevel: 0, color: P.roofTileDark });
+        }
       },
     },
     damage: { hole: { block: 0, x: 1.7, y: 3.47 + 2.75, z: -2.25, rx: 1.35, ry: 1.15, rz: 1.5 }, breach: { block: 0, side: 'back', bay: 1, level: 0 }, door: 'ajar' },
@@ -314,7 +325,7 @@ export const RECIPES = [
     description: 'Wide 6 x 10 m stone house under a steep cross-ridge roof: cream gables, three front bays (window-door-window), ridge cresting, side lean-to shed, chimney left.',
     palette: {
       timber: hex('#46342a'), timberDark: hex('#2e2119'), timberLight: hex('#634c3a'), timberGrey: hex('#5c5349'),
-      roofGrade: hex('#5a3b30'), roofTileDark: hex('#3a241c'), roofTile: hex('#6e4838'), moss: hex('#55603c'), mossLight: hex('#6a7648'),
+      roofGrade: hex('#52332a'), roofTileDark: hex('#31201a'), roofTile: hex('#6e4433'), moss: hex('#4d543a'), mossLight: hex('#5c6244'),
       plasterTint: hex('#e0d6bd'), plasterDirty: hex('#cbbda0'), brickTint: hex('#9a8c78'),
       stone: [hex('#948d80'), hex('#837c6f'), hex('#a0988c'), hex('#8b8477'), hex('#726b60')],
     },
@@ -373,7 +384,7 @@ export const RECIPES = [
     description: 'Largest Wave 1 home: 8 x 10 m timber-and-plaster hall under a tall 8 m eave-to-eave roof, porch with banners flanking the double door, twin chimneys, ridge finials.',
     palette: {
       timber: hex('#58361c'), timberDark: hex('#36200f'), timberLight: hex('#7d5228'), timberGrey: hex('#695744'),
-      roofGrade: hex('#5e2f24'), roofTileDark: hex('#3a1c16'), roofTile: hex('#723b2c'), moss: hex('#545f36'), mossLight: hex('#66743f'),
+      roofGrade: hex('#523026'), roofTileDark: hex('#311e18'), roofTile: hex('#6e4030'), moss: hex('#4d5438'), mossLight: hex('#5c6242'),
       plasterTint: hex('#d2c09a'), plasterDirty: hex('#bda77f'), brickTint: hex('#86796a'),
       stone: [hex('#8e8779'), hex('#7d7669'), hex('#9b9486'), hex('#868072'), hex('#6d675c')],
       cloth: hex('#a33a2e'), clothBlue: hex('#8a2f2a'),
@@ -424,6 +435,9 @@ export const RECIPES = [
         for (let i = 0; i < 5; i += 1) {
           addBox(mesh, { center: [dx - 1.0 + i * 0.5, (yW + yP) / 2 + 0.24, z0 + d / 2 + 0.2], size: [0.47, 0.06, d + 0.75], bevel: 0.016, color: i % 2 ? P.plankPale : P.timberLight, basis: eulerBasis([-slope * 180 / Math.PI, 0, 0]) });
         }
+        // fascia at the low eave + ledger at the wall (built porch roof edges)
+        addBeam(mesh, { from: [dx - 1.25, yP + 0.2, z0 + d + 0.55], to: [dx + 1.25, yP + 0.2, z0 + d + 0.55], width: 0.07, height: 0.18, bevel: 0, color: P.timberDark });
+        addBeam(mesh, { from: [dx - 1.25, yW + 0.24, z0 + 0.06], to: [dx + 1.25, yW + 0.24, z0 + 0.06], width: 0.08, height: 0.15, bevel: 0, color: P.timberDark });
         // banners on poles flanking the porch
         addBanner(mesh, rnd, dx - 1.55, z0 + d - 0.15, 3.5, P.cloth);
         addBanner(mesh, rnd, dx + 1.55, z0 + d - 0.15, 3.5, P.cloth);

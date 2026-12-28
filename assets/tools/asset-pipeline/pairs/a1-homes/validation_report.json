@@ -37,10 +37,10 @@
               6.84
             ],
             "glb_lod0_kb": 1203.4,
-            "glb_lod1_kb": 170.9
+            "glb_lod1_kb": 170.3
           },
           "intact": {
-            "triangles_lod0": 12121,
+            "triangles_lod0": 12169,
             "triangles_lod1": 4615,
             "materials": 1,
             "roughness": [
@@ -64,11 +64,11 @@
               8.35,
               6.05
             ],
-            "glb_lod0_kb": 1874.1,
-            "glb_lod1_kb": 367.6
+            "glb_lod0_kb": 1884.3,
+            "glb_lod1_kb": 368.3
           },
           "damaged": {
-            "triangles_lod0": 12126,
+            "triangles_lod0": 12174,
             "triangles_lod1": 5574,
             "materials": 1,
             "roughness": [
@@ -92,36 +92,36 @@
               8.35,
               6.05
             ],
-            "glb_lod0_kb": 1854.6,
-            "glb_lod1_kb": 430.2
+            "glb_lod0_kb": 1865.2,
+            "glb_lod1_kb": 433.9
           },
           "destroyed": {
-            "triangles_lod0": 7765,
-            "triangles_lod1": 1311,
+            "triangles_lod0": 8382,
+            "triangles_lod1": 1386,
             "materials": 1,
             "roughness": [
               0.8
             ],
             "primitives": 1,
             "colliders": 4,
-            "height": 5.14,
+            "height": 4.22,
             "bounds_min": [
               -4.6,
               0,
-              -2.698
+              -2.652
             ],
             "bounds_max": [
-              3.242,
-              5.144,
-              3.159
+              3.146,
+              4.22,
+              3.057
             ],
             "size": [
-              7.84,
-              5.14,
-              5.86
+              7.75,
+              4.22,
+              5.71
             ],
-            "glb_lod0_kb": 1155.1,
-            "glb_lod1_kb": 90.1
+            "glb_lod0_kb": 1231.6,
+            "glb_lod1_kb": 94.3
           }
         },
         "centre_spread_m": 0.54
@@ -156,11 +156,11 @@
               7.24,
               10.93
             ],
-            "glb_lod0_kb": 1253,
-            "glb_lod1_kb": 190.4
+            "glb_lod0_kb": 1253.1,
+            "glb_lod1_kb": 189.5
           },
           "intact": {
-            "triangles_lod0": 11850,
+            "triangles_lod0": 11946,
             "triangles_lod1": 5697,
             "materials": 1,
             "roughness": [
@@ -177,18 +177,18 @@
             "bounds_max": [
               2.93,
               8.15,
-              5.17
+              5.33
             ],
             "size": [
               6.19,
               8.15,
-              10.08
+              10.24
             ],
-            "glb_lod0_kb": 1845.6,
-            "glb_lod1_kb": 468.4
+            "glb_lod0_kb": 1859.8,
+            "glb_lod1_kb": 466.5
           },
           "damaged": {
-            "triangles_lod0": 11982,
+            "triangles_lod0": 12030,
             "triangles_lod1": 6697,
             "materials": 1,
             "roughness": [
@@ -212,39 +212,39 @@
               8.15,
               10.03
             ],
-            "glb_lod0_kb": 1852.3,
-            "glb_lod1_kb": 533.6
+            "glb_lod0_kb": 1862.3,
+            "glb_lod1_kb": 536.7
           },
           "destroyed": {
-            "triangles_lod0": 7428,
-            "triangles_lod1": 1204,
+            "triangles_lod0": 8042,
+            "triangles_lod1": 1304,
             "materials": 1,
             "roughness": [
               0.8
             ],
             "primitives": 1,
             "colliders": 4,
-            "height": 5.15,
+            "height": 4.25,
             "bounds_min": [
-              -3.214,
+              -3.124,
               0,
-              -4.787
+              -4.739
             ],
             "bounds_max": [
-              3.251,
-              5.148,
-              5.112
+              3.051,
+              4.254,
+              5.021
             ],
             "size": [
-              6.46,
-              5.15,
-              9.9
+              6.17,
+              4.25,
+              9.76
             ],
-            "glb_lod0_kb": 1107.1,
-            "glb_lod1_kb": 84.7
+            "glb_lod0_kb": 1178.3,
+            "glb_lod1_kb": 88.9
           }
         },
-        "centre_spread_m": 0.508
+        "centre_spread_m": 0.429
       }
     },
     "house_townhouse": {
@@ -276,11 +276,11 @@
               10.37,
               8.89
             ],
-            "glb_lod0_kb": 1012.1,
-            "glb_lod1_kb": 151.5
+            "glb_lod0_kb": 1011.9,
+            "glb_lod1_kb": 150.7
           },
           "intact": {
-            "triangles_lod0": 12731,
+            "triangles_lod0": 12899,
             "triangles_lod1": 6330,
             "materials": 1,
             "roughness": [
@@ -304,11 +304,11 @@
               11.46,
               7.77
             ],
-            "glb_lod0_kb": 2020.4,
-            "glb_lod1_kb": 522.9
+            "glb_lod0_kb": 2044.3,
+            "glb_lod1_kb": 521.4
           },
           "damaged": {
-            "triangles_lod0": 12941,
+            "triangles_lod0": 13109,
             "triangles_lod1": 7438,
             "materials": 1,
             "roughness": [
@@ -332,36 +332,36 @@
               11.46,
               7.7
             ],
-            "glb_lod0_kb": 2030.9,
-            "glb_lod1_kb": 595.9
+            "glb_lod0_kb": 2056.6,
+            "glb_lod1_kb": 599.1
           },
           "destroyed": {
-            "triangles_lod0": 7149,
-            "triangles_lod1": 1135,
+            "triangles_lod0": 7860,
+            "triangles_lod1": 1214,
             "materials": 1,
             "roughness": [
               0.8
             ],
             "primitives": 1,
             "colliders": 4,
-            "height": 8.32,
+            "height": 4.25,
             "bounds_min": [
-              -3.168,
+              -3.129,
               0,
-              -3.744
+              -3.697
             ],
             "bounds_max": [
-              3.164,
-              8.317,
-              4.242
+              2.94,
+              4.25,
+              4.068
             ],
             "size": [
-              6.33,
-              8.32,
-              7.99
+              6.07,
+              4.25,
+              7.77
             ],
-            "glb_lod0_kb": 1078.4,
-            "glb_lod1_kb": 81.1
+            "glb_lod0_kb": 1161.2,
+            "glb_lod1_kb": 84.5
           }
         },
         "centre_spread_m": 0.636
@@ -396,12 +396,12 @@
               8.42,
               10.93
             ],
-            "glb_lod0_kb": 1748.8,
-            "glb_lod1_kb": 274.2
+            "glb_lod0_kb": 1749.5,
+            "glb_lod1_kb": 272.8
           },
           "intact": {
-            "triangles_lod0": 14820,
-            "triangles_lod1": 9840,
+            "triangles_lod0": 14940,
+            "triangles_lod1": 9864,
             "materials": 1,
             "roughness": [
               0.8
@@ -424,11 +424,11 @@
               9.33,
               9.93
             ],
-            "glb_lod0_kb": 2374.7,
-            "glb_lod1_kb": 813.1
+            "glb_lod0_kb": 2392.5,
+            "glb_lod1_kb": 812.7
           },
           "damaged": {
-            "triangles_lod0": 14870,
+            "triangles_lod0": 14918,
             "triangles_lod1": 10384,
             "materials": 1,
             "roughness": [
@@ -452,36 +452,36 @@
               9.33,
               10.73
             ],
-            "glb_lod0_kb": 2357.1,
-            "glb_lod1_kb": 845.1
+            "glb_lod0_kb": 2369.6,
+            "glb_lod1_kb": 850.7
           },
           "destroyed": {
-            "triangles_lod0": 12593,
-            "triangles_lod1": 2255,
+            "triangles_lod0": 13825,
+            "triangles_lod1": 2431,
             "materials": 1,
             "roughness": [
               0.8
             ],
             "primitives": 1,
             "colliders": 8,
-            "height": 5.43,
+            "height": 4.38,
             "bounds_min": [
-              -4.173,
+              -4.035,
               0,
-              -4.825
+              -4.886
             ],
             "bounds_max": [
-              8.167,
-              5.432,
-              5.125
+              8.116,
+              4.377,
+              5.15
             ],
             "size": [
-              12.34,
-              5.43,
-              9.95
+              12.15,
+              4.38,
+              10.04
             ],
-            "glb_lod0_kb": 1830.9,
-            "glb_lod1_kb": 156.6
+            "glb_lod0_kb": 2012.5,
+            "glb_lod1_kb": 166.1
           }
         },
         "centre_spread_m": 0.644
@@ -516,11 +516,11 @@
               8.42,
               13
             ],
-            "glb_lod0_kb": 1239.4,
-            "glb_lod1_kb": 194.5
+            "glb_lod0_kb": 1239.2,
+            "glb_lod1_kb": 194.2
           },
           "intact": {
-            "triangles_lod0": 14741,
+            "triangles_lod0": 14885,
             "triangles_lod1": 7587,
             "materials": 1,
             "roughness": [
@@ -544,11 +544,11 @@
               9.33,
               12.1
             ],
-            "glb_lod0_kb": 2336.5,
-            "glb_lod1_kb": 626.1
+            "glb_lod0_kb": 2359.6,
+            "glb_lod1_kb": 624.2
           },
           "damaged": {
-            "triangles_lod0": 14590,
+            "triangles_lod0": 14686,
             "triangles_lod1": 8614,
             "materials": 1,
             "roughness": [
@@ -572,36 +572,36 @@
               9.33,
               12.1
             ],
-            "glb_lod0_kb": 2302.6,
-            "glb_lod1_kb": 688.2
+            "glb_lod0_kb": 2323.5,
+            "glb_lod1_kb": 693.4
           },
           "destroyed": {
-            "triangles_lod0": 8575,
-            "triangles_lod1": 1519,
+            "triangles_lod0": 9424,
+            "triangles_lod1": 1642,
             "materials": 1,
             "roughness": [
               0.8
             ],
             "primitives": 1,
             "colliders": 4,
-            "height": 5.5,
+            "height": 4.35,
             "bounds_min": [
-              -3.992,
+              -4.081,
               0,
-              -5.825
+              -5.886
             ],
             "bounds_max": [
-              4.242,
-              5.496,
-              5.945
+              4.292,
+              4.351,
+              5.908
             ],
             "size": [
-              8.23,
-              5.5,
-              11.77
+              8.37,
+              4.35,
+              11.79
             ],
-            "glb_lod0_kb": 1270.8,
-            "glb_lod1_kb": 107.2
+            "glb_lod0_kb": 1379.4,
+            "glb_lod1_kb": 113.3
           }
         },
         "centre_spread_m": 0.645
@@ -636,11 +636,11 @@
               9.53,
               13
             ],
-            "glb_lod0_kb": 1291.7,
-            "glb_lod1_kb": 203.1
+            "glb_lod0_kb": 1292.3,
+            "glb_lod1_kb": 202.7
           },
           "intact": {
-            "triangles_lod0": 14701,
+            "triangles_lod0": 14869,
             "triangles_lod1": 7963,
             "materials": 1,
             "roughness": [
@@ -657,18 +657,18 @@
             "bounds_max": [
               5.193,
               10.44,
-              6.794
+              6.835
             ],
             "size": [
               10.17,
               10.44,
-              12.87
+              12.92
             ],
-            "glb_lod0_kb": 2293.7,
-            "glb_lod1_kb": 659.8
+            "glb_lod0_kb": 2316.1,
+            "glb_lod1_kb": 655.5
           },
           "damaged": {
-            "triangles_lod0": 14297,
+            "triangles_lod0": 14417,
             "triangles_lod1": 8993,
             "materials": 1,
             "roughness": [
@@ -692,39 +692,39 @@
               10.44,
               13.51
             ],
-            "glb_lod0_kb": 2220.9,
-            "glb_lod1_kb": 719.8
+            "glb_lod0_kb": 2243.9,
+            "glb_lod1_kb": 722.5
           },
           "destroyed": {
-            "triangles_lod0": 9760,
-            "triangles_lod1": 1710,
+            "triangles_lod0": 10347,
+            "triangles_lod1": 1823,
             "materials": 1,
             "roughness": [
               0.8
             ],
             "primitives": 1,
             "colliders": 4,
-            "height": 6.05,
+            "height": 5.24,
             "bounds_min": [
-              -5.044,
+              -5.065,
               0,
-              -5.828
+              -5.872
             ],
             "bounds_max": [
-              5.383,
-              6.052,
-              6.189
+              5.396,
+              5.238,
+              6.15
             ],
             "size": [
-              10.43,
-              6.05,
+              10.46,
+              5.24,
               12.02
             ],
-            "glb_lod0_kb": 1433.8,
-            "glb_lod1_kb": 122.5
+            "glb_lod0_kb": 1525.3,
+            "glb_lod1_kb": 127.8
           }
         },
-        "centre_spread_m": 0.316
+        "centre_spread_m": 0.295
       }
     }
   }

@@ -33,7 +33,7 @@
   ],
   "footprint": {
     "width": 6.19,
-    "depth": 10.08,
+    "depth": 10.24,
     "wall_w": 4,
     "wall_d": 8,
     "note": "width/depth from intact bounds incl. roof overhang and clutter; wall_w/wall_d = main block wall centre planes"
@@ -178,7 +178,7 @@
       "glb_lod0": "res://assets/models/pairs/a1-homes/house_longhouse/house_longhouse_intact_lod0.glb",
       "glb_lod1": "res://assets/models/pairs/a1-homes/house_longhouse/house_longhouse_intact_lod1.glb",
       "lod1_begin_distance_m": 45,
-      "triangles_lod0": 11850,
+      "triangles_lod0": 11946,
       "triangles_lod1": 5697,
       "bounds_min": [
         -3.264,
@@ -188,12 +188,12 @@
       "bounds_max": [
         2.93,
         8.15,
-        5.17
+        5.33
       ],
       "size": [
         6.19,
         8.15,
-        10.08
+        10.24
       ],
       "height": 8.15,
       "colliders": [
@@ -269,7 +269,7 @@
       "glb_lod0": "res://assets/models/pairs/a1-homes/house_longhouse/house_longhouse_damaged_lod0.glb",
       "glb_lod1": "res://assets/models/pairs/a1-homes/house_longhouse/house_longhouse_damaged_lod1.glb",
       "lod1_begin_distance_m": 45,
-      "triangles_lod0": 11982,
+      "triangles_lod0": 12030,
       "triangles_lod1": 6697,
       "bounds_min": [
         -3.269,
@@ -386,24 +386,24 @@
       "glb_lod0": "res://assets/models/pairs/a1-homes/house_longhouse/house_longhouse_destroyed_lod0.glb",
       "glb_lod1": "res://assets/models/pairs/a1-homes/house_longhouse/house_longhouse_destroyed_lod1.glb",
       "lod1_begin_distance_m": 45,
-      "triangles_lod0": 7428,
-      "triangles_lod1": 1204,
+      "triangles_lod0": 8042,
+      "triangles_lod1": 1304,
       "bounds_min": [
-        -3.214,
+        -3.124,
         0,
-        -4.787
+        -4.739
       ],
       "bounds_max": [
-        3.251,
-        5.148,
-        5.112
+        3.051,
+        4.254,
+        5.021
       ],
       "size": [
-        6.46,
-        5.15,
-        9.9
+        6.17,
+        4.25,
+        9.76
       ],
-      "height": 5.15,
+      "height": 4.25,
       "colliders": [
         {
           "type": "box",

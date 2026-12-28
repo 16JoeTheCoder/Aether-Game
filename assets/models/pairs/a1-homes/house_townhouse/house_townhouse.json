@@ -178,7 +178,7 @@
       "glb_lod0": "res://assets/models/pairs/a1-homes/house_townhouse/house_townhouse_intact_lod0.glb",
       "glb_lod1": "res://assets/models/pairs/a1-homes/house_townhouse/house_townhouse_intact_lod1.glb",
       "lod1_begin_distance_m": 45,
-      "triangles_lod0": 12731,
+      "triangles_lod0": 12899,
       "triangles_lod1": 6330,
       "bounds_min": [
         -3.203,
@@ -269,7 +269,7 @@
       "glb_lod0": "res://assets/models/pairs/a1-homes/house_townhouse/house_townhouse_damaged_lod0.glb",
       "glb_lod1": "res://assets/models/pairs/a1-homes/house_townhouse/house_townhouse_damaged_lod1.glb",
       "lod1_begin_distance_m": 45,
-      "triangles_lod0": 12941,
+      "triangles_lod0": 13109,
       "triangles_lod1": 7438,
       "bounds_min": [
         -3.203,
@@ -386,24 +386,24 @@
       "glb_lod0": "res://assets/models/pairs/a1-homes/house_townhouse/house_townhouse_destroyed_lod0.glb",
       "glb_lod1": "res://assets/models/pairs/a1-homes/house_townhouse/house_townhouse_destroyed_lod1.glb",
       "lod1_begin_distance_m": 45,
-      "triangles_lod0": 7149,
-      "triangles_lod1": 1135,
+      "triangles_lod0": 7860,
+      "triangles_lod1": 1214,
       "bounds_min": [
-        -3.168,
+        -3.129,
         0,
-        -3.744
+        -3.697
       ],
       "bounds_max": [
-        3.164,
-        8.317,
-        4.242
+        2.94,
+        4.25,
+        4.068
       ],
       "size": [
-        6.33,
-        8.32,
-        7.99
+        6.07,
+        4.25,
+        7.77
       ],
-      "height": 8.32,
+      "height": 4.25,
       "colliders": [
         {
           "type": "box",

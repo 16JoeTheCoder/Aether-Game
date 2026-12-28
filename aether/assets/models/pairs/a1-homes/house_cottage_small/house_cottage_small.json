@@ -178,7 +178,7 @@
       "glb_lod0": "res://assets/models/pairs/a1-homes/house_cottage_small/house_cottage_small_intact_lod0.glb",
       "glb_lod1": "res://assets/models/pairs/a1-homes/house_cottage_small/house_cottage_small_intact_lod1.glb",
       "lod1_begin_distance_m": 45,
-      "triangles_lod0": 12121,
+      "triangles_lod0": 12169,
       "triangles_lod1": 4615,
       "bounds_min": [
         -4.6,
@@ -269,7 +269,7 @@
       "glb_lod0": "res://assets/models/pairs/a1-homes/house_cottage_small/house_cottage_small_damaged_lod0.glb",
       "glb_lod1": "res://assets/models/pairs/a1-homes/house_cottage_small/house_cottage_small_damaged_lod1.glb",
       "lod1_begin_distance_m": 45,
-      "triangles_lod0": 12126,
+      "triangles_lod0": 12174,
       "triangles_lod1": 5574,
       "bounds_min": [
         -4.6,
@@ -386,24 +386,24 @@
       "glb_lod0": "res://assets/models/pairs/a1-homes/house_cottage_small/house_cottage_small_destroyed_lod0.glb",
       "glb_lod1": "res://assets/models/pairs/a1-homes/house_cottage_small/house_cottage_small_destroyed_lod1.glb",
       "lod1_begin_distance_m": 45,
-      "triangles_lod0": 7765,
-      "triangles_lod1": 1311,
+      "triangles_lod0": 8382,
+      "triangles_lod1": 1386,
       "bounds_min": [
         -4.6,
         0,
-        -2.698
+        -2.652
       ],
       "bounds_max": [
-        3.242,
-        5.144,
-        3.159
+        3.146,
+        4.22,
+        3.057
       ],
       "size": [
-        7.84,
-        5.14,
-        5.86
+        7.75,
+        4.22,
+        5.71
       ],
-      "height": 5.14,
+      "height": 4.22,
       "colliders": [
         {
           "type": "box",

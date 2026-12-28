@@ -140,36 +140,70 @@ export function kit(mesh, name, place = {}, extra = {}) {
 const K = kit;
 
 // ── kit colour grading: palette-driven roof/plaster/wood grade + AO + eave shadow + noise ────
+// desaturate toward luminance (kills the pack's hot orange / pink chroma)
+const desat = (c, k) => { const l = 0.3 * c[0] + 0.59 * c[1] + 0.11 * c[2]; return mixc(c, [l, l, l], k); };
+// painterly 3-tone mottle: base + dark crevice patches + worn light edges (multi-octave hash)
+const mottle = (c, cDark, cLight, x, y, z, amt = 1) => {
+  const d = hash3(x * 3.1 + 11, y * 3.7, z * 3.1);      // broad crevice patches
+  const l = hash3(x * 7.3 + 5, y * 6.1 + 2, z * 7.3);   // fine worn-edge flecks
+  let out = mixc(c, cDark, clamp01((0.42 - d) * 2.2) * 0.5 * amt);
+  out = mixc(out, cLight, clamp01((l - 0.72) * 2.6) * 0.4 * amt);
+  return out;
+};
 export function makeTint(scorch = null) {
   return (col, mat, c) => {
     let out = col;
     if (mat === 'MI_RoundTiles') {
-      // green moss stripes in the tile texture become random green faces: pull toward moss, grade to palette
-      if (out[1] > out[0] * 0.72 && out[1] > out[2] * 1.5) out = mixc(P.moss, P.roofTileDark, 0.4);
-      else out = mixc(scalec(out, 0.72), P.roofTileDark, 0.30);
-      out = mixc(out, P.roofGrade, 0.38);
+      // kill green moss stripes AND yellow/teal sun-streaks in the pack tile texture
+      const green = out[1] > out[0] * 0.8 && out[1] > out[2] * 1.12;
+      const teal = out[2] > out[0] * 1.02 && out[1] > out[0] * 0.78;
+      const yellow = out[0] > out[2] * 1.8 && out[1] > out[2] * 1.5 && out[1] > out[0] * 0.62;
+      if (green || teal) out = mixc(P.moss, P.roofTileDark, 0.6);
+      else if (yellow) out = mixc(P.roofTile, P.roofTileDark, 0.4);
+      else {
+        // weathered red-brown: desaturate the hot orange, pull to palette, DEEPEN so the warm
+        // studio key reads it as dark weathered brown rather than light salmon
+        out = desat(out, 0.75);
+        out = mixc(out, P.roofTile, 0.68);
+        out = mixc(out, P.roofGrade, 0.46);
+        out = scalec(out, 0.62);
+      }
+      // 3-tone painterly tile variation + ridge sun-bleach / eave grime
+      out = mottle(out, P.roofTileDark, mixc(P.roofTile, hex('#8a7458'), 0.4), c[0] * 1.6, c[1] * 1.6, c[2] * 1.6, 0.6);
+      const bleach = smooth(ridgeTop - 1.4, ridgeTop, c[1]);
+      out = mixc(out, mixc(P.roofGrade, hex('#8f7c60'), 0.3), bleach * 0.12);
       const n = hash3(c[0] * 1.7, c[1] * 1.7, c[2] * 1.7);
-      out = scalec(out, 0.9 + n * 0.24);
+      out = scalec(out, 0.9 + n * 0.2);
     } else if (mat === 'MI_Plaster') {
-      out = mixc(out, P.plasterDirty, 0.22);
-      out = mixc(out, P.plasterTint, 0.30);
+      out = mixc(out, P.plasterDirty, 0.26);
+      out = mixc(out, P.plasterTint, 0.34);
+      out = desat(out, 0.12);
+      // layered limewash: dark damp crevices + worn pale highlights
+      out = mottle(out, mixc(P.plasterDirty, P.char, 0.3), mixc(P.plasterTint, hex('#efe6d2'), 0.5), c[0] * 1.4 + 4, c[1] * 1.4, c[2] * 1.4, 1);
       const n = hash3(c[0] * 1.3 + 4, c[1] * 1.3, c[2] * 1.3);
-      out = scalec(out, 0.9 + n * 0.14);
+      out = scalec(out, 0.88 + n * 0.18);
     } else if (mat === 'MI_WindowGlass') {
       out = P.glass;
     } else if (mat === 'MI_WoodTrim' || mat === 'MI_WoodTrim_Wear') {
-      out = mixc(scalec(out, mat === 'MI_WoodTrim' ? 0.84 : 0.8), P.timber, 0.28);
+      out = mixc(scalec(out, mat === 'MI_WoodTrim' ? 0.84 : 0.8), P.timber, 0.34);
+      out = desat(out, 0.14);
+      // grain: dark seams + silvered worn edges
+      out = mottle(out, P.timberDark, mixc(P.timberLight, P.timberGrey, 0.5), c[0] * 2.2, c[1] * 0.7, c[2] * 2.2, 0.9);
     } else if (mat === 'MI_UnevenBrick' || mat === 'MI_Brick') {
       out = scalec(out, 0.9);
-      if (P.brickTint) out = mixc(out, P.brickTint, 0.22);
+      if (P.brickTint) out = mixc(out, P.brickTint, 0.26);
+      out = desat(out, 0.1);
+      out = mottle(out, mixc(P.brickTint || P.stoneDark, P.char, 0.35), mixc(P.stone[2], hex('#cfc6b6'), 0.4), c[0] * 2.6, c[1] * 2.6, c[2] * 2.6, 0.9);
     } else if (mat === 'MI_RedBrick') {
       out = scalec(out, 0.86);
-      if (P.brickTint) out = mixc(out, P.brickTint, 0.2);
+      if (P.brickTint) out = mixc(out, P.brickTint, 0.24);
+      out = desat(out, 0.12);
+      out = mottle(out, mixc(P.brickTint || P.stoneDark, P.char, 0.35), mixc(P.stone[2], hex('#cfc6b6'), 0.4), c[0] * 2.6, c[1] * 2.6, c[2] * 2.6, 0.9);
     }
     // ground-contact AO + eave shadow
-    const ao = 0.74 + 0.26 * smooth(0.0, 1.2, c[1]);
-    const eave = 1.0 - 0.10 * smooth(wallTop - 1.1, wallTop + 0.2, c[1]) * (1 - smooth(wallTop + 0.6, wallTop + 1.2, c[1]));
-    out = scalec(out, ao * eave * (0.95 + 0.09 * hash3(c[0] * 2.1, c[1] * 2.3, c[2] * 2.7)));
+    const ao = 0.72 + 0.28 * smooth(0.0, 1.2, c[1]);
+    const eave = 1.0 - 0.12 * smooth(wallTop - 1.1, wallTop + 0.2, c[1]) * (1 - smooth(wallTop + 0.6, wallTop + 1.2, c[1]));
+    out = scalec(out, ao * eave * (0.94 + 0.1 * hash3(c[0] * 2.1, c[1] * 2.3, c[2] * 2.7)));
     if (scorch) out = scorch(out, mat, c);
     return clampc(out);
   };
@@ -327,9 +361,14 @@ export function buildRoofTrim(mesh, rnd, { barge = true, ridge = true, finial = 
     for (const [x, z, r] of patches) {
       if (Math.abs(x) > roofEaveX - 0.7 || Math.abs(z) > roofOverZ - 0.6) continue;
       if (burnZ !== null && Math.abs(z - burnZ) < 1.6 && x > 0.2) continue;
-      const y = roofSurfaceY(x) + 0.06;
-      const c = vary(rnd() < 0.5 ? P.moss : P.mossLight, rnd, 0.12);
-      addBlob(mesh, { center: [x, y, z], radii: [r, 0.045, r * (0.7 + rnd() * 0.4)], seg: large ? 6 : 8, rings: large ? 2 : 3, color: c, colorFn: (p, n) => scalec(c, 0.85 + 0.3 * clamp01((p[1] - y) / 0.08 + 0.5)), rot: [0, rnd() * 90, (x < 0 ? 1 : -1) * 56] });
+      const y = roofSurfaceY(x) + 0.045;
+      const c = vary(rnd() < 0.5 ? P.moss : P.mossLight, rnd, 0.1);
+      addBlob(mesh, { center: [x, y, z], radii: [r, 0.032, r * (0.7 + rnd() * 0.4)], seg: large ? 6 : 8, rings: large ? 2 : 3, color: c, colorFn: (p) => {
+        const h = clamp01((p[1] - y) / 0.06 + 0.5);
+        const base = mixc(mixc(P.moss, P.roofTileDark, 0.55), c, 0.28 + h * 0.55);
+        const fleck = hash3(p[0] * 9.1, p[1] * 9.3, p[2] * 9.7);
+        return scalec(mixc(base, P.mossLight, clamp01((fleck - 0.66) * 2.4) * 0.3), 0.74 + 0.3 * h);
+      }, rot: [0, rnd() * 90, (x < 0 ? 1 : -1) * 56] });
     }
   }
 }
@@ -585,10 +624,14 @@ function dressOpenings(mesh, block, rnd, { skipBay = null, doorState = 'shut', l
           const fz = side === 'front' ? block.halfD + 0.05 : side === 'back' ? -block.halfD - 0.05 : 0;
           const alongX = side === 'front' || side === 'back';
           const c = alongX ? pl.x : pl.z;
-          const mk = (ax, ay, sx, sy) => addBox(mesh, { center: alongX ? [ax, ay, fz] : [fx, ay, ax], size: alongX ? [sx, sy, 0.1] : [0.1, sy, sx], bevel: 0, color: P.timberDark });
-          mk(c - w / 2, (y0b + hTop) / 2, 0.09, hTop - y0b);
-          mk(c + w / 2, (y0b + hTop) / 2, 0.09, hTop - y0b);
-          mk(c, hTop + 0.03, w + 0.12, 0.1);
+          const mk = (ax, ay, sx, sy) => addBox(mesh, { center: alongX ? [ax, ay, fz] : [fx, ay, ax], size: alongX ? [sx, sy, 0.13] : [0.13, sy, sx], bevel: 0, color: P.timberDark });
+          mk(c - w / 2, (y0b + hTop) / 2, 0.13, hTop - y0b);
+          mk(c + w / 2, (y0b + hTop) / 2, 0.13, hTop - y0b);
+          mk(c, hTop + 0.03, w + 0.16, 0.12);
+          mk(c, y0b - 0.02, w + 0.16, 0.1); // bottom rail closes the frame (was open sill-only)
+          // dark reveal backing just behind the glass reads as a recessed opening
+          const rv = alongX ? [c, (y0b + hTop) / 2, fz - 0.09] : [fx - (side === 'right' ? 0.09 : -0.09), (y0b + hTop) / 2, c];
+          addBox(mesh, { center: rv, size: alongX ? [w, hTop - y0b, 0.02] : [0.02, hTop - y0b, w], bevel: 0, color: scalec(P.timberDark, 0.5) });
         }
       }
     }
@@ -910,9 +953,25 @@ function addAlong(d, side, along, y, out) {
 // STATE: DESTROYED (collapsed ruin + rubble, same footprint)
 // ═════════════════════════════════════════════════════════════════════════════════════════════
 function buildDestroyed(mesh, rnd) {
+  // continuity: scorch intensifies at the SAME epicenters as the damaged state (roof hole + wall breach)
+  const dmg = SPEC.damage || {};
+  const epic = [];
+  if (dmg.hole) { const o = SPEC.blocks[dmg.hole.block ?? 0].offset || [0, 0]; epic.push([dmg.hole.x + o[0], dmg.hole.y, dmg.hole.z + o[1]]); }
+  if (dmg.breach) {
+    const b = SPEC.blocks[dmg.breach.block ?? 0]; const o = b.offset || [0, 0]; const base = (b.floorY ?? 0.35) + (dmg.breach.level ?? 0) * 3.12;
+    const bc = bayCentre(dmg.breach.side === 'front' || dmg.breach.side === 'back' ? b.halfW : b.halfD, dmg.breach.bay);
+    if (dmg.breach.side === 'right') epic.push([o[0] + b.halfW + 0.15, base + 1.35, o[1] + bc]);
+    else if (dmg.breach.side === 'left') epic.push([o[0] - b.halfW - 0.15, base + 1.35, o[1] + bc]);
+    else if (dmg.breach.side === 'back') epic.push([o[0] + bc, base + 1.35, o[1] - b.halfD - 0.15]);
+    else epic.push([o[0] + bc, base + 1.35, o[1] + b.halfD + 0.15]);
+  }
   TINT = makeTint((col, _mat, c) => {
-    const soot = 0.55 + 0.3 * hash3(c[0] * 1.9, c[1] * 1.4, c[2] * 1.9);
-    return mixc(scalec(col, 0.8), P.char, clamp01(soot) * 0.8);
+    const wp = [(CUR?.offset?.[0] ?? 0) + c[0], c[1], (CUR?.offset?.[1] ?? 0) + c[2]];
+    const soot = 0.62 + 0.3 * hash3(c[0] * 1.9, c[1] * 1.4, c[2] * 1.9);
+    const grad = 0.82 + 0.18 * smooth(0, 2.6, c[1]); // scorched darker toward the base
+    let out = mixc(scalec(col, 0.6 * grad), P.char, clamp01(soot) * 0.88);
+    for (const e of epic) { const k = 1 - smooth(0.6, 3.2, vlen(vsub(wp, e))); if (k > 0) out = mixc(out, P.soot, k * 0.5); }
+    return out;
   });
   const colliders = [];
   forEachBlock(mesh, (sub, block, bi) => {
@@ -923,36 +982,44 @@ function buildDestroyed(mesh, rnd) {
       return (bx + bz) / 2;
     };
     // ragged height field for surviving wall stubs
-    const stubH = (x, z) => 0.42 + 0.32 * hash3(x * 1.7 + 3, 2.2, z * 1.7) + 0.22 * hash3(x * 4.3, 5.1, z * 4.3) + (block.stubBias ?? 1.05) * smooth(0.05, 0.95, biasOf(x, z));
+    const stubH = (x, z) => 0.4 + 0.42 * hash3(x * 1.7 + 3, 2.2, z * 1.7) + 0.3 * hash3(x * 4.3, 5.1, z * 4.3) + 0.16 * hash3(x * 9.1, 7.7, z * 9.1) + (block.stubBias ?? 1.05) * smooth(0.05, 0.95, biasOf(x, z));
     // walls: cut every panel by the height field
     placeWalls(sub, block, { filterFor: () => (c) => c[1] < floorY + stubH(c[0], c[2]) });
-    // collapsed roof remnant at the surviving corner (kit roof patch sagging into the ruin)
+    // collapsed roof remnant at the surviving corner: a torn LOWER-slope section resting on the stubs/rubble
     if (block.remnant !== false) {
       const remX = biasDir.includes('left') ? Math.max(-halfW * 0.85, -0.4 - 0.45 * halfW) : 0.35;
       const remZ = (biasDir.includes('back') ? -1 : 1) * halfD * 0.42;
       const sgnX = biasDir.includes('left') ? -1 : 1, sgnZ = biasDir.includes('back') ? -1 : 1;
       const subR = new ColourMesh();
       addKit(subR, block.roof.name, { x: 0, y: 0, z: 0 }, {
-        colorFn: (col, mat, c) => mixc(TINT(col, mat, [c[0], c[1] + wallTop, c[2]]), P.char, 0.12 + 0.22 * hash3(c[0] * 3.1, c[1] * 3.1, c[2] * 3.1)),
+        colorFn: (col, mat, c) => mixc(TINT(col, mat, [c[0], c[1] + wallTop, c[2]]), P.char, 0.34 + 0.26 * hash3(c[0] * 3.1, c[1] * 3.1, c[2] * 3.1)),
         filter: (c) => {
           const n = hash3(c[0] * 2.1 + 7, c[1] * 2.1, c[2] * 2.1);
-          const okX = sgnX < 0 ? c[0] < remX + 0.9 * n && c[0] > -roofEaveX + 0.9 : c[0] > remX - 0.9 * n && c[0] < roofEaveX - 0.9;
-          const okZ = sgnZ < 0 ? c[2] < remZ + 1.3 * n : c[2] > remZ - 1.3 * n;
-          return okX && okZ;
+          const okX = sgnX < 0 ? c[0] < remX + 0.8 * n && c[0] > -roofEaveX + 1.1 : c[0] > remX - 0.8 * n && c[0] < roofEaveX - 1.1;
+          const okZ = sgnZ < 0 ? c[2] < remZ + 1.1 * n : c[2] > remZ - 1.1 * n;
+          return okX && okZ && c[1] < ridgeRise * 0.6; // keep only the lower slope -> a torn eave section, not a tall sail
         },
       });
-      const sag = (biasDir.includes('left') ? 6.5 : -6.5) * DEG, lean = (biasDir.includes('back') ? 5.0 : -5.0) * DEG, drop = -0.32 * ridgeRise;
+      // anchor low (on the debris) and tilt heavily so it reads as collapsed, leaning on the stubs
+      const sag = (biasDir.includes('left') ? 22 : -22) * DEG, lean = (biasDir.includes('back') ? 14 : -14) * DEG;
+      const anchorY = floorY + 0.5;
       const zPivot = sgnZ * (halfD + 0.4), xPivot = sgnX * Math.min(roofEaveX - 0.5, halfW * 0.55);
       const fn = (p) => {
-        // sag about Z around the ridge line, lean about X around the rear/front wall, then drop
         const lx = p[0] - xPivot, y = p[1], dz = p[2] - zPivot;
         const X1 = lx * Math.cos(sag) - y * Math.sin(sag) + xPivot;
         const Y1 = lx * Math.sin(sag) + y * Math.cos(sag);
         const Y2 = Y1 * Math.cos(lean) - dz * Math.sin(lean);
         const Z2 = Y1 * Math.sin(lean) + dz * Math.cos(lean) + zPivot;
-        return [X1, wallTop + Y2 + drop, Z2];
+        return [X1, anchorY + Y2, Z2];
       };
       addMesh(sub, subR, fn);
+      // charred purlins / rafter ends propping the torn edge + rubble at its base (structural logic)
+      const pcx = sgnX * halfW * 0.55, pcz = sgnZ * halfD * 0.5;
+      const pc = () => mixc(vary(P.timberDark, rnd, 0.06), P.char, 0.8);
+      addBeam(sub, { from: [pcx - sgnX * halfW * 0.4, 0.5, pcz - sgnZ * 0.5], to: [pcx + sgnX * halfW * 0.3, 1.7, pcz + sgnZ * 0.3], width: 0.13, height: 0.16, bevel: 0.02, color: pc() });
+      addBeam(sub, { from: [pcx - sgnX * halfW * 0.2, 0.45, pcz + sgnZ * 0.7], to: [pcx + sgnX * halfW * 0.35, 1.5, pcz - sgnZ * 0.2], width: 0.12, height: 0.15, bevel: 0.02, color: pc() });
+      addSpike(sub, { at: [pcx + sgnX * halfW * 0.3, 1.7, pcz + sgnZ * 0.3], dir: [sgnX * 0.3, 1, 0.1], len: 0.3, r: 0.06, sides: 4, color: P.charMid });
+      addRubblePile(sub, rnd, { cx: pcx, cz: pcz, rx: halfW * 0.45, rz: halfD * 0.35, count: 8, yMax: 0.5, big: 0.3, small: 0.12, darken: 0.55, tiles: 5 });
     }
     // chimney stump
     const stump = SPEC.destroy?.stump && (SPEC.destroy.stump.block ?? 0) === bi ? SPEC.destroy.stump : (block.chimneys?.[0] ? { x: block.chimneys[0].x, z: block.chimneys[0].z } : null);

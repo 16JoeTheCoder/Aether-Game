@@ -28,11 +28,11 @@
           8.42,
           13
         ],
-        "glb_lod0_kb": 1239.4,
-        "glb_lod1_kb": 194.5
+        "glb_lod0_kb": 1239.2,
+        "glb_lod1_kb": 194.2
       },
       "intact": {
-        "triangles_lod0": 14741,
+        "triangles_lod0": 14885,
         "triangles_lod1": 7587,
         "materials": 1,
         "roughness": [
@@ -56,11 +56,11 @@
           9.33,
           12.1
         ],
-        "glb_lod0_kb": 2336.5,
-        "glb_lod1_kb": 626.1
+        "glb_lod0_kb": 2359.6,
+        "glb_lod1_kb": 624.2
       },
       "damaged": {
-        "triangles_lod0": 14590,
+        "triangles_lod0": 14686,
         "triangles_lod1": 8614,
         "materials": 1,
         "roughness": [
@@ -84,36 +84,36 @@
           9.33,
           12.1
         ],
-        "glb_lod0_kb": 2302.6,
-        "glb_lod1_kb": 688.2
+        "glb_lod0_kb": 2323.5,
+        "glb_lod1_kb": 693.4
       },
       "destroyed": {
-        "triangles_lod0": 8575,
-        "triangles_lod1": 1519,
+        "triangles_lod0": 9424,
+        "triangles_lod1": 1642,
         "materials": 1,
         "roughness": [
           0.8
         ],
         "primitives": 1,
         "colliders": 4,
-        "height": 5.5,
+        "height": 4.35,
         "bounds_min": [
-          -3.992,
+          -4.081,
           0,
-          -5.825
+          -5.886
         ],
         "bounds_max": [
-          4.242,
-          5.496,
-          5.945
+          4.292,
+          4.351,
+          5.908
         ],
         "size": [
-          8.23,
-          5.5,
-          11.77
+          8.37,
+          4.35,
+          11.79
         ],
-        "glb_lod0_kb": 1270.8,
-        "glb_lod1_kb": 107.2
+        "glb_lod0_kb": 1379.4,
+        "glb_lod1_kb": 113.3
       }
     },
     "centre_spread_m": 0.645
@@ -245,7 +245,7 @@
     },
     {
       "ok": true,
-      "msg": "house_gabled_town_intact: triangles 14741 <= 15000"
+      "msg": "house_gabled_town_intact: triangles 14885 <= 15000"
     },
     {
       "ok": true,
@@ -265,7 +265,7 @@
     },
     {
       "ok": true,
-      "msg": "house_gabled_town_intact: far LOD lighter (7587 < 14741)"
+      "msg": "house_gabled_town_intact: far LOD lighter (7587 < 14885)"
     },
     {
       "ok": true,
@@ -281,7 +281,7 @@
     },
     {
       "ok": true,
-      "msg": "house_gabled_town_intact: metadata triangle counts match GLBs (14741/7587)"
+      "msg": "house_gabled_town_intact: metadata triangle counts match GLBs (14885/7587)"
     },
     {
       "ok": true,
@@ -333,7 +333,7 @@
     },
     {
       "ok": true,
-      "msg": "house_gabled_town_damaged: triangles 14590 <= 15000"
+      "msg": "house_gabled_town_damaged: triangles 14686 <= 15000"
     },
     {
       "ok": true,
@@ -353,7 +353,7 @@
     },
     {
       "ok": true,
-      "msg": "house_gabled_town_damaged: far LOD lighter (8614 < 14590)"
+      "msg": "house_gabled_town_damaged: far LOD lighter (8614 < 14686)"
     },
     {
       "ok": true,
@@ -369,7 +369,7 @@
     },
     {
       "ok": true,
-      "msg": "house_gabled_town_damaged: metadata triangle counts match GLBs (14590/8614)"
+      "msg": "house_gabled_town_damaged: metadata triangle counts match GLBs (14686/8614)"
     },
     {
       "ok": true,
@@ -421,7 +421,7 @@
     },
     {
       "ok": true,
-      "msg": "house_gabled_town_destroyed: triangles 8575 <= 15000"
+      "msg": "house_gabled_town_destroyed: triangles 9424 <= 15000"
     },
     {
       "ok": true,
@@ -441,7 +441,7 @@
     },
     {
       "ok": true,
-      "msg": "house_gabled_town_destroyed: far LOD lighter (1519 < 8575)"
+      "msg": "house_gabled_town_destroyed: far LOD lighter (1642 < 9424)"
     },
     {
       "ok": true,
@@ -457,11 +457,11 @@
     },
     {
       "ok": true,
-      "msg": "house_gabled_town_destroyed: metadata triangle counts match GLBs (8575/1519)"
+      "msg": "house_gabled_town_destroyed: metadata triangle counts match GLBs (9424/1642)"
     },
     {
       "ok": true,
-      "msg": "house_gabled_town_destroyed: metadata height 5.5 ~ bounds max y 5.50"
+      "msg": "house_gabled_town_destroyed: metadata height 4.35 ~ bounds max y 4.35"
     },
     {
       "ok": true,
