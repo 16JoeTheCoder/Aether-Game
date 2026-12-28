@@ -1,0 +1,2384 @@
+{
+  "generated_by": "validate_f3_water.mjs",
+  "checks": [
+    {
+      "ok": true,
+      "msg": "shipwreck_boat_lod0: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat_lod1: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: LOD0 triangles 7777 <= budget 8000"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: metadata lod0_triangles 7777 matches GLB 7777"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: metadata lod1_triangles 1266 matches GLB 1266"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: LOD1 triangles 1266 <= LOD1 budget 2500"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: far LOD lighter (1266 vs 7777, <=80%)"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: material count 1 (single vcol material)"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: roughness in 0.68..0.85 (0.8)"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: metallic 0 (matte)"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: white base factor, untextured"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: zero textures/images/samplers"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: world_vcol roughness 0.8, no emissive"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: pure vcol — no emissive material"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: metadata materials list matches"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: geometry straddles the waterline (y -1.79 .. +3.34)"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: submerged depth 1.79 m >= 1.2 m"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: submerged depth 1.79 m <= 4.4 m seabed guard"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: height above water +3.34 m >= 2.5 m"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: metadata units/pivot state the waterline convention"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: footprint centred on pivot (centre -0.21, 0.38; size 9.6 x 5.4)"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: metadata waterline_y === 0"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: metadata submerged_depth_m 1.79 matches GLB 1.79"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: metadata height_above_water_m 3.34 matches GLB 3.34"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: metadata footprint width/depth positive"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: metadata footprint 11.4 x 6.4 tracks GLB 9.6 x 5.4"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: LOD1 still spans the waterline (y -1.60 .. +3.34)"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: metadata id/kind (water_prop)"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: metadata name"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: region_tag 'SUNLIT_WILDS' valid"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: region_tag is SUNLIT_WILDS"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: metadata silhouette_note"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: metadata waterline_story"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: metadata colliders_note"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: metadata placement mentions WATER_Y"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: metadata res:// paths"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: colliders 6 in [5, 8]"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: colliders are labelled boxes"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: colliders stay in range and reach above water"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: colliders sit inside the footprint"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: scene instances LOD0 and LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: scene sets LOD1 visibility_range_begin"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: scene has 6 box colliders (6 shapes / 6 nodes)"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: scene res:// paths correct"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: scene load_steps matches collider count"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: layer-1 lod0 present"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: layer-1 lod1 present"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: layer-1 scene present"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: layer-1 meta present"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: godot meta present"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: godot lod0 import present"
+    },
+    {
+      "ok": true,
+      "msg": "shipwreck_boat: godot lod1 import present"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin_lod0: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin_lod1: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: LOD0 triangles 6655 <= budget 8000"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: metadata lod0_triangles 6655 matches GLB 6655"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: metadata lod1_triangles 764 matches GLB 764"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: far LOD lighter (764 vs 6655, <=80%)"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: material count 1 (single vcol material)"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: roughness in 0.68..0.85 (0.8)"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: metallic 0 (matte)"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: white base factor, untextured"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: zero textures/images/samplers"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: world_vcol roughness 0.8, no emissive"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: pure vcol — no emissive material"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: metadata materials list matches"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: geometry straddles the waterline (y -1.64 .. +7.94)"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: submerged depth 1.64 m >= 1.2 m"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: submerged depth 1.64 m <= 4.4 m seabed guard"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: height above water +7.94 m >= 5 m"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: metadata units/pivot state the waterline convention"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: footprint centred on pivot (centre 0.18, 0.72; size 10.3 x 7.3)"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: metadata waterline_y === 0"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: metadata submerged_depth_m 1.64 matches GLB 1.64"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: metadata height_above_water_m 7.94 matches GLB 7.94"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: metadata footprint width/depth positive"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: metadata footprint 9.6 x 6.9 tracks GLB 10.3 x 7.3"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: LOD1 still spans the waterline (y -1.64 .. +7.80)"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: metadata id/kind (water_prop)"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: metadata name"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: region_tag 'SUNLIT_WILDS' valid"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: region_tag is SUNLIT_WILDS"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: metadata silhouette_note"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: metadata waterline_story"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: metadata colliders_note"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: metadata placement mentions WATER_Y"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: metadata res:// paths"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: colliders 8 in [6, 10]"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: colliders are labelled boxes"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: colliders stay in range and reach above water"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: colliders sit inside the footprint"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: scene instances LOD0 and LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: scene sets LOD1 visibility_range_begin"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: scene has 8 box colliders (8 shapes / 8 nodes)"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: scene res:// paths correct"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: scene load_steps matches collider count"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: layer-1 lod0 present"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: layer-1 lod1 present"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: layer-1 scene present"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: layer-1 meta present"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: godot meta present"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: godot lod0 import present"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: godot lod1 import present"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster_lod0: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster_lod1: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: LOD0 triangles 4582 <= budget 7000"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: metadata lod0_triangles 4582 matches GLB 4582"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: metadata lod1_triangles 1180 matches GLB 1180"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: far LOD lighter (1180 vs 4582, <=80%)"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: material count 1 (single vcol material)"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: roughness in 0.68..0.85 (0.8)"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: metallic 0 (matte)"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: white base factor, untextured"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: zero textures/images/samplers"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: world_vcol roughness 0.8, no emissive"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: pure vcol — no emissive material"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: metadata materials list matches"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: geometry straddles the waterline (y -2.40 .. +10.98)"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: submerged depth 2.40 m >= 1.5 m"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: submerged depth 2.40 m <= 4.4 m seabed guard"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: height above water +10.98 m >= 8 m"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: metadata units/pivot state the waterline convention"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: footprint centred on pivot (centre 0.15, -1.12; size 11.5 x 10.0)"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: metadata waterline_y === 0"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: metadata submerged_depth_m 2.4 matches GLB 2.40"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: metadata height_above_water_m 10.98 matches GLB 10.98"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: metadata footprint width/depth positive"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: metadata footprint 11.5 x 10 tracks GLB 11.5 x 10.0"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: LOD1 still spans the waterline (y -2.40 .. +10.83)"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: metadata id/kind (water_prop)"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: metadata name"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: region_tag 'BASALT_CANYONS' valid"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: region_tag is BASALT_CANYONS"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: metadata silhouette_note"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: metadata waterline_story"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: metadata colliders_note"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: metadata placement mentions WATER_Y"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: metadata res:// paths"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: colliders 5 in [4, 8]"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: colliders are labelled boxes"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: colliders stay in range and reach above water"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: colliders sit inside the footprint"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: scene instances LOD0 and LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: scene sets LOD1 visibility_range_begin"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: scene has 5 box colliders (5 shapes / 5 nodes)"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: scene res:// paths correct"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: scene load_steps matches collider count"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: layer-1 lod0 present"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: layer-1 lod1 present"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: layer-1 scene present"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: layer-1 meta present"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: godot meta present"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: godot lod0 import present"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: godot lod1 import present"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin_lod0: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin_lod1: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: LOD0 triangles 4775 <= budget 5000"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: metadata lod0_triangles 4775 matches GLB 4775"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: metadata lod1_triangles 597 matches GLB 597"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: far LOD lighter (597 vs 4775, <=80%)"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: material count 1 (single vcol material)"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: roughness in 0.68..0.85 (0.8)"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: metallic 0 (matte)"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: white base factor, untextured"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: zero textures/images/samplers"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: world_vcol roughness 0.8, no emissive"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: pure vcol — no emissive material"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: metadata materials list matches"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: geometry straddles the waterline (y -2.41 .. +3.53)"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: submerged depth 2.41 m >= 1.5 m"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: submerged depth 2.41 m <= 4.4 m seabed guard"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: height above water +3.53 m >= 3 m"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: metadata units/pivot state the waterline convention"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: footprint centred on pivot (centre 0.10, 0.08; size 3.4 x 9.1)"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: metadata waterline_y === 0"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: metadata submerged_depth_m 2.41 matches GLB 2.41"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: metadata height_above_water_m 3.53 matches GLB 3.53"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: metadata footprint width/depth positive"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: metadata footprint 3.4 x 10 tracks GLB 3.4 x 9.1"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: LOD1 still spans the waterline (y -2.41 .. +3.54)"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: metadata id/kind (water_prop)"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: metadata name"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: region_tag 'SUNLIT_WILDS' valid"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: region_tag is SUNLIT_WILDS"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: metadata silhouette_note"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: metadata waterline_story"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: metadata colliders_note"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: metadata placement mentions WATER_Y"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: metadata res:// paths"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: metadata documents the bright-vcol lantern (emissive_note)"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: colliders 6 in [5, 9]"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: colliders are labelled boxes"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: colliders stay in range and reach above water"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: colliders sit inside the footprint"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: scene instances LOD0 and LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: scene sets LOD1 visibility_range_begin"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: scene has 6 box colliders (6 shapes / 6 nodes)"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: scene res:// paths correct"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: scene load_steps matches collider count"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: layer-1 lod0 present"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: layer-1 lod1 present"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: layer-1 scene present"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: layer-1 meta present"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: godot meta present"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: godot lod0 import present"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: godot lod1 import present"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster_lod0: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster_lod1: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: LOD0 triangles 3474 <= budget 3500"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: metadata lod0_triangles 3474 matches GLB 3474"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: metadata lod1_triangles 672 matches GLB 672"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: far LOD lighter (672 vs 3474, <=80%)"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: material count 1 (single vcol material)"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: roughness in 0.68..0.85 (0.8)"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: metallic 0 (matte)"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: white base factor, untextured"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: zero textures/images/samplers"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: world_vcol roughness 0.8, no emissive"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: pure vcol — no emissive material"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: metadata materials list matches"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: geometry straddles the waterline (y -0.47 .. +1.51)"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: submerged depth 0.47 m >= 0.3 m"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: submerged depth 0.47 m <= 4.4 m seabed guard"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: height above water +1.51 m >= 1 m"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: metadata units/pivot state the waterline convention"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: footprint centred on pivot (centre 0.12, -0.53; size 4.9 x 3.6)"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: metadata waterline_y === 0"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: metadata submerged_depth_m 0.47 matches GLB 0.47"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: metadata height_above_water_m 1.51 matches GLB 1.51"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: metadata footprint width/depth positive"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: metadata footprint 4.9 x 3.6 tracks GLB 4.9 x 3.6"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: LOD1 still spans the waterline (y -0.34 .. +1.50)"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: metadata id/kind (water_prop)"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: metadata name"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: region_tag 'SUNLIT_WILDS' valid"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: region_tag is SUNLIT_WILDS"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: metadata silhouette_note"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: metadata waterline_story"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: metadata colliders_note"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: metadata placement mentions WATER_Y"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: metadata res:// paths"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: colliders 1 in [1, 1]"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: colliders are labelled boxes"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: colliders stay in range and reach above water"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: colliders sit inside the footprint"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: scene instances LOD0 and LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: scene sets LOD1 visibility_range_begin"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: scene has 1 box colliders (1 shapes / 1 nodes)"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: scene res:// paths correct"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: scene load_steps matches collider count"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: layer-1 lod0 present"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: layer-1 lod1 present"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: layer-1 scene present"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: layer-1 meta present"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: godot meta present"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: godot lod0 import present"
+    },
+    {
+      "ok": true,
+      "msg": "lily_reed_cluster: godot lod1 import present"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head_lod0: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head_lod1: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: LOD0 triangles 4600 <= budget 5000"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: metadata lod0_triangles 4600 matches GLB 4600"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: metadata lod1_triangles 560 matches GLB 560"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: far LOD lighter (560 vs 4600, <=80%)"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: material count 1 (single vcol material)"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: roughness in 0.68..0.85 (0.8)"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: metallic 0 (matte)"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: white base factor, untextured"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: zero textures/images/samplers"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: world_vcol roughness 0.8, no emissive"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: pure vcol — no emissive material"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: metadata materials list matches"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: geometry straddles the waterline (y -1.39 .. +2.34)"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: submerged depth 1.39 m >= 1.2 m"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: submerged depth 1.39 m <= 4.4 m seabed guard"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: height above water +2.34 m >= 2 m"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: metadata units/pivot state the waterline convention"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: footprint centred on pivot (centre -0.31, 0.39; size 5.3 x 4.7)"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: metadata waterline_y === 0"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: metadata submerged_depth_m 1.39 matches GLB 1.39"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: metadata height_above_water_m 2.34 matches GLB 2.34"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: metadata footprint width/depth positive"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: metadata footprint 5.3 x 4.7 tracks GLB 5.3 x 4.7"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: LOD1 still spans the waterline (y -1.45 .. +2.35)"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: metadata id/kind (water_prop)"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: metadata name"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: region_tag 'SUNLIT_WILDS' valid"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: region_tag is SUNLIT_WILDS"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: metadata silhouette_note"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: metadata waterline_story"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: metadata colliders_note"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: metadata placement mentions WATER_Y"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: metadata res:// paths"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: colliders 4 in [3, 6]"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: colliders are labelled boxes"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: colliders stay in range and reach above water"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: colliders sit inside the footprint"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: scene instances LOD0 and LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: scene sets LOD1 visibility_range_begin"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: scene has 4 box colliders (4 shapes / 4 nodes)"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: scene res:// paths correct"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: scene load_steps matches collider count"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: layer-1 lod0 present"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: layer-1 lod1 present"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: layer-1 scene present"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: layer-1 meta present"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: godot meta present"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: godot lod0 import present"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: godot lod1 import present"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris_lod0: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris_lod1: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: LOD0 triangles 2098 <= budget 3000"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: metadata lod0_triangles 2098 matches GLB 2098"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: metadata lod1_triangles 520 matches GLB 520"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: far LOD lighter (520 vs 2098, <=80%)"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: material count 1 (single vcol material)"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: roughness in 0.68..0.85 (0.8)"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: metallic 0 (matte)"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: white base factor, untextured"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: zero textures/images/samplers"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: world_vcol roughness 0.8, no emissive"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: pure vcol — no emissive material"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: metadata materials list matches"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: geometry straddles the waterline (y -0.69 .. +0.78)"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: submerged depth 0.69 m >= 0.4 m"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: submerged depth 0.69 m <= 4.4 m seabed guard"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: height above water +0.78 m >= 0.5 m"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: metadata units/pivot state the waterline convention"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: footprint centred on pivot (centre 0.25, 0.26; size 5.3 x 4.3)"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: metadata waterline_y === 0"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: metadata submerged_depth_m 0.69 matches GLB 0.69"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: metadata height_above_water_m 0.78 matches GLB 0.78"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: metadata footprint width/depth positive"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: metadata footprint 4.6 x 4.3 tracks GLB 5.3 x 4.3"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: LOD1 still spans the waterline (y -0.69 .. +0.64)"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: metadata id/kind (water_prop)"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: metadata name"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: region_tag 'any' valid"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: region_tag is any"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: metadata silhouette_note"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: metadata waterline_story"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: metadata colliders_note"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: metadata placement mentions WATER_Y"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: metadata res:// paths"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: colliders 3 in [2, 5]"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: colliders are labelled boxes"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: colliders stay in range and reach above water"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: colliders sit inside the footprint"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: scene instances LOD0 and LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: scene sets LOD1 visibility_range_begin"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: scene has 3 box colliders (3 shapes / 3 nodes)"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: scene res:// paths correct"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: scene load_steps matches collider count"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: layer-1 lod0 present"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: layer-1 lod1 present"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: layer-1 scene present"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: layer-1 meta present"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: godot meta present"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: godot lod0 import present"
+    },
+    {
+      "ok": true,
+      "msg": "driftwood_debris: godot lod1 import present"
+    },
+    {
+      "ok": true,
+      "msg": "tide_lantern_buoy_lod0: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "tide_lantern_buoy_lod1: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "tide_lantern_buoy: LOD0 triangles 2402 <= budget 2500"
+    },
+    {
+      "ok": true,
+      "msg": "tide_lantern_buoy: metadata lod0_triangles 2402 matches GLB 2402"
+    },
+    {
+      "ok": true,
+      "msg": "tide_lantern_buoy: metadata lod1_triangles 651 matches GLB 651"
+    },
+    {
+      "ok": true,
+      "msg": "tide_lantern_buoy: far LOD lighter (651 vs 2402, <=80%)"
+    },
+    {
+      "ok": true,
+      "msg": "tide_lantern_buoy: material count 2 (vcol + documented glow accent)"
+    },
+    {
+      "ok": true,
+      "msg": "tide_lantern_buoy: roughness in 0.68..0.85 (0.8, 0.72)"
+    },
+    {
+      "ok": true,
+      "msg": "tide_lantern_buoy: metallic 0 (matte)"
+    },
+    {
+      "ok": true,
+      "msg": "tide_lantern_buoy: white base factor, untextured"
+    },
+    {
+      "ok": true,
+      "msg": "tide_lantern_buoy: zero textures/images/samplers"
+    },
+    {
+      "ok": true,
+      "msg": "tide_lantern_buoy: world_vcol roughness 0.8, no emissive"
+    },
+    {
+      "ok": true,
+      "msg": "tide_lantern_buoy: documented world_glow material present"
+    },
+    {
+      "ok": true,
+      "msg": "tide_lantern_buoy: world_glow emissiveFactor [0.45,0.86,1] == [0.45,0.86,1]"
+    },
+    {
+      "ok": true,
+      "msg": "tide_lantern_buoy: world_glow roughness 0.72"
+    },
+    {
+      "ok": true,
+      "msg": "tide_lantern_buoy: metadata glow_emissive_factor matches"
+    },
+    {
+      "ok": true,
+      "msg": "tide_lantern_buoy: metadata documents the emissive accent (materials_note)"
+    },
+    {
+      "ok": true,
+      "msg": "tide_lantern_buoy: GLB has a separate *_glow node"
+    },
+    {
+      "ok": true,
+      "msg": "tide_lantern_buoy: LOD1 keeps the 2-material glow contract"
+    },
+    {
+      "ok": true,
+      "msg": "tide_lantern_buoy: metadata materials list matches"
+    },
+    {
+      "ok": true,
+      "msg": "tide_lantern_buoy: geometry straddles the waterline (y -1.91 .. +3.00)"
+    },
+    {
+      "ok": true,
+      "msg": "tide_lantern_buoy: submerged depth 1.91 m >= 1.2 m"
+    },
+    {
+      "ok": true,
+      "msg": "tide_lantern_buoy: submerged depth 1.91 m <= 4.4 m seabed guard"
+    },
+    {
+      "ok": true,
+      "msg": "tide_lantern_buoy: height above water +3.00 m >= 2.5 m"
+    },
+    {
+      "ok": true,
+      "msg": "tide_lantern_buoy: metadata units/pivot state the waterline convention"
+    },
+    {
+      "ok": true,
+      "msg": "tide_lantern_buoy: footprint centred on pivot (centre 0.78, 0.39; size 3.5 x 2.2)"
+    },
+    {
+      "ok": true,
+      "msg": "tide_lantern_buoy: metadata waterline_y === 0"
+    },
+    {
+      "ok": true,
+      "msg": "tide_lantern_buoy: metadata submerged_depth_m 1.91 matches GLB 1.91"
+    },
+    {
+      "ok": true,
+      "msg": "tide_lantern_buoy: metadata height_above_water_m 3 matches GLB 3.00"
+    },
+    {
+      "ok": true,
+      "msg": "tide_lantern_buoy: metadata footprint width/depth positive"
+    },
+    {
+      "ok": true,
+      "msg": "tide_lantern_buoy: metadata footprint 2.9 x 2.3 tracks GLB 3.5 x 2.2"
+    },
+    {
+      "ok": true,
+      "msg": "tide_lantern_buoy: LOD1 still spans the waterline (y -1.85 .. +3.00)"
+    },
+    {
+      "ok": true,
+      "msg": "tide_lantern_buoy: metadata id/kind (water_prop)"
+    },
+    {
+      "ok": true,
+      "msg": "tide_lantern_buoy: metadata name"
+    },
+    {
+      "ok": true,
+      "msg": "tide_lantern_buoy: region_tag 'CRYSTAL_HIGHLANDS' valid"
+    },
+    {
+      "ok": true,
+      "msg": "tide_lantern_buoy: region_tag is CRYSTAL_HIGHLANDS"
+    },
+    {
+      "ok": true,
+      "msg": "tide_lantern_buoy: metadata silhouette_note"
+    },
+    {
+      "ok": true,
+      "msg": "tide_lantern_buoy: metadata waterline_story"
+    },
+    {
+      "ok": true,
+      "msg": "tide_lantern_buoy: metadata colliders_note"
+    },
+    {
+      "ok": true,
+      "msg": "tide_lantern_buoy: metadata placement mentions WATER_Y"
+    },
+    {
+      "ok": true,
+      "msg": "tide_lantern_buoy: metadata res:// paths"
+    },
+    {
+      "ok": true,
+      "msg": "tide_lantern_buoy: colliders 1 in [1, 3]"
+    },
+    {
+      "ok": true,
+      "msg": "tide_lantern_buoy: colliders are labelled boxes"
+    },
+    {
+      "ok": true,
+      "msg": "tide_lantern_buoy: colliders stay in range and reach above water"
+    },
+    {
+      "ok": true,
+      "msg": "tide_lantern_buoy: colliders sit inside the footprint"
+    },
+    {
+      "ok": true,
+      "msg": "tide_lantern_buoy: scene instances LOD0 and LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "tide_lantern_buoy: scene sets LOD1 visibility_range_begin"
+    },
+    {
+      "ok": true,
+      "msg": "tide_lantern_buoy: scene has 1 box colliders (1 shapes / 1 nodes)"
+    },
+    {
+      "ok": true,
+      "msg": "tide_lantern_buoy: scene res:// paths correct"
+    },
+    {
+      "ok": true,
+      "msg": "tide_lantern_buoy: scene load_steps matches collider count"
+    },
+    {
+      "ok": true,
+      "msg": "tide_lantern_buoy: layer-1 lod0 present"
+    },
+    {
+      "ok": true,
+      "msg": "tide_lantern_buoy: layer-1 lod1 present"
+    },
+    {
+      "ok": true,
+      "msg": "tide_lantern_buoy: layer-1 scene present"
+    },
+    {
+      "ok": true,
+      "msg": "tide_lantern_buoy: layer-1 meta present"
+    },
+    {
+      "ok": true,
+      "msg": "tide_lantern_buoy: godot meta present"
+    },
+    {
+      "ok": true,
+      "msg": "tide_lantern_buoy: godot lod0 import present"
+    },
+    {
+      "ok": true,
+      "msg": "tide_lantern_buoy: godot lod1 import present"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_obelisk_lod0: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_obelisk_lod1: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_obelisk: LOD0 triangles 2804 <= budget 4500"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_obelisk: metadata lod0_triangles 2804 matches GLB 2804"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_obelisk: metadata lod1_triangles 422 matches GLB 422"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_obelisk: far LOD lighter (422 vs 2804, <=80%)"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_obelisk: material count 2 (vcol + documented glow accent)"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_obelisk: roughness in 0.68..0.85 (0.8, 0.72)"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_obelisk: metallic 0 (matte)"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_obelisk: white base factor, untextured"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_obelisk: zero textures/images/samplers"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_obelisk: world_vcol roughness 0.8, no emissive"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_obelisk: documented world_glow material present"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_obelisk: world_glow emissiveFactor [0.35,0.85,1] == [0.35,0.85,1]"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_obelisk: world_glow roughness 0.72"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_obelisk: metadata glow_emissive_factor matches"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_obelisk: metadata documents the emissive accent (materials_note)"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_obelisk: GLB has a separate *_glow node"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_obelisk: LOD1 keeps the 2-material glow contract"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_obelisk: metadata materials list matches"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_obelisk: geometry straddles the waterline (y -1.60 .. +4.52)"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_obelisk: submerged depth 1.60 m >= 1.2 m"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_obelisk: submerged depth 1.60 m <= 4.4 m seabed guard"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_obelisk: height above water +4.52 m >= 3.5 m"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_obelisk: metadata units/pivot state the waterline convention"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_obelisk: footprint centred on pivot (centre 0.09, 0.30; size 5.4 x 3.7)"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_obelisk: metadata waterline_y === 0"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_obelisk: metadata submerged_depth_m 1.6 matches GLB 1.60"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_obelisk: metadata height_above_water_m 4.52 matches GLB 4.52"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_obelisk: metadata footprint width/depth positive"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_obelisk: metadata footprint 5.6 x 4.4 tracks GLB 5.4 x 3.7"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_obelisk: LOD1 still spans the waterline (y -1.60 .. +4.37)"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_obelisk: metadata id/kind (water_prop)"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_obelisk: metadata name"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_obelisk: region_tag 'CRYSTAL_HIGHLANDS' valid"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_obelisk: region_tag is CRYSTAL_HIGHLANDS"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_obelisk: metadata silhouette_note"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_obelisk: metadata waterline_story"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_obelisk: metadata colliders_note"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_obelisk: metadata placement mentions WATER_Y"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_obelisk: metadata res:// paths"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_obelisk: colliders 4 in [3, 6]"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_obelisk: colliders are labelled boxes"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_obelisk: colliders stay in range and reach above water"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_obelisk: colliders sit inside the footprint"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_obelisk: scene instances LOD0 and LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_obelisk: scene sets LOD1 visibility_range_begin"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_obelisk: scene has 4 box colliders (4 shapes / 4 nodes)"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_obelisk: scene res:// paths correct"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_obelisk: scene load_steps matches collider count"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_obelisk: layer-1 lod0 present"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_obelisk: layer-1 lod1 present"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_obelisk: layer-1 scene present"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_obelisk: layer-1 meta present"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_obelisk: godot meta present"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_obelisk: godot lod0 import present"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_obelisk: godot lod1 import present"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden_lod0: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden_lod1: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: LOD0 triangles 3052 <= budget 4000"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: metadata lod0_triangles 3052 matches GLB 3052"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: metadata lod1_triangles 318 matches GLB 318"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: far LOD lighter (318 vs 3052, <=80%)"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: material count 1 (single vcol material)"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: roughness in 0.68..0.85 (0.8)"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: metallic 0 (matte)"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: white base factor, untextured"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: zero textures/images/samplers"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: world_vcol roughness 0.8, no emissive"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: pure vcol — no emissive material"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: metadata materials list matches"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: geometry straddles the waterline (y -0.60 .. +1.82)"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: submerged depth 0.60 m >= 0.4 m"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: submerged depth 0.60 m <= 4.4 m seabed guard"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: height above water +1.82 m >= 1.2 m"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: metadata units/pivot state the waterline convention"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: footprint centred on pivot (centre 0.09, -0.06; size 4.4 x 3.9)"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: metadata waterline_y === 0"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: metadata submerged_depth_m 0.6 matches GLB 0.60"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: metadata height_above_water_m 1.82 matches GLB 1.82"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: metadata footprint width/depth positive"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: metadata footprint 4.3 x 4.1 tracks GLB 4.4 x 3.9"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: LOD1 still spans the waterline (y -0.46 .. +1.61)"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: metadata id/kind (water_prop)"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: metadata name"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: region_tag 'CRYSTAL_HIGHLANDS' valid"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: region_tag is CRYSTAL_HIGHLANDS"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: metadata silhouette_note"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: metadata waterline_story"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: metadata colliders_note"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: metadata placement mentions WATER_Y"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: metadata res:// paths"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: colliders 3 in [2, 5]"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: colliders are labelled boxes"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: colliders stay in range and reach above water"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: colliders sit inside the footprint"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: scene instances LOD0 and LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: scene sets LOD1 visibility_range_begin"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: scene has 3 box colliders (3 shapes / 3 nodes)"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: scene res:// paths correct"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: scene load_steps matches collider count"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: layer-1 lod0 present"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: layer-1 lod1 present"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: layer-1 scene present"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: layer-1 meta present"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: godot meta present"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: godot lod0 import present"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: godot lod1 import present"
+    }
+  ],
+  "assets": {
+    "shipwreck_boat": {
+      "ok": true,
+      "checks_passed": 52,
+      "checks_total": 52,
+      "lod0_triangles": 7777,
+      "lod1_triangles": 1266,
+      "budget": 8000,
+      "height_m": 3.34,
+      "submerged_depth_m": 1.79,
+      "size_xz": [
+        9.61,
+        5.35
+      ],
+      "colliders": 6,
+      "materials": [
+        {
+          "name": "world_vcol",
+          "roughness": 0.8,
+          "emissive": null
+        }
+      ]
+    },
+    "sunken_arch_ruin": {
+      "ok": true,
+      "checks_passed": 51,
+      "checks_total": 51,
+      "lod0_triangles": 6655,
+      "lod1_triangles": 764,
+      "budget": 8000,
+      "height_m": 7.94,
+      "submerged_depth_m": 1.64,
+      "size_xz": [
+        10.26,
+        7.34
+      ],
+      "colliders": 8,
+      "materials": [
+        {
+          "name": "world_vcol",
+          "roughness": 0.8,
+          "emissive": null
+        }
+      ]
+    },
+    "sea_stack_cluster": {
+      "ok": true,
+      "checks_passed": 51,
+      "checks_total": 51,
+      "lod0_triangles": 4582,
+      "lod1_triangles": 1180,
+      "budget": 7000,
+      "height_m": 10.98,
+      "submerged_depth_m": 2.4,
+      "size_xz": [
+        11.53,
+        10.05
+      ],
+      "colliders": 5,
+      "materials": [
+        {
+          "name": "world_vcol",
+          "roughness": 0.8,
+          "emissive": null
+        }
+      ]
+    },
+    "dock_ruin": {
+      "ok": true,
+      "checks_passed": 52,
+      "checks_total": 52,
+      "lod0_triangles": 4775,
+      "lod1_triangles": 597,
+      "budget": 5000,
+      "height_m": 3.53,
+      "submerged_depth_m": 2.41,
+      "size_xz": [
+        3.4,
+        9.05
+      ],
+      "colliders": 6,
+      "materials": [
+        {
+          "name": "world_vcol",
+          "roughness": 0.8,
+          "emissive": null
+        }
+      ]
+    },
+    "lily_reed_cluster": {
+      "ok": true,
+      "checks_passed": 51,
+      "checks_total": 51,
+      "lod0_triangles": 3474,
+      "lod1_triangles": 672,
+      "budget": 3500,
+      "height_m": 1.51,
+      "submerged_depth_m": 0.47,
+      "size_xz": [
+        4.87,
+        3.56
+      ],
+      "colliders": 1,
+      "materials": [
+        {
+          "name": "world_vcol",
+          "roughness": 0.8,
+          "emissive": null
+        }
+      ]
+    },
+    "drowned_statue_head": {
+      "ok": true,
+      "checks_passed": 51,
+      "checks_total": 51,
+      "lod0_triangles": 4600,
+      "lod1_triangles": 560,
+      "budget": 5000,
+      "height_m": 2.34,
+      "submerged_depth_m": 1.39,
+      "size_xz": [
+        5.35,
+        4.69
+      ],
+      "colliders": 4,
+      "materials": [
+        {
+          "name": "world_vcol",
+          "roughness": 0.8,
+          "emissive": null
+        }
+      ]
+    },
+    "driftwood_debris": {
+      "ok": true,
+      "checks_passed": 51,
+      "checks_total": 51,
+      "lod0_triangles": 2098,
+      "lod1_triangles": 520,
+      "budget": 3000,
+      "height_m": 0.78,
+      "submerged_depth_m": 0.69,
+      "size_xz": [
+        5.26,
+        4.32
+      ],
+      "colliders": 3,
+      "materials": [
+        {
+          "name": "world_vcol",
+          "roughness": 0.8,
+          "emissive": null
+        }
+      ]
+    },
+    "tide_lantern_buoy": {
+      "ok": true,
+      "checks_passed": 57,
+      "checks_total": 57,
+      "lod0_triangles": 2402,
+      "lod1_triangles": 651,
+      "budget": 2500,
+      "height_m": 3,
+      "submerged_depth_m": 1.91,
+      "size_xz": [
+        3.52,
+        2.15
+      ],
+      "colliders": 1,
+      "materials": [
+        {
+          "name": "world_vcol",
+          "roughness": 0.8,
+          "emissive": null
+        },
+        {
+          "name": "world_glow",
+          "roughness": 0.72,
+          "emissive": [
+            0.45,
+            0.86,
+            1
+          ]
+        }
+      ]
+    },
+    "sunken_obelisk": {
+      "ok": true,
+      "checks_passed": 57,
+      "checks_total": 57,
+      "lod0_triangles": 2804,
+      "lod1_triangles": 422,
+      "budget": 4500,
+      "height_m": 4.52,
+      "submerged_depth_m": 1.6,
+      "size_xz": [
+        5.39,
+        3.73
+      ],
+      "colliders": 4,
+      "materials": [
+        {
+          "name": "world_vcol",
+          "roughness": 0.8,
+          "emissive": null
+        },
+        {
+          "name": "world_glow",
+          "roughness": 0.72,
+          "emissive": [
+            0.35,
+            0.85,
+            1
+          ]
+        }
+      ]
+    },
+    "coral_crystal_garden": {
+      "ok": true,
+      "checks_passed": 51,
+      "checks_total": 51,
+      "lod0_triangles": 3052,
+      "lod1_triangles": 318,
+      "budget": 4000,
+      "height_m": 1.82,
+      "submerged_depth_m": 0.6,
+      "size_xz": [
+        4.41,
+        3.89
+      ],
+      "colliders": 3,
+      "materials": [
+        {
+          "name": "world_vcol",
+          "roughness": 0.8,
+          "emissive": null
+        }
+      ]
+    }
+  },
+  "ok": true,
+  "renders": {
+    "count": 31,
+    "files": [
+      "coral_crystal_garden_iso.png",
+      "coral_crystal_garden_iso_b.png",
+      "coral_crystal_garden_lod1_quad.png",
+      "coral_crystal_garden_quad.png",
+      "dock_ruin_iso.png",
+      "dock_ruin_lod1_quad.png",
+      "dock_ruin_quad.png",
+      "driftwood_debris_iso.png",
+      "driftwood_debris_lod1_quad.png",
+      "driftwood_debris_quad.png",
+      "drowned_statue_head_iso.png",
+      "drowned_statue_head_lod1_quad.png",
+      "drowned_statue_head_quad.png",
+      "lily_reed_cluster_iso.png",
+      "lily_reed_cluster_lod1_quad.png",
+      "lily_reed_cluster_quad.png",
+      "sea_stack_cluster_iso.png",
+      "sea_stack_cluster_lod1_quad.png",
+      "sea_stack_cluster_quad.png",
+      "shipwreck_boat_iso.png",
+      "shipwreck_boat_lod1_quad.png",
+      "shipwreck_boat_quad.png",
+      "sunken_arch_ruin_iso.png",
+      "sunken_arch_ruin_lod1_quad.png",
+      "sunken_arch_ruin_quad.png",
+      "sunken_obelisk_iso.png",
+      "sunken_obelisk_lod1_quad.png",
+      "sunken_obelisk_quad.png",
+      "tide_lantern_buoy_iso.png",
+      "tide_lantern_buoy_lod1_quad.png",
+      "tide_lantern_buoy_quad.png"
+    ],
+    "missing_required": []
+  },
+  "summary": {
+    "checks": 524,
+    "passed": 524,
+    "failed": 0
+  }
+}
