@@ -1,0 +1,124 @@
+{
+  "asset_id": "sea_stack_cluster",
+  "name": "Eroded Sea Stack Cluster",
+  "kind": "water_prop",
+  "units": "metres, +Y up, y = 0 is the water surface (waterline)",
+  "pivot": "waterline plane (y = 0) at footprint centre; +Z = front / approach side",
+  "waterline_y": 0,
+  "submerged_depth_m": 2.4,
+  "height_above_water_m": 10.98,
+  "scene": "res://assets/models/pairs/f3-water/sea_stack_cluster/sea_stack_cluster.tscn",
+  "glb_lod0": "res://assets/models/pairs/f3-water/sea_stack_cluster/sea_stack_cluster_lod0.glb",
+  "glb_lod1": "res://assets/models/pairs/f3-water/sea_stack_cluster/sea_stack_cluster_lod1.glb",
+  "lod1_begin_distance_m": 140,
+  "lod0_triangles": 4582,
+  "lod1_triangles": 1180,
+  "triangle_budget_lod0": 7000,
+  "bounds_min": [
+    -5.619,
+    -2.4,
+    -6.145
+  ],
+  "bounds_max": [
+    5.911,
+    10.978,
+    3.9
+  ],
+  "size": [
+    11.53,
+    13.38,
+    10.05
+  ],
+  "materials": [
+    "world_vcol"
+  ],
+  "region_tag": "BASALT_CANYONS",
+  "placement": "open water / coastal shelf in BASALT_CANYONS; sits at WATER_Y = -2.0 with submerged bases from -2.1 to -2.4 m",
+  "footprint": {
+    "width": 11.5,
+    "depth": 10,
+    "note": "main stack A at (-0.9,-0.25) r 2.4 m; stack B at (2.95,1.05); tide-pool islet C at (0.35,-2.95); rock tooth D at (-3.75,2.3); submerged skirts + low rocks out to r ~5.6 m"
+  },
+  "silhouette_note": "stratified grey-brown sea stacks (10.6 m main + 6.5 m + 3.3 m tooth) with wave-cut undercut at the waterline, shelf lips, leaning craggy crowns, moss caps + grass tufts, guano-white upper faces and a teal tide-pool islet with starfish",
+  "waterline_story": "wave-cut waist at y = 0 (radius ~1.8 m vs 2.4 m base) with undercut shadow, algae/slime band 0..0.42, barnacle crust, soaked dark bases down to -2.4 m",
+  "colliders_note": "5 box colliders around the above-water stack cores (stack_a, stack_b, islet_c_tidepool, stack_d, low_rock). Submerged bases (below y = 0), low boulder skirts, ledges and grass are swim-through / non-colliding.",
+  "swim_through": [
+    "submerged bases below y = 0",
+    "low boulder skirts",
+    "ledge slabs",
+    "grass tufts"
+  ],
+  "lod_note": "LOD1 authored: 62% sides, no ledges/fins/chips/moss/grass/guano/pool life; keeps tide-pool rim + pool water, low rocks (first 4 at seg 7, rest seg 5)",
+  "colliders": [
+    {
+      "type": "box",
+      "center": [
+        -0.9,
+        5.1,
+        -0.25
+      ],
+      "size": [
+        3.5,
+        10.2,
+        3.5
+      ],
+      "label": "stack_a"
+    },
+    {
+      "type": "box",
+      "center": [
+        2.95,
+        3.15,
+        1.05
+      ],
+      "size": [
+        2.6,
+        6.3,
+        2.6
+      ],
+      "label": "stack_b"
+    },
+    {
+      "type": "box",
+      "center": [
+        0.4,
+        0.95,
+        -2.95
+      ],
+      "size": [
+        3,
+        1.95,
+        3
+      ],
+      "label": "islet_c_tidepool"
+    },
+    {
+      "type": "box",
+      "center": [
+        -3.72,
+        1.45,
+        2.3
+      ],
+      "size": [
+        1.8,
+        2.9,
+        1.8
+      ],
+      "label": "stack_d"
+    },
+    {
+      "type": "box",
+      "center": [
+        4.75,
+        0.25,
+        -1.55
+      ],
+      "size": [
+        1.5,
+        0.7,
+        1.4
+      ],
+      "label": "low_rock"
+    }
+  ]
+}

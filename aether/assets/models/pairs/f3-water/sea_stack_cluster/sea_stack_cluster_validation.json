@@ -1,0 +1,210 @@
+{
+  "asset_id": "sea_stack_cluster",
+  "ok": true,
+  "checks": [
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster_lod0: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster_lod1: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: LOD0 triangles 4582 <= budget 7000"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: metadata lod0_triangles 4582 matches GLB 4582"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: metadata lod1_triangles 1180 matches GLB 1180"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: far LOD lighter (1180 vs 4582, <=80%)"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: material count 1 (single vcol material)"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: roughness in 0.68..0.85 (0.8)"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: metallic 0 (matte)"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: white base factor, untextured"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: zero textures/images/samplers"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: world_vcol roughness 0.8, no emissive"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: pure vcol — no emissive material"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: metadata materials list matches"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: geometry straddles the waterline (y -2.40 .. +10.98)"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: submerged depth 2.40 m >= 1.5 m"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: submerged depth 2.40 m <= 4.4 m seabed guard"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: height above water +10.98 m >= 8 m"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: metadata units/pivot state the waterline convention"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: footprint centred on pivot (centre 0.15, -1.12; size 11.5 x 10.0)"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: metadata waterline_y === 0"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: metadata submerged_depth_m 2.4 matches GLB 2.40"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: metadata height_above_water_m 10.98 matches GLB 10.98"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: metadata footprint width/depth positive"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: metadata footprint 11.5 x 10 tracks GLB 11.5 x 10.0"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: LOD1 still spans the waterline (y -2.40 .. +10.83)"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: metadata id/kind (water_prop)"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: metadata name"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: region_tag 'BASALT_CANYONS' valid"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: region_tag is BASALT_CANYONS"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: metadata silhouette_note"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: metadata waterline_story"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: metadata colliders_note"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: metadata placement mentions WATER_Y"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: metadata res:// paths"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: colliders 5 in [4, 8]"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: colliders are labelled boxes"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: colliders stay in range and reach above water"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: colliders sit inside the footprint"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: scene instances LOD0 and LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: scene sets LOD1 visibility_range_begin"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: scene has 5 box colliders (5 shapes / 5 nodes)"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: scene res:// paths correct"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: scene load_steps matches collider count"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: layer-1 lod0 present"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: layer-1 lod1 present"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: layer-1 scene present"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: layer-1 meta present"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: godot meta present"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: godot lod0 import present"
+    },
+    {
+      "ok": true,
+      "msg": "sea_stack_cluster: godot lod1 import present"
+    }
+  ]
+}
