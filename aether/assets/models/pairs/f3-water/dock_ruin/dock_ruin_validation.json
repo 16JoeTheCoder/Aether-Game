@@ -1,0 +1,214 @@
+{
+  "asset_id": "dock_ruin",
+  "ok": true,
+  "checks": [
+    {
+      "ok": true,
+      "msg": "dock_ruin_lod0: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin_lod1: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: LOD0 triangles 4775 <= budget 5000"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: metadata lod0_triangles 4775 matches GLB 4775"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: metadata lod1_triangles 597 matches GLB 597"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: far LOD lighter (597 vs 4775, <=80%)"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: material count 1 (single vcol material)"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: roughness in 0.68..0.85 (0.8)"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: metallic 0 (matte)"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: white base factor, untextured"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: zero textures/images/samplers"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: world_vcol roughness 0.8, no emissive"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: pure vcol — no emissive material"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: metadata materials list matches"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: geometry straddles the waterline (y -2.41 .. +3.53)"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: submerged depth 2.41 m >= 1.5 m"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: submerged depth 2.41 m <= 4.4 m seabed guard"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: height above water +3.53 m >= 3 m"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: metadata units/pivot state the waterline convention"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: footprint centred on pivot (centre 0.10, 0.08; size 3.4 x 9.1)"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: metadata waterline_y === 0"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: metadata submerged_depth_m 2.41 matches GLB 2.41"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: metadata height_above_water_m 3.53 matches GLB 3.53"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: metadata footprint width/depth positive"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: metadata footprint 3.4 x 10 tracks GLB 3.4 x 9.1"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: LOD1 still spans the waterline (y -2.41 .. +3.54)"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: metadata id/kind (water_prop)"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: metadata name"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: region_tag 'SUNLIT_WILDS' valid"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: region_tag is SUNLIT_WILDS"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: metadata silhouette_note"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: metadata waterline_story"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: metadata colliders_note"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: metadata placement mentions WATER_Y"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: metadata res:// paths"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: metadata documents the bright-vcol lantern (emissive_note)"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: colliders 6 in [5, 9]"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: colliders are labelled boxes"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: colliders stay in range and reach above water"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: colliders sit inside the footprint"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: scene instances LOD0 and LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: scene sets LOD1 visibility_range_begin"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: scene has 6 box colliders (6 shapes / 6 nodes)"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: scene res:// paths correct"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: scene load_steps matches collider count"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: layer-1 lod0 present"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: layer-1 lod1 present"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: layer-1 scene present"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: layer-1 meta present"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: godot meta present"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: godot lod0 import present"
+    },
+    {
+      "ok": true,
+      "msg": "dock_ruin: godot lod1 import present"
+    }
+  ]
+}
