@@ -43,7 +43,7 @@ const SPECIES = {
     matClass: { Main: 'main', Main_Light: 'light', Hooves: 'hoof', Muzzle: 'dark', Eye_Black: 'eye', Eye_White: 'eyeWhite', Horns: 'horn' },
     fur: { dark: '#2b1d16', mid: '#4c3324', light: '#7d5b40', pale: '#a98d70', paw: '#1c1614', tailTip: '#221712', accent: '#6b2c1c' },
     bone: { base: '#463c34', mid: '#6e604d', edge: '#b5a386', tip: '#ddcfb2' },
-    crystal: ['#4a1c0c', '#b54a16', '#ff9a3c', '#ffe2b0'], emissive: [0.55, 0.2, 0.05], glowCol: '#ffb25a',
+    crystal: ['#3a1408', '#7a2c0c', '#a84410', '#c85a18'], emissive: [0.4, 0.06, 0.02], glowCol: '#ffb25a',
     hornTint: hex('#d8c9a6'),
     hackles: false, claws: false, fangs: false, hooves: true,
     heavy: 0.75, howl: 0.74, prowl: 0.72, chargeFrom: 'Attack_Headbutt', chargeKind: 'reused Attack_Headbutt (head-down rush)',
@@ -53,7 +53,7 @@ const SPECIES = {
     matClass: { Material: 'main', 'Material.003': 'light', 'Material.001': 'dark', 'Material.010': 'hoof', 'Material.011': 'eye' },
     fur: { dark: '#2f2219', mid: '#573e2c', light: '#8f7152', pale: '#c4ad8b', paw: '#1d1714', tailTip: '#d8cdbd', accent: '#6e4a2a' },
     bone: { base: '#463d33', mid: '#6f6250', edge: '#b7a78a', tip: '#e0d3b6' },
-    crystal: ['#0c342e', '#1b8672', '#63dcc0', '#dcfff5', ], emissive: [0.08, 0.44, 0.36], glowCol: '#8ff5dc',
+    crystal: ['#0c342e', '#1b8672', '#3fbfa4', '#63dcc0'], emissive: [0.08, 0.44, 0.36], glowCol: '#8ff5dc',
     hackles: false, claws: false, fangs: false, hooves: true,
     heavy: 0.82, howl: 0.86, prowl: 0.8, chargeFrom: 'Attack_Headbutt', chargeKind: 'reused Attack_Headbutt (antler charge)',
   },
@@ -62,7 +62,7 @@ const SPECIES = {
     matClass: { Main: 'main', Main_Light: 'light', Black: 'dark', Grey: 'grey', Eyes: 'eye' },
     fur: { dark: '#3a1f14', mid: '#9c461b', light: '#db883c', pale: '#efdcc0', paw: '#261812', tailTip: '#efe4d2', accent: '#c85a1e' },
     bone: { base: '#4a4038', mid: '#6f6250', edge: '#b3a386', tip: '#dccfb4' },
-    crystal: ['#2a2258', '#5b49b8', '#a591ff', '#ece6ff'], emissive: [0.26, 0.22, 0.66], glowCol: '#9ff2ff',
+    crystal: ['#221a4a', '#3a2c86', '#4636a0', '#5b49b8'], emissive: [0.12, 0.08, 0.45], glowCol: '#9ff2ff',
     hackles: true, claws: true, fangs: true, hooves: false,
     heavy: 1.12, howl: 1.12, prowl: 1.1, chargeFrom: null, chargeKind: 'derived Gallop (head low/forward, tail streaming)',
   },
@@ -71,7 +71,7 @@ const SPECIES = {
     matClass: { Material: 'main', 'Material.001': 'light', 'Material.006': 'dark', 'Material.002': 'eye', 'Material.003': 'eyeWhite' },
     fur: { dark: '#262b31', mid: '#565e67', light: '#b4bcc3', pale: '#e4e5e4', paw: '#1e2227', tailTip: '#eceff0', accent: '#3a424c' },
     bone: { base: '#4a4440', mid: '#71675c', edge: '#b9ad96', tip: '#e2d8c2' },
-    crystal: ['#0f3348', '#1c78a2', '#69ccfa', '#e2f7ff'], emissive: [0.1, 0.38, 0.7], glowCol: '#aef0ff',
+    crystal: ['#0f3348', '#16608a', '#1c78a2', '#2a90c0'], emissive: [0.04, 0.18, 0.42], glowCol: '#aef0ff',
     hackles: true, claws: true, fangs: true, hooves: false,
     heavy: 1.04, howl: 1.08, prowl: 1.05, chargeFrom: null, chargeKind: 'derived Gallop (head low/forward, tail streaming)',
   },
@@ -191,18 +191,21 @@ function buildAsset(cfg, speciesKey, stage) {
     leg_back_r: { cutBones: ['BackShoulder.R', 'IKBackLeg.R'], parentBone: 'Back', collapsible: REGIONS.leg_back_r },
   };
   const IK_BONES = new Set(['IKFrontLeg.L', 'FF.L', 'IKFrontLeg.R', 'FF.R', 'IKBackLeg.L', 'FFB.L', 'IKBackLeg.R', 'FFB.R']);
-  // caps: radii derived from source height (pre-scale), flattened on the collapse axis
+  // caps: radii derived from source height (pre-scale), flattened on the collapse axis.
+  // jointPos() returns SCALED metres; CAPS.at is authored PRE-scale (addAttachment scales by S),
+  // so joint anchors must be divided by S first or the caps land double-scaled mid-leg.
   const CAPS = (() => {
-    const h3 = jointPos('Neck3'), n2 = jointPos('Neck2');
+    const jp = (n) => vmul(jointPos(n), 1 / S);
+    const h3 = jp('Neck3'), n2 = jp('Neck2');
     const dz = h3[2] - n2[2], dy = h3[1] - n2[1];
     const rotX = -(Math.atan2(dy, dz) / DEG);
     return {
-      head: { bone: 'Neck2', at: [h3[0], h3[1] - 0.01 * U / S, h3[2] - 0.05 * S * U / S], radius: [0.112 * Hs, 0.095 * Hs, 0.032 * Hs], rot: [rotX, 0, 0] },
-      tail: { bone: 'Back', at: [jointPos('Tail1')[0], jointPos('Tail1')[1] + 0.004 * Hs, jointPos('Tail1')[2] - 0.01 * Hs], radius: [0.08 * Hs, 0.077 * Hs, 0.03 * Hs], rot: [8, 0, 0] },
-      leg_front_l: { bone: 'Torso2', at: [jointPos('FrontShoulder.L')[0] + 0.006 * Hs, jointPos('FrontShoulder.L')[1], jointPos('FrontShoulder.L')[2]], radius: [0.028 * Hs, 0.073 * Hs, 0.069 * Hs], rot: [0, 0, 0] },
-      leg_front_r: { bone: 'Torso2', at: [jointPos('FrontShoulder.R')[0] - 0.006 * Hs, jointPos('FrontShoulder.R')[1], jointPos('FrontShoulder.R')[2]], radius: [0.028 * Hs, 0.073 * Hs, 0.069 * Hs], rot: [0, 0, 0] },
-      leg_back_l: { bone: 'Back', at: [jointPos('BackShoulder.L')[0] + 0.004 * Hs, jointPos('BackShoulder.L')[1], jointPos('BackShoulder.L')[2]], radius: [0.034 * Hs, 0.084 * Hs, 0.077 * Hs], rot: [0, 0, 0] },
-      leg_back_r: { bone: 'Back', at: [jointPos('BackShoulder.R')[0] - 0.004 * Hs, jointPos('BackShoulder.R')[1], jointPos('BackShoulder.R')[2]], radius: [0.034 * Hs, 0.084 * Hs, 0.077 * Hs], rot: [0, 0, 0] },
+      head: { bone: 'Neck2', at: [h3[0], h3[1] + 0.02 * Hs, h3[2] - 0.02 * Hs], radius: [0.075 * Hs, 0.04 * Hs, 0.03 * Hs], rot: [rotX, 0, 0] },
+      tail: { bone: 'Back', at: [jp('Tail1')[0], jp('Tail1')[1] + 0.004 * Hs, jp('Tail1')[2] - 0.01 * Hs], radius: [0.06 * Hs, 0.05 * Hs, 0.025 * Hs], rot: [8, 0, 0] },
+      leg_front_l: { bone: 'Torso2', at: [jp('FrontShoulder.L')[0] + 0.006 * Hs, jp('FrontShoulder.L')[1] + 0.02 * Hs, jp('FrontShoulder.L')[2] + 0.015 * Hs], radius: [0.024 * Hs, 0.022 * Hs, 0.022 * Hs], rot: [0, 0, 0] },
+      leg_front_r: { bone: 'Torso2', at: [jp('FrontShoulder.R')[0] - 0.006 * Hs, jp('FrontShoulder.R')[1] + 0.02 * Hs, jp('FrontShoulder.R')[2] + 0.015 * Hs], radius: [0.024 * Hs, 0.022 * Hs, 0.022 * Hs], rot: [0, 0, 0] },
+      leg_back_l: { bone: 'Back', at: [jp('BackShoulder.L')[0] + 0.004 * Hs, jp('BackShoulder.L')[1] + 0.02 * Hs, jp('BackShoulder.L')[2] - 0.015 * Hs], radius: [0.028 * Hs, 0.024 * Hs, 0.024 * Hs], rot: [0, 0, 0] },
+      leg_back_r: { bone: 'Back', at: [jp('BackShoulder.R')[0] - 0.004 * Hs, jp('BackShoulder.R')[1] + 0.02 * Hs, jp('BackShoulder.R')[2] - 0.015 * Hs], radius: [0.028 * Hs, 0.024 * Hs, 0.024 * Hs], rot: [0, 0, 0] },
     };
   })();
   // convert helper: pre-scale coords -> scaled
@@ -216,7 +219,7 @@ function buildAsset(cfg, speciesKey, stage) {
     ivory: hex('#c9bea3'), ivoryTip: hex('#efe7d2'), claw: hex('#2b2725'), clawTip: hex('#6f665c'),
     hackle: mixc(hex(cfg.fur.dark), hex('#141211'), 0.4), hackleTip: mixc(hex(cfg.fur.mid), hex('#9a9288'), 0.3),
     scar: hex('#c8aa9f'), scarEdge: hex('#8a6c64'),
-    gore: hex('#8a2228'), goreDark: hex('#4a1114'), goreRim: hex('#3a1c18'),
+    gore: hex('#8a2228'), goreDark: hex('#4a1114'), goreRim: hex('#a8423a'),
     horn: cfg.hornTint || hex(cfg.bone.edge),
   };
   const CRYSTAL = cfg.crystal.map((h) => hex(h));
@@ -233,11 +236,14 @@ function buildAsset(cfg, speciesKey, stage) {
     if (cls === 'horn') col = mixc(W.horn, W.boneEdge, clampc([top * 0.4])[0]);
     else if (cls === 'hoof') col = mixc(W.paw, W.boneBase, 0.25);
     else if (cls === 'dark') col = mixc(W.paw, W.nose, 0.5);
-    else if (cls === 'light') { col = mixc(W.furLight, W.furPale, clampc([(1 - top) * 1.1 + h * 0.7])[0]); col = mixc(col, W.furMid, low * 0.5); }
+    else if (cls === 'light') { col = mixc(W.furLight, W.furPale, clampc([(1 - top) * 1.1 + h * 0.7])[0]); col = mixc(col, W.furMid, low * 0.5); col = mixc(col, W.furMid, clampc([(top - 0.7) / 0.3])[0] * 0.6); }
     else if (cls === 'grey') { col = mixc(W.furMid, W.accent, clampc([top + 0.2 + h * 0.4])[0]); col = mixc(col, W.paw, low * 0.75); }
     else {
-      col = mixc(W.furMid, W.furDark, clampc([top * 1.15 + 0.05])[0]);
-      col = mixc(col, W.accent, clampc([0.25 + h * 0.9])[0] * 0.35 * (1 - top * 0.5));
+      col = mixc(W.furMid, W.furDark, clampc([top * 1.3 + 0.08])[0]);
+      col = mixc(col, W.accent, clampc([0.25 + h * 0.9])[0] * 0.45 * (1 - top * 0.5));
+      // belly/flank light band + darker dorsal saddle so the coat reads in >=3 tones
+      if (top < 0.3) col = mixc(col, W.furLight, ((0.3 - top) / 0.3) * 0.4);
+      if (top > 0.85) col = mixc(col, scalec(W.furDark, 0.8), ((top - 0.85) / 0.15) * 0.5);
       if (cls === 'main' && cfg.fur.maskHead && p[2] > srcMax[2] * 0.62 && p[1] > srcMin[1] + 0.68 * Hs) col = mixc(col, W.furDark, 0.35);
       col = mixc(col, W.paw, low * 0.8);
     }
@@ -299,6 +305,45 @@ function buildAsset(cfg, speciesKey, stage) {
   const emit = (list, opts = {}) => { for (const [mesh, bn] of list) addAttachment(mesh, bn, opts); };
   let attTris = 0;
   const add = (list, opts = {}) => { for (const [m] of list) attTris += m.tris.length; emit(list, opts); };
+
+  // Rigid extra mesh nodes (Stag_Horns): weld to their parent joint as head-region verts (rigid
+  // single-joint weights, same as the pack's own skin) so the antlers survive the far LOD, travel
+  // with the head limb and stay out of the body-box anchors. Graded 3-tone horn colour.
+  {
+    const qrot = (q, v) => {
+      const [x, y, z, w] = q, [vx, vy, vz] = v;
+      const ix = w * vx + y * vz - z * vy, iy = w * vy + z * vx - x * vz, iz = w * vz + x * vy - y * vx, iw = -x * vx - y * vy - z * vz;
+      return [ix * w + iw * -x + iy * -z - iz * -y, iy * w + iw * -y + iz * -x - ix * -z, iz * w + iw * -z + ix * -y - iy * -x];
+    };
+    for (let ni = 0; ni < NODES.length; ni += 1) {
+      const n = NODES[ni];
+      if (n.mesh === undefined || n.skin !== undefined) continue;
+      const pn = PARENT[ni] !== undefined && NODES[PARENT[ni]].name;
+      if (!pn || !JOINT_INDEX.has(pn)) continue;
+      const ji = JOINT_INDEX.get(pn);
+      const q = n.rotation || [0, 0, 0, 1], tr = n.translation || [0, 0, 0];
+      // node TRS is parent-local: lift into pre-scale bind world through the parent's rest world
+      const pw = restWorld[PARENT[ni]];
+      const pR = [[pw[0][0], pw[0][1], pw[0][2]], [pw[1][0], pw[1][1], pw[1][2]], [pw[2][0], pw[2][1], pw[2][2]]];
+      const pT = [pw[0][3] / S, pw[1][3] / S, pw[2][3] / S];
+      const m3v = (R, v) => [R[0][0] * v[0] + R[0][1] * v[1] + R[0][2] * v[2], R[1][0] * v[0] + R[1][1] * v[1] + R[1][2] * v[2], R[2][0] * v[0] + R[2][1] * v[1] + R[2][2] * v[2]];
+      for (const prim of g.meshes[n.mesh].primitives) {
+        const pos = acc(prim.attributes.POSITION), nor = acc(prim.attributes.NORMAL);
+        const idx = acc(prim.indices).map((r) => r[0]);
+        const base = store.verts.length;
+        for (let i = 0; i < pos.length; i += 1) {
+          // antlers authored at 70% about their socket: full pack antlers push the stag past the
+          // 3.2 m size envelope; the scaled rack still carries the silhouette
+          const pp = vadd(m3v(pR, vadd(qrot(q, vmul(pos[i], 0.7)), tr)), pT);
+          const g0 = clampc([(pp[1] - srcMin[1] - 0.5 * Hs) / (0.5 * Hs)])[0];
+          const c = scalec(mixc(mixc(W.boneBase, W.horn, 0.65), W.boneEdge, g0 * 0.85), 0.9 + 0.2 * hash3(pp[0] * 7.1, pp[1] * 7.3, pp[2] * 7.7));
+          store.verts.push({ p: vmul(pp, S), n: vnorm(m3v(pR, qrot(q, nor[i]))), c, j: [ji, 0, 0, 0], w: [1, 0, 0, 0], region: REGION_OF_BONE[pn] || 'head', glow: false, attachment: true, pre: pp });
+        }
+        for (let i = 0; i < idx.length; i += 3) store.tris.push({ v: [base + idx[i], base + idx[i + 1], base + idx[i + 2]], glow: false });
+        attTris += idx.length / 3;
+      }
+    }
+  }
 
   // 1. dorsal bone scutes + back-swept spurs along the spine
   {
@@ -472,11 +517,14 @@ function buildAsset(cfg, speciesKey, stage) {
     const cap = CAPS[region]; const m = new ColourMesh();
     addBlob(m, {
       center: cap.at, radii: cap.radius, seg: 10, rings: 5, rot: cap.rot, color: W.gore,
+      jitter: (x, y, z) => 0.88 + 0.2 * hash3(x * 5.1 + cap.at[0], y * 5.7 + cap.at[1], z * 5.3 + cap.at[2]),
       colorFn: (p, n) => {
+        // graded wound: clotted centre -> mid gore -> bright torn rim, crevice shading
         const d = Math.hypot((p[0] - cap.at[0]) / cap.radius[0], (p[1] - cap.at[1]) / cap.radius[1], (p[2] - cap.at[2]) / cap.radius[2]);
-        const k = Math.min(1, Math.abs(n[0]) * 0.55 + (d > 0.1 ? 0.2 : 0));
-        if (k > 0.62) return mixc(W.goreRim, W.gore, 0.35);
-        return mixc(W.goreDark, W.gore, clampc([1 - d * 0.2])[0]);
+        const crevice = 1 - 0.25 * Math.min(1, Math.abs(n[1]) * 0.6);
+        if (d < 0.42) return scalec(mixc(W.goreDark, W.gore, (d / 0.42) * 0.5), crevice);
+        if (d < 0.78) return scalec(mixc(W.gore, scalec(W.gore, 1.15), (d - 0.42) / 0.36), crevice);
+        return scalec(mixc(scalec(W.gore, 1.15), W.goreRim, (d - 0.78) / 0.22), crevice);
       },
     });
     return m;
@@ -680,8 +728,9 @@ function buildAsset(cfg, speciesKey, stage) {
   fs.copyFileSync(path.join(outG, `${assetId}_lod0.glb`), path.join(outL1, `${assetId}_lod0.glb`));
   let trisLod1 = null;
   if (!NO_LOD) {
-    const bodyN = store.verts.findIndex((v) => v.attachment);
-    const lodStore = { verts: store.verts.slice(0, bodyN), tris: store.tris.filter((t) => !t.bone) };
+    // far LOD keeps the emissive crystal signature (same look-dev decision as the gate wolf) plus
+    // rigid head-region verts (antlers); scutes/caps/spurs drop out
+    const lodStore = { verts: store.verts, tris: store.tris.filter((t) => !t.bone || t.glow) };
     const rawLod = path.join(outL1, `${assetId}_lod1_raw.glb`);
     writeSkinned(rawLod, { verts: lodStore.verts, tris: lodStore.tris, clips, generator: 'aether d-creatures LOD1' });
     gltfpack(rawLod, path.join(outG, `${assetId}_lod1.glb`), 0.72);

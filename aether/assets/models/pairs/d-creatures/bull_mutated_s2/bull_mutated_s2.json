@@ -30,9 +30,9 @@
     "materials": 2,
     "emissive_primitive": "bull_glow (crystals + eyes)",
     "emissive_factor": [
-      0.55,
-      0.2,
-      0.05
+      0.4,
+      0.06,
+      0.02
     ]
   },
   "scene": "res://assets/models/pairs/d-creatures/bull_mutated_s2/bull_mutated_s2.tscn",
@@ -43,7 +43,7 @@
   "triangles_body": 3646,
   "triangles_glow": 220,
   "triangles_attachments": 1448,
-  "triangles_lod1": 2412,
+  "triangles_lod1": 2588,
   "bones": 42,
   "mutation_stage": {
     "stage": 2,
@@ -233,9 +233,9 @@
         "collapsed_verts": 3042,
         "seam_verts": 12,
         "cap_radius_m": [
-          0.207,
-          0.176,
-          0.059
+          0.139,
+          0.074,
+          0.055
         ]
       },
       "tail": {
@@ -257,9 +257,9 @@
         "collapsed_verts": 730,
         "seam_verts": 8,
         "cap_radius_m": [
-          0.148,
-          0.142,
-          0.055
+          0.111,
+          0.093,
+          0.046
         ]
       },
       "leg_front_l": {
@@ -286,9 +286,9 @@
         "collapsed_verts": 705,
         "seam_verts": 18,
         "cap_radius_m": [
-          0.052,
-          0.135,
-          0.128
+          0.044,
+          0.041,
+          0.041
         ]
       },
       "leg_front_r": {
@@ -315,9 +315,9 @@
         "collapsed_verts": 700,
         "seam_verts": 17,
         "cap_radius_m": [
-          0.052,
-          0.135,
-          0.128
+          0.044,
+          0.041,
+          0.041
         ]
       },
       "leg_back_l": {
@@ -344,9 +344,9 @@
         "collapsed_verts": 756,
         "seam_verts": 15,
         "cap_radius_m": [
-          0.063,
-          0.155,
-          0.142
+          0.052,
+          0.044,
+          0.044
         ]
       },
       "leg_back_r": {
@@ -373,9 +373,9 @@
         "collapsed_verts": 778,
         "seam_verts": 14,
         "cap_radius_m": [
-          0.063,
-          0.155,
-          0.142
+          0.052,
+          0.044,
+          0.044
         ]
       }
     }

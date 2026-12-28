@@ -17,7 +17,7 @@
       ]
     },
     "lod1": {
-      "triangles": 2412,
+      "triangles": 2478,
       "clips": 9
     },
     "limbs": {
@@ -225,7 +225,7 @@
     },
     {
       "ok": true,
-      "m": "bull_mutated_s1: LOD1 lighter (2412 < 3348)"
+      "m": "bull_mutated_s1: LOD1 lighter (2478 < 3348)"
     },
     {
       "ok": true,
@@ -237,7 +237,7 @@
     },
     {
       "ok": true,
-      "m": "bull_mutated_s1: metadata LOD1 tris 2412 == 2412"
+      "m": "bull_mutated_s1: metadata LOD1 tris 2478 == 2478"
     },
     {
       "ok": true,
