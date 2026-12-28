@@ -452,7 +452,7 @@ function addRubblePile(mesh, rnd, { cx, cz, rx, rz, count, yMax = 0.9, big = 0.3
     if (rnd() < 0.62) {
       addStone(mesh, rnd, { center: [x, y, z], size: [s * (0.8 + rnd() * 0.5), s * (0.55 + rnd() * 0.35), s * (0.7 + rnd() * 0.5)], rotY: rnd() * 180, tiltX: (rnd() - 0.5) * 30, tiltZ: (rnd() - 0.5) * 30, darken });
     } else {
-      const c = mixc(vary(rnd() < 0.5 ? P.stone[0] : P.stone[2], rnd, 0.1), P.char, darken * 0.6);
+      const c = mixc(vary(rnd() < 0.5 ? P.stone[0] : P.stone[2], rnd, 0.1), P.char, darken * 0.85);
       addBlob(mesh, { center: [x, y, z], radii: [s * 0.62, s * 0.4, s * 0.55], seg: 7, rings: 4, rot: [rnd() * 40, rnd() * 180, rnd() * 40], color: c, colorFn: (p, n) => scalec(c, 0.8 + 0.3 * clamp01(n[1] * 0.5 + 0.5)), jitter: () => 0.82 + rnd() * 0.34 });
     }
   }
@@ -460,7 +460,7 @@ function addRubblePile(mesh, rnd, { cx, cz, rx, rz, count, yMax = 0.9, big = 0.3
     const a = rnd() * Math.PI * 2, rr = Math.sqrt(rnd());
     const x = cx + Math.cos(a) * rx * 1.15 * rr, z = cz + Math.sin(a) * rz * 1.15 * rr;
     const c = vary(rnd() < 0.4 ? P.roofTileDark : P.roofTile, rnd, 0.12);
-    addBox(mesh, { center: [x, 0.05 + rnd() * 0.08, z], size: [0.2 + rnd() * 0.08, 0.07, 0.24 + rnd() * 0.08], bevel: 0.028, color: mixc(c, P.soot, rnd() * 0.45), basis: eulerBasis([(rnd() - 0.5) * 40, rnd() * 180, (rnd() - 0.5) * 40]) });
+    addBox(mesh, { center: [x, 0.05 + rnd() * 0.08, z], size: [0.2 + rnd() * 0.08, 0.07, 0.24 + rnd() * 0.08], bevel: 0.028, color: mixc(c, P.soot, 0.3 + rnd() * 0.45), basis: eulerBasis([(rnd() - 0.5) * 40, rnd() * 180, (rnd() - 0.5) * 40]) });
   }
 }
 
@@ -742,11 +742,15 @@ function buildDestroyed() {
   const mesh = new ColourMesh();
   const rnd = rng(303);
   const tint = kitColor((col, mat, c) => {
-    // heavy soot + ground ash; keep a little colour in the lower walls.
+    // heavy soot climbing the stubs + ash dusting at their feet; keep a little colour low down.
     // scorch intensifies at the SAME centres as the damaged state (right-rear breach + roof hole)
-    let out = mixc(scalec(col, 0.8), P.char, clamp01(0.62 + 0.3 * hash3(c[0] * 1.9, c[1] * 1.4, c[2] * 1.9)) * 0.88);
+    const rise = smooth(floorY + 0.15, floorY + 1.5, c[1]);
+    let out = mixc(scalec(col, 0.72), P.char, clamp01(0.74 + 0.18 * hash3(c[0] * 1.9, c[1] * 1.4, c[2] * 1.9) + 0.12 * rise) * 0.94);
+    out = mixc(out, P.ash, 0.32 * (1 - smooth(0.12, 0.85, c[1])));
+    out = scalec(out, 0.86 + 0.28 * hash3(c[0] * 6.3 + 2, c[1] * 6.1, c[2] * 6.7));
     out = scorchAt([halfW + 0.15, floorY + 1.35, -2.0], 2.2, 1)(out, mat, c);
     out = scorchAt([1.25, wallTop + 0.6, -2.05], 2.4, 0.9)(out, mat, c);
+    out = scorchAt([-1.15, 1.5, -1.6], 1.35, 0.85)(out, mat, c);
     return out;
   });
   const K = (name, place, extra = {}) => addKitLod(mesh, name, place, extra, tint);
@@ -754,10 +758,10 @@ function buildDestroyed() {
   const stubH = (x, z) => 0.62 + 0.42 * hash3(x * 1.7 + 3, 2.2, z * 1.7) + 0.30 * hash3(x * 4.3, 5.1, z * 4.3) + 0.42 * smooth(-1.0, -3.0, z);
 
   // walls cut into stubs: back wall tallest, left side mid, front corners only, right side gone
-  K('Wall_UnevenBrick_Straight', { x: -1, y: floorY, z: -halfD, rotY: 180 }, { filter: (c) => c[1] < floorY + stubH(c[0], c[2]) + 0.55 });
+  K('Wall_UnevenBrick_Straight', { x: -1, y: floorY, z: -halfD, rotY: 180 }, { filter: (c) => c[1] < floorY + stubH(c[0], c[2]) + 0.25 });
   K('Wall_Plaster_Straight_Base', { x: 1, y: floorY, z: -halfD, rotY: 180 }, { filter: (c) => c[1] < floorY + stubH(c[0], c[2]) - 0.30 });
-  K('Wall_UnevenBrick_Straight', { x: -halfW, y: floorY, z: -2, rotY: -90 }, { filter: (c) => c[1] < floorY + stubH(c[0], c[2]) + 0.25 });
-  K('Wall_Plaster_Straight', { x: -halfW, y: floorY, z: 0, rotY: -90 }, { filter: (c) => c[1] < floorY + stubH(c[0], c[2]) - 0.25 });
+  K('Wall_UnevenBrick_Straight', { x: -halfW, y: floorY, z: -2, rotY: -90 }, { filter: (c) => c[1] < floorY + stubH(c[0], c[2]) + 0.05 });
+  K('Wall_Plaster_Straight', { x: -halfW, y: floorY, z: 0, rotY: -90 }, { filter: (c) => c[1] < floorY + stubH(c[0], c[2]) - 0.35 });
   K('Wall_Plaster_Straight', { x: -halfW, y: floorY, z: 2, rotY: -90 }, { filter: (c) => c[1] < floorY + 0.35 + 0.3 * hash3(c[2] * 3.7, 1.1, 0.4) });
   K('Wall_Plaster_Straight', { x: -1, y: floorY, z: halfD }, { filter: (c) => c[1] < floorY + 0.3 + 0.35 * hash3(c[0] * 3.1, 2.7, 1.2) });
   // right wall: only a scorched low strip near the front corner
@@ -767,7 +771,7 @@ function buildDestroyed() {
   // toward the left wall; the front half and most of the right slope have fallen in.
   {
     // collapsed roof plane: leans down onto the left wall stub / rubble mound (no floating sail)
-    const sag = 9.0 * DEG, lean = 7.0 * DEG, drop = -1.42, zPivot = -3.5;
+    const sag = 9.0 * DEG, lean = 7.0 * DEG, drop = -1.62, zPivot = -3.5;
     const fn = (p) => {
       // p is roof-local (y = height above wallTop); tilt about Z (sag), then about X at the rear wall, then drop
       const x = p[0], y = p[1], dz = p[2] - zPivot;
@@ -824,10 +828,14 @@ function buildDestroyed() {
   for (const z of [-1.9, -0.7, 0.5]) addBeam(mesh, { from: [-halfW + 0.1, floorY - 0.02, z], to: [halfW - 0.1, floorY - 0.02, z], width: 0.11, height: 0.14, bevel: 0.018, color: mixc(P.timberDark, P.char, 0.62) });
   for (let i = 0; i < 6; i += 1) addBox(mesh, { center: [-1.5 + (rnd() - 0.5) * 0.14, floorY + 0.075, -2.72 + i * 0.33], size: [0.95 + rnd() * 0.12, 0.04, 0.30], bevel: 0.012, color: mixc(vary(P.plankPale, rnd, 0.06), P.char, 0.5), basis: eulerBasis([0, (rnd() - 0.5) * 3, (rnd() - 0.5) * 2.5]) });
 
-  // chimney stump: broken shaft (pack chimney sunken into the ruin) + broken top
-  const chX = -1.15, chZ = -1.6, chY = 0.55;
-  K('Prop_Chimney', { x: chX, y: chY, z: chZ, rotY: 0 });
-  buildChimneyTop(mesh, rnd, chX, chY + 3.18, chZ, { ruined: true, charred: 0.8 });
+  // chimney stump: shaft snapped off ~1.6 m above the ruin floor (jagged cut), broken top stones
+  const chX = -1.15, chZ = -1.6, chY = 0.55, chCut = chY + 1.62;
+  K('Prop_Chimney', { x: chX, y: chY, z: chZ, rotY: 0 }, { filter: (c) => c[1] < chCut + 0.22 * hash3(c[0] * 5.7, 3.3, c[2] * 5.1) });
+  buildChimneyTop(mesh, rnd, chX, chCut + 0.06, chZ, { ruined: true, charred: 0.8 });
+  // charred brick lips poking past the snap line so the cut reads broken, not sliced
+  for (const [ox, oz, h] of [[-0.3, 0.22, 0.3], [0.26, -0.3, 0.22], [0.05, 0.34, 0.16]]) {
+    addStone(mesh, rnd, { center: [chX + ox, chCut + h / 2 - 0.04, chZ + oz], size: [0.2, h, 0.16], color: mixc(P.stone[1], hex('#7a4a34'), 0.5), rotY: (rnd() - 0.5) * 24, darken: 0.6 });
+  }
 
   // foundation: mostly intact plinth, with missing stones and charred gaps
   buildPlinth(mesh, rnd, {
@@ -849,12 +857,39 @@ function buildDestroyed() {
   for (let i = 0; i < 5; i += 1) {
     const bx = 0.3 + i * 0.4, bz = -halfD + 0.03;
     const top = floorY + stubH(bx, bz) - 0.30;
-    addStone(mesh, rnd, { center: [bx, top - 0.06, bz], size: [0.3, 0.12, 0.18], color: mixc(P.stone[1], hex('#9a5a3e'), 0.4), rotY: (rnd() - 0.5) * 10, darken: 0.35 });
+    addStone(mesh, rnd, { center: [bx, top - 0.06, bz], size: [0.3, 0.12, 0.18], color: mixc(P.stone[1], hex('#7a4a34'), 0.5), rotY: (rnd() - 0.5) * 10, darken: 0.5 });
   }
   for (const bx of [0.55, 1.55]) {
     addBox(mesh, { center: [bx, floorY + stubH(bx, -halfD) - 0.12, -halfD + 0.08], size: [0.12, 0.5, 0.12], bevel: 0.02, color: charCol(), basis: eulerBasis([(rnd() - 0.5) * 8, 0, (rnd() - 0.5) * 10]) });
   }
   addRubblePile(mesh, rnd, { cx: 1.1, cz: -2.5, rx: 0.8, rz: 0.5, count: 7, yMax: 0.3, big: 0.26, small: 0.1, darken: 0.5, tiles: 3 });
+  // back-LEFT brick stub: exposed brick core along the snap line + charred stud ends + rubble at its
+  // foot + soot streaks down the face (the tall stub must not read as a clean plaster tombstone)
+  for (let i = 0; i < 5; i += 1) {
+    const bx = -1.7 + i * 0.36, bz = -halfD + 0.03;
+    const top = floorY + stubH(bx, bz) + 0.25;
+    addStone(mesh, rnd, { center: [bx, top - 0.05, bz], size: [0.28, 0.12, 0.18], color: mixc(P.stone[1], hex('#7a4a34'), 0.5), rotY: (rnd() - 0.5) * 12, darken: 0.55 });
+  }
+  for (const bx of [-1.45, -0.55]) {
+    addBox(mesh, { center: [bx, floorY + stubH(bx, -halfD) + 0.32, -halfD + 0.08], size: [0.12, 0.46, 0.12], bevel: 0.02, color: charCol(), basis: eulerBasis([(rnd() - 0.5) * 9, 0, (rnd() - 0.5) * 10]) });
+  }
+  addRubblePile(mesh, rnd, { cx: -1.05, cz: -2.5, rx: 0.7, rz: 0.45, count: 6, yMax: 0.28, big: 0.24, small: 0.1, darken: 0.55, tiles: 2 });
+  for (const [sx, sy, sh, sw] of [[-1.5, 1.55, 0.85, 0.2], [-0.95, 1.75, 1.05, 0.26], [-0.35, 1.4, 0.7, 0.18], [0.75, 1.15, 0.6, 0.22], [1.45, 1.3, 0.75, 0.2]]) {
+    addBox(mesh, { center: [sx, sy, -halfD + 0.34], size: [sw, sh, 0.025], bevel: 0, color: mixc(P.soot, P.char, 0.3 + rnd() * 0.4), basis: eulerBasis([0, 0, (rnd() - 0.5) * 6]) });
+  }
+  // left wall stub: soot streaks on the interior face + exposed stone patches break the flat plaster
+  for (const [sz, sy, sh, sw] of [[-1.6, 1.35, 0.8, 0.22], [-0.4, 1.5, 0.95, 0.26], [0.7, 1.2, 0.65, 0.2], [1.8, 1.05, 0.55, 0.18]]) {
+    addBox(mesh, { center: [-halfW + 0.34, sy, sz], size: [0.025, sh, sw], bevel: 0, color: mixc(P.soot, P.char, 0.3 + rnd() * 0.4), basis: eulerBasis([0, 0, (rnd() - 0.5) * 6]) });
+  }
+  for (let i = 0; i < 6; i += 1) {
+    const sz = -2.4 + i * 0.85 + (rnd() - 0.5) * 0.3, sy = 0.7 + rnd() * 0.9;
+    addStone(mesh, rnd, { center: [-halfW + 0.30, sy, sz], size: [0.1, 0.14 + rnd() * 0.1, 0.24 + rnd() * 0.12], rotY: (rnd() - 0.5) * 14, darken: 0.5 });
+  }
+  // chimney stump: charred streaks down its faces so the snapped shaft reads burned, not boxed
+  for (const [ox, sy, sh] of [[-0.2, 1.35, 0.95], [0.22, 1.15, 0.75]]) {
+    addBox(mesh, { center: [chX + ox, sy, chZ + 0.47], size: [0.2, sh, 0.025], bevel: 0, color: mixc(P.soot, P.char, 0.35 + rnd() * 0.3) });
+  }
+  addBox(mesh, { center: [chX + 0.47, 1.4, chZ - 0.1], size: [0.025, 0.9, 0.22], bevel: 0, color: mixc(P.soot, P.char, 0.4) });
   for (const [x, z, h, lean] of [[-halfW, 0.15, 2.5, [3, -2]], [-halfW + 0.9, -halfD, 2.15, [-2, 4]], [0.2, -halfD, 1.9, [5, -3]]]) {
     addBox(mesh, { center: [x, floorY + h / 2, z], size: [0.26, h, 0.26], bevel: 0.028, color: charCol(), basis: eulerBasis([lean[0], 0, lean[1]]) });
     addSpike(mesh, { at: [x + lean[0] * 0.02, floorY + h, z], dir: [lean[0] * 0.02, 1, -lean[1] * 0.02], len: 0.34, r: 0.09, sides: 5, color: P.charMid, phase: rnd() });
@@ -865,17 +900,51 @@ function buildDestroyed() {
   for (const [a, b] of [[[-1.9, 1.2, -2.6], [-0.4, 2.65, -0.7]], [[0.9, 0.3, 0.4], [2.35, 1.5, -1.2]], [[-0.6, 0.35, 2.55], [1.3, 1.25, 1.15]]]) {
     addBeam(mesh, { from: a, to: b, width: 0.12, height: 0.15, bevel: 0.022, color: charCol() });
   }
+  // second collapsed roof plane: a right-slope section torn off and tipped over onto the mound,
+  // eave edge on the ground, upper edge propped on charred stubs (no floating sail)
+  {
+    const phi = 28 * DEG, cP = Math.cos(phi), sP = Math.sin(phi);
+    const eX = 2.45, eY = 3.72 - 1.489 * eX;
+    const fn2 = (p) => {
+      const dx = p[0] - eX, dy = p[1] - eY;
+      return [2.35 + dx * cP - dy * sP, 0.06 + dx * sP + dy * cP, p[2] - 0.3];
+    };
+    const sub2 = new ColourMesh();
+    addKit(sub2, 'Roof_RoundTiles_4x6', { x: 0, y: 0, z: 0 }, {
+      colorFn: (col, mat, c) => {
+        const base = mixc(tint(col, mat, [c[0], c[1] + wallTop, c[2]]), P.char, 0.2 + 0.25 * hash3(c[0] * 4.1, c[1] * 4.1, c[2] * 4.1));
+        return mat === 'MI_WoodTrim' ? mixc(base, P.soot, 0.7) : base;
+      },
+      filter: (c, mat) => {
+        const n = hash3(c[0] * 3.3 + 5, c[1] * 3.3, c[2] * 3.3);
+        if (mat === 'MI_WoodTrim') return c[0] > 0.8 && c[0] < 2.3 && c[2] > -1.4 + 0.4 * n && c[2] < 0.6;
+        return c[0] > 0.75 - 0.2 * n && c[0] < 2.45 && c[2] > -1.5 + 0.5 * n && c[2] < 0.7 - 0.3 * n;
+      },
+    });
+    for (const t of sub2.tris) {
+      const v = t.v.map(fn2);
+      mesh.tri(v[0], v[1], v[2], t.c[0]);
+    }
+    // charred stubs propping the fallen plane's upper edge + rubble burying its eave
+    for (const [px, pz, h] of [[0.6, -1.0, 0.66], [0.2, 0.3, 0.88], [-0.2, -0.7, 1.1]]) {
+      addBox(mesh, { center: [px, 0.35 + h / 2, pz], size: [0.16, h, 0.16], bevel: 0.024, color: charCol(), basis: eulerBasis([(rnd() - 0.5) * 5, 0, (rnd() - 0.5) * 5]) });
+      addSpike(mesh, { at: [px, 0.35 + h, pz], dir: [0.06, 1, 0.04], len: 0.14, r: 0.06, sides: 4, color: P.charMid });
+    }
+    addRubblePile(mesh, rnd, { cx: 2.2, cz: -0.6, rx: 0.45, rz: 1.0, count: 6, yMax: 0.22, big: 0.22, small: 0.1, darken: 0.6, tiles: 4 });
+  }
+  // ash bed under the main scatter so the rubble reads as one graded sooty field, not loose stones
+  addBlob(mesh, { center: [0.85, 0.03, 0.35], radii: [1.75, 0.05, 2.7], seg: 10, rings: 3, color: mixc(P.ash, P.soot, 0.45), colorFn: (p, n) => scalec(mixc(P.ash, P.soot, 0.45), 0.75 + 0.4 * clamp01(n[1] * 0.5 + 0.5)), jitter: () => 0.9 + rnd() * 0.2 });
 
   // fallen front door lying flat in front of the threshold, partly on rubble
   K('Door_4_Round', { x: 0.72, y: 0.34, z: 3.55, rotY: 16 });
 
   // rubble field: big mound in the right/front half + scattered blocks around, roof tiles, ash patch
-  addRubblePile(mesh, rnd, { cx: 0.95, cz: 0.55, rx: 1.55, rz: 2.55, count: 34, yMax: 1.15, big: 0.46, small: 0.16, darken: 0.5, tiles: 14 });
-  addRubblePile(mesh, rnd, { cx: -1.15, cz: 1.3, rx: 1.0, rz: 1.5, count: 14, yMax: 0.5, big: 0.32, small: 0.12, darken: 0.35, tiles: 6 });
-  addRubblePile(mesh, rnd, { cx: 2.6, cz: 2.1, rx: 0.6, rz: 1.3, count: 12, yMax: 0.4, big: 0.3, small: 0.1, darken: 0.5, tiles: 8 });
-  addRubblePile(mesh, rnd, { cx: 2.45, cz: -1.7, rx: 0.8, rz: 1.1, count: 12, yMax: 0.45, big: 0.32, small: 0.11, darken: 0.55, tiles: 5 });
+  addRubblePile(mesh, rnd, { cx: 0.95, cz: 0.55, rx: 1.55, rz: 2.55, count: 34, yMax: 1.15, big: 0.46, small: 0.16, darken: 0.62, tiles: 14 });
+  addRubblePile(mesh, rnd, { cx: -1.15, cz: 1.3, rx: 1.0, rz: 1.5, count: 14, yMax: 0.5, big: 0.32, small: 0.12, darken: 0.48, tiles: 6 });
+  addRubblePile(mesh, rnd, { cx: 2.6, cz: 2.1, rx: 0.6, rz: 1.3, count: 12, yMax: 0.4, big: 0.3, small: 0.1, darken: 0.6, tiles: 8 });
+  addRubblePile(mesh, rnd, { cx: 2.45, cz: -1.7, rx: 0.8, rz: 1.1, count: 12, yMax: 0.45, big: 0.32, small: 0.11, darken: 0.62, tiles: 5 });
   // roof debris fell under the damaged state's roof hole (back-right): tiles + charred splinters
-  addRubblePile(mesh, rnd, { cx: 1.3, cz: -2.3, rx: 0.7, rz: 0.6, count: 6, yMax: 0.3, big: 0.24, small: 0.1, darken: 0.55, tiles: 8 });
+  addRubblePile(mesh, rnd, { cx: 1.3, cz: -2.3, rx: 0.7, rz: 0.6, count: 6, yMax: 0.3, big: 0.24, small: 0.1, darken: 0.62, tiles: 8 });
   // charred barrel staves / pots
   for (let i = 0; i < 4; i += 1) addBeam(mesh, { from: [-2.55 + rnd() * 0.5, 0.05, 2.4 + rnd() * 0.5], to: [-1.7 + rnd() * 0.6, 0.14 + rnd() * 0.1, 2.7 + rnd() * 0.5], width: 0.09, height: 0.045, bevel: 0.012, color: mixc(P.timber, P.char, 0.6) });
 
