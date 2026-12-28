@@ -1,0 +1,39 @@
+{
+  "asset_id": "elder_hall",
+  "passed": 142,
+  "failed": 0,
+  "total": 142,
+  "pass": true,
+  "triangle_budget": 18000,
+  "states": {
+    "under_construction": {
+      "triangles_lod0": 12619,
+      "triangles_lod1": 3334,
+      "height": 8.36,
+      "colliders": 6,
+      "checks_failed": 0
+    },
+    "intact": {
+      "triangles_lod0": 17851,
+      "triangles_lod1": 4687,
+      "height": 11.41,
+      "colliders": 5,
+      "checks_failed": 0
+    },
+    "damaged": {
+      "triangles_lod0": 17714,
+      "triangles_lod1": 4598,
+      "height": 11.41,
+      "colliders": 6,
+      "checks_failed": 0
+    },
+    "destroyed": {
+      "triangles_lod0": 9507,
+      "triangles_lod1": 2061,
+      "height": 6.11,
+      "colliders": 5,
+      "checks_failed": 0
+    }
+  },
+  "failures": []
+}

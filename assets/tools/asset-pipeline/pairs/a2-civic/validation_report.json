@@ -1,0 +1,130 @@
+{
+  "pair": "a2-civic",
+  "checked_at": "2026-12-28T05:53:40.171Z",
+  "assets": {
+    "elder_hall": {
+      "asset_id": "elder_hall",
+      "passed": 142,
+      "failed": 0,
+      "total": 142,
+      "pass": true,
+      "triangle_budget": 18000,
+      "states": {
+        "under_construction": {
+          "triangles_lod0": 12619,
+          "triangles_lod1": 3334,
+          "height": 8.36,
+          "colliders": 6,
+          "checks_failed": 0
+        },
+        "intact": {
+          "triangles_lod0": 17851,
+          "triangles_lod1": 4687,
+          "height": 11.41,
+          "colliders": 5,
+          "checks_failed": 0
+        },
+        "damaged": {
+          "triangles_lod0": 17714,
+          "triangles_lod1": 4598,
+          "height": 11.41,
+          "colliders": 6,
+          "checks_failed": 0
+        },
+        "destroyed": {
+          "triangles_lod0": 9507,
+          "triangles_lod1": 2061,
+          "height": 6.11,
+          "colliders": 5,
+          "checks_failed": 0
+        }
+      },
+      "failures": []
+    },
+    "healer_hut": {
+      "asset_id": "healer_hut",
+      "passed": 142,
+      "failed": 0,
+      "total": 142,
+      "pass": true,
+      "triangle_budget": 15000,
+      "states": {
+        "under_construction": {
+          "triangles_lod0": 9015,
+          "triangles_lod1": 2392,
+          "height": 7.15,
+          "colliders": 6,
+          "checks_failed": 0
+        },
+        "intact": {
+          "triangles_lod0": 14798,
+          "triangles_lod1": 3644,
+          "height": 8.19,
+          "colliders": 5,
+          "checks_failed": 0
+        },
+        "damaged": {
+          "triangles_lod0": 11997,
+          "triangles_lod1": 3115,
+          "height": 8.19,
+          "colliders": 7,
+          "checks_failed": 0
+        },
+        "destroyed": {
+          "triangles_lod0": 6897,
+          "triangles_lod1": 1497,
+          "height": 5.09,
+          "colliders": 5,
+          "checks_failed": 0
+        }
+      },
+      "failures": []
+    },
+    "tavern": {
+      "asset_id": "tavern",
+      "passed": 142,
+      "failed": 0,
+      "total": 142,
+      "pass": true,
+      "triangle_budget": 18000,
+      "states": {
+        "under_construction": {
+          "triangles_lod0": 10602,
+          "triangles_lod1": 2944,
+          "height": 10.3,
+          "colliders": 6,
+          "checks_failed": 0
+        },
+        "intact": {
+          "triangles_lod0": 17604,
+          "triangles_lod1": 5633,
+          "height": 11.32,
+          "colliders": 5,
+          "checks_failed": 0
+        },
+        "damaged": {
+          "triangles_lod0": 17745,
+          "triangles_lod1": 5425,
+          "height": 11.32,
+          "colliders": 6,
+          "checks_failed": 0
+        },
+        "destroyed": {
+          "triangles_lod0": 8511,
+          "triangles_lod1": 1811,
+          "height": 8.58,
+          "colliders": 5,
+          "checks_failed": 0
+        }
+      },
+      "failures": []
+    }
+  },
+  "summary": {
+    "assets": 3,
+    "checks": 426,
+    "passed": 426,
+    "failed": 0,
+    "pass": true
+  }
+}

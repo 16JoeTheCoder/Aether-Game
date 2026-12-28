@@ -1,0 +1,39 @@
+{
+  "asset_id": "healer_hut",
+  "passed": 142,
+  "failed": 0,
+  "total": 142,
+  "pass": true,
+  "triangle_budget": 15000,
+  "states": {
+    "under_construction": {
+      "triangles_lod0": 9015,
+      "triangles_lod1": 2392,
+      "height": 7.15,
+      "colliders": 6,
+      "checks_failed": 0
+    },
+    "intact": {
+      "triangles_lod0": 14798,
+      "triangles_lod1": 3644,
+      "height": 8.19,
+      "colliders": 5,
+      "checks_failed": 0
+    },
+    "damaged": {
+      "triangles_lod0": 11997,
+      "triangles_lod1": 3115,
+      "height": 8.19,
+      "colliders": 7,
+      "checks_failed": 0
+    },
+    "destroyed": {
+      "triangles_lod0": 6897,
+      "triangles_lod1": 1497,
+      "height": 5.09,
+      "colliders": 5,
+      "checks_failed": 0
+    }
+  },
+  "failures": []
+}

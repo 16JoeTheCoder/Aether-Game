@@ -1,0 +1,39 @@
+{
+  "asset_id": "tavern",
+  "passed": 142,
+  "failed": 0,
+  "total": 142,
+  "pass": true,
+  "triangle_budget": 18000,
+  "states": {
+    "under_construction": {
+      "triangles_lod0": 10602,
+      "triangles_lod1": 2944,
+      "height": 10.3,
+      "colliders": 6,
+      "checks_failed": 0
+    },
+    "intact": {
+      "triangles_lod0": 17604,
+      "triangles_lod1": 5633,
+      "height": 11.32,
+      "colliders": 5,
+      "checks_failed": 0
+    },
+    "damaged": {
+      "triangles_lod0": 17745,
+      "triangles_lod1": 5425,
+      "height": 11.32,
+      "colliders": 6,
+      "checks_failed": 0
+    },
+    "destroyed": {
+      "triangles_lod0": 8511,
+      "triangles_lod1": 1811,
+      "height": 8.58,
+      "colliders": 5,
+      "checks_failed": 0
+    }
+  },
+  "failures": []
+}
