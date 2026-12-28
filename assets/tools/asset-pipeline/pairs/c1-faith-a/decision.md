@@ -91,3 +91,35 @@ node tools/asset-pipeline/pairs/c1-faith-a/validate_faith.mjs      # exits non-z
 node tools/asset-pipeline/verify-glb.mjs --profile vcol models/pairs/c1-faith-a/church   # and chapel / bell_tower
 ```
 After touching geometry, `godot --headless --path aether --import` refreshes `.import` files (if new GLBs are added; existing names regenerate in place). Renders (Qwen): `godot --path aether res://tools/viewer.tscn -- --model res://assets/models/pairs/c1-faith-a/church/church_intact_lod0.glb --camera quad --vcol --out <abs>.png`.
+
+
+---
+
+## 9. DeepSeek finish pass notes (2026-12-28) — DONE
+
+**Changed (shared `lib_faith.mjs`):** deeper blue-grey slate palette + rewritten `faithKitColor()` roof
+branch (deep slate 3-tone per tile, weather streaks, occasional dark/moss tiles, raw tile hue ignored);
+stone palette/variation widened; `addMasonryCourse` per-block hue/value spread, wider gaps, soot blocks;
+`addMasonryTower` dark mortar backing core (LOD0 only, LOD1 early-out untouched); `addWeatherStreaks`
+lime/soot streaks + optional `skip` side; `addSpire` outward winding fix + subtler row contrast;
+`addSpireBreakFaces` inward shell, both-winding recessed caps, ragged mid ring, chunk shards; `addBelfry`
+pale pointed voussoirs + inner order + keystone, single low louvre slat, higher headstock; new helpers
+`addRuinWall` (ragged masonry ruin run) and `addSlateHeap` (collapsed overlapping slate sheet with
+battens/spill). Bronze/gold brightened for bell readability.
+
+**Changed (builders):** church — bells s=1.62, hoist rope, UC tower interior cap, destroyed rebuilt
+(ruin walls, slate heaps, rolled grounded spire segments with break faces, charred debris); LOD1 damage
+patches + ragged destroyed stump. chapel — raised bell-cote (yb = y1 + 0.78, px 0.58, bell 0.86, cap/cross
+shorter, height 9.73), front bargeboard finial replaced by small gold stud, destroyed rebuilt (ruin walls,
+slate heaps, fallen bell-cote parts, charred studs), LOD1 damaged roof-hole patch, floor soot params.
+bell_tower — gallery rebuilt (planks/joists/brackets/corner posts/caps/balusters/rails/plank ends), weather
+streaks (skip breached side), bells s=1.38, medallion ring count trimmed to stay under budget, UC rope +
+interior cap, destroyed rebuilt (rolled grounded spire segments + break faces + slate heap + planks/bell),
+LOD1 breach/soot patches + ragged stump blocks.
+
+**Not touched:** LAYOUT/halfW/halfD/floorY/storey/wallTop/ridgeTop/TW/COTE/shaftTop/belfryTop; collider
+arrays; `kitWall`/`kitRoof` LOD1 branches; `addMasonryTower` LOD1 early-out; `tscnStr`; `runBuilding`;
+metadata form; validator thresholds; gltfpack flags.
+
+**Remaining weaknesses:** flat-shaded tile bands at close range; destroyed spire chunks read sculptural;
+roof could be a touch greyer; chapel destroyed deliberately low (2.11 m); simple LOD1 gables/windows.

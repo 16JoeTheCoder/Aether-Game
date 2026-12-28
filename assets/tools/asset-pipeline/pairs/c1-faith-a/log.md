@@ -86,3 +86,58 @@ in-pane glass gradient (reinvest hidden pane back-faces); gallery pegs/corner po
 - Base pack is low-poly; the church's tiled roof is the pack's 4 300-tri `Roof_RoundTiles_6x10` (limited to flat per-face colours, no texture), tower masonry is block geometry with flat-shaded colours — layered but stylised; Qwen should push materials/colour and silhouette details.
 - `_probe.mjs` (temporary kit measurement script) was accidentally committed with `3f3f719` and deleted in `8827a92`.
 - No shared files edited; no gameplay scripts; gate files untouched; source packs only read.
+
+
+---
+
+## 7. DeepSeek finish pass (Wave 1 visual takeover) — PASS
+
+Worker W3, 2026-12-28. Resumed from Qwen preservation commit `5503d2e`; finished the full look pass on
+all three assets (shape/material steps only; layout, colliders, LOD branches, metadata, validator and
+gltfpack flags untouched).
+
+### Final numbers (`validate_faith.mjs` 440/440, exit 0)
+| Asset | State | LOD0 tris | Budget | LOD1 tris | Height (m) | Render (LOD0 / LOD1) |
+| :--- | :--- | ---: | ---: | ---: | ---: | :--- |
+| church | under_construction | 19 077 | 30 000 | 2 672 | 8.74 | PASS / PASS |
+| church | intact | 28 776 | 30 000 | 2 445 | 22.56 | PASS / PASS |
+| church | damaged | 29 332 | 30 000 | 2 585 | 22.56 | PASS / PASS |
+| church | destroyed | 16 478 | 30 000 | 1 576 | 6.04 | PASS / PASS |
+| chapel | under_construction | 8 434 | 15 000 | 1 308 | 7.18 | PASS / PASS |
+| chapel | intact | 13 937 | 15 000 | 1 073 | 9.73 | PASS / PASS |
+| chapel | damaged | 14 433 | 15 000 | 1 189 | 9.73 | PASS / PASS |
+| chapel | destroyed | 8 620 | 15 000 | 876 | 2.11 | PASS / PASS |
+| bell_tower | under_construction | 11 494 | 15 000 | 1 260 | 8.06 | PASS / PASS |
+| bell_tower | intact | 14 538 | 15 000 | 1 288 | 21.91 | PASS / PASS |
+| bell_tower | damaged | 14 038 | 15 000 | 1 328 | 21.91 | PASS / PASS |
+| bell_tower | destroyed | 8 920 | 15 000 | 972 | 5.24 | PASS / PASS |
+
+`verify-glb.mjs --profile vcol` → 12/12 GLBs pass for each of church, chapel, bell_tower.
+`verify-png.mjs` → 24/24 renders VALID.
+
+### Defects closed (from §6b)
+| Asset | Was | Now |
+| :--- | :--- | :--- |
+| church | pale lavender slate roof; moss blobs; tiny bell; flat belfry | deep blue-grey slate graded per tile with streaks/moss; seated moss; pointed voussoir arches + dark interior; bell s=1.62; wet streaks; varied masonry with dark mortar joints |
+| church damaged | palette/belfry; flat attic | same palette fix; charred cross-beams + attic shade; LOD1 dark roof-hole + soot patch |
+| church destroyed | FATAL: flat ribbon/tube spire, vertical dark sail roof, cream triangular wall tiles, uniform rubble | authored ragged ruin walls (`addRuinWall`); collapsed slate roof heaps (`addSlateHeap`); spire sections wound outward, rolled −116°/−106° so both ends rest on ground, ragged torn rims + recessed dark caps; fallen bell/cross; graded rubble with anchor chunks; LOD1 ragged stump top |
+| chapel intact/damaged | bell hidden behind gable/bargeboard; lavender roof; floating moss | bell-cote raised 0.78 m (posts to y 8.25, px ±0.58), bell s=0.86 hanging above gable apex, front finial removed; slate regrade; moss seated; height 9.73 m (< 10 m) |
+| chapel destroyed | FATAL: standing tent/roof sail + cream wall triangles | ruin walls + two collapsed slate heaps + fallen bell-cote (bell, cap slabs, stones, cross) + charred study timbers; low ragged ruin 2.11 m; LOD1 low ruin slab cues |
+| bell_tower intact/damaged | plain cream shaft; flat gallery ring; rectangular belfry, small bell | masonry variation + mortar backing + lime/soot streaks; gallery rebuilt (staggered 3-row planks, joists, brackets, capped corner posts, balusters, mid/top rails, plank ends); pointed voussoirs; bell s=1.38; LOD1 breach + soot patch |
+| bell_tower destroyed | FATAL-ish: spire sections read as open panels/grilles; uniform rubble | spire winding fixed, sections rolled −112°/−107° grounded with torn rims/caps; slate sheet heap; fallen bell/cross/planks; gapped plinth; ragged stump top + LOD1 blocks |
+| all under_construction | hoist rope poked above jib; open bright tower top | ropes hung from jib to block; dark interior cap in open tower tops |
+
+Shared lib bugs fixed: `addSpire` faces were wound inward (spires rendered as hollow inverted shells) — rewound; `addSpireBreakFaces` inner shell was wound outward (see-through) — rewound + recessed both-winding end caps + ragged mid ring; `addMasonryTower` gained a dark mortar backing core so widened joints read and hollow shafts never show sky.
+
+### Fix plan status
+All §6b fix-plan items executed (slate/stone palette, mortar/weathering, true pointed belfry arches + bigger bells, moss seated, destroyed transforms/break faces, roof remnants laid down with charred props, chapel bell-cote raised + front finial dropped, hoist ropes shortened, in-pane glass gradient kept, gallery detail, rubble gradation). Continuity audit + collapse story: `COLLAPSE_STORY.md`.
+
+### Renders (24, `renders/`)
+`<asset>_<state>_quad.png` (LOD0) and `<asset>_<state>_lod1_quad.png` (LOD1) for all 12 states; every file opened and inspected; stale earlier baselines (`*_lod0_quad.png`, v1 bad-roof capture) removed.
+
+### Remaining weaknesses
+- Slate tile rows still read as large flat bands up close (flat-shaded pack roof, no textures).
+- Destroyed spire chunks read as stepped/corrugated wedges up close; torn ends are jagged but square-section.
+- Roof regrade is medium-deep steel blue; could go slightly greyer.
+- Chapel destroyed is a low rubble field (2.11 m) — low silhouette at distance.
+- LOD1 gables/roofs are simple slabs; windows are colour patches; weather streaks vanish in LOD1.
