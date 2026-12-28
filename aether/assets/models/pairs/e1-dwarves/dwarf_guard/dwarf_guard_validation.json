@@ -4,7 +4,7 @@
   "tris": {
     "lod0": 11297,
     "lod1": 7004,
-    "lod2": 4374
+    "lod2": 4730
   },
   "bounds": {
     "lod0": {
@@ -15,7 +15,7 @@
       ],
       "max": [
         0.908,
-        1.465,
+        1.492,
         0.231
       ]
     },
@@ -27,7 +27,7 @@
       ],
       "max": [
         0.908,
-        1.465,
+        1.492,
         0.231
       ]
     },
@@ -35,11 +35,11 @@
       "min": [
         -0.908,
         0,
-        -0.26
+        -0.262
       ],
       "max": [
         0.908,
-        1.465,
+        1.492,
         0.221
       ]
     }
@@ -52,9 +52,9 @@
     "arm_len": 0.51
   },
   "anim": {
-    "worst_non_death_translation_m": 0.303,
-    "where": "repair:pelvis",
-    "death_peak_m": 0.832
+    "worst_non_death_translation_m": 0.393,
+    "where": "cower:pelvis",
+    "death_peak_m": 0.814
   },
   "clips": [
     "idle",
