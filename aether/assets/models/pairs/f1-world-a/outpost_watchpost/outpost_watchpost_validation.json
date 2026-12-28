@@ -6,13 +6,13 @@
   "failures": [],
   "states": {
     "broken": {
-      "lod0": 3436,
-      "lod1": 584,
+      "lod0": 4324,
+      "lod1": 602,
       "height": 4.8,
       "roughness": 0.82
     },
     "rebuilt": {
-      "lod0": 8068,
+      "lod0": 8948,
       "lod1": 878,
       "height": 9.9,
       "roughness": 0.82
