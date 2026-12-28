@@ -1,0 +1,445 @@
+{
+  "asset_id": "elder_hall",
+  "name": "Elder Hall",
+  "kind": "building",
+  "source_pack": "Medieval Village MegaKit (Quaternius, CC0)",
+  "units": "metres, +Y up, +Z = front / door side",
+  "pivot": "ground centre of the 6 x 10 m wall rectangle (wall centre planes x = +-3, z = +-5)",
+  "door_direction": "+Z",
+  "footprint": {
+    "width": 8.24,
+    "depth": 11.9,
+    "wall_w": 6,
+    "wall_d": 10,
+    "note": "includes roof overhang (6x10 roof + eave finials); wall centre planes 6.0 x 10.0, 3 x 5 bays of 2 m"
+  },
+  "region_tag": "temperate_village",
+  "material": "one shared white PBR vertex-colour material (roughness 0.8, metallic 0)",
+  "door_clearance": {
+    "x_min": -0.56,
+    "x_max": 0.56,
+    "z": 5,
+    "height": 2.3,
+    "note": "double door opening on the +Z gable front, centred x=0"
+  },
+  "triangle_budget": 18000,
+  "states": {
+    "under_construction": {
+      "scene": "res://assets/models/pairs/a2-civic/elder_hall/elder_hall_under_construction.tscn",
+      "glb_lod0": "res://assets/models/pairs/a2-civic/elder_hall/elder_hall_under_construction_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/a2-civic/elder_hall/elder_hall_under_construction_lod1.glb",
+      "lod1_begin_distance_m": 45,
+      "triangles_lod0": 12619,
+      "triangles_lod1": 3334,
+      "bounds_min": [
+        -4.123,
+        0,
+        -5.898
+      ],
+      "bounds_max": [
+        4.587,
+        8.36,
+        6.86
+      ],
+      "size": [
+        8.71,
+        8.36,
+        12.76
+      ],
+      "height": 8.36,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            1.85,
+            -5
+          ],
+          "size": [
+            6.5,
+            3.7,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -3,
+            1.85,
+            -4
+          ],
+          "size": [
+            0.5,
+            3.7,
+            2.4
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -3,
+            1.85,
+            1.5
+          ],
+          "size": [
+            0.5,
+            3.7,
+            4.8
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            3,
+            1.85,
+            0
+          ],
+          "size": [
+            0.5,
+            3.7,
+            10.2
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            1.45,
+            1.85,
+            5
+          ],
+          "size": [
+            3.1,
+            3.7,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            1.2,
+            1.6,
+            6.02
+          ],
+          "size": [
+            4.3,
+            3.2,
+            1
+          ]
+        }
+      ]
+    },
+    "intact": {
+      "scene": "res://assets/models/pairs/a2-civic/elder_hall/elder_hall_intact.tscn",
+      "glb_lod0": "res://assets/models/pairs/a2-civic/elder_hall/elder_hall_intact_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/a2-civic/elder_hall/elder_hall_intact_lod1.glb",
+      "lod1_begin_distance_m": 45,
+      "triangles_lod0": 17851,
+      "triangles_lod1": 4687,
+      "bounds_min": [
+        -4.53,
+        0,
+        -6
+      ],
+      "bounds_max": [
+        4.307,
+        11.41,
+        6
+      ],
+      "size": [
+        8.84,
+        11.41,
+        12
+      ],
+      "height": 11.41,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            1.85,
+            -5
+          ],
+          "size": [
+            6.5,
+            3.7,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -3,
+            1.85,
+            0
+          ],
+          "size": [
+            0.5,
+            3.7,
+            10.4
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            3,
+            1.85,
+            0
+          ],
+          "size": [
+            0.5,
+            3.7,
+            10.4
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -1.72,
+            1.85,
+            5
+          ],
+          "size": [
+            2.5,
+            3.7,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            1.72,
+            1.85,
+            5
+          ],
+          "size": [
+            2.5,
+            3.7,
+            0.5
+          ]
+        }
+      ]
+    },
+    "damaged": {
+      "scene": "res://assets/models/pairs/a2-civic/elder_hall/elder_hall_damaged.tscn",
+      "glb_lod0": "res://assets/models/pairs/a2-civic/elder_hall/elder_hall_damaged_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/a2-civic/elder_hall/elder_hall_damaged_lod1.glb",
+      "lod1_begin_distance_m": 45,
+      "triangles_lod0": 17714,
+      "triangles_lod1": 4598,
+      "bounds_min": [
+        -4.53,
+        0,
+        -6
+      ],
+      "bounds_max": [
+        4.67,
+        11.41,
+        6
+      ],
+      "size": [
+        9.2,
+        11.41,
+        12
+      ],
+      "height": 11.41,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            1.85,
+            -5
+          ],
+          "size": [
+            6.5,
+            3.7,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -3,
+            1.85,
+            0
+          ],
+          "size": [
+            0.5,
+            3.7,
+            10.4
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            3,
+            1.85,
+            0
+          ],
+          "size": [
+            0.5,
+            3.7,
+            10.4
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -1.72,
+            1.85,
+            5
+          ],
+          "size": [
+            2.5,
+            3.7,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            1.72,
+            1.85,
+            5
+          ],
+          "size": [
+            2.5,
+            3.7,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            3.55,
+            0.42,
+            -1.6
+          ],
+          "size": [
+            1.5,
+            0.85,
+            4.2
+          ]
+        }
+      ]
+    },
+    "destroyed": {
+      "scene": "res://assets/models/pairs/a2-civic/elder_hall/elder_hall_destroyed.tscn",
+      "glb_lod0": "res://assets/models/pairs/a2-civic/elder_hall/elder_hall_destroyed_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/a2-civic/elder_hall/elder_hall_destroyed_lod1.glb",
+      "lod1_begin_distance_m": 45,
+      "triangles_lod0": 9507,
+      "triangles_lod1": 2061,
+      "bounds_min": [
+        -4.132,
+        0,
+        -5.364
+      ],
+      "bounds_max": [
+        4.874,
+        6.114,
+        6.527
+      ],
+      "size": [
+        9.01,
+        6.11,
+        11.89
+      ],
+      "height": 6.11,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            1,
+            0.65,
+            0.8
+          ],
+          "size": [
+            3.6,
+            1.3,
+            5.8
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -2.6,
+            0.85,
+            -2.4
+          ],
+          "size": [
+            1.5,
+            1.7,
+            4.4
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -2.85,
+            0.6,
+            2.9
+          ],
+          "size": [
+            0.8,
+            1.2,
+            3.6
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            3.4,
+            0.4,
+            -2.9
+          ],
+          "size": [
+            1.6,
+            0.8,
+            3.6
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            0,
+            0.45,
+            5.55
+          ],
+          "size": [
+            3.6,
+            0.9,
+            1.2
+          ]
+        }
+      ]
+    }
+  },
+  "layout": {
+    "halfW": 3,
+    "halfD": 5,
+    "floorY": 0.35,
+    "wallTop": 3.47,
+    "ridgeTop": 8.36,
+    "bays_x": [
+      -2,
+      0,
+      2
+    ],
+    "bays_z": [
+      -4,
+      -2,
+      0,
+      2,
+      4
+    ],
+    "roof_kit": "Roof_RoundTiles_6x10",
+    "gable_kit": "Roof_Front_Brick6"
+  },
+  "lod": {
+    "lod0": "full detail (authored)",
+    "lod1": "authored stand-in (bevel-free boxes, detail dropped, heavy kit parts swapped), packed with gltfpack -noq -kn -km -si 1.0",
+    "lod1_begin_distance_m": 45,
+    "scene_switch": "LOD1 node visibility_range_begin = 45.0"
+  }
+}
