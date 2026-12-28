@@ -1,0 +1,435 @@
+{
+  "asset_id": "tavern",
+  "name": "The Gilded Mug (tavern)",
+  "kind": "building",
+  "source_pack": "Medieval Village MegaKit (Quaternius, CC0)",
+  "units": "metres, +Y up, +Z = front / door side",
+  "pivot": "ground centre of the 4 x 8 m wall rectangle (wall centre planes x = +-2, z = +-4)",
+  "door_direction": "+Z",
+  "footprint": {
+    "width": 5.52,
+    "depth": 9.7,
+    "wall_w": 4,
+    "wall_d": 8,
+    "note": "includes roof overhang (4x8 roof); front balcony + awning project ~1.25 m on +Z, wall centre planes 4.0 x 8.0, two 3.12 m storeys"
+  },
+  "region_tag": "temperate_village",
+  "material": "one shared white PBR vertex-colour material (roughness 0.8, metallic 0)",
+  "door_clearance": {
+    "x_min": 0.42,
+    "x_max": 1.58,
+    "z": 4,
+    "height": 2.3,
+    "note": "walkable opening on the +Z face, centre x=1.0 (under the awning)"
+  },
+  "triangle_budget": 18000,
+  "states": {
+    "under_construction": {
+      "scene": "res://assets/models/pairs/a2-civic/tavern/tavern_under_construction.tscn",
+      "glb_lod0": "res://assets/models/pairs/a2-civic/tavern/tavern_under_construction_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/a2-civic/tavern/tavern_under_construction_lod1.glb",
+      "lod1_begin_distance_m": 45,
+      "triangles_lod0": 10602,
+      "triangles_lod1": 2944,
+      "bounds_min": [
+        -2.942,
+        0,
+        -4.829
+      ],
+      "bounds_max": [
+        3.342,
+        10.303,
+        5.639
+      ],
+      "size": [
+        6.28,
+        10.3,
+        10.47
+      ],
+      "height": 10.3,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            3.3,
+            -4
+          ],
+          "size": [
+            4.5,
+            6.6,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -2,
+            3.3,
+            -1.6
+          ],
+          "size": [
+            0.5,
+            6.6,
+            4.8
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            2,
+            3.3,
+            0
+          ],
+          "size": [
+            0.5,
+            6.6,
+            8.2
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -1.72,
+            3,
+            4
+          ],
+          "size": [
+            2.5,
+            6,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            1.86,
+            3,
+            4
+          ],
+          "size": [
+            0.48,
+            6,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            0,
+            2.6,
+            5.02
+          ],
+          "size": [
+            4.5,
+            5.2,
+            1
+          ]
+        }
+      ]
+    },
+    "intact": {
+      "scene": "res://assets/models/pairs/a2-civic/tavern/tavern_intact.tscn",
+      "glb_lod0": "res://assets/models/pairs/a2-civic/tavern/tavern_intact_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/a2-civic/tavern/tavern_intact_lod1.glb",
+      "lod1_begin_distance_m": 45,
+      "triangles_lod0": 17604,
+      "triangles_lod1": 5633,
+      "bounds_min": [
+        -2.936,
+        0,
+        -4.9
+      ],
+      "bounds_max": [
+        4.35,
+        11.32,
+        5.447
+      ],
+      "size": [
+        7.29,
+        11.32,
+        10.35
+      ],
+      "height": 11.32,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            3.35,
+            -4
+          ],
+          "size": [
+            4.5,
+            6.8,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -2,
+            3.35,
+            0
+          ],
+          "size": [
+            0.5,
+            6.8,
+            8.4
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            2,
+            3.35,
+            0
+          ],
+          "size": [
+            0.5,
+            6.8,
+            8.4
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -1.05,
+            3.35,
+            4
+          ],
+          "size": [
+            2.1,
+            6.8,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            1.85,
+            3.35,
+            4
+          ],
+          "size": [
+            0.5,
+            6.8,
+            0.5
+          ]
+        }
+      ]
+    },
+    "damaged": {
+      "scene": "res://assets/models/pairs/a2-civic/tavern/tavern_damaged.tscn",
+      "glb_lod0": "res://assets/models/pairs/a2-civic/tavern/tavern_damaged_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/a2-civic/tavern/tavern_damaged_lod1.glb",
+      "lod1_begin_distance_m": 45,
+      "triangles_lod0": 17745,
+      "triangles_lod1": 5425,
+      "bounds_min": [
+        -2.757,
+        0,
+        -5.336
+      ],
+      "bounds_max": [
+        3.265,
+        11.32,
+        5.447
+      ],
+      "size": [
+        6.02,
+        11.32,
+        10.78
+      ],
+      "height": 11.32,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            3.35,
+            -4
+          ],
+          "size": [
+            4.5,
+            6.8,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -2,
+            3.35,
+            0
+          ],
+          "size": [
+            0.5,
+            6.8,
+            8.4
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            2,
+            3.35,
+            0
+          ],
+          "size": [
+            0.5,
+            6.8,
+            8.4
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -1.05,
+            3.35,
+            4
+          ],
+          "size": [
+            2.1,
+            6.8,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            1.85,
+            3.35,
+            4
+          ],
+          "size": [
+            0.5,
+            6.8,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            0.8,
+            0.45,
+            -4.5
+          ],
+          "size": [
+            2.6,
+            0.9,
+            1.6
+          ]
+        }
+      ]
+    },
+    "destroyed": {
+      "scene": "res://assets/models/pairs/a2-civic/tavern/tavern_destroyed.tscn",
+      "glb_lod0": "res://assets/models/pairs/a2-civic/tavern/tavern_destroyed_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/a2-civic/tavern/tavern_destroyed_lod1.glb",
+      "lod1_begin_distance_m": 45,
+      "triangles_lod0": 8511,
+      "triangles_lod1": 1811,
+      "bounds_min": [
+        -2.76,
+        0,
+        -5.125
+      ],
+      "bounds_max": [
+        3.318,
+        8.584,
+        5.468
+      ],
+      "size": [
+        6.08,
+        8.58,
+        10.59
+      ],
+      "height": 8.58,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0.4,
+            0.65,
+            -1.4
+          ],
+          "size": [
+            2.8,
+            1.3,
+            5.2
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -2,
+            0.75,
+            -2.2
+          ],
+          "size": [
+            1.2,
+            1.5,
+            3.8
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            0.4,
+            0.4,
+            -4.6
+          ],
+          "size": [
+            3.8,
+            0.8,
+            1.2
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            2.6,
+            0.4,
+            1.2
+          ],
+          "size": [
+            1.2,
+            0.8,
+            2.6
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            0.9,
+            0.4,
+            4.7
+          ],
+          "size": [
+            3.4,
+            0.8,
+            1.2
+          ]
+        }
+      ]
+    }
+  },
+  "storeys": 2,
+  "layout": {
+    "halfW": 2,
+    "halfD": 4,
+    "floorY": 0.35,
+    "upperY": 3.47,
+    "wallTop": 6.59,
+    "ridgeTop": 10.3,
+    "roof_kit": "Roof_RoundTiles_4x8",
+    "gable_kit": "Roof_Front_Brick4"
+  },
+  "lod": {
+    "lod0": "full detail (authored)",
+    "lod1": "authored stand-in (bevel-free boxes, detail dropped, heavy kit parts swapped), packed with gltfpack -noq -kn -km -si 1.0",
+    "lod1_begin_distance_m": 45,
+    "scene_switch": "LOD1 node visibility_range_begin = 45.0"
+  }
+}
