@@ -1,7 +1,8 @@
 # PICKUP — a2-civic (branch `pass2/a2-civic`)
 
 Status: **ALL BUILT ASSETS COMPLETE + VISUALLY PASSED** — `elder_hall`, `tavern`, `healer_hut`,
-`storehouse` (4 states + LOD1 each). Branch HEAD: `e0918e1` (storehouse build).
+`storehouse` (4 states + LOD1 each). Storehouse build commit `e0918e1`; docs/PICKUP commits follow
+on `pass2/a2-civic` (see `git log -1`).
 Worktree `/home/main/Documents/Aether-Game-worktrees/a2-civic`. `refinery` still NOT built.
 
 ## Current state
