@@ -18,7 +18,7 @@ use std::sync::Arc;
 
 use tokio::net::TcpListener;
 
-use crate::scan::{build_index, resolve_roots, RootSpec};
+use crate::scan::{build_index_with, resolve_roots, RootSpec};
 use crate::server::{router, AppState};
 use crate::util::display_path;
 
@@ -38,6 +38,8 @@ OPTIONS:
     --port <u16>         Port to listen on (default: 4173; the next 20 ports are tried when busy)
     --host <ip>          Address to bind (default: 127.0.0.1)
     --state <path>       Review state file (default: $ASSET_VIEWER_STATE or ./asset-viewer-state.json)
+    --generic            Also index non-Aether .glb/.gltf files as 'generic/<folder>' assets
+                         (automatic for roots without an Aether layout)
     --no-open            Do not open the web browser automatically
     -h, --help           Show this help
     -V, --version        Show version
@@ -48,7 +50,8 @@ HTTP:
     POST /api/reindex             Rescan roots and rebuild the index
     GET  /api/state               Saved review state ({} when absent)
     POST /api/state               Save review state (JSON object, max 5 MB, atomic write)
-    GET  /api/export              Markdown export of notes / status / viewed progress
+    GET  /api/comments            Normalised review comments (optional ?status=open|resolved|all)
+    GET  /api/export              Markdown export: comments, notes, status, viewed progress
     GET  /files/<root_id>/<path>  Raw files from a root (Range supported)
 ";
 
@@ -60,6 +63,7 @@ struct Cli {
     host: String,
     state: Option<PathBuf>,
     no_open: bool,
+    generic: bool,
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -77,6 +81,7 @@ fn parse_args<I: IntoIterator<Item = String>>(args: I) -> Result<CliAction, Stri
         host: DEFAULT_HOST.to_string(),
         state: None,
         no_open: false,
+        generic: false,
     };
     let mut it = args.into_iter().peekable();
     while let Some(arg) = it.next() {
@@ -103,14 +108,14 @@ fn parse_args<I: IntoIterator<Item = String>>(args: I) -> Result<CliAction, Stri
                 let v = take_value(&flag, inline, &mut it)?;
                 cli.state = Some(PathBuf::from(v));
             }
-            "--all-worktrees" | "--no-open" => {
+            "--all-worktrees" | "--no-open" | "--generic" => {
                 if inline.is_some() {
                     return Err(format!("{flag} does not take a value"));
                 }
-                if flag == "--all-worktrees" {
-                    cli.all_worktrees = true;
-                } else {
-                    cli.no_open = true;
+                match flag.as_str() {
+                    "--all-worktrees" => cli.all_worktrees = true,
+                    "--no-open" => cli.no_open = true,
+                    _ => cli.generic = true,
                 }
             }
             "-h" | "--help" => return Ok(CliAction::Help),
@@ -256,7 +261,8 @@ fn print_banner(url: &str, roots: &[RootSpec], index: &model::IndexResponse, sta
 async fn run(cli: Cli) {
     let roots = resolve_roots(&cli.roots, cli.all_worktrees);
     let build_roots = roots.clone();
-    let index = match tokio::task::spawn_blocking(move || build_index(&build_roots)).await {
+    let generic = cli.generic;
+    let index = match tokio::task::spawn_blocking(move || build_index_with(&build_roots, generic)).await {
         Ok(idx) => idx,
         Err(e) => {
             eprintln!("error: indexing failed: {e}");
@@ -264,7 +270,7 @@ async fn run(cli: Cli) {
         }
     };
     let state_path = resolve_state_path(&cli);
-    let state = Arc::new(AppState::new(roots.clone(), index, state_path.clone()));
+    let state = Arc::new(AppState::new(roots.clone(), index, state_path.clone(), generic));
     let app = router(state.clone());
 
     // Bind the requested port, or the next 20 ports when it is busy.
@@ -381,6 +387,7 @@ mod tests {
         assert_eq!(cli.host, "127.0.0.1");
         assert!(cli.state.is_none());
         assert!(!cli.no_open);
+        assert!(!cli.generic);
     }
 
     #[test]
@@ -396,6 +403,7 @@ mod tests {
             "--state",
             "out/state.json",
             "--no-open",
+            "--generic",
         ]))
         .unwrap()
         else {
@@ -407,6 +415,7 @@ mod tests {
         assert_eq!(cli.host, "0.0.0.0");
         assert_eq!(cli.state, Some(PathBuf::from("out/state.json")));
         assert!(cli.no_open);
+        assert!(cli.generic);
     }
 
     #[test]
@@ -422,6 +431,7 @@ mod tests {
         assert!(parse_args(args(&["--port", "70000"])).is_err());
         assert!(parse_args(args(&["--no-open=1"])).is_err());
         assert!(parse_args(args(&["--all-worktrees=yes"])).is_err());
+        assert!(parse_args(args(&["--generic=1"])).is_err());
         // Help wins even when later args are odd? It short-circuits at the flag.
         assert_eq!(parse_args(args(&["--help", "--bogus"])).unwrap(), CliAction::Help);
     }

@@ -5,8 +5,9 @@
 //! per-key maps for `notes` / `status` / `viewed` / `favorite` / `tags` / `flags`, ...) and
 //! renders whatever it finds without ever panicking on unexpected JSON.
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, HashMap};
 
+use serde::Serialize;
 use serde_json::Value;
 
 use crate::model::*;
@@ -559,6 +560,10 @@ pub fn export_markdown(index: &IndexResponse, state: &Value) -> String {
         s.assets, s.clips, s.audio
     ));
 
+    // Review comments first: open comments, then resolved comments.
+    let comments_feed = collect_comments(state, index);
+    out.push_str(&render_comments_section(&comments_feed));
+
     // Progress summary.
     out.push_str("## Progress\n\n");
     let reviewed_assets = index
@@ -713,6 +718,322 @@ pub fn export_markdown(index: &IndexResponse, state: &Value) -> String {
         "_Exported by Aether Asset Viewer from {} saved review record(s)._\n",
         review.len()
     ));
+    out
+}
+
+// ---------------------------------------------------------------------------
+// Review comments feed (`state.comments`: array of objects or map id -> object)
+// ---------------------------------------------------------------------------
+
+#[derive(Debug, Clone, PartialEq, Serialize)]
+pub struct CommentItem {
+    pub id: String,
+    #[serde(rename = "assetKey")]
+    pub asset_key: String,
+    #[serde(rename = "assetName")]
+    pub asset_name: String,
+    pub clip: Option<String>,
+    pub state: Option<String>,
+    pub variant: Option<String>,
+    pub text: String,
+    /// `open` or `resolved`.
+    pub status: String,
+    pub created_at: Value,
+}
+
+#[derive(Debug, Clone, Serialize)]
+pub struct CommentsFeed {
+    pub open: Vec<CommentItem>,
+    pub resolved: Vec<CommentItem>,
+    pub count_open: usize,
+    pub count_resolved: usize,
+}
+
+impl CommentsFeed {
+    /// Apply `?status=open|resolved|all` filtering to the returned arrays (and counts).
+    pub fn filtered(mut self, status: Option<&str>) -> Self {
+        match status.map(|s| s.trim().to_ascii_lowercase()).as_deref() {
+            Some("open") | Some("opened") => {
+                self.resolved.clear();
+                self.count_resolved = 0;
+            }
+            Some("resolved") | Some("closed") | Some("done") => {
+                self.open.clear();
+                self.count_open = 0;
+            }
+            _ => {}
+        }
+        self
+    }
+}
+
+fn days_from_civil(y: i64, m: i64, d: i64) -> i64 {
+    let y = if m <= 2 { y - 1 } else { y };
+    let era = if y >= 0 { y } else { y - 399 } / 400;
+    let yoe = y - era * 400;
+    let mp = if m > 2 { m - 3 } else { m + 9 };
+    let doy = (153 * mp + 2) / 5 + d - 1;
+    let doe = yoe * 365 + yoe / 4 - yoe / 100 + doy;
+    era * 146_097 + doe - 719_468
+}
+
+fn digits_u64(s: &[u8]) -> Option<u64> {
+    if s.is_empty() || !s.iter().all(|b| b.is_ascii_digit()) {
+        return None;
+    }
+    std::str::from_utf8(s).ok()?.parse::<u64>().ok()
+}
+
+/// Best-effort `created_at` -> unix milliseconds, for stable ordering.
+fn created_at_ms(v: &Value) -> Option<u64> {
+    match v {
+        Value::Number(n) => {
+            let n = n.as_u64().or_else(|| n.as_f64().filter(|f| *f >= 0.0).map(|f| f as u64))?;
+            Some(if n < 100_000_000_000 { n.saturating_mul(1000) } else { n })
+        }
+        Value::String(s) => {
+            let t = s.trim();
+            if let Some(n) = digits_u64(t.as_bytes()) {
+                return Some(if n < 100_000_000_000 { n.saturating_mul(1000) } else { n });
+            }
+            // `YYYY-MM-DD[T ]HH:MM:SS` (UTC assumed; trailing Z / offsets ignored for ordering)
+            let b = t.as_bytes();
+            if b.len() >= 19 && b[4] == b'-' && b[7] == b'-' && (b[10] == b'T' || b[10] == b' ') && b[13] == b':' && b[16] == b':' {
+                let y = digits_u64(&b[0..4])? as i64;
+                let mo = digits_u64(&b[5..7])? as i64;
+                let d = digits_u64(&b[8..10])? as i64;
+                let hh = digits_u64(&b[11..13])? as i64;
+                let mm = digits_u64(&b[14..16])? as i64;
+                let ss = digits_u64(&b[17..19])? as i64;
+                let days = days_from_civil(y, mo, d);
+                let secs = days * 86_400 + hh * 3600 + mm * 60 + ss;
+                if secs >= 0 {
+                    return Some(secs as u64 * 1000);
+                }
+            }
+            None
+        }
+        _ => None,
+    }
+}
+
+fn opt_text(v: Option<&Value>) -> Option<String> {
+    match v? {
+        Value::String(s) => {
+            let t = s.trim();
+            if t.is_empty() {
+                None
+            } else {
+                Some(t.to_string())
+            }
+        }
+        Value::Number(n) => Some(n.to_string()),
+        _ => None,
+    }
+}
+
+fn first_field<'a>(obj: &'a serde_json::Map<String, Value>, keys: &[&str]) -> Option<&'a Value> {
+    for k in keys {
+        if let Some(v) = obj.get(*k) {
+            if !v.is_null() {
+                return Some(v);
+            }
+        }
+    }
+    None
+}
+
+fn normalize_comment(v: &Value, map_key: Option<&str>, seq: usize) -> Option<CommentItem> {
+    let (obj, bare_text): (Option<&serde_json::Map<String, Value>>, Option<String>) = match v {
+        Value::Object(m) => (Some(m), None),
+        Value::String(s) => (None, Some(s.clone())),
+        _ => return None,
+    };
+    let get = |keys: &[&str]| -> Option<&Value> { obj.and_then(|m| first_field(m, keys)) };
+    let id = opt_text(get(&["id", "commentId", "comment_id"]))
+        .or_else(|| map_key.map(|s| s.trim().to_string()).filter(|s| !s.is_empty()))
+        .unwrap_or_else(|| format!("c{}", seq));
+    let raw_key = opt_text(get(&["assetKey", "asset_key", "key", "asset", "target"])).unwrap_or_default();
+    let (asset_key, clip_from_key) = route_unit_key(&raw_key);
+    let clip = opt_text(get(&["clip", "clipName", "clip_name"])).or(clip_from_key);
+    let state = opt_text(get(&["state", "stateName"]));
+    let variant = opt_text(get(&["variant"]));
+    let text = opt_text(get(&["text", "comment", "body", "note", "message"]))
+        .or(bare_text)
+        .unwrap_or_default();
+    let raw_status = opt_text(get(&["status"])).unwrap_or_else(|| "open".to_string());
+    let status = match raw_status.to_ascii_lowercase().as_str() {
+        "resolved" | "closed" | "done" | "fixed" | "complete" | "completed" => "resolved".to_string(),
+        _ => "open".to_string(),
+    };
+    let created_at = get(&["created_at", "createdAt", "timestamp", "time", "created"])
+        .cloned()
+        .unwrap_or(Value::Null);
+    // Junk objects with neither text nor an asset reference are skipped.
+    if text.trim().is_empty() && asset_key.is_empty() {
+        return None;
+    }
+    Some(CommentItem {
+        id,
+        asset_key,
+        asset_name: String::new(),
+        clip,
+        state,
+        variant,
+        text,
+        status,
+        created_at,
+    })
+}
+
+/// Normalise the review-state `comments` collection against the current index.
+/// Accepts `state.comments` as an array of comment objects or as a map `id -> object`
+/// (also `state.review.comments`); missing/corrupt data yields an empty feed.
+pub fn collect_comments(state: &Value, index: &IndexResponse) -> CommentsFeed {
+    let mut raw: Vec<CommentItem> = Vec::new();
+    if let Some(root) = state.as_object() {
+        let mut collections: Vec<&Value> = Vec::new();
+        if let Some(c) = root.get("comments") {
+            collections.push(c);
+        }
+        if let Some(c) = root.get("review").and_then(|r| r.get("comments")) {
+            collections.push(c);
+        }
+        let mut seq = 0usize;
+        for coll in collections {
+            match coll {
+                Value::Array(arr) => {
+                    for v in arr {
+                        seq += 1;
+                        // Array entries must be comment objects; stray strings/numbers are ignored.
+                        if v.is_object() {
+                            if let Some(c) = normalize_comment(v, None, seq) {
+                                raw.push(c);
+                            }
+                        }
+                    }
+                }
+                Value::Object(map) => {
+                    for (k, v) in map {
+                        seq += 1;
+                        if let Some(c) = normalize_comment(v, Some(k), seq) {
+                            raw.push(c);
+                        }
+                    }
+                }
+                _ => {}
+            }
+        }
+    }
+    // De-duplicate by id (first occurrence wins).
+    let mut seen_ids: Vec<String> = Vec::new();
+    raw.retain(|c| {
+        if seen_ids.iter().any(|id| id == &c.id) {
+            false
+        } else {
+            seen_ids.push(c.id.clone());
+            true
+        }
+    });
+
+    // Resolve display names from the index (assets and audio items).
+    let mut names: HashMap<&str, &str> = HashMap::new();
+    for a in &index.assets {
+        names.insert(a.key.as_str(), a.name.as_str());
+    }
+    for a in &index.audio {
+        names.insert(a.key.as_str(), a.name.as_str());
+    }
+    for c in raw.iter_mut() {
+        c.asset_name = names.get(c.asset_key.as_str()).map(|s| s.to_string()).unwrap_or_default();
+    }
+
+    let sort_key = |c: &CommentItem| (created_at_ms(&c.created_at), c.id.clone());
+    let mut keyed: Vec<(Option<u64>, String, CommentItem)> = raw
+        .into_iter()
+        .map(|c| {
+            let ms = created_at_ms(&c.created_at);
+            (ms, sort_key(&c).1, c)
+        })
+        .collect();
+    keyed.sort_by(|a, b| {
+        let ord = match (a.0, b.0) {
+            (Some(x), Some(y)) => x.cmp(&y),
+            (Some(_), None) => std::cmp::Ordering::Less,
+            (None, Some(_)) => std::cmp::Ordering::Greater,
+            (None, None) => std::cmp::Ordering::Equal,
+        };
+        ord.then_with(|| a.1.cmp(&b.1))
+    });
+    let mut open: Vec<CommentItem> = Vec::new();
+    let mut resolved: Vec<CommentItem> = Vec::new();
+    for (_, _, c) in keyed {
+        if c.status == "resolved" {
+            resolved.push(c);
+        } else {
+            open.push(c);
+        }
+    }
+    CommentsFeed {
+        count_open: open.len(),
+        count_resolved: resolved.len(),
+        open,
+        resolved,
+    }
+}
+
+fn render_comment_list(out: &mut String, header: &str, comments: &[CommentItem]) {
+    out.push_str(&format!("### {} ({})\n\n", header, comments.len()));
+    if comments.is_empty() {
+        out.push_str("_None._\n\n");
+        return;
+    }
+    for c in comments {
+        let title = if c.asset_name.is_empty() {
+            format!("Comment `{}` — `{}`", c.id, c.asset_key)
+        } else {
+            format!("Comment `{}` — {} (`{}`)", c.id, c.asset_name, c.asset_key)
+        };
+        out.push_str(&format!("#### {}\n\n", one_line(&title)));
+        let mut ctx: Vec<String> = Vec::new();
+        if let Some(st) = &c.state {
+            ctx.push(format!("state `{}`", st));
+        }
+        if let Some(v) = &c.variant {
+            ctx.push(format!("variant `{}`", v));
+        }
+        if let Some(clip) = &c.clip {
+            ctx.push(format!("clip `{}`", clip));
+        }
+        if !ctx.is_empty() {
+            out.push_str(&format!("- Context: {}\n", ctx.join(", ")));
+        }
+        if !c.created_at.is_null() {
+            out.push_str(&format!("- Created: {}\n", one_line(&value_to_short_string(&c.created_at))));
+        }
+        out.push_str(&format!("- Status: {}\n", c.status));
+        out.push_str(&format!("- ID: `{}`\n", c.id));
+        if c.text.trim().is_empty() {
+            out.push_str("- Text: _(empty)_\n");
+        } else {
+            out.push_str("- Text:\n");
+            for line in c.text.lines() {
+                out.push_str(&format!("  > {}\n", line.trim_end()));
+            }
+        }
+        out.push('\n');
+    }
+}
+
+fn render_comments_section(feed: &CommentsFeed) -> String {
+    let mut out = String::new();
+    out.push_str("## Comments\n\n");
+    if feed.open.is_empty() && feed.resolved.is_empty() {
+        out.push_str("_No review comments saved yet._\n\n");
+        return out;
+    }
+    render_comment_list(&mut out, "Open comments", &feed.open);
+    render_comment_list(&mut out, "Resolved comments", &feed.resolved);
     out
 }
 
@@ -960,5 +1281,143 @@ mod tests {
         assert!(!stable.flags.contains(&"c".to_string()));
         assert_eq!(review.get("f2-world-b/well").and_then(|i| i.viewed), Some(true));
         assert!(!review.contains_key("x"));
+    }
+
+    #[test]
+    fn comments_normalization_array_and_map_shapes() {
+        let index = fixture_index();
+        // Array shape (what the web UI saves), incl. unit-prefixed keys and audio items.
+        let state = json!({
+            "comments": [
+                {"id": "c1", "assetKey": "a1-homes/stable", "state": "intact", "variant": "lod0", "text": "Roof clips through wall", "status": "open", "created_at": 1_798_467_599_000u64},
+                {"id": "c2", "assetKey": "anim:f2-world-b/well:spin", "clip": "spin", "text": "Hand clip marks", "status": "resolved", "created_at": "2026-12-28T10:00:00Z"},
+                "bad entry",
+                42,
+                {"id": "c3", "assetKey": "audio:air_burst", "text": "Too loud", "created_at": 1_798_467_600_000u64}
+            ]
+        });
+        let feed = collect_comments(&state, &index);
+        assert_eq!((feed.count_open, feed.count_resolved), (2, 1));
+        let c1 = &feed.open[0];
+        assert_eq!(c1.id, "c1");
+        assert_eq!(c1.asset_key, "a1-homes/stable");
+        assert_eq!(c1.asset_name, "Timber-framed stable");
+        assert_eq!(c1.state.as_deref(), Some("intact"));
+        assert_eq!(c1.variant.as_deref(), Some("lod0"));
+        assert_eq!(c1.clip, None);
+        assert_eq!(c1.text, "Roof clips through wall");
+        assert_eq!(c1.status, "open");
+        assert_eq!(c1.created_at, json!(1_798_467_599_000u64));
+        let c3 = &feed.open[1];
+        assert_eq!(c3.asset_key, "audio:air_burst");
+        assert_eq!(c3.asset_name, "air_burst.wav");
+        assert_eq!(c3.status, "open"); // missing status defaults to open
+        let c2 = &feed.resolved[0];
+        assert_eq!(c2.id, "c2");
+        assert_eq!(c2.asset_key, "f2-world-b/well");
+        assert_eq!(c2.asset_name, "Well");
+        assert_eq!(c2.clip.as_deref(), Some("spin"));
+        assert_eq!(c2.status, "resolved");
+
+        // Serialised JSON uses the documented camelCase names.
+        let feed_json = serde_json::to_value(&feed).unwrap();
+        assert_eq!(feed_json["count_open"], 2);
+        assert_eq!(feed_json["count_resolved"], 1);
+        assert_eq!(feed_json["open"][0]["assetKey"], "a1-homes/stable");
+        assert_eq!(feed_json["open"][0]["assetName"], "Timber-framed stable");
+        assert_eq!(feed_json["open"][0]["created_at"], 1_798_467_599_000u64);
+        assert_eq!(feed_json["resolved"][0]["clip"], "spin");
+
+        // Map shape: id -> object; ids fall back to the map key, status defaults to open.
+        let map_state = json!({
+            "comments": {
+                "m1": {"assetKey": "f2-world-b/well", "text": "Older note", "status": "resolved", "created_at": 100},
+                "m2": {"id": "custom-id", "asset_key": "a1-homes/stable", "comment": "No status field", "createdAt": "2026-12-28T09:00:00Z"},
+                "m3": {"key": "unknown/thing", "body": "No index match"},
+                "m4": "bare string comment"
+            }
+        });
+        let feed = collect_comments(&map_state, &index);
+        assert_eq!((feed.count_open, feed.count_resolved), (3, 1));
+        assert_eq!(feed.resolved[0].id, "m1");
+        assert_eq!(feed.resolved[0].asset_name, "Well");
+        assert_eq!(feed.resolved[0].text, "Older note");
+        assert_eq!(feed.open[0].id, "custom-id");
+        assert_eq!(feed.open[0].text, "No status field");
+        assert_eq!(feed.open[0].asset_key, "a1-homes/stable");
+        assert_eq!(feed.open[1].id, "m3");
+        assert_eq!(feed.open[1].asset_name, "");
+        assert_eq!(feed.open[1].text, "No index match");
+        assert_eq!(feed.open[2].id, "m4");
+        assert_eq!(feed.open[2].text, "bare string comment");
+
+        // Missing / corrupt shapes never panic.
+        for s in [
+            json!({}),
+            json!({"comments": null}),
+            json!({"comments": "oops"}),
+            json!({"comments": [1, null, {}, {"id": 5}]}),
+            json!({"comments": {"x": 3}}),
+            json!(null),
+        ] {
+            let f = collect_comments(&s, &index);
+            assert!(f.count_open + f.count_resolved <= 1);
+        }
+
+        // ?status filtering applied to a clone.
+        let f = collect_comments(&state, &index).filtered(Some("open"));
+        assert_eq!((f.count_open, f.count_resolved, f.resolved.len()), (2, 0, 0));
+        let f = collect_comments(&state, &index).filtered(Some("resolved"));
+        assert_eq!((f.count_open, f.count_resolved, f.open.len()), (0, 1, 0));
+        let f = collect_comments(&state, &index).filtered(Some("all"));
+        assert_eq!((f.count_open, f.count_resolved), (2, 1));
+        let f = collect_comments(&state, &index).filtered(Some("bogus"));
+        assert_eq!((f.count_open, f.count_resolved), (2, 1));
+    }
+
+    #[test]
+    fn export_places_comments_section_before_progress_and_notes() {
+        let index = fixture_index();
+        let state = json!({
+            "comments": [
+                {"id": "c-open", "assetKey": "a1-homes/stable", "state": "intact", "variant": "lod0", "clip": "alpha", "text": "Wall clips\nsecond line", "status": "open", "created_at": 1_798_467_599_000u64},
+                {"id": "c-res", "assetKey": "f2-world-b/well", "text": "Fixed", "status": "resolved", "created_at": 1_798_467_500_000u64}
+            ],
+            "status": {"a1-homes/stable": "needs_fix"},
+            "notes": {"a1-homes/stable": "Check roof"}
+        });
+        let md = export_markdown(&index, &state);
+        let comments_pos = md.find("## Comments").expect("comments heading");
+        let progress_pos = md.find("## Progress").expect("progress heading");
+        let buildings_pos = md.find("## Buildings").expect("buildings heading");
+        assert!(comments_pos < progress_pos && progress_pos < buildings_pos, "section order");
+        let open_pos = md.find("### Open comments (1)").expect("open heading");
+        let resolved_pos = md.find("### Resolved comments (1)").expect("resolved heading");
+        assert!(comments_pos < open_pos && open_pos < resolved_pos, "open before resolved");
+        assert!(md.contains("#### Comment `c-open` — Timber-framed stable (`a1-homes/stable`)"));
+        assert!(md.contains("- Context: state `intact`, variant `lod0`, clip `alpha`"));
+        assert!(md.contains("- Created: 1798467599000"));
+        assert!(md.contains("- Status: open"));
+        assert!(md.contains("- ID: `c-open`"));
+        assert!(md.contains("  > Wall clips"));
+        assert!(md.contains("  > second line"));
+        assert!(md.contains("#### Comment `c-res` — Well (`f2-world-b/well`)"));
+        assert!(md.contains("- Status: resolved"));
+        assert!(md.contains("- ID: `c-res`"));
+        // Following sections still work.
+        assert!(md.contains("- Status: needs_fix"));
+        assert!(md.contains("  > Check roof"));
+        // Open comment text appears before resolved comment text.
+        assert!(md.find("c-open").unwrap() < md.find("c-res").unwrap());
+        // Placeholder when no comments / corrupt comments.
+        for s in [json!({}), json!({"comments": "corrupt"}), json!({"comments": []})] {
+            let md2 = export_markdown(&index, &s);
+            assert!(md2.contains("## Comments\n\n_No review comments saved yet._"));
+            assert!(md2.find("## Comments").unwrap() < md2.find("## Progress").unwrap());
+        }
+        // Empty open group but resolved present.
+        let md3 = export_markdown(&index, &json!({"comments": [{"id": "r", "assetKey": "f2-world-b/well", "text": "Done", "status": "resolved"}]}));
+        assert!(md3.contains("### Open comments (0)\n\n_None._"));
+        assert!(md3.contains("### Resolved comments (1)"));
     }
 }

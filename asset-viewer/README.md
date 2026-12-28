@@ -29,6 +29,14 @@ editing the web frontend).
   `localStorage`. A Markdown report can be exported (client-side download, plus `GET /api/export`).
 - **Audio** — base SFX from `aether/assets/packs/audio` and `structure_*` WAVs from the
   `pass2/transition-audio` worktree, with HTTP Range support for seeking.
+- **Works with any 3D project** — point `--root` at a folder without an Aether layout (or pass
+  `--generic` on an Aether root) and every `.glb`/`.gltf` found is grouped into assets
+  (`generic/<folder>`), with metadata, previews and renders picked up from sibling files
+  ([details](#other-3d-projects-generic-mode)).
+- **Agent-readable review feed** — review comments saved by the web UI are exposed as normalised
+  JSON (`GET /api/comments`) and as the first section of the Markdown export (`GET /api/export`), so
+  an assistant can read open feedback directly from the state file or over HTTP
+  ([details](#agent-workflow--comments)).
 - **Cross-platform** — one codebase for Windows and Linux (macOS works too); no shell scripts needed
   at runtime.
 
@@ -87,7 +95,7 @@ from its `.git` file/dir + `HEAD`.
 
 ```
 asset-viewer [--root <path>]... [--all-worktrees] [--port <u16>] [--host <ip>]
-             [--state <path>] [--no-open]
+             [--state <path>] [--generic] [--no-open]
 ```
 
 | Flag | Meaning |
@@ -97,6 +105,7 @@ asset-viewer [--root <path>]... [--all-worktrees] [--port <u16>] [--host <ip>]
 | `--port <u16>` | Port to listen on (default `4173`). If busy, the next 20 ports are tried, then an OS-assigned port. |
 | `--host <ip>` | Address to bind (default `127.0.0.1`). Use `0.0.0.0` to expose on the LAN. |
 | `--state <path>` | State file. Falls back to `$ASSET_VIEWER_STATE`, then `./asset-viewer-state.json` (relative to cwd). |
+| `--generic` | Also scan non-Aether `.glb`/`.gltf` files under Aether roots as `generic/<folder>` assets. Roots without an Aether layout are scanned generically automatically, so the flag is optional for non-Aether projects. |
 | `--no-open` | Do not launch the browser (`xdg-open` / `open` / `cmd /C start`). |
 | `-h, --help`, `-V, --version` | Usage / version. |
 
@@ -106,9 +115,11 @@ asset-viewer [--root <path>]... [--all-worktrees] [--port <u16>] [--host <ip>]
 - Writes are atomic (temp file in the same directory + rename); parent folders are created on
   demand. A missing or corrupt state file is treated as `{}` — it never crashes the server.
 - The web UI's state shape is `{ "viewed": {key: true}, "status": {key: "approved"|"needs_fix"},
-  "notes": {key: "text"}, "updated_at": <ms> }`, where `viewed` keys are `asset:<key>` for whole
-  assets/audio and `anim:<assetKey>:<clip>` for clips. `POST /api/state` accepts any JSON object up
-  to 5 MB.
+  "notes": {key: "text"}, "comments": [...], "updated_at": <ms> }`, where `viewed` keys are
+  `asset:<key>` for whole assets/audio and `anim:<assetKey>:<clip>` for clips. `comments` holds
+  review comments — either an array of comment objects or a map `id -> object` (both accepted by
+  `/api/comments` and `/api/export`). `POST /api/state` accepts any JSON object up to 5 MB and
+  preserves extra fields such as `comments` verbatim.
 
 ## HTTP API
 
@@ -119,7 +130,8 @@ asset-viewer [--root <path>]... [--all-worktrees] [--port <u16>] [--host <ip>]
 | `POST /api/reindex` | Rescan stored roots (in a blocking worker) and return the new index. |
 | `GET /api/state` | Saved review state (`{}` when absent/corrupt). |
 | `POST /api/state` | Save a JSON object atomically; returns `{"ok":true}`. |
-| `GET /api/export` | Markdown report built from the saved state + index (notes, status, viewed/clip progress). |
+| `GET /api/comments` | Normalised review comments from the saved state: `{open: [...], resolved: [...], count_open, count_resolved}`. Optional `?status=open` / `?status=resolved` / `?status=all` filters the arrays. Each item: `id, assetKey, assetName, clip, state, variant, text, status, created_at`. |
+| `GET /api/export` | Markdown report built from the saved state + index: **Comments** section first (open, then resolved), then progress, notes/status/viewed and clip progress. |
 | `GET /files/{root_id}/{*rel}` | Raw file from root `root_id`. Rejects `..`, absolute paths and symlink escapes; sends `Cache-Control: no-store`, correct MIME types, and single-request HTTP `Range` (206/416) for audio/GLB/etc. |
 
 ## How auto-scraping works
@@ -227,6 +239,113 @@ there.
 
 (`clips` = sum over assets of unique clip names; `clips_total_entries` = sum of animation entries
 over all GLB files. Icons/portraits have `states: []`, `default_state: ""`.)
+
+## Other 3D projects (generic mode)
+
+The viewer is not tied to Aether. Point it at any folder:
+
+```bash
+asset-viewer --root /path/to/any/project --no-open
+# or
+cargo run --release -- --root /path/to/any/project --no-open --port 4180
+```
+
+If the root has **no Aether layout** (no `aether/assets` and no `assets/models` directory), the
+generic scanner runs automatically. On an Aether root, pass `--generic` to *also* index stray
+`.glb`/`.gltf` files that the Aether scan does not own (files/directories already handled by the
+Aether scan — `aether/assets/models`, `assets/models`, `aether/assets/packs` — are skipped, so no
+asset is listed twice).
+
+**What gets scanned.** Every `.glb` and `.gltf` under the root, recursively, skipping `.git`,
+`node_modules`, `target`, `.godot`, `dist`, `build`, `iron_aether_swarm_pack`, hidden directories,
+`assets/fresh untouched assets`, `assets/engines`, `asset-viewer/web/vendor`, symlinked
+directories/files, and intermediate files (`tmp_*`, `*_raw.glb`).
+
+**Grouping, ids and keys.**
+
+- All models in the **same folder** form one asset. `asset id` = folder name; `key` =
+  `generic/<folder path relative to the root>` (e.g. `characters/hero/hero.glb` →
+  `generic/characters/hero`, id `hero`).
+- Models **directly in the root** are grouped by file stem without a trailing `_lodN`
+  (`hero.glb` + `hero_lod1.glb` → `generic/hero`).
+- `pair` is always `generic`, so generic keys can never collide with Aether keys
+  (`a1-homes/…`, `base/…`, …). Canonical de-duplication and `all_roots` still apply when several
+  roots contain the same relative folder (e.g. `--root projA --root projB`): the newest copy wins,
+  the other root labels are listed in `all_roots`.
+- **Category** is inferred from the folder path components: `chars`/`characters`/`character` →
+  `character`; `buildings`/`building` → `building`; `props`/`prop` → `prop`;
+  `env`/`environment`/`world` → `world`; `sky` → `sky`; `water` → `water`;
+  `animation`/`animations`/`anim` → `animation`; anything else → `asset`. The category drives the
+  web UI's tabs/filters.
+
+**States and variants.** The Aether filename rules are reused against the asset id (folder name):
+
+| Filename | State | Variant |
+| :--- | :--- | :--- |
+| `hero.glb` (plain `<name>.glb`) | `default` | `lod0` |
+| `hero_lod1.glb` | `default` | `lod1` |
+| `hero_attack.glb` / `hero_attack_lod0.glb` | `attack` | `lod0` |
+| `hero_run_lod2.glb` | `run` | `lod2` |
+| `hero_limbs.glb` / `hero_dismembered.glb` | `default` | `limbs` / `dismembered` |
+| unrelated `villain.glb` in the folder | `villain` | `lod0` |
+
+Files with no explicit variant token are treated as `lod0`; `_raw` files are ignored.
+
+**Metadata, previews, renders.** A sibling `<id>.json`, `metadata.json` or `asset.json` in the
+folder is parsed into `metadata` (name/kind/placement summary as usual). Sibling `.png`/`.jpg`/
+`.jpeg`/`.webp` files in the folder become `previews`; images in a sibling `renders/` folder become
+`renders`. `docs` and `builders` stay empty. `.gltf` files are parsed from their JSON (header
+analysis works best-effort; broken files keep an `error` field and never crash the index). Audio is
+only picked up from the Aether `aether/assets/packs/audio` path.
+
+## Agent workflow / comments
+
+Reviewers can leave comments in the web UI; they are stored inside the same review state file
+(`--state`, default `./asset-viewer-state.json`) under `comments`, alongside `viewed`, `status` and
+`notes`. A coding agent can read that feedback in three equivalent ways:
+
+1. **Read the state file directly** — the JSON file is written atomically, so it is always a
+   complete document. `comments` is either an array of comment objects or a map `id -> object`;
+   entries look like:
+
+   ```json
+   {
+     "id": "c-1798467599",
+     "assetKey": "a1-homes/stable",
+     "clip": "idle",
+     "state": "intact",
+     "variant": "lod0",
+     "text": "Roof clips through the wall on the +Z side",
+     "status": "open",
+     "created_at": 1798467599000
+   }
+   ```
+
+   `clip`, `state` and `variant` are optional context; `status` is `"open"` or `"resolved"`.
+
+2. **`GET /api/comments`** — normalised JSON with asset names looked up from the index:
+
+   ```bash
+   curl -s http://127.0.0.1:4173/api/comments            # all comments
+   curl -s 'http://127.0.0.1:4173/api/comments?status=open'   # only open ones
+   ```
+
+   Response: `{"open":[...],"resolved":[...],"count_open":N,"count_resolved":M}`. With
+   `?status=open` the `resolved` array is emptied (and `count_resolved` becomes 0); with
+   `?status=resolved` the `open` array is emptied; `?status=all` (or no query) returns both. Each
+   item has `id, assetKey, assetName, clip, state, variant, text, status, created_at`.
+
+3. **`GET /api/export`** — Markdown report with a `## Comments` section at the top: all open
+   comments first (id, asset name/key, state/variant/clip context, created time, text), then
+   resolved comments, followed by the existing progress, notes, status and viewed/clip sections.
+
+```bash
+curl -s http://127.0.0.1:4173/api/export -o review-report.md
+```
+
+The state file path is printed at startup (`State file: …`). Missing, empty or corrupt comments
+data is treated as "no comments" — the API and export never fail because of it. Comments are saved
+verbatim by `POST /api/state` together with the rest of the review state.
 
 ## Frontend keyboard shortcuts
 

@@ -235,6 +235,20 @@ const D = {
   animBar: $('#anim-bar'),
   renders: $('#renders-strip'),
   inspector: $('#inspector'),
+  inspectorMain: $('#inspector-main'),
+  copyMd: $('#btn-copy-md'),
+  copyJson: $('#btn-copy-json'),
+  copyFeedback: $('#copy-feedback'),
+  filterComments: $('#filter-comments'),
+  filterCount: $('#filter-count'),
+  commentsBtn: $('#btn-comments'),
+  commentsCount: $('#comments-count'),
+  commentsPanel: $('#comments-panel'),
+  commentsTabs: $('#comments-tabs'),
+  commentsList: $('#comments-list'),
+  commentsClose: $('#comments-close'),
+  commentsPanelCount: $('#comments-panel-count'),
+  copyOpenComments: $('#btn-copy-open-comments'),
   lightbox: $('#lightbox'),
   lbImg: $('#lightbox-img'),
   lbLabel: $('#lightbox-label'),
@@ -255,9 +269,9 @@ const D = {
 let indexData = { generated_at: null, roots: [], stats: {}, assets: [], audio: [] };
 let indexLoaded = false;
 let indexError = '';
-let reviewState = { viewed: {}, status: {}, notes: {}, updated_at: 0 };
+let reviewState = { viewed: {}, status: {}, notes: {}, comments: [], updated_at: 0 };
 
-const filters = { search: '', category: 'all', unviewedOnly: false, flaggedOnly: false, pair: '' };
+const filters = { search: '', category: 'all', unviewedOnly: false, flaggedOnly: false, hasComments: false, pair: '' };
 
 let selection = null; // { type: 'asset'|'audio', key, item }
 let visibleItems = []; // [{ type, key, item }]
@@ -323,6 +337,9 @@ let refreshQueued = false;
 let listRefreshScheduled = false;
 let idleWaiters = [];
 let saveCtl = { timer: 0, inFlight: false, dirty: false, retry: 0, lastError: null };
+let commentsPanelOpen = false;
+let commentsFilter = 'open';
+let highlightCommentId = null;
 
 const clipsCache = new WeakMap();
 const searchCache = new WeakMap();
@@ -571,6 +588,60 @@ function itemSig(sel) {
 /* Review state persistence                                               */
 /* ====================================================================== */
 
+function uidComment() {
+  return 'c-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7);
+}
+
+function normalizeComment(raw) {
+  if (!raw || typeof raw !== 'object') return null;
+  const assetKey = raw.assetKey != null ? String(raw.assetKey) : '';
+  const text = raw.text != null ? String(raw.text) : '';
+  if (!assetKey || !text) return null;
+  const strOrNull = (v) => (typeof v === 'string' && v !== '' ? v : null);
+  return {
+    id: raw.id != null && raw.id !== '' ? String(raw.id) : uidComment(),
+    assetKey,
+    clip: strOrNull(raw.clip),
+    state: strOrNull(raw.state),
+    variant: strOrNull(raw.variant),
+    text,
+    status: raw.status === 'resolved' ? 'resolved' : 'open',
+    created_at: typeof raw.created_at === 'number' && isFinite(raw.created_at) ? raw.created_at : Date.now(),
+  };
+}
+
+function allComments() { return Array.isArray(reviewState.comments) ? reviewState.comments : []; }
+function openCommentsCount() { let n = 0; for (const c of allComments()) if (c.status !== 'resolved') n++; return n; }
+function openCommentsFor(assetKey) { let n = 0; for (const c of allComments()) if (c.assetKey === assetKey && c.status !== 'resolved') n++; return n; }
+function anyCommentsFor(assetKey) { let n = 0; for (const c of allComments()) if (c.assetKey === assetKey) n++; return n; }
+
+function fmtWhen(ms) {
+  if (typeof ms !== 'number' || !isFinite(ms)) return '—';
+  const d = new Date(ms);
+  if (isNaN(d.getTime())) return '—';
+  const now = new Date();
+  if (d.toDateString() === now.toDateString()) return hhmmss(d);
+  return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())} ${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+}
+
+function stateLabelFor(item, state) {
+  if (!state) return state || '';
+  if (item && Array.isArray(item.states)) {
+    const st = item.states.find((x) => x.state === state);
+    if (st) return st.label || st.state;
+  }
+  return state;
+}
+
+function commentCtxLabels(c, item, withAsset) {
+  const out = [];
+  if (withAsset) out.push(c.assetKey);
+  if (c.state) out.push(stateLabelFor(item, c.state));
+  if (c.variant) out.push(variantLabel({ variant: c.variant }));
+  if (c.clip) out.push(c.clip);
+  return out;
+}
+
 async function loadReviewState() {
   let loaded = null;
   let fromBackend = false;
@@ -589,10 +660,10 @@ async function loadReviewState() {
     if (raw) local = JSON.parse(raw);
   } catch (e) { local = null; }
 
-  const isEmptyState = (s) => !s || typeof s !== 'object' || ((!s.viewed || !Object.keys(s.viewed).length) && (!s.status || !Object.keys(s.status).length) && (!s.notes || !Object.keys(s.notes).length));
+  const isEmptyState = (s) => !s || typeof s !== 'object' || ((!s.viewed || !Object.keys(s.viewed).length) && (!s.status || !Object.keys(s.status).length) && (!s.notes || !Object.keys(s.notes).length) && !(Array.isArray(s.comments) && s.comments.length));
   if ((!fromBackend || isEmptyState(loaded)) && local && typeof local === 'object' && !isEmptyState(local)) loaded = local;
 
-  const next = { viewed: {}, status: {}, notes: {}, updated_at: 0 };
+  const next = { viewed: {}, status: {}, notes: {}, comments: [], updated_at: 0 };
   if (loaded && typeof loaded === 'object') {
     if (loaded.viewed && typeof loaded.viewed === 'object') {
       for (const k of Object.keys(loaded.viewed)) if (loaded.viewed[k]) next.viewed[k] = true;
@@ -604,6 +675,11 @@ async function loadReviewState() {
     }
     if (loaded.notes && typeof loaded.notes === 'object') {
       for (const k of Object.keys(loaded.notes)) if (typeof loaded.notes[k] === 'string' && loaded.notes[k] !== '') next.notes[k] = loaded.notes[k];
+    }
+    const rawComments = Array.isArray(loaded.comments) ? loaded.comments : (loaded.comments && typeof loaded.comments === 'object' ? Object.values(loaded.comments) : []);
+    for (const c of rawComments) {
+      const nc = normalizeComment(c);
+      if (nc) next.comments.push(nc);
     }
     next.updated_at = typeof loaded.updated_at === 'number' ? loaded.updated_at : 0;
   }
@@ -667,9 +743,11 @@ function afterReviewChange(key) {
   renderProgress();
   updateHeaderStatus();
   updateAnimBarDynamic();
-  if (inspUI && selection && selection.key === key) updateInspectorDynamic();
+  if (inspUI && selection && selection.key === key) { updateInspectorDynamic(); renderCommentList(); }
+  updateCommentsBadge();
+  if (commentsPanelOpen) renderCommentsPanel();
   if (key) {
-    if (filters.unviewedOnly || filters.flaggedOnly) scheduleListRefresh();
+    if (filters.unviewedOnly || filters.flaggedOnly || filters.hasComments) scheduleListRefresh();
     else {
       const row = rowEls.get(key);
       const entry = visibleItems.find((e) => e.key === key);
@@ -838,6 +916,8 @@ function renderProgress() {
   add('ps-viewed', 'Viewed', `${s.assetsViewed}/${s.assetsTotal}`);
   D.progress.appendChild(el('span', { class: 'ps-sep', text: '·' }));
   add('ps-reviewed', 'Reviewed', `${s.reviewed}/${s.assetsTotal}`);
+  D.progress.appendChild(el('span', { class: 'ps-sep', text: '·' }));
+  add('ps-comments', 'Open comments', String(openCommentsCount()));
   if (s.audioTotal > 0) {
     D.progress.appendChild(el('span', { class: 'ps-sep', text: '·' }));
     add('ps-audio', 'Audio', `${s.audioViewed}/${s.audioTotal}`);
@@ -879,6 +959,7 @@ function itemMatches(type, item) {
     const st = reviewState.status[item.key];
     if (st !== 'needs_fix' && st !== 'approved') return false;
   }
+  if (f.hasComments && anyCommentsFor(item.key) === 0) return false;
   if (f.search) {
     const hay = searchTextFor(type, item);
     const terms = f.search.toLowerCase().split(/\s+/).filter(Boolean);
@@ -948,6 +1029,8 @@ function updateRowState(row, entry) {
   if (st === 'needs_fix') badgesEl.appendChild(el('span', { class: 'badge badge-fix', text: 'Fix', title: 'Needs Fix' }));
   else if (st === 'approved') badgesEl.appendChild(el('span', { class: 'badge badge-ok', text: 'OK', title: 'Approved' }));
   if (reviewState.notes[item.key]) badgesEl.appendChild(el('span', { class: 'badge badge-soft', text: 'Note', title: 'Has review note' }));
+  const oc = openCommentsFor(item.key);
+  if (oc > 0) badgesEl.appendChild(el('span', { class: 'badge badge-comment', text: String(oc), title: `${oc} open comment${oc === 1 ? '' : 's'}` }));
 }
 
 function renderList() {
@@ -969,7 +1052,9 @@ function renderList() {
   }
   D.list.appendChild(frag);
   D.list.scrollTop = prevScroll;
-  D.count.textContent = `showing ${fmtInt(visibleItems.length)} of ${fmtInt(totalItems())}`;
+  const visN = visibleItems.length, totN = totalItems();
+  D.count.textContent = visN === totN ? `${fmtInt(visN)} assets` : `${fmtInt(visN)} of ${fmtInt(totN)} assets`;
+  updateFilterBadge();
   markActiveRow(false);
 }
 
@@ -980,6 +1065,20 @@ function scheduleListRefresh() {
     listRefreshScheduled = false;
     renderList();
   });
+}
+
+function updateFilterBadge() {
+  const n = (filters.unviewedOnly ? 1 : 0) + (filters.flaggedOnly ? 1 : 0) + (filters.hasComments ? 1 : 0) + (filters.pair ? 1 : 0);
+  if (D.filterCount) D.filterCount.textContent = n ? `${n} active` : '';
+}
+
+function updateCommentsBadge() {
+  const n = openCommentsCount();
+  if (D.commentsCount) D.commentsCount.textContent = `${n} open`;
+  if (D.commentsBtn) {
+    D.commentsBtn.classList.toggle('has-open', n > 0);
+    D.commentsBtn.title = n > 0 ? `${n} open comment${n === 1 ? '' : 's'} across the index (C)` : 'Open all comments (C)';
+  }
 }
 
 function markActiveRow(scroll) {
@@ -1002,11 +1101,12 @@ function stepSelection(delta) {
   if (i < 0) i = delta > 0 ? -1 : 0;
   i = Math.min(Math.max(i + delta, 0), visibleItems.length - 1);
   const entry = visibleItems[i];
-  if (entry) selectAsset(entry.key);
+  if (entry) { highlightCommentId = null; selectAsset(entry.key); }
 }
 
 function afterIndexLoaded() {
   if (filters.pair && !indexData.assets.some((a) => a.pair === filters.pair)) filters.pair = '';
+  updateCommentsBadge();
   const counts = tabCounts();
   if (!(filters.category in counts) || (filters.category !== 'all' && !counts[filters.category])) filters.category = 'all';
   renderLiveStats();
@@ -1042,7 +1142,7 @@ function initThree() {
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x12151b);
+    scene.background = new THREE.Color(0xf2f3f5);
 
     const camera = new THREE.PerspectiveCamera(40, 1, 0.01, 5000);
     camera.position.set(3, 2, 4);
@@ -1193,7 +1293,7 @@ function buildGridForBox(box) {
   let gridSize = Math.pow(1.5, Math.ceil(Math.log(span * 2.4) / Math.log(1.5)));
   if (!isFinite(gridSize)) gridSize = 10;
   gridSize = Math.min(Math.max(gridSize, 2), 4000);
-  const grid = new THREE.GridHelper(gridSize, 24, 0x4a6386, 0x243043);
+  const grid = new THREE.GridHelper(gridSize, 24, 0xb9bcc4, 0xdfe2e8);
   grid.position.set(center.x, box.min.y, center.z);
   grid.material.transparent = true;
   grid.material.opacity = 0.8;
@@ -1333,6 +1433,7 @@ function failModelLoad(msg) {
   buildAnimBar();
   renderToolbar();
   renderLodCard();
+  updateCommentContext();
   setReady('error');
 }
 
@@ -1353,6 +1454,7 @@ function loadCurrentFile() {
   const token = viewer.loadToken;
   viewer.status = 'loading';
   viewer.error = null;
+  updateCommentContext();
   resizeRenderer();
   buildAnimBar();
   renderToolbar();
@@ -1461,6 +1563,7 @@ function onModelLoaded(gltf, file) {
   gl.needsRender = true;
   renderToolbar();
   renderLodCard();
+  updateCommentContext();
   setReady('model');
 }
 
@@ -1515,6 +1618,7 @@ function activateClip(name, opts) {
   gl.needsRender = true;
   updateAnimBarDynamic();
   updateTransportProgress();
+  updateCommentContext();
   return true;
 }
 
@@ -1610,15 +1714,16 @@ function renderAssetHeader() {
   D.header.appendChild(el('h2', { class: 'ah-title', text: item.name || item.id || item.key || '(unnamed)' }));
   const meta = el('div', { class: 'ah-meta' });
   const sep = () => el('span', { class: 'ah-sep', text: '·' });
-  meta.appendChild(el('span', { class: 'ah-id mono', text: item.id || item.key }));
   if (type === 'audio') {
-    meta.appendChild(sep());
     meta.appendChild(el('span', { class: 'badge badge-audio', text: 'Audio' }));
-    if (item.group) { meta.appendChild(sep()); meta.appendChild(el('span', { text: item.group })); }
-  } else {
-    if (item.pair) { meta.appendChild(sep()); meta.appendChild(el('span', { class: 'ah-pair', text: item.pair })); }
+    if (item.group) { meta.appendChild(el('span', { class: 'ah-pair', text: item.group })); }
     meta.appendChild(sep());
+    meta.appendChild(el('span', { class: 'ah-id mono', text: item.key }));
+  } else {
     meta.appendChild(el('span', { class: 'badge badge-cat', text: CATEGORY_LABELS[item.category] || humanize(item.category || 'unknown') }));
+    if (item.pair) { meta.appendChild(el('span', { class: 'ah-pair', text: item.pair })); }
+    meta.appendChild(sep());
+    meta.appendChild(el('span', { class: 'ah-id mono', text: item.id || item.key }));
   }
   if (item.root_label) { meta.appendChild(sep()); meta.appendChild(el('span', { text: item.root_label })); }
   if (item.branch) { meta.appendChild(sep()); meta.appendChild(el('span', { class: 'ah-branch mono', text: item.branch })); }
@@ -1664,36 +1769,36 @@ function renderToolbar() {
   const busy = viewer.status === 'loading';
 
   if (states.length > 1) {
-    const group = el('div', { class: 'tb-group' }, el('span', { class: 'tb-label', text: 'State' }));
+    const seg = el('div', { class: 'seg-control', role: 'group', 'aria-label': 'State' });
     states.forEach((st, i) => {
-      group.appendChild(el('button', {
+      seg.appendChild(el('button', {
         type: 'button',
-        class: 'btn btn-chip' + (st.state === viewer.stateName ? ' is-active' : ''),
+        class: 'seg-btn' + (st.state === viewer.stateName ? ' is-active' : ''),
         disabled: busy,
         title: `State: ${st.label || st.state}${i < 9 ? ` (${i + 1})` : ''}`,
         text: st.label || st.state,
         onclick: () => selectState(st.state),
       }));
     });
-    bar.appendChild(group);
+    bar.appendChild(el('div', { class: 'tb-group' }, el('span', { class: 'tb-label', text: 'State' }), seg));
   }
 
   const curState = getGlbStateByName(asset, viewer.stateName);
   const files = curState ? glbFiles(curState) : [];
   if (files.length > 1) {
-    const group = el('div', { class: 'tb-group' }, el('span', { class: 'tb-label', text: 'Variant' }));
+    const seg = el('div', { class: 'seg-control', role: 'group', 'aria-label': 'Variant' });
     for (const f of files) {
       const active = (viewer.file && f.variant === viewer.file.variant) || (!viewer.file && f.variant === viewer.variant);
-      group.appendChild(el('button', {
+      seg.appendChild(el('button', {
         type: 'button',
-        class: 'btn btn-chip' + (active ? ' is-active' : ''),
+        class: 'seg-btn' + (active ? ' is-active' : ''),
         disabled: busy,
         title: `${variantLabel(f)}${typeof f.tris === 'number' ? ' · ' + fmtInt(f.tris) + ' tris' : ''}${f.url ? ' · ' + f.url : ''}`,
         text: variantLabel(f),
         onclick: () => selectVariant(f.variant),
       }));
     }
-    bar.appendChild(group);
+    bar.appendChild(el('div', { class: 'tb-group' }, el('span', { class: 'tb-label', text: 'Variant' }), seg));
   }
 
   const tools = el('div', { class: 'tb-view-tools' });
@@ -1703,14 +1808,14 @@ function renderToolbar() {
     const tris = typeof f.tris === 'number' ? f.tris : viewer.computedTris;
     if (typeof tris === 'number') bits.push(fmtInt(tris) + ' tris');
     if (viewer.status === 'loading') bits.push('loading…');
-    tools.appendChild(el('span', { class: 'tb-info mono', text: bits.join(' · '), title: bits.join(' · ') }));
+    tools.appendChild(el('span', { class: 'tb-info', text: bits.join(' · '), title: bits.join(' · ') }));
   }
   tools.appendChild(el('button', {
     type: 'button',
-    class: 'btn',
+    class: 'btn btn-quiet',
     text: 'Reset camera',
     disabled: !gl.ok || viewer.status !== 'ready',
-    title: 'Refit the camera to the model bounds (R is Refresh index)',
+    title: 'Refit the camera to the model bounds',
     onclick: resetCamera,
   }));
   const gridChk = el('input', { type: 'checkbox', checked: gl.gridVisible });
@@ -1750,9 +1855,9 @@ function buildAnimBar() {
     return;
   }
 
-  const prevBtn = el('button', { type: 'button', class: 'btn btn-sm', title: 'Previous clip ([)', text: '‹ Prev', onclick: () => stepClip(-1) });
-  const nextBtn = el('button', { type: 'button', class: 'btn btn-sm', title: 'Next clip (])', text: 'Next ›', onclick: () => stepClip(1) });
-  const countEl = el('span', { class: 'anim-count muted' });
+  const prevBtn = el('button', { type: 'button', class: 'btn btn-quiet btn-sm', title: 'Previous clip ([)', text: '‹ Prev', onclick: () => stepClip(-1) });
+  const nextBtn = el('button', { type: 'button', class: 'btn btn-quiet btn-sm', title: 'Next clip (])', text: 'Next ›', onclick: () => stepClip(1) });
+  const countEl = el('span', { class: 'anim-count' });
   bar.appendChild(el('div', { class: 'anim-head' }, el('span', { class: 'section-title', text: 'Animation' }), countEl, el('span', { class: 'spacer' }), prevBtn, nextBtn));
 
   const chipsEl = el('div', { class: 'clip-chips', role: 'group', 'aria-label': 'Animation clips' });
@@ -1788,7 +1893,7 @@ function buildAnimBar() {
     gl.needsRender = true;
     updateTransportProgress();
   });
-  const timeText = el('span', { class: 'time-text mono', text: '0.00 / 0.00 s' });
+  const timeText = el('span', { class: 'time-text', text: '0.00 / 0.00 s' });
   const speedSel = el('select', { class: 'select', 'aria-label': 'Playback speed', title: 'Playback speed' });
   for (const sp of SPEEDS) speedSel.appendChild(el('option', { value: String(sp), text: sp + '×', selected: sp === viewer.speed }));
   speedSel.value = String(viewer.speed);
@@ -1854,6 +1959,7 @@ function updateAnimBarDynamic() {
       box.scrollTop = Math.max(0, top - box.clientHeight / 2);
     }
   }
+  updateCommentContext();
 }
 
 function updateTransportProgress() {
@@ -1872,11 +1978,12 @@ function renderRenders() {
   clear(strip);
   const asset = selection && selection.type === 'asset' ? selection.item : null;
   const renders = asset && Array.isArray(asset.renders) ? asset.renders.filter((r) => r && r.url) : [];
-  if (!renders.length) { strip.classList.add('hidden'); return; }
+  if (!renders.length) { strip.classList.add('hidden'); strip.open = false; return; }
   strip.classList.remove('hidden');
-  strip.appendChild(el('div', { class: 'strip-head' },
-    el('span', { class: 'section-title', text: 'Renders' }),
-    el('span', { class: 'muted mono', text: `${renders.length} image${renders.length === 1 ? '' : 's'} · click to enlarge` })));
+  strip.open = false;
+  strip.appendChild(el('summary', { class: 'details-summary' },
+    el('span', { class: 'details-title', text: 'Reference renders' }),
+    el('span', { class: 'details-meta', text: `· ${renders.length}` })));
   const grid = el('div', { class: 'renders-grid' });
   renders.forEach((r, i) => {
     const img = el('img', { src: normUrl(r.url), alt: r.label || 'Render', loading: 'lazy' });
@@ -1971,6 +2078,7 @@ function enterImageMode(asset) {
   renderImageStage(asset);
   buildAnimBar();
   renderToolbar();
+  updateCommentContext();
   setReady('model');
 }
 
@@ -2024,6 +2132,7 @@ function enterAudioMode(item) {
   renderAudioStage(item);
   buildAnimBar();
   renderToolbar();
+  updateCommentContext();
   setReady('model');
 }
 
@@ -2080,179 +2189,378 @@ function fmtCount(v) {
 }
 
 function renderLodCard() {
+  // Key facts card body (#insp-lod-body) — compact, large-type facts for the selected item.
   const host = document.getElementById('insp-lod-body');
   if (!host) return;
   clear(host);
-  if (viewer.mode !== '3d' || !viewer.asset || (selection && selection.type === 'asset' && viewer.asset !== selection.item)) {
-    host.appendChild(el('div', { class: 'muted', text: '—' }));
-    return;
-  }
-  const asset = viewer.asset;
-  const st = getGlbStateByName(asset, viewer.stateName);
-  const file = viewer.file || (st ? glbFiles(st).find((f) => f.variant === viewer.variant) : null);
-  if (!file) { host.appendChild(el('div', { class: 'muted', text: 'No file selected.' })); return; }
-
-  const kv = el('div', { class: 'kv-list' });
-  const row = (k, v, mono) => kv.appendChild(el('div', { class: 'kv' },
-    el('div', { class: 'kv-k', text: k }),
-    el('div', { class: 'kv-v' + (mono ? ' mono' : ''), text: v === null || v === undefined || v === '' ? '—' : String(v) })));
-
-  row('State', st ? (st.label || st.state) : (viewer.stateName || '—'));
-  row('Variant', variantLabel(file) + (typeof file.lod === 'number' ? ` (lod ${file.lod})` : ''));
-  if (viewer.status === 'loading') row('Status', 'Loading…');
-  if (viewer.status === 'error') row('Status', 'Load failed');
-  const tris = typeof file.tris === 'number' ? file.tris : viewer.computedTris;
-  row('Triangles', typeof tris === 'number' ? fmtInt(tris) : '—', true);
-  if (viewer.status === 'ready' && viewer.clips.length) row('Loaded clips', String(viewer.clips.length), true);
-  row('Skinned', file.skinned ? 'Yes' : 'No');
-  row('Animations (index)', String(file.animations.length), true);
-  row('Materials', fmtCount(file.materials), true);
-  row('Textures', fmtCount(file.textures), true);
-  row('Emissive', file.has_emissive ? 'Yes' : 'No');
-  row('Size', fmtBytes(file.size), true);
-  row('File', file.rel || file.url || '—', true);
-  const sock = Array.isArray(file.sockets) ? file.sockets.filter(Boolean) : [];
-  row('Sockets', sock.length ? sock.map((s) => (typeof s === 'string' ? s : (s && (s.name || s.id)) || safeJsonCompact(s))).join(', ') : '—', true);
-
-  let bmin = file.bounds_min;
-  let bmax = file.bounds_max;
-  if (viewer.status === 'ready' && viewer.box && !viewer.box.isEmpty()) {
-    bmin = viewer.box.min.toArray();
-    bmax = viewer.box.max.toArray();
-  }
-  if (Array.isArray(bmin) && Array.isArray(bmax) && bmin.length >= 3 && bmax.length >= 3) {
-    const f3 = (a) => a.slice(0, 3).map((x) => (typeof x === 'number' && isFinite(x) ? x.toFixed(2) : '?')).join(', ');
-    row('Bounds min', `(${f3(bmin)})`, true);
-    row('Bounds max', `(${f3(bmax)})`, true);
-    const dims = [0, 1, 2].map((i) => Math.max(0, (Number(bmax[i]) || 0) - (Number(bmin[i]) || 0)));
-    row('Dimensions', `${dims[0].toFixed(2)} × ${dims[1].toFixed(2)} × ${dims[2].toFixed(2)}`, true);
-  }
-  host.appendChild(kv);
-
-  const states = getGlbStates(asset);
-  if (states.length > 1) {
-    const ov = el('div', { class: 'lod-states' });
-    for (const s of states) {
-      ov.appendChild(el('div', { class: 'lod-state-row' + (s.state === viewer.stateName ? ' active' : '') },
-        el('span', { text: s.label || s.state }),
-        el('span', { class: 'mono', text: glbFiles(s).map((f) => `${variantLabel(f)}${typeof f.tris === 'number' ? ' ' + shortNum(f.tris) : ''}`).join(' · ') })));
+  if (!selection) return;
+  const { type, item } = selection;
+  const rows = [];
+  if (type === 'audio') {
+    if (item.group) rows.push(['Group', String(item.group), false]);
+    if (typeof item.duration_s === 'number') rows.push(['Duration', fmtDur(item.duration_s), false]);
+    if (typeof item.size === 'number') rows.push(['Size', fmtBytes(item.size), false]);
+    if (item.root_label || item.root_id) rows.push(['Root', item.root_label || item.root_id, false]);
+    if (item.rel) rows.push(['File', item.rel, true]);
+  } else {
+    const pl = item.placement && typeof item.placement === 'object' ? item.placement : {};
+    const want = [
+      ['region_tag', 'Region'], ['footprint', 'Footprint'], ['height_m', 'Height'], ['door_direction', 'Door'],
+      ['waterline_y', 'Waterline'], ['submerged_depth_m', 'Submerged depth'], ['height_above_water_m', 'Above water'], ['sky_role', 'Sky role'],
+    ];
+    for (const [k, label] of want) {
+      const v = pl[k];
+      if (v === null || v === undefined || v === '') continue;
+      rows.push([label, formatValue(v, k), isMonoKey(k)]);
     }
-    host.appendChild(ov);
+    let tris = null;
+    if (viewer.mode === '3d' && viewer.asset === item) {
+      if (typeof viewer.computedTris === 'number') tris = viewer.computedTris;
+      else if (viewer.file && typeof viewer.file.tris === 'number') tris = viewer.file.tris;
+    }
+    if (tris === null && is3DAsset(item)) {
+      const st0 = getGlbStates(item).find((s) => s.state === item.default_state) || getGlbStates(item)[0];
+      const f0 = st0 ? pickDefaultFile(glbFiles(st0)) : null;
+      if (f0 && typeof f0.tris === 'number') tris = f0.tris;
+    }
+    if (typeof tris === 'number') rows.push(['Triangles', fmtInt(tris), true]);
+    const clips = getClips(item);
+    if (clips.length) rows.push(['Clips', String(clips.length), true]);
+    else if (is3DAsset(item)) rows.push(['Clips', 'None (static)', false]);
+  }
+  if (!rows.length) { host.appendChild(el('div', { class: 'facts-empty', text: 'No key facts for this asset.' })); return; }
+  for (const [k, v, mono] of rows) {
+    host.appendChild(el('div', { class: 'fact' }, el('span', { class: 'fact-k', text: k }), el('span', { class: 'fact-v' + (mono ? ' mono' : ''), text: v })));
   }
 }
 
+/* ====================================================================== */
+/* Comments                                                               */
+/* ====================================================================== */
+
+function currentCommentContext() {
+  const ctx = { assetKey: selection ? selection.key : null, state: null, variant: null, clip: null };
+  if (!selection) return ctx;
+  if (selection.type === 'asset' && viewer.mode === '3d' && viewer.asset === selection.item) {
+    ctx.state = viewer.stateName || null;
+    ctx.variant = viewer.variant || (viewer.file ? viewer.file.variant : null) || null;
+    ctx.clip = viewer.currentClipName || null;
+  }
+  return ctx;
+}
+
+function submitInspectorComment() {
+  if (!selection || !inspUI || !inspUI.commentInput) return;
+  const ta = inspUI.commentInput;
+  const text = ta.value.trim();
+  if (!text) { try { ta.focus(); } catch (e) { /* ignore */ } return; }
+  const ctx = currentCommentContext();
+  addComment({ assetKey: ctx.assetKey, state: ctx.state, variant: ctx.variant, clip: ctx.clip, text });
+  ta.value = '';
+  try { ta.focus(); } catch (e) { /* ignore */ }
+}
+
+function updateCommentContext() {
+  if (!inspUI || !inspUI.commentContext || !selection) return;
+  const bar = inspUI.commentContext;
+  clear(bar);
+  const ctx = currentCommentContext();
+  bar.appendChild(el('span', { class: 'context-chip', title: 'Asset' }, el('span', { class: 'ctx-k', text: 'Asset' }), el('span', { text: selection.key })));
+  if (selection.type === 'asset') {
+    if (viewer.mode === '3d' && viewer.asset === selection.item) {
+      if (ctx.state) bar.appendChild(el('span', { class: 'context-chip', title: 'State' }, el('span', { class: 'ctx-k', text: 'State' }), el('span', { text: stateLabelFor(selection.item, ctx.state) })));
+      if (ctx.variant) bar.appendChild(el('span', { class: 'context-chip', title: 'Variant' }, el('span', { class: 'ctx-k', text: 'Variant' }), el('span', { text: variantLabel({ variant: ctx.variant }) })));
+      if (ctx.clip) bar.appendChild(el('span', { class: 'context-chip ctx-clip', title: 'Clip' }, el('span', { class: 'ctx-k', text: 'Clip' }), el('span', { text: ctx.clip })));
+      else bar.appendChild(el('span', { class: 'context-chip ctx-none', text: 'No clip — asset level' }));
+    } else {
+      bar.appendChild(el('span', { class: 'context-chip ctx-none', text: 'Whole asset' }));
+    }
+  } else {
+    bar.appendChild(el('span', { class: 'context-chip ctx-none', text: 'Whole audio item' }));
+  }
+}
+
+function renderCommentList() {
+  if (!inspUI || !inspUI.commentsList) return;
+  const key = inspUI.key;
+  const list = inspUI.commentsList;
+  clear(list);
+  const all = allComments().filter((c) => c.assetKey === key).sort((a, b) => (b.created_at || 0) - (a.created_at || 0));
+  let openN = 0;
+  for (const c of all) if (c.status !== 'resolved') openN++;
+  if (inspUI.commentsAside) inspUI.commentsAside.textContent = all.length ? `${openN} open · ${all.length} total` : 'None yet';
+  if (!all.length) {
+    list.appendChild(el('div', { class: 'comment-empty', text: 'No comments yet. Add the first one above.' }));
+    return;
+  }
+  const item = selection ? selection.item : null;
+  for (const c of all) {
+    const isOpen = c.status !== 'resolved';
+    const node = el('div', { class: 'comment-item ' + (isOpen ? 'open' : 'resolved') + (highlightCommentId === c.id ? ' is-target' : ''), dataset: { id: c.id } });
+    const top = el('div', { class: 'comment-top' });
+    const ctx = el('div', { class: 'comment-ctx' });
+    for (const label of commentCtxLabels(c, item, false)) ctx.appendChild(el('span', { text: label }));
+    top.appendChild(ctx);
+    top.appendChild(el('span', { class: 'comment-status', text: isOpen ? 'Open' : 'Resolved' }));
+    top.appendChild(el('span', { class: 'comment-when', text: fmtWhen(c.created_at) }));
+    node.appendChild(top);
+    node.appendChild(el('div', { class: 'comment-text', text: c.text }));
+    const actions = el('div', { class: 'comment-actions' });
+    actions.appendChild(el('button', {
+      type: 'button', class: 'btn-mini resolve', text: isOpen ? 'Resolve' : 'Reopen',
+      title: isOpen ? 'Mark this comment resolved' : 'Reopen this comment',
+      onclick: () => setCommentStatus(c.id, isOpen ? 'resolved' : 'open'),
+    }));
+    actions.appendChild(el('button', { type: 'button', class: 'btn-mini danger', text: 'Delete', title: 'Delete this comment', onclick: () => deleteComment(c.id) }));
+    node.appendChild(actions);
+    list.appendChild(node);
+  }
+}
+
+function addComment(data) {
+  const text = String(data && data.text !== null && data.text !== undefined ? data.text : '').trim();
+  const assetKey = data && data.assetKey ? String(data.assetKey) : '';
+  if (!text || !assetKey) return null;
+  const c = {
+    id: uidComment(),
+    assetKey,
+    clip: data.clip ? String(data.clip) : null,
+    state: data.state ? String(data.state) : null,
+    variant: data.variant ? String(data.variant) : null,
+    text,
+    status: 'open',
+    created_at: Date.now(),
+  };
+  if (!Array.isArray(reviewState.comments)) reviewState.comments = [];
+  reviewState.comments.push(c);
+  afterReviewChange(assetKey);
+  return c;
+}
+
+function setCommentStatus(id, status) {
+  const c = allComments().find((x) => x.id === id);
+  if (!c) return false;
+  const next = status === 'resolved' ? 'resolved' : 'open';
+  if (c.status === next) return false;
+  c.status = next;
+  afterReviewChange(c.assetKey);
+  return true;
+}
+
+function deleteComment(id) {
+  const list = allComments();
+  const i = list.findIndex((x) => x.id === id);
+  if (i < 0) return false;
+  const c = list.splice(i, 1)[0];
+  if (highlightCommentId === id) highlightCommentId = null;
+  afterReviewChange(c.assetKey);
+  return true;
+}
+
+async function goToComment(id) {
+  const c = allComments().find((x) => x.id === id);
+  if (!c) return false;
+  closeCommentsPanel();
+  if (!resolveItem(c.assetKey)) { showToast('This asset is no longer in the index', 'error'); return false; }
+  highlightCommentId = id;
+  await selectAsset(c.assetKey);
+  if (selection && selection.type === 'asset' && is3DAsset(selection.item) && viewer.mode === '3d') {
+    if (c.state && viewer.stateName !== c.state && getGlbStateByName(selection.item, c.state)) {
+      selectState(c.state);
+      await whenIdle();
+    }
+    if (c.variant && viewer.variant !== c.variant) {
+      const st = getGlbStateByName(selection.item, viewer.stateName);
+      if (st && glbFiles(st).some((f) => f.variant === c.variant)) { selectVariant(c.variant); await whenIdle(); }
+    }
+    if (c.clip && viewer.clips.length) {
+      if (viewer.clips.some((cl) => cl.name === c.clip)) activateClip(c.clip, { play: false });
+      else showToast(`Clip "${c.clip}" is not available in this file`, 'error');
+    }
+  }
+  if (inspUI && selection && inspUI.key === selection.key) {
+    renderCommentList();
+    const node = Array.from(document.querySelectorAll('.comment-item')).find((n) => n.dataset.id === id);
+    if (node) { try { node.scrollIntoView({ block: 'center' }); } catch (e) { /* ignore */ } }
+  }
+  return true;
+}
+
+function renderCommentsPanel() {
+  if (!commentsPanelOpen) return;
+  const all = allComments();
+  const openN = all.filter((c) => c.status !== 'resolved').length;
+  const resN = all.length - openN;
+  clear(D.commentsTabs);
+  for (const [id, label, n] of [['open', 'Open', openN], ['resolved', 'Resolved', resN], ['all', 'All', all.length]]) {
+    D.commentsTabs.appendChild(el('button', {
+      type: 'button',
+      class: 'comments-tab' + (commentsFilter === id ? ' is-active' : ''),
+      dataset: { filter: id },
+      'aria-pressed': commentsFilter === id ? 'true' : 'false',
+      onclick: () => { commentsFilter = id; renderCommentsPanel(); },
+    }, el('span', { text: label }), el('span', { class: 'comments-tab-count', text: String(n) })));
+  }
+  if (D.commentsPanelCount) D.commentsPanelCount.textContent = `${openN} open · ${all.length} total`;
+  const list = D.commentsList;
+  clear(list);
+  const rows = all
+    .filter((c) => (commentsFilter === 'all' ? true : (commentsFilter === 'open' ? c.status !== 'resolved' : c.status === 'resolved')))
+    .sort((a, b) => (b.created_at || 0) - (a.created_at || 0));
+  if (!rows.length) {
+    const msg = commentsFilter === 'open'
+      ? 'No open comments. Add one from an asset’s Comments card.'
+      : (commentsFilter === 'resolved' ? 'No resolved comments yet.' : 'No comments yet. Add one from an asset’s Comments card.');
+    list.appendChild(el('div', { class: 'comments-empty', text: msg }));
+    return;
+  }
+  for (const c of rows) {
+    const found = resolveItem(c.assetKey);
+    const item = found ? found.item : null;
+    const isOpen = c.status !== 'resolved';
+    const row = el('div', { class: 'comment-row ' + (isOpen ? 'open' : 'resolved'), dataset: { id: c.id }, title: 'Open this asset at the commented state and clip' });
+    row.addEventListener('click', (e) => {
+      if (e.target && e.target.closest && e.target.closest('button')) return;
+      goToComment(c.id);
+    });
+    row.appendChild(el('div', { class: 'comment-row-head' },
+      el('span', { class: 'comment-row-asset', text: item ? (item.name || item.key) : c.assetKey }),
+      el('span', { class: 'comment-row-when', text: fmtWhen(c.created_at) })));
+    const ctx = el('div', { class: 'comment-row-ctx' });
+    ctx.appendChild(el('span', { class: 'ctx-pill ctx-key', text: c.assetKey }));
+    const labels = commentCtxLabels(c, item, false);
+    for (const l of labels) ctx.appendChild(el('span', { class: 'ctx-pill', text: l }));
+    if (!labels.length) ctx.appendChild(el('span', { class: 'ctx-pill ctx-muted', text: 'Whole asset' }));
+    row.appendChild(ctx);
+    row.appendChild(el('div', { class: 'comment-row-text', text: c.text }));
+    const acts = el('div', { class: 'comment-row-actions' });
+    acts.appendChild(el('button', { type: 'button', class: 'btn-mini go', text: 'Go to', title: 'Open this asset at the commented state and clip', onclick: (e) => { if (e && e.stopPropagation) e.stopPropagation(); goToComment(c.id); } }));
+    acts.appendChild(el('button', {
+      type: 'button', class: 'btn-mini ' + (isOpen ? 'resolve' : 'reopen'), text: isOpen ? 'Resolve' : 'Reopen',
+      title: isOpen ? 'Mark this comment resolved' : 'Reopen this comment',
+      onclick: (e) => { if (e && e.stopPropagation) e.stopPropagation(); setCommentStatus(c.id, isOpen ? 'resolved' : 'open'); },
+    }));
+    acts.appendChild(el('span', { class: 'comment-status-pill ' + (isOpen ? 'open' : 'resolved'), text: isOpen ? 'Open' : 'Resolved' }));
+    row.appendChild(acts);
+    list.appendChild(row);
+  }
+}
+
+function openCommentsPanel(filter) {
+  commentsPanelOpen = true;
+  commentsFilter = filter === 'resolved' || filter === 'all' ? filter : 'open';
+  D.commentsPanel.classList.remove('hidden');
+  renderCommentsPanel();
+  try { D.commentsClose.focus({ preventScroll: true }); } catch (e) { /* ignore */ }
+}
+
+function closeCommentsPanel() {
+  if (!commentsPanelOpen) return;
+  commentsPanelOpen = false;
+  D.commentsPanel.classList.add('hidden');
+}
+
+function toggleCommentsPanel() {
+  if (commentsPanelOpen) closeCommentsPanel(); else openCommentsPanel('open');
+}
+
+function openCommentsMarkdown() {
+  const open = allComments().filter((c) => c.status !== 'resolved').sort((a, b) => (b.created_at || 0) - (a.created_at || 0));
+  const L = [`## Open comments (${open.length})`, ''];
+  if (!open.length) { L.push('_None._'); return L.join('\n') + '\n'; }
+  for (const c of open) {
+    const found = resolveItem(c.assetKey);
+    const it = found ? found.item : null;
+    const nm = it ? (it.name || it.key) : c.assetKey;
+    const bits = ['`' + c.assetKey + '`'];
+    if (c.state) bits.push('state: ' + stateLabelFor(it, c.state));
+    if (c.variant) bits.push('variant: ' + variantLabel({ variant: c.variant }));
+    if (c.clip) bits.push('clip: ' + c.clip);
+    L.push(`- [ ] **${mdInline(nm)}** (${bits.join(' · ')}) — id: \`${c.id}\` · ${fmtWhen(c.created_at)}`);
+    for (const nl of String(c.text).replace(/\r\n/g, '\n').split('\n')) L.push(`  - ${nl}`);
+    L.push('');
+  }
+  return L.join('\n').trimEnd() + '\n';
+}
+
+/* ====================================================================== */
+/* Inspector                                                              */
+/* ====================================================================== */
+
 function renderInspector() {
-  const host = D.inspector;
+  const host = D.inspectorMain || D.inspector;
   clear(host);
   inspUI = null;
   if (!selection) {
-    host.appendChild(el('div', { class: 'insp-empty', text: 'Nothing selected.' }));
+    host.appendChild(el('div', { class: 'card insp-empty', text: 'Nothing selected.' }));
     return;
   }
   const { type, item } = selection;
   const isAudio = type === 'audio';
-  inspUI = { key: item.key, statusBtns: [], viewedBox: null, noteInput: null, noteState: null, copyState: null, reviewAside: null };
+  inspUI = { key: item.key, statusBtns: [], viewedBox: null, noteInput: null, noteState: null, commentsList: null, commentsAside: null, commentContext: null, commentInput: null };
 
-  /* ---- Identity ---- */
-  const idBody = el('div', { class: 'card-body' });
-  const kv = el('div', { class: 'kv-list' });
-  const addRow = (k, v, mono) => kv.appendChild(el('div', { class: 'kv' },
-    el('div', { class: 'kv-k', text: k }),
-    el('div', { class: 'kv-v' + (mono ? ' mono' : ''), text: v === null || v === undefined || v === '' ? '—' : String(v) })));
-  addRow('Name', item.name || item.key);
-  addRow('Key', item.key, true);
+  /* ---- Asset card: title, status segmented control, viewed progress ---- */
+  const assetCard = el('section', { class: 'card insp-card' });
+  assetCard.appendChild(el('h3', { class: 'insp-title', text: item.name || item.id || item.key || '(unnamed)' }));
+  const subBits = [];
   if (isAudio) {
-    addRow('Group', item.group);
-    addRow('Duration', typeof item.duration_s === 'number' ? fmtDur(item.duration_s) : '—');
-    addRow('Size', fmtBytes(item.size));
-    addRow('Root', item.root_label || item.root_id);
-    addRow('File', item.rel, true);
+    subBits.push('Audio');
+    if (item.group) subBits.push(item.group);
+    if (item.rel) subBits.push(item.rel);
   } else {
-    addRow('ID', item.id);
-    addRow('Pair', item.pair);
-    addRow('Category', CATEGORY_LABELS[item.category] || item.category || '—');
-    addRow('Root', item.root_label || item.root_id);
-    addRow('Branch', item.branch, true);
-    addRow('Asset dir', item.asset_dir_rel, true);
+    subBits.push(CATEGORY_LABELS[item.category] || humanize(item.category || 'unknown'));
+    if (item.pair) subBits.push(item.pair);
+    if (item.root_label) subBits.push(item.root_label);
   }
-  idBody.appendChild(kv);
-  const links = el('div', { class: 'link-list' });
-  if (isAudio) {
-    if (item.url) links.appendChild(el('a', { class: 'ext-link mono', href: normUrl(item.url), target: '_blank', rel: 'noopener', text: 'Open audio file ↗' }));
-  } else {
-    for (const [label, list] of [['Docs', item.docs], ['Builders', item.builders]]) {
-      if (Array.isArray(list) && list.length) {
-        const grp = el('div', { class: 'link-group' }, el('div', { class: 'link-title', text: label }));
-        for (const rel of list) {
-          if (item.root_id) grp.appendChild(el('a', { class: 'ext-link mono', href: fileUrl(item.root_id, rel), target: '_blank', rel: 'noopener', title: 'Open in new tab', text: String(rel) }));
-          else grp.appendChild(el('span', { class: 'ext-link mono', text: String(rel) }));
-        }
-        links.appendChild(grp);
-      }
-    }
-  }
-  if (links.childNodes.length) idBody.appendChild(links);
-  host.appendChild(card('Identity', idBody));
+  assetCard.appendChild(el('div', { class: 'insp-sub', text: subBits.join(' · ') }));
 
-  /* ---- Placement & metadata + State & LOD (assets only) ---- */
-  if (!isAudio) {
-    const pBody = el('div', { class: 'card-body' });
-    const entries = placementEntries(item.placement);
-    if (entries.length) {
-      const pkv = el('div', { class: 'kv-list' });
-      for (const [k, label, val] of entries) {
-        pkv.appendChild(el('div', { class: 'kv' },
-          el('div', { class: 'kv-k', text: label, title: k }),
-          el('div', { class: 'kv-v' + (isMonoKey(k) ? ' mono' : ''), text: val })));
-      }
-      pBody.appendChild(pkv);
-    } else {
-      pBody.appendChild(el('div', { class: 'muted', style: { fontSize: '12px' }, text: 'No placement data in the index.' }));
-    }
-    const hasMeta = item.metadata !== null && item.metadata !== undefined;
-    if (hasMeta) {
-      const det = el('details', { class: 'raw-meta' },
-        el('summary', { text: 'Raw metadata JSON' }),
-        el('pre', { text: safeJson(item.metadata) }));
-      pBody.appendChild(det);
-    }
-    host.appendChild(card('Placement & metadata', pBody, el('span', { class: 'card-aside', text: entries.length ? `${entries.length} field${entries.length === 1 ? '' : 's'}` : 'none' })));
-
-    if (is3DAsset(item)) {
-      const lodBody = el('div', { class: 'card-body', id: 'insp-lod-body' });
-      host.appendChild(card('State & LOD info', lodBody));
-      renderLodCard();
-    }
-  }
-
-  /* ---- Review ---- */
-  const rBody = el('div', { class: 'card-body' });
   const seg = el('div', { class: 'seg', role: 'group', 'aria-label': 'Review status' });
   for (const [val, label] of [['', 'Unreviewed'], ['approved', 'Approved'], ['needs_fix', 'Needs Fix']]) {
     const b = el('button', {
-      type: 'button',
-      class: 'btn-seg',
-      dataset: { status: val },
-      text: label,
+      type: 'button', class: 'btn-seg', dataset: { status: val }, text: label,
       title: val === '' ? 'Clear review status' : `Mark as ${label} (click again to clear)`,
     });
     b.addEventListener('click', () => {
       const cur = reviewState.status[item.key] || '';
-      const next = cur === val ? '' : val;
-      setStatus(item.key, next);
+      setStatus(item.key, cur === val ? '' : val);
     });
     inspUI.statusBtns.push(b);
     seg.appendChild(b);
   }
-  rBody.appendChild(seg);
+  assetCard.appendChild(seg);
   inspUI.viewedBox = el('div', { class: 'insp-viewed' });
-  rBody.appendChild(inspUI.viewedBox);
+  assetCard.appendChild(inspUI.viewedBox);
+  host.appendChild(assetCard);
 
-  const noteWrap = el('div', { class: 'note-wrap' });
+  /* ---- Comments card ---- */
+  const cCard = el('section', { class: 'card insp-card' });
+  const cHead = el('div', { class: 'insp-card-head' }, el('span', { class: 'insp-card-title', text: 'Comments' }));
+  const cAside = el('span', { class: 'insp-card-aside' });
+  cHead.appendChild(cAside);
+  inspUI.commentsAside = cAside;
+  cCard.appendChild(cHead);
+  const composer = el('div', { class: 'comment-composer' });
+  const ctxBar = el('div', { class: 'comment-context', id: 'comment-context', 'aria-label': 'Comment context' });
+  inspUI.commentContext = ctxBar;
+  composer.appendChild(ctxBar);
+  const cInput = el('textarea', { class: 'comment-input', id: 'comment-input', placeholder: 'Add a comment about this asset, state or clip…', spellcheck: 'false' });
+  cInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); submitInspectorComment(); }
+  });
+  composer.appendChild(cInput);
+  composer.appendChild(el('div', { class: 'btn-row' }, el('button', { type: 'button', class: 'btn btn-primary btn-block', id: 'btn-add-comment', text: 'Add comment', onclick: submitInspectorComment })));
+  cCard.appendChild(composer);
+  const cList = el('div', { class: 'comment-list', id: 'comment-list' });
+  inspUI.commentsList = cList;
+  inspUI.commentInput = cInput;
+  cCard.appendChild(cList);
+  host.appendChild(cCard);
+
+  /* ---- Note card ---- */
+  const nCard = el('section', { class: 'card insp-card' });
   const noteState = el('span', { class: 'note-state', id: 'insp-note-state' });
-  noteWrap.appendChild(el('div', { class: 'note-head' },
-    el('label', { class: 'note-label', for: 'insp-note', text: 'Review note' }), noteState));
-  const ta = el('textarea', { class: 'note-input', id: 'insp-note', placeholder: 'Notes for this asset (saved automatically)…', spellcheck: 'false' });
+  nCard.appendChild(el('div', { class: 'insp-card-head' }, el('span', { class: 'insp-card-title', text: 'Note' }), noteState));
+  const ta = el('textarea', { class: 'note-input', id: 'insp-note', placeholder: 'Private note for this asset — saved automatically…', spellcheck: 'false' });
   ta.value = reviewState.notes[item.key] || '';
   noteState.textContent = ta.value ? 'Saved' : '';
   ta.addEventListener('input', () => {
@@ -2262,35 +2570,82 @@ function renderInspector() {
     if (noteTimer) clearTimeout(noteTimer);
     noteTimer = setTimeout(() => { noteTimer = 0; flushPendingNote(false); }, 500);
   });
-  noteWrap.appendChild(ta);
-  rBody.appendChild(noteWrap);
+  nCard.appendChild(el('div', { class: 'note-wrap' }, ta));
+  host.appendChild(nCard);
   inspUI.noteInput = ta;
   inspUI.noteState = noteState;
 
-  const reviewCard = card('Review', rBody);
-  const reviewAside = el('span', { class: 'card-aside' });
-  reviewCard.querySelector('.card-head').appendChild(reviewAside);
-  inspUI.reviewAside = reviewAside;
-  host.appendChild(reviewCard);
+  /* ---- Key facts card ---- */
+  const fCard = el('section', { class: 'card insp-card' });
+  fCard.appendChild(el('div', { class: 'insp-card-head' }, el('span', { class: 'insp-card-title', text: 'Key facts' })));
+  fCard.appendChild(el('div', { class: 'facts', id: 'insp-lod-body' }));
+  host.appendChild(fCard);
+  renderLodCard();
 
-  /* ---- Feedback export ---- */
-  const fBody = el('div', { class: 'card-body' });
-  fBody.appendChild(el('p', { class: 'feedback-note', text: 'Markdown report lists Needs Fix, Approved, notes and clip progress. State JSON matches what is saved to /api/state.' }));
-  const copyState = el('span', { class: 'copy-feedback' });
-  const btnRow = el('div', { class: 'btn-row' },
-    el('button', { type: 'button', class: 'btn btn-accent', text: 'Download Markdown', title: 'Download asset-review-<date>.md', onclick: () => { try { downloadReport(); } catch (err) { showToast('Export failed: ' + describeError(err), 'error'); } } }),
-    el('button', { type: 'button', class: 'btn', text: 'Copy Markdown', onclick: async () => { await copyText(buildMarkdown(), 'Markdown report copied to clipboard'); } }),
-    el('button', { type: 'button', class: 'btn', text: 'Copy state JSON', onclick: async () => {
-      flushPendingNote(true);
-      const ok = await copyText(JSON.stringify(reviewState, null, 2), 'Review state JSON copied to clipboard');
-      copyState.textContent = ok ? 'State JSON copied ✓' : 'Copy failed — select from console';
-    } }));
-  fBody.appendChild(btnRow);
-  fBody.appendChild(copyState);
-  host.appendChild(card('Feedback export', fBody));
-  inspUI.copyState = copyState;
+  /* ---- More details (collapsed): placement, identity, docs, builders, raw metadata ---- */
+  const det = el('details', { class: 'card details-card insp-more' });
+  det.appendChild(el('summary', { class: 'details-summary' }, el('span', { class: 'details-title', text: 'More details' })));
+  const dBody = el('div', { class: 'insp-details-body' });
+
+  if (!isAudio) {
+    const pEntries = placementEntries(item.placement);
+    if (pEntries.length) {
+      dBody.appendChild(el('div', { class: 'mini-title', text: 'Placement' }));
+      const pkv = el('div', { class: 'kv-list' });
+      for (const [k, label, val] of pEntries) {
+        pkv.appendChild(el('div', { class: 'kv' },
+          el('div', { class: 'kv-k', text: label, title: k }),
+          el('div', { class: 'kv-v' + (isMonoKey(k) ? ' mono' : ''), text: val })));
+      }
+      dBody.appendChild(pkv);
+    }
+  }
+  dBody.appendChild(el('div', { class: 'mini-title', text: 'Identity' }));
+  const ikv = el('div', { class: 'kv-list' });
+  const addRow = (k, v, mono) => ikv.appendChild(el('div', { class: 'kv' },
+    el('div', { class: 'kv-k', text: k }),
+    el('div', { class: 'kv-v' + (mono ? ' mono' : ''), text: v === null || v === undefined || v === '' ? '—' : String(v) })));
+  addRow('Key', item.key, true);
+  if (isAudio) {
+    addRow('File', item.rel, true);
+    addRow('Root', item.root_label || item.root_id);
+  } else {
+    addRow('ID', item.id);
+    addRow('Root', item.root_label || item.root_id);
+    addRow('Branch', item.branch, true);
+    addRow('Asset dir', item.asset_dir_rel, true);
+  }
+  dBody.appendChild(ikv);
+
+  const links = el('div', { class: 'link-list' });
+  if (isAudio) {
+    if (item.url) links.appendChild(el('a', { class: 'ext-link', href: normUrl(item.url), target: '_blank', rel: 'noopener', text: 'Open audio file ↗' }));
+  } else {
+    for (const [label, list] of [['Docs', item.docs], ['Builders', item.builders]]) {
+      if (Array.isArray(list) && list.length) {
+        const grp = el('div', { class: 'link-group' }, el('div', { class: 'link-title', text: label }));
+        for (const rel of list) {
+          if (item.root_id) grp.appendChild(el('a', { class: 'ext-link', href: fileUrl(item.root_id, rel), target: '_blank', rel: 'noopener', title: 'Open in new tab', text: String(rel) }));
+          else grp.appendChild(el('span', { class: 'ext-link', text: String(rel) }));
+        }
+        links.appendChild(grp);
+      }
+    }
+  }
+  if (links.childNodes.length) dBody.appendChild(links);
+
+  if (!isAudio) {
+    const hasMeta = item.metadata !== null && item.metadata !== undefined;
+    dBody.appendChild(el('details', { class: 'raw-meta' },
+      el('summary', { text: 'Raw metadata JSON' }),
+      el('pre', { text: hasMeta ? safeJson(item.metadata) : 'null' })));
+  }
+  det.appendChild(dBody);
+  host.appendChild(det);
 
   updateInspectorDynamic();
+  renderCommentList();
+  updateCommentContext();
 }
 
 function updateInspectorDynamic() {
@@ -2300,7 +2655,6 @@ function updateInspectorDynamic() {
   const { type, item } = selection;
   const st = reviewState.status[key] || '';
   for (const b of inspUI.statusBtns) b.classList.toggle('active', (b.dataset.status || '') === st);
-  if (inspUI.reviewAside) inspUI.reviewAside.textContent = st === 'needs_fix' ? 'Needs Fix' : (st === 'approved' ? 'Approved' : 'Unreviewed');
 
   const box = inspUI.viewedBox;
   if (box) {
@@ -2313,13 +2667,13 @@ function updateInspectorDynamic() {
       box.appendChild(el('div', { class: 'insp-viewed-line' + (done ? ' done' : ''), text: `Viewed ${viewed} / ${clips.length} clips${done ? ' ✓' : ''}` }));
       const row = el('div', { class: 'btn-row' });
       row.appendChild(el('button', {
-        type: 'button', class: 'btn btn-sm', text: 'Mark all clips viewed', disabled: viewed >= clips.length,
+        type: 'button', class: 'btn btn-secondary', text: 'Mark all clips viewed', disabled: viewed >= clips.length,
         onclick: () => setViewedMany(clips.map((c) => animKey(item.key, c)), true),
       }));
       const canonical = new Set(clips.map((c) => animKey(item.key, c)));
       const extra = viewedKeysForAsset(item.key).filter((k) => !canonical.has(k));
       row.appendChild(el('button', {
-        type: 'button', class: 'btn btn-sm', text: 'Clear viewed', disabled: viewed === 0 && extra.length === 0,
+        type: 'button', class: 'btn btn-secondary', text: 'Clear viewed', disabled: viewed === 0 && extra.length === 0,
         onclick: () => setViewedMany([...Array.from(canonical), ...extra], false),
       }));
       box.appendChild(row);
@@ -2390,6 +2744,7 @@ async function selectAsset(key, opts) {
   } else {
     enter3DMode(found.item, { keepPlayback: same });
   }
+  updateCommentContext();
   if (opts.wait !== false) await whenIdle();
   return true;
 }
@@ -2521,6 +2876,8 @@ function buildMarkdown() {
   L.push(`- Assets reviewed: ${s.reviewed} / ${s.assetsTotal}`);
   L.push(`- Audio viewed: ${s.audioViewed} / ${s.audioTotal}`);
   L.push(`- Audio reviewed: ${s.audioReviewed} / ${s.audioTotal}`);
+  const openCommentCount = allComments().filter((c) => c.status !== 'resolved').length;
+  L.push(`- Comments: ${openCommentCount} open / ${allComments().length} total`);
   L.push('');
 
   const entries = [];
@@ -2551,6 +2908,29 @@ function buildMarkdown() {
   section('Needs Fix', entries.filter((e) => statusOf(e) === 'needs_fix'));
   section('Approved', entries.filter((e) => statusOf(e) === 'approved'));
   section('Unreviewed with notes', entries.filter((e) => !statusOf(e) && reviewState.notes[e.item.key]));
+
+  const ctxBits = (c) => {
+    const bits = [];
+    if (c.state) bits.push('state: `' + c.state + '`');
+    if (c.variant) bits.push('variant: `' + c.variant + '`');
+    if (c.clip) bits.push('clip: `' + c.clip + '`');
+    return bits.length ? ' — ' + bits.join(' · ') : '';
+  };
+  const commentSection = (title, list, checked) => {
+    L.push(`## ${title} (${list.length})`, '');
+    if (!list.length) { L.push('_None._', ''); return; }
+    for (const c of list) {
+      const found = resolveItem(c.assetKey);
+      const it = found ? found.item : null;
+      const nm = it ? (it.name || it.key) : c.assetKey;
+      L.push(`- [${checked ? 'x' : ' '}] **${mdInline(nm)}** \`${c.assetKey}\`${ctxBits(c)} · ${fmtWhen(c.created_at)} · id: \`${c.id}\``);
+      for (const nl of String(c.text).replace(/\r\n/g, '\n').split('\n')) L.push(`  > ${nl}`);
+    }
+    L.push('');
+  };
+  const sortedComments = allComments().slice().sort((a, b) => (b.created_at || 0) - (a.created_at || 0));
+  commentSection('Open comments', sortedComments.filter((c) => c.status !== 'resolved'), false);
+  commentSection('Resolved comments', sortedComments.filter((c) => c.status === 'resolved'), true);
 
   const partial = [];
   for (const a of indexData.assets) {
@@ -2726,7 +3106,7 @@ function onIndexLoadFailed() {
   D.liveStats.textContent = 'index unavailable';
   clear(D.list);
   D.list.appendChild(el('div', { class: 'list-empty' }, 'Could not load /api/index', el('br'), el('span', { class: 'mono', text: indexError || '' })));
-  D.count.textContent = 'showing 0 of 0';
+  D.count.textContent = '0 assets';
   clear(D.header);
   D.header.appendChild(el('div', { class: 'ah-empty', text: 'No asset index loaded' }));
   showStage('empty-stage');
@@ -2746,6 +3126,8 @@ function applyIndex(raw) {
   indexLoaded = true;
   indexError = '';
   afterIndexLoaded();
+  updateCommentsBadge();
+  if (commentsPanelOpen) renderCommentsPanel();
 
   if (prevSel) {
     const found = resolveItem(prevSel.key);
@@ -2812,9 +3194,9 @@ async function refreshIndex(opts) {
   if (refreshBusy) { refreshQueued = true; return; }
   refreshBusy = true;
   const btn = D.refresh;
-  const prevLabel = 'Refresh index';
+  const prevLabel = 'Refresh';
   btn.disabled = true;
-  btn.textContent = 'Reindexing…';
+  btn.textContent = 'Refreshing…';
   try {
     const res = await fetch('/api/reindex', { method: 'POST', headers: { 'Accept': 'application/json' } });
     if (!res.ok) throw new Error('HTTP ' + res.status);
@@ -2852,6 +3234,11 @@ function onKeyDown(e) {
     if (e.key === 'Escape') { e.preventDefault(); closeLightbox(); }
     else if (e.key === 'ArrowLeft') { e.preventDefault(); stepLightbox(-1); }
     else if (e.key === 'ArrowRight') { e.preventDefault(); stepLightbox(1); }
+    return;
+  }
+  if (commentsPanelOpen) {
+    if (e.key === 'Escape') { e.preventDefault(); closeCommentsPanel(); }
+    else if ((e.key === 'c' || e.key === 'C') && !isTypingTarget(t)) { e.preventDefault(); closeCommentsPanel(); }
     return;
   }
   if (e.ctrlKey || e.metaKey || e.altKey) return;
@@ -2894,6 +3281,11 @@ function onKeyDown(e) {
       e.preventDefault();
       toggleViewedShortcut();
       return;
+    case 'c':
+    case 'C':
+      e.preventDefault();
+      toggleCommentsPanel();
+      return;
     case 'ArrowDown':
     case 'ArrowUp':
       if (isFormField(t)) return;
@@ -2932,17 +3324,36 @@ function bindEvents() {
   D.search.addEventListener('input', () => { filters.search = D.search.value.trim(); resetListAndRender(); });
   D.fUnviewed.addEventListener('change', () => { filters.unviewedOnly = D.fUnviewed.checked; resetListAndRender(); });
   D.fFlagged.addEventListener('change', () => { filters.flaggedOnly = D.fFlagged.checked; resetListAndRender(); });
+  if (D.filterComments) D.filterComments.addEventListener('change', () => { filters.hasComments = D.filterComments.checked; resetListAndRender(); });
   D.fPair.addEventListener('change', () => { filters.pair = D.fPair.value; resetListAndRender(); });
 
   D.list.addEventListener('click', (e) => {
     const row = e.target && e.target.closest ? e.target.closest('.asset-row') : null;
-    if (row && row.dataset.key) selectAsset(row.dataset.key);
+    if (row && row.dataset.key) { highlightCommentId = null; selectAsset(row.dataset.key); }
   });
 
   D.refresh.addEventListener('click', () => { refreshIndex(); });
   D.autoRefresh.addEventListener('change', () => setAutoRefresh(D.autoRefresh.checked));
   D.exportBtn.addEventListener('click', () => {
     try { downloadReport(); } catch (err) { showToast('Export failed: ' + describeError(err), 'error'); }
+  });
+  if (D.copyMd) D.copyMd.addEventListener('click', async () => {
+    flushPendingNote(true);
+    const ok = await copyText(buildMarkdown(), 'Markdown report copied to clipboard');
+    if (D.copyFeedback) D.copyFeedback.textContent = ok ? 'Markdown report copied ✓' : 'Copy failed — clipboard unavailable';
+  });
+  if (D.copyJson) D.copyJson.addEventListener('click', async () => {
+    flushPendingNote(true);
+    const ok = await copyText(JSON.stringify(reviewState, null, 2), 'Review state JSON copied to clipboard');
+    if (D.copyFeedback) D.copyFeedback.textContent = ok ? 'State JSON copied ✓' : 'Copy failed — clipboard unavailable';
+  });
+  if (D.commentsBtn) D.commentsBtn.addEventListener('click', () => toggleCommentsPanel());
+  if (D.commentsClose) D.commentsClose.addEventListener('click', closeCommentsPanel);
+  if (D.commentsPanel) D.commentsPanel.addEventListener('click', (e) => { if (e.target === D.commentsPanel) closeCommentsPanel(); });
+  if (D.copyOpenComments) D.copyOpenComments.addEventListener('click', async () => {
+    flushPendingNote(true);
+    const n = openCommentsCount();
+    await copyText(openCommentsMarkdown(), n ? `Copied ${n} open comment${n === 1 ? '' : 's'} as Markdown` : 'No open comments — copied empty checklist');
   });
 
   D.lbClose.addEventListener('click', closeLightbox);
@@ -2989,6 +3400,15 @@ window.__assetViewer = {
   get state() { return reviewState; },
   get current() { return currentSnapshot(); },
   get filters() { return Object.assign({}, filters); },
+  get comments() { return allComments(); },
+  get commentsPanelOpen() { return commentsPanelOpen; },
+  addComment,
+  setCommentStatus,
+  deleteComment,
+  goToComment,
+  openComments: (filter) => openCommentsPanel(filter),
+  closeComments: closeCommentsPanel,
+  openCommentsMarkdown,
   selectAsset,
   selectClip: (name, opts) => activateClip(name, { play: !(opts && opts.play === false) }),
   selectState,

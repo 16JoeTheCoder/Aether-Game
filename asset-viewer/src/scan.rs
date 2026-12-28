@@ -2,7 +2,7 @@
 //! filename -> state/variant parsing, canonical de-duplication across worktrees, and
 //! metadata / renders / docs / builders collection.
 
-use std::collections::{BTreeMap, HashMap};
+use std::collections::{BTreeMap, HashMap, HashSet};
 use std::fs;
 use std::io::Read;
 use std::path::{Path, PathBuf};
@@ -376,6 +376,25 @@ pub fn parse_glb_file(path: &Path) -> Result<GlbInfo, String> {
     }
     let json: Value = serde_json::from_slice(&buf[..end]).map_err(|e| format!("bad JSON: {e}"))?;
     Ok(extract_glb_info(&json))
+}
+
+/// Parse a `.glb` (binary header + JSON chunk) or `.gltf` (plain JSON) model file.
+/// `.gltf` files are read best-effort; unsupported/broken JSON becomes an `Err`.
+pub fn parse_model_file(path: &Path) -> Result<GlbInfo, String> {
+    let is_gltf = path
+        .extension()
+        .map(|e| e.eq_ignore_ascii_case("gltf"))
+        .unwrap_or(false);
+    if is_gltf {
+        let data = fs::read(path).map_err(|e| format!("open: {e}"))?;
+        let json: Value = serde_json::from_slice(&data).map_err(|e| format!("bad glTF JSON: {e}"))?;
+        if !json.is_object() {
+            return Err("glTF JSON is not an object".to_string());
+        }
+        Ok(extract_glb_info(&json))
+    } else {
+        parse_glb_file(path)
+    }
 }
 
 fn vec3_from_json(v: &Value) -> Option<[f64; 3]> {
@@ -1083,7 +1102,196 @@ fn scan_mobs(out: &mut Vec<Occurrence>, ctx: &ScanCtx) {
     }
 }
 
-fn collect_occurrences(root_id: usize, root: &RootSpec) -> Vec<Occurrence> {
+// ---------------------------------------------------------------------------
+// Generic 3D project mode
+// ---------------------------------------------------------------------------
+
+/// Directory names never descended into by the generic scanner.
+const GENERIC_SKIP_DIRS: &[&str] = &[
+    ".git",
+    "node_modules",
+    "target",
+    ".godot",
+    "dist",
+    "build",
+    "iron_aether_swarm_pack",
+    "__pycache__",
+];
+
+/// Relative directories (from the root) skipped by the generic scanner.
+const GENERIC_SKIP_RELS: &[&str] = &["assets/fresh untouched assets", "assets/engines", "asset-viewer/web/vendor"];
+
+fn generic_dir_skipped(rel: &str, name: &str) -> bool {
+    if name.starts_with('.') || GENERIC_SKIP_DIRS.contains(&name) {
+        return true;
+    }
+    GENERIC_SKIP_RELS
+        .iter()
+        .any(|skip| rel == *skip || rel.starts_with(&format!("{}/", skip)))
+}
+
+fn join_rel(prefix: &str, name: &str) -> String {
+    if prefix.is_empty() {
+        name.to_string()
+    } else {
+        format!("{}/{}", prefix, name)
+    }
+}
+
+/// Recursively collect generic `.glb` / `.gltf` rel paths under `dir`.
+fn walk_generic_models(dir: &Path, rel_dir: &str, depth: usize, out: &mut Vec<String>) {
+    if depth > 32 {
+        return;
+    }
+    for (name, path) in sorted_entries(dir) {
+        let rel = join_rel(rel_dir, &name);
+        // `symlink_metadata`-style check: entry.file_type() does not follow symlinks,
+        // so symlinked directories/files are skipped (no cycles, no escaping the root).
+        let Ok(ft) = fs::symlink_metadata(&path).map(|m| m.file_type()) else {
+            continue;
+        };
+        if ft.is_dir() {
+            if generic_dir_skipped(&rel, &name) {
+                continue;
+            }
+            walk_generic_models(&path, &rel, depth + 1, out);
+        } else if ft.is_file() {
+            let lower = name.to_ascii_lowercase();
+            if lower.ends_with(".glb") || lower.ends_with(".gltf") {
+                out.push(rel);
+            }
+        }
+    }
+}
+
+/// Infer a generic category from the folder path components.
+fn generic_category(folder_rel: &str) -> &'static str {
+    for comp in folder_rel.split('/') {
+        let c = comp.to_ascii_lowercase();
+        match c.as_str() {
+            "chars" | "characters" | "character" | "heroes" => return "character",
+            "buildings" | "building" => return "building",
+            "props" | "prop" => return "prop",
+            "env" | "environment" | "world" => return "world",
+            "sky" => return "sky",
+            "water" => return "water",
+            "animation" | "animations" | "anim" | "anims" => return "animation",
+            _ => {}
+        }
+    }
+    "asset"
+}
+
+/// Parse a generic model filename against its group id. Plain `<name>.glb` becomes
+/// `default`/`lod0`; files without an explicit variant token default to `lod0`.
+pub fn parse_generic_name(id: &str, stem: &str) -> ParsedName {
+    let (state, mut parsed) = match parse_glb_name(id, stem) {
+        Some(p) => (p.state.clone(), p),
+        None => {
+            // Foreign stem inside the folder: keep it as its own state (default/lod0).
+            let state = {
+                let s = stem.to_ascii_lowercase();
+                if s.is_empty() {
+                    "default".to_string()
+                } else {
+                    s
+                }
+            };
+            (
+                state,
+                ParsedName {
+                    state: "default".to_string(),
+                    variant: "default".to_string(),
+                    lod: None,
+                    variant_kind: None,
+                },
+            )
+        }
+    };
+    if parsed.variant == "default" {
+        parsed.variant = "lod0".to_string();
+        parsed.lod = Some(0);
+        parsed.variant_kind = Some(VariantKind::Lod(0));
+    }
+    parsed.state = state;
+    parsed
+}
+
+fn scan_generic(out: &mut Vec<Occurrence>, ctx: &ScanCtx, skip_aether_dirs: bool) {
+    let existing: HashSet<String> = out
+        .iter()
+        .filter(|o| o.root_id == ctx.root_id)
+        .map(|o| o.rel.clone())
+        .collect();
+    let mut files = Vec::new();
+    walk_generic_models(&ctx.root_path, "", 0, &mut files);
+    for rel in files {
+        if existing.contains(&rel) {
+            continue;
+        }
+        if skip_aether_dirs
+            && (rel.starts_with("aether/assets/models/")
+                || rel.starts_with("assets/models/")
+                || rel.starts_with("aether/assets/packs/"))
+        {
+            continue;
+        }
+        let fname = file_name_of(&rel).to_string();
+        if fname.starts_with('.') {
+            continue;
+        }
+        let lower = fname.to_ascii_lowercase();
+        let ext_len = if lower.ends_with(".gltf") { 5 } else { 4 };
+        if fname.len() <= ext_len {
+            continue;
+        }
+        let stem = &fname[..fname.len() - ext_len];
+        let stem_lower = stem.to_ascii_lowercase();
+        if lower.starts_with("tmp_") || stem_lower.is_empty() || stem_lower.ends_with("_raw") {
+            continue;
+        }
+        let folder_rel = parent_rel(&rel);
+        let (key_suffix, id) = if folder_rel.is_empty() {
+            let name = base_name_from_stem(stem);
+            if name.is_empty() {
+                continue;
+            }
+            (name.clone(), name)
+        } else {
+            let folder_id = folder_rel
+                .rsplit('/')
+                .next()
+                .unwrap_or(&folder_rel)
+                .to_string();
+            (folder_rel.clone(), folder_id)
+        };
+        if key_suffix.is_empty() || id.is_empty() {
+            continue;
+        }
+        let abs = ctx.root_path.join(&rel);
+        let Some(st) = file_stat(&abs) else {
+            continue;
+        };
+        let parsed = parse_generic_name(&id, stem);
+        let category = generic_category(&folder_rel);
+        out.push(Occurrence {
+            key: format!("generic/{}", key_suffix),
+            pair: "generic".to_string(),
+            id: id.clone(),
+            category: category.to_string(),
+            root_id: ctx.root_id,
+            rel,
+            size: st.size,
+            mtime_ms: st.mtime_ms,
+            meta_stem: id,
+            state: parsed.state.clone(),
+            parsed,
+            file_name: fname,
+        });
+    }
+}
+
+fn collect_occurrences(root_id: usize, root: &RootSpec, force_generic: bool) -> Vec<Occurrence> {
     let ctx = ScanCtx {
         root_id,
         root_path: root.path.clone(),
@@ -1091,9 +1299,16 @@ fn collect_occurrences(root_id: usize, root: &RootSpec) -> Vec<Occurrence> {
     let mut occs = Vec::new();
     let aether_models = root.path.join("aether").join("assets").join("models");
     let layer1_models = root.path.join("assets").join("models");
+    let aether_structure = root.path.join("aether").join("assets").is_dir()
+        || layer1_models.is_dir();
     scan_models_tree(&mut occs, &ctx, &aether_models, "aether/assets/models", true);
     scan_models_tree(&mut occs, &ctx, &layer1_models, "assets/models", false);
     scan_mobs(&mut occs, &ctx);
+    // Generic scan: always for roots without an Aether layout (auto-fallback),
+    // or when --generic was passed explicitly (skipping Aether-owned dirs/files).
+    if force_generic || !aether_structure {
+        scan_generic(&mut occs, &ctx, aether_structure);
+    }
     occs
 }
 
@@ -1361,6 +1576,64 @@ fn list_renders(root_path: &Path, root_id: usize, pair: &str, id: &str) -> Vec<R
         .collect()
 }
 
+/// List raster images (`.png`/`.jpg`/`.jpeg`/`.webp`) in `dir` (optionally recursing
+/// `depth` levels) as `{label, url, rel}` entries, sorted naturally.
+fn list_images_in_dir(
+    dir: &Path,
+    rel_prefix: &str,
+    root_id: usize,
+    depth: usize,
+) -> Vec<RenderFile> {
+    fn walk(dir: &Path, rel_prefix: &str, depth: usize, out: &mut Vec<(String, String)>) {
+        let Ok(rd) = fs::read_dir(dir) else {
+            return;
+        };
+        for e in rd.flatten() {
+            let Ok(ft) = e.file_type() else {
+                continue;
+            };
+            let fname = e.file_name().to_string_lossy().to_string();
+            if fname.starts_with('.') {
+                continue;
+            }
+            let rel = join_rel(rel_prefix, &fname);
+            if ft.is_dir() {
+                if depth > 0 {
+                    walk(&e.path(), &rel, depth - 1, out);
+                }
+                continue;
+            }
+            if !ft.is_file() {
+                continue;
+            }
+            let lower = fname.to_ascii_lowercase();
+            let is_image = [".png", ".jpg", ".jpeg", ".webp"]
+                .iter()
+                .any(|ext| lower.ends_with(ext));
+            if is_image {
+                out.push((fname, rel));
+            }
+        }
+    }
+    let mut items: Vec<(String, String)> = Vec::new();
+    walk(dir, rel_prefix, depth, &mut items);
+    items.sort_by(|a, b| natural_cmp(&a.1, &b.1).then_with(|| a.1.cmp(&b.1)));
+    items
+        .into_iter()
+        .map(|(fname, rel)| {
+            let label = match fname.rsplit_once('.') {
+                Some((stem, _)) => stem.to_string(),
+                None => fname.clone(),
+            };
+            RenderFile {
+                label,
+                url: url_for(root_id, &rel),
+                rel,
+            }
+        })
+        .collect()
+}
+
 /// Builders (`build_*.mjs`) and docs present in the pair tools directory.
 fn pair_docs_builders(root_path: &Path, pair: &str) -> (Vec<String>, Vec<String>) {
     let dir_rel = tools_dir_rel(pair);
@@ -1467,7 +1740,7 @@ fn build_asset(canon: &CanonAsset, roots: &[RootSpec], root_infos: &[RootInfo]) 
             sockets: Vec::new(),
             error: None,
         };
-        match parse_glb_file(&abs) {
+        match parse_model_file(&abs) {
             Ok(info) => {
                 gf.tris = info.tris;
                 gf.skinned = info.skinned;
@@ -1536,17 +1809,45 @@ fn build_asset(canon: &CanonAsset, roots: &[RootSpec], root_infos: &[RootInfo]) 
     };
 
     // Metadata: `<asset_dir>/<id>.json`
-    let meta_path = root
-        .path
-        .join(&asset_dir_rel)
-        .join(format!("{}.json", occ.meta_stem));
-    let metadata = read_json_best_effort(&meta_path).unwrap_or(Value::Null);
+    let is_generic = canon.pair == "generic";
+    let asset_dir = root.path.join(&asset_dir_rel);
+    let metadata = if is_generic {
+        // Generic projects: `<id>.json`, `metadata.json` or `asset.json` next to the models.
+        let mut found: Option<Value> = None;
+        let candidates = [
+            format!("{}.json", occ.meta_stem),
+            "metadata.json".to_string(),
+            "asset.json".to_string(),
+        ];
+        for file in candidates {
+            if let Some(v) = read_json_best_effort(&asset_dir.join(file)) {
+                found = Some(v);
+                break;
+            }
+        }
+        found.unwrap_or(Value::Null)
+    } else {
+        let meta_path = asset_dir.join(format!("{}.json", occ.meta_stem));
+        read_json_best_effort(&meta_path).unwrap_or(Value::Null)
+    };
     let name = meta_str(&metadata, &["name", "display_name"]).unwrap_or_else(|| prettify(&occ.id));
     let kind = meta_str(&metadata, &["kind", "role", "type"]).unwrap_or_else(|| canon.category.clone());
     let placement = placement_from_metadata(&metadata);
 
-    let renders = list_renders(&root.path, occ.root_id, &canon.pair, &occ.id);
-    let (docs, builders) = pair_docs_builders(&root.path, &canon.pair);
+    let (renders, previews, docs, builders) = if is_generic {
+        let renders = list_images_in_dir(
+            &asset_dir.join("renders"),
+            &join_rel(&asset_dir_rel, "renders"),
+            occ.root_id,
+            2,
+        );
+        let previews = list_images_in_dir(&asset_dir, &asset_dir_rel, occ.root_id, 0);
+        (renders, previews, Vec::new(), Vec::new())
+    } else {
+        let renders = list_renders(&root.path, occ.root_id, &canon.pair, &occ.id);
+        let (docs, builders) = pair_docs_builders(&root.path, &canon.pair);
+        (renders, Vec::new(), docs, builders)
+    };
 
     Asset {
         key: canon.key.clone(),
@@ -1566,7 +1867,7 @@ fn build_asset(canon: &CanonAsset, roots: &[RootSpec], root_infos: &[RootInfo]) 
         metadata,
         placement,
         renders,
-        previews: Vec::new(),
+        previews,
         docs,
         builders,
         all_roots: canon.other_roots.clone(),
@@ -1866,8 +2167,16 @@ fn build_audio(
 // build_index
 // ---------------------------------------------------------------------------
 
-/// Build the full asset index for `roots`. Never panics on malformed files.
+/// Build the full asset index for `roots` (Aether scan; generic scan only for roots
+/// without an Aether layout). Never panics on malformed files.
+#[allow(dead_code)]
 pub fn build_index(roots: &[RootSpec]) -> IndexResponse {
+    build_index_with(roots, false)
+}
+
+/// Like [`build_index`], with `generic = true` also scanning non-Aether `.glb`/`.gltf`
+/// files under Aether roots (files/dirs already owned by the Aether scan are skipped).
+pub fn build_index_with(roots: &[RootSpec], generic: bool) -> IndexResponse {
     let root_list: Vec<&RootSpec> = roots.iter().collect();
     let branches: Vec<String> = parallel_map(root_list, |r| detect_branch(&r.path));
     let root_infos: Vec<RootInfo> = roots
@@ -1885,7 +2194,7 @@ pub fn build_index(roots: &[RootSpec]) -> IndexResponse {
     // 1. Collect occurrences per root in parallel.
     let indexed_roots: Vec<(usize, &RootSpec)> = roots.iter().enumerate().collect();
     let per_root: Vec<Vec<Occurrence>> = parallel_map(indexed_roots.clone(), |(i, r)| {
-        collect_occurrences(*i, r)
+        collect_occurrences(*i, r, generic)
     });
 
     // 2. Group by key, pick canonical copy and same-directory members.
@@ -2578,6 +2887,225 @@ mod tests {
         let text = serde_json::to_string(&index).expect("serialize index");
         let back: IndexResponse = serde_json::from_str(&text).expect("deserialize index");
         assert_eq!(back.assets.len(), index.assets.len());
+
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn generic_name_parsing_and_categories() {
+        let p = parse_generic_name("hero", "hero");
+        assert_eq!((p.state.as_str(), p.variant.as_str(), p.lod), ("default", "lod0", Some(0)));
+        let p = parse_generic_name("hero", "hero_lod1");
+        assert_eq!((p.state.as_str(), p.variant.as_str(), p.lod), ("default", "lod1", Some(1)));
+        let p = parse_generic_name("hero", "hero_attack");
+        assert_eq!((p.state.as_str(), p.variant.as_str(), p.lod), ("attack", "lod0", Some(0)));
+        let p = parse_generic_name("hero", "hero_run_lod2");
+        assert_eq!((p.state.as_str(), p.variant.as_str(), p.lod), ("run", "lod2", Some(2)));
+        let p = parse_generic_name("hero", "villain");
+        assert_eq!((p.state.as_str(), p.variant.as_str(), p.lod), ("villain", "lod0", Some(0)));
+        let p = parse_generic_name("hero", "villain_lod1");
+        assert_eq!((p.state.as_str(), p.variant.as_str(), p.lod), ("villain", "lod1", Some(1)));
+        let p = parse_generic_name("wolf", "wolf_limbs");
+        assert_eq!((p.state.as_str(), p.variant.as_str(), p.lod), ("default", "limbs", None));
+        let p = parse_generic_name("wolf", "wolf_ruined_dismembered");
+        assert_eq!((p.state.as_str(), p.variant.as_str(), p.lod), ("ruined", "dismembered", None));
+
+        assert_eq!(generic_category(""), "asset");
+        assert_eq!(generic_category("characters/hero"), "character");
+        assert_eq!(generic_category("Chars/hero"), "character");
+        assert_eq!(generic_category("buildings/house"), "building");
+        assert_eq!(generic_category("props/crate"), "prop");
+        assert_eq!(generic_category("env/tree"), "world");
+        assert_eq!(generic_category("environment/tree"), "world");
+        assert_eq!(generic_category("world/rock"), "world");
+        assert_eq!(generic_category("sky/cloud"), "sky");
+        assert_eq!(generic_category("water/wave"), "water");
+        assert_eq!(generic_category("animation/walk"), "animation");
+        assert_eq!(generic_category("anim/walk"), "animation");
+        assert_eq!(generic_category("misc/whatever"), "asset");
+    }
+
+    #[test]
+    fn generic_mode_indexes_arbitrary_project_and_explicit_generic_on_aether() {
+        let dir = temp_dir("generic");
+        // ---------------- non-Aether project: automatic generic fallback ----------------
+        let proj = dir.join("any-project");
+        fs::create_dir_all(proj.join("characters/hero/renders")).unwrap();
+        fs::create_dir_all(proj.join("props/crate")).unwrap();
+        fs::create_dir_all(proj.join("sky/skybox")).unwrap();
+        fs::create_dir_all(proj.join("models")).unwrap();
+        fs::create_dir_all(proj.join("node_modules/pkg")).unwrap();
+        fs::create_dir_all(proj.join("build")).unwrap();
+        fs::create_dir_all(proj.join("dist")).unwrap();
+        fs::create_dir_all(proj.join(".hidden")).unwrap();
+        let glb_json = json!({
+            "accessors": [
+                {"count": 36},
+                {"count": 12, "min": [-1.0, 0.0, -1.0], "max": [1.0, 2.0, 1.0]},
+                {"count": 30, "max": [1.5]}
+            ],
+            "meshes": [{"primitives": [{"indices": 0, "attributes": {"POSITION": 1}}]}],
+            "animations": [{"name": "idle", "samplers": [{"input": 2}]}],
+            "nodes": [{"name": "Root"}]
+        });
+        let good = glb_bytes(&glb_json);
+        fs::write(proj.join("characters/hero/hero.glb"), &good).unwrap();
+        fs::write(proj.join("characters/hero/hero_lod1.glb"), &good).unwrap();
+        fs::write(proj.join("characters/hero/hero_attack.glb"), &good).unwrap();
+        fs::write(proj.join("characters/hero/hero_raw.glb"), &good).unwrap(); // intermediate: skipped
+        fs::write(proj.join("characters/hero/hero.png"), b"png").unwrap();
+        fs::write(proj.join("characters/hero/hero_turn.webp"), b"webp").unwrap();
+        fs::write(proj.join("characters/hero/renders/turn_01.png"), b"png").unwrap();
+        fs::write(proj.join("characters/hero/renders/turn_02.jpg"), b"jpg").unwrap();
+        fs::write(proj.join("characters/hero/hero.json"), r#"{"name":"Hero Unit","kind":"character"}"#).unwrap();
+        fs::write(proj.join("props/crate/crate.glb"), &good).unwrap();
+        fs::write(proj.join("props/crate/crate_lod1.glb"), &good).unwrap();
+        fs::write(proj.join("props/crate/crate_lod2.glb"), b"broken glb").unwrap();
+        fs::write(proj.join("props/crate/crate.png"), b"png").unwrap();
+        fs::write(proj.join("props/crate/metadata.json"), r#"{"name":"Supply Crate"}"#).unwrap();
+        fs::write(proj.join("sky/skybox/skybox.glb"), &good).unwrap();
+        fs::write(
+            proj.join("models/thing.gltf"),
+            r#"{"accessors":[{"count":12},{"count":6,"min":[0,0,0],"max":[1,1,1]}],"meshes":[{"primitives":[{"indices":0,"attributes":{"POSITION":1}}]}]}"#,
+        )
+        .unwrap();
+        fs::write(proj.join("root_prop.glb"), &good).unwrap();
+        fs::write(proj.join("root_prop_lod1.glb"), &good).unwrap();
+        // Ignored locations
+        fs::write(proj.join("node_modules/pkg/a.glb"), &good).unwrap();
+        fs::write(proj.join("build/b.glb"), &good).unwrap();
+        fs::write(proj.join("dist/c.glb"), &good).unwrap();
+        fs::write(proj.join(".hidden/d.glb"), &good).unwrap();
+
+        let specs = resolve_roots(&[proj.clone()], false);
+        let index = build_index(&specs);
+        let keys: Vec<&str> = index.assets.iter().map(|a| a.key.as_str()).collect();
+        // Sorted by category rank (character, sky, then uncategorised "asset"/"prop"), then key.
+        assert_eq!(
+            keys,
+            [
+                "generic/characters/hero",
+                "generic/sky/skybox",
+                "generic/models",
+                "generic/props/crate",
+                "generic/root_prop"
+            ]
+        );
+
+        let hero = index.assets.iter().find(|a| a.key == "generic/characters/hero").unwrap();
+        assert_eq!(hero.pair, "generic");
+        assert_eq!(hero.id, "hero");
+        assert_eq!(hero.category, "character");
+        assert_eq!(hero.kind, "character");
+        assert_eq!(hero.name, "Hero Unit");
+        assert_eq!(hero.asset_dir_rel, "characters/hero");
+        assert_eq!(hero.default_state, "default");
+        let st: Vec<(&str, Vec<(&str, Option<u32>, u64)>)> = hero
+            .states
+            .iter()
+            .map(|s| {
+                (
+                    s.state.as_str(),
+                    s.files.iter().map(|f| (f.variant.as_str(), f.lod, f.tris)).collect(),
+                )
+            })
+            .collect();
+        assert_eq!(
+            st,
+            vec![
+                ("default", vec![("lod0", Some(0), 12), ("lod1", Some(1), 12)]),
+                ("attack", vec![("lod0", Some(0), 12)]),
+            ]
+        );
+        assert_eq!(hero.clips, ["idle"]);
+        assert!(hero.has_animations);
+        let prev: Vec<&str> = hero.previews.iter().map(|p| p.rel.as_str()).collect();
+        assert_eq!(prev, ["characters/hero/hero.png", "characters/hero/hero_turn.webp"]);
+        let rnd: Vec<&str> = hero.renders.iter().map(|r| r.rel.as_str()).collect();
+        assert_eq!(rnd, ["characters/hero/renders/turn_01.png", "characters/hero/renders/turn_02.jpg"]);
+        assert_eq!(hero.renders[0].url, format!("/files/0/characters/hero/renders/turn_01.png"));
+        assert!(hero.docs.is_empty() && hero.builders.is_empty());
+        assert_eq!(hero.metadata["name"], "Hero Unit");
+
+        let crate_a = index.assets.iter().find(|a| a.key == "generic/props/crate").unwrap();
+        assert_eq!(crate_a.category, "prop");
+        assert_eq!(crate_a.name, "Supply Crate");
+        assert_eq!(crate_a.states[0].files.len(), 3);
+        assert!(crate_a.states[0].files[0].error.is_none());
+        assert!(crate_a.states[0].files[1].error.is_none());
+        assert!(crate_a.states[0].files[2].error.is_some(), "broken lod2 keeps an error field");
+        assert_eq!(crate_a.previews.len(), 1);
+        assert_eq!(crate_a.previews[0].rel, "props/crate/crate.png");
+        assert!(crate_a.renders.is_empty());
+        assert_eq!(crate_a.asset_dir_rel, "props/crate");
+
+        let sky = index.assets.iter().find(|a| a.key == "generic/sky/skybox").unwrap();
+        assert_eq!(sky.category, "sky");
+        assert_eq!(sky.id, "skybox");
+        assert_eq!(sky.states[0].files[0].variant, "lod0");
+
+        let gltf_asset = index.assets.iter().find(|a| a.key == "generic/models").unwrap();
+        assert_eq!(gltf_asset.category, "asset");
+        assert_eq!(gltf_asset.id, "models");
+        assert_eq!(gltf_asset.states[0].state, "thing");
+        assert_eq!(gltf_asset.states[0].files[0].variant, "lod0");
+        assert_eq!(gltf_asset.states[0].files[0].tris, 4);
+        assert_eq!(gltf_asset.states[0].files[0].bounds_min, Some([0.0, 0.0, 0.0]));
+        assert!(gltf_asset.states[0].files[0].error.is_none());
+        assert_eq!(gltf_asset.asset_dir_rel, "models");
+
+        let root_prop = index.assets.iter().find(|a| a.key == "generic/root_prop").unwrap();
+        assert_eq!(root_prop.category, "asset");
+        assert_eq!(root_prop.asset_dir_rel, "");
+        let variants: Vec<&str> = root_prop.states[0].files.iter().map(|f| f.variant.as_str()).collect();
+        assert_eq!(variants, ["lod0", "lod1"]);
+
+        assert_eq!(index.stats.assets, 5);
+        assert_eq!(index.stats.characters, 1);
+        assert_eq!(index.stats.sky, 1);
+        assert_eq!(index.stats.clips, 4); // hero, crate, skybox, models? no: models gltf has no animation
+        // No Aether leftovers / ignored dirs
+        assert!(index.assets.iter().all(|a| a.pair == "generic"));
+        assert!(index.audio.is_empty());
+
+        // ---------------- --generic explicitly on an Aether root ----------------
+        let aether_root = dir.join("aether-root");
+        let pair_dir = aether_root.join("aether/assets/models/pairs/a1-homes/stable");
+        fs::create_dir_all(&pair_dir).unwrap();
+        fs::create_dir_all(aether_root.join("aether/assets/models")).unwrap();
+        fs::write(aether_root.join("aether/assets/models/iron_man_lod0.glb"), &good).unwrap();
+        fs::write(pair_dir.join("stable_intact_lod0.glb"), &good).unwrap();
+        fs::write(pair_dir.join("stable_intact_lod1_raw.glb"), &good).unwrap(); // raw under Aether dirs: never generic
+        fs::create_dir_all(aether_root.join("extras/rover")).unwrap();
+        fs::write(aether_root.join("extras/rover/rover.glb"), &good).unwrap();
+        fs::write(aether_root.join("extras/rover/rover_lod1.glb"), &good).unwrap();
+        fs::create_dir_all(aether_root.join("iron_aether_swarm_pack/x")).unwrap();
+        fs::write(aether_root.join("iron_aether_swarm_pack/x/x.glb"), &good).unwrap();
+        let a_specs = resolve_roots(&[aether_root.clone()], false);
+
+        // Without --generic: Aether keys only, stray GLBs ignored.
+        let plain = build_index_with(&a_specs, false);
+        let plain_keys: Vec<&str> = plain.assets.iter().map(|a| a.key.as_str()).collect();
+        assert_eq!(plain_keys, ["a1-homes/stable", "base/iron_man"]);
+
+        // With --generic: identical Aether assets plus generic/extras/rover.
+        let with_generic = build_index_with(&a_specs, true);
+        let gen_keys: Vec<&str> = with_generic.assets.iter().map(|a| a.key.as_str()).collect();
+        assert_eq!(gen_keys, ["a1-homes/stable", "base/iron_man", "generic/extras/rover"]);
+        for key in ["a1-homes/stable", "base/iron_man"] {
+            let a = plain.assets.iter().find(|x| x.key == key).unwrap();
+            let b = with_generic.assets.iter().find(|x| x.key == key).unwrap();
+            assert_eq!(a.states.len(), b.states.len());
+            assert_eq!(a.clips, b.clips);
+            assert_eq!(a.default_state, b.default_state);
+        }
+        let rover = with_generic.assets.iter().find(|a| a.key == "generic/extras/rover").unwrap();
+        assert_eq!(rover.pair, "generic");
+        assert_eq!(rover.category, "asset");
+        assert_eq!(rover.states[0].files.len(), 2);
+        assert_eq!(with_generic.stats.assets, 3);
+        assert_eq!(with_generic.stats.buildings, 1);
+        assert_eq!(with_generic.stats.base, 1);
 
         let _ = fs::remove_dir_all(&dir);
     }

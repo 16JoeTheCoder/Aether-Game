@@ -7,7 +7,7 @@ use std::sync::Arc;
 
 use axum::body::{Body, Bytes};
 use axum::extract::rejection::BytesRejection;
-use axum::extract::{DefaultBodyLimit, Path as AxPath, State};
+use axum::extract::{DefaultBodyLimit, Path as AxPath, Query, State};
 use axum::http::{header, HeaderMap, Method, StatusCode, Uri};
 use axum::response::{IntoResponse, Response};
 use axum::routing::{get, post};
@@ -16,9 +16,9 @@ use rust_embed::RustEmbed;
 use serde_json::{json, Value};
 use tokio::sync::{Mutex, RwLock};
 
-use crate::export::export_markdown;
+use crate::export::{collect_comments, export_markdown};
 use crate::model::IndexResponse;
-use crate::scan::{build_index, RootSpec};
+use crate::scan::{build_index_with, RootSpec};
 use crate::util::atomic_write;
 
 /// Maximum accepted review-state body size (5 MB).
@@ -36,10 +36,12 @@ pub struct AppState {
     pub state_path: PathBuf,
     pub state_lock: Mutex<()>,
     pub reindex_lock: Mutex<()>,
+    /// `--generic`: also scan non-Aether GLBs/.gltf files under Aether roots.
+    pub generic: bool,
 }
 
 impl AppState {
-    pub fn new(roots: Vec<RootSpec>, index: IndexResponse, state_path: PathBuf) -> Self {
+    pub fn new(roots: Vec<RootSpec>, index: IndexResponse, state_path: PathBuf, generic: bool) -> Self {
         let file_roots = roots
             .iter()
             .map(|r| fs::canonicalize(&r.path).unwrap_or_else(|_| r.path.clone()))
@@ -51,6 +53,7 @@ impl AppState {
             state_path,
             state_lock: Mutex::new(()),
             reindex_lock: Mutex::new(()),
+            generic,
         }
     }
 }
@@ -61,6 +64,7 @@ pub fn router(state: Arc<AppState>) -> Router {
         .route("/api/reindex", post(api_reindex))
         .route("/api/state", get(api_state_get).post(api_state_post))
         .route("/api/export", get(api_export))
+        .route("/api/comments", get(api_comments))
         .route("/files/{root_id}/{*rel}", get(serve_file))
         .route("/files/{root_id}", get(serve_file_missing))
         .layer(DefaultBodyLimit::max(MAX_STATE_BYTES))
@@ -127,7 +131,8 @@ async fn api_index(State(st): State<Arc<AppState>>) -> Response {
 async fn api_reindex(State(st): State<Arc<AppState>>) -> Response {
     let _guard = st.reindex_lock.lock().await;
     let roots = st.roots.clone();
-    let joined = tokio::task::spawn_blocking(move || build_index(&roots)).await;
+    let generic = st.generic;
+    let joined = tokio::task::spawn_blocking(move || build_index_with(&roots, generic)).await;
     match joined {
         Ok(new_index) => {
             eprintln!(
@@ -226,6 +231,27 @@ async fn api_export(State(st): State<Arc<AppState>>) -> Response {
         ],
         Body::from(md),
     )
+}
+
+#[derive(Debug, serde::Deserialize)]
+struct CommentsQuery {
+    status: Option<String>,
+}
+
+/// `GET /api/comments[?status=open|resolved|all]` — normalised review comments read
+/// from the saved state file, enriched with asset names from the current index.
+async fn api_comments(
+    State(st): State<Arc<AppState>>,
+    Query(query): Query<CommentsQuery>,
+) -> Response {
+    let index = st.index.read().await.clone();
+    let path = st.state_path.clone();
+    let state = match tokio::task::spawn_blocking(move || load_state(&path)).await {
+        Ok(v) => v,
+        Err(_) => json!({}),
+    };
+    let feed = collect_comments(&state, &index).filtered(query.status.as_deref());
+    json_response(&feed)
 }
 
 // ---------------------------------------------------------------------------
@@ -527,7 +553,7 @@ mod tests {
             assets: Vec::new(),
             audio: Vec::new(),
         };
-        let st = Arc::new(AppState::new(roots, index, dir.join("state").join("asset-viewer-state.json")));
+        let st = Arc::new(AppState::new(roots, index, dir.join("state").join("asset-viewer-state.json"), false));
         let app = router(st.clone());
         (st, app)
     }
@@ -748,6 +774,113 @@ mod tests {
         // Export reflects saved state.
         let resp = app.clone().oneshot(get("/api/export")).await.unwrap();
         assert!(body_string(resp).await.contains("a1-homes/stable"));
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[tokio::test]
+    async fn comments_api_and_export() {
+        let dir = crate::util::temp_dir("server-comments");
+        let (st, app) = test_state(&dir);
+
+        // No state yet -> empty feed with the documented structure.
+        let resp = app.clone().oneshot(get("/api/comments")).await.unwrap();
+        assert_eq!(resp.status(), StatusCode::OK);
+        assert_eq!(body_string(resp).await.trim(), r#"{"open":[],"resolved":[],"count_open":0,"count_resolved":0}"#);
+
+        // Corrupt state file -> still an empty feed, never an error.
+        fs::create_dir_all(st.state_path.parent().unwrap()).unwrap();
+        fs::write(&st.state_path, b"{not json").unwrap();
+        let resp = app.clone().oneshot(get("/api/comments")).await.unwrap();
+        assert_eq!(resp.status(), StatusCode::OK);
+        assert_eq!(body_string(resp).await.trim(), r#"{"open":[],"resolved":[],"count_open":0,"count_resolved":0}"#);
+
+        // POST a state containing one open + one resolved comment (array shape) plus other review data.
+        let body = r#"{
+            "viewed": {"asset:base/thing": true},
+            "status": {},
+            "notes": {},
+            "updated_at": 1798467599514,
+            "comments": [
+                {"id": "c1", "assetKey": "aether/assets/models/pairs/x", "state": "intact", "variant": "lod0", "clip": "idle",
+                 "text": "Weapon clips through the shield", "status": "open", "created_at": 1798467599000},
+                {"id": "c2", "assetKey": "aether/assets/models/pairs/x", "text": "Fixed normals", "status": "resolved", "created_at": 1798467598000}
+            ]
+        }"#;
+        let req = Request::builder().method("POST").uri("/api/state").body(Body::from(body)).unwrap();
+        let resp = app.clone().oneshot(req).await.unwrap();
+        assert_eq!(resp.status(), StatusCode::OK);
+        // Comments were persisted verbatim alongside the rest of the state.
+        let saved = load_state(&st.state_path);
+        assert_eq!(saved["comments"].as_array().map(|a| a.len()), Some(2));
+        assert_eq!(saved["viewed"]["asset:base/thing"], true);
+
+        // GET /api/comments (default: both groups, counts, normalised fields).
+        let resp = app.clone().oneshot(get("/api/comments")).await.unwrap();
+        assert_eq!(resp.status(), StatusCode::OK);
+        let feed: Value = serde_json::from_str(&body_string(resp).await).unwrap();
+        assert_eq!(feed["count_open"], 1);
+        assert_eq!(feed["count_resolved"], 1);
+        assert_eq!(feed["open"][0]["id"], "c1");
+        assert_eq!(feed["open"][0]["assetKey"], "aether/assets/models/pairs/x");
+        assert_eq!(feed["open"][0]["assetName"], "");
+        assert_eq!(feed["open"][0]["clip"], "idle");
+        assert_eq!(feed["open"][0]["state"], "intact");
+        assert_eq!(feed["open"][0]["variant"], "lod0");
+        assert_eq!(feed["open"][0]["text"], "Weapon clips through the shield");
+        assert_eq!(feed["open"][0]["status"], "open");
+        assert_eq!(feed["open"][0]["created_at"], 1_798_467_599_000u64);
+        assert_eq!(feed["resolved"][0]["id"], "c2");
+        assert_eq!(feed["resolved"][0]["status"], "resolved");
+
+        // ?status=open / resolved / all
+        let resp = app.clone().oneshot(get("/api/comments?status=open")).await.unwrap();
+        let feed: Value = serde_json::from_str(&body_string(resp).await).unwrap();
+        assert_eq!((feed["count_open"].as_u64(), feed["count_resolved"].as_u64()), (Some(1), Some(0)));
+        assert_eq!(feed["resolved"].as_array().map(|a| a.len()), Some(0));
+        assert_eq!(feed["open"].as_array().map(|a| a.len()), Some(1));
+        let resp = app.clone().oneshot(get("/api/comments?status=resolved")).await.unwrap();
+        let feed: Value = serde_json::from_str(&body_string(resp).await).unwrap();
+        assert_eq!((feed["count_open"].as_u64(), feed["count_resolved"].as_u64()), (Some(0), Some(1)));
+        assert_eq!(feed["open"].as_array().map(|a| a.len()), Some(0));
+        let resp = app.clone().oneshot(get("/api/comments?status=all")).await.unwrap();
+        let feed: Value = serde_json::from_str(&body_string(resp).await).unwrap();
+        assert_eq!((feed["count_open"].as_u64(), feed["count_resolved"].as_u64()), (Some(1), Some(1)));
+
+        // GET /api/export contains the Comments section at the top, open before resolved.
+        let resp = app.clone().oneshot(get("/api/export")).await.unwrap();
+        assert_eq!(resp.status(), StatusCode::OK);
+        let md = body_string(resp).await;
+        let cpos = md.find("## Comments").expect("comments section");
+        let ppos = md.find("## Progress").expect("progress section");
+        assert!(cpos < ppos, "comments must come before progress");
+        let opos = md.find("### Open comments (1)").expect("open heading");
+        let rpos = md.find("### Resolved comments (1)").expect("resolved heading");
+        assert!(opos < rpos);
+        assert!(md.contains("#### Comment `c1` — `aether/assets/models/pairs/x`"));
+        assert!(md.contains("- Context: state `intact`, variant `lod0`, clip `idle`"));
+        assert!(md.contains("  > Weapon clips through the shield"));
+        assert!(md.contains("- Created: 1798467599000"));
+        assert!(md.contains("#### Comment `c2` — `aether/assets/models/pairs/x`"));
+        assert!(md.contains("  > Fixed normals"));
+
+        // Map shape (id -> object) is accepted too and asset names resolve from the index.
+        let body2 = r#"{"comments": {"k1": {"assetKey": "f2-world-b/icon_house", "text": "Blurry at 16px", "created_at": 5}}}"#;
+        let req = Request::builder().method("POST").uri("/api/state").body(Body::from(body2)).unwrap();
+        let resp = app.clone().oneshot(req).await.unwrap();
+        assert_eq!(resp.status(), StatusCode::OK);
+        // Reindex so the temp root's files (if any) are in the index; here assetName stays empty for unknown key.
+        let resp = app.clone().oneshot(get("/api/comments")).await.unwrap();
+        let feed: Value = serde_json::from_str(&body_string(resp).await).unwrap();
+        assert_eq!(feed["count_open"], 1);
+        assert_eq!(feed["count_resolved"], 0);
+        assert_eq!(feed["open"][0]["id"], "k1");
+        assert_eq!(feed["open"][0]["status"], "open");
+        assert_eq!(feed["open"][0]["text"], "Blurry at 16px");
+        // Export still renders resolved-empty cleanly.
+        let resp = app.clone().oneshot(get("/api/export")).await.unwrap();
+        let md = body_string(resp).await;
+        assert!(md.contains("### Open comments (1)"));
+        assert!(md.contains("### Resolved comments (0)\n\n_None._"));
         let _ = fs::remove_dir_all(&dir);
     }
 }
