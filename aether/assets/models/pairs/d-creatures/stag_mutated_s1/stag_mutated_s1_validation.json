@@ -1,0 +1,283 @@
+{
+  "asset_id": "stag_mutated_s1",
+  "ok": true,
+  "stats": {
+    "lod0": {
+      "triangles": 2984,
+      "body": 2874,
+      "glow": 110,
+      "growth_and_caps": 930,
+      "materials": 2,
+      "primitives": 2,
+      "joints": 38,
+      "size_m": [
+        0.78,
+        2.23,
+        2.58
+      ]
+    },
+    "lod1": {
+      "triangles": 2048,
+      "clips": 9
+    },
+    "limbs": {
+      "triangles": 2263,
+      "nodes": 6
+    },
+    "proof": {
+      "triangles": 3464,
+      "meshes": 7
+    },
+    "ok": true
+  },
+  "checks": [
+    {
+      "ok": true,
+      "m": "stag_mutated_s1: metadata id/kind/stage/species"
+    },
+    {
+      "ok": true,
+      "m": "stag_mutated_s1: region_tag temperate_village"
+    },
+    {
+      "ok": true,
+      "m": "stag_mutated_s1: colliders 7"
+    },
+    {
+      "ok": true,
+      "m": "stag_mutated_s1_lod0: verify-glb vcol (0 errors) "
+    },
+    {
+      "ok": true,
+      "m": "stag_mutated_s1_lod1: verify-glb vcol (0 errors) "
+    },
+    {
+      "ok": true,
+      "m": "stag_mutated_s1: triangles 2984 <= 15000"
+    },
+    {
+      "ok": true,
+      "m": "stag_mutated_s1: materials 2 <= 2"
+    },
+    {
+      "ok": true,
+      "m": "stag_mutated_s1: roughness 0.78,0.6"
+    },
+    {
+      "ok": true,
+      "m": "stag_mutated_s1: one skin"
+    },
+    {
+      "ok": true,
+      "m": "stag_mutated_s1: keeps pack's 38-joint skeleton in source order"
+    },
+    {
+      "ok": true,
+      "m": "stag_mutated_s1: texture-free vcol + emissive factor"
+    },
+    {
+      "ok": true,
+      "m": "stag_mutated_s1: clip 'idle' (3.333333s, 114 ch)"
+    },
+    {
+      "ok": true,
+      "m": "stag_mutated_s1: clip 'idle' meta duration matches GLB"
+    },
+    {
+      "ok": true,
+      "m": "stag_mutated_s1: clip 'stalk' (1.166667s, 114 ch)"
+    },
+    {
+      "ok": true,
+      "m": "stag_mutated_s1: clip 'stalk' meta duration matches GLB"
+    },
+    {
+      "ok": true,
+      "m": "stag_mutated_s1: clip 'run' (0.533333s, 114 ch)"
+    },
+    {
+      "ok": true,
+      "m": "stag_mutated_s1: clip 'run' meta duration matches GLB"
+    },
+    {
+      "ok": true,
+      "m": "stag_mutated_s1: clip 'howl' (3.2s, 114 ch)"
+    },
+    {
+      "ok": true,
+      "m": "stag_mutated_s1: clip 'howl' meta duration matches GLB"
+    },
+    {
+      "ok": true,
+      "m": "stag_mutated_s1: clip 'charge' (0.8s, 114 ch)"
+    },
+    {
+      "ok": true,
+      "m": "stag_mutated_s1: clip 'charge' meta duration matches GLB"
+    },
+    {
+      "ok": true,
+      "m": "stag_mutated_s1: clip 'pounce' (1.4s, 114 ch)"
+    },
+    {
+      "ok": true,
+      "m": "stag_mutated_s1: clip 'pounce' meta duration matches GLB"
+    },
+    {
+      "ok": true,
+      "m": "stag_mutated_s1: clip 'hit' (0.466667s, 114 ch)"
+    },
+    {
+      "ok": true,
+      "m": "stag_mutated_s1: clip 'hit' meta duration matches GLB"
+    },
+    {
+      "ok": true,
+      "m": "stag_mutated_s1: clip 'knockdown' (1.6s, 114 ch)"
+    },
+    {
+      "ok": true,
+      "m": "stag_mutated_s1: clip 'knockdown' meta duration matches GLB"
+    },
+    {
+      "ok": true,
+      "m": "stag_mutated_s1: clip 'death' (1.1s, 114 ch)"
+    },
+    {
+      "ok": true,
+      "m": "stag_mutated_s1: clip 'death' meta duration matches GLB"
+    },
+    {
+      "ok": true,
+      "m": "stag_mutated_s1: exactly 9 clips"
+    },
+    {
+      "ok": true,
+      "m": "stag_mutated_s1: pivot at ground (min y 0.005)"
+    },
+    {
+      "ok": true,
+      "m": "stag_mutated_s1: footprint 0.78 x 2.23 x 2.58 matches GLB (0.78 x 2.23 x 2.58)"
+    },
+    {
+      "ok": true,
+      "m": "stag_mutated_s1: plausible animal size 0.78 x 2.23 x 2.58 m"
+    },
+    {
+      "ok": true,
+      "m": "stag_mutated_s1: metadata tris 2984 == GLB 2984"
+    },
+    {
+      "ok": true,
+      "m": "stag_mutated_s1: material path recorded"
+    },
+    {
+      "ok": true,
+      "m": "stag_mutated_s1: shrink scale 0.02"
+    },
+    {
+      "ok": true,
+      "m": "stag_mutated_s1: cut head -> Neck3 (cap Neck2)"
+    },
+    {
+      "ok": true,
+      "m": "stag_mutated_s1: limb head tris 808 chain 0.0786 ik 0"
+    },
+    {
+      "ok": true,
+      "m": "stag_mutated_s1: cut tail -> Tail1 (cap Back)"
+    },
+    {
+      "ok": true,
+      "m": "stag_mutated_s1: limb tail tris 223 chain 0.0851 ik 0"
+    },
+    {
+      "ok": true,
+      "m": "stag_mutated_s1: cut leg_front_l -> FrontShoulder.L+IKFrontLeg.L (cap Torso2)"
+    },
+    {
+      "ok": true,
+      "m": "stag_mutated_s1: limb leg_front_l tris 304 chain 0.4624 ik 0.1903"
+    },
+    {
+      "ok": true,
+      "m": "stag_mutated_s1: cut leg_front_r -> FrontShoulder.R+IKFrontLeg.R (cap Torso2)"
+    },
+    {
+      "ok": true,
+      "m": "stag_mutated_s1: limb leg_front_r tris 304 chain 0.4624 ik 0.1903"
+    },
+    {
+      "ok": true,
+      "m": "stag_mutated_s1: cut leg_back_l -> BackShoulder.L+IKBackLeg.L (cap Back)"
+    },
+    {
+      "ok": true,
+      "m": "stag_mutated_s1: limb leg_back_l tris 312 chain 0.319 ik 0.247"
+    },
+    {
+      "ok": true,
+      "m": "stag_mutated_s1: cut leg_back_r -> BackShoulder.R+IKBackLeg.R (cap Back)"
+    },
+    {
+      "ok": true,
+      "m": "stag_mutated_s1: limb leg_back_r tris 312 chain 0.319 ik 0.247"
+    },
+    {
+      "ok": true,
+      "m": "stag_mutated_s1: LOD1 lighter (2048 < 2984)"
+    },
+    {
+      "ok": true,
+      "m": "stag_mutated_s1: LOD1 keeps 38-joint skin"
+    },
+    {
+      "ok": true,
+      "m": "stag_mutated_s1: LOD1 keeps 9 clips"
+    },
+    {
+      "ok": true,
+      "m": "stag_mutated_s1: metadata LOD1 tris 2048 == 2048"
+    },
+    {
+      "ok": true,
+      "m": "stag_mutated_s1: scene exists"
+    },
+    {
+      "ok": true,
+      "m": "stag_mutated_s1: scene LOD0+LOD1 @38 m"
+    },
+    {
+      "ok": true,
+      "m": "stag_mutated_s1: scene colliders 7 == metadata 7"
+    },
+    {
+      "ok": true,
+      "m": "stag_mutated_s1_limbs: verify-glb vcol (0 errors) "
+    },
+    {
+      "ok": true,
+      "m": "stag_mutated_s1_limbs: 6 limb nodes"
+    },
+    {
+      "ok": true,
+      "m": "stag_mutated_s1_limbs: every limb origin inside its bounds (pivot at cut socket)"
+    },
+    {
+      "ok": true,
+      "m": "stag_mutated_s1_limbs: tris 2263 == cut table sum"
+    },
+    {
+      "ok": true,
+      "m": "stag_mutated_s1_dismembered: verify-glb vcol (0 errors) "
+    },
+    {
+      "ok": true,
+      "m": "stag_mutated_s1_dismembered: body + 6 limbs"
+    },
+    {
+      "ok": true,
+      "m": "stag_mutated_s1_dismembered: grounded (min y 0.020)"
+    }
+  ]
+}
