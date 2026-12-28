@@ -35,7 +35,7 @@
     },
     {
       "ok": true,
-      "msg": "watchtower_under_construction: triangles 9832 <= budget 18000"
+      "msg": "watchtower_under_construction: triangles 10888 <= budget 18000"
     },
     {
       "ok": true,
@@ -55,7 +55,7 @@
     },
     {
       "ok": true,
-      "msg": "watchtower_under_construction: far LOD lighter (2534 < 9832)"
+      "msg": "watchtower_under_construction: far LOD lighter (2450 < 10888)"
     },
     {
       "ok": true,
@@ -67,11 +67,11 @@
     },
     {
       "ok": true,
-      "msg": "watchtower_under_construction: pivot near footprint centre (centre 0.00, 0.33)"
+      "msg": "watchtower_under_construction: pivot near footprint centre (centre 0.00, 0.31)"
     },
     {
       "ok": true,
-      "msg": "watchtower_under_construction: metadata triangle counts match GLBs (9832/2534 vs 9832/2534; builder count includes degenerate tris dropped on pack)"
+      "msg": "watchtower_under_construction: metadata triangle counts match GLBs (10888/2450 vs 10888/2450; builder count includes degenerate tris dropped on pack)"
     },
     {
       "ok": true,
@@ -87,7 +87,7 @@
     },
     {
       "ok": true,
-      "msg": "watchtower_under_construction: GLB size covers tile without runaway spill (5.56 x 5.90 m vs tile 4 x 4 + spill 5.2 m)"
+      "msg": "watchtower_under_construction: GLB size covers tile without runaway spill (5.56 x 5.81 m vs tile 4 x 4 + spill 5.2 m)"
     },
     {
       "ok": true,
@@ -127,7 +127,7 @@
     },
     {
       "ok": true,
-      "msg": "watchtower_intact: triangles 14616 <= budget 18000"
+      "msg": "watchtower_intact: triangles 16938 <= budget 18000"
     },
     {
       "ok": true,
@@ -147,7 +147,7 @@
     },
     {
       "ok": true,
-      "msg": "watchtower_intact: far LOD lighter (2776 < 14616)"
+      "msg": "watchtower_intact: far LOD lighter (2752 < 16938)"
     },
     {
       "ok": true,
@@ -159,11 +159,11 @@
     },
     {
       "ok": true,
-      "msg": "watchtower_intact: pivot near footprint centre (centre 0.01, 0.26)"
+      "msg": "watchtower_intact: pivot near footprint centre (centre 0.01, 0.12)"
     },
     {
       "ok": true,
-      "msg": "watchtower_intact: metadata triangle counts match GLBs (14616/2776 vs 14616/2776; builder count includes degenerate tris dropped on pack)"
+      "msg": "watchtower_intact: metadata triangle counts match GLBs (16938/2752 vs 16938/2752; builder count includes degenerate tris dropped on pack)"
     },
     {
       "ok": true,
@@ -179,7 +179,7 @@
     },
     {
       "ok": true,
-      "msg": "watchtower_intact: GLB size covers tile without runaway spill (5.67 x 5.95 m vs tile 4 x 4 + spill 5.2 m)"
+      "msg": "watchtower_intact: GLB size covers tile without runaway spill (5.66 x 6.22 m vs tile 4 x 4 + spill 5.2 m)"
     },
     {
       "ok": true,
@@ -219,7 +219,7 @@
     },
     {
       "ok": true,
-      "msg": "watchtower_damaged: triangles 15946 <= budget 18000"
+      "msg": "watchtower_damaged: triangles 17956 <= budget 18000"
     },
     {
       "ok": true,
@@ -239,7 +239,7 @@
     },
     {
       "ok": true,
-      "msg": "watchtower_damaged: far LOD lighter (2808 < 15946)"
+      "msg": "watchtower_damaged: far LOD lighter (2784 < 17956)"
     },
     {
       "ok": true,
@@ -251,11 +251,11 @@
     },
     {
       "ok": true,
-      "msg": "watchtower_damaged: pivot near footprint centre (centre 0.60, 0.32)"
+      "msg": "watchtower_damaged: pivot near footprint centre (centre 0.49, 0.19)"
     },
     {
       "ok": true,
-      "msg": "watchtower_damaged: metadata triangle counts match GLBs (15946/2808 vs 15946/2808; builder count includes degenerate tris dropped on pack)"
+      "msg": "watchtower_damaged: metadata triangle counts match GLBs (17956/2784 vs 17956/2784; builder count includes degenerate tris dropped on pack)"
     },
     {
       "ok": true,
@@ -263,7 +263,7 @@
     },
     {
       "ok": true,
-      "msg": "watchtower_damaged: metadata height 12.41 ~ bounds max y 12.41"
+      "msg": "watchtower_damaged: metadata height 13.4 ~ bounds max y 13.40"
     },
     {
       "ok": true,
@@ -271,7 +271,7 @@
     },
     {
       "ok": true,
-      "msg": "watchtower_damaged: GLB size covers tile without runaway spill (6.84 x 6.07 m vs tile 4 x 4 + spill 5.2 m)"
+      "msg": "watchtower_damaged: GLB size covers tile without runaway spill (6.63 x 6.35 m vs tile 4 x 4 + spill 5.2 m)"
     },
     {
       "ok": true,
@@ -311,7 +311,7 @@
     },
     {
       "ok": true,
-      "msg": "watchtower_destroyed: triangles 7718 <= budget 18000"
+      "msg": "watchtower_destroyed: triangles 11312 <= budget 18000"
     },
     {
       "ok": true,
@@ -331,7 +331,7 @@
     },
     {
       "ok": true,
-      "msg": "watchtower_destroyed: far LOD lighter (1604 < 7718)"
+      "msg": "watchtower_destroyed: far LOD lighter (1560 < 11312)"
     },
     {
       "ok": true,
@@ -343,7 +343,7 @@
     },
     {
       "ok": true,
-      "msg": "watchtower_destroyed: metadata triangle counts match GLBs (7738/1604 vs 7718/1604; builder count includes degenerate tris dropped on pack)"
+      "msg": "watchtower_destroyed: metadata triangle counts match GLBs (11332/1560 vs 11312/1560; builder count includes degenerate tris dropped on pack)"
     },
     {
       "ok": true,
@@ -351,7 +351,7 @@
     },
     {
       "ok": true,
-      "msg": "watchtower_destroyed: metadata height 3.8 ~ bounds max y 3.80"
+      "msg": "watchtower_destroyed: metadata height 3.76 ~ bounds max y 3.76"
     },
     {
       "ok": true,
@@ -359,7 +359,7 @@
     },
     {
       "ok": true,
-      "msg": "watchtower_destroyed: GLB size covers tile without runaway spill (9.14 x 6.21 m vs tile 4 x 4 + spill 5.2 m)"
+      "msg": "watchtower_destroyed: GLB size covers tile without runaway spill (8.27 x 6.21 m vs tile 4 x 4 + spill 5.2 m)"
     },
     {
       "ok": true,
@@ -387,7 +387,7 @@
     },
     {
       "ok": true,
-      "msg": "watchtower: four states share the footprint centre (max offset from intact 0.59 m)"
+      "msg": "watchtower: four states share the footprint centre (max offset from intact 0.57 m)"
     },
     {
       "ok": true,
@@ -423,7 +423,7 @@
     },
     {
       "ok": true,
-      "msg": "wall_straight_under_construction: triangles 2260 <= budget 15000"
+      "msg": "wall_straight_under_construction: triangles 2700 <= budget 15000"
     },
     {
       "ok": true,
@@ -443,7 +443,7 @@
     },
     {
       "ok": true,
-      "msg": "wall_straight_under_construction: far LOD lighter (660 < 2260)"
+      "msg": "wall_straight_under_construction: far LOD lighter (780 < 2700)"
     },
     {
       "ok": true,
@@ -455,11 +455,11 @@
     },
     {
       "ok": true,
-      "msg": "wall_straight_under_construction: pivot near footprint centre (centre 0.20, 0.23)"
+      "msg": "wall_straight_under_construction: pivot near footprint centre (centre 0.23, 0.24)"
     },
     {
       "ok": true,
-      "msg": "wall_straight_under_construction: metadata triangle counts match GLBs (2260/660 vs 2260/660; builder count includes degenerate tris dropped on pack)"
+      "msg": "wall_straight_under_construction: metadata triangle counts match GLBs (2700/780 vs 2700/780; builder count includes degenerate tris dropped on pack)"
     },
     {
       "ok": true,
@@ -475,7 +475,7 @@
     },
     {
       "ok": true,
-      "msg": "wall_straight_under_construction: GLB size covers tile without runaway spill (5.84 x 1.82 m vs tile 4 x 0.84 + spill 2.4 m)"
+      "msg": "wall_straight_under_construction: GLB size covers tile without runaway spill (5.79 x 1.84 m vs tile 4 x 0.84 + spill 2.4 m)"
     },
     {
       "ok": true,
@@ -511,7 +511,7 @@
     },
     {
       "ok": true,
-      "msg": "wall_straight_intact: triangles 4362 <= budget 15000"
+      "msg": "wall_straight_intact: triangles 5206 <= budget 15000"
     },
     {
       "ok": true,
@@ -531,7 +531,7 @@
     },
     {
       "ok": true,
-      "msg": "wall_straight_intact: far LOD lighter (736 < 4362)"
+      "msg": "wall_straight_intact: far LOD lighter (844 < 5206)"
     },
     {
       "ok": true,
@@ -543,11 +543,11 @@
     },
     {
       "ok": true,
-      "msg": "wall_straight_intact: pivot near footprint centre (centre 0.02, 0.12)"
+      "msg": "wall_straight_intact: pivot near footprint centre (centre 0.03, 0.13)"
     },
     {
       "ok": true,
-      "msg": "wall_straight_intact: metadata triangle counts match GLBs (4362/736 vs 4362/736; builder count includes degenerate tris dropped on pack)"
+      "msg": "wall_straight_intact: metadata triangle counts match GLBs (5206/844 vs 5206/844; builder count includes degenerate tris dropped on pack)"
     },
     {
       "ok": true,
@@ -555,7 +555,7 @@
     },
     {
       "ok": true,
-      "msg": "wall_straight_intact: metadata height 3.37 ~ bounds max y 3.37"
+      "msg": "wall_straight_intact: metadata height 3.45 ~ bounds max y 3.44"
     },
     {
       "ok": true,
@@ -563,7 +563,7 @@
     },
     {
       "ok": true,
-      "msg": "wall_straight_intact: GLB size covers tile without runaway spill (4.04 x 1.47 m vs tile 4 x 0.84 + spill 2.4 m)"
+      "msg": "wall_straight_intact: GLB size covers tile without runaway spill (4.09 x 1.45 m vs tile 4 x 0.84 + spill 2.4 m)"
     },
     {
       "ok": true,
@@ -603,7 +603,7 @@
     },
     {
       "ok": true,
-      "msg": "wall_straight_damaged: triangles 4076 <= budget 15000"
+      "msg": "wall_straight_damaged: triangles 4690 <= budget 15000"
     },
     {
       "ok": true,
@@ -623,7 +623,7 @@
     },
     {
       "ok": true,
-      "msg": "wall_straight_damaged: far LOD lighter (668 < 4076)"
+      "msg": "wall_straight_damaged: far LOD lighter (740 < 4690)"
     },
     {
       "ok": true,
@@ -635,11 +635,11 @@
     },
     {
       "ok": true,
-      "msg": "wall_straight_damaged: pivot near footprint centre (centre 0.02, -0.05)"
+      "msg": "wall_straight_damaged: pivot near footprint centre (centre -0.01, 0.01)"
     },
     {
       "ok": true,
-      "msg": "wall_straight_damaged: metadata triangle counts match GLBs (4076/668 vs 4076/668; builder count includes degenerate tris dropped on pack)"
+      "msg": "wall_straight_damaged: metadata triangle counts match GLBs (4690/740 vs 4690/740; builder count includes degenerate tris dropped on pack)"
     },
     {
       "ok": true,
@@ -647,7 +647,7 @@
     },
     {
       "ok": true,
-      "msg": "wall_straight_damaged: metadata height 3.37 ~ bounds max y 3.37"
+      "msg": "wall_straight_damaged: metadata height 3.45 ~ bounds max y 3.44"
     },
     {
       "ok": true,
@@ -655,7 +655,7 @@
     },
     {
       "ok": true,
-      "msg": "wall_straight_damaged: GLB size covers tile without runaway spill (4.05 x 2.64 m vs tile 4 x 0.84 + spill 2.4 m)"
+      "msg": "wall_straight_damaged: GLB size covers tile without runaway spill (4.44 x 2.53 m vs tile 4 x 0.84 + spill 2.4 m)"
     },
     {
       "ok": true,
@@ -695,7 +695,7 @@
     },
     {
       "ok": true,
-      "msg": "wall_straight_destroyed: triangles 3460 <= budget 15000"
+      "msg": "wall_straight_destroyed: triangles 3990 <= budget 15000"
     },
     {
       "ok": true,
@@ -715,7 +715,7 @@
     },
     {
       "ok": true,
-      "msg": "wall_straight_destroyed: far LOD lighter (504 < 3460)"
+      "msg": "wall_straight_destroyed: far LOD lighter (476 < 3990)"
     },
     {
       "ok": true,
@@ -727,7 +727,7 @@
     },
     {
       "ok": true,
-      "msg": "wall_straight_destroyed: metadata triangle counts match GLBs (3460/504 vs 3460/504; builder count includes degenerate tris dropped on pack)"
+      "msg": "wall_straight_destroyed: metadata triangle counts match GLBs (3990/476 vs 3990/476; builder count includes degenerate tris dropped on pack)"
     },
     {
       "ok": true,
@@ -735,7 +735,7 @@
     },
     {
       "ok": true,
-      "msg": "wall_straight_destroyed: metadata height 1.95 ~ bounds max y 1.95"
+      "msg": "wall_straight_destroyed: metadata height 1.96 ~ bounds max y 1.96"
     },
     {
       "ok": true,
@@ -743,7 +743,7 @@
     },
     {
       "ok": true,
-      "msg": "wall_straight_destroyed: GLB size covers tile without runaway spill (4.20 x 2.76 m vs tile 4 x 0.84 + spill 2.4 m)"
+      "msg": "wall_straight_destroyed: GLB size covers tile without runaway spill (4.98 x 2.35 m vs tile 4 x 0.84 + spill 2.4 m)"
     },
     {
       "ok": true,
@@ -771,7 +771,7 @@
     },
     {
       "ok": true,
-      "msg": "wall_straight: four states share the footprint centre (max offset from intact 0.22 m)"
+      "msg": "wall_straight: four states share the footprint centre (max offset from intact 0.26 m)"
     },
     {
       "ok": true,
@@ -807,7 +807,7 @@
     },
     {
       "ok": true,
-      "msg": "wall_corner_under_construction: triangles 3058 <= budget 15000"
+      "msg": "wall_corner_under_construction: triangles 3450 <= budget 15000"
     },
     {
       "ok": true,
@@ -827,7 +827,7 @@
     },
     {
       "ok": true,
-      "msg": "wall_corner_under_construction: far LOD lighter (970 < 3058)"
+      "msg": "wall_corner_under_construction: far LOD lighter (1078 < 3450)"
     },
     {
       "ok": true,
@@ -839,11 +839,11 @@
     },
     {
       "ok": true,
-      "msg": "wall_corner_under_construction: outer corner pivot at (0,0) - bounds min xz (-0.14, -0.10) within 0.65 m (banner/dressing overhang allowed)"
+      "msg": "wall_corner_under_construction: outer corner pivot at (0,0) - bounds min xz (-0.12, -0.12) within 0.65 m (banner/dressing overhang allowed)"
     },
     {
       "ok": true,
-      "msg": "wall_corner_under_construction: metadata triangle counts match GLBs (3058/970 vs 3058/970; builder count includes degenerate tris dropped on pack)"
+      "msg": "wall_corner_under_construction: metadata triangle counts match GLBs (3450/1078 vs 3450/1078; builder count includes degenerate tris dropped on pack)"
     },
     {
       "ok": true,
@@ -859,7 +859,7 @@
     },
     {
       "ok": true,
-      "msg": "wall_corner_under_construction: GLB size covers tile without runaway spill (4.14 x 4.11 m vs tile 4 x 4 + spill 2.4 m)"
+      "msg": "wall_corner_under_construction: GLB size covers tile without runaway spill (4.14 x 4.14 m vs tile 4 x 4 + spill 2.4 m)"
     },
     {
       "ok": true,
@@ -895,7 +895,7 @@
     },
     {
       "ok": true,
-      "msg": "wall_corner_intact: triangles 5850 <= budget 15000"
+      "msg": "wall_corner_intact: triangles 8038 <= budget 15000"
     },
     {
       "ok": true,
@@ -915,7 +915,7 @@
     },
     {
       "ok": true,
-      "msg": "wall_corner_intact: far LOD lighter (1360 < 5850)"
+      "msg": "wall_corner_intact: far LOD lighter (1564 < 8038)"
     },
     {
       "ok": true,
@@ -927,11 +927,11 @@
     },
     {
       "ok": true,
-      "msg": "wall_corner_intact: outer corner pivot at (0,0) - bounds min xz (-0.48, -0.18) within 0.65 m (banner/dressing overhang allowed)"
+      "msg": "wall_corner_intact: outer corner pivot at (0,0) - bounds min xz (-0.29, -0.29) within 0.65 m (banner/dressing overhang allowed)"
     },
     {
       "ok": true,
-      "msg": "wall_corner_intact: metadata triangle counts match GLBs (5850/1360 vs 5850/1360; builder count includes degenerate tris dropped on pack)"
+      "msg": "wall_corner_intact: metadata triangle counts match GLBs (8038/1564 vs 8038/1564; builder count includes degenerate tris dropped on pack)"
     },
     {
       "ok": true,
@@ -947,7 +947,7 @@
     },
     {
       "ok": true,
-      "msg": "wall_corner_intact: GLB size covers tile without runaway spill (4.48 x 4.19 m vs tile 4 x 4 + spill 2.4 m)"
+      "msg": "wall_corner_intact: GLB size covers tile without runaway spill (4.30 x 4.30 m vs tile 4 x 4 + spill 2.4 m)"
     },
     {
       "ok": true,
@@ -983,7 +983,7 @@
     },
     {
       "ok": true,
-      "msg": "wall_corner_damaged: triangles 7078 <= budget 15000"
+      "msg": "wall_corner_damaged: triangles 7752 <= budget 15000"
     },
     {
       "ok": true,
@@ -1003,7 +1003,7 @@
     },
     {
       "ok": true,
-      "msg": "wall_corner_damaged: far LOD lighter (1576 < 7078)"
+      "msg": "wall_corner_damaged: far LOD lighter (1476 < 7752)"
     },
     {
       "ok": true,
@@ -1015,11 +1015,11 @@
     },
     {
       "ok": true,
-      "msg": "wall_corner_damaged: outer corner pivot at (0,0) - bounds min xz (-0.25, -0.16) within 0.65 m (banner/dressing overhang allowed)"
+      "msg": "wall_corner_damaged: outer corner pivot at (0,0) - bounds min xz (-0.47, -0.29) within 0.65 m (banner/dressing overhang allowed)"
     },
     {
       "ok": true,
-      "msg": "wall_corner_damaged: metadata triangle counts match GLBs (7078/1576 vs 7078/1576; builder count includes degenerate tris dropped on pack)"
+      "msg": "wall_corner_damaged: metadata triangle counts match GLBs (7752/1476 vs 7752/1476; builder count includes degenerate tris dropped on pack)"
     },
     {
       "ok": true,
@@ -1027,7 +1027,7 @@
     },
     {
       "ok": true,
-      "msg": "wall_corner_damaged: metadata height 4.87 ~ bounds max y 4.87"
+      "msg": "wall_corner_damaged: metadata height 5.16 ~ bounds max y 5.16"
     },
     {
       "ok": true,
@@ -1035,7 +1035,7 @@
     },
     {
       "ok": true,
-      "msg": "wall_corner_damaged: GLB size covers tile without runaway spill (4.25 x 4.16 m vs tile 4 x 4 + spill 2.4 m)"
+      "msg": "wall_corner_damaged: GLB size covers tile without runaway spill (4.49 x 4.34 m vs tile 4 x 4 + spill 2.4 m)"
     },
     {
       "ok": true,
@@ -1075,7 +1075,7 @@
     },
     {
       "ok": true,
-      "msg": "wall_corner_destroyed: triangles 4948 <= budget 15000"
+      "msg": "wall_corner_destroyed: triangles 5856 <= budget 15000"
     },
     {
       "ok": true,
@@ -1095,7 +1095,7 @@
     },
     {
       "ok": true,
-      "msg": "wall_corner_destroyed: far LOD lighter (874 < 4948)"
+      "msg": "wall_corner_destroyed: far LOD lighter (766 < 5856)"
     },
     {
       "ok": true,
@@ -1107,11 +1107,11 @@
     },
     {
       "ok": true,
-      "msg": "wall_corner_destroyed: outer corner pivot at (0,0) - bounds min xz (-0.44, -0.28) within 0.65 m (banner/dressing overhang allowed)"
+      "msg": "wall_corner_destroyed: outer corner pivot at (0,0) - bounds min xz (-0.21, -0.20) within 0.65 m (banner/dressing overhang allowed)"
     },
     {
       "ok": true,
-      "msg": "wall_corner_destroyed: metadata triangle counts match GLBs (4948/874 vs 4948/874; builder count includes degenerate tris dropped on pack)"
+      "msg": "wall_corner_destroyed: metadata triangle counts match GLBs (5856/766 vs 5856/766; builder count includes degenerate tris dropped on pack)"
     },
     {
       "ok": true,
@@ -1119,7 +1119,7 @@
     },
     {
       "ok": true,
-      "msg": "wall_corner_destroyed: metadata height 2.56 ~ bounds max y 2.56"
+      "msg": "wall_corner_destroyed: metadata height 2.7 ~ bounds max y 2.70"
     },
     {
       "ok": true,
@@ -1127,7 +1127,7 @@
     },
     {
       "ok": true,
-      "msg": "wall_corner_destroyed: GLB size covers tile without runaway spill (4.44 x 4.29 m vs tile 4 x 4 + spill 2.4 m)"
+      "msg": "wall_corner_destroyed: GLB size covers tile without runaway spill (4.21 x 4.20 m vs tile 4 x 4 + spill 2.4 m)"
     },
     {
       "ok": true,
@@ -1187,7 +1187,7 @@
     },
     {
       "ok": true,
-      "msg": "gate_house_under_construction: triangles 3792 <= budget 15000"
+      "msg": "gate_house_under_construction: triangles 3708 <= budget 15000"
     },
     {
       "ok": true,
@@ -1207,7 +1207,7 @@
     },
     {
       "ok": true,
-      "msg": "gate_house_under_construction: far LOD lighter (1044 < 3792)"
+      "msg": "gate_house_under_construction: far LOD lighter (1020 < 3708)"
     },
     {
       "ok": true,
@@ -1219,11 +1219,11 @@
     },
     {
       "ok": true,
-      "msg": "gate_house_under_construction: pivot near footprint centre (centre 0.08, 0.19)"
+      "msg": "gate_house_under_construction: pivot near footprint centre (centre 0.07, 0.18)"
     },
     {
       "ok": true,
-      "msg": "gate_house_under_construction: metadata triangle counts match GLBs (3792/1044 vs 3792/1044; builder count includes degenerate tris dropped on pack)"
+      "msg": "gate_house_under_construction: metadata triangle counts match GLBs (3708/1020 vs 3708/1020; builder count includes degenerate tris dropped on pack)"
     },
     {
       "ok": true,
@@ -1239,7 +1239,7 @@
     },
     {
       "ok": true,
-      "msg": "gate_house_under_construction: GLB size covers tile without runaway spill (6.24 x 5.23 m vs tile 6 x 3 + spill 2.6 m)"
+      "msg": "gate_house_under_construction: GLB size covers tile without runaway spill (6.27 x 5.23 m vs tile 6 x 3 + spill 2.6 m)"
     },
     {
       "ok": true,
@@ -1279,7 +1279,7 @@
     },
     {
       "ok": true,
-      "msg": "gate_house_intact: triangles 8296 <= budget 15000"
+      "msg": "gate_house_intact: triangles 9660 <= budget 15000"
     },
     {
       "ok": true,
@@ -1299,7 +1299,7 @@
     },
     {
       "ok": true,
-      "msg": "gate_house_intact: far LOD lighter (1692 < 8296)"
+      "msg": "gate_house_intact: far LOD lighter (1980 < 9660)"
     },
     {
       "ok": true,
@@ -1311,11 +1311,11 @@
     },
     {
       "ok": true,
-      "msg": "gate_house_intact: pivot near footprint centre (centre 0.01, 0.29)"
+      "msg": "gate_house_intact: pivot near footprint centre (centre 0.01, 0.26)"
     },
     {
       "ok": true,
-      "msg": "gate_house_intact: metadata triangle counts match GLBs (8296/1692 vs 8296/1692; builder count includes degenerate tris dropped on pack)"
+      "msg": "gate_house_intact: metadata triangle counts match GLBs (9660/1980 vs 9660/1980; builder count includes degenerate tris dropped on pack)"
     },
     {
       "ok": true,
@@ -1331,7 +1331,7 @@
     },
     {
       "ok": true,
-      "msg": "gate_house_intact: GLB size covers tile without runaway spill (6.07 x 3.66 m vs tile 6 x 3 + spill 2.6 m)"
+      "msg": "gate_house_intact: GLB size covers tile without runaway spill (6.13 x 3.72 m vs tile 6 x 3 + spill 2.6 m)"
     },
     {
       "ok": true,
@@ -1371,7 +1371,7 @@
     },
     {
       "ok": true,
-      "msg": "gate_house_damaged: triangles 10106 <= budget 15000"
+      "msg": "gate_house_damaged: triangles 11028 <= budget 15000"
     },
     {
       "ok": true,
@@ -1391,7 +1391,7 @@
     },
     {
       "ok": true,
-      "msg": "gate_house_damaged: far LOD lighter (1880 < 10106)"
+      "msg": "gate_house_damaged: far LOD lighter (2020 < 11028)"
     },
     {
       "ok": true,
@@ -1403,11 +1403,11 @@
     },
     {
       "ok": true,
-      "msg": "gate_house_damaged: pivot near footprint centre (centre -0.00, 0.02)"
+      "msg": "gate_house_damaged: pivot near footprint centre (centre 0.00, 0.12)"
     },
     {
       "ok": true,
-      "msg": "gate_house_damaged: metadata triangle counts match GLBs (10106/1880 vs 10106/1880; builder count includes degenerate tris dropped on pack)"
+      "msg": "gate_house_damaged: metadata triangle counts match GLBs (11028/2020 vs 11028/2020; builder count includes degenerate tris dropped on pack)"
     },
     {
       "ok": true,
@@ -1423,7 +1423,7 @@
     },
     {
       "ok": true,
-      "msg": "gate_house_damaged: GLB size covers tile without runaway spill (6.07 x 5.14 m vs tile 6 x 3 + spill 2.6 m)"
+      "msg": "gate_house_damaged: GLB size covers tile without runaway spill (6.11 x 5.08 m vs tile 6 x 3 + spill 2.6 m)"
     },
     {
       "ok": true,
@@ -1463,7 +1463,7 @@
     },
     {
       "ok": true,
-      "msg": "gate_house_destroyed: triangles 5008 <= budget 15000"
+      "msg": "gate_house_destroyed: triangles 6506 <= budget 15000"
     },
     {
       "ok": true,
@@ -1483,7 +1483,7 @@
     },
     {
       "ok": true,
-      "msg": "gate_house_destroyed: far LOD lighter (968 < 5008)"
+      "msg": "gate_house_destroyed: far LOD lighter (1032 < 6506)"
     },
     {
       "ok": true,
@@ -1495,7 +1495,7 @@
     },
     {
       "ok": true,
-      "msg": "gate_house_destroyed: metadata triangle counts match GLBs (5028/968 vs 5008/968; builder count includes degenerate tris dropped on pack)"
+      "msg": "gate_house_destroyed: metadata triangle counts match GLBs (6526/1032 vs 6506/1032; builder count includes degenerate tris dropped on pack)"
     },
     {
       "ok": true,
@@ -1503,7 +1503,7 @@
     },
     {
       "ok": true,
-      "msg": "gate_house_destroyed: metadata height 3.01 ~ bounds max y 3.01"
+      "msg": "gate_house_destroyed: metadata height 3.09 ~ bounds max y 3.09"
     },
     {
       "ok": true,
@@ -1511,7 +1511,7 @@
     },
     {
       "ok": true,
-      "msg": "gate_house_destroyed: GLB size covers tile without runaway spill (6.61 x 5.43 m vs tile 6 x 3 + spill 2.6 m)"
+      "msg": "gate_house_destroyed: GLB size covers tile without runaway spill (7.05 x 5.25 m vs tile 6 x 3 + spill 2.6 m)"
     },
     {
       "ok": true,
@@ -1543,7 +1543,7 @@
     },
     {
       "ok": true,
-      "msg": "gate_house: four states share the footprint centre (max offset from intact 0.32 m)"
+      "msg": "gate_house: four states share the footprint centre (max offset from intact 0.27 m)"
     },
     {
       "ok": true,
@@ -1579,7 +1579,7 @@
     },
     {
       "ok": true,
-      "msg": "gate_leaf_under_construction: triangles 660 <= budget 6000"
+      "msg": "gate_leaf_under_construction: triangles 924 <= budget 6000"
     },
     {
       "ok": true,
@@ -1599,7 +1599,7 @@
     },
     {
       "ok": true,
-      "msg": "gate_leaf_under_construction: far LOD lighter (180 < 660)"
+      "msg": "gate_leaf_under_construction: far LOD lighter (168 < 924)"
     },
     {
       "ok": true,
@@ -1615,7 +1615,7 @@
     },
     {
       "ok": true,
-      "msg": "gate_leaf_under_construction: metadata triangle counts match GLBs (660/180 vs 660/180; builder count includes degenerate tris dropped on pack)"
+      "msg": "gate_leaf_under_construction: metadata triangle counts match GLBs (924/168 vs 924/168; builder count includes degenerate tris dropped on pack)"
     },
     {
       "ok": true,
@@ -1631,7 +1631,7 @@
     },
     {
       "ok": true,
-      "msg": "gate_leaf_under_construction: GLB size covers tile without runaway spill (2.71 x 0.61 m vs tile 2.4 x 0.22 + spill 1.5 m)"
+      "msg": "gate_leaf_under_construction: GLB size covers tile without runaway spill (2.71 x 0.62 m vs tile 2.4 x 0.22 + spill 1.5 m)"
     },
     {
       "ok": true,
@@ -1671,7 +1671,7 @@
     },
     {
       "ok": true,
-      "msg": "gate_leaf_intact: triangles 1210 <= budget 6000"
+      "msg": "gate_leaf_intact: triangles 2348 <= budget 6000"
     },
     {
       "ok": true,
@@ -1691,7 +1691,7 @@
     },
     {
       "ok": true,
-      "msg": "gate_leaf_intact: far LOD lighter (192 < 1210)"
+      "msg": "gate_leaf_intact: far LOD lighter (264 < 2348)"
     },
     {
       "ok": true,
@@ -1703,11 +1703,11 @@
     },
     {
       "ok": true,
-      "msg": "gate_leaf_intact: pivot near footprint centre (centre 0.00, 0.02)"
+      "msg": "gate_leaf_intact: pivot near footprint centre (centre -0.06, 0.02)"
     },
     {
       "ok": true,
-      "msg": "gate_leaf_intact: metadata triangle counts match GLBs (1210/192 vs 1210/192; builder count includes degenerate tris dropped on pack)"
+      "msg": "gate_leaf_intact: metadata triangle counts match GLBs (2348/264 vs 2348/264; builder count includes degenerate tris dropped on pack)"
     },
     {
       "ok": true,
@@ -1723,7 +1723,7 @@
     },
     {
       "ok": true,
-      "msg": "gate_leaf_intact: GLB size covers tile without runaway spill (2.39 x 0.30 m vs tile 2.4 x 0.22 + spill 1.5 m)"
+      "msg": "gate_leaf_intact: GLB size covers tile without runaway spill (2.50 x 0.31 m vs tile 2.4 x 0.22 + spill 1.5 m)"
     },
     {
       "ok": true,
@@ -1763,7 +1763,7 @@
     },
     {
       "ok": true,
-      "msg": "gate_leaf_damaged: triangles 768 <= budget 6000"
+      "msg": "gate_leaf_damaged: triangles 1440 <= budget 6000"
     },
     {
       "ok": true,
@@ -1783,7 +1783,7 @@
     },
     {
       "ok": true,
-      "msg": "gate_leaf_damaged: far LOD lighter (168 < 768)"
+      "msg": "gate_leaf_damaged: far LOD lighter (228 < 1440)"
     },
     {
       "ok": true,
@@ -1795,11 +1795,11 @@
     },
     {
       "ok": true,
-      "msg": "gate_leaf_damaged: pivot near footprint centre (centre -0.02, 0.29)"
+      "msg": "gate_leaf_damaged: pivot near footprint centre (centre -0.01, 0.30)"
     },
     {
       "ok": true,
-      "msg": "gate_leaf_damaged: metadata triangle counts match GLBs (768/168 vs 768/168; builder count includes degenerate tris dropped on pack)"
+      "msg": "gate_leaf_damaged: metadata triangle counts match GLBs (1440/228 vs 1440/228; builder count includes degenerate tris dropped on pack)"
     },
     {
       "ok": true,
@@ -1807,7 +1807,7 @@
     },
     {
       "ok": true,
-      "msg": "gate_leaf_damaged: metadata height 3 ~ bounds max y 3.00"
+      "msg": "gate_leaf_damaged: metadata height 3.36 ~ bounds max y 3.36"
     },
     {
       "ok": true,
@@ -1815,7 +1815,7 @@
     },
     {
       "ok": true,
-      "msg": "gate_leaf_damaged: GLB size covers tile without runaway spill (2.36 x 0.80 m vs tile 2.4 x 0.22 + spill 1.5 m)"
+      "msg": "gate_leaf_damaged: GLB size covers tile without runaway spill (2.35 x 0.82 m vs tile 2.4 x 0.22 + spill 1.5 m)"
     },
     {
       "ok": true,
@@ -1855,7 +1855,7 @@
     },
     {
       "ok": true,
-      "msg": "gate_leaf_destroyed: triangles 336 <= budget 6000"
+      "msg": "gate_leaf_destroyed: triangles 604 <= budget 6000"
     },
     {
       "ok": true,
@@ -1875,7 +1875,7 @@
     },
     {
       "ok": true,
-      "msg": "gate_leaf_destroyed: far LOD lighter (72 < 336)"
+      "msg": "gate_leaf_destroyed: far LOD lighter (108 < 604)"
     },
     {
       "ok": true,
@@ -1887,7 +1887,7 @@
     },
     {
       "ok": true,
-      "msg": "gate_leaf_destroyed: metadata triangle counts match GLBs (336/72 vs 336/72; builder count includes degenerate tris dropped on pack)"
+      "msg": "gate_leaf_destroyed: metadata triangle counts match GLBs (604/108 vs 604/108; builder count includes degenerate tris dropped on pack)"
     },
     {
       "ok": true,
@@ -1895,7 +1895,7 @@
     },
     {
       "ok": true,
-      "msg": "gate_leaf_destroyed: metadata height 0.61 ~ bounds max y 0.61"
+      "msg": "gate_leaf_destroyed: metadata height 0.47 ~ bounds max y 0.47"
     },
     {
       "ok": true,
@@ -1903,7 +1903,7 @@
     },
     {
       "ok": true,
-      "msg": "gate_leaf_destroyed: GLB size covers tile without runaway spill (2.25 x 1.29 m vs tile 2.4 x 0.22 + spill 1.5 m)"
+      "msg": "gate_leaf_destroyed: GLB size covers tile without runaway spill (2.30 x 1.49 m vs tile 2.4 x 0.22 + spill 1.5 m)"
     },
     {
       "ok": true,
@@ -1935,7 +1935,7 @@
     },
     {
       "ok": true,
-      "msg": "gate_leaf: four states share the footprint centre (max offset from intact 0.27 m)"
+      "msg": "gate_leaf: four states share the footprint centre (max offset from intact 0.30 m)"
     }
   ],
   "stats": {
@@ -1943,80 +1943,80 @@
       "ok": true,
       "states": {
         "under_construction": {
-          "triangles_lod0": 9832,
-          "triangles_lod1": 2534,
+          "triangles_lod0": 10888,
+          "triangles_lod1": 2450,
           "materials": 1,
           "colliders": 5,
           "height": 11.91,
           "bounds_min": [
             -2.774,
             0,
-            -2.62
+            -2.6
           ],
           "bounds_max": [
             2.782,
             11.91,
-            3.285
+            3.214
           ],
-          "glb_lod0_kb": 1334.3,
-          "glb_lod1_kb": 165.4
+          "glb_lod0_kb": 1470.3,
+          "glb_lod1_kb": 162.1
         },
         "intact": {
-          "triangles_lod0": 14616,
-          "triangles_lod1": 2776,
+          "triangles_lod0": 16938,
+          "triangles_lod1": 2752,
           "materials": 1,
           "colliders": 5,
           "height": 13.4,
           "bounds_min": [
             -2.825,
             0,
-            -2.714
+            -2.988
           ],
           "bounds_max": [
-            2.846,
+            2.837,
             13.4,
             3.232
           ],
-          "glb_lod0_kb": 2206,
-          "glb_lod1_kb": 201.7
+          "glb_lod0_kb": 2511.4,
+          "glb_lod1_kb": 201.4
         },
         "damaged": {
-          "triangles_lod0": 15946,
-          "triangles_lod1": 2808,
+          "triangles_lod0": 17956,
+          "triangles_lod1": 2784,
           "materials": 1,
           "colliders": 5,
-          "height": 12.41,
+          "height": 13.4,
           "bounds_min": [
             -2.825,
             0,
-            -2.714
+            -2.988
           ],
           "bounds_max": [
-            4.018,
-            12.409,
+            3.81,
+            13.4,
             3.36
           ],
-          "glb_lod0_kb": 2374.5,
-          "glb_lod1_kb": 198.4
+          "glb_lod0_kb": 2634.9,
+          "glb_lod1_kb": 197.9
         },
         "destroyed": {
-          "triangles_lod0": 7718,
-          "triangles_lod1": 1604,
+          "triangles_lod0": 11312,
+          "triangles_lod1": 1560,
           "materials": 1,
           "colliders": 2,
-          "height": 3.8,
+          "height": 3.76,
           "bounds_min": [
-            -4.196,
+            -3.65,
             0,
             -2.665
           ],
           "bounds_max": [
-            4.947,
-            3.803,
+            4.617,
+            3.763,
             3.548
           ],
-          "glb_lod0_kb": 1087.3,
-          "glb_lod1_kb": 111.5
+          "glb_lod0_kb": 1539.3,
+          "glb_lod1_kb": 101.3
         }
       }
     },
@@ -2024,80 +2024,80 @@
       "ok": true,
       "states": {
         "under_construction": {
-          "triangles_lod0": 2260,
-          "triangles_lod1": 660,
+          "triangles_lod0": 2700,
+          "triangles_lod1": 780,
           "materials": 1,
           "colliders": 2,
           "height": 2,
           "bounds_min": [
-            -2.715,
+            -2.662,
             0,
             -0.676
           ],
           "bounds_max": [
-            3.122,
+            3.123,
             2,
-            1.145
+            1.163
           ],
-          "glb_lod0_kb": 295.5,
-          "glb_lod1_kb": 40.4
+          "glb_lod0_kb": 353.2,
+          "glb_lod1_kb": 47.7
         },
         "intact": {
-          "triangles_lod0": 4362,
-          "triangles_lod1": 736,
+          "triangles_lod0": 5206,
+          "triangles_lod1": 844,
           "materials": 1,
           "colliders": 1,
-          "height": 3.37,
+          "height": 3.45,
           "bounds_min": [
-            -2.003,
+            -2.016,
             0,
-            -0.614
+            -0.592
           ],
           "bounds_max": [
-            2.04,
-            3.37,
+            2.074,
+            3.445,
             0.86
           ],
-          "glb_lod0_kb": 574.6,
-          "glb_lod1_kb": 45.1
+          "glb_lod0_kb": 686.8,
+          "glb_lod1_kb": 51.6
         },
         "damaged": {
-          "triangles_lod0": 4076,
-          "triangles_lod1": 668,
+          "triangles_lod0": 4690,
+          "triangles_lod1": 740,
           "materials": 1,
           "colliders": 2,
-          "height": 3.37,
+          "height": 3.45,
           "bounds_min": [
-            -2.003,
+            -2.228,
             0,
-            -1.371
+            -1.259
           ],
           "bounds_max": [
-            2.043,
-            3.37,
+            2.212,
+            3.445,
             1.27
           ],
-          "glb_lod0_kb": 569.7,
-          "glb_lod1_kb": 43.3
+          "glb_lod0_kb": 638.2,
+          "glb_lod1_kb": 47.7
         },
         "destroyed": {
-          "triangles_lod0": 3460,
-          "triangles_lod1": 504,
+          "triangles_lod0": 3990,
+          "triangles_lod1": 476,
           "materials": 1,
           "colliders": 1,
-          "height": 1.95,
+          "height": 1.96,
           "bounds_min": [
-            -2.15,
+            -2.445,
             0,
-            -1.34
+            -1.306
           ],
           "bounds_max": [
-            2.054,
-            1.954,
-            1.424
+            2.535,
+            1.956,
+            1.048
           ],
-          "glb_lod0_kb": 491.9,
-          "glb_lod1_kb": 33.6
+          "glb_lod0_kb": 559.6,
+          "glb_lod1_kb": 32.2
         }
       }
     },
@@ -2105,80 +2105,80 @@
       "ok": true,
       "states": {
         "under_construction": {
-          "triangles_lod0": 3058,
-          "triangles_lod1": 970,
+          "triangles_lod0": 3450,
+          "triangles_lod1": 1078,
           "materials": 1,
           "colliders": 3,
           "height": 2.7,
           "bounds_min": [
-            -0.14,
+            -0.122,
             0,
-            -0.102
+            -0.122
           ],
           "bounds_max": [
-            4.003,
+            4.014,
             2.704,
-            4.004
+            4.015
           ],
-          "glb_lod0_kb": 395.9,
-          "glb_lod1_kb": 58.4
+          "glb_lod0_kb": 446.8,
+          "glb_lod1_kb": 65
         },
         "intact": {
-          "triangles_lod0": 5850,
-          "triangles_lod1": 1360,
+          "triangles_lod0": 8038,
+          "triangles_lod1": 1564,
           "materials": 1,
           "colliders": 3,
           "height": 6.48,
           "bounds_min": [
-            -0.48,
+            -0.288,
             0,
-            -0.183
+            -0.288
           ],
           "bounds_max": [
-            4.002,
+            4.016,
             6.48,
-            4.005
+            4.015
           ],
-          "glb_lod0_kb": 763.9,
-          "glb_lod1_kb": 82.3
+          "glb_lod0_kb": 1051.6,
+          "glb_lod1_kb": 94.7
         },
         "damaged": {
-          "triangles_lod0": 7078,
-          "triangles_lod1": 1576,
+          "triangles_lod0": 7752,
+          "triangles_lod1": 1476,
           "materials": 1,
           "colliders": 4,
-          "height": 4.87,
+          "height": 5.16,
           "bounds_min": [
-            -0.25,
+            -0.474,
             0,
-            -0.159
+            -0.288
           ],
           "bounds_max": [
-            4.002,
-            4.87,
-            4.004
+            4.015,
+            5.158,
+            4.048
           ],
-          "glb_lod0_kb": 954.1,
-          "glb_lod1_kb": 97.8
+          "glb_lod0_kb": 1042.9,
+          "glb_lod1_kb": 91.7
         },
         "destroyed": {
-          "triangles_lod0": 4948,
-          "triangles_lod1": 874,
+          "triangles_lod0": 5856,
+          "triangles_lod1": 766,
           "materials": 1,
           "colliders": 3,
-          "height": 2.56,
+          "height": 2.7,
           "bounds_min": [
-            -0.436,
+            -0.212,
             0,
-            -0.283
+            -0.203
           ],
           "bounds_max": [
-            4.003,
-            2.56,
-            4.004
+            4,
+            2.7,
+            4
           ],
-          "glb_lod0_kb": 716.8,
-          "glb_lod1_kb": 57.4
+          "glb_lod0_kb": 808.5,
+          "glb_lod1_kb": 50
         }
       }
     },
@@ -2186,80 +2186,80 @@
       "ok": true,
       "states": {
         "under_construction": {
-          "triangles_lod0": 3792,
-          "triangles_lod1": 1044,
+          "triangles_lod0": 3708,
+          "triangles_lod1": 1020,
           "materials": 1,
           "colliders": 6,
           "height": 3.4,
           "bounds_min": [
-            -3.037,
+            -3.066,
             0,
-            -2.426
+            -2.431
           ],
           "bounds_max": [
-            3.204,
+            3.205,
             3.4,
             2.8
           ],
-          "glb_lod0_kb": 495.2,
-          "glb_lod1_kb": 64.4
+          "glb_lod0_kb": 483.7,
+          "glb_lod1_kb": 62.9
         },
         "intact": {
-          "triangles_lod0": 8296,
-          "triangles_lod1": 1692,
+          "triangles_lod0": 9660,
+          "triangles_lod1": 1980,
           "materials": 1,
           "colliders": 3,
           "height": 4.97,
           "bounds_min": [
-            -3.032,
+            -3.054,
             0,
-            -1.539
+            -1.605
           ],
           "bounds_max": [
-            3.043,
+            3.078,
             4.97,
             2.12
           ],
-          "glb_lod0_kb": 1091,
-          "glb_lod1_kb": 104.8
+          "glb_lod0_kb": 1269.7,
+          "glb_lod1_kb": 122.2
         },
         "damaged": {
-          "triangles_lod0": 10106,
-          "triangles_lod1": 1880,
+          "triangles_lod0": 11028,
+          "triangles_lod1": 2020,
           "materials": 1,
           "colliders": 3,
           "height": 4.97,
           "bounds_min": [
-            -3.039,
+            -3.05,
             0,
-            -2.548
+            -2.423
           ],
           "bounds_max": [
-            3.032,
+            3.056,
             4.97,
-            2.591
+            2.653
           ],
-          "glb_lod0_kb": 1351.9,
-          "glb_lod1_kb": 116.5
+          "glb_lod0_kb": 1474.6,
+          "glb_lod1_kb": 125.2
         },
         "destroyed": {
-          "triangles_lod0": 5008,
-          "triangles_lod1": 968,
+          "triangles_lod0": 6506,
+          "triangles_lod1": 1032,
           "materials": 1,
           "colliders": 3,
-          "height": 3.01,
+          "height": 3.09,
           "bounds_min": [
-            -3.301,
+            -3.446,
             0,
-            -2.743
+            -2.63
           ],
           "bounds_max": [
-            3.308,
-            3.006,
-            2.684
+            3.602,
+            3.09,
+            2.618
           ],
-          "glb_lod0_kb": 705.2,
-          "glb_lod1_kb": 61.5
+          "glb_lod0_kb": 903,
+          "glb_lod1_kb": 65.2
         }
       }
     },
@@ -2267,8 +2267,8 @@
       "ok": true,
       "states": {
         "under_construction": {
-          "triangles_lod0": 660,
-          "triangles_lod1": 180,
+          "triangles_lod0": 924,
+          "triangles_lod1": 168,
           "materials": 1,
           "colliders": 1,
           "height": 3,
@@ -2280,67 +2280,67 @@
           "bounds_max": [
             1.517,
             3,
-            0.53
+            0.54
           ],
-          "glb_lod0_kb": 87.8,
-          "glb_lod1_kb": 12
+          "glb_lod0_kb": 122.4,
+          "glb_lod1_kb": 11.3
         },
         "intact": {
-          "triangles_lod0": 1210,
-          "triangles_lod1": 192,
+          "triangles_lod0": 2348,
+          "triangles_lod1": 264,
           "materials": 1,
           "colliders": 1,
           "height": 3,
           "bounds_min": [
-            -1.194,
+            -1.307,
             0,
             -0.135
           ],
           "bounds_max": [
-            1.194,
+            1.195,
             3,
-            0.165
+            0.175
           ],
-          "glb_lod0_kb": 167.6,
-          "glb_lod1_kb": 12.8
+          "glb_lod0_kb": 314.2,
+          "glb_lod1_kb": 17.1
         },
         "damaged": {
-          "triangles_lod0": 768,
-          "triangles_lod1": 168,
+          "triangles_lod0": 1440,
+          "triangles_lod1": 228,
           "materials": 1,
           "colliders": 1,
-          "height": 3,
+          "height": 3.36,
           "bounds_min": [
-            -1.194,
+            -1.19,
             0,
             -0.11
           ],
           "bounds_max": [
             1.162,
-            3,
-            0.685
+            3.356,
+            0.711
           ],
-          "glb_lod0_kb": 108.7,
-          "glb_lod1_kb": 11.3
+          "glb_lod0_kb": 192.7,
+          "glb_lod1_kb": 14.9
         },
         "destroyed": {
-          "triangles_lod0": 336,
-          "triangles_lod1": 72,
+          "triangles_lod0": 604,
+          "triangles_lod1": 108,
           "materials": 1,
           "colliders": 1,
-          "height": 0.61,
+          "height": 0.47,
           "bounds_min": [
-            -1.223,
+            -1.242,
             0,
-            -0.654
+            -0.775
           ],
           "bounds_max": [
-            1.025,
-            0.605,
-            0.632
+            1.055,
+            0.468,
+            0.718
           ],
-          "glb_lod0_kb": 48.5,
-          "glb_lod1_kb": 5.5
+          "glb_lod0_kb": 80.5,
+          "glb_lod1_kb": 7.7
         }
       }
     }

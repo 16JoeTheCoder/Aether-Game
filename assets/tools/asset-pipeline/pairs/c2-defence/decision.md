@@ -43,3 +43,24 @@ States: under_construction (right pier 4 courses, left 3, shoring frame in the p
 4. Gate: the lintel reads as a flat block course rather than an arch; add voussoir rotation or a raised keystone; the passage interior is plain dark stone; destroyed-state fallen lintel beam lies straight — break it into two pieces.
 5. Gate leaf: wood grain/plank tone is flat; iron straps could get rust variation; knocker ring is an 8-segment torus of beams.
 6. Barricades: not built (spec in HANDOFF).
+
+
+---
+
+## 5. DeepSeek W3 finish pass notes (2026-12-28) — DONE
+
+All five assets given full renders + visual pass (`watchtower`, `wall_straight`, `wall_corner`,
+`gate_house`, `gate_leaf`). 484/484 validator PASS, verify-glb vcol 12/12 per asset, 40 renders inspected.
+Barricades remain unbuilt / out of scope.
+
+**Edited:** `lib_def.mjs` (palette, addStone faces, addStoneRing joints/colours/core, kitColor roof/rock/metal,
+rubble anchors/chips, new addRuinWall/addTileHeap); `build_watchtower.mjs`; `build_walls.mjs`;
+`build_gate.mjs`. **Not touched:** `L`/`G`/`TILE`/`LEAF` dimension tables, collider arrays,
+`clear`/`door_clearance` contracts, `finalizeAsset`/`tscnText`, `validate_c2.mjs` SPECS, `gate/` files.
+Note: `lib_def.mjs` gained `stoneLight`, `roofTileGrey` palette entries; `addStoneRing` gained optional
+`coreH`/`gap`/`mossy`; `addStone` colour now supports 3-tone face functions.
+
+**Remaining weaknesses:** documented in `QWEN_NOTES.md` §3 (flat-shaded kit tile banding; smooth bastion
+stump up close; watchtower destroyed ash pit slightly boxy; pier plugs still block-grid silhouette;
+knocker ring faceted; LOD1 boxes/colour patches; wall_straight UC thin core band). Open build order:
+`build_watchtower.mjs`, `build_walls.mjs`, `build_gate.mjs`, `validate_c2.mjs`, then Godot import.

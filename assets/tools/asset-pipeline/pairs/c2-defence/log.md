@@ -37,3 +37,52 @@ Order: watchtower → wall_straight + wall_corner → gate_house + gate_leaf. Ba
 | | destroyed | 336 | 72 | 1 | 1 | 0.61 |
 
 Checks: `validate_c2.mjs` → 484/484 PASS (`validation_report.json`). GLB contract per state via `lib/glb.mjs` `validateGlb` + `validateVcolProfile` (COLOR_0, texture-free, no meshopt/quantization, white baseColor, float attributes).
+
+
+---
+
+## 8. DeepSeek W3 finish pass (Wave 1 visual takeover) — PASS
+
+2026-12-28. Full visual pass on watchtower, wall_straight, wall_corner, gate_house, gate_leaf × 4 states
++ LOD1 (shape/material steps only; dimension tables, colliders, clearance contracts, finalizeAsset/tscnText,
+validator thresholds and gltfpack flags untouched). Full change list + collapse story + remaining
+weaknesses in `QWEN_NOTES.md`.
+
+### Final numbers (`validate_c2.mjs` 484/484 PASS, exit 0)
+| Asset | State | LOD0 tris | Budget | LOD1 tris | Render LOD0 / LOD1 |
+| :--- | :--- | ---: | ---: | ---: | :--- |
+| watchtower | under_construction | 10 888 | 18 000 | 2 450 | PASS / PASS |
+| watchtower | intact | 16 938 | 18 000 | 2 752 | PASS / PASS |
+| watchtower | damaged | 17 956 | 18 000 | 2 784 | PASS / PASS |
+| watchtower | destroyed | 11 312 | 18 000 | 1 560 | PASS / PASS |
+| wall_straight | under_construction | 2 700 | 15 000 | 780 | PASS / PASS |
+| wall_straight | intact | 5 206 | 15 000 | 844 | PASS / PASS |
+| wall_straight | damaged | 4 690 | 15 000 | 740 | PASS / PASS |
+| wall_straight | destroyed | 3 990 | 15 000 | 476 | PASS / PASS |
+| wall_corner | under_construction | 3 450 | 15 000 | 1 078 | PASS / PASS |
+| wall_corner | intact | 8 038 | 15 000 | 1 564 | PASS / PASS |
+| wall_corner | damaged | 7 752 | 15 000 | 1 476 | PASS / PASS |
+| wall_corner | destroyed | 5 856 | 15 000 | 766 | PASS / PASS |
+| gate_house | under_construction | 3 708 | 15 000 | 1 020 | PASS / PASS |
+| gate_house | intact | 9 660 | 15 000 | 1 980 | PASS / PASS |
+| gate_house | damaged | 11 028 | 15 000 | 2 020 | PASS / PASS |
+| gate_house | destroyed | 6 506 | 15 000 | 1 032 | PASS / PASS |
+| gate_leaf | under_construction | 924 | 6 000 | 168 | PASS / PASS |
+| gate_leaf | intact | 2 348 | 6 000 | 264 | PASS / PASS |
+| gate_leaf | damaged | 1 440 | 6 000 | 228 | PASS / PASS |
+| gate_leaf | destroyed | 604 | 6 000 | 108 | PASS / PASS |
+
+`verify-glb.mjs --profile vcol` → 12/12 GLBs per asset pass (5 assets × 24 GLBs).
+Renders: 40 PNGs in `renders/` (20 LOD0 + 20 LOD1); all opened and inspected; all `verify-png.mjs` VALID.
+Godot `--headless --path aether --import` run clean; 40 `.import` files staged per asset by name.
+
+### Defects closed (from decision.md §4)
+1. Baseline renders inspected: caught watchtower destroyed upright kit wall panel + floating cone wedge, wall_corner local/world breach-mask bug (breaches invisible), baseline wall_corner arrow slits floating/inside wall, gate_leaf pale diamond chips, white cone tip (pale `MI_RockTrim` cap), orange/white roof grading.
+2. Watchtower: gallery rebuilt with plank rows/joists/capped corner posts/balusters/plank ends; banner raised outboard of rail; roof eave trim + rafter tails; damaged hole gets dark attic interior + charred rafters + torn tile stubs; UC roof frame tied with 2 octagonal ring purlins + battens.
+3. Walls: stone palette widened + per-block 3-tone/moss/soot/recess; darker joints; merlon plinths/caps/moss/tilt; wall_straight end through-stone quoins + UC core balance + destroyed jagged chunks; wall_corner 12-sided bastion + 7-row grey-brown shingled cap + cornice + arrow loops + inner corbels + end quoins; breaches visible; destroyed rim stones/tiles/merlons/rubble.
+4. Gate: relieving arch of 7 pale voussoirs + raised keystone + carved boss both faces (broken on damaged); passage flagstones + ceiling joists; stronger rusted portcullis (bent on damaged); pier plugs + capstones; fallen lintel split in two + fallen voussoirs + splinters; gate_leaf grain streaks/plank tones, rust-segmented straps with hooks/rivets, hinge knuckles, 12-segment knocker ring, snapped plank + hanging strap on damaged, flat plank/shards/hinge wreck on destroyed.
+5. Gate leaf wood/iron read + knocker ring improved (see above).
+6. Roofs: weathered red-brown/grey per-tile kit grading (no orange, no pale/white tip); bastion cap shingled grey-brown.
+
+### Remaining weaknesses
+See `QWEN_NOTES.md` §3 (flat-shaded pack tile banding; smooth bastion stump; watchtower ash pit slightly boxy; block-grid pier plugs; faceted knocker ring; LOD1 boxes/colour patches).
