@@ -1,9 +1,8 @@
 # Worker D — Creatures, Wave 1: HANDOFF
 
-**Status: all 12 assets built + numerically validated (748/748 checks). Committed locally on
-`gate/house-wolf` (4 commits: bull, stag, fox, husky). Push to `origin` was attempted 2× and failed at
-the time of writing with `Could not resolve host: github.com` (DNS/network down on the PC) — re-run
-`& 'C:\Program Files\Git\cmd\git.exe' push` when the network is back.**
+**Status: all 12 assets built + numerically validated (748/748 checks) and PUSHED to
+`origin/gate/house-wolf` (commits f84a270 bull, 48aadf5 stag, a4d5dc3 fox, 523d9b5 husky, e0898da
+handoff). The first push attempt hit a brief DNS outage; it went through on retry.**
 
 No viewer renders and no `godot --import` were run in this pass (per instruction: numeric validation
 only, Qwen does visuals + renders later). `.import` files for the 12 folders will be generated on the
