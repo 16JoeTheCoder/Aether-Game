@@ -1,0 +1,4 @@
+target/
+state.json
+asset-viewer-state.json
+asset-viewer-state.json.tmp-*

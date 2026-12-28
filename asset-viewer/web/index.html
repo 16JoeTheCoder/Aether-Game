@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Aether Asset Viewer</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "/vendor/three.module.js",
+      "three/addons/": "/vendor/addons/"
+    }
+  }
+  </script>
+</head>
+<body data-ready="loading">
+  <header class="topbar" id="topbar">
+    <div class="topbar-row topbar-main">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-title">AETHER ASSET VIEWER</span>
+      </div>
+      <div class="live-stats" id="live-stats">Loading index…</div>
+      <div class="search-wrap">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input id="search-input" type="search" placeholder="Search id / name / pair…" autocomplete="off" spellcheck="false" aria-label="Search assets">
+        <kbd class="search-kbd" title="Press / to focus search">/</kbd>
+      </div>
+      <div class="topbar-actions">
+        <span id="save-indicator" class="save-indicator" data-state="idle" role="status"></span>
+        <button id="btn-refresh" class="btn" type="button" title="Rebuild the asset index (R)">Refresh index</button>
+        <label class="check-inline" title="Reindex every 20 seconds"><input type="checkbox" id="auto-refresh"> Auto-refresh</label>
+        <button id="btn-export" class="btn btn-accent" type="button" title="Download a Markdown review report">Export report</button>
+      </div>
+    </div>
+    <div class="topbar-row topbar-sub">
+      <nav class="tabs" id="category-tabs" aria-label="Category filter"></nav>
+      <div class="progress-summary" id="progress-summary"></div>
+    </div>
+  </header>
+
+  <main class="layout" id="layout">
+    <aside class="sidebar" aria-label="Asset list">
+      <div class="sidebar-head">
+        <div class="sidebar-filters">
+          <label class="check-inline"><input type="checkbox" id="filter-unviewed"> Unviewed only</label>
+          <label class="check-inline"><input type="checkbox" id="filter-flagged"> Flagged only</label>
+          <select id="filter-pair" class="select select-pair" aria-label="Filter by pair">
+            <option value="">All pairs</option>
+          </select>
+        </div>
+        <div class="sidebar-meta">
+          <span class="sidebar-count" id="sidebar-count">showing 0 of 0</span>
+          <span class="sidebar-hint">↑↓ nav · / search · R refresh</span>
+        </div>
+      </div>
+      <div class="asset-list" id="asset-list" role="list" aria-label="Assets"></div>
+    </aside>
+
+    <section class="center" id="center" aria-label="Viewer">
+      <div class="center-scroll" id="center-scroll">
+        <header class="asset-header" id="asset-header"></header>
+        <div class="stage-toolbar hidden" id="stage-toolbar"></div>
+        <div class="viewport-wrap" id="viewport-wrap">
+          <div class="viewport hidden" id="viewport">
+            <canvas id="gl-canvas"></canvas>
+            <div class="viewport-overlay hidden" id="viewport-overlay"></div>
+            <div class="viewport-hint">drag orbit · right-drag pan · wheel zoom</div>
+          </div>
+          <div class="image-stage hidden" id="image-stage"></div>
+          <div class="audio-stage hidden" id="audio-stage"></div>
+          <div class="empty-stage" id="empty-stage">
+            <div class="ph-title">Loading asset index…</div>
+            <div class="ph-sub">Reading /api/index</div>
+          </div>
+        </div>
+        <div class="anim-bar hidden" id="anim-bar"></div>
+        <div class="renders-strip hidden" id="renders-strip"></div>
+      </div>
+    </section>
+
+    <aside class="inspector" id="inspector" aria-label="Inspector">
+      <div class="insp-empty">Nothing selected.</div>
+    </aside>
+  </main>
+
+  <div class="lightbox hidden" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+    <div class="lightbox-bar">
+      <div class="lightbox-caption">
+        <span id="lightbox-label"></span>
+        <span id="lightbox-file" class="mono"></span>
+      </div>
+      <div class="lightbox-actions">
+        <span id="lightbox-counter" class="mono lightbox-counter"></span>
+        <button id="lightbox-prev" class="btn" type="button" title="Previous (←)">‹ Prev</button>
+        <button id="lightbox-next" class="btn" type="button" title="Next (→)">Next ›</button>
+        <button id="lightbox-close" class="btn" type="button" title="Close (Esc)">Close ✕</button>
+      </div>
+    </div>
+    <div class="lightbox-body" id="lightbox-body">
+      <img id="lightbox-img" alt="">
+      <div id="lightbox-error" class="lightbox-error hidden">Image failed to load.</div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
