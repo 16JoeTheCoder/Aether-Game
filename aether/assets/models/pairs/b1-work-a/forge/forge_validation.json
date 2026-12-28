@@ -18,17 +18,17 @@
         8.37,
         3.636
       ],
-      "glb_lod0_kb": 1319.3,
-      "glb_lod1_kb": 257.9
+      "glb_lod0_kb": 1319,
+      "glb_lod1_kb": 258.3
     },
     "intact": {
-      "triangles_lod0": 14978,
-      "triangles_lod1": 6212,
+      "triangles_lod0": 14884,
+      "triangles_lod1": 6026,
       "materials": 1,
       "primitives": 1,
       "colliders": 6,
       "bounds_min": [
-        -4.83,
+        -4.89,
         0,
         -2.794
       ],
@@ -37,46 +37,46 @@
         11.05,
         3.507
       ],
-      "glb_lod0_kb": 2278.8,
-      "glb_lod1_kb": 494.1
+      "glb_lod0_kb": 2259.6,
+      "glb_lod1_kb": 480.3
     },
     "damaged": {
-      "triangles_lod0": 14795,
+      "triangles_lod0": 14947,
       "triangles_lod1": 5340,
       "materials": 1,
       "primitives": 1,
       "colliders": 7,
       "bounds_min": [
-        -5.031,
+        -5.018,
         0,
-        -3.004
+        -3.353
       ],
       "bounds_max": [
         5.067,
-        9.586,
+        9.537,
         3.555
       ],
-      "glb_lod0_kb": 2242,
-      "glb_lod1_kb": 426.5
+      "glb_lod0_kb": 2246.2,
+      "glb_lod1_kb": 425.7
     },
     "destroyed": {
-      "triangles_lod0": 8887,
-      "triangles_lod1": 2941,
+      "triangles_lod0": 12469,
+      "triangles_lod1": 3841,
       "materials": 1,
       "primitives": 1,
       "colliders": 5,
       "bounds_min": [
         -4.669,
         0,
-        -2.243
+        -2.343
       ],
       "bounds_max": [
         4.896,
-        6.7,
+        5.577,
         3.722
       ],
-      "glb_lod0_kb": 1299.7,
-      "glb_lod1_kb": 207.4
+      "glb_lod0_kb": 1759.2,
+      "glb_lod1_kb": 257
     }
   },
   "checks": [
@@ -198,7 +198,7 @@
     },
     {
       "ok": true,
-      "msg": "forge_intact: triangles 14978 <= 15000"
+      "msg": "forge_intact: triangles 14884 <= 15000"
     },
     {
       "ok": true,
@@ -222,7 +222,7 @@
     },
     {
       "ok": true,
-      "msg": "forge_intact: far LOD lighter (6212 < 14978)"
+      "msg": "forge_intact: far LOD lighter (6026 < 14884)"
     },
     {
       "ok": true,
@@ -238,11 +238,11 @@
     },
     {
       "ok": true,
-      "msg": "forge_intact: pivots near footprint centre (bounds centre 0.10, 0.36; spill allowed <= 0.85)"
+      "msg": "forge_intact: pivots near footprint centre (bounds centre 0.07, 0.36; spill allowed <= 0.85)"
     },
     {
       "ok": true,
-      "msg": "forge_intact: metadata triangle counts match GLBs (14978/6212)"
+      "msg": "forge_intact: metadata triangle counts match GLBs (14884/6026)"
     },
     {
       "ok": true,
@@ -286,7 +286,7 @@
     },
     {
       "ok": true,
-      "msg": "forge_damaged: triangles 14795 <= 15000"
+      "msg": "forge_damaged: triangles 14947 <= 15000"
     },
     {
       "ok": true,
@@ -310,7 +310,7 @@
     },
     {
       "ok": true,
-      "msg": "forge_damaged: far LOD lighter (5340 < 14795)"
+      "msg": "forge_damaged: far LOD lighter (5340 < 14947)"
     },
     {
       "ok": true,
@@ -326,15 +326,15 @@
     },
     {
       "ok": true,
-      "msg": "forge_damaged: pivots near footprint centre (bounds centre 0.02, 0.28; spill allowed <= 0.85)"
+      "msg": "forge_damaged: pivots near footprint centre (bounds centre 0.02, 0.10; spill allowed <= 0.85)"
     },
     {
       "ok": true,
-      "msg": "forge_damaged: metadata triangle counts match GLBs (14795/5340)"
+      "msg": "forge_damaged: metadata triangle counts match GLBs (14947/5340)"
     },
     {
       "ok": true,
-      "msg": "forge_damaged: metadata height 9.59 ~ bounds max y 9.59"
+      "msg": "forge_damaged: metadata height 9.54 ~ bounds max y 9.54"
     },
     {
       "ok": true,
@@ -374,7 +374,7 @@
     },
     {
       "ok": true,
-      "msg": "forge_destroyed: triangles 8887 <= 15000"
+      "msg": "forge_destroyed: triangles 12469 <= 15000"
     },
     {
       "ok": true,
@@ -398,7 +398,7 @@
     },
     {
       "ok": true,
-      "msg": "forge_destroyed: far LOD lighter (2941 < 8887)"
+      "msg": "forge_destroyed: far LOD lighter (3841 < 12469)"
     },
     {
       "ok": true,
@@ -414,15 +414,15 @@
     },
     {
       "ok": true,
-      "msg": "forge_destroyed: pivots near footprint centre (bounds centre 0.11, 0.74; spill allowed <= 0.85)"
+      "msg": "forge_destroyed: pivots near footprint centre (bounds centre 0.11, 0.69; spill allowed <= 0.85)"
     },
     {
       "ok": true,
-      "msg": "forge_destroyed: metadata triangle counts match GLBs (8887/2941)"
+      "msg": "forge_destroyed: metadata triangle counts match GLBs (12469/3841)"
     },
     {
       "ok": true,
-      "msg": "forge_destroyed: metadata height 6.7 ~ bounds max y 6.70"
+      "msg": "forge_destroyed: metadata height 5.58 ~ bounds max y 5.58"
     },
     {
       "ok": true,
@@ -450,7 +450,7 @@
     },
     {
       "ok": true,
-      "msg": "forge: four states share one footprint centre (max offset from intact 0.38 m)"
+      "msg": "forge: four states share one footprint centre (max offset from intact 0.34 m)"
     }
   ]
 }

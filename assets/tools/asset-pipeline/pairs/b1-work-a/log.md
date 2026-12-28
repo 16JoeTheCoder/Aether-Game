@@ -86,3 +86,64 @@ see `aether/assets/models/pairs/b1-work-a/forge/forge_validation.json`.
 ## Still open / handed to Qwen + next worker
 See `HANDOFF.md` (what exists, how to rebuild, what remains for aether_mine and refinery) and
 `decision.md` §4 (visual weak points, edit points, do-not-touch list).
+
+---
+
+## Qwen 4 Max visual takeover (Wave 1, peak bar) — 2026-12-28
+
+Scope: `forge` + `aether_mine`, 4 states each, LOD0 + LOD1. Shape/material steps only; LAYOUT / colliders /
+emitAsset metadata / LOD pass / gltfpack untouched. `refinery` NOT built (out of scope, do not start).
+
+### Baseline defect list (from inspecting all 8 LOD0 quads)
+- forge: roof bright orange + blue-green streaks; chimney candy-striped (pale quoins + bright bevel edges);
+  furnace glow small/hidden; front gable flat cream triangle; **destroyed roof remnant a vertical sail +
+  cream half-quad "sails" from kit wall-stub ragged filters**; UC roof patch ungraded orange.
+- aether_mine: rock blobs spiky + too blue/violet; **flat blue tunnel back plane poking through at rear**;
+  wings pale cream; tunnel interior very dark; destroyed tunnel read as an open box from rear.
+
+### Fixes applied
+- lib_pair `kitTint`: MI_RoundTiles → weathered red-brown 3-tone course banding + green AND blue streak kill +
+  desaturated moss; MI_Plaster → aged warm-grey + ground-damp crevice. PAL roof/moss desaturated. `addAnvil`
+  brighter steel top + worn edge. `addRubblePile` ash mounds lifted/flattened (no z-fight).
+- forge: chimney soot-graded dark red-brown, jittered course heights, close-value quoins, heat staining near
+  mouth, stronger crown soot (kills candy-stripe). Furnace mouth larger/brighter graded recess + glowing jamb
+  strips + warm ground spill + warm hearth edges. Front gable king post + struts + forged iron plaque. Removed
+  never-visible interior floor tiles (−192 tris) to fund detail. UC roof patch graded. **Destroyed: kit wall
+  stubs replaced with authored bevelled masonry stubs (no half-quad sails); roof remnant re-laid near-horizontal
+  across rubble + end-cap trim dropped + charred + 2 supporting rafters.**
+- aether_mine: rock → warm slate, calmer jitter (0.88–1.10), facet/crevice shading + warm top light, subtle
+  aether under-bounce only. Tunnel interior lifted ×1.3; back plane = crystal-bearing rock face + 3 depth rocks
+  + back-wall vein + mouth-lit crystals. Rear-cover boulders (incl. low center) mask the back plane from behind
+  in intact/UC/destroyed. Wings graded cream→weathered brick. Destroyed tunnel `collapsed` (tilted sets +
+  cave-in rock fill mouth→back) + chunkier mouth rubble.
+- Calibration: viewer key light 2.2 + ambient + rim ≈ 3× with filmic tonemap → palette targets darkened /
+  desaturated so roof reads weathered red-brown (not orange) and brick reads soot-stained (not candy).
+
+### Real numbers (LOD0/LOD1 tris, colliders) — all ≤ 15000
+| state | forge | aether_mine |
+| :--- | :--- | :--- |
+| under_construction | 9552 / 3628 (6) | 6560 / 1460 (6) |
+| intact | 14884 / 6026 (6) | 8272 / 1836 (6) |
+| damaged | 14947 / 5340 (7) | 7498 / 1338 (7) |
+| destroyed | 12469 / 3841 (5) | 7793 / 1227 (5) |
+
+### Checks — PASS/FAIL
+| Check | Result |
+| :--- | :--- |
+| `validate_pair.mjs` | PASS 185/185, exit 0 |
+| `verify-glb --profile vcol` forge / aether_mine | PASS 8/8 each |
+| forge tris ≤ 15000 | PASS 9552 / 14884 / 14947 / 12469 |
+| aether_mine tris ≤ 15000 | PASS 6560 / 8272 / 7498 / 7793 |
+| All 8 LOD0 + 8 LOD1 quads rendered + inspected | PASS |
+| forge continuity (UC→intact→damaged→destroyed, LOD0+LOD1) | PASS — same ridge line; breach right-rear bay + roof hole right slope carry into destroyed; scorch intensifies at furnace/stack; destroyed = authored masonry stubs + horizontal fallen roof + rubble, no sails |
+| aether_mine continuity | PASS — same portal/mouth; left-wing breach + leaning post carry into destroyed collapse; cave-in fills mouth; rear reads as rock mound in every state; LOD1 recognizable |
+| forge peak-bar | PASS (roof weathered red-brown, chimney soot-graded, glow graded, destroyed authored) |
+| aether_mine peak-bar | PASS (desaturated rounded basalt, rear masked, tunnel crystal-lit, destroyed collapsed) |
+
+### Renders committed (16): forge_{under_construction,intact,damaged,destroyed}_quad.png + _lod1_quad.png;
+aether_mine_{...}_quad.png + _lod1_quad.png. (+ 2 earlier spot renders retained.)
+
+### Remaining minor weaknesses (not fatal)
+- forge roof reads slightly light terracotta on the key-lit slope (studio light); in-game lighting will differ.
+- aether_mine rear has a small dark crown notch + a side crystal-glow peek beside the wing (reads as cave shadow / glow).
+- LOD1 chimney is a plain box; LOD1 mine rocks coarser/spikier (authored far-LOD) — recognizable, no shape pop.

@@ -165,10 +165,10 @@
       "glb_lod0": "res://assets/models/pairs/b1-work-a/forge/forge_intact_lod0.glb",
       "glb_lod1": "res://assets/models/pairs/b1-work-a/forge/forge_intact_lod1.glb",
       "lod1_begin_distance_m": 45,
-      "triangles_lod0": 14978,
-      "triangles_lod1": 6212,
+      "triangles_lod0": 14884,
+      "triangles_lod1": 6026,
       "bounds_min": [
-        -4.83,
+        -4.89,
         0,
         -2.794
       ],
@@ -178,7 +178,7 @@
         3.507
       ],
       "size": [
-        9.86,
+        9.91,
         11.05,
         6.3
       ],
@@ -269,24 +269,24 @@
       "glb_lod0": "res://assets/models/pairs/b1-work-a/forge/forge_damaged_lod0.glb",
       "glb_lod1": "res://assets/models/pairs/b1-work-a/forge/forge_damaged_lod1.glb",
       "lod1_begin_distance_m": 45,
-      "triangles_lod0": 14795,
+      "triangles_lod0": 14947,
       "triangles_lod1": 5340,
       "bounds_min": [
-        -5.031,
+        -5.018,
         0,
-        -3.004
+        -3.353
       ],
       "bounds_max": [
         5.067,
-        9.586,
+        9.537,
         3.555
       ],
       "size": [
-        10.1,
-        9.59,
-        6.56
+        10.08,
+        9.54,
+        6.91
       ],
-      "height": 9.59,
+      "height": 9.54,
       "colliders": [
         {
           "type": "box",
@@ -386,24 +386,24 @@
       "glb_lod0": "res://assets/models/pairs/b1-work-a/forge/forge_destroyed_lod0.glb",
       "glb_lod1": "res://assets/models/pairs/b1-work-a/forge/forge_destroyed_lod1.glb",
       "lod1_begin_distance_m": 45,
-      "triangles_lod0": 8887,
-      "triangles_lod1": 2941,
+      "triangles_lod0": 12469,
+      "triangles_lod1": 3841,
       "bounds_min": [
         -4.669,
         0,
-        -2.243
+        -2.343
       ],
       "bounds_max": [
         4.896,
-        6.7,
+        5.577,
         3.722
       ],
       "size": [
         9.57,
-        6.7,
-        5.97
+        5.58,
+        6.07
       ],
-      "height": 6.7,
+      "height": 5.58,
       "colliders": [
         {
           "type": "box",

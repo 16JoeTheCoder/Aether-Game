@@ -29,7 +29,7 @@ export const PAL = {
   char: hex('#221b17'), charMid: hex('#3a2c22'), soot: hex('#16130f'), cutWood: hex('#b8935c'), plankPale: hex('#96764c'),
   stone: [hex('#8d8679'), hex('#7b756a'), hex('#999184'), hex('#837c70'), hex('#6b665c')],
   stoneMoss: hex('#6a7558'), stoneDark: hex('#59544c'), mortar: hex('#46413b'), step: hex('#898276'),
-  roofTile: hex('#8f4230'), roofTileDark: hex('#602b20'), moss: hex('#58653a'), mossLight: hex('#6d7a42'),
+  roofTile: hex('#6b4a3a'), roofTileDark: hex('#3e2a22'), moss: hex('#5d6850'), mossLight: hex('#6f7a5c'),
   iron: hex('#33353b'), ironLight: hex('#63666d'), ironRust: hex('#6e4630'), ironWarm: hex('#7a5a3c'),
   glass: hex('#22344a'), glassGlow: hex('#f0b24a'), ember: hex('#ff7a2a'), emberDeep: hex('#c43e12'),
   clay: hex('#a5673f'), clayLight: hex('#c28252'), clayDark: hex('#7a4a2c'),
@@ -56,12 +56,27 @@ export function kitTint(P, { scorch = null, grade = 1, roof = true, ao = [0.74, 
     let out = col;
     if (matGrade[mat]) out = scalec(out, matGrade[mat]);
     if (mat === 'MI_RoundTiles') {
-      if (out[1] > out[0] * 0.72 && out[1] > out[2] * 1.5) out = mixc(P.moss, P.roofTileDark, 0.35);
-      else out = mixc(scalec(out, 0.74), P.roofTileDark, 0.26);
-      out = scalec(out, 0.9 + hash3(c[0] * 1.7, c[1] * 1.7, c[2] * 1.7) * 0.22);
-      if (!roof) out = mixc(col, P.roofTileDark, 0.4);
+      // Weathered red-brown tile grade: desaturate the kit's bright orange, kill green AND blue
+      // streaks, and layer base / crevice / worn-edge tones per tile course (painterly, not CAD).
+      const g = hash3(c[0] * 1.7, c[1] * 1.7, c[2] * 1.7);
+      const streak = (out[1] > out[0] * 0.72 && out[1] > out[2] * 1.5) || out[2] > out[0] * 0.85;
+      const lum = (out[0] + out[1] + out[2]) / 3;
+      const band = 0.5 + 0.5 * Math.sin(c[1] * 7.3 + c[0] * 1.1);      // tile-course banding
+      let target = mixc(P.roofTileDark, P.roofTile, clamp01(0.25 + lum * 1.6 + (g - 0.5) * 0.5));
+      target = mixc(target, mixc(P.roofTile, P.stone[1], 0.35), 0.3);            // desaturate orange → grey-brown
+      target = mixc(target, scalec(P.roofTile, 1.12), clamp01(band - 0.62) * 0.5);   // worn top edge
+      target = mixc(target, scalec(P.roofTileDark, 0.62), clamp01(0.34 - band) * 0.6); // crevice under course
+      if (streak) target = g > 0.82 ? mixc(P.moss, P.roofTileDark, 0.55) : mixc(target, P.moss, 0.16);
+      out = mixc(out, target, 0.86);
+      out = scalec(out, 0.92 + g * 0.18);
+      if (!roof) out = mixc(out, P.roofTileDark, 0.4);
     } else if (mat === 'MI_Plaster') {
-      out = scalec(mixc(out, P.plasterDirty, 0.22), 0.9 + hash3(c[0] * 1.3 + 4, c[1] * 1.3, c[2] * 1.3) * 0.14);
+      // Aged plaster: base + ground-damp crevice + per-face grain, pulled toward warm grey (not cream).
+      const g = hash3(c[0] * 1.3 + 4, c[1] * 1.3, c[2] * 1.3);
+      const aged = mixc(P.plasterDirty, P.stone[1], 0.3);
+      out = mixc(out, aged, 0.4);
+      out = mixc(out, scalec(aged, 0.6), clamp01(0.55 - c[1] * 0.16) * 0.35);
+      out = scalec(out, 0.88 + g * 0.16);
     } else if (mat === 'MI_WindowGlass') out = glass || P.glass;
     else if (mat === 'MI_WoodTrim' || mat === 'MI_WoodTrim_Wear') out = scalec(out, mat === 'MI_WoodTrim' ? 0.84 : 0.8);
     else if (mat === 'MI_Brick' || mat === 'MI_RedBrick' || mat === 'MI_UnevenBrick') out = scalec(out, 0.92);
@@ -207,7 +222,7 @@ export function addRubblePile(mesh, rnd, { cx, cz, rx, rz, count, yMax = 0.9, bi
     for (let i = 0; i < 4; i += 1) {
       const a = rnd() * Math.PI * 2, rr = Math.sqrt(rnd()) * 0.7;
       const c = mixc(palette.ash, palette.soot, rnd() * 0.5);
-      addBlob(mesh, { center: [cx + Math.cos(a) * rx * rr, y0 + 0.03, cz + Math.sin(a) * rz * rr], radii: [rx * (0.35 + rnd() * 0.25), 0.05, rz * (0.3 + rnd() * 0.2)], seg: 7, rings: 3, color: c });
+      addBlob(mesh, { center: [cx + Math.cos(a) * rx * rr, y0 + 0.045, cz + Math.sin(a) * rz * rr], radii: [rx * (0.35 + rnd() * 0.25), 0.03, rz * (0.3 + rnd() * 0.2)], seg: 7, rings: 3, color: c });
     }
   }
   void tileCol;
@@ -269,11 +284,11 @@ export function addAnvil(mesh, { x = 0, y = 0, z = 0, rotY = 0, scale = 1, palet
   const b = eulerBasis([0, rotY, 0]);
   const at = (lx, ly, lz) => [x + (b[0][0] * lx + b[2][0] * lz) * scale, y + ly * scale, z + (b[0][2] * lx + b[2][2] * lz) * scale];
   const c = mixc(palette.iron, palette.ironRust, tint);
-  const cl = mixc(scalec(c, 1.7), palette.ironLight, 0.35);
+  const cl = mixc(scalec(c, 2.1), palette.ironLight, 0.5);
   addBox(mesh, { center: at(0, 0.065, 0), size: [0.50 * scale, 0.13 * scale, 0.34 * scale], bevel: 0.03 * scale, color: c, edgeColor: clampc(scalec(c, 1.3)), basis: b });
   addBox(mesh, { center: at(-0.02, 0.25, 0), size: [0.24 * scale, 0.26 * scale, 0.19 * scale], bevel: 0.035 * scale, color: scalec(c, 0.9), edgeColor: clampc(scalec(c, 1.2)), basis: b });
-  addBox(mesh, { center: at(0.03, 0.43, 0), size: [0.62 * scale, 0.13 * scale, 0.32 * scale], bevel: 0.035 * scale, color: c, edgeColor: clampc(scalec(c, 1.35)), basis: b });
-  addBox(mesh, { center: at(0.03, 0.502, 0), size: [0.56 * scale, 0.025 * scale, 0.26 * scale], bevel: 0.01 * scale, color: cl, basis: b });
+  addBox(mesh, { center: at(0.03, 0.43, 0), size: [0.62 * scale, 0.13 * scale, 0.32 * scale], bevel: 0.035 * scale, color: c, edgeColor: clampc(scalec(c, 1.6)), basis: b });
+  addBox(mesh, { center: at(0.03, 0.502, 0), size: [0.56 * scale, 0.025 * scale, 0.26 * scale], bevel: 0.01 * scale, color: cl, edgeColor: clampc(scalec(cl, 1.25)), basis: b });
   // horn: tapered spike along +X
   addSpike(mesh, { at: at(0.33, 0.43, 0), dir: [b[0][0], 0, b[0][2]], len: 0.36 * scale, r: 0.105 * scale, sides: isLod1() ? 4 : 7, color: cl, tipColor: cl, basisRef: [0, 1, 0], phase: 0 });
   // heel step
