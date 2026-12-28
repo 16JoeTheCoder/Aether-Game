@@ -34,8 +34,8 @@ export const LM_PAL = {
     blade: ['#2f2a40', '#463e60', '#655a86', '#9386b8'], char: '#100d14', ember: '#ff7a2a', emberHot: '#ffd064', bone: '#d8ccae', ash: ['#4c444c', '#3a343c', '#5e545c'],
   },
   waypoint: {
-    stone: ['#9a978c', '#84817a', '#b0ada0'], stoneDark: '#5e5c58', bronze: '#b78a3c', bronzeHi: '#e0b45c', gold: '#ffd98a',
-    beam: '#7fe6ff', beamHot: '#eaffff', beamCore: '#ffffff', blue: '#3aa8e8',
+    stone: ['#9c998e', '#86837b', '#b3b0a3', '#74716a'], stoneDark: '#5c5954', bronze: '#b88a3c', bronzeHi: '#e2b760', bronzeDark: '#6e5226',
+    gold: '#ffd98a', beam: '#5fd2ff', beamMid: '#2f8fe0', beamDeep: '#1c5fae', beamHot: '#c8f4ff', beamCore: '#ffffff', blue: '#3aa8e8', ice: '#d8f6ff',
   },
 };
 const P = Object.fromEntries(Object.entries(LM_PAL).map(([k, v]) => [k, Object.fromEntries(Object.entries(v).map(([n, x]) => [n, Array.isArray(x) ? x.map((h) => hex(h)) : hex(x)]))]));
@@ -844,44 +844,131 @@ function l_kOdd(k) { return k % 2 === 1; }
 export function buildWaypoint(lod) {
   const p = P.waypoint; const rnd = rng(4505);
   const vcol = new ColourMesh(); const glow = new ColourMesh();
-  // 2-step octagonal dais
-  addLathe(vcol, { profile: [[2.7, 0], [2.6, 0.22], [2.3, 0.25], [2.25, 0.48], [1.9, 0.52], [1.8, 0.6]], sides: 8, phase: 22.5 * DEG, colFn: (t, u) => vary(mixc(p.stone[1], p.stone[0], 0.4 + 0.3 * Math.sin(u * 25) + 0.3 * t), rnd, 0.06), capTop: true, capBottom: false });
-  // inlaid glow ring on the dais top
-  addRing(glow, { x: 0, y: 0.56, z: 0, R: 1.55, r: 0.075, sides: 16, tube: 5, color: p.beam });
-  // 4 stone pylon stones with bronze collars + glow inlays (at diagonals so approach is clear)
-  for (let i = 0; i < 4; i += 1) {
-    const a = i * 90 + 45; const [x, z] = pos(1.85, a);
-    addBox(vcol, { center: [x, 1.15, z], size: [0.62, 1.3, 0.62], bevel: 0.08, color: vary(p.stone[i % 3], rnd, 0.06), basis: eulerBasis([0, 45 + i * 90, 0]) });
-    addBox(vcol, { center: [x, 1.86, z], size: [0.74, 0.16, 0.74], bevel: 0.04, color: p.bronze, basis: eulerBasis([0, 45 + i * 90, 0]) });
-    addSpike(vcol, { at: [x, 1.94, z], dir: [0, 1, 0], len: 0.72, r: 0.22, sides: 5, color: p.bronzeHi, cap: false });
-    addBox(glow, { center: [x * 0.9, 1.15, z * 0.9], size: [0.14, 0.7, 0.14], bevel: 0.02, color: p.beam });
-  }
-  // central emitter: bronze brazier pedestal + glowing crystal core
-  addLathe(vcol, { profile: [[0.95, 0.5], [0.8, 0.8], [0.55, 1.2], [0.95, 1.55], [1.08, 1.8], [0.95, 1.86], [0.6, 1.6]], sides: 8, colFn: (t) => vary(mixc(p.bronze, p.bronzeHi, 0.25 + 0.5 * t), rnd, 0.06), capTop: false, capBottom: false });
-  addRing(vcol, { x: 0, y: 1.3, z: 0, R: 0.66, r: 0.09, sides: 8, tube: 4, color: p.bronzeHi });
-  addCrystal(glow, { at: [0, 1.55, 0], dir: [0, 1, 0], len: 2.4, r: 0.52, sides: 6, colors: [p.blue, p.beam, hex('#d8f7ff'), hex('#ffffff')], phase: 0.3 });
-  // THE BEAM: emissive faceted column 1.6 → 34 m, bright core + soft outer sheath
-  addLathe(glow, {
-    profile: [[0.62, 1.7], [0.56, 4.0], [0.5, 12.0], [0.46, 20.0], [0.42, 27.0], [0.34, 32.0], [0.05, 34.5]], sides: 8, phase: 22.5 * DEG,
-    colFn: (t) => vary(mixc(mixc(p.beam, p.beamHot, 0.4), p.blue, clamp01(t * 0.7)), rnd, 0.04), capTop: false, capBottom: false,
-  });
-  addLathe(glow, { profile: [[0.24, 2.2], [0.22, 10.0], [0.2, 24.0], [0.12, 32.5], [0.02, 34.0]], sides: 6, colFn: () => p.beamCore, capTop: false, capBottom: false });
-  // 3 floating bronze halo rings + 4 rising shards around the beam
-  const halo = [[6.5, 1.25], [13.5, 1.05], [21.0, 0.85]];
-  for (const [hy, hr] of halo) {
-    if (lod && hy > 10) continue;
-    addRing(vcol, { x: 0, y: hy, z: 0, R: hr, r: 0.1, sides: 10, tube: 5, color: p.bronzeHi });
-    if (!lod) for (let k = 0; k < 4; k += 1) {
-      const a = k * 90 + hy * 9; const [sx, sz] = pos(hr, a);
-      addCrystal(glow, { at: [sx, hy - 0.38, sz], dir: [0, 1, 0], len: 0.76, r: 0.13, sides: 5, colors: [p.blue, p.beam, p.beamHot, p.beamCore], phase: k });
+  const chip = (x, y, z, s, col) => addRock(vcol, rnd, { x, y: Math.max(0, y - s * 0.3), z, rx: s, ry: s * 0.6, rz: s * 0.82, color: vary(col, rnd, 0.12), seg: 5, rings: 3, jit: 0.36, rot: [(rnd() - 0.5) * 24, rnd() * 360, (rnd() - 0.5) * 24] });
+  // 2-step octagonal dais with worn step edges, chipped corners, inlaid glow ring + glyph marks
+  addLathe(vcol, { profile: [[2.74, 0], [2.64, 0.2], [2.52, 0.24], [2.34, 0.28], [2.28, 0.5], [2.12, 0.54], [1.86, 0.58], [1.78, 0.66]], sides: 8, phase: 22.5 * DEG, colFn: (t, u) => vary(mixc(mixc(p.stone[1], p.stone[0], 0.45 + 0.3 * Math.sin(u * 25) + 0.3 * t), p.stoneDark, 0.3 * Math.max(0, Math.sin(u * 12.6 + t * 9))), rnd, 0.06), capTop: true, capBottom: false });
+  addRing(glow, { x: 0, y: 0.6, z: 0, R: 1.52, r: 0.075, sides: 16, tube: 5, color: p.beam });
+  addRing(vcol, { x: 0, y: 0.59, z: 0, R: 1.68, r: 0.055, sides: 16, tube: 4, color: p.bronzeHi });
+  if (!lod) {
+    for (let k = 0; k < 8; k += 1) {
+      const a = k * 45 + 22.5; const [gx, gz] = pos(2.06, a);
+      addBox(glow, { center: [gx, 0.67, gz], size: [0.36, 0.06, 0.12], bevel: 0.02, color: mixc(p.beam, p.ice, k % 2 ? 0.4 : 0.1), basis: eulerBasis([0, 90 - a, 0]) });
+      if (hash3(k, 2, 4) > 0.3) chip(2.3 * Math.cos((a + 12) * DEG), 0.42, 2.3 * Math.sin((a + 12) * DEG), 0.2 + 0.1 * hash3(k, 1, 3), p.stone[3]);
+      if (hash3(k, 5, 1) > 0.5) chip(2.62 * Math.cos((a + 20) * DEG), 0.12, 2.62 * Math.sin((a + 20) * DEG), 0.24, p.stoneDark);
+    }
+    for (let k = 0; k < 6; k += 1) {
+      const a = k * 60 + 10; const [fx, fz] = pos(2.62, a);
+      addBlob(vcol, { center: [fx, 0.13, fz], radii: [0.36, 0.16, 0.28], seg: 5, rings: 3, color: vary(p.stoneDark, rnd, 0.12), rot: [0, a, 0] });
     }
   }
-  if (!lod) for (let k = 0; k < 4; k += 1) {
-    const a = k * 90 + 20; const [sx, sz] = pos(1.4, a);
-    addCrystal(glow, { at: [sx, 0.6, sz], dir: vnorm([sx * 0.3, 1, sz * 0.3]), len: 1.4 + k * 0.15, r: 0.3, sides: 5, colors: [p.blue, p.beam, p.beamHot, p.beamCore], phase: k * 0.8 });
+  // 4 stone pylons with plinth block, rune band, bronze collars, spikes + glow inlays (at diagonals)
+  for (let i = 0; i < 4; i += 1) {
+    const a = i * 90 + 45; const [x, z] = pos(1.85, a);
+    addBox(vcol, { center: [x, 0.74, z], size: [0.78, 0.26, 0.78], bevel: 0.06, color: vary(p.stone[2], rnd, 0.07), basis: eulerBasis([0, 45 + i * 90, 0]) });
+    addBox(vcol, { center: [x, 1.3, z], size: [0.6, 1.06, 0.6], bevel: 0.09, color: (f) => (f.axis === 1 && f.s === 1 ? mixc(p.stone[1], p.stone[0], 0.5) : vary(p.stone[i % 3], rnd, 0.07)), basis: eulerBasis([0, 45 + i * 90, 0]) });
+    addBox(vcol, { center: [x, 1.87, z], size: [0.76, 0.16, 0.76], bevel: 0.045, color: p.bronze, basis: eulerBasis([0, 45 + i * 90, 0]) });
+    addBox(vcol, { center: [x, 1.98, z], size: [0.6, 0.1, 0.6], bevel: 0.03, color: p.bronzeHi, basis: eulerBasis([0, 45 + i * 90, 0]) });
+    addSpike(vcol, { at: [x, 2.02, z], dir: [0, 1, 0], len: 0.78, r: 0.22, sides: 5, color: p.bronzeHi, tipColor: p.gold, cap: false });
+    addBox(glow, { center: [x * 0.9, 1.3, z * 0.9], size: [0.13, 0.66, 0.13], bevel: 0.02, color: p.beam });
+    if (!lod) {
+      addBox(glow, { center: [x * 0.95, 1.62, z * 0.95], size: [0.3, 0.09, 0.1], bevel: 0.02, color: p.ice, basis: eulerBasis([0, 45 + i * 90, 0]) });
+      for (const s of [-1, 1]) {
+        const [sx, sz] = pos(2.12, a + s * 9);
+        addCrystal(vcol, { at: [sx, 0.6, sz], dir: vnorm([sx, 1.7, sz]), len: 0.72 + 0.25 * ((i + (s > 0 ? 1 : 0)) % 2), r: 0.17, sides: 5, colors: [p.blue, p.beam, p.beamHot, p.ice], phase: i + s });
+      }
+      chip(x * 1.18, 0.86, z * 1.18, 0.22, p.stoneDark);
+    }
   }
-  // corner stones at the dais feet
-  for (let i = 0; i < 4; i += 1) { const a = i * 90 + 8; const [x, z] = pos(2.95, a); addRock(vcol, rnd, { x, z, rx: 0.42, ry: 0.3, rz: 0.38, color: vary(p.stoneDark, rnd, 0.1), seg: 5, rings: 3 }); }
+  // central emitter: flanged bronze pedestal + 4 bronze claws + glowing crystal core
+  const emitProf = [[1.02, 0.52], [0.92, 0.72], [0.88, 0.86], [0.64, 1.05], [0.6, 1.24], [0.84, 1.42], [0.98, 1.64], [1.07, 1.84], [1.0, 1.94], [0.78, 1.86], [0.58, 1.64], [0.5, 1.5]];
+  addLathe(vcol, { profile: emitProf, sides: 8, phase: 22.5 * DEG, colFn: (t, u) => vary(mixc(mixc(p.bronzeDark, p.bronze, clamp01(t * 1.6)), p.bronzeHi, 0.55 * Math.max(0, Math.sin(u * 6.28 + t * 8)) + 0.25 * t), rnd, 0.07), capTop: false, capBottom: false });
+  addRing(vcol, { x: 0, y: 0.86, z: 0, R: 0.9, r: 0.075, sides: 10, tube: 4, color: p.bronzeHi });
+  addRing(vcol, { x: 0, y: 1.3, z: 0, R: 0.64, r: 0.08, sides: 8, tube: 4, color: p.bronzeHi });
+  addRing(glow, { x: 0, y: 1.48, z: 0, R: 0.82, r: 0.06, sides: 10, tube: 4, color: p.beam });
+  addCrystal(glow, { at: [0, 1.55, 0], dir: [0, 1, 0], len: 2.6, r: 0.55, sides: 6, colors: [p.blue, p.beam, p.beamHot, p.beamCore], phase: 0.3 });
+  if (!lod) {
+    for (let k = 0; k < 4; k += 1) {
+      const a = k * 90 + 45; const [cx, cz] = pos(0.78, a);
+      const A = [cx, 1.3, cz];
+      const B = [cx * 0.8, 1.86, cz * 0.8];
+      const C = [cx * 0.42, 2.34, cz * 0.42];
+      addTaper(vcol, { a: A, b: B, r0: 0.12, r1: 0.085, sides: 5, color: p.bronze, capStart: false });
+      addTaper(vcol, { a: B, b: C, r0: 0.085, r1: 0.035, sides: 5, color: p.bronzeHi, capStart: false });
+      addCrystal(vcol, { at: [0, 1.56, 0], dir: vnorm([cx * 0.85, 1.1, cz * 0.85]), len: 1.35, r: 0.22, sides: 5, colors: [p.blue, p.beam, p.beamHot, p.ice], phase: k + 1 });
+    }
+  }
+  // ── THE BEAM: tapered light sheath in vcol (graded white-cyan → deep blue → pale cyan) around a thin emissive core ──
+  // Reads as light without alpha: faceted tapered sheath + hot needle core + 4 light-ray fins + halo rings + motes.
+  const sheath = [[0.66, 1.72], [0.6, 2.6], [0.55, 5.2], [0.48, 10.0], [0.4, 16.0], [0.31, 22.0], [0.22, 27.5], [0.13, 31.8], [0.05, 34.6]];
+  addLathe(vcol, {
+    profile: sheath, sides: 8, phase: 22.5 * DEG, capTop: false, capBottom: false,
+    colFn: (t, u) => {
+      // vertical gradation: hot white-cyan at emitter, vivid cyan, deep blue mid-shaft, pale cyan up top
+      const seg = t < 0.18 ? 0 : t < 0.38 ? 1 : t < 0.58 ? 2 : t < 0.78 ? 3 : 4;
+      const base = [mixc(p.beamCore, p.beam, t * 3), mixc(p.beam, p.beamMid, 0.35 + 0.4 * t), p.beamMid, mixc(p.beamMid, p.beam, 0.75), mixc(p.beam, p.ice, 0.75)][seg];
+      const facet = 0.8 + 0.32 * Math.max(0, Math.cos((u * 6.28 - 0.6))); // lit-side facet highlight
+      const band = 1 + 0.1 * Math.sin(t * 46);
+      return vary(scalec(base, facet * band), rnd, 0.04);
+    },
+  });
+  // thin emissive filament core + hot tip beacon
+  addLathe(glow, { profile: [[0.2, 2.0], [0.17, 6.0], [0.14, 12.0], [0.11, 20.0], [0.075, 27.0], [0.03, 32.8], [0.0, 34.4]], sides: 6, colFn: () => p.beamCore, capTop: false, capBottom: false });
+  addCrystal(glow, { at: [0, 34.3, 0], dir: [0, 1, 0], len: 1.25, r: 0.17, sides: 5, colors: [p.beam, p.beamHot, p.beamCore, hex('#ffffff')], phase: 0.4 });
+  if (!lod) {
+    // light-star rays radiating from the emitter throat + a second ring of rays at the middle halo
+    const star = (y, rIn, len, n, c0, c1, ph = 0) => {
+      for (let k = 0; k < n; k += 1) {
+        const a = (k / n) * 360 + ph; const ca = Math.cos(a * DEG), sa = Math.sin(a * DEG);
+        const at = [ca * rIn, y, sa * rIn];
+        addTaper(vcol, { a: at, b: [ca * (rIn + len), y + len * 0.34, sa * (rIn + len)], r0: 0.15, r1: 0.015, sides: 4, phase: k, color: c0, colorFn: (t) => mixc(c0, c1, t), capStart: false, capEnd: false });
+      }
+    };
+    star(2.15, 0.34, 1.45, 8, p.beamHot, p.beam, 22.5);
+    star(2.5, 0.3, 1.05, 8, p.ice, p.beamHot, 0);
+    star(13.5, 0.24, 0.85, 6, p.beam, p.beamMid, 30);
+    // thin flowing light ribbons spiralling loosely inside the halo zone (very narrow, tapered)
+    for (let k = 0; k < 3; k += 1) {
+      const a0 = k * 120 + 30; let prev = null;
+      for (let j = 0; j <= 8; j += 1) {
+        const y = 3.0 + j * 3.4; const rr = 0.62 - 0.028 * (y - 2.0) + 0.12 * Math.sin(j * 1.7 + k);
+        const a = a0 + j * 22; const pt = [Math.cos(a * DEG) * rr, y, Math.sin(a * DEG) * rr];
+        if (prev) addTaper(vcol, { a: prev, b: pt, r0: 0.09, r1: 0.07, sides: 4, phase: j, colorFn: (t) => mixc(p.beamHot, p.beamMid, clamp01((y - 3) / 28)), capStart: false, capEnd: false });
+        prev = pt;
+      }
+    }
+    // drifting light motes (small glowing shards) clustered around the shaft
+    for (let k = 0; k < 12; k += 1) {
+      const a = k * 137.5; const rr = 0.78 + 0.42 * hash3(k, 1, 3); const yy = 3.4 + k * 2.45;
+      const [mx, mz] = pos(rr, a);
+      addCrystal(glow, { at: [mx, yy, mz], dir: [Math.cos(a * DEG) * 0.3, 1, Math.sin(a * DEG) * 0.3], len: 0.2 + 0.18 * hash3(k, 2, 5), r: 0.055 + 0.025 * (k % 3), sides: 4, colors: [p.beam, p.beamHot, p.beamCore, p.beamCore], phase: k });
+    }
+  }
+  // 3 floating bronze halo rings with crystal studs + inner glow band
+  const halo = [[6.5, 1.25], [13.5, 1.05], [21.5, 0.85]];
+  for (const [hy, hr] of halo) {
+    if (lod && hy > 10) continue;
+    addRing(vcol, { x: 0, y: hy, z: 0, R: hr, r: 0.12, sides: 12, tube: 5, color: p.bronze });
+    addRing(vcol, { x: 0, y: hy + 0.02, z: 0, R: hr + 0.14, r: 0.055, sides: 12, tube: 4, color: p.bronzeHi });
+    addRing(glow, { x: 0, y: hy - 0.14, z: 0, R: hr, r: 0.05, sides: 12, tube: 4, color: p.beam });
+    if (!lod) for (let k = 0; k < 4; k += 1) {
+      const a = k * 90 + hy * 9; const [sx, sz] = pos(hr, a);
+      addCrystal(glow, { at: [sx, hy - 0.42, sz], dir: [0, 1, 0], len: 0.84, r: 0.15, sides: 5, colors: [p.blue, p.beam, p.beamHot, p.beamCore], phase: k });
+      const [bx, bz] = pos(hr, a + 45);
+      addBox(vcol, { center: [bx, hy, bz], size: [0.26, 0.3, 0.26], bevel: 0.06, color: p.bronzeHi, basis: eulerBasis([0, 45 - a, 0]) });
+    }
+  }
+  // base crystals + glowing shard clusters + corner stones
+  if (!lod) for (let k = 0; k < 6; k += 1) {
+    const a = k * 60 + 20; const [sx, sz] = pos(1.42, a);
+    addCrystal(glow, { at: [sx, 0.62, sz], dir: vnorm([sx * 0.3, 1, sz * 0.3]), len: 1.45 + k * 0.14, r: 0.3, sides: 5, colors: [p.blue, p.beam, p.beamHot, p.beamCore], phase: k * 0.8 });
+    const [vx, vz] = pos(1.36, a + 30);
+    addCrystal(vcol, { at: [vx, 0.6, vz], dir: vnorm([vx * 0.5, 1, vz * 0.5]), len: 0.72 + 0.28 * (k % 2), r: 0.18, sides: 5, colors: [p.blue, p.beam, p.beamHot, p.ice], phase: k + 2 });
+  }
+  for (let i = 0; i < (lod ? 4 : 8); i += 1) {
+    const a = i * 45 + 8; const rr = 2.95 + (i % 2) * 0.35; const [x, z] = pos(rr, a);
+    addRock(vcol, rnd, { x, z, rx: 0.44 + 0.16 * (i % 3), ry: 0.3 + 0.1 * (i % 2), rz: 0.38, color: vary(i % 3 ? p.stoneDark : p.stone[3], rnd, 0.1), seg: 5, rings: 3, jit: 0.34 });
+    if (!lod && i % 2 === 0) for (let g = 0; g < 3; g += 1) addSpike(vcol, { at: [x + (g - 1) * 0.16, 0.3, z], dir: [(g - 1) * 0.35, 1, (g % 2) * 0.25 - 0.1], len: 0.34, r: 0.04, sides: 4, color: vary(hex('#6f8f4a'), rnd, 0.12), cap: false });
+  }
   const colliders = [
     { center: [0, 0.6, 0], size: [3.8, 1.2, 3.8], label: 'dais' },
     { center: [0, 2.0, 0], size: [1.4, 2.4, 1.4], label: 'emitter' },

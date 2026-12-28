@@ -8,23 +8,23 @@
   "glb_lod0": "res://assets/models/pairs/f2-world-b/waypoint_light_pillar/waypoint_light_pillar_lod0.glb",
   "glb_lod1": "res://assets/models/pairs/f2-world-b/waypoint_light_pillar/waypoint_light_pillar_lod1.glb",
   "lod1_begin_distance_m": 220,
-  "lod0_triangles": 1790,
-  "lod1_triangles": 597,
+  "lod0_triangles": 5790,
+  "lod1_triangles": 1108,
   "triangle_budget_lod0": 9000,
   "bounds_min": [
-    -3.256,
+    -3.398,
     0,
-    -3.248
+    -3.289
   ],
   "bounds_max": [
-    3.226,
-    34.5,
-    3.226
+    3.245,
+    35.55,
+    3.288
   ],
   "size": [
-    6.48,
-    34.5,
-    6.47
+    6.64,
+    35.55,
+    6.58
   ],
   "glow_emissive_factor": [
     0.38,

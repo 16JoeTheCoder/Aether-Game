@@ -12,19 +12,19 @@
     },
     {
       "ok": true,
-      "msg": "waypoint_light_pillar: LOD0 triangles 1790 <= budget 9000"
+      "msg": "waypoint_light_pillar: LOD0 triangles 5790 <= budget 9000"
     },
     {
       "ok": true,
-      "msg": "waypoint_light_pillar: metadata lod0_triangles 1790 matches GLB 1790"
+      "msg": "waypoint_light_pillar: metadata lod0_triangles 5790 matches GLB 5790"
     },
     {
       "ok": true,
-      "msg": "waypoint_light_pillar: metadata lod1_triangles 597 matches GLB 597"
+      "msg": "waypoint_light_pillar: metadata lod1_triangles 1108 matches GLB 1108"
     },
     {
       "ok": true,
-      "msg": "waypoint_light_pillar: far LOD lighter (597 vs 1790, <=75%)"
+      "msg": "waypoint_light_pillar: far LOD lighter (1108 vs 5790, <=75%)"
     },
     {
       "ok": true,
@@ -56,7 +56,7 @@
     },
     {
       "ok": true,
-      "msg": "waypoint_light_pillar: footprint centred on pivot (centre -0.01, -0.01)"
+      "msg": "waypoint_light_pillar: footprint centred on pivot (centre -0.08, -0.00)"
     },
     {
       "ok": true,
@@ -92,7 +92,7 @@
     },
     {
       "ok": true,
-      "msg": "waypoint_light_pillar: height 34.5 m >= 25 m (tall landmark)"
+      "msg": "waypoint_light_pillar: height 35.5 m >= 25 m (tall landmark)"
     },
     {
       "ok": true,
