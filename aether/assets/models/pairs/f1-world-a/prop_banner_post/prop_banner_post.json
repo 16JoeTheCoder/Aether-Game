@@ -1,0 +1,60 @@
+{
+  "asset_id": "prop_banner_post",
+  "name": "Village banner post",
+  "kind": "prop",
+  "source_pack": "Medieval Village MegaKit + Fantasy Props MegaKit (Quaternius, CC0)",
+  "units": "metres, +Y up",
+  "pivot": "ground centre",
+  "facing": "+Z (cloth faces +Z/-Z)",
+  "footprint": {
+    "width": 1.56,
+    "depth": 0.72,
+    "note": "axis-aligned bounds at rotY 0, roof overhang included"
+  },
+  "region_tag": "DWARF_VILLAGE",
+  "material": "one shared white PBR vertex-colour material (roughness 0.82, metallic 0)",
+  "states": {
+    "default": {
+      "suffix": "prop_banner_post",
+      "scene": "res://assets/models/pairs/f1-world-a/prop_banner_post/prop_banner_post.tscn",
+      "glb_lod0": "res://assets/models/pairs/f1-world-a/prop_banner_post/prop_banner_post_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/f1-world-a/prop_banner_post/prop_banner_post_lod1.glb",
+      "lod1_begin_distance_m": 45,
+      "triangles_lod0": 254,
+      "triangles_lod1": 80,
+      "bounds_min": [
+        -0.78,
+        0,
+        -0.36
+      ],
+      "bounds_max": [
+        0.78,
+        4.85,
+        0.36
+      ],
+      "size": [
+        1.56,
+        4.85,
+        0.72
+      ],
+      "height": 4.85,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            2.2,
+            0
+          ],
+          "size": [
+            0.56,
+            4.4,
+            0.42
+          ]
+        }
+      ]
+    }
+  },
+  "budget_tris_lod0": 1200,
+  "notes": "4.3 m standard with dyed red banner, mustard trim, cyan aether emblem diamond."
+}

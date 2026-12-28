@@ -1,0 +1,60 @@
+{
+  "asset_id": "prop_barricade",
+  "name": "Timber stake barricade (scared-village perimeter)",
+  "kind": "prop",
+  "source_pack": "Medieval Village MegaKit + Fantasy Props MegaKit (Quaternius, CC0)",
+  "units": "metres, +Y up",
+  "pivot": "ground centre",
+  "facing": "+Z (stakes face +Z)",
+  "footprint": {
+    "width": 3.1,
+    "depth": 0.53,
+    "note": "axis-aligned bounds at rotY 0, roof overhang included"
+  },
+  "region_tag": "DWARF_VILLAGE",
+  "material": "one shared white PBR vertex-colour material (roughness 0.82, metallic 0)",
+  "states": {
+    "default": {
+      "suffix": "prop_barricade",
+      "scene": "res://assets/models/pairs/f1-world-a/prop_barricade/prop_barricade.tscn",
+      "glb_lod0": "res://assets/models/pairs/f1-world-a/prop_barricade/prop_barricade_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/f1-world-a/prop_barricade/prop_barricade_lod1.glb",
+      "lod1_begin_distance_m": 45,
+      "triangles_lod0": 570,
+      "triangles_lod1": 96,
+      "bounds_min": [
+        -1.551,
+        0,
+        -0.25
+      ],
+      "bounds_max": [
+        1.551,
+        1.47,
+        0.275
+      ],
+      "size": [
+        3.102,
+        1.47,
+        0.525
+      ],
+      "height": 1.47,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            0.68,
+            -0.05
+          ],
+          "size": [
+            3.1,
+            1.36,
+            0.8
+          ]
+        }
+      ]
+    }
+  },
+  "budget_tris_lod0": 2000,
+  "notes": "2.6 m wide pointed-stake barricade with two rails, rope lashings, stone feet. Chain 4-6 around the village edge."
+}
