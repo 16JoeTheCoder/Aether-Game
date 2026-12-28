@@ -144,3 +144,128 @@ Side-by-side strips `renders/<id>_continuity_strip.png` (4 quads L→R, 2560×40
   range; tavern sign emblem is simple relief work; destroyed chimney stumps are tall smooth shafts.
 - **Tavern destroyed** chimney stump (5.84 m) dominates the ruin silhouette; acceptable landmark
   but slightly tall relative to the surviving stubs (~1.5–2.4 m).
+
+---
+
+# Storehouse (deferred Wave 1 asset) — built and passed (DeepSeek V4.1 W1)
+
+New builder `build_storehouse.mjs` (template: `build_elder_hall.mjs`); shared lib helpers untouched in
+this round (`addQuoins` and `addNoticeBoard` were exercised for the first time and worked as written:
+addQuoins = 3 alternating long/short courses per corner at y0=0.36; addNoticeBoard = rotY 90 on the
+right wall with shingle cap + pinned parchment sheets). Palette/roof/sky language is identical to
+elder_hall/tavern/healer_hut (weathered red-brown roof, warm limewash/stone, muted moss).
+
+## Layout / signature
+- 6 x 8 m walls (3 x 4 bays of 2 m: front/back x = -2,0,2; sides z = -3,-1,1,3), floorY 0.35,
+  wallTop 3.47, `Roof_RoundTiles_6x8` (ridge 8.36) + `Roof_Front_Brick6` front/back gables,
+  roof overhang x +-4.12 / z +-4.85. Pivot = ground centre of the wall rectangle, door on +Z.
+- Walls: all stone-brick (`UnevenBrick_Straight` / `Window_Thin_Round`) with centre front bay
+  `Plaster_Door_Round`; side windows are framed glazed panes with iron bars; loft window on the
+  front gable is a small barred opening in a stone sill/lintel frame.
+- Signature double doors: two 0.92 x 2.3 m plank leaves (`planks: 5, strapRows: 2, studs: false`,
+  iron ring pulls) hinged at x = -+0.92 with pack `DoorFrame_Round_WoodDark`, flanked by 5-course
+  ashlar jamb stacks, heavy stone lintel (3.22 m) with warm keystone + iron strap plates, and a
+  2-tier stone threshold slab; clearance x -0.9..0.9, height 2.3.
+- Corner quoin buttresses (3 alternating courses at all 4 corners, y 0.36..~1.74), coarse 2-course
+  plinth (`stoneMin 1.95, stoneMax 2.75`, door skip), 4 corner posts + belt beams + 8 braces.
+- Roof trim: bargeboards, finials, ridge caps, 4 muted moss patches.
+- Hoist beam + rope hook on the front gable: beam at y = wallTop+2.55 = 6.02 projecting to z = 5.62,
+  knee brace, iron pulley collar, rope down to a J-hook with a hanging grain sack (centre y~3.42,
+  z~5.46); damaged = snapped rope (no sack), destroyed = fallen hoist beam + rope on the front rubble.
+- Clutter: 5 grain sacks (4 stacked/grouped + 1 loose) left of the door, pack `Prop_Crate` on the
+  left wall, barrel right of the door, lantern right of the door, `keys` hanging sign on the front
+  right wall (x 2.32, y 2.85), `addNoticeBoard` on the right side wall (x 3.38, z 2.55, rotY 90).
+- No chimney (differentiates silhouette from elder_hall/tavern/healer_hut); roof + front hoist
+  beam/finials carry the 60 m read.
+
+## Validation / contract / renders
+
+| check | result |
+| :--- | :--- |
+| `build_storehouse.mjs` | all 4 states <= 15000, LOD1 < 62% of LOD0 |
+| `validate_civic.mjs` | **PASS storehouse 142/142**, summary assets=4 checks=568 passed=568 failed=0 |
+| `verify-glb.mjs --profile vcol storehouse` | **8/8 PASS** |
+| `verify-png.mjs` | 8 quads + 1 continuity strip VALID |
+
+| state | LOD0 tris | LOD1 tris | LOD1 % | height | colliders |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| under_construction | 10100 | 2722 | 27% | 8.36 | 6 |
+| intact | 14755 | 3713 | 25% | 9.06 | 6 |
+| damaged | 14804 | 3927 | 27% | 9.06 | 7 |
+| destroyed | 9510 | 1776 | 19% | 3.30 | 5 |
+
+Renders (all inspected PASS): `renders/storehouse_{under_construction,intact,damaged,destroyed}[_lod1]_quad.png`
++ `renders/storehouse_continuity_strip.png` (4 states L->R).
+Verdicts: under PASS (plinth/joists/back 3 bays + left bay/framing/roof skeleton + back-left tiled
+patch/scaffold/stacks); intact PASS (weathered red-brown roof, flagged stone walls, quoins, double
+doors + stone jambs/lintel/threshold, hanging hoist sack, keys sign, notice board, sacks/crate/barrel
+all read cleanly, no orange); damaged PASS (enlarged ragged back-left roof hole with dark attic
+shade + charred rafters, right wall bay r1 breached with low clipped stub + splinters + leaning
+beam, left door leaf ajar 55 deg, back-left quoins broken to 2 courses, snapped hoist rope, graded
+breach/roof spill); destroyed PASS (no vertical sails: clipped ragged stubs with front-left corner
+surviving, 3 leaning tiled roof planes with charred undersides + attached rafters/purlins on
+rubble, broken quoin stacks + 5 fallen blocks, graded sooty angular rubble with ash patch, fallen
+ridge/rafters, fallen hoist beam + rope, both doors flat charred in front of the threshold).
+Continuity audit: **PASS** (same 6x8 footprint/pivot and door bay; under -> intact -> damaged ->
+destroyed escalation; damaged hole/breach epicentres reused for destroyed soot; surviving front-left
+corner consistent with collapse falling toward the back-left hole / right breach).
+
+## Storehouse collapse-story (runtime transition input; pivot = ground centre of wall rect; +Z = door)
+
+- Footprint: wall centre planes x = -3..+3, z = -4..+4 (6 x 8 m); roof overhang x -4.12..4.12,
+  z -4.85..4.85; intact bounds x -4.34..4.12, z -4.9..5.69, height 9.06 (finials), healthy ground
+  line y = 0. Door/hoist axis: x = 0 on the +Z front (double door z = 4.0, hoist beam above at
+  y = 6.02 projecting to z = 5.62; there is no apse - rear (-Z) has only the centred thin window).
+- Damaged:
+  - roof hole: ragged ellipse over the back-left roof, centre (-1.70, wallTop+2.20 = 5.67, -2.20),
+    nominal half-extents rx 1.40 m, rz 1.57 m (filter rx^2/3.15 + rz^2/4.0 > 0.62 + noise), dark
+    attic shade (#15100d) under x -2.9..0.4, z -3.9..-0.5; scorch centre (-1.70, 5.67, -2.20) r 3.1.
+  - wall breach: right (+X) face x = +3.0, ground bay r1 = z -2..0 (centre z = -1.0), level 0,
+    ragged low stub height 0.95 +- 0.18 m above floorY (1.3 m nominal above ground); breach centre
+    (3.0, 1.4, -1.0); scorch centre (3.0, 1.4, -1.0) r 2.2; leaning beam out to (4.62, 0.28, -0.95).
+  - door: left leaf open 55 deg, right leaf shut; hoist rope snapped (ends y~5.47); quoins back-left
+    reduced to 2 courses, right-front 3 courses; 2 sacks + barrel + notice board survive; signs/lantern.
+  - damaged spill: breach rubble (3.55, -1.0) rx 0.92 rz 1.35; roof spill left of wall (-2.45, -2.35).
+- Destroyed:
+  - surviving corner: **front-left** (-3, +4): front-left bay f0 (h up to ~3.2 m), left front bay
+    l3 (z 1..3, h up to ~2.9 m), left mid l2 (h ~1.0-1.6 m), left rear l1 low, front door bay
+    remnant f1 ragged ~1.0-1.7 m, low stubs at f2/b0/b2/r2/r3 (0.7-1.2 m); front-left quoin stack 4
+    courses, back-left 2, front-right 2, back-right 1 + 5 fallen quoin blocks on rubble.
+  - collapsed roof planes (tile-side up, charred underside, 2-3 charred rafters + purlin each):
+    * primary: high (-2.90, 1.85, 1.20) on the surviving left/front stub -> low (-0.54, 0.24, -0.44);
+      slope 29 deg, 3.30 x 2.30 m, down-slope dir (0.82, -0.57).
+    * secondary: high (-0.75, 1.05, -1.15) -> low (0.43, 0.17, -2.64); slope 25 deg, 2.10 x 1.60 m,
+      dir (0.62, -0.78) on the main mound.
+    * tertiary (breach side): high (2.35, 0.92, -1.35) -> low (3.20, 0.16, -0.38); slope 30 deg,
+      1.50 x 1.15 m, dir (0.66, 0.75) on the right spill.
+  - roof fall zone / rubble: main mound (-0.65, -1.85) rx 2.0 rz 2.05 with ash patch (y 0.014);
+    support piles under planes at (-0.75, -1.15), primary low (-0.54, -0.44), secondary low
+    (0.43, -2.64), tertiary low (3.20, -0.38); breach pile (3.30, -1.00); back pile (-0.40, -4.35);
+    front pile (0.35, 4.70); exterior left pile (-3.65, -0.90); tiles scattered around each.
+  - timbers: charred uprights at (-3.0, 4.0) h 2.35, (-3.0, 1.0) h 2.6, (2.8, 3.7) h 1.2; fallen
+    ridge (-2.35, 0.52, 2.90) -> (1.75, 1.95, -1.20); fallen hoist beam (0.90, 0.34, 2.40) ->
+    (2.35, 0.62, 4.95) with pulley collar + rope; charred joists at z -2.2/-0.8/0.8, floor boards
+    near front-left; iron bracket stub at (2.42, 2.55, 4.08).
+  - fallen double doors (flat, charred): leaf A centre (-0.55, 0.17, 4.66) yaw 79 deg; leaf B centre
+    (0.62, 0.17, 4.88) yaw 101 deg (both 0.92 x 2.30 m, 5 planks, 2 strap rows); threshold slab
+    remains at (0.1, 0.13, 4.42).
+  - debris extra: 2 tipped charred grain sacks at (-2.62, 4.55) and (-2.15, 4.90); 3 broken barrel
+    staves front-right (~2.2..3.0, 4.5..5.2).
+- Colliders: intact 5 walls + sack-stack blocker (6); damaged back/left/front walls + 2 right-wall
+  segments around the breach + breach spill (7); destroyed main mound/collapsed roof, front-left
+  surviving stubs/corner, right breach rubble, back rubble, front rubble/fallen doors (5).
+- Under-construction: full plinth + threshold; floor frame + joists + back-third boards; 4 posts;
+  back 3 bays + left rear bay laid; stud framing + top plates + mid rail + 4 braces; roof skeleton
+  (ridge, 10 rafter pairs, purlins, battens, 2 trusses, back-left tiled patch ~z<-1.7/x<0.2);
+  front-right scaffold (2 lifts) + ladder; timber stack left, 2 block stacks right, rubble, mortar
+  tub, trestle. Colliders 6.
+
+## Storehouse remaining weaknesses
+- LOD1 roof is the plain dark-brown `addLodRoof` slab (flat vs LOD0 tile bands); gable kit remains
+  full-detail in LOD1 (existing shared behaviour), so LOD1 is ~25% of LOD0.
+- Intact headroom 245 tris, damaged 196 tris — no further adds without removals.
+- Rope/hook geometry is simple bevelled boxes; hanging sack is a facetted blob (reads at distance).
+- Destroyed height drops to 3.30 m (no chimney landmark) — intentional lower, wider ruin silhouette;
+  front-left stub + primary plane carry the read.
+- Stone-barred side windows use simple frame panes + 3 iron bars; notice board is only on the right
+  wall (edge-on from front).

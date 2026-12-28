@@ -181,3 +181,13 @@ roof planes with rafters, graded sooty rubble with ash patches, flat fallen door
 Renders: 24 state/LOD1 quads + 3 continuity strips in `renders/`, all inspected PASS.
 Validator 426/426 PASS; `verify-glb --profile vcol` 36/36 PASS. Full collapse-story doc and
 remaining weaknesses: `QWEN_NOTES.md`; pass log: `log.md`. `storehouse` remains NOT built.
+
+## Addendum 2 — storehouse built (deferred Wave 1 asset, DeepSeek V4.1 W1)
+
+`build_storehouse.mjs` implements HANDOFF §2: fortified 6x8 m stone-brick storehouse, 3x4 bays,
+weathered red-brown 6x8 roof + brick6 gables, double plank doors in stone jambs/lintel/threshold,
+corner quoin buttresses, coarse plinth, hoist beam + rope hook + hanging sack + barred loft window
+on the front gable, keys hanging sign, notice board, 5 sacks/crate/barrel/lantern. Four states +
+LOD1 rendered/inspected PASS; `validate_civic.mjs` 568/568 PASS (storehouse 142/142), verify-glb
+8/8 PASS. Collapse story + remaining weaknesses in `QWEN_NOTES.md`, pass log in `log.md`.
+`storehouse` is now BUILT; `refinery` remains not built.

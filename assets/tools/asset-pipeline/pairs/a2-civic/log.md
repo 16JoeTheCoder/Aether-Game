@@ -130,3 +130,41 @@ import -> baseline 4 states + LOD1 renders -> inspect -> defect list -> fix -> r
 Collapse-story details and remaining weaknesses are in `QWEN_NOTES.md`. Intact/damaged budgets are
 tight (elder 43, healer 34, tavern damaged 291 tris headroom). Render set committed under
 `renders/` (24 quads + 3 continuity strips).
+
+---
+
+## Storehouse (deferred Wave 1 asset) — built and visually passed (DeepSeek V4.1 W1, 2026-12-28)
+
+New `build_storehouse.mjs` (HANDOFF §2 spec) + 4 states + LOD1 + scenes/metadata + 9 renders.
+`addQuoins` and `addNoticeBoard` were exercised for the first time; both behaved correctly with no
+helper edits needed.
+
+Round 1: built 14755 intact / 15238 damaged -> trimmed plinth to coarse 1.95-2.75 m stones, 3-course
+quoins, bevel-free hook bars, removed a few low-value props -> all under budget. Rendered all 8;
+fixed weak items in round 2: hoist beam raised/extended with darker hanging sack (reads at front/iso),
+damaged back-left roof hole enlarged + darker attic shade (reads clearly in iso/front), destroyed
+front door-bay stub made ragged/lower, added a third collapsed roof plane on the right breach side +
+support rubble.
+
+Final results (all 4 assets):
+- `validate_civic.mjs`: PASS storehouse 142/142; SUMMARY assets=4 checks=568 passed=568 failed=0.
+- `verify-glb.mjs --profile vcol aether/assets/models/pairs/a2-civic/storehouse`: 8/8 PASS.
+- `verify-png.mjs`: 9 storehouse PNGs VALID (8 quads + 1 continuity strip).
+
+| state | LOD0 | LOD1 | height | colliders | render verdict |
+| :--- | ---: | ---: | ---: | ---: | :--- |
+| under_construction | 10100 | 2722 | 8.36 | 6 | PASS |
+| intact | 14755 | 3713 | 9.06 | 6 | PASS |
+| damaged | 14804 | 3927 | 9.06 | 7 | PASS |
+| destroyed | 9510 | 1776 | 3.30 | 5 | PASS |
+
+Renders (committed): `renders/storehouse_under_construction_quad.png`,
+`storehouse_under_construction_lod1_quad.png`, `storehouse_intact_quad.png`,
+`storehouse_intact_lod1_quad.png`, `storehouse_damaged_quad.png`,
+`storehouse_damaged_lod1_quad.png`, `storehouse_destroyed_quad.png`,
+`storehouse_destroyed_lod1_quad.png`, `storehouse_continuity_strip.png`.
+Continuity audit: PASS (under framing -> intact -> damaged hole back-left + right bay r1 breach +
+ajar leaf -> destroyed front-left corner survives, 3 leaning tiled planes fall toward the back-left
+mound/right breach, flat doors + graded rubble + ash). Collapse story in `QWEN_NOTES.md`.
+Remaining weaknesses: LOD1 flat roof slab/gable kit kept (existing shared behaviour); intact 245 /
+damaged 196 tris headroom; simple rope/hook + blob sack; destroyed has no tall landmark (3.30 m).
