@@ -1,0 +1,452 @@
+{
+  "asset_id": "healer_hut",
+  "name": "Herbwife's Hut (healer)",
+  "kind": "building",
+  "source_pack": "Medieval Village MegaKit (Quaternius, CC0)",
+  "units": "metres, +Y up, +Z = front / door side",
+  "pivot": "ground centre of the 4 x 4 m wall rectangle (wall centre planes x = +-2, z = +-2)",
+  "door_direction": "+Z",
+  "footprint": {
+    "width": 5.52,
+    "depth": 5.64,
+    "wall_w": 4,
+    "wall_d": 4,
+    "note": "includes roof overhang (4x4 roof); round kiln, herb beds and pot stand project outside the wall rectangle"
+  },
+  "region_tag": "temperate_village",
+  "material": "one shared white PBR vertex-colour material (roughness 0.8, metallic 0)",
+  "door_clearance": {
+    "x_min": 0.42,
+    "x_max": 1.58,
+    "z": 2,
+    "height": 2.3,
+    "note": "walkable opening on the +Z face, centre x=1.0"
+  },
+  "triangle_budget": 15000,
+  "states": {
+    "under_construction": {
+      "scene": "res://assets/models/pairs/a2-civic/healer_hut/healer_hut_under_construction.tscn",
+      "glb_lod0": "res://assets/models/pairs/a2-civic/healer_hut/healer_hut_under_construction_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/a2-civic/healer_hut/healer_hut_under_construction_lod1.glb",
+      "lod1_begin_distance_m": 45,
+      "triangles_lod0": 9015,
+      "triangles_lod1": 2392,
+      "bounds_min": [
+        -3.7,
+        0,
+        -2.76
+      ],
+      "bounds_max": [
+        3.445,
+        7.154,
+        3.713
+      ],
+      "size": [
+        7.14,
+        7.15,
+        6.47
+      ],
+      "height": 7.15,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            1.8,
+            -2
+          ],
+          "size": [
+            4.5,
+            3.6,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            2,
+            1.8,
+            -1
+          ],
+          "size": [
+            0.5,
+            3.6,
+            2.2
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -2,
+            1.8,
+            0.2
+          ],
+          "size": [
+            0.5,
+            3.6,
+            3.8
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -1.22,
+            1.7,
+            2
+          ],
+          "size": [
+            1.75,
+            3.4,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            1.86,
+            1.7,
+            2
+          ],
+          "size": [
+            0.48,
+            3.4,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            0,
+            1.55,
+            2.98
+          ],
+          "size": [
+            4.1,
+            3.1,
+            1
+          ]
+        }
+      ]
+    },
+    "intact": {
+      "scene": "res://assets/models/pairs/a2-civic/healer_hut/healer_hut_intact.tscn",
+      "glb_lod0": "res://assets/models/pairs/a2-civic/healer_hut/healer_hut_intact_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/a2-civic/healer_hut/healer_hut_intact_lod1.glb",
+      "lod1_begin_distance_m": 45,
+      "triangles_lod0": 14798,
+      "triangles_lod1": 3644,
+      "bounds_min": [
+        -3.611,
+        0,
+        -2.87
+      ],
+      "bounds_max": [
+        3.476,
+        8.19,
+        3.615
+      ],
+      "size": [
+        7.09,
+        8.19,
+        6.48
+      ],
+      "height": 8.19,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            1.8,
+            -2
+          ],
+          "size": [
+            4.5,
+            3.6,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -2,
+            1.8,
+            0
+          ],
+          "size": [
+            0.5,
+            3.6,
+            4.4
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            2,
+            1.8,
+            0
+          ],
+          "size": [
+            0.5,
+            3.6,
+            4.4
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -1.05,
+            1.8,
+            2
+          ],
+          "size": [
+            2.1,
+            3.6,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            1.85,
+            1.8,
+            2
+          ],
+          "size": [
+            0.5,
+            3.6,
+            0.5
+          ]
+        }
+      ]
+    },
+    "damaged": {
+      "scene": "res://assets/models/pairs/a2-civic/healer_hut/healer_hut_damaged.tscn",
+      "glb_lod0": "res://assets/models/pairs/a2-civic/healer_hut/healer_hut_damaged_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/a2-civic/healer_hut/healer_hut_damaged_lod1.glb",
+      "lod1_begin_distance_m": 45,
+      "triangles_lod0": 11997,
+      "triangles_lod1": 3115,
+      "bounds_min": [
+        -3.611,
+        0,
+        -2.87
+      ],
+      "bounds_max": [
+        3.724,
+        8.19,
+        3.577
+      ],
+      "size": [
+        7.34,
+        8.19,
+        6.45
+      ],
+      "height": 8.19,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            1.8,
+            -2
+          ],
+          "size": [
+            4.5,
+            3.6,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -2,
+            1.8,
+            0
+          ],
+          "size": [
+            0.5,
+            3.6,
+            4.4
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            2,
+            1.8,
+            0
+          ],
+          "size": [
+            0.5,
+            3.6,
+            4.4
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -1.05,
+            1.8,
+            2
+          ],
+          "size": [
+            2.1,
+            3.6,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            1.85,
+            1.8,
+            2
+          ],
+          "size": [
+            0.5,
+            3.6,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            2.65,
+            0.42,
+            1.45
+          ],
+          "size": [
+            1.4,
+            0.85,
+            2.3
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -2.92,
+            0.6,
+            -0.55
+          ],
+          "size": [
+            1.5,
+            1.2,
+            1.5
+          ]
+        }
+      ]
+    },
+    "destroyed": {
+      "scene": "res://assets/models/pairs/a2-civic/healer_hut/healer_hut_destroyed.tscn",
+      "glb_lod0": "res://assets/models/pairs/a2-civic/healer_hut/healer_hut_destroyed_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/a2-civic/healer_hut/healer_hut_destroyed_lod1.glb",
+      "lod1_begin_distance_m": 45,
+      "triangles_lod0": 6897,
+      "triangles_lod1": 1497,
+      "bounds_min": [
+        -3.611,
+        0,
+        -2.424
+      ],
+      "bounds_max": [
+        2.321,
+        5.092,
+        3.391
+      ],
+      "size": [
+        5.93,
+        5.09,
+        5.82
+      ],
+      "height": 5.09,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0.4,
+            0.6,
+            0.3
+          ],
+          "size": [
+            2.6,
+            1.2,
+            3
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -2,
+            0.75,
+            -0.9
+          ],
+          "size": [
+            1.2,
+            1.5,
+            2.6
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            2.4,
+            0.4,
+            -1.4
+          ],
+          "size": [
+            1.5,
+            0.8,
+            2.2
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            0.9,
+            0.4,
+            2.55
+          ],
+          "size": [
+            2.8,
+            0.8,
+            1.2
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -2.92,
+            0.6,
+            -0.55
+          ],
+          "size": [
+            1.5,
+            1.2,
+            1.5
+          ]
+        }
+      ]
+    }
+  },
+  "layout": {
+    "halfW": 2,
+    "halfD": 2,
+    "floorY": 0.3,
+    "wallTop": 3.42,
+    "ridgeTop": 7.15,
+    "roof_kit": "Roof_RoundTiles_4x4",
+    "gable_kit": "Roof_Front_Brick4",
+    "kiln": {
+      "x": -2.92,
+      "z": -0.55,
+      "r": 0.7,
+      "rotY": 38
+    }
+  },
+  "lod": {
+    "lod0": "full detail (authored)",
+    "lod1": "authored stand-in (bevel-free boxes, detail dropped, heavy kit parts swapped), packed with gltfpack -noq -kn -km -si 1.0",
+    "lod1_begin_distance_m": 45,
+    "scene_switch": "LOD1 node visibility_range_begin = 45.0"
+  }
+}
