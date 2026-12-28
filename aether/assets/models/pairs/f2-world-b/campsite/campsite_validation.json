@@ -1,0 +1,166 @@
+{
+  "asset_id": "campsite",
+  "ok": true,
+  "checks": [
+    {
+      "ok": true,
+      "msg": "campsite_lod0: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "campsite_lod1: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "campsite: LOD0 triangles 5873 <= budget 6000"
+    },
+    {
+      "ok": true,
+      "msg": "campsite: metadata lod0_triangles 5873 matches GLB 5873"
+    },
+    {
+      "ok": true,
+      "msg": "campsite: metadata lod1_triangles 1028 matches GLB 1028"
+    },
+    {
+      "ok": true,
+      "msg": "campsite: far LOD lighter (1028 vs 5873, <=75%)"
+    },
+    {
+      "ok": true,
+      "msg": "campsite: material count 2 (1 matte + optional 1 emissive)"
+    },
+    {
+      "ok": true,
+      "msg": "campsite: roughness in 0.68..0.85 (0.8, 0.72)"
+    },
+    {
+      "ok": true,
+      "msg": "campsite: metallic 0 (matte)"
+    },
+    {
+      "ok": true,
+      "msg": "campsite: white base factor, untextured"
+    },
+    {
+      "ok": true,
+      "msg": "campsite: zero textures/images"
+    },
+    {
+      "ok": true,
+      "msg": "campsite: pivot at ground plane (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "campsite: LOD1 on ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "campsite: footprint centred on pivot (centre 0.13, -0.19)"
+    },
+    {
+      "ok": true,
+      "msg": "campsite: metadata id/kind (world_object)"
+    },
+    {
+      "ok": true,
+      "msg": "campsite: metadata has 'region_tag'"
+    },
+    {
+      "ok": true,
+      "msg": "campsite: metadata has 'footprint'"
+    },
+    {
+      "ok": true,
+      "msg": "campsite: metadata has 'silhouette_note'"
+    },
+    {
+      "ok": true,
+      "msg": "campsite: metadata has 'placement_note'"
+    },
+    {
+      "ok": true,
+      "msg": "campsite: metadata has 'states'"
+    },
+    {
+      "ok": true,
+      "msg": "campsite: metadata has 'interact'"
+    },
+    {
+      "ok": true,
+      "msg": "campsite: footprint width/depth positive"
+    },
+    {
+      "ok": true,
+      "msg": "campsite: region_tag any"
+    },
+    {
+      "ok": true,
+      "msg": "campsite: region_tag is any (got any)"
+    },
+    {
+      "ok": true,
+      "msg": "campsite: height 2.5 m >= 1.8 m (tall landmark)"
+    },
+    {
+      "ok": true,
+      "msg": "campsite: colliders 4 >= 3"
+    },
+    {
+      "ok": true,
+      "msg": "campsite: colliders are valid boxes"
+    },
+    {
+      "ok": true,
+      "msg": "campsite: scene instances LOD0 and LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "campsite: scene sets LOD1 visibility_range_begin"
+    },
+    {
+      "ok": true,
+      "msg": "campsite: scene has 4 box colliders (4 shapes / 4 nodes)"
+    },
+    {
+      "ok": true,
+      "msg": "campsite: scene res:// path is correct"
+    },
+    {
+      "ok": true,
+      "msg": "campsite: layer-1 intermediate present (campsite.glb)"
+    },
+    {
+      "ok": true,
+      "msg": "campsite: layer-1 intermediate present (campsite.tscn)"
+    },
+    {
+      "ok": true,
+      "msg": "campsite: layer-1 intermediate present (campsite.json)"
+    },
+    {
+      "ok": true,
+      "msg": "campsite: detailed geometry LOD0 5873 >= 3000 tris"
+    },
+    {
+      "ok": true,
+      "msg": "campsite: colliders 4 <= 4 (collider budget)"
+    },
+    {
+      "ok": true,
+      "msg": "campsite: height 2.50 m <= 3.2 m"
+    },
+    {
+      "ok": true,
+      "msg": "campsite: world_glow emissiveFactor matches [1,0.62,0.28] ([1,0.62,0.28])"
+    },
+    {
+      "ok": true,
+      "msg": "campsite: metadata glow_emissive_factor documented"
+    },
+    {
+      "ok": true,
+      "msg": "campsite: single-state metadata states=['intact']"
+    }
+  ]
+}
