@@ -29,6 +29,14 @@ const ASSETS = [
   { id: 'bridge_stone_arch', kind: 'bridge', budget: 20000, need: ['region_tag', 'bridge_type', 'walkable', 'footprint', 'crossing'], minColliders: 15 },
   { id: 'bridge_timber_rope', kind: 'bridge', budget: 14000, need: ['region_tag', 'bridge_type', 'walkable', 'footprint', 'crossing'], minColliders: 8 },
   { id: 'well', kind: 'prop', budget: 9000, need: ['region_tag', 'footprint', 'interact'], minColliders: 3 },
+  // ── Wave 2 Pair F: static world objects, dwarf props & beast nests (single-state placeables) ──
+  { id: 'rock_arch', kind: 'world_object', budget: 12000, need: ['region_tag', 'footprint', 'silhouette_note', 'placement_note', 'states', 'clearance'], region: 'SUNLIT_WILDS', minColliders: 4, maxColliders: 4, minTris: 4000, minHeight: 8.5, maxHeight: 10.5, pureVcol: true, archOpening: true },
+  { id: 'giant_roots', kind: 'world_object', budget: 8000, need: ['region_tag', 'footprint', 'silhouette_note', 'placement_note', 'states'], region: 'SUNLIT_WILDS', minColliders: 3, maxColliders: 3, minTris: 3500, minHeight: 4.0, maxHeight: 5.5, pureVcol: true },
+  { id: 'crystal_field', kind: 'world_object', budget: 5000, need: ['region_tag', 'footprint', 'silhouette_note', 'placement_note', 'states'], region: 'CRYSTAL_HIGHLANDS', minColliders: 2, maxColliders: 2, minTris: 2500, minHeight: 3.2, maxHeight: 5.0, glowFactor: [0.45, 0.86, 1.0] },
+  { id: 'campsite', kind: 'world_object', budget: 6000, need: ['region_tag', 'footprint', 'silhouette_note', 'placement_note', 'states', 'interact'], region: 'any', minColliders: 3, maxColliders: 4, minTris: 3000, minHeight: 1.8, maxHeight: 3.2, glowFactor: [1.0, 0.62, 0.28] },
+  { id: 'beast_nest', kind: 'world_object', budget: 4000, need: ['region_tag', 'footprint', 'silhouette_note', 'placement_note', 'states'], region: 'SUNLIT_WILDS', minColliders: 1, maxColliders: 1, minTris: 2000, minHeight: 0.6, maxHeight: 1.2, pureVcol: true },
+  { id: 'bone_pile', kind: 'world_object', budget: 2500, need: ['region_tag', 'footprint', 'silhouette_note', 'placement_note', 'states'], region: 'BASALT_CANYONS', minColliders: 1, maxColliders: 1, minTris: 1200, minHeight: 1.0, maxHeight: 1.7, pureVcol: true },
+  { id: 'dwarf_workbench', kind: 'prop', budget: 3500, need: ['region_tag', 'footprint', 'silhouette_note', 'placement_note', 'states', 'interact'], region: 'BASALT_CANYONS', minColliders: 2, maxColliders: 2, minTris: 1800, minHeight: 1.5, maxHeight: 2.2, glowFactor: [0.45, 0.86, 1.0] },
 ];
 
 function glbInfo(file, label) {
@@ -111,6 +119,30 @@ for (const a of ASSETS) {
   if (a.id === 'lair_hard' || a.id === 'lair_deadly') {
     const deck = meta.colliders.filter((c) => c.label === 'gate_tower_l' || c.label === 'gate_pillar_l');
     expect(deck.length === 1, `${a.id}: gate tower/pillar collider present`);
+  }
+  // Wave 2 world objects: richness floor, collider caps, height band, glow / pure-vcol material policy
+  if (a.minTris) expect(l0.tris >= a.minTris, `${a.id}: detailed geometry LOD0 ${l0.tris} >= ${a.minTris} tris`);
+  if (a.maxColliders) expect(meta.colliders.length <= a.maxColliders, `${a.id}: colliders ${meta.colliders.length} <= ${a.maxColliders} (collider budget)`);
+  if (a.maxHeight) expect(l0.mx[1] <= a.maxHeight, `${a.id}: height ${l0.mx[1].toFixed(2)} m <= ${a.maxHeight} m`);
+  if (a.pureVcol) expect(l0.mats.length === 1 && l0.mats[0].name === 'world_vcol' && l0.mats[0].emissive === null, `${a.id}: pure vertex-colour (1 matte material, no emissive)`);
+  if (a.glowFactor) {
+    const gm = l0.mats.find((m) => m.name === 'world_glow');
+    expect(gm && Array.isArray(gm.emissive) && gm.emissive.length === 3 && gm.emissive.every((v, i) => Math.abs(v - a.glowFactor[i]) < 0.02), `${a.id}: world_glow emissiveFactor matches ${JSON.stringify(a.glowFactor)} (${gm ? JSON.stringify(gm.emissive) : 'missing'})`);
+    expect(Array.isArray(meta.glow_emissive_factor) && meta.glow_emissive_factor.every((v, i) => Math.abs(v - a.glowFactor[i]) < 0.02), `${a.id}: metadata glow_emissive_factor documented`);
+  }
+  if (a.archOpening) {
+    const legs = meta.colliders.filter((c) => (c.label || '').startsWith('leg_'));
+    expect(legs.length === 2, `${a.id}: 2 leg colliders present (${legs.length})`);
+    const blocked = meta.colliders.some((c) => {
+      const x0 = c.center[0] - c.size[0] / 2, x1 = c.center[0] + c.size[0] / 2;
+      const y0 = c.center[1] - c.size[1] / 2, y1 = c.center[1] + c.size[1] / 2;
+      return x1 > -2.4 && x0 < 2.4 && y1 > 0.3 && y0 < 3.2;
+    });
+    expect(!blocked, `${a.id}: walk-through opening clear (no collider invades |x| < 2.4 m up to 3.2 m high)`);
+    expect(meta.clearance && meta.clearance.clear_half_width_m >= 2.4 && meta.clearance.clear_height_m >= 3.5, `${a.id}: clearance metadata documents the walk-through opening`);
+  }
+  if (a.kind === 'world_object' || a.id === 'dwarf_workbench') {
+    expect(Array.isArray(meta.states) && meta.states.includes('intact'), `${a.id}: single-state metadata states=['intact']`);
   }
   const okCount = results.checks.slice(begin).filter((c) => c.ok).length; const total = results.checks.length - begin;
   results.assets[a.id] = { ok: okCount === total, checks_passed: okCount, checks_total: total, lod0_triangles: l0.tris, lod1_triangles: l1i.tris, budget: a.budget, height_m: +l0.mx[1].toFixed(2), colliders: meta.colliders.length, materials: l0.mats.map((m) => ({ name: m.name, roughness: m.roughness, emissive: m.emissive })) };
