@@ -1,0 +1,463 @@
+{
+  "asset_id": "house_longhouse",
+  "name": "Longhouse",
+  "kind": "building",
+  "style": "longhouse",
+  "description": "Long single-storey 4 x 8 m hall-house: plaster front on a fieldstone shell, two chimneys, lean-to porch over the door, long woodpile.",
+  "source_pack": "Medieval Village MegaKit (Quaternius, CC0) + procedural trim/clutter",
+  "units": "metres, +Y up, +Z = door side",
+  "pivot": "ground centre of the main block wall rectangle",
+  "door_direction": "+Z",
+  "region_tag": "temperate_village",
+  "material": "one shared white PBR vertex-colour material (roughness 0.8, metallic 0)",
+  "door_clearance": {
+    "x_min": 0.42,
+    "x_max": 1.58,
+    "z": 4,
+    "height": 2.3,
+    "note": "main door opening on the +Z face, centre x=1.00"
+  },
+  "extra_doors": [],
+  "blocks": [
+    {
+      "halfW": 2,
+      "halfD": 4,
+      "offset": [
+        0,
+        0
+      ],
+      "storeys": 1,
+      "roof": "Roof_RoundTiles_4x8",
+      "gable": "Roof_Front_Brick4"
+    }
+  ],
+  "footprint": {
+    "width": 6.19,
+    "depth": 10.08,
+    "wall_w": 4,
+    "wall_d": 8,
+    "note": "width/depth from intact bounds incl. roof overhang and clutter; wall_w/wall_d = main block wall centre planes"
+  },
+  "lod": {
+    "far_lod": "authored LOD1 (plain boxes, dropped detail, heavy kit parts swapped) packed with gltfpack -noq -kn -km -si 1.0",
+    "begin_distance_m": 45
+  },
+  "states": {
+    "under_construction": {
+      "scene": "res://assets/models/pairs/a1-homes/house_longhouse/house_longhouse_under_construction.tscn",
+      "glb_lod0": "res://assets/models/pairs/a1-homes/house_longhouse/house_longhouse_under_construction_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/a1-homes/house_longhouse/house_longhouse_under_construction_lod1.glb",
+      "lod1_begin_distance_m": 45,
+      "triangles_lod0": 9083,
+      "triangles_lod1": 2750,
+      "bounds_min": [
+        -2.908,
+        0,
+        -4.829
+      ],
+      "bounds_max": [
+        2.686,
+        7.243,
+        6.099
+      ],
+      "size": [
+        5.59,
+        7.24,
+        10.93
+      ],
+      "height": 7.24,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            -0.925,
+            1.85,
+            4
+          ],
+          "size": [
+            2.65,
+            3.7,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            1.925,
+            1.85,
+            4
+          ],
+          "size": [
+            0.65,
+            3.7,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            0,
+            1.85,
+            -4
+          ],
+          "size": [
+            4.5,
+            3.7,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            2,
+            1.85,
+            0
+          ],
+          "size": [
+            0.5,
+            3.7,
+            8.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -2,
+            1.85,
+            0
+          ],
+          "size": [
+            0.5,
+            3.7,
+            8.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            0.15,
+            2.25,
+            5
+          ],
+          "size": [
+            5,
+            4.5,
+            0.9
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -2.5,
+            0.45,
+            0.45
+          ],
+          "size": [
+            0.9,
+            0.9,
+            2.3
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            2.45,
+            0.45,
+            -1.6
+          ],
+          "size": [
+            1,
+            0.9,
+            2
+          ]
+        }
+      ]
+    },
+    "intact": {
+      "scene": "res://assets/models/pairs/a1-homes/house_longhouse/house_longhouse_intact.tscn",
+      "glb_lod0": "res://assets/models/pairs/a1-homes/house_longhouse/house_longhouse_intact_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/a1-homes/house_longhouse/house_longhouse_intact_lod1.glb",
+      "lod1_begin_distance_m": 45,
+      "triangles_lod0": 11850,
+      "triangles_lod1": 5697,
+      "bounds_min": [
+        -3.264,
+        0,
+        -4.91
+      ],
+      "bounds_max": [
+        2.93,
+        8.15,
+        5.17
+      ],
+      "size": [
+        6.19,
+        8.15,
+        10.08
+      ],
+      "height": 8.15,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            -0.925,
+            1.85,
+            4
+          ],
+          "size": [
+            2.65,
+            3.7,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            1.925,
+            1.85,
+            4
+          ],
+          "size": [
+            0.65,
+            3.7,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            0,
+            1.85,
+            -4
+          ],
+          "size": [
+            4.5,
+            3.7,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            2,
+            1.85,
+            0
+          ],
+          "size": [
+            0.5,
+            3.7,
+            8.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -2,
+            1.85,
+            0
+          ],
+          "size": [
+            0.5,
+            3.7,
+            8.5
+          ]
+        }
+      ]
+    },
+    "damaged": {
+      "scene": "res://assets/models/pairs/a1-homes/house_longhouse/house_longhouse_damaged.tscn",
+      "glb_lod0": "res://assets/models/pairs/a1-homes/house_longhouse/house_longhouse_damaged_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/a1-homes/house_longhouse/house_longhouse_damaged_lod1.glb",
+      "lod1_begin_distance_m": 45,
+      "triangles_lod0": 12358,
+      "triangles_lod1": 6771,
+      "bounds_min": [
+        -3.266,
+        0,
+        -4.91
+      ],
+      "bounds_max": [
+        3.081,
+        8.15,
+        5.122
+      ],
+      "size": [
+        6.35,
+        8.15,
+        10.03
+      ],
+      "height": 8.15,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            -0.925,
+            1.85,
+            4
+          ],
+          "size": [
+            2.65,
+            3.7,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            1.925,
+            1.85,
+            4
+          ],
+          "size": [
+            0.65,
+            3.7,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            0,
+            1.85,
+            -4
+          ],
+          "size": [
+            4.5,
+            3.7,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            2,
+            1.85,
+            -3.115
+          ],
+          "size": [
+            0.5,
+            3.7,
+            2.27
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            2,
+            1.85,
+            2.115
+          ],
+          "size": [
+            0.5,
+            3.7,
+            4.27
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            2,
+            0.6,
+            -1
+          ],
+          "size": [
+            0.65,
+            1.2,
+            1.96
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -2,
+            1.85,
+            0
+          ],
+          "size": [
+            0.5,
+            3.7,
+            8.5
+          ]
+        }
+      ]
+    },
+    "destroyed": {
+      "scene": "res://assets/models/pairs/a1-homes/house_longhouse/house_longhouse_destroyed.tscn",
+      "glb_lod0": "res://assets/models/pairs/a1-homes/house_longhouse/house_longhouse_destroyed_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/a1-homes/house_longhouse/house_longhouse_destroyed_lod1.glb",
+      "lod1_begin_distance_m": 45,
+      "triangles_lod0": 7428,
+      "triangles_lod1": 1204,
+      "bounds_min": [
+        -3.214,
+        0,
+        -4.787
+      ],
+      "bounds_max": [
+        3.251,
+        5.148,
+        5.112
+      ],
+      "size": [
+        6.46,
+        5.15,
+        9.9
+      ],
+      "height": 5.15,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0.4,
+            0.65,
+            0.6
+          ],
+          "size": [
+            3,
+            1.3,
+            4.8
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -1.45,
+            0.75,
+            -3.4
+          ],
+          "size": [
+            1.9,
+            1.5,
+            1.4
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -1.75,
+            0.5,
+            -2.6
+          ],
+          "size": [
+            0.7,
+            1,
+            3.6
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            2.35,
+            0.35,
+            1.4
+          ],
+          "size": [
+            1.1,
+            0.7,
+            2.4
+          ]
+        }
+      ]
+    }
+  }
+}
