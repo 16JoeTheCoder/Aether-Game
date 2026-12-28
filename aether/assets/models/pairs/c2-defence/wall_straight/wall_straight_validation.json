@@ -1,0 +1,470 @@
+{
+  "asset_id": "wall_straight",
+  "ok": true,
+  "stats": {
+    "states": {
+      "under_construction": {
+        "triangles_lod0": 2260,
+        "triangles_lod1": 660,
+        "materials": 1,
+        "colliders": 2,
+        "height": 2,
+        "bounds_min": [
+          -2.715,
+          0,
+          -0.676
+        ],
+        "bounds_max": [
+          3.122,
+          2,
+          1.145
+        ],
+        "glb_lod0_kb": 295.5,
+        "glb_lod1_kb": 40.4
+      },
+      "intact": {
+        "triangles_lod0": 4362,
+        "triangles_lod1": 736,
+        "materials": 1,
+        "colliders": 1,
+        "height": 3.37,
+        "bounds_min": [
+          -2.003,
+          0,
+          -0.614
+        ],
+        "bounds_max": [
+          2.04,
+          3.37,
+          0.86
+        ],
+        "glb_lod0_kb": 574.6,
+        "glb_lod1_kb": 45.1
+      },
+      "damaged": {
+        "triangles_lod0": 4076,
+        "triangles_lod1": 668,
+        "materials": 1,
+        "colliders": 2,
+        "height": 3.37,
+        "bounds_min": [
+          -2.003,
+          0,
+          -1.371
+        ],
+        "bounds_max": [
+          2.043,
+          3.37,
+          1.27
+        ],
+        "glb_lod0_kb": 569.7,
+        "glb_lod1_kb": 43.3
+      },
+      "destroyed": {
+        "triangles_lod0": 3460,
+        "triangles_lod1": 504,
+        "materials": 1,
+        "colliders": 1,
+        "height": 1.95,
+        "bounds_min": [
+          -2.15,
+          0,
+          -1.34
+        ],
+        "bounds_max": [
+          2.054,
+          1.954,
+          1.424
+        ],
+        "glb_lod0_kb": 491.9,
+        "glb_lod1_kb": 33.6
+      }
+    }
+  },
+  "checks": [
+    {
+      "ok": true,
+      "msg": "wall_straight: metadata id/kind (wall_straight/defence_wall)"
+    },
+    {
+      "ok": true,
+      "msg": "wall_straight: region_tag \"temperate_village\""
+    },
+    {
+      "ok": true,
+      "msg": "wall_straight: pivot documented"
+    },
+    {
+      "ok": true,
+      "msg": "wall_straight: facing + door_direction documented"
+    },
+    {
+      "ok": true,
+      "msg": "wall_straight: footprint 4 x 0.84 m documented"
+    },
+    {
+      "ok": true,
+      "msg": "wall_straight: lod documented"
+    },
+    {
+      "ok": true,
+      "msg": "wall_straight_under_construction_lod0: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "wall_straight_under_construction_lod1: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "wall_straight_under_construction: triangles 2260 <= budget 15000"
+    },
+    {
+      "ok": true,
+      "msg": "wall_straight_under_construction: one shared material LOD0/LOD1 (1/1)"
+    },
+    {
+      "ok": true,
+      "msg": "wall_straight_under_construction: one mesh / one primitive"
+    },
+    {
+      "ok": true,
+      "msg": "wall_straight_under_construction: material roughness 0.8 in 0.68..0.85, metallic 0"
+    },
+    {
+      "ok": true,
+      "msg": "wall_straight_under_construction: texture-free vertex-colour GLB"
+    },
+    {
+      "ok": true,
+      "msg": "wall_straight_under_construction: far LOD lighter (660 < 2260)"
+    },
+    {
+      "ok": true,
+      "msg": "wall_straight_under_construction: pivot at ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "wall_straight_under_construction: LOD1 pivot at ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "wall_straight_under_construction: pivot near footprint centre (centre 0.20, 0.23)"
+    },
+    {
+      "ok": true,
+      "msg": "wall_straight_under_construction: metadata triangle counts match GLBs (2260/660 vs 2260/660; builder count includes degenerate tris dropped on pack)"
+    },
+    {
+      "ok": true,
+      "msg": "wall_straight_under_construction: metadata budget 15000"
+    },
+    {
+      "ok": true,
+      "msg": "wall_straight_under_construction: metadata height 2 ~ bounds max y 2.00"
+    },
+    {
+      "ok": true,
+      "msg": "wall_straight_under_construction: metadata bounds match GLB"
+    },
+    {
+      "ok": true,
+      "msg": "wall_straight_under_construction: GLB size covers tile without runaway spill (5.84 x 1.82 m vs tile 4 x 0.84 + spill 2.4 m)"
+    },
+    {
+      "ok": true,
+      "msg": "wall_straight_under_construction: scene exists res://assets/models/pairs/c2-defence/wall_straight/wall_straight_under_construction.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "wall_straight_under_construction: scene instances LOD0 + LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "wall_straight_under_construction: scene LOD1 distance 45 m"
+    },
+    {
+      "ok": true,
+      "msg": "wall_straight_under_construction: scene has 2 box colliders (metadata 2)"
+    },
+    {
+      "ok": true,
+      "msg": "wall_straight_under_construction: metadata colliders well formed (2)"
+    },
+    {
+      "ok": true,
+      "msg": "wall_straight_under_construction: layer-1 copies present"
+    },
+    {
+      "ok": true,
+      "msg": "wall_straight_intact_lod0: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "wall_straight_intact_lod1: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "wall_straight_intact: triangles 4362 <= budget 15000"
+    },
+    {
+      "ok": true,
+      "msg": "wall_straight_intact: one shared material LOD0/LOD1 (1/1)"
+    },
+    {
+      "ok": true,
+      "msg": "wall_straight_intact: one mesh / one primitive"
+    },
+    {
+      "ok": true,
+      "msg": "wall_straight_intact: material roughness 0.8 in 0.68..0.85, metallic 0"
+    },
+    {
+      "ok": true,
+      "msg": "wall_straight_intact: texture-free vertex-colour GLB"
+    },
+    {
+      "ok": true,
+      "msg": "wall_straight_intact: far LOD lighter (736 < 4362)"
+    },
+    {
+      "ok": true,
+      "msg": "wall_straight_intact: pivot at ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "wall_straight_intact: LOD1 pivot at ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "wall_straight_intact: pivot near footprint centre (centre 0.02, 0.12)"
+    },
+    {
+      "ok": true,
+      "msg": "wall_straight_intact: metadata triangle counts match GLBs (4362/736 vs 4362/736; builder count includes degenerate tris dropped on pack)"
+    },
+    {
+      "ok": true,
+      "msg": "wall_straight_intact: metadata budget 15000"
+    },
+    {
+      "ok": true,
+      "msg": "wall_straight_intact: metadata height 3.37 ~ bounds max y 3.37"
+    },
+    {
+      "ok": true,
+      "msg": "wall_straight_intact: metadata bounds match GLB"
+    },
+    {
+      "ok": true,
+      "msg": "wall_straight_intact: GLB size covers tile without runaway spill (4.04 x 1.47 m vs tile 4 x 0.84 + spill 2.4 m)"
+    },
+    {
+      "ok": true,
+      "msg": "wall_straight_intact: scene exists res://assets/models/pairs/c2-defence/wall_straight/wall_straight_intact.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "wall_straight_intact: scene instances LOD0 + LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "wall_straight_intact: scene LOD1 distance 45 m"
+    },
+    {
+      "ok": true,
+      "msg": "wall_straight_intact: scene has 1 box colliders (metadata 1)"
+    },
+    {
+      "ok": true,
+      "msg": "wall_straight_intact: metadata colliders well formed (1)"
+    },
+    {
+      "ok": true,
+      "msg": "wall_straight_intact: layer-1 copies present"
+    },
+    {
+      "ok": true,
+      "msg": "wall_straight_intact: solid wall run covered by collider"
+    },
+    {
+      "ok": true,
+      "msg": "wall_straight_damaged_lod0: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "wall_straight_damaged_lod1: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "wall_straight_damaged: triangles 4076 <= budget 15000"
+    },
+    {
+      "ok": true,
+      "msg": "wall_straight_damaged: one shared material LOD0/LOD1 (1/1)"
+    },
+    {
+      "ok": true,
+      "msg": "wall_straight_damaged: one mesh / one primitive"
+    },
+    {
+      "ok": true,
+      "msg": "wall_straight_damaged: material roughness 0.8 in 0.68..0.85, metallic 0"
+    },
+    {
+      "ok": true,
+      "msg": "wall_straight_damaged: texture-free vertex-colour GLB"
+    },
+    {
+      "ok": true,
+      "msg": "wall_straight_damaged: far LOD lighter (668 < 4076)"
+    },
+    {
+      "ok": true,
+      "msg": "wall_straight_damaged: pivot at ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "wall_straight_damaged: LOD1 pivot at ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "wall_straight_damaged: pivot near footprint centre (centre 0.02, -0.05)"
+    },
+    {
+      "ok": true,
+      "msg": "wall_straight_damaged: metadata triangle counts match GLBs (4076/668 vs 4076/668; builder count includes degenerate tris dropped on pack)"
+    },
+    {
+      "ok": true,
+      "msg": "wall_straight_damaged: metadata budget 15000"
+    },
+    {
+      "ok": true,
+      "msg": "wall_straight_damaged: metadata height 3.37 ~ bounds max y 3.37"
+    },
+    {
+      "ok": true,
+      "msg": "wall_straight_damaged: metadata bounds match GLB"
+    },
+    {
+      "ok": true,
+      "msg": "wall_straight_damaged: GLB size covers tile without runaway spill (4.05 x 2.64 m vs tile 4 x 0.84 + spill 2.4 m)"
+    },
+    {
+      "ok": true,
+      "msg": "wall_straight_damaged: scene exists res://assets/models/pairs/c2-defence/wall_straight/wall_straight_damaged.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "wall_straight_damaged: scene instances LOD0 + LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "wall_straight_damaged: scene LOD1 distance 45 m"
+    },
+    {
+      "ok": true,
+      "msg": "wall_straight_damaged: scene has 2 box colliders (metadata 2)"
+    },
+    {
+      "ok": true,
+      "msg": "wall_straight_damaged: metadata colliders well formed (2)"
+    },
+    {
+      "ok": true,
+      "msg": "wall_straight_damaged: layer-1 copies present"
+    },
+    {
+      "ok": true,
+      "msg": "wall_straight_damaged: breach x -0.58..0.58, z -0.4..0.4, h 2.4 is free of colliders"
+    },
+    {
+      "ok": true,
+      "msg": "wall_straight_destroyed_lod0: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "wall_straight_destroyed_lod1: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "wall_straight_destroyed: triangles 3460 <= budget 15000"
+    },
+    {
+      "ok": true,
+      "msg": "wall_straight_destroyed: one shared material LOD0/LOD1 (1/1)"
+    },
+    {
+      "ok": true,
+      "msg": "wall_straight_destroyed: one mesh / one primitive"
+    },
+    {
+      "ok": true,
+      "msg": "wall_straight_destroyed: material roughness 0.8 in 0.68..0.85, metallic 0"
+    },
+    {
+      "ok": true,
+      "msg": "wall_straight_destroyed: texture-free vertex-colour GLB"
+    },
+    {
+      "ok": true,
+      "msg": "wall_straight_destroyed: far LOD lighter (504 < 3460)"
+    },
+    {
+      "ok": true,
+      "msg": "wall_straight_destroyed: pivot at ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "wall_straight_destroyed: LOD1 pivot at ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "wall_straight_destroyed: metadata triangle counts match GLBs (3460/504 vs 3460/504; builder count includes degenerate tris dropped on pack)"
+    },
+    {
+      "ok": true,
+      "msg": "wall_straight_destroyed: metadata budget 15000"
+    },
+    {
+      "ok": true,
+      "msg": "wall_straight_destroyed: metadata height 1.95 ~ bounds max y 1.95"
+    },
+    {
+      "ok": true,
+      "msg": "wall_straight_destroyed: metadata bounds match GLB"
+    },
+    {
+      "ok": true,
+      "msg": "wall_straight_destroyed: GLB size covers tile without runaway spill (4.20 x 2.76 m vs tile 4 x 0.84 + spill 2.4 m)"
+    },
+    {
+      "ok": true,
+      "msg": "wall_straight_destroyed: scene exists res://assets/models/pairs/c2-defence/wall_straight/wall_straight_destroyed.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "wall_straight_destroyed: scene instances LOD0 + LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "wall_straight_destroyed: scene LOD1 distance 45 m"
+    },
+    {
+      "ok": true,
+      "msg": "wall_straight_destroyed: scene has 1 box colliders (metadata 1)"
+    },
+    {
+      "ok": true,
+      "msg": "wall_straight_destroyed: metadata colliders well formed (1)"
+    },
+    {
+      "ok": true,
+      "msg": "wall_straight_destroyed: layer-1 copies present"
+    },
+    {
+      "ok": true,
+      "msg": "wall_straight: four states share the footprint centre (max offset from intact 0.22 m)"
+    }
+  ]
+}

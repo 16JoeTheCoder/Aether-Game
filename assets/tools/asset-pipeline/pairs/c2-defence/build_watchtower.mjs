@@ -407,11 +407,11 @@ function buildDestroyed() {
   // fallen roof wedge: left half of the conical roof laid on the ground at the right-rear
   {
     const temp = new ColourMesh();
-    addKitT(temp, 'Roof_Tower_RoundTiles', { x: 0, y: wallTop, z: 0 }, tint, (c) => c[0] > 0.25 && c[0] < 2.6 && c[1] < wallTop + 4.2 && c[2] > -1.6);
-    // lay it down: rotate about Z so the ridge falls toward +X, then drop
-    const B = eulerBasis([8, 155, -32]);
-    const src = [1.15, wallTop + 1.6, 0.2];
-    const dst = [3.2, 1.05, -1.55];
+    addKitT(temp, 'Roof_Tower_RoundTiles', { x: 0, y: wallTop, z: 0 }, tint, (c) => c[0] > 0.95 && c[0] < 2.62 && c[1] < wallTop + 2.5 && c[2] > -1.25 && c[2] < 1.15);
+    // lay it down: a broken roof quarter lying beside the stump (stays within the tower's rubble field)
+    const B = eulerBasis([10, 118, -34]);
+    const src = [1.75, wallTop + 1.0, -0.05];
+    const dst = [2.85, 0.72, -1.45];
     addMesh(mesh, temp, (p) => { const q = applyBasis(B, vsub(p, src)); return [dst[0] + q[0], Math.max(0.0, dst[1] + q[1]), dst[2] + q[2]]; });
   }
   mark(mesh, 'roof wedge');

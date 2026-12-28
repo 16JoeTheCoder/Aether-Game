@@ -1,0 +1,474 @@
+{
+  "asset_id": "watchtower",
+  "ok": true,
+  "stats": {
+    "states": {
+      "under_construction": {
+        "triangles_lod0": 9832,
+        "triangles_lod1": 2534,
+        "materials": 1,
+        "colliders": 5,
+        "height": 11.91,
+        "bounds_min": [
+          -2.774,
+          0,
+          -2.62
+        ],
+        "bounds_max": [
+          2.782,
+          11.91,
+          3.285
+        ],
+        "glb_lod0_kb": 1334.3,
+        "glb_lod1_kb": 165.4
+      },
+      "intact": {
+        "triangles_lod0": 14616,
+        "triangles_lod1": 2776,
+        "materials": 1,
+        "colliders": 5,
+        "height": 13.4,
+        "bounds_min": [
+          -2.825,
+          0,
+          -2.714
+        ],
+        "bounds_max": [
+          2.846,
+          13.4,
+          3.232
+        ],
+        "glb_lod0_kb": 2206,
+        "glb_lod1_kb": 201.7
+      },
+      "damaged": {
+        "triangles_lod0": 15946,
+        "triangles_lod1": 2808,
+        "materials": 1,
+        "colliders": 5,
+        "height": 12.41,
+        "bounds_min": [
+          -2.825,
+          0,
+          -2.714
+        ],
+        "bounds_max": [
+          4.018,
+          12.409,
+          3.36
+        ],
+        "glb_lod0_kb": 2374.5,
+        "glb_lod1_kb": 198.4
+      },
+      "destroyed": {
+        "triangles_lod0": 7718,
+        "triangles_lod1": 1604,
+        "materials": 1,
+        "colliders": 2,
+        "height": 3.8,
+        "bounds_min": [
+          -4.196,
+          0,
+          -2.665
+        ],
+        "bounds_max": [
+          4.947,
+          3.803,
+          3.548
+        ],
+        "glb_lod0_kb": 1087.3,
+        "glb_lod1_kb": 111.5
+      }
+    }
+  },
+  "checks": [
+    {
+      "ok": true,
+      "msg": "watchtower: metadata id/kind (watchtower/defence_tower)"
+    },
+    {
+      "ok": true,
+      "msg": "watchtower: region_tag \"temperate_village\""
+    },
+    {
+      "ok": true,
+      "msg": "watchtower: pivot documented"
+    },
+    {
+      "ok": true,
+      "msg": "watchtower: facing + door_direction documented"
+    },
+    {
+      "ok": true,
+      "msg": "watchtower: footprint 4 x 4 m documented"
+    },
+    {
+      "ok": true,
+      "msg": "watchtower: lod documented"
+    },
+    {
+      "ok": true,
+      "msg": "watchtower_under_construction_lod0: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "watchtower_under_construction_lod1: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "watchtower_under_construction: triangles 9832 <= budget 18000"
+    },
+    {
+      "ok": true,
+      "msg": "watchtower_under_construction: one shared material LOD0/LOD1 (1/1)"
+    },
+    {
+      "ok": true,
+      "msg": "watchtower_under_construction: one mesh / one primitive"
+    },
+    {
+      "ok": true,
+      "msg": "watchtower_under_construction: material roughness 0.8 in 0.68..0.85, metallic 0"
+    },
+    {
+      "ok": true,
+      "msg": "watchtower_under_construction: texture-free vertex-colour GLB"
+    },
+    {
+      "ok": true,
+      "msg": "watchtower_under_construction: far LOD lighter (2534 < 9832)"
+    },
+    {
+      "ok": true,
+      "msg": "watchtower_under_construction: pivot at ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "watchtower_under_construction: LOD1 pivot at ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "watchtower_under_construction: pivot near footprint centre (centre 0.00, 0.33)"
+    },
+    {
+      "ok": true,
+      "msg": "watchtower_under_construction: metadata triangle counts match GLBs (9832/2534 vs 9832/2534; builder count includes degenerate tris dropped on pack)"
+    },
+    {
+      "ok": true,
+      "msg": "watchtower_under_construction: metadata budget 18000"
+    },
+    {
+      "ok": true,
+      "msg": "watchtower_under_construction: metadata height 11.91 ~ bounds max y 11.91"
+    },
+    {
+      "ok": true,
+      "msg": "watchtower_under_construction: metadata bounds match GLB"
+    },
+    {
+      "ok": true,
+      "msg": "watchtower_under_construction: GLB size covers tile without runaway spill (5.56 x 5.90 m vs tile 4 x 4 + spill 5.2 m)"
+    },
+    {
+      "ok": true,
+      "msg": "watchtower_under_construction: scene exists res://assets/models/pairs/c2-defence/watchtower/watchtower_under_construction.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "watchtower_under_construction: scene instances LOD0 + LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "watchtower_under_construction: scene LOD1 distance 55 m"
+    },
+    {
+      "ok": true,
+      "msg": "watchtower_under_construction: scene has 5 box colliders (metadata 5)"
+    },
+    {
+      "ok": true,
+      "msg": "watchtower_under_construction: metadata colliders well formed (5)"
+    },
+    {
+      "ok": true,
+      "msg": "watchtower_under_construction: layer-1 copies present"
+    },
+    {
+      "ok": true,
+      "msg": "watchtower_under_construction: doorway x -0.55..0.55, z 1.75..2.25, h 2.0 is free of colliders"
+    },
+    {
+      "ok": true,
+      "msg": "watchtower_intact_lod0: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "watchtower_intact_lod1: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "watchtower_intact: triangles 14616 <= budget 18000"
+    },
+    {
+      "ok": true,
+      "msg": "watchtower_intact: one shared material LOD0/LOD1 (1/1)"
+    },
+    {
+      "ok": true,
+      "msg": "watchtower_intact: one mesh / one primitive"
+    },
+    {
+      "ok": true,
+      "msg": "watchtower_intact: material roughness 0.8 in 0.68..0.85, metallic 0"
+    },
+    {
+      "ok": true,
+      "msg": "watchtower_intact: texture-free vertex-colour GLB"
+    },
+    {
+      "ok": true,
+      "msg": "watchtower_intact: far LOD lighter (2776 < 14616)"
+    },
+    {
+      "ok": true,
+      "msg": "watchtower_intact: pivot at ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "watchtower_intact: LOD1 pivot at ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "watchtower_intact: pivot near footprint centre (centre 0.01, 0.26)"
+    },
+    {
+      "ok": true,
+      "msg": "watchtower_intact: metadata triangle counts match GLBs (14616/2776 vs 14616/2776; builder count includes degenerate tris dropped on pack)"
+    },
+    {
+      "ok": true,
+      "msg": "watchtower_intact: metadata budget 18000"
+    },
+    {
+      "ok": true,
+      "msg": "watchtower_intact: metadata height 13.4 ~ bounds max y 13.40"
+    },
+    {
+      "ok": true,
+      "msg": "watchtower_intact: metadata bounds match GLB"
+    },
+    {
+      "ok": true,
+      "msg": "watchtower_intact: GLB size covers tile without runaway spill (5.67 x 5.95 m vs tile 4 x 4 + spill 5.2 m)"
+    },
+    {
+      "ok": true,
+      "msg": "watchtower_intact: scene exists res://assets/models/pairs/c2-defence/watchtower/watchtower_intact.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "watchtower_intact: scene instances LOD0 + LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "watchtower_intact: scene LOD1 distance 55 m"
+    },
+    {
+      "ok": true,
+      "msg": "watchtower_intact: scene has 5 box colliders (metadata 5)"
+    },
+    {
+      "ok": true,
+      "msg": "watchtower_intact: metadata colliders well formed (5)"
+    },
+    {
+      "ok": true,
+      "msg": "watchtower_intact: layer-1 copies present"
+    },
+    {
+      "ok": true,
+      "msg": "watchtower_intact: doorway x -0.55..0.55, z 1.75..2.25, h 2.0 is free of colliders"
+    },
+    {
+      "ok": true,
+      "msg": "watchtower_damaged_lod0: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "watchtower_damaged_lod1: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "watchtower_damaged: triangles 15946 <= budget 18000"
+    },
+    {
+      "ok": true,
+      "msg": "watchtower_damaged: one shared material LOD0/LOD1 (1/1)"
+    },
+    {
+      "ok": true,
+      "msg": "watchtower_damaged: one mesh / one primitive"
+    },
+    {
+      "ok": true,
+      "msg": "watchtower_damaged: material roughness 0.8 in 0.68..0.85, metallic 0"
+    },
+    {
+      "ok": true,
+      "msg": "watchtower_damaged: texture-free vertex-colour GLB"
+    },
+    {
+      "ok": true,
+      "msg": "watchtower_damaged: far LOD lighter (2808 < 15946)"
+    },
+    {
+      "ok": true,
+      "msg": "watchtower_damaged: pivot at ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "watchtower_damaged: LOD1 pivot at ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "watchtower_damaged: pivot near footprint centre (centre 0.60, 0.32)"
+    },
+    {
+      "ok": true,
+      "msg": "watchtower_damaged: metadata triangle counts match GLBs (15946/2808 vs 15946/2808; builder count includes degenerate tris dropped on pack)"
+    },
+    {
+      "ok": true,
+      "msg": "watchtower_damaged: metadata budget 18000"
+    },
+    {
+      "ok": true,
+      "msg": "watchtower_damaged: metadata height 12.41 ~ bounds max y 12.41"
+    },
+    {
+      "ok": true,
+      "msg": "watchtower_damaged: metadata bounds match GLB"
+    },
+    {
+      "ok": true,
+      "msg": "watchtower_damaged: GLB size covers tile without runaway spill (6.84 x 6.07 m vs tile 4 x 4 + spill 5.2 m)"
+    },
+    {
+      "ok": true,
+      "msg": "watchtower_damaged: scene exists res://assets/models/pairs/c2-defence/watchtower/watchtower_damaged.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "watchtower_damaged: scene instances LOD0 + LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "watchtower_damaged: scene LOD1 distance 55 m"
+    },
+    {
+      "ok": true,
+      "msg": "watchtower_damaged: scene has 5 box colliders (metadata 5)"
+    },
+    {
+      "ok": true,
+      "msg": "watchtower_damaged: metadata colliders well formed (5)"
+    },
+    {
+      "ok": true,
+      "msg": "watchtower_damaged: layer-1 copies present"
+    },
+    {
+      "ok": true,
+      "msg": "watchtower_damaged: doorway x -0.55..0.55, z 1.75..2.25, h 2.0 is free of colliders"
+    },
+    {
+      "ok": true,
+      "msg": "watchtower_destroyed_lod0: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "watchtower_destroyed_lod1: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "watchtower_destroyed: triangles 7718 <= budget 18000"
+    },
+    {
+      "ok": true,
+      "msg": "watchtower_destroyed: one shared material LOD0/LOD1 (1/1)"
+    },
+    {
+      "ok": true,
+      "msg": "watchtower_destroyed: one mesh / one primitive"
+    },
+    {
+      "ok": true,
+      "msg": "watchtower_destroyed: material roughness 0.8 in 0.68..0.85, metallic 0"
+    },
+    {
+      "ok": true,
+      "msg": "watchtower_destroyed: texture-free vertex-colour GLB"
+    },
+    {
+      "ok": true,
+      "msg": "watchtower_destroyed: far LOD lighter (1604 < 7718)"
+    },
+    {
+      "ok": true,
+      "msg": "watchtower_destroyed: pivot at ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "watchtower_destroyed: LOD1 pivot at ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "watchtower_destroyed: metadata triangle counts match GLBs (7738/1604 vs 7718/1604; builder count includes degenerate tris dropped on pack)"
+    },
+    {
+      "ok": true,
+      "msg": "watchtower_destroyed: metadata budget 18000"
+    },
+    {
+      "ok": true,
+      "msg": "watchtower_destroyed: metadata height 3.8 ~ bounds max y 3.80"
+    },
+    {
+      "ok": true,
+      "msg": "watchtower_destroyed: metadata bounds match GLB"
+    },
+    {
+      "ok": true,
+      "msg": "watchtower_destroyed: GLB size covers tile without runaway spill (9.14 x 6.21 m vs tile 4 x 4 + spill 5.2 m)"
+    },
+    {
+      "ok": true,
+      "msg": "watchtower_destroyed: scene exists res://assets/models/pairs/c2-defence/watchtower/watchtower_destroyed.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "watchtower_destroyed: scene instances LOD0 + LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "watchtower_destroyed: scene LOD1 distance 55 m"
+    },
+    {
+      "ok": true,
+      "msg": "watchtower_destroyed: scene has 2 box colliders (metadata 2)"
+    },
+    {
+      "ok": true,
+      "msg": "watchtower_destroyed: metadata colliders well formed (2)"
+    },
+    {
+      "ok": true,
+      "msg": "watchtower_destroyed: layer-1 copies present"
+    },
+    {
+      "ok": true,
+      "msg": "watchtower: four states share the footprint centre (max offset from intact 0.59 m)"
+    }
+  ]
+}

@@ -1,0 +1,390 @@
+{
+  "asset_id": "gate_house",
+  "name": "Gatehouse",
+  "kind": "defence_gate",
+  "units": "metres, +Y up",
+  "pair": "C2 Faith & defence - Wave 1 second half",
+  "source_pack": "Medieval Village MegaKit (Quaternius, CC0) + custom bevelled stone geometry",
+  "pivot": "ground centre of the 6.0 x 3.0 m gatehouse (x -3..3, z -1.5..1.5)",
+  "facing": "+Z (front face with banner, shields, lanterns); passage runs along Z (walk through from -Z to +Z)",
+  "door_direction": "+Z",
+  "footprint": {
+    "width": 6,
+    "depth": 3,
+    "width_actual": 6,
+    "depth_actual": 3,
+    "note": "piers x -3..-1.2 and 1.2..3.0; passage x -1.2..1.2; merlons/parapet at z = +-1.23"
+  },
+  "tile": {
+    "module_m": 4,
+    "snap": "Piers centre at x = +-2.13 and z = 0, placed by its own 6.0 m footprint centred on the gate opening. Clear 2.5 m of wall-line either side. Straight wall A centre = (5.0, 0, 1.5 + 0.42) etc. Height 4.86 m.",
+    "occupancy": "x -3.0..3.0, z -1.5..1.5, height 4.86 m"
+  },
+  "region_tag": "temperate_village",
+  "material": "one shared white PBR vertex-colour material (roughness 0.8, metallic 0)",
+  "opening": {
+    "x_min": -1.2,
+    "x_max": 1.2,
+    "z_from": -1.5,
+    "z_to": 1.5,
+    "clear_height": 2.95,
+    "lintel_underside_y": 3.15,
+    "portcullis_tooth_bottom_y": 2.63,
+    "note": "portcullis teeth hang above head height; pair with gate_leaf (2.4 x 3.0 m) pivoted at (0, 0, z)"
+  },
+  "gate_leaf_placement": {
+    "closed_center": [
+      0,
+      0,
+      0.55
+    ],
+    "hinge_axis": "local Z through the leaf -X edge (x = -1.2 from leaf centre)",
+    "note": "put the leaf slightly inside the front of the passage, hinge at x = -1.2"
+  },
+  "lod": "LOD0 full geometry; LOD1 authored (bevel-free boxes, dropped planks/studs/braces/moss, same colliders) + gltfpack -noq -kn -km -si 1.0",
+  "states": {
+    "under_construction": {
+      "scene": "res://assets/models/pairs/c2-defence/gate_house/gate_house_under_construction.tscn",
+      "glb_lod0": "res://assets/models/pairs/c2-defence/gate_house/gate_house_under_construction_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/c2-defence/gate_house/gate_house_under_construction_lod1.glb",
+      "lod1_begin_distance_m": 55,
+      "triangles_lod0": 3792,
+      "triangles_lod1": 1044,
+      "triangle_budget": 15000,
+      "bounds_min": [
+        -3.037,
+        0,
+        -2.426
+      ],
+      "bounds_max": [
+        3.204,
+        3.4,
+        2.8
+      ],
+      "size": [
+        6.24,
+        3.4,
+        5.23
+      ],
+      "height": 3.4,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            -2.13,
+            1.2,
+            0
+          ],
+          "size": [
+            1.74,
+            2.4,
+            3
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            2.13,
+            1.6,
+            0
+          ],
+          "size": [
+            1.74,
+            3.2,
+            3
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -1.02,
+            1.5,
+            1.05
+          ],
+          "size": [
+            0.24,
+            3,
+            0.24
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            1.02,
+            1.5,
+            1.05
+          ],
+          "size": [
+            0.24,
+            3,
+            0.24
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -1.02,
+            1.5,
+            -1.05
+          ],
+          "size": [
+            0.24,
+            3,
+            0.24
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            1.02,
+            1.5,
+            -1.05
+          ],
+          "size": [
+            0.24,
+            3,
+            0.24
+          ]
+        }
+      ],
+      "lod1_bounds_max_y": 3.4,
+      "door_clearance": {
+        "x_min": -0.9,
+        "x_max": 0.9,
+        "z_from": -1.5,
+        "z_to": 1.5,
+        "height": 2.8,
+        "walkable": true,
+        "note": "shoring posts stand at x = +-1.02, z = +-1.05; passage between them is 1.8 m wide"
+      }
+    },
+    "intact": {
+      "scene": "res://assets/models/pairs/c2-defence/gate_house/gate_house_intact.tscn",
+      "glb_lod0": "res://assets/models/pairs/c2-defence/gate_house/gate_house_intact_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/c2-defence/gate_house/gate_house_intact_lod1.glb",
+      "lod1_begin_distance_m": 55,
+      "triangles_lod0": 8296,
+      "triangles_lod1": 1692,
+      "triangle_budget": 15000,
+      "bounds_min": [
+        -3.032,
+        0,
+        -1.539
+      ],
+      "bounds_max": [
+        3.043,
+        4.97,
+        2.12
+      ],
+      "size": [
+        6.07,
+        4.97,
+        3.66
+      ],
+      "height": 4.97,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            -2.13,
+            2.1,
+            0
+          ],
+          "size": [
+            1.74,
+            4.2,
+            3
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            2.13,
+            2.1,
+            0
+          ],
+          "size": [
+            1.74,
+            4.2,
+            3
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            0,
+            3.68,
+            0
+          ],
+          "size": [
+            2.52,
+            1.05,
+            3
+          ]
+        }
+      ],
+      "lod1_bounds_max_y": 4.88,
+      "door_clearance": {
+        "x_min": -1.2,
+        "x_max": 1.2,
+        "z_from": -1.5,
+        "z_to": 1.5,
+        "height": 2.95,
+        "walkable": true,
+        "note": "passage runs along Z; colliders leave x -1.26..1.26 clear under the 3.15 m lintel"
+      }
+    },
+    "damaged": {
+      "scene": "res://assets/models/pairs/c2-defence/gate_house/gate_house_damaged.tscn",
+      "glb_lod0": "res://assets/models/pairs/c2-defence/gate_house/gate_house_damaged_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/c2-defence/gate_house/gate_house_damaged_lod1.glb",
+      "lod1_begin_distance_m": 55,
+      "triangles_lod0": 10106,
+      "triangles_lod1": 1880,
+      "triangle_budget": 15000,
+      "bounds_min": [
+        -3.039,
+        0,
+        -2.548
+      ],
+      "bounds_max": [
+        3.032,
+        4.97,
+        2.591
+      ],
+      "size": [
+        6.07,
+        4.97,
+        5.14
+      ],
+      "height": 4.97,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            -2.13,
+            1.85,
+            0
+          ],
+          "size": [
+            1.74,
+            3.7,
+            3
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            2.13,
+            2.1,
+            0
+          ],
+          "size": [
+            1.74,
+            4.2,
+            3
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            0,
+            3.68,
+            0
+          ],
+          "size": [
+            2.52,
+            1.05,
+            3
+          ]
+        }
+      ],
+      "lod1_bounds_max_y": 4.88,
+      "door_clearance": {
+        "x_min": -1.2,
+        "x_max": 1.2,
+        "z_from": -1.5,
+        "z_to": 1.5,
+        "height": 2.95,
+        "walkable": true,
+        "note": "passage stays clear; left pier collider capped at 3.7 m"
+      }
+    },
+    "destroyed": {
+      "scene": "res://assets/models/pairs/c2-defence/gate_house/gate_house_destroyed.tscn",
+      "glb_lod0": "res://assets/models/pairs/c2-defence/gate_house/gate_house_destroyed_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/c2-defence/gate_house/gate_house_destroyed_lod1.glb",
+      "lod1_begin_distance_m": 55,
+      "triangles_lod0": 5028,
+      "triangles_lod1": 968,
+      "triangle_budget": 15000,
+      "bounds_min": [
+        -3.301,
+        0,
+        -2.743
+      ],
+      "bounds_max": [
+        3.308,
+        3.006,
+        2.684
+      ],
+      "size": [
+        6.61,
+        3.01,
+        5.43
+      ],
+      "height": 3.01,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            -2.13,
+            0.85,
+            0
+          ],
+          "size": [
+            1.74,
+            1.7,
+            3
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            2.13,
+            0.95,
+            0
+          ],
+          "size": [
+            1.74,
+            1.9,
+            3
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            0.1,
+            0.28,
+            -1.15
+          ],
+          "size": [
+            4.6,
+            0.56,
+            0.8
+          ]
+        }
+      ],
+      "lod1_bounds_max_y": 3.01,
+      "door_clearance": {
+        "x_min": -1.2,
+        "x_max": 1.2,
+        "z_from": -0.7,
+        "z_to": 1.5,
+        "height": 2.2,
+        "walkable": true,
+        "note": "ruined passage stays walkable across the front half (z -0.7..1.5); rear half blocked by the fallen lintel collider"
+      }
+    }
+  }
+}
