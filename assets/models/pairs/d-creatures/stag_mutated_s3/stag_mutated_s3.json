@@ -9,19 +9,19 @@
   "units": "metres, +Y up, forward = +Z",
   "pivot": "ground between the paws/hooves, footprint centre",
   "footprint": {
-    "width": 0.97,
+    "width": 1,
     "depth": 2.6,
-    "height": 2.44,
+    "height": 2.64,
     "note": "bind-pose bounds incl. mutation pieces; body width/height without growths is smaller"
   },
   "bounds_min": [
-    -0.437,
+    -0.476,
     0.005,
     -0.981
   ],
   "bounds_max": [
     0.528,
-    2.448,
+    2.646,
     1.618
   ],
   "region_tag": "temperate_village",
@@ -39,11 +39,11 @@
   "glb_lod0": "res://assets/models/pairs/d-creatures/stag_mutated_s3/stag_mutated_s3_lod0.glb",
   "glb_lod1": "res://assets/models/pairs/d-creatures/stag_mutated_s3/stag_mutated_s3_lod1.glb",
   "lod1_begin_distance_m": 38,
-  "triangles_lod0": 3984,
-  "triangles_body": 3654,
+  "triangles_lod0": 5600,
+  "triangles_body": 5270,
   "triangles_glow": 330,
-  "triangles_attachments": 1930,
-  "triangles_lod1": 2048,
+  "triangles_attachments": 3546,
+  "triangles_lod1": 3950,
   "bones": 38,
   "mutation_stage": {
     "stage": 3,
@@ -225,17 +225,17 @@
           1.78,
           1.037
         ],
-        "triangles": 874,
+        "triangles": 2490,
         "chain_max_collapsed_offset_m": 0.0786,
         "ik_paw_max_collapsed_offset_m": 0,
         "ik_paw_speck_center": null,
         "distance_socket_to_ik_speck_m": 0,
-        "collapsed_verts": 2366,
+        "collapsed_verts": 7214,
         "seam_verts": 16,
         "cap_radius_m": [
-          0.252,
-          0.214,
-          0.072
+          0.169,
+          0.09,
+          0.068
         ]
       },
       "tail": {
@@ -257,9 +257,9 @@
         "collapsed_verts": 572,
         "seam_verts": 13,
         "cap_radius_m": [
-          0.18,
-          0.173,
-          0.068
+          0.135,
+          0.113,
+          0.056
         ]
       },
       "leg_front_l": {
@@ -286,9 +286,9 @@
         "collapsed_verts": 707,
         "seam_verts": 13,
         "cap_radius_m": [
-          0.063,
-          0.164,
-          0.155
+          0.054,
+          0.05,
+          0.05
         ]
       },
       "leg_front_r": {
@@ -315,9 +315,9 @@
         "collapsed_verts": 704,
         "seam_verts": 16,
         "cap_radius_m": [
-          0.063,
-          0.164,
-          0.155
+          0.054,
+          0.05,
+          0.05
         ]
       },
       "leg_back_l": {
@@ -344,9 +344,9 @@
         "collapsed_verts": 701,
         "seam_verts": 19,
         "cap_radius_m": [
-          0.077,
-          0.189,
-          0.173
+          0.063,
+          0.054,
+          0.054
         ]
       },
       "leg_back_r": {
@@ -373,9 +373,9 @@
         "collapsed_verts": 701,
         "seam_verts": 19,
         "cap_radius_m": [
-          0.077,
-          0.189,
-          0.173
+          0.063,
+          0.054,
+          0.054
         ]
       }
     }

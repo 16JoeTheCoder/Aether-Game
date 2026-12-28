@@ -3,29 +3,29 @@
   "ok": true,
   "stats": {
     "lod0": {
-      "triangles": 3984,
-      "body": 3654,
+      "triangles": 5600,
+      "body": 5270,
       "glow": 330,
-      "growth_and_caps": 1930,
+      "growth_and_caps": 3546,
       "materials": 2,
       "primitives": 2,
       "joints": 38,
       "size_m": [
-        0.97,
-        2.44,
+        1,
+        2.64,
         2.6
       ]
     },
     "lod1": {
-      "triangles": 2048,
+      "triangles": 3950,
       "clips": 9
     },
     "limbs": {
-      "triangles": 2429,
+      "triangles": 4045,
       "nodes": 6
     },
     "proof": {
-      "triangles": 4464,
+      "triangles": 6080,
       "meshes": 7
     },
     "ok": true
@@ -53,7 +53,7 @@
     },
     {
       "ok": true,
-      "m": "stag_mutated_s3: triangles 3984 <= 15000"
+      "m": "stag_mutated_s3: triangles 5600 <= 15000"
     },
     {
       "ok": true,
@@ -157,15 +157,15 @@
     },
     {
       "ok": true,
-      "m": "stag_mutated_s3: footprint 0.97 x 2.44 x 2.6 matches GLB (0.97 x 2.44 x 2.60)"
+      "m": "stag_mutated_s3: footprint 1 x 2.64 x 2.6 matches GLB (1.00 x 2.64 x 2.60)"
     },
     {
       "ok": true,
-      "m": "stag_mutated_s3: plausible animal size 0.97 x 2.44 x 2.60 m"
+      "m": "stag_mutated_s3: plausible animal size 1.00 x 2.64 x 2.60 m"
     },
     {
       "ok": true,
-      "m": "stag_mutated_s3: metadata tris 3984 == GLB 3984"
+      "m": "stag_mutated_s3: metadata tris 5600 == GLB 5600"
     },
     {
       "ok": true,
@@ -181,7 +181,7 @@
     },
     {
       "ok": true,
-      "m": "stag_mutated_s3: limb head tris 874 chain 0.0786 ik 0"
+      "m": "stag_mutated_s3: limb head tris 2490 chain 0.0786 ik 0"
     },
     {
       "ok": true,
@@ -225,7 +225,7 @@
     },
     {
       "ok": true,
-      "m": "stag_mutated_s3: LOD1 lighter (2048 < 3984)"
+      "m": "stag_mutated_s3: LOD1 lighter (3950 < 5600)"
     },
     {
       "ok": true,
@@ -237,7 +237,7 @@
     },
     {
       "ok": true,
-      "m": "stag_mutated_s3: metadata LOD1 tris 2048 == 2048"
+      "m": "stag_mutated_s3: metadata LOD1 tris 3950 == 3950"
     },
     {
       "ok": true,
@@ -265,7 +265,7 @@
     },
     {
       "ok": true,
-      "m": "stag_mutated_s3_limbs: tris 2429 == cut table sum"
+      "m": "stag_mutated_s3_limbs: tris 4045 == cut table sum"
     },
     {
       "ok": true,
