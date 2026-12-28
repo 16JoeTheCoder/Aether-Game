@@ -21,9 +21,10 @@ export const PAL_LAIR = {
     ember: '#ff8a2a', flower: ['#d09a34', '#b95f7c', '#d6c26e'], dirt: '#6b5a3e', dirtDark: '#4c3f2b',
   },
   hard: {
-    basalt: ['#2c2e35', '#383b44', '#454956', '#30323a'], basaltTop: '#5a5f6c', iron: '#3c3e46', ironLight: '#6c707b',
-    spike: '#8d919c', sand: '#8a6a3f', sandDark: '#6b5030', flag: ['#565966', '#4a4d59', '#626672'], cloth: '#8e2a22', clothDark: '#6a1d18',
-    gold: '#c9962e', ember: '#ff6a1f', wood: '#5a3f28', char: '#2a2220',
+    basalt: ['#343845', '#444a5c', '#575e73', '#2a2d39'], basaltTop: '#7d8499', basaltWarm: '#8a6a45', basaltDark: '#1f222c',
+    iron: '#3c3e46', ironLight: '#868b99', spike: '#a0a6b3', sand: '#9a784b', sandDark: '#6d5132', sandLight: '#b9935f',
+    flag: ['#62667a', '#4d5062', '#727689', '#5a5e6a'], cloth: '#a5322a', clothDark: '#6a1d18', gold: '#dcaa3c', ember: '#ff7020',
+    wood: '#5e432a', char: '#2a2220', moss: '#6f7e42', dust: '#b09872',
   },
   deadly: {
     obsidian: ['#1b1620', '#241d2d', '#30263c', '#3d3049'], obsidianHi: '#5a4a70', rim: '#0f0c14', ash: '#4a4248', ashDark: '#2e282e',
@@ -258,41 +259,129 @@ export function buildLairHard(lod) {
     addBox(vcol, { center: [x, 0.245, z], size: [5.2, 0.12, 0.9], bevel: 0.04, color: vary(P.basalt[2], rnd, 0.08), basis: tangentBasis(a + 90) });
   }
 
-  // stepped two-tier wall ring: outer tier R=13.0 (26 segments × 2 courses), inner step R=11.9 h=0.75
-  const segOuter = lod ? 16 : 26;
-  for (let i = 0; i < segOuter; i += 1) {
-    const a = (i / segOuter) * 360 + 3.5;
-    if (angDist(a, GATE) < 15.5) continue; // gate gap
-    const arc = (2 * Math.PI * (R + 0.7)) / segOuter;
-    for (let cse = 0; cse < 2; cse += 1) {
-      const [x, z] = pos(R + 0.7 + (cse === 0 ? 0.12 : 0), a + (cse ? 360 / segOuter / 2 : 0));
-      const h = 1.62 + (hash3(i, cse, 3) - 0.5) * 0.08;
-      const col = vary(P.basalt[(i + cse) % 4], rnd, 0.1);
-      addBox(vcol, { center: [x, cse * 1.6 + h / 2, z], size: [arc + 0.14, h, 1.35], bevel: 0.1, color: (f) => (cse === 1 && f.axis === 1 && f.s === 1 ? mixc(col, P.basaltTop, 0.35) : col), basis: tangentBasis(a + (cse ? 360 / segOuter / 2 : 0)) });
+  // fractured basalt chips embedded at block edges + floor rubble
+  const chip = (x, y, z, s, col) => addRock(vcol, rnd, { x, y: y - s * 0.3, z, rx: s, ry: s * 0.52, rz: s * 0.78, color: vary(col, rnd, 0.14), seg: 5, rings: 3, jit: 0.34, rot: [(rnd() - 0.5) * 30, rnd() * 360, (rnd() - 0.5) * 30] });
+  // sand drifts + pebbles + hairline cracks in the arena floor
+  if (!lod) {
+    for (let i = 0; i < 6; i += 1) {
+      const a = i * 58 + 14; const [dx, dz] = pos(4.4 + (i % 3) * 2.1, a);
+      addBlob(vcol, { center: [dx, 0.27, dz], radii: [1.2 + (i % 2) * 0.5, 0.1, 0.7 + (i % 3) * 0.2], seg: 6, rings: 3, color: vary(i % 2 ? P.sandLight : P.sandDark, rnd, 0.09), rot: [0, a, 0] });
     }
-    // merlon on alternate segments + iron spike
-    if (!lod && i % 2 === 0) {
-      const [x, z] = pos(R + 0.7, a);
-      addBox(vcol, { center: [x, 3.55, z], size: [arc * 0.55, 0.72, 1.4], bevel: 0.08, color: vary(P.basalt[1], rnd, 0.08), basis: tangentBasis(a) });
-      addSpike(vcol, { at: [x, 3.9, z], dir: [Math.cos(a * DEG) * 0.25, 1, Math.sin(a * DEG) * 0.25], len: 0.95, r: 0.14, sides: 5, color: vary(P.spike, rnd, 0.08), cap: false });
+    for (let i = 0; i < 12; i += 1) {
+      const a = i * 30.5 + 7; const [dx, dz] = pos(3.2 + (i % 5) * 1.7, a);
+      chip(dx, 0.24, dz, 0.18 + (i % 3) * 0.07, i % 2 ? P.flag[i % 3] : P.basalt[2]);
+    }
+    for (let i = 0; i < 7; i += 1) {
+      const a = i * 53 + 20; const [dx, dz] = pos(6.6 + (i % 2) * 1.9, a);
+      addBox(vcol, { center: [dx, 0.222, dz], size: [1.6 + (i % 3) * 0.4, 0.025, 0.09], bevel: 0, color: P.sandDark, basis: eulerBasis([0, a + 30, 0]) });
     }
   }
-  // inner step ring
+
+  // stepped two-tier wall ring: outer tier R=13.0 (26 segments × 2 courses), inner step R=11.9 h=0.75
+  // each course is split into two offset, height-jittered basalt blocks with chipped edges + ochre streaks
+  const segOuter = lod ? 16 : 26;
+  const stepDeg = 360 / segOuter;
+  const wallBlock = (a, rad, y0, w, h, d, col, topMix, ochre) => {
+    const [x, z] = pos(rad, a);
+    addBox(vcol, {
+      center: [x, y0 + h / 2, z], size: [w, h, d], bevel: 0.13, color: (f) => {
+        if (f.axis === 1 && f.s === 1) return mixc(col, P.basaltTop, topMix);
+        if (f.axis === 1 && f.s === -1) return scalec(col, 0.6);
+        if (f.axis === 2 && f.s === 1) return ochre ? mixc(col, P.basaltWarm, 0.35) : col;
+        return scalec(col, 0.84 + 0.22 * hash3(x + f.s, f.axis, z));
+      }, basis: tangentBasis(a),
+    });
+    return [x, z];
+  };
+  for (let i = 0; i < segOuter; i += 1) {
+    const a0 = (i / segOuter) * 360 + 3.5;
+    if (angDist(a0, GATE) < 15.5) continue; // gate gap
+    const arc = (2 * Math.PI * (R + 0.7)) / segOuter;
+    // rough foundation footing course (wider, darker)
+    const [fx, fz] = pos(R + 0.7, a0);
+    addBox(vcol, { center: [fx, 0.3, fz], size: [arc + 0.3, 0.62, 1.66], bevel: 0.14, color: (f) => (f.axis === 1 && f.s === 1 ? mixc(P.basalt[1], P.sand, 0.32) : scalec(P.basalt[3], 0.9 + 0.16 * hash3(i, f.s, 2))), basis: tangentBasis(a0) });
+    if (!lod) {
+      const [ox, oz] = pos(R + 1.42, a0 + (hash3(i, 3, 3) - 0.5) * 4);
+      chip(ox, 0.34, oz, 0.42 + 0.14 * hash3(i, 1, 5), mixc(P.basalt[1], P.sandDark, 0.2));
+    }
+    for (let cse = 0; cse < 2; cse += 1) {
+      const rot = cse ? stepDeg / 2 : 0;
+      for (let sub = 0; sub < 2; sub += 1) {
+        const aa = a0 + rot + (sub - 0.5) * stepDeg * 0.5 + (hash3(i, cse, sub) - 0.5) * 1.4;
+        const rad = R + 0.7 + (cse === 0 ? 0.1 : 0) + (hash3(i + sub, cse, 4) - 0.5) * 0.14;
+        const h = 1.46 + (hash3(i * 2 + sub, cse, 3) - 0.5) * 0.16 + (hash3(i, sub, 9) - 0.5) * 0.1;
+        const w = arc * 0.5 - 0.06 + (hash3(i, sub, 6) - 0.5) * 0.14;
+        const col = vary(P.basalt[(i + cse + sub) % 4], rnd, 0.12);
+        const y0 = 0.6 + cse * 1.55 + (cse === 1 ? (hash3(i, 7, 1) - 0.5) * 0.08 : 0);
+        const [x, z] = wallBlock(aa, rad, y0, w, h, 1.34 + (hash3(i + sub, 2, 8) - 0.5) * 0.16, col, cse === 1 ? 0.36 + 0.2 * hash3(i, sub, 4) : 0.12, hash3(i + 3, cse, sub) > 0.62);
+        if (!lod) {
+          const [rx, rz] = pos(rad + 0.68, aa);
+          // fractured protruding face slab / chunk on the outer face
+          if (hash3(i * 3 + sub, cse, 11) > 0.52) {
+            const sl = 0.6 + 0.45 * hash3(i + sub, 5, 2);
+            addBox(vcol, { center: [rx, y0 + h * (0.35 + 0.3 * hash3(i, sub, 7)), rz], size: [sl, 0.44 + 0.34 * hash3(i, 8, 3), 0.22], bevel: 0.07, color: vary(hash3(i, cse, sub + 4) > 0.5 ? P.basalt[2] : P.basalt[3], rnd, 0.12), basis: eulerBasis([(hash3(i, sub, 12) - 0.5) * 14, 90 - aa, (hash3(i, cse, 13) - 0.5) * 18]) });
+          }
+          // vertical fracture crack
+          if (hash3(i + sub, 9, cse) > 0.48) addBox(vcol, { center: [rx, y0 + h * 0.5, rz], size: [0.07, h * (0.5 + 0.3 * hash3(i, 3, 7)), 0.12], bevel: 0, color: P.char, basis: eulerBasis([0, 90 - aa, (hash3(i, sub, 2) - 0.5) * 16]) });
+          // chipped upper edges (outer + inner corners)
+          if (hash3(i, cse, sub + 21) > 0.58) {
+            const [cx, cz] = pos(rad + 0.48, aa + (sub ? 1 : -1) * 1.5);
+            chip(cx, y0 + h + 0.06, cz, 0.3 + 0.16 * hash3(i, sub, 3), vary(P.basalt[2], rnd, 0.12));
+          }
+          // ochre weathered streak on outer face
+          if (hash3(i + sub, 4, cse + 3) > 0.7) {
+            const [wx, wz] = pos(rad + 0.7, aa + (hash3(i, sub, 5) - 0.5) * 2.4);
+            addBox(vcol, { center: [wx, y0 + h * 0.55, wz], size: [0.62, h * 0.62, 0.09], bevel: 0.03, color: vary(mixc(P.dust, P.basaltWarm, 0.4), rnd, 0.12), basis: eulerBasis([0, 90 - aa, (hash3(i, cse, 8) - 0.5) * 10]) });
+          }
+        }
+      }
+    }
+    // stepped chipped merlon on alternate segments + iron spike
+    if (!lod && i % 2 === 0) {
+      const [x, z] = pos(R + 0.7, a0);
+      const mcol = vary(P.basalt[1], rnd, 0.1);
+      addBox(vcol, { center: [x, 3.42, z], size: [arc * 0.62, 0.4, 1.46], bevel: 0.1, color: (f) => (f.axis === 1 && f.s === 1 ? mixc(mcol, P.basaltTop, 0.3) : mcol), basis: tangentBasis(a0) });
+      addBox(vcol, { center: [x, 3.76, z], size: [arc * 0.44, 0.36, 1.24], bevel: 0.1, color: (f) => (f.axis === 1 && f.s === 1 ? mixc(mcol, P.basaltTop, 0.55) : vary(mcol, rnd, 0.1)), basis: tangentBasis(a0) });
+      chip(x + Math.sin(a0 * DEG) * 0.56, 3.94, z + Math.cos(a0 * DEG) * 0.56, 0.26, P.basalt[2]);
+      chip(x - Math.sin(a0 * DEG) * 0.7, 3.9, z - Math.cos(a0 * DEG) * 0.7, 0.22, P.basalt[3]);
+      addBox(vcol, { center: [x, 3.96, z], size: [0.3, 0.14, 0.3], bevel: 0.03, color: P.iron, basis: tangentBasis(a0) });
+      addSpike(vcol, { at: [x, 4.0, z], dir: [Math.cos(a0 * DEG) * 0.25, 1, Math.sin(a0 * DEG) * 0.25], len: 0.95, r: 0.14, sides: 5, color: vary(P.spike, rnd, 0.08), cap: false });
+    }
+  }
+  // inner step ring (split stones, worn tops)
   if (!lod) for (let i = 0; i < 22; i += 1) {
     const a = (i / 22) * 360 + 6; if (angDist(a, GATE) < 17) continue;
-    const [x, z] = pos(R - 0.55, a);
-    addBox(vcol, { center: [x, 0.45, z], size: [3.25, 0.62, 0.9], bevel: 0.07, color: vary(P.basalt[(i + 2) % 4], rnd, 0.1), basis: tangentBasis(a) });
+    const arc = (2 * Math.PI * (R - 0.55)) / 22;
+    for (let sub = 0; sub < 2; sub += 1) {
+      const aa = a + (sub - 0.5) * (360 / 44);
+      const [x, z] = pos(R - 0.55, aa);
+      const h = 0.58 + 0.14 * hash3(i, sub, 3);
+      const col = vary(P.basalt[(i + 2 + sub) % 4], rnd, 0.1);
+      addBox(vcol, { center: [x, h / 2, z], size: [arc * 0.5 - 0.05, h, 0.88 + 0.1 * hash3(i, sub, 5)], bevel: 0.08, color: (f) => (f.axis === 1 && f.s === 1 ? mixc(col, P.basaltTop, 0.28) : col), basis: tangentBasis(aa) });
+      if (hash3(i, sub, 8) > 0.7) chip(x * 0.99, h + 0.04, z * 0.99, 0.2, P.basalt[2]);
+    }
   }
-  // 6 buttresses with spikes outside the wall
+  // 8 stepped buttresses with fractured caps + spikes outside the wall
   const buttAngles = lod ? [150, 210, 270, 330, 30] : [125, 160, 200, 240, 280, 320, 0, 40];
   for (const a of buttAngles) {
     const [x, z] = pos(R + 1.75, a);
-    addBox(vcol, { center: [x, 1.7, z], size: [1.5, 3.4, 1.7], bevel: 0.14, color: vary(P.basalt[1], rnd, 0.08), basis: tangentBasis(a) });
-    addBox(vcol, { center: [x + Math.cos(a * DEG) * 0.6, 0.55, z + Math.sin(a * DEG) * 0.6], size: [1.9, 1.1, 1.2], bevel: 0.12, color: P.basalt[0], basis: tangentBasis(a) });
+    const [dx, dz] = [Math.cos(a * DEG), Math.sin(a * DEG)];
+    // splayed foot + shaft + sloped broken cap
+    addBox(vcol, { center: [x + dx * 0.25, 0.55, z + dz * 0.25], size: [2.0, 1.1, 1.35], bevel: 0.15, color: (f) => (f.axis === 1 && f.s === 1 ? mixc(P.basalt[1], P.dust, 0.25) : P.basalt[0]), basis: tangentBasis(a) });
+    addBox(vcol, { center: [x, 1.9, z], size: [1.5, 1.7, 1.62], bevel: 0.16, color: (f) => (f.axis === 1 && f.s === 1 ? mixc(P.basalt[2], P.basaltTop, 0.35) : vary(P.basalt[1], rnd, 0.08)), basis: tangentBasis(a) });
+    addBox(vcol, { center: [x - dx * 0.12, 3.0, z - dz * 0.12], size: [1.34, 0.85, 1.5], bevel: 0.16, color: vary(P.basalt[2], rnd, 0.08), basis: eulerBasis([(hash3(a, 1, 2) - 0.5) * 12, 90 - a, (hash3(a, 4, 3) - 0.5) * 10]) });
+    if (!lod) {
+      // diagonal ochre patch + hairline crack + edge chips
+      addBox(vcol, { center: [x + dx * 0.82, 1.75, z + dz * 0.82], size: [0.85, 1.3, 0.1], bevel: 0.04, color: vary(mixc(P.basaltWarm, P.dust, 0.3), rnd, 0.1), basis: eulerBasis([0, 90 - a, (hash3(a, 2, 2) - 0.5) * 26]) });
+      addBox(vcol, { center: [x - dx * 0.15 + dx * 0.84, 2.4, z - dz * 0.15 + dz * 0.84], size: [0.07, 1.5, 0.12], bevel: 0, color: P.char, basis: eulerBasis([0, 90 - a, (hash3(a, 3, 5) - 0.5) * 30]) });
+      chip(x + dx * 0.7 + dz * 0.45, 1.12, z + dz * 0.7 - dx * 0.45, 0.4 + 0.12 * hash3(a, 5, 5), P.basalt[1]);
+      chip(x + dx * 0.72 - dz * 0.5, 0.7, z + dz * 0.72 + dx * 0.5, 0.34, P.basalt[3]);
+      chip(x + dx * 0.2, 3.45, z + dz * 0.2, 0.32, P.basalt[2]);
+    }
     for (let k = -1; k <= 1; k += 1) {
       if (lod && k !== 0) continue;
       const bx = x + Math.cos((a + 90) * DEG) * k * 0.5, bz = z + Math.sin((a + 90) * DEG) * k * 0.5;
-      addSpike(vcol, { at: [bx, 3.35, bz], dir: [Math.cos(a * DEG) * 0.75 + 0.1 * k, 0.85, Math.sin(a * DEG) * 0.75], len: 1.6 - 0.25 * Math.abs(k), r: 0.2, sides: 6, color: vary(P.spike, rnd, 0.1), cap: false });
+      addSpike(vcol, { at: [bx, 3.35, bz], dir: [dx * 0.75 + 0.1 * k, 0.85, dz * 0.75], len: 1.6 - 0.25 * Math.abs(k), r: 0.2, sides: 6, color: vary(P.spike, rnd, 0.1), cap: false });
     }
   }
 
@@ -304,13 +393,23 @@ export function buildLairHard(lod) {
     const r0 = 0.95, r1 = 0.62;
     addLathe(vcol, {
       x, z, profile: [[r0 * 1.25, 0], [r0, 0.5], [r0 * 0.94, h * 0.55], [r1, h], [r1 * 1.28, h + 0.28], [r1 * 1.1, h + 0.42], [r1 * 0.72, h + 0.42]],
-      sides: 6, phase: a * DEG, colFn: (t) => vary(mixc(P.basalt[0], P.basalt[2], t * 0.7), rnd, 0.08), capTop: true, capBottom: false,
+      sides: 6, phase: a * DEG, colFn: (t, u) => vary(mixc(mixc(P.basalt[3], P.basalt[2], clamp01(t * 1.1)), P.basaltTop, clamp01((t - 0.55) * 1.6)), rnd, 0.09), capTop: true, capBottom: false,
     });
     addRing(vcol, { x, y: h * 0.62, z, R: r0 * 0.82, r: 0.12, sides: 8, tube: 4, color: vary(P.iron, rnd, 0.08) });
     addRing(vcol, { x, y: 0.55, z, R: r0 * 0.94, r: 0.15, sides: 8, tube: 4, color: P.iron });
     addSpike(vcol, { at: [x, h + 0.42, z], dir: [0, 1, 0], len: 1.4, r: 0.3, sides: 6, color: vary(P.spike, rnd, 0.1), cap: false });
     if (!lod) {
       for (const s of [-1, 1]) addSpike(vcol, { at: [x + Math.cos((a + 90 * s) * DEG) * 0.45, h * 0.78, z + Math.sin((a + 90 * s) * DEG) * 0.45], dir: [Math.cos((a + 90 * s) * DEG), 0.7, Math.sin((a + 90 * s) * DEG)], len: 0.9, r: 0.14, sides: 5, color: P.ironLight, cap: false });
+      // basalt foot collar chunks + ember slit inlays
+      for (let k = 0; k < 2; k += 1) {
+        const fa = a + k * 180 + 12; const [fx, fz] = pos(1.12, fa);
+        addBox(vcol, { center: [x + fx, 0.42, z + fz], size: [0.52, 0.8, 0.42], bevel: 0.08, color: vary(P.basalt[k % 4], rnd, 0.1), basis: eulerBasis([(hash3(a, k, 1) - 0.5) * 10, 90 - fa, (hash3(a, k, 2) - 0.5) * 8]) });
+      }
+      for (const s of [-1, 1]) {
+        const sa = a + 90 * s; const [sx, sz] = pos(r0 * 0.83, sa);
+        addBox(glow, { center: [x + sx, h * 0.38, z + sz], size: [0.13, h * 0.42, 0.1], bevel: 0.02, color: mixc(P.ember, hex('#ffd27a'), 0.35), basis: eulerBasis([0, 90 - sa, 0]) });
+      }
+      chip(x + Math.cos(a * DEG) * 0.98, 0.86, z + Math.sin(a * DEG) * 0.98, 0.28, P.basalt[1]);
     }
     if (i % 2 === 0) addBrazier(vcol, glow, { x, y: h + 0.42, z, h: 0.05, r: 0.55, metal: P.iron, ember: P.ember, legs: 0 });
   });
@@ -320,31 +419,72 @@ export function buildLairHard(lod) {
     const gx = s * 4.35, gz = R + 1.3;
     addLathe(vcol, {
       x: gx, z: gz, profile: [[2.0, 0], [1.85, 0.6], [1.72, 2.8], [1.62, 5.2], [1.78, 5.4], [1.5, 5.55], [1.42, 8.1], [1.7, 8.3], [1.74, 8.75], [1.45, 8.95]],
-      sides: 8, phase: 22.5 * DEG, colFn: (t) => vary(mixc(P.basalt[0], P.basalt[2], 0.25 + 0.55 * clamp01(t * 0.9 + 0.1 * Math.sin(t * 19))), rnd, 0.08), capTop: true, capBottom: false,
+      sides: 8, phase: 22.5 * DEG, colFn: (t, u) => vary(mixc(mixc(P.basalt[0], P.basalt[2], 0.2 + 0.6 * clamp01(t * 0.9 + 0.1 * Math.sin(t * 19))), P.basaltWarm, 0.22 * Math.max(0, Math.sin(t * 33 + u * 6.28))), rnd, 0.09), capTop: true, capBottom: false,
     });
     for (const by of [2.6, 5.3, 8.2]) addRing(vcol, { x: gx, y: by, z: gz, R: 1.74 - by * 0.035, r: 0.14, sides: 8, tube: 4, color: vary(P.iron, rnd, 0.06) });
-    // crown merlons + central spike + banner
+    // crown merlons (two-step chipped blocks) + central spike + banner
     const crown = lod ? 4 : 6;
     for (let k = 0; k < crown; k += 1) {
       const ca = (k / crown) * 360 + 15;
-      addBox(vcol, { center: [gx + Math.cos(ca * DEG) * 1.45, 9.25, gz + Math.sin(ca * DEG) * 1.45], size: [0.72, 0.75, 0.5], bevel: 0.06, color: vary(P.basalt[1], rnd, 0.08), basis: eulerBasis([0, 90 - ca, 0]) });
+      const [mx, mz] = [gx + Math.cos(ca * DEG) * 1.45, gz + Math.sin(ca * DEG) * 1.45];
+      const mc = vary(P.basalt[1 + (k % 2)], rnd, 0.08);
+      addBox(vcol, { center: [mx, 9.1, mz], size: [0.76, 0.5, 0.54], bevel: 0.07, color: mc, basis: eulerBasis([0, 90 - ca, 0]) });
+      addBox(vcol, { center: [mx, 9.47, mz], size: [0.6, 0.3, 0.46], bevel: 0.07, color: (f) => (f.axis === 1 && f.s === 1 ? mixc(mc, P.basaltTop, 0.45) : mc), basis: eulerBasis([0, 90 - ca, 0]) });
     }
     addSpike(vcol, { at: [gx, 8.95, gz], dir: [0, 1, 0], len: 2.2, r: 0.34, sides: 6, color: vary(P.spike, rnd, 0.08), cap: false });
     if (!lod) {
+      // base skirt chunks, cracked drum bands, ember arrow-slits facing the approach
+      for (let k = 0; k < 5; k += 1) {
+        const ca = k * 72 + (s > 0 ? 18 : 42);
+        const [bx, bz] = pos(1.95, ca);
+        addBox(vcol, { center: [gx + bx, 0.38, gz + bz], size: [0.9, 0.78, 0.62], bevel: 0.11, color: vary(P.basalt[k % 4], rnd, 0.1), basis: eulerBasis([(hash3(k, s, 1) - 0.5) * 10, 90 - ca, (hash3(k, s, 2) - 0.5) * 10]) });
+      }
+      for (let k = 0; k < 3; k += 1) {
+        const ca = -60 + k * 40; const [bx, bz] = pos(1.78 - (k === 1 ? 0 : 0.08), ca);
+        chip(gx + bx, 0.8 + (k % 2) * 2.2, gz + bz, 0.3, P.basalt[2]);
+      }
+      addBox(glow, { center: [gx + s * 0.25, 6.6, gz + 1.48], size: [0.16, 1.25, 0.12], bevel: 0.02, color: mixc(P.ember, hex('#ffd27a'), 0.3) });
+      addBox(vcol, { center: [gx + s * 0.25, 6.6, gz + 1.42], size: [0.42, 1.55, 0.12], bevel: 0.04, color: P.basalt[3] });
+      addBox(vcol, { center: [gx + s * 0.72, 4.6, gz + 1.42], size: [0.66, 1.05, 0.2], bevel: 0.07, color: vary(P.basalt[2], rnd, 0.1), basis: eulerBasis([(hash3(s, 2, 2) - 0.5) * 8, -s * 20, (hash3(s, 4, 1) - 0.5) * 16]) });
       addBanner(vcol, { x: gx + s * 1.95, y: 3.3, z: gz + 0.3, h: 4.6, faceDeg: 0, cloth: P.cloth, trim: P.gold, pole: P.wood, w: 1.15, clothLen: 2.6, gold: P.gold });
       addSpike(vcol, { at: [gx + s * 0.9, 5.9, gz + 1.4], dir: [s * 0.35, 0.8, 0.7], len: 1.7, r: 0.2, sides: 6, color: P.spike, cap: false });
     }
   }
-  // arch lintel + keystone + iron portcullis teeth
+  // arch lintel (voussoir blocks over a dark core) + keystone rune + iron portcullis teeth
   addBox(vcol, { center: [0, 6.85, R + 1.3], size: [7.2, 1.15, 1.6], bevel: 0.14, color: (f) => (f.axis === 1 && f.s === 1 ? mixc(P.basalt[2], P.basaltTop, 0.3) : P.basalt[1]) });
-  addBox(vcol, { center: [0, 7.55, R + 1.5], size: [2.2, 0.95, 1.9], bevel: 0.14, color: P.basalt[3] });
+  if (!lod) {
+    for (let k = -3; k <= 3; k += 1) {
+      if (k === 0) continue;
+      const vc = vary(P.basalt[(k + 4) % 4], rnd, 0.1);
+      addBox(vcol, { center: [k * 1.02, 6.85, R + 2.12], size: [0.92, 1.26, 0.26], bevel: 0.09, color: (f) => (f.axis === 1 && f.s === 1 ? mixc(vc, P.basaltTop, 0.3) : vc), basis: eulerBasis([0, 0, k * 2.2]) });
+      addBox(vcol, { center: [k * 1.02, 6.85, R + 0.52], size: [0.92, 1.22, 0.22], bevel: 0.09, color: vary(P.basalt[((k % 4) + 4) % 4], rnd, 0.1), basis: eulerBasis([0, 0, -k * 2.2]) });
+    }
+    for (const s of [-1, 1]) {
+      // iron strap bands + cracked corner corbels
+      addBox(vcol, { center: [s * 2.55, 6.85, R + 1.3], size: [0.22, 1.24, 1.74], bevel: 0.05, color: P.iron });
+      addBox(vcol, { center: [s * 3.45, 6.25, R + 1.3], size: [0.7, 0.7, 1.5], bevel: 0.12, color: vary(P.basalt[2], rnd, 0.08), basis: eulerBasis([0, 0, s * 12]) });
+      chip(s * 3.55, 7.45, R + 1.3, 0.34, P.basalt[1]);
+    }
+  }
+  addBox(vcol, { center: [0, 7.55, R + 1.5], size: [2.2, 0.95, 1.9], bevel: 0.14, color: (f) => (f.axis === 1 && f.s === 1 ? mixc(P.basalt[3], P.basaltTop, 0.3) : P.basalt[3]) });
+  if (!lod) {
+    addBox(glow, { center: [0, 7.5, R + 2.48], size: [0.34, 0.62, 0.08], bevel: 0.02, color: mixc(P.ember, hex('#ffd27a'), 0.35) });
+    addBox(glow, { center: [-0.52, 7.5, R + 2.48], size: [0.14, 0.4, 0.08], bevel: 0.02, color: P.ember, basis: eulerBasis([0, 0, 24]) });
+    addBox(glow, { center: [0.52, 7.5, R + 2.48], size: [0.14, 0.4, 0.08], bevel: 0.02, color: P.ember, basis: eulerBasis([0, 0, -24]) });
+  }
   addSpike(vcol, { at: [0, 8.0, R + 1.5], dir: [0, 1, 0], len: 1.7, r: 0.36, sides: 6, color: P.spike, cap: false });
   for (let k = -3; k <= 3; k += 1) {
     if (lod && k % 2 !== 0) continue;
     addSpike(vcol, { at: [k * 0.82, 6.28, R + 1.3], dir: [0, -1, 0], len: 0.95 + (k % 2 === 0 ? 0.35 : 0), r: 0.14, sides: 5, color: P.ironLight });
   }
-  // gate threshold step
+  // gate threshold step + flanking basalt curbs
   addBox(vcol, { center: [0, 0.14, R + 0.4], size: [5.2, 0.28, 2.2], bevel: 0.06, color: P.flag[1] });
+  if (!lod) {
+    for (const s of [-1, 1]) {
+      addBox(vcol, { center: [s * 2.75, 0.22, R + 0.4], size: [0.8, 0.44, 2.3], bevel: 0.09, color: vary(P.basalt[1], rnd, 0.1), basis: eulerBasis([0, s * 4, 0]) });
+      chip(s * 2.95, 0.5, R - 0.35, 0.3, P.basalt[2]);
+    }
+  }
 
   // banners on 4 wall merlons
   if (!lod) for (const a of [140, 200, 340, 40]) {
@@ -358,10 +498,28 @@ export function buildLairHard(lod) {
     const [x0, z0] = pos(R + 2.0, a); const [x1, z1] = pos(R + 2.9, a + 3); const h = 1.7 + 0.6 * hash3(i, 4, 2);
     addTaper(vcol, { a: [x0, 0, z0], b: [x1, h, z1], r0: 0.16, r1: 0.045, sides: 5, color: vary(P.wood, rnd, 0.12) });
   }
-  // clutter near gate inside: crates + barrels made of boxes
+  // clutter near gate inside: crates, iron-bound barrels, spear bundle, rubble + drift piles
   if (!lod) {
     addCrate(vcol, { x: -7.4, y: 0.24, z: 8.2, rotY: 22, scale: 0.95 }); addCrate(vcol, { x: -8.3, y: 0.24, z: 7.5, rotY: -14, scale: 0.8 });
     addCrate(vcol, { x: 8.0, y: 0.24, z: 7.9, rotY: 40, scale: 0.9 });
+    for (const [bx, bz, bs] of [[-6.1, 8.9, 0.95], [-5.5, 8.3, 0.8], [7.0, 8.7, 0.9]]) {
+      addLathe(vcol, { x: bx, z: bz, y: 0.24, profile: [[0.34 * bs, 0], [0.42 * bs, 0.35 * bs], [0.4 * bs, 0.78 * bs], [0.36 * bs, 0.82 * bs]], sides: 8, colFn: (t) => vary(mixc(P.wood, P.char, 0.2 * t), rnd, 0.08), capTop: true, capBottom: false });
+      for (const ry of [0.14, 0.62]) addRing(vcol, { x: bx, y: 0.24 + ry * bs, z: bz, R: 0.39 * bs, r: 0.035, sides: 8, tube: 4, color: P.iron });
+    }
+    // spear bundle leaning by the right stack
+    for (let k = 0; k < 4; k += 1) addTaper(vcol, { a: [8.7 + k * 0.09, 0.24, 8.2 - k * 0.05], b: [8.45 + k * 0.11, 2.25 + k * 0.12, 8.0 - k * 0.04], r0: 0.045, r1: 0.03, sides: 5, color: vary(P.wood, rnd, 0.1) });
+    for (let k = 0; k < 4; k += 1) addSpike(vcol, { at: [8.45 + k * 0.11, 2.25 + k * 0.12, 8.0 - k * 0.04], dir: [-0.12, 1, -0.08], len: 0.36, r: 0.07, sides: 4, color: vary(P.spike, rnd, 0.1), cap: false });
+    // fallen blocks + sand drifts along the inner wall foot
+    for (let i = 0; i < 10; i += 1) {
+      const a = 126 + i * 29.5; if (angDist(a, GATE) < 22) continue;
+      const [rx, rz] = pos(R - 0.55 + (i % 3) * 0.22, a);
+      chip(rx, 0.26, rz, 0.3 + 0.18 * hash3(i, 2, 6), vary(P.basalt[(i + 1) % 4], rnd, 0.12));
+    }
+    for (let i = 0; i < 5; i += 1) {
+      const a = 132 + i * 56; if (angDist(a, GATE) < 26) continue;
+      const [dx, dz] = pos(R - 1.05, a);
+      addBlob(vcol, { center: [dx, 0.27, dz], radii: [1.1 + (i % 2) * 0.4, 0.11, 0.55], seg: 6, rings: 3, color: vary(P.sandLight, rnd, 0.08), rot: [0, a, 0] });
+    }
   } else {
     addBox(vcol, { center: [-7.8, 0.7, 7.9], size: [1.5, 0.95, 1.2], bevel: 0, color: P.wood });
     addBox(vcol, { center: [8.0, 0.65, 7.9], size: [1.0, 0.85, 1.0], bevel: 0, color: P.wood });

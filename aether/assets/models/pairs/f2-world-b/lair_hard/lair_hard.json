@@ -8,23 +8,23 @@
   "glb_lod0": "res://assets/models/pairs/f2-world-b/lair_hard/lair_hard_lod0.glb",
   "glb_lod1": "res://assets/models/pairs/f2-world-b/lair_hard/lair_hard_lod1.glb",
   "lod1_begin_distance_m": 90,
-  "lod0_triangles": 11438,
-  "lod1_triangles": 3144,
+  "lod0_triangles": 29254,
+  "lod1_triangles": 3840,
   "triangle_budget_lod0": 30000,
   "bounds_min": [
     -15.295,
     0,
-    -15.261
+    -15.228
   ],
   "bounds_max": [
-    15.35,
+    15.33,
     11.15,
     16.163
   ],
   "size": [
-    30.64,
+    30.62,
     11.15,
-    31.42
+    31.39
   ],
   "difficulty_tag": "hard",
   "region_tag": "BASALT_CANYONS",

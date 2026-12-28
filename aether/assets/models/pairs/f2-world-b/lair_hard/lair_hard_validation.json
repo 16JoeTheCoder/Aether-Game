@@ -12,19 +12,19 @@
     },
     {
       "ok": true,
-      "msg": "lair_hard: LOD0 triangles 11438 <= budget 30000"
+      "msg": "lair_hard: LOD0 triangles 29254 <= budget 30000"
     },
     {
       "ok": true,
-      "msg": "lair_hard: metadata lod0_triangles 11438 matches GLB 11438"
+      "msg": "lair_hard: metadata lod0_triangles 29254 matches GLB 29254"
     },
     {
       "ok": true,
-      "msg": "lair_hard: metadata lod1_triangles 3144 matches GLB 3144"
+      "msg": "lair_hard: metadata lod1_triangles 3840 matches GLB 3840"
     },
     {
       "ok": true,
-      "msg": "lair_hard: far LOD lighter (3144 vs 11438, <=75%)"
+      "msg": "lair_hard: far LOD lighter (3840 vs 29254, <=75%)"
     },
     {
       "ok": true,
@@ -56,7 +56,7 @@
     },
     {
       "ok": true,
-      "msg": "lair_hard: footprint centred on pivot (centre 0.03, 0.45)"
+      "msg": "lair_hard: footprint centred on pivot (centre 0.02, 0.47)"
     },
     {
       "ok": true,

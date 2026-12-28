@@ -71,3 +71,7 @@ colliders, validator).
 ## Qwen visual pass (Wave 1, Q5) — partial per wrap-up order
 - lair_easy: seated lintels (were floating at 4.25), berm outcrops+terraces, graded moss, den wedge arch+hide awning, skull totems+eyes, teepee logs+bigger ember, grass tufts, desaturated palette. 7210/15000 tris, 16 colliders. Validator 432/432 PASS, verify-glb 2/2. Render renders/lair_easy_quad.png inspected (no --vcol). Details: QWEN_NOTES.md.
 - All other f2 assets untouched (DeepSeek backbone); remaining scope + priorities in QWEN_NOTES.md.
+
+## DeepSeek W4 visual pass (Wave 1 wrap-up)
+
+- **lair_hard — PASS.** Replaced boxy wall blocks with split, height/offset-jittered basalt courses on a rough footing course; chipped edges (rock wedges), vertical hairline cracks, protruding fractured face slabs, ochre/dust weathering streaks, stacked chipped merlons, stepped cracked buttresses with chips, pylon foot collars + ember slit inlays (glow), gate tower base skirt/corbels + ember arrow-slits + glowing keystone runes (glow), sandstone/flagstone arena pebbles + sand drifts + hairline cracks, iron-bound barrels + spear bundle + wall-foot rubble. Palette pushed contrast: blue-grey basalt + warm ochre dust + crimson banners. Tris 29254/30000 LOD0, 3840 LOD1, 25 colliders unchanged. Validator 432/432 PASS, verify-glb 2/2. Render `renders/lair_hard_quad.png` inspected (no --vcol; ember slits/rune/braziers glow).
