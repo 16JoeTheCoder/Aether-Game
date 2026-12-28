@@ -13,10 +13,10 @@ size = Vector3(0.42, 8, 3.1)
 size = Vector3(2.3, 8, 0.42)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_3"]
-size = Vector3(1, 8, 0.42)
+size = Vector3(0.92, 8, 0.42)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_4"]
-size = Vector3(1, 8, 0.42)
+size = Vector3(0.92, 8, 0.42)
 
 [node name="BellTower_Intact" type="Node3D"]
 
@@ -40,9 +40,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -1.29)
 shape = SubResource("BoxShape3D_2")
 
 [node name="Collider3" type="CollisionShape3D" parent="StaticBody3D"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.05, 4, 1.29)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.08, 4, 1.29)
 shape = SubResource("BoxShape3D_3")
 
 [node name="Collider4" type="CollisionShape3D" parent="StaticBody3D"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.05, 4, 1.29)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.08, 4, 1.29)
 shape = SubResource("BoxShape3D_4")

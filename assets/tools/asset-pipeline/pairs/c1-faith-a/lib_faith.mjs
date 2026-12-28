@@ -5,11 +5,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {
-  HERE, GATE_MODELS, GODOT_MODELS, LOD, writeColourGlb, gltfpack, meshBounds, addBox, addBeam, addBlob, addSpike, addCrystal, addTube, addMesh, ColourMesh, hex, mixc, scalec, srgb8, clampc, hash3, rng, eulerBasis, applyBasis, vadd, vsub, vmul, vlen, vnorm, vcross, vdot, vlerp, DEG, readGlb,
+  HERE, WORKTREE, GATE_MODELS, GODOT_MODELS, LOD, writeColourGlb, gltfpack, meshBounds, addBox, addBeam, addBlob, addSpike, addCrystal, addTube, addMesh, ColourMesh, hex, mixc, scalec, srgb8, clampc, hash3, rng, eulerBasis, applyBasis, vadd, vsub, vmul, vlen, vnorm, vcross, vdot, vlerp, DEG, readGlb,
 } from './lib_gate.mjs';
 import { addKit, kitTris, placement } from './lib_megakit.mjs';
 
-export { HERE, GATE_MODELS, GODOT_MODELS, LOD, writeColourGlb, gltfpack, meshBounds, addBox, addBeam, addBlob, addSpike, addCrystal, addTube, addMesh, ColourMesh, hex, mixc, scalec, srgb8, clampc, hash3, rng, eulerBasis, applyBasis, vadd, vsub, vmul, vlen, vnorm, vcross, vdot, vlerp, DEG, readGlb, addKit, kitTris, placement };
+export { HERE, WORKTREE, GATE_MODELS, GODOT_MODELS, LOD, writeColourGlb, gltfpack, meshBounds, addBox, addBeam, addBlob, addSpike, addCrystal, addTube, addMesh, ColourMesh, hex, mixc, scalec, srgb8, clampc, hash3, rng, eulerBasis, applyBasis, vadd, vsub, vmul, vlen, vnorm, vcross, vdot, vlerp, DEG, readGlb, addKit, kitTris, placement };
 
 export const clamp01 = (x) => Math.min(1, Math.max(0, x));
 export const smooth = (a, b, x) => { const t = clamp01((x - a) / (b - a)); return t * t * (3 - 2 * t); };

@@ -18,11 +18,11 @@
   "region_tag": "temperate_village",
   "material": "one shared white PBR vertex-colour material (roughness 0.8, metallic 0)",
   "door_clearance": {
-    "x_min": -1.56,
-    "x_max": -0.44,
+    "x_min": -1.68,
+    "x_max": -0.32,
     "z": 3,
     "height": 2.3,
-    "note": "door bay is the left (-X) bay of the +Z gable; third-person width fits through the 1.12 m opening"
+    "note": "door bay is the left (-X) bay of the +Z gable; kit frame leaves a 1.40 m clear opening (colliders at x <= -1.70 and x >= -0.30)"
   },
   "triangle_budget_per_state": 15000,
   "lod1_begin_distance_m": 45,
@@ -199,12 +199,12 @@
         {
           "type": "box",
           "center": [
-            -1.72,
+            -2.1,
             2.6,
             3.05
           ],
           "size": [
-            0.72,
+            0.8,
             5.2,
             0.5
           ]
@@ -212,7 +212,7 @@
         {
           "type": "box",
           "center": [
-            0.66,
+            1.1,
             2.6,
             3.05
           ],
@@ -226,7 +226,7 @@
           "type": "box",
           "center": [
             0.1,
-            1.2,
+            1.1,
             -2.25
           ],
           "size": [
@@ -330,12 +330,12 @@
         {
           "type": "box",
           "center": [
-            -1.72,
+            -2.1,
             2.6,
             3.05
           ],
           "size": [
-            0.72,
+            0.8,
             5.2,
             0.5
           ]
@@ -343,7 +343,7 @@
         {
           "type": "box",
           "center": [
-            0.66,
+            1.1,
             2.6,
             3.05
           ],
@@ -357,7 +357,7 @@
           "type": "box",
           "center": [
             0.1,
-            1.2,
+            1.1,
             -2.25
           ],
           "size": [

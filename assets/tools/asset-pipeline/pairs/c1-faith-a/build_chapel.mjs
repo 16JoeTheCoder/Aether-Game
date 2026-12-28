@@ -207,9 +207,9 @@ function buildIntact() {
       { center: [halfW + 0.05, 2.6, 0], size: [0.5, 5.2, 6.4] },       // right wall
       { center: [-halfW - 0.05, 2.6, 0], size: [0.5, 5.2, 6.4] },      // left wall
       { center: [0, 2.6, -halfD - 0.05], size: [4.4, 5.2, 0.5] },      // back wall
-      { center: [-1.72, 2.6, halfD + 0.05], size: [0.72, 5.2, 0.5] },  // front wall left of door
-      { center: [0.66, 2.6, halfD + 0.05], size: [2.8, 5.2, 0.5] },    // front wall right of door
-      { center: [0.1, 1.2, -2.25], size: [1.1, 2.2, 0.7] },            // altar
+      { center: [-2.1, 2.6, halfD + 0.05], size: [0.8, 5.2, 0.5] },   // front wall left of door
+      { center: [1.1, 2.6, halfD + 0.05], size: [2.8, 5.2, 0.5] },    // front wall right of door
+      { center: [0.1, 1.1, -2.25], size: [1.1, 2.2, 0.7] },            // altar (reaches ground)
     ],
   };
 }
@@ -282,9 +282,9 @@ function buildDamaged() {
       { center: [halfW + 0.1, 0.85, 0.0], size: [0.72, 1.7, 1.9] },    // breached bay low stub
       { center: [-halfW - 0.05, 2.6, 0], size: [0.5, 5.2, 6.4] },
       { center: [0, 2.6, -halfD - 0.05], size: [4.4, 5.2, 0.5] },
-      { center: [-1.72, 2.6, halfD + 0.05], size: [0.72, 5.2, 0.5] },
-      { center: [0.66, 2.6, halfD + 0.05], size: [2.8, 5.2, 0.5] },
-      { center: [0.1, 1.2, -2.25], size: [1.1, 2.2, 0.7] },
+      { center: [-2.1, 2.6, halfD + 0.05], size: [0.8, 5.2, 0.5] },
+      { center: [1.1, 2.6, halfD + 0.05], size: [2.8, 5.2, 0.5] },
+      { center: [0.1, 1.1, -2.25], size: [1.1, 2.2, 0.7] },
     ],
   };
 }
@@ -448,7 +448,7 @@ runBuilding({
   footprint: { width: 5.7, depth: 7.9, wall_w: 4.0, wall_d: 6.0, note: 'nave wall centre planes 4.0 x 6.0 m; roof overhang 5.52 x 7.58; ridge bell-cote adds 0.5 m height' },
   regionTag: 'temperate_village',
   pivot: 'ground centre of the 4 x 6 m nave wall rectangle',
-  doorClearance: { x_min: -1.56, x_max: -0.44, z: 3.0, height: 2.3, note: 'door bay is the left (-X) bay of the +Z gable; third-person width fits through the 1.12 m opening' },
+  doorClearance: { x_min: -1.68, x_max: -0.32, z: 3.0, height: 2.3, note: 'door bay is the left (-X) bay of the +Z gable; kit frame leaves a 1.40 m clear opening (colliders at x <= -1.70 and x >= -0.30)' },
   extraMeta: {
     landmark: 'local_landmark',
     silhouette: 'small gabled nave with ridge bell-cote, bronze bell and gold cross (~9.3 m)',

@@ -18,11 +18,11 @@
   "region_tag": "temperate_village",
   "material": "one shared white PBR vertex-colour material (roughness 0.8, metallic 0)",
   "door_clearance": {
-    "x_min": -0.56,
-    "x_max": 0.56,
+    "x_min": -0.6,
+    "x_max": 0.6,
     "z": 1.5,
     "height": 2.4,
-    "note": "single doorway on +Z, clear opening 1.12 m wide; vestibule inside is walkable"
+    "note": "single doorway on +Z, clear opening 1.20 m wide between colliders (x <= -0.62 / x >= 0.62); vestibule inside is walkable"
   },
   "triangle_budget_per_state": 15000,
   "lod1_begin_distance_m": 55,
@@ -193,12 +193,12 @@
         {
           "type": "box",
           "center": [
-            -1.05,
+            -1.08,
             4,
             1.29
           ],
           "size": [
-            1,
+            0.92,
             8,
             0.42
           ]
@@ -206,12 +206,12 @@
         {
           "type": "box",
           "center": [
-            1.05,
+            1.08,
             4,
             1.29
           ],
           "size": [
-            1,
+            0.92,
             8,
             0.42
           ]
@@ -311,12 +311,12 @@
         {
           "type": "box",
           "center": [
-            -1.05,
+            -1.08,
             4,
             1.29
           ],
           "size": [
-            1,
+            0.92,
             8,
             0.42
           ]
@@ -324,12 +324,12 @@
         {
           "type": "box",
           "center": [
-            1.05,
+            1.08,
             4,
             1.29
           ],
           "size": [
-            1,
+            0.92,
             8,
             0.42
           ]

@@ -149,8 +149,8 @@ function buildIntact() {
       { center: [-half + 0.21, 4.0, 0], size: [0.42, 8.0, 3.1] },        // left wall
       { center: [half - 0.21, 4.0, 0], size: [0.42, 8.0, 3.1] },         // right wall
       { center: [0, 4.0, -half + 0.21], size: [2.3, 8.0, 0.42] },        // back wall
-      { center: [-1.05, 4.0, frontZ - 0.21], size: [1.0, 8.0, 0.42] },   // front left of door
-      { center: [1.05, 4.0, frontZ - 0.21], size: [1.0, 8.0, 0.42] },    // front right of door
+      { center: [-1.08, 4.0, frontZ - 0.21], size: [0.92, 8.0, 0.42] },  // front left of door
+      { center: [1.08, 4.0, frontZ - 0.21], size: [0.92, 8.0, 0.42] },   // front right of door
     ],
   };
 }
@@ -197,8 +197,8 @@ function buildDamaged() {
       { center: [half - 0.21, 4.0, 0.95], size: [0.42, 8.0, 1.2] },
       { center: [half + 0.05, 0.95, 0.05], size: [0.55, 1.9, 1.5] },   // breached bay low stub
       { center: [0, 4.0, -half + 0.21], size: [2.3, 8.0, 0.42] },
-      { center: [-1.05, 4.0, frontZ - 0.21], size: [1.0, 8.0, 0.42] },
-      { center: [1.05, 4.0, frontZ - 0.21], size: [1.0, 8.0, 0.42] },
+      { center: [-1.08, 4.0, frontZ - 0.21], size: [0.92, 8.0, 0.42] },
+      { center: [1.08, 4.0, frontZ - 0.21], size: [0.92, 8.0, 0.42] },
     ],
   };
 }
@@ -327,7 +327,7 @@ runBuilding({
   footprint: { width: 4.1, depth: 4.1, wall_w: 3.0, wall_d: 3.0, note: 'masonry shaft 3.0 x 3.0 m; timber fighting gallery and buttresses push the base footprint to ~4.1 m; spire overhang 3.8 m; destroyed debris extends east to x~6.5' },
   regionTag: 'temperate_village',
   pivot: 'ground centre of the 3.0 x 3.0 m shaft',
-  doorClearance: { x_min: -0.56, x_max: 0.56, z: 1.5, height: 2.4, note: 'single doorway on +Z, clear opening 1.12 m wide; vestibule inside is walkable' },
+  doorClearance: { x_min: -0.6, x_max: 0.6, z: 1.5, height: 2.4, note: 'single doorway on +Z, clear opening 1.20 m wide between colliders (x <= -0.62 / x >= 0.62); vestibule inside is walkable' },
   extraMeta: {
     landmark: 'defence_landmark',
     silhouette: 'tall narrow 3 m shaft, timber gallery ring, open belfry, steep slate spire + gold cross (~22.1 m)',
