@@ -8,23 +8,23 @@
   "glb_lod0": "res://assets/models/pairs/f2-world-b/lair_deadly/lair_deadly_lod0.glb",
   "glb_lod1": "res://assets/models/pairs/f2-world-b/lair_deadly/lair_deadly_lod1.glb",
   "lod1_begin_distance_m": 120,
-  "lod0_triangles": 9819,
-  "lod1_triangles": 2398,
+  "lod0_triangles": 20597,
+  "lod1_triangles": 2860,
   "triangle_budget_lod0": 60000,
   "bounds_min": [
-    -22.445,
+    -21.534,
     0,
-    -22.735
+    -21.807
   ],
   "bounds_max": [
-    21.9,
+    23.078,
     23.2,
-    21.833
+    22.192
   ],
   "size": [
-    44.35,
+    44.61,
     23.2,
-    44.57
+    44
   ],
   "difficulty_tag": "deadly",
   "region_tag": "ASH_RIFT",

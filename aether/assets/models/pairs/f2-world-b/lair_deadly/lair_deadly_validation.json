@@ -12,19 +12,19 @@
     },
     {
       "ok": true,
-      "msg": "lair_deadly: LOD0 triangles 9819 <= budget 60000"
+      "msg": "lair_deadly: LOD0 triangles 20597 <= budget 60000"
     },
     {
       "ok": true,
-      "msg": "lair_deadly: metadata lod0_triangles 9819 matches GLB 9819"
+      "msg": "lair_deadly: metadata lod0_triangles 20597 matches GLB 20597"
     },
     {
       "ok": true,
-      "msg": "lair_deadly: metadata lod1_triangles 2398 matches GLB 2398"
+      "msg": "lair_deadly: metadata lod1_triangles 2860 matches GLB 2860"
     },
     {
       "ok": true,
-      "msg": "lair_deadly: far LOD lighter (2398 vs 9819, <=75%)"
+      "msg": "lair_deadly: far LOD lighter (2860 vs 20597, <=75%)"
     },
     {
       "ok": true,
@@ -56,7 +56,7 @@
     },
     {
       "ok": true,
-      "msg": "lair_deadly: footprint centred on pivot (centre -0.27, -0.45)"
+      "msg": "lair_deadly: footprint centred on pivot (centre 0.77, 0.19)"
     },
     {
       "ok": true,

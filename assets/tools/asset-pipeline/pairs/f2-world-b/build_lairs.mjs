@@ -27,9 +27,9 @@ export const PAL_LAIR = {
     wood: '#5e432a', char: '#2a2220', moss: '#6f7e42', dust: '#b09872',
   },
   deadly: {
-    obsidian: ['#1b1620', '#241d2d', '#30263c', '#3d3049'], obsidianHi: '#5a4a70', rim: '#0f0c14', ash: '#4a4248', ashDark: '#2e282e',
-    bone: '#cfc4a8', boneDark: '#8f846c', iron: '#2e2b33', ironHi: '#55506a', lava: '#ff5a1c', lavaHot: '#ffb03a', ember: '#ff7a2a',
-    cloth: '#5a1f2a', thorn: '#120e18',
+    obsidian: ['#1c1528', '#2a1c3a', '#3c2a59', '#543d78'], obsidianHi: '#8668be', rim: '#0e0a17', ash: ['#4a414e', '#3a3440', '#5e5464'], ashDark: '#2a242f',
+    bone: '#d6caac', boneDark: '#8c8068', iron: '#342d42', ironHi: '#7664a0', lava: '#ff5a1c', lavaHot: '#ffc24a', ember: '#ff7a2a',
+    cloth: '#70243a', thorn: '#120d1c', crystal: ['#3a2a66', '#6a4fb0', '#9a7ee0', '#d8c8ff'],
   },
 };
 const C = Object.fromEntries(Object.entries(PAL_LAIR).map(([k, v]) => [k, Object.fromEntries(Object.entries(v).map(([n, x]) => [n, Array.isArray(x) ? x.map((h) => hex(h)) : hex(x)]))]));
@@ -544,40 +544,76 @@ export function buildLairDeadly(lod) {
   const vcol = new ColourMesh(); const glow = new ColourMesh();
   const R = 16.5; const GATE = 90;
 
-  // charred arena floor (ash disc with obsidian paved inner ring)
+  // charred arena floor (ash disc with ash drifts, obsidian paved inner ring, glow-lit cracks)
   addLathe(vcol, {
     profile: [[R + 3.0, 0], [R + 2.6, 0.3], [R * 0.82, 0.34], [7.5, 0.3], [2.0, 0.24], [0, 0.2]], sides: 18,
-    colFn: (t, u) => vary(mixc(P.ash, P.ashDark, 0.25 + 0.5 * t + 0.18 * Math.sin(u * 31.4)), rnd, 0.12), capTop: false,
+    colFn: (t, u) => vary(mixc(mixc(P.ash[0], P.ashDark, 0.25 + 0.5 * t + 0.18 * Math.sin(u * 31.4)), P.ash[2], 0.3 * Math.max(0, Math.sin(u * 12.6 + t * 8))), rnd, 0.12), capTop: false,
   });
-  // obsidian paving ring (radius 7.6) + cracked inner slabs
+  // obsidian paving ring (radius 7.6) + cracked inner slabs — split, chipped, purple-lit top edges
   const nPav = lod ? 10 : 20;
   for (let i = 0; i < nPav; i += 1) {
-    const a = (i / nPav) * 360 + 9; const [x, z] = pos(8.4, a);
-    addBox(vcol, { center: [x, 0.36, z], size: [2.35, 0.2, 1.5 + 0.3 * hash3(i, 2, 7)], bevel: 0.07, color: vary(P.obsidian[1 + (i % 3)], rnd, 0.12), basis: tangentBasis(a + 4) });
+    const a = (i / nPav) * 360 + 9;
+    for (let sub = 0; sub < 2; sub += 1) {
+      const aa = a + (sub - 0.5) * (360 / nPav) * 0.5;
+      const [x, z] = pos(8.4 + (hash3(i, sub, 3) - 0.5) * 0.24, aa);
+      const col = vary(P.obsidian[1 + ((i + sub) % 3)], rnd, 0.14);
+      const lift = lod ? 0 : (hash3(i, sub, 6) - 0.5) * 0.07;
+      addBox(vcol, { center: [x, 0.36 + lift, z], size: [2.3, 0.2, 0.62 + 0.16 * hash3(i, sub, 7)], bevel: 0.07, color: (f) => (f.axis === 1 && f.s === 1 ? mixc(col, P.obsidianHi, 0.28 + 0.14 * hash3(i, sub, 2)) : col), basis: tangentBasis(aa + (hash3(i, sub, 5) - 0.5) * 6) });
+      if (!lod && hash3(i, sub, 11) > 0.62) {
+        const [cx, cz] = pos(8.4, aa);
+        addRock(vcol, rnd, { x: cx, y: 0.22, z: cz, rx: 0.36, ry: 0.24, rz: 0.3, color: vary(P.obsidian[3], rnd, 0.14), seg: 5, rings: 3, jit: 0.36, rot: [rnd() * 20, rnd() * 360, rnd() * 20] });
+      }
+    }
   }
   for (let i = 0; i < (lod ? 5 : 9); i += 1) {
     const a = (i / 9) * 360 + 20; const [x, z] = pos(4.0, a);
-    addBox(vcol, { center: [x, 0.33, z], size: [2.5, 0.16, 1.6], bevel: 0.06, color: vary(P.obsidian[(i + 2) % 4], rnd, 0.1), basis: tangentBasis(a - 12) });
+    const col = vary(P.obsidian[(i + 2) % 4], rnd, 0.12);
+    addBox(vcol, { center: [x, 0.33, z], size: [2.5, 0.16, 1.58], bevel: 0.06, color: (f) => (f.axis === 1 && f.s === 1 ? mixc(col, P.obsidianHi, 0.22) : col), basis: tangentBasis(a - 12) });
+    if (!lod) {
+      addBox(vcol, { center: [x, 0.415, z], size: [1.7, 0.03, 0.09], bevel: 0, color: P.thorn, basis: tangentBasis(a - 12 + 38) });
+    }
   }
-  // glowing lava fissures radiating from near the centre to the rift core (glow mesh), with obsidian lips
+  // glowing lava fissures radiating from near the centre (zigzag channels + hot core + raised obsidian lips)
   const fissAng = [-32, 18, 64, 138, 196, 238, 300];
   fissAng.forEach((a, fi) => {
     if (lod && fi % 2 === 1) return;
-    const [x0, z0] = pos(3.0, a); const [x1, z1] = pos(12.2, a + 7);
-    const mid = [(x0 + x1) / 2, 0.45, (z0 + z1) / 2]; const len = Math.hypot(x1 - x0, z1 - z0);
-    const ang = Math.atan2(z1 - z0, x1 - x0) / DEG;
-    addBox(glow, { center: mid, size: [len, 0.08, 0.5], bevel: 0.03, color: mixc(P.lava, P.lavaHot, 0.35), basis: eulerBasis([0, -ang, 0]) });
-    if (!lod) {
-      const nx = -(z1 - z0) / len, nz = (x1 - x0) / len;
-      addBox(vcol, { center: [mid[0] + nx * 0.42, 0.42, mid[2] + nz * 0.42], size: [len * 0.92, 0.22, 0.32], bevel: 0.05, color: P.obsidian[0], basis: eulerBasis([0, -ang, 0]) });
-      addBox(vcol, { center: [mid[0] - nx * 0.42, 0.42, mid[2] - nz * 0.42], size: [len * 0.88, 0.22, 0.32], bevel: 0.05, color: P.obsidian[1], basis: eulerBasis([0, -ang, 0]) });
+    const segs = lod ? 1 : 3;
+    let prev = pos(2.6, a);
+    for (let sg = 0; sg < segs; sg += 1) {
+      const rr0 = 2.6 + (sg / segs) * 9.6, rr1 = 2.6 + ((sg + 1) / segs) * 9.6;
+      const a0 = a + sg * (sg % 2 ? -4.5 : 3.2), a1 = a + (sg + 1) * (sg % 2 ? 3.2 : -4.5);
+      const q0 = pos(rr0, a0), q1 = pos(rr1, a1);
+      const mid = [(q0[0] + q1[0]) / 2, 0.45, (q0[1] + q1[1]) / 2]; const len = Math.hypot(q1[0] - q0[0], q1[1] - q0[1]);
+      const ang = Math.atan2(q1[1] - q0[1], q1[0] - q0[0]) / DEG;
+      const wd = 0.44 + 0.2 * (sg / segs) + 0.12 * hash3(fi, sg, 1);
+      addBox(glow, { center: mid, size: [len + 0.24, 0.085, wd], bevel: 0.035, color: mixc(P.lava, P.lavaHot, 0.3 + 0.2 * sg), basis: eulerBasis([0, -ang, 0]) });
+      if (!lod) {
+        addBox(glow, { center: [mid[0], 0.5, mid[2]], size: [len * 0.8, 0.045, wd * 0.34], bevel: 0.012, color: mixc(P.lavaHot, hex('#ffe9a8'), 0.5), basis: eulerBasis([0, -ang, 0]) });
+        const nx = -(q1[1] - q0[1]) / len, nz = (q1[0] - q0[0]) / len;
+        for (const s of [-1, 1]) {
+          const off = wd * 0.5 + 0.24;
+          const lc = vary(s > 0 ? P.obsidian[0] : P.obsidian[1], rnd, 0.12);
+          addBox(vcol, { center: [mid[0] + nx * off * s, 0.44, mid[2] + nz * off * s], size: [len * (0.86 + 0.08 * s), 0.26 + 0.08 * (sg % 2), 0.34], bevel: 0.06, color: (f) => (f.axis === 1 && f.s === 1 ? mixc(lc, P.obsidianHi, 0.32) : lc), basis: eulerBasis([0, -ang, (hash3(fi, sg, s + 4) - 0.5) * 12]) });
+          // spalled obsidian chips along the lip
+          if (hash3(fi * 3 + sg, s, 5) > 0.4) {
+            const t = 0.25 + 0.5 * hash3(fi, sg, s + 8);
+            const px = q0[0] + (q1[0] - q0[0]) * t + nx * off * s, pz = q0[1] + (q1[1] - q0[1]) * t + nz * off * s;
+            addRock(vcol, rnd, { x: px, y: 0.38, z: pz, rx: 0.42, ry: 0.3, rz: 0.34, color: vary(P.obsidian[2], rnd, 0.14), seg: 5, rings: 3, jit: 0.38, rot: [rnd() * 24, rnd() * 360, rnd() * 24] });
+          }
+        }
+      }
+      prev = q1; void a1;
     }
+    void prev;
   });
-  // 3 lava pools (glow discs with obsidian rim rocks)
+  // 3 lava pools (glow discs with jagged obsidian rim rocks + floating hot crust chunks)
   for (const [pa, pr, prad] of [[-58, 11.0, 1.5], [152, 10.6, 1.35], [24, 11.4, 1.2]]) {
     const [px, pz] = pos(pr, pa);
-    addLathe(glow, { x: px, z: pz, profile: [[prad, 0.42], [prad * 0.6, 0.46], [0, 0.44]], sides: lod ? 6 : 9, colFn: (t) => mixc(P.lava, P.lavaHot, 0.15 + 0.35 * (1 - t)), capTop: false, capBottom: false });
-    if (!lod) for (let k = 0; k < 5; k += 1) { const ka = k * 72 + pa; addRock(vcol, rnd, { x: px + Math.cos(ka * DEG) * prad * 1.08, z: pz + Math.sin(ka * DEG) * prad * 1.08, y: 0.3, rx: 0.5, ry: 0.34, rz: 0.42, color: vary(P.obsidian[0], rnd, 0.15), seg: 6, rings: 3 }); }
+    addLathe(glow, { x: px, z: pz, profile: [[prad, 0.42], [prad * 0.62, 0.47], [prad * 0.28, 0.5], [0, 0.5]], sides: lod ? 6 : 9, colFn: (t) => mixc(P.lava, P.lavaHot, 0.1 + 0.55 * (1 - t)), capTop: false, capBottom: false });
+    if (!lod) {
+      for (let k = 0; k < 7; k += 1) { const ka = k * 51.4 + pa; const s = k % 2 ? 1.0 : 1.16; addRock(vcol, rnd, { x: px + Math.cos(ka * DEG) * prad * s, z: pz + Math.sin(ka * DEG) * prad * s, y: 0.3, rx: 0.54, ry: 0.42, rz: 0.44, color: vary(P.obsidian[k % 3], rnd, 0.15), seg: 5, rings: 3, jit: 0.36, rot: [rnd() * 20, ka, rnd() * 20] }); }
+      for (let k = 0; k < 3; k += 1) { const ka = k * 120 + pa; addRock(vcol, rnd, { x: px + Math.cos(ka * DEG) * prad * 0.42, z: pz + Math.sin(ka * DEG) * prad * 0.42, y: 0.44, rx: 0.24, ry: 0.12, rz: 0.2, color: P.obsidian[1], seg: 5, rings: 3, jit: 0.3 }); }
+    }
   }
 
   // crater rim: ring of base cliffs + 18 jagged obsidian teeth (skip gate arc)
@@ -585,28 +621,64 @@ export function buildLairDeadly(lod) {
   for (let i = 0; i < cliffN; i += 1) {
     const a = (i / cliffN) * 360 + 5; if (angDist(a, GATE) < 14) continue;
     const [x, z] = pos(R + 1.6 + rnd() * 0.8, a);
-    addRock(vcol, rnd, { x, z, rx: 3.4 + rnd() * 1.2, ry: 2.6 + rnd() * 1.8, rz: 2.7 + rnd() * 0.8, color: vary(P.obsidian[1 + (i % 3)], rnd, 0.12), seg: lod ? 5 : 7, rings: lod ? 3 : 4, jit: 0.3, rot: [0, -(a) + 90, 0] });
+    const [cx, cz] = pos(R + 1.4, a);
+    addRock(vcol, rnd, {
+      x, z, rx: 3.4 + rnd() * 1.2, ry: 2.6 + rnd() * 1.8, rz: 2.7 + rnd() * 0.8, color: vary(P.obsidian[1 + (i % 3)], rnd, 0.14), seg: lod ? 5 : 7, rings: lod ? 3 : 4, jit: 0.34, rot: [0, -(a) + 90, 0],
+      colorFn: (c, n) => { const base = vary(P.obsidian[1 + (i % 3)], rnd, 0.1); return scalec(mixc(base, P.obsidianHi, clamp01(n[1] * 0.55 + 0.12) * 0.5), 0.72 + 0.5 * clamp01(n[1] * 0.5 + 0.5)); },
+    });
+    if (!lod) {
+      // leaning shatter plate against the cliff + purple-lit facet chip
+      const [sx, sz] = pos(R + 2.7, a + 4);
+      addBox(vcol, { center: [sx, 1.35, sz], size: [0.42, 2.6 + rnd() * 1.0, 1.3 + rnd() * 0.5], bevel: 0.09, color: (f) => (f.axis === 0 && f.s === 1 ? mixc(P.obsidian[2], P.obsidianHi, 0.35) : vary(P.obsidian[0], rnd, 0.12)), basis: eulerBasis([(hash3(i, 1, 2) - 0.5) * 26, -(a) + 90, (hash3(i, 3, 5) - 0.5) * 30]) });
+      if (hash3(i, 7, 2) > 0.55) {
+        const ga = a + 9; const [gx, gz] = pos(R + 2.5, ga);
+        addBox(glow, { center: [gx, 1.3, gz], size: [0.12, 1.8, 0.3], bevel: 0.02, color: mixc(P.lava, P.lavaHot, 0.4), basis: eulerBasis([0, 90 - ga, 18]) });
+      }
+      void cx; void cz;
+    }
   }
   const teethN = lod ? 10 : 18;
   for (let i = 0; i < teethN; i += 1) {
     const a = 112 + (i / (teethN - 1)) * (360 - 44) + (hash3(i, 1, 2) - 0.5) * 6;
-    const h = 9.5 + 7.5 * Math.pow(Math.abs(Math.sin(i * 1.37 + 0.6)), 1.4) + 4.5 * (i % 5 === 0 ? 1 : 0);
-    const leanOut = 0.12 + 0.1 * ((i * 7) % 3);
-    const [bx, bz] = pos(R + 1.3, a); const base = [bx, 0.5, bz];
-    const dir = [Math.cos(a * DEG) * leanOut + (hash3(i, 4, 1) - 0.5) * 0.08, 1, Math.sin(a * DEG) * leanOut + (hash3(i, 8, 3) - 0.5) * 0.08];
-    const tipA = vadd(base, vmul(vnorm(dir), h * 0.55));
-    addTaper(vcol, { a: base, b: tipA, r0: 2.5 + 0.5 * hash3(i, 2, 2), r1: 1.15, sides: 5, phase: i * 0.9, color: vary(P.obsidian[i % 3], rnd, 0.1), colorFn: (t) => vary(mixc(P.obsidian[0], P.obsidian[2], t), rnd, 0.12) });
-    const tipB = vadd(tipA, vmul(vnorm([dir[0] * 1.5 + (hash3(i, 5, 1) - 0.5) * 0.5, 1, dir[2] * 1.5 + (hash3(i, 6, 4) - 0.5) * 0.5]), h * 0.45));
-    addTaper(vcol, { a: tipA, b: tipB, r0: 1.15, r1: 0.04, sides: 5, phase: i * 0.9 + 0.4, color: mixc(P.obsidian[2], P.obsidianHi, 0.35), colorFn: (t) => mixc(P.obsidian[2], P.obsidianHi, 0.2 + 0.5 * t) });
-    // glowing seam strips on the inner face of some teeth + side shards
+    // wilder asymmetric heights: anchor every other tooth low and let peaks punch up to ~22 m
+    const hBase = 8.0 + 9.5 * Math.pow(Math.abs(Math.sin(i * 1.73 + 0.6)), 1.25);
+    const h = hBase + 5.0 * (i % 5 === 0 ? 1 : 0) + 2.2 * (hash3(i, 3, 7) - 0.5);
+    const leanOut = 0.08 + 0.17 * hash3(i, 7, 2);
+    const leanTan = (hash3(i, 9, 4) - 0.5) * 0.42;
+    const [bx, bz] = pos(R + 1.3 + (hash3(i, 2, 5) - 0.5) * 0.5, a); const base = [bx, 0.5, bz];
+    const tx = Math.cos(a * DEG), tz = Math.sin(a * DEG);
+    const rx = -tz, rz = tx;
+    const dir = [tx * leanOut + rx * leanTan, 1, tz * leanOut + rz * leanTan];
+    const r0 = 2.15 + 1.25 * hash3(i, 2, 2);
+    // 3-segment kinked obsidian tooth (base → mid → upper → tip) with asymmetric facets
+    const bend = (hash3(i, 4, 8) - 0.5) * 0.6;
+    const p1 = vadd(base, vmul(vnorm(dir), h * 0.36));
+    const p2 = vadd(p1, vmul(vnorm([dir[0] * 1.35 + rx * bend, 1, dir[2] * 1.35 + rz * bend]), h * 0.34));
+    const p3 = vadd(p2, vmul(vnorm([dir[0] * 1.2 - rx * bend * 0.8 + (hash3(i, 5, 1) - 0.5) * 0.5, 1, dir[2] * 1.2 - rz * bend * 0.8 + (hash3(i, 6, 4) - 0.5) * 0.5]), h * 0.3));
+    const teethCol = (t, k) => vary(mixc(mixc(P.obsidian[0], P.obsidian[1 + (i % 3)], clamp01(t * 1.6)), P.obsidianHi, clamp01((t - 0.45) * 1.25) * 0.55), rnd, 0.12);
+    addTaper(vcol, { a: base, b: p1, r0, r1: r0 * 0.66, sides: 5, phase: i * 0.9, color: vary(P.obsidian[i % 3], rnd, 0.1), colorFn: (t) => teethCol(t * 0.36, 0) });
+    addTaper(vcol, { a: p1, b: p2, r0: r0 * 0.66, r1: r0 * 0.3, sides: 5, phase: i * 0.9 + 0.35, color: mixc(P.obsidian[2], P.obsidianHi, 0.2), colorFn: (t) => teethCol(0.36 + t * 0.34, 1) });
+    addTaper(vcol, { a: p2, b: p3, r0: r0 * 0.3, r1: 0.04, sides: 5, phase: i * 0.9 + 0.65, color: mixc(P.obsidian[3], P.obsidianHi, 0.45), colorFn: (t) => teethCol(0.7 + t * 0.3, 2) });
     if (!lod) {
+      // edge highlight fins on the lit rim side + broken secondary tips at the shoulder
+      const finH = h * 0.28; const finA = vadd(base, vmul(vnorm(dir), h * 0.16));
+      addTaper(vcol, { a: vadd(finA, [rx * r0 * 0.62, 0, rz * r0 * 0.62]), b: vadd(finA, [rx * r0 * 0.95 + tx * 0.4, finH, rz * r0 * 0.95 + tz * 0.4]), r0: r0 * 0.42, r1: 0.05, sides: 4, color: mixc(P.obsidian[2], P.obsidianHi, 0.42) });
+      addTaper(vcol, { a: vadd(p1, [tx * r0 * 0.45, 0, tz * r0 * 0.45]), b: vadd(p1, [tx * r0 * 0.95 + (hash3(i, 1, 4) - 0.5) * 0.5, h * 0.36, tz * r0 * 0.95 + (hash3(i, 8, 2) - 0.5) * 0.5]), r0: r0 * 0.4, r1: 0.04, sides: 4, phase: 0.6, colorFn: (t) => mixc(P.obsidian[1], P.obsidianHi, 0.2 + 0.35 * t) });
+      // side shards around the base, deliberately uneven
       for (const s of [-1, 1]) {
-        const sa = a + s * 26; const [sx, sz] = pos(R + 1.0, sa); const sh = 4.5 + hash3(i, s + 2, 9) * 4;
-        addTaper(vcol, { a: [sx, 0.4, sz], b: [sx - Math.cos(sa * DEG) * 1.2, 0.5 + sh, sz - Math.sin(sa * DEG) * 1.2], r0: 1.25, r1: 0.05, sides: 4, color: vary(P.obsidian[2], rnd, 0.1) });
+        const sa = a + s * (18 + 12 * hash3(i, s + 2, 3)); const [sx, sz] = pos(R + 1.0, sa); const sh = 3.6 + hash3(i, s + 2, 9) * (s > 0 ? 5.5 : 3.0);
+        addTaper(vcol, { a: [sx, 0.4, sz], b: [sx - Math.cos(sa * DEG) * (0.8 + 0.8 * hash3(i, s, 5)), 0.5 + sh, sz - Math.sin(sa * DEG) * (0.8 + 0.8 * hash3(i, s, 5))], r0: 1.1 + 0.4 * hash3(i, s, 2), r1: 0.05, sides: 4, phase: i + s, color: vary(P.obsidian[1 + (i % 3)], rnd, 0.12), colorFn: (t) => mixc(P.obsidian[1], P.obsidianHi, 0.5 * t) });
       }
+      // glowing magma seam: inner face (facing arena centre), 2 chipped strips with hot taper
+      const [gx, gz] = pos(R + 0.35, a);
+      const gdir = vnorm([-tx * 0.86, 0.72, -tz * 0.86]);
+      addTaper(glow, { a: [gx, 0.9, gz], b: vadd([gx, 0.9, gz], vmul(gdir, h * 0.42)), r0: 0.44 + 0.12 * hash3(i, 4, 4), r1: 0.06, sides: 4, phase: i * 0.7, color: mixc(P.lava, P.lavaHot, 0.5) });
       if (i % 2 === 0) {
-        const [gx, gz] = pos(R + 0.1, a);
-        addTaper(glow, { a: [gx, 1.0, gz], b: [gx + dir[0] * h * 0.42, 1.0 + h * 0.42, gz + dir[2] * h * 0.42], r0: 0.34, r1: 0.05, sides: 4, color: mixc(P.lava, P.lavaHot, 0.4) });
+        const gb = vadd([gx, 0.9, gz], vmul(gdir, h * 0.2));
+        addTaper(glow, { a: vadd(gb, [tx * 0.5, -0.1, tz * 0.5]), b: vadd(gb, [tx * 1.1, h * 0.13, tz * 1.1]), r0: 0.2, r1: 0.03, sides: 4, color: mixc(P.lavaHot, hex('#ffe9a8'), 0.4) });
+      } else if (i % 4 === 1) {
+        // purple crystal shard cluster nested in the tooth base
+        addCrystal(vcol, { at: [bx - tx * r0 * 0.55, 0.7, bz - tz * r0 * 0.55], dir: vnorm([-tx * 0.5, 1, -tz * 0.5]), len: 3.2 + hash3(i, 2, 9) * 1.6, r: 0.42, sides: 5, colors: P.crystal, phase: i });
       }
     }
   }
@@ -616,7 +688,7 @@ export function buildLairDeadly(lod) {
     const gx = s * 5.9, gz = R + 2.2;
     addLathe(vcol, {
       x: gx, z: gz, profile: [[3.2, 0], [2.9, 0.8], [2.45, 4.5], [2.2, 8.5], [2.05, 12.4], [2.45, 12.8], [2.3, 13.4], [1.5, 13.9]],
-      sides: 8, phase: 22.5 * DEG, colFn: (t, u) => vary(mixc(P.obsidian[0], P.obsidian[2], 0.2 + 0.5 * t + 0.15 * Math.sin(u * 12.6 + t * 22)), rnd, 0.1), capTop: true, capBottom: false,
+      sides: 8, phase: 22.5 * DEG, colFn: (t, u) => vary(mixc(mixc(P.obsidian[0], P.obsidian[2], 0.15 + 0.6 * t + 0.18 * Math.sin(u * 12.6 + t * 22)), P.obsidianHi, 0.45 * Math.max(0, Math.sin(u * 6.28 + t * 7))), rnd, 0.1), capTop: true, capBottom: false,
     });
     for (const by of [2.8, 6.4, 10.2]) addRing(vcol, { x: gx, y: by, z: gz, R: 2.75 - by * 0.085, r: 0.2, sides: 10, tube: 5, color: vary(P.iron, rnd, 0.08) });
     // glowing collar seam (emissive ring)
@@ -626,35 +698,100 @@ export function buildLairDeadly(lod) {
     for (let k = 0; k < 4; k += 1) {
       if (lod && k > 1) break;
       const len = 2.6 - k * 0.42; const np = vadd(hp, vmul(hd, len));
-      addTaper(vcol, { a: hp, b: np, r0: 0.62 - k * 0.12, r1: Math.max(0.04, 0.5 - k * 0.13), sides: 6, color: vary(mixc(P.obsidian[2], P.boneDark, k * 0.16), rnd, 0.1), capStart: k === 0, capEnd: k === 0 });
+      addTaper(vcol, { a: hp, b: np, r0: 0.62 - k * 0.12, r1: Math.max(0.04, 0.5 - k * 0.13), sides: 6, color: vary(mixc(P.obsidian[3], P.bone, k * 0.2), rnd, 0.1), capStart: k === 0, capEnd: k === 0 });
       hp = np; hd = vnorm([hd[0] * 0.55 - s * 0.05, hd[1] + 0.62, hd[2]]);
     }
     // crown spikes + brazier on top
     for (let k = 0; k < (lod ? 3 : 5); k += 1) {
-      const ca = (k / 5) * 360 + 15;
-      addSpike(vcol, { at: [gx + Math.cos(ca * DEG) * 1.35, 13.25, gz + Math.sin(ca * DEG) * 1.35], dir: [Math.cos(ca * DEG) * 0.55, 1, Math.sin(ca * DEG) * 0.55], len: 2.4, r: 0.36, sides: 5, color: vary(P.obsidian[3], rnd, 0.1) });
+      const ca = (k / 4.5) * 360 + 15;
+      addSpike(vcol, { at: [gx + Math.cos(ca * DEG) * 1.35, 13.25, gz + Math.sin(ca * DEG) * 1.35], dir: [Math.cos(ca * DEG) * 0.55, 1, Math.sin(ca * DEG) * 0.55], len: 2.4, r: 0.36, sides: 5, color: vary(P.obsidian[3], rnd, 0.1), tipColor: P.obsidianHi });
     }
     addBrazier(vcol, glow, { x: gx, y: 13.9, z: gz, h: 0.15, r: 1.05, metal: P.iron, ember: P.lavaHot, legs: 0 });
-    if (!lod) addBanner(vcol, { x: gx + s * 2.9, y: 4.6, z: gz + 0.5, h: 5.8, faceDeg: 0, cloth: P.cloth, trim: P.iron, pole: P.iron, w: 1.4, clothLen: 3.0, gold: P.boneDark });
+    if (!lod) {
+      // fractured plinth blocks round the foot, corbel blocks under the crown, purple crystal fins
+      for (let k = 0; k < 4; k += 1) {
+        const ca = k * 90 + 22 + s * 10; const [fx, fz] = pos(2.95, ca);
+        addBox(vcol, { center: [gx + fx, 0.62, gz + fz], size: [1.25, 1.24, 0.86], bevel: 0.13, color: (f) => (f.axis === 1 && f.s === 1 ? mixc(P.obsidian[2], P.obsidianHi, 0.35) : vary(P.obsidian[1 + (k % 2)], rnd, 0.12)), basis: eulerBasis([(hash3(k, s, 1) - 0.5) * 14, 90 - ca, (hash3(k, s, 3) - 0.5) * 12]) });
+      }
+      for (let k = 0; k < 6; k += 1) {
+        const ca = k * 60 + 15; const [bx, bz] = pos(2.3, ca);
+        addBox(vcol, { center: [gx + bx, 12.55, gz + bz], size: [0.95, 0.62, 0.7], bevel: 0.1, color: vary(P.obsidian[2 + (k % 2)], rnd, 0.1), basis: eulerBasis([0, 90 - ca, s * 6]) });
+      }
+      // glowing magma veins running up the front (+Z) and inner faces
+      for (const [va, y0, y1, rr] of [[0, 1.0, 5.0, 0.16], [0, 5.6, 10.0, 0.13], [s > 0 ? -62 : 62, 1.4, 7.2, 0.11]]) {
+        const [vx, vz] = pos(2.62, va);
+        const dirV = vnorm([Math.cos((va + 90) * DEG) * 0.06, 1, Math.sin((va + 90) * DEG) * 0.06]);
+        addTaper(glow, { a: [gx + vx, y0, gz + vz], b: [gx + vx, y1, gz + vz], r0: rr, r1: 0.03, sides: 4, phase: s * 0.5, color: mixc(P.lava, P.lavaHot, 0.35), });
+        void dirV;
+      }
+      addRing(glow, { x: gx, y: 10.2, z: gz, R: 2.1, r: 0.07, sides: 10, tube: 4, color: mixc(P.lava, P.lavaHot, 0.45) });
+      // purple crystal fins jutting from the outer flank
+      for (let k = 0; k < 3; k += 1) {
+        const ca = (s > 0 ? 12 : 168) + (k - 1) * 26; const [fx, fz] = pos(2.75, ca);
+        addCrystal(vcol, { at: [gx + fx, 3.0 + k * 2.6, gz + fz], dir: vnorm([fx * 1.4, 0.9, fz * 1.4]), len: 3.0 - k * 0.35, r: 0.5, sides: 5, colors: P.crystal, phase: k + s });
+      }
+      addBanner(vcol, { x: gx + s * 2.9, y: 4.6, z: gz + 0.5, h: 5.8, faceDeg: 0, cloth: P.cloth, trim: P.iron, pole: P.iron, w: 1.4, clothLen: 3.0, gold: P.boneDark });
+    }
   }
-  // arch: two sloped obsidian beams meeting at a jagged keystone + hanging fangs
-  for (const s of [-1, 1]) addBeam(vcol, { from: [s * 5.4, 9.4, R + 2.2], to: [0, 11.6, R + 2.2], width: 1.5, height: 1.35, bevel: 0.16, color: vary(P.obsidian[2], rnd, 0.08) });
-  addBox(vcol, { center: [0, 11.9, R + 2.2], size: [2.0, 1.9, 1.9], bevel: 0.18, color: P.obsidian[3], basis: eulerBasis([0, 45, 0]) });
-  addSpike(vcol, { at: [0, 12.6, R + 2.2], dir: [0, 1, 0], len: 2.8, r: 0.5, sides: 6, color: mixc(P.obsidian[3], P.obsidianHi, 0.4), cap: false });
+  // arch: two sloped obsidian beams meeting at a jagged keystone + hanging fangs + purple-lit edge plates + glow seam
+  for (const s of [-1, 1]) {
+    addBeam(vcol, { from: [s * 5.4, 9.4, R + 2.2], to: [0, 11.6, R + 2.2], width: 1.5, height: 1.35, bevel: 0.16, color: vary(P.obsidian[2], rnd, 0.08) });
+    if (!lod) {
+      for (let k = 0; k < 3; k += 1) {
+        const t = 0.2 + k * 0.28; const ax = s * 5.4 * (1 - t), ay = 9.4 + 2.2 * t;
+        addBox(vcol, { center: [ax, ay + 0.72, R + 2.2], size: [1.5, 0.34, 1.72], bevel: 0.08, color: (f) => (f.axis === 1 && f.s === 1 ? mixc(P.obsidian[3], P.obsidianHi, 0.4) : P.obsidian[2]), basis: eulerBasis([0, 0, s * 39]) });
+      }
+      addTaper(glow, { a: [s * 4.9, 9.05, R + 2.2], b: [s * 0.4, 11.2, R + 2.2], r0: 0.12, r1: 0.07, sides: 4, color: mixc(P.lava, P.lavaHot, 0.4) });
+    }
+  }
+  addBox(vcol, { center: [0, 11.9, R + 2.2], size: [2.0, 1.9, 1.9], bevel: 0.18, color: (f) => (f.axis === 1 && f.s === 1 ? mixc(P.obsidian[3], P.obsidianHi, 0.45) : P.obsidian[3]), basis: eulerBasis([0, 45, 0]) });
+  if (!lod) {
+    addBox(glow, { center: [0, 11.75, R + 3.16], size: [0.3, 0.95, 0.08], bevel: 0.02, color: mixc(P.lava, P.lavaHot, 0.5), basis: eulerBasis([0, 0, 45]) });
+    addCrystal(vcol, { at: [0, 12.1, R + 1.35], dir: [0, 0.4, -1], len: 2.2, r: 0.42, sides: 5, colors: P.crystal, phase: 0.4 });
+    for (const s of [-1, 1]) addCrystal(vcol, { at: [s * 1.1, 11.2, R + 1.4], dir: [s * 0.5, -0.5, -0.7], len: 1.8, r: 0.32, sides: 5, colors: P.crystal, phase: s + 1 });
+  }
+  addSpike(vcol, { at: [0, 12.6, R + 2.2], dir: [0, 1, 0], len: 2.8, r: 0.5, sides: 6, color: mixc(P.obsidian[3], P.obsidianHi, 0.5), tipColor: hex('#c9b4ff'), cap: false });
   for (let k = -4; k <= 4; k += 1) {
     if (lod && k % 2 !== 0) continue;
-    addSpike(vcol, { at: [k * 1.08, 9.4 - Math.abs(k) * 0.22, R + 2.2], dir: [0, -1, 0], len: 1.5 + (k % 2 === 0 ? 0.7 : 0), r: 0.24, sides: 5, color: vary(P.boneDark, rnd, 0.12) });
+    addSpike(vcol, { at: [k * 1.08, 9.4 - Math.abs(k) * 0.22, R + 2.2], dir: [0, -1, 0], len: 1.5 + (k % 2 === 0 ? 0.7 : 0), r: 0.24, sides: 5, color: vary(k % 2 ? P.bone : P.boneDark, rnd, 0.12), tipColor: P.bone });
   }
 
   // CENTRAL BACK KEEP at (0, -11.2): stepped plinth + jagged obsidian throne spire + glowing rift core
   const kz = -11.2;
-  addLathe(vcol, { x: 0, z: kz, profile: [[7.0, 0], [6.8, 0.7], [6.2, 0.75], [6.0, 1.4], [5.2, 1.45], [4.9, 2.2], [4.2, 2.25]], sides: lod ? 6 : 8, phase: 22.5 * DEG, colFn: (t) => vary(mixc(P.obsidian[0], P.obsidian[1], t * 0.8), rnd, 0.1), capTop: true, capBottom: false });
-  // main spire (jagged rFn)
-  const jag = (p) => (p % 2 ? 0.12 : -0.08);
+  addLathe(vcol, { x: 0, z: kz, profile: [[7.0, 0], [6.8, 0.7], [6.2, 0.75], [6.0, 1.4], [5.2, 1.45], [4.9, 2.2], [4.2, 2.25]], sides: lod ? 6 : 8, phase: 22.5 * DEG, colFn: (t, u) => vary(mixc(mixc(P.obsidian[0], P.obsidian[1], t * 0.8), P.obsidian[2], 0.5 * Math.max(0, Math.sin(u * 18.8 + t * 9))), rnd, 0.1), capTop: true, capBottom: false });
+  if (!lod) {
+    // glowing rune cracks in the plinth risers + purple crystal clusters on the middle tier
+    for (const [ra, ry, rl] of [[90, 0.72, 2.4], [90, 1.42, 2.0], [40, 0.72, 1.6], [140, 0.72, 1.6]]) {
+      const [rx, rz] = pos(6.45, ra);
+      addBox(glow, { center: [rx, ry, kz + rz - 0.55], size: [rl, 0.09, 0.12], bevel: 0.02, color: mixc(P.lava, P.lavaHot, 0.45), basis: eulerBasis([0, 90 - ra, 0]) });
+    }
+    for (let k = 0; k < 6; k += 1) {
+      const ca = k * 60 + 18; const [cx, cz] = pos(5.55, ca);
+      addCrystal(vcol, { at: [cx, 1.55, kz + cz], dir: vnorm([cx * 0.5, 1, cz * 0.5]), len: 2.4 + (k % 3) * 0.9, r: 0.46, sides: 5, colors: P.crystal, phase: k });
+    }
+  }
+  // main spire (jagged rFn, stronger purple ridge highlights) + glowing fissure veins
+  const jag = (p) => (p % 2 ? 0.14 : -0.1);
   addLathe(vcol, {
     x: 0, z: kz, y: 2.2, profile: [[3.3, 0], [2.9, 3.0], [2.5, 6.2], [2.1, 9.6], [1.55, 13.4], [1.0, 16.5], [0.45, 18.8], [0.02, 21.0]],
-    sides: 7, phase: 0.3, rFn: jag, colFn: (t, u) => vary(mixc(P.obsidian[0], P.obsidian[2], 0.25 + 0.6 * t + 0.18 * Math.sin(u * 6.28 * 2 + t * 15)), rnd, 0.1), capTop: false, capBottom: false,
+    sides: 7, phase: 0.3, rFn: jag, colFn: (t, u) => vary(mixc(mixc(P.obsidian[0], P.obsidian[2], 0.2 + 0.65 * t + 0.15 * Math.sin(u * 6.28 * 2 + t * 15)), P.obsidianHi, 0.5 * Math.max(0, Math.sin(u * 6.28 + t * 5))), rnd, 0.1), capTop: false, capBottom: false,
   });
+  if (!lod) {
+    // ribbed obsidian fins hugging the spire + jagged crown shards + glow fissures up the front
+    for (let k = 0; k < 5; k += 1) {
+      const a = k * 72 + 28; const [ux, uz] = [Math.cos(a * DEG), Math.sin(a * DEG)];
+      const rA = 3.15, rB = 1.75, yA = 2.7, yB = 12.8 + (k % 2) * 1.4;
+      addTaper(vcol, { a: [ux * rA, yA, kz + uz * rA], b: [ux * rB * 0.82, yB, kz + uz * rB * 0.82], r0: 0.62, r1: 0.12, sides: 4, phase: k * 0.7, colorFn: (t) => mixc(P.obsidian[1], P.obsidianHi, 0.15 + 0.55 * t) });
+      addTaper(glow, { a: [ux * rA * 0.96, 2.9, kz + uz * rA * 0.96], b: [ux * rB * 0.86, yB - 1.2, kz + uz * rB * 0.86], r0: 0.14, r1: 0.03, sides: 4, color: mixc(P.lava, P.lavaHot, 0.4) });
+    }
+    for (let k = 0; k < 5; k += 1) {
+      const a = k * 72 + 12; const [ux, uz] = [Math.cos(a * DEG), Math.sin(a * DEG)];
+      addTaper(vcol, { a: [ux * 0.55, 17.6 + (k % 2) * 1.2, kz + uz * 0.55], b: [ux * (1.4 + (k % 3) * 0.5), 21.4 + (k % 2) * 1.6, kz + uz * (1.4 + (k % 3) * 0.5)], r0: 0.46, r1: 0.03, sides: 4, phase: k, colorFn: (t) => mixc(P.obsidian[2], P.obsidianHi, 0.3 + 0.6 * t) });
+    }
+    for (const [bx, by, blen, byaw] of [[0, 5.0, 4.2, 0], [-0.3, 9.6, 3.6, 8], [0.2, 13.8, 3.0, -6]]) {
+      addTaper(glow, { a: [bx - 0.1, by, kz + 2.9 - (by - 5) * 0.045], b: [bx + 0.14, by + blen, kz + 2.55 - (by - 5) * 0.045], r0: 0.24, r1: 0.04, sides: 4, color: mixc(P.lava, P.lavaHot, 0.4 + 0.05 * by), phase: byaw });
+    }
+  }
   // flanking horn blades (4 big + 4 small)
   for (let k = 0; k < 4; k += 1) {
     const a = k * 90 + 45; const [ox, oz] = pos(3.4, a); const dir = [Math.cos(a * DEG) * 0.36, 1, Math.sin(a * DEG) * 0.36];
@@ -670,21 +807,32 @@ export function buildLairDeadly(lod) {
     addTaper(vcol, { a: [sx, 1.4, kz + sz], b: [sx * 0.86, 1.4 + h, kz + sz * 0.86], r0: 0.55, r1: 0.05, sides: 5, phase: k, color: vary(P.obsidian[2], rnd, 0.12) });
   }
 
-  // 4 chain pillars around the arena (radius 10.4) with iron collars and sagging broken chains
+  // 4 chain pillars around the arena (radius 10.4) with iron collars, glow ring, and sagging beaded chains
   const pilA = [42, 138, 222, 318];
   pilA.forEach((a, i) => {
     const [x, z] = pos(10.4, a); const h = 5.8 + (i % 2) * 0.9;
-    addLathe(vcol, { x, z, profile: [[1.05, 0], [0.9, 0.5], [0.8, h * 0.6], [0.62, h], [0.3, h + 0.9], [0.02, h + 1.7]], sides: 6, phase: a * DEG, colFn: (t) => vary(mixc(P.obsidian[0], P.obsidian[2], t * 0.75), rnd, 0.1), capTop: false, capBottom: false });
+    addLathe(vcol, { x, z, profile: [[1.05, 0], [0.9, 0.5], [0.8, h * 0.6], [0.62, h], [0.3, h + 0.9], [0.02, h + 1.7]], sides: 6, phase: a * DEG, colFn: (t, u) => vary(mixc(mixc(P.obsidian[0], P.obsidian[2], t * 0.75), P.obsidianHi, 0.45 * Math.max(0, Math.sin(u * 6.28 + t * 9))), rnd, 0.1), capTop: false, capBottom: false });
     addRing(vcol, { x, y: h * 0.72, z, R: 0.74, r: 0.13, sides: 8, tube: 4, color: P.ironHi });
+    addRing(glow, { x, y: h * 0.72 + 0.24, z, R: 0.7, r: 0.06, sides: 8, tube: 4, color: mixc(P.lava, P.lavaHot, 0.35) });
     addRing(vcol, { x, y: 0.6, z, R: 0.94, r: 0.15, sides: 8, tube: 4, color: P.iron });
     if (!lod) {
-      // chain: 2 catenary tubes from pillar top to two anchor posts nearby
+      // chain: 2 catenary tubes with faceted link beads from pillar top to two anchor posts nearby
       for (const s of [-1, 1]) {
         const aa = a + s * 28; const [ax, az] = pos(13.6, aa);
-        addBox(vcol, { center: [ax, 0.55, az], size: [0.5, 1.1, 0.5], bevel: 0.08, color: P.iron });
+        addBox(vcol, { center: [ax, 0.55, az], size: [0.66, 1.1, 0.66], bevel: 0.1, color: P.iron });
+        addSpike(vcol, { at: [ax, 1.05, az], dir: [0, 1, 0], len: 0.55, r: 0.26, sides: 5, color: P.ironHi });
         const p0 = [x + Math.cos(a * DEG) * 0.6, h * 0.86, z + Math.sin(a * DEG) * 0.6];
         const p1 = [ax, 1.0, az]; const mid = [(p0[0] + p1[0]) / 2, Math.min(p0[1], p1[1]) - 1.2, (p0[2] + p1[2]) / 2];
-        addTube(vcol, { points: [p0, vlerp(p0, mid, 0.5), mid, vlerp(mid, p1, 0.5), p1].map((p, idx) => [p[0], idx === 2 ? p[1] + 1.1 : p[1], p[2]]), radii: 0.09, sides: 5, color: vary(P.iron, rnd, 0.1), colorFn: (l) => vary(P.ironHi, rnd, 0.15) });
+        const cp = [p0, vlerp(p0, mid, 0.5), mid, vlerp(mid, p1, 0.5), p1].map((p, idx) => [p[0], idx === 2 ? p[1] + 1.1 : p[1], p[2]]);
+        addTube(vcol, { points: cp, radii: 0.13, sides: 5, color: vary(P.iron, rnd, 0.1), colorFn: (l) => vary(l % 2 ? P.ironHi : P.iron, rnd, 0.12) });
+        // link beads along the catenary (diamond crystals in iron tones)
+        for (let k = 1; k < 10; k += 1) {
+          const t = k / 10; const u = 1 - t;
+          const q = [0, 1, 2].map((d) => u * u * cp[0][d] + 2 * u * t * cp[2][d] + t * t * cp[4][d]);
+          const q2 = [0, 1, 2].map((d) => (1 - (t + 0.01)) ** 2 * cp[0][d] + 2 * (1 - (t + 0.01)) * (t + 0.01) * cp[2][d] + (t + 0.01) ** 2 * cp[4][d]);
+          const tan = vnorm(vsub(q2, q));
+          addCrystal(vcol, { at: vsub(q, vmul(tan, 0.22)), dir: tan, len: 0.44, r: 0.17, sides: 4, taper: 0.5, colors: k % 2 ? [P.iron, P.iron, P.ironHi, P.ironHi] : [P.iron, P.ironHi, mixc(P.ironHi, P.obsidianHi, 0.4), P.obsidianHi], phase: k * 0.4 });
+        }
       }
     }
   });
