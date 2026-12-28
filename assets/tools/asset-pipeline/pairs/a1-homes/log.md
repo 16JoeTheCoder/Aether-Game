@@ -78,3 +78,84 @@ under_construction states; all LOD1 GLBs.
 - No gameplay scripts, no catalog/warmup/shared-file edits, nothing written to `gate/` or
   `fresh untouched assets/`. Only Pair A folders + `assets/models/pairs/a1-homes/` +
   `aether/assets/models/pairs/a1-homes/` were written.
+
+---
+
+## Round 2 — Qwen visual pass (preserved in `6f1c8c6`, lead review `cfe68ad`)
+
+Palette/shape pass over all six houses: roofs re-graded to weathered red-brown (roof orange
+removed), moss restyled, side/back window frames recessed, porch/lean-to fascia + wall ledger,
+farmhouse valley flashing, destroyed stubs sooted, 48 state+LOD1 renders rendered. Validator
+576/576 PASS. Lead review (`LEAD_REVIEW.md`): cottage intact PASS with minor green roof streaks;
+all destroyed states FAIL — collapsed remnant still read as tall flat vertical triangular sails
+around the perimeter, rubble read as bright white/grey "popcorn" with no soot/size grading.
+Rework order handed to DeepSeek W1 (round 3 below).
+
+## Round 3 — DeepSeek W1 execution of LEAD_REVIEW (`homes_lib.mjs` shape/material steps only)
+
+Commands (worktree root, branch `pass1/a1-homes`):
+`node assets/tools/asset-pipeline/pairs/a1-homes/build_houses.mjs` → `godot --headless --path aether --import`
+→ `node assets/tools/asset-pipeline/pairs/a1-homes/validate_homes.mjs` →
+`node assets/tools/asset-pipeline/verify-glb.mjs --profile vcol aether/assets/models/pairs/a1-homes` →
+48 renders (`--camera quad --vcol`, LOD0+LOD1) + 6 continuity strips (`ffmpeg` side-by-side).
+
+What changed (see `QWEN_NOTES.md` Appendix R3 for full detail):
+- Destroyed vertical triangle sails removed: old kit-roof remnant deleted; new `addCollapsedRoof()`
+  builds large tiled roof planes leaning 20–45° (high edge on surviving back-left wall stub top,
+  low edge 0.17–0.24 m off ground on rubble), tile-side up in weathered roof grade + charred
+  underside/sides, jagged broken cells, attached charred rafters + purlin; secondary smaller plane
+  on the rubble mound; support rubble piles. Wall panels are now clipped geometrically along the
+  same `stubH` height field (field/surviving-corner/blockers untouched) so stubs have ragged broken
+  tops instead of full-height triangular wall sails. Fallen door now lies flat in front of threshold.
+- `addRubblePile()` rewritten: angular graded stones (large chunks → medium blocks → small chips),
+  grey mid-tones + soot darkening, optional `grade` (destroyed `gradeC`: soot near the same
+  hole/breach epicentres, ash flecks) and `ash` scorched-earth polygon; tiles/ground lifted to
+  remove ground-plane z-fighting; removed round "popcorn" blobs.
+- `makeTint()`: green/teal tile streaks map to roofGrade/roofTileDark (never moss); yellow streaks
+  to roofTile/grade; roof desat 0.8 + deeper 0.55 scale. Destroyed TINT darker charred stubs/plinth.
+
+### Validation / contract
+
+| Step | Result |
+| :--- | :--- |
+| `build_houses.mjs` | all 6 houses × 4 states built; all LOD0 ≤ 15 000; every LOD1 < LOD0 |
+| `validate_homes.mjs` | **PASS 576/576 checks, 0 failed** |
+| `verify-glb.mjs --profile vcol aether/assets/models/pairs/a1-homes` | **48/48 contracted GLBs PASS** (single primitive, COLOR_0, white factor, roughness 0.8, no textures) |
+| `verify-png.mjs` renders | 49 state/LOD1 quad PNGs + 6 continuity strips VALID (50 incl. 2 legacy spot renders) |
+
+| house | under_construction | intact | damaged | destroyed | LOD1 (u/i/d/x) | centre spread |
+| :--- | ---: | ---: | ---: | ---: | :--- | ---: |
+| house_cottage_small | 8700 | 12169 | 11996 | 7926 | 2531 / 4615 / 5578 / 2718 | 0.456 m |
+| house_longhouse | 8903 | 11946 | 11790 | 7236 | 2758 / 5697 / 6705 / 2532 | 0.476 m |
+| house_townhouse | 7388 | 12899 | 12959 | 7060 | 2248 / 6330 / 7442 / 2522 | 0.646 m |
+| house_farmhouse_l | 12618 | 14940 | 14780 | 12227 | 3977 / 9864 / 10380 / 3296 | 0.644 m |
+| house_gabled_town | 8934 | 14885 | 14478 | 8220 | 2866 / 7587 / 8622 / 2811 | 0.645 m |
+| house_timber_hall | 9268 | 14869 | 14233 | 8830 | 2963 / 7963 / 9005 / 2831 | 0.295 m |
+
+### Render inspection — all 48 state/LOD1 PNGs opened, PASS/FAIL
+
+| asset | under | intact | damaged | destroyed | LOD1 quads | verdict |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| house_cottage_small | PASS | PASS — green side streaks gone, weathered brown roof | PASS — hole/breach/ajar door/soot | PASS — no sails; leaning tiled plane + ash patch + graded rubble | PASS (silhouette + muted dark roof) | **PASS** |
+| house_longhouse | PASS | PASS | PASS | PASS — collapsed planes lean onto rubble, no vertical triangles | PASS | **PASS** |
+| house_townhouse | PASS | PASS | PASS | PASS — tiled slab leaning across ruin, sooty graded rubble | PASS | **PASS** |
+| house_farmhouse_l | PASS | PASS — olive roof by palette | PASS | PASS — both blocks ruined, slabs lean, rubble graded | PASS | **PASS** |
+| house_gabled_town | PASS | PASS | PASS | PASS — red-brown collapsed slab, no sails | PASS | **PASS** |
+| house_timber_hall | PASS | PASS | PASS | PASS — big tiled plane + secondary on mound, soot around chimney | PASS | **PASS** |
+
+### State-continuity audit (side-by-side strips, L→R: under → intact → damaged → destroyed)
+
+Strips saved as `renders/<id>_continuity_strip.png` (4 quads side by side, 2560×400) and opened.
+
+| house | continuity | evidence |
+| :--- | :--- | :--- |
+| house_cottage_small | **PASS** | same 4×4 footprint/pivot; door/gable/chimney stay fixed; roof hole right-rear → collapsed planes fall front-right, back-left stubs survive; scorch centres shared hole/breach |
+| house_longhouse | **PASS** | same 4×8 footprint; two chimneys; hole rear-right + right bay1 breach → front-right ruin, left/rear stub tall; planes lean from rear-left toward front-right |
+| house_townhouse | **PASS** | 2-storey shell intact → upper right-rear hole + right bay0 breach → ground ruin with chimney stump at back-left, slab falling front-right; no upper floor remains |
+| house_farmhouse_l | **PASS** | L footprint persists through all states (main + wing at offset 5,2); hole main rear-right + back bay1 breach → main and wing each keep back-left stubs with own collapsed planes; lean-to zone preserved |
+| house_gabled_town | **PASS** | 6×10 shell; hole right-rear + right bay3 breach → right/front collapse, back-left stub; ridge cresting gone with roof; plane leans to front-right |
+| house_timber_hall | **PASS** | 8×10 hall; hole right-rear + right bay2 breach → huge front-right ruin, chimney stump back-left; big plane from rear wall + lower plane on mound; banner pole remains charred |
+
+Remaining weaknesses logged in `QWEN_NOTES.md` (LOD1 roofs slightly lighter/pinker from gltfpack
+colour averaging; destroyed wall stubs still broad panels due to frozen height field; farmhouse
+roof olive by palette). Round-3 tree committed + pushed per asset.

@@ -154,19 +154,19 @@ export function makeTint(scorch = null) {
   return (col, mat, c) => {
     let out = col;
     if (mat === 'MI_RoundTiles') {
-      // kill green moss stripes AND yellow/teal sun-streaks in the pack tile texture
-      const green = out[1] > out[0] * 0.8 && out[1] > out[2] * 1.12;
+      // kill green moss / teal / yellow sun-streaks in the pack tile texture (grade them into the weathered roof, never green)
+      const green = out[1] > out[0] * 0.78 && out[1] > out[2] * 1.08;
       const teal = out[2] > out[0] * 1.02 && out[1] > out[0] * 0.78;
       const yellow = out[0] > out[2] * 1.8 && out[1] > out[2] * 1.5 && out[1] > out[0] * 0.62;
-      if (green || teal) out = mixc(P.moss, P.roofTileDark, 0.6);
-      else if (yellow) out = mixc(P.roofTile, P.roofTileDark, 0.4);
+      if (green || teal) out = mixc(P.roofGrade, P.roofTileDark, 0.62);
+      else if (yellow) out = mixc(P.roofTile, P.roofGrade, 0.55);
       else {
         // weathered red-brown: desaturate the hot orange, pull to palette, DEEPEN so the warm
         // studio key reads it as dark weathered brown rather than light salmon
-        out = desat(out, 0.75);
+        out = desat(out, 0.8);
         out = mixc(out, P.roofTile, 0.68);
-        out = mixc(out, P.roofGrade, 0.46);
-        out = scalec(out, 0.62);
+        out = mixc(out, P.roofGrade, 0.48);
+        out = scalec(out, 0.55);
       }
       // 3-tone painterly tile variation + ridge sun-bleach / eave grime
       out = mottle(out, P.roofTileDark, mixc(P.roofTile, hex('#8a7458'), 0.4), c[0] * 1.6, c[1] * 1.6, c[2] * 1.6, 0.6);
@@ -491,28 +491,159 @@ export function addPot(mesh, rnd, x, z, s = 1, col = P.clay) {
   addLathe(mesh, { x, y: 0, z, sides: 8, profile: [[0.09 * s, 0], [0.14 * s, 0.1 * s], [0.17 * s, 0.22 * s], [0.14 * s, 0.28 * s], [0.11 * s, 0.29 * s], [0.10 * s, 0.24 * s]], colFn: (b, i) => (b < 0 ? scalec(c, 0.5) : i % 2 ? c : scalec(c, 0.88)) });
 }
 
-export function addRubblePile(mesh, rnd, { cx, cz, rx, rz, count, yMax = 0.9, big = 0.36, small = 0.12, darken = 0.3, tiles = 0 }) {
-  if (LOD1) { count = Math.ceil(count * 0.45); tiles = Math.ceil(tiles * 0.5); }
+export function addRubblePile(mesh, rnd, { cx, cz, rx, rz, count, yMax = 0.9, big = 0.36, small = 0.12, darken = 0.3, tiles = 0, grade = null, ash = false }) {
+  if (LOD1) { count = Math.ceil(count * 0.46); tiles = Math.ceil(tiles * 0.5); }
+  const applyG = (c, p) => clampc(grade ? grade(c, p) : c);
+  if (ash && !LOD1) {
+    // scorched-earth / ash patch under the pile, lifted just above the ground plane (no z-fighting)
+    const n = 12, ring = [];
+    for (let i = 0; i < n; i += 1) {
+      const a = (i / n) * Math.PI * 2;
+      const rr = 0.8 + 0.28 * hash3(i * 1.7 + 3, cx * 0.7, cz * 0.7);
+      ring.push([cx + Math.cos(a) * rx * 1.12 * rr, 0.014, cz + Math.sin(a) * rz * 1.12 * rr]);
+    }
+    const c0 = applyG(mixc(P.charMid, P.soot, 0.55), [cx, 0, cz]);
+    for (let i = 0; i < n; i += 1) {
+      const p = ring[i], q = ring[(i + 1) % n];
+      const ci = applyG(mixc(mixc(P.charMid, P.soot, 0.45), P.ash, 0.25 + 0.35 * hash3(i * 3.1, 2.2, 1.1)), [p[0], 0, p[2]]);
+      mesh.tri([cx, 0.014, cz], q, p, [c0, ci, ci]);
+    }
+  }
   for (let i = 0; i < count; i += 1) {
     const a = rnd() * Math.PI * 2, rr = Math.sqrt(rnd());
     const x = cx + Math.cos(a) * rx * rr, z = cz + Math.sin(a) * rz * rr;
     const mound = Math.max(0.0, 1 - rr) * yMax;
-    const s = small + rnd() * (big - small) * (0.55 + 0.45 * (1 - rr));
-    const y = mound * 0.55 + s * 0.35;
-    if (rnd() < 0.62) {
-      addStone(mesh, rnd, { center: [x, y, z], size: [s * (0.8 + rnd() * 0.5), s * (0.55 + rnd() * 0.35), s * (0.7 + rnd() * 0.5)], rotY: rnd() * 180, tiltX: (rnd() - 0.5) * 30, tiltZ: (rnd() - 0.5) * 30, darken });
-    } else {
-      const c = mixc(vary(rnd() < 0.5 ? P.stone[0] : P.stone[2], rnd, 0.1), P.char, darken * 0.6);
-      addBlob(mesh, { center: [x, y, z], radii: [s * 0.62, s * 0.4, s * 0.55], seg: 7, rings: 4, rot: [rnd() * 40, rnd() * 180, rnd() * 40], color: c, colorFn: (p, n) => scalec(c, 0.8 + 0.3 * clamp01(n[1] * 0.5 + 0.5)), jitter: () => 0.82 + rnd() * 0.34 });
+    // size gradation: a few large chunks, medium blocks, many small chips toward the rim
+    const roll = rnd();
+    const base = roll > 0.8 ? big * (0.95 + rnd() * 0.3) : roll > 0.38 ? big * (0.52 + rnd() * 0.36) : small + rnd() * Math.max(0.02, big * 0.32 - small) * 0.75;
+    const s = Math.max(0.075, base * (0.62 + 0.38 * (1 - rr)));
+    const y = 0.035 + mound * 0.5 + s * 0.36;
+    // graded grey stone (darker base; soot darkening feeds off `darken`, then optional grade())
+    const pr = rnd();
+    let col = pr < 0.42 ? P.stone[1] : pr < 0.72 ? P.stone[3] : pr < 0.9 ? P.stone[4] : P.stone[2];
+    col = mixc(col, P.stoneDark, 0.22 + 0.28 * rnd());
+    if (rnd() < darken * 0.3) col = mixc(col, P.char, 0.35);
+    col = applyG(col, [x, y, z]);
+    addStone(mesh, rnd, {
+      center: [x, y, z], size: [s * (0.82 + rnd() * 0.5), s * (0.46 + rnd() * 0.36), s * (0.7 + rnd() * 0.5)],
+      color: col, darken: 0, rotY: rnd() * 180, tiltX: (rnd() - 0.5) * 34, tiltZ: (rnd() - 0.5) * 34,
+      bevel: s > 0.17 ? 0.022 : 0,
+    });
+    if (!LOD1 && i < count * 0.26) {
+      // small angular chips beside the larger blocks
+      const cs = Math.max(0.055, small * (0.5 + rnd() * 0.55));
+      const ca = rnd() * Math.PI * 2, cr = 0.14 + rnd() * 0.38;
+      const chipC = [x + Math.cos(ca) * cr, 0.03 + cs * 0.28, z + Math.sin(ca) * cr];
+      addStone(mesh, rnd, {
+        center: chipC, size: [cs * (0.95 + rnd() * 0.5), cs * (0.5 + rnd() * 0.3), cs * (0.8 + rnd() * 0.45)],
+        color: applyG(mixc(P.stone[4], P.char, 0.28 + 0.24 * rnd()), chipC), darken: 0,
+        rotY: rnd() * 180, tiltX: (rnd() - 0.5) * 42, tiltZ: (rnd() - 0.5) * 42, bevel: 0,
+      });
     }
-    void x; void z;
   }
   for (let i = 0; i < tiles; i += 1) {
     const a = rnd() * Math.PI * 2, rr = Math.sqrt(rnd());
-    const x = cx + Math.cos(a) * rx * 1.15 * rr, z = cz + Math.sin(a) * rz * 1.15 * rr;
-    const c = vary(rnd() < 0.4 ? P.roofTileDark : P.roofGrade, rnd, 0.12);
-    addBox(mesh, { center: [x, 0.05 + rnd() * 0.08, z], size: [0.2 + rnd() * 0.08, 0.07, 0.24 + rnd() * 0.08], bevel: 0.028, color: mixc(c, P.soot, rnd() * 0.45), basis: eulerBasis([(rnd() - 0.5) * 40, rnd() * 180, (rnd() - 0.5) * 40]) });
+    const x = cx + Math.cos(a) * rx * 1.12 * rr, z = cz + Math.sin(a) * rz * 1.12 * rr;
+    const ty = 0.085 + rnd() * 0.075;
+    let c = mixc(vary(rnd() < 0.45 ? P.roofTileDark : P.roofGrade, rnd, 0.12), P.roofTile, rnd() * 0.28);
+    c = mixc(c, P.soot, 0.18 + rnd() * 0.34);
+    addBox(mesh, {
+      center: [x, ty, z], size: [0.2 + rnd() * 0.09, 0.065, 0.24 + rnd() * 0.09], bevel: 0.026,
+      color: applyG(c, [x, ty, z]), edgeColor: applyG(mixc(c, P.char, 0.42), [x, ty, z]),
+      basis: eulerBasis([(rnd() - 0.5) * 34, rnd() * 180, (rnd() - 0.5) * 34]),
+    });
   }
+}
+
+/**
+ * Collapsed roof plane: a broken slab of tiled roof leaning down from a high-edge contact point `high`
+ * (resting on a surviving wall stub / rubble) along horizontal direction (dx,dz), tile-side up with the
+ * weathered roof grade, charred underside and jagged broken edges, plus a few charred rafters still
+ * attached underneath. Slope is clamped to 20-45 deg from horizontal. Nothing vertical, nothing floating.
+ */
+export function addCollapsedRoof(mesh, rnd, {
+  high, dx, dz, len = 2.6, wid = 1.9, lowY = 0.20, grade = null, rows = 4, cols = 3, rafters = 3, jag = 0.34,
+}) {
+  const hl = Math.hypot(dx, dz) || 1;
+  const d = [dx / hl, dz / hl];
+  const w = [-d[1], d[0]];
+  const rise = Math.max(0.05, high[1] - lowY);
+  const slope = Math.max(0.34, Math.min(0.76, Math.asin(Math.max(0, Math.min(0.99, rise / len))))); // 19.5..43.5 deg
+  const cS = Math.cos(slope), sS = Math.sin(slope);
+  const eX = [d[0] * cS, -sS, d[1] * cS];
+  const eN = [d[0] * sS, cS, d[1] * sS];
+  const eZ = [w[0], 0, w[1]];
+  const at = (u, v, h) => [high[0] + eX[0] * u + eZ[0] * v + eN[0] * h, high[1] + eX[1] * u + eZ[1] * v + eN[1] * h, high[2] + eX[2] * u + eZ[2] * v + eN[2] * h];
+  const applyG = (c, p) => clampc(grade ? grade(c, p) : c);
+  const thickness = 0.15;
+  const shadeTile = (r, c, u, v) => {
+    const t = hash3(r * 2.7 + 1.3, c * 4.1 + 5.2, len * 3.3 + wid);
+    let out = mixc(P.roofTile, P.roofGrade, 0.22 + 0.4 * hash3(u * 1.9, v * 1.7, r * 2.1));
+    out = mixc(out, P.roofTileDark, clamp01((0.45 - hash3(u * 3.7 + 2, v * 3.1, c * 1.9)) * 2.4) * 0.6);
+    out = mixc(out, mixc(P.roofTile, hex('#8a7458'), 0.45), clamp01((hash3(u * 5.1, v * 4.7 + 3, r) - 0.72) * 3) * 0.32);
+    out = mixc(out, P.soot, clamp01(t * 0.42 + 0.08 * r) * 0.42);
+    return applyG(scalec(out, 0.94 + 0.2 * hash3(u * 2.3, v * 2.9, c * 3.1)), at(u, v, thickness));
+  };
+  const shadeChar = (u, v) => {
+    const n = hash3(u * 4.1, v * 3.7, 2.2);
+    let out = mixc(P.char, P.charMid, 0.2 + 0.45 * n);
+    out = mixc(out, P.soot, 0.25 + 0.35 * hash3(u * 6.3, v * 2.1, 7.7));
+    return applyG(out, at(u, v, -thickness * 0.5));
+  };
+  // ragged cell grid: tile-topped blocks, charred sides/underside, broken missing corners
+  const uStep = len / rows, vStep = wid / cols;
+  for (let r = 0; r < rows; r += 1) {
+    for (let c = 0; c < cols; c += 1) {
+      const cu0 = r * uStep, cv0 = -wid / 2 + c * vStep;
+      let u0 = cu0, u1 = cu0 + uStep, v0 = cv0, v1 = cv0 + vStep;
+      const edgeU = cu0 < 1e-4 || r === rows - 1, edgeV = c === 0 || c === cols - 1;
+      if (!edgeU && !edgeV && hash3(r * 5.3 + 1, c * 7.1 + 2, 9.2) < 0.1) continue; // occasional hole in the broken slab
+      if (r === rows - 1 && hash3(c * 9.7 + 3, 4.4, 1.9) < 0.22 && cols > 1) continue; // ragged low edge
+      if (r === 0 && hash3(c * 6.1 + 7, 2.8, 5.4) < 0.14 && cols > 1) continue; // ragged high edge
+      if (edgeU) {
+        const tr = jag * uStep * hash3(c * 8.3 + r, 3.1, 2.4);
+        if (r === 0) u0 += tr; else u1 -= tr;
+      }
+      if (edgeV) {
+        const tr = jag * vStep * hash3(r * 6.7 + c, 5.5, 8.1);
+        if (c === 0) v0 += tr; else v1 -= tr;
+      }
+      if (u1 - u0 < 0.06 || v1 - v0 < 0.06) continue;
+      const uc = (u0 + u1) / 2, vc = (v0 + v1) / 2;
+      const tiltH = thickness * 0.5 + 0.018 * hash3(r * 3.3, c * 4.4, 1.1);
+      const topC = shadeTile(r, c, uc, vc);
+      const sideC = shadeChar(uc, vc);
+      addBox(mesh, {
+        center: at(uc, vc, tiltH), size: [u1 - u0 + (r < rows - 1 ? 0.035 : 0), thickness, v1 - v0 + 0.012],
+        bevel: LOD1 ? 0 : 0.022, basis: [eX, eN, eZ],
+        color: ({ axis, s }) => (axis === 1 && s > 0 ? topC : sideC),
+        edgeColor: (base, mode) => mixc(base, P.char, mode === 'corner' ? 0.55 : 0.4),
+      });
+    }
+  }
+  // charred rafters still attached under the slab (protruding broken ends at the low edge)
+  if (rafters > 0) {
+    for (let k = 0; k < rafters; k += 1) {
+      const v = wid * (-0.34 + (0.68 * k) / Math.max(1, rafters - 1)) + (hash3(k * 3.1, len, wid) - 0.5) * 0.16;
+      const uA = 0.08 + hash3(k * 4.7, 1.2, 3.3) * 0.12;
+      const uB = len + 0.1 + hash3(k * 6.1, 2.4, 5.6) * 0.16;
+      const hB = -(thickness * 0.5 + 0.06);
+      const cA = shadeChar(0.2, v), cB = shadeChar(len, v);
+      addBeam(mesh, {
+        from: at(uA, v, hB), to: at(uB, v, hB), width: 0.085, height: 0.115, bevel: LOD1 ? 0 : 0.018,
+        color: mixc(cA, cB, 0.5), up: eN,
+      });
+    }
+    if (!LOD1 && rafters >= 2) {
+      // cross purlin under the rafters
+      const up = len * 0.44;
+      addBeam(mesh, {
+        from: at(up, -wid * 0.42, -(thickness * 0.5 + 0.14)), to: at(up, wid * 0.42, -(thickness * 0.5 + 0.14)),
+        width: 0.085, height: 0.105, bevel: 0.016, color: shadeChar(up, 0), up: eN,
+      });
+    }
+  }
+  return { high: at(0, 0, 0), mid: at(len * 0.5, 0, 0), low: at(len, 0, 0), dir: d, eX, eN };
 }
 
 /** Dark interior ceiling board (hides the hollow shell when the roof is open / from a breach). */
@@ -967,10 +1098,13 @@ function buildDestroyed(mesh, rnd) {
   }
   TINT = makeTint((col, _mat, c) => {
     const wp = [(CUR?.offset?.[0] ?? 0) + c[0], c[1], (CUR?.offset?.[1] ?? 0) + c[2]];
-    const soot = 0.62 + 0.3 * hash3(c[0] * 1.9, c[1] * 1.4, c[2] * 1.9);
-    const grad = 0.82 + 0.18 * smooth(0, 2.6, c[1]); // scorched darker toward the base
-    let out = mixc(scalec(col, 0.6 * grad), P.char, clamp01(soot) * 0.88);
-    for (const e of epic) { const k = 1 - smooth(0.6, 3.2, vlen(vsub(wp, e))); if (k > 0) out = mixc(out, P.soot, k * 0.5); }
+    const soot = 0.68 + 0.28 * hash3(c[0] * 1.9, c[1] * 1.4, c[2] * 1.9);
+    const grad = 0.76 + 0.24 * smooth(0, 2.6, c[1]); // scorched darker toward the base
+    let out = mixc(scalec(col, 0.44 * grad), mixc(P.char, P.charMid, 0.2), clamp01(soot) * 0.94);
+    // ash / pale worn flecks keep 3-tone variation on the charred stubs
+    const ashF = hash3(c[0] * 4.3 + 2, c[1] * 4.1, c[2] * 4.3);
+    if (ashF > 0.84) out = mixc(out, mixc(P.stone[2], P.ash, 0.55), (ashF - 0.84) * 1.3 * clamp01(c[1] / 1.4));
+    for (const e of epic) { const k = 1 - smooth(0.6, 3.2, vlen(vsub(wp, e))); if (k > 0) out = mixc(out, P.soot, k * 0.55); }
     return out;
   });
   const colliders = [];
@@ -983,43 +1117,84 @@ function buildDestroyed(mesh, rnd) {
     };
     // ragged height field for surviving wall stubs
     const stubH = (x, z) => 0.4 + 0.42 * hash3(x * 1.7 + 3, 2.2, z * 1.7) + 0.3 * hash3(x * 4.3, 5.1, z * 4.3) + 0.16 * hash3(x * 9.1, 7.7, z * 9.1) + (block.stubBias ?? 1.05) * smooth(0.05, 0.95, biasOf(x, z));
-    // walls: cut every panel by the height field
-    placeWalls(sub, block, { filterFor: () => (c) => c[1] < floorY + stubH(c[0], c[2]) });
-    // collapsed roof remnant at the surviving corner: a torn LOWER-slope section resting on the stubs/rubble
+    // grade for custom destroyed geometry (rubble, collapsed roof planes): soot near scorch centres, grey stone mid-tones
+    const gradeC = (col, p) => {
+      const wp = [(block.offset?.[0] ?? 0) + p[0], p[1], (block.offset?.[1] ?? 0) + p[2]];
+      const n = hash3(p[0] * 2.7 + 1.3, p[1] * 2.9, p[2] * 2.7 + 4.1);
+      const grad = 0.82 + 0.18 * smooth(0, 2.2, p[1]);
+      let out = scalec(col, 0.6 * grad * (0.9 + 0.18 * n));
+      out = mixc(out, mixc(P.charMid, P.soot, 0.5), 0.14 + 0.16 * n);
+      const ashF = hash3(p[0] * 5.3 + 1, p[1] * 5.1, p[2] * 5.3);
+      if (ashF > 0.9) out = mixc(out, mixc(P.stone[2], P.ash, 0.55), (ashF - 0.9) * 1.4);
+      for (const e of epic) { const k = 1 - smooth(0.5, 3.0, vlen(vsub(wp, e))); if (k > 0) out = mixc(out, mixc(P.char, P.soot, 0.5), clamp01(k * 0.72)); }
+      return out;
+    };
+    // walls: cut every panel by the height field (triangles clipped along the field so stubs end in ragged,
+    // broken wall tops instead of full-height vertical triangular sails; field + surviving-corner logic unchanged)
+    {
+      const wm = new ColourMesh();
+      placeWalls(wm, block);
+      const field = (x, z) => floorY + stubH(x, z);
+      const srcTris = [];
+      for (const t of wm.tris) {
+        if (LOD1) { srcTris.push(t); continue; }
+        const [a, b, c] = t.v;
+        const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], v = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
+        const area = 0.5 * Math.hypot(u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]);
+        if (area < 0.32) { srcTris.push(t); continue; }
+        // subdivide big kit triangles once so the broken top edge follows the height field at ~1 m resolution
+        const m01 = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2];
+        const m12 = [(b[0] + c[0]) / 2, (b[1] + c[1]) / 2, (b[2] + c[2]) / 2];
+        const m20 = [(c[0] + a[0]) / 2, (c[1] + a[1]) / 2, (c[2] + a[2]) / 2];
+        const col = t.c[0];
+        srcTris.push({ v: [a, m01, m20], n: t.n, c: [col, col, col] }, { v: [m01, b, m12], n: t.n, c: [col, col, col] }, { v: [m20, m12, c], n: t.n, c: [col, col, col] }, { v: [m01, m12, m20], n: t.n, c: [col, col, col] });
+      }
+      for (const t of srcTris) {
+        const pts = t.v.map((p) => ({ p, s: p[1] - field(p[0], p[2]) }));
+        if (pts.every((q) => q.s > 0)) continue;
+        const col = t.c[0];
+        if (pts.every((q) => q.s <= 0)) { sub.tri(pts[0].p, pts[1].p, pts[2].p, col); continue; }
+        const outP = [];
+        for (let i = 0; i < 3; i += 1) {
+          const A = pts[i], B = pts[(i + 1) % 3];
+          if (A.s <= 0) outP.push(A.p);
+          if ((A.s < 0 && B.s > 0) || (A.s > 0 && B.s < 0)) {
+            const k = A.s / (A.s - B.s);
+            outP.push([A.p[0] + (B.p[0] - A.p[0]) * k, A.p[1] + (B.p[1] - A.p[1]) * k, A.p[2] + (B.p[2] - A.p[2]) * k]);
+          }
+        }
+        if (outP.length < 3) continue;
+        for (let i = 1; i + 1 < outP.length; i += 1) sub.tri(outP[0], outP[i], outP[i + 1], col);
+      }
+    }
+    // collapsed roof: large roof planes leaning 20-45 deg on the surviving stubs / rubble field (never vertical)
     if (block.remnant !== false) {
-      const remX = biasDir.includes('left') ? Math.max(-halfW * 0.85, -0.4 - 0.45 * halfW) : 0.35;
-      const remZ = (biasDir.includes('back') ? -1 : 1) * halfD * 0.42;
-      const sgnX = biasDir.includes('left') ? -1 : 1, sgnZ = biasDir.includes('back') ? -1 : 1;
-      const subR = new ColourMesh();
-      addKit(subR, block.roof.name, { x: 0, y: 0, z: 0 }, {
-        colorFn: (col, mat, c) => mixc(TINT(col, mat, [c[0], c[1] + wallTop, c[2]]), P.char, 0.34 + 0.26 * hash3(c[0] * 3.1, c[1] * 3.1, c[2] * 3.1)),
-        filter: (c) => {
-          const n = hash3(c[0] * 2.1 + 7, c[1] * 2.1, c[2] * 2.1);
-          const okX = sgnX < 0 ? c[0] < remX + 0.8 * n && c[0] > -roofEaveX + 1.1 : c[0] > remX - 0.8 * n && c[0] < roofEaveX - 1.1;
-          const okZ = sgnZ < 0 ? c[2] < remZ + 1.1 * n : c[2] > remZ - 1.1 * n;
-          return okX && okZ && c[1] < ridgeRise * 0.6; // keep only the lower slope -> a torn eave section, not a tall sail
-        },
+      const sx0 = biasDir.includes('left') ? -1 : 1, sz0 = biasDir.includes('back') ? -1 : 1;
+      // primary plane: high edge rests against the surviving back-left wall stub top, falls toward the collapsed half
+      const hx = sx0 * halfW * 0.58, hz = sz0 * halfD * 0.86;
+      const highY = Math.max(0.95, Math.min(2.15, floorY + stubH(hx, hz) + 0.04));
+      let d1x = -sx0 * halfW * 0.15 - hx, d1z = -sz0 * halfD * 0.1 - hz;
+      const d1l = Math.hypot(d1x, d1z) || 1; d1x /= d1l; d1z /= d1l;
+      const len1 = Math.min(3.5, Math.max(1.9, 0.6 * (halfW + halfD)));
+      const wid1 = Math.min(2.7, Math.max(1.65, 0.82 * Math.min(halfW, halfD)));
+      addCollapsedRoof(sub, rnd, {
+        high: [hx, highY, hz], dx: d1x, dz: d1z, len: len1, wid: wid1, lowY: 0.24, grade: gradeC,
+        rows: LOD1 ? 2 : 3, cols: LOD1 ? 1 : 3, rafters: LOD1 ? 1 : 3,
       });
-      // anchor low (on the debris) and tilt heavily so it reads as collapsed, leaning on the stubs
-      const sag = (biasDir.includes('left') ? 22 : -22) * DEG, lean = (biasDir.includes('back') ? 14 : -14) * DEG;
-      const anchorY = floorY + 0.5;
-      const zPivot = sgnZ * (halfD + 0.4), xPivot = sgnX * Math.min(roofEaveX - 0.5, halfW * 0.55);
-      const fn = (p) => {
-        const lx = p[0] - xPivot, y = p[1], dz = p[2] - zPivot;
-        const X1 = lx * Math.cos(sag) - y * Math.sin(sag) + xPivot;
-        const Y1 = lx * Math.sin(sag) + y * Math.cos(sag);
-        const Y2 = Y1 * Math.cos(lean) - dz * Math.sin(lean);
-        const Z2 = Y1 * Math.sin(lean) + dz * Math.cos(lean) + zPivot;
-        return [X1, anchorY + Y2, Z2];
-      };
-      addMesh(sub, subR, fn);
-      // charred purlins / rafter ends propping the torn edge + rubble at its base (structural logic)
-      const pcx = sgnX * halfW * 0.55, pcz = sgnZ * halfD * 0.5;
-      const pc = () => mixc(vary(P.timberDark, rnd, 0.06), P.char, 0.8);
-      addBeam(sub, { from: [pcx - sgnX * halfW * 0.4, 0.5, pcz - sgnZ * 0.5], to: [pcx + sgnX * halfW * 0.3, 1.7, pcz + sgnZ * 0.3], width: 0.13, height: 0.16, bevel: 0.02, color: pc() });
-      addBeam(sub, { from: [pcx - sgnX * halfW * 0.2, 0.45, pcz + sgnZ * 0.7], to: [pcx + sgnX * halfW * 0.35, 1.5, pcz - sgnZ * 0.2], width: 0.12, height: 0.15, bevel: 0.02, color: pc() });
-      addSpike(sub, { at: [pcx + sgnX * halfW * 0.3, 1.7, pcz + sgnZ * 0.3], dir: [sgnX * 0.3, 1, 0.1], len: 0.3, r: 0.06, sides: 4, color: P.charMid });
-      addRubblePile(sub, rnd, { cx: pcx, cz: pcz, rx: halfW * 0.45, rz: halfD * 0.35, count: 8, yMax: 0.5, big: 0.3, small: 0.12, darken: 0.55, tiles: 5 });
+      // secondary broken plane resting lower on the rubble field on the collapsed (front-right) side
+      const hx2 = -sx0 * halfW * 0.12, hz2 = -sz0 * halfD * 0.04;
+      const highY2 = 0.82 + 0.1 * Math.min(2, halfW);
+      let d2x = -sx0 * 0.86, d2z = -sz0 * 0.52;
+      const d2l = Math.hypot(d2x, d2z) || 1; d2x /= d2l; d2z /= d2l;
+      const len2 = Math.min(2.1, Math.max(1.25, len1 * 0.56));
+      const wid2 = Math.min(1.7, Math.max(1.0, wid1 * 0.62));
+      const r2 = addCollapsedRoof(sub, rnd, {
+        high: [hx2, highY2, hz2], dx: d2x, dz: d2z, len: len2, wid: wid2, lowY: 0.17, grade: gradeC,
+        rows: LOD1 ? 1 : 2, cols: LOD1 ? 1 : 2, rafters: LOD1 ? 1 : 2,
+      });
+      // rubble propping the secondary plane + broken tiles at the primary plane's low edge
+      addRubblePile(sub, rnd, { cx: hx2, cz: hz2, rx: len2 * 0.52, rz: wid2 * 0.62, count: LOD1 ? 4 : 5, yMax: 0.72, big: 0.34, small: 0.12, darken: 0.65, tiles: 2, grade: gradeC });
+      addRubblePile(sub, rnd, { cx: r2.low[0], cz: r2.low[2], rx: wid2 * 0.62, rz: 0.55, count: LOD1 ? 3 : 3, yMax: 0.34, big: 0.3, small: 0.11, darken: 0.6, tiles: 3, grade: gradeC });
     }
     // chimney stump
     const stump = SPEC.destroy?.stump && (SPEC.destroy.stump.block ?? 0) === bi ? SPEC.destroy.stump : (block.chimneys?.[0] ? { x: block.chimneys[0].x, z: block.chimneys[0].z } : null);
@@ -1032,7 +1207,7 @@ function buildDestroyed(mesh, rnd) {
     const perim = 2 * (halfW + halfD);
     const courses = block.plinthCourses ?? (perim > 22 ? 1 : 2);
     buildPlinth(sub, rnd, {
-      courses, darken: 0.25, stoneMin: block.plinthStone ? block.plinthStone[0] : (courses === 1 ? 0.85 : 0.52), stoneMax: block.plinthStone ? block.plinthStone[1] : (courses === 1 ? 1.45 : 0.94),
+      courses, darken: 0.45, stoneMin: block.plinthStone ? block.plinthStone[0] : (courses === 1 ? 0.85 : 0.52), stoneMax: block.plinthStone ? block.plinthStone[1] : (courses === 1 ? 1.45 : 0.94),
       gapMask: (side, along, course) => {
         const sxB = biasDir.includes('right') ? 1 : -1, szB = biasDir.includes('front') ? 1 : -1;
         const a = along / ((side === 'front' || side === 'back') ? halfW : halfD);
@@ -1068,20 +1243,37 @@ function buildDestroyed(mesh, rnd) {
     for (const [a, b] of [[[-sx0 * (halfW - 0.1), 1.15, sz0 * (halfD - 0.3)], [-sx0 * 0.2, 2.5, sz0 * (halfD * 0.25)]], [[sx0 * 0.4, 0.3, -sz0 * (halfD * 0.15)], [sx0 * (halfW * 0.9), 1.45, -sz0 * (halfD * 0.45)]], [[-sx0 * 0.3, 0.35, -sz0 * (halfD - 0.4)], [sx0 * (halfW * 0.55), 1.2, -sz0 * (halfD * 0.5)]]]) {
       addBeam(sub, { from: a, to: b, width: 0.12, height: 0.15, bevel: 0.022, color: charCol() });
     }
-    // fallen front door lying flat in front of the threshold, partly on rubble
+    // fallen front door lying flat (charred, slightly skewed) in front of the threshold, partly on rubble
     for (const dr of block.doors || []) {
       const dx = bayCentre(halfW, dr.bay);
-      K(sub, dr.type === 'peasant' ? 'Door_1_Round' : 'Door_4_Round', { x: dx - 0.28, y: 0.34, z: halfD + 0.55, rotY: 16 * (sx0 > 0 ? 1 : -1) });
+      const leaf = dr.type === 'peasant' ? 'Door_1_Round' : dr.type === 'double' ? 'Door_8_Round' : 'Door_4_Round';
+      const tmp = new ColourMesh();
+      addKit(tmp, leaf, {}, { colorFn: (c) => c });
+      if (!tmp.tris.length) continue;
+      const bb = { mn: [1e9, 1e9, 1e9], mx: [-1e9, -1e9, -1e9] };
+      for (const t of tmp.tris) for (const p of t.v) for (let k = 0; k < 3; k += 1) { bb.mn[k] = Math.min(bb.mn[k], p[k]); bb.mx[k] = Math.max(bb.mx[k], p[k]); }
+      const midX = (bb.mn[0] + bb.mx[0]) / 2, midY = (bb.mn[1] + bb.mx[1]) / 2, midZ = (bb.mn[2] + bb.mx[2]) / 2;
+      const cy = (90 + 13 * (sx0 > 0 ? 1 : -1)) * DEG;
+      const cc = Math.cos(cy), ss = Math.sin(cy);
+      const tx = dx - 0.28, tz = halfD + 0.44, ty = 0.14;
+      // map: door width -> world Z, door height -> world X (lying flat parallel to the front wall), thickness -> Y
+      const fn = (p) => {
+        const lx = p[0] - midX, lz = p[1] - midY, thick = p[2] - midZ;
+        return [tx + lx * cc + lz * ss, ty - thick + 0.07 * (lz / Math.max(0.6, (bb.mx[1] - bb.mn[1]) / 2)), tz - lx * ss + lz * cc];
+      };
+      const flat = new ColourMesh();
+      addKit(flat, leaf, {}, { colorFn: (col, mat, c) => TINT(col, mat, fn(c)) });
+      addMesh(sub, flat, fn);
     }
     // rubble field: main mound in the collapsed half + scattered piles around, roof tiles, ash
     const cxm = -sx0 * halfW * 0.2, czm = -sz0 * halfD * 0.15;
     const area = (2 * halfW) * (2 * halfD);
     const big = area > 60 ? 1.35 : area > 36 ? 1.1 : 0.9;
     const rc = (n) => Math.ceil(n * big);
-    addRubblePile(sub, rnd, { cx: cxm, cz: czm, rx: halfW * 0.72, rz: halfD * 0.58, count: rc(30), yMax: 1.0 + 0.12 * halfW, big: 0.44, small: 0.16, darken: 0.5, tiles: rc(12) });
-    addRubblePile(sub, rnd, { cx: sx0 * halfW * 0.5, cz: czm - sz0 * halfD * 0.25, rx: halfW * 0.42, rz: halfD * 0.34, count: rc(12), yMax: 0.5, big: 0.32, small: 0.12, darken: 0.35, tiles: rc(5) });
-    addRubblePile(sub, rnd, { cx: -sx0 * (halfW + 0.55), cz: -sz0 * halfD * 0.35, rx: 0.7, rz: Math.min(1.4, halfD * 0.35), count: rc(10), yMax: 0.4, big: 0.3, small: 0.1, darken: 0.5, tiles: rc(6) });
-    addRubblePile(sub, rnd, { cx: sx0 * halfW * 0.45, cz: -sz0 * (halfD + 0.45), rx: Math.min(1.0, halfW * 0.35), rz: 0.6, count: rc(9), yMax: 0.4, big: 0.3, small: 0.11, darken: 0.55, tiles: rc(5) });
+    addRubblePile(sub, rnd, { cx: cxm, cz: czm, rx: halfW * 0.72, rz: halfD * 0.58, count: rc(24), yMax: 1.0 + 0.12 * halfW, big: 0.44, small: 0.16, darken: 0.55, tiles: rc(10), grade: gradeC, ash: true });
+    addRubblePile(sub, rnd, { cx: sx0 * halfW * 0.5, cz: czm - sz0 * halfD * 0.25, rx: halfW * 0.42, rz: halfD * 0.34, count: rc(8), yMax: 0.5, big: 0.32, small: 0.12, darken: 0.45, tiles: rc(4), grade: gradeC });
+    addRubblePile(sub, rnd, { cx: -sx0 * (halfW + 0.55), cz: -sz0 * halfD * 0.35, rx: 0.7, rz: Math.min(1.4, halfD * 0.35), count: rc(7), yMax: 0.4, big: 0.3, small: 0.1, darken: 0.55, tiles: rc(5), grade: gradeC });
+    addRubblePile(sub, rnd, { cx: sx0 * halfW * 0.45, cz: -sz0 * (halfD + 0.45), rx: Math.min(1.0, halfW * 0.35), rz: 0.6, count: rc(7), yMax: 0.4, big: 0.3, small: 0.11, darken: 0.6, tiles: rc(4), grade: gradeC });
     // charred barrel staves
     for (let i = 0; i < 4; i += 1) addBeam(sub, { from: [sx0 * (halfW + 0.4) + rnd() * 0.5 - 0.25, 0.05, sz0 * halfD * 0.7 + rnd() * 0.5], to: [sx0 * (halfW + 0.9) + rnd() * 0.6 - 0.3, 0.14 + rnd() * 0.1, sz0 * halfD * 0.7 + 0.3 + rnd() * 0.5], width: 0.09, height: 0.045, bevel: 0.012, color: mixc(P.timber, P.char, 0.6) });
     SPEC.extras?.block?.(sub, rnd, block, bi, 'destroyed');

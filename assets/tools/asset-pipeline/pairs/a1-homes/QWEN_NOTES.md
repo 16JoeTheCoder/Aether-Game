@@ -31,9 +31,8 @@ patches (dark base → moss top → light flecks), tucked flatter (radii y 0.032
 
 - **Roof tiles**: orange/pink → weathered red-brown; green/teal/yellow streaks removed;
   painterly 3-tone variation + ridge bleach. Biggest upgrade across all six.
-- **Destroyed remnant (was FATAL floating sail on all 6)**: cut to a torn LOWER-slope section
-  (`c[1] < ridgeRise*0.6`), anchored low (`floorY+0.5`) with 22° sag / 14° lean so it rests on
-  the stubs/rubble; +2 charred purlins propping the torn edge + a rubble pile at its base.
+- **Destroyed remnant (round 2)**: cut to a torn LOWER-slope kit section; still read as vertical sails, so
+  **round 3 replaced it entirely** with authored collapsed roof planes (see Appendix R3).
 - **Destroyed stubs**: stronger soot (0.6·grad → char 0.88) + raggeder height field (extra
   hash octave) + localized scorch intensifying at the SAME hole/breach epicenters as damaged.
 - **Side/back windows**: real recessed frames — thicker jambs (0.13), added bottom rail,
@@ -65,10 +64,80 @@ floor boards at surviving corner; fallen door flat in front of threshold (+Z).
 
 ## Continuity audit (under_construction → intact → damaged → destroyed)
 
-Logged per building in log.md after side-by-side + LOD1 inspection.
+Logged per building in log.md after side-by-side + LOD1 inspection. Round-3 side-by-side strips
+(`renders/<id>_continuity_strip.png`, 4 states L→R) inspected: PASS for all six (see log.md).
 
 ## Remaining weak spots (budget-limited)
 
 - Townhouse upper floor not truly jettied (flush walls + belt brackets) — structural, out of scope.
 - Banners/shop sign still simple painted boards (silhouette reads; close-up bland).
 - Big-house intact headroom tight (farmhouse 60, gabled 115, timber 131 tris) — no further adds.
+- LOD1 roofs read slightly lighter/pinker than LOD0 because gltfpack simplification averages the
+  per-tile vertex colours (all six houses; silhouette/ROOF colour language still correct at 45 m).
+- Destroyed wall stubs still read as fairly large plaster/stone panels from some angles (wall-cut
+  height field itself is frozen; round 3 only clipped triangles along the field so the tops are
+  ragged instead of tall triangular sails).
+- Farmhouse roof remains olive/khaki by palette design (not orange); some dark olive moss/grade
+  stripes can read slightly greenish under the key light.
+
+---
+
+## Appendix R3 — DeepSeek V4.1 W1 execution of LEAD_REVIEW (round 3)
+
+Edits confined to `homes_lib.mjs` shape/material steps (no layout/collider/LOD/metadata/validator/
+gltfpack changes; `stubH` height-field formula, surviving-corner logic, blockers untouched):
+
+1. **Destroyed collapsed roof planes** — removed the vertical kit-roof remnant and the big vertical
+   triangular wall-triangle tops. New shared helpers:
+   - `addCollapsedRoof()`: broken tiled slab (3×3 primary / 2×2 secondary ragged cells, tile-side up
+     in the weathered roof grade, charred undersides/sides, jagged edges via trimmed edge cells +
+     missing low/high corner cells, 2–3 charred rafters + cross purlin still attached underneath).
+     Slope clamped 20–45° from horizontal; low edge lifted 0.17–0.24 m; high edge rests on the
+     surviving back-left wall stub top (computed from the same `stubH`); nothing vertical/floating.
+   - Per house, block 0: 3.5 m × 1.65–2.70 m primary plane from the back-left stub toward the
+     collapsed front-right half + ~56% smaller secondary plane resting on the rubble mound (rubble
+     piles added under its high edge and around the primary plane's low edge).
+   - `buildDestroyed` wall panels are now clipped geometrically along the same height field
+     (exactly the same `stubH` values; big kit triangles subdivided for ~1 m resolution), so stubs
+     end in ragged broken tops instead of full-height triangular sails.
+   - Fallen front door now lies **flat** parallel to the front wall in front of the threshold
+     (charred, slightly skewed/tilted; inside the existing footprint bounds).
+2. **Rubble** — `addRubblePile()` rewritten: no round blobs; all angular stones in a size gradation
+   (large chunks → medium blocks → small chips), grey mid-tone stone mixed toward stoneDark, soot
+   darkening tied to `darken`, optional `grade` callback (destroyed uses `gradeC`: soot near the
+   same hole/breach epicentres as damaged, grey mid-tones away, occasional ash flecks), optional
+   `ash` scorched-earth polygon under the main mound (y = 0.014, clear of the ground plane); tiles
+   lifted to y = 0.085–0.16, no coplanar faces on the ground.
+3. **Roof streaks / grade** — `makeTint()` green/teal detection now maps to
+   `mix(roofGrade, roofTileDark, 0.62)` (never to `P.moss`), yellow streak maps to roofTile/grade;
+   roof desat 0.8, deeper scale 0.55. Cottage side/iso green streaks gone; all roofs read
+   weathered red-brown (farmhouse olive by palette).
+4. **Destroyed TINT** — stubs/plinth darker charred (scale 0.44→char 0.94, plinth darken 0.45,
+   ash flecks) so surviving walls read sooty rather than sand-coloured; roof planes use `gradeC`
+   with the same epicentre soot.
+5. **Budgets** — all 24 LOD0 states ≤ 15 000 (big-house headroom kept: farmhouse 60, gabled 115,
+   timber 131 intact). Destroyed states are lighter than round 2 (6.9–12.2k LOD0).
+
+### Collapse-story addendum (destroyed collapsed roof planes, world coords from pivot; +Z = door)
+
+`stubTop@high` = height field top before +0.04 offset; high edge y ≈ min(2.15, stubTop+0.04);
+low edge top y = 0.24 (primary) / 0.17 (secondary) then beams/rafters reach ~0.05–0.1 m above ground.
+Primary slope = asin((highY − 0.24)/len); secondary = asin((highY2 − 0.17)/len2), highY2 = 0.82+0.1·min(2,halfW).
+
+| house | block | primary high edge (x,y,z) | primary low edge (x,z) | slope / len × wid | secondary high edge (x,y,z) | secondary low edge (x,z) | slope / len × wid | stubTop@high |
+| :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | --: |
+| cottage_small | b0 (0,0) | (-1.16, 2.13, -1.72) | (-0.11, -0.34) | 44° / 2.40×1.65 | (0.24, 1.02, 0.08) | (1.13, 0.62) | 39° / 1.34×1.02 | 2.09 |
+| longhouse | b0 (0,0) | (-1.16, 2.02, -3.44) | (-0.09, -0.62) | 31° / 3.50×1.65 | (0.24, 1.02, 0.16) | (1.75, 1.07) | 26° / 1.96×1.02 | 1.98 |
+| townhouse | b0 (0,0) | (-1.16, 2.12, -2.58) | (-0.10, -0.49) | 39° / 3.00×1.65 | (0.24, 1.02, 0.12) | (1.48, 0.87) | 30° / 1.68×1.02 | 2.08 |
+| farmhouse_l | b0 (0,0) | (-1.74, 2.04, -3.44) | (-0.25, -0.83) | 31° / 3.50×2.46 | (0.36, 1.02, 0.16) | (1.87, 1.07) | 26° / 1.96×1.53 | 2.00 |
+| farmhouse_l | b1 wing (5,2) | (3.84, 2.13, 0.28) | (4.89, 1.66) | 44° / 2.40×1.65 | (5.24, 1.02, 2.08) | (6.13, 2.62) | 39° / 1.34×1.02 | 2.09 |
+| gabled_town | b0 (0,0) | (-1.74, 1.98, -4.30) | (-0.48, -1.54) | 30° / 3.50×2.46 | (0.36, 1.02, 0.20) | (1.87, 1.11) | 26° / 1.96×1.53 | 1.94 |
+| timber_hall | b0 (0,0) | (-2.32, 1.89, -4.30) | (-0.72, -1.66) | 28° / 3.50×2.70 | (0.48, 1.02, 0.20) | (1.99, 1.11) | 26° / 1.96×1.67 | 1.85 |
+
+Chimney stump heights (ruined cap top): cottage 4.30, longhouse 4.30 (first chimney at (-1.0,-2.55);
+second at (-1.0,2.1) has no stump), townhouse 4.30 (default chimney at (-1.05,-1.1)), farmhouse main
+4.42 at (-1.45,-2.2), gabled 4.42 at (-1.6,-2.6), timber hall 4.53 at (-1.25,-2.9).
+Fallen door lies flat centred at (door_x − 0.28, y≈0.14, halfD + 0.44), yaw 90°±13° (long axis along X),
+charred; flat scorched-earth ash patch centred at main mound (+0.2·halfW·(−sx0), +0.15·halfD·(−sz0)).
+All destroyed heights ≤ 4.53 m (lower than damaged), consistent with collapse progression from the
+damaged hole (right-rear / upper) and breach through the same side toward the front-right ruin.
