@@ -1,0 +1,210 @@
+{
+  "asset_id": "drowned_statue_head",
+  "ok": true,
+  "checks": [
+    {
+      "ok": true,
+      "msg": "drowned_statue_head_lod0: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head_lod1: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: LOD0 triangles 4600 <= budget 5000"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: metadata lod0_triangles 4600 matches GLB 4600"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: metadata lod1_triangles 560 matches GLB 560"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: far LOD lighter (560 vs 4600, <=80%)"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: material count 1 (single vcol material)"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: roughness in 0.68..0.85 (0.8)"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: metallic 0 (matte)"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: white base factor, untextured"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: zero textures/images/samplers"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: world_vcol roughness 0.8, no emissive"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: pure vcol — no emissive material"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: metadata materials list matches"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: geometry straddles the waterline (y -1.39 .. +2.34)"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: submerged depth 1.39 m >= 1.2 m"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: submerged depth 1.39 m <= 4.4 m seabed guard"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: height above water +2.34 m >= 2 m"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: metadata units/pivot state the waterline convention"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: footprint centred on pivot (centre -0.31, 0.39; size 5.3 x 4.7)"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: metadata waterline_y === 0"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: metadata submerged_depth_m 1.39 matches GLB 1.39"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: metadata height_above_water_m 2.34 matches GLB 2.34"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: metadata footprint width/depth positive"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: metadata footprint 5.3 x 4.7 tracks GLB 5.3 x 4.7"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: LOD1 still spans the waterline (y -1.45 .. +2.35)"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: metadata id/kind (water_prop)"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: metadata name"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: region_tag 'SUNLIT_WILDS' valid"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: region_tag is SUNLIT_WILDS"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: metadata silhouette_note"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: metadata waterline_story"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: metadata colliders_note"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: metadata placement mentions WATER_Y"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: metadata res:// paths"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: colliders 4 in [3, 6]"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: colliders are labelled boxes"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: colliders stay in range and reach above water"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: colliders sit inside the footprint"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: scene instances LOD0 and LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: scene sets LOD1 visibility_range_begin"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: scene has 4 box colliders (4 shapes / 4 nodes)"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: scene res:// paths correct"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: scene load_steps matches collider count"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: layer-1 lod0 present"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: layer-1 lod1 present"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: layer-1 scene present"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: layer-1 meta present"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: godot meta present"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: godot lod0 import present"
+    },
+    {
+      "ok": true,
+      "msg": "drowned_statue_head: godot lod1 import present"
+    }
+  ]
+}
