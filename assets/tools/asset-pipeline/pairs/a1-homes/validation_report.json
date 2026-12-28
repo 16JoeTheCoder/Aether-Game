@@ -2,11 +2,11 @@
   "generated_by": "validate_homes.mjs",
   "ok": true,
   "summary": {
-    "total_checks": 768,
+    "total_checks": 864,
     "failed": 0,
-    "houses": 8,
+    "houses": 9,
     "wave1": 6,
-    "wave2": 2
+    "wave2": 3
   },
   "assets": {
     "house_cottage_small": {
@@ -967,6 +967,126 @@
           }
         },
         "centre_spread_m": 0.492
+      }
+    },
+    "library": {
+      "ok": true,
+      "stats": {
+        "states": {
+          "under_construction": {
+            "triangles_lod0": 7499,
+            "triangles_lod1": 2941,
+            "materials": 1,
+            "roughness": [
+              0.8
+            ],
+            "primitives": 1,
+            "colliders": 7,
+            "height": 11.38,
+            "bounds_min": [
+              -4.124,
+              0,
+              -4
+            ],
+            "bounds_max": [
+              4.642,
+              11.375,
+              4.851
+            ],
+            "size": [
+              8.77,
+              11.38,
+              8.85
+            ],
+            "glb_lod0_kb": 1021.1,
+            "glb_lod1_kb": 203.8
+          },
+          "intact": {
+            "triangles_lod0": 14460,
+            "triangles_lod1": 8358,
+            "materials": 1,
+            "roughness": [
+              0.8
+            ],
+            "primitives": 1,
+            "colliders": 7,
+            "height": 12.22,
+            "bounds_min": [
+              -4.787,
+              0,
+              -4.15
+            ],
+            "bounds_max": [
+              4.125,
+              12.22,
+              4.305
+            ],
+            "size": [
+              8.91,
+              12.22,
+              8.45
+            ],
+            "glb_lod0_kb": 2042.9,
+            "glb_lod1_kb": 599.8
+          },
+          "damaged": {
+            "triangles_lod0": 14577,
+            "triangles_lod1": 8341,
+            "materials": 1,
+            "roughness": [
+              0.8
+            ],
+            "primitives": 1,
+            "colliders": 7,
+            "height": 12.22,
+            "bounds_min": [
+              -4.125,
+              0,
+              -4.15
+            ],
+            "bounds_max": [
+              4.769,
+              12.22,
+              4.434
+            ],
+            "size": [
+              8.89,
+              12.22,
+              8.58
+            ],
+            "glb_lod0_kb": 2056.9,
+            "glb_lod1_kb": 597.2
+          },
+          "destroyed": {
+            "triangles_lod0": 9233,
+            "triangles_lod1": 1626,
+            "materials": 1,
+            "roughness": [
+              0.8
+            ],
+            "primitives": 1,
+            "colliders": 5,
+            "height": 3.75,
+            "bounds_min": [
+              -4.641,
+              0,
+              -4.297
+            ],
+            "bounds_max": [
+              4.716,
+              3.748,
+              4.528
+            ],
+            "size": [
+              9.36,
+              3.75,
+              8.82
+            ],
+            "glb_lod0_kb": 1194.7,
+            "glb_lod1_kb": 100.1
+          }
+        },
+        "centre_spread_m": 0.685
       }
     }
   }

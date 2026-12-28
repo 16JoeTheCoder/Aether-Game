@@ -57,6 +57,33 @@ export const BATHHOUSE_SPEC = {
     pivot: 'ground centre of the 8 x 7 m wall rectangle, +Z = front porch',
   };
 
-WAVE2_SPECS.push(BATHHOUSE_SPEC);
+
+const LIBRARY_PALETTE = {
+  timber: hex('#4c3a2c'), timberDark: hex('#33261c'), timberLight: hex('#6a513a'), timberGrey: hex('#5d554a'),
+  roofGrade: hex('#4c392f'), roofTileDark: hex('#2e221c'), roofTile: hex('#684a3b'),
+  moss: hex('#4b543c'), mossLight: hex('#5a6346'),
+  plasterTint: hex('#ddd2ba'), plasterDirty: hex('#c4b69c'), brickTint: hex('#92877a'),
+  stone: [hex('#8a8478'), hex('#797468'), hex('#979186'), hex('#827c71'), hex('#69645a')],
+  clothBlue: hex('#3d5878'), clothRed: hex('#7e3a2e'),
+  bookRed: hex('#8e3f32'), bookBlue: hex('#3e5a7c'), bookGreen: hex('#4e6748'), bookOchre: hex('#b08a44'), bookCream: hex('#d8ccb0'),
+};
+
+export const LIBRARY_SPEC = {
+  id: 'library',
+  name: 'Stone-and-timber library',
+  style: 'library',
+  seed: 913,
+  region_tag: 'temperate_town',
+  description: 'Two-storey 7 x 6 m stone-and-timber atheneum: fieldstone base, timber-framed cream plaster storeys, steep weathered tile roof with timber gables, tall arched windows on both storeys, full-height porch posts framing the door, book-emblem hanging sign, stacked book crates and a reading bench.',
+  palette: LIBRARY_PALETTE,
+  blocks: [{
+    halfW: 3.5, halfD: 3.0, offset: [0, 0], storeys: 2,
+    roof: 'Roof_RoundTiles_6x6', gable: 'Roof_Front_Brick6',
+  }],
+  door: { x: 0, half: 0.62, note: 'single door on the +Z front under the porch posts' },
+  pivot: 'ground centre of the 7 x 6 m wall rectangle, +Z = front door / porch',
+};
+
+WAVE2_SPECS.push(BATHHOUSE_SPEC, LIBRARY_SPEC);
 
 export const WAVE2_BY_ID = Object.fromEntries([...WAVE2_SPECS].map((s) => [s.id, s]));

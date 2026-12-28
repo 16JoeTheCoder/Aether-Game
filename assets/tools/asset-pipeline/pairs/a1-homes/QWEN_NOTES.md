@@ -299,3 +299,70 @@ roof overhang to z ±5.16, x ±4.98; cupola finial 10.84):
   to sit between door frame and window shutters (tight but clean).
 - Destroyed earth floor is a single flat box (rendered dusty mauve-grey under the blue ambient);
   bright copper tank reads orange-copper in full key light.
+
+## `library` palette + collapse-story (Wave 2, optional third asset)
+
+Palette: roofTile `#684a3b`, roofGrade `#4c392f`, roofTileDark `#2e221c`; timber
+`#4c3a2c/#33261c/#6a513a/#5d554a`; stone `#8a8478/#797468/#979186/#827c71/#69645a`; plaster
+`#ddd2ba`/`#c4b69c`; books `#8e3f32` (red), `#3e5a7c` (blue), `#4e6748` (green), `#b08a44` (ochre),
+`#d8ccb0` (cream), `#7e3a2e` (cloth red); sign board `bookBlue` + cream open-book emblem.
+
+Triangles (LOD0 / LOD1): under 7499 / 2941 · intact 14460 / 8358 · damaged 14577 / 8341 ·
+destroyed 9233 / 1626.
+
+Collapse story — `library` (world coords from pivot; +Z = front door/porch; pivot = ground centre of
+the 7 × 6 m wall rectangle; walls x ±3.5, z ±3.0; ground floor 0.35..3.47, belt beam y 3.44, upper
+floor 3.58..6.44, top plate 6.52, roof base 6.59, ridge 11.48, finial 12.22):
+
+- **Door / porch**: doorway x −0.66..0.66 at z 3.0 (single kit door, frame top 2.90); steps at
+  z 3.14 / 3.52 / 3.88; porch posts x ±1.45 at z 3.78 (y 0.32..6.39) on pads, porch eave beam at
+  y 6.39 spanning x −2.05..2.05, tie beams back to the plate; book-emblem sign at (0, 3.09, 3.14);
+  book crates at (−2.55, 3.5)/(−2.52, +0.69 high, 3.52) and (2.55, 3.48)/(2.56, +0.66 high, 3.5);
+  bench at (−4.02, 0.55) with book stack; lantern (−1.45, 2.55, 3.91).
+- **Damaged roof hole**: world centre `(1.85, 8.85, -0.75)` (right-rear roof slope), radii
+  `(1.4, 1.1, 1.45)`; attic shade board y 6.65; ridge caps skipped |z+0.75|<1.15; charred rafter ends
+  around hole; hanging eave plank at `(2.75, 4.05, 3.3)`. Scorch centre `(1.85, 8.85, -0.75)`
+  radius 2.6 strength 1.0.
+- **Damaged wall breach**: upper right wall plane x = 3.5, torn opening z 0.38..1.50 (centre 0.94),
+  y 4.02..5.88; upper-right arched window (z 1.35) removed (frame/glass gone, hanging red book at
+  (2.15, 3.95, 3.42)); broken studs at (3.5, z 0.42) h 1.0 and (3.5, z 1.46) h 0.72 from y 3.6;
+  rubble pile (4.1, 0.95) rx 0.62 rz 0.78 with 2 tiles, 6 loose books + 2 plaster shards at
+  x 3.75..4.5 / z 0.35..1.5; fallen roof tiles pile (3.4, −0.7) rx 0.75 rz 0.85 (4 tiles). Scorch
+  centre `(3.5, 4.95, 0.92)` radius 2.3 strength 0.9. Right crate stack tipped (crates at (2.7, 0.31,
+  3.55) and (2.35, 0.27, 4.05)), 10 loose books scattered (x 1.75..3.25, z 3.35..4.3); sign askew
+  11°, right porch post leans 4.5°.
+- **Destroyed surviving stubs**: stone topFn — back 1.8 (x −3.5) → 1.25 (x ≥ 1.6); left 1.45 (z −3) →
+  0.5 (z ≥ 1.7); right 0.94 (z −3) → 0.32 (z ≥ 0.5); front-right 0.7 (x 0.85) → 0.28 (x 3.0);
+  front-left 0.76 (x −3.6) → 0.3 (x −1.0). Ragged plaster remnants (strip boxes 0.42–0.46 wide,
+  charred 0.78–0.88): back x −3.42..−0.15 top 1.52 → 2.57 + noise; left z −2.92..0.85 top 1.5 → 2.4;
+  right (front face) x −3.42..−1.55 top 1.3 → 1.85; front-left z −2.92..−1.15 top 1.24 → 1.66.
+  Charred back-left corner post + splinter to y 3.75 at `(-3.5, -3.0)` (max height); belt-beam stubs
+  from the corner to (−0.85, 3.24, −3.0) and (−3.5, 3.2, −0.55); other corner/front posts snapped
+  0.65–1.5; porch posts snapped 1.0–1.3 at ±1.45, z 3.78.
+- **Collapsed roof planes** (tile up, 20–45°, charred undersides + rafters):
+
+| plane | high edge (x,y,z) | low edge (x,z) | dir (dx,dz) | slope | len × wid | rests on |
+| :--- | :--- | :--- | :--- | ---: | :--- | :--- |
+| primary | (−2.55, 2.32, −2.45) | (−0.45, −0.87) | (0.80, 0.60) | 38.4° | 3.35 × 2.30 | back-left plaster/stone stub (~2.3) → rubble at low edge |
+| secondary | (0.35, 1.16, 0.45) | (1.73, 1.77) | (0.72, 0.69) | 27.4° | 2.15 × 1.45 | rubble (0.5, 0.5) → main mound |
+| tertiary | (2.55, 1.02, 0.85) | (2.98, 2.13) | (0.32, 0.95) | 32.5° | 1.60 × 1.15 | right-front rubble (2.6, 0.95) → breach/porch rubble |
+
+- **Destroyed rubble / ash**: main mound `(1.35, 1.2)` rx 2.45 rz 1.9 yMax 1.12 (24 stones, 11 tiles,
+  ash); right/breach `(3.65, 0.6)` rx 0.95 rz 1.1 (10 stones, 5 tiles); porch/front `(0.6, 4.0)`
+  rx 1.7 rz 0.78 (9 stones, 4 tiles); back-left `(−2.9, −2.3)` rx 0.9 rz 0.8; outer-left `(−4.1, 1.55)`
+  rx 0.68 rz 1.2; back outside `(0.3, −3.6)` rx 1.6 rz 0.75; plane supports `(0.5, 0.5)`, `(2.6, 0.95)`,
+  low p1 `(−0.75, −0.37)`. Broken bookcase stub at `(−2.35, −2.55)` (charred frame y 1.26..2.9 with
+  remaining books); 18 scattered books + 4 broken crate boards + 4 charred planks in the rubble;
+  fallen sign board `(0.95, 0.09, 3.95)`; fallen porch beam `(−2.4, 0.42, 3.3) → (1.9, 0.3, 4.2)`;
+  broken steps (top step kept at (0, 0.15, 3.14), mid step chunk at (−0.5, 0.11, 3.52)); floor box
+  y 0.06 with 5 ash patches + 4 broken flags.
+- **Colliders**: standing 7 — back `(0,3.3,−3) 7.4×6.6×0.5`, left `(−3.5,3.3,0) 0.5×6.6×6.4`, right
+  `(3.5,3.3,0)`, front-left `(−2.14,3.3,3) 2.72×6.6×0.5`, front-right `(2.14,3.3,3)`, crate stacks
+  `(−2.55,0.65,3.5) 0.75×1.3×0.75` and `(2.55,0.65,3.48) 0.72×1.3×0.72`. Under construction 7 — back,
+  left, right-half `(3.5,0.85,−1.8) 0.5×1.7×2.8`, front-left, front-right, scaffold
+  `(1.98,2.6,4.2) 2.6×5.2×0.8`, stack `(4.15,0.45,−0.6) 0.95×0.9×3.4`. Damaged 7 — back, left,
+  right-upper `(3.5,3.3,−1.5) 0.5×6.6×3.0`, right-breach `(3.5,2.0,1.25) 0.5×4.0×1.6`, front-left,
+  front-right, tipped crates `(2.55,0.4,3.6) 1.4×0.8×1.0`. Destroyed 5 — main mound
+  `(1.35,0.62,1.1) 4.6×1.25×3.2`, back-left stub `(−3.0,0.95,−2.35) 2.2×1.9×1.8`, right/breach
+  `(3.65,0.5,0.7) 2.1×1.0×2.5`, outer-left `(−4.1,0.35,1.4) 1.2×0.7×2.3`, porch pile
+  `(0.6,0.35,4.0) 3.4×0.7×1.3`.

@@ -257,3 +257,46 @@ in the viewer, broken up with 5 ash patches + flagstones); back wall is plain pl
 one thin window); copper tank reads bright orange-copper under the key light; `bathhouse` LOD1 loses
 shutters/tub detail as intended; left side details (bench, woodpile, vent flue) are outside the
 quad's side view (visible in-game / from the left).
+
+## Build 3 (optional) — `library` (stone-and-timber atheneum, 7 × 6 m, two storeys)
+
+Builder: `build_library.mjs` (layer-1 `assets/models/pairs/a1-homes/library/` + Godot
+`aether/assets/models/pairs/a1-homes/library/`). `Roof_RoundTiles_6x6` + `Roof_Front_Brick6` gables,
+fieldstone base, cream plaster with heavy timber framing (belt beam + jetty brackets + brace pairs on
+both storeys), 14 tall arched windows with fanlight glass, timber frames, mullions, stone sills and
+keystones (5 on the front: 2 ground + 3 upper), single door (`DoorFrame_Round_WoodDark` + `Door_1_Round`)
+with three steps, full-height porch posts framing the entrance, book-emblem hanging sign above the
+door, stacked book crates with coloured book spines flanking the steps, reading bench with book stack +
+woodpile/barrel on the left side, lantern on the porch post.
+
+| state | tris LOD0 / 15 000 | tris LOD1 | bounds |
+| :--- | ---: | ---: | :--- |
+| under_construction | 7499 | 2941 | [[-4.12,0,-4],[4.64,11.38,4.85]] |
+| intact | 14460 | 8358 | [[-4.79,0,-4.15],[4.12,12.22,4.3]] |
+| damaged | 14577 | 8341 | [[-4.12,0,-4.15],[4.77,12.22,4.43]] |
+| destroyed | 9233 | 1626 | [[-4.64,0,-4.3],[4.72,3.75,4.53]] |
+
+| Check | Result |
+| :--- | :--- |
+| `build_library.mjs` | 4 states + LOD1 built, all ≤ 15 000, LOD1 < LOD0, min y = 0 |
+| `godot --headless --path aether --import` | exit 0, 8 `.glb.import` sidecars created |
+| `validate_homes.mjs` (full suite) | **PASS 864/864** (576 Wave 1 + 96 × 3 Wave 2), 0 failed |
+| `verify-glb.mjs --profile vcol aether/assets/models/pairs/a1-homes/library` | **8/8 PASS** |
+| `verify-png.mjs` new renders | 9/9 VALID (8 quads 1280×800 + strip 2560×400) |
+
+Renders (`renders/library_<state>_<lod>_quad.png`, 8 files + `renders/library_continuity_strip.png`):
+
+| asset | under | intact | damaged | destroyed | LOD1 (×4) | verdict |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| library | PASS — partial stone base, full-height timber frame, back gable + half back/left plaster, roof skeleton + back-left tile patch, porch post lying in front, scaffold/ladder, crates delivered, stacks | PASS — two-storey half-timbered atheneum, 14 blue-glass arched windows, book sign over door, book crates + steps, full-height porch posts, steep red-brown roof | PASS — ragged roof hole right-rear + charred rafters/hanging overhang plank, torn upper right wall (broken studs, rubble, plaster shards, loose books/fallen tiles), smashed upper-right window with hanging book, tipped crate stack, askew sign, leaning porch post | PASS — ragged stone + charred plaster stubs (back-left tallest, charred corner post 3.75 m), 3 collapsed tiled roof planes (27–38°), rubble + ash + scattered coloured books / broken crates / bookcase stub, fallen sign/porch beam | PASS (silhouette + windows read; LOD1 roofs slightly lighter/pinker, shared gltfpack averaging) | **PASS** |
+
+Continuity: same 7 × 6 wall rectangle, door opening x −0.62..0.62 at z 3.0 walkable in
+under/intact/damaged; scorch epicentres roof hole (1.85, 8.85, −0.75) and upper right-wall breach
+(3.5, 4.95, 0.92); collapse falls front-right, back-left corner survives. Full collapse-story numbers
+in `QWEN_NOTES.md` (Wave 2 addendum).
+
+Known weaknesses: intact/damaged sit at ~14.5k (headroom ~440/420 tris); 14 arched windows dominate
+the detail budget; the roof `6x6` gable is slightly narrower than the 7 m front (0.15 m inset hidden
+by the top plate); arch fanlights are 5-segment glass fans (coarse up close); LOD1 drops mullions,
+keystones and book spines; destroyed plaster remnants are ragged strip boxes rather than torn
+geometry.
