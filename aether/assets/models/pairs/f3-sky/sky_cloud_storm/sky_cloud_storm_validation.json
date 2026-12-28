@@ -1,0 +1,314 @@
+{
+  "asset_id": "sky_cloud_storm",
+  "ok": true,
+  "checks": [
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm_lod0: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm_lod1: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: LOD0 triangles 4794 <= budget 5000"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: LOD1 triangles 726 <= LOD1 budget 2400"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: far LOD lighter (726 vs 4794, <=75%)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: metadata lod0_triangles 4794 matches GLB 4794"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: metadata lod1_triangles 726 matches GLB 726"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: metadata budgets 5000/2400"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: material count 1/1 (expected 1)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm_lod0: only sky_vcol / sky_glow materials (sky_vcol)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm_lod0: roughness in 0.68..0.85 (0.8)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm_lod0: metallic 0"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm_lod0: white base factor, untextured"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm_lod0: zero textures/images"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm_lod0: first material sky_vcol roughness 0.8"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm_lod1: only sky_vcol / sky_glow materials (sky_vcol)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm_lod1: roughness in 0.68..0.85 (0.800000012)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm_lod1: metallic 0"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm_lod1: white base factor, untextured"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm_lod1: zero textures/images"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm_lod1: first material sky_vcol roughness 0.8"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: vcol richness — 75 distinct colours >= 40"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: vcol luminance span 0.96 >= 0.45 (3-tone grading)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: near-white vertex fraction 0.0% <= 22%"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: mean vertex luminance 0.06 in 0.04..0.62"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: max dimension 33.83 m in 28..38 m"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: height 18.09 m >= 14.5 m"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: not flat (min dimension 9.59 m >= 1.2 m)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: pivot centred on visual centre, axis x offset 0.46 m (<= 4.21 m)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: pivot centred on visual centre, axis y offset -0.50 m (<= 2.32 m)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: pivot centred on visual centre, axis z offset 0.31 m (<= 1.30 m)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: LOD1 stays within the LOD0 envelope (±0.8 m)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: metadata id/kind/sky_role (cloud)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: metadata 'name' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: metadata 'units' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: metadata 'pivot' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: metadata 'usage_note' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: metadata 'silhouette_note' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: metadata 'lod_note' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: metadata 'palette_note' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: units declare +Y up"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: pivot documented ('visual centre (0, 0, 0)…')"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: metadata scene res:// path"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: metadata GLB res:// paths"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: metadata lod1_begin_distance_m 280"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: metadata bounds match LOD0 GLB"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: metadata size [33.83,18.09,9.59] matches GLB"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: metadata footprint matches bounds (33.83 x 9.59 x 18.09)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: placement.distance_m [90,340]"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: placement.scale [0.8,2.8]"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: placement.height_m [55,190]"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: placement.rotation_note present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: mood_palette.best within the 8 moods ([\"storm\",\"cataclysm\",\"blood\",\"ash\",\"arcane\",\"fractured\"])"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: mood_palette covers all 8 moods"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: mood_palette.note present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: sky object has no colliders"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: metadata materials [\"sky_vcol\"] (1)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: pure vcol — no glow material documented"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: scene instances LOD0 + LOD1 via res://"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: scene sets LOD1 visibility_range_begin = 280.0"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: both LOD instances cast_shadow = 0 (sky object)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: scene has no colliders"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: scene header load_steps=3"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: layer-1 mirror sky_cloud_storm_lod0.glb identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: layer-1 mirror sky_cloud_storm_lod1.glb identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: layer-1 mirror sky_cloud_storm.tscn identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: layer-1 mirror sky_cloud_storm.json identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: _lod0.glb.import sidecar present (godot --import)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm: _lod1.glb.import sidecar present (godot --import)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm_quad: render is 1280x800 (1280x800)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm_quad: render shows a subject (77.3% non-background pixels)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm_quad: render has tonal range (253 colour buckets)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm_quad: render has highlight detail (89626 bright pixels)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm_lod1_quad: render is 1280x800 (1280x800)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm_lod1_quad: render shows a subject (78.6% non-background pixels)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm_lod1_quad: render has tonal range (192 colour buckets)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_storm_lod1_quad: render has highlight detail (104286 bright pixels)"
+    }
+  ]
+}
