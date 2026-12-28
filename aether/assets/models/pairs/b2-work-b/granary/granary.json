@@ -1,0 +1,462 @@
+{
+  "asset_id": "granary",
+  "name": "Granary (raised storehouse with vented roof)",
+  "kind": "building",
+  "pair": "b2-work-b",
+  "source_pack": "Medieval Village MegaKit (Quaternius, CC0)",
+  "units": "metres, +Y up, +Z = door / customer side",
+  "pivot": "ground centre of the footprint",
+  "door_direction": "+Z",
+  "footprint": {
+    "width": 5.9,
+    "depth": 7.2,
+    "wall_w": 4,
+    "wall_d": 4,
+    "note": "wall centre planes 4.0 x 4.0; roof overhang to x ±2.76, z ±2.8; stairs + landing to z +3.0; stock pallet to x -2.8"
+  },
+  "region_tag": "temperate_village",
+  "material": "one shared white PBR vertex-colour material (roughness 0.8, metallic 0)",
+  "door_clearance": {
+    "x_min": 0.42,
+    "x_max": 1.58,
+    "z": 2,
+    "floor_y": 0.82,
+    "height": 2.36,
+    "note": "door bay centre x=+1.0, reachable by the timber stairs/landing on +Z; opening kept free of colliders"
+  },
+  "states": {
+    "under_construction": {
+      "scene": "res://assets/models/pairs/b2-work-b/granary/granary_under_construction.tscn",
+      "glb_lod0": "res://assets/models/pairs/b2-work-b/granary/granary_under_construction_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/b2-work-b/granary/granary_under_construction_lod1.glb",
+      "lod1_begin_distance_m": 45,
+      "triangles_lod0": 9734,
+      "triangles_lod1": 2736,
+      "bounds_min": [
+        -3.068,
+        0,
+        -2.94
+      ],
+      "bounds_max": [
+        3.693,
+        8.801,
+        2.72
+      ],
+      "size": [
+        6.76,
+        8.8,
+        5.66
+      ],
+      "height": 8.8,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            1.97,
+            -2
+          ],
+          "size": [
+            4.4,
+            3.94,
+            0.5
+          ],
+          "note": "back walls (built)"
+        },
+        {
+          "type": "box",
+          "center": [
+            -2,
+            1.97,
+            -1
+          ],
+          "size": [
+            0.5,
+            3.94,
+            2.3
+          ],
+          "note": "left back bay (built)"
+        },
+        {
+          "type": "box",
+          "center": [
+            -2,
+            1.97,
+            1
+          ],
+          "size": [
+            0.4,
+            3.94,
+            2
+          ],
+          "note": "left front stud frame"
+        },
+        {
+          "type": "box",
+          "center": [
+            2,
+            1.97,
+            0
+          ],
+          "size": [
+            0.4,
+            3.94,
+            4
+          ],
+          "note": "right stud frame"
+        },
+        {
+          "type": "box",
+          "center": [
+            -1,
+            1.97,
+            2
+          ],
+          "size": [
+            2.2,
+            3.94,
+            0.4
+          ],
+          "note": "front stud frame left of door"
+        },
+        {
+          "type": "box",
+          "center": [
+            2.72,
+            2.4,
+            0.1
+          ],
+          "size": [
+            0.95,
+            4.8,
+            3
+          ],
+          "note": "right-side scaffold"
+        }
+      ]
+    },
+    "intact": {
+      "scene": "res://assets/models/pairs/b2-work-b/granary/granary_intact.tscn",
+      "glb_lod0": "res://assets/models/pairs/b2-work-b/granary/granary_intact_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/b2-work-b/granary/granary_intact_lod1.glb",
+      "lod1_begin_distance_m": 45,
+      "triangles_lod0": 14631,
+      "triangles_lod1": 3937,
+      "bounds_min": [
+        -2.918,
+        0,
+        -2.794
+      ],
+      "bounds_max": [
+        3.279,
+        9.08,
+        4.306
+      ],
+      "size": [
+        6.2,
+        9.08,
+        7.1
+      ],
+      "height": 9.08,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            1.97,
+            -2
+          ],
+          "size": [
+            4.5,
+            3.94,
+            0.5
+          ],
+          "note": "back wall"
+        },
+        {
+          "type": "box",
+          "center": [
+            -2,
+            1.97,
+            0.05
+          ],
+          "size": [
+            0.5,
+            3.94,
+            4.4
+          ],
+          "note": "left wall"
+        },
+        {
+          "type": "box",
+          "center": [
+            2,
+            1.97,
+            0.05
+          ],
+          "size": [
+            0.5,
+            3.94,
+            4.4
+          ],
+          "note": "right wall"
+        },
+        {
+          "type": "box",
+          "center": [
+            -0.95,
+            1.97,
+            2
+          ],
+          "size": [
+            2.5,
+            3.94,
+            0.5
+          ],
+          "note": "front-left window bay"
+        },
+        {
+          "type": "box",
+          "center": [
+            1.94,
+            1.97,
+            2
+          ],
+          "size": [
+            0.62,
+            3.94,
+            0.5
+          ],
+          "note": "front-right door jamb (door opening x 0.42..1.58 stays walkable)"
+        },
+        {
+          "type": "box",
+          "center": [
+            1,
+            0.38999999999999996,
+            2.25
+          ],
+          "size": [
+            1.4,
+            0.7799999999999999,
+            0.5
+          ],
+          "note": "stair landing (walkable top at 0.80)"
+        },
+        {
+          "type": "box",
+          "center": [
+            1,
+            0.2,
+            3.15
+          ],
+          "size": [
+            1.36,
+            0.4,
+            1.4
+          ],
+          "note": "stair treads"
+        }
+      ]
+    },
+    "damaged": {
+      "scene": "res://assets/models/pairs/b2-work-b/granary/granary_damaged.tscn",
+      "glb_lod0": "res://assets/models/pairs/b2-work-b/granary/granary_damaged_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/b2-work-b/granary/granary_damaged_lod1.glb",
+      "lod1_begin_distance_m": 45,
+      "triangles_lod0": 14823,
+      "triangles_lod1": 3975,
+      "bounds_min": [
+        -2.775,
+        0,
+        -2.794
+      ],
+      "bounds_max": [
+        3.322,
+        9.08,
+        4.322
+      ],
+      "size": [
+        6.1,
+        9.08,
+        7.12
+      ],
+      "height": 9.08,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            1.97,
+            -2
+          ],
+          "size": [
+            4.5,
+            3.94,
+            0.5
+          ],
+          "note": "back wall (charred top right)"
+        },
+        {
+          "type": "box",
+          "center": [
+            -2,
+            1.97,
+            0.05
+          ],
+          "size": [
+            0.5,
+            3.94,
+            4.4
+          ],
+          "note": "left wall"
+        },
+        {
+          "type": "box",
+          "center": [
+            2,
+            1.97,
+            -0.75
+          ],
+          "size": [
+            0.5,
+            3.94,
+            2.5
+          ],
+          "note": "right wall rear bay (front bay breached, walkable)"
+        },
+        {
+          "type": "box",
+          "center": [
+            -0.95,
+            1.97,
+            2
+          ],
+          "size": [
+            2.5,
+            3.94,
+            0.5
+          ],
+          "note": "front-left window bay"
+        },
+        {
+          "type": "box",
+          "center": [
+            1.94,
+            1.97,
+            2
+          ],
+          "size": [
+            0.62,
+            3.94,
+            0.5
+          ],
+          "note": "front-right door jamb (door opening stays walkable)"
+        },
+        {
+          "type": "box",
+          "center": [
+            1,
+            0.45,
+            2.75
+          ],
+          "size": [
+            1.36,
+            0.9,
+            1.1
+          ],
+          "note": "broken staircase"
+        }
+      ]
+    },
+    "destroyed": {
+      "scene": "res://assets/models/pairs/b2-work-b/granary/granary_destroyed.tscn",
+      "glb_lod0": "res://assets/models/pairs/b2-work-b/granary/granary_destroyed_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/b2-work-b/granary/granary_destroyed_lod1.glb",
+      "lod1_begin_distance_m": 45,
+      "triangles_lod0": 7123,
+      "triangles_lod1": 1378,
+      "bounds_min": [
+        -3.004,
+        0,
+        -3.04
+      ],
+      "bounds_max": [
+        3.627,
+        7.054,
+        3.761
+      ],
+      "size": [
+        6.63,
+        7.05,
+        6.8
+      ],
+      "height": 7.05,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0.5,
+            0.7,
+            -0.2
+          ],
+          "size": [
+            4.6,
+            1.4,
+            3.8
+          ],
+          "note": "collapsed roof + rubble mound"
+        },
+        {
+          "type": "box",
+          "center": [
+            -1.9,
+            0.85,
+            -2
+          ],
+          "size": [
+            2.2,
+            1.7,
+            0.9
+          ],
+          "note": "back-left wall remnant + sagging roof"
+        },
+        {
+          "type": "box",
+          "center": [
+            -2,
+            0.6,
+            1.3
+          ],
+          "size": [
+            1.6,
+            1.2,
+            1.8
+          ],
+          "note": "front-left post + grain heap"
+        },
+        {
+          "type": "box",
+          "center": [
+            2.5,
+            0.4,
+            1.6
+          ],
+          "size": [
+            1.4,
+            0.8,
+            1.5
+          ],
+          "note": "toppled pier + right rubble"
+        }
+      ]
+    }
+  },
+  "lod": {
+    "far_lod_begin_distance_m": 45,
+    "method": "authored LOD1 (bevelled boxes -> plain boxes, detail dropped, heavy kit parts swapped) packed with gltfpack -noq -kn -km -si 1.0",
+    "swap": "LOD1 node visibility_range_begin in the .tscn"
+  },
+  "palette_note": "warm plaster + uneven brick, heavy timber frame on pale stone piers, clay tile roof with ridge cupola, golden wheat/grain + burlap accents",
+  "states_note": "intact: raised storehouse on 8 capped stone piers, timber stairs + rail, full walls + closed door, vented roof cupola, palm of sacks, grain barrels, wheat-sheaf board. under_construction: piers/joists + half deck, 3 built wall panels + studs, roof skeleton + half tile patch, cupola frame, side scaffold, ladder, material stacks. damaged: roof hole front-right + charred rafters, right-front wall bay breached, door swung open, window bay charred, broken stairs (missing treads, bent rail), torn sacks with grain spill, scorched tint. destroyed: toppled piers, broken joists, wall stubs, sagging roof remnant, fallen ridge + cupola pyramid, burst sacks + grain heaps, ash + rubble."
+}
