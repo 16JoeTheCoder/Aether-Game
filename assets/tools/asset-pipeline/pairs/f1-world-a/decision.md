@@ -30,3 +30,7 @@ Edit `lib_f1.mjs` (`P` palette, `kitColor`, `addLantern`, `addBannerPost`, `addR
 
 ## 4. For the afternoon pass
 See `HANDOFF.md` → "FOR THE AFTERNOON PASS" (ruined church recipe, village assembly + swap-in plots, `VILLAGE_LAYOUTS.md`). Helpers ready: `readVcolTriangles`, `kitLodSwap`, `addStoneRun`, `addRubble`, `addRuneStone`, `xfPoint`, `xfBox`, `tscn`, `emitVariant`.
+
+## 5. Qwen visual pass (Wave 1) — what changed
+See `QWEN_NOTES.md` (palette hexes, fatal fixes, per-outpost collapse/repair story + continuity PASS, remaining weak spots) and `log.md` (round log).
+Summary: inverted watchpost/depot roofs and kitLodSwap roof slabs re-signed; banner/pennant/rune faces made double-sided with ripple + layered emblem; rune caps follow lean; signal-broken floaters removed; broken roof heaps restyled as structural debris (leaning section + battens + shards + splinters); depot breach jagged; repair scars/patches added so broken↔rebuilt reads as one structure; palette deepened to weathered stone/wood/brick-red with per-vertex kit repaint (mortar courses, grime, mottle, desaturated moss); top-face/chamfer grading kills studio-light wash; well shingles sit on slopes + fascia + moss; shrine back gable framed + proud bricks. New helpers `gradeKit`, `xfMerge` in lib_f1.mjs. Contracts (colliders, lots, LOD distances, budgets, writers, gltfpack) unchanged; validator 197/197, verify-glb 22/22.

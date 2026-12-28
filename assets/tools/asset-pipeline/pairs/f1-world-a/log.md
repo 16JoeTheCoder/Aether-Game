@@ -10,6 +10,22 @@
 | 13:01 | Shrink watchpost roof slab 2 `[0.7,0.5,0.9] [3.7,0.16,2.4] [-12,-28,10]`; rebuild props + outposts | **F1 VALIDATION PASS 197/197**, verify-glb 16/16 vcol files pass |
 | 13:04 | HANDOFF.md + decision.md written | church + village deferred to afternoon pass (time box) |
 
+## Qwen visual takeover (Wave 1, Q5) — render → fix → rebuild → re-validate → re-render
+
+| Step | Result |
+| :--- | :--- |
+| Headless import (first in this worktree) + baseline quad renders of all 11 states | 11/11 captured, all inspected |
+| Baseline defect list | FATAL: watchpost rebuilt + depot rebuilt roofs inverted (funnel/warped); banner cloth single-sided (invisible from +Z) on prop_banner_post AND signal post; signal broken floating gold spike (y 3.55) + floating rune cap; watch/depot broken roof heaps = giant paper slabs; depot breach = 2 plain boxes; depot broken stray free-leaning pole. WEAK: orange roof, flat cream kit walls w/ diagonal facets, pale stone/wood, flat moss, pale chamfers on thin planks |
+| Round 1 fixes | roof slope signs flipped (wpRoof, sdRoofSide, kitLodSwap); banner/pennant/rune double-sided winding + ripple + layered emblem; rune cap follows lean; floaters removed; heaps → leaning section + shards + tiles + splinters; breach → jagged stubs; repair scars/patches added for continuity; palette deepened; gradeKit per-vertex repaint |
+| Round 2-3 fixes | repaint wood-skip threshold tightened (warm plaster was mis-skipped); mortar courses; batten ridge/eave trim; straw/soot grading; top-face + chamfer grading; well shingle rows + fascia + moss; shrine back-gable framing + brick patches |
+| Rebuilds + imports + validator each round | **F1 VALIDATION PASS 197/197** every round; verify-glb **22/22** vcol |
+| Final renders (12 PNGs incl. shrine side diag) | all inspected; pixel-sampled stone #70655b / roof #ab5f4e confirm weathered matte read |
+| Continuity check (broken vs rebuilt quads side by side) | watchpost PASS, depot PASS, signal PASS (same lot/pivot/colliders; scars + repair patches match; story in QWEN_NOTES.md) |
+
+Per-asset peak-bar verdicts: dwarf_shrine PASS; prop_lantern_post PASS; prop_banner_post PASS; prop_well PASS;
+prop_barricade PASS; outpost_watchpost broken PASS / rebuilt PASS; outpost_supply_depot broken PASS / rebuilt PASS;
+outpost_signal_post broken PASS / rebuilt PASS. Remaining weak spots listed in QWEN_NOTES.md.
+
 ## Numbers (LOD0 / LOD1 tris, budget)
 - dwarf_shrine 13 115 / 3 113 (≤15 000) · h 9.62 m · 7 colliders
 - prop_lantern_post 600 / 90 · prop_banner_post 254 / 80 · prop_well 1 788 / 524 · prop_barricade 570 / 96

@@ -5,7 +5,7 @@ import path from 'node:path';
 import {
   PAIR_L1, PAIR_GODOT, RES_BASE, W, emitVariant, writeMeta, ColourMesh, rng, P, hex, mixc, scalec, pick, vary, clamp01, round3,
   addBox, addBeam, addBlob, addSpike, addCrystal, addTube, kit, fp, kitColor, addLathe, addStone, addStoneRun, addRuneStone,
-  addLantern, addLanternPost, addBannerPost, addBarricade, addBarrel, addCrate, addSack, addTarp, yawBasis, xfPoint, addLadder, eulerBasis,
+  addLantern, addLanternPost, addBannerPost, addBarricade, addBarrel, addCrate, addSack, addTarp, yawBasis, xfPoint, addLadder, eulerBasis, gradeKit,
 } from './lib_f1.mjs';
 
 const REGION = 'DWARF_VILLAGE';
@@ -16,7 +16,7 @@ const foot = (st) => ({ width: +(st.bounds_max[0] - st.bounds_min[0]).toFixed(2)
 function buildShrine() {
   const mesh = new ColourMesh(); const rnd = rng(4101); const tint = kitColor();
   const halfW = 2.0, halfD = 3.0, floorY = 0.38, wallTop = floorY + 3.12, ridgeTop = wallTop + 3.72;
-  const K = (n, pl) => kit(mesh, n, pl, { tint });
+  const K = (n, pl, gr = null) => { const s0 = mesh.count; const r = kit(mesh, n, pl, { tint }); if (gr) gradeKit(mesh, s0, gr); return r; };
   // plinth runs (stone blocks) + dark floor slab
   addStoneRun(mesh, rnd, { from: [-2.32, halfD], to: [2.32, halfD], h: floorY, courses: 2, thick: 0.64, gap: (t, c) => c === 1 && t > 0.52 && t < 0.9 });
   addStoneRun(mesh, rnd, { from: [-2.32, -halfD], to: [2.32, -halfD], h: floorY, courses: 2, thick: 0.64 });
@@ -24,23 +24,32 @@ function buildShrine() {
   addStoneRun(mesh, rnd, { from: [halfW, -3.32], to: [halfW, 3.32], h: floorY, courses: 2, thick: 0.64 });
   addBox(mesh, { center: [0, floorY - 0.06, 0], size: [3.9, 0.12, 5.9], bevel: 0, color: P.stoneDark });
   // walls: stone (uneven brick) body, plaster only on the door bay; scared village = closed shutters
-  K('Wall_UnevenBrick_Window_Wide_Round', { x: -1, y: floorY, z: halfD });
-  K('Wall_Plaster_Door_Round', { x: 1, y: floorY, z: halfD });
+  const WG = { moss: 0.32, grime: 0.34, repaint: 'brick' };
+  K('Wall_UnevenBrick_Window_Wide_Round', { x: -1, y: floorY, z: halfD }, WG);
+  K('Wall_Plaster_Door_Round', { x: 1, y: floorY, z: halfD }, { moss: 0.2, grime: 0.3, repaint: 'plaster' });
   K('Window_Wide_Round1', { x: -1, y: floorY, z: halfD });
   K('WindowShutters_Wide_Round_Closed', { x: -1, y: floorY, z: halfD });
-  K('Wall_UnevenBrick_Straight', { x: -1, y: floorY, z: -halfD, rotY: 180 });
-  K('Wall_UnevenBrick_Straight', { x: 1, y: floorY, z: -halfD, rotY: 180 });
-  K('Wall_UnevenBrick_Straight', { x: halfW, y: floorY, z: -2, rotY: 90 });
-  K('Wall_UnevenBrick_Window_Thin_Round', { x: halfW, y: floorY, z: 0, rotY: 90 });
-  K('Wall_UnevenBrick_Straight', { x: halfW, y: floorY, z: 2, rotY: 90 });
-  K('Wall_UnevenBrick_Straight', { x: -halfW, y: floorY, z: -2, rotY: -90 });
-  K('Wall_UnevenBrick_Window_Thin_Round', { x: -halfW, y: floorY, z: 0, rotY: -90 });
-  K('Wall_UnevenBrick_Straight', { x: -halfW, y: floorY, z: 2, rotY: -90 });
+  K('Wall_UnevenBrick_Straight', { x: -1, y: floorY, z: -halfD, rotY: 180 }, WG);
+  K('Wall_UnevenBrick_Straight', { x: 1, y: floorY, z: -halfD, rotY: 180 }, WG);
+  K('Wall_UnevenBrick_Straight', { x: halfW, y: floorY, z: -2, rotY: 90 }, WG);
+  K('Wall_UnevenBrick_Window_Thin_Round', { x: halfW, y: floorY, z: 0, rotY: 90 }, WG);
+  K('Wall_UnevenBrick_Straight', { x: halfW, y: floorY, z: 2, rotY: 90 }, WG);
+  K('Wall_UnevenBrick_Straight', { x: -halfW, y: floorY, z: -2, rotY: -90 }, WG);
+  K('Wall_UnevenBrick_Window_Thin_Round', { x: -halfW, y: floorY, z: 0, rotY: -90 }, WG);
+  K('Wall_UnevenBrick_Straight', { x: -halfW, y: floorY, z: 2, rotY: -90 }, WG);
   // side windows: glass pane (closed)
   for (const sx of [-1, 1]) addBox(mesh, { center: [sx * (halfW + 0.02), floorY + 1.85, 0], size: [0.08, 1.0, 0.5], bevel: 0.015, color: P.glass });
-  K('Roof_RoundTiles_4x6', { x: 0, y: wallTop, z: 0 });
-  K('Roof_Front_Brick4', { x: 0, y: wallTop, z: halfD });
-  K('Roof_Front_Brick4', { x: 0, y: wallTop, z: -halfD, rotY: 180 });
+  // proud brick patches break the flat wall planes up close
+  if (!W.lod1) for (const sx of [-1, 1]) for (const [pz, py] of [[-2.4, 1.1], [-0.9, 2.3], [0.8, 1.5], [2.3, 2.6]]) addBox(mesh, { center: [sx * (halfW + 0.05), floorY + py, pz], size: [0.1, 0.22, 0.42], bevel: 0.02, color: vary(P.stone[1], rnd, 0.1) });
+  K('Roof_RoundTiles_4x6', { x: 0, y: wallTop, z: 0 }, { grime: 0.1 });
+  K('Roof_Front_Brick4', { x: 0, y: wallTop, z: halfD }, { grime: 0.22, repaint: 'brick' });
+  K('Roof_Front_Brick4', { x: 0, y: wallTop, z: -halfD, rotY: 180 }, { grime: 0.22, repaint: 'brick' });
+  // back gable timber framing (king post + belt + braces) so the rear reads like the front, not a flat slab
+  if (!W.lod1) {
+    addBox(mesh, { center: [0, wallTop + 1.1, -halfD - 0.07], size: [0.16, 2.2, 0.12], bevel: 0.02, color: P.timber });
+    addBox(mesh, { center: [0, wallTop + 0.55, -halfD - 0.07], size: [3.4, 0.14, 0.12], bevel: 0.02, color: P.timberDark });
+    for (const sx of [-1, 1]) addBeam(mesh, { from: [sx * 1.7, wallTop + 0.1, -halfD - 0.07], to: [sx * 0.12, ridgeTop - 0.5, -halfD - 0.07], width: 0.14, height: 0.12, bevel: 0.02, color: P.timberDark });
+  }
   // door: pack frame + own iron-banded plank door (cheaper than pack Door_4_Round, reads well)
   K('DoorFrame_Round_WoodDark', { x: 1, y: floorY, z: halfD });
   for (let i = 0; i < 4; i += 1) addBox(mesh, { center: [0.48 + i * 0.26, floorY + 1.13, halfD + 0.02], size: [0.245, 2.12, 0.09], bevel: 0.02, color: vary(P.timber, rnd, 0.09) });
@@ -66,7 +75,7 @@ function buildShrine() {
     for (const sx of [-0.46, 0.46]) for (const zz of [bz - 0.55, bz + 0.55]) addBox(mesh, { center: [sx, ridgeTop + 0.55, zz], size: [0.18, 1.5, 0.18], bevel: 0.025, color: P.timber });
     addBox(mesh, { center: [0, ridgeTop + 0.68, bz - 0.55], size: [1.1, 0.16, 0.16], bevel: 0.02, color: P.timberDark });
     addBox(mesh, { center: [0, ridgeTop + 0.68, bz + 0.55], size: [1.1, 0.16, 0.16], bevel: 0.02, color: P.timberDark });
-    addLathe(mesh, { x: 0, y: ridgeTop + 0.42, z: bz, sides: 8, profile: [[0.29, 0], [0.25, 0.08], [0.19, 0.36], [0.12, 0.5], [0.08, 0.56]], colFn: (b) => (b < 2 ? P.gold : scalec(P.gold, 0.82)) });
+    addLathe(mesh, { x: 0, y: ridgeTop + 0.42, z: bz, sides: 8, profile: [[0.29, 0], [0.25, 0.08], [0.19, 0.36], [0.12, 0.5], [0.08, 0.56]], colFn: (b, i) => vary(b < 2 ? P.gold : scalec(P.gold, 0.82), rnd, 0.08) });
     addBox(mesh, { center: [0, ridgeTop + 0.2, bz], size: [0.07, 0.2, 0.07], bevel: 0.01, color: P.iron });
   }
   for (const sx of [-1, 1]) addBox(mesh, { center: [sx * 0.42, ridgeTop + 1.42, bz], size: [1.12, 0.12, 1.5], bevel: 0.025, color: P.roofTileDark, basis: eulerBasis([0, 0, sx * 38]) });
@@ -90,7 +99,10 @@ function buildShrine() {
   addBox(mesh, { center: [-1.25, 0.42, halfD + 0.72], size: [1.3, 0.14, 0.46], bevel: 0.025, color: P.timber });
   for (const sx of [-0.48, 0.48]) addBox(mesh, { center: [-1.25 + sx, 0.2, halfD + 0.72], size: [0.14, 0.4, 0.4], bevel: 0.02, color: P.timberDark });
   addBarrel(mesh, rnd, -2.8, halfD + 0.95, { r: 0.27, h: 0.7 });
-  if (!W.lod1) for (const [mx, mz, mr] of [[1.3, 1.2, 0.4], [-1.4, -1.5, 0.46], [1.1, -2.2, 0.36], [-1.2, 2.5, 0.3]]) addBlob(mesh, { center: [mx, ridgeTop - 1.49 * Math.abs(mx) + 0.14, mz], radii: [mr, 0.14, mr * 0.8], seg: 6, rings: 3, color: vary(P.moss, rnd, 0.1) });
+  if (!W.lod1) for (const [mx, mz, mr] of [[1.3, 1.2, 0.4], [-1.4, -1.5, 0.46], [1.1, -2.2, 0.36], [-1.2, 2.5, 0.3]]) {
+    const mc = vary(P.moss, rnd, 0.1);
+    addBlob(mesh, { center: [mx, ridgeTop - 1.49 * Math.abs(mx) + 0.14, mz], radii: [mr, 0.14, mr * 0.8], seg: 6, rings: 3, color: mc, colorFn: (p, n) => scalec(mixc(mc, P.stoneMoss, 0.3), 0.72 + 0.4 * clamp01(n[1] * 0.5 + 0.5)) });
+  }
   return {
     mesh,
     colliders: [
@@ -120,7 +132,7 @@ function buildWell() {
   const R = 1.05;
   for (let c = 0; c < 2; c += 1) for (let i = 0; i < 12; i += 1) {
     const a = (i / 12) * Math.PI * 2 + (c ? Math.PI / 12 : 0), rr = R + (c ? 0.05 : 0);
-    addStone(mesh, rnd, { center: [Math.sin(a) * rr, 0.22 + c * 0.42, Math.cos(a) * rr], size: [0.56, 0.41, 0.44], rotY: a / (Math.PI / 180), color: P.stone[(i + c) % P.stone.length] });
+    addStone(mesh, rnd, { center: [Math.sin(a) * rr, 0.22 + c * 0.42, Math.cos(a) * rr], size: [0.56, 0.41, 0.44], rotY: a / (Math.PI / 180), color: mixc(P.stone[(i + c) % P.stone.length], P.stoneDark, 0.3) });
   }
   addLathe(mesh, { sides: 12, profile: [[1.08, 0], [1.08, 0.88], [0.78, 0.88], [0.78, 0.6]], colFn: (b) => (b === 0 ? P.stoneDark : b === 1 ? P.stone[1] : P.char), capTop: false, capBottom: false });
   addLathe(mesh, { y: 0.02, sides: 10, profile: [[0.76, 0], [0.76, 0.02]], colFn: () => P.clothBlue, capTop: true, capBottom: false });
@@ -129,8 +141,25 @@ function buildWell() {
   addTube(mesh, { points: [[-0.95, 2.1, 0], [0.95, 2.1, 0]], radii: 0.075, sides: W.lod1 ? 4 : 8, color: P.timberLight });
   addTube(mesh, { points: [[0.2, 2.1, 0], [0.2, 1.35, 0]], radii: 0.028, sides: 5, color: P.rope });
   addLathe(mesh, { x: 0.2, y: 1.05, z: 0, sides: 8, profile: [[0.13, 0], [0.17, 0.05], [0.18, 0.28], [0.15, 0.3]], colFn: (b) => (b === 1 ? P.iron : P.plankPale) });
-  for (const sx of [-1, 1]) addBox(mesh, { center: [sx * 0.56, 3.1, 0], size: [1.42, 0.12, 2.5], bevel: 0.025, color: P.roofTileDark, basis: eulerBasis([0, 0, sx * 36]) });
+  for (const sx of [-1, 1]) addBox(mesh, { center: [sx * 0.56, 3.1, 0], size: [1.42, 0.12, 2.5], bevel: 0.025, color: ({ axis, s }) => (axis === 1 && s > 0 ? scalec(P.roofTileDark, 0.8) : P.roofTileDark), edgeColor: scalec(P.roofTileDark, 1.04), basis: eulerBasis([0, 0, sx * 36]) });
+  // shingle rows sitting on the slopes + eave fascia (no floating planes)
+  if (!W.lod1) {
+    const tan36 = Math.tan(36 * Math.PI / 180);
+    for (const sx of [-1, 1]) {
+      for (let i = 0; i < 4; i += 1) {
+        const lx = sx * (0.24 + i * 0.26), ly = 3.52 - tan36 * Math.abs(lx) + 0.075;
+        const bc = vary(P.roofTile, rnd, 0.14);
+        addBox(mesh, { center: [lx, ly, 0], size: [0.3, 0.05, 2.44], bevel: 0.012, color: ({ axis, s }) => (axis === 1 && s > 0 ? scalec(bc, 0.8) : bc), edgeColor: scalec(bc, 1.04), basis: eulerBasis([0, 0, sx * 36]) });
+      }
+      addBeam(mesh, { from: [sx * 1.16, 2.66, -1.26], to: [sx * 1.16, 2.66, 1.26], width: 0.1, height: 0.14, bevel: 0.02, color: P.timberDark });
+    }
+  }
   addBox(mesh, { center: [0, 3.52, 0], size: [0.22, 0.22, 2.7], bevel: 0.035, color: P.iron });
+  // desaturated moss cushions at the ring base
+  if (!W.lod1) for (const a of [0.7, 2.6, 4.4]) {
+    const mc = vary(P.stoneMoss, rnd, 0.12);
+    addBlob(mesh, { center: [Math.sin(a) * 1.12, 0.08, Math.cos(a) * 1.12], radii: [0.24, 0.1, 0.2], seg: 6, rings: 3, color: mc, colorFn: (p, n) => scalec(mc, 0.7 + 0.4 * clamp01(n[1] * 0.5 + 0.5)) });
+  }
   if (!W.lod1) addBox(mesh, { center: [0, 2.86, 0], size: [2.1, 0.16, 0.16], bevel: 0.025, color: P.timberDark });
   addBarrel(mesh, rnd, 1.55, 0.75, { r: 0.26, h: 0.62 });
   return { mesh, colliders: [{ center: [0, 0.5, 0], size: [2.75, 1.0, 2.75] }, { center: [0, 2.2, 0], size: [2.3, 2.6, 0.5] }] };

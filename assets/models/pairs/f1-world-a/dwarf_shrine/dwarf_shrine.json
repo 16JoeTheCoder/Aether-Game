@@ -7,7 +7,7 @@
   "pivot": "ground centre of the 4 x 6 m wall rectangle",
   "door_direction": "+Z",
   "footprint": {
-    "width": 6.48,
+    "width": 6.5,
     "depth": 8.33,
     "note": "axis-aligned bounds at rotY 0, roof overhang included",
     "wall_w": 4,
@@ -29,20 +29,20 @@
       "glb_lod0": "res://assets/models/pairs/f1-world-a/dwarf_shrine/dwarf_shrine_ruined_stone_lod0.glb",
       "glb_lod1": "res://assets/models/pairs/f1-world-a/dwarf_shrine/dwarf_shrine_ruined_stone_lod1.glb",
       "lod1_begin_distance_m": 45,
-      "triangles_lod0": 13115,
-      "triangles_lod1": 3113,
+      "triangles_lod0": 13759,
+      "triangles_lod1": 3141,
       "bounds_min": [
         -3.062,
         0,
         -3.794
       ],
       "bounds_max": [
-        3.418,
+        3.434,
         9.619,
         4.539
       ],
       "size": [
-        6.48,
+        6.496,
         9.619,
         8.333
       ],
