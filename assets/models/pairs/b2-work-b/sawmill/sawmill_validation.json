@@ -1,0 +1,695 @@
+{
+  "asset": "sawmill",
+  "generated_by": "validate_b.mjs",
+  "ok": true,
+  "passed": 149,
+  "failed": 0,
+  "states": {
+    "under_construction": {
+      "tris_lod0": 8290,
+      "tris_lod1": 2068,
+      "colliders": 5,
+      "height": 5.82,
+      "size": [
+        11.37,
+        5.82,
+        6.3
+      ],
+      "bounds_min": [
+        -5.39,
+        0,
+        -3.15
+      ],
+      "bounds_max": [
+        5.98,
+        5.82,
+        3.15
+      ],
+      "material_roughness": 0.8
+    },
+    "intact": {
+      "tris_lod0": 12284,
+      "tris_lod1": 3152,
+      "colliders": 6,
+      "height": 5.81,
+      "size": [
+        10.78,
+        5.81,
+        6.93
+      ],
+      "bounds_min": [
+        -5.39,
+        0,
+        -3.15
+      ],
+      "bounds_max": [
+        5.39,
+        5.81,
+        3.78
+      ],
+      "material_roughness": 0.8
+    },
+    "damaged": {
+      "tris_lod0": 10930,
+      "tris_lod1": 2682,
+      "colliders": 6,
+      "height": 5.82,
+      "size": [
+        10.78,
+        5.82,
+        6.93
+      ],
+      "bounds_min": [
+        -5.39,
+        0,
+        -3.15
+      ],
+      "bounds_max": [
+        5.39,
+        5.82,
+        3.78
+      ],
+      "material_roughness": 0.8
+    },
+    "destroyed": {
+      "tris_lod0": 10936,
+      "tris_lod1": 2866,
+      "colliders": 6,
+      "height": 2.19,
+      "size": [
+        10.14,
+        2.19,
+        7.38
+      ],
+      "bounds_min": [
+        -4.97,
+        0,
+        -2.98
+      ],
+      "bounds_max": [
+        5.17,
+        2.19,
+        4.4
+      ],
+      "material_roughness": 0.8
+    }
+  },
+  "checks": [
+    {
+      "ok": true,
+      "msg": "sawmill: metadata json exists"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill: layer-1 metadata copy exists"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill: asset_id"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill: kind = building"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill: footprint width/depth"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill: door_direction '+Z'"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill: region_tag"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill: lod block (far_lod_begin_distance_m)"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill: top-level colliders array referencing the intact state (6, 3..8)"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill: all 4 states present in metadata"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_under_construction_lod0: verify-glb vcol profile (0 error(s)) "
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_under_construction_lod0: no glTF extensions ()"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_under_construction_lod1: verify-glb vcol profile (0 error(s)) "
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_under_construction_lod1: no glTF extensions ()"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_under_construction: layer-1 GLB copies exist"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_under_construction: layer-1 tscn copy exists"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_under_construction_lod0: one mesh, one primitive (1/1)"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_under_construction_lod1: one mesh, one primitive (1/1)"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_under_construction: one shared material per state (1/1)"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_under_construction_lod0: matte material roughness 0.8 in 0.68..0.85, metallic 0"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_under_construction_lod0: white baseColorFactor (vertex colours carry albedo)"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_under_construction_lod0: 8290 tris <= 15000"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_under_construction_lod0: not an empty/placeholder state (8290 tris >= 3500)"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_under_construction_lod1: far LOD 2068 tris < 45% of LOD0 (8290)"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_under_construction_lod0: pivot on ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_under_construction_lod1: pivot on ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_under_construction: LOD1 height roughly matches LOD0 (5.81 vs 5.82)"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_under_construction: metadata triangle counts match GLBs (8290/2068 vs 8290/2068)"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_under_construction: metadata height 5.82 / size match GLB bounds"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_under_construction: metadata res:// paths"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_under_construction.tscn exists"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_under_construction.tscn: references LOD0 + LOD1 GLBs"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_under_construction.tscn: LOD1 visibility_range_begin = 45.0"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_under_construction.tscn: has StaticBody3D"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_under_construction.tscn: 5 BoxShape3D box colliders (3..8)"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_under_construction: tscn colliders (5) == metadata colliders (5)"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_under_construction: collider entry is a positive box [-3.4,0.55,-0.95]"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_under_construction: collider entry is a positive box [0.55,0.6,0.5]"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_under_construction: collider entry is a positive box [0.9,0.55,1.55]"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_under_construction: collider entry is a positive box [5.5,2,0]"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_under_construction: collider entry is a positive box [-3,1,-2.33]"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_intact_lod0: verify-glb vcol profile (0 error(s)) "
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_intact_lod0: no glTF extensions ()"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_intact_lod1: verify-glb vcol profile (0 error(s)) "
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_intact_lod1: no glTF extensions ()"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_intact: layer-1 GLB copies exist"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_intact: layer-1 tscn copy exists"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_intact_lod0: one mesh, one primitive (1/1)"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_intact_lod1: one mesh, one primitive (1/1)"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_intact: one shared material per state (1/1)"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_intact_lod0: matte material roughness 0.8 in 0.68..0.85, metallic 0"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_intact_lod0: white baseColorFactor (vertex colours carry albedo)"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_intact_lod0: 12284 tris <= 15000"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_intact_lod0: not an empty/placeholder state (12284 tris >= 3500)"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_intact_lod1: far LOD 3152 tris < 45% of LOD0 (12284)"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_intact_lod0: pivot on ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_intact_lod1: pivot on ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_intact: LOD1 height roughly matches LOD0 (5.82 vs 5.81)"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_intact: metadata triangle counts match GLBs (12284/3152 vs 12284/3152)"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_intact: metadata height 5.81 / size match GLB bounds"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_intact: metadata res:// paths"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_intact: swap-in-place footprint overlaps intact (100% x, 100% z)"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_intact: footprint centre within 0.6 m of intact (dx 0.00, dz 0.00)"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_intact.tscn exists"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_intact.tscn: references LOD0 + LOD1 GLBs"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_intact.tscn: LOD1 visibility_range_begin = 45.0"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_intact.tscn: has StaticBody3D"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_intact.tscn: 6 BoxShape3D box colliders (3..8)"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_intact: tscn colliders (6) == metadata colliders (6)"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_intact: collider entry is a positive box [-3.4,0.72,-0.95]"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_intact: collider entry is a positive box [0.55,0.72,0.5]"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_intact: collider entry is a positive box [0.1,0.45,-1.05]"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_intact: collider entry is a positive box [3.5,0.46,1.44]"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_intact: collider entry is a positive box [-3.72,0.62,3]"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_intact: collider entry is a positive box [-3,1.35,-2.33]"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_intact: door/customer opening free of colliders (0 blocker(s), open front-right bay of the open-sided sawshed)"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_damaged_lod0: verify-glb vcol profile (0 error(s)) "
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_damaged_lod0: no glTF extensions ()"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_damaged_lod1: verify-glb vcol profile (0 error(s)) "
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_damaged_lod1: no glTF extensions ()"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_damaged: layer-1 GLB copies exist"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_damaged: layer-1 tscn copy exists"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_damaged_lod0: one mesh, one primitive (1/1)"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_damaged_lod1: one mesh, one primitive (1/1)"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_damaged: one shared material per state (1/1)"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_damaged_lod0: matte material roughness 0.8 in 0.68..0.85, metallic 0"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_damaged_lod0: white baseColorFactor (vertex colours carry albedo)"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_damaged_lod0: 10930 tris <= 15000"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_damaged_lod0: not an empty/placeholder state (10930 tris >= 3500)"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_damaged_lod1: far LOD 2682 tris < 45% of LOD0 (10930)"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_damaged_lod0: pivot on ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_damaged_lod1: pivot on ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_damaged: LOD1 height roughly matches LOD0 (5.81 vs 5.82)"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_damaged: metadata triangle counts match GLBs (10930/2682 vs 10930/2682)"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_damaged: metadata height 5.82 / size match GLB bounds"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_damaged: metadata res:// paths"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_damaged: swap-in-place footprint overlaps intact (100% x, 100% z)"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_damaged: footprint centre within 0.6 m of intact (dx -0.00, dz 0.00)"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_damaged.tscn exists"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_damaged.tscn: references LOD0 + LOD1 GLBs"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_damaged.tscn: LOD1 visibility_range_begin = 45.0"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_damaged.tscn: has StaticBody3D"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_damaged.tscn: 6 BoxShape3D box colliders (3..8)"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_damaged: tscn colliders (6) == metadata colliders (6)"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_damaged: collider entry is a positive box [-3.3,0.55,-0.9]"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_damaged: collider entry is a positive box [0.55,0.65,0.5]"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_damaged: collider entry is a positive box [0.1,0.45,-1.05]"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_damaged: collider entry is a positive box [3.4,0.45,1.45]"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_damaged: collider entry is a positive box [-3.72,0.62,3]"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_damaged: collider entry is a positive box [4.45,0.4,2.65]"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_damaged: door/customer opening free of colliders (0 blocker(s), open front-right bay of the open-sided sawshed)"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_destroyed_lod0: verify-glb vcol profile (0 error(s)) "
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_destroyed_lod0: no glTF extensions ()"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_destroyed_lod1: verify-glb vcol profile (0 error(s)) "
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_destroyed_lod1: no glTF extensions ()"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_destroyed: layer-1 GLB copies exist"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_destroyed: layer-1 tscn copy exists"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_destroyed_lod0: one mesh, one primitive (1/1)"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_destroyed_lod1: one mesh, one primitive (1/1)"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_destroyed: one shared material per state (1/1)"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_destroyed_lod0: matte material roughness 0.8 in 0.68..0.85, metallic 0"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_destroyed_lod0: white baseColorFactor (vertex colours carry albedo)"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_destroyed_lod0: 10936 tris <= 15000"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_destroyed_lod0: not an empty/placeholder state (10936 tris >= 3500)"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_destroyed_lod1: far LOD 2866 tris < 45% of LOD0 (10936)"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_destroyed_lod0: pivot on ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_destroyed_lod1: pivot on ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_destroyed: LOD1 height roughly matches LOD0 (2.19 vs 2.19)"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_destroyed: metadata triangle counts match GLBs (10936/2866 vs 10936/2866)"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_destroyed: metadata height 2.19 / size match GLB bounds"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_destroyed: metadata res:// paths"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_destroyed: swap-in-place footprint overlaps intact (94% x, 98% z)"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_destroyed: footprint centre within 0.6 m of intact (dx 0.10, dz 0.40)"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_destroyed.tscn exists"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_destroyed.tscn: references LOD0 + LOD1 GLBs"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_destroyed.tscn: LOD1 visibility_range_begin = 45.0"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_destroyed.tscn: has StaticBody3D"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_destroyed.tscn: 6 BoxShape3D box colliders (3..8)"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_destroyed: tscn colliders (6) == metadata colliders (6)"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_destroyed: collider entry is a positive box [0.75,0.65,-0.35]"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_destroyed: collider entry is a positive box [-2.65,0.6,-0.55]"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_destroyed: collider entry is a positive box [-1.35,0.35,2.2]"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_destroyed: collider entry is a positive box [3.2,0.45,1.35]"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_destroyed: collider entry is a positive box [-3.55,0.55,2.85]"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill_destroyed: collider entry is a positive box [1.85,0.3,2]"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill: intact width 10.78 matches declared footprint.width 10.78 (±15%)"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill: intact depth 6.93 matches declared footprint.depth 6.93 (±15%)"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill: intact height 5.81 plausible (2.5..8 m)"
+    },
+    {
+      "ok": true,
+      "msg": "sawmill: material documented in metadata"
+    }
+  ]
+}
