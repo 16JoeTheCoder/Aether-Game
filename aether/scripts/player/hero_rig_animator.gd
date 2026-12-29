@@ -17,7 +17,17 @@ const UPPER_ATTACK_CLIPS: Array[String] = [
 	"repulsor_aim_r", "repulsor_dual_fire", "keelbeam_brace",
 	"swing_a", "swing_b", "swing_heavy", "hammer_throw", "call_storm", "block",
 	"web_shot", "web_throw", "web_yank", "jab", "cross", "sense", "body_check",
+	"attack_combo_a", "attack_combo_b", "attack_combo_c",
+	"hit_react_l", "hit_react_r", "hit_react_back",
 ]
+const PACK_SOCKET_BONES: Dictionary = {
+	"palm_l": "hand_l", "palm_r": "hand_r", "hand_r": "hand_r",
+	"wrist_l": "lowerarm_l", "wrist_r": "lowerarm_r",
+	"chest_core": "spine_03", "head_visor": "Head",
+	"shoulder_l": "clavicle_l", "shoulder_r": "clavicle_r",
+	"boot_l": "foot_l", "boot_r": "foot_r", "back_flaps": "spine_02",
+}
+const HIT_REACTIONS: Array[String] = ["hit_react_l", "hit_react_r", "hit_react_back"]
 const WAIST: float = 0.95
 
 var _kit: HeroKitResource
@@ -68,6 +78,9 @@ var _extra_roll: float = 0.0
 var _hit_phase: int = GameTypes.HitPhase.NONE
 var _hit_dir: Vector3 = Vector3.BACK
 var _tumble_spin: float = 0.0
+var _hit_react_idx: int = 0
+var _last_combo_clip: String = ""
+var _combo_history: Array[String] = []
 
 
 func configure(kit: HeroKitResource) -> void:
@@ -84,6 +97,8 @@ func _ready() -> void:
 	_pivot.add_child(_model)
 	_player = _model.find_child("AnimationPlayer", true, false) as AnimationPlayer
 	var skeleton: Skeleton3D = _model.find_child("Skeleton3D", true, false) as Skeleton3D
+	if _player == null and skeleton != null:
+		_attach_pack_clips(skeleton)
 	if _player != null and skeleton != null:
 		HeroPoseBank.author_clips(_player, skeleton, _kit.hero_id)
 	if _player != null:
@@ -94,6 +109,8 @@ func _ready() -> void:
 		_build_animation_tree(skeleton)
 	for key: String in _kit.socket_map.keys():
 		_sockets[key] = _model.find_child(String(_kit.socket_map[key]), true, false)
+	if skeleton != null:
+		_ensure_fallback_sockets(skeleton)
 	for tier: String in _kit.mark_submeshes.keys():
 		_marks[int(GameTypes.OriginTier[tier])] = _model.find_child(String(_kit.mark_submeshes[tier]), true, false)
 	if skeleton != null:
@@ -167,8 +184,91 @@ func _build_animation_tree(skeleton: Skeleton3D) -> void:
 	_set_base_clip("idle_grounded")
 
 
+func _attach_pack_clips(skeleton: Skeleton3D) -> void:
+	var wanted: Array[String] = ["Idle", "Sprint", "Jump", "Hit_Knockback", "Sword_Attack", "Spell_Simple_Shoot", "Punch_Jab", "Punch_Cross"]
+	_player = CreatureAnims.attach(_model, String(_kit.hero_id).to_lower(), wanted)
+	if _player == null:
+		return
+	var lib: AnimationLibrary = _player.get_animation_library("")
+	if lib == null:
+		return
+	var aliases: Dictionary = {
+		"idle_grounded": "Idle", "run_sprint": "Sprint", "hover_idle": "Jump",
+		"flight_cruise": "Jump", "flight_boost": "Sprint",
+		"repulsor_aim_r": "Spell_Simple_Shoot", "repulsor_dual_fire": "Spell_Simple_Shoot",
+		"hammer_throw": "Sword_Attack", "web_shot": "Punch_Jab", "web_throw": "Spell_Simple_Shoot",
+		"swing_a": "Sword_Attack", "swing_b": "Punch_Jab", "swing_heavy": "Sword_Attack",
+		"call_storm": "Spell_Simple_Shoot", "block": "Idle", "air_brake_flip": "Jump",
+		"slam_impact_pose": "Sword_Attack", "slam_dive": "Jump",
+		"aerial_exec_grab": "Punch_Cross", "stall_tumble": "Hit_Knockback",
+		"keelbeam_brace": "Spell_Simple_Shoot", "jab": "Punch_Jab", "cross": "Punch_Cross",
+	}
+	for dst: String in aliases.keys():
+		var src: String = str(aliases[dst])
+		if not lib.has_animation(dst) and lib.has_animation(src):
+			lib.add_animation(dst, lib.get_animation(src).duplicate())
+	if skeleton == null:
+		return
+
+
+func _ensure_fallback_sockets(skeleton: Skeleton3D) -> void:
+	for key: String in PACK_SOCKET_BONES.keys():
+		if _sockets.get(key) is Node3D:
+			continue
+		var bone_name: String = str(PACK_SOCKET_BONES[key])
+		if skeleton.find_bone(bone_name) < 0:
+			continue
+		var ba: BoneAttachment3D = BoneAttachment3D.new()
+		ba.name = "AutoSocket_%s" % key
+		ba.bone_name = bone_name
+		skeleton.add_child(ba)
+		_sockets[key] = ba
+
+
 func _bind_shader() -> void:
 	_materials = SurfaceKit.dress(_model, SHADER)
+	if _materials.is_empty() and ResourceLoader.exists("res://assets/shaders/biome_rim.gdshader"):
+		var rim: ShaderMaterial = ShaderMaterial.new()
+		rim.shader = load("res://assets/shaders/biome_rim.gdshader") as Shader
+		rim.set_shader_parameter("rim_color", _kit.emissive_color)
+		rim.set_shader_parameter("rim_strength", 0.55)
+		for found: Node in _model.find_children("*", "MeshInstance3D", true, false):
+			var mi: MeshInstance3D = found as MeshInstance3D
+			if mi.material_overlay == null:
+				mi.material_overlay = rim
+
+
+## Pass 10 combo cycling: returns the next distinct clip so no move repeats consecutively.
+func next_combo_clip(pool: Array[String]) -> String:
+	if pool.is_empty():
+		return ""
+	var valid: Array[String] = []
+	for c: String in pool:
+		if _has_clip(c):
+			valid.append(c)
+	if valid.is_empty():
+		return pool[0]
+	var pick: String = valid[0]
+	if valid.size() > 1:
+		var idx: int = valid.find(_last_combo_clip)
+		pick = valid[(idx + 1) % valid.size()]
+	_last_combo_clip = pick
+	_combo_history.append(pick)
+	if _combo_history.size() > 12:
+		_combo_history.pop_front()
+	return pick
+
+
+## Pass 10 hit reaction variety: cycles left/right/back upper-body hit reactions cleanly.
+func play_hit_reaction() -> String:
+	_hit_react_idx = (_hit_react_idx + 1) % HIT_REACTIONS.size()
+	var clip: String = HIT_REACTIONS[_hit_react_idx]
+	play_upper(clip, 0.32)
+	return clip
+
+
+func get_combo_history() -> Array[String]:
+	return _combo_history.duplicate()
 
 
 ## The pilot without the suit: the shared base body with borrowed library clips.

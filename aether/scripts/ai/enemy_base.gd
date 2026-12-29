@@ -71,6 +71,7 @@ var _tether_victim: Node3D
 var _tether_damage: float = 0.0
 var _last_source: int = 0
 var _last_tag: String = ""
+var _hit_react_idx: int = 0
 var _strafe: float = 1.0
 var _remote_pos: Vector3 = Vector3.INF
 var _remote_yaw: float = 0.0
@@ -950,7 +951,24 @@ func apply_knockback(impulse: Vector3) -> void:
 	if push.length() > 5.0 and _mode != Mode.WINDUP:
 		_mode = Mode.STAGGER
 		_mode_left = 0.35
-		_clip("Hit_Chest", true)
+		_play_varied_hit_react()
+
+
+## Pass 10: cycles 3 distinct hit reactions so enemies never flinch identically 3x in a row.
+func _play_varied_hit_react() -> void:
+	_hit_react_idx = (_hit_react_idx + 1) % 3
+	if not _beast_species.is_empty():
+		_clip(_beast_clip("hurt"), true)
+	else:
+		_clip("Hit_Knockback" if _hit_react_idx == 2 else "Hit_Chest", true)
+	if _visual != null:
+		var tilt: float = -0.22 if _hit_react_idx == 0 else (0.22 if _hit_react_idx == 1 else 0.0)
+		var back: float = -0.26 if _hit_react_idx == 2 else -0.10
+		_visual.rotation.z = tilt
+		_visual.rotation.x = back
+		var tw: Tween = create_tween()
+		tw.tween_property(_visual, "rotation:z", 0.0, 0.25)
+		tw.parallel().tween_property(_visual, "rotation:x", 0.0, 0.25)
 
 
 func apply_stasis(duration_s: float) -> void:

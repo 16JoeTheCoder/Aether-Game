@@ -337,6 +337,18 @@ func _draw_map() -> void:
 		var rp: Vector2 = _world_to_map(_raid_pos, center, map_r)
 		_map_canvas.draw_arc(rp, 15.0 + sin(_pulse * 1.8) * 4.0, 0.0, TAU, 24, Color(1.0, 0.2, 0.2), 3.0)
 
+	# Pass 9: Marching bosses heading toward a settlement (visible + path line so heroes can intercept)
+	for node: Node in get_tree().get_nodes_in_group("boss"):
+		var boss: BossBase = node as BossBase
+		if boss == null or boss.is_down() or not boss.is_marching_on_settlement():
+			continue
+		var bp: Vector2 = _world_to_map(boss.global_position, center, map_r)
+		var tp: Vector2 = _world_to_map(boss.get_march_target(), center, map_r)
+		_map_canvas.draw_line(bp, tp, Color(1.0, 0.35, 0.15, 0.8), 2.5)
+		_map_canvas.draw_circle(bp, 10.0, Color(1.0, 0.22, 0.18))
+		_map_canvas.draw_arc(bp, 14.0 + sin(_pulse * 2.2) * 3.0, 0.0, TAU, 20, Color(1.0, 0.85, 0.35), 2.5)
+		_map_canvas.draw_string(font, bp + Vector2(-28, -16), "MARCHING", HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color(1.0, 0.78, 0.35))
+
 	# Heroes
 	for node: Node in get_tree().get_nodes_in_group("heroes"):
 		var hero: Node3D = node as Node3D

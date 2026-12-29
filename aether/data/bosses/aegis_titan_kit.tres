@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="BossKitResource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/boss_kit_resource.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+boss_id = &"AEGIS_TITAN"
+display_name = "Aegis Titan"
+ascended_name = "Ascended Aegis Titan"
+arrival_line = "Stagger it to shatter the shield wall"
+salvage_name = "Aegis Bastion Shard"
+boss_scene_path = "res://scenes/boss/boss_aegis_titan.tscn"
+model_path = "res://assets/packs/mobs/orc_male.glb"
+model_factor = 1.8
+base_scale = 3.8
+ascended_scale = 4.6
+base_hp = 6400.0
+ascended_hp = 10200.0
+plate_count = 4
+plate_hp = 600.0
+plate_reach_m = 3.5
+march_speed = 5.4
+glow_color = Color(0.25, 0.95, 0.85, 1)
+halo_color = Color(1, 0.52, 0.18, 1)
+looping_clips = Array[String]([])
+clip_species = "orc_male"
+clip_map = {
+"idle": "Idle",
+"march": "Walk",
+"roar": "Spell_Simple_Enter",
+"stagger": "Hit_Knockback",
+"topple": "Death01",
+"brace": "Shield_Idle",
+"dash": "Sprint",
+"slam": "Sword_Heavy_Combo",
+"kneel": "Crouch_Idle"
+}

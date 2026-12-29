@@ -194,9 +194,10 @@ func _build_pad_and_beacon() -> void:
 
 
 func _build_bays() -> void:
-	var count: int = int(GameConfig.num("lobby.armory_bay_count", 5.0))
+	var count: int = int(GameConfig.num("lobby.armory_bay_count", float(Roster.hero_count())))
+	var spacing: float = 3.8 if count >= 6 else 4.6
 	for i: int in count:
-		var at: Vector3 = Vector3((i - (count - 1) * 0.5) * 4.6, 0.05, -HALF + 1.8)
+		var at: Vector3 = Vector3((i - (count - 1) * 0.5) * spacing, 0.05, -HALF + 1.8)
 		_bay_positions.append(at)
 		var info: Array = Identity.ROSTER[i % Identity.ROSTER.size()]
 		var color: Color = info[2]
@@ -214,7 +215,7 @@ func _build_bays() -> void:
 ## A finished hero stands in the bay in full kit; standing in front of it swaps the player over.
 func _hero_stand(index: int, at: Vector3) -> void:
 	var kit: HeroKitResource = Roster.hero_kit(index)
-	var stand: HeroRigAnimator = [HeroRigAnimator, TempestAnimator, SkeinAnimator][index].new() as HeroRigAnimator
+	var stand: HeroRigAnimator = _make_stand_animator(index)
 	stand.configure(kit)
 	stand.position = at + Vector3(0, 0.3, 0)
 	add_child(stand)
@@ -223,6 +224,24 @@ func _hero_stand(index: int, at: Vector3) -> void:
 	_stands.append(stand)
 	var zone: Area3D = _zone("armory_bay", at + Vector3(0, 0, 2.1), 1.1)
 	_disc(zone, 1.1, kit.emissive_color)
+
+
+func _make_stand_animator(index: int) -> HeroRigAnimator:
+	match index:
+		1:
+			return TempestAnimator.new()
+		2:
+			return SkeinAnimator.new()
+		3:
+			var s3: Script = load("res://scripts/player/ringwright_animator.gd") as Script
+			return s3.new() as HeroRigAnimator if s3 != null else HeroRigAnimator.new()
+		4:
+			var s4: Script = load("res://scripts/player/rootcaller_animator.gd") as Script
+			return s4.new() as HeroRigAnimator if s4 != null else HeroRigAnimator.new()
+		5:
+			var s5: Script = load("res://scripts/player/hexhand_animator.gd") as Script
+			return s5.new() as HeroRigAnimator if s5 != null else HeroRigAnimator.new()
+	return HeroRigAnimator.new()
 
 
 func _silhouette(at: Vector3, color: Color, bulk: float) -> void:

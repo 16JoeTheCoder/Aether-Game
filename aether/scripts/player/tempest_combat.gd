@@ -210,12 +210,17 @@ func swing() -> void:
 	_beat_ms = now
 	_fire_cd = SWING_GAP_S[_beat]
 	add_heat(1.0)
-	_rpc_pose.rpc(SWING_CLIPS[_beat], SWING_GAP_S[_beat])
+	var swing_clip: String = _hero.get_animator().next_combo_clip(["swing_a", "swing_b", "attack_combo_c", "swing_heavy"] as Array[String])
+	_rpc_pose.rpc(swing_clip, SWING_GAP_S[_beat])
 	_hero.face_aim(0.6)
 	if _hero.is_on_floor():
 		var aim: Vector3 = _hero.get_aim_direction()
 		_hero.velocity += Vector3(aim.x, 0, aim.z).normalized() * 7.0
 	VfxManager.sound("air_brake", _hero.global_position)
+	# Pass 9: if locking onto a boss melee anchor, lunge in for heavy melee + armor break and get thrown clear.
+	var lunge_dmg: float = (_num("swing_finisher_damage", 110.0) if _beat == 2 else _num("swing_damage", 58.0)) * forge()
+	if try_boss_melee_lunge(lunge_dmg, "storm_maul"):
+		return
 	get_tree().create_timer(0.16).timeout.connect(_land_swing.bind(_beat))
 
 
@@ -305,7 +310,8 @@ func arc_lightning() -> void:
 	if bool(relay.get("accepted", false)):
 		split_through_relay(hand, relay["impact_position"], damage * float(relay["multiplier"]))
 		return
-	for aim: Vector3 in fan(hand, _hero.get_aim_direction()):
+	var assisted_aim: Vector3 = assist_aim(hand, _hero.get_aim_direction(), reach)
+	for aim: Vector3 in fan(hand, assisted_aim):
 		var foe: Node3D = _foe_along(aim, reach)
 		if foe != null:
 			chain(hand, foe, 2 + _hero.get_origin_tier(), damage, "chain_lightning")

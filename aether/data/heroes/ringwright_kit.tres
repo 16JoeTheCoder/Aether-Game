@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="HeroKitResource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/shared/hero_kit_resource.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+hero_id = &"RINGWRIGHT"
+display_name = "Ringwright"
+subtitle = "Chakram Warden"
+glb_role_key = ""
+hero_scene_path = "res://scenes/player/ringwright_hero.tscn"
+socket_map = {
+"back_flaps": "Socket_BackFlaps",
+"boot_l": "Socket_BootJetL",
+"boot_r": "Socket_BootJetR",
+"chest_core": "Socket_ChestCore",
+"hand_r": "Socket_HandR",
+"head_visor": "Socket_HeadVisor",
+"palm_l": "Socket_PalmL",
+"palm_r": "Socket_PalmR",
+"shoulder_l": "Socket_ShoulderPodL",
+"shoulder_r": "Socket_ShoulderPodR"
+}
+mark_submeshes = {}
+ground_speed = 9.5
+hover_speed = 18.0
+boost_speed = 48.0
+max_roll_bank_deg = 32.0
+ability_tags = Array[StringName]([&"ring_volley", &"ring_saw", &"ring_cage", &"ring_guard", &"ring_step", &"grand_ring_barrage"])
+augment_pool = Array[int]([0, 3, 5, 6])
+primary_color = Color(0.14, 0.24, 0.36, 1)
+accent_color = Color(0.95, 0.78, 0.28, 1)
+emissive_color = Color(0.28, 0.92, 0.85, 1)
+ultimate_id = &"grand_ring_barrage"
+passive_marker = "RNG-4"
+model_path = "res://assets/packs/mobs/elf_female.glb"
+controls_hint = "1 Volley  2 Ring Saw  3 Ring Cage  Q Ring Guard  E Ring Step  X Grand Barrage"
+weapon_names = Array[String](["Ring Volley", "Ring Saw", "Ring Cage"])
+weapon_modes = Array[String](["LMB volley  RMB twin rings", "LMB/RMB returning ring saw", "LMB/RMB snare cage"])
+stance_names = Array[String](["WARD", "EDGE", "FLOW"])
+ability_names = Array[String](["Ring Guard", "Ring Step", "Refresh", "Finisher", "Grand Barrage"])

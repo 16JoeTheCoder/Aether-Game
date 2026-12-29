@@ -203,6 +203,35 @@ static func author_clips(player: AnimationPlayer, skeleton: Skeleton3D, hero_id:
 		[0.65, Vector3(0, 0.0, 0), {"pelvis": Vector3(0, 0, 0), "spine_02": Vector3(0, 0, 0), "Head": Vector3(0, 0, 0), "thigh_l": Vector3(0, 0, 0), "calf_l": Vector3(0, 0, 0), "thigh_r": Vector3(0, 0, 0), "calf_r": Vector3(0, 0, 0), "upperarm_r": Vector3(0, 0, 0), "upperarm_l": Vector3(0, 0, 0)}],
 	]))
 
+	# --- Pass 10: Combo cycling & distinct hit reactions (no move looks identical 3x running) ---
+	_register(lib, "attack_combo_a", _build_clip(skeleton, prefix, 0.36, Animation.LOOP_NONE, [
+		[0.0, Vector3.ZERO, {"spine_02": Vector3(4, -22, 0), "upperarm_r": Vector3(-84, 18, 22), "lowerarm_r": Vector3(-26, 0, 0), "upperarm_l": Vector3(20, 0, -28)}],
+		[0.14, Vector3.ZERO, {"spine_02": Vector3(8, 28, -4), "upperarm_r": Vector3(-92, -34, 10), "lowerarm_r": Vector3(-10, 0, 0), "upperarm_l": Vector3(28, 0, -34)}],
+		[0.36, Vector3.ZERO, {"spine_02": Vector3(0, 0, 0), "upperarm_r": Vector3(0, 0, 0), "lowerarm_r": Vector3(0, 0, 0), "upperarm_l": Vector3(0, 0, 0)}],
+	]))
+	_register(lib, "attack_combo_b", _build_clip(skeleton, prefix, 0.38, Animation.LOOP_NONE, [
+		[0.0, Vector3.ZERO, {"spine_02": Vector3(4, 24, 0), "upperarm_l": Vector3(-86, -18, -22), "lowerarm_l": Vector3(-24, 0, 0), "upperarm_r": Vector3(22, 0, 26)}],
+		[0.16, Vector3.ZERO, {"spine_02": Vector3(8, -26, 5), "upperarm_l": Vector3(-94, 32, -8), "lowerarm_l": Vector3(-12, 0, 0), "upperarm_r": Vector3(26, 0, 32)}],
+		[0.38, Vector3.ZERO, {"spine_02": Vector3(0, 0, 0), "upperarm_l": Vector3(0, 0, 0), "lowerarm_l": Vector3(0, 0, 0), "upperarm_r": Vector3(0, 0, 0)}],
+	]))
+	_register(lib, "attack_combo_c", _build_clip(skeleton, prefix, 0.44, Animation.LOOP_NONE, [
+		[0.0, Vector3.ZERO, {"spine_02": Vector3(-14, 0, 0), "upperarm_l": Vector3(-120, 0, -24), "upperarm_r": Vector3(-120, 0, 24), "Head": Vector3(-10, 0, 0)}],
+		[0.18, Vector3.ZERO, {"spine_02": Vector3(22, 0, 0), "upperarm_l": Vector3(-52, 16, -12), "upperarm_r": Vector3(-52, -16, 12), "Head": Vector3(12, 0, 0)}],
+		[0.44, Vector3.ZERO, {"spine_02": Vector3(0, 0, 0), "upperarm_l": Vector3(0, 0, 0), "upperarm_r": Vector3(0, 0, 0), "Head": Vector3(0, 0, 0)}],
+	]))
+	_register(lib, "hit_react_l", _build_clip(skeleton, prefix, 0.30, Animation.LOOP_NONE, [
+		[0.0, Vector3.ZERO, {"spine_02": Vector3(-10, 18, -14), "Head": Vector3(-12, 22, -12), "upperarm_l": Vector3(-26, 0, -44), "upperarm_r": Vector3(14, 0, 24)}],
+		[0.30, Vector3.ZERO, {"spine_02": Vector3(0, 0, 0), "Head": Vector3(0, 0, 0), "upperarm_l": Vector3(0, 0, 0), "upperarm_r": Vector3(0, 0, 0)}],
+	]))
+	_register(lib, "hit_react_r", _build_clip(skeleton, prefix, 0.30, Animation.LOOP_NONE, [
+		[0.0, Vector3.ZERO, {"spine_02": Vector3(-10, -18, 14), "Head": Vector3(-12, -22, 12), "upperarm_r": Vector3(-26, 0, 44), "upperarm_l": Vector3(14, 0, -24)}],
+		[0.30, Vector3.ZERO, {"spine_02": Vector3(0, 0, 0), "Head": Vector3(0, 0, 0), "upperarm_r": Vector3(0, 0, 0), "upperarm_l": Vector3(0, 0, 0)}],
+	]))
+	_register(lib, "hit_react_back", _build_clip(skeleton, prefix, 0.34, Animation.LOOP_NONE, [
+		[0.0, Vector3.ZERO, {"spine_02": Vector3(-24, 0, 0), "Head": Vector3(-20, 0, 0), "upperarm_l": Vector3(-34, 0, -38), "upperarm_r": Vector3(-34, 0, 38)}],
+		[0.34, Vector3.ZERO, {"spine_02": Vector3(0, 0, 0), "Head": Vector3(0, 0, 0), "upperarm_l": Vector3(0, 0, 0), "upperarm_r": Vector3(0, 0, 0)}],
+	]))
+
 
 static func _register(lib: AnimationLibrary, anim_name: String, anim: Animation) -> void:
 	if lib.has_animation(anim_name):

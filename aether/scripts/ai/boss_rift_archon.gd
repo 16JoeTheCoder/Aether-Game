@@ -87,7 +87,7 @@ func _build_extras() -> void:
 	for bone: String in ["thigh_l", "thigh_r"]:
 		_skeleton.set_bone_pose_scale(_skeleton.find_bone(bone), Vector3.ONE * 0.01)
 	add_to_group("necromancers")
-	_cooldowns = {"orbs": 3.0, "lances": 6.0, "blink": 14.0, "raise": 2.0, "nova": 4.0}
+	_cooldowns = {"orbs": 3.0, "lances": 6.0, "blink": 14.0, "raise": 2.0, "nova": 4.0, "missiles": 6.0, "swat": 4.5}
 	for part: Array in WEAR:
 		var worn: Node3D = _mount(part, part[4])
 		if part[4] == "storm_crown":
@@ -304,16 +304,21 @@ func _choose_attack() -> void:
 			_rpc_attack.rpc("lances", hero.global_position)
 		return
 	var near: bool = hero.global_position.distance_to(global_position) < 14.0
-	if _phase == GameTypes.BossPhase.PHASE_2_SKY_BREAKER and _ready_for("raise", 11.0 if _ascended else 14.0):
+	var airborne: bool = is_target_airborne(hero)
+	if has_nearby_melee_lunge() and _ready_for("swat", 5.5):
+		_rpc_attack.rpc("swat", hero.global_position)
+	elif airborne and _ready_for("missiles", 8.5):
+		_rpc_attack.rpc("missiles", predict_target_pos(hero, 34.0))
+	elif _phase == GameTypes.BossPhase.PHASE_2_SKY_BREAKER and _ready_for("raise", 11.0 if _ascended else 14.0):
 		_rpc_attack.rpc("raise", global_position)
 	elif near and _ready_for("nova", 9.0):
 		_rpc_attack.rpc("nova", global_position)
 	elif _phase == GameTypes.BossPhase.PHASE_1_ARMORED_MARCH and _ready_for("blink", 20.0):
 		_rpc_attack.rpc("blink", _next_shrine(hero.global_position))
 	elif _ready_for("lances", 10.0):
-		_rpc_attack.rpc("lances", hero.global_position)
+		_rpc_attack.rpc("lances", predict_target_pos(hero, 30.0))
 	elif _ready_for("orbs", 5.0 if _ascended else 6.5):
-		_rpc_attack.rpc("orbs", hero.global_position)
+		_rpc_attack.rpc("orbs", predict_target_pos(hero, 20.0))
 
 
 ## The next shrine of the highlands or the rift within reach, else the far side of the fight.
@@ -336,11 +341,23 @@ func _next_shrine(from: Vector3) -> Vector3:
 
 func _perform(kind: String, at: Vector3) -> void:
 	match kind:
+		"swat":
+			perform_melee_swat(at, "swat")
+		"missiles":
+			_busy = 2.2
+			_play("cast", 0.5, true)
+			warn_ground(global_position, 9.0, 0.85)
+			var target: Node3D = Fx.nearest(get_tree(), &"heroes", at, 150.0)
+			if target != null:
+				for i: int in (3 if _ascended else 2):
+					_later(0.85 + i * 0.24, "missiles", func() -> void:
+						if is_instance_valid(target):
+							fire_homing_missile(Fx.center(self) + Vector3.UP * 2.0, target))
 		"blink":
 			_busy = 1.6
 			_play("cast", 0.5, true)
 			Fx.pulse(get_parent(), Fx.center(self), 12.0, VIOLET, 0.7, true)
-			Fx.pulse(get_parent(), at + Vector3.UP * 0.5, 9.0, WARN, 0.9)
+			warn_ground(at, 9.0, 0.9)
 			Fx.beam(get_parent(), at, at + Vector3.UP * 90.0, 0.8, VIOLET, 0.9)
 			_later(0.9, kind, func() -> void: _appear(at))
 		"orbs":
@@ -356,13 +373,17 @@ func _perform(kind: String, at: Vector3) -> void:
 				var spot: Vector3 = at if i == 0 else at + Vector3(8.5, 0, 0).rotated(Vector3.UP, i * TAU / 6.0 + _clock)
 				_drop_lance(spot, 1.1 + i * 0.12, kind)
 		"nova":
-			_busy = 1.8
+			_busy = 2.0
 			_play("roar", 0.8, true)
-			Fx.pulse(get_parent(), global_position + Vector3.UP, 17.0, WARN, 1.0)
+			warn_ground(global_position, 17.0, 1.0)
 			_later(1.0, kind, func() -> void:
 				Fx.pulse(get_parent(), Fx.center(self), 17.0, VIOLET, 0.4, true)
 				VfxManager.shake_at(global_position, 0.7, 70.0)
-				_strike(global_position, 17.0, 60.0, 34.0, "archon_nova"))
+				var near_h: Array[Node3D] = Fx.near(get_tree(), &"heroes", global_position, 24.0)
+				var hit_any: bool = not Fx.near(get_tree(), &"heroes", global_position, 17.0).is_empty()
+				_strike(global_position, 17.0, 60.0, 34.0, "archon_nova")
+				if not hit_any and not near_h.is_empty():
+					on_heavy_dodged())
 		"raise":
 			_busy = 2.4
 			_play("roar", 0.5, true)

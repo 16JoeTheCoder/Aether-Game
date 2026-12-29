@@ -62,6 +62,7 @@ var _combat: HeroCombat
 var _respawn: MortalRespawn
 var _sensor: Area3D
 var _shape: CollisionShape3D
+var _debug_wire: MeshInstance3D
 
 
 func setup(peer_id: int) -> void:
@@ -369,6 +370,7 @@ func _physics_process(delta: float) -> void:
 	_track_launch(delta)
 	_update_wear(delta)
 	_tick_flight_dust(delta)
+	_update_debug_hitbox()
 	_animator.set_hit_phase(_hit_phase, _hit_dir)
 	_animator.update_pose(_state, velocity, _facing, is_on_floor(), deg_to_rad(_kit.max_roll_bank_deg), delta)
 	_camera.follow(_state, _animator.get_bank(), delta, velocity)
@@ -701,6 +703,11 @@ func interact() -> void:
 			net.launch_run()
 		"terminal":
 			GameEvents.terminal_requested.emit()
+		"challenge_lair":
+			var lair: Node3D = _nearest_lair()
+			var director: RunDirector = get_tree().get_first_node_in_group("run_director") as RunDirector
+			if lair != null and director != null:
+				director.request_challenge_lair(StringName(str(lair.get_meta("boss_id", &"HIVE_LORD"))), lair.global_position)
 		"shove":
 			_combat.shove()
 
@@ -730,9 +737,65 @@ func _interaction() -> Array[String]:
 		return ["launch", "F: launch now"]
 	if is_in_zone("armory_pad"):
 		return ["terminal", "F: ship's locker"]
+	var lair: Node3D = _nearest_lair()
+	if lair != null:
+		return ["challenge_lair", "F: challenge %s" % str(lair.get_meta("boss_name", "Boss"))]
 	if Fx.nearest(get_tree(), &"enemies", global_position, 3.2) != null:
 		return ["shove", "F: shove"]
 	return ["", ""]
+
+
+func _nearest_lair() -> Node3D:
+	if is_in_lobby():
+		return null
+	for node: Node in get_tree().get_nodes_in_group("boss_lairs"):
+		var lair: Node3D = node as Node3D
+		if lair != null and lair.global_position.distance_to(global_position) < 26.0:
+			var bid: StringName = StringName(str(lair.get_meta("boss_id", "")))
+			var awake: bool = false
+			for bnode: Node in get_tree().get_nodes_in_group("boss"):
+				var b: BossBase = bnode as BossBase
+				if b != null and not b.is_down() and b.get_kit() != null and b.get_kit().boss_id == bid:
+					awake = true
+					break
+			if not awake:
+				return lair
+	return null
+
+
+func _update_debug_hitbox() -> void:
+	if not BossBase.debug_hitboxes:
+		if _debug_wire != null:
+			_debug_wire.visible = false
+		return
+	if _debug_wire == null:
+		_debug_wire = MeshInstance3D.new()
+		_debug_wire.top_level = true
+		_debug_wire.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		var mat: StandardMaterial3D = StandardMaterial3D.new()
+		mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		mat.albedo_color = Color(0.25, 0.9, 1.0)
+		mat.no_depth_test = true
+		_debug_wire.material_override = mat
+		_debug_wire.mesh = ImmediateMesh.new()
+		add_child(_debug_wire)
+	_debug_wire.visible = true
+	var cap: CapsuleShape3D = _shape.shape as CapsuleShape3D if _shape != null else null
+	if cap == null:
+		return
+	var im: ImmediateMesh = _debug_wire.mesh as ImmediateMesh
+	im.clear_surfaces()
+	im.surface_begin(Mesh.PRIMITIVE_LINES)
+	var c: Vector3 = _shape.global_position
+	var r: float = cap.radius
+	var hh: float = cap.height * 0.5
+	for y_off: float in [-hh, 0.0, hh]:
+		for s: int in 10:
+			var a0: float = float(s) * TAU / 10.0
+			var a1: float = float(s + 1) * TAU / 10.0
+			im.surface_add_vertex(c + Vector3(cos(a0) * r, y_off, sin(a0) * r))
+			im.surface_add_vertex(c + Vector3(cos(a1) * r, y_off, sin(a1) * r))
+	im.surface_end()
 
 
 func _nearest_core() -> Node3D:
@@ -961,6 +1024,8 @@ func apply_damage(payload: Dictionary) -> void:
 		return
 	_last_hit_ms = Time.get_ticks_msec()
 	_hp -= amount
+	if hit_tag != "launch" and _animator != null:
+		_animator.play_hit_reaction()
 	_camera.add_shake(clampf(amount / 90.0, 0.08, 0.6))
 	if is_in_lobby():
 		_hp = maxf(1.0, _hp)

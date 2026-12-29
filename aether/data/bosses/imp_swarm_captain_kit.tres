@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="BossKitResource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/boss_kit_resource.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+boss_id = &"IMP_SWARM_CAPTAIN"
+display_name = "Imp Swarm Captain"
+ascended_name = "Ascended Swarm Captain"
+arrival_line = "Cut down the pack-caller before its brood overwhelms you"
+salvage_name = "Broodcaller Fang"
+boss_scene_path = "res://scenes/boss/boss_imp_captain.tscn"
+model_path = "res://assets/packs/mobs/puglin.glb"
+model_factor = 1.5
+base_scale = 3.0
+ascended_scale = 3.7
+base_hp = 4400.0
+ascended_hp = 7200.0
+plate_count = 2
+plate_hp = 450.0
+plate_reach_m = 2.8
+march_speed = 7.4
+glow_color = Color(0.95, 0.22, 0.55, 1)
+halo_color = Color(0.3, 1, 0.7, 1)
+looping_clips = Array[String]([])
+clip_species = "puglin"
+clip_map = {
+"idle": "Idle",
+"march": "Walk",
+"roar": "Spell_Simple_Enter",
+"stagger": "Hit_Knockback",
+"topple": "Death01",
+"flurry": "Punch_Jab",
+"leap": "Jump_Start",
+"kneel": "Crouch_Idle"
+}

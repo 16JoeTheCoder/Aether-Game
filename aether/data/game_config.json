@@ -515,7 +515,7 @@
     }
   },
   "lobby": {
-    "armory_bay_count": 5,
+    "armory_bay_count": 6,
     "wall_of_shame_slots": 5,
     "wall_of_shame_min_distance_m": 12
   },
@@ -792,5 +792,36 @@
     "raid_no_kill_s": 300.0,
     "raid_warning_s": 90.0,
     "village_raid_min_elapsed_s": 1800.0
+  },
+  "combat_pass9": {
+    "aim_assist_max_bend_deg": 5.5,
+    "aim_assist_cone_cos": 0.96,
+    "hammer_curve_turn_rad_s": 2.6,
+    "melee_lunge_range_m": 24.0,
+    "melee_lunge_kneel_range_m": 34.0,
+    "melee_boss_damage_mult": 2.0,
+    "melee_boss_armor_mult": 2.5,
+    "melee_eject_speed": 22.0,
+    "stagger_base_threshold": 420.0,
+    "stagger_kneel_s": 6.5,
+    "stagger_kneel_damage_mult": 1.6,
+    "stagger_dodge_bonus": 85.0,
+    "boss_missile_speed": 34.0,
+    "boss_missile_turn_rad_s": 2.1,
+    "boss_missile_damage": 48.0,
+    "boss_lead_error_m": 1.5,
+    "boss_march_idle_s": 25.0,
+    "boss_march_min_duration_s": 240.0,
+    "boss_march_retreat_hp_ratio": 0.15,
+    "boss_village_min_elapsed_s": 1800.0
+  },
+  "hero_ringwright": {
+    "max_hp": 190.0
+  },
+  "hero_rootcaller": {
+    "max_hp": 240.0
+  },
+  "hero_hexhand": {
+    "max_hp": 185.0
   }
 }

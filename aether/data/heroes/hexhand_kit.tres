@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="HeroKitResource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/shared/hero_kit_resource.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+hero_id = &"HEXHAND"
+display_name = "Hexhand"
+subtitle = "Arcane Card & Staff Duelist"
+glb_role_key = ""
+hero_scene_path = "res://scenes/player/hexhand_hero.tscn"
+socket_map = {
+"back_flaps": "Socket_BackFlaps",
+"boot_l": "Socket_BootJetL",
+"boot_r": "Socket_BootJetR",
+"chest_core": "Socket_ChestCore",
+"hand_r": "Socket_HandR",
+"head_visor": "Socket_HeadVisor",
+"palm_l": "Socket_PalmL",
+"palm_r": "Socket_PalmR",
+"shoulder_l": "Socket_ShoulderPodL",
+"shoulder_r": "Socket_ShoulderPodR"
+}
+mark_submeshes = {}
+ground_speed = 10.2
+hover_speed = 19.0
+boost_speed = 46.0
+max_roll_bank_deg = 30.0
+ability_tags = Array[StringName]([&"talisman_cards", &"arcane_staff", &"card_mines", &"arcane_vault", &"scatter_burst", &"wild_card_storm"])
+augment_pool = Array[int]([0, 4, 9, 10])
+primary_color = Color(0.18, 0.08, 0.28, 1)
+accent_color = Color(0.92, 0.72, 0.25, 1)
+emissive_color = Color(0.98, 0.26, 0.78, 1)
+ultimate_id = &"wild_card_storm"
+passive_marker = "HEX-6"
+model_path = "res://assets/models/web_slinger_lod0.glb"
+controls_hint = "1 Cards  2 Arcane Staff  3 Card Mines  Q Vault  E Scatter Burst  X Wild-Card Storm"
+weapon_names = Array[String](["Talisman Cards", "Arcane Staff", "Card Mines"])
+weapon_modes = Array[String](["LMB card volley  RMB 5-card fan", "LMB 3-hit staff  RMB vault slam", "LMB/RMB explosive card mine"])
+stance_names = Array[String](["ACE", "WILD", "WARD"])
+ability_names = Array[String](["Arcane Vault", "Scatter Burst", "Refresh", "Finisher", "Wild-Card Storm"])

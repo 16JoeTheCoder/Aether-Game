@@ -248,7 +248,8 @@ func _post_bounty() -> void:
 	if picked.is_empty():
 		var pool: Array[StringName] = []
 		for kit: BossKitResource in Roster.boss_kits():
-			pool.append(kit.boss_id)
+			if Roster.is_core_boss(kit.boss_id):
+				pool.append(kit.boss_id)
 		pool.shuffle()
 		if pool.has(_bounty):
 			pool.erase(_bounty)
@@ -266,7 +267,11 @@ func _on_boss_collapsed(_at: Vector3, _ascended: bool) -> void:
 	if NetProtocol.is_server_authority():
 		var latest: BossBase = get_newest_boss()
 		if latest != null and latest.get_kit() != null:
-			_bosses_slain_ids[latest.get_kit().boss_id] = true
+			var bid: StringName = latest.get_kit().boss_id
+			_bosses_slain_ids[bid] = true
+			var tool_id: String = _tool_for_boss(bid)
+			if not tool_id.is_empty():
+				_rpc_boss_tool.rpc(tool_id, latest.get_display_name())
 		restore_stability(GameConfig.num("survival.boss_kill_stability", 20.0), "boss")
 		var net: NetManager = _net()
 		if net != null:
@@ -277,6 +282,43 @@ func _on_boss_collapsed(_at: Vector3, _ascended: bool) -> void:
 		_running = _sandbox
 	elif NetProtocol.is_server_authority():
 		_call_second_boss()
+
+
+static func _tool_for_boss(boss_id: StringName) -> String:
+	match boss_id:
+		&"HIVE_LORD":
+			return "storm_grapple"
+		&"RIFT_ARCHON":
+			return "prism_lens"
+		&"ASHEN_COLOSSUS":
+			return "titan_core"
+	return ""
+
+
+@rpc("authority", "call_local", "reliable")
+func _rpc_boss_tool(tool_id: String, boss_name: String) -> void:
+	for node: Node in get_tree().get_nodes_in_group("heroes"):
+		if node.has_method("get_combat"):
+			var c: Node = node.call("get_combat") as Node
+			if c != null and c.has_method("grant_boss_tool"):
+				c.call("grant_boss_tool", tool_id)
+	var label: String = {"storm_grapple": "Storm-Core Grapple (+35% melee lunge reach)", "prism_lens": "Prism Anti-Armor Lens (+35% plate break)", "titan_core": "Titan Core Overcharge (+25% reactor)"}.get(tool_id, tool_id)
+	Fx.ticker("%s defeated! Unlocked %s." % [boss_name, label])
+
+
+func get_marching_bosses() -> Array[BossBase]:
+	var out: Array[BossBase] = []
+	for boss: BossBase in _bosses:
+		if is_instance_valid(boss) and boss.is_marching_on_settlement():
+			out.append(boss)
+	return out
+
+
+func are_core_bosses_down() -> bool:
+	for cid: StringName in Roster.CORE_BOSS_IDS:
+		if not _bosses_slain_ids.has(cid):
+			return false
+	return true
 
 
 ## Double Feature: the second titan walks in when the first is half beaten, or falls.
@@ -494,13 +536,15 @@ func _spawn_spot_for_boss() -> Vector3:
 	return at
 
 
-func _place_boss(slot: int, at: Vector3) -> BossBase:
-	if slot < _bosses.size():
+func _place_boss(slot: int, at: Vector3, override_id: StringName = &"") -> BossBase:
+	_bosses = _bosses.filter(func(b: BossBase) -> bool: return is_instance_valid(b) and not b.is_queued_for_deletion())
+	if override_id == &"" and slot < _bosses.size() and is_instance_valid(_bosses[slot]):
 		return _bosses[slot]
 	var kits: Array[BossKitResource] = Roster.boss_kits()
-	var kit: BossKitResource = kits[Roster.boss_index(_boss_kits_picked[slot]) if slot < _boss_kits_picked.size() else 0]
+	var wanted_id: StringName = override_id if override_id != &"" else (_boss_kits_picked[slot] if slot < _boss_kits_picked.size() else &"")
+	var kit: BossKitResource = kits[Roster.boss_index(wanted_id) if wanted_id != &"" else 0]
 	var boss: BossBase = (load(kit.boss_scene_path) as PackedScene).instantiate() as BossBase
-	boss.name = "Boss_%d" % slot
+	boss.name = "Boss_%d" % _bosses.size()
 	boss.slot = slot
 	if _boss_kits_picked.size() > 1:
 		boss.hp_mult = GameConfig.num("mutators.DOUBLE_FEATURE.boss_hp_mult", 0.7)
@@ -508,6 +552,52 @@ func _place_boss(slot: int, at: Vector3) -> BossBase:
 	_boss_root().add_child(boss)
 	_bosses.append(boss)
 	return boss
+
+
+func clear_bosses() -> void:
+	for boss: BossBase in _bosses:
+		if is_instance_valid(boss):
+			if boss.get_parent() != null:
+				boss.get_parent().remove_child(boss)
+			boss.queue_free()
+	_bosses.clear()
+	_second_due = false
+	_awakened = false
+	if _bounty != &"":
+		_boss_kits_picked = [_bounty]
+
+
+## Challenge a boss at its lair (Pass 9): bosses appear ONLY when challenged!
+func request_challenge_lair(boss_id: StringName, at: Vector3) -> void:
+	if NetProtocol.is_server_authority():
+		challenge_lair(boss_id, at)
+	else:
+		_rpc_request_challenge.rpc_id(1, boss_id, at)
+
+
+@rpc("any_peer", "call_remote", "reliable")
+func _rpc_request_challenge(boss_id: StringName, at: Vector3) -> void:
+	if NetProtocol.is_server_authority():
+		challenge_lair(boss_id, at)
+
+
+func challenge_lair(boss_id: StringName, at: Vector3) -> BossBase:
+	if not NetProtocol.is_server_authority():
+		return null
+	for b: BossBase in _bosses:
+		if is_instance_valid(b) and not b.is_down() and b.get_kit() != null and b.get_kit().boss_id == boss_id:
+			return b
+	var world: WorldGenerator = _world()
+	var spot: Vector3 = at
+	if world != null and world.is_generated():
+		spot.y = world.get_terrain_height_at(spot)
+	var new_slot: int = _bosses.size()
+	_rpc_awaken.rpc(new_slot, spot, is_maxed_run(), boss_id)
+	var spawned: BossBase = get_newest_boss()
+	if spawned != null:
+		spawned.set_home_lair(spot)
+		Fx.ticker("Lair challenged: %s awakens!" % spawned.get_display_name())
+	return spawned
 
 
 ## Test world and smoke test: clears any titan and brings this one in at `at`.
@@ -540,9 +630,9 @@ func _rpc_early_rise(at: Vector3) -> void:
 
 
 @rpc("authority", "call_local", "reliable")
-func _rpc_awaken(slot: int, at: Vector3, ascended: bool) -> void:
+func _rpc_awaken(slot: int, at: Vector3, ascended: bool, override_id: StringName = &"") -> void:
 	_awakened = true
-	_place_boss(slot, at).awaken(ascended)
+	_place_boss(slot, at, override_id).awaken(ascended)
 
 
 # --- Frame ---------------------------------------------------------------------------------------

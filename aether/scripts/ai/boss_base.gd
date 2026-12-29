@@ -9,6 +9,10 @@ const HOT: Color = Color(1.0, 0.32, 0.06)
 const SHARED: String = "res://assets/models/shared_attachments/"
 const WARN: Color = Color(1.0, 0.2, 0.05)
 
+## Debug hitbox wireframe toggle (F7). Shared so heroes & bosses draw simple capsule/box shapes.
+static var debug_hitboxes: bool = false
+static var _boss_missile_script: Script = null
+
 
 ## A patch of the titan that heroes can stand on. Hits pass through to the boss.
 class Hide:
@@ -60,6 +64,17 @@ var _hides: Array[Hide] = []
 var _shape: CollisionShape3D
 var _light: OmniLight3D
 var _flash: float = 0.0
+var _stagger: float = 0.0
+var _kneel_left: float = 0.0
+var _home_lair: Vector3 = Vector3.INF
+var _marching_to_settlement: bool = false
+var _retreating_to_lair: bool = false
+var _march_target: Vector3 = Vector3.ZERO
+var _idle_no_hero_s: float = 0.0
+var _march_damage_taken: float = 0.0
+var _debug_mesh: MeshInstance3D
+var _missile_seq: int = 0
+var _recent_lunge_ms: int = 0
 
 
 func setup(ascended: bool = false, _world: WorldGenerator = null) -> void:
@@ -116,7 +131,91 @@ func _ready() -> void:
 	_light.light_energy = 5.0
 	add_child(_light)
 	_apply_size()
+	_build_debug_wireframe()
 	_play("idle", 0.4)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey:
+		var k: InputEventKey = event as InputEventKey
+		if k.pressed and not k.echo and k.keycode == KEY_F7:
+			BossBase.set_debug_hitboxes(not BossBase.debug_hitboxes)
+
+
+static func set_debug_hitboxes(enabled: bool) -> void:
+	debug_hitboxes = enabled
+	Fx.ticker("Hitbox debug draw: %s" % ("ON" if enabled else "OFF"))
+
+
+func _build_debug_wireframe() -> void:
+	_debug_mesh = MeshInstance3D.new()
+	_debug_mesh.name = "DebugHitboxWire"
+	_debug_mesh.top_level = true
+	_debug_mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var mat: StandardMaterial3D = StandardMaterial3D.new()
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.albedo_color = Color(0.2, 1.0, 0.45)
+	mat.no_depth_test = true
+	_debug_mesh.material_override = mat
+	_debug_mesh.visible = false
+	add_child(_debug_mesh)
+
+
+func _update_debug_wireframe() -> void:
+	if _debug_mesh == null:
+		return
+	_debug_mesh.visible = debug_hitboxes and _phase != GameTypes.BossPhase.DORMANT
+	if not _debug_mesh.visible:
+		return
+	var im: ImmediateMesh = _debug_mesh.mesh as ImmediateMesh
+	if im == null:
+		im = ImmediateMesh.new()
+		_debug_mesh.mesh = im
+	im.clear_surfaces()
+	im.surface_begin(Mesh.PRIMITIVE_LINES)
+	var cap: CapsuleShape3D = _shape.shape as CapsuleShape3D
+	if cap != null:
+		var c: Vector3 = _shape.global_position
+		var r: float = cap.radius
+		var hh: float = cap.height * 0.5
+		for y_off: float in [-hh, 0.0, hh]:
+			for s: int in 12:
+				var a0: float = float(s) * TAU / 12.0
+				var a1: float = float(s + 1) * TAU / 12.0
+				im.surface_add_vertex(c + Vector3(cos(a0) * r, y_off, sin(a0) * r))
+				im.surface_add_vertex(c + Vector3(cos(a1) * r, y_off, sin(a1) * r))
+		for s: int in 4:
+			var a: float = float(s) * TAU / 4.0
+			im.surface_add_vertex(c + Vector3(cos(a) * r, -hh, sin(a) * r))
+			im.surface_add_vertex(c + Vector3(cos(a) * r, hh, sin(a) * r))
+	for anc: Vector3 in get_melee_anchors():
+		var e: float = 0.85
+		im.surface_add_vertex(anc - Vector3(e, 0, 0))
+		im.surface_add_vertex(anc + Vector3(e, 0, 0))
+		im.surface_add_vertex(anc - Vector3(0, e, 0))
+		im.surface_add_vertex(anc + Vector3(0, e, 0))
+		im.surface_add_vertex(anc - Vector3(0, 0, e))
+		im.surface_add_vertex(anc + Vector3(0, 0, e))
+	im.surface_end()
+
+
+## Size-check audit verifying every boss has a simple capsule + bounded height/proportions (never mesh collision).
+func audit_boss_size() -> Dictionary:
+	var cap: CapsuleShape3D = _shape.shape as CapsuleShape3D if _shape != null else null
+	var mesh_colliders: int = 0
+	for found: Node in find_children("*", "CollisionShape3D", true, false):
+		var cs: CollisionShape3D = found as CollisionShape3D
+		if cs != null and (cs.shape is ConcavePolygonShape3D or cs.shape is ConvexPolygonShape3D):
+			mesh_colliders += 1
+	return {
+		"boss_id": String(kit.boss_id),
+		"capsule_radius": cap.radius if cap != null else 0.0,
+		"capsule_height": cap.height if cap != null else 0.0,
+		"bone_boxes": _hides.size(),
+		"melee_anchors": get_melee_anchors().size(),
+		"mesh_colliders": mesh_colliders,
+		"valid": cap != null and cap.height >= 4.0 and cap.height <= 42.0 and cap.radius >= 0.8 and mesh_colliders == 0,
+	}
 
 
 func _apply_size() -> void:
@@ -320,6 +419,273 @@ func get_weak_points() -> Array[Vector3]:
 	return out
 
 
+## Fixed melee anchor points on the titan so melee heroes lock on, lunge, strike and get thrown clear.
+func get_melee_anchors() -> Array[Vector3]:
+	var out: Array[Vector3] = []
+	var grow: float = _scale * kit.model_factor
+	if _skeleton != null:
+		for bone_name: String in ["spine_03", "upperarm_l", "upperarm_r", "Head"]:
+			var b: int = _skeleton.find_bone(bone_name)
+			if b >= 0:
+				var p: Vector3 = (_skeleton.global_transform * _skeleton.get_bone_global_pose(b)).origin
+				out.append(p)
+	if out.is_empty():
+		var base: Vector3 = _model.global_position
+		var fwd: Vector3 = Vector3(sin(_model.rotation.y), 0.0, cos(_model.rotation.y))
+		var side: Vector3 = fwd.cross(Vector3.UP).normalized()
+		out.append(base + Vector3.UP * (1.05 * grow) + fwd * (0.35 * grow))
+		out.append(base + Vector3.UP * (1.25 * grow) + side * (0.45 * grow))
+		out.append(base + Vector3.UP * (1.25 * grow) - side * (0.45 * grow))
+		out.append(base + Vector3.UP * (1.55 * grow))
+	return out
+
+
+func get_nearest_melee_anchor(from: Vector3) -> Dictionary:
+	var anchors: Array[Vector3] = get_melee_anchors()
+	var best_idx: int = -1
+	var best_pos: Vector3 = Fx.center(self)
+	var best_d: float = INF
+	for i: int in anchors.size():
+		var d: float = anchors[i].distance_to(from)
+		if d < best_d:
+			best_d = d
+			best_idx = i
+			best_pos = anchors[i]
+	return {"index": best_idx, "pos": best_pos, "dist": best_d}
+
+
+## Host-validated melee lunge strike against a fixed anchor point: ~2x damage, fast armor break, throws hero clear.
+@rpc("any_peer", "call_local", "reliable")
+func request_melee_lunge(peer_id: int, anchor_idx: int, base_damage: float, tag: String = "melee_anchor_strike") -> void:
+	if not NetProtocol.is_server_authority() or is_down():
+		return
+	var anchors: Array[Vector3] = get_melee_anchors()
+	if anchors.is_empty():
+		return
+	var idx: int = clampi(anchor_idx, 0, anchors.size() - 1)
+	var anchor_pos: Vector3 = anchors[idx]
+	var max_reach: float = GameConfig.num("combat_pass9.melee_lunge_kneel_range_m", 34.0) if is_staggered() else GameConfig.num("combat_pass9.melee_lunge_range_m", 24.0)
+	var net: NetManager = get_tree().get_first_node_in_group("net_manager") as NetManager
+	var hero: Node3D = net.get_hero(peer_id) if net != null else null
+	if hero != null and hero.global_position.distance_to(anchor_pos) > max_reach + 14.0:
+		return
+	_recent_lunge_ms = Time.get_ticks_msec()
+	var dmg_mult: float = GameConfig.num("combat_pass9.melee_boss_damage_mult", 2.0)
+	var armor_mult: float = GameConfig.num("combat_pass9.melee_boss_armor_mult", 2.5)
+	if hero != null and hero.has_method("get_combat"):
+		var combat: Node = hero.call("get_combat") as Node
+		if combat != null and combat.has_method("has_boss_tool") and bool(combat.call("has_boss_tool", "prism_lens")):
+			armor_mult *= 1.35
+	var hit_pos: Vector3 = anchor_pos
+	var plate_idx: int = _plate_near(anchor_pos)
+	if plate_idx < 0:
+		# Melee anchor lunges break the nearest intact plate rapidly!
+		var best_p: int = -1
+		var best_d: float = INF
+		for i: int in _plate_hp.size():
+			if _plate_hp[i] > 0.0:
+				var d: float = get_socket_position("Socket_Plate%d" % i).distance_to(anchor_pos)
+				if d < best_d:
+					best_d = d
+					best_p = i
+		if best_p >= 0 and best_d < kit.plate_reach_m * 2.4:
+			plate_idx = best_p
+			hit_pos = get_socket_position("Socket_Plate%d" % best_p)
+	var final_damage: float = base_damage * (armor_mult if plate_idx >= 0 else dmg_mult)
+	apply_damage({
+		"amount": final_damage,
+		"source_peer_id": peer_id,
+		"hit_position": hit_pos,
+		"source_tag": tag,
+		"impulse": Vector3.ZERO,
+	})
+	add_stagger(base_damage * 0.45)
+	var away: Vector3 = (hero.global_position - global_position) if hero != null else Vector3.BACK
+	away.y = 0.0
+	away = away.normalized() if away.length_squared() > 0.01 else Vector3.BACK
+	var eject_vel: Vector3 = away * GameConfig.num("combat_pass9.melee_eject_speed", 22.0) + Vector3.UP * 11.0
+	_rpc_lunge_eject.rpc(peer_id, anchor_pos, eject_vel)
+
+
+@rpc("authority", "call_local", "reliable")
+func _rpc_lunge_eject(peer_id: int, hit_pos: Vector3, eject_vel: Vector3) -> void:
+	Fx.pulse(get_parent(), hit_pos, 4.2, kit.glow_color, 0.32, true)
+	VfxManager.spark(hit_pos, eject_vel.normalized(), Color(1.0, 0.85, 0.4), 18)
+	VfxManager.sound("slam", hit_pos)
+	var net: NetManager = get_tree().get_first_node_in_group("net_manager") as NetManager
+	var hero: Node3D = net.get_hero(peer_id) if net != null else null
+	if hero != null and hero.has_method("is_local") and bool(hero.call("is_local")) and hero is CharacterBody3D:
+		(hero as CharacterBody3D).velocity = eject_vel
+
+
+# --- Stagger & Boss Brains (Pass 9) --------------------------------------------------------------
+
+func is_staggered() -> bool:
+	return _kneel_left > 0.0
+
+
+func get_stagger_ratio() -> float:
+	return clampf(_stagger / maxf(1.0, _stagger_threshold()), 0.0, 1.0)
+
+
+func _stagger_threshold() -> float:
+	var base: float = GameConfig.num("combat_pass9.stagger_base_threshold", 420.0)
+	return base * EnemyBase._player_scaling("boss_hp")
+
+
+func add_stagger(amount: float) -> void:
+	if not NetProtocol.is_server_authority() or is_down() or is_staggered() or amount <= 0.0:
+		return
+	_stagger += amount
+	if _stagger >= _stagger_threshold():
+		_stagger = 0.0
+		_rpc_stagger_kneel.rpc(GameConfig.num("combat_pass9.stagger_kneel_s", 6.5))
+
+
+## Dodging a boss heavy attack rewards stagger build-up so skilful play opens the melee window.
+func on_heavy_dodged() -> void:
+	add_stagger(GameConfig.num("combat_pass9.stagger_dodge_bonus", 85.0))
+
+
+@rpc("authority", "call_local", "reliable")
+func _rpc_stagger_kneel(duration_s: float) -> void:
+	_kneel_left = duration_s
+	_busy = maxf(_busy, duration_s)
+	_action = ""
+	_cancel_attacks()
+	_play("kneel", 0.65, true)
+	Fx.pulse(get_parent(), Fx.center(self), 16.0, Color(1.0, 0.85, 0.35), 0.7, true)
+	VfxManager.sound("boss_roar", Fx.center(self))
+	if NetProtocol.is_server_authority():
+		Fx.ticker("%s staggered to a knee! Lunge in for heavy melee damage!" % get_display_name())
+
+
+## 3D aim-ahead prediction (leads X, Y and Z with bounded slight error so flyers can dodge by turning).
+func predict_target_pos(target: Node3D, proj_speed: float, error_m: float = -1.0) -> Vector3:
+	if target == null:
+		return global_position
+	var pos: Vector3 = Fx.center(target)
+	var vel: Vector3 = (target as CharacterBody3D).velocity if target is CharacterBody3D else Vector3.ZERO
+	var dist: float = pos.distance_to(Fx.center(self))
+	var tof: float = clampf(dist / maxf(8.0, proj_speed), 0.1, 1.65)
+	var err: float = error_m if error_m >= 0.0 else GameConfig.num("combat_pass9.boss_lead_error_m", 1.5)
+	var jitter: Vector3 = Vector3(randf_range(-err, err), randf_range(-err * 0.5, err * 0.5), randf_range(-err, err))
+	return pos + vel * tof + jitter
+
+
+func is_target_airborne(target: Node3D) -> bool:
+	if target == null:
+		return false
+	if target.has_method("is_flying") and bool(target.call("is_flying")):
+		return true
+	return target.global_position.y > _height_at(target.global_position) + 3.0
+
+
+func has_nearby_melee_lunge() -> bool:
+	return Time.get_ticks_msec() - _recent_lunge_ms < 2200
+
+
+## Fires a limited-turn homing missile (can be out-turned by boosting, LOS-broken, shot down, or parried).
+func fire_homing_missile(from: Vector3, target: Node3D, speed: float = -1.0, turn_rate: float = -1.0, damage: float = -1.0) -> void:
+	if target == null or get_parent() == null:
+		return
+	if _boss_missile_script == null and ResourceLoader.exists("res://scripts/ai/boss_missile.gd"):
+		_boss_missile_script = load("res://scripts/ai/boss_missile.gd") as Script
+	if _boss_missile_script == null:
+		return
+	var spd: float = speed if speed > 0.0 else GameConfig.num("combat_pass9.boss_missile_speed", 34.0)
+	var turn: float = turn_rate if turn_rate > 0.0 else GameConfig.num("combat_pass9.boss_missile_turn_rad_s", 2.1)
+	var dmg: float = damage if damage > 0.0 else GameConfig.num("combat_pass9.boss_missile_damage", 48.0)
+	var aim_pos: Vector3 = predict_target_pos(target, spd, 0.8)
+	var launch: Vector3 = ((aim_pos - from).normalized() + Vector3.UP * 0.25).normalized() * spd
+	_missile_seq += 1
+	var missile: Node3D = _boss_missile_script.new() as Node3D
+	missile.name = "%s_Missile_%d" % [name, _missile_seq]
+	missile.call("setup", self, target, launch, spd, turn, dmg)
+	get_parent().add_child(missile)
+	missile.global_position = from
+	missile.reset_physics_interpolation()
+	VfxManager.sound("missile", from)
+
+
+## Timed swat against melee lungers: telegraphed >= 0.85 s ahead with punish window after.
+func perform_melee_swat(target_pos: Vector3, kind: String = "swat") -> void:
+	_busy = 2.4
+	_play("sweep", 1.15, true)
+	var dir: Vector3 = (target_pos - global_position)
+	dir.y = 0.0
+	var hit_at: Vector3 = global_position + (dir.normalized() if dir.length_squared() > 0.01 else Vector3.FORWARD) * minf(9.0, maxf(4.0, dir.length()))
+	hit_at.y = _height_at(hit_at)
+	warn_ground(hit_at, 8.5, 0.9)
+	_later(0.9, kind, func() -> void:
+		VfxManager.explosion(hit_at, 6.0)
+		VfxManager.shake_at(hit_at, 0.75, 70.0)
+		var heroes_before: Array[Node3D] = Fx.near(get_tree(), &"heroes", hit_at, 15.0)
+		var hit_any: bool = not Fx.near(get_tree(), &"heroes", hit_at, 8.5).is_empty()
+		_strike(hit_at, 8.5, 110.0, 32.0, "boss_swat")
+		if not hit_any and not heroes_before.is_empty():
+			on_heavy_dodged())
+
+
+# --- Marching Bosses (Pass 9) --------------------------------------------------------------------
+
+func is_marching_on_settlement() -> bool:
+	return _marching_to_settlement and not is_down()
+
+
+func get_march_target() -> Vector3:
+	return _march_target
+
+
+func get_home_lair() -> Vector3:
+	return _home_lair
+
+
+func set_home_lair(pos: Vector3) -> void:
+	_home_lair = pos
+
+
+## Host: force boss into settlement march (used when team flees/wipes or in smoke tests).
+func begin_settlement_march() -> void:
+	if not NetProtocol.is_server_authority() or is_down():
+		return
+	var target: Vector3 = _pick_settlement_target()
+	if target == Vector3.INF:
+		return
+	_marching_to_settlement = true
+	_retreating_to_lair = false
+	_march_target = target
+	_march_damage_taken = 0.0
+	Fx.ticker("%s is marching toward a settlement! Intercept it on the map!" % get_display_name())
+
+
+func _pick_settlement_target() -> Vector3:
+	# Outposts fall first; home village targeted only when no outpost stands AND >= minute 30.
+	var best_op: Vector3 = Vector3.INF
+	var best_d: float = INF
+	for node: Node in get_tree().get_nodes_in_group("outposts"):
+		var op: Node3D = node as Node3D
+		if op != null and op.has_method("is_reclaimed") and bool(op.call("is_reclaimed")):
+			var d: float = op.global_position.distance_squared_to(global_position)
+			if d < best_d:
+				best_d = d
+				best_op = op.global_position
+	if best_op != Vector3.INF:
+		return best_op
+	var director: Node = get_tree().get_first_node_in_group("run_director")
+	var elapsed: float = float(director.call("get_elapsed_s")) if director != null and director.has_method("get_elapsed_s") else 0.0
+	if elapsed >= GameConfig.num("combat_pass9.boss_village_min_elapsed_s", 1800.0):
+		return Vector3.ZERO
+	return Vector3.INF
+
+
+func _retreat_to_lair() -> void:
+	_marching_to_settlement = false
+	_retreating_to_lair = true
+	_march_damage_taken = 0.0
+	Fx.ticker("%s driven back! It retreats toward its lair!" % get_display_name())
+
+
 func get_socket_position(socket: String) -> Vector3:
 	var found: Node3D = _model.find_child(socket, true, false) as Node3D
 	return found.global_position if found != null else Fx.center(self)
@@ -366,6 +732,11 @@ func _begin_march() -> void:
 		_emit_hp()
 
 
+## Allows tests or instant-engage lairs to end the intro roar and enter Phase 1 immediately.
+func begin_fight_now() -> void:
+	_begin_march()
+
+
 func _emit_hp() -> void:
 	GameEvents.boss_hp_changed.emit(_hp, _max_hp, _phase, get_plates_remaining())
 
@@ -387,13 +758,26 @@ func apply_damage(payload: Dictionary) -> void:
 	var plate: int = _plate_near(at)
 	if plate >= 0:
 		_plate_hp[plate] -= amount
+		if _marching_to_settlement:
+			_march_damage_taken += amount
+			if _march_damage_taken >= _max_hp * GameConfig.num("combat_pass9.boss_march_retreat_hp_ratio", 0.15):
+				_retreat_to_lair()
 		if _plate_hp[plate] <= 0.0:
 			_rpc_break_plate.rpc(plate)
 	elif _phase != GameTypes.BossPhase.EARLY_RISING:
 		if _phase == GameTypes.BossPhase.PHASE_3_CORE_MELTDOWN:
 			amount *= 1.5
 		amount *= _damage_mult()
+		if is_staggered():
+			amount *= GameConfig.num("combat_pass9.stagger_kneel_damage_mult", 1.6)
 		_hp = maxf(0.0, _hp - amount)
+		if _marching_to_settlement:
+			_march_damage_taken += amount
+			if _march_damage_taken >= _max_hp * GameConfig.num("combat_pass9.boss_march_retreat_hp_ratio", 0.15):
+				_retreat_to_lair()
+		var stag_tag: String = str(payload.get("source_tag", ""))
+		var stag_mult: float = 0.45 if stag_tag in ["storm_hammer", "hammer_recall", "impact_web", "taser_web", "web_ball", "zip_kick", "double_tether", "melee_anchor_strike", "ring_saw"] else 0.22
+		add_stagger(amount * stag_mult)
 	_rpc_vitals.rpc(_hp, _plate_hp)
 	if _phase == GameTypes.BossPhase.EARLY_RISING:
 		return
@@ -515,6 +899,7 @@ func _process(delta: float) -> void:
 	for mat: ShaderMaterial in _materials:
 		mat.set_shader_parameter("hit_flash", _flash)
 	_aim_contrast()
+	_update_debug_wireframe()
 	_light.light_energy = 4.0 + sin(Time.get_ticks_msec() * 0.003) * 1.5
 
 
@@ -524,6 +909,11 @@ func _physics_process(delta: float) -> void:
 		return
 	_clock += delta
 	_busy = maxf(0.0, _busy - delta)
+	if _kneel_left > 0.0:
+		_kneel_left = maxf(0.0, _kneel_left - delta)
+		_busy = maxf(_busy, 0.05)
+	if _home_lair == Vector3.INF:
+		_home_lair = global_position
 	_tick_attacks(delta)
 	if _phase == GameTypes.BossPhase.EARLY_RISING or _phase == GameTypes.BossPhase.SKY_TEAR_INTRO:
 		_settle(delta)
@@ -569,17 +959,43 @@ func _settle(delta: float) -> void:
 
 
 func _march(delta: float) -> void:
-	var goal: Vector3 = Vector3.ZERO
-	var target: Node3D = Fx.nearest(get_tree(), &"heroes", global_position, 60.0)
+	var target: Node3D = Fx.nearest(get_tree(), &"heroes", global_position, 150.0)
+	if target == null and not _marching_to_settlement and not _retreating_to_lair:
+		_idle_no_hero_s += delta
+		if _idle_no_hero_s >= GameConfig.num("combat_pass9.boss_march_idle_s", 25.0):
+			_idle_no_hero_s = 0.0
+			begin_settlement_march()
+	elif target != null:
+		_idle_no_hero_s = 0.0
+	var goal: Vector3 = _home_lair if _home_lair != Vector3.INF else Vector3.ZERO
+	var speed_cap: float = kit.march_speed
+	if _marching_to_settlement:
+		goal = _march_target
+		var min_dur: float = GameConfig.num("combat_pass9.boss_march_min_duration_s", 240.0)
+		var lair_dist: float = maxf(180.0, _home_lair.distance_to(_march_target))
+		speed_cap = minf(kit.march_speed, lair_dist / min_dur)
+		if global_position.distance_to(_march_target) < 18.0:
+			for node: Node in get_tree().get_nodes_in_group("outposts"):
+				var op: Node3D = node as Node3D
+				if op != null and op.global_position.distance_to(_march_target) < 28.0 and op.has_method("overrun"):
+					op.call("overrun")
+					_marching_to_settlement = false
+	elif _retreating_to_lair:
+		goal = _home_lair
+		if global_position.distance_to(_home_lair) < 18.0:
+			_retreating_to_lair = false
+	elif target != null:
+		goal = target.global_position
 	var to: Vector3 = goal - global_position
 	to.y = 0.0
-	var walking: bool = _busy <= 0.0 and to.length() > 15.0
+	var stop_dist: float = 13.0 if target != null and not _marching_to_settlement and not _retreating_to_lair else 10.0
+	var walking: bool = _busy <= 0.0 and not is_staggered() and to.length() > stop_dist
 	var face: Vector3 = to
 	if not walking and target != null:
 		face = target.global_position - global_position
 	if Vector2(face.x, face.z).length() > 1.0:
 		_model.rotation.y = lerp_angle(_model.rotation.y, atan2(face.x, face.z), 1.0 - exp(-1.6 * delta))
-	var flat: Vector3 = to.normalized() * kit.march_speed if walking else Vector3.ZERO
+	var flat: Vector3 = to.normalized() * speed_cap if walking else Vector3.ZERO
 	velocity.x = move_toward(velocity.x, flat.x, 8.0 * delta)
 	velocity.z = move_toward(velocity.z, flat.z, 8.0 * delta)
 	velocity.y = -4.0 if is_on_floor() else velocity.y - 30.0 * delta

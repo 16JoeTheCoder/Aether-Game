@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="HeroKitResource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/shared/hero_kit_resource.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+hero_id = &"ROOTCALLER"
+display_name = "Rootcaller"
+subtitle = "Stone & Thorn Warden"
+glb_role_key = ""
+hero_scene_path = "res://scenes/player/rootcaller_hero.tscn"
+socket_map = {
+"back_flaps": "Socket_BackFlaps",
+"boot_l": "Socket_BootJetL",
+"boot_r": "Socket_BootJetR",
+"chest_core": "Socket_ChestCore",
+"hand_r": "Socket_HandR",
+"head_visor": "Socket_HeadVisor",
+"palm_l": "Socket_PalmL",
+"palm_r": "Socket_PalmR",
+"shoulder_l": "Socket_ShoulderPodL",
+"shoulder_r": "Socket_ShoulderPodR"
+}
+mark_submeshes = {}
+ground_speed = 9.0
+hover_speed = 15.0
+boost_speed = 38.0
+max_roll_bank_deg = 24.0
+ability_tags = Array[StringName]([&"lift_and_throw", &"root_snare", &"thorn_burst", &"rock_wall", &"earth_launch", &"titan_rootquake"])
+augment_pool = Array[int]([1, 3, 7, 8])
+primary_color = Color(0.22, 0.34, 0.18, 1)
+accent_color = Color(0.52, 0.38, 0.24, 1)
+emissive_color = Color(0.45, 0.96, 0.38, 1)
+ultimate_id = &"titan_rootquake"
+passive_marker = "RTC-5"
+model_path = "res://assets/packs/mobs/orc_female.glb"
+controls_hint = "1 Lift/Throw  2 Root Snare  3 Thorn Burst  Q Rock Wall  E Earth Launch  X Rootquake"
+weapon_names = Array[String](["Lift & Throw", "Root Snare", "Thorn Burst"])
+weapon_modes = Array[String](["LMB raise/hurl rock  RMB scatter", "LMB/RMB entangle area", "LMB/RMB thorn fan"])
+stance_names = Array[String](["BARK", "THORN", "STONE"])
+ability_names = Array[String](["Rock Wall", "Earth Launch", "Refresh", "Finisher", "Titan Rootquake"])

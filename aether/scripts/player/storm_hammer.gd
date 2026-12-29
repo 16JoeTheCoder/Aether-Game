@@ -109,6 +109,29 @@ func _forge() -> float:
 
 
 func _advance(delta: float) -> void:
+	# Pass 9 aim assist: gently curve thrown hammer toward nearest ahead target with limited turn rate.
+	var turn_rate: float = GameConfig.num("combat_pass9.hammer_curve_turn_rad_s", 2.6)
+	var curve_target: Node3D = null
+	var best_dot: float = 0.86
+	for grp: StringName in [&"enemies", &"boss"]:
+		for cand: Node3D in Fx.near(get_tree(), grp, global_position, 28.0):
+			if _struck.has(cand):
+				continue
+			var to_c: Vector3 = Fx.center(cand) - global_position
+			if to_c.length_squared() < 1.5:
+				continue
+			var d: float = _course.dot(to_c.normalized())
+			if d > best_dot:
+				best_dot = d
+				curve_target = cand
+	if curve_target != null and global_position.distance_to(Fx.center(curve_target)) > 3.5:
+		var desired: Vector3 = (Fx.center(curve_target) - global_position).normalized()
+		# Preserve horizontal throw plane so point-blank curve never dips victims into the floor instead of walls.
+		desired.y = lerpf(_course.y, desired.y, 0.35)
+		desired = desired.normalized()
+		var ang: float = _course.angle_to(desired)
+		if ang > 0.001:
+			_course = _course.slerp(desired, minf(1.0, (turn_rate * delta) / ang)).normalized()
 	var from: Vector3 = global_position
 	var to: Vector3 = from + _course * _speed * delta
 	var hit: Dictionary = get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(from, to, 1 | 2 | 8))

@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="BossKitResource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/boss_kit_resource.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+boss_id = &"SIEGE_CHIEFTAIN"
+display_name = "Siege Chieftain"
+ascended_name = "Ascended Siege Chieftain"
+arrival_line = "Shatter the warband seals before it levels the village"
+salvage_name = "Siegebreaker Core"
+boss_scene_path = "res://scenes/boss/boss_siege_chieftain.tscn"
+model_path = "res://assets/packs/mobs/orc_male.glb"
+model_factor = 1.6
+base_scale = 3.2
+ascended_scale = 4.0
+base_hp = 5200.0
+ascended_hp = 8200.0
+plate_count = 3
+plate_hp = 520.0
+plate_reach_m = 3.2
+march_speed = 6.2
+glow_color = Color(1, 0.45, 0.12, 1)
+halo_color = Color(0.2, 0.78, 1, 1)
+looping_clips = Array[String]([])
+clip_species = "orc_male"
+clip_map = {
+"idle": "Idle",
+"march": "Walk",
+"roar": "Jump_Start",
+"stagger": "Hit_Knockback",
+"topple": "Death01",
+"smash": "Sword_Heavy_Combo",
+"throw": "Spell_Simple_Shoot",
+"charge": "Sprint",
+"kneel": "Crouch_Idle"
+}

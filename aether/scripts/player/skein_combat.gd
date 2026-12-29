@@ -122,7 +122,8 @@ func shoot_web() -> void:
 	_fire_cd = _num("web_interval_s", 0.12)
 	var hand: Vector3 = _shoot_pose(HAND_CLIPS[_shots % HAND_CLIPS.size()], 0.2)
 	VfxManager.sound("harpoon_fire", hand)
-	for aim: Vector3 in fan(hand, _hero.get_aim_direction()):
+	var assisted_web: Vector3 = assist_aim(hand, _hero.get_aim_direction(), _num("web_range_m", 48.0))
+	for aim: Vector3 in fan(hand, assisted_web):
 		var hit: Dictionary = _hero.aim_ray(_num("web_range_m", 48.0), aim)
 		var end: Vector3 = hit.get("position", hand + aim * _num("web_range_m", 48.0))
 		_show("web", hand, end)
@@ -280,8 +281,18 @@ func ability_q() -> void:
 		_q_hold = 0.0
 
 
+## Skein kinetic speed multiplier (1.0x at rest up to 2.4x at >= 42 m/s swing/zip speed).
+func speed_damage_mult() -> float:
+	var spd: float = _hero.velocity.length()
+	return clampf(1.0 + (spd / 30.0), 1.0, 2.4)
+
+
 func zip_kick() -> void:
 	if not _spend(8.0) or not _ready_for("q", _num("zip_cooldown_s", 2.5)):
+		return
+	# Pass 9: if aiming at a boss melee anchor, lunge directly to the anchor, strike with speed bonus & eject clear.
+	if try_boss_melee_lunge(_num("zip_damage", 70.0) * speed_damage_mult(), "zip_kick"):
+		_rpc_pose.rpc("slam_dive", 0.5)
 		return
 	var reach: float = _num("zip_range_m", 42.0)
 	_dash_foe = aimed_foe(reach, 0.93)
@@ -366,7 +377,7 @@ func _run_dash(delta: float) -> void:
 				_dash = Dash.NONE
 				var heavy: bool = _augments.has(GameTypes.AugmentType.TRIPLE_TETHER_WRECKING_BALL)
 				_hero.velocity = _dash_way * 8.0 + Vector3.UP * 9.0
-				_shockwave(7.0 * (1.6 if heavy else 1.0), _num("sling_damage", 120.0) * (1.5 if heavy else 1.0), 30.0)
+				_shockwave(7.0 * (1.6 if heavy else 1.0), _num("sling_damage", 120.0) * (1.5 if heavy else 1.0) * speed_damage_mult(), 30.0)
 		Dash.ZIP:
 			if is_instance_valid(_dash_foe):
 				_dash_point = Fx.center(_dash_foe)
@@ -379,7 +390,7 @@ func _run_dash(delta: float) -> void:
 			if is_instance_valid(_dash_foe) and to.length() < 5.0:
 				_show("dome", _dash_point, Vector3.ZERO, 1.8)
 				_hero.get_camera_rig().add_shake(0.3)
-				PhysicsImpactBus.impact(_dash_foe, _hero.get_peer_id(), _num("zip_damage", 70.0) * _bonus("weapon_mult", 1.0), "zip_kick", to.normalized() * 34.0 + Vector3.UP * 5.0, _dash_point)
+				PhysicsImpactBus.impact(_dash_foe, _hero.get_peer_id(), _num("zip_damage", 70.0) * _bonus("weapon_mult", 1.0) * speed_damage_mult(), "zip_kick", to.normalized() * 34.0 + Vector3.UP * 5.0, _dash_point)
 
 
 ## Everything the slingshot flies through is thrown ahead fast enough to splat.
@@ -387,7 +398,7 @@ func _ram(reach: float) -> void:
 	for foe: Node3D in Fx.near(get_tree(), &"enemies", _hero.global_position, reach):
 		if not _struck.has(foe):
 			_struck.append(foe)
-			PhysicsImpactBus.impact(foe, _hero.get_peer_id(), _num("sling_damage", 120.0) * 0.5, "double_tether", _dash_way * _num("sling_impulse", 38.0) + Vector3.UP * 4.0, Fx.center(foe))
+			PhysicsImpactBus.impact(foe, _hero.get_peer_id(), _num("sling_damage", 120.0) * 0.5 * speed_damage_mult(), "double_tether", _dash_way * _num("sling_impulse", 38.0) + Vector3.UP * 4.0, Fx.center(foe))
 
 
 ## R: new cartridge, and every line that still holds a foe snaps with a bang.

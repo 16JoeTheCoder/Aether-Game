@@ -1,0 +1,8 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/ai/boss_imp_captain.gd" id="1"]
+[ext_resource type="Resource" path="res://data/bosses/imp_swarm_captain_kit.tres" id="2"]
+
+[node name="BossImpCaptain" type="CharacterBody3D"]
+script = ExtResource("1")
+kit = ExtResource("2")

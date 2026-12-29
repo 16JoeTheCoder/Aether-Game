@@ -3,8 +3,29 @@ extends RefCounted
 
 ## The two lists a new character has to join. Order is the id used on the network: append, never reorder.
 
-const HERO_KITS: Array[String] = ["res://data/heroes/petrel_kit.tres", "res://data/heroes/storm_breaker_kit.tres", "res://data/heroes/web_slinger_kit.tres"]
-const BOSS_KITS: Array[String] = ["res://data/bosses/ashen_colossus_kit.tres", "res://data/bosses/hive_lord_kit.tres", "res://data/bosses/rift_archon_kit.tres"]
+const HERO_KITS: Array[String] = [
+	"res://data/heroes/petrel_kit.tres",
+	"res://data/heroes/storm_breaker_kit.tres",
+	"res://data/heroes/web_slinger_kit.tres",
+	"res://data/heroes/ringwright_kit.tres",
+	"res://data/heroes/rootcaller_kit.tres",
+	"res://data/heroes/hexhand_kit.tres",
+]
+const BOSS_KITS: Array[String] = [
+	"res://data/bosses/ashen_colossus_kit.tres",
+	"res://data/bosses/hive_lord_kit.tres",
+	"res://data/bosses/rift_archon_kit.tres",
+	"res://data/bosses/siege_chieftain_kit.tres",
+	"res://data/bosses/imp_swarm_captain_kit.tres",
+	"res://data/bosses/aegis_titan_kit.tres",
+	"res://data/bosses/dino_tyrant_kit.tres",
+	"res://data/bosses/mech_overlord_kit.tres",
+]
+const CORE_BOSS_IDS: Array[StringName] = [&"HIVE_LORD", &"RIFT_ARCHON", &"ASHEN_COLOSSUS"]
+
+
+static func is_core_boss(id: StringName) -> bool:
+	return CORE_BOSS_IDS.has(id)
 
 
 static func hero_count() -> int:

@@ -64,7 +64,7 @@ func _set_heat(value: float) -> void:
 
 func _build_extras() -> void:
 	collision_mask = 0
-	_cooldowns = {"brood": 6.0, "sweep": 3.0, "shards": 4.0, "blink": 8.0, "lattice": 6.0, "wells": 5.0, "rings": 8.0}
+	_cooldowns = {"brood": 6.0, "sweep": 3.0, "shards": 4.0, "blink": 8.0, "lattice": 6.0, "wells": 5.0, "rings": 8.0, "missiles": 5.5, "swat": 4.5}
 	for i: int in SEALS.size():
 		var seal: Node3D = _mount(SEALS[i], "glowing_armor_plate")
 		seal.name = "Plate_%d" % i
@@ -183,15 +183,20 @@ func _choose_attack() -> void:
 	var hero: Node3D = Fx.nearest(get_tree(), &"heroes", global_position, 130.0)
 	var prism: bool = _phase != GameTypes.BossPhase.PHASE_1_ARMORED_MARCH
 	var crown: bool = _phase == GameTypes.BossPhase.PHASE_3_CORE_MELTDOWN
+	var airborne: bool = is_target_airborne(hero)
 	if _ready_for("brood", 26.0):
 		_rpc_attack.rpc("brood", global_position)
 	elif hero == null:
 		if global_position.length() < 24.0 and _ready_for("sweep", 6.0):
 			_rpc_attack.rpc("sweep", Vector3.ZERO)
-	elif crown and _ready_for("rings", 11.0):
+	elif has_nearby_melee_lunge() and _ready_for("swat", 5.5):
+		_rpc_attack.rpc("swat", hero.global_position)
+	elif airborne and _ready_for("missiles", 8.5):
+		_rpc_attack.rpc("missiles", predict_target_pos(hero, 34.0))
+	elif crown and not airborne and _ready_for("rings", 11.0):
 		_rpc_attack.rpc("rings", global_position)
 	elif crown and _ready_for("wells", 9.0):
-		_rpc_attack.rpc("wells", hero.global_position)
+		_rpc_attack.rpc("wells", predict_target_pos(hero, 22.0))
 	elif prism and hero.global_position.distance_to(global_position) < 40.0 and _ready_for("lattice", 17.0):
 		_rpc_attack.rpc("lattice", global_position)
 	elif prism and hero.global_position.distance_to(global_position) > 26.0 and _ready_for("blink", 12.0):
@@ -199,30 +204,46 @@ func _choose_attack() -> void:
 		var spot: Vector3 = hero.global_position + side.normalized().rotated(Vector3.UP, randf_range(-0.8, 0.8)) * 14.0
 		spot.y = _height_at(spot)
 		_rpc_attack.rpc("blink", spot)
-	elif hero.global_position.distance_to(global_position) < 13.0 and _ready_for("sweep", 5.5):
-		_rpc_attack.rpc("sweep", hero.global_position)
+	elif hero.global_position.distance_to(global_position) < 15.0 and _ready_for("sweep", 5.5):
+		_rpc_attack.rpc("sweep", predict_target_pos(hero, 22.0))
 	elif _ready_for("shards", 6.0 if _ascended else 8.0):
-		_rpc_attack.rpc("shards", hero.global_position + (hero as CharacterBody3D).velocity * Vector3(0.6, 0, 0.6))
+		_rpc_attack.rpc("shards", predict_target_pos(hero, 28.0))
 
 
 func _perform(kind: String, at: Vector3) -> void:
 	match kind:
+		"swat":
+			perform_melee_swat(at, "swat")
+		"missiles":
+			_busy = 2.2
+			_play("cast", 0.5, true)
+			warn_ground(global_position, 8.0, 0.85)
+			var target: Node3D = Fx.nearest(get_tree(), &"heroes", at, 140.0)
+			if target != null:
+				for i: int in (3 if _ascended else 2):
+					_later(0.85 + i * 0.24, "missiles", func() -> void:
+						if is_instance_valid(target):
+							fire_homing_missile(Fx.center(self) + Vector3.UP * 2.0, target))
 		"brood":
 			_busy = 2.2
 			_play("roar", 0.4, true)
 			VfxManager.sound("boss_roar", Fx.center(self))
 			_later(0.9, kind, _hatch)
 		"sweep":
-			_busy = 2.4
+			_busy = 2.6
 			_play("sweep", 1.3, true)
 			var forward: Vector3 = (at - global_position) * Vector3(1, 0, 1)
 			var hit_at: Vector3 = global_position + forward.normalized() * minf(8.0, forward.length())
 			hit_at.y = _height_at(hit_at)
-			Fx.pulse(get_parent(), hit_at + Vector3.UP * 0.6, 7.0, WARN, 0.9)
+			warn_ground(hit_at, 7.5, 0.9)
 			_later(0.9, kind, func() -> void:
 				VfxManager.explosion(hit_at, 6.0)
 				VfxManager.shake_at(hit_at, 0.8, 70.0)
-				_strike(hit_at, 7.5, 150.0, 34.0, "hive_mace"))
+				var near_h: Array[Node3D] = Fx.near(get_tree(), &"heroes", hit_at, 14.0)
+				var hit_any: bool = not Fx.near(get_tree(), &"heroes", hit_at, 7.5).is_empty()
+				_strike(hit_at, 7.5, 150.0, 34.0, "hive_mace")
+				if not hit_any and not near_h.is_empty():
+					on_heavy_dodged())
 		"shards":
 			_busy = 1.8
 			_play("cast", 0.4, true)

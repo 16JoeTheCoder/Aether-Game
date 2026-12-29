@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="BossKitResource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/boss_kit_resource.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+boss_id = &"DINO_TYRANT"
+display_name = "Canyon Tyrant"
+ascended_name = "Ascended Canyon Tyrant"
+arrival_line = "Watch the tail sweep and break its dorsal plates"
+salvage_name = "Tyrant Crest"
+boss_scene_path = "res://scenes/boss/boss_dino_tyrant.tscn"
+model_path = "res://assets/packs/bosses/trex_boss.fbx"
+model_factor = 1.6
+base_scale = 2.6
+ascended_scale = 3.2
+base_hp = 6800.0
+ascended_hp = 10800.0
+plate_count = 3
+plate_hp = 620.0
+plate_reach_m = 3.6
+march_speed = 7.2
+glow_color = Color(0.95, 0.72, 0.15, 1)
+halo_color = Color(0.3, 0.52, 1, 1)
+looping_clips = Array[String](["TRex_Idle", "TRex_Walk", "TRex_Run"])
+clip_species = ""
+clip_map = {
+"idle": "TRex_Idle",
+"march": "TRex_Walk",
+"roar": "TRex_Jump",
+"stagger": "TRex_Idle",
+"topple": "TRex_Death",
+"bite": "TRex_Attack",
+"charge": "TRex_Run",
+"kneel": "TRex_Idle"
+}
+surface_bones = Array[String]([])
+surface_offsets = Array[Vector3]([])
+surface_sizes = Array[Vector3]([])

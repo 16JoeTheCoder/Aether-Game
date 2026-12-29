@@ -41,8 +41,9 @@ const ROSTER: Array[Array] = [
 	["Petrel", "Storm-Runner Flight Suit", Color(1.0, 0.55, 0.2)],
 	["Tempest", "Thunderhead Brawler", Color(0.45, 0.7, 1.0)],
 	["Skein", "Loom-Line Slinger", Color(1.0, 0.4, 0.3)],
-	["Mach-Blink", "Slipstream Runner", Color(0.3, 1.0, 0.8)],
-	["Aegis Titan", "Living Bulwark", Color(0.6, 1.0, 0.35)],
+	["Ringwright", "Chakram Warden", Color(0.28, 0.92, 0.85)],
+	["Rootcaller", "Stone & Thorn Warden", Color(0.45, 0.96, 0.38)],
+	["Hexhand", "Arcane Card & Staff Duelist", Color(0.98, 0.26, 0.78)],
 ]
 
 const PALETTE_NAMES: Array[String] = ["Storm & Bone", "Carbon Cyan", "Silver Blue", "Inferno", "Ascended White"]

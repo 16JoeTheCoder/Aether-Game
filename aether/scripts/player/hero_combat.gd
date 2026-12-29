@@ -70,6 +70,7 @@ var _tether: MeshInstance3D
 var _wake_timer: float = 0.0
 var _drones: Array[MeshInstance3D] = []
 var _drone_timer: float = 0.0
+var _boss_tools: Array[String] = []
 
 
 func setup(hero: PetrelHero) -> void:
@@ -173,6 +174,8 @@ func tick(delta: float, can_act: bool) -> void:
 func _update_reactor(delta: float) -> void:
 	var state: int = _hero.get_movement_state()
 	var regen: float = GameConfig.num("hero_iron_man.reactor.base_regen_per_s", 14.0)
+	if has_boss_tool("titan_core"):
+		regen *= 1.25
 	if _hero.is_in_lobby():
 		regen *= 2.0
 	if _hero.is_in_zone("ley_stream"):
@@ -222,9 +225,23 @@ func take_prism(seconds: float) -> void:
 
 
 func start_overdrive(seconds: float) -> void:
-	_overdrive_left = maxf(_overdrive_left, seconds)
+	var dur: float = seconds * (1.25 if has_boss_tool("titan_core") else 1.0)
+	_overdrive_left = maxf(_overdrive_left, dur)
 	energy = energy_cap()
 	heat = 0.0
+
+
+func grant_boss_tool(tool_id: String) -> void:
+	if not tool_id.is_empty() and not _boss_tools.has(tool_id):
+		_boss_tools.append(tool_id)
+
+
+func has_boss_tool(tool_id: String) -> bool:
+	return _boss_tools.has(tool_id)
+
+
+func get_boss_tools() -> Array[String]:
+	return _boss_tools.duplicate()
 
 
 ## An ally's orbital strike fills the tank past the brim: 150% energy and no heat while it lasts.
@@ -525,6 +542,80 @@ func _ray(from: Vector3, aim: Vector3, reach: float) -> Dictionary:
 	return get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(from, from + aim * reach, 1 | 2 | 8, [_hero.get_rid()]))
 
 
+## Pass 9 aim assist: bends ranged shots slightly toward a locked/aimed enemy center.
+## Turn angle is capped so fast targets can slip; never snaps to boss weak points (those need real aim).
+func assist_aim(from: Vector3, aim: Vector3, reach: float, max_bend_deg: float = -1.0) -> Vector3:
+	var dir: Vector3 = aim.normalized()
+	var ray_origin: Vector3 = from
+	if _hero != null and _hero.get_camera_rig() != null and _hero.get_camera_rig().get_camera() != null:
+		var cam_pos: Vector3 = _hero.get_camera_rig().get_camera().global_position
+		ray_origin = cam_pos + dir * maxf(0.0, (_hero.global_position + Vector3.UP - cam_pos).dot(dir))
+	# If the raw aim ray already hits a damageable foe/plate, keep the player's exact aim (weak points stay manual!).
+	var direct_hit: Dictionary = _hero.aim_ray(reach, dir) if _hero != null else {}
+	var direct_col: Node = direct_hit.get("collider") as Node
+	if direct_col != null and direct_col.has_method("apply_damage"):
+		return dir
+	var cone: float = GameConfig.num("combat_pass9.aim_assist_cone_cos", 0.96)
+	var max_rad: float = deg_to_rad(max_bend_deg if max_bend_deg > 0.0 else GameConfig.num("combat_pass9.aim_assist_max_bend_deg", 5.5))
+	var target: Node3D = null
+	var best_dot: float = cone
+	for group: StringName in [&"enemies", &"boss"]:
+		for cand: Node3D in Fx.near(get_tree(), group, ray_origin, reach):
+			var to: Vector3 = Fx.center(cand) - ray_origin
+			if to.length_squared() < 1.0:
+				continue
+			var d: float = dir.dot(to.normalized())
+			if d > best_dot:
+				best_dot = d
+				target = cand
+	if target == null:
+		return dir
+	var desired: Vector3 = (Fx.center(target) - ray_origin).normalized()
+	var ang: float = dir.angle_to(desired)
+	if ang <= 0.001:
+		return dir
+	var frac: float = minf(1.0, max_rad / ang)
+	return dir.slerp(desired, frac).normalized()
+
+
+## Pass 9 melee anchor lunge: lock onto a boss anchor, lunge in, strike (~2x dmg & 2.5x armor break), get thrown clear.
+func try_boss_melee_lunge(base_damage: float, tag: String = "melee_anchor_strike") -> bool:
+	var from: Vector3 = _hero.global_position + Vector3.UP
+	var aim: Vector3 = _hero.get_aim_direction()
+	var best_boss: BossBase = null
+	var best_anchor: Dictionary = {}
+	var best_score: float = 0.72
+	for node: Node in get_tree().get_nodes_in_group("boss"):
+		var boss: BossBase = node as BossBase
+		if boss == null or boss.is_down():
+			continue
+		var reach: float = GameConfig.num("combat_pass9.melee_lunge_kneel_range_m", 34.0) if boss.is_staggered() else GameConfig.num("combat_pass9.melee_lunge_range_m", 24.0)
+		if has_boss_tool("storm_grapple"):
+			reach *= 1.35
+		var anc: Dictionary = boss.get_nearest_melee_anchor(from)
+		var dist: float = float(anc.get("dist", INF))
+		if dist > reach:
+			continue
+		var anc_pos: Vector3 = anc["pos"] as Vector3
+		var score: float = aim.dot((anc_pos - from).normalized())
+		if score > best_score:
+			best_score = score
+			best_boss = boss
+			best_anchor = anc
+	if best_boss == null:
+		return false
+	var target_pos: Vector3 = best_anchor["pos"] as Vector3
+	var to_anc: Vector3 = target_pos - from
+	var approach: Vector3 = target_pos - to_anc.normalized() * minf(2.4, to_anc.length() * 0.5)
+	_hero.global_position = _hero.global_position.lerp(approach, 0.75)
+	_hero.reset_physics_interpolation()
+	_hero.face_aim(0.5)
+	_show("bolt", from, target_pos, 2.2)
+	best_boss.request_melee_lunge.rpc_id(1, _hero.get_peer_id(), int(best_anchor["index"]), base_damage * _bonus("weapon_mult", 1.0), tag)
+	_hero.get_camera_rig().add_shake(0.32)
+	return true
+
+
 ## Best foe inside a cone around the aim. `tight` is the cosine of its half angle.
 func aimed_foe(reach: float, tight: float) -> Node3D:
 	var from: Vector3 = _hero.global_position + Vector3.UP
@@ -633,11 +724,13 @@ func fire_repulsor() -> void:
 	var animator: HeroRigAnimator = _hero.get_animator()
 	animator.kick(_right_hand)
 	animator.set_aim_target(_hero.get_aim_direction(), 0.35, 1 if _right_hand else -1)
-	_hero.broadcast_anim("repulsor_aim_r" if _hero.is_on_floor() else "repulsor_dual_fire", 0.3, true)
+	var combo_clip: String = animator.next_combo_clip(["repulsor_aim_r", "attack_combo_a", "attack_combo_b", "repulsor_dual_fire"] as Array[String])
+	_hero.broadcast_anim(combo_clip, 0.3, true)
 	_hero.face_aim(0.6)
 	var palm: Vector3 = animator.get_socket("palm_r" if _right_hand else "palm_l").global_position
 	VfxManager.sound("repulsor", palm)
-	for aim: Vector3 in fan(palm, _gimbal(_hero.get_aim_direction(), REPULSOR_RANGE_M)):
+	var base_aim: Vector3 = assist_aim(palm, _gimbal(_hero.get_aim_direction(), REPULSOR_RANGE_M), REPULSOR_RANGE_M)
+	for aim: Vector3 in fan(palm, base_aim):
 		_repulse(palm, aim)
 
 
@@ -782,8 +875,10 @@ func fire_dumb_missile() -> void:
 	_right_hand = not _right_hand
 	_hero.face_aim(0.6)
 	var from: Vector3 = _hero.get_animator().get_socket("shoulder_r" if _right_hand else "shoulder_l").global_position
+	var raw_dir: Vector3 = (_hero.get_aim_point(120.0) - from).normalized()
+	var assisted: Vector3 = assist_aim(from, raw_dir, 110.0)
 	var missile: HeroMissile = HeroMissile.new()
-	missile.setup(null, (_hero.get_aim_point(120.0) - from).normalized() * HeroMissile.SPEED * 1.25, _cfg("micro_missile_damage", 42.0) * _bonus("weapon_mult", 1.0), _hero.get_peer_id())
+	missile.setup(null, assisted * HeroMissile.SPEED * 1.25, _cfg("micro_missile_damage", 42.0) * _bonus("weapon_mult", 1.0), _hero.get_peer_id())
 	_hero.get_parent().add_child(missile)
 	missile.global_position = from
 	VfxManager.sound("missile", from)

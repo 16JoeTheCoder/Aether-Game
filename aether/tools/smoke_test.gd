@@ -215,6 +215,10 @@ func _run() -> void:
 	await _check_pass_4_and_dismember()
 	await _check_pass_7_beasts()
 	await _check_pass_8_world()
+	await _check_pass_9_combat_and_boss()
+	await _check_pass_9_optional_bosses()
+	await _check_pass_10_combo_and_speed()
+	await _check_pass_10_heroes_4_5_6()
 	await _check_power_core()
 	_companion.process_mode = Node.PROCESS_MODE_DISABLED
 	await _check_petrel_kit()
@@ -414,7 +418,7 @@ func _check_profile_and_lobby() -> void:
 	record.launch_distance_m = 30.0
 	_net.record_wall_of_shame(record)
 	_want(_count("shame") == 1, "wall of shame signal missing")
-	_want(_lobby.get_armory_bay_count() == 5, "armory bays")
+	_want(_lobby.get_armory_bay_count() == Roster.hero_count() and Roster.hero_count() == 6, "armory bays")
 	_want(not _main.find_children("*", "WallOfShameHologram", true, false).is_empty(), "hologram missing")
 	_verdict("12b", "Profile, wall of shame and lobby")
 
@@ -665,6 +669,189 @@ func _check_pass_8_world() -> void:
 		wp_ok = is_equal_approx(got_wp.x, 120.0) and is_equal_approx(got_wp.z, -90.0)
 		_want(wp_ok, "waypoint (%.1f, %.1f) != (120.0, -90.0)" % [got_wp.x, got_wp.z])
 	_verdict("26", "Pass 8: dwarves, outposts, lairs & world map", "dwarves=%d outposts=%d lairs=%d boards=%d wp=%s" % [dwarves.size(), outposts.size(), lairs.size(), boards, str(wp_ok)])
+
+
+func _check_pass_9_combat_and_boss() -> void:
+	var hero: PetrelHero = await _use_hero(0)
+	var combat: HeroCombat = hero.get_combat()
+	var foe: EnemyBase = _dummy(DECK + Vector3(2.2, 0, -20.0))
+	var from: Vector3 = DECK + Vector3(0, 1.4, 0)
+	var raw_aim: Vector3 = Vector3(0, 0, -1)
+	var to_foe: Vector3 = (Fx.center(foe) - from).normalized()
+	var assisted: Vector3 = combat.assist_aim(from, raw_aim, 40.0, 6.0)
+	var bend_deg: float = rad_to_deg(acos(clampf(raw_aim.dot(assisted), -1.0, 1.0)))
+	_want(assisted.dot(to_foe) > raw_aim.dot(to_foe), "assist_aim did not bend toward target")
+	_want(bend_deg > 0.05 and bend_deg <= 6.1, "assist_aim bend %.2f deg out of (0, 6]" % bend_deg)
+	await _clear_foes()
+
+	var spot: Vector3 = _world.get_spawn_points(GameTypes.BiomeType.SUNLIT_WILDS, 1)[0]
+	var boss: BossBase = _director.challenge_lair(&"HIVE_LORD", spot)
+	if not _want(boss != null, "challenge_lair(HIVE_LORD) returned null"):
+		_verdict("27", "Pass 9: aim assist, melee anchor, stagger, march, missile & boss tool")
+		return
+	boss.begin_fight_now()
+	var anchors_arr: Array[Vector3] = boss.get_melee_anchors()
+	var anchors: int = anchors_arr.size()
+	var audit: Dictionary = boss.audit_boss_size()
+	_want(anchors >= 3, "melee anchors %d < 3" % anchors)
+	_want(bool(audit.get("valid", false)), "HIVE_LORD audit_boss_size invalid: %s" % str(audit))
+
+	BossBase.set_debug_hitboxes(true)
+	BossBase.set_debug_hitboxes(false)
+
+	var missile: BossMissile = BossMissile.new()
+	_main.add_child(missile)
+	missile.global_position = hero.global_position + Vector3(0, 4, -8)
+	missile.setup(boss, hero, Vector3(0, 8, 0), 34.0, 2.1, 20.0)
+	missile.apply_damage({"amount": 999.0, "source_peer_id": 1, "source_tag": "repulsor", "impulse": Vector3.ZERO, "hit_position": missile.global_position})
+	await get_tree().process_frame
+	_want(not is_instance_valid(missile) or missile.is_queued_for_deletion(), "BossMissile did not die on apply_damage")
+
+	if anchors > 0:
+		hero.recall_to(anchors_arr[0] + Vector3(0, 0.5, 4.0))
+		await get_tree().physics_frame
+	var hp_before: float = boss.get_hp()
+	var plates_arr_before: Array = boss.get("_plate_hp").duplicate() if boss.get("_plate_hp") is Array else []
+	var plate_sum_before: float = 0.0
+	for pv: Variant in plates_arr_before:
+		plate_sum_before += float(pv)
+	boss.request_melee_lunge(1, 0, 120.0, "melee_anchor_strike")
+	var plate_sum_after: float = 0.0
+	var plates_arr_after: Array = boss.get("_plate_hp") if boss.get("_plate_hp") is Array else []
+	for pv: Variant in plates_arr_after:
+		plate_sum_after += float(pv)
+	_want(boss.get_hp() < hp_before or plate_sum_after < plate_sum_before, "request_melee_lunge dealt no damage (hp %.1f->%.1f, plates %.1f->%.1f)" % [hp_before, boss.get_hp(), plate_sum_before, plate_sum_after])
+
+	boss.add_stagger(9999.0)
+	_want(boss.is_staggered(), "add_stagger(9999) did not stagger boss")
+
+	var outposts: Array[Node] = get_tree().get_nodes_in_group("outposts")
+	if not outposts.is_empty() and outposts[0] is OutpostController:
+		(outposts[0] as OutpostController).reclaim()
+	boss.begin_settlement_march()
+	_want(boss.is_marching_on_settlement(), "begin_settlement_march did not start march")
+	_hit(boss, boss.get_max_hp() * 0.16 + 10.0, "test", 1)
+	_want(not boss.is_marching_on_settlement(), "16% HP damage did not force marching boss to retreat")
+	if not outposts.is_empty() and outposts[0] is OutpostController:
+		(outposts[0] as OutpostController).overrun()
+
+	for i: int in 4:
+		if not boss.is_down():
+			boss.skip_phase()
+			await get_tree().physics_frame
+	var got_tool: bool = await _until(func() -> bool: return _hero().get_combat().has_boss_tool("storm_grapple"), 6.0)
+	_want(got_tool, "collapsing HIVE_LORD did not grant storm_grapple boss tool (down=%s phase=%d)" % [str(boss.is_down()), boss.get_boss_phase()])
+	await _clear_foes()
+	_director.clear_bosses()
+	_director.set_bounty(&"ASHEN_COLOSSUS")
+	await get_tree().process_frame
+	_verdict("27", "Pass 9: aim assist, melee anchor, stagger, march, missile & boss tool", "bend=%.2fdeg anchors=%d stagger=true retreat=true tool=storm_grapple" % [bend_deg, anchors])
+
+
+func _check_pass_9_optional_bosses() -> void:
+	_want(Roster.boss_kits().size() == 8, "Roster.boss_kits() size %d != 8" % Roster.boss_kits().size())
+	var ids: Array[StringName] = [&"SIEGE_CHIEFTAIN", &"IMP_SWARM_CAPTAIN", &"AEGIS_TITAN", &"DINO_TYRANT", &"MECH_OVERLORD"]
+	var spot: Vector3 = _world.get_spawn_points(GameTypes.BiomeType.BASALT_CANYONS, 1)[0]
+	var valid_count: int = 0
+	for id: StringName in ids:
+		var boss: BossBase = _director.summon_boss(id, spot)
+		if _want(boss != null, "failed to summon optional boss %s" % id):
+			var audit: Dictionary = boss.audit_boss_size()
+			if _want(bool(audit.get("valid", false)), "%s audit invalid: %s" % [id, str(audit)]):
+				valid_count += 1
+	_director.clear_bosses()
+	await get_tree().process_frame
+	_verdict("28", "Pass 9: 5 optional bosses spawn & size-check audit", "roster=%d valid=%d/5" % [Roster.boss_kits().size(), valid_count])
+
+
+func _check_pass_10_combo_and_speed() -> void:
+	var petrel: PetrelHero = await _use_hero(0)
+	var animator: HeroRigAnimator = petrel.get_animator()
+	var pool: Array[String] = ["repulsor_aim_r", "attack_combo_a", "attack_combo_b", "repulsor_dual_fire"]
+	var picked: Array[String] = []
+	var seen_combo: Dictionary = {}
+	var no_consec_dup: bool = true
+	for i: int in 4:
+		var c: String = animator.next_combo_clip(pool)
+		if not picked.is_empty() and picked[-1] == c:
+			no_consec_dup = false
+		picked.append(c)
+		seen_combo[c] = true
+	_want(seen_combo.size() >= 3 and no_consec_dup, "combo cycling %s (distinct=%d dup=%s)" % [str(picked), seen_combo.size(), str(not no_consec_dup)])
+
+	var reacts: Dictionary = {}
+	for i: int in 3:
+		reacts[animator.play_hit_reaction()] = true
+	for expected: String in ["hit_react_l", "hit_react_r", "hit_react_back"]:
+		_want(reacts.has(expected), "missing hit reaction '%s' (got %s)" % [expected, str(reacts.keys())])
+
+	var skein: SkeinHero = await _use_hero(2) as SkeinHero
+	var mult_still: float = 0.0
+	var mult_fast: float = 0.0
+	if _want(skein != null, "Skein hero missing"):
+		var scombat: SkeinCombat = skein.get_combat() as SkeinCombat
+		skein.velocity = Vector3.ZERO
+		mult_still = scombat.speed_damage_mult()
+		_same(mult_still, 1.0, "Skein still speed mult", 0.01)
+		skein.velocity = Vector3(45, 0, 0)
+		mult_fast = scombat.speed_damage_mult()
+		_want(mult_fast >= 2.0 and mult_fast <= 2.4, "Skein 45 m/s speed mult %.2f not in [2.0, 2.4]" % mult_fast)
+	await _use_hero(0)
+	_verdict("29", "Pass 10: combo variety, hit reactions & Skein speed damage", "combos=%d reacts=%d mult=%.2f->%.2f" % [seen_combo.size(), reacts.size(), mult_still, mult_fast])
+
+
+func _check_pass_10_heroes_4_5_6() -> void:
+	_want(Roster.hero_count() == 6, "Roster.hero_count() %d != 6" % Roster.hero_count())
+	for idx: int in [3, 4, 5]:
+		_want(Roster.is_hero_ready(idx), "hero %d not ready" % idx)
+
+	# Ringwright (slot 3)
+	var ring: RingwrightHero = await _use_hero(3) as RingwrightHero
+	var r_shield: float = 0.0
+	var r_step_m: float = 0.0
+	if _want(ring != null, "Ringwright (slot 3) failed to spawn"):
+		var rc: RingwrightCombat = ring.get_combat() as RingwrightCombat
+		rc.fire_ring_volley()
+		rc.throw_ring_saw()
+		rc.recall_ring_saw()
+		rc.ability_q()
+		r_shield = rc.shield
+		_want(r_shield > 0.0, "Ringwright Q shield %.1f <= 0" % r_shield)
+		var pos_before: Vector3 = ring.global_position
+		rc.ability_e()
+		await get_tree().physics_frame
+		r_step_m = ring.global_position.distance_to(pos_before)
+		_want(r_step_m > 4.0, "Ringwright E step %.2f m <= 4.0" % r_step_m)
+
+	# Rootcaller (slot 4)
+	var root: RootcallerHero = await _use_hero(4) as RootcallerHero
+	var rocks: int = 0
+	var walls: int = 0
+	if _want(root != null, "Rootcaller (slot 4) failed to spawn"):
+		var tc: RootcallerCombat = root.get_combat() as RootcallerCombat
+		tc.lift_and_throw_rock()
+		rocks = tc.get_live_rock_count()
+		_want(rocks >= 1 and rocks <= 6, "Rootcaller live rocks %d not in [1, 6]" % rocks)
+		tc.ability_q()
+		walls = tc.get_live_wall_count()
+		_want(walls >= 1 and walls <= 3, "Rootcaller live walls %d not in [1, 3]" % walls)
+		tc.ability_e()
+
+	# Hexhand (slot 5)
+	var hex: HexhandHero = await _use_hero(5) as HexhandHero
+	var hex_vy: float = 0.0
+	if _want(hex != null, "Hexhand (slot 5) failed to spawn"):
+		var hc: HexhandCombat = hex.get_combat() as HexhandCombat
+		hc.throw_talisman_card()
+		for i: int in 3:
+			hc.staff_combo()
+		hc.ability_q()
+		hex_vy = hex.velocity.y
+		_want(hex_vy > 10.0, "Hexhand Q vault velocity.y %.2f <= 10.0" % hex_vy)
+		hc.place_card_mine()
+
+	await _use_hero(0)
+	_verdict("30", "Pass 10: Heroes 4-6 (Ringwright, Rootcaller, Hexhand)", "ring_sh=%.0f step=%.1fm rocks=%d walls=%d hex_vy=%.1f" % [r_shield, r_step_m, rocks, walls, hex_vy])
 
 
 func _check_power_core() -> void:

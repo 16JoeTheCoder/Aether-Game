@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="BossKitResource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/boss_kit_resource.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+boss_id = &"MECH_OVERLORD"
+display_name = "Mech Overlord"
+ascended_name = "Ascended Mech Overlord"
+arrival_line = "Shoot down its homing salvos and crack the reactor seals"
+salvage_name = "Overlord Servo"
+boss_scene_path = "res://scenes/boss/boss_mech_overlord.tscn"
+model_path = "res://assets/packs/bosses/mech_george.gltf"
+model_factor = 1.8
+base_scale = 3.2
+ascended_scale = 4.0
+base_hp = 7200.0
+ascended_hp = 11400.0
+plate_count = 4
+plate_hp = 640.0
+plate_reach_m = 3.8
+march_speed = 5.8
+glow_color = Color(0.25, 0.85, 1, 1)
+halo_color = Color(1, 0.4, 0.15, 1)
+looping_clips = Array[String](["Idle", "Walk_Tall", "Run_Tall"])
+clip_species = ""
+clip_map = {
+"idle": "Idle",
+"march": "Walk_Tall",
+"roar": "HitRecieve_1",
+"stagger": "HitRecieve_2",
+"topple": "Death",
+"slash": "SwordSlash",
+"shoot": "Shoot",
+"punch": "Punch",
+"kick": "Kick",
+"kneel": "Idle"
+}
+surface_bones = Array[String]([])
+surface_offsets = Array[Vector3]([])
+surface_sizes = Array[Vector3]([])

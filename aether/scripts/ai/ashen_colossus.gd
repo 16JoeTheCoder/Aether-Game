@@ -15,7 +15,7 @@ var _twins: Array[MeshInstance3D] = []
 
 
 func _build_extras() -> void:
-	_cooldowns = {"sweep": 3.0, "barrage": 6.0, "roar": 5.0, "beam": 9.0, "hunters": 12.0, "fissures": 4.0, "invert": 14.0}
+	_cooldowns = {"sweep": 3.0, "barrage": 6.0, "roar": 5.0, "beam": 9.0, "hunters": 12.0, "fissures": 4.0, "invert": 14.0, "missiles": 5.0, "swat": 4.0}
 	_beam = Fx.mesh(Fx.tube(1.0, 1.0), Fx.glow(HOT, 6.0, 0.8))
 	_beam.top_level = true
 	_beam.visible = false
@@ -34,16 +34,21 @@ func _cancel_attacks() -> void:
 func _choose_attack() -> void:
 	var sky: bool = _phase != GameTypes.BossPhase.PHASE_1_ARMORED_MARCH
 	var hero: Node3D = Fx.nearest(get_tree(), &"heroes", global_position, 130.0)
+	var airborne: bool = is_target_airborne(hero)
 	if sky and _ready_for("hunters", 30.0):
 		_summon_hunters()
-	if _ascended and _ready_for("invert", 22.0):
+	if hero != null and has_nearby_melee_lunge() and _ready_for("swat", 5.5):
+		_rpc_attack.rpc("swat", hero.global_position)
+	elif hero != null and airborne and _ready_for("missiles", 8.5):
+		_rpc_attack.rpc("missiles", predict_target_pos(hero, 34.0))
+	elif _ascended and _ready_for("invert", 22.0):
 		_rpc_attack.rpc("invert", global_position)
-	elif hero != null and hero.global_position.distance_to(global_position) < 14.0 and _ready_for("sweep", 6.0):
-		_rpc_attack.rpc("sweep", hero.global_position)
-	elif sky and hero != null and _ready_for("roar", 18.0):
+	elif hero != null and not airborne and hero.global_position.distance_to(global_position) < 16.0 and _ready_for("sweep", 6.0):
+		_rpc_attack.rpc("sweep", predict_target_pos(hero, 24.0))
+	elif sky and hero != null and airborne and _ready_for("roar", 18.0):
 		_rpc_attack.rpc("roar", global_position)
 	elif sky and hero != null and _ready_for("beam", 14.0):
-		_rpc_attack.rpc("twin" if _ascended and randf() < 0.5 else "beam", hero.global_position)
+		_rpc_attack.rpc("twin" if _ascended and randf() < 0.5 else "beam", predict_target_pos(hero, 40.0))
 	elif _phase == GameTypes.BossPhase.PHASE_3_CORE_MELTDOWN and _ready_for("fissures", 7.0):
 		_rpc_attack.rpc("fissures", global_position)
 	elif hero != null and _ready_for("barrage", 9.0):
@@ -66,8 +71,8 @@ func _barrage() -> void:
 	var heroes: Array[Node3D] = Fx.near(get_tree(), &"heroes", global_position, 130.0)
 	for i: int in randi_range(3, 5):
 		var hero: Node3D = heroes[randi() % heroes.size()]
-		var lead: Vector3 = (hero as CharacterBody3D).velocity * 0.9 if hero is CharacterBody3D else Vector3.ZERO
-		spots.append(hero.global_position + Vector3(lead.x, 0, lead.z) + Vector3(randf_range(-7, 7), 0, randf_range(-7, 7)))
+		var pred: Vector3 = predict_target_pos(hero, 30.0, 2.5)
+		spots.append(pred + Vector3(randf_range(-5, 5), 0.0, randf_range(-5, 5)))
 	_rpc_barrage.rpc(spots)
 
 
@@ -106,17 +111,33 @@ func _lob(spot: Vector3, wait: float) -> void:
 
 func _perform(kind: String, at: Vector3) -> void:
 	match kind:
+		"swat":
+			perform_melee_swat(at, "swat")
+		"missiles":
+			_busy = 2.4
+			_play("roar", 0.7, true)
+			warn_ground(global_position, 10.0, 0.85)
+			var target: Node3D = Fx.nearest(get_tree(), &"heroes", at, 140.0)
+			if target != null:
+				for i: int in (4 if _ascended else 3):
+					_later(0.85 + i * 0.22, "missiles", func() -> void:
+						if is_instance_valid(target):
+							fire_homing_missile(get_socket_position("Socket_FistR") + Vector3.UP * 2.5, target))
 		"sweep":
-			_busy = 2.6
+			_busy = 2.8
 			_play("sweep", 1.0, true)
 			var forward: Vector3 = (at - global_position)
 			forward.y = 0.0
 			var hit_at: Vector3 = global_position + forward.normalized() * minf(9.0, forward.length())
-			Fx.pulse(get_parent(), hit_at + Vector3.UP * 0.6, 8.0, WARN, 1.0)
+			warn_ground(hit_at, 8.5, 1.0)
 			_later(1.0, "sweep", func() -> void:
 				VfxManager.explosion(hit_at, 7.0)
 				VfxManager.shake_at(hit_at, 0.9, 70.0)
-				_strike(hit_at, 8.5, 180.0, 34.0, "tectonic_sweep"))
+				var near_heroes: Array[Node3D] = Fx.near(get_tree(), &"heroes", hit_at, 15.0)
+				var struck_any: bool = not Fx.near(get_tree(), &"heroes", hit_at, 8.5).is_empty()
+				_strike(hit_at, 8.5, 180.0, 34.0, "tectonic_sweep")
+				if not struck_any and not near_heroes.is_empty():
+					on_heavy_dodged())
 		"roar":
 			_busy = 3.4
 			_play("roar", 0.5, true)

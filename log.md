@@ -15,3 +15,13 @@
 - **2026-12-29 Passes 7–8:**
   - Created `aether/scripts/world/dwarf_ally.gd`, `aether/scripts/world/outpost_controller.gd`, `aether/scripts/ui/world_map_overlay.gd`.
   - Updated `enemy_base.gd`, `world_gen.gd`, `run_director.gd`, `environment_controller.gd`, `hud_root.gd`, `warmup.gd`, `game_config.json`.
+
+## Pass 9 (Combat, Boss Brains, Lairs, Marching Bosses & 5 Optional Bosses) — In Verification
+- Added `aether/scripts/ai/boss_missile.gd` (shootable/reflectable/LOS-breakable limited-turn homing missile) and 5 new optional bosses (`siege_chieftain`, `imp_swarm_captain`, `aegis_titan`, `dino_tyrant`, `mech_overlord` — kit `.tres`, script `.gd`, scene `.tscn`).
+- Upgraded `boss_base.gd`, `ashen_colossus.gd`, `boss_hive_lord.gd`, `boss_rift_archon.gd` with 3D aim-ahead, context-aware attack selection, team-scaled stagger/kneel, host-checked melee anchors & lunge ejection, marching boss retreat, debug hitbox wireframes (`F7`), and `audit_boss_size()`.
+- Upgraded `hero_combat.gd`, `tempest_combat.gd`, `skein_combat.gd`, `storm_hammer.gd`, `petrel_controller.gd`, `run_director.gd`, `world_map_overlay.gd`, `roster.gd`, `game_config.json` with ranged aim assist, curving throws, melee anchor lunge, lair challenge (`F`), boss tool rewards, and marching boss map tracking.
+
+## Pass 10 (Animation Variety & Heroes 4–6) — In Verification
+- Added `ringwright_hero/combat/animator/kit/scene`, `rootcaller_hero/combat/animator/kit/scene`, `hexhand_hero/combat/animator/kit/scene`.
+- Upgraded `hero_pose_bank.gd`, `hero_rig_animator.gd`, `hero_combat.gd`, `tempest_combat.gd`, `skein_combat.gd`, `petrel_controller.gd`, `enemy_base.gd`, `roster.gd`, `identity.gd`, `lobby_controller.gd`, `game_config.json`.
+- Fixed Pass 9 `HeroCombat.assist_aim` camera-ray parallax so close-range repulsor shots always stay dead-center on target.
