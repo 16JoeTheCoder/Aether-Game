@@ -1,0 +1,74 @@
+{
+  "asset_id": "dwarf_elder",
+  "pass": true,
+  "tris": {
+    "lod0": 11295,
+    "lod1": 7002,
+    "lod2": 4033
+  },
+  "bounds": {
+    "lod0": {
+      "min": [
+        -0.915,
+        0,
+        -0.258
+      ],
+      "max": [
+        0.915,
+        1.351,
+        0.254
+      ]
+    },
+    "lod1": {
+      "min": [
+        -0.915,
+        0,
+        -0.258
+      ],
+      "max": [
+        0.913,
+        1.351,
+        0.254
+      ]
+    },
+    "lod2": {
+      "min": [
+        -0.915,
+        0,
+        -0.256
+      ],
+      "max": [
+        0.913,
+        1.35,
+        0.254
+      ]
+    }
+  },
+  "rig": {
+    "pelvis_y": 0.604,
+    "head_y": 1.123,
+    "upperarm_x": 0.232,
+    "hand_x": 0.709,
+    "arm_len": 0.477
+  },
+  "anim": {
+    "worst_non_death_translation_m": 0.361,
+    "where": "cower:pelvis",
+    "death_peak_m": 0.764
+  },
+  "clips": [
+    "idle",
+    "walk",
+    "run",
+    "mine",
+    "carry",
+    "cower",
+    "cheer",
+    "repair",
+    "talk",
+    "attack",
+    "hit",
+    "death"
+  ],
+  "note": "see assets/tools/asset-pipeline/pairs/e1-dwarves/validation_report.json for the full check log"
+}

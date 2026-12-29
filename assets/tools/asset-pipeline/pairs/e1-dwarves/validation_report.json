@@ -1,0 +1,448 @@
+{
+  "pair": "e1-dwarves",
+  "generated_at": "2026-12-28T14:28:18.087Z",
+  "budget_tris": 12000,
+  "checks_total": 522,
+  "checks_failed": 0,
+  "assets": {
+    "dwarf_miner": {
+      "metadata": "dwarf_miner",
+      "rig": {
+        "pelvis_y": 0.623,
+        "head_y": 1.156,
+        "upperarm_x": 0.24,
+        "hand_x": 0.728,
+        "arm_len": 0.488
+      },
+      "anim": {
+        "worst_non_death_translation_m": 0.374,
+        "where": "cower:pelvis",
+        "death_peak_m": 0.803
+      },
+      "tris": {
+        "lod0": 11300,
+        "lod1": 7005,
+        "lod2": 4503
+      },
+      "bounds": {
+        "lod0": {
+          "min": [
+            -0.94,
+            0,
+            -0.234
+          ],
+          "max": [
+            0.939,
+            1.436,
+            0.228
+          ]
+        },
+        "lod1": {
+          "min": [
+            -0.94,
+            0,
+            -0.234
+          ],
+          "max": [
+            0.933,
+            1.436,
+            0.228
+          ]
+        },
+        "lod2": {
+          "min": [
+            -0.933,
+            0,
+            -0.234
+          ],
+          "max": [
+            0.933,
+            1.436,
+            0.219
+          ]
+        }
+      },
+      "clips": [
+        "idle",
+        "walk",
+        "run",
+        "mine",
+        "carry",
+        "cower",
+        "cheer",
+        "repair",
+        "talk",
+        "attack",
+        "hit",
+        "death"
+      ],
+      "clips_ok": true
+    },
+    "dwarf_smith": {
+      "metadata": "dwarf_smith",
+      "rig": {
+        "pelvis_y": 0.604,
+        "head_y": 1.136,
+        "upperarm_x": 0.253,
+        "hand_x": 0.764,
+        "arm_len": 0.51
+      },
+      "anim": {
+        "worst_non_death_translation_m": 0.368,
+        "where": "cower:pelvis",
+        "death_peak_m": 0.776
+      },
+      "tris": {
+        "lod0": 11296,
+        "lod1": 7003,
+        "lod2": 3842
+      },
+      "bounds": {
+        "lod0": {
+          "min": [
+            -0.916,
+            0,
+            -0.269
+          ],
+          "max": [
+            0.916,
+            1.365,
+            0.233
+          ]
+        },
+        "lod1": {
+          "min": [
+            -0.916,
+            0,
+            -0.269
+          ],
+          "max": [
+            0.916,
+            1.365,
+            0.231
+          ]
+        },
+        "lod2": {
+          "min": [
+            -0.916,
+            0,
+            -0.269
+          ],
+          "max": [
+            0.916,
+            1.365,
+            0.223
+          ]
+        }
+      },
+      "clips": [
+        "idle",
+        "walk",
+        "run",
+        "mine",
+        "carry",
+        "cower",
+        "cheer",
+        "repair",
+        "talk",
+        "attack",
+        "hit",
+        "death"
+      ],
+      "clips_ok": true
+    },
+    "dwarf_elder": {
+      "metadata": "dwarf_elder",
+      "rig": {
+        "pelvis_y": 0.604,
+        "head_y": 1.123,
+        "upperarm_x": 0.232,
+        "hand_x": 0.709,
+        "arm_len": 0.477
+      },
+      "anim": {
+        "worst_non_death_translation_m": 0.361,
+        "where": "cower:pelvis",
+        "death_peak_m": 0.764
+      },
+      "tris": {
+        "lod0": 11295,
+        "lod1": 7002,
+        "lod2": 4033
+      },
+      "bounds": {
+        "lod0": {
+          "min": [
+            -0.915,
+            0,
+            -0.258
+          ],
+          "max": [
+            0.915,
+            1.351,
+            0.254
+          ]
+        },
+        "lod1": {
+          "min": [
+            -0.915,
+            0,
+            -0.258
+          ],
+          "max": [
+            0.913,
+            1.351,
+            0.254
+          ]
+        },
+        "lod2": {
+          "min": [
+            -0.915,
+            0,
+            -0.256
+          ],
+          "max": [
+            0.913,
+            1.35,
+            0.254
+          ]
+        }
+      },
+      "clips": [
+        "idle",
+        "walk",
+        "run",
+        "mine",
+        "carry",
+        "cower",
+        "cheer",
+        "repair",
+        "talk",
+        "attack",
+        "hit",
+        "death"
+      ],
+      "clips_ok": true
+    },
+    "dwarf_guard": {
+      "metadata": "dwarf_guard",
+      "rig": {
+        "pelvis_y": 0.659,
+        "head_y": 1.204,
+        "upperarm_x": 0.246,
+        "hand_x": 0.755,
+        "arm_len": 0.51
+      },
+      "anim": {
+        "worst_non_death_translation_m": 0.393,
+        "where": "cower:pelvis",
+        "death_peak_m": 0.814
+      },
+      "tris": {
+        "lod0": 11297,
+        "lod1": 7004,
+        "lod2": 4730
+      },
+      "bounds": {
+        "lod0": {
+          "min": [
+            -0.908,
+            0,
+            -0.262
+          ],
+          "max": [
+            0.908,
+            1.492,
+            0.231
+          ]
+        },
+        "lod1": {
+          "min": [
+            -0.908,
+            0,
+            -0.262
+          ],
+          "max": [
+            0.908,
+            1.492,
+            0.231
+          ]
+        },
+        "lod2": {
+          "min": [
+            -0.908,
+            0,
+            -0.262
+          ],
+          "max": [
+            0.908,
+            1.492,
+            0.221
+          ]
+        }
+      },
+      "clips": [
+        "idle",
+        "walk",
+        "run",
+        "mine",
+        "carry",
+        "cower",
+        "cheer",
+        "repair",
+        "talk",
+        "attack",
+        "hit",
+        "death"
+      ],
+      "clips_ok": true
+    },
+    "dwarf_farmer": {
+      "metadata": "dwarf_farmer",
+      "rig": {
+        "pelvis_y": 0.641,
+        "head_y": 1.174,
+        "upperarm_x": 0.234,
+        "hand_x": 0.711,
+        "arm_len": 0.477
+      },
+      "anim": {
+        "worst_non_death_translation_m": 0.386,
+        "where": "cower:pelvis",
+        "death_peak_m": 0.825
+      },
+      "tris": {
+        "lod0": 11298,
+        "lod1": 7003,
+        "lod2": 3312
+      },
+      "bounds": {
+        "lod0": {
+          "min": [
+            -0.921,
+            0,
+            -0.195
+          ],
+          "max": [
+            0.919,
+            1.41,
+            0.246
+          ]
+        },
+        "lod1": {
+          "min": [
+            -0.921,
+            0,
+            -0.195
+          ],
+          "max": [
+            0.919,
+            1.41,
+            0.246
+          ]
+        },
+        "lod2": {
+          "min": [
+            -0.92,
+            0,
+            -0.195
+          ],
+          "max": [
+            0.914,
+            1.41,
+            0.246
+          ]
+        }
+      },
+      "clips": [
+        "idle",
+        "walk",
+        "run",
+        "mine",
+        "carry",
+        "cower",
+        "cheer",
+        "repair",
+        "talk",
+        "attack",
+        "hit",
+        "death"
+      ],
+      "clips_ok": true
+    },
+    "dwarf_matron": {
+      "metadata": "dwarf_matron",
+      "rig": {
+        "pelvis_y": 0.659,
+        "head_y": 1.205,
+        "upperarm_x": 0.236,
+        "hand_x": 0.724,
+        "arm_len": 0.488
+      },
+      "anim": {
+        "worst_non_death_translation_m": 0.396,
+        "where": "cower:pelvis",
+        "death_peak_m": 0.834
+      },
+      "tris": {
+        "lod0": 11298,
+        "lod1": 7003,
+        "lod2": 4017
+      },
+      "bounds": {
+        "lod0": {
+          "min": [
+            -0.867,
+            0,
+            -0.243
+          ],
+          "max": [
+            0.867,
+            1.44,
+            0.227
+          ]
+        },
+        "lod1": {
+          "min": [
+            -0.867,
+            0,
+            -0.243
+          ],
+          "max": [
+            0.867,
+            1.44,
+            0.227
+          ]
+        },
+        "lod2": {
+          "min": [
+            -0.867,
+            0,
+            -0.243
+          ],
+          "max": [
+            0.867,
+            1.44,
+            0.218
+          ]
+        }
+      },
+      "clips": [
+        "idle",
+        "walk",
+        "run",
+        "mine",
+        "carry",
+        "cower",
+        "cheer",
+        "repair",
+        "talk",
+        "attack",
+        "hit",
+        "death"
+      ],
+      "clips_ok": true
+    }
+  },
+  "pass": true
+}

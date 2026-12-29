@@ -1,0 +1,16 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/pairs/e1-dwarves/dwarf_smith/dwarf_smith_lod0.glb" id="1_lod0"]
+[ext_resource type="PackedScene" path="res://assets/models/pairs/e1-dwarves/dwarf_smith/dwarf_smith_lod1.glb" id="2_lod1"]
+[ext_resource type="PackedScene" path="res://assets/models/pairs/e1-dwarves/dwarf_smith/dwarf_smith_lod2.glb" id="3_lod2"]
+
+[node name="DwarfSmith" type="Node3D"]
+
+[node name="LOD0" parent="." instance=ExtResource("1_lod0")]
+
+[node name="LOD1" parent="." instance=ExtResource("2_lod1")]
+visibility_range_begin = 22.0
+visibility_range_end = 45.0
+
+[node name="LOD2" parent="." instance=ExtResource("3_lod2")]
+visibility_range_begin = 45.0

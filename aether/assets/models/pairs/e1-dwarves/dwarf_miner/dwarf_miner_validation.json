@@ -1,0 +1,74 @@
+{
+  "asset_id": "dwarf_miner",
+  "pass": true,
+  "tris": {
+    "lod0": 11300,
+    "lod1": 7005,
+    "lod2": 4503
+  },
+  "bounds": {
+    "lod0": {
+      "min": [
+        -0.94,
+        0,
+        -0.234
+      ],
+      "max": [
+        0.939,
+        1.436,
+        0.228
+      ]
+    },
+    "lod1": {
+      "min": [
+        -0.94,
+        0,
+        -0.234
+      ],
+      "max": [
+        0.933,
+        1.436,
+        0.228
+      ]
+    },
+    "lod2": {
+      "min": [
+        -0.933,
+        0,
+        -0.234
+      ],
+      "max": [
+        0.933,
+        1.436,
+        0.219
+      ]
+    }
+  },
+  "rig": {
+    "pelvis_y": 0.623,
+    "head_y": 1.156,
+    "upperarm_x": 0.24,
+    "hand_x": 0.728,
+    "arm_len": 0.488
+  },
+  "anim": {
+    "worst_non_death_translation_m": 0.374,
+    "where": "cower:pelvis",
+    "death_peak_m": 0.803
+  },
+  "clips": [
+    "idle",
+    "walk",
+    "run",
+    "mine",
+    "carry",
+    "cower",
+    "cheer",
+    "repair",
+    "talk",
+    "attack",
+    "hit",
+    "death"
+  ],
+  "note": "see assets/tools/asset-pipeline/pairs/e1-dwarves/validation_report.json for the full check log"
+}

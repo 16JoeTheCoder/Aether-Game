@@ -1,0 +1,74 @@
+{
+  "asset_id": "dwarf_smith",
+  "pass": true,
+  "tris": {
+    "lod0": 11296,
+    "lod1": 7003,
+    "lod2": 3842
+  },
+  "bounds": {
+    "lod0": {
+      "min": [
+        -0.916,
+        0,
+        -0.269
+      ],
+      "max": [
+        0.916,
+        1.365,
+        0.233
+      ]
+    },
+    "lod1": {
+      "min": [
+        -0.916,
+        0,
+        -0.269
+      ],
+      "max": [
+        0.916,
+        1.365,
+        0.231
+      ]
+    },
+    "lod2": {
+      "min": [
+        -0.916,
+        0,
+        -0.269
+      ],
+      "max": [
+        0.916,
+        1.365,
+        0.223
+      ]
+    }
+  },
+  "rig": {
+    "pelvis_y": 0.604,
+    "head_y": 1.136,
+    "upperarm_x": 0.253,
+    "hand_x": 0.764,
+    "arm_len": 0.51
+  },
+  "anim": {
+    "worst_non_death_translation_m": 0.368,
+    "where": "cower:pelvis",
+    "death_peak_m": 0.776
+  },
+  "clips": [
+    "idle",
+    "walk",
+    "run",
+    "mine",
+    "carry",
+    "cower",
+    "cheer",
+    "repair",
+    "talk",
+    "attack",
+    "hit",
+    "death"
+  ],
+  "note": "see assets/tools/asset-pipeline/pairs/e1-dwarves/validation_report.json for the full check log"
+}
