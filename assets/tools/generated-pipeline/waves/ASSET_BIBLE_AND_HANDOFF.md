@@ -638,8 +638,11 @@ QC_BATCH=2 jobs (OpenGL preview)-> QC_BATCH done jobs=2 failed=0  (both QC_TURNT
   chunky bands/cuffs rather than thin hoops; Rootcaller thorn crown reads antler-crown; Colossus chain
   is low-profile/wide; `hero_utility_belt` band is linen-cream; LOD1 pieces intentionally simplify
   rivets/details; some `lair_*`/`race_*` palettes read bright cream under QC studio lighting.
-- **Wave 3** is queued only (`waves/WAVE3_QUEUE.md`); do not run without Josef's explicit "go wave 3".
-  No Wave 3 briefs exist yet; write `waves/wave3/w3-a.md`…`w3-o.md` before any launch.
+- **Wave 3 is prepped and queued only** (`waves/WAVE3_QUEUE.md`, `waves/wave3/w3-a.md` … `w3-o.md`,
+  `waves/wave3/W3_PLAN.md` — 72 assets in 14 new folders, merged 8-subagent plan; briefs added in a
+  parallel commit `ddec177`, which also added `hero_alt_gear` to `HERO_GEAR_FOLDERS` in
+  `check_asset.mjs`). Nothing has been generated or imported for Wave 3. Do not launch it without
+  Josef's explicit "go wave 3".
 
 ---
 
@@ -660,4 +663,7 @@ QC_BATCH=2 jobs (OpenGL preview)-> QC_BATCH done jobs=2 failed=0  (both QC_TURNT
   `_work/audit/`.
 - **Pipeline docs for future waves:** `assets/tools/generated-pipeline/README.md`,
   `WAVE_CONTEXT.md`, `waves/wave1/…`, `waves/wave2/…` (incl. `WAVE2_PLAN.md`, the 8-subagent
-  rate-limit merge plan), `waves/WAVE3_QUEUE.md`.
+  rate-limit merge plan), `waves/WAVE3_QUEUE.md`, `waves/wave3/*.md` + `waves/wave3/W3_PLAN.md`.
+- **Parallel commits on `nextpass` during this session (left intact, pushed with this branch):**
+  `78fdf4b` (`COOKED_ARMOR_DESIGN.md`), `ddec177` (Wave 3 briefs + `W3_PLAN.md` + `hero_alt_gear`
+  rule in `check_asset.mjs`). They do not modify any Wave 1–2 asset, generator or data file.
