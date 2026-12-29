@@ -18,12 +18,12 @@
           7.248,
           4.286
         ],
-        "glb_lod0_kb": 1313.7,
-        "glb_lod1_kb": 224.6
+        "glb_lod0_kb": 1313.5,
+        "glb_lod1_kb": 224
       },
       "intact": {
-        "triangles_lod0": 13351,
-        "triangles_lod1": 6340,
+        "triangles_lod0": 13851,
+        "triangles_lod1": 6460,
         "materials": 1,
         "primitives": 1,
         "bounds_min": [
@@ -36,44 +36,44 @@
           8.36,
           3.83
         ],
-        "glb_lod0_kb": 2060.4,
-        "glb_lod1_kb": 515.1
+        "glb_lod0_kb": 2130.5,
+        "glb_lod1_kb": 520.3
       },
       "damaged": {
-        "triangles_lod0": 14668,
-        "triangles_lod1": 8039,
+        "triangles_lod0": 14933,
+        "triangles_lod1": 8092,
         "materials": 1,
         "primitives": 1,
         "bounds_min": [
-          -3.06,
+          -3.035,
           0,
-          -4.025
+          -4.079
         ],
         "bounds_max": [
           3.535,
           8.36,
           3.844
         ],
-        "glb_lod0_kb": 2239.9,
-        "glb_lod1_kb": 637.5
+        "glb_lod0_kb": 2280.9,
+        "glb_lod1_kb": 638.9
       },
       "destroyed": {
-        "triangles_lod0": 9864,
-        "triangles_lod1": 2188,
+        "triangles_lod0": 14136,
+        "triangles_lod1": 4542,
         "materials": 1,
         "primitives": 1,
         "bounds_min": [
-          -2.722,
+          -2.449,
           0,
-          -3.853
+          -3.84
         ],
         "bounds_max": [
-          3.679,
-          5.978,
-          3.624
+          3.153,
+          2.498,
+          3.976
         ],
-        "glb_lod0_kb": 1468.9,
-        "glb_lod1_kb": 160.1
+        "glb_lod0_kb": 2005.3,
+        "glb_lod1_kb": 292.5
       }
     }
   },
@@ -200,7 +200,7 @@
     },
     {
       "ok": true,
-      "msg": "house_01_intact: triangles 13351 <= 15000"
+      "msg": "house_01_intact: triangles 13851 <= 15000"
     },
     {
       "ok": true,
@@ -220,7 +220,7 @@
     },
     {
       "ok": true,
-      "msg": "house_01_intact: far LOD lighter (6340 < 13351)"
+      "msg": "house_01_intact: far LOD lighter (6460 < 13851)"
     },
     {
       "ok": true,
@@ -240,7 +240,7 @@
     },
     {
       "ok": true,
-      "msg": "house_01_intact: metadata triangle counts match GLBs (13351/6340)"
+      "msg": "house_01_intact: metadata triangle counts match GLBs (13851/6460)"
     },
     {
       "ok": true,
@@ -292,7 +292,7 @@
     },
     {
       "ok": true,
-      "msg": "house_01_damaged: triangles 14668 <= 15000"
+      "msg": "house_01_damaged: triangles 14933 <= 15000"
     },
     {
       "ok": true,
@@ -312,7 +312,7 @@
     },
     {
       "ok": true,
-      "msg": "house_01_damaged: far LOD lighter (8039 < 14668)"
+      "msg": "house_01_damaged: far LOD lighter (8092 < 14933)"
     },
     {
       "ok": true,
@@ -328,11 +328,11 @@
     },
     {
       "ok": true,
-      "msg": "house_01_damaged: pivot centred on footprint (centre 0.24, -0.09)"
+      "msg": "house_01_damaged: pivot centred on footprint (centre 0.25, -0.12)"
     },
     {
       "ok": true,
-      "msg": "house_01_damaged: metadata triangle counts match GLBs (14668/8039)"
+      "msg": "house_01_damaged: metadata triangle counts match GLBs (14933/8092)"
     },
     {
       "ok": true,
@@ -340,7 +340,7 @@
     },
     {
       "ok": true,
-      "msg": "house_01_damaged: size fits footprint (6.60 x 7.87 m)"
+      "msg": "house_01_damaged: size fits footprint (6.57 x 7.92 m)"
     },
     {
       "ok": true,
@@ -384,7 +384,7 @@
     },
     {
       "ok": true,
-      "msg": "house_01_destroyed: triangles 9864 <= 15000"
+      "msg": "house_01_destroyed: triangles 14136 <= 15000"
     },
     {
       "ok": true,
@@ -404,7 +404,7 @@
     },
     {
       "ok": true,
-      "msg": "house_01_destroyed: far LOD lighter (2188 < 9864)"
+      "msg": "house_01_destroyed: far LOD lighter (4542 < 14136)"
     },
     {
       "ok": true,
@@ -420,19 +420,19 @@
     },
     {
       "ok": true,
-      "msg": "house_01_destroyed: pivot centred on footprint (centre 0.48, -0.11)"
+      "msg": "house_01_destroyed: pivot centred on footprint (centre 0.35, 0.07)"
     },
     {
       "ok": true,
-      "msg": "house_01_destroyed: metadata triangle counts match GLBs (9864/2188)"
+      "msg": "house_01_destroyed: metadata triangle counts match GLBs (14136/4542)"
     },
     {
       "ok": true,
-      "msg": "house_01_destroyed: metadata height 5.98 ~ bounds max y 5.98"
+      "msg": "house_01_destroyed: metadata height 2.5 ~ bounds max y 2.50"
     },
     {
       "ok": true,
-      "msg": "house_01_destroyed: size fits footprint (6.40 x 7.48 m)"
+      "msg": "house_01_destroyed: size fits footprint (5.60 x 7.82 m)"
     },
     {
       "ok": true,
@@ -464,7 +464,7 @@
     },
     {
       "ok": true,
-      "msg": "house_01: four states share the footprint centre (max offset from intact 0.36 m, rubble spill allowed)"
+      "msg": "house_01: four states share the footprint centre (max offset from intact 0.26 m, rubble spill allowed)"
     }
   ]
 }

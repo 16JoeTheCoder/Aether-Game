@@ -154,3 +154,54 @@ All 9 house GLBs (+ `_lod1_raw.glb` layer-1 intermediates) and 4 wolf GLBs pass
 See `decision.md` §5 for the prioritised weak-point list, exact edit points and "do not touch" list.
 No blockers; nothing outside `assets/tools/asset-pipeline/gate/`, `assets/models/gate/`,
 `aether/assets/models/pairs/gate/` and `assets/tools/asset-pipeline/gate/renders/` was modified.
+
+---
+
+# Qwen visual pass addendum (2026-12-28, rounds 2–3)
+
+Full render inspection of every gate PNG (house 4 states quad+iso, intact LOD1 iso, wolf quad/iso/
+side/LOD1/dismembered/limbs + 9 clip strips), then two fix rounds. Renders re-generated from the
+final GLBs (`renders/`), house with `--vcol`, wolf native emissive.
+
+## Round 2 (after baseline inspection)
+- **house destroyed:** chimney shaft snapped at 1.62 m above the ruin floor (was a full-height
+  monolith) with jagged filter cut + ruined cap stones + 3 charred brick lips; soot tint strengthened
+  with a vertical rise gradient + ash dusting at the feet + fine mottling; back-LEFT stub got the
+  same dressing the back-right had (brick core along the snap, 2 charred stud ends, foot rubble);
+  5 soot streak boxes on the back wall faces; second collapsed roof plane (right-slope patch tipped
+  28° onto the mound, eave buried in rubble, upper edge propped on 3 charred stubs — no floating
+  sail); ash bed blob under the main scatter; rubble darken 0.5→0.62, blob soot mix 0.6→0.85,
+  fallen-tile soot floor 0.3.
+- **wolf:** stalk tail deltas deepened (Tail1–8 −44…−8°) + deeper crouch; flank rust mix 0.5→0.62.
+
+## Round 3 (after round-2 inspection)
+- **house destroyed:** stubs cut 0.2–0.3 m lower (back-left +0.25, left 0.05/−0.35) so less clean
+  plaster face survives; roof remnant drop −1.42→−1.62 to keep contact with the lowered stubs;
+  left-wall interior face got 4 soot streaks + 6 exposed stone patches; chimney stump got 3 charred
+  face streaks + a dedicated scorch centre (−1.15, 1.5, −1.6) r 1.35. Destroyed 12 508/15 000 tris.
+- **wolf:** stalk tail-tip curl removed (Tail6–8 −24/−20/−16°) — tail now streams low behind.
+
+## Validation
+- `validate_gate.mjs` **190/190 PASS**; `verify-glb --profile vcol` **12/12 PASS** (house + wolf).
+- Tris: uc 9753/3313, intact 13851/6460, damaged 14933/8092, destroyed 12508/2999; wolf 5048/2148.
+
+## Per-asset result (final renders, all PNGs opened and inspected)
+
+- **house_01 PASS** — intact / damaged / under_construction / destroyed quads+isos, intact LOD1 iso.
+  Destroyed reads as a causal burned collapse (no sails, graded sooty rubble, dressed stubs);
+  damaged hole/breach/hanging door read; intact roof weathered red-brown with framed side windows.
+- **wolf_mutated PASS** — quad/iso/side, LOD1 (crystal signature kept), dismembered proof + limbs,
+  all 9 clip strips. Stalk tail streams low; howl/knockdown/death read; mutations flush at extremes.
+
+## Continuity audit (states as causal sequence)
+- Same LAYOUT wall planes/panels in all states; destroyed stubs are the intact walls cut by `stubH`;
+  scorch centres identical damaged→destroyed (breach 2.15,1.70,−2.0 r 2.0→2.2; roof hole
+  1.25,5.52,−2.05 r 1.9→2.4); door closed → hanging 42° → flat at (0.72,0.34,3.55); roof hole debris
+  falls to (1.3,−2.3) in destroyed; chimney intact 7.77 m → snapped stump 2.4 m at same (x,z).
+- Bounds stay inside the intact footprint envelope; destroyed pivot check passes (190/190).
+
+## Still weak (handed on)
+- Studio key + tonemap lifts dark albedo strongly: destroyed stubs read lighter than their vertex
+  colour (76,59,50 sRGB albedo). Dressing carries the ruin read; a future lighting-side pass could
+  add per-state exposure, out of scope here.
+- Wolf base body remains the pack's 1962-tri faceted mesh (contract: no remesh).

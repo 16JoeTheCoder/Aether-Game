@@ -40,17 +40,17 @@ const FPS = 30;
 
 // ── PALETTES (sRGB hex → linear) ─────────────────────────────────────────────────────────────
 const W = {
-  furDark: hex('#2c2826'), furMid: hex('#4c4540'), furLight: hex('#928a7c'), furPale: hex('#bdb3a0'),
-  furRust: hex('#5c4738'), nose: hex('#1e1a1a'), paw: hex('#262220'), tailTip: hex('#231f1d'),
+  furDark: hex('#211d1b'), furMid: hex('#544a41'), furLight: hex('#a89a86'), furPale: hex('#cfc4ad'),
+  furRust: hex('#6b4f3a'), nose: hex('#1e1a1a'), paw: hex('#262220'), tailTip: hex('#231f1d'),
   eyeGlow: hex('#8ff0ff'),
-  boneBase: hex('#4a4038'), boneMid: hex('#6f6250'), boneEdge: hex('#b3a386'), boneTip: hex('#dccfb4'),
+  boneBase: hex('#57493c'), boneMid: hex('#84745c'), boneEdge: hex('#c4b291'), boneTip: hex('#e8dcc0'),
   ivory: hex('#c9bea3'), ivoryTip: hex('#efe7d2'),
-  claw: hex('#2b2725'), clawTip: hex('#6f665c'),
-  hackle: hex('#221f1e'), hackleTip: hex('#51463d'),
+  claw: hex('#2b2725'), clawTip: hex('#8a8072'),
+  hackle: hex('#221f1e'), hackleTip: hex('#6e5c4c'),
   scar: hex('#c8aa9f'), scarEdge: hex('#8a6c64'),
-  gore: hex('#8a2228'), goreDark: hex('#4a1114'), goreRim: hex('#3a1c18'),
+  gore: hex('#7a1f24'), goreDark: hex('#3c0d11'), goreRim: hex('#a8423a'),
 };
-const CRYSTAL = [hex('#2a2258'), hex('#5b49b8'), hex('#a591ff'), hex('#ece6ff')];
+const CRYSTAL = [hex('#241c4e'), hex('#5b49b8'), hex('#9d86f2'), hex('#d9ccff')];
 
 // ═════════════════════════════════════════════════════════════════════════════════════════════
 // SOURCE LOADING
@@ -185,12 +185,12 @@ const CUTS = {
 };
 /** Stump caps (pre-scale coordinates, scaled by S on emit). `at` is the limb's collapse socket. */
 const CAPS = {
-  head: { bone: 'Neck2', at: [0, 2.00, 1.51], radius: [0.30, 0.255, 0.085], rot: [-22, 0, 0] },
-  tail: { bone: 'Back', at: [0, 1.88, -0.83], radius: [0.215, 0.205, 0.08], rot: [8, 0, 0] },
-  leg_front_l: { bone: 'Torso2', at: [0.235, 1.44, 0.93], radius: [0.075, 0.195, 0.185], rot: [0, 0, 0] },
-  leg_front_r: { bone: 'Torso2', at: [-0.235, 1.44, 0.93], radius: [0.075, 0.195, 0.185], rot: [0, 0, 0] },
-  leg_back_l: { bone: 'Back', at: [0.21, 1.74, -0.63], radius: [0.09, 0.225, 0.205], rot: [0, 0, 0] },
-  leg_back_r: { bone: 'Back', at: [-0.21, 1.74, -0.63], radius: [0.09, 0.225, 0.205], rot: [0, 0, 0] },
+  head: { bone: 'Neck2', at: [0, 2.00, 1.51], radius: [0.31, 0.26, 0.095], rot: [-22, 0, 0] },
+  tail: { bone: 'Back', at: [0, 1.88, -0.83], radius: [0.23, 0.22, 0.09], rot: [8, 0, 0] },
+  leg_front_l: { bone: 'Torso2', at: [0.235, 1.44, 0.93], radius: [0.09, 0.22, 0.21], rot: [0, 0, 0] },
+  leg_front_r: { bone: 'Torso2', at: [-0.235, 1.44, 0.93], radius: [0.09, 0.22, 0.21], rot: [0, 0, 0] },
+  leg_back_l: { bone: 'Back', at: [0.21, 1.74, -0.63], radius: [0.115, 0.27, 0.25], rot: [0, 0, 0] },
+  leg_back_r: { bone: 'Back', at: [-0.21, 1.74, -0.63], radius: [0.115, 0.27, 0.25], rot: [0, 0, 0] },
 };
 /** Static limb layout for the dismemberment proof picture (pre-scale-free: scaled space placement). */
 const PROOF_LAYOUT = {
@@ -211,18 +211,20 @@ function bodyColour(matName, p) {
   if (matName === 'Eyes_Black') return W.eyeGlow;
   if (matName === 'Nose') return scalec(W.nose, 1 + h * 0.2);
   if (matName === 'Main_Light') {
-    col = mixc(W.furLight, W.furPale, clampc([(1 - top) * 1.1 + h * 0.7])[0]);
-    col = mixc(col, W.furMid, low * 0.55);                      // dirty lower legs
+    col = mixc(W.furLight, W.furPale, clampc([(1 - top) * 1.2 + h * 0.7])[0]);
+    col = mixc(col, W.furMid, low * 0.65);                      // dirty lower legs
   } else {
-    col = mixc(W.furMid, W.furDark, clampc([top * 1.15 + 0.05])[0]);
-    col = mixc(col, W.furRust, clampc([0.25 + h * 0.9])[0] * 0.35 * (1 - top * 0.5));
+    col = mixc(W.furMid, W.furDark, clampc([top * 1.3 + 0.05])[0]);
+    col = mixc(col, W.furRust, clampc([0.25 + h * 0.9])[0] * 0.62 * (1 - top * 0.5));
+    // worn guard-hair sheen along the spine (3rd tone above the dark dorsal base)
+    if (top > 0.86) col = mixc(col, scalec(W.furMid, 1.4), 0.22);
     // darker mask around the eyes / muzzle top (mutated brow), paler throat
-    if (p[2] > 1.95 && p[1] > 2.02) col = mixc(col, W.furDark, 0.35);
-    if (p[1] < 1.75 && p[2] > 0.5) col = mixc(col, W.furLight, clampc([(1.75 - p[1]) * 0.5])[0] * 0.35);
+    if (p[2] > 1.95 && p[1] > 2.02) col = mixc(col, W.furDark, 0.4);
+    if (p[1] < 1.75 && p[2] > 0.5) col = mixc(col, W.furLight, clampc([(1.75 - p[1]) * 0.5])[0] * 0.55);
     col = mixc(col, W.paw, low * 0.85);
   }
   if (p[2] < -2.35) col = mixc(col, W.tailTip, clampc([(-2.35 - p[2]) / 0.45])[0] * 0.85);
-  return clampc(scalec(col, 1 + h * 0.16));
+  return clampc(scalec(col, 1 + h * 0.22));
 }
 
 function loadBody() {
@@ -274,32 +276,33 @@ function buildBoneArmor() {
   for (const [z, y, bone, k] of plates) {
     const m = new ColourMesh();
     const c = W.boneBase;
-    addBox(m, { center: [0, y + 0.035, z], size: [0.27 * k, 0.075, 0.21 * k], bevel: 0.03, color: c, edgeColor: W.boneEdge, basis: eulerBasis([-10, 0, 0]) });
-    // forward lip + swept-back spur
-    addBox(m, { center: [0, y + 0.02, z + 0.085 * k], size: [0.19 * k, 0.05, 0.07], bevel: 0.02, color: W.boneMid, edgeColor: W.boneEdge, basis: eulerBasis([18, 0, 0]) });
-    addSpike(m, { at: [0, y + 0.06, z - 0.04], dir: [0, 0.78, -0.63], len: 0.21 * k, r: 0.058 * k, sides: 5, color: W.boneMid, tipColor: W.boneTip });
+    // chunky keeled scute: base plate + raised keel + forward lip + swept-back spur
+    addBox(m, { center: [0, y + 0.045, z], size: [0.34 * k, 0.11, 0.28 * k], bevel: 0.04, color: c, edgeColor: W.boneEdge, basis: eulerBasis([-10, 0, 0]) });
+    addBox(m, { center: [0, y + 0.115, z - 0.02], size: [0.16 * k, 0.06, 0.16 * k], bevel: 0.025, color: W.boneMid, edgeColor: W.boneTip, basis: eulerBasis([-14, 0, 0]) });
+    addBox(m, { center: [0, y + 0.03, z + 0.115 * k], size: [0.24 * k, 0.07, 0.09], bevel: 0.024, color: W.boneMid, edgeColor: W.boneEdge, basis: eulerBasis([18, 0, 0]) });
+    addSpike(m, { at: [0, y + 0.09, z - 0.06], dir: [0, 0.78, -0.63], len: 0.30 * k, r: 0.075 * k, sides: 6, color: W.boneMid, tipColor: W.boneTip });
     out.push([m, bone]);
   }
   // shoulder rib plates (2 per side, hugging the upper ribcage)
   for (const sx of [1, -1]) {
     for (const [y, z, rz, s, bone] of [[2.02, 0.86, -26, 1.0, 'Torso3'], [1.95, 0.62, -32, 0.9, 'Torso2']]) {
       const m = new ColourMesh();
-      addBox(m, { center: [sx * 0.38, y, z], size: [0.07, 0.26 * s, 0.22 * s], bevel: 0.028, color: W.boneBase, edgeColor: W.boneEdge, basis: eulerBasis([16, 0, sx * rz]) });
-      addSpike(m, { at: [sx * 0.41, y - 0.06, z - 0.07], dir: [sx * 0.62, -0.2, -0.76], len: 0.15 * s, r: 0.045 * s, sides: 5, color: W.boneMid, tipColor: W.boneTip });
+      addBox(m, { center: [sx * 0.36, y, z], size: [0.09, 0.34 * s, 0.28 * s], bevel: 0.032, color: W.boneBase, edgeColor: W.boneEdge, basis: eulerBasis([16, 0, sx * rz]) });
+      addSpike(m, { at: [sx * 0.40, y - 0.08, z - 0.08], dir: [sx * 0.62, -0.2, -0.76], len: 0.20 * s, r: 0.06 * s, sides: 6, color: W.boneMid, tipColor: W.boneTip });
       out.push([m, bone]);
     }
   }
   // tail scutes (thinner, shrinking toward the tip)
   for (const [z, y, bone, k] of [[-1.08, 2.15, 'Tail2', 0.85], [-1.62, 2.11, 'Tail4', 0.72], [-2.18, 2.10, 'Tail6', 0.62], [-2.62, 2.13, 'Tail7', 0.52]]) {
     const m = new ColourMesh();
-    addBox(m, { center: [0, y + 0.02, z], size: [0.17 * k, 0.06, 0.15 * k], bevel: 0.024, color: W.boneBase, edgeColor: W.boneEdge, basis: eulerBasis([-8, 0, 0]) });
-    addSpike(m, { at: [0, y + 0.035, z - 0.02], dir: [0, 0.8, -0.6], len: 0.15 * k, r: 0.045 * k, sides: 5, color: W.boneMid, tipColor: W.boneTip });
+    addBox(m, { center: [0, y + 0.025, z], size: [0.21 * k, 0.075, 0.19 * k], bevel: 0.028, color: W.boneBase, edgeColor: W.boneEdge, basis: eulerBasis([-8, 0, 0]) });
+    addSpike(m, { at: [0, y + 0.045, z - 0.02], dir: [0, 0.8, -0.6], len: 0.19 * k, r: 0.055 * k, sides: 5, color: W.boneMid, tipColor: W.boneTip });
     out.push([m, bone]);
   }
   return out;
 }
 
-/** Raised hackle mane: dark fur spikes from the crown down the neck to the shoulders. */
+/** Raised hackle mane: thick recurved fur tufts from the crown down the neck to the shoulders. */
 function buildHackles() {
   const out = [];
   // [x, y, z, len, bone]
@@ -311,7 +314,22 @@ function buildHackles() {
   ];
   for (const [x, y, z, len, bone] of tufts) {
     const m = new ColourMesh();
-    addSpike(m, { at: [x, y - 0.02, z], dir: [x * 0.8, 0.74, -0.67], len, r: 0.062, sides: 5, color: W.hackle, tipColor: W.hackleTip, phase: 0.3 });
+    const L = len * 1.18;
+    // main tuft: thick base, swept back over the neck
+    addSpike(m, { at: [x, y - 0.03, z], dir: [x * 0.7, 0.62, -0.79], len: L, r: 0.088, sides: 6, color: W.hackle, tipColor: W.hackleTip, phase: 0.3 });
+    // side flick so each tuft reads as a fur clump, not a thorn
+    addSpike(m, { at: [x + 0.05, y - 0.05, z + 0.03], dir: [x * 0.5 + 0.35, 0.55, -0.76], len: L * 0.62, r: 0.055, sides: 5, color: mixc(W.hackle, W.hackleTip, 0.3), tipColor: W.hackleTip, phase: 0.8 });
+    out.push([m, bone]);
+  }
+  // second, lower row along the neck sides for a fuller mane silhouette
+  const row2 = [
+    [0.16, 2.18, 1.42, 0.26, 'Neck2'], [-0.16, 2.18, 1.38, 0.26, 'Neck2'],
+    [0.18, 2.14, 1.18, 0.30, 'Neck1'], [-0.18, 2.14, 1.14, 0.30, 'Neck1'],
+    [0.20, 2.12, 0.98, 0.30, 'Torso3'], [-0.20, 2.12, 0.94, 0.30, 'Torso3'],
+  ];
+  for (const [x, y, z, len, bone] of row2) {
+    const m = new ColourMesh();
+    addSpike(m, { at: [x, y, z], dir: [x * 1.6, 0.5, -0.8], len, r: 0.07, sides: 5, color: W.hackle, tipColor: W.hackleTip, phase: 0.5 });
     out.push([m, bone]);
   }
   return out;
@@ -322,13 +340,15 @@ function buildCrystals() {
   const out = [];
   // [x, y, z, dx, dy, dz, len, r, bone]
   const list = [
-    [0.20, 2.08, 0.86, 0.42, 0.82, -0.38, 0.56, 0.080, 'Torso3'],
-    [0.27, 2.00, 0.70, 0.62, 0.66, -0.42, 0.38, 0.060, 'Torso2'],
-    [0.12, 2.13, 0.68, 0.18, 0.90, -0.40, 0.30, 0.050, 'Torso2'],
-    [0.31, 1.94, 0.94, 0.76, 0.42, 0.32, 0.24, 0.042, 'Torso3'],
-    [-0.10, 2.17, -0.42, -0.25, 0.85, -0.46, 0.42, 0.062, 'Back'],
-    [-0.18, 2.15, -0.56, -0.52, 0.70, -0.48, 0.28, 0.048, 'Back'],
-    [0.02, 2.21, -0.30, 0.12, 0.90, -0.42, 0.22, 0.038, 'Back'],
+    [0.20, 2.08, 0.86, 0.42, 0.82, -0.38, 0.62, 0.090, 'Torso3'],
+    [0.27, 2.00, 0.70, 0.62, 0.66, -0.42, 0.42, 0.066, 'Torso2'],
+    [0.12, 2.13, 0.68, 0.18, 0.90, -0.40, 0.33, 0.054, 'Torso2'],
+    [0.31, 1.94, 0.94, 0.76, 0.42, 0.32, 0.26, 0.046, 'Torso3'],
+    [0.30, 1.98, 0.80, 0.70, 0.50, 0.20, 0.16, 0.030, 'Torso3'],
+    [0.16, 2.02, 0.98, 0.30, 0.80, 0.45, 0.14, 0.028, 'Torso3'],
+    [-0.10, 2.17, -0.42, -0.25, 0.85, -0.46, 0.46, 0.068, 'Back'],
+    [-0.18, 2.15, -0.56, -0.52, 0.70, -0.48, 0.31, 0.052, 'Back'],
+    [0.02, 2.21, -0.30, 0.12, 0.90, -0.42, 0.24, 0.042, 'Back'],
   ];
   for (const [x, y, z, dx, dy, dz, len, r, bone] of list) {
     const m = new ColourMesh();
@@ -345,21 +365,21 @@ function buildFangsAndClaws() {
   {
     const m = new ColourMesh();
     for (const sx of [1, -1]) {
-      addSpike(m, { at: [sx * 0.10, 2.04, 2.33], dir: [sx * 0.04, -0.93, 0.36], len: 0.28, r: 0.036, sides: 5, color: W.ivory, tipColor: W.ivoryTip });
-      addSpike(m, { at: [sx * 0.068, 2.005, 2.40], dir: [sx * 0.02, 0.95, 0.30], len: 0.11, r: 0.022, sides: 4, color: W.ivory, tipColor: W.ivoryTip });
+      addSpike(m, { at: [sx * 0.10, 2.04, 2.33], dir: [sx * 0.04, -0.93, 0.36], len: 0.36, r: 0.046, sides: 6, color: W.ivory, tipColor: W.ivoryTip });
+      addSpike(m, { at: [sx * 0.068, 2.005, 2.40], dir: [sx * 0.02, 0.95, 0.30], len: 0.14, r: 0.026, sides: 4, color: W.ivory, tipColor: W.ivoryTip });
     }
     out.push([m, 'Head']);
   }
   // front paw claws
   for (const [sx, bone] of [[1, 'FF.L'], [-1, 'FF.R']]) {
     const m = new ColourMesh();
-    for (const off of [0.25, 0.33, 0.41]) addSpike(m, { at: [sx * off, 0.075, 1.33], dir: [-sx * 0.04, -0.32, 1.0], len: 0.15, r: 0.03, sides: 4, color: W.claw, tipColor: W.clawTip });
+    for (const off of [0.25, 0.33, 0.41]) addSpike(m, { at: [sx * off, 0.075, 1.33], dir: [-sx * 0.04, -0.32, 1.0], len: 0.18, r: 0.034, sides: 4, color: W.claw, tipColor: W.clawTip });
     out.push([m, bone]);
   }
   // back paw claws
   for (const [sx, bone] of [[1, 'FFB.L'], [-1, 'FFB.R']]) {
     const m = new ColourMesh();
-    for (const off of [0.28, 0.36, 0.44]) addSpike(m, { at: [sx * off, 0.07, -0.80], dir: [0, -0.32, 1.0], len: 0.13, r: 0.027, sides: 4, color: W.claw, tipColor: W.clawTip });
+    for (const off of [0.28, 0.36, 0.44]) addSpike(m, { at: [sx * off, 0.07, -0.80], dir: [0, -0.32, 1.0], len: 0.15, r: 0.03, sides: 4, color: W.claw, tipColor: W.clawTip });
     out.push([m, bone]);
   }
   // foreleg bone spurs (outer side of the upper foreleg)
@@ -381,7 +401,8 @@ function buildScars() {
   return [[m, 'Torso2']];
 }
 
-/** Stump cap (gore disc with a darker rim) welded rigidly to the parent bone. */
+/** Stump cap: shaped wound (clotted centre -> gore -> bright torn rim) + a torn-fur ruff welded
+ *  rigidly to the parent bone; hidden inside the intact body, exposed when the cut bones shrink. */
 function buildCap(region) {
   // authored in PRE-scale wolf coordinates; addAttachment()/the limb builder scale by S
   const cap = CAPS[region];
@@ -389,15 +410,33 @@ function buildCap(region) {
   const centre = cap.at;
   const r = cap.radius;
   addBlob(m, {
-    center: centre, radii: r, seg: 10, rings: 5, rot: cap.rot, color: W.gore,
+    center: centre, radii: r, seg: 12, rings: 6, rot: cap.rot, color: W.gore,
+    jitter: (x, y, z) => 0.9 + 0.18 * hash3(x * 5.1 + centre[0], y * 5.7 + centre[1], z * 5.3 + centre[2]),
     colorFn: (p, n) => {
-      // centre = darkest clotted gore, rim = fur/dark flesh
+      // graded wound: darkest clotted centre, mid gore, bright torn flesh at the rim
       const d = Math.hypot((p[0] - centre[0]) / r[0], (p[1] - centre[1]) / r[1], (p[2] - centre[2]) / r[2]);
-      const k = Math.min(1, Math.abs(n[0]) * 0.55 + (d > 0.1 ? 0.2 : 0.0));
-      if (k > 0.62) return mixc(W.goreRim, W.gore, 0.35);
-      return mixc(W.goreDark, W.gore, clampc([1 - d * 0.2])[0]);
+      const crevice = 1 - 0.25 * Math.min(1, Math.max(0, Math.abs(n[1]) * 0.6));
+      if (d < 0.42) return scalec(mixc(W.goreDark, W.gore, (d / 0.42) * 0.5), crevice);
+      if (d < 0.78) return scalec(mixc(W.gore, scalec(W.gore, 1.15), (d - 0.42) / 0.36), crevice);
+      return scalec(mixc(scalec(W.gore, 1.15), W.goreRim, (d - 0.78) / 0.22), crevice);
     },
   });
+  // torn-fur ruff around the wound rim: masks the LBS collapse edge, reads as ripped hide
+  const B = eulerBasis(cap.rot);
+  const flat = r[0] < r[2] ? 0 : 2;                 // collapse axis = smallest radius
+  const [i1, i2] = flat === 0 ? [1, 2] : [0, 1];
+  const toWorld = (l) => vadd(centre, [B[0][0] * l[0] + B[1][0] * l[1] + B[2][0] * l[2], B[0][1] * l[0] + B[1][1] * l[1] + B[2][1] * l[2], B[0][2] * l[0] + B[1][2] * l[1] + B[2][2] * l[2]]);
+  const n = 10;
+  const rk = flat === 2 ? 0.75 : 0.9;   // head/tail ruff stays inside the neck/rump mass
+  for (let i = 0; i < n; i += 1) {
+    const a = (i / n) * Math.PI * 2 + 0.3;
+    const l = [0, 0, 0];
+    l[i1] = Math.cos(a) * r[i1] * rk;
+    l[i2] = Math.sin(a) * r[i2] * rk;
+    const dl = [l[0] * 0.55, l[1] * 0.55, l[2] * 0.55];
+    dl[flat] = 0.42;
+    addSpike(m, { at: toWorld(l), dir: vnorm([B[0][0] * dl[0] + B[1][0] * dl[1] + B[2][0] * dl[2], B[0][1] * dl[0] + B[1][1] * dl[1] + B[2][1] * dl[2], B[0][2] * dl[0] + B[1][2] * dl[1] + B[2][2] * dl[2]]), len: 0.10 + (i % 3) * 0.035, r: 0.048, sides: 4, color: W.hackle, tipColor: W.hackleTip, phase: i * 0.7 });
+  }
   return m;
 }
 
@@ -487,10 +526,10 @@ function buildClips() {
   clips.push(makeClip('stalk', SRC_CLIP.Walk, 32 / FPS, {
     rot: {
       Neck1: () => [pitch(-10)], Neck2: () => [pitch(-8)], Neck3: () => [pitch(-5)], Head: () => [pitch(8)],
-      Tail1: () => [pitch(-11)], Tail2: () => [pitch(-7)], Tail3: () => [pitch(-5)],
+      Tail1: () => [pitch(-44)], Tail2: () => [pitch(-36)], Tail3: () => [pitch(-30)], Tail4: () => [pitch(-26)], Tail5: () => [pitch(-22)], Tail6: () => [pitch(-24)], Tail7: () => [pitch(-20)], Tail8: () => [pitch(-16)],
       'Ear1.L': () => [pitch(-12)], 'Ear1.R': () => [pitch(-12)],
     },
-    trans: { Body: () => [0, -0.035, 0.01] },
+    trans: { Body: () => [0, -0.055, 0.01] },
   }));
 
   // --- charge: Gallop + head down and thrust forward, tail streaming, shoulders driving ---
@@ -528,17 +567,17 @@ function buildClips() {
   // --- knockdown: authored from the Death collapse (faster), ends downed-but-alive with a weak head lift ---
   {
     const dur = 1.6;
-    const lift = (t) => smooth(0.82, 1.06, t) * (1 - smooth(1.16, 1.52, t));
+    const lift = (t) => smooth(0.78, 1.0, t) * (1 - smooth(1.24, 1.56, t));
     clips.push(makeClip('knockdown', SRC_CLIP.Death, dur, {
       timeFn: (t) => Math.min(t * 1.45, 32 / FPS),
       rot: {
-        Neck2: (t) => [pitch(9 * lift(t))],
-        Neck3: (t) => [pitch(7 * lift(t))],
-        Head: (t) => [pitch(17 * lift(t)), yaw(6 * lift(t))],
-        'Ear1.L': (t) => [pitch(-16 * lift(t))], 'Ear1.R': (t) => [pitch(-16 * lift(t))],
-        Tail1: (t) => [pitch(-8 * lift(t))],
+        Neck2: (t) => [pitch(14 * lift(t))],
+        Neck3: (t) => [pitch(11 * lift(t))],
+        Head: (t) => [pitch(24 * lift(t)), yaw(8 * lift(t))],
+        'Ear1.L': (t) => [pitch(-18 * lift(t))], 'Ear1.R': (t) => [pitch(-18 * lift(t))],
+        Tail1: (t) => [pitch(-10 * lift(t))],
       },
-      trans: { Body: (t) => [0, 0.015 * lift(t), 0] },
+      trans: { Body: (t) => [0, 0.025 * lift(t), 0] },
     }));
   }
   return clips;
@@ -789,12 +828,11 @@ function main() {
   const info = writeSkinnedWolf(lod0File, { verts: store.verts, tris: store.tris, clips, generator: 'aether gate build_wolf_mutated' });
   fs.copyFileSync(lod0File, path.join(OUT_L1, `${ASSET_ID}_lod0.glb`));
 
-  // ---- far LOD: body only (mutations + caps dropped), packed by gltfpack ----
+  // ---- far LOD: body + emissive crystals (stage signature stays readable at distance), packed by gltfpack ----
   let trisLod1 = null;
   const lod1File = path.join(OUT_GODOT, `${ASSET_ID}_lod1.glb`);
   if (!NO_LOD) {
-    const bodyVertCount = store.verts.findIndex((v) => v.attachment);
-    const lodStore = { verts: store.verts.slice(0, bodyVertCount), tris: store.tris.filter((t) => !t.bone) };
+    const lodStore = { verts: store.verts, tris: store.tris.filter((t) => !t.bone || t.glow) };
     const rawLod = path.join(OUT_L1, `${ASSET_ID}_lod1_raw.glb`);
     writeSkinnedWolf(rawLod, { verts: lodStore.verts, tris: lodStore.tris, clips, generator: 'aether gate build_wolf_mutated LOD1' });
     gltfpack(rawLod, lod1File, 0.72);

@@ -1,0 +1,268 @@
+{
+  "built": [
+    {
+      "asset_id": "bull_mutated_s1",
+      "triangles_lod0": 4036,
+      "triangles_lod1": 2478,
+      "footprint": {
+        "width": 1.01,
+        "depth": 3.25,
+        "height": 1.95,
+        "note": "bind-pose bounds incl. mutation pieces; body width/height without growths is smaller"
+      },
+      "clips": [
+        "idle",
+        "run",
+        "pounce",
+        "hit",
+        "death",
+        "stalk",
+        "charge",
+        "howl",
+        "knockdown"
+      ]
+    },
+    {
+      "asset_id": "bull_mutated_s2",
+      "triangles_lod0": 4554,
+      "triangles_lod1": 2588,
+      "footprint": {
+        "width": 1.12,
+        "depth": 3.27,
+        "height": 2.06,
+        "note": "bind-pose bounds incl. mutation pieces; body width/height without growths is smaller"
+      },
+      "clips": [
+        "idle",
+        "run",
+        "pounce",
+        "hit",
+        "death",
+        "stalk",
+        "charge",
+        "howl",
+        "knockdown"
+      ]
+    },
+    {
+      "asset_id": "bull_mutated_s3",
+      "triangles_lod0": 5088,
+      "triangles_lod1": 2698,
+      "footprint": {
+        "width": 1.18,
+        "depth": 3.28,
+        "height": 2.26,
+        "note": "bind-pose bounds incl. mutation pieces; body width/height without growths is smaller"
+      },
+      "clips": [
+        "idle",
+        "run",
+        "pounce",
+        "hit",
+        "death",
+        "stalk",
+        "charge",
+        "howl",
+        "knockdown"
+      ]
+    },
+    {
+      "asset_id": "stag_mutated_s1",
+      "triangles_lod0": 5261,
+      "triangles_lod1": 3730,
+      "footprint": {
+        "width": 0.95,
+        "depth": 2.58,
+        "height": 2.64,
+        "note": "bind-pose bounds incl. mutation pieces; body width/height without growths is smaller"
+      },
+      "clips": [
+        "idle",
+        "run",
+        "pounce",
+        "hit",
+        "death",
+        "stalk",
+        "charge",
+        "howl",
+        "knockdown"
+      ]
+    },
+    {
+      "asset_id": "stag_mutated_s2",
+      "triangles_lod0": 5779,
+      "triangles_lod1": 3840,
+      "footprint": {
+        "width": 0.95,
+        "depth": 2.58,
+        "height": 2.64,
+        "note": "bind-pose bounds incl. mutation pieces; body width/height without growths is smaller"
+      },
+      "clips": [
+        "idle",
+        "run",
+        "pounce",
+        "hit",
+        "death",
+        "stalk",
+        "charge",
+        "howl",
+        "knockdown"
+      ]
+    },
+    {
+      "asset_id": "stag_mutated_s3",
+      "triangles_lod0": 6261,
+      "triangles_lod1": 3950,
+      "footprint": {
+        "width": 1.01,
+        "depth": 2.6,
+        "height": 2.64,
+        "note": "bind-pose bounds incl. mutation pieces; body width/height without growths is smaller"
+      },
+      "clips": [
+        "idle",
+        "run",
+        "pounce",
+        "hit",
+        "death",
+        "stalk",
+        "charge",
+        "howl",
+        "knockdown"
+      ]
+    },
+    {
+      "asset_id": "fox_mutated_s1",
+      "triangles_lod0": 3744,
+      "triangles_lod1": 1906,
+      "footprint": {
+        "width": 0.42,
+        "depth": 2.31,
+        "height": 1.05,
+        "note": "bind-pose bounds incl. mutation pieces; body width/height without growths is smaller"
+      },
+      "clips": [
+        "idle",
+        "run",
+        "pounce",
+        "hit",
+        "death",
+        "stalk",
+        "charge",
+        "howl",
+        "knockdown"
+      ]
+    },
+    {
+      "asset_id": "fox_mutated_s2",
+      "triangles_lod0": 4286,
+      "triangles_lod1": 2016,
+      "footprint": {
+        "width": 0.44,
+        "depth": 2.31,
+        "height": 1.05,
+        "note": "bind-pose bounds incl. mutation pieces; body width/height without growths is smaller"
+      },
+      "clips": [
+        "idle",
+        "run",
+        "pounce",
+        "hit",
+        "death",
+        "stalk",
+        "charge",
+        "howl",
+        "knockdown"
+      ]
+    },
+    {
+      "asset_id": "fox_mutated_s3",
+      "triangles_lod0": 4844,
+      "triangles_lod1": 2126,
+      "footprint": {
+        "width": 0.5,
+        "depth": 2.31,
+        "height": 1.13,
+        "note": "bind-pose bounds incl. mutation pieces; body width/height without growths is smaller"
+      },
+      "clips": [
+        "idle",
+        "run",
+        "pounce",
+        "hit",
+        "death",
+        "stalk",
+        "charge",
+        "howl",
+        "knockdown"
+      ]
+    },
+    {
+      "asset_id": "husky_mutated_s1",
+      "triangles_lod0": 3728,
+      "triangles_lod1": 1978,
+      "footprint": {
+        "width": 0.45,
+        "depth": 1.77,
+        "height": 1.45,
+        "note": "bind-pose bounds incl. mutation pieces; body width/height without growths is smaller"
+      },
+      "clips": [
+        "idle",
+        "run",
+        "pounce",
+        "hit",
+        "death",
+        "stalk",
+        "charge",
+        "howl",
+        "knockdown"
+      ]
+    },
+    {
+      "asset_id": "husky_mutated_s2",
+      "triangles_lod0": 4270,
+      "triangles_lod1": 2088,
+      "footprint": {
+        "width": 0.55,
+        "depth": 1.77,
+        "height": 1.46,
+        "note": "bind-pose bounds incl. mutation pieces; body width/height without growths is smaller"
+      },
+      "clips": [
+        "idle",
+        "run",
+        "pounce",
+        "hit",
+        "death",
+        "stalk",
+        "charge",
+        "howl",
+        "knockdown"
+      ]
+    },
+    {
+      "asset_id": "husky_mutated_s3",
+      "triangles_lod0": 4828,
+      "triangles_lod1": 2198,
+      "footprint": {
+        "width": 0.65,
+        "depth": 1.77,
+        "height": 1.49,
+        "note": "bind-pose bounds incl. mutation pieces; body width/height without growths is smaller"
+      },
+      "clips": [
+        "idle",
+        "run",
+        "pounce",
+        "hit",
+        "death",
+        "stalk",
+        "charge",
+        "howl",
+        "knockdown"
+      ]
+    }
+  ]
+}
