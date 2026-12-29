@@ -145,6 +145,8 @@ func generate(world_seed: int, _active_mutators: Array[int] = []) -> void:
 	_build_water()
 	for site: Dictionary in _plan.sites:
 		_build_site(site)
+	for biome: int in range(1, 5):
+		Dressing.dress_region(_content, biome, _seed, Callable(self, "_dress_spot"))
 	_build_scatter()
 	_build_hazards()
 	apply_quality()
@@ -555,7 +557,26 @@ func _build_site(site: Dictionary) -> void:
 			node.position = pos
 	if site["kind"] != "village":
 		node.rotation.y = float(site["yaw"])
+	var dress_seed: int = hash([_seed, site["name"]])
+	var dress_ground: Callable = Callable(self, "_ground_at")
+	match str(site["kind"]):
+		"village", "settlement":
+			var layout: Dictionary = IslandPlan.theme(type)["layouts"][int(site["layout"])] as Dictionary
+			Dressing.dress_site(node, type, layout["pieces"] as Array, float(site["r"]), dress_seed, dress_ground)
+		"outpost":
+			Dressing.dress_site(node, "outpost", [], 13.0, dress_seed, dress_ground)
+		"lair":
+			Dressing.dress_site(node, "lair", [], float(site["r"]), dress_seed, dress_ground)
 	node.add_to_group("island_site")
+
+
+func _ground_at(at: Vector3) -> float:
+	return _plan.height_at(at.x, at.z) if _plan != null else 0.0
+
+
+## A dry place away from sites and roads, for Dressing.dress_region.
+func _dress_spot(biome: int, salt: int, clearance: float) -> Vector3:
+	return _spot_in(clampi(biome - 1, 0, 3), salt, clearance)
 
 
 func _prop(id: String) -> Node3D:
