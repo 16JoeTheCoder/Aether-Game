@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Aether Asset Viewer</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "/vendor/three.module.js",
+      "three/addons/": "/vendor/addons/"
+    }
+  }
+  </script>
+</head>
+<body data-ready="loading">
+  <header class="topbar" id="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-title">Aether Asset Viewer</span>
+    </div>
+    <div class="live-stats" id="live-stats">Loading index…</div>
+    <div class="topbar-actions">
+      <button id="btn-comments" class="comments-btn" type="button" title="Open all comments (C)">
+        <span>Comments</span><span class="comments-sep">·</span><span class="comments-count" id="comments-count">0 open</span>
+      </button>
+      <span id="save-indicator" class="save-indicator" data-state="idle" role="status"></span>
+      <button id="btn-refresh" class="btn-text" type="button" title="Refresh the asset index (R)">Refresh</button>
+    </div>
+  </header>
+
+  <main class="layout" id="layout">
+    <aside class="sidebar card" aria-label="Asset list">
+      <div class="sidebar-head">
+        <div class="sidebar-title-row">
+          <span class="sidebar-title">Assets</span>
+          <span class="sidebar-count" id="sidebar-count">0 assets</span>
+        </div>
+        <div class="search-wrap">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input id="search-input" type="search" placeholder="Search id / name / pair…" autocomplete="off" spellcheck="false" aria-label="Search assets">
+          <kbd class="search-kbd" title="Press / to focus search">/</kbd>
+        </div>
+        <nav class="tabs" id="category-tabs" aria-label="Category filter"></nav>
+        <details class="filters-details" id="filters-details">
+          <summary class="filters-summary">Filters <span class="filter-count" id="filter-count"></span></summary>
+          <div class="filters-body">
+            <label class="check-inline"><input type="checkbox" id="filter-unviewed"> Unviewed only</label>
+            <label class="check-inline"><input type="checkbox" id="filter-flagged"> Flagged only</label>
+            <label class="check-inline"><input type="checkbox" id="filter-comments"> Has comments</label>
+            <select id="filter-pair" class="select select-pair" aria-label="Filter by pair">
+              <option value="">All pairs</option>
+            </select>
+          </div>
+        </details>
+      </div>
+      <div class="asset-list" id="asset-list" role="list" aria-label="Assets"></div>
+      <div class="sidebar-foot">
+        <div class="progress-summary" id="progress-summary"></div>
+      </div>
+    </aside>
+
+    <section class="center" id="center" aria-label="Viewer">
+      <div class="center-scroll" id="center-scroll">
+        <header class="asset-header" id="asset-header"></header>
+        <section class="card stage-card">
+          <div class="stage-toolbar hidden" id="stage-toolbar"></div>
+          <div class="viewport-wrap" id="viewport-wrap">
+            <div class="viewport hidden" id="viewport">
+              <canvas id="gl-canvas"></canvas>
+              <div class="viewport-overlay hidden" id="viewport-overlay"></div>
+              <div class="viewport-hint">Drag to orbit · Right-drag to pan · Scroll to zoom</div>
+            </div>
+            <div class="image-stage hidden" id="image-stage"></div>
+            <div class="audio-stage hidden" id="audio-stage"></div>
+            <div class="empty-stage" id="empty-stage">
+              <div class="ph-title">Loading asset index…</div>
+              <div class="ph-sub">Reading /api/index</div>
+            </div>
+          </div>
+        </section>
+        <section class="card anim-card hidden" id="anim-bar"></section>
+        <details class="card details-card renders-details hidden" id="renders-strip"></details>
+      </div>
+    </section>
+
+    <aside class="inspector" id="inspector" aria-label="Inspector">
+      <div id="inspector-main">
+        <div class="card insp-empty">Nothing selected.</div>
+      </div>
+      <details class="card details-card more-details" id="more-details">
+        <summary class="details-summary"><span class="details-title">Feedback &amp; export</span></summary>
+        <div class="details-body">
+          <div class="btn-col">
+            <button id="btn-export" class="btn btn-secondary" type="button" title="Download a Markdown review report">Export report (Markdown)</button>
+            <button id="btn-copy-md" class="btn btn-secondary" type="button">Copy Markdown report</button>
+            <button id="btn-copy-json" class="btn btn-secondary" type="button">Copy state JSON</button>
+          </div>
+          <label class="check-inline switch-line" title="Reindex every 20 seconds"><input type="checkbox" id="auto-refresh"> Auto-refresh every 20 s</label>
+          <div class="copy-feedback" id="copy-feedback"></div>
+        </div>
+      </details>
+    </aside>
+  </main>
+
+  <div class="lightbox hidden" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+    <div class="lightbox-bar">
+      <div class="lightbox-caption">
+        <span id="lightbox-label"></span>
+        <span id="lightbox-file" class="mono"></span>
+      </div>
+      <div class="lightbox-actions">
+        <span id="lightbox-counter" class="mono lightbox-counter"></span>
+        <button id="lightbox-prev" class="btn" type="button" title="Previous (←)">‹ Prev</button>
+        <button id="lightbox-next" class="btn" type="button" title="Next (→)">Next ›</button>
+        <button id="lightbox-close" class="btn" type="button" title="Close (Esc)">Close ✕</button>
+      </div>
+    </div>
+    <div class="lightbox-body" id="lightbox-body">
+      <img id="lightbox-img" alt="">
+      <div id="lightbox-error" class="lightbox-error hidden">Image failed to load.</div>
+    </div>
+  </div>
+
+  <div class="comments-panel hidden" id="comments-panel" role="dialog" aria-modal="true" aria-label="Comments">
+    <div class="comments-sheet">
+      <div class="comments-head">
+        <div class="comments-head-title">
+          <h2>Comments</h2>
+          <span class="comments-head-count" id="comments-panel-count"></span>
+        </div>
+        <div class="comments-head-actions">
+          <button id="btn-copy-open-comments" class="btn btn-secondary" type="button" title="Copy a Markdown checklist of all open comments">Copy open comments</button>
+          <button id="comments-close" class="btn btn-secondary" type="button" title="Close (Esc)">Close ✕</button>
+        </div>
+      </div>
+      <div class="comments-tabs" id="comments-tabs" role="tablist" aria-label="Comment filter"></div>
+      <div class="comments-list" id="comments-list"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
