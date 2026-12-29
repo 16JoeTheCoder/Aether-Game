@@ -171,9 +171,15 @@ func get_stability() -> float:
 	return rules.stability
 
 
+## Without the ones already removed: a freed boss cannot even be handed to a typed function.
+func _standing() -> Array[BossBase]:
+	_bosses = _bosses.filter(func(b: Variant) -> bool: return is_instance_valid(b))
+	return _bosses
+
+
 ## True while a boss is up. Missions, meteors and void hunters wait until it is over.
 func is_boss_alive() -> bool:
-	return _bosses.any(func(b: BossBase) -> bool: return is_instance_valid(b) and b.is_fighting())
+	return _standing().any(func(b: BossBase) -> bool: return b.is_fighting())
 
 
 func get_boss() -> BossBase:
@@ -189,7 +195,7 @@ func get_newest_boss() -> BossBase:
 
 ## [name, health ratio] of a second titan that is up at the same time, or empty.
 func get_second_boss_line() -> Array:
-	var up: Array[BossBase] = _bosses.filter(func(b: BossBase) -> bool: return is_instance_valid(b) and not b.is_down())
+	var up: Array[BossBase] = _standing().filter(func(b: BossBase) -> bool: return not b.is_down())
 	return [up[1].get_display_name(), up[1].get_hp() / maxf(1.0, up[1].get_max_hp())] if up.size() > 1 else []
 
 
@@ -297,7 +303,7 @@ func _rpc_boss_tool(tool_id: String, boss_name: String) -> void:
 
 
 func get_marching_bosses() -> Array[BossBase]:
-	return _bosses.filter(func(b: BossBase) -> bool: return is_instance_valid(b) and b.is_marching_on_settlement())
+	return _standing().filter(func(b: BossBase) -> bool: return b.is_marching_on_settlement())
 
 
 # --- Neglect -------------------------------------------------------------------------------------
@@ -372,8 +378,8 @@ func report_hero_death(_peer_id: int) -> void:
 
 
 @rpc("any_peer", "call_remote", "reliable")
-func _rpc_report_death(peer_id: int) -> void:
-	report_hero_death(peer_id)
+func _rpc_report_death(_peer_id: int) -> void:
+	report_hero_death(multiplayer.get_remote_sender_id())
 
 
 func on_outpost_reclaimed(outpost_id: String, respawn_pos: Vector3) -> void:
@@ -531,7 +537,7 @@ func _wake(id: StringName, at: Vector3, ascended: bool, hp_mult: float) -> BossB
 ## `state` is empty for a fresh arrival, or BossBase.get_join_state() for a peer that joins mid-fight.
 @rpc("authority", "call_local", "reliable")
 func _rpc_awaken(id: StringName, at: Vector3, ascended: bool, hp_mult: float, state: Dictionary) -> void:
-	_bosses = _bosses.filter(func(b: BossBase) -> bool: return is_instance_valid(b) and not b.is_queued_for_deletion())
+	_bosses = _standing().filter(func(b: BossBase) -> bool: return not b.is_queued_for_deletion())
 	var old: BossBase = get_boss_by_id(id)
 	if old != null:
 		_bosses.erase(old)
@@ -754,6 +760,25 @@ func sync_peer(peer_id: int) -> void:
 		_rpc_weather.rpc_id(peer_id, _weather, _weather_left)
 	if _mission >= 0:
 		_rpc_mission.rpc_id(peer_id, _mission, _mission_at)
+
+
+## What the director adds to a save. Spawned beasts, weather and the current mission are not part of it: they come back
+## by themselves, and a boss that was up sleeps in its lair again at full health.
+func get_save() -> Dictionary:
+	return {"rules": rules.to_dict(), "heralds_called": _heralds_called.keys(), "heralds_slain": _heralds_slain, "catalysts": _catalysts.keys(), "outposts": _reclaimed_outposts.keys(), "quiet_since": rules.elapsed_s - _last_threat_kill_s}
+
+
+func load_save(data: Dictionary) -> void:
+	_rpc_rules(data["rules"])
+	_sent_stability = rules.stability
+	for key: Variant in data["heralds_called"]:
+		_heralds_called[key] = true
+	_heralds_slain = int(data["heralds_slain"])
+	for key: Variant in data["catalysts"]:
+		_catalysts[key] = true
+	for key: Variant in data["outposts"]:
+		_reclaimed_outposts[key] = true
+	_last_threat_kill_s = rules.elapsed_s - float(data["quiet_since"])
 
 
 @rpc("authority", "call_remote", "reliable")

@@ -76,7 +76,7 @@ func select_suit_augment(augment_id: int) -> void:
 func broadcast_squad_ping(ping_type: int, world_pos: Vector3) -> void:
 	var sender_id: int = multiplayer.get_remote_sender_id()
 	if sender_id == 0:
-		sender_id = 1
+		sender_id = multiplayer.get_unique_id()
 	GameEvents.squad_ping_received.emit(sender_id, ping_type, world_pos)
 
 @rpc("any_peer", "call_local", "reliable")
@@ -111,7 +111,7 @@ func set_lobby_mutators(mutators: Array[int]) -> void:
 func set_cosmetic_preset(preset_id: int) -> void:
 	var sender_id: int = multiplayer.get_remote_sender_id()
 	if sender_id == 0:
-		sender_id = 1
+		sender_id = multiplayer.get_unique_id()
 	rpc_cosmetic_preset_updated.emit(sender_id, preset_id)
 
 @rpc("any_peer", "call_local", "reliable")
@@ -159,7 +159,7 @@ func request_overlord_action(action: int, target_pos: Vector3, target_path: Node
 		return
 	var sender: int = multiplayer.get_remote_sender_id()
 	if sender == 0:
-		sender = 1
+		sender = multiplayer.get_unique_id()
 	rpc_overlord_action_received.emit(sender, action, target_pos, target_path)
 
 @rpc("any_peer", "call_local", "unreliable_ordered")
@@ -169,7 +169,7 @@ func request_jarvis_manual_input(move_vec: Vector3, fire_primary: bool, fire_sta
 		return
 	var sender: int = multiplayer.get_remote_sender_id()
 	if sender == 0:
-		sender = 1
+		sender = multiplayer.get_unique_id()
 	rpc_jarvis_manual_input_received.emit(sender, move_vec, fire_primary, fire_stasis, deploy_prism)
 
 @rpc("authority", "call_local", "reliable")

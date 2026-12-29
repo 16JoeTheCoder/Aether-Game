@@ -112,3 +112,8 @@ Completed all 12 passes of `CODE_PASSES.md` plus `WIRINGPASS.md` asset wiring au
 | Passes 9–10 | Aim assist + curving throws, melee anchor lunge & boss stagger kneel, 3D boss aim-ahead + shootable/LOS-breakable `BossMissile`, lair challenge (`F`), marching boss intercept/retreat, boss tool rewards, 5 optional bosses (8 total), `F7` hitbox debug draw, combo/hit-react variety, Skein speed damage, playable Heroes 4–6 (`Ringwright`, `Rootcaller`, `Hexhand`) | `601b2d2` | Parse 126/0, Smoke 34/34 |
 | Pass 11 | Persistent `ProfileStore.player_token`, `NetManager` leave/rejoin restore, downed-leave death penalty, sub-in unused hero + team average Mark level, post-village-fall dead-stay-dead & new-join rejection, clean host-disconnect run end | `143f626` | Parse 126/0, Smoke 35/35, Sim 6/6 |
 | Pass 12 | Final 2-hour pacing balance audit, `hitch.gd` collapse/dismember benchmarks, catalog & asset pipeline verification, updated `HANDOFF.md` & `PLAN.md` | HEAD | Parse 126/0, Smoke 35/35, Sim 6/6, Catalog 437/541 |
+
+## Super pass (2026-12-29)
+
+Stages 1 to 6 done on branch `superpass`: run rules, island generator and map, boss movement, saved run, dedicated server, verification.
+Evidence and open points: `log.md`. Next: `NEXT_PASS_PROMPT.md` with `NEXT_PASS_REVISION.md`.

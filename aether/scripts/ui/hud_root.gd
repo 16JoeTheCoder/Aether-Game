@@ -62,6 +62,10 @@ var _victory: bool = false
 var _mutator_picks: Array[int] = []
 var _aether_earned: int = 0
 var _address: LineEdit
+var _password: LineEdit
+var _save_box: Control
+var _save_about: Label
+var _save_resume: Button
 var _menu_aether: Label
 var _contract_mult_label: Label
 var _boss_active: bool = false
@@ -82,6 +86,7 @@ func _ready() -> void:
 	_build_title()
 	_build_menu()
 	_build_augments()
+	_build_save_box()
 	_build_uplink()
 	_build_summary()
 	_map = WorldMapOverlay.new()
@@ -248,11 +253,12 @@ func _build_menu() -> void:
 	quick.set_meta("lobby_host", true)
 	quick.toggled.connect(func(on: bool) -> void:
 		if _net() != null:
-			_net().set_quick_test(on))
+			_net().order("quick", on))
 	left.add_child(quick)
 
 	right.add_child(_label("Hero", 18, AMBER))
-	var crew_row: HBoxContainer = HBoxContainer.new()
+	var crew_row: GridContainer = GridContainer.new()
+	crew_row.columns = 3
 	right.add_child(crew_row)
 	for i: int in Roster.hero_count():
 		if Roster.is_hero_ready(i):
@@ -288,14 +294,21 @@ func _build_menu() -> void:
 	right.add_child(_label("Crew", 18, AMBER))
 	var crew: HBoxContainer = HBoxContainer.new()
 	right.add_child(crew)
-	var host: Button = _button("Host", func() -> void: if _net() != null: _net().host_game())
+	var host: Button = _button("Host", func() -> void: if _net() != null: _net().host_game(NetManager.PORT, _password.text))
 	host.set_meta("lobby_only", true)
 	crew.add_child(host)
 	_address = LineEdit.new()
-	_address.placeholder_text = "Host address"
+	_address.placeholder_text = "Address, or address:port"
+	_address.text = NetManager.last_address
 	_address.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	crew.add_child(_address)
-	var join: Button = _button("Join", func() -> void: if _net() != null and not _address.text.strip_edges().is_empty(): _net().join_game(_address.text.strip_edges()))
+	_password = LineEdit.new()
+	_password.placeholder_text = "Room password"
+	_password.secret = true
+	_password.text = NetManager._password
+	_password.custom_minimum_size.x = 150.0
+	crew.add_child(_password)
+	var join: Button = _button("Join", func() -> void: if _net() != null and not _address.text.strip_edges().is_empty(): _net().join_game(_address.text.strip_edges(), NetManager.PORT, _password.text))
 	join.set_meta("lobby_only", true)
 	crew.add_child(join)
 	var foot: HBoxContainer = HBoxContainer.new()
@@ -305,7 +318,17 @@ func _build_menu() -> void:
 		Quality.set_level((Quality.get_level() + 1) % 3, get_tree())
 		graphics.text = "Graphics: %s" % Quality.NAMES[Quality.get_level()])
 	foot.add_child(graphics)
-	foot.add_child(_button("Quit game", func() -> void: get_tree().quit()))
+	var again: Button = _button("New run", func() -> void: pass)
+	again.set_meta("captain", true)
+	again.pressed.connect(func() -> void:
+		if again.text == "New run":
+			again.text = "End this run for everyone? Press again"
+		else:
+			_net().order("new_run"))
+	foot.add_child(again)
+	foot.add_child(_button("Quit game", func() -> void:
+		_net().save_run()
+		get_tree().quit()))
 	root.add_child(foot)
 
 
@@ -351,6 +374,35 @@ func _build_summary() -> void:
 	root.add_child(_button("Return to the compound", _restart))
 
 
+## A saved run is waiting: go on, or start a new one. Only the captain sees this.
+func _build_save_box() -> void:
+	var made: Array = _modal(620)
+	_save_box = made[0]
+	var root: VBoxContainer = made[1]
+	root.add_child(_label("A saved run is waiting", 28))
+	_save_about = _label("", 16, Color(BONE, 0.8))
+	_save_about.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	root.add_child(_save_about)
+	_save_resume = _button("Continue the saved run", _answer_save.bind("resume"))
+	root.add_child(_save_resume)
+	root.add_child(_button("Start a new run and give up the saved one", _answer_save.bind("launch_new")))
+	root.add_child(_button("Not now", _answer_save.bind("")))
+
+
+func _on_save_found(loads: bool, about: String) -> void:
+	_save_about.text = about
+	_save_resume.visible = loads
+	_save_box.visible = true
+	_refresh_mouse()
+
+
+func _answer_save(what: String) -> void:
+	_save_box.visible = false
+	_refresh_mouse()
+	if not what.is_empty():
+		_net().order(what)
+
+
 # --- Events --------------------------------------------------------------------------------------
 
 func _connect_events() -> void:
@@ -379,6 +431,7 @@ func _connect_events() -> void:
 		_visor.add_ping(GameTypes.PingType.BOSS_WEAKPOINT, at)
 		show_banner("HERALD", "Bring it down for a suit upgrade"))
 	GameEvents.boss_awakened.connect(_on_boss_awakened)
+	_net().saved_run_found.connect(_on_save_found)
 	GameEvents.terminal_requested.connect(func() -> void: _show_menu(true))
 	GameEvents.desperate_last_stand_triggered.connect(func() -> void: show_banner("LAST STAND", "The beacon is gone. No more respawns"))
 	GameEvents.mission_completed.connect(func(_t: int, stability: float, aether: int) -> void: _feed(_ticker, "Mission done. +%d aether, +%d%% stability" % [aether, int(stability)], 15, TEAL, 7.0, 5))
@@ -523,7 +576,7 @@ func _exit_tree() -> void:
 # --- Menus and mouse -----------------------------------------------------------------------------
 
 func _wants_cursor() -> bool:
-	return _menu.visible or _augments.visible or _summary.visible or is_overlord_overlay_visible() or (_map != null and _map.is_open())
+	return _menu.visible or _augments.visible or _summary.visible or _save_box.visible or is_overlord_overlay_visible() or (_map != null and _map.is_open())
 
 
 func get_map_overlay() -> WorldMapOverlay:
@@ -542,7 +595,7 @@ func _refresh_mouse() -> void:
 func _show_menu(open: bool) -> void:
 	_menu.visible = open
 	if open:
-		var host: bool = NetProtocol.is_server_authority()
+		var host: bool = _net().is_captain()
 		var lobby: bool = _phase == GameTypes.GamePhase.LOBBY_DANGER_ROOM
 		_menu_aether.text = "%d aether" % _visor.aether
 		for found: Node in _menu.find_children("*", "Button", true, false):
@@ -551,6 +604,9 @@ func _show_menu(open: bool) -> void:
 				b.disabled = _visor.aether < int(b.get_meta("cost"))
 			elif b.has_meta("lobby_host"):
 				b.disabled = not (host and lobby)
+			elif b.has_meta("captain"):
+				b.disabled = not host or lobby
+				b.text = "New run"
 			elif b.has_meta("lobby_only"):
 				b.disabled = not lobby
 	_refresh_mouse()
@@ -584,8 +640,8 @@ func _on_contract(on: bool, id: int) -> void:
 	elif not on:
 		_mutator_picks.erase(id)
 	_update_contract_multiplier_label()
-	if NetProtocol.is_server_authority():
-		NetProtocol.set_lobby_mutators.rpc(_mutator_picks)
+	if _net() != null:
+		_net().order("contracts", _mutator_picks)
 
 
 func _update_contract_multiplier_label() -> void:
@@ -754,6 +810,9 @@ func _write_summary() -> void:
 
 func _restart() -> void:
 	Engine.time_scale = 1.0
-	if _net() != null and _net().is_networked():
-		multiplayer.multiplayer_peer = OfflineMultiplayerPeer.new()
-	get_tree().reload_current_scene()
+	if _net().is_networked() and _net().is_captain():
+		_net().order("new_run")
+	elif _net().is_networked():
+		_summary_text.text += "\n[color=#ffffff80]Waiting for the captain to start over.[/color]"
+	else:
+		get_tree().reload_current_scene()

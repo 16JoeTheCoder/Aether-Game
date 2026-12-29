@@ -700,7 +700,7 @@ func interact() -> void:
 			var lobby: LobbyController = get_tree().get_first_node_in_group("lobby_controller") as LobbyController
 			net.choose_hero(lobby.get_bay_at(global_position))
 		"launch":
-			net.launch_run()
+			net.order("launch")
 		"terminal":
 			GameEvents.terminal_requested.emit()
 		"challenge_lair":
@@ -733,7 +733,7 @@ func _interaction() -> Array[String]:
 		return ["grab", "F: grab"]
 	if is_in_lobby() and is_in_zone("armory_bay"):
 		return ["bay", "F: suit up"]
-	if is_in_lobby() and is_in_zone("launch_ring") and NetProtocol.is_server_authority():
+	if is_in_lobby() and is_in_zone("launch_ring") and (get_tree().get_first_node_in_group("net_manager") as NetManager).is_captain():
 		return ["launch", "F: launch now"]
 	if is_in_zone("armory_pad"):
 		return ["terminal", "F: ship's locker"]

@@ -122,6 +122,10 @@ func get_hp() -> float:
 	return _hp
 
 
+func set_hp(value: float) -> void:
+	_hp = clampf(value, 1.0, _max_hp)
+
+
 func get_last_bumper_launch() -> Dictionary:
 	return _last_launch
 

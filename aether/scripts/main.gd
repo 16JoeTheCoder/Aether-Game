@@ -28,7 +28,8 @@ func _ready() -> void:
 	GameEvents.desperate_last_stand_triggered.connect(_on_last_stand)
 	GameEvents.victory_cutscene_started.connect(func(_at: Vector3, _states: Array) -> void: _set_phase(GameTypes.GamePhase.VICTORY_CUTSCENE))
 	GameEvents.run_completed.connect(_on_run_completed)
-	_hud_layer.add_child((load("res://scenes/ui/hud_root.tscn") as PackedScene).instantiate())
+	if not NetManager.is_dedicated():
+		_hud_layer.add_child((load("res://scenes/ui/hud_root.tscn") as PackedScene).instantiate())
 	var dismember: DismemberPool = DismemberPool.new()
 	dismember.name = "DismemberPool"
 	$Systems.add_child(dismember)
@@ -38,13 +39,13 @@ func _ready() -> void:
 	var pings: PingBoard = PingBoard.new()
 	pings.name = "PingBoard"
 	add_child(pings)
-	_net.ensure_solo_host()
 	_compound.close_blast_doors()
 	var companion: HalyardWingman = (load(Identity.COMPANION_SCENE) as PackedScene).instantiate() as HalyardWingman
 	companion.setup(1)
 	companion.position = Vector3(3, 3, 8)
 	_companions.add_child(companion)
 	_set_phase(GameTypes.GamePhase.LOBBY_DANGER_ROOM)
+	_net.ensure_solo_host()
 	if OS.get_cmdline_user_args().has("--test-world"):
 		add_child(TestWorld.new())
 	if OS.get_cmdline_user_args().has("--quick-test"):
@@ -69,7 +70,8 @@ func _on_world_seed_ready(world_seed: int, mutators: Array[int]) -> void:
 	if _run_started:
 		return
 	_run_started = true
-	add_child(Warmup.new())
+	if not NetManager.is_dedicated():
+		add_child(Warmup.new())
 	_world.generate(world_seed, mutators)
 	_director.apply_mutators(mutators)
 	_director.start_run()

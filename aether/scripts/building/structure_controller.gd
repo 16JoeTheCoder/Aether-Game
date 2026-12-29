@@ -165,6 +165,16 @@ func _rpc_join_state(state_index: int) -> void:
 	_apply_state(STATES[clampi(state_index, 0, STATES.size() - 1)])
 
 
+func get_save() -> Dictionary:
+	var state: String = current_state if _swapped else _pending_state
+	return {} if state == "intact" and hp >= max_hp else {"state": state, "hp": hp}
+
+
+func load_save(data: Dictionary) -> void:
+	_apply_state(str(data["state"]))
+	hp = float(data["hp"])
+
+
 func apply_damage(payload: Dictionary) -> void:
 	if not NetProtocol.is_server_authority() or current_state == "destroyed" or current_state == "under_construction":
 		return

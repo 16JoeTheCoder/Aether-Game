@@ -21,8 +21,9 @@ func _event(label: String, what: Callable, seconds: float = 1.5) -> void:
 	_worst = 0.0
 	_last = Time.get_ticks_usec()
 	what.call()
+	var script_ms: float = (Time.get_ticks_usec() - _last) / 1000.0
 	await get_tree().create_timer(seconds).timeout
-	print("HITCH %-14s worst frame %.1f ms" % [label, _worst])
+	print("HITCH %-14s worst frame %.1f ms (its script %.1f ms)" % [label, _worst, script_ms])
 
 
 func _run() -> void:

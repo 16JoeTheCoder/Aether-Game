@@ -29,8 +29,7 @@ func _ready() -> void:
 			CreatureAnims.attach(body, path.get_file(), EnemyBase.CLIPS)
 		_place("res://assets/models/raider_gear/%s_gear_lod0.glb" % path.get_file().get_basename())
 	for kit: BossKitResource in Roster.boss_kits():
-		_place(kit.model_path)
-		_kept.append(load(kit.boss_scene_path))
+		_stand_in(load(kit.boss_scene_path) as PackedScene)
 	for part: String in ["storm_hammer", "storm_axe", "prism_obelisk_shield", "rift_crystal_cluster", "glowing_armor_plate"]:
 		_place(BossBase.SHARED + part + "_lod0.glb")
 	# Pass 7-8 warmup: mutated beasts, dwarf ally, structure collapse, and audio streams.
@@ -50,6 +49,21 @@ func _ready() -> void:
 		var st: AudioStream = AssetResolver.load_audio(sfx_key)
 		if st != null:
 			_kept.append(st)
+
+
+## The whole titan, dressed and lit as in the fight: the bare model would leave its overlay, halo and light uncompiled.
+## It takes no part in anything.
+func _stand_in(scene: PackedScene) -> void:
+	_kept.append(scene)
+	var boss: BossBase = scene.instantiate() as BossBase
+	boss.process_mode = Node.PROCESS_MODE_DISABLED
+	add_child(boss)
+	for node: Node in [boss] + boss.find_children("*", "", true, false):
+		for group: StringName in node.get_groups():
+			if not String(group).begins_with("_"):
+				node.remove_from_group(group)
+		if node is CollisionObject3D:
+			(node as CollisionObject3D).collision_layer = 0
 
 
 func _place(path: String) -> Node3D:

@@ -58,3 +58,21 @@
 - `tools/boss_motion.tscn` (`-- --part=0..3`): 65 checks, all pass. No attack moves more than 1.6 m per tick, hurts before 0.8 s, or ends off its mark. `tools/boss_reel.tscn` records one strip per boss.
 - Shared moves `swing`, `hold_kneel`, `trample`, `_cast` live in `BossBase`.
 - Weak: the Tyrant has no real stagger or tail clip; summoned imps show a T-pose for a moment; Archon marches in its idle pose. Only Josef can judge the look.
+
+## Stage 4 — Saved run: done
+- `scripts/net/run_save.gd`: checksum + data, written beside and renamed, one backup, falls back when torn, refuses another `IslandPlan.VERSION`.
+- Nodes in `late_sync` give `get_save` / `load_save`; `NetManager.save_run()` / `resume_run()` gather them. Autosave 60 s, last player leaving, closing the window.
+- Smoke 39 is new. **Smoke 31 changed**: it asserted "a leaver whose hero was taken returns as a new player" and the old register/leave API; it now asserts the new rules plus the five refusals.
+
+## Stage 5 — Dedicated server: done
+- `--server` or the exported build. Join: ENet, then `SceneMultiplayer` authentication (password, version, seats), then `_rpc_ready`, `_rpc_catch_up`, `_rpc_enter`. Unauthenticated peers cannot send any RPC.
+- New run: `_rpc_start_over` reloads the scene everywhere and keeps the connection; claims, captain and password are static.
+- **Measured on two cores, five bots roaming plus boss fights: 279 MB peak, 22% of one core, 60 ticks/s, 14 kB/s each way per player.** Target was 1.2 GB.
+- Found by the bots and fixed: freed bosses broke `get_second_boss_line`; the map and its names used the multiplayer authority, so every crewmate was "Petrel".
+
+## Stage 6 — Verification
+- `npm run server:test`: crew (two on one hero, wrong password, leave, return, kill -9, resume, new player), victory (8 bosses, cutscene, second run), fall, listen (hosting from a game), load.
+- Warmup now draws whole titans: first arrivals cost about 20 ms on an empty shader cache (Archon 1289, Colossus 102 before).
+- Teammates seen moving live on the map in a real three-player session.
+- Known noise: headless clients print `Parameter "material" is null` (dummy renderer). SIGTERM loses up to 60 s of play, because Godot has no hook for it.
+- Not covered: real internet latency and packet loss, the actual server machine, a four-hour session, feel.

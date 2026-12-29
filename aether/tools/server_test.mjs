@@ -1,0 +1,172 @@
+// Plays against the exported server (build/server) with real processes: node run.mjs server-test [crew|victory|fall|listen|load ...]
+// Every scenario has its own server, port and user folder. Bots are tools/bot.gd.
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { spawn } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+
+const GAME = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const SERVER = path.join(GAME, '..', 'build', 'server', 'aether_server.x86_64');
+const GODOT = process.env.GODOT ?? 'godot';
+const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'aether-server-'));
+const wait = (s) => new Promise((r) => setTimeout(r, s * 1000));
+const children = new Set();
+process.on('exit', () => children.forEach((p) => p.kill('SIGKILL')));
+
+function start(cmd, args, home, env = {}) {
+  fs.mkdirSync(home, { recursive: true });
+  const p = spawn(cmd, args, { env: { ...process.env, XDG_DATA_HOME: home, ...env } });
+  const it = { p, out: '', done: new Promise((r) => p.on('close', r)) };
+  children.add(p);
+  p.on('close', () => children.delete(p));
+  for (const s of [p.stdout, p.stderr]) s.on('data', (d) => { it.out += d; });
+  it.until = async (what, seconds) => {
+    for (let t = 0; t < seconds * 5; t++) { if (it.out.includes(what)) return true; await wait(0.2); }
+    return false;
+  };
+  return it;
+}
+
+class Room {
+  constructor(name, port) { this.name = name; this.port = port; this.home = path.join(TMP, name); this.bad = []; this.logs = []; }
+  // Two cores, like the machine it is meant for.
+  async open(...extra) {
+    this.server = start('taskset', ['-c', '0,1', SERVER, '--headless', '--', `--port=${this.port}`, '--stats=5', ...extra], path.join(this.home, 'server'), { AETHER_PASSWORD: 'pw' });
+    this.logs.push(['server', this.server]);
+    this.want(await this.server.until('SERVER ready', 20), 'server did not start');
+  }
+  bot(token, hero, job, seconds, { password = 'pw', more = [] } = {}) {
+    const b = start(GODOT, ['--headless', '--path', GAME, 'res://tools/bot.tscn', '--', `--join=127.0.0.1:${this.port}`, `--password=${password}`, `--token=${token}`, `--hero=${hero}`, `--job=${job}`, `--seconds=${seconds}`, ...more], path.join(this.home, token));
+    this.logs.push([token, b]);
+    return b;
+  }
+  want(ok, what) { if (!ok) this.bad.push(what); return ok; }
+  async close() { this.server.p.kill('SIGKILL'); await this.server.done; }
+  end() {
+    // A dying server cuts its players off: those lines are expected, a script error never is.
+    for (const [who, l] of this.logs) for (const m of new Set(l.out.match(/SCRIPT ERROR.*\n.*/g) ?? [])) this.bad.push(`${who}: ${m.replace(/\s+/g, ' ')}`);
+    for (const [who, l] of this.logs) for (const m of [...new Set(l.out.match(/^ERROR: .*/gm) ?? [])].slice(0, 5)) console.log(`  note ${this.name}/${who}: ${m}`);
+    fs.mkdirSync(path.join(TMP, 'logs'), { recursive: true });
+    this.logs.forEach(([who, l], i) => fs.writeFileSync(path.join(TMP, 'logs', `${this.name}-${i}-${who}.log`), l.out));
+    console.log(`SERVER TEST ${this.name}: ${this.bad.length ? 'FAILED\n  ' + this.bad.join('\n  ') : 'ok'}`);
+    return this.bad.length === 0;
+  }
+}
+const last = (b) => b.out.match(/LEAVING (.*)/)?.[1] ?? '';
+const first = (b) => b.out.match(/\| (hero=.*)/)?.[1] ?? '';
+const field = (line, key) => line.match(new RegExp(`(?:^| )${key}=(\\([^)]*\\)|\\S+)`))?.[1];
+
+const scenarios = {
+  async crew() {
+    const r = new Room('crew', 7801);
+    await r.open();
+    const anna = r.bot('tok_anna', 1, 'launch,walk', 26);
+    await anna.until(' IN', 15);
+    const wrong = r.bot('tok_eve', 2, 'stay', 3, { password: 'wrong' });
+    const ben = r.bot('tok_ben', 1, 'walk,ping', 17, { more: ['--refit'] });
+    await ben.done;
+    r.want(wrong.out.includes('wrong password'), 'the wrong password was not told so');
+    r.want(field(last(ben), 'hero') !== '1' && last(ben) !== '', `two players on one hero: ${last(ben)}`);
+    r.want(last(ben).includes('Tempest@'), 'ben does not see anna');
+    const back = r.bot('tok_ben', 4, 'stay', 4);
+    await Promise.all([back.done, anna.done, wrong.done]);
+    for (const k of ['hero', 'mk', 'aug', 'hp']) r.want(field(first(back), k) === field(last(ben), k), `ben came back with ${k} ${field(first(back), k)}, left with ${field(last(ben), k)}`);
+    r.want(/aug=[1-9]/.test(last(ben)), 'ben never got his refit');
+    const hash = r.server.out.match(/layout hash (\d+)/)?.[1];
+    r.want(hash && [anna, ben, back].every((b) => field(last(b), 'hash') === hash), 'the islands differ');
+    // The power goes out; the run comes back.
+    await wait(1);
+    await r.close();
+    const t = Math.max(...[anna, back].map((b) => Number(field(last(b), 't'))));
+    await r.open();
+    r.want(r.server.out.includes('SERVER resumed'), 'the server did not resume');
+    r.want(r.server.out.includes(`layout hash ${hash}`), 'the resumed island differs');
+    await wait(5);
+    const a2 = r.bot('tok_anna', 3, 'stay', 6), c2 = r.bot('tok_cleo', 0, 'stay', 6);
+    await Promise.all([a2.done, c2.done]);
+    for (const k of ['hero', 'mk', 'hash', 'at']) r.want(field(first(a2), k) === field(last(anna), k), `after the restart anna has ${k} ${field(first(a2), k)}, had ${field(last(anna), k)}`);
+    const t2 = Number(field(last(a2), 't'));
+    r.want(t2 >= t && t2 - t < 9, `the clock ran while nobody was there: ${t} to ${t2}`);
+    r.want(field(first(c2), 'hero') === '0', `cleo wanted the free hero 0, got ${field(first(c2), 'hero')}`);
+    await r.close();
+    return r.end();
+  },
+  async victory() {
+    const r = new Room('victory', 7802);
+    await r.open();
+    const anna = r.bot('tok_anna', 1, 'launch,bosses,summary,new_run,launch', 20);
+    await anna.until('run started', 30);
+    const ben = r.bot('tok_ben', 2, 'stay', 95);
+    await Promise.all([anna.done, ben.done]);
+    r.want((anna.out.match(/BOSS \w+ down=true/g) ?? []).length === 8, `bosses down: ${(anna.out.match(/BOSS .*/g) ?? []).join(' | ')}`);
+    r.want(anna.out.includes('RUN OVER victory=true') && ben.out.includes('RUN OVER victory=true'), 'no victory for both');
+    r.want(anna.out.includes('back in the lobby: true'), 'no way back to the lobby');
+    r.want((r.server.out.match(/layout hash/g) ?? []).length === 2, 'no second run on the same server');
+    r.want(Number(field(last(anna), 'beaten')) === 0 && field(last(anna), 'phase') === '1', `the second run is not fresh: ${last(anna)}`);
+    await r.close();
+    return r.end();
+  },
+  async fall() {
+    const r = new Room('fall', 7803);
+    await r.open();
+    const anna = r.bot('tok_anna', 1, 'launch,fall', 45);
+    await anna.until('run started', 30);
+    const ben = r.bot('tok_ben', 2, 'stay', 28);
+    await ben.until(' IN', 20);
+    await anna.until('village fell', 30);
+    const late = r.bot('tok_cleo', 3, 'stay', 3);
+    await late.done;
+    r.want(late.out.includes('village has fallen'), 'a new player was let in after the fall');
+    await Promise.all([anna.done, ben.done]);
+    r.want(anna.out.includes('village fell: true'), 'the village would not fall');
+    r.want(!fs.existsSync(path.join(r.home, 'server')) || !fs.readdirSync(path.join(r.home, 'server'), { recursive: true }).some((f) => String(f).endsWith('run_save.dat')), 'a lost run left a save');
+    await wait(1);
+    const next = r.bot('tok_dora', 4, 'launch', 8);
+    await next.done;
+    r.want(next.out.includes('run started: true') && next.out.includes('captain=true'), 'no new run after the lost one');
+    await r.close();
+    return r.end();
+  },
+  // Somebody hosts from their own game, a friend joins, the host leaves.
+  async listen() {
+    const r = new Room('listen', 7805);
+    const anna = r.bot('tok_anna', 1, 'launch,walk', 26, { more: ['--host=7805'] });
+    await anna.until(' IN', 15);
+    const ben = r.bot('tok_ben', 1, 'walk', 45);
+    await ben.until('stay |', 25);
+    r.want(/others=\["Petrel@/.test(ben.out) && /others=\["Tempest@/.test(anna.out), 'host and friend do not see each other');
+    r.want(field(first(ben), 'hash') === field(last(anna) || (anna.out.match(/walk \| (.*)/)?.[1] ?? ''), 'hash'), 'the islands differ');
+    await anna.done;
+    r.want(await ben.until('NET Connection to the server lost', 65), 'the friend was not told that the host left');
+    await wait(2);
+    ben.p.kill('SIGKILL');
+    await ben.done;
+    return r.end();
+  },
+  async load() {
+    const r = new Room('load', 7804);
+    await r.open();
+    const anna = r.bot('tok_a', 0, 'launch,bosses', 60);
+    await anna.until('run started', 30);
+    const crew = [1, 2, 3, 4].map((h) => r.bot(`tok_${h}`, h, 'roam', 50, { more: ['--fight=45'] }));
+    const cpu = () => { const f = fs.readFileSync(`/proc/${r.server.p.pid}/stat`, 'utf8').split(') ')[1].split(' '); return (Number(f[11]) + Number(f[12])) / 100; };
+    await wait(20);
+    const c0 = cpu(); await wait(30); const used = (cpu() - c0) / 30;
+    await Promise.all([anna.done, ...crew.map((b) => b.done)]);
+    const rows = [...r.server.out.matchAll(/STATS players=5 (.*)/g)].map((m) => m[1]);
+    console.log(rows.map((x) => '  ' + x).join('\n'));
+    const peak = Math.max(...[...r.server.out.matchAll(/peak_mb=(\d+)/g)].map((m) => Number(m[1])));
+    const slow = rows.slice(1).map((x) => Number(field(x, 'ticks_per_s')));
+    console.log(`  cpu ${(used * 100).toFixed(0)}% of one core, peak ${peak} MB, slowest ${Math.min(...slow)} ticks/s`);
+    r.want(rows.length > 2, 'never five players at once');
+    r.want(peak <= 1200, `peak memory ${peak} MB, the limit is 1200`);
+    r.want(slow.every((t) => t > 57), 'the tick rate dropped');
+    await r.close();
+    return r.end();
+  },
+};
+const names = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(scenarios);
+const ok = (await Promise.all(names.map((n) => scenarios[n]()))).every(Boolean);
+console.log(`${ok ? 'SERVER TEST PASSED' : 'SERVER TEST FAILED'}  logs: ${path.join(TMP, 'logs')}`);
+process.exit(ok ? 0 : 1);

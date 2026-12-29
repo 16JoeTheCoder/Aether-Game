@@ -2,10 +2,30 @@ class_name NetManager
 extends Node
 
 ## Host-authoritative spine: transport, hero spawning, damage dispatch, shared aether, upgrades,
-## Tactical Overlord routing and run results. Solo play is "host with no peer".
+## Tactical Overlord routing, run results and the saved run. Solo play is "host with no peer", a dedicated server is a
+## host without a hero.
+
+signal saved_run_found(loads: bool, about: String)
 
 const PORT: int = 7777
 const MAX_PLAYERS: int = 5
+## Raise it whenever peers of different builds can no longer play together.
+const NET_VERSION: int = 1
+const AUTOSAVE_S: float = 60.0
+const REFUSALS: Dictionary = {
+	"version": "your game and the server have different versions", "password": "wrong password", "room_full": "the room is full (5 players)",
+	"already_in": "you are already in this game", "village_fallen": "the village has fallen, this run is nearly over", "token": "your player id is not valid",
+}
+
+## These four outlive the scene, so a new run starts with everyone still connected.
+## peer -> {token, hero, cosmetic} of everyone let in, in the order they came.
+static var _claims: Dictionary = {}
+static var _captain: int = 1
+static var _password: String = ""
+## Shown once the lobby stands again.
+static var notice: String = ""
+## So a player who lost the line only presses Join.
+static var last_address: String = ""
 const MOTION_INTERVAL_S: float = 0.05
 const OVERLORD_CHECK_S: float = 0.25
 const TURRET_PICK_RADIUS_M: float = 60.0
@@ -16,8 +36,10 @@ var _companion_tier: int = 1
 var _heroes: Dictionary = {}
 var _cosmetics: Dictionary = {}
 var _hero_picks: Dictionary = {}
-var _peer_tokens: Dictionary = {}
-var _saved_leavers: Dictionary = {}
+## token -> what is kept of a player: hero, Mark, refits, health, place.
+var _characters: Dictionary[String, Dictionary] = {}
+var _keep_line: bool = false
+var _save_clock: float = 0.0
 var _mutators: Array[int] = []
 var _phase: int = GameTypes.GamePhase.LOBBY_DANGER_ROOM
 var _overlords: Dictionary = {}
@@ -41,6 +63,8 @@ var _overlord_timer: float = 0.0
 func _ready() -> void:
 	add_to_group("net_manager")
 	_profile.load_profile()
+	if is_dedicated():
+		add_child(ServerStats.new())
 	_aether = int(GameConfig.num("match.starting_shared_aether", 250.0))
 	NetProtocol.rpc_damage_received.connect(_on_damage_received)
 	NetProtocol.rpc_build_request_received.connect(_on_build_request)
@@ -70,41 +94,129 @@ func _ready() -> void:
 	multiplayer.peer_disconnected.connect(_on_peer_disconnected)
 	multiplayer.connected_to_server.connect(_on_connected_to_server)
 	multiplayer.server_disconnected.connect(_on_server_disconnected)
+	multiplayer.connection_failed.connect(_on_connection_failed)
+	(multiplayer as SceneMultiplayer).peer_authenticating.connect(_on_peer_authenticating)
+	(multiplayer as SceneMultiplayer).peer_authentication_failed.connect(func(peer_id: int) -> void: _claims.erase(peer_id))
+	if is_networked():
+		(multiplayer as SceneMultiplayer).auth_callback = _on_auth
+
+
+## Closing the window keeps the run. In _exit_tree half of the island would already be gone.
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		save_run()
 
 
 func _exit_tree() -> void:
-	if is_networked():
+	if is_networked() and not _keep_line:
 		multiplayer.multiplayer_peer.close()
 		multiplayer.multiplayer_peer = OfflineMultiplayerPeer.new()
 
 
 # --- Transport -----------------------------------------------------------------------------------
+# A peer first proves itself (password, room, version) through SceneMultiplayer's authentication: until then the engine
+# drops every RPC it sends. Then it says _rpc_ready, and the host sends it the run and everyone its hero.
 
+## Command line value: `--port=7777` or `--port 7777`.
+static func option(name: String, fallback: String = "") -> String:
+	var args: PackedStringArray = OS.get_cmdline_user_args() + OS.get_cmdline_args()
+	for i: int in args.size():
+		if args[i].begins_with(name + "="):
+			return args[i].trim_prefix(name + "=")
+		if args[i] == name and i + 1 < args.size() and not args[i + 1].begins_with("--"):
+			return args[i + 1]
+	return fallback
+
+
+## `--server`: this process only hosts. It has no hero, camera or HUD, and peer 1 is not a player.
+static func is_dedicated() -> bool:
+	return OS.has_feature("dedicated_server") or (OS.get_cmdline_user_args() + OS.get_cmdline_args()).has("--server")
+
+
+## Called by Main once the scene stands: at the start, and again after every new run with the connection still open.
 func ensure_solo_host() -> void:
-	_profile.ensure_player_token()
+	if not notice.is_empty():
+		GameEvents.chaos_ticker_logged.emit(notice)
+		notice = ""
+	if is_networked():
+		if is_host():
+			_set_timeouts()
+			if not is_dedicated():
+				_enter(1)
+			_rpc_captain.rpc(_captain)
+			_sleep_if_empty()
+		else:
+			_rpc_ready.rpc_id(1)
+		return
+	if is_dedicated():
+		_start_server()
+		return
+	_captain = 1
 	if _heroes.is_empty():
-		var local_id: int = get_local_peer_id()
-		_peer_tokens[local_id] = _profile.ensure_player_token()
-		_spawn_hero(local_id)
+		_claims = {1: {"token": _token(), "hero": _profile.active_hero, "cosmetic": _profile.active_cosmetic}}
+		_enter(1)
 
 
-func host_game(port: int = PORT, max_players: int = 5) -> void:
+func _token() -> String:
+	return option("--token", _profile.ensure_player_token())
+
+
+func _start_server() -> void:
+	_captain = 0
+	_claims = {}
+	if not host_game(int(option("--port", str(PORT))), OS.get_environment("AETHER_PASSWORD") if option("--password").is_empty() else option("--password")):
+		get_tree().quit(1)
+		return
+	var saved: Dictionary = RunSave.read()
+	if not str(saved["message"]).is_empty():
+		print("SERVER ", saved["message"])
+	if saved["status"] == "ok":
+		resume_run()
+		print("SERVER resumed: ", RunSave.describe(saved["data"]))
+	print("SERVER ready on UDP port %s, %s" % [option("--port", str(PORT)), "password set" if not _password.is_empty() else "NO PASSWORD"])
+	_sleep_if_empty()
+
+
+func host_game(port: int = PORT, password: String = "") -> bool:
 	var peer: ENetMultiplayerPeer = ENetMultiplayerPeer.new()
-	var err: Error = peer.create_server(port, max_players - 1)
+	# A few more connections than seats, so a sixth player hears why instead of timing out.
+	var err: Error = peer.create_server(port, MAX_PLAYERS + 4)
 	if err != OK:
 		GameEvents.chaos_ticker_logged.emit("Could not host on port %d: %s" % [port, error_string(err)])
-		return
-	multiplayer.multiplayer_peer = peer
+		push_warning("Could not host on port %d: %s" % [port, error_string(err)])
+		return false
+	_password = password
+	_use_peer(peer)
 	GameEvents.chaos_ticker_logged.emit("Hosting on port %d. Crew can join from their lobby." % port)
+	return true
 
 
-func join_game(address: String, port: int = PORT) -> void:
+func join_game(address: String, port: int = PORT, password: String = "") -> void:
 	var peer: ENetMultiplayerPeer = ENetMultiplayerPeer.new()
-	var err: Error = peer.create_client(address, port)
+	var parts: PackedStringArray = address.split(":")
+	var err: Error = peer.create_client(parts[0], int(parts[1]) if parts.size() == 2 else port)
 	if err != OK:
 		GameEvents.chaos_ticker_logged.emit("Could not join %s: %s" % [address, error_string(err)])
 		return
+	_password = password
+	last_address = address
+	_use_peer(peer)
+	GameEvents.chaos_ticker_logged.emit("Joining %s ..." % address)
+
+
+func _use_peer(peer: ENetMultiplayerPeer) -> void:
+	var api: SceneMultiplayer = multiplayer as SceneMultiplayer
+	api.auth_callback = _on_auth
+	api.auth_timeout = 10.0
 	multiplayer.multiplayer_peer = peer
+
+
+## Building the island keeps a player's game busy for seconds. That must not look like a lost connection.
+func _set_timeouts() -> void:
+	for id: int in multiplayer.get_peers():
+		var link: ENetPacketPeer = (multiplayer.multiplayer_peer as ENetMultiplayerPeer).get_peer(id) if is_host() or id == 1 else null
+		if link != null:
+			link.set_timeout(64, 20000, 60000)
 
 
 func is_networked() -> bool:
@@ -115,8 +227,9 @@ func is_host() -> bool:
 	return NetProtocol.is_server_authority()
 
 
+## Players in the run. A dedicated server is not one of them.
 func get_peer_count() -> int:
-	return 1 + (multiplayer.get_peers().size() if is_networked() else 0)
+	return maxi(1, _heroes.size())
 
 
 func get_local_peer_id() -> int:
@@ -127,23 +240,78 @@ func get_profile_store() -> ProfileStore:
 	return _profile
 
 
-func _on_peer_connected(peer_id: int) -> void:
-	if is_host():
-		if _phase == GameTypes.GamePhase.LOBBY_DANGER_ROOM:
-			_spawn_hero(peer_id)
-		_rpc_hero_pick.rpc_id(peer_id, get_hero_pick(get_local_peer_id()))
-		NetProtocol.set_cosmetic_preset.rpc_id(peer_id, _profile.active_cosmetic)
-		_rpc_catch_up.rpc_id(peer_id, _aether, _companion_tier, _launched_seed, _mutators, _world().get_plan().to_dict() if _launched_seed != 0 else {})
-		# After the seed: the joining peer has built its island by the time these arrive.
-		var director: RunDirector = get_tree().get_first_node_in_group("run_director") as RunDirector
-		if _launched_seed != 0 and director != null:
-			director.sync_peer(peer_id)
-	else:
-		_spawn_hero(peer_id)
+func _on_peer_authenticating(peer_id: int) -> void:
+	if peer_id == 1:
+		var api: SceneMultiplayer = multiplayer as SceneMultiplayer
+		var claim: Dictionary = {"version": NET_VERSION, "password": _password.sha256_text(), "token": _token(), "hero": int(option("--hero", str(_profile.active_hero))), "cosmetic": _profile.active_cosmetic}
+		api.send_auth(1, var_to_bytes(claim))
+		api.complete_auth(1)
+
+
+## Host: judges a claim. Client: the only thing a host answers here is why it said no.
+func _on_auth(peer_id: int, bytes: PackedByteArray) -> void:
+	var raw: Variant = bytes_to_var(bytes)
+	var claim: Dictionary = raw as Dictionary if raw is Dictionary else {}
+	if not is_host():
+		notice = "Could not join: %s." % REFUSALS.get(claim.get("refused", ""), "the server refused")
+		return
+	var reason: String = judge_claim(claim)
+	if reason.is_empty():
+		_claims[peer_id] = {"token": str(claim["token"]), "hero": int(claim.get("hero", 0)), "cosmetic": int(claim.get("cosmetic", 0))}
+		(multiplayer as SceneMultiplayer).complete_auth(peer_id)
+		return
+	_log("refused a player: %s" % reason)
+	(multiplayer as SceneMultiplayer).send_auth(peer_id, var_to_bytes({"refused": reason}))
+	# A moment for the answer to arrive before the line goes dead.
+	await get_tree().create_timer(0.5, true).timeout
+	if is_networked() and is_host():
+		(multiplayer as SceneMultiplayer).disconnect_peer(peer_id)
+
+
+## Why this player may not come in, or nothing.
+func judge_claim(claim: Dictionary) -> String:
+	var token: Variant = claim.get("token", "")
+	if int(claim.get("version", 0)) != NET_VERSION:
+		return "version"
+	if str(claim.get("password", "")) != _password.sha256_text():
+		return "password"
+	if not (token is String) or (token as String).length() < 4 or (token as String).length() > 80:
+		return "token"
+	if _claims.values().any(func(c: Dictionary) -> bool: return c["token"] == token):
+		return "already_in"
+	if _claims.size() >= MAX_PLAYERS:
+		return "room_full"
+	if _is_fallen() and not _characters.has(token):
+		return "village_fallen"
+	return ""
+
+
+func _on_peer_connected(_peer_id: int) -> void:
+	_set_timeouts()
 
 
 func _on_peer_disconnected(peer_id: int) -> void:
 	handle_peer_leave(peer_id)
+	if not is_host():
+		return
+	_claims.erase(peer_id)
+	if _captain == peer_id:
+		_rpc_captain.rpc(1 if not is_dedicated() else (_claims.keys()[0] if not _claims.is_empty() else 0))
+	_log("player %d left, %d here" % [peer_id, _claims.size()])
+	if is_dedicated() and _heroes.is_empty():
+		save_run()
+		# Nobody is left to see the end of a finished run: back to an empty lobby.
+		if _run_closed or _is_fallen():
+			start_over()
+		else:
+			_sleep_if_empty()
+
+
+## The clock stands still while nobody is connected. Joining still works: the network runs in a paused tree.
+func _sleep_if_empty() -> void:
+	if is_dedicated() and is_inside_tree():
+		get_tree().paused = _claims.is_empty()
+		Engine.max_fps = 10 if get_tree().paused else 60
 
 
 func _on_connected_to_server() -> void:
@@ -151,227 +319,303 @@ func _on_connected_to_server() -> void:
 		if is_instance_valid(hero):
 			(hero as Node).free()
 	_heroes.clear()
-	_spawn_hero(multiplayer.get_unique_id())
-	for id: int in multiplayer.get_peers():
-		_spawn_hero(id)
-	_rpc_register_token.rpc_id(1, _profile.ensure_player_token(), get_hero_pick(get_local_peer_id()))
+	_claims = {}
+	_characters.clear()
+	_set_timeouts()
+	_rpc_ready.rpc_id(1)
+
+
+func _on_connection_failed() -> void:
+	if notice.is_empty():
+		notice = "Could not reach the server."
+	_leave_session()
 
 
 func _on_server_disconnected() -> void:
-	GameEvents.chaos_ticker_logged.emit("Host left the session. Run ended.")
-	if _phase != GameTypes.GamePhase.LOBBY_DANGER_ROOM:
-		GameEvents.run_completed.emit(false, {"reason": "host_disconnected"})
+	if notice.is_empty():
+		notice = "Connection to the server lost. Your hero is saved there."
+	_leave_session()
+
+
+func _leave_session() -> void:
+	_keep_line = false
+	print("NET ", notice)
+	(multiplayer as SceneMultiplayer).auth_callback = Callable()
 	multiplayer.multiplayer_peer = OfflineMultiplayerPeer.new()
+	get_tree().paused = false
 	get_tree().reload_current_scene.call_deferred()
 
 
-# --- Pass 11 Co-op: Token Leave, Rejoin, Sub-in & Post-Village-Fall Rules ------------------------
+func _log(line: String) -> void:
+	if is_dedicated():
+		print("SERVER ", line)
 
+
+# --- Crew: join, leave, come back ----------------------------------------------------------------
+
+## A player's game stands (first connection, or after a new run): send it everything, then show its hero to all.
 @rpc("any_peer", "call_remote", "reliable")
-func _rpc_register_token(token: String, preferred_hero: int = -1) -> void:
-	if not is_host():
-		return
+func _rpc_ready() -> void:
 	var peer_id: int = multiplayer.get_remote_sender_id()
-	var res: Dictionary = register_peer_token(peer_id, token, preferred_hero)
-	if not bool(res.get("accepted", false)):
-		_rpc_join_rejected.rpc_id(peer_id, str(res.get("reason", "rejected")))
-		if is_networked():
-			(multiplayer.multiplayer_peer as ENetMultiplayerPeer).disconnect_peer(peer_id)
+	if not is_host() or not _claims.has(peer_id) or _heroes.has(peer_id):
+		return
+	if is_dedicated():
+		_sleep_if_empty()
+	if _captain == 0:
+		_captain = peer_id
+	_rpc_captain.rpc(_captain)
+	_rpc_catch_up.rpc_id(peer_id, _aether, _companion_tier, _quick_test, _launched_seed, _mutators, _world().get_plan().to_dict() if _launched_seed != 0 else {})
+	for id: int in _heroes:
+		_rpc_enter.rpc_id(peer_id, id, _describe(id))
+	_enter(peer_id)
+	# After the seed: the joining peer has built its island by the time these arrive.
+	if _launched_seed != 0:
+		_director().sync_peer(peer_id)
+	_log("player %d is in as %s, %d here" % [peer_id, get_display_name(peer_id), _claims.size()])
 
 
-@rpc("authority", "call_remote", "reliable")
-func _rpc_join_rejected(reason: String) -> void:
-	GameEvents.chaos_ticker_logged.emit("Could not join run: %s" % reason)
+## Host: gives a peer its character: its own if it was here before, else a free hero at the crew's average Mark.
+func _enter(peer_id: int) -> Dictionary:
+	var claim: Dictionary = _claims[peer_id]
+	var who: Dictionary = (_characters.get(claim["token"], {}) as Dictionary).duplicate(true)
+	var mode: String = "returned"
+	if who.is_empty():
+		mode = "new"
+		who = {"hero": pick_available_hero(int(claim["hero"])), "tier": get_team_average_tier(), "augments": [], "hp": -1.0, "position": Vector3.INF, "dead": false}
+	elif pick_available_hero(int(who["hero"])) != int(who["hero"]):
+		# Somebody plays that hero now: another body, the same Mark. Refits only where the new hero can wear them.
+		mode = "other_hero"
+		who["hero"] = pick_available_hero(int(claim["hero"]))
+		who["augments"] = (who["augments"] as Array).filter(func(id: int) -> bool: return Roster.hero_kit(int(who["hero"])).augment_pool.has(id))
+		who["hp"] = -1.0
+	who["dead"] = bool(who["dead"]) and _is_fallen()
+	if _launched_seed != 0 and who["position"] == Vector3.INF:
+		who["position"] = _director().get_nearest_respawn_point(Vector3.ZERO)
+	who["cosmetic"] = int(claim["cosmetic"])
+	_rpc_enter.rpc(peer_id, who)
+	if who["dead"]:
+		enter_overlord_mode(peer_id)
+	who["mode"] = mode
+	return who
 
 
-## Host-authoritative leave handler: saves hero, Mark level, position & augments against token.
-## Leaving while downed counts as a death.
-func handle_peer_leave(peer_id: int) -> Dictionary:
+@rpc("authority", "call_local", "reliable")
+func _rpc_enter(peer_id: int, who: Dictionary) -> void:
+	_hero_picks[peer_id] = int(who["hero"])
+	_cosmetics[peer_id] = int(who["cosmetic"])
+	_drop_hero(peer_id)
+	_spawn_hero(peer_id)
+	var hero: PetrelHero = get_hero(peer_id) as PetrelHero
+	hero.set_origin_tier(int(who["tier"]))
+	for id: int in who["augments"]:
+		hero.grant_augment(id)
+	if float(who["hp"]) > 0.0:
+		hero.debug_set_hp(float(who["hp"]))
+	if who["position"] != Vector3.INF:
+		hero.recall_to(who["position"])
+	if who["dead"]:
+		hero.get_mortal_respawn().eliminate()
+
+
+## What there is to keep about a player who is here.
+func _describe(peer_id: int) -> Dictionary:
+	var hero: PetrelHero = get_hero(peer_id) as PetrelHero
+	var down: bool = hero.get_movement_state() == GameTypes.MovementState.DOWNED or hero.is_eliminated()
+	return {
+		"hero": get_hero_pick(peer_id), "tier": hero.get_origin_tier(), "augments": hero.get_augments().duplicate(),
+		"hp": -1.0 if down else hero.get_hp(), "position": hero.global_position, "cosmetic": int(_cosmetics.get(peer_id, 0)),
+		"dead": _is_fallen() and down,
+	}
+
+
+## The host keeps the character under the player's token. Leaving while downed counts as a death.
+func handle_peer_leave(peer_id: int) -> void:
+	var hero: PetrelHero = get_hero(peer_id) as PetrelHero
+	if is_host() and hero != null and _claims.has(peer_id) and _launched_seed != 0:
+		_characters[_claims[peer_id]["token"]] = _describe(peer_id)
+		if hero.get_movement_state() == GameTypes.MovementState.DOWNED and not hero.is_eliminated():
+			_director().report_hero_death(peer_id)
+		Fx.ticker("%s left. Their hero is kept for their return." % get_display_name(peer_id))
+	_drop_hero(peer_id)
+	_hero_picks.erase(peer_id)
+	_overlords.erase(peer_id)
+
+
+func _drop_hero(peer_id: int) -> void:
 	var hero: Node3D = get_hero(peer_id)
-	var token: String = str(_peer_tokens.get(peer_id, ""))
-	var saved: Dictionary = {}
-	if is_host() and hero != null and not token.is_empty() and _phase != GameTypes.GamePhase.LOBBY_DANGER_ROOM:
-		var was_downed: bool = int(hero.call("get_movement_state")) == GameTypes.MovementState.DOWNED
-		if was_downed:
-			var director: RunDirector = get_tree().get_first_node_in_group("run_director") as RunDirector
-			if director != null:
-				director.report_hero_death(peer_id)
-		var was_eliminated: bool = bool(hero.call("is_eliminated"))
-		var dead_after_fall: bool = was_eliminated or (was_downed and _phase == GameTypes.GamePhase.DESPERATE_LAST_STAND)
-		var augs: Array[int] = []
-		if hero.has_method("get_augments"):
-			augs = (hero.call("get_augments") as Array[int]).duplicate()
-		saved = {
-			"hero_pick": get_hero_pick(peer_id),
-			"origin_tier": int(hero.call("get_origin_tier")),
-			"position": hero.global_position,
-			"hp": float(hero.call("get_hp")) if hero.has_method("get_hp") else 100.0,
-			"augments": augs,
-			"dead_after_fall": dead_after_fall,
-			"slot_taken": false,
-		}
-		_saved_leavers[token] = saved
-		Fx.ticker("%s disconnected. Their hero and gear are saved for rejoin." % get_display_name(peer_id))
+	_heroes.erase(peer_id)
 	if hero != null:
 		if hero.get_parent() != null:
 			hero.get_parent().remove_child(hero)
 		hero.queue_free()
-	_heroes.erase(peer_id)
-	_hero_picks.erase(peer_id)
-	_peer_tokens.erase(peer_id)
-	_overlords.erase(peer_id)
-	return saved
-
-
-## Host-authoritative join/rejoin/sub-in handler. Returns {accepted, mode, hero_pick, origin_tier, reason, dead}.
-func register_peer_token(peer_id: int, token: String, preferred_hero: int = -1) -> Dictionary:
-	if not is_host():
-		return {"accepted": false, "reason": "not_host"}
-	if _heroes.has(peer_id) and str(_peer_tokens.get(peer_id, "")) == token:
-		return {"accepted": true, "mode": "already_joined", "hero_pick": get_hero_pick(peer_id), "origin_tier": int(get_hero(peer_id).call("get_origin_tier"))}
-	var active_count: int = _heroes.size() - (1 if _heroes.has(peer_id) else 0)
-	if active_count >= MAX_PLAYERS:
-		return {"accepted": false, "reason": "room_full"}
-	var village_fallen: bool = _phase == GameTypes.GamePhase.DESPERATE_LAST_STAND
-
-	# 1. Returning leaver with matching token
-	if _saved_leavers.has(token):
-		var saved: Dictionary = _saved_leavers[token] as Dictionary
-		var slot_taken: bool = bool(saved.get("slot_taken", false))
-		var stay_dead: bool = village_fallen and bool(saved.get("dead_after_fall", false))
-		if not slot_taken:
-			var pick: int = int(saved.get("hero_pick", 0))
-			var tier: int = int(saved.get("origin_tier", 0))
-			var pos: Vector3 = saved.get("position", Vector3(5, 0.5, 3)) as Vector3
-			var hp: float = float(saved.get("hp", 100.0))
-			var augs: Array = saved.get("augments", []) as Array
-			_saved_leavers.erase(token)
-			_peer_tokens[peer_id] = token
-			_hero_picks[peer_id] = pick
-			_spawn_or_replace_hero(peer_id)
-			var h: Node3D = get_hero(peer_id)
-			if h != null:
-				h.call("set_origin_tier", tier)
-				h.global_position = pos
-				h.reset_physics_interpolation()
-				if h.has_method("debug_set_hp") and hp > 0.0:
-					h.call("debug_set_hp", hp)
-				for a: Variant in augs:
-					h.call("grant_augment", int(a))
-				if stay_dead:
-					if h.has_method("vanish"):
-						h.call("vanish")
-					if h.has_method("get_mortal_respawn"):
-						var mr: Node = h.call("get_mortal_respawn") as Node
-						if mr != null:
-							mr.set("_eliminated", true)
-					enter_overlord_mode(peer_id)
-			_rpc_apply_join_state.rpc(peer_id, pick, tier, pos, stay_dead)
-			return {"accepted": true, "mode": "rejoin_restored", "hero_pick": pick, "origin_tier": tier, "position": pos, "dead": stay_dead}
-		# Place was taken: treat as new player sub-in if village still stands.
-		_saved_leavers.erase(token)
-
-	# 2. New player sub-in (blocked after home village falls!)
-	if village_fallen:
-		return {"accepted": false, "reason": "village_fallen"}
-	var chosen_pick: int = pick_available_hero(preferred_hero)
-	var avg_tier: int = get_team_average_tier()
-	# If this sub-in takes a leaver's hero or fills a reserved slot, mark that leaver's place taken.
-	for ltok: String in _saved_leavers.keys():
-		var rec: Dictionary = _saved_leavers[ltok] as Dictionary
-		if not bool(rec.get("slot_taken", false)):
-			var took_hero: bool = int(rec.get("hero_pick", -1)) == chosen_pick
-			var slots_full: bool = active_count + 1 + _count_open_leavers() > MAX_PLAYERS
-			if took_hero or slots_full:
-				rec["slot_taken"] = true
-				_saved_leavers[ltok] = rec
-				break
-	_peer_tokens[peer_id] = token
-	_hero_picks[peer_id] = chosen_pick
-	_spawn_or_replace_hero(peer_id)
-	var sub_hero: Node3D = get_hero(peer_id)
-	var spawn_pos: Vector3 = Vector3(5.0, 0.5, 3.0)
-	var director: RunDirector = get_tree().get_first_node_in_group("run_director") as RunDirector
-	if director != null:
-		spawn_pos = director.get_nearest_respawn_point(Vector3.ZERO)
-	if sub_hero != null:
-		sub_hero.call("set_origin_tier", avg_tier)
-		sub_hero.global_position = spawn_pos
-		sub_hero.reset_physics_interpolation()
-	_rpc_apply_join_state.rpc(peer_id, chosen_pick, avg_tier, spawn_pos, false)
-	return {"accepted": true, "mode": "sub_in", "hero_pick": chosen_pick, "origin_tier": avg_tier, "position": spawn_pos, "dead": false}
-
-
-@rpc("authority", "call_remote", "reliable")
-func _rpc_apply_join_state(peer_id: int, hero_pick: int, origin_tier: int, pos: Vector3, dead: bool) -> void:
-	_hero_picks[peer_id] = hero_pick
-	_spawn_or_replace_hero(peer_id)
-	var h: Node3D = get_hero(peer_id)
-	if h != null:
-		h.call("set_origin_tier", origin_tier)
-		h.global_position = pos
-		h.reset_physics_interpolation()
-		if dead and h.has_method("vanish"):
-			h.call("vanish")
-
-
-func _spawn_or_replace_hero(peer_id: int) -> void:
-	var old: Node3D = get_hero(peer_id)
-	if old != null and old.is_inside_tree():
-		old.get_parent().remove_child(old)
-		old.queue_free()
-	_heroes.erase(peer_id)
-	_spawn_hero(peer_id)
 
 
 func pick_available_hero(preferred: int = -1) -> int:
-	var used: Dictionary = {}
-	for id: int in _heroes.keys():
-		if is_instance_valid(_heroes[id]):
-			used[get_hero_pick(id)] = true
-	if preferred >= 0 and preferred < Roster.hero_count() and Roster.is_hero_ready(preferred) and not used.has(preferred):
-		return preferred
-	for i: int in Roster.hero_count():
-		if Roster.is_hero_ready(i) and not used.has(i):
-			return i
-	return clampi(preferred if preferred >= 0 else 0, 0, Roster.hero_count() - 1)
+	var used: Array = _heroes.keys().map(func(id: int) -> int: return get_hero_pick(id))
+	var free: Array = range(Roster.hero_count()).filter(func(i: int) -> bool: return Roster.is_hero_ready(i) and not used.has(i))
+	return preferred if free.has(preferred) or free.is_empty() else int(free[0])
 
 
 func get_team_average_tier() -> int:
-	var total: int = 0
-	var count: int = 0
-	for id: int in _heroes.keys():
-		var h: Node3D = get_hero(id)
-		if h != null and h.has_method("get_origin_tier"):
-			total += int(h.call("get_origin_tier"))
-			count += 1
-	return int(round(float(total) / float(maxi(1, count)))) if count > 0 else 0
+	var total: float = 0.0
+	for id: int in _heroes:
+		total += float((get_hero(id) as PetrelHero).get_origin_tier())
+	return int(round(total / maxf(1.0, _heroes.size())))
 
 
-func _count_open_leavers() -> int:
-	var n: int = 0
-	for rec: Variant in _saved_leavers.values():
-		if rec is Dictionary and not bool((rec as Dictionary).get("slot_taken", false)):
-			n += 1
-	return n
+func _is_fallen() -> bool:
+	return _phase == GameTypes.GamePhase.DESPERATE_LAST_STAND
 
 
-func get_saved_leaver(token: String) -> Dictionary:
-	return (_saved_leavers.get(token, {}) as Dictionary).duplicate(true)
-
-
-func clear_saved_leavers() -> void:
-	_saved_leavers.clear()
+func _director() -> RunDirector:
+	return get_tree().get_first_node_in_group("run_director") as RunDirector
 
 
 @rpc("authority", "call_remote", "reliable")
-func _rpc_catch_up(aether: int, tier: int, launched_seed: int, mutators: Array[int], plan: Dictionary) -> void:
+func _rpc_catch_up(aether: int, tier: int, quick: bool, launched_seed: int, mutators: Array[int], plan: Dictionary) -> void:
 	_sync_aether(aether, 0)
 	_mutators = mutators
+	_rpc_quick_test(quick)
 	if tier > 1:
 		_rpc_companion_tier(tier)
 	if launched_seed != 0:
 		_rpc_world(launched_seed, mutators, plan)
+
+
+# --- Captain -------------------------------------------------------------------------------------
+# The host, or on a dedicated server whoever has been here longest: picks contracts, starts, resumes and starts over.
+
+func is_captain() -> bool:
+	return _captain == get_local_peer_id()
+
+
+func get_captain() -> int:
+	return _captain
+
+
+@rpc("authority", "call_local", "reliable")
+func _rpc_captain(peer_id: int) -> void:
+	if peer_id != _captain and peer_id == get_local_peer_id() and is_networked():
+		GameEvents.chaos_ticker_logged.emit("You are the captain: you pick contracts and start the run.")
+	_captain = peer_id
+
+
+## "contracts" (Array), "quick" (bool), "launch", "launch_new", "resume" or "new_run".
+func order(what: String, value: Variant = null) -> void:
+	_ask_order.rpc_id(1, what, value)
+
+
+@rpc("any_peer", "call_local", "reliable")
+func _ask_order(what: String, value: Variant) -> void:
+	if not is_host() or _peer(multiplayer.get_remote_sender_id()) != _captain:
+		return
+	var lobby: bool = _phase == GameTypes.GamePhase.LOBBY_DANGER_ROOM
+	match what:
+		"contracts":
+			if lobby and value is Array:
+				var picks: Array[int] = []
+				for id: Variant in value:
+					if id is int and id >= 0 and id < GameTypes.MutatorId.size() and not picks.has(id):
+						picks.append(id)
+				NetProtocol.set_lobby_mutators.rpc(picks)
+		"quick":
+			if lobby and value is bool:
+				set_quick_test(value)
+		"launch":
+			request_launch()
+		"launch_new":
+			if lobby:
+				RunSave.clear()
+				launch_run()
+		"resume":
+			resume_run()
+		"new_run":
+			RunSave.clear()
+			start_over()
+
+
+## Host: starts, unless a saved run waits. Then the captain decides first.
+func request_launch() -> void:
+	if _launched_seed != 0 or _phase != GameTypes.GamePhase.LOBBY_DANGER_ROOM:
+		return
+	var saved: Dictionary = RunSave.read() if not _quick_test else {"status": "none"}
+	if saved["status"] == "none":
+		launch_run()
+	else:
+		_rpc_save_found.rpc_id(_captain, saved["status"] == "ok", RunSave.describe(saved["data"]) if saved["status"] == "ok" else str(saved["message"]))
+
+
+@rpc("authority", "call_local", "reliable")
+func _rpc_save_found(loads: bool, about: String) -> void:
+	saved_run_found.emit(loads, about)
+
+
+# --- Saved run -----------------------------------------------------------------------------------
+
+func _can_save() -> bool:
+	return is_host() and _launched_seed != 0 and not _run_closed and not _is_fallen() and not _quick_test and _director() != null and _director().is_running() and not _director().is_sandbox()
+
+
+func save_run() -> bool:
+	if not _can_save():
+		return false
+	for id: int in _heroes:
+		if _claims.has(id):
+			_characters[_claims[id]["token"]] = _describe(id)
+	var nodes: Dictionary = {}
+	for node: Node in get_tree().get_nodes_in_group("late_sync"):
+		if node.has_method("get_save"):
+			var state: Dictionary = node.call("get_save")
+			if not state.is_empty():
+				nodes[str(get_parent().get_path_to(node))] = state
+	var data: Dictionary = _director().get_save()
+	data.merge({"seed": _launched_seed, "plan": _world().get_plan().to_dict(), "mutators": _mutators, "aether": _aether, "companion_tier": _companion_tier, "characters": _characters, "nodes": nodes})
+	return RunSave.write(data)
+
+
+## Host: the saved run, for everyone in the lobby.
+func resume_run() -> bool:
+	var saved: Dictionary = RunSave.read()
+	if _launched_seed != 0 or saved["status"] != "ok":
+		return false
+	var data: Dictionary = saved["data"]
+	_characters.assign(data["characters"])
+	var picked: Array[int] = []
+	picked.assign(data["mutators"])
+	var crew: Array = _heroes.keys()
+	for id: int in crew:
+		_drop_hero(id)
+	_rpc_world.rpc(int(data["seed"]), picked, data["plan"])
+	_sync_aether.rpc(int(data["aether"]), 0)
+	_rpc_companion_tier.rpc(int(data["companion_tier"]))
+	_director().load_save(data)
+	for path: String in data["nodes"]:
+		var node: Node = get_parent().get_node_or_null(path)
+		if node != null:
+			node.call("load_save", data["nodes"][path])
+		else:
+			push_warning("The save names %s, which is not on this island." % path)
+	for id: int in crew:
+		_enter(id)
+		if id != get_local_peer_id():
+			_director().sync_peer(id)
+	return true
+
+
+## Back to the lobby with everyone still connected.
+func start_over() -> void:
+	if is_host():
+		_run_closed = true
+		_rpc_start_over.rpc()
+
+
+@rpc("authority", "call_local", "reliable")
+func _rpc_start_over() -> void:
+	_keep_line = true
+	_run_closed = true
+	get_tree().paused = false
+	Engine.time_scale = 1.0
+	get_tree().reload_current_scene.call_deferred()
 
 
 # --- Heroes --------------------------------------------------------------------------------------
@@ -394,7 +638,7 @@ func _spawn_hero(peer_id: int) -> void:
 	var hero: Node3D = Roster.hero_scene(get_hero_pick(peer_id)).instantiate() as Node3D
 	hero.name = "Hero_%d" % peer_id
 	hero.call("setup", peer_id)
-	hero.position = Vector3(fmod(_heroes.size() * 1.6, 6.4) - 3.0, 0.2, 7.0)
+	hero.position = Vector3(fmod(_heroes.size() * 1.6, 8.0) - 3.2, 0.2, 7.0)
 	players.add_child(hero)
 	_heroes[peer_id] = hero
 	if hero.has_method("set_phase"):
@@ -406,24 +650,32 @@ func get_hero_pick(peer_id: int) -> int:
 	return int(_hero_picks.get(peer_id, _profile.active_hero if peer_id == get_local_peer_id() else 0))
 
 
-## Swaps the local player's hero. Only in the lobby, so nobody trades bodies mid-fight.
+## Swaps the local player's hero. Only in the lobby, so nobody trades bodies mid-fight, and never for one in use.
 func choose_hero(index: int) -> bool:
-	if _phase != GameTypes.GamePhase.LOBBY_DANGER_ROOM or not Roster.is_hero_ready(index) or index == get_hero_pick(get_local_peer_id()):
+	if _phase != GameTypes.GamePhase.LOBBY_DANGER_ROOM or not Roster.is_hero_ready(index) or index == get_hero_pick(get_local_peer_id()) or pick_available_hero(index) != index:
 		return false
 	if _profile.unlock_hero(index):
 		GameEvents.black_box_highlight_triggered.emit("%s JOINS THE CREW" % Roster.hero_kit(index).display_name.to_upper(), Roster.hero_kit(index).subtitle, 0)
 	_profile.active_hero = index
 	_profile.save()
-	_rpc_hero_pick.rpc(index)
+	_ask_hero.rpc_id(1, index)
 	return true
 
 
 @rpc("any_peer", "call_local", "reliable")
-func _rpc_hero_pick(index: int) -> void:
-	var peer_id: int = _peer(multiplayer.get_remote_sender_id())
-	var before: int = get_hero_pick(peer_id) if _hero_picks.has(peer_id) else -1
-	_hero_picks[peer_id] = index if Roster.is_hero_ready(index) else 0
-	if before != _hero_picks[peer_id]:
+func _ask_hero(index: int) -> void:
+	if is_host() and _phase == GameTypes.GamePhase.LOBBY_DANGER_ROOM and Roster.is_hero_ready(index) and pick_available_hero(index) == index:
+		var peer_id: int = _peer(multiplayer.get_remote_sender_id())
+		if _claims.has(peer_id):
+			_claims[peer_id]["hero"] = index
+		_rpc_hero_pick.rpc(index, peer_id)
+
+
+@rpc("authority", "call_local", "reliable")
+func _rpc_hero_pick(index: int, peer_id: int = 1) -> void:
+	var changed: bool = index != get_hero_pick(peer_id)
+	_hero_picks[peer_id] = index
+	if changed:
 		_swap_hero.call_deferred(peer_id)
 
 
@@ -432,9 +684,7 @@ func _swap_hero(peer_id: int) -> void:
 	if old == null or not old.is_inside_tree():
 		return
 	var at: Vector3 = old.global_position
-	old.get_parent().remove_child(old)
-	old.queue_free()
-	_heroes.erase(peer_id)
+	_drop_hero(peer_id)
 	_spawn_hero(peer_id)
 	var hero: Node3D = get_hero(peer_id)
 	if hero != null:
@@ -444,11 +694,15 @@ func _swap_hero(peer_id: int) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	_save_clock += delta
+	if _save_clock >= AUTOSAVE_S:
+		_save_clock = 0.0
+		save_run()
 	_motion_timer += delta
 	if _motion_timer >= MOTION_INTERVAL_S:
 		_motion_timer = 0.0
 		var hero: Node3D = get_local_hero()
-		if is_networked() and get_peer_count() > 1 and hero != null:
+		if is_networked() and hero != null and not multiplayer.get_peers().is_empty():
 			_rpc_motion.rpc(hero.call("get_motion_snapshot"))
 	_overlord_timer += delta
 	if _overlord_timer >= OVERLORD_CHECK_S:
@@ -669,6 +923,8 @@ func get_lobby_mutators() -> Array[int]:
 func _on_cosmetic_updated(peer_id: int, preset_id: int) -> void:
 	var id: int = _peer(peer_id)
 	_cosmetics[id] = preset_id
+	if _claims.has(id):
+		_claims[id]["cosmetic"] = preset_id
 	if id == get_local_peer_id():
 		_profile.active_cosmetic = preset_id
 		_profile.save()
@@ -699,8 +955,10 @@ func _rpc_world(world_seed: int, mutators: Array[int], plan: Dictionary) -> void
 	_mutators = mutators.duplicate()
 	PhysicsImpactBus.set_active_mutators(_mutators)
 	_profile.record_stat("runs")
+	_log("run started, island %d" % world_seed)
 	_world().next_plan = IslandPlan.from_dict(plan)
 	GameEvents.world_seed_ready.emit(world_seed, _mutators)
+	_log("layout hash %d" % _world().layout_hash())
 
 
 func set_quick_test(enabled: bool) -> void:
@@ -722,6 +980,9 @@ func get_quick_test_armed() -> bool:
 
 func _on_phase_changed(phase: int) -> void:
 	_phase = phase
+	# Once the village has fallen there is no way back into this run.
+	if _is_fallen() and _launched_seed != 0 and is_host() and not _quick_test:
+		RunSave.clear()
 	if phase != GameTypes.GamePhase.DESPERATE_LAST_STAND and is_host():
 		for id: int in _overlords.keys():
 			NetProtocol.set_overlord_mode.rpc(id, false)
@@ -849,6 +1110,9 @@ func _close_run() -> void:
 	if _run_closed:
 		return
 	_run_closed = true
+	_log("run over")
+	if _launched_seed != 0 and is_host() and not _quick_test:
+		RunSave.clear()
 	if _worst_launch != null:
 		record_wall_of_shame(_worst_launch)
 	_profile.save()

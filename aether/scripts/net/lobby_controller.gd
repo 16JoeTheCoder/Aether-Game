@@ -346,16 +346,18 @@ func _process(delta: float) -> void:
 	_update_recall(delta)
 	if _phase == GameTypes.GamePhase.LOBBY_DANGER_ROOM:
 		_update_bays(delta)
-	if _launched or _phase != GameTypes.GamePhase.LOBBY_DANGER_ROOM:
+	if _phase != GameTypes.GamePhase.LOBBY_DANGER_ROOM:
 		return
 	_poll += delta
 	if _poll < 0.2:
 		return
 	_dwell = _dwell + _poll if _everyone_in_ring() else 0.0
 	_poll = 0.0
-	if _dwell >= DWELL_S and NetProtocol.is_server_authority():
+	if _dwell == 0.0:
+		_launched = false
+	if _dwell >= DWELL_S and not _launched and NetProtocol.is_server_authority():
 		_launched = true
-		(get_tree().get_first_node_in_group("net_manager") as NetManager).launch_run()
+		(get_tree().get_first_node_in_group("net_manager") as NetManager).request_launch()
 
 
 func _everyone_in_ring() -> bool:

@@ -1,0 +1,249 @@
+extends Node
+
+## Dev tool: a player without hands, for testing a real server. It joins, says what it sees and does one job.
+## godot --headless --path aether res://tools/bot.tscn -- --join=127.0.0.1:7777 --password=x --token=bot_one --hero=1 --job=walk --seconds=30
+## With --host=7777 instead of --join it opens its own game to others.
+## Jobs, comma separated and run in order: launch, walk, fight, roam, bosses, fall, summary, new_run, stay, ping.
+
+var _job: String = ""
+var _started: int = 0
+var _beaten: int = 0
+
+
+func _ready() -> void:
+	name = "Bot"
+	_go.call_deferred()
+
+
+func _go() -> void:
+	# The game must be the current scene and stand at /root/Main, as in every other copy, or no RPC would find its way.
+	var tree: SceneTree = get_tree()
+	get_parent().remove_child(self)
+	tree.root.add_child(self)
+	tree.change_scene_to_file("res://scenes/main.tscn")
+	await _wait(1.0)
+	_started = Time.get_ticks_msec()
+	GameEvents.run_completed.connect(func(victory: bool, _s: Dictionary) -> void: _say("RUN OVER victory=%s" % victory))
+	GameEvents.boss_collapsed.connect(func(_at: Vector3, _a: bool) -> void: _beaten += 1)
+	GameEvents.chaos_ticker_logged.connect(func(line: String) -> void: _say("ticker: " + line))
+	var hosting: bool = not NetManager.option("--host").is_empty()
+	if hosting:
+		_net().host_game(int(NetManager.option("--host")), NetManager.option("--password"))
+	else:
+		_net().join_game(NetManager.option("--join", "127.0.0.1:7777"), NetManager.PORT, NetManager.option("--password"))
+	if not await _until(func() -> bool: return _hero() != null and _net().is_networked() and _net().is_host() == hosting, 30.0):
+		_say("NOT IN: networked=%s" % _net().is_networked())
+		tree.quit(2)
+		return
+	_say("IN")
+	_report.call_deferred()
+	if OS.get_cmdline_user_args().has("--refit"):
+		NetProtocol.select_suit_augment.rpc_id(1, _hero().get_kit().augment_pool[0])
+		_hero().debug_set_hp(150.0)
+	var end: int = _started + int(float(NetManager.option("--seconds", "30")) * 1000.0)
+	for job: String in NetManager.option("--job", "stay").split(","):
+		_job = job
+		await call("_job_" + job)
+	_job = "stay"
+	while Time.get_ticks_msec() < end:
+		await _wait(0.5)
+	_say("LEAVING " + _state())
+	_net()._keep_line = false
+	tree.quit(0)
+
+
+func _wait(seconds: float) -> void:
+	await get_tree().create_timer(seconds, true).timeout
+
+
+func _until(done: Callable, seconds: float) -> bool:
+	var end: int = Time.get_ticks_msec() + int(seconds * 1000.0)
+	while Time.get_ticks_msec() < end:
+		if bool(done.call()):
+			return true
+		await _wait(0.1)
+	return false
+
+
+func _say(line: String) -> void:
+	print("BOT %s %5.1f %s" % [NetManager.option("--token", "?"), (Time.get_ticks_msec() - _started) / 1000.0, line])
+
+
+func _net() -> NetManager:
+	return get_tree().get_first_node_in_group("net_manager") as NetManager
+
+
+func _director() -> RunDirector:
+	return get_tree().get_first_node_in_group("run_director") as RunDirector
+
+
+func _world() -> WorldGenerator:
+	return get_tree().get_first_node_in_group("world_generator") as WorldGenerator
+
+
+func _hero() -> PetrelHero:
+	return _net().get_local_hero() as PetrelHero if _net() != null else null
+
+
+func _state() -> String:
+	var hero: PetrelHero = _hero()
+	if hero == null or _director() == null:
+		return "no hero"
+	var others: Array = get_tree().get_nodes_in_group("heroes").filter(func(h: Node) -> bool: return h != hero).map(func(h: Node) -> String: return "%s@%s" % [(h as PetrelHero).get_kit().display_name, (h as PetrelHero).global_position.round()])
+	return "hero=%d mk=%d hp=%.0f aug=%d at=%s captain=%s phase=%d t=%.0f stab=%.1f beaten=%d aether=%d enemies=%d hash=%d others=%s" % [
+		_net().get_hero_pick(_net().get_local_peer_id()), hero.get_origin_tier() + 1, hero.get_hp(), hero.get_augments().size(), hero.global_position.round(), _net().is_captain(),
+		(get_tree().current_scene.get("current_phase") if get_tree().current_scene != null else -1), _director().get_elapsed_s(), _director().get_stability(), _director().rules.beaten.size(), _net().get_shared_aether(),
+		get_tree().get_nodes_in_group("enemies").size(), _world().layout_hash() if _world().is_generated() else 0, str(others)]
+
+
+func _report() -> void:
+	while is_inside_tree():
+		_say("%s | %s" % [_job, _state()])
+		await _wait(float(NetManager.option("--every", "5")))
+
+
+func _in_run() -> bool:
+	return _world() != null and _world().is_generated() and _hero() != null
+
+
+# --- Jobs ----------------------------------------------------------------------------------------
+
+func _job_stay() -> void:
+	pass
+
+
+func _job_launch() -> void:
+	if not _in_run():
+		_net().order("launch")
+	_say("run started: %s" % await _until(_in_run, 60.0))
+
+
+func _job_new_run() -> void:
+	_net().order("new_run")
+	_say("back in the lobby: %s" % await _until(func() -> bool: return _hero() != null and _net().is_networked() and not _world().is_generated(), 30.0))
+
+
+func _job_ping() -> void:
+	(get_tree().get_first_node_in_group("ping_board") as PingBoard).ping(_hero().global_position + Vector3(20, 0, 0))
+
+
+## Real keys: walks a square, jumps and takes off.
+func _job_walk() -> void:
+	await _until(_in_run, 60.0)
+	for key: String in ["move_forward", "move_left", "move_back", "move_right", "jump_ascend"]:
+		Input.action_press(key)
+		await _wait(1.0)
+		Input.action_release(key)
+
+
+## Goes where the beasts are and hits them through the same path as a weapon.
+func _job_fight() -> void:
+	await _until(_in_run, 60.0)
+	var end: int = Time.get_ticks_msec() + int(float(NetManager.option("--fight", "20")) * 1000.0)
+	while Time.get_ticks_msec() < end:
+		_strike(200.0)
+		_keep_alive()
+		await _wait(0.25)
+
+
+## Late game load: all over the island, shooting, with the keys held.
+func _job_roam() -> void:
+	await _until(_in_run, 60.0)
+	var end: int = Time.get_ticks_msec() + int(float(NetManager.option("--fight", "60")) * 1000.0)
+	var spots: Array[Vector3] = _world().get_poi_positions()
+	Input.action_press("fire_repulsor")
+	while Time.get_ticks_msec() < end and _hero() != null:
+		_hero().recall_to(spots.pick_random() + Vector3(0, 3, 12))
+		for i: int in 24:
+			_strike(20.0)
+			_keep_alive()
+			await _wait(0.25)
+	Input.action_release("fire_repulsor")
+
+
+func _keep_alive() -> void:
+	if _hero() != null and _hero().get_hp() < 120.0 and not _hero().is_eliminated():
+		_hero().repair_full()
+
+
+func _strike(damage: float) -> void:
+	var hero: PetrelHero = _hero()
+	if hero == null:
+		return
+	var foe: Node3D = Fx.nearest(get_tree(), &"enemies", hero.global_position, 60.0)
+	if foe != null:
+		PhysicsImpactBus.impact(foe, hero.get_peer_id(), damage, "bot", Vector3.ZERO, foe.global_position)
+
+
+## All eight, the way a crew would: stand at the lair, press F, bring it down.
+func _job_bosses() -> void:
+	await _until(_in_run, 60.0)
+	for kit: BossKitResource in Roster.boss_kits():
+		var id: StringName = kit.boss_id
+		if _director().is_boss_beaten(id) or id == RunRules.FINAL_BOSS:
+			continue
+		await _slay(id)
+	await _slay(RunRules.FINAL_BOSS)
+
+
+func _slay(id: StringName) -> void:
+	var before: int = _director().rules.beaten.size()
+	_hero().recall_to(_director().get_lair_position(id) + Vector3(0, 2, 12))
+	await _wait(0.8)
+	_director().request_challenge_lair(id)
+	if not await _until(func() -> bool: return _director().get_boss_by_id(id) != null, 15.0):
+		_say("BOSS %s never woke" % id)
+		return
+	var began: int = Time.get_ticks_msec()
+	while _director() != null and _director().rules.beaten.size() == before and Time.get_ticks_msec() - began < 90000:
+		var boss: BossBase = _director().get_boss_by_id(id)
+		if boss != null and _hero() != null:
+			_hero().recall_to(boss.global_position + Vector3(0, 6, 16))
+			PhysicsImpactBus.impact(boss, _hero().get_peer_id(), 900.0, "bot", Vector3.ZERO, boss.global_position + Vector3(0, 3, 0))
+			_keep_alive()
+		await _wait(0.2)
+	_say("BOSS %s down=%s after %.0f s" % [id, _director() != null and _director().rules.beaten.size() > before, (Time.get_ticks_msec() - began) / 1000.0])
+	await _wait(1.0)
+
+
+## Waits for the end of the run to be shown.
+func _job_summary() -> void:
+	_say("summary: %s" % await _until(func() -> bool: return int(get_tree().current_scene.get("current_phase")) >= GameTypes.GamePhase.POST_RUN_SUMMARY, 40.0))
+
+
+## Tears the beacon down, then waits for the end with everyone dead.
+func _job_fall() -> void:
+	await _wait(8.0)
+	var core: Node3D = get_tree().get_first_node_in_group("compound_core") as Node3D
+	for i: int in 60:
+		PhysicsImpactBus.impact(core, 0, 2000.0, "bot", Vector3.ZERO, core.global_position)
+		await _wait(0.1)
+		if int(get_tree().current_scene.get("current_phase")) == GameTypes.GamePhase.DESPERATE_LAST_STAND:
+			break
+	_say("village fell: %s" % (int(get_tree().current_scene.get("current_phase")) == GameTypes.GamePhase.DESPERATE_LAST_STAND))
+
+
+## Pictures for a person to look at (run it with a window): the map, the menu and the saved-run question.
+func _job_pictures() -> void:
+	await _until(_in_run, 60.0)
+	await _wait(6.0)
+	var hud: Node = get_tree().get_first_node_in_group("hud_root") if get_tree().has_group("hud_root") else get_tree().current_scene.find_child("Hud*", true, false).get_child(0)
+	for i: int in 2:
+		if not hud.get_map_overlay().is_open():
+			hud.get_map_overlay().toggle()
+		await _wait(1.5)
+		await _picture("map_%d" % i)
+		await _wait(2.5)
+	hud.get_map_overlay().toggle()
+	hud._show_menu(true)
+	await _wait(0.5)
+	await _picture("menu")
+	hud._show_menu(false)
+	hud._on_save_found(true, "1 h 20 min played, 3 of 8 bosses beaten, 4 heroes")
+	await _wait(0.5)
+	await _picture("saved")
+
+
+func _picture(what: String) -> void:
+	await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_png("%s/%s.png" % [NetManager.option("--out", "user:/"), what])

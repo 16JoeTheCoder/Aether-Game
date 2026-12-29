@@ -43,6 +43,38 @@ func build(id: int, shape: Mesh, spots: Dictionary, collider: Vector3, domino: b
 	holder.multimesh = _multimesh
 	add_child(holder)
 	GameEvents.prop_destroyed.connect(_on_prop_destroyed)
+	add_to_group("late_sync")
+
+
+func _gone() -> PackedInt32Array:
+	var out: PackedInt32Array = PackedInt32Array()
+	for i: int in _spots:
+		if not is_alive(i):
+			out.append(i)
+	return out
+
+
+func sync_peer(peer_id: int) -> void:
+	if _proxies.size() < _spots.size():
+		_rpc_gone.rpc_id(peer_id, _gone())
+
+
+func get_save() -> Dictionary:
+	return {"gone": _gone()} if _proxies.size() < _spots.size() else {}
+
+
+func load_save(data: Dictionary) -> void:
+	_rpc_gone(data["gone"])
+
+
+## Props that broke before this peer was here, without the debris.
+@rpc("authority", "call_remote", "reliable")
+func _rpc_gone(list: PackedInt32Array) -> void:
+	for i: int in list:
+		if is_alive(i):
+			_proxies[i].queue_free()
+			_proxies.erase(i)
+			_multimesh.set_instance_transform(_seat[i], Transform3D(Basis.IDENTITY.scaled(Vector3.ONE * 0.001), _spots[i].origin))
 
 
 func is_alive(index: int) -> bool:

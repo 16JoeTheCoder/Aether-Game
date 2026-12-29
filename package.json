@@ -6,6 +6,8 @@
     "dev": "node run.mjs --test-world",
     "game": "node run.mjs",
     "quick": "node run.mjs --quick-test",
-    "check": "node run.mjs check"
+    "check": "node run.mjs check",
+    "server:build": "node run.mjs server-build",
+    "server:test": "node run.mjs server-test"
   }
 }

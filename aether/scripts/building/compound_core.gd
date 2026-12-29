@@ -50,6 +50,16 @@ func is_destroyed() -> bool:
 func sync_peer(peer_id: int) -> void:
 	if _hp < _max_hp:
 		_rpc_hp.rpc_id(peer_id, _hp)
+	if _destroyed:
+		NetProtocol.trigger_desperate_last_stand.rpc_id(peer_id)
+
+
+func get_save() -> Dictionary:
+	return {"hp": _hp} if _hp < _max_hp else {}
+
+
+func load_save(data: Dictionary) -> void:
+	_rpc_hp(float(data["hp"]))
 
 
 func apply_damage(payload: Dictionary) -> void:

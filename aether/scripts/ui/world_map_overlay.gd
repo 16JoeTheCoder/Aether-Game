@@ -255,7 +255,7 @@ func _click(at: Vector2) -> void:
 func _travel(post: OutpostController) -> void:
 	for node: Node in get_tree().get_nodes_in_group("heroes"):
 		var hero: PetrelHero = node as PetrelHero
-		if hero != null and hero.is_multiplayer_authority() and not hero.is_eliminated():
+		if hero != null and hero.is_local() and not hero.is_eliminated():
 			hero.recall_to(post.get_respawn_position() + Vector3.UP * 1.2)
 			Fx.ticker("Travelled to your outpost.")
 			toggle()
@@ -376,10 +376,10 @@ func _draw_crew() -> void:
 		var hero: PetrelHero = node as PetrelHero
 		if hero == null:
 			continue
-		var own: bool = hero.is_multiplayer_authority()
+		var own: bool = hero.is_local()
 		var p: Vector2 = _to_map(hero.global_position)
 		var edge: Vector2 = p.clamp(Vector2.ONE * 18.0, _frame.size - Vector2.ONE * 18.0)
-		var color: Color = PingBoard.color_of(hero.get_multiplayer_authority(), get_tree())
+		var color: Color = PingBoard.color_of(hero.get_peer_id(), get_tree())
 		var way: Vector3 = -hero.get_camera_rig().global_basis.z if own else hero.get_animator().global_basis.z
 		var ahead: Vector2 = Vector2(way.x, way.z).normalized() if edge == p else (p - edge).normalized()
 		var side: Vector2 = ahead.orthogonal()
@@ -394,7 +394,7 @@ func _draw_crew() -> void:
 		_marks.draw_polyline(arrow, INK, 4.0, true)
 		_marks.draw_polyline(arrow, Color.WHITE, 1.6, true)
 		if not own:
-			_label(edge + Vector2(0, -18), net.get_display_name(hero.get_multiplayer_authority()), 14, color.lightened(0.3))
+			_label(edge + Vector2(0, -18), net.get_display_name(hero.get_peer_id()), 14, color.lightened(0.3))
 
 
 func _draw_pings() -> void:

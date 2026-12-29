@@ -27,7 +27,7 @@ func _ready() -> void:
 	_ghost = Fx.mesh(Fx.box(Vector3(1.96, 1.96, 1.96)), _ghost_mat)
 	_ghost.visible = false
 	add_child(_ghost)
-	multiplayer.peer_connected.connect(_on_peer_connected)
+	add_to_group("late_sync")
 
 
 func _net() -> NetManager:
@@ -89,9 +89,21 @@ func _rpc_spawn(id: int, module_type: int, grid_pos: Vector3i, yaw_steps: int) -
 	GameEvents.build_module_placed.emit(id, module_type, module.global_position, yaw_steps * 90.0)
 
 
-func _on_peer_connected(peer_id: int) -> void:
-	if not multiplayer.is_server():
-		return
+func get_save() -> Dictionary:
+	var out: Array = []
+	for module: BuildModule in _modules.values():
+		out.append([module.module_type, module.get_meta("cell"), module.get_meta("yaw_steps"), module.get_hp()])
+	return {"modules": out} if not out.is_empty() else {}
+
+
+func load_save(data: Dictionary) -> void:
+	for entry: Array in data["modules"]:
+		_rpc_spawn(_next_id, int(entry[0]), entry[1], int(entry[2]))
+		(_modules[_next_id] as BuildModule).set_hp(float(entry[3]))
+		_next_id += 1
+
+
+func sync_peer(peer_id: int) -> void:
 	for id: int in _modules.keys():
 		var module: BuildModule = _modules[id] as BuildModule
 		_rpc_spawn.rpc_id(peer_id, id, module.module_type, module.get_meta("cell"), int(module.get_meta("yaw_steps")))

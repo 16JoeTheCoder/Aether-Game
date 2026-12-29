@@ -47,4 +47,11 @@ if (args[0] === 'check') {
   console.log(ok ? 'CHECK PASSED' : 'CHECK FAILED');
   process.exit(ok ? 0 : 1);
 }
+if (args[0] === 'server-build') {
+  // The dedicated server for Linux x86_64, into build/server/. See SERVER.md.
+  const out = path.join(ROOT, 'build', 'server');
+  fs.mkdirSync(out, { recursive: true });
+  process.exit(run(['--headless', '--export-release', 'Linux Server', path.join(out, 'aether_server.x86_64')]));
+}
+if (args[0] === 'server-test') process.exit(spawnSync('node', [path.join(GAME, 'tools', 'server_test.mjs'), ...args.slice(1)], { stdio: 'inherit' }).status ?? 1);
 process.exit(run(args.length ? ['--', ...args] : []));

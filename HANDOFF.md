@@ -1,14 +1,17 @@
-# HANDOFF: Iron Aether Swarm — End of Pass 12
+# HANDOFF: Iron Aether Swarm — Super pass
 
 **Start:** `npm run dev` (test world, F1–F12) | `npm run game` | `npm run quick` (10-minute compressed run) | `npm run check` (parse + smoke)
 
-| Gate | Result |
+| Gate (2026-12-29, super pass) | Result |
 | :--- | :--- |
-| Import & parse check (`res://tools/parse_check.tscn`) | PASS (`126` scripts, `0` errors) |
-| Full gameplay smoke test (`res://tools/smoke_test.tscn`) | PASS (`35/35` verdicts, ~89 s) |
-| 2-hour survival pacing sim (`res://tools/survival_sim.tscn`) | PASS (`6/6`, idle 0% at `106.7 min`, distinct Good / Average / Poor endings) |
-| Asset catalog (`assets/tools/asset-pipeline/check-catalog.mjs`) | PASS (`437` roles, `541` paths) |
-| Asset pipeline self-test (`assets/tools/asset-pipeline/smoke-test.mjs`) | PASS |
+| `npm run check` | PASS: 137 scripts parse, pacing simulation, 39 smoke verdicts |
+| `node run.mjs islands` | PASS: 504 seeds |
+| `npm run server:test` (exported Linux server with bot players) | PASS: crew, victory, fall, listen, load |
+| `tools/boss_motion.tscn` | PASS: 65 checks |
+| `tools/hitch.tscn`, empty shader cache, RTX 3060 | worst event 26 ms (Archon arrival was 1289 ms) |
+
+**Super pass** (details in `log.md`): new island every run, minimal map with crew and pings, eight-boss ledger with a sealed finale, bosses that travel,
+saved run, dedicated server (`SERVER.md`). Where the list below differs (three core bosses, two hours, stage counts), `log.md` is right.
 
 ## What Is Built (Passes 1–12 + Asset Wiring)
 - **6 Original Playable Heroes (`Roster.HERO_KITS`, 6 lobby bays):**

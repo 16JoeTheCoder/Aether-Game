@@ -188,6 +188,18 @@ func _rpc_join_state() -> void:
 	_spawn_allies()
 
 
+func get_save() -> Dictionary:
+	return {"reclaimed": reclaimed, "hp": hp} if _ever_reclaimed else {}
+
+
+func load_save(data: Dictionary) -> void:
+	_ever_reclaimed = true
+	hp = float(data["hp"])
+	if bool(data["reclaimed"]):
+		_rpc_join_state()
+		(_find_run_director() as RunDirector).register_respawn_point(get_respawn_position())
+
+
 func apply_damage(payload: Dictionary) -> void:
 	if not reclaimed or not NetProtocol.is_server_authority():
 		return

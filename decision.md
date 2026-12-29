@@ -85,3 +85,13 @@
 - **No boss teleports.** Wind-up, travel, hit, recover: the host moves the boss, clients follow. Charges, leaps, dashes and blinks are real travel.
 - **Every heavy attack is signalled for at least 0.8 s.** Hive well pulls and orbs went from 0.5–0.6 s to 0.8 s.
 - **Canyon Tyrant and Mech Overlord shrank** to fit their hit capsules (they were 8x and 2.5x too large). Their pink plates are smaller too.
+
+## Stages 4 and 5 — Saved run and server
+- **One save, held by the host.** Hosting from your own game saves too. Quick test runs are never saved.
+- **Your character follows you, not your seat.** Same player id: same hero, Mark, refits, health, place. Hero taken meanwhile: another hero, same Mark, only refits that fit it.
+- **The clock stops only on the dedicated server** when it is empty. In your own game you are always there.
+- **Beasts, weather and missions are not saved**; they come back by themselves. A titan that was awake is back in its lair at full health.
+- **"Start a new run" keeps a save it cannot read** (renamed `.old`) and removes one it can.
+- **A sixth player is told "room full"**, a wrong password, another version or a fallen village likewise.
+- **Password goes over the wire as a hash, not encrypted.** Good enough for a room of friends, so `SERVER.md` says: no reused password.
+- **Host leaves their own game:** the friends are sent to their lobby with a message. Handing the run to a friend was not asked for.
