@@ -147,13 +147,23 @@ node assets/tools/generated-pipeline/generators/<folder>/build_<batch>.mjs
 node assets/tools/generated-pipeline/check_asset.mjs aether/assets/models/generated/<folder>
 node assets/tools/generated-pipeline/verify-glb.mjs aether/assets/models/generated/<folder> --profile vcol
 
-# 3. QC sheet for ONE asset through the 3-slot queue (never call godot directly for QC)
+# 3. QC sheets — BATCHED (recommended): one Godot launch for the whole list, one slot held once
+#   jobs.tsv: one line per job, TAB separated: <glb>\t<out_png>\t<label>
+assets/tools/generated-pipeline/qc_batch.sh --preview jobs.tsv   # fast OpenGL 960x720 iteration pass
+assets/tools/generated-pipeline/qc_batch.sh --final   jobs.tsv   # Vulkan 1280x960 final proof sheets
+
+# QC sheet — ONE asset through the 3-slot queue (never call godot directly for QC)
 QC_GLB=res://assets/models/generated/<folder>/<name>/<name>_lod0.glb \
 QC_OUT=/home/main/Documents/Aether-Game/_work/generated_assets/<folder>/<name>_qc.png \
 QC_LABEL=<name> \
 assets/tools/generated-pipeline/qc_run.sh --path aether --rendering-driver vulkan --resolution 1280x960 \
   res://tools/generated_qc/qc_turntable.tscn
 ```
+
+Efficiency: build/validate everything first; use `--preview` batches for iteration (no need to re-render
+unchanged assets); after tiny edits re-render only the changed asset(s) or 2 static + 1 anim strip; run one
+`--final` batch for the whole lane folder before reporting so every `_qc.png` is a fresh 1280x960 sheet.
+Animated previews: `qc_anim.tscn` with `QC_LAYOUT=8x1` (cheap 8×1 strip, one frame_post_draw per frame).
 
 The QC sheet is 2×2: front (-Z), 3/4 hero, side (+X), back (+Z). Inspect each PNG with the `read` tool
 (image), check silhouette/floating parts/palette/proportions, fix and rebuild. Iterate up to 6 times per

@@ -67,12 +67,21 @@ node assets/tools/generated-pipeline/generators/<folder>/build_<batch>.mjs
 node assets/tools/generated-pipeline/check_asset.mjs aether/assets/models/generated/<folder>
 node assets/tools/generated-pipeline/verify-glb.mjs aether/assets/models/generated/<folder> --profile vcol
 
-# QC sheet (ONE visual render through the 3-slot queue; never more than 3 Vulkan windows)
+# QC sheet — BATCHED (recommended): one Godot launch renders a whole TSV list, one slot held once
+#   jobs.tsv lines: <glb_res_or_abs>\t<out_png_abs>\t<label>
+assets/tools/generated-pipeline/qc_batch.sh --final   jobs.tsv   # Vulkan 1280x960 (640x480 cells, final proof)
+assets/tools/generated-pipeline/qc_batch.sh --preview jobs.tsv   # OpenGL 960x720 (480x360 cells, fast iteration)
+
+# QC sheet — single asset through the 3-slot queue (never more than 3 Vulkan windows)
 QC_GLB=res://assets/models/generated/<folder>/<name>/<name>_lod0.glb \
 QC_OUT=/home/main/Documents/Aether-Game/_work/generated_assets/<folder>/<name>_qc.png \
 QC_LABEL=<name> \
 assets/tools/generated-pipeline/qc_run.sh --path aether --rendering-driver vulkan --resolution 1280x960 \
   res://tools/generated_qc/qc_turntable.tscn
+# preview driver for quick iteration: --rendering-driver opengl3 --resolution 960x720 (or qc_batch --preview).
+# Animated assets: qc_anim.tscn (one frame_post_draw per frame; QC_LAYOUT=8x1 renders a cheap 8x1 preview strip).
+# Re-render only what changed after tiny edits: inspect 2 static assets + 1 strip first, render the full set
+# once final — never loop all 72 sheets for a tiny tweak. qc_run.sh polls its slot every 0.25 s.
 
 # pipeline self-test (run once by the lead)
 node assets/tools/generated-pipeline/smoke-test.mjs

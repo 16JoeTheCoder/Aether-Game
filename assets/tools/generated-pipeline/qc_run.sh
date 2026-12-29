@@ -36,7 +36,7 @@ while [ -z "$MY_LOCK" ]; do
       fi
     fi
   done
-  [ -n "$MY_LOCK" ] || sleep 1
+  [ -n "$MY_LOCK" ] || sleep 0.25
 done
 
 echo "QC slot ${MY_LOCK##*_}" >&2

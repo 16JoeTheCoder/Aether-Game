@@ -13,11 +13,12 @@ extends Node3D
 ##
 ## Env: QC_GLB (path), QC_CLIP (clip name), QC_OUT (PNG path), QC_LABEL (optional), QC_LOOP (optional "1" to wrap t on length).
 
-const COLS: int = 4
-const ROWS: int = 2
-const FRAMES: int = COLS * ROWS
-const CELL_W: int = 480
-const CELL_H: int = 360
+## Optional env QC_LAYOUT=8x1 renders a cheap 8x1 preview strip (240x180 cells) instead of the 4x2 sheet.
+var COLS: int = 4
+var ROWS: int = 2
+var FRAMES: int = 8
+var CELL_W: int = 480
+var CELL_H: int = 360
 const FOV_DEG: float = 30.0
 
 var _vp: SubViewport
@@ -29,6 +30,12 @@ var _clip: String = ""
 
 
 func _ready() -> void:
+	if OS.get_environment("QC_LAYOUT") == "8x1":
+		COLS = 8
+		ROWS = 1
+		FRAMES = 8
+		CELL_W = 240
+		CELL_H = 180
 	var glb_path: String = OS.get_environment("QC_GLB")
 	var clip_want: String = OS.get_environment("QC_CLIP")
 	var out_path: String = OS.get_environment("QC_OUT")
@@ -128,7 +135,6 @@ func _ready() -> void:
 		var t: float = times[i]
 		_ap.seek(t, true)
 		_label.text = "%s  ·  %s  |  frame %d/%d  t=%.2fs / %.2fs" % [label_txt, clip_want, i + 1, FRAMES, t, dur]
-		await RenderingServer.frame_post_draw
 		await RenderingServer.frame_post_draw
 		var img: Image = _vp.get_texture().get_image()
 		img.convert(Image.FORMAT_RGBA8)
