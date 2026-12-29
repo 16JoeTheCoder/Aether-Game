@@ -1,0 +1,507 @@
+{
+  "asset_id": "house_timber_hall",
+  "ok": true,
+  "stats": {
+    "states": {
+      "under_construction": {
+        "triangles_lod0": 9268,
+        "triangles_lod1": 2963,
+        "materials": 1,
+        "roughness": [
+          0.8
+        ],
+        "primitives": 1,
+        "colliders": 8,
+        "height": 9.53,
+        "bounds_min": [
+          -4.974,
+          0,
+          -5.9
+        ],
+        "bounds_max": [
+          4.903,
+          9.531,
+          7.099
+        ],
+        "size": [
+          9.88,
+          9.53,
+          13
+        ],
+        "glb_lod0_kb": 1270.2,
+        "glb_lod1_kb": 202.3
+      },
+      "intact": {
+        "triangles_lod0": 14869,
+        "triangles_lod1": 7963,
+        "materials": 1,
+        "roughness": [
+          0.8
+        ],
+        "primitives": 1,
+        "colliders": 5,
+        "height": 10.44,
+        "bounds_min": [
+          -4.981,
+          0,
+          -6.081
+        ],
+        "bounds_max": [
+          5.193,
+          10.44,
+          6.835
+        ],
+        "size": [
+          10.17,
+          10.44,
+          12.92
+        ],
+        "glb_lod0_kb": 2316.4,
+        "glb_lod1_kb": 653.6
+      },
+      "damaged": {
+        "triangles_lod0": 14233,
+        "triangles_lod1": 9005,
+        "materials": 1,
+        "roughness": [
+          0.8
+        ],
+        "primitives": 1,
+        "colliders": 7,
+        "height": 10.44,
+        "bounds_min": [
+          -4.981,
+          0,
+          -6.081
+        ],
+        "bounds_max": [
+          5.193,
+          10.44,
+          7.425
+        ],
+        "size": [
+          10.17,
+          10.44,
+          13.51
+        ],
+        "glb_lod0_kb": 2215,
+        "glb_lod1_kb": 720.7
+      },
+      "destroyed": {
+        "triangles_lod0": 8830,
+        "triangles_lod1": 2831,
+        "materials": 1,
+        "roughness": [
+          0.8
+        ],
+        "primitives": 1,
+        "colliders": 4,
+        "height": 4.49,
+        "bounds_min": [
+          -5.119,
+          0,
+          -5.219
+        ],
+        "bounds_max": [
+          5.358,
+          4.488,
+          6.206
+        ],
+        "size": [
+          10.48,
+          4.49,
+          11.42
+        ],
+        "glb_lod0_kb": 1213.8,
+        "glb_lod1_kb": 184.2
+      }
+    },
+    "centre_spread_m": 0.295
+  },
+  "checks": [
+    {
+      "ok": true,
+      "msg": "house_timber_hall: metadata id/kind"
+    },
+    {
+      "ok": true,
+      "msg": "house_timber_hall: door_direction +Z"
+    },
+    {
+      "ok": true,
+      "msg": "house_timber_hall: region_tag temperate_village"
+    },
+    {
+      "ok": true,
+      "msg": "house_timber_hall: pivot documented"
+    },
+    {
+      "ok": true,
+      "msg": "house_timber_hall: footprint in metadata"
+    },
+    {
+      "ok": true,
+      "msg": "house_timber_hall: far-LOD distance 45 m"
+    },
+    {
+      "ok": true,
+      "msg": "house_timber_hall: extra_doors recorded (0)"
+    },
+    {
+      "ok": true,
+      "msg": "house_timber_hall_under_construction_lod0: verify-glb vcol contract (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "house_timber_hall_under_construction_lod1: verify-glb vcol contract (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "house_timber_hall_under_construction: triangles 9268 <= 15000"
+    },
+    {
+      "ok": true,
+      "msg": "house_timber_hall_under_construction: one shared material (1)"
+    },
+    {
+      "ok": true,
+      "msg": "house_timber_hall_under_construction: one mesh / one primitive (1/1)"
+    },
+    {
+      "ok": true,
+      "msg": "house_timber_hall_under_construction: roughness 0.8 in 0.68..0.85"
+    },
+    {
+      "ok": true,
+      "msg": "house_timber_hall_under_construction: texture-free vertex-colour GLB"
+    },
+    {
+      "ok": true,
+      "msg": "house_timber_hall_under_construction: far LOD lighter (2963 < 9268)"
+    },
+    {
+      "ok": true,
+      "msg": "house_timber_hall_under_construction: LOD1 shares the single material"
+    },
+    {
+      "ok": true,
+      "msg": "house_timber_hall_under_construction: pivot at ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "house_timber_hall_under_construction: LOD1 grounded at same height (0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "house_timber_hall_under_construction: metadata triangle counts match GLBs (9268/2963)"
+    },
+    {
+      "ok": true,
+      "msg": "house_timber_hall_under_construction: metadata height 9.53 ~ bounds max y 9.53"
+    },
+    {
+      "ok": true,
+      "msg": "house_timber_hall_under_construction: metadata bounds match GLB bounds"
+    },
+    {
+      "ok": true,
+      "msg": "house_timber_hall_under_construction: scene exists res://assets/models/pairs/a1-homes/house_timber_hall/house_timber_hall_under_construction.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "house_timber_hall_under_construction: scene instances LOD0 + LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "house_timber_hall_under_construction: scene LOD1 starts at 45 m"
+    },
+    {
+      "ok": true,
+      "msg": "house_timber_hall_under_construction: scene has 8 box colliders (metadata 8)"
+    },
+    {
+      "ok": true,
+      "msg": "house_timber_hall_under_construction: metadata colliders well formed (8)"
+    },
+    {
+      "ok": true,
+      "msg": "house_timber_hall_under_construction: door opening x 0.38..1.62 at z=5 is walkable (no collider overlaps)"
+    },
+    {
+      "ok": true,
+      "msg": "house_timber_hall_under_construction: layer-1 intermediates present"
+    },
+    {
+      "ok": true,
+      "msg": "house_timber_hall_under_construction: Godot .import sidecars present for both LOD GLBs"
+    },
+    {
+      "ok": true,
+      "msg": "house_timber_hall_intact_lod0: verify-glb vcol contract (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "house_timber_hall_intact_lod1: verify-glb vcol contract (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "house_timber_hall_intact: triangles 14869 <= 15000"
+    },
+    {
+      "ok": true,
+      "msg": "house_timber_hall_intact: one shared material (1)"
+    },
+    {
+      "ok": true,
+      "msg": "house_timber_hall_intact: one mesh / one primitive (1/1)"
+    },
+    {
+      "ok": true,
+      "msg": "house_timber_hall_intact: roughness 0.8 in 0.68..0.85"
+    },
+    {
+      "ok": true,
+      "msg": "house_timber_hall_intact: texture-free vertex-colour GLB"
+    },
+    {
+      "ok": true,
+      "msg": "house_timber_hall_intact: far LOD lighter (7963 < 14869)"
+    },
+    {
+      "ok": true,
+      "msg": "house_timber_hall_intact: LOD1 shares the single material"
+    },
+    {
+      "ok": true,
+      "msg": "house_timber_hall_intact: pivot at ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "house_timber_hall_intact: LOD1 grounded at same height (0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "house_timber_hall_intact: metadata triangle counts match GLBs (14869/7963)"
+    },
+    {
+      "ok": true,
+      "msg": "house_timber_hall_intact: metadata height 10.44 ~ bounds max y 10.44"
+    },
+    {
+      "ok": true,
+      "msg": "house_timber_hall_intact: metadata bounds match GLB bounds"
+    },
+    {
+      "ok": true,
+      "msg": "house_timber_hall_intact: scene exists res://assets/models/pairs/a1-homes/house_timber_hall/house_timber_hall_intact.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "house_timber_hall_intact: scene instances LOD0 + LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "house_timber_hall_intact: scene LOD1 starts at 45 m"
+    },
+    {
+      "ok": true,
+      "msg": "house_timber_hall_intact: scene has 5 box colliders (metadata 5)"
+    },
+    {
+      "ok": true,
+      "msg": "house_timber_hall_intact: metadata colliders well formed (5)"
+    },
+    {
+      "ok": true,
+      "msg": "house_timber_hall_intact: door opening x 0.38..1.62 at z=5 is walkable (no collider overlaps)"
+    },
+    {
+      "ok": true,
+      "msg": "house_timber_hall_intact: layer-1 intermediates present"
+    },
+    {
+      "ok": true,
+      "msg": "house_timber_hall_intact: Godot .import sidecars present for both LOD GLBs"
+    },
+    {
+      "ok": true,
+      "msg": "house_timber_hall_damaged_lod0: verify-glb vcol contract (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "house_timber_hall_damaged_lod1: verify-glb vcol contract (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "house_timber_hall_damaged: triangles 14233 <= 15000"
+    },
+    {
+      "ok": true,
+      "msg": "house_timber_hall_damaged: one shared material (1)"
+    },
+    {
+      "ok": true,
+      "msg": "house_timber_hall_damaged: one mesh / one primitive (1/1)"
+    },
+    {
+      "ok": true,
+      "msg": "house_timber_hall_damaged: roughness 0.8 in 0.68..0.85"
+    },
+    {
+      "ok": true,
+      "msg": "house_timber_hall_damaged: texture-free vertex-colour GLB"
+    },
+    {
+      "ok": true,
+      "msg": "house_timber_hall_damaged: far LOD lighter (9005 < 14233)"
+    },
+    {
+      "ok": true,
+      "msg": "house_timber_hall_damaged: LOD1 shares the single material"
+    },
+    {
+      "ok": true,
+      "msg": "house_timber_hall_damaged: pivot at ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "house_timber_hall_damaged: LOD1 grounded at same height (0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "house_timber_hall_damaged: metadata triangle counts match GLBs (14233/9005)"
+    },
+    {
+      "ok": true,
+      "msg": "house_timber_hall_damaged: metadata height 10.44 ~ bounds max y 10.44"
+    },
+    {
+      "ok": true,
+      "msg": "house_timber_hall_damaged: metadata bounds match GLB bounds"
+    },
+    {
+      "ok": true,
+      "msg": "house_timber_hall_damaged: scene exists res://assets/models/pairs/a1-homes/house_timber_hall/house_timber_hall_damaged.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "house_timber_hall_damaged: scene instances LOD0 + LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "house_timber_hall_damaged: scene LOD1 starts at 45 m"
+    },
+    {
+      "ok": true,
+      "msg": "house_timber_hall_damaged: scene has 7 box colliders (metadata 7)"
+    },
+    {
+      "ok": true,
+      "msg": "house_timber_hall_damaged: metadata colliders well formed (7)"
+    },
+    {
+      "ok": true,
+      "msg": "house_timber_hall_damaged: door opening x 0.38..1.62 at z=5 is walkable (no collider overlaps)"
+    },
+    {
+      "ok": true,
+      "msg": "house_timber_hall_damaged: layer-1 intermediates present"
+    },
+    {
+      "ok": true,
+      "msg": "house_timber_hall_damaged: Godot .import sidecars present for both LOD GLBs"
+    },
+    {
+      "ok": true,
+      "msg": "house_timber_hall_destroyed_lod0: verify-glb vcol contract (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "house_timber_hall_destroyed_lod1: verify-glb vcol contract (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "house_timber_hall_destroyed: triangles 8830 <= 15000"
+    },
+    {
+      "ok": true,
+      "msg": "house_timber_hall_destroyed: one shared material (1)"
+    },
+    {
+      "ok": true,
+      "msg": "house_timber_hall_destroyed: one mesh / one primitive (1/1)"
+    },
+    {
+      "ok": true,
+      "msg": "house_timber_hall_destroyed: roughness 0.8 in 0.68..0.85"
+    },
+    {
+      "ok": true,
+      "msg": "house_timber_hall_destroyed: texture-free vertex-colour GLB"
+    },
+    {
+      "ok": true,
+      "msg": "house_timber_hall_destroyed: far LOD lighter (2831 < 8830)"
+    },
+    {
+      "ok": true,
+      "msg": "house_timber_hall_destroyed: LOD1 shares the single material"
+    },
+    {
+      "ok": true,
+      "msg": "house_timber_hall_destroyed: pivot at ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "house_timber_hall_destroyed: LOD1 grounded at same height (0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "house_timber_hall_destroyed: metadata triangle counts match GLBs (8830/2831)"
+    },
+    {
+      "ok": true,
+      "msg": "house_timber_hall_destroyed: metadata height 4.49 ~ bounds max y 4.49"
+    },
+    {
+      "ok": true,
+      "msg": "house_timber_hall_destroyed: metadata bounds match GLB bounds"
+    },
+    {
+      "ok": true,
+      "msg": "house_timber_hall_destroyed: scene exists res://assets/models/pairs/a1-homes/house_timber_hall/house_timber_hall_destroyed.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "house_timber_hall_destroyed: scene instances LOD0 + LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "house_timber_hall_destroyed: scene LOD1 starts at 45 m"
+    },
+    {
+      "ok": true,
+      "msg": "house_timber_hall_destroyed: scene has 4 box colliders (metadata 4)"
+    },
+    {
+      "ok": true,
+      "msg": "house_timber_hall_destroyed: metadata colliders well formed (4)"
+    },
+    {
+      "ok": true,
+      "msg": "house_timber_hall_destroyed: layer-1 intermediates present"
+    },
+    {
+      "ok": true,
+      "msg": "house_timber_hall_destroyed: Godot .import sidecars present for both LOD GLBs"
+    },
+    {
+      "ok": true,
+      "msg": "house_timber_hall: four states share the footprint centre (max offset 0.30 m, rubble/clutter spill allowed)"
+    },
+    {
+      "ok": true,
+      "msg": "house_timber_hall: layer-1 metadata copy present"
+    }
+  ]
+}

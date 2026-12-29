@@ -1,0 +1,463 @@
+{
+  "asset_id": "house_cottage_small",
+  "name": "Croft cottage",
+  "kind": "building",
+  "style": "cottage_small",
+  "description": "Smallest home: 4 x 4 m single-room stone-and-plaster cottage, door front-right, chimney right-rear, kitchen-garden fence.",
+  "source_pack": "Medieval Village MegaKit (Quaternius, CC0) + procedural trim/clutter",
+  "units": "metres, +Y up, +Z = door side",
+  "pivot": "ground centre of the main block wall rectangle",
+  "door_direction": "+Z",
+  "region_tag": "temperate_village",
+  "material": "one shared white PBR vertex-colour material (roughness 0.8, metallic 0)",
+  "door_clearance": {
+    "x_min": 0.42,
+    "x_max": 1.58,
+    "z": 2,
+    "height": 2.3,
+    "note": "main door opening on the +Z face, centre x=1.00"
+  },
+  "extra_doors": [],
+  "blocks": [
+    {
+      "halfW": 2,
+      "halfD": 2,
+      "offset": [
+        0,
+        0
+      ],
+      "storeys": 1,
+      "roof": "Roof_RoundTiles_4x4",
+      "gable": "Roof_Front_Brick4"
+    }
+  ],
+  "footprint": {
+    "width": 7.47,
+    "depth": 6.05,
+    "wall_w": 4,
+    "wall_d": 4,
+    "note": "width/depth from intact bounds incl. roof overhang and clutter; wall_w/wall_d = main block wall centre planes"
+  },
+  "lod": {
+    "far_lod": "authored LOD1 (plain boxes, dropped detail, heavy kit parts swapped) packed with gltfpack -noq -kn -km -si 1.0",
+    "begin_distance_m": 45
+  },
+  "states": {
+    "under_construction": {
+      "scene": "res://assets/models/pairs/a1-homes/house_cottage_small/house_cottage_small_under_construction.tscn",
+      "glb_lod0": "res://assets/models/pairs/a1-homes/house_cottage_small/house_cottage_small_under_construction_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/a1-homes/house_cottage_small/house_cottage_small_under_construction_lod1.glb",
+      "lod1_begin_distance_m": 45,
+      "triangles_lod0": 8700,
+      "triangles_lod1": 2531,
+      "bounds_min": [
+        -4.6,
+        0,
+        -2.904
+      ],
+      "bounds_max": [
+        2.929,
+        7.264,
+        4.099
+      ],
+      "size": [
+        7.53,
+        7.26,
+        7
+      ],
+      "height": 7.26,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            -0.935,
+            1.85,
+            2
+          ],
+          "size": [
+            2.63,
+            3.7,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            1.935,
+            1.85,
+            2
+          ],
+          "size": [
+            0.63,
+            3.7,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            0,
+            1.85,
+            -2
+          ],
+          "size": [
+            4.5,
+            3.7,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            2,
+            1.85,
+            0
+          ],
+          "size": [
+            0.5,
+            3.7,
+            4.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -2,
+            1.85,
+            0
+          ],
+          "size": [
+            0.5,
+            3.7,
+            4.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            0.15,
+            2.25,
+            3
+          ],
+          "size": [
+            5,
+            4.5,
+            0.9
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -2.5,
+            0.45,
+            0.45
+          ],
+          "size": [
+            0.9,
+            0.9,
+            2.3
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            2.45,
+            0.45,
+            -1.6
+          ],
+          "size": [
+            1,
+            0.9,
+            2
+          ]
+        }
+      ]
+    },
+    "intact": {
+      "scene": "res://assets/models/pairs/a1-homes/house_cottage_small/house_cottage_small_intact.tscn",
+      "glb_lod0": "res://assets/models/pairs/a1-homes/house_cottage_small/house_cottage_small_intact_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/a1-homes/house_cottage_small/house_cottage_small_intact_lod1.glb",
+      "lod1_begin_distance_m": 45,
+      "triangles_lod0": 12169,
+      "triangles_lod1": 4615,
+      "bounds_min": [
+        -4.6,
+        0,
+        -2.88
+      ],
+      "bounds_max": [
+        2.869,
+        8.35,
+        3.165
+      ],
+      "size": [
+        7.47,
+        8.35,
+        6.05
+      ],
+      "height": 8.35,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            -0.935,
+            1.85,
+            2
+          ],
+          "size": [
+            2.63,
+            3.7,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            1.935,
+            1.85,
+            2
+          ],
+          "size": [
+            0.63,
+            3.7,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            0,
+            1.85,
+            -2
+          ],
+          "size": [
+            4.5,
+            3.7,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            2,
+            1.85,
+            0
+          ],
+          "size": [
+            0.5,
+            3.7,
+            4.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -2,
+            1.85,
+            0
+          ],
+          "size": [
+            0.5,
+            3.7,
+            4.5
+          ]
+        }
+      ]
+    },
+    "damaged": {
+      "scene": "res://assets/models/pairs/a1-homes/house_cottage_small/house_cottage_small_damaged.tscn",
+      "glb_lod0": "res://assets/models/pairs/a1-homes/house_cottage_small/house_cottage_small_damaged_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/a1-homes/house_cottage_small/house_cottage_small_damaged_lod1.glb",
+      "lod1_begin_distance_m": 45,
+      "triangles_lod0": 11996,
+      "triangles_lod1": 5578,
+      "bounds_min": [
+        -4.6,
+        0,
+        -2.88
+      ],
+      "bounds_max": [
+        3.054,
+        8.35,
+        3.165
+      ],
+      "size": [
+        7.65,
+        8.35,
+        6.05
+      ],
+      "height": 8.35,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            -0.935,
+            1.85,
+            2
+          ],
+          "size": [
+            2.63,
+            3.7,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            1.935,
+            1.85,
+            2
+          ],
+          "size": [
+            0.63,
+            3.7,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            0,
+            1.85,
+            -2
+          ],
+          "size": [
+            4.5,
+            3.7,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            2,
+            1.85,
+            -2.115
+          ],
+          "size": [
+            0.5,
+            3.7,
+            0.27
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            2,
+            1.85,
+            1.115
+          ],
+          "size": [
+            0.5,
+            3.7,
+            2.27
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            2,
+            0.6,
+            -1
+          ],
+          "size": [
+            0.65,
+            1.2,
+            1.96
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -2,
+            1.85,
+            0
+          ],
+          "size": [
+            0.5,
+            3.7,
+            4.5
+          ]
+        }
+      ]
+    },
+    "destroyed": {
+      "scene": "res://assets/models/pairs/a1-homes/house_cottage_small/house_cottage_small_destroyed.tscn",
+      "glb_lod0": "res://assets/models/pairs/a1-homes/house_cottage_small/house_cottage_small_destroyed_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/a1-homes/house_cottage_small/house_cottage_small_destroyed_lod1.glb",
+      "lod1_begin_distance_m": 45,
+      "triangles_lod0": 7926,
+      "triangles_lod1": 2718,
+      "bounds_min": [
+        -4.6,
+        0,
+        -2.222
+      ],
+      "bounds_max": [
+        3.447,
+        4.233,
+        3.186
+      ],
+      "size": [
+        8.05,
+        4.23,
+        5.41
+      ],
+      "height": 4.23,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0.4,
+            0.65,
+            0.3
+          ],
+          "size": [
+            3,
+            1.3,
+            2.4
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -1.45,
+            0.75,
+            -1.4
+          ],
+          "size": [
+            1.9,
+            1.5,
+            1.4
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -1.75,
+            0.5,
+            -1.3
+          ],
+          "size": [
+            0.7,
+            1,
+            1.8
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            2.35,
+            0.35,
+            0.7
+          ],
+          "size": [
+            1.1,
+            0.7,
+            1.2
+          ]
+        }
+      ]
+    }
+  }
+}

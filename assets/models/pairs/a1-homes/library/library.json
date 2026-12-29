@@ -1,0 +1,490 @@
+{
+  "asset_id": "library",
+  "name": "Stone-and-timber library",
+  "kind": "building",
+  "style": "library",
+  "wave": 2,
+  "description": "Two-storey 7 x 6 m stone-and-timber atheneum: fieldstone base, timber-framed cream plaster storeys, steep weathered tile roof with timber gables, tall arched windows on both storeys, full-height porch posts framing the door, book-emblem hanging sign, stacked book crates and a reading bench.",
+  "source_pack": "Medieval Village MegaKit (Quaternius, CC0) + procedural trim/clutter",
+  "units": "metres, +Y up, +Z = door side",
+  "pivot": "ground centre of the 7 x 6 m wall rectangle, +Z = front door / porch",
+  "door_direction": "+Z",
+  "region_tag": "temperate_town",
+  "material": "one shared white PBR vertex-colour material (roughness 0.8, metallic 0)",
+  "door_clearance": {
+    "x_min": -0.62,
+    "x_max": 0.62,
+    "z": 3,
+    "height": 2.3,
+    "note": "single door on the +Z front under the porch posts"
+  },
+  "extra_doors": [],
+  "blocks": [
+    {
+      "halfW": 3.5,
+      "halfD": 3,
+      "offset": [
+        0,
+        0
+      ],
+      "storeys": 2,
+      "roof": "Roof_RoundTiles_6x6",
+      "gable": "Roof_Front_Brick6"
+    }
+  ],
+  "footprint": {
+    "width": 8.91,
+    "depth": 8.46,
+    "wall_w": 7,
+    "wall_d": 6,
+    "note": "width/depth from intact bounds incl. roof overhang and clutter; wall_w/wall_d = wall centre planes"
+  },
+  "lod": {
+    "far_lod": "authored LOD1 (plain boxes, dropped detail, heavy kit parts swapped) packed with gltfpack -noq -kn -km -si 1.0",
+    "begin_distance_m": 45
+  },
+  "states": {
+    "under_construction": {
+      "scene": "res://assets/models/pairs/a1-homes/library/library_under_construction.tscn",
+      "glb_lod0": "res://assets/models/pairs/a1-homes/library/library_under_construction_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/a1-homes/library/library_under_construction_lod1.glb",
+      "lod1_begin_distance_m": 45,
+      "triangles_lod0": 7499,
+      "triangles_lod1": 2941,
+      "bounds_min": [
+        -4.124,
+        0,
+        -4
+      ],
+      "bounds_max": [
+        4.642,
+        11.375,
+        4.851
+      ],
+      "size": [
+        8.77,
+        11.38,
+        8.85
+      ],
+      "height": 11.38,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            3.3,
+            -3
+          ],
+          "size": [
+            7.4,
+            6.6,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -3.5,
+            3.3,
+            0
+          ],
+          "size": [
+            0.5,
+            6.6,
+            6.4
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            3.5,
+            0.85,
+            -1.8
+          ],
+          "size": [
+            0.5,
+            1.7,
+            2.8
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -2.14,
+            3.3,
+            3
+          ],
+          "size": [
+            2.72,
+            6.6,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            2.14,
+            3.3,
+            3
+          ],
+          "size": [
+            2.72,
+            6.6,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            1.98,
+            2.6,
+            4.2
+          ],
+          "size": [
+            2.6,
+            5.2,
+            0.8
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            4.15,
+            0.45,
+            -0.6
+          ],
+          "size": [
+            0.95,
+            0.9,
+            3.4
+          ]
+        }
+      ]
+    },
+    "intact": {
+      "scene": "res://assets/models/pairs/a1-homes/library/library_intact.tscn",
+      "glb_lod0": "res://assets/models/pairs/a1-homes/library/library_intact_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/a1-homes/library/library_intact_lod1.glb",
+      "lod1_begin_distance_m": 45,
+      "triangles_lod0": 14460,
+      "triangles_lod1": 8358,
+      "bounds_min": [
+        -4.787,
+        0,
+        -4.15
+      ],
+      "bounds_max": [
+        4.125,
+        12.22,
+        4.305
+      ],
+      "size": [
+        8.91,
+        12.22,
+        8.46
+      ],
+      "height": 12.22,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            3.3,
+            -3
+          ],
+          "size": [
+            7.4,
+            6.6,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -3.5,
+            3.3,
+            0
+          ],
+          "size": [
+            0.5,
+            6.6,
+            6.4
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            3.5,
+            3.3,
+            0
+          ],
+          "size": [
+            0.5,
+            6.6,
+            6.4
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -2.14,
+            3.3,
+            3
+          ],
+          "size": [
+            2.72,
+            6.6,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            2.14,
+            3.3,
+            3
+          ],
+          "size": [
+            2.72,
+            6.6,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -2.55,
+            0.65,
+            3.5
+          ],
+          "size": [
+            0.75,
+            1.3,
+            0.75
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            2.55,
+            0.65,
+            3.48
+          ],
+          "size": [
+            0.72,
+            1.3,
+            0.72
+          ]
+        }
+      ]
+    },
+    "damaged": {
+      "scene": "res://assets/models/pairs/a1-homes/library/library_damaged.tscn",
+      "glb_lod0": "res://assets/models/pairs/a1-homes/library/library_damaged_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/a1-homes/library/library_damaged_lod1.glb",
+      "lod1_begin_distance_m": 45,
+      "triangles_lod0": 14577,
+      "triangles_lod1": 8341,
+      "bounds_min": [
+        -4.125,
+        0,
+        -4.15
+      ],
+      "bounds_max": [
+        4.769,
+        12.22,
+        4.434
+      ],
+      "size": [
+        8.89,
+        12.22,
+        8.58
+      ],
+      "height": 12.22,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            3.3,
+            -3
+          ],
+          "size": [
+            7.4,
+            6.6,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -3.5,
+            3.3,
+            0
+          ],
+          "size": [
+            0.5,
+            6.6,
+            6.4
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            3.5,
+            3.3,
+            -1.5
+          ],
+          "size": [
+            0.5,
+            6.6,
+            3
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            3.5,
+            2,
+            1.25
+          ],
+          "size": [
+            0.5,
+            4,
+            1.6
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -2.14,
+            3.3,
+            3
+          ],
+          "size": [
+            2.72,
+            6.6,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            2.14,
+            3.3,
+            3
+          ],
+          "size": [
+            2.72,
+            6.6,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            2.55,
+            0.4,
+            3.6
+          ],
+          "size": [
+            1.4,
+            0.8,
+            1
+          ]
+        }
+      ]
+    },
+    "destroyed": {
+      "scene": "res://assets/models/pairs/a1-homes/library/library_destroyed.tscn",
+      "glb_lod0": "res://assets/models/pairs/a1-homes/library/library_destroyed_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/a1-homes/library/library_destroyed_lod1.glb",
+      "lod1_begin_distance_m": 45,
+      "triangles_lod0": 9233,
+      "triangles_lod1": 1626,
+      "bounds_min": [
+        -4.641,
+        0,
+        -4.297
+      ],
+      "bounds_max": [
+        4.716,
+        3.748,
+        4.528
+      ],
+      "size": [
+        9.36,
+        3.75,
+        8.82
+      ],
+      "height": 3.75,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            1.35,
+            0.62,
+            1.1
+          ],
+          "size": [
+            4.6,
+            1.25,
+            3.2
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -3,
+            0.95,
+            -2.35
+          ],
+          "size": [
+            2.2,
+            1.9,
+            1.8
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            3.65,
+            0.5,
+            0.7
+          ],
+          "size": [
+            2.1,
+            1,
+            2.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -4.1,
+            0.35,
+            1.4
+          ],
+          "size": [
+            1.2,
+            0.7,
+            2.3
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            0.6,
+            0.35,
+            4
+          ],
+          "size": [
+            3.4,
+            0.7,
+            1.3
+          ]
+        }
+      ]
+    }
+  }
+}

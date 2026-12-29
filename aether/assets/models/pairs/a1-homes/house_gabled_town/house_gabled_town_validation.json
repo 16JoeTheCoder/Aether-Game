@@ -1,0 +1,507 @@
+{
+  "asset_id": "house_gabled_town",
+  "ok": true,
+  "stats": {
+    "states": {
+      "under_construction": {
+        "triangles_lod0": 8934,
+        "triangles_lod1": 2866,
+        "materials": 1,
+        "roughness": [
+          0.8
+        ],
+        "primitives": 1,
+        "colliders": 8,
+        "height": 8.42,
+        "bounds_min": [
+          -4.123,
+          0,
+          -5.898
+        ],
+        "bounds_max": [
+          4.043,
+          8.42,
+          7.099
+        ],
+        "size": [
+          8.17,
+          8.42,
+          13
+        ],
+        "glb_lod0_kb": 1200.7,
+        "glb_lod1_kb": 194.1
+      },
+      "intact": {
+        "triangles_lod0": 14885,
+        "triangles_lod1": 7587,
+        "materials": 1,
+        "roughness": [
+          0.8
+        ],
+        "primitives": 1,
+        "colliders": 5,
+        "height": 9.33,
+        "bounds_min": [
+          -4.233,
+          0,
+          -6.01
+        ],
+        "bounds_max": [
+          4.782,
+          9.33,
+          6.085
+        ],
+        "size": [
+          9.02,
+          9.33,
+          12.1
+        ],
+        "glb_lod0_kb": 2359.2,
+        "glb_lod1_kb": 622.8
+      },
+      "damaged": {
+        "triangles_lod0": 14478,
+        "triangles_lod1": 8622,
+        "materials": 1,
+        "roughness": [
+          0.8
+        ],
+        "primitives": 1,
+        "colliders": 7,
+        "height": 9.33,
+        "bounds_min": [
+          -4.233,
+          0,
+          -6.01
+        ],
+        "bounds_max": [
+          4.781,
+          9.33,
+          6.085
+        ],
+        "size": [
+          9.01,
+          9.33,
+          12.1
+        ],
+        "glb_lod0_kb": 2283.3,
+        "glb_lod1_kb": 692
+      },
+      "destroyed": {
+        "triangles_lod0": 8220,
+        "triangles_lod1": 2811,
+        "materials": 1,
+        "roughness": [
+          0.8
+        ],
+        "primitives": 1,
+        "colliders": 4,
+        "height": 4.36,
+        "bounds_min": [
+          -4.119,
+          0,
+          -5.211
+        ],
+        "bounds_max": [
+          4.325,
+          4.362,
+          6.205
+        ],
+        "size": [
+          8.44,
+          4.36,
+          11.42
+        ],
+        "glb_lod0_kb": 1124.5,
+        "glb_lod1_kb": 173.2
+      }
+    },
+    "centre_spread_m": 0.645
+  },
+  "checks": [
+    {
+      "ok": true,
+      "msg": "house_gabled_town: metadata id/kind"
+    },
+    {
+      "ok": true,
+      "msg": "house_gabled_town: door_direction +Z"
+    },
+    {
+      "ok": true,
+      "msg": "house_gabled_town: region_tag temperate_town"
+    },
+    {
+      "ok": true,
+      "msg": "house_gabled_town: pivot documented"
+    },
+    {
+      "ok": true,
+      "msg": "house_gabled_town: footprint in metadata"
+    },
+    {
+      "ok": true,
+      "msg": "house_gabled_town: far-LOD distance 45 m"
+    },
+    {
+      "ok": true,
+      "msg": "house_gabled_town: extra_doors recorded (0)"
+    },
+    {
+      "ok": true,
+      "msg": "house_gabled_town_under_construction_lod0: verify-glb vcol contract (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "house_gabled_town_under_construction_lod1: verify-glb vcol contract (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "house_gabled_town_under_construction: triangles 8934 <= 15000"
+    },
+    {
+      "ok": true,
+      "msg": "house_gabled_town_under_construction: one shared material (1)"
+    },
+    {
+      "ok": true,
+      "msg": "house_gabled_town_under_construction: one mesh / one primitive (1/1)"
+    },
+    {
+      "ok": true,
+      "msg": "house_gabled_town_under_construction: roughness 0.8 in 0.68..0.85"
+    },
+    {
+      "ok": true,
+      "msg": "house_gabled_town_under_construction: texture-free vertex-colour GLB"
+    },
+    {
+      "ok": true,
+      "msg": "house_gabled_town_under_construction: far LOD lighter (2866 < 8934)"
+    },
+    {
+      "ok": true,
+      "msg": "house_gabled_town_under_construction: LOD1 shares the single material"
+    },
+    {
+      "ok": true,
+      "msg": "house_gabled_town_under_construction: pivot at ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "house_gabled_town_under_construction: LOD1 grounded at same height (0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "house_gabled_town_under_construction: metadata triangle counts match GLBs (8934/2866)"
+    },
+    {
+      "ok": true,
+      "msg": "house_gabled_town_under_construction: metadata height 8.42 ~ bounds max y 8.42"
+    },
+    {
+      "ok": true,
+      "msg": "house_gabled_town_under_construction: metadata bounds match GLB bounds"
+    },
+    {
+      "ok": true,
+      "msg": "house_gabled_town_under_construction: scene exists res://assets/models/pairs/a1-homes/house_gabled_town/house_gabled_town_under_construction.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "house_gabled_town_under_construction: scene instances LOD0 + LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "house_gabled_town_under_construction: scene LOD1 starts at 45 m"
+    },
+    {
+      "ok": true,
+      "msg": "house_gabled_town_under_construction: scene has 8 box colliders (metadata 8)"
+    },
+    {
+      "ok": true,
+      "msg": "house_gabled_town_under_construction: metadata colliders well formed (8)"
+    },
+    {
+      "ok": true,
+      "msg": "house_gabled_town_under_construction: door opening x -0.58..0.58 at z=5 is walkable (no collider overlaps)"
+    },
+    {
+      "ok": true,
+      "msg": "house_gabled_town_under_construction: layer-1 intermediates present"
+    },
+    {
+      "ok": true,
+      "msg": "house_gabled_town_under_construction: Godot .import sidecars present for both LOD GLBs"
+    },
+    {
+      "ok": true,
+      "msg": "house_gabled_town_intact_lod0: verify-glb vcol contract (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "house_gabled_town_intact_lod1: verify-glb vcol contract (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "house_gabled_town_intact: triangles 14885 <= 15000"
+    },
+    {
+      "ok": true,
+      "msg": "house_gabled_town_intact: one shared material (1)"
+    },
+    {
+      "ok": true,
+      "msg": "house_gabled_town_intact: one mesh / one primitive (1/1)"
+    },
+    {
+      "ok": true,
+      "msg": "house_gabled_town_intact: roughness 0.8 in 0.68..0.85"
+    },
+    {
+      "ok": true,
+      "msg": "house_gabled_town_intact: texture-free vertex-colour GLB"
+    },
+    {
+      "ok": true,
+      "msg": "house_gabled_town_intact: far LOD lighter (7587 < 14885)"
+    },
+    {
+      "ok": true,
+      "msg": "house_gabled_town_intact: LOD1 shares the single material"
+    },
+    {
+      "ok": true,
+      "msg": "house_gabled_town_intact: pivot at ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "house_gabled_town_intact: LOD1 grounded at same height (0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "house_gabled_town_intact: metadata triangle counts match GLBs (14885/7587)"
+    },
+    {
+      "ok": true,
+      "msg": "house_gabled_town_intact: metadata height 9.33 ~ bounds max y 9.33"
+    },
+    {
+      "ok": true,
+      "msg": "house_gabled_town_intact: metadata bounds match GLB bounds"
+    },
+    {
+      "ok": true,
+      "msg": "house_gabled_town_intact: scene exists res://assets/models/pairs/a1-homes/house_gabled_town/house_gabled_town_intact.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "house_gabled_town_intact: scene instances LOD0 + LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "house_gabled_town_intact: scene LOD1 starts at 45 m"
+    },
+    {
+      "ok": true,
+      "msg": "house_gabled_town_intact: scene has 5 box colliders (metadata 5)"
+    },
+    {
+      "ok": true,
+      "msg": "house_gabled_town_intact: metadata colliders well formed (5)"
+    },
+    {
+      "ok": true,
+      "msg": "house_gabled_town_intact: door opening x -0.58..0.58 at z=5 is walkable (no collider overlaps)"
+    },
+    {
+      "ok": true,
+      "msg": "house_gabled_town_intact: layer-1 intermediates present"
+    },
+    {
+      "ok": true,
+      "msg": "house_gabled_town_intact: Godot .import sidecars present for both LOD GLBs"
+    },
+    {
+      "ok": true,
+      "msg": "house_gabled_town_damaged_lod0: verify-glb vcol contract (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "house_gabled_town_damaged_lod1: verify-glb vcol contract (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "house_gabled_town_damaged: triangles 14478 <= 15000"
+    },
+    {
+      "ok": true,
+      "msg": "house_gabled_town_damaged: one shared material (1)"
+    },
+    {
+      "ok": true,
+      "msg": "house_gabled_town_damaged: one mesh / one primitive (1/1)"
+    },
+    {
+      "ok": true,
+      "msg": "house_gabled_town_damaged: roughness 0.8 in 0.68..0.85"
+    },
+    {
+      "ok": true,
+      "msg": "house_gabled_town_damaged: texture-free vertex-colour GLB"
+    },
+    {
+      "ok": true,
+      "msg": "house_gabled_town_damaged: far LOD lighter (8622 < 14478)"
+    },
+    {
+      "ok": true,
+      "msg": "house_gabled_town_damaged: LOD1 shares the single material"
+    },
+    {
+      "ok": true,
+      "msg": "house_gabled_town_damaged: pivot at ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "house_gabled_town_damaged: LOD1 grounded at same height (0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "house_gabled_town_damaged: metadata triangle counts match GLBs (14478/8622)"
+    },
+    {
+      "ok": true,
+      "msg": "house_gabled_town_damaged: metadata height 9.33 ~ bounds max y 9.33"
+    },
+    {
+      "ok": true,
+      "msg": "house_gabled_town_damaged: metadata bounds match GLB bounds"
+    },
+    {
+      "ok": true,
+      "msg": "house_gabled_town_damaged: scene exists res://assets/models/pairs/a1-homes/house_gabled_town/house_gabled_town_damaged.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "house_gabled_town_damaged: scene instances LOD0 + LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "house_gabled_town_damaged: scene LOD1 starts at 45 m"
+    },
+    {
+      "ok": true,
+      "msg": "house_gabled_town_damaged: scene has 7 box colliders (metadata 7)"
+    },
+    {
+      "ok": true,
+      "msg": "house_gabled_town_damaged: metadata colliders well formed (7)"
+    },
+    {
+      "ok": true,
+      "msg": "house_gabled_town_damaged: door opening x -0.58..0.58 at z=5 is walkable (no collider overlaps)"
+    },
+    {
+      "ok": true,
+      "msg": "house_gabled_town_damaged: layer-1 intermediates present"
+    },
+    {
+      "ok": true,
+      "msg": "house_gabled_town_damaged: Godot .import sidecars present for both LOD GLBs"
+    },
+    {
+      "ok": true,
+      "msg": "house_gabled_town_destroyed_lod0: verify-glb vcol contract (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "house_gabled_town_destroyed_lod1: verify-glb vcol contract (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "house_gabled_town_destroyed: triangles 8220 <= 15000"
+    },
+    {
+      "ok": true,
+      "msg": "house_gabled_town_destroyed: one shared material (1)"
+    },
+    {
+      "ok": true,
+      "msg": "house_gabled_town_destroyed: one mesh / one primitive (1/1)"
+    },
+    {
+      "ok": true,
+      "msg": "house_gabled_town_destroyed: roughness 0.8 in 0.68..0.85"
+    },
+    {
+      "ok": true,
+      "msg": "house_gabled_town_destroyed: texture-free vertex-colour GLB"
+    },
+    {
+      "ok": true,
+      "msg": "house_gabled_town_destroyed: far LOD lighter (2811 < 8220)"
+    },
+    {
+      "ok": true,
+      "msg": "house_gabled_town_destroyed: LOD1 shares the single material"
+    },
+    {
+      "ok": true,
+      "msg": "house_gabled_town_destroyed: pivot at ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "house_gabled_town_destroyed: LOD1 grounded at same height (0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "house_gabled_town_destroyed: metadata triangle counts match GLBs (8220/2811)"
+    },
+    {
+      "ok": true,
+      "msg": "house_gabled_town_destroyed: metadata height 4.36 ~ bounds max y 4.36"
+    },
+    {
+      "ok": true,
+      "msg": "house_gabled_town_destroyed: metadata bounds match GLB bounds"
+    },
+    {
+      "ok": true,
+      "msg": "house_gabled_town_destroyed: scene exists res://assets/models/pairs/a1-homes/house_gabled_town/house_gabled_town_destroyed.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "house_gabled_town_destroyed: scene instances LOD0 + LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "house_gabled_town_destroyed: scene LOD1 starts at 45 m"
+    },
+    {
+      "ok": true,
+      "msg": "house_gabled_town_destroyed: scene has 4 box colliders (metadata 4)"
+    },
+    {
+      "ok": true,
+      "msg": "house_gabled_town_destroyed: metadata colliders well formed (4)"
+    },
+    {
+      "ok": true,
+      "msg": "house_gabled_town_destroyed: layer-1 intermediates present"
+    },
+    {
+      "ok": true,
+      "msg": "house_gabled_town_destroyed: Godot .import sidecars present for both LOD GLBs"
+    },
+    {
+      "ok": true,
+      "msg": "house_gabled_town: four states share the footprint centre (max offset 0.65 m, rubble/clutter spill allowed)"
+    },
+    {
+      "ok": true,
+      "msg": "house_gabled_town: layer-1 metadata copy present"
+    }
+  ]
+}

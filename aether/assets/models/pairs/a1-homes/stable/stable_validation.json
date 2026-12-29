@@ -1,0 +1,507 @@
+{
+  "asset_id": "stable",
+  "ok": true,
+  "stats": {
+    "states": {
+      "under_construction": {
+        "triangles_lod0": 8670,
+        "triangles_lod1": 3682,
+        "materials": 1,
+        "roughness": [
+          0.8
+        ],
+        "primitives": 1,
+        "colliders": 7,
+        "height": 7.38,
+        "bounds_min": [
+          -6.829,
+          0,
+          -4.123
+        ],
+        "bounds_max": [
+          7.255,
+          7.381,
+          5.353
+        ],
+        "size": [
+          14.08,
+          7.38,
+          9.48
+        ],
+        "glb_lod0_kb": 1148.9,
+        "glb_lod1_kb": 246.7
+      },
+      "intact": {
+        "triangles_lod0": 14740,
+        "triangles_lod1": 9180,
+        "materials": 1,
+        "roughness": [
+          0.8
+        ],
+        "primitives": 1,
+        "colliders": 5,
+        "height": 8.64,
+        "bounds_min": [
+          -7.003,
+          0,
+          -4.125
+        ],
+        "bounds_max": [
+          7.768,
+          8.64,
+          4.602
+        ],
+        "size": [
+          14.77,
+          8.64,
+          8.73
+        ],
+        "glb_lod0_kb": 2134.2,
+        "glb_lod1_kb": 690
+      },
+      "damaged": {
+        "triangles_lod0": 14728,
+        "triangles_lod1": 9176,
+        "materials": 1,
+        "roughness": [
+          0.8
+        ],
+        "primitives": 1,
+        "colliders": 6,
+        "height": 8.64,
+        "bounds_min": [
+          -7.003,
+          0,
+          -4.125
+        ],
+        "bounds_max": [
+          7.377,
+          8.64,
+          4.422
+        ],
+        "size": [
+          14.38,
+          8.64,
+          8.55
+        ],
+        "glb_lod0_kb": 2130.6,
+        "glb_lod1_kb": 688.5
+      },
+      "destroyed": {
+        "triangles_lod0": 11170,
+        "triangles_lod1": 2338,
+        "materials": 1,
+        "roughness": [
+          0.8
+        ],
+        "primitives": 1,
+        "colliders": 4,
+        "height": 2.91,
+        "bounds_min": [
+          -6.667,
+          0,
+          -3.387
+        ],
+        "bounds_max": [
+          7.502,
+          2.91,
+          4.333
+        ],
+        "size": [
+          14.17,
+          2.91,
+          7.72
+        ],
+        "glb_lod0_kb": 1444.4,
+        "glb_lod1_kb": 144.1
+      }
+    },
+    "centre_spread_m": 0.413
+  },
+  "checks": [
+    {
+      "ok": true,
+      "msg": "stable: metadata id/kind"
+    },
+    {
+      "ok": true,
+      "msg": "stable: door_direction +Z"
+    },
+    {
+      "ok": true,
+      "msg": "stable: region_tag temperate_village"
+    },
+    {
+      "ok": true,
+      "msg": "stable: pivot documented"
+    },
+    {
+      "ok": true,
+      "msg": "stable: footprint in metadata"
+    },
+    {
+      "ok": true,
+      "msg": "stable: far-LOD distance 45 m"
+    },
+    {
+      "ok": true,
+      "msg": "stable: extra_doors recorded (0)"
+    },
+    {
+      "ok": true,
+      "msg": "stable_under_construction_lod0: verify-glb vcol contract (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "stable_under_construction_lod1: verify-glb vcol contract (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "stable_under_construction: triangles 8670 <= 15000"
+    },
+    {
+      "ok": true,
+      "msg": "stable_under_construction: one shared material (1)"
+    },
+    {
+      "ok": true,
+      "msg": "stable_under_construction: one mesh / one primitive (1/1)"
+    },
+    {
+      "ok": true,
+      "msg": "stable_under_construction: roughness 0.8 in 0.68..0.85"
+    },
+    {
+      "ok": true,
+      "msg": "stable_under_construction: texture-free vertex-colour GLB"
+    },
+    {
+      "ok": true,
+      "msg": "stable_under_construction: far LOD lighter (3682 < 8670)"
+    },
+    {
+      "ok": true,
+      "msg": "stable_under_construction: LOD1 shares the single material"
+    },
+    {
+      "ok": true,
+      "msg": "stable_under_construction: pivot at ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "stable_under_construction: LOD1 grounded at same height (0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "stable_under_construction: metadata triangle counts match GLBs (8670/3682)"
+    },
+    {
+      "ok": true,
+      "msg": "stable_under_construction: metadata height 7.38 ~ bounds max y 7.38"
+    },
+    {
+      "ok": true,
+      "msg": "stable_under_construction: metadata bounds match GLB bounds"
+    },
+    {
+      "ok": true,
+      "msg": "stable_under_construction: scene exists res://assets/models/pairs/a1-homes/stable/stable_under_construction.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "stable_under_construction: scene instances LOD0 + LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "stable_under_construction: scene LOD1 starts at 45 m"
+    },
+    {
+      "ok": true,
+      "msg": "stable_under_construction: scene has 7 box colliders (metadata 7)"
+    },
+    {
+      "ok": true,
+      "msg": "stable_under_construction: metadata colliders well formed (7)"
+    },
+    {
+      "ok": true,
+      "msg": "stable_under_construction: door opening x -0.6..0.6 at z=3 is walkable (no collider overlaps)"
+    },
+    {
+      "ok": true,
+      "msg": "stable_under_construction: layer-1 intermediates present"
+    },
+    {
+      "ok": true,
+      "msg": "stable_under_construction: Godot .import sidecars present for both LOD GLBs"
+    },
+    {
+      "ok": true,
+      "msg": "stable_intact_lod0: verify-glb vcol contract (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "stable_intact_lod1: verify-glb vcol contract (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "stable_intact: triangles 14740 <= 15000"
+    },
+    {
+      "ok": true,
+      "msg": "stable_intact: one shared material (1)"
+    },
+    {
+      "ok": true,
+      "msg": "stable_intact: one mesh / one primitive (1/1)"
+    },
+    {
+      "ok": true,
+      "msg": "stable_intact: roughness 0.8 in 0.68..0.85"
+    },
+    {
+      "ok": true,
+      "msg": "stable_intact: texture-free vertex-colour GLB"
+    },
+    {
+      "ok": true,
+      "msg": "stable_intact: far LOD lighter (9180 < 14740)"
+    },
+    {
+      "ok": true,
+      "msg": "stable_intact: LOD1 shares the single material"
+    },
+    {
+      "ok": true,
+      "msg": "stable_intact: pivot at ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "stable_intact: LOD1 grounded at same height (0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "stable_intact: metadata triangle counts match GLBs (14740/9180)"
+    },
+    {
+      "ok": true,
+      "msg": "stable_intact: metadata height 8.64 ~ bounds max y 8.64"
+    },
+    {
+      "ok": true,
+      "msg": "stable_intact: metadata bounds match GLB bounds"
+    },
+    {
+      "ok": true,
+      "msg": "stable_intact: scene exists res://assets/models/pairs/a1-homes/stable/stable_intact.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "stable_intact: scene instances LOD0 + LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "stable_intact: scene LOD1 starts at 45 m"
+    },
+    {
+      "ok": true,
+      "msg": "stable_intact: scene has 5 box colliders (metadata 5)"
+    },
+    {
+      "ok": true,
+      "msg": "stable_intact: metadata colliders well formed (5)"
+    },
+    {
+      "ok": true,
+      "msg": "stable_intact: door opening x -0.6..0.6 at z=3 is walkable (no collider overlaps)"
+    },
+    {
+      "ok": true,
+      "msg": "stable_intact: layer-1 intermediates present"
+    },
+    {
+      "ok": true,
+      "msg": "stable_intact: Godot .import sidecars present for both LOD GLBs"
+    },
+    {
+      "ok": true,
+      "msg": "stable_damaged_lod0: verify-glb vcol contract (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "stable_damaged_lod1: verify-glb vcol contract (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "stable_damaged: triangles 14728 <= 15000"
+    },
+    {
+      "ok": true,
+      "msg": "stable_damaged: one shared material (1)"
+    },
+    {
+      "ok": true,
+      "msg": "stable_damaged: one mesh / one primitive (1/1)"
+    },
+    {
+      "ok": true,
+      "msg": "stable_damaged: roughness 0.8 in 0.68..0.85"
+    },
+    {
+      "ok": true,
+      "msg": "stable_damaged: texture-free vertex-colour GLB"
+    },
+    {
+      "ok": true,
+      "msg": "stable_damaged: far LOD lighter (9176 < 14728)"
+    },
+    {
+      "ok": true,
+      "msg": "stable_damaged: LOD1 shares the single material"
+    },
+    {
+      "ok": true,
+      "msg": "stable_damaged: pivot at ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "stable_damaged: LOD1 grounded at same height (0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "stable_damaged: metadata triangle counts match GLBs (14728/9176)"
+    },
+    {
+      "ok": true,
+      "msg": "stable_damaged: metadata height 8.64 ~ bounds max y 8.64"
+    },
+    {
+      "ok": true,
+      "msg": "stable_damaged: metadata bounds match GLB bounds"
+    },
+    {
+      "ok": true,
+      "msg": "stable_damaged: scene exists res://assets/models/pairs/a1-homes/stable/stable_damaged.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "stable_damaged: scene instances LOD0 + LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "stable_damaged: scene LOD1 starts at 45 m"
+    },
+    {
+      "ok": true,
+      "msg": "stable_damaged: scene has 6 box colliders (metadata 6)"
+    },
+    {
+      "ok": true,
+      "msg": "stable_damaged: metadata colliders well formed (6)"
+    },
+    {
+      "ok": true,
+      "msg": "stable_damaged: door opening x -0.6..0.6 at z=3 is walkable (no collider overlaps)"
+    },
+    {
+      "ok": true,
+      "msg": "stable_damaged: layer-1 intermediates present"
+    },
+    {
+      "ok": true,
+      "msg": "stable_damaged: Godot .import sidecars present for both LOD GLBs"
+    },
+    {
+      "ok": true,
+      "msg": "stable_destroyed_lod0: verify-glb vcol contract (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "stable_destroyed_lod1: verify-glb vcol contract (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "stable_destroyed: triangles 11170 <= 15000"
+    },
+    {
+      "ok": true,
+      "msg": "stable_destroyed: one shared material (1)"
+    },
+    {
+      "ok": true,
+      "msg": "stable_destroyed: one mesh / one primitive (1/1)"
+    },
+    {
+      "ok": true,
+      "msg": "stable_destroyed: roughness 0.8 in 0.68..0.85"
+    },
+    {
+      "ok": true,
+      "msg": "stable_destroyed: texture-free vertex-colour GLB"
+    },
+    {
+      "ok": true,
+      "msg": "stable_destroyed: far LOD lighter (2338 < 11170)"
+    },
+    {
+      "ok": true,
+      "msg": "stable_destroyed: LOD1 shares the single material"
+    },
+    {
+      "ok": true,
+      "msg": "stable_destroyed: pivot at ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "stable_destroyed: LOD1 grounded at same height (0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "stable_destroyed: metadata triangle counts match GLBs (11170/2338)"
+    },
+    {
+      "ok": true,
+      "msg": "stable_destroyed: metadata height 2.91 ~ bounds max y 2.91"
+    },
+    {
+      "ok": true,
+      "msg": "stable_destroyed: metadata bounds match GLB bounds"
+    },
+    {
+      "ok": true,
+      "msg": "stable_destroyed: scene exists res://assets/models/pairs/a1-homes/stable/stable_destroyed.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "stable_destroyed: scene instances LOD0 + LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "stable_destroyed: scene LOD1 starts at 45 m"
+    },
+    {
+      "ok": true,
+      "msg": "stable_destroyed: scene has 4 box colliders (metadata 4)"
+    },
+    {
+      "ok": true,
+      "msg": "stable_destroyed: metadata colliders well formed (4)"
+    },
+    {
+      "ok": true,
+      "msg": "stable_destroyed: layer-1 intermediates present"
+    },
+    {
+      "ok": true,
+      "msg": "stable_destroyed: Godot .import sidecars present for both LOD GLBs"
+    },
+    {
+      "ok": true,
+      "msg": "stable: four states share the footprint centre (max offset 0.41 m, rubble/clutter spill allowed)"
+    },
+    {
+      "ok": true,
+      "msg": "stable: layer-1 metadata copy present"
+    }
+  ]
+}

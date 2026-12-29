@@ -1,0 +1,507 @@
+{
+  "asset_id": "bathhouse",
+  "ok": true,
+  "stats": {
+    "states": {
+      "under_construction": {
+        "triangles_lod0": 8426,
+        "triangles_lod1": 2934,
+        "materials": 1,
+        "roughness": [
+          0.8
+        ],
+        "primitives": 1,
+        "colliders": 7,
+        "height": 9.36,
+        "bounds_min": [
+          -5.778,
+          0,
+          -5
+        ],
+        "bounds_max": [
+          5.734,
+          9.365,
+          5.352
+        ],
+        "size": [
+          11.51,
+          9.36,
+          10.35
+        ],
+        "glb_lod0_kb": 1153.1,
+        "glb_lod1_kb": 207.6
+      },
+      "intact": {
+        "triangles_lod0": 14208,
+        "triangles_lod1": 6906,
+        "materials": 1,
+        "roughness": [
+          0.8
+        ],
+        "primitives": 1,
+        "colliders": 5,
+        "height": 10.84,
+        "bounds_min": [
+          -5.817,
+          0,
+          -5.22
+        ],
+        "bounds_max": [
+          5.56,
+          10.84,
+          5.247
+        ],
+        "size": [
+          11.38,
+          10.84,
+          10.47
+        ],
+        "glb_lod0_kb": 2106.9,
+        "glb_lod1_kb": 531.3
+      },
+      "damaged": {
+        "triangles_lod0": 13647,
+        "triangles_lod1": 6897,
+        "materials": 1,
+        "roughness": [
+          0.8
+        ],
+        "primitives": 1,
+        "colliders": 7,
+        "height": 10.83,
+        "bounds_min": [
+          -4.976,
+          0,
+          -5.22
+        ],
+        "bounds_max": [
+          5.703,
+          10.826,
+          5.247
+        ],
+        "size": [
+          10.68,
+          10.83,
+          10.47
+        ],
+        "glb_lod0_kb": 2029.3,
+        "glb_lod1_kb": 529
+      },
+      "destroyed": {
+        "triangles_lod0": 11077,
+        "triangles_lod1": 1798,
+        "materials": 1,
+        "roughness": [
+          0.8
+        ],
+        "primitives": 1,
+        "colliders": 5,
+        "height": 3.02,
+        "bounds_min": [
+          -5.39,
+          0,
+          -4.753
+        ],
+        "bounds_max": [
+          5.63,
+          3.018,
+          5.108
+        ],
+        "size": [
+          11.02,
+          3.02,
+          9.86
+        ],
+        "glb_lod0_kb": 1438.8,
+        "glb_lod1_kb": 110.3
+      }
+    },
+    "centre_spread_m": 0.492
+  },
+  "checks": [
+    {
+      "ok": true,
+      "msg": "bathhouse: metadata id/kind"
+    },
+    {
+      "ok": true,
+      "msg": "bathhouse: door_direction +Z"
+    },
+    {
+      "ok": true,
+      "msg": "bathhouse: region_tag temperate_town"
+    },
+    {
+      "ok": true,
+      "msg": "bathhouse: pivot documented"
+    },
+    {
+      "ok": true,
+      "msg": "bathhouse: footprint in metadata"
+    },
+    {
+      "ok": true,
+      "msg": "bathhouse: far-LOD distance 45 m"
+    },
+    {
+      "ok": true,
+      "msg": "bathhouse: extra_doors recorded (0)"
+    },
+    {
+      "ok": true,
+      "msg": "bathhouse_under_construction_lod0: verify-glb vcol contract (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "bathhouse_under_construction_lod1: verify-glb vcol contract (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "bathhouse_under_construction: triangles 8426 <= 15000"
+    },
+    {
+      "ok": true,
+      "msg": "bathhouse_under_construction: one shared material (1)"
+    },
+    {
+      "ok": true,
+      "msg": "bathhouse_under_construction: one mesh / one primitive (1/1)"
+    },
+    {
+      "ok": true,
+      "msg": "bathhouse_under_construction: roughness 0.8 in 0.68..0.85"
+    },
+    {
+      "ok": true,
+      "msg": "bathhouse_under_construction: texture-free vertex-colour GLB"
+    },
+    {
+      "ok": true,
+      "msg": "bathhouse_under_construction: far LOD lighter (2934 < 8426)"
+    },
+    {
+      "ok": true,
+      "msg": "bathhouse_under_construction: LOD1 shares the single material"
+    },
+    {
+      "ok": true,
+      "msg": "bathhouse_under_construction: pivot at ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "bathhouse_under_construction: LOD1 grounded at same height (0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "bathhouse_under_construction: metadata triangle counts match GLBs (8426/2934)"
+    },
+    {
+      "ok": true,
+      "msg": "bathhouse_under_construction: metadata height 9.37 ~ bounds max y 9.36"
+    },
+    {
+      "ok": true,
+      "msg": "bathhouse_under_construction: metadata bounds match GLB bounds"
+    },
+    {
+      "ok": true,
+      "msg": "bathhouse_under_construction: scene exists res://assets/models/pairs/a1-homes/bathhouse/bathhouse_under_construction.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "bathhouse_under_construction: scene instances LOD0 + LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "bathhouse_under_construction: scene LOD1 starts at 45 m"
+    },
+    {
+      "ok": true,
+      "msg": "bathhouse_under_construction: scene has 7 box colliders (metadata 7)"
+    },
+    {
+      "ok": true,
+      "msg": "bathhouse_under_construction: metadata colliders well formed (7)"
+    },
+    {
+      "ok": true,
+      "msg": "bathhouse_under_construction: door opening x -0.66..0.66 at z=3.5 is walkable (no collider overlaps)"
+    },
+    {
+      "ok": true,
+      "msg": "bathhouse_under_construction: layer-1 intermediates present"
+    },
+    {
+      "ok": true,
+      "msg": "bathhouse_under_construction: Godot .import sidecars present for both LOD GLBs"
+    },
+    {
+      "ok": true,
+      "msg": "bathhouse_intact_lod0: verify-glb vcol contract (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "bathhouse_intact_lod1: verify-glb vcol contract (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "bathhouse_intact: triangles 14208 <= 15000"
+    },
+    {
+      "ok": true,
+      "msg": "bathhouse_intact: one shared material (1)"
+    },
+    {
+      "ok": true,
+      "msg": "bathhouse_intact: one mesh / one primitive (1/1)"
+    },
+    {
+      "ok": true,
+      "msg": "bathhouse_intact: roughness 0.8 in 0.68..0.85"
+    },
+    {
+      "ok": true,
+      "msg": "bathhouse_intact: texture-free vertex-colour GLB"
+    },
+    {
+      "ok": true,
+      "msg": "bathhouse_intact: far LOD lighter (6906 < 14208)"
+    },
+    {
+      "ok": true,
+      "msg": "bathhouse_intact: LOD1 shares the single material"
+    },
+    {
+      "ok": true,
+      "msg": "bathhouse_intact: pivot at ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "bathhouse_intact: LOD1 grounded at same height (0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "bathhouse_intact: metadata triangle counts match GLBs (14208/6906)"
+    },
+    {
+      "ok": true,
+      "msg": "bathhouse_intact: metadata height 10.84 ~ bounds max y 10.84"
+    },
+    {
+      "ok": true,
+      "msg": "bathhouse_intact: metadata bounds match GLB bounds"
+    },
+    {
+      "ok": true,
+      "msg": "bathhouse_intact: scene exists res://assets/models/pairs/a1-homes/bathhouse/bathhouse_intact.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "bathhouse_intact: scene instances LOD0 + LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "bathhouse_intact: scene LOD1 starts at 45 m"
+    },
+    {
+      "ok": true,
+      "msg": "bathhouse_intact: scene has 5 box colliders (metadata 5)"
+    },
+    {
+      "ok": true,
+      "msg": "bathhouse_intact: metadata colliders well formed (5)"
+    },
+    {
+      "ok": true,
+      "msg": "bathhouse_intact: door opening x -0.66..0.66 at z=3.5 is walkable (no collider overlaps)"
+    },
+    {
+      "ok": true,
+      "msg": "bathhouse_intact: layer-1 intermediates present"
+    },
+    {
+      "ok": true,
+      "msg": "bathhouse_intact: Godot .import sidecars present for both LOD GLBs"
+    },
+    {
+      "ok": true,
+      "msg": "bathhouse_damaged_lod0: verify-glb vcol contract (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "bathhouse_damaged_lod1: verify-glb vcol contract (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "bathhouse_damaged: triangles 13647 <= 15000"
+    },
+    {
+      "ok": true,
+      "msg": "bathhouse_damaged: one shared material (1)"
+    },
+    {
+      "ok": true,
+      "msg": "bathhouse_damaged: one mesh / one primitive (1/1)"
+    },
+    {
+      "ok": true,
+      "msg": "bathhouse_damaged: roughness 0.8 in 0.68..0.85"
+    },
+    {
+      "ok": true,
+      "msg": "bathhouse_damaged: texture-free vertex-colour GLB"
+    },
+    {
+      "ok": true,
+      "msg": "bathhouse_damaged: far LOD lighter (6897 < 13647)"
+    },
+    {
+      "ok": true,
+      "msg": "bathhouse_damaged: LOD1 shares the single material"
+    },
+    {
+      "ok": true,
+      "msg": "bathhouse_damaged: pivot at ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "bathhouse_damaged: LOD1 grounded at same height (0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "bathhouse_damaged: metadata triangle counts match GLBs (13647/6897)"
+    },
+    {
+      "ok": true,
+      "msg": "bathhouse_damaged: metadata height 10.83 ~ bounds max y 10.83"
+    },
+    {
+      "ok": true,
+      "msg": "bathhouse_damaged: metadata bounds match GLB bounds"
+    },
+    {
+      "ok": true,
+      "msg": "bathhouse_damaged: scene exists res://assets/models/pairs/a1-homes/bathhouse/bathhouse_damaged.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "bathhouse_damaged: scene instances LOD0 + LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "bathhouse_damaged: scene LOD1 starts at 45 m"
+    },
+    {
+      "ok": true,
+      "msg": "bathhouse_damaged: scene has 7 box colliders (metadata 7)"
+    },
+    {
+      "ok": true,
+      "msg": "bathhouse_damaged: metadata colliders well formed (7)"
+    },
+    {
+      "ok": true,
+      "msg": "bathhouse_damaged: door opening x -0.66..0.66 at z=3.5 is walkable (no collider overlaps)"
+    },
+    {
+      "ok": true,
+      "msg": "bathhouse_damaged: layer-1 intermediates present"
+    },
+    {
+      "ok": true,
+      "msg": "bathhouse_damaged: Godot .import sidecars present for both LOD GLBs"
+    },
+    {
+      "ok": true,
+      "msg": "bathhouse_destroyed_lod0: verify-glb vcol contract (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "bathhouse_destroyed_lod1: verify-glb vcol contract (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "bathhouse_destroyed: triangles 11077 <= 15000"
+    },
+    {
+      "ok": true,
+      "msg": "bathhouse_destroyed: one shared material (1)"
+    },
+    {
+      "ok": true,
+      "msg": "bathhouse_destroyed: one mesh / one primitive (1/1)"
+    },
+    {
+      "ok": true,
+      "msg": "bathhouse_destroyed: roughness 0.8 in 0.68..0.85"
+    },
+    {
+      "ok": true,
+      "msg": "bathhouse_destroyed: texture-free vertex-colour GLB"
+    },
+    {
+      "ok": true,
+      "msg": "bathhouse_destroyed: far LOD lighter (1798 < 11077)"
+    },
+    {
+      "ok": true,
+      "msg": "bathhouse_destroyed: LOD1 shares the single material"
+    },
+    {
+      "ok": true,
+      "msg": "bathhouse_destroyed: pivot at ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "bathhouse_destroyed: LOD1 grounded at same height (0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "bathhouse_destroyed: metadata triangle counts match GLBs (11077/1798)"
+    },
+    {
+      "ok": true,
+      "msg": "bathhouse_destroyed: metadata height 3.02 ~ bounds max y 3.02"
+    },
+    {
+      "ok": true,
+      "msg": "bathhouse_destroyed: metadata bounds match GLB bounds"
+    },
+    {
+      "ok": true,
+      "msg": "bathhouse_destroyed: scene exists res://assets/models/pairs/a1-homes/bathhouse/bathhouse_destroyed.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "bathhouse_destroyed: scene instances LOD0 + LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "bathhouse_destroyed: scene LOD1 starts at 45 m"
+    },
+    {
+      "ok": true,
+      "msg": "bathhouse_destroyed: scene has 5 box colliders (metadata 5)"
+    },
+    {
+      "ok": true,
+      "msg": "bathhouse_destroyed: metadata colliders well formed (5)"
+    },
+    {
+      "ok": true,
+      "msg": "bathhouse_destroyed: layer-1 intermediates present"
+    },
+    {
+      "ok": true,
+      "msg": "bathhouse_destroyed: Godot .import sidecars present for both LOD GLBs"
+    },
+    {
+      "ok": true,
+      "msg": "bathhouse: four states share the footprint centre (max offset 0.49 m, rubble/clutter spill allowed)"
+    },
+    {
+      "ok": true,
+      "msg": "bathhouse: layer-1 metadata copy present"
+    }
+  ]
+}
