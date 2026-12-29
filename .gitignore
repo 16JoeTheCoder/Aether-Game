@@ -46,3 +46,7 @@ aether/fire_rain/
 
 # Pass 1A scratch files
 assets/tools/asset-pipeline/_p1a_tmp/
+
+# Asset Viewer local review state + scratch render checks
+/asset-viewer-state.json
+/renders_check/
