@@ -1,0 +1,21 @@
+{
+  "id": "lair_archon_mirror_shard",
+  "size_m": [
+    1.87,
+    3.17,
+    1.23
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 1700,
+  "tris_lod1": 848,
+  "wave": 1,
+  "lane": "W1-G",
+  "boss": "RIFT_ARCHON",
+  "theme": "lair",
+  "aether_use": "Rift-Archon leaning mirror shard: a cracked three-facet pale slab in a brass frame rising from a jagged stone base with support shards.",
+  "tags": [
+    "lair",
+    "archon"
+  ]
+}

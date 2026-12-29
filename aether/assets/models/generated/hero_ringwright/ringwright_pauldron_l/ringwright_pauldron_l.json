@@ -1,0 +1,26 @@
+{
+  "id": "ringwright_pauldron_l",
+  "size_m": [
+    0.43,
+    0.32,
+    0.39
+  ],
+  "place": "wearable",
+  "solid": false,
+  "tris_lod0": 1396,
+  "tris_lod1": 508,
+  "attach_bone": "upperarm_l",
+  "attach_offset_m": [
+    0,
+    0.06,
+    0
+  ],
+  "socket_role": "pauldron_l",
+  "wave": 1,
+  "lane": "W1-A",
+  "aether_use": "Ringwright left shoulder pauldron with three layered plates, linen under-pad, brass crest and teal enamel stripes.",
+  "tags": [
+    "hero_gear",
+    "ringwright"
+  ]
+}

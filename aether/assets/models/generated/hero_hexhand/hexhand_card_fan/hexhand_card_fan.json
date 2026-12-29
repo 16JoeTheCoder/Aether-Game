@@ -1,0 +1,26 @@
+{
+  "id": "hexhand_card_fan",
+  "size_m": [
+    0.57,
+    0.43,
+    0.07
+  ],
+  "place": "wearable",
+  "solid": false,
+  "tris_lod0": 1304,
+  "tris_lod1": 620,
+  "attach_bone": "hand_l",
+  "attach_offset_m": [
+    0,
+    0.06,
+    -0.03
+  ],
+  "socket_role": "card_fan",
+  "wave": 1,
+  "lane": "W1-C",
+  "aether_use": "Five chunky hex-cards fanned from a brass grip hub in Hexhand's left hand.",
+  "tags": [
+    "hero_gear",
+    "hexhand"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "id": "hexhand_card",
+  "size_m": [
+    0.16,
+    0.22,
+    0.03
+  ],
+  "place": "wearable",
+  "solid": false,
+  "tris_lod0": 556,
+  "tris_lod1": 212,
+  "attach_bone": "hand_r",
+  "attach_offset_m": [
+    0,
+    0.06,
+    -0.02
+  ],
+  "socket_role": "card",
+  "wave": 1,
+  "lane": "W1-C",
+  "aether_use": "Single thick duelist card with brass rim, linen rune face and magenta hex back held in Hexhand's right hand.",
+  "tags": [
+    "hero_gear",
+    "hexhand"
+  ]
+}

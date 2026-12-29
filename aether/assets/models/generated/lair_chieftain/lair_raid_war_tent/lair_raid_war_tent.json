@@ -1,0 +1,21 @@
+{
+  "id": "lair_raid_war_tent",
+  "size_m": [
+    5.33,
+    3.81,
+    4.79
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 3364,
+  "tris_lod1": 1416,
+  "wave": 1,
+  "lane": "W1-J",
+  "boss": "SIEGE_CHIEFTAIN",
+  "theme": "lair",
+  "tags": [
+    "lair",
+    "raid"
+  ],
+  "aether_use": "Siege Chieftain raid camp: open-front hide war tent with tusks and war-paint zigzag."
+}

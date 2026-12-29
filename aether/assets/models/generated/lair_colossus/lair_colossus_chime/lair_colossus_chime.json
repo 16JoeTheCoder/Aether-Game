@@ -1,0 +1,22 @@
+{
+  "id": "lair_colossus_chime",
+  "size_m": [
+    2.77,
+    3.81,
+    1.92
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 2952,
+  "tris_lod1": 1676,
+  "wave": 1,
+  "lane": "W1-H",
+  "boss": "ASHEN_COLOSSUS",
+  "theme": "lair",
+  "tags": [
+    "lair",
+    "colossus"
+  ],
+  "aether_use": "Cracked bronze lair bell hanging in a timber and iron frame with ember glow in its fracture and clapper and a linen rag tied to one post.",
+  "emissive_slot": true
+}

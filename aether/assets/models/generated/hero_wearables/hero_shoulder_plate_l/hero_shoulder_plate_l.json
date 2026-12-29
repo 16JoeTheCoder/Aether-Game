@@ -1,0 +1,26 @@
+{
+  "id": "hero_shoulder_plate_l",
+  "size_m": [
+    0.45,
+    0.3,
+    0.44
+  ],
+  "place": "wearable",
+  "solid": false,
+  "tris_lod0": 804,
+  "tris_lod1": 312,
+  "attach_bone": "upperarm_l",
+  "attach_offset_m": [
+    0,
+    0.06,
+    0
+  ],
+  "socket_role": "shoulder_plate_l",
+  "wave": 1,
+  "lane": "W1-D",
+  "aether_use": "Left shoulder pauldron of overlapping teal-gray plates with brass trim, linen pad edge, rivets, orange chevron patch and a chipped outer corner.",
+  "tags": [
+    "hero_gear",
+    "shared"
+  ]
+}

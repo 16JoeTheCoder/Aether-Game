@@ -1,0 +1,26 @@
+{
+  "id": "hero_utility_belt",
+  "size_m": [
+    0.53,
+    0.19,
+    0.46
+  ],
+  "place": "wearable",
+  "solid": false,
+  "tris_lod0": 1488,
+  "tris_lod1": 588,
+  "attach_bone": "pelvis",
+  "attach_offset_m": [
+    0,
+    0,
+    0
+  ],
+  "socket_role": "utility_belt",
+  "wave": 1,
+  "lane": "W1-D",
+  "aether_use": "Waist utility belt with thick linen band, brass hex buckle, three flap pouches, a tool loop and a coiled rope on the hip.",
+  "tags": [
+    "hero_gear",
+    "shared"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "id": "hero_boot_greave_r",
+  "size_m": [
+    0.24,
+    0.42,
+    0.27
+  ],
+  "place": "wearable",
+  "solid": false,
+  "tris_lod0": 1040,
+  "tris_lod1": 428,
+  "aether_use": "Right shin greave: mirrored teal-gray shell with brass knee cap, three thinner linen straps with buckles and an orange toe stripe.",
+  "tags": [
+    "hero_gear",
+    "shared"
+  ],
+  "attach_bone": "calf_r",
+  "attach_offset_m": [
+    0,
+    0.14,
+    0.02
+  ],
+  "socket_role": "greave_r",
+  "wave": 1,
+  "lane": "W1-E"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "trophy_imp_crown",
+  "size_m": [
+    0.92,
+    0.87,
+    0.79
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 1416,
+  "tris_lod1": 770,
+  "wave": 1,
+  "lane": "W1-K",
+  "boss": "IMP_SWARM_CAPTAIN",
+  "theme": "lair",
+  "aether_use": "The Imp Swarm Captain loot trophy: a dented oversized 3-point brass crown with a bent point, red felt band and patch plate, tilted on a riveted scrap chest with rope handle, latch and spilling coins.",
+  "tags": [
+    "lair",
+    "imp"
+  ]
+}

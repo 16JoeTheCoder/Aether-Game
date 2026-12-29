@@ -1,0 +1,21 @@
+{
+  "id": "trophy_dino_tooth",
+  "size_m": [
+    0.72,
+    1.29,
+    0.61
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 1276,
+  "tris_lod1": 564,
+  "wave": 1,
+  "lane": "W1-M",
+  "tags": [
+    "lair",
+    "dino"
+  ],
+  "boss": "DINO_TYRANT",
+  "theme": "lair",
+  "aether_use": "Curved dinosaur fang trophy lashed with rope to two timber posts on a stone plinth."
+}

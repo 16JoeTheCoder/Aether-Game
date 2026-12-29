@@ -1,0 +1,27 @@
+{
+  "id": "hexhand_arcane_orb",
+  "size_m": [
+    0.17,
+    0.21,
+    0.17
+  ],
+  "place": "wearable",
+  "solid": false,
+  "tris_lod0": 824,
+  "tris_lod1": 412,
+  "attach_bone": "hand_l",
+  "attach_offset_m": [
+    0.05,
+    0.1,
+    -0.08
+  ],
+  "socket_role": "arcane_orb",
+  "wave": 1,
+  "lane": "W1-C",
+  "aether_use": "Six-ribbed brass cage orb with a faceted magenta core held as Hexhand's arcane focus.",
+  "tags": [
+    "hero_gear",
+    "hexhand"
+  ],
+  "emissive_slot": true
+}

@@ -1,0 +1,21 @@
+{
+  "id": "lair_raid_totem",
+  "size_m": [
+    1.73,
+    4.6,
+    1.49
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 2660,
+  "tris_lod1": 992,
+  "wave": 1,
+  "lane": "W1-J",
+  "boss": "SIEGE_CHIEFTAIN",
+  "theme": "lair",
+  "tags": [
+    "lair",
+    "raid"
+  ],
+  "aether_use": "Siege Chieftain raid camp: tusked carved totem pole with crown spikes and pictograms."
+}

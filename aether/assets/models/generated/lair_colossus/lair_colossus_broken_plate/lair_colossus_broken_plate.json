@@ -1,0 +1,21 @@
+{
+  "id": "lair_colossus_broken_plate",
+  "size_m": [
+    4.47,
+    2.35,
+    2.59
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 1932,
+  "tris_lod1": 1024,
+  "wave": 1,
+  "lane": "W1-H",
+  "boss": "ASHEN_COLOSSUS",
+  "theme": "lair",
+  "tags": [
+    "lair",
+    "colossus"
+  ],
+  "aether_use": "Half-buried curved Ashen Colossus hull plate rising from an ash mound with three fractured teeth, brass seam band and torn hinge stub."
+}

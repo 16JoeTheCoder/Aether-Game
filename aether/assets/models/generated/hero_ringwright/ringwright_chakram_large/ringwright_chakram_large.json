@@ -1,0 +1,27 @@
+{
+  "id": "ringwright_chakram_large",
+  "size_m": [
+    0.87,
+    0.92,
+    0.14
+  ],
+  "place": "wearable",
+  "solid": false,
+  "tris_lod0": 1640,
+  "tris_lod1": 708,
+  "attach_bone": "hand_r",
+  "attach_offset_m": [
+    0,
+    0.08,
+    -0.02
+  ],
+  "socket_role": "chakram_large",
+  "emissive_slot": true,
+  "wave": 1,
+  "lane": "W1-A",
+  "aether_use": "Ringwright's two-handed great crescent blade with a glowing ring-teal inlay arc.",
+  "tags": [
+    "hero_gear",
+    "ringwright"
+  ]
+}

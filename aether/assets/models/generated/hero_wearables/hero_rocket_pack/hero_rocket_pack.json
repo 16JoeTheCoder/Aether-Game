@@ -1,0 +1,27 @@
+{
+  "id": "hero_rocket_pack",
+  "size_m": [
+    0.55,
+    0.54,
+    0.3
+  ],
+  "place": "wearable",
+  "solid": false,
+  "tris_lod0": 1528,
+  "tris_lod1": 768,
+  "attach_bone": "spine_03",
+  "attach_offset_m": [
+    0,
+    0.1,
+    0.22
+  ],
+  "socket_role": "rocket_pack",
+  "wave": 1,
+  "lane": "W1-D",
+  "aether_use": "Twin-thruster backpack with teal-gray housing, brass bands, fat thruster pods, flared nozzles, linen heat-blanket patch, carry handle and wing-stub fins.",
+  "tags": [
+    "hero_gear",
+    "shared"
+  ],
+  "emissive_slot": true
+}

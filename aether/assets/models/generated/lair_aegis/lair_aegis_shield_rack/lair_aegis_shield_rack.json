@@ -1,0 +1,21 @@
+{
+  "id": "lair_aegis_shield_rack",
+  "size_m": [
+    2.6,
+    2.4,
+    1.07
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 3128,
+  "tris_lod1": 1258,
+  "aether_use": "Chained timber and iron rack holding three Aegis tower shields for the lair armory.",
+  "wave": 1,
+  "lane": "W1-L",
+  "boss": "AEGIS_TITAN",
+  "theme": "lair",
+  "tags": [
+    "lair",
+    "aegis"
+  ]
+}

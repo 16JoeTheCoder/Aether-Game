@@ -1,0 +1,19 @@
+{
+  "id": "boss_break_plate_b",
+  "size_m": [
+    1,
+    0.71,
+    0.87
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 972,
+  "tris_lod1": 372,
+  "aether_use": "Neutral boss break plate chunk: a 1.0 m layered armour slab with a bent teal ridge, brass rivet row, broken edge notches and an orange painted stripe.",
+  "tags": [
+    "boss_gear",
+    "break_plate"
+  ],
+  "wave": 1,
+  "lane": "W1-E"
+}

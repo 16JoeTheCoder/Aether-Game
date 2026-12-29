@@ -1,0 +1,26 @@
+{
+  "id": "rootcaller_stone_bracer",
+  "size_m": [
+    0.23,
+    0.29,
+    0.24
+  ],
+  "place": "wearable",
+  "solid": false,
+  "tris_lod0": 764,
+  "tris_lod1": 384,
+  "attach_bone": "lowerarm_l",
+  "attach_offset_m": [
+    0.06,
+    0.16,
+    0
+  ],
+  "socket_role": "bracer_l",
+  "wave": 1,
+  "lane": "W1-B",
+  "aether_use": "Rootcaller left forearm bracer: a chipped mossy stone slab bound by vine straps and two aged brass studs.",
+  "tags": [
+    "hero_gear",
+    "rootcaller"
+  ]
+}

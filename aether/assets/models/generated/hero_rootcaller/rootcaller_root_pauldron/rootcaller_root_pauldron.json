@@ -1,0 +1,26 @@
+{
+  "id": "rootcaller_root_pauldron",
+  "size_m": [
+    0.55,
+    0.52,
+    0.42
+  ],
+  "place": "wearable",
+  "solid": false,
+  "tris_lod0": 930,
+  "tris_lod1": 404,
+  "attach_bone": "upperarm_r",
+  "attach_offset_m": [
+    0,
+    0.06,
+    0
+  ],
+  "socket_role": "pauldron_r",
+  "wave": 1,
+  "lane": "W1-B",
+  "aether_use": "Rootcaller right shoulder pauldron: a root cage wrapped around a stone core with two carved antler prongs and a curling tendril.",
+  "tags": [
+    "hero_gear",
+    "rootcaller"
+  ]
+}

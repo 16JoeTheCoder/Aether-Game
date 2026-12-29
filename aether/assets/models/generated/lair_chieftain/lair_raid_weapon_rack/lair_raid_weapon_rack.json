@@ -1,0 +1,21 @@
+{
+  "id": "lair_raid_weapon_rack",
+  "size_m": [
+    2.28,
+    2.21,
+    0.84
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 2362,
+  "tris_lod1": 1268,
+  "wave": 1,
+  "lane": "W1-J",
+  "boss": "SIEGE_CHIEFTAIN",
+  "theme": "lair",
+  "tags": [
+    "lair",
+    "raid"
+  ],
+  "aether_use": "Siege Chieftain raid camp: A-frame weapon rack with spears, cleavers and a round shield."
+}

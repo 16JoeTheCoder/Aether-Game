@@ -1,0 +1,23 @@
+{
+  "id": "lair_hive_sac",
+  "size_m": [
+    1.47,
+    1.77,
+    1.37
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 1536,
+  "tris_lod1": 618,
+  "wave": 1,
+  "lane": "W1-F",
+  "boss": "HIVE_LORD",
+  "theme": "lair",
+  "aether_use": "Tripod-root pedestal holding a sagging egg sac veined with amber glow.",
+  "tags": [
+    "lair",
+    "hive",
+    "sac"
+  ],
+  "emissive_slot": true
+}

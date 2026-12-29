@@ -1,0 +1,26 @@
+{
+  "id": "hero_shoulder_plate_r",
+  "size_m": [
+    0.45,
+    0.32,
+    0.45
+  ],
+  "place": "wearable",
+  "solid": false,
+  "tris_lod0": 872,
+  "tris_lod1": 328,
+  "attach_bone": "upperarm_r",
+  "attach_offset_m": [
+    0,
+    0.06,
+    0
+  ],
+  "socket_role": "shoulder_plate_r",
+  "wave": 1,
+  "lane": "W1-D",
+  "aether_use": "Right shoulder pauldron with an asymmetric two-plate split, outer cap, brass trim, linen pad edge and orange painted stripe.",
+  "tags": [
+    "hero_gear",
+    "shared"
+  ]
+}

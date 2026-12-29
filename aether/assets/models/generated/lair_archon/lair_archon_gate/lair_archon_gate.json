@@ -1,0 +1,22 @@
+{
+  "id": "lair_archon_gate",
+  "size_m": [
+    5.08,
+    4.79,
+    1.86
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 2732,
+  "tris_lod1": 1352,
+  "wave": 1,
+  "lane": "W1-G",
+  "boss": "RIFT_ARCHON",
+  "theme": "lair",
+  "aether_use": "Rift-Archon lair ring gate: a carved stone-and-brass arch on stepped buttresses with cyan crystal inlays, framing the boss arena entrance.",
+  "tags": [
+    "lair",
+    "archon"
+  ],
+  "emissive_slot": true
+}

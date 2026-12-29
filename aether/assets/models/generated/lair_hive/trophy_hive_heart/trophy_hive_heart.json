@@ -1,0 +1,24 @@
+{
+  "id": "trophy_hive_heart",
+  "size_m": [
+    1.06,
+    1.21,
+    0.93
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 1680,
+  "tris_lod1": 656,
+  "wave": 1,
+  "lane": "W1-F",
+  "boss": "HIVE_LORD",
+  "theme": "lair",
+  "aether_use": "Hive Heart trophy: a glowing amber-magenta heart cradled in chitin ribs on a stone plinth.",
+  "tags": [
+    "lair",
+    "hive",
+    "trophy",
+    "heart"
+  ],
+  "emissive_slot": true
+}

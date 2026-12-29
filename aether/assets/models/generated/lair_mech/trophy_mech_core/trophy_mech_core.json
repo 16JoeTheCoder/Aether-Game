@@ -1,0 +1,22 @@
+{
+  "id": "trophy_mech_core",
+  "size_m": [
+    1.03,
+    1.44,
+    0.93
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 2116,
+  "tris_lod1": 1000,
+  "wave": 1,
+  "lane": "W1-N",
+  "boss": "MECH_OVERLORD",
+  "theme": "lair",
+  "tags": [
+    "lair",
+    "mech"
+  ],
+  "aether_use": "A Mech Overlord trophy: a glowing faceted red core caged in broken iron on a brass-plaque stone plinth.",
+  "emissive_slot": true
+}

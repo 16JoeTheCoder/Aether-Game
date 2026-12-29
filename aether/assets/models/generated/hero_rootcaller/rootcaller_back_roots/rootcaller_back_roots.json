@@ -1,0 +1,26 @@
+{
+  "id": "rootcaller_back_roots",
+  "size_m": [
+    0.72,
+    0.69,
+    0.28
+  ],
+  "place": "wearable",
+  "solid": false,
+  "tris_lod0": 918,
+  "tris_lod1": 512,
+  "attach_bone": "spine_03",
+  "attach_offset_m": [
+    0,
+    0.1,
+    0.2
+  ],
+  "socket_role": "back_roots",
+  "wave": 1,
+  "lane": "W1-B",
+  "aether_use": "Rootcaller bark backplate sprouting six thick curling roots, moss pads and small leaf sprouts.",
+  "tags": [
+    "hero_gear",
+    "rootcaller"
+  ]
+}

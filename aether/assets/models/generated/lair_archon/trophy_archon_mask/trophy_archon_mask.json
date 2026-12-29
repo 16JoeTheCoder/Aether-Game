@@ -1,0 +1,21 @@
+{
+  "id": "trophy_archon_mask",
+  "size_m": [
+    0.77,
+    1.12,
+    0.6
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 1320,
+  "tris_lod1": 600,
+  "wave": 1,
+  "lane": "W1-G",
+  "boss": "RIFT_ARCHON",
+  "theme": "lair",
+  "aether_use": "Rift-Archon trophy mask: an elongated cracked stone mask on a small stand, one eye broken away and repaired with brass strips, one cyan eye and a forehead rune.",
+  "tags": [
+    "lair",
+    "archon"
+  ]
+}

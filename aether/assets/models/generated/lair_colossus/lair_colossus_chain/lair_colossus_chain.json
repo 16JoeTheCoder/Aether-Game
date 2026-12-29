@@ -1,0 +1,21 @@
+{
+  "id": "lair_colossus_chain",
+  "size_m": [
+    6.62,
+    0.72,
+    1.76
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 1848,
+  "tris_lod1": 984,
+  "wave": 1,
+  "lane": "W1-H",
+  "boss": "ASHEN_COLOSSUS",
+  "theme": "lair",
+  "tags": [
+    "lair",
+    "colossus"
+  ],
+  "aether_use": "Broken seven-metre colossus chain lying in an S-curve between a snapped staple block and shackle eye for Ashen Colossus lair dressing."
+}

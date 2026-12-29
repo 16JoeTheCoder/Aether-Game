@@ -1,0 +1,19 @@
+{
+  "id": "boss_break_plate_c",
+  "size_m": [
+    1.39,
+    0.89,
+    1.19
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 1232,
+  "tris_lod1": 528,
+  "aether_use": "Neutral boss break plate chunk: a 1.4 m thick curved hull fragment with an inner rib strut, bolted brass seam, big fracture face, orange cog mark and base rubble.",
+  "tags": [
+    "boss_gear",
+    "break_plate"
+  ],
+  "wave": 1,
+  "lane": "W1-E"
+}

@@ -1,0 +1,22 @@
+{
+  "id": "lair_hive_pillar",
+  "size_m": [
+    1.4,
+    5.01,
+    1.38
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 2118,
+  "tris_lod1": 962,
+  "wave": 1,
+  "lane": "W1-F",
+  "boss": "HIVE_LORD",
+  "theme": "lair",
+  "aether_use": "Five-metre twisted chitin pillar with a flared root base and broken hollow crown.",
+  "tags": [
+    "lair",
+    "hive",
+    "pillar"
+  ]
+}

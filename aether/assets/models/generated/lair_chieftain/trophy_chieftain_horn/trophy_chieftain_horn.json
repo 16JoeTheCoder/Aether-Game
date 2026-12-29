@@ -1,0 +1,21 @@
+{
+  "id": "trophy_chieftain_horn",
+  "size_m": [
+    1.05,
+    1.17,
+    0.63
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 1314,
+  "tris_lod1": 538,
+  "wave": 1,
+  "lane": "W1-J",
+  "boss": "SIEGE_CHIEFTAIN",
+  "theme": "lair",
+  "tags": [
+    "lair",
+    "raid"
+  ],
+  "aether_use": "War trophy: curved war horn with brass bands mounted on a cradled stone plinth."
+}

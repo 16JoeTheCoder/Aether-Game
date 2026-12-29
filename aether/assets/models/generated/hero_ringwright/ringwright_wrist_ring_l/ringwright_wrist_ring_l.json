@@ -1,0 +1,26 @@
+{
+  "id": "ringwright_wrist_ring_l",
+  "size_m": [
+    0.2,
+    0.09,
+    0.2
+  ],
+  "place": "wearable",
+  "solid": false,
+  "tris_lod0": 516,
+  "tris_lod1": 196,
+  "attach_bone": "lowerarm_l",
+  "attach_offset_m": [
+    0.06,
+    0.18,
+    0
+  ],
+  "socket_role": "wrist_ring_l",
+  "wave": 1,
+  "lane": "W1-A",
+  "aether_use": "Ringwright left wrist hoop with a brass clasp block and teal enamel notches.",
+  "tags": [
+    "hero_gear",
+    "ringwright"
+  ]
+}

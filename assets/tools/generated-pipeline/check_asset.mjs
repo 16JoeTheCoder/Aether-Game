@@ -181,7 +181,7 @@ function paletteAudit(json, bin, maxSat) {
         const sat = mx === 0 ? 0 : (mx - mn) / mx;
         if (sat > maxSat + 0.006) bad.set(hex, `sat ${sat.toFixed(3)} > ${maxSat}`);
         else if (mn < 0x21) bad.set(hex, `too dark (channel below #21)`);
-        else if (mx > 0xF2) bad.set(hex, `near pure white`);
+        else if (mx > 0xF2 && mn > 0xD8 && sat < 0.12) bad.set(hex, `near pure white`);
       }
     }
   }

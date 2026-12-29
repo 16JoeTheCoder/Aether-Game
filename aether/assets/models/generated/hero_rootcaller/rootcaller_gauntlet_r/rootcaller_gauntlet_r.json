@@ -1,0 +1,27 @@
+{
+  "id": "rootcaller_gauntlet_r",
+  "size_m": [
+    0.31,
+    0.36,
+    0.32
+  ],
+  "place": "wearable",
+  "solid": false,
+  "tris_lod0": 1186,
+  "tris_lod1": 600,
+  "attach_bone": "hand_r",
+  "attach_offset_m": [
+    0,
+    0.06,
+    -0.02
+  ],
+  "socket_role": "gauntlet_r",
+  "wave": 1,
+  "lane": "W1-B",
+  "aether_use": "Rootcaller's right fist gauntlet with stacked stone plates, a thick vine wrap and a vertical root-green glow seam.",
+  "tags": [
+    "hero_gear",
+    "rootcaller"
+  ],
+  "emissive_slot": true
+}

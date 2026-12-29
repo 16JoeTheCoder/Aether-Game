@@ -1,0 +1,21 @@
+{
+  "id": "lair_imp_cage_pile",
+  "size_m": [
+    2.52,
+    2.72,
+    2.13
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 2014,
+  "tris_lod1": 1120,
+  "wave": 1,
+  "lane": "W1-K",
+  "boss": "IMP_SWARM_CAPTAIN",
+  "theme": "lair",
+  "aether_use": "Crooked stack of mismatched scrap-iron cages on a timber base: the Imp Swarm Captain locks up captives and broken toys here, with one door hanging open, a tipped cage, a plank ramp and a red paint handprint.",
+  "tags": [
+    "lair",
+    "imp"
+  ]
+}

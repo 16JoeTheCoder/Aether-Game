@@ -1,0 +1,24 @@
+{
+  "id": "lair_hive_pod_cluster",
+  "size_m": [
+    2.22,
+    2.36,
+    2.37
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 2168,
+  "tris_lod1": 822,
+  "wave": 1,
+  "lane": "W1-F",
+  "boss": "HIVE_LORD",
+  "theme": "lair",
+  "aether_use": "Cluster of amber hive pods on spreading roots, one split open with glowing core.",
+  "tags": [
+    "lair",
+    "hive",
+    "pods",
+    "cluster"
+  ],
+  "emissive_slot": true
+}

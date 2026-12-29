@@ -1,0 +1,21 @@
+{
+  "id": "boss_armor_plate_b",
+  "size_m": [
+    1.6,
+    1.3,
+    0.8
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 1074,
+  "tris_lod1": 560,
+  "wave": 1,
+  "lane": "W1-I",
+  "boss": "ASHEN_COLOSSUS",
+  "theme": "lair",
+  "tags": [
+    "boss_gear",
+    "colossus_plates"
+  ],
+  "aether_use": "Shed Ashen Colossus mid armour plate propped on its fracture edge with a bent corner."
+}

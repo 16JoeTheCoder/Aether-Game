@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "source": "open-world analog valley generated waves 1-3",
+ "source": "open-world analog valley waves 1-3 + Aether super-waves procedural",
  "license": "own procedural meshes, no third-party geometry",
- "count": 241,
+ "count": 313,
  "assets": [
   {
    "id": "awning_stall",
@@ -2181,7 +2181,7 @@
    "attach_offset_m": [
     0,
     0.081,
-    0.0
+    0
    ],
    "material_class": "forged_iron_brass",
    "roughness_range": [
@@ -2211,7 +2211,7 @@
    "attach_offset_m": [
     0,
     -0.24,
-    0.0
+    0
    ],
    "material_class": "forged_iron_leather",
    "roughness_range": [
@@ -3246,7 +3246,7 @@
    "solid": false,
    "tris_lod0": 3320,
    "tris_lod1": 1320,
-   "notes": "Night-sky tapestry: deep indigo field with sparse woven stars, stitched crescent-moon and 4-point star appliqu\u00e9s, layered hill silhouette with pines, a tiny hillside cabin with warm window light, patterned border, tassel hem. Origin at top rod (y=0); hangs to y~-1.80; rod back at z~0 facing +Z.",
+   "notes": "Night-sky tapestry: deep indigo field with sparse woven stars, stitched crescent-moon and 4-point star appliqués, layered hill silhouette with pines, a tiny hillside cabin with warm window light, patterned border, tassel hem. Origin at top rod (y=0); hangs to y~-1.80; rod back at z~0 facing +Z.",
    "aether_use": "interior cloth props",
    "source": "open-world/assets/models/custom",
    "lod0": "res://assets/models/generated/interior_cloth/tapestry_stars/tapestry_stars_lod0.glb",
@@ -3264,7 +3264,7 @@
    "solid": false,
    "tris_lod0": 3124,
    "tris_lod1": 1244,
-   "notes": "Rolling green hills with a winding faded-blue river, pale sky with sun and clouds, stitched pine-tree appliqu\u00e9s on the foreground hill, patterned woven border, rod with loops and tassel hem. Origin at top rod (y=0); hangs to y~-1.80; rod back at z~0 facing +Z.",
+   "notes": "Rolling green hills with a winding faded-blue river, pale sky with sun and clouds, stitched pine-tree appliqués on the foreground hill, patterned woven border, rod with loops and tassel hem. Origin at top rod (y=0); hangs to y~-1.80; rod back at z~0 facing +Z.",
    "aether_use": "interior cloth props",
    "source": "open-world/assets/models/custom",
    "lod0": "res://assets/models/generated/interior_cloth/tapestry_valley/tapestry_valley_lod0.glb",
@@ -5206,6 +5206,1985 @@
    "source": "open-world/assets/models/custom",
    "lod0": "res://assets/models/generated/small_creatures/songbird/songbird_lod0.glb",
    "lod1": "res://assets/models/generated/small_creatures/songbird/songbird_lod1.glb"
+  },
+  {
+   "id": "boss_armor_plate_a",
+   "size_m": [
+    2.2,
+    1.8,
+    0.9
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 1142,
+   "tris_lod1": 616,
+   "tags": [
+    "boss_gear",
+    "colossus_plates"
+   ],
+   "theme": "lair",
+   "boss": "ASHEN_COLOSSUS",
+   "folder": "colossus_plates",
+   "aether_use": "Shed Ashen Colossus shoulder-chest plate leaning on its broken lower edge as lair cover.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/colossus_plates/boss_armor_plate_a/boss_armor_plate_a_lod0.glb",
+   "lod1": "res://assets/models/generated/colossus_plates/boss_armor_plate_a/boss_armor_plate_a_lod1.glb",
+   "wave": 1,
+   "lane": "W1-I"
+  },
+  {
+   "id": "boss_armor_plate_b",
+   "size_m": [
+    1.6,
+    1.3,
+    0.8
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 1074,
+   "tris_lod1": 560,
+   "tags": [
+    "boss_gear",
+    "colossus_plates"
+   ],
+   "theme": "lair",
+   "boss": "ASHEN_COLOSSUS",
+   "folder": "colossus_plates",
+   "aether_use": "Shed Ashen Colossus mid armour plate propped on its fracture edge with a bent corner.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/colossus_plates/boss_armor_plate_b/boss_armor_plate_b_lod0.glb",
+   "lod1": "res://assets/models/generated/colossus_plates/boss_armor_plate_b/boss_armor_plate_b_lod1.glb",
+   "wave": 1,
+   "lane": "W1-I"
+  },
+  {
+   "id": "boss_armor_plate_c",
+   "size_m": [
+    2.7,
+    2.2,
+    1
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 1658,
+   "tris_lod1": 848,
+   "tags": [
+    "boss_gear",
+    "colossus_plates"
+   ],
+   "theme": "lair",
+   "boss": "ASHEN_COLOSSUS",
+   "folder": "colossus_plates",
+   "aether_use": "Shed Ashen Colossus crown-back plate standing as a tall riveted lair slab.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/colossus_plates/boss_armor_plate_c/boss_armor_plate_c_lod0.glb",
+   "lod1": "res://assets/models/generated/colossus_plates/boss_armor_plate_c/boss_armor_plate_c_lod1.glb",
+   "wave": 1,
+   "lane": "W1-I"
+  },
+  {
+   "id": "trophy_colossus_core",
+   "size_m": [
+    1.2,
+    1.6,
+    1
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 1678,
+   "tris_lod1": 772,
+   "emissive_slot": true,
+   "tags": [
+    "boss_gear",
+    "colossus_plates"
+   ],
+   "theme": "lair",
+   "boss": "ASHEN_COLOSSUS",
+   "folder": "colossus_plates",
+   "aether_use": "Trophy of the Ashen Colossus ember core: a glowing crystal caged in broken iron ribs on a stone plinth.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/colossus_plates/trophy_colossus_core/trophy_colossus_core_lod0.glb",
+   "lod1": "res://assets/models/generated/colossus_plates/trophy_colossus_core/trophy_colossus_core_lod1.glb",
+   "wave": 1,
+   "lane": "W1-I"
+  },
+  {
+   "id": "boss_break_plate_a",
+   "size_m": [
+    0.74,
+    0.47,
+    0.6
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 788,
+   "tris_lod1": 428,
+   "tags": [
+    "boss_gear",
+    "break_plate"
+   ],
+   "folder": "hero_cores_plates",
+   "aether_use": "Neutral boss break plate chunk: a 0.7 m jagged curved teal-gray hull fragment with raw fracture faces, brass seam, snapped bolts and an orange chevron mark.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/hero_cores_plates/boss_break_plate_a/boss_break_plate_a_lod0.glb",
+   "lod1": "res://assets/models/generated/hero_cores_plates/boss_break_plate_a/boss_break_plate_a_lod1.glb",
+   "wave": 1,
+   "lane": "W1-E"
+  },
+  {
+   "id": "boss_break_plate_b",
+   "size_m": [
+    1,
+    0.71,
+    0.87
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 972,
+   "tris_lod1": 372,
+   "tags": [
+    "boss_gear",
+    "break_plate"
+   ],
+   "folder": "hero_cores_plates",
+   "aether_use": "Neutral boss break plate chunk: a 1.0 m layered armour slab with a bent teal ridge, brass rivet row, broken edge notches and an orange painted stripe.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/hero_cores_plates/boss_break_plate_b/boss_break_plate_b_lod0.glb",
+   "lod1": "res://assets/models/generated/hero_cores_plates/boss_break_plate_b/boss_break_plate_b_lod1.glb",
+   "wave": 1,
+   "lane": "W1-E"
+  },
+  {
+   "id": "boss_break_plate_c",
+   "size_m": [
+    1.39,
+    0.89,
+    1.19
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 1232,
+   "tris_lod1": 528,
+   "tags": [
+    "boss_gear",
+    "break_plate"
+   ],
+   "folder": "hero_cores_plates",
+   "aether_use": "Neutral boss break plate chunk: a 1.4 m thick curved hull fragment with an inner rib strut, bolted brass seam, big fracture face, orange cog mark and base rubble.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/hero_cores_plates/boss_break_plate_c/boss_break_plate_c_lod0.glb",
+   "lod1": "res://assets/models/generated/hero_cores_plates/boss_break_plate_c/boss_break_plate_c_lod1.glb",
+   "wave": 1,
+   "lane": "W1-E"
+  },
+  {
+   "id": "hero_boot_greave_l",
+   "size_m": [
+    0.23,
+    0.42,
+    0.27
+   ],
+   "place": "wearable",
+   "solid": false,
+   "tris_lod0": 856,
+   "tris_lod1": 336,
+   "attach_bone": "calf_l",
+   "attach_offset_m": [
+    0,
+    0.14,
+    0.02
+   ],
+   "socket_role": "greave_l",
+   "tags": [
+    "hero_gear",
+    "shared"
+   ],
+   "folder": "hero_cores_plates",
+   "aether_use": "Left shin greave: chunky teal-gray shell wrapping the shin front and sides, aged brass knee cap, linen strap bands with buckles and an orange toe stripe.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/hero_cores_plates/hero_boot_greave_l/hero_boot_greave_l_lod0.glb",
+   "lod1": "res://assets/models/generated/hero_cores_plates/hero_boot_greave_l/hero_boot_greave_l_lod1.glb",
+   "wave": 1,
+   "lane": "W1-E"
+  },
+  {
+   "id": "hero_boot_greave_r",
+   "size_m": [
+    0.24,
+    0.42,
+    0.27
+   ],
+   "place": "wearable",
+   "solid": false,
+   "tris_lod0": 1040,
+   "tris_lod1": 428,
+   "attach_bone": "calf_r",
+   "attach_offset_m": [
+    0,
+    0.14,
+    0.02
+   ],
+   "socket_role": "greave_r",
+   "tags": [
+    "hero_gear",
+    "shared"
+   ],
+   "folder": "hero_cores_plates",
+   "aether_use": "Right shin greave: mirrored teal-gray shell with brass knee cap, three thinner linen straps with buckles and an orange toe stripe.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/hero_cores_plates/hero_boot_greave_r/hero_boot_greave_r_lod0.glb",
+   "lod1": "res://assets/models/generated/hero_cores_plates/hero_boot_greave_r/hero_boot_greave_r_lod1.glb",
+   "wave": 1,
+   "lane": "W1-E"
+  },
+  {
+   "id": "hero_mark_core_large",
+   "size_m": [
+    0.26,
+    0.23,
+    0.08
+   ],
+   "place": "wearable",
+   "solid": false,
+   "tris_lod0": 840,
+   "tris_lod1": 300,
+   "emissive_slot": true,
+   "attach_bone": "spine_03",
+   "attach_offset_m": [
+    0,
+    0.06,
+    -0.16
+   ],
+   "socket_role": "core_large",
+   "tags": [
+    "hero_gear",
+    "shared"
+   ],
+   "folder": "hero_cores_plates",
+   "aether_use": "Large shared hero chest core: chunky six-tooth brass gear bezel with six bolts, teal-gray backing ring, side vanes and a big faceted Petrel-orange gem.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/hero_cores_plates/hero_mark_core_large/hero_mark_core_large_lod0.glb",
+   "lod1": "res://assets/models/generated/hero_cores_plates/hero_mark_core_large/hero_mark_core_large_lod1.glb",
+   "wave": 1,
+   "lane": "W1-E"
+  },
+  {
+   "id": "hero_mark_core_small",
+   "size_m": [
+    0.13,
+    0.15,
+    0.06
+   ],
+   "place": "wearable",
+   "solid": false,
+   "tris_lod0": 492,
+   "tris_lod1": 176,
+   "emissive_slot": true,
+   "attach_bone": "spine_03",
+   "attach_offset_m": [
+    0,
+    0.06,
+    -0.15
+   ],
+   "socket_role": "core_small",
+   "tags": [
+    "hero_gear",
+    "shared"
+   ],
+   "folder": "hero_cores_plates",
+   "aether_use": "Small shared hero chest core: aged brass octagon bezel with three mounting tabs and a raised faceted storm-cyan gem.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/hero_cores_plates/hero_mark_core_small/hero_mark_core_small_lod0.glb",
+   "lod1": "res://assets/models/generated/hero_cores_plates/hero_mark_core_small/hero_mark_core_small_lod1.glb",
+   "wave": 1,
+   "lane": "W1-E"
+  },
+  {
+   "id": "hexhand_arcane_orb",
+   "size_m": [
+    0.17,
+    0.21,
+    0.17
+   ],
+   "place": "wearable",
+   "solid": false,
+   "tris_lod0": 824,
+   "tris_lod1": 412,
+   "emissive_slot": true,
+   "attach_bone": "hand_l",
+   "attach_offset_m": [
+    0.05,
+    0.1,
+    -0.08
+   ],
+   "socket_role": "arcane_orb",
+   "tags": [
+    "hero_gear",
+    "hexhand"
+   ],
+   "folder": "hero_hexhand",
+   "aether_use": "Six-ribbed brass cage orb with a faceted magenta core held as Hexhand's arcane focus.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/hero_hexhand/hexhand_arcane_orb/hexhand_arcane_orb_lod0.glb",
+   "lod1": "res://assets/models/generated/hero_hexhand/hexhand_arcane_orb/hexhand_arcane_orb_lod1.glb",
+   "wave": 1,
+   "lane": "W1-C"
+  },
+  {
+   "id": "hexhand_card",
+   "size_m": [
+    0.16,
+    0.22,
+    0.03
+   ],
+   "place": "wearable",
+   "solid": false,
+   "tris_lod0": 556,
+   "tris_lod1": 212,
+   "attach_bone": "hand_r",
+   "attach_offset_m": [
+    0,
+    0.06,
+    -0.02
+   ],
+   "socket_role": "card",
+   "tags": [
+    "hero_gear",
+    "hexhand"
+   ],
+   "folder": "hero_hexhand",
+   "aether_use": "Single thick duelist card with brass rim, linen rune face and magenta hex back held in Hexhand's right hand.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/hero_hexhand/hexhand_card/hexhand_card_lod0.glb",
+   "lod1": "res://assets/models/generated/hero_hexhand/hexhand_card/hexhand_card_lod1.glb",
+   "wave": 1,
+   "lane": "W1-C"
+  },
+  {
+   "id": "hexhand_card_fan",
+   "size_m": [
+    0.57,
+    0.43,
+    0.07
+   ],
+   "place": "wearable",
+   "solid": false,
+   "tris_lod0": 1304,
+   "tris_lod1": 620,
+   "attach_bone": "hand_l",
+   "attach_offset_m": [
+    0,
+    0.06,
+    -0.03
+   ],
+   "socket_role": "card_fan",
+   "tags": [
+    "hero_gear",
+    "hexhand"
+   ],
+   "folder": "hero_hexhand",
+   "aether_use": "Five chunky hex-cards fanned from a brass grip hub in Hexhand's left hand.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/hero_hexhand/hexhand_card_fan/hexhand_card_fan_lod0.glb",
+   "lod1": "res://assets/models/generated/hero_hexhand/hexhand_card_fan/hexhand_card_fan_lod1.glb",
+   "wave": 1,
+   "lane": "W1-C"
+  },
+  {
+   "id": "hexhand_card_holster",
+   "size_m": [
+    0.43,
+    0.25,
+    0.29
+   ],
+   "place": "wearable",
+   "solid": false,
+   "tris_lod0": 1356,
+   "tris_lod1": 600,
+   "attach_bone": "pelvis",
+   "attach_offset_m": [
+    0,
+    0,
+    0
+   ],
+   "socket_role": "card_holster",
+   "tags": [
+    "hero_gear",
+    "hexhand"
+   ],
+   "folder": "hero_hexhand",
+   "aether_use": "Hexhand's hip belt and card holster holding his trio of duelist cards.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/hero_hexhand/hexhand_card_holster/hexhand_card_holster_lod0.glb",
+   "lod1": "res://assets/models/generated/hero_hexhand/hexhand_card_holster/hexhand_card_holster_lod1.glb",
+   "wave": 1,
+   "lane": "W1-C"
+  },
+  {
+   "id": "hexhand_collar",
+   "size_m": [
+    0.39,
+    0.27,
+    0.34
+   ],
+   "place": "wearable",
+   "solid": false,
+   "tris_lod0": 864,
+   "tris_lod1": 368,
+   "attach_bone": "neck_01",
+   "attach_offset_m": [
+    0,
+    0.02,
+    0
+   ],
+   "socket_role": "collar",
+   "tags": [
+    "hero_gear",
+    "hexhand"
+   ],
+   "folder": "hero_hexhand",
+   "aether_use": "High flared duelist collar with brass trim and magenta lining worn around Hexhand's neck.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/hero_hexhand/hexhand_collar/hexhand_collar_lod0.glb",
+   "lod1": "res://assets/models/generated/hero_hexhand/hexhand_collar/hexhand_collar_lod1.glb",
+   "wave": 1,
+   "lane": "W1-C"
+  },
+  {
+   "id": "hexhand_half_cape",
+   "size_m": [
+    0.64,
+    0.83,
+    0.21
+   ],
+   "place": "wearable",
+   "solid": false,
+   "tris_lod0": 1212,
+   "tris_lod1": 476,
+   "attach_bone": "spine_03",
+   "attach_offset_m": [
+    0,
+    0.1,
+    0.18
+   ],
+   "socket_role": "cape",
+   "tags": [
+    "hero_gear",
+    "hexhand"
+   ],
+   "folder": "hero_hexhand",
+   "aether_use": "Asymmetric hex-clasped half cape with three tattered points and magenta lining worn on Hexhand's back.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/hero_hexhand/hexhand_half_cape/hexhand_half_cape_lod0.glb",
+   "lod1": "res://assets/models/generated/hero_hexhand/hexhand_half_cape/hexhand_half_cape_lod1.glb",
+   "wave": 1,
+   "lane": "W1-C"
+  },
+  {
+   "id": "hexhand_staff_head",
+   "size_m": [
+    0.35,
+    0.39,
+    0.13
+   ],
+   "place": "wearable",
+   "solid": false,
+   "tris_lod0": 824,
+   "tris_lod1": 386,
+   "emissive_slot": true,
+   "attach_bone": "hand_r",
+   "attach_offset_m": [
+    0,
+    0.08,
+    -0.02
+   ],
+   "socket_role": "staff_head",
+   "tags": [
+    "hero_gear",
+    "hexhand"
+   ],
+   "folder": "hero_hexhand",
+   "aether_use": "Brass crescent staff head with a caged magenta eye orb socketed as Hexhand's casting focus.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/hero_hexhand/hexhand_staff_head/hexhand_staff_head_lod0.glb",
+   "lod1": "res://assets/models/generated/hero_hexhand/hexhand_staff_head/hexhand_staff_head_lod1.glb",
+   "wave": 1,
+   "lane": "W1-C"
+  },
+  {
+   "id": "ringwright_chakram",
+   "size_m": [
+    0.48,
+    0.52,
+    0.1
+   ],
+   "place": "wearable",
+   "solid": false,
+   "tris_lod0": 1172,
+   "tris_lod1": 512,
+   "attach_bone": "hand_r",
+   "attach_offset_m": [
+    0,
+    0.08,
+    -0.02
+   ],
+   "socket_role": "chakram",
+   "tags": [
+    "hero_gear",
+    "ringwright"
+   ],
+   "folder": "hero_ringwright",
+   "aether_use": "Ringwright's thrown crescent chakram blade held in the right hand.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/hero_ringwright/ringwright_chakram/ringwright_chakram_lod0.glb",
+   "lod1": "res://assets/models/generated/hero_ringwright/ringwright_chakram/ringwright_chakram_lod1.glb",
+   "wave": 1,
+   "lane": "W1-A"
+  },
+  {
+   "id": "ringwright_chakram_large",
+   "size_m": [
+    0.87,
+    0.92,
+    0.14
+   ],
+   "place": "wearable",
+   "solid": false,
+   "tris_lod0": 1640,
+   "tris_lod1": 708,
+   "emissive_slot": true,
+   "attach_bone": "hand_r",
+   "attach_offset_m": [
+    0,
+    0.08,
+    -0.02
+   ],
+   "socket_role": "chakram_large",
+   "tags": [
+    "hero_gear",
+    "ringwright"
+   ],
+   "folder": "hero_ringwright",
+   "aether_use": "Ringwright's two-handed great crescent blade with a glowing ring-teal inlay arc.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/hero_ringwright/ringwright_chakram_large/ringwright_chakram_large_lod0.glb",
+   "lod1": "res://assets/models/generated/hero_ringwright/ringwright_chakram_large/ringwright_chakram_large_lod1.glb",
+   "wave": 1,
+   "lane": "W1-A"
+  },
+  {
+   "id": "ringwright_chest_sun",
+   "size_m": [
+    0.38,
+    0.38,
+    0.1
+   ],
+   "place": "wearable",
+   "solid": false,
+   "tris_lod0": 860,
+   "tris_lod1": 416,
+   "emissive_slot": true,
+   "attach_bone": "spine_03",
+   "attach_offset_m": [
+    0,
+    0.06,
+    -0.16
+   ],
+   "socket_role": "chest_sun",
+   "tags": [
+    "hero_gear",
+    "ringwright"
+   ],
+   "folder": "hero_ringwright",
+   "aether_use": "Ringwright sun-disc chest emblem with brass octagonal bezel, alternating rays and a glowing teal gem core.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/hero_ringwright/ringwright_chest_sun/ringwright_chest_sun_lod0.glb",
+   "lod1": "res://assets/models/generated/hero_ringwright/ringwright_chest_sun/ringwright_chest_sun_lod1.glb",
+   "wave": 1,
+   "lane": "W1-A"
+  },
+  {
+   "id": "ringwright_halo",
+   "size_m": [
+    0.89,
+    0.89,
+    0.16
+   ],
+   "place": "wearable",
+   "solid": false,
+   "tris_lod0": 1496,
+   "tris_lod1": 616,
+   "emissive_slot": true,
+   "spin_pivot": true,
+   "attach_bone": "spine_03",
+   "attach_offset_m": [
+    0,
+    0.12,
+    0.2
+   ],
+   "socket_role": "halo",
+   "tags": [
+    "hero_gear",
+    "ringwright"
+   ],
+   "folder": "hero_ringwright",
+   "aether_use": "Ringwright back-mounted orbiting halo frame with a spinning ring assembly and glowing inner band.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/hero_ringwright/ringwright_halo/ringwright_halo_lod0.glb",
+   "lod1": "res://assets/models/generated/hero_ringwright/ringwright_halo/ringwright_halo_lod1.glb",
+   "wave": 1,
+   "lane": "W1-A"
+  },
+  {
+   "id": "ringwright_pauldron_l",
+   "size_m": [
+    0.43,
+    0.32,
+    0.39
+   ],
+   "place": "wearable",
+   "solid": false,
+   "tris_lod0": 1396,
+   "tris_lod1": 508,
+   "attach_bone": "upperarm_l",
+   "attach_offset_m": [
+    0,
+    0.06,
+    0
+   ],
+   "socket_role": "pauldron_l",
+   "tags": [
+    "hero_gear",
+    "ringwright"
+   ],
+   "folder": "hero_ringwright",
+   "aether_use": "Ringwright left shoulder pauldron with three layered plates, linen under-pad, brass crest and teal enamel stripes.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/hero_ringwright/ringwright_pauldron_l/ringwright_pauldron_l_lod0.glb",
+   "lod1": "res://assets/models/generated/hero_ringwright/ringwright_pauldron_l/ringwright_pauldron_l_lod1.glb",
+   "wave": 1,
+   "lane": "W1-A"
+  },
+  {
+   "id": "ringwright_wrist_ring_l",
+   "size_m": [
+    0.2,
+    0.09,
+    0.2
+   ],
+   "place": "wearable",
+   "solid": false,
+   "tris_lod0": 516,
+   "tris_lod1": 196,
+   "attach_bone": "lowerarm_l",
+   "attach_offset_m": [
+    0.06,
+    0.18,
+    0
+   ],
+   "socket_role": "wrist_ring_l",
+   "tags": [
+    "hero_gear",
+    "ringwright"
+   ],
+   "folder": "hero_ringwright",
+   "aether_use": "Ringwright left wrist hoop with a brass clasp block and teal enamel notches.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/hero_ringwright/ringwright_wrist_ring_l/ringwright_wrist_ring_l_lod0.glb",
+   "lod1": "res://assets/models/generated/hero_ringwright/ringwright_wrist_ring_l/ringwright_wrist_ring_l_lod1.glb",
+   "wave": 1,
+   "lane": "W1-A"
+  },
+  {
+   "id": "ringwright_wrist_ring_r",
+   "size_m": [
+    0.21,
+    0.09,
+    0.21
+   ],
+   "place": "wearable",
+   "solid": false,
+   "tris_lod0": 552,
+   "tris_lod1": 208,
+   "attach_bone": "lowerarm_r",
+   "attach_offset_m": [
+    -0.06,
+    0.18,
+    0
+   ],
+   "socket_role": "wrist_ring_r",
+   "tags": [
+    "hero_gear",
+    "ringwright"
+   ],
+   "folder": "hero_ringwright",
+   "aether_use": "Ringwright right wrist hoop with a brass plate clasp and petrel-orange enamel dot.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/hero_ringwright/ringwright_wrist_ring_r/ringwright_wrist_ring_r_lod0.glb",
+   "lod1": "res://assets/models/generated/hero_ringwright/ringwright_wrist_ring_r/ringwright_wrist_ring_r_lod1.glb",
+   "wave": 1,
+   "lane": "W1-A"
+  },
+  {
+   "id": "rootcaller_back_roots",
+   "size_m": [
+    0.72,
+    0.69,
+    0.28
+   ],
+   "place": "wearable",
+   "solid": false,
+   "tris_lod0": 918,
+   "tris_lod1": 512,
+   "attach_bone": "spine_03",
+   "attach_offset_m": [
+    0,
+    0.1,
+    0.2
+   ],
+   "socket_role": "back_roots",
+   "tags": [
+    "hero_gear",
+    "rootcaller"
+   ],
+   "folder": "hero_rootcaller",
+   "aether_use": "Rootcaller bark backplate sprouting six thick curling roots, moss pads and small leaf sprouts.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/hero_rootcaller/rootcaller_back_roots/rootcaller_back_roots_lod0.glb",
+   "lod1": "res://assets/models/generated/hero_rootcaller/rootcaller_back_roots/rootcaller_back_roots_lod1.glb",
+   "wave": 1,
+   "lane": "W1-B"
+  },
+  {
+   "id": "rootcaller_gauntlet_l",
+   "size_m": [
+    0.31,
+    0.36,
+    0.31
+   ],
+   "place": "wearable",
+   "solid": false,
+   "tris_lod0": 1210,
+   "tris_lod1": 600,
+   "emissive_slot": true,
+   "attach_bone": "hand_l",
+   "attach_offset_m": [
+    0,
+    0.06,
+    -0.02
+   ],
+   "socket_role": "gauntlet_l",
+   "tags": [
+    "hero_gear",
+    "rootcaller"
+   ],
+   "folder": "hero_rootcaller",
+   "aether_use": "Rootcaller's left fist gauntlet of layered bark plates, a weathered stone knuckle slab and a glowing root-green seam.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/hero_rootcaller/rootcaller_gauntlet_l/rootcaller_gauntlet_l_lod0.glb",
+   "lod1": "res://assets/models/generated/hero_rootcaller/rootcaller_gauntlet_l/rootcaller_gauntlet_l_lod1.glb",
+   "wave": 1,
+   "lane": "W1-B"
+  },
+  {
+   "id": "rootcaller_gauntlet_r",
+   "size_m": [
+    0.31,
+    0.36,
+    0.32
+   ],
+   "place": "wearable",
+   "solid": false,
+   "tris_lod0": 1186,
+   "tris_lod1": 600,
+   "emissive_slot": true,
+   "attach_bone": "hand_r",
+   "attach_offset_m": [
+    0,
+    0.06,
+    -0.02
+   ],
+   "socket_role": "gauntlet_r",
+   "tags": [
+    "hero_gear",
+    "rootcaller"
+   ],
+   "folder": "hero_rootcaller",
+   "aether_use": "Rootcaller's right fist gauntlet with stacked stone plates, a thick vine wrap and a vertical root-green glow seam.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/hero_rootcaller/rootcaller_gauntlet_r/rootcaller_gauntlet_r_lod0.glb",
+   "lod1": "res://assets/models/generated/hero_rootcaller/rootcaller_gauntlet_r/rootcaller_gauntlet_r_lod1.glb",
+   "wave": 1,
+   "lane": "W1-B"
+  },
+  {
+   "id": "rootcaller_root_pauldron",
+   "size_m": [
+    0.55,
+    0.52,
+    0.42
+   ],
+   "place": "wearable",
+   "solid": false,
+   "tris_lod0": 930,
+   "tris_lod1": 404,
+   "attach_bone": "upperarm_r",
+   "attach_offset_m": [
+    0,
+    0.06,
+    0
+   ],
+   "socket_role": "pauldron_r",
+   "tags": [
+    "hero_gear",
+    "rootcaller"
+   ],
+   "folder": "hero_rootcaller",
+   "aether_use": "Rootcaller right shoulder pauldron: a root cage wrapped around a stone core with two carved antler prongs and a curling tendril.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/hero_rootcaller/rootcaller_root_pauldron/rootcaller_root_pauldron_lod0.glb",
+   "lod1": "res://assets/models/generated/hero_rootcaller/rootcaller_root_pauldron/rootcaller_root_pauldron_lod1.glb",
+   "wave": 1,
+   "lane": "W1-B"
+  },
+  {
+   "id": "rootcaller_seed_pod_belt",
+   "size_m": [
+    0.5,
+    0.23,
+    0.48
+   ],
+   "place": "wearable",
+   "solid": false,
+   "tris_lod0": 1582,
+   "tris_lod1": 668,
+   "emissive_slot": true,
+   "attach_bone": "pelvis",
+   "attach_offset_m": [
+    0,
+    0,
+    0
+   ],
+   "socket_role": "belt",
+   "tags": [
+    "hero_gear",
+    "rootcaller"
+   ],
+   "folder": "hero_rootcaller",
+   "aether_use": "Woven root belt with three hanging seed pods, one split open around a glowing root-green seed, and a brass-bossed stone buckle disc.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/hero_rootcaller/rootcaller_seed_pod_belt/rootcaller_seed_pod_belt_lod0.glb",
+   "lod1": "res://assets/models/generated/hero_rootcaller/rootcaller_seed_pod_belt/rootcaller_seed_pod_belt_lod1.glb",
+   "wave": 1,
+   "lane": "W1-B"
+  },
+  {
+   "id": "rootcaller_stone_bracer",
+   "size_m": [
+    0.23,
+    0.29,
+    0.24
+   ],
+   "place": "wearable",
+   "solid": false,
+   "tris_lod0": 764,
+   "tris_lod1": 384,
+   "attach_bone": "lowerarm_l",
+   "attach_offset_m": [
+    0.06,
+    0.16,
+    0
+   ],
+   "socket_role": "bracer_l",
+   "tags": [
+    "hero_gear",
+    "rootcaller"
+   ],
+   "folder": "hero_rootcaller",
+   "aether_use": "Rootcaller left forearm bracer: a chipped mossy stone slab bound by vine straps and two aged brass studs.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/hero_rootcaller/rootcaller_stone_bracer/rootcaller_stone_bracer_lod0.glb",
+   "lod1": "res://assets/models/generated/hero_rootcaller/rootcaller_stone_bracer/rootcaller_stone_bracer_lod1.glb",
+   "wave": 1,
+   "lane": "W1-B"
+  },
+  {
+   "id": "rootcaller_thorn_crown",
+   "size_m": [
+    0.29,
+    0.2,
+    0.27
+   ],
+   "place": "wearable",
+   "solid": false,
+   "tris_lod0": 890,
+   "tris_lod1": 436,
+   "attach_bone": "Head",
+   "attach_offset_m": [
+    0,
+    0.1,
+    0
+   ],
+   "socket_role": "crown",
+   "tags": [
+    "hero_gear",
+    "rootcaller"
+   ],
+   "folder": "hero_rootcaller",
+   "aether_use": "Twisted thorn-branch crown with rising antler thorns, linen leaf ties, a moss tuft and one broken thorn.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/hero_rootcaller/rootcaller_thorn_crown/rootcaller_thorn_crown_lod0.glb",
+   "lod1": "res://assets/models/generated/hero_rootcaller/rootcaller_thorn_crown/rootcaller_thorn_crown_lod1.glb",
+   "wave": 1,
+   "lane": "W1-B"
+  },
+  {
+   "id": "hero_cape_short",
+   "size_m": [
+    0.71,
+    0.88,
+    0.22
+   ],
+   "place": "wearable",
+   "solid": false,
+   "tris_lod0": 1372,
+   "tris_lod1": 564,
+   "attach_bone": "spine_03",
+   "attach_offset_m": [
+    0,
+    0.1,
+    0.18
+   ],
+   "socket_role": "cape",
+   "tags": [
+    "hero_gear",
+    "shared"
+   ],
+   "folder": "hero_wearables",
+   "aether_use": "Short heavy teal-gray cape with a brass-disc clasp bar, four vertical folds, an orange trim stripe and a torn uneven hem.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/hero_wearables/hero_cape_short/hero_cape_short_lod0.glb",
+   "lod1": "res://assets/models/generated/hero_wearables/hero_cape_short/hero_cape_short_lod1.glb",
+   "wave": 1,
+   "lane": "W1-D"
+  },
+  {
+   "id": "hero_rocket_pack",
+   "size_m": [
+    0.55,
+    0.54,
+    0.3
+   ],
+   "place": "wearable",
+   "solid": false,
+   "tris_lod0": 1528,
+   "tris_lod1": 768,
+   "emissive_slot": true,
+   "attach_bone": "spine_03",
+   "attach_offset_m": [
+    0,
+    0.1,
+    0.22
+   ],
+   "socket_role": "rocket_pack",
+   "tags": [
+    "hero_gear",
+    "shared"
+   ],
+   "folder": "hero_wearables",
+   "aether_use": "Twin-thruster backpack with teal-gray housing, brass bands, fat thruster pods, flared nozzles, linen heat-blanket patch, carry handle and wing-stub fins.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/hero_wearables/hero_rocket_pack/hero_rocket_pack_lod0.glb",
+   "lod1": "res://assets/models/generated/hero_wearables/hero_rocket_pack/hero_rocket_pack_lod1.glb",
+   "wave": 1,
+   "lane": "W1-D"
+  },
+  {
+   "id": "hero_shoulder_plate_l",
+   "size_m": [
+    0.45,
+    0.3,
+    0.44
+   ],
+   "place": "wearable",
+   "solid": false,
+   "tris_lod0": 804,
+   "tris_lod1": 312,
+   "attach_bone": "upperarm_l",
+   "attach_offset_m": [
+    0,
+    0.06,
+    0
+   ],
+   "socket_role": "shoulder_plate_l",
+   "tags": [
+    "hero_gear",
+    "shared"
+   ],
+   "folder": "hero_wearables",
+   "aether_use": "Left shoulder pauldron of overlapping teal-gray plates with brass trim, linen pad edge, rivets, orange chevron patch and a chipped outer corner.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/hero_wearables/hero_shoulder_plate_l/hero_shoulder_plate_l_lod0.glb",
+   "lod1": "res://assets/models/generated/hero_wearables/hero_shoulder_plate_l/hero_shoulder_plate_l_lod1.glb",
+   "wave": 1,
+   "lane": "W1-D"
+  },
+  {
+   "id": "hero_shoulder_plate_r",
+   "size_m": [
+    0.45,
+    0.32,
+    0.45
+   ],
+   "place": "wearable",
+   "solid": false,
+   "tris_lod0": 872,
+   "tris_lod1": 328,
+   "attach_bone": "upperarm_r",
+   "attach_offset_m": [
+    0,
+    0.06,
+    0
+   ],
+   "socket_role": "shoulder_plate_r",
+   "tags": [
+    "hero_gear",
+    "shared"
+   ],
+   "folder": "hero_wearables",
+   "aether_use": "Right shoulder pauldron with an asymmetric two-plate split, outer cap, brass trim, linen pad edge and orange painted stripe.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/hero_wearables/hero_shoulder_plate_r/hero_shoulder_plate_r_lod0.glb",
+   "lod1": "res://assets/models/generated/hero_wearables/hero_shoulder_plate_r/hero_shoulder_plate_r_lod1.glb",
+   "wave": 1,
+   "lane": "W1-D"
+  },
+  {
+   "id": "hero_utility_belt",
+   "size_m": [
+    0.53,
+    0.19,
+    0.46
+   ],
+   "place": "wearable",
+   "solid": false,
+   "tris_lod0": 1488,
+   "tris_lod1": 588,
+   "attach_bone": "pelvis",
+   "attach_offset_m": [
+    0,
+    0,
+    0
+   ],
+   "socket_role": "utility_belt",
+   "tags": [
+    "hero_gear",
+    "shared"
+   ],
+   "folder": "hero_wearables",
+   "aether_use": "Waist utility belt with thick linen band, brass hex buckle, three flap pouches, a tool loop and a coiled rope on the hip.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/hero_wearables/hero_utility_belt/hero_utility_belt_lod0.glb",
+   "lod1": "res://assets/models/generated/hero_wearables/hero_utility_belt/hero_utility_belt_lod1.glb",
+   "wave": 1,
+   "lane": "W1-D"
+  },
+  {
+   "id": "lair_aegis_shield_rack",
+   "size_m": [
+    2.6,
+    2.4,
+    1.07
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 3128,
+   "tris_lod1": 1258,
+   "tags": [
+    "lair",
+    "aegis"
+   ],
+   "theme": "lair",
+   "boss": "AEGIS_TITAN",
+   "folder": "lair_aegis",
+   "aether_use": "Chained timber and iron rack holding three Aegis tower shields for the lair armory.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/lair_aegis/lair_aegis_shield_rack/lair_aegis_shield_rack_lod0.glb",
+   "lod1": "res://assets/models/generated/lair_aegis/lair_aegis_shield_rack/lair_aegis_shield_rack_lod1.glb",
+   "wave": 1,
+   "lane": "W1-L"
+  },
+  {
+   "id": "lair_aegis_statue",
+   "size_m": [
+    1.94,
+    3.8,
+    1.65
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 3488,
+   "tris_lod1": 1448,
+   "tags": [
+    "lair",
+    "aegis"
+   ],
+   "theme": "lair",
+   "boss": "AEGIS_TITAN",
+   "folder": "lair_aegis",
+   "aether_use": "Weathered bronze guardian statue of the Aegis Titan lair, shield planted before it and spear in hand.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/lair_aegis/lair_aegis_statue/lair_aegis_statue_lod0.glb",
+   "lod1": "res://assets/models/generated/lair_aegis/lair_aegis_statue/lair_aegis_statue_lod1.glb",
+   "wave": 1,
+   "lane": "W1-L"
+  },
+  {
+   "id": "trophy_aegis_shield",
+   "size_m": [
+    1.24,
+    1.6,
+    0.57
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 1964,
+   "tris_lod1": 732,
+   "tags": [
+    "lair",
+    "aegis"
+   ],
+   "theme": "lair",
+   "boss": "AEGIS_TITAN",
+   "folder": "lair_aegis",
+   "aether_use": "Captured Aegis Titan shield displayed on a stone plinth, bolt-riddled and missing a chunk.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/lair_aegis/trophy_aegis_shield/trophy_aegis_shield_lod0.glb",
+   "lod1": "res://assets/models/generated/lair_aegis/trophy_aegis_shield/trophy_aegis_shield_lod1.glb",
+   "wave": 1,
+   "lane": "W1-L"
+  },
+  {
+   "id": "lair_archon_gate",
+   "size_m": [
+    5.08,
+    4.79,
+    1.86
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2732,
+   "tris_lod1": 1352,
+   "emissive_slot": true,
+   "tags": [
+    "lair",
+    "archon"
+   ],
+   "theme": "lair",
+   "boss": "RIFT_ARCHON",
+   "folder": "lair_archon",
+   "aether_use": "Rift-Archon lair ring gate: a carved stone-and-brass arch on stepped buttresses with cyan crystal inlays, framing the boss arena entrance.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/lair_archon/lair_archon_gate/lair_archon_gate_lod0.glb",
+   "lod1": "res://assets/models/generated/lair_archon/lair_archon_gate/lair_archon_gate_lod1.glb",
+   "wave": 1,
+   "lane": "W1-G"
+  },
+  {
+   "id": "lair_archon_mirror_shard",
+   "size_m": [
+    1.87,
+    3.19,
+    1.23
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 1568,
+   "tris_lod1": 716,
+   "tags": [
+    "lair",
+    "archon"
+   ],
+   "theme": "lair",
+   "boss": "RIFT_ARCHON",
+   "folder": "lair_archon",
+   "aether_use": "Rift-Archon leaning mirror shard: a cracked three-facet pale slab in a brass frame rising from a jagged stone base with support shards.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/lair_archon/lair_archon_mirror_shard/lair_archon_mirror_shard_lod0.glb",
+   "lod1": "res://assets/models/generated/lair_archon/lair_archon_mirror_shard/lair_archon_mirror_shard_lod1.glb",
+   "wave": 1,
+   "lane": "W1-G"
+  },
+  {
+   "id": "lair_archon_plinth",
+   "size_m": [
+    2.23,
+    0.94,
+    2.23
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 1864,
+   "tris_lod1": 984,
+   "emissive_slot": true,
+   "tags": [
+    "lair",
+    "archon"
+   ],
+   "theme": "lair",
+   "boss": "RIFT_ARCHON",
+   "folder": "lair_archon",
+   "aether_use": "Rift-Archon rune dais: a two-step octagonal stone plinth inlaid with a brass rune ring and a glowing cyan channel around a centre medallion.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/lair_archon/lair_archon_plinth/lair_archon_plinth_lod0.glb",
+   "lod1": "res://assets/models/generated/lair_archon/lair_archon_plinth/lair_archon_plinth_lod1.glb",
+   "wave": 1,
+   "lane": "W1-G"
+  },
+  {
+   "id": "lair_archon_pylon",
+   "size_m": [
+    1.5,
+    4.48,
+    1.5
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2152,
+   "tris_lod1": 840,
+   "emissive_slot": true,
+   "tags": [
+    "lair",
+    "archon"
+   ],
+   "theme": "lair",
+   "boss": "RIFT_ARCHON",
+   "folder": "lair_archon",
+   "aether_use": "Rift-Archon rune crystal pylon: a tapered octagonal stone pillar banded in brass and crowned with faceted storm-cyan crystal shards.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/lair_archon/lair_archon_pylon/lair_archon_pylon_lod0.glb",
+   "lod1": "res://assets/models/generated/lair_archon/lair_archon_pylon/lair_archon_pylon_lod1.glb",
+   "wave": 1,
+   "lane": "W1-G"
+  },
+  {
+   "id": "lair_archon_rune_ring",
+   "size_m": [
+    4.2,
+    0.04,
+    4.2
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 1696,
+   "tris_lod1": 880,
+   "tags": [
+    "lair",
+    "archon"
+   ],
+   "theme": "lair",
+   "boss": "RIFT_ARCHON",
+   "folder": "lair_archon",
+   "aether_use": "Rift-Archon floor rune ring: a flat 4.2 m segmented stone circle with brass and cyan inlay arcs and low geometric rune studs.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/lair_archon/lair_archon_rune_ring/lair_archon_rune_ring_lod0.glb",
+   "lod1": "res://assets/models/generated/lair_archon/lair_archon_rune_ring/lair_archon_rune_ring_lod1.glb",
+   "wave": 1,
+   "lane": "W1-G"
+  },
+  {
+   "id": "trophy_archon_halo",
+   "size_m": [
+    1.48,
+    1.4,
+    0.51
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 1368,
+   "tris_lod1": 656,
+   "tags": [
+    "lair",
+    "archon"
+   ],
+   "theme": "lair",
+   "boss": "RIFT_ARCHON",
+   "folder": "lair_archon",
+   "aether_use": "Rift-Archon trophy halo: a broken brass ring missing a ninety-degree arc, set with cyan crystal inlays on a stone plinth with prongs and a rune plaque.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/lair_archon/trophy_archon_halo/trophy_archon_halo_lod0.glb",
+   "lod1": "res://assets/models/generated/lair_archon/trophy_archon_halo/trophy_archon_halo_lod1.glb",
+   "wave": 1,
+   "lane": "W1-G"
+  },
+  {
+   "id": "trophy_archon_mask",
+   "size_m": [
+    0.77,
+    1.14,
+    0.6
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 1400,
+   "tris_lod1": 656,
+   "tags": [
+    "lair",
+    "archon"
+   ],
+   "theme": "lair",
+   "boss": "RIFT_ARCHON",
+   "folder": "lair_archon",
+   "aether_use": "Rift-Archon trophy mask: an elongated cracked stone mask on a small stand, one eye broken away and repaired with brass strips, one cyan eye and a forehead rune.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/lair_archon/trophy_archon_mask/trophy_archon_mask_lod0.glb",
+   "lod1": "res://assets/models/generated/lair_archon/trophy_archon_mask/trophy_archon_mask_lod1.glb",
+   "wave": 1,
+   "lane": "W1-G"
+  },
+  {
+   "id": "lair_raid_totem",
+   "size_m": [
+    1.73,
+    4.6,
+    1.49
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2660,
+   "tris_lod1": 992,
+   "tags": [
+    "lair",
+    "raid"
+   ],
+   "theme": "lair",
+   "boss": "SIEGE_CHIEFTAIN",
+   "folder": "lair_chieftain",
+   "aether_use": "Siege Chieftain raid camp: tusked carved totem pole with crown spikes and pictograms.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/lair_chieftain/lair_raid_totem/lair_raid_totem_lod0.glb",
+   "lod1": "res://assets/models/generated/lair_chieftain/lair_raid_totem/lair_raid_totem_lod1.glb",
+   "wave": 1,
+   "lane": "W1-J"
+  },
+  {
+   "id": "lair_raid_war_drum",
+   "size_m": [
+    1.57,
+    1.55,
+    1.39
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2200,
+   "tris_lod1": 852,
+   "tags": [
+    "lair",
+    "raid"
+   ],
+   "theme": "lair",
+   "boss": "SIEGE_CHIEFTAIN",
+   "folder": "lair_chieftain",
+   "aether_use": "Siege Chieftain raid camp: tilted hide war drum on a lashed X-frame stand with beaters.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/lair_chieftain/lair_raid_war_drum/lair_raid_war_drum_lod0.glb",
+   "lod1": "res://assets/models/generated/lair_chieftain/lair_raid_war_drum/lair_raid_war_drum_lod1.glb",
+   "wave": 1,
+   "lane": "W1-J"
+  },
+  {
+   "id": "lair_raid_war_tent",
+   "size_m": [
+    5.33,
+    3.81,
+    4.79
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 3364,
+   "tris_lod1": 1416,
+   "tags": [
+    "lair",
+    "raid"
+   ],
+   "theme": "lair",
+   "boss": "SIEGE_CHIEFTAIN",
+   "folder": "lair_chieftain",
+   "aether_use": "Siege Chieftain raid camp: open-front hide war tent with tusks and war-paint zigzag.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/lair_chieftain/lair_raid_war_tent/lair_raid_war_tent_lod0.glb",
+   "lod1": "res://assets/models/generated/lair_chieftain/lair_raid_war_tent/lair_raid_war_tent_lod1.glb",
+   "wave": 1,
+   "lane": "W1-J"
+  },
+  {
+   "id": "lair_raid_weapon_rack",
+   "size_m": [
+    2.28,
+    2.21,
+    0.84
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2362,
+   "tris_lod1": 1268,
+   "tags": [
+    "lair",
+    "raid"
+   ],
+   "theme": "lair",
+   "boss": "SIEGE_CHIEFTAIN",
+   "folder": "lair_chieftain",
+   "aether_use": "Siege Chieftain raid camp: A-frame weapon rack with spears, cleavers and a round shield.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/lair_chieftain/lair_raid_weapon_rack/lair_raid_weapon_rack_lod0.glb",
+   "lod1": "res://assets/models/generated/lair_chieftain/lair_raid_weapon_rack/lair_raid_weapon_rack_lod1.glb",
+   "wave": 1,
+   "lane": "W1-J"
+  },
+  {
+   "id": "trophy_chieftain_horn",
+   "size_m": [
+    1.05,
+    1.17,
+    0.63
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 1314,
+   "tris_lod1": 538,
+   "tags": [
+    "lair",
+    "raid"
+   ],
+   "theme": "lair",
+   "boss": "SIEGE_CHIEFTAIN",
+   "folder": "lair_chieftain",
+   "aether_use": "War trophy: curved war horn with brass bands mounted on a cradled stone plinth.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/lair_chieftain/trophy_chieftain_horn/trophy_chieftain_horn_lod0.glb",
+   "lod1": "res://assets/models/generated/lair_chieftain/trophy_chieftain_horn/trophy_chieftain_horn_lod1.glb",
+   "wave": 1,
+   "lane": "W1-J"
+  },
+  {
+   "id": "lair_colossus_broken_plate",
+   "size_m": [
+    4.45,
+    2.28,
+    2.76
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 1820,
+   "tris_lod1": 952,
+   "tags": [
+    "lair",
+    "colossus"
+   ],
+   "theme": "lair",
+   "boss": "ASHEN_COLOSSUS",
+   "folder": "lair_colossus",
+   "aether_use": "Half-buried curved Ashen Colossus hull plate rising from an ash mound with three fractured teeth, brass seam band and torn hinge stub.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/lair_colossus/lair_colossus_broken_plate/lair_colossus_broken_plate_lod0.glb",
+   "lod1": "res://assets/models/generated/lair_colossus/lair_colossus_broken_plate/lair_colossus_broken_plate_lod1.glb",
+   "wave": 1,
+   "lane": "W1-H"
+  },
+  {
+   "id": "lair_colossus_chain",
+   "size_m": [
+    6.45,
+    0.72,
+    1.66
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 1848,
+   "tris_lod1": 984,
+   "tags": [
+    "lair",
+    "colossus"
+   ],
+   "theme": "lair",
+   "boss": "ASHEN_COLOSSUS",
+   "folder": "lair_colossus",
+   "aether_use": "Broken seven-metre colossus chain lying in an S-curve between a snapped staple block and shackle eye for Ashen Colossus lair dressing.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/lair_colossus/lair_colossus_chain/lair_colossus_chain_lod0.glb",
+   "lod1": "res://assets/models/generated/lair_colossus/lair_colossus_chain/lair_colossus_chain_lod1.glb",
+   "wave": 1,
+   "lane": "W1-H"
+  },
+  {
+   "id": "lair_colossus_chime",
+   "size_m": [
+    2.77,
+    3.81,
+    1.92
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2884,
+   "tris_lod1": 1612,
+   "emissive_slot": true,
+   "tags": [
+    "lair",
+    "colossus"
+   ],
+   "theme": "lair",
+   "boss": "ASHEN_COLOSSUS",
+   "folder": "lair_colossus",
+   "aether_use": "Cracked bronze lair bell hanging in a timber and iron frame with ember glow in its fracture and clapper and a linen rag tied to one post.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/lair_colossus/lair_colossus_chime/lair_colossus_chime_lod0.glb",
+   "lod1": "res://assets/models/generated/lair_colossus/lair_colossus_chime/lair_colossus_chime_lod1.glb",
+   "wave": 1,
+   "lane": "W1-H"
+  },
+  {
+   "id": "lair_colossus_shackle",
+   "size_m": [
+    2.87,
+    2.3,
+    1.95
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2116,
+   "tris_lod1": 1200,
+   "tags": [
+    "lair",
+    "colossus"
+   ],
+   "theme": "lair",
+   "boss": "ASHEN_COLOSSUS",
+   "folder": "lair_colossus",
+   "aether_use": "Giant broken colossus shackle cuff with hinge knuckle, locking bolt loop, chain stub and stone anchor block for the Ashen Colossus lair.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/lair_colossus/lair_colossus_shackle/lair_colossus_shackle_lod0.glb",
+   "lod1": "res://assets/models/generated/lair_colossus/lair_colossus_shackle/lair_colossus_shackle_lod1.glb",
+   "wave": 1,
+   "lane": "W1-H"
+  },
+  {
+   "id": "lair_dino_nest",
+   "size_m": [
+    3.13,
+    1.17,
+    3.08
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2864,
+   "tris_lod1": 1302,
+   "tags": [
+    "lair",
+    "dino"
+   ],
+   "theme": "lair",
+   "boss": "DINO_TYRANT",
+   "folder": "lair_dino",
+   "aether_use": "Woven branch nest basin with five speckled dinosaur eggs, one cracked open.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/lair_dino/lair_dino_nest/lair_dino_nest_lod0.glb",
+   "lod1": "res://assets/models/generated/lair_dino/lair_dino_nest/lair_dino_nest_lod1.glb",
+   "wave": 1,
+   "lane": "W1-M"
+  },
+  {
+   "id": "lair_dino_ribcage",
+   "size_m": [
+    5.92,
+    3.79,
+    1.79
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 3206,
+   "tris_lod1": 1430,
+   "tags": [
+    "lair",
+    "dino"
+   ],
+   "theme": "lair",
+   "boss": "DINO_TYRANT",
+   "folder": "lair_dino",
+   "aether_use": "Half-buried six-metre dinosaur ribcage arch that marks the Dino Tyrant lair entrance.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/lair_dino/lair_dino_ribcage/lair_dino_ribcage_lod0.glb",
+   "lod1": "res://assets/models/generated/lair_dino/lair_dino_ribcage/lair_dino_ribcage_lod1.glb",
+   "wave": 1,
+   "lane": "W1-M"
+  },
+  {
+   "id": "trophy_dino_tooth",
+   "size_m": [
+    0.72,
+    1.29,
+    0.61
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 1276,
+   "tris_lod1": 564,
+   "tags": [
+    "lair",
+    "dino"
+   ],
+   "theme": "lair",
+   "boss": "DINO_TYRANT",
+   "folder": "lair_dino",
+   "aether_use": "Curved dinosaur fang trophy lashed with rope to two timber posts on a stone plinth.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/lair_dino/trophy_dino_tooth/trophy_dino_tooth_lod0.glb",
+   "lod1": "res://assets/models/generated/lair_dino/trophy_dino_tooth/trophy_dino_tooth_lod1.glb",
+   "wave": 1,
+   "lane": "W1-M"
+  },
+  {
+   "id": "lair_hive_defender_throne",
+   "size_m": [
+    2.63,
+    2.82,
+    2.04
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2086,
+   "tris_lod1": 822,
+   "tags": [
+    "lair",
+    "hive",
+    "throne",
+    "banner"
+   ],
+   "theme": "lair",
+   "boss": "HIVE_LORD",
+   "folder": "lair_hive",
+   "aether_use": "Hive defender's empty chitin throne with horned backrest and torn claw pictogram banner.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/lair_hive/lair_hive_defender_throne/lair_hive_defender_throne_lod0.glb",
+   "lod1": "res://assets/models/generated/lair_hive/lair_hive_defender_throne/lair_hive_defender_throne_lod1.glb",
+   "wave": 1,
+   "lane": "W1-F"
+  },
+  {
+   "id": "lair_hive_gate",
+   "size_m": [
+    5.28,
+    4.61,
+    1.7
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2958,
+   "tris_lod1": 1154,
+   "emissive_slot": true,
+   "tags": [
+    "lair",
+    "hive",
+    "gate",
+    "arch"
+   ],
+   "theme": "lair",
+   "boss": "HIVE_LORD",
+   "folder": "lair_hive",
+   "aether_use": "Passable chitin arch with glowing amber sacs framing the entrance to the Hive Lord lair.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/lair_hive/lair_hive_gate/lair_hive_gate_lod0.glb",
+   "lod1": "res://assets/models/generated/lair_hive/lair_hive_gate/lair_hive_gate_lod1.glb",
+   "wave": 1,
+   "lane": "W1-F"
+  },
+  {
+   "id": "lair_hive_pillar",
+   "size_m": [
+    1.4,
+    5.01,
+    1.38
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2118,
+   "tris_lod1": 962,
+   "tags": [
+    "lair",
+    "hive",
+    "pillar"
+   ],
+   "theme": "lair",
+   "boss": "HIVE_LORD",
+   "folder": "lair_hive",
+   "aether_use": "Five-metre twisted chitin pillar with a flared root base and broken hollow crown.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/lair_hive/lair_hive_pillar/lair_hive_pillar_lod0.glb",
+   "lod1": "res://assets/models/generated/lair_hive/lair_hive_pillar/lair_hive_pillar_lod1.glb",
+   "wave": 1,
+   "lane": "W1-F"
+  },
+  {
+   "id": "lair_hive_pod_cluster",
+   "size_m": [
+    2.22,
+    2.36,
+    2.37
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2168,
+   "tris_lod1": 822,
+   "emissive_slot": true,
+   "tags": [
+    "lair",
+    "hive",
+    "pods",
+    "cluster"
+   ],
+   "theme": "lair",
+   "boss": "HIVE_LORD",
+   "folder": "lair_hive",
+   "aether_use": "Cluster of amber hive pods on spreading roots, one split open with glowing core.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/lair_hive/lair_hive_pod_cluster/lair_hive_pod_cluster_lod0.glb",
+   "lod1": "res://assets/models/generated/lair_hive/lair_hive_pod_cluster/lair_hive_pod_cluster_lod1.glb",
+   "wave": 1,
+   "lane": "W1-F"
+  },
+  {
+   "id": "lair_hive_ribcage_arch",
+   "size_m": [
+    4.3,
+    3.81,
+    1.58
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2416,
+   "tris_lod1": 980,
+   "tags": [
+    "lair",
+    "hive",
+    "ribcage",
+    "arch"
+   ],
+   "theme": "lair",
+   "boss": "HIVE_LORD",
+   "folder": "lair_hive",
+   "aether_use": "Ribcage arch of seven curved chitin ribs meeting a spine beam with dangling resin strands.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/lair_hive/lair_hive_ribcage_arch/lair_hive_ribcage_arch_lod0.glb",
+   "lod1": "res://assets/models/generated/lair_hive/lair_hive_ribcage_arch/lair_hive_ribcage_arch_lod1.glb",
+   "wave": 1,
+   "lane": "W1-F"
+  },
+  {
+   "id": "lair_hive_sac",
+   "size_m": [
+    1.47,
+    1.77,
+    1.37
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 1536,
+   "tris_lod1": 618,
+   "emissive_slot": true,
+   "tags": [
+    "lair",
+    "hive",
+    "sac"
+   ],
+   "theme": "lair",
+   "boss": "HIVE_LORD",
+   "folder": "lair_hive",
+   "aether_use": "Tripod-root pedestal holding a sagging egg sac veined with amber glow.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/lair_hive/lair_hive_sac/lair_hive_sac_lod0.glb",
+   "lod1": "res://assets/models/generated/lair_hive/lair_hive_sac/lair_hive_sac_lod1.glb",
+   "wave": 1,
+   "lane": "W1-F"
+  },
+  {
+   "id": "trophy_hive_heart",
+   "size_m": [
+    1.06,
+    1.21,
+    0.93
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 1680,
+   "tris_lod1": 656,
+   "emissive_slot": true,
+   "tags": [
+    "lair",
+    "hive",
+    "trophy",
+    "heart"
+   ],
+   "theme": "lair",
+   "boss": "HIVE_LORD",
+   "folder": "lair_hive",
+   "aether_use": "Hive Heart trophy: a glowing amber-magenta heart cradled in chitin ribs on a stone plinth.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/lair_hive/trophy_hive_heart/trophy_hive_heart_lod0.glb",
+   "lod1": "res://assets/models/generated/lair_hive/trophy_hive_heart/trophy_hive_heart_lod1.glb",
+   "wave": 1,
+   "lane": "W1-F"
+  },
+  {
+   "id": "lair_imp_cage_pile",
+   "size_m": [
+    2.52,
+    2.72,
+    2.13
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2014,
+   "tris_lod1": 1120,
+   "tags": [
+    "lair",
+    "imp"
+   ],
+   "theme": "lair",
+   "boss": "IMP_SWARM_CAPTAIN",
+   "folder": "lair_imp",
+   "aether_use": "Crooked stack of mismatched scrap-iron cages on a timber base: the Imp Swarm Captain locks up captives and broken toys here, with one door hanging open, a tipped cage, a plank ramp and a red paint handprint.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/lair_imp/lair_imp_cage_pile/lair_imp_cage_pile_lod0.glb",
+   "lod1": "res://assets/models/generated/lair_imp/lair_imp_cage_pile/lair_imp_cage_pile_lod1.glb",
+   "wave": 1,
+   "lane": "W1-K"
+  },
+  {
+   "id": "lair_imp_standard",
+   "size_m": [
+    1.64,
+    3.21,
+    0.64
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 1480,
+   "tris_lod1": 756,
+   "tags": [
+    "lair",
+    "imp"
+   ],
+   "theme": "lair",
+   "boss": "IMP_SWARM_CAPTAIN",
+   "folder": "lair_imp",
+   "aether_use": "Crooked timber banner standard for the Imp Swarm Captain lair: a leaning pole on a stone wedge base carrying a tattered scrap-hide imp-face banner, a bent crossbar and three mismatched brass bells.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/lair_imp/lair_imp_standard/lair_imp_standard_lod0.glb",
+   "lod1": "res://assets/models/generated/lair_imp/lair_imp_standard/lair_imp_standard_lod1.glb",
+   "wave": 1,
+   "lane": "W1-K"
+  },
+  {
+   "id": "trophy_imp_crown",
+   "size_m": [
+    0.92,
+    0.87,
+    0.79
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 1416,
+   "tris_lod1": 770,
+   "tags": [
+    "lair",
+    "imp"
+   ],
+   "theme": "lair",
+   "boss": "IMP_SWARM_CAPTAIN",
+   "folder": "lair_imp",
+   "aether_use": "The Imp Swarm Captain loot trophy: a dented oversized 3-point brass crown with a bent point, red felt band and patch plate, tilted on a riveted scrap chest with rope handle, latch and spilling coins.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/lair_imp/trophy_imp_crown/trophy_imp_crown_lod0.glb",
+   "lod1": "res://assets/models/generated/lair_imp/trophy_imp_crown/trophy_imp_crown_lod1.glb",
+   "wave": 1,
+   "lane": "W1-K"
+  },
+  {
+   "id": "lair_mech_cable_stack",
+   "size_m": [
+    2.53,
+    2.19,
+    1.91
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2824,
+   "tris_lod1": 1316,
+   "emissive_slot": true,
+   "tags": [
+    "lair",
+    "mech"
+   ],
+   "theme": "lair",
+   "boss": "MECH_OVERLORD",
+   "folder": "lair_mech",
+   "aether_use": "A giant cable spool stack for the Mech Overlord lair, with live frayed spark cable and coiled floor cables.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/lair_mech/lair_mech_cable_stack/lair_mech_cable_stack_lod0.glb",
+   "lod1": "res://assets/models/generated/lair_mech/lair_mech_cable_stack/lair_mech_cable_stack_lod1.glb",
+   "wave": 1,
+   "lane": "W1-N"
+  },
+  {
+   "id": "lair_mech_engine_block",
+   "size_m": [
+    3.2,
+    2.81,
+    2.02
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 3168,
+   "tris_lod1": 1396,
+   "tags": [
+    "lair",
+    "mech"
+   ],
+   "theme": "lair",
+   "boss": "MECH_OVERLORD",
+   "folder": "lair_mech",
+   "aether_use": "A ruined chunky V-engine block with exhaust stacks, belt wheel and cracked open gear panel for the Mech Overlord lair.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/lair_mech/lair_mech_engine_block/lair_mech_engine_block_lod0.glb",
+   "lod1": "res://assets/models/generated/lair_mech/lair_mech_engine_block/lair_mech_engine_block_lod1.glb",
+   "wave": 1,
+   "lane": "W1-N"
+  },
+  {
+   "id": "trophy_mech_core",
+   "size_m": [
+    1.03,
+    1.44,
+    0.93
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 2116,
+   "tris_lod1": 1000,
+   "emissive_slot": true,
+   "tags": [
+    "lair",
+    "mech"
+   ],
+   "theme": "lair",
+   "boss": "MECH_OVERLORD",
+   "folder": "lair_mech",
+   "aether_use": "A Mech Overlord trophy: a glowing faceted red core caged in broken iron on a brass-plaque stone plinth.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/lair_mech/trophy_mech_core/trophy_mech_core_lod0.glb",
+   "lod1": "res://assets/models/generated/lair_mech/trophy_mech_core/trophy_mech_core_lod1.glb",
+   "wave": 1,
+   "lane": "W1-N"
   }
  ]
 }

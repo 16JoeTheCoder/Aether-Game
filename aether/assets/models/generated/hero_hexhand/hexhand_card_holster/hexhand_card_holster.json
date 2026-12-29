@@ -1,0 +1,26 @@
+{
+  "id": "hexhand_card_holster",
+  "size_m": [
+    0.43,
+    0.25,
+    0.29
+  ],
+  "place": "wearable",
+  "solid": false,
+  "tris_lod0": 1356,
+  "tris_lod1": 600,
+  "attach_bone": "pelvis",
+  "attach_offset_m": [
+    0,
+    0,
+    0
+  ],
+  "socket_role": "card_holster",
+  "wave": 1,
+  "lane": "W1-C",
+  "aether_use": "Hexhand's hip belt and card holster holding his trio of duelist cards.",
+  "tags": [
+    "hero_gear",
+    "hexhand"
+  ]
+}

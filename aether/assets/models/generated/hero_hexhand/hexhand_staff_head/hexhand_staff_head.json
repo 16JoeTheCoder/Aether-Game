@@ -1,0 +1,27 @@
+{
+  "id": "hexhand_staff_head",
+  "size_m": [
+    0.35,
+    0.39,
+    0.13
+  ],
+  "place": "wearable",
+  "solid": false,
+  "tris_lod0": 824,
+  "tris_lod1": 386,
+  "attach_bone": "hand_r",
+  "attach_offset_m": [
+    0,
+    0.08,
+    -0.02
+  ],
+  "socket_role": "staff_head",
+  "wave": 1,
+  "lane": "W1-C",
+  "aether_use": "Brass crescent staff head with a caged magenta eye orb socketed as Hexhand's casting focus.",
+  "tags": [
+    "hero_gear",
+    "hexhand"
+  ],
+  "emissive_slot": true
+}

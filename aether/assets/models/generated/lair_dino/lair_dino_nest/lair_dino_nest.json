@@ -1,0 +1,21 @@
+{
+  "id": "lair_dino_nest",
+  "size_m": [
+    3.13,
+    1.17,
+    3.08
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 2864,
+  "tris_lod1": 1302,
+  "wave": 1,
+  "lane": "W1-M",
+  "tags": [
+    "lair",
+    "dino"
+  ],
+  "boss": "DINO_TYRANT",
+  "theme": "lair",
+  "aether_use": "Woven branch nest basin with five speckled dinosaur eggs, one cracked open."
+}

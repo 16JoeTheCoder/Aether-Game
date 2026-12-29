@@ -1,0 +1,26 @@
+{
+  "id": "hero_cape_short",
+  "size_m": [
+    0.71,
+    0.88,
+    0.22
+  ],
+  "place": "wearable",
+  "solid": false,
+  "tris_lod0": 1372,
+  "tris_lod1": 564,
+  "attach_bone": "spine_03",
+  "attach_offset_m": [
+    0,
+    0.1,
+    0.18
+  ],
+  "socket_role": "cape",
+  "wave": 1,
+  "lane": "W1-D",
+  "aether_use": "Short heavy teal-gray cape with a brass-disc clasp bar, four vertical folds, an orange trim stripe and a torn uneven hem.",
+  "tags": [
+    "hero_gear",
+    "shared"
+  ]
+}

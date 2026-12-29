@@ -1,0 +1,21 @@
+{
+  "id": "lair_imp_standard",
+  "size_m": [
+    1.64,
+    3.21,
+    0.64
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 1480,
+  "tris_lod1": 756,
+  "wave": 1,
+  "lane": "W1-K",
+  "boss": "IMP_SWARM_CAPTAIN",
+  "theme": "lair",
+  "aether_use": "Crooked timber banner standard for the Imp Swarm Captain lair: a leaning pole on a stone wedge base carrying a tattered scrap-hide imp-face banner, a bent crossbar and three mismatched brass bells.",
+  "tags": [
+    "lair",
+    "imp"
+  ]
+}

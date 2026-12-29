@@ -1,0 +1,21 @@
+{
+  "id": "lair_raid_war_drum",
+  "size_m": [
+    1.57,
+    1.55,
+    1.39
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 2200,
+  "tris_lod1": 852,
+  "wave": 1,
+  "lane": "W1-J",
+  "boss": "SIEGE_CHIEFTAIN",
+  "theme": "lair",
+  "tags": [
+    "lair",
+    "raid"
+  ],
+  "aether_use": "Siege Chieftain raid camp: tilted hide war drum on a lashed X-frame stand with beaters."
+}

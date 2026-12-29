@@ -987,6 +987,106 @@
       "hen": "res://assets/models/generated/small_creatures/hen/hen_lod0.glb",
       "rooster": "res://assets/models/generated/small_creatures/rooster/rooster_lod0.glb",
       "songbird": "res://assets/models/generated/small_creatures/songbird/songbird_lod0.glb"
+    },
+    "colossus_plates": {
+      "boss_armor_plate_a": "res://assets/models/generated/colossus_plates/boss_armor_plate_a/boss_armor_plate_a_lod0.glb",
+      "boss_armor_plate_b": "res://assets/models/generated/colossus_plates/boss_armor_plate_b/boss_armor_plate_b_lod0.glb",
+      "boss_armor_plate_c": "res://assets/models/generated/colossus_plates/boss_armor_plate_c/boss_armor_plate_c_lod0.glb",
+      "trophy_colossus_core": "res://assets/models/generated/colossus_plates/trophy_colossus_core/trophy_colossus_core_lod0.glb"
+    },
+    "hero_cores_plates": {
+      "boss_break_plate_a": "res://assets/models/generated/hero_cores_plates/boss_break_plate_a/boss_break_plate_a_lod0.glb",
+      "boss_break_plate_b": "res://assets/models/generated/hero_cores_plates/boss_break_plate_b/boss_break_plate_b_lod0.glb",
+      "boss_break_plate_c": "res://assets/models/generated/hero_cores_plates/boss_break_plate_c/boss_break_plate_c_lod0.glb",
+      "hero_boot_greave_l": "res://assets/models/generated/hero_cores_plates/hero_boot_greave_l/hero_boot_greave_l_lod0.glb",
+      "hero_boot_greave_r": "res://assets/models/generated/hero_cores_plates/hero_boot_greave_r/hero_boot_greave_r_lod0.glb",
+      "hero_mark_core_large": "res://assets/models/generated/hero_cores_plates/hero_mark_core_large/hero_mark_core_large_lod0.glb",
+      "hero_mark_core_small": "res://assets/models/generated/hero_cores_plates/hero_mark_core_small/hero_mark_core_small_lod0.glb"
+    },
+    "hero_hexhand": {
+      "hexhand_arcane_orb": "res://assets/models/generated/hero_hexhand/hexhand_arcane_orb/hexhand_arcane_orb_lod0.glb",
+      "hexhand_card": "res://assets/models/generated/hero_hexhand/hexhand_card/hexhand_card_lod0.glb",
+      "hexhand_card_fan": "res://assets/models/generated/hero_hexhand/hexhand_card_fan/hexhand_card_fan_lod0.glb",
+      "hexhand_card_holster": "res://assets/models/generated/hero_hexhand/hexhand_card_holster/hexhand_card_holster_lod0.glb",
+      "hexhand_collar": "res://assets/models/generated/hero_hexhand/hexhand_collar/hexhand_collar_lod0.glb",
+      "hexhand_half_cape": "res://assets/models/generated/hero_hexhand/hexhand_half_cape/hexhand_half_cape_lod0.glb",
+      "hexhand_staff_head": "res://assets/models/generated/hero_hexhand/hexhand_staff_head/hexhand_staff_head_lod0.glb"
+    },
+    "hero_ringwright": {
+      "ringwright_chakram": "res://assets/models/generated/hero_ringwright/ringwright_chakram/ringwright_chakram_lod0.glb",
+      "ringwright_chakram_large": "res://assets/models/generated/hero_ringwright/ringwright_chakram_large/ringwright_chakram_large_lod0.glb",
+      "ringwright_chest_sun": "res://assets/models/generated/hero_ringwright/ringwright_chest_sun/ringwright_chest_sun_lod0.glb",
+      "ringwright_halo": "res://assets/models/generated/hero_ringwright/ringwright_halo/ringwright_halo_lod0.glb",
+      "ringwright_pauldron_l": "res://assets/models/generated/hero_ringwright/ringwright_pauldron_l/ringwright_pauldron_l_lod0.glb",
+      "ringwright_wrist_ring_l": "res://assets/models/generated/hero_ringwright/ringwright_wrist_ring_l/ringwright_wrist_ring_l_lod0.glb",
+      "ringwright_wrist_ring_r": "res://assets/models/generated/hero_ringwright/ringwright_wrist_ring_r/ringwright_wrist_ring_r_lod0.glb"
+    },
+    "hero_rootcaller": {
+      "rootcaller_back_roots": "res://assets/models/generated/hero_rootcaller/rootcaller_back_roots/rootcaller_back_roots_lod0.glb",
+      "rootcaller_gauntlet_l": "res://assets/models/generated/hero_rootcaller/rootcaller_gauntlet_l/rootcaller_gauntlet_l_lod0.glb",
+      "rootcaller_gauntlet_r": "res://assets/models/generated/hero_rootcaller/rootcaller_gauntlet_r/rootcaller_gauntlet_r_lod0.glb",
+      "rootcaller_root_pauldron": "res://assets/models/generated/hero_rootcaller/rootcaller_root_pauldron/rootcaller_root_pauldron_lod0.glb",
+      "rootcaller_seed_pod_belt": "res://assets/models/generated/hero_rootcaller/rootcaller_seed_pod_belt/rootcaller_seed_pod_belt_lod0.glb",
+      "rootcaller_stone_bracer": "res://assets/models/generated/hero_rootcaller/rootcaller_stone_bracer/rootcaller_stone_bracer_lod0.glb",
+      "rootcaller_thorn_crown": "res://assets/models/generated/hero_rootcaller/rootcaller_thorn_crown/rootcaller_thorn_crown_lod0.glb"
+    },
+    "hero_wearables": {
+      "hero_cape_short": "res://assets/models/generated/hero_wearables/hero_cape_short/hero_cape_short_lod0.glb",
+      "hero_rocket_pack": "res://assets/models/generated/hero_wearables/hero_rocket_pack/hero_rocket_pack_lod0.glb",
+      "hero_shoulder_plate_l": "res://assets/models/generated/hero_wearables/hero_shoulder_plate_l/hero_shoulder_plate_l_lod0.glb",
+      "hero_shoulder_plate_r": "res://assets/models/generated/hero_wearables/hero_shoulder_plate_r/hero_shoulder_plate_r_lod0.glb",
+      "hero_utility_belt": "res://assets/models/generated/hero_wearables/hero_utility_belt/hero_utility_belt_lod0.glb"
+    },
+    "lair_aegis": {
+      "lair_aegis_shield_rack": "res://assets/models/generated/lair_aegis/lair_aegis_shield_rack/lair_aegis_shield_rack_lod0.glb",
+      "lair_aegis_statue": "res://assets/models/generated/lair_aegis/lair_aegis_statue/lair_aegis_statue_lod0.glb",
+      "trophy_aegis_shield": "res://assets/models/generated/lair_aegis/trophy_aegis_shield/trophy_aegis_shield_lod0.glb"
+    },
+    "lair_archon": {
+      "lair_archon_gate": "res://assets/models/generated/lair_archon/lair_archon_gate/lair_archon_gate_lod0.glb",
+      "lair_archon_mirror_shard": "res://assets/models/generated/lair_archon/lair_archon_mirror_shard/lair_archon_mirror_shard_lod0.glb",
+      "lair_archon_plinth": "res://assets/models/generated/lair_archon/lair_archon_plinth/lair_archon_plinth_lod0.glb",
+      "lair_archon_pylon": "res://assets/models/generated/lair_archon/lair_archon_pylon/lair_archon_pylon_lod0.glb",
+      "lair_archon_rune_ring": "res://assets/models/generated/lair_archon/lair_archon_rune_ring/lair_archon_rune_ring_lod0.glb",
+      "trophy_archon_halo": "res://assets/models/generated/lair_archon/trophy_archon_halo/trophy_archon_halo_lod0.glb",
+      "trophy_archon_mask": "res://assets/models/generated/lair_archon/trophy_archon_mask/trophy_archon_mask_lod0.glb"
+    },
+    "lair_chieftain": {
+      "lair_raid_totem": "res://assets/models/generated/lair_chieftain/lair_raid_totem/lair_raid_totem_lod0.glb",
+      "lair_raid_war_drum": "res://assets/models/generated/lair_chieftain/lair_raid_war_drum/lair_raid_war_drum_lod0.glb",
+      "lair_raid_war_tent": "res://assets/models/generated/lair_chieftain/lair_raid_war_tent/lair_raid_war_tent_lod0.glb",
+      "lair_raid_weapon_rack": "res://assets/models/generated/lair_chieftain/lair_raid_weapon_rack/lair_raid_weapon_rack_lod0.glb",
+      "trophy_chieftain_horn": "res://assets/models/generated/lair_chieftain/trophy_chieftain_horn/trophy_chieftain_horn_lod0.glb"
+    },
+    "lair_colossus": {
+      "lair_colossus_broken_plate": "res://assets/models/generated/lair_colossus/lair_colossus_broken_plate/lair_colossus_broken_plate_lod0.glb",
+      "lair_colossus_chain": "res://assets/models/generated/lair_colossus/lair_colossus_chain/lair_colossus_chain_lod0.glb",
+      "lair_colossus_chime": "res://assets/models/generated/lair_colossus/lair_colossus_chime/lair_colossus_chime_lod0.glb",
+      "lair_colossus_shackle": "res://assets/models/generated/lair_colossus/lair_colossus_shackle/lair_colossus_shackle_lod0.glb"
+    },
+    "lair_dino": {
+      "lair_dino_nest": "res://assets/models/generated/lair_dino/lair_dino_nest/lair_dino_nest_lod0.glb",
+      "lair_dino_ribcage": "res://assets/models/generated/lair_dino/lair_dino_ribcage/lair_dino_ribcage_lod0.glb",
+      "trophy_dino_tooth": "res://assets/models/generated/lair_dino/trophy_dino_tooth/trophy_dino_tooth_lod0.glb"
+    },
+    "lair_hive": {
+      "lair_hive_defender_throne": "res://assets/models/generated/lair_hive/lair_hive_defender_throne/lair_hive_defender_throne_lod0.glb",
+      "lair_hive_gate": "res://assets/models/generated/lair_hive/lair_hive_gate/lair_hive_gate_lod0.glb",
+      "lair_hive_pillar": "res://assets/models/generated/lair_hive/lair_hive_pillar/lair_hive_pillar_lod0.glb",
+      "lair_hive_pod_cluster": "res://assets/models/generated/lair_hive/lair_hive_pod_cluster/lair_hive_pod_cluster_lod0.glb",
+      "lair_hive_ribcage_arch": "res://assets/models/generated/lair_hive/lair_hive_ribcage_arch/lair_hive_ribcage_arch_lod0.glb",
+      "lair_hive_sac": "res://assets/models/generated/lair_hive/lair_hive_sac/lair_hive_sac_lod0.glb",
+      "trophy_hive_heart": "res://assets/models/generated/lair_hive/trophy_hive_heart/trophy_hive_heart_lod0.glb"
+    },
+    "lair_imp": {
+      "lair_imp_cage_pile": "res://assets/models/generated/lair_imp/lair_imp_cage_pile/lair_imp_cage_pile_lod0.glb",
+      "lair_imp_standard": "res://assets/models/generated/lair_imp/lair_imp_standard/lair_imp_standard_lod0.glb",
+      "trophy_imp_crown": "res://assets/models/generated/lair_imp/trophy_imp_crown/trophy_imp_crown_lod0.glb"
+    },
+    "lair_mech": {
+      "lair_mech_cable_stack": "res://assets/models/generated/lair_mech/lair_mech_cable_stack/lair_mech_cable_stack_lod0.glb",
+      "lair_mech_engine_block": "res://assets/models/generated/lair_mech/lair_mech_engine_block/lair_mech_engine_block_lod0.glb",
+      "trophy_mech_core": "res://assets/models/generated/lair_mech/trophy_mech_core/trophy_mech_core_lod0.glb"
     }
   }
 }

@@ -1,0 +1,23 @@
+{
+  "id": "lair_hive_ribcage_arch",
+  "size_m": [
+    4.3,
+    3.81,
+    1.58
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 2416,
+  "tris_lod1": 980,
+  "wave": 1,
+  "lane": "W1-F",
+  "boss": "HIVE_LORD",
+  "theme": "lair",
+  "aether_use": "Ribcage arch of seven curved chitin ribs meeting a spine beam with dangling resin strands.",
+  "tags": [
+    "lair",
+    "hive",
+    "ribcage",
+    "arch"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "boss_break_plate_a",
+  "size_m": [
+    0.74,
+    0.47,
+    0.6
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 788,
+  "tris_lod1": 428,
+  "aether_use": "Neutral boss break plate chunk: a 0.7 m jagged curved teal-gray hull fragment with raw fracture faces, brass seam, snapped bolts and an orange chevron mark.",
+  "tags": [
+    "boss_gear",
+    "break_plate"
+  ],
+  "wave": 1,
+  "lane": "W1-E"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "ringwright_wrist_ring_r",
+  "size_m": [
+    0.21,
+    0.09,
+    0.21
+  ],
+  "place": "wearable",
+  "solid": false,
+  "tris_lod0": 552,
+  "tris_lod1": 208,
+  "attach_bone": "lowerarm_r",
+  "attach_offset_m": [
+    -0.06,
+    0.18,
+    0
+  ],
+  "socket_role": "wrist_ring_r",
+  "wave": 1,
+  "lane": "W1-A",
+  "aether_use": "Ringwright right wrist hoop with a brass plate clasp and petrel-orange enamel dot.",
+  "tags": [
+    "hero_gear",
+    "ringwright"
+  ]
+}

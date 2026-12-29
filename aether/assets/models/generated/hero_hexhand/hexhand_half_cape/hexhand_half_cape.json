@@ -1,0 +1,26 @@
+{
+  "id": "hexhand_half_cape",
+  "size_m": [
+    0.64,
+    0.83,
+    0.21
+  ],
+  "place": "wearable",
+  "solid": false,
+  "tris_lod0": 1212,
+  "tris_lod1": 476,
+  "attach_bone": "spine_03",
+  "attach_offset_m": [
+    0,
+    0.1,
+    0.18
+  ],
+  "socket_role": "cape",
+  "wave": 1,
+  "lane": "W1-C",
+  "aether_use": "Asymmetric hex-clasped half cape with three tattered points and magenta lining worn on Hexhand's back.",
+  "tags": [
+    "hero_gear",
+    "hexhand"
+  ]
+}

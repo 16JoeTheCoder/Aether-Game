@@ -1,0 +1,21 @@
+{
+  "id": "lair_mech_engine_block",
+  "size_m": [
+    3.2,
+    2.81,
+    2.02
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 3168,
+  "tris_lod1": 1396,
+  "wave": 1,
+  "lane": "W1-N",
+  "boss": "MECH_OVERLORD",
+  "theme": "lair",
+  "tags": [
+    "lair",
+    "mech"
+  ],
+  "aether_use": "A ruined chunky V-engine block with exhaust stacks, belt wheel and cracked open gear panel for the Mech Overlord lair."
+}

@@ -1,0 +1,21 @@
+{
+  "id": "trophy_aegis_shield",
+  "size_m": [
+    1.24,
+    1.6,
+    0.57
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 1964,
+  "tris_lod1": 732,
+  "aether_use": "Captured Aegis Titan shield displayed on a stone plinth, bolt-riddled and missing a chunk.",
+  "wave": 1,
+  "lane": "W1-L",
+  "boss": "AEGIS_TITAN",
+  "theme": "lair",
+  "tags": [
+    "lair",
+    "aegis"
+  ]
+}

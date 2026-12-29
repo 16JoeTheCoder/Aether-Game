@@ -1,0 +1,27 @@
+{
+  "id": "rootcaller_gauntlet_l",
+  "size_m": [
+    0.31,
+    0.36,
+    0.31
+  ],
+  "place": "wearable",
+  "solid": false,
+  "tris_lod0": 1210,
+  "tris_lod1": 600,
+  "attach_bone": "hand_l",
+  "attach_offset_m": [
+    0,
+    0.06,
+    -0.02
+  ],
+  "socket_role": "gauntlet_l",
+  "wave": 1,
+  "lane": "W1-B",
+  "aether_use": "Rootcaller's left fist gauntlet of layered bark plates, a weathered stone knuckle slab and a glowing root-green seam.",
+  "tags": [
+    "hero_gear",
+    "rootcaller"
+  ],
+  "emissive_slot": true
+}

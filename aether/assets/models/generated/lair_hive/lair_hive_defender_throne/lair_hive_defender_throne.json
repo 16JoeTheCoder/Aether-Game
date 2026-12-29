@@ -1,0 +1,23 @@
+{
+  "id": "lair_hive_defender_throne",
+  "size_m": [
+    2.63,
+    2.82,
+    2.04
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 2086,
+  "tris_lod1": 822,
+  "wave": 1,
+  "lane": "W1-F",
+  "boss": "HIVE_LORD",
+  "theme": "lair",
+  "aether_use": "Hive defender's empty chitin throne with horned backrest and torn claw pictogram banner.",
+  "tags": [
+    "lair",
+    "hive",
+    "throne",
+    "banner"
+  ]
+}

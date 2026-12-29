@@ -1,0 +1,27 @@
+{
+  "id": "hero_mark_core_large",
+  "size_m": [
+    0.26,
+    0.23,
+    0.08
+  ],
+  "place": "wearable",
+  "solid": false,
+  "tris_lod0": 840,
+  "tris_lod1": 300,
+  "aether_use": "Large shared hero chest core: chunky six-tooth brass gear bezel with six bolts, teal-gray backing ring, side vanes and a big faceted Petrel-orange gem.",
+  "tags": [
+    "hero_gear",
+    "shared"
+  ],
+  "attach_bone": "spine_03",
+  "attach_offset_m": [
+    0,
+    0.06,
+    -0.16
+  ],
+  "socket_role": "core_large",
+  "wave": 1,
+  "lane": "W1-E",
+  "emissive_slot": true
+}

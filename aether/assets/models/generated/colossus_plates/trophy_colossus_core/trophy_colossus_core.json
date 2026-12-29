@@ -1,0 +1,22 @@
+{
+  "id": "trophy_colossus_core",
+  "size_m": [
+    1.2,
+    1.6,
+    1
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 1678,
+  "tris_lod1": 772,
+  "wave": 1,
+  "lane": "W1-I",
+  "boss": "ASHEN_COLOSSUS",
+  "theme": "lair",
+  "tags": [
+    "boss_gear",
+    "colossus_plates"
+  ],
+  "emissive_slot": true,
+  "aether_use": "Trophy of the Ashen Colossus ember core: a glowing crystal caged in broken iron ribs on a stone plinth."
+}

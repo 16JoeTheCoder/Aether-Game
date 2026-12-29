@@ -1,0 +1,21 @@
+{
+  "id": "lair_aegis_statue",
+  "size_m": [
+    1.94,
+    3.8,
+    1.65
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 3488,
+  "tris_lod1": 1448,
+  "aether_use": "Weathered bronze guardian statue of the Aegis Titan lair, shield planted before it and spear in hand.",
+  "wave": 1,
+  "lane": "W1-L",
+  "boss": "AEGIS_TITAN",
+  "theme": "lair",
+  "tags": [
+    "lair",
+    "aegis"
+  ]
+}

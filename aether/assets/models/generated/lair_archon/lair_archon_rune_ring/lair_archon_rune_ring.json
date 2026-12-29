@@ -1,0 +1,21 @@
+{
+  "id": "lair_archon_rune_ring",
+  "size_m": [
+    4.2,
+    0.04,
+    4.2
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 1696,
+  "tris_lod1": 880,
+  "wave": 1,
+  "lane": "W1-G",
+  "boss": "RIFT_ARCHON",
+  "theme": "lair",
+  "aether_use": "Rift-Archon floor rune ring: a flat 4.2 m segmented stone circle with brass and cyan inlay arcs and low geometric rune studs.",
+  "tags": [
+    "lair",
+    "archon"
+  ]
+}

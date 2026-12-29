@@ -1,0 +1,26 @@
+{
+  "id": "hexhand_collar",
+  "size_m": [
+    0.39,
+    0.27,
+    0.34
+  ],
+  "place": "wearable",
+  "solid": false,
+  "tris_lod0": 864,
+  "tris_lod1": 368,
+  "attach_bone": "neck_01",
+  "attach_offset_m": [
+    0,
+    0.02,
+    0
+  ],
+  "socket_role": "collar",
+  "wave": 1,
+  "lane": "W1-C",
+  "aether_use": "High flared duelist collar with brass trim and magenta lining worn around Hexhand's neck.",
+  "tags": [
+    "hero_gear",
+    "hexhand"
+  ]
+}

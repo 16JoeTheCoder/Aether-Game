@@ -1,0 +1,27 @@
+{
+  "id": "hero_mark_core_small",
+  "size_m": [
+    0.13,
+    0.15,
+    0.06
+  ],
+  "place": "wearable",
+  "solid": false,
+  "tris_lod0": 492,
+  "tris_lod1": 176,
+  "aether_use": "Small shared hero chest core: aged brass octagon bezel with three mounting tabs and a raised faceted storm-cyan gem.",
+  "tags": [
+    "hero_gear",
+    "shared"
+  ],
+  "attach_bone": "spine_03",
+  "attach_offset_m": [
+    0,
+    0.06,
+    -0.15
+  ],
+  "socket_role": "core_small",
+  "wave": 1,
+  "lane": "W1-E",
+  "emissive_slot": true
+}

@@ -1,0 +1,22 @@
+{
+  "id": "lair_mech_cable_stack",
+  "size_m": [
+    2.53,
+    2.19,
+    1.91
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 2824,
+  "tris_lod1": 1316,
+  "wave": 1,
+  "lane": "W1-N",
+  "boss": "MECH_OVERLORD",
+  "theme": "lair",
+  "tags": [
+    "lair",
+    "mech"
+  ],
+  "aether_use": "A giant cable spool stack for the Mech Overlord lair, with live frayed spark cable and coiled floor cables.",
+  "emissive_slot": true
+}

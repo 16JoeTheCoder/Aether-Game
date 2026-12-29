@@ -1,0 +1,27 @@
+{
+  "id": "rootcaller_seed_pod_belt",
+  "size_m": [
+    0.5,
+    0.23,
+    0.48
+  ],
+  "place": "wearable",
+  "solid": false,
+  "tris_lod0": 1582,
+  "tris_lod1": 668,
+  "attach_bone": "pelvis",
+  "attach_offset_m": [
+    0,
+    0,
+    0
+  ],
+  "socket_role": "belt",
+  "wave": 1,
+  "lane": "W1-B",
+  "aether_use": "Woven root belt with three hanging seed pods, one split open around a glowing root-green seed, and a brass-bossed stone buckle disc.",
+  "tags": [
+    "hero_gear",
+    "rootcaller"
+  ],
+  "emissive_slot": true
+}

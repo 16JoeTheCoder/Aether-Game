@@ -1,0 +1,22 @@
+{
+  "id": "lair_archon_pylon",
+  "size_m": [
+    1.5,
+    4.48,
+    1.5
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 2152,
+  "tris_lod1": 840,
+  "wave": 1,
+  "lane": "W1-G",
+  "boss": "RIFT_ARCHON",
+  "theme": "lair",
+  "aether_use": "Rift-Archon rune crystal pylon: a tapered octagonal stone pillar banded in brass and crowned with faceted storm-cyan crystal shards.",
+  "tags": [
+    "lair",
+    "archon"
+  ],
+  "emissive_slot": true
+}

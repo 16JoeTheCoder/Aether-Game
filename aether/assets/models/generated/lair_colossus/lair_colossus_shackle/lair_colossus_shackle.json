@@ -1,0 +1,21 @@
+{
+  "id": "lair_colossus_shackle",
+  "size_m": [
+    2.96,
+    2.3,
+    2.03
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 2136,
+  "tris_lod1": 1200,
+  "wave": 1,
+  "lane": "W1-H",
+  "boss": "ASHEN_COLOSSUS",
+  "theme": "lair",
+  "tags": [
+    "lair",
+    "colossus"
+  ],
+  "aether_use": "Giant broken colossus shackle cuff with hinge knuckle, locking bolt loop, chain stub and stone anchor block for the Ashen Colossus lair."
+}

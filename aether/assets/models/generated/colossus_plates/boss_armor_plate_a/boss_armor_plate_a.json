@@ -1,0 +1,21 @@
+{
+  "id": "boss_armor_plate_a",
+  "size_m": [
+    2.2,
+    1.8,
+    0.9
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 1142,
+  "tris_lod1": 616,
+  "wave": 1,
+  "lane": "W1-I",
+  "boss": "ASHEN_COLOSSUS",
+  "theme": "lair",
+  "tags": [
+    "boss_gear",
+    "colossus_plates"
+  ],
+  "aether_use": "Shed Ashen Colossus shoulder-chest plate leaning on its broken lower edge as lair cover."
+}

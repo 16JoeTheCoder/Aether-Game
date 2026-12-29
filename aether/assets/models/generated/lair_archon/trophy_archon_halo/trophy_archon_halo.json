@@ -1,0 +1,21 @@
+{
+  "id": "trophy_archon_halo",
+  "size_m": [
+    1.34,
+    1.4,
+    0.51
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 1504,
+  "tris_lod1": 656,
+  "wave": 1,
+  "lane": "W1-G",
+  "boss": "RIFT_ARCHON",
+  "theme": "lair",
+  "aether_use": "Rift-Archon trophy halo: a broken brass ring missing a ninety-degree arc, set with cyan crystal inlays on a stone plinth with prongs and a rune plaque.",
+  "tags": [
+    "lair",
+    "archon"
+  ]
+}

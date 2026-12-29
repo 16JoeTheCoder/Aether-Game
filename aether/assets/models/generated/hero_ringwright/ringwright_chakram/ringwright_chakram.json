@@ -1,0 +1,26 @@
+{
+  "id": "ringwright_chakram",
+  "size_m": [
+    0.48,
+    0.52,
+    0.1
+  ],
+  "place": "wearable",
+  "solid": false,
+  "tris_lod0": 1172,
+  "tris_lod1": 512,
+  "attach_bone": "hand_r",
+  "attach_offset_m": [
+    0,
+    0.08,
+    -0.02
+  ],
+  "socket_role": "chakram",
+  "wave": 1,
+  "lane": "W1-A",
+  "aether_use": "Ringwright's thrown crescent chakram blade held in the right hand.",
+  "tags": [
+    "hero_gear",
+    "ringwright"
+  ]
+}
