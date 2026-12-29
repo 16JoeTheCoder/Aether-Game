@@ -13,10 +13,17 @@ const PLATE_OFFSETS: Array[Vector3] = [
 	Vector3(0.0, 3.8, -1.0),
 ]
 
+## The pack mech is 5 units to the head at scale 1; titans are built for about 2.3.
+const SHRINK: float = 0.46
+
 var _rim: ShaderMaterial
 
 
 func _dress_model() -> Array[ShaderMaterial]:
+	for part: Node in _model.get_children():
+		if part is Node3D:
+			(part as Node3D).scale *= SHRINK
+			(part as Node3D).position *= SHRINK
 	_rim = ShaderMaterial.new()
 	_rim.shader = load("res://assets/shaders/biome_rim.gdshader") as Shader
 	_rim.set_shader_parameter("rim_color", CYAN)
@@ -51,13 +58,22 @@ func _build_extras() -> void:
 	for i: int in PLATE_OFFSETS.size():
 		var plate: Node3D = Identity.model(SHARED + "glowing_armor_plate_lod0.glb", Vector3(0.65, 0.65, 0.18), CYAN)
 		plate.name = "Plate_%d" % i
-		plate.position = PLATE_OFFSETS[i]
-		plate.scale = Vector3.ONE * 0.9
+		plate.position = PLATE_OFFSETS[i] * SHRINK
+		plate.scale = Vector3.ONE * 0.42
 		_model.add_child(plate)
 		var socket: Node3D = Node3D.new()
 		socket.name = "Socket_Plate%d" % i
 		socket.transform = plate.transform
 		_model.add_child(socket)
+
+
+func _tick_attacks(_delta: float) -> void:
+	hold_kneel(0.55)
+
+
+func _perform_siege(at: Vector3) -> void:
+	super(at)
+	swing("slash", 0.28, 1.0)
 
 
 func _choose_attack() -> void:
@@ -83,14 +99,14 @@ func _perform(kind: String, at: Vector3) -> void:
 	match kind:
 		"punch":
 			_busy = 1.9
-			_play("punch", 1.1, true)
+			swing("punch", 0.28, 0.85)
 			warn_ground(global_position, 12.0, 0.85)
 			_later(0.85, kind, func() -> void:
 				VfxManager.shake_at(global_position, 0.75, 80.0)
 				_strike(global_position, 12.5, 105.0, 36.0, "mech_punch"))
 		"slash":
 			_busy = 2.3
-			_play("slash", 1.0, true)
+			swing("slash", 0.28, 0.9)
 			var fwd: Vector3 = (at - global_position) * Vector3(1, 0, 1)
 			var hit_at: Vector3 = global_position + (fwd.normalized() * minf(11.0, fwd.length()) if fwd.length_squared() > 0.1 else Vector3.FORWARD * 8.0)
 			hit_at.y = _height_at(hit_at)
@@ -101,7 +117,7 @@ func _perform(kind: String, at: Vector3) -> void:
 				_strike(hit_at, 12.0, 130.0, 34.0, "mech_slash"))
 		"kick":
 			_busy = 2.7
-			_play("kick", 1.0, true)
+			swing("kick", 0.32, 1.05)
 			warn_ground(global_position, 18.0, 1.05)
 			_later(1.05, kind, func() -> void:
 				VfxManager.explosion(global_position, 9.0)
@@ -109,10 +125,12 @@ func _perform(kind: String, at: Vector3) -> void:
 				_strike(global_position, 18.0, 125.0, 36.0, "mech_kick"))
 		"salvo":
 			_busy = 2.4
-			_play("shoot", 0.9, true)
+			swing("shoot", 0.08, 0.85, 1.2)
 			var target: Node3D = Fx.nearest(get_tree(), &"heroes", global_position, 155.0)
 			for i: int in 3:
 				var off_x: float = (float(i) - 1.0) * 2.2
+				if i > 0:
+					_later(0.85 + i * 0.22 - 0.08, kind, _play.bind("shoot", 1.0, true))
 				_later(0.85 + i * 0.22, kind, func() -> void:
 					if target != null:
 						var origin: Vector3 = Fx.center(self) + Vector3(off_x, 3.6, 0.0)

@@ -80,3 +80,8 @@
 - **M map is minimal** (asked for on 2026-12-29): the island, home, dots for settlements, coins for bosses. Names on hover, roads only when zoomed in. **An unmet boss is a question mark** until one of the crew comes within 110 m of its lair or it wakes; the whole crew shares the discovery and the save keeps it.
 - **One ping per player**, in the colour of their hero: on the map, on the compass and as a beam in the sky. It ends when its owner removes it, comes within 9 m, or leaves.
 - **Boss arrival shockwave cut from 750 m to 180 m:** it tinted the whole screen red for seconds.
+
+## Stage 2 — Boss movement
+- **No boss teleports.** Wind-up, travel, hit, recover: the host moves the boss, clients follow. Charges, leaps, dashes and blinks are real travel.
+- **Every heavy attack is signalled for at least 0.8 s.** Hive well pulls and orbs went from 0.5–0.6 s to 0.8 s.
+- **Canyon Tyrant and Mech Overlord shrank** to fit their hit capsules (they were 8x and 2.5x too large). Their pink plates are smaller too.

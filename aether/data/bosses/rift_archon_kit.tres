@@ -23,6 +23,8 @@ halo_color = Color(0.5, 0.16, 0.95, 1)
 looping_clips = Array[String]([])
 clip_species = "rift_archon"
 clip_map = {
+"sweep": "Sword_Regular_C",
+"fly": "Swim_Fwd",
 "idle": "Idle",
 "march": "Idle",
 "roar": "Spell_Simple_Enter",

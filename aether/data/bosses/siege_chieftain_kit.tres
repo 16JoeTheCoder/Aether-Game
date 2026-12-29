@@ -25,13 +25,16 @@ halo_color = Color(0.2, 0.78, 1, 1)
 looping_clips = Array[String]([])
 clip_species = "orc_male"
 clip_map = {
+"ram": "Melee_Hook",
+"windup": "Crouch_Idle",
+"swat": "Sword_Regular_C",
 "idle": "Idle",
 "march": "Walk",
-"roar": "Jump_Start",
+"roar": "Chest_Open",
 "stagger": "Hit_Knockback",
 "topple": "Death01",
 "smash": "Sword_Heavy_Combo",
-"throw": "Spell_Simple_Shoot",
+"throw": "OverhandThrow",
 "charge": "Sprint",
 "kneel": "Crouch_Idle"
 }

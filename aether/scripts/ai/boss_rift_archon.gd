@@ -337,9 +337,10 @@ func _perform(kind: String, at: Vector3) -> void:
 	match kind:
 		"swat":
 			perform_melee_swat(at, "swat")
+			swing("sweep", 0.64, 0.9)
 		"missiles":
 			_busy = 2.2
-			_play("cast", 0.5, true)
+			_cast(0.85)
 			warn_ground(global_position, 9.0, 0.85)
 			var target: Node3D = Fx.nearest(get_tree(), &"heroes", at, 150.0)
 			if target != null:
@@ -355,23 +356,23 @@ func _perform(kind: String, at: Vector3) -> void:
 			warn_ground(at, 9.0, 0.9 + seconds)
 			Fx.beam(get_parent(), at, at + Vector3.UP * 90.0, 0.8, VIOLET, 0.9 + seconds)
 			_later(0.9, kind, func() -> void:
-				_play("channel", 1.0)
+				_play("fly", 1.0, true)
 				_travel(kind, at, seconds, 9.0, _alight.bind(at)))
 		"orbs":
 			_busy = 1.6
-			_play("cast", 0.5, true)
+			_cast(0.8)
 			var count: int = 5 if _ascended else 3
 			for i: int in count:
-				_later(0.5 + i * 0.18, kind, func() -> void: launch_orb(Fx.center(self) + _side(i - (count - 1) * 0.5) * 3.0, _side(i - (count - 1) * 0.5) + Vector3.UP * 0.6))
+				_later(0.8 + i * 0.18, kind, func() -> void: launch_orb(Fx.center(self) + _side(i - (count - 1) * 0.5) * 3.0, _side(i - (count - 1) * 0.5) + Vector3.UP * 0.6))
 		"lances":
 			_busy = 1.8
-			_play("channel", 0.6, true)
+			_cast(1.1)
 			for i: int in 7:
 				var spot: Vector3 = at if i == 0 else at + Vector3(8.5, 0, 0).rotated(Vector3.UP, i * TAU / 6.0 + _clock)
 				_drop_lance(spot, 1.1 + i * 0.12, kind)
 		"nova":
 			_busy = 2.0
-			_play("roar", 0.8, true)
+			_cast(1.0)
 			warn_ground(global_position, 17.0, 1.0)
 			_later(1.0, kind, func() -> void:
 				Fx.pulse(get_parent(), Fx.center(self), 17.0, VIOLET, 0.4, true)
@@ -383,10 +384,15 @@ func _perform(kind: String, at: Vector3) -> void:
 					on_heavy_dodged())
 		"raise":
 			_busy = 2.4
-			_play("roar", 0.5, true)
+			_cast(1.0)
 			Fx.pulse(get_parent(), global_position + Vector3.UP * 0.5, 40.0, VIOLET, 1.4)
 			VfxManager.sound("boss_roar", Fx.center(self))
 			_later(1.0, kind, _raise_the_fallen)
+
+
+func _perform_siege(at: Vector3) -> void:
+	super(at)
+	swing("sweep", 0.64, 1.0)
 
 
 func _side(offset: float) -> Vector3:
@@ -395,7 +401,8 @@ func _side(offset: float) -> Vector3:
 
 func _alight(at: Vector3) -> void:
 	_home = at
-	_play("cast", 1.0, true)
+	_play("cast", 0.7, true)
+	_later(0.7, _action, _play.bind("idle", 0.6))
 	Fx.pulse(get_parent(), Fx.center(self), 14.0, GOLD, 0.5, true)
 	VfxManager.sound("sonic_boom", at)
 	_strike(at, 9.0, 60.0, 30.0, "archon_blink")

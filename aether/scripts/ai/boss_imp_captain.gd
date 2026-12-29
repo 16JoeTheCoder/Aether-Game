@@ -64,49 +64,56 @@ func _choose_attack() -> void:
 	elif dist < 11.0 and _ready_for("flurry", 4.5):
 		_rpc_attack.rpc("flurry", hero.global_position)
 	elif _ready_for("pounce", 7.0):
-		_rpc_attack.rpc("pounce", predict_target_pos(hero, 24.0, 1.4))
+		_rpc_attack.rpc("pounce", _reachable(predict_target_pos(hero, 24.0, 1.4), 22.0, true))
+
+
+func _perform_siege(at: Vector3) -> void:
+	super(at)
+	swing("flurry", 0.18, 1.0)
 
 
 func _perform(kind: String, at: Vector3) -> void:
 	match kind:
 		"swat":
 			_busy = 1.6
-			_play("flurry", 1.3, true)
+			swing("swat", 0.6, 0.85)
 			warn_ground(global_position, 8.5, 0.85)
 			_later(0.85, kind, func() -> void:
 				VfxManager.shake_at(global_position, 0.55, 55.0)
 				_strike(global_position, 8.8, 78.0, 28.0, "imp_swat"))
 		"summon":
 			_busy = 2.0
-			_play("roar", 0.9, true)
+			swing("roar", 0.6, 0.9)
 			warn_ground(global_position, 9.0, 0.9)
 			VfxManager.sound("boss_roar", Fx.center(self))
 			_later(0.9, kind, _spawn_pack)
 		"flurry":
 			_busy = 2.2
-			_play("flurry", 1.4, true)
 			warn_ground(at, 7.0, 0.85)
+			# Jab, cross, jab: each fist is out on its own beat.
+			swing("flurry", 0.18, 0.85, 2.0)
+			_later(0.93, kind, swing.bind("cross", 0.22, 0.17, 2.0))
+			_later(1.18, kind, swing.bind("flurry", 0.18, 0.17))
 			for i: int in 3:
 				_later(0.85 + i * 0.25, kind, func() -> void:
 					VfxManager.spark(Fx.center(self), Vector3.UP, MAGENTA, 10)
 					_strike(global_position, 9.0, 38.0, 16.0, "imp_flurry"))
 		"pounce":
-			_busy = 2.3
-			_play("leap", 1.0, true)
-			var land: Vector3 = Vector3(at.x, _height_at(at), at.z)
-			warn_ground(land, 9.0, 0.95)
+			var seconds: float = clampf(0.6 + _flat_distance(at) / 60.0, 0.7, 1.0)
+			_busy = 0.95 + seconds + 0.8
+			_play("windup", 1.0, true)
+			warn_ground(at, 9.2, 0.95 + seconds)
 			_later(0.95, kind, func() -> void:
-				var dir: Vector3 = (land - global_position) * Vector3(1, 0, 1)
-				var dest: Vector3 = global_position + dir.normalized() * minf(22.0, dir.length()) if dir.length_squared() > 0.1 else global_position
-				dest.y = _height_at(dest)
-				global_position = dest
-				reset_physics_interpolation()
-				VfxManager.explosion(dest, 5.5)
-				VfxManager.shake_at(dest, 0.7, 70.0)
-				_strike(dest, 9.2, 92.0, 28.0, "imp_pounce"))
+				_play("leap", 1.2, true)
+				_travel(kind, at, seconds, clampf(8.0 + _flat_distance(at) * 0.18, 8.0, 12.0), func() -> void:
+					VfxManager.explosion(global_position, 5.5)
+					VfxManager.shake_at(global_position, 0.7, 70.0)
+					_strike(global_position, 9.2, 92.0, 28.0, "imp_pounce")))
+			_later(0.95 + 0.3, kind, _play.bind("air", 1.0))
+			_later(0.95 + seconds - 0.1, kind, swing.bind("land", 0.1, 0.1, 0.6))
 		"missiles":
 			_busy = 1.9
-			_play("roar", 0.7, true)
+			swing("throw", 0.38, 0.85)
 			var target: Node3D = Fx.nearest(get_tree(), &"heroes", global_position, 140.0)
 			_later(0.85, kind, func() -> void:
 				if target != null:

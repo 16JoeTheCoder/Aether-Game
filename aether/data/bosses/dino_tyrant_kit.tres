@@ -22,17 +22,17 @@ plate_reach_m = 3.6
 march_speed = 7.2
 glow_color = Color(0.95, 0.72, 0.15, 1)
 halo_color = Color(0.3, 0.52, 1, 1)
-looping_clips = Array[String](["TRex_Idle", "TRex_Walk", "TRex_Run"])
+looping_clips = Array[String](["Armature|TRex_Idle", "Armature|TRex_Walk", "Armature|TRex_Run"])
 clip_species = ""
 clip_map = {
-"idle": "TRex_Idle",
-"march": "TRex_Walk",
-"roar": "TRex_Jump",
-"stagger": "TRex_Idle",
-"topple": "TRex_Death",
-"bite": "TRex_Attack",
-"charge": "TRex_Run",
-"kneel": "TRex_Idle"
+"idle": "Armature|TRex_Idle",
+"march": "Armature|TRex_Walk",
+"roar": "Armature|TRex_Jump",
+"stagger": "Armature|TRex_Death",
+"topple": "Armature|TRex_Death",
+"bite": "Armature|TRex_Attack",
+"charge": "Armature|TRex_Run",
+"kneel": "Armature|TRex_Death"
 }
 surface_bones = Array[String]([])
 surface_offsets = Array[Vector3]([])

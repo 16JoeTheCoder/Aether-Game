@@ -84,7 +84,12 @@ func _choose_attack() -> void:
 	elif dist < 15.0 and _ready_for("slam", 7.0):
 		_rpc_attack.rpc("slam", global_position)
 	elif dist > 18.0 and _ready_for("dash", 9.5):
-		_rpc_attack.rpc("dash", predict_target_pos(hero, 24.0, 1.3))
+		_rpc_attack.rpc("dash", _reachable(predict_target_pos(hero, 24.0, 1.3), 24.0))
+
+
+func _perform_siege(at: Vector3) -> void:
+	super(at)
+	swing("slam", 0.4, 1.0)
 
 
 func _perform(kind: String, at: Vector3) -> void:
@@ -92,41 +97,36 @@ func _perform(kind: String, at: Vector3) -> void:
 		"brace":
 			_busy = 4.2
 			_brace_left = 4.0
-			_play("brace", 0.5, true)
+			_play("brace", 0.8, true)
 			Fx.pulse(get_parent(), Fx.center(self), 7.5, TEAL, 0.8)
 		"swat":
 			_busy = 1.9
-			_play("slam", 1.2, true)
+			swing("swat", 0.28, 0.85)
 			warn_ground(global_position, 10.5, 0.85)
 			_later(0.85, kind, func() -> void:
 				VfxManager.shake_at(global_position, 0.65, 70.0)
 				_strike(global_position, 11.0, 88.0, 32.0, "aegis_swat"))
 		"slam":
 			_busy = 2.6
-			_play("slam", 1.0, true)
+			swing("slam", 0.4, 1.0)
 			warn_ground(at, 15.0, 1.0)
 			_later(1.0, kind, func() -> void:
 				VfxManager.explosion(at, 8.5)
 				VfxManager.shake_at(at, 0.9, 105.0)
 				_strike(at, 15.0, 125.0, 30.0, "aegis_slam"))
 		"dash":
-			_busy = 2.5
-			_play("dash", 1.1, true)
-			var dest: Vector3 = Vector3(at.x, _height_at(at), at.z)
-			warn_ground(dest, 9.0, 0.9)
+			var seconds: float = maxf(0.4, _flat_distance(at) / 30.0)
+			_busy = 0.9 + seconds + 0.9
+			_play("brace", 1.0, true)
+			warn_ground(at, 9.0, 0.9 + seconds)
 			_later(0.9, kind, func() -> void:
-				var dir: Vector3 = (dest - global_position) * Vector3(1, 0, 1)
-				if dir.length_squared() > 0.1:
-					var step: Vector3 = global_position + dir.normalized() * minf(24.0, dir.length())
-					step.y = _height_at(step)
-					global_position = step
-					reset_physics_interpolation()
-				VfxManager.explosion(global_position, 6.5)
-				VfxManager.shake_at(global_position, 0.8, 85.0)
-				_strike(global_position, 9.2, 110.0, 36.0, "aegis_dash"))
+				_play("dash", 1.0, true)
+				_travel(kind, at, seconds, 0.0, trample.bind(9.2, 110.0, 36.0, "aegis_dash"),
+					{"radius": 9.2, "damage": 110.0, "push": 36.0, "tag": "aegis_dash"}))
+			_later(0.9 + seconds - 0.22, kind, swing.bind("ram", 0.15, 0.22, 0.5))
 		"missiles":
 			_busy = 2.1
-			_play("roar", 0.8, true)
+			swing("throw", 0.38, 0.85)
 			var target: Node3D = Fx.nearest(get_tree(), &"heroes", global_position, 140.0)
 			_later(0.85, kind, func() -> void:
 				if target != null:

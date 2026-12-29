@@ -24,6 +24,7 @@ glow_color = Color(0.85, 0.3, 1, 1)
 looping_clips = Array[String]([])
 clip_species = "hive_lord"
 clip_map = {
+"rush": "Swim_Fwd",
 "idle": "Swim_Idle",
 "march": "Swim_Idle",
 "roar": "Spell_Simple_Enter",

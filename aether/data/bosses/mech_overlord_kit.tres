@@ -34,7 +34,7 @@ clip_map = {
 "shoot": "Shoot",
 "punch": "Punch",
 "kick": "Kick",
-"kneel": "Idle"
+"kneel": "Pickup"
 }
 surface_bones = Array[String]([])
 surface_offsets = Array[Vector3]([])

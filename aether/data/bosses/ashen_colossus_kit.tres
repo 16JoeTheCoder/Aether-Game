@@ -5,3 +5,6 @@
 [resource]
 script = ExtResource("1")
 boss_id = &"ASHEN_COLOSSUS"
+clip_map = {
+"kneel": "slam"
+}

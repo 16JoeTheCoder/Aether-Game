@@ -57,23 +57,28 @@ func _choose_attack() -> void:
 	elif dist < 14.0 and _ready_for("slam", 6.5):
 		_rpc_attack.rpc("slam", global_position)
 	elif dist > 22.0 and dist < 55.0 and _ready_for("charge", 10.5):
-		_rpc_attack.rpc("charge", predict_target_pos(hero, 22.0, 1.2))
+		_rpc_attack.rpc("charge", _reachable(predict_target_pos(hero, 22.0, 1.2), 26.0))
 	elif _ready_for("throw", 6.0):
 		_rpc_attack.rpc("throw", predict_target_pos(hero, 28.0, 1.8))
+
+
+func _perform_siege(at: Vector3) -> void:
+	super(at)
+	swing("smash", 0.4, 1.0)
 
 
 func _perform(kind: String, at: Vector3) -> void:
 	match kind:
 		"swat":
 			_busy = 1.9
-			_play("smash", 1.2, true)
+			swing("swat", 0.64, 0.85)
 			warn_ground(global_position, 10.0, 0.85)
 			_later(0.85, kind, func() -> void:
 				VfxManager.shake_at(global_position, 0.65, 65.0)
 				_strike(global_position, 10.5, 90.0, 32.0, "siege_swat"))
 		"slam":
 			_busy = 2.6
-			_play("smash", 1.1, true)
+			swing("smash", 0.4, 1.0)
 			warn_ground(at, 14.0, 1.0)
 			_later(1.0, kind, func() -> void:
 				VfxManager.explosion(at, 8.0)
@@ -81,16 +86,17 @@ func _perform(kind: String, at: Vector3) -> void:
 				_strike(at, 14.0, 120.0, 30.0, "siege_slam"))
 		"throw":
 			_busy = 2.1
-			_play("throw", 0.9, true)
 			var land: Vector3 = Vector3(at.x, _height_at(at), at.z)
+			swing("throw", 0.38, 0.55)
 			warn_ground(land, 6.5, 0.95)
+			_later(0.55, kind, _hurl_boulder.bind(land, 0.4))
 			_later(0.95, kind, func() -> void:
 				VfxManager.explosion(land, 6.0)
 				VfxManager.shake_at(land, 0.65, 75.0)
 				_strike(land, 6.8, 105.0, 26.0, "siege_boulder"))
 		"missiles":
 			_busy = 2.0
-			_play("throw", 0.8, true)
+			swing("throw", 0.38, 0.85)
 			var target: Node3D = Fx.nearest(get_tree(), &"heroes", global_position, 140.0)
 			_later(0.85, kind, func() -> void:
 				if target != null:
@@ -98,17 +104,24 @@ func _perform(kind: String, at: Vector3) -> void:
 					fire_homing_missile(origin + Vector3.LEFT * 1.4, target, 34.0, 2.0, 48.0)
 					fire_homing_missile(origin + Vector3.RIGHT * 1.4, target, 34.0, 2.0, 48.0))
 		"charge":
-			_busy = 2.8
-			_play("charge", 1.2, true)
-			var dest: Vector3 = Vector3(at.x, _height_at(at), at.z)
-			warn_ground(dest, 8.0, 0.9)
+			var seconds: float = maxf(0.4, _flat_distance(at) / 32.0)
+			_busy = 0.9 + seconds + 0.9
+			_play("windup", 1.0, true)
+			warn_ground(at, 8.5, 0.9 + seconds)
 			_later(0.9, kind, func() -> void:
-				var dir: Vector3 = (dest - global_position) * Vector3(1, 0, 1)
-				if dir.length_squared() > 0.1:
-					var step: Vector3 = global_position + dir.normalized() * minf(26.0, dir.length())
-					step.y = _height_at(step)
-					global_position = step
-					reset_physics_interpolation()
-				VfxManager.explosion(global_position, 6.5)
-				VfxManager.shake_at(global_position, 0.8, 85.0)
-				_strike(global_position, 8.5, 115.0, 34.0, "siege_charge"))
+				_play("charge", 1.0, true)
+				_travel(kind, at, seconds, 0.0, trample.bind(8.5, 115.0, 34.0, "siege_charge"),
+					{"radius": 8.5, "damage": 115.0, "push": 34.0, "tag": "siege_charge"}))
+			_later(0.9 + seconds - 0.22, kind, swing.bind("ram", 0.28, 0.22, 0.45))
+
+
+## The rock that is seen to fly; the ground it lands on does the damage.
+func _hurl_boulder(land: Vector3, seconds: float) -> void:
+	var rock: MeshInstance3D = Fx.mesh(Fx.ball(1.4), Fx.matte(Color(0.24, 0.2, 0.18), 0.8))
+	get_parent().add_child(rock)
+	var from: Vector3 = Fx.center(self) + Vector3.UP * 4.0
+	rock.global_position = from
+	rock.reset_physics_interpolation()
+	var tw: Tween = rock.create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+	tw.tween_method(func(t: float) -> void: rock.global_position = from.lerp(land, t) + Vector3.UP * sin(t * PI) * 5.0, 0.0, 1.0, seconds)
+	tw.tween_callback(rock.queue_free)

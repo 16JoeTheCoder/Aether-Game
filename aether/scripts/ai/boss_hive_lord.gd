@@ -212,9 +212,10 @@ func _perform(kind: String, at: Vector3) -> void:
 	match kind:
 		"swat":
 			perform_melee_swat(at, "swat")
+			swing("sweep", 0.4, 0.9)
 		"missiles":
 			_busy = 2.2
-			_play("cast", 0.5, true)
+			_cast(0.85)
 			warn_ground(global_position, 8.0, 0.85)
 			var target: Node3D = Fx.nearest(get_tree(), &"heroes", at, 140.0)
 			if target != null:
@@ -224,12 +225,12 @@ func _perform(kind: String, at: Vector3) -> void:
 							fire_homing_missile(Fx.center(self) + Vector3.UP * 2.0, target))
 		"brood":
 			_busy = 2.2
-			_play("roar", 0.4, true)
+			_cast(0.9)
 			VfxManager.sound("boss_roar", Fx.center(self))
 			_later(0.9, kind, _hatch)
 		"sweep":
 			_busy = 2.6
-			_play("sweep", 1.3, true)
+			swing("sweep", 0.4, 0.9)
 			var forward: Vector3 = (at - global_position) * Vector3(1, 0, 1)
 			var hit_at: Vector3 = global_position + forward.normalized() * minf(8.0, forward.length())
 			hit_at.y = _height_at(hit_at)
@@ -244,41 +245,47 @@ func _perform(kind: String, at: Vector3) -> void:
 					on_heavy_dodged())
 		"shards":
 			_busy = 1.8
-			_play("cast", 0.4, true)
+			_cast(0.9)
 			var line: Vector3 = ((at - global_position) * Vector3(1, 0, 1)).normalized()
 			for i: int in 9:
 				var along: float = (i - 3) * 4.2
 				var side: float = 0.0 if i % 2 == 0 else (3.6 if i % 4 == 1 else -3.6)
 				_drop_shard(at + line * along + line.cross(Vector3.UP) * side, 0.9 + i * 0.09, kind)
 		"rush":
-			var seconds: float = maxf(0.45, _flat_distance(at) / 55.0)
+			var seconds: float = maxf(0.45, _flat_distance(at) / 48.0)
 			_busy = 1.6 + seconds
-			_play("cast", 0.5, true)
+			_play("roar", 0.6, true)
 			Fx.pulse(get_parent(), Fx.center(self), 10.0, VIOLET, 0.6, true)
 			warn_ground(at, 8.0, 0.9 + seconds)
 			_later(0.9, kind, func() -> void:
-				_play("sweep", 1.0 / seconds, true)
+				_play("rush", 1.4, true)
 				VfxManager.sound("sonic_boom", global_position)
-				_travel(kind, at, seconds, 0.0, func() -> void:
+				_travel(kind, at, seconds, 6.0, func() -> void:
 					Fx.pulse(get_parent(), Fx.center(self), 12.0, ICE, 0.5, true)
 					_strike(at, 8.0, 80.0, 30.0, "hive_blink")))
+			_later(0.9 + seconds - 0.22, kind, swing.bind("sweep", 0.4, 0.22, 0.6))
 		"lattice":
 			_busy = 6.4
 			_play("channel", 0.6, true)
 			_lattice_left = 6.0
 		"wells":
 			_busy = 1.6
-			_play("cast", 0.5, true)
+			_cast(0.8)
 			for i: int in 3:
 				var spot: Vector3 = at + Vector3(11, 0, 0).rotated(Vector3.UP, i * TAU / 3.0 + _clock)
 				spot.y = _height_at(spot)
 				for beat: int in 6:
-					_later(0.6 + beat * 0.45, kind, _pull_well.bind(spot, beat == 5))
+					_later(0.8 + beat * 0.45, kind, _pull_well.bind(spot, beat == 5))
 		"rings":
 			_busy = 3.6
-			_play("sweep", 1.0, true)
 			for i: int in 3:
+				_later(maxf(0.0, i * 0.85), kind, swing.bind("sweep", 0.4, 0.9 if i == 0 else 0.85, 2.0))
 				_later(0.9 + i * 0.85, kind, _launch_ring.bind(global_position))
+
+
+func _perform_siege(at: Vector3) -> void:
+	super(at)
+	swing("sweep", 0.4, 1.0)
 
 
 func _hatch() -> void:

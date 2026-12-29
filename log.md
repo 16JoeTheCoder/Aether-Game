@@ -53,3 +53,8 @@
 - Repaired `destroyed` states: tavern, elder hall, storehouse, healer hut, watchtower, gate house, six homes; also lair_easy, waypoint pillar, stone bridge.
 - Looked at captures of the village, five settlements, two bridges, three lairs, coast, map and ping beam. Not seen yet: teammates moving on the map in a real co-op game (Stage 6).
 - Captures: add `--disable-vsync`, or a hidden window runs at 1 fps.
+
+## Stage 2 — Boss movement and clips: done
+- `tools/boss_motion.tscn` (`-- --part=0..3`): 65 checks, all pass. No attack moves more than 1.6 m per tick, hurts before 0.8 s, or ends off its mark. `tools/boss_reel.tscn` records one strip per boss.
+- Shared moves `swing`, `hold_kneel`, `trample`, `_cast` live in `BossBase`.
+- Weak: the Tyrant has no real stagger or tail clip; summoned imps show a T-pose for a moment; Archon marches in its idle pose. Only Josef can judge the look.

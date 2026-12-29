@@ -291,6 +291,51 @@ func _aim_contrast() -> void:
 	_key.global_position = middle - away * tall * 0.9 + Vector3.UP * tall * 0.45
 
 
+# --- Shared titan moves --------------------------------------------------------------------------
+
+## Plays `clip` so that its strike frame (`strike_s` into the clip) lands `delay` seconds from now: a slow wind-up,
+## a quick swing, and `follow_s` later back to idle. Used by every titan.
+func swing(clip: String, strike_s: float, delay: float, follow_s: float = 0.7) -> void:
+	if not _has_clip(clip):
+		return
+	var kind: String = _action
+	var named: String = str(kit.clip_map.get(clip, clip))
+	var lead: float = minf(0.22, delay)
+	var split: float = strike_s * 0.5 if delay > lead else 0.0
+	var rate: Callable = func(value: float) -> void:
+		if _player.current_animation == named:
+			_player.play(named, -1.0, value)
+	_play(clip, maxf(0.02, split / (delay - lead)) if delay > lead else strike_s / delay, true)
+	if delay > lead:
+		_later(delay - lead, kind, rate.bind((strike_s - split) / lead))
+	_later(delay, kind, rate.bind(1.0))
+	_later(delay + follow_s, kind, func() -> void:
+		if _player.current_animation == named:
+			_play("idle", 0.6))
+
+
+## Freezes the kneel clip at `at_s` while the titan is down, for models without a real kneel.
+func hold_kneel(at_s: float) -> void:
+	if is_staggered() and _has_clip("kneel") and _player.current_animation == str(kit.clip_map.get("kneel", "kneel")) and _player.current_animation_position >= at_s:
+		_player.speed_scale = 0.0
+
+
+## What a charge breaks where it ends. Heroes were already hit once by the sweep on the way.
+func trample(radius: float, damage: float, push: float, tag: String) -> void:
+	VfxManager.explosion(global_position, radius * 0.7)
+	VfxManager.shake_at(global_position, 0.85, radius * 9.0)
+	if NetProtocol.is_server_authority():
+		var groups: Array[StringName] = [&"built_module", &"built_structure", &"outposts", &"compound_core", &"enemies"]
+		Fx.blast(get_tree(), groups, global_position, radius, damage, push, 0, tag)
+
+
+## A hand goes up, and the spell leaves it `release` seconds later.
+func _cast(release: float) -> void:
+	_play("roar", 0.53 / release, true)
+	_later(release, _action, _play.bind("cast", 0.7, true))
+	_later(release + 0.7, _action, _play.bind("idle", 0.6))
+
+
 # --- For subclasses ------------------------------------------------------------------------------
 
 func _dress_model() -> Array[ShaderMaterial]:
@@ -720,7 +765,7 @@ func _run_errand(target: Node3D, delta: float) -> void:
 		if _flat_distance(_home_lair) < 18.0:
 			_rpc_errand.rpc(false, false, _home_lair)
 			_idle_no_hero_s = 0.0
-			if target == null and _director() != null:
+			if target == null and _director() != null and not _director().is_sandbox():
 				_director().put_boss_to_sleep(self)
 	elif _marching_to_settlement:
 		if _flat_distance(_march_target) < 20.0 and _siege_prey() == null:

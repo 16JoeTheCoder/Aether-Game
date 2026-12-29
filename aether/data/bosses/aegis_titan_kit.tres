@@ -22,16 +22,19 @@ plate_reach_m = 3.5
 march_speed = 5.4
 glow_color = Color(0.25, 0.95, 0.85, 1)
 halo_color = Color(1, 0.52, 0.18, 1)
-looping_clips = Array[String]([])
+looping_clips = Array[String](["Shield_Dash"])
 clip_species = "orc_male"
 clip_map = {
+"throw": "OverhandThrow",
+"swat": "Melee_Hook",
+"ram": "Shield_OneShot",
 "idle": "Idle",
 "march": "Walk",
-"roar": "Spell_Simple_Enter",
+"roar": "Chest_Open",
 "stagger": "Hit_Knockback",
 "topple": "Death01",
-"brace": "Shield_Idle",
-"dash": "Sprint",
+"brace": "Idle_Shield",
+"dash": "Shield_Dash",
 "slam": "Sword_Heavy_Combo",
 "kneel": "Crouch_Idle"
 }

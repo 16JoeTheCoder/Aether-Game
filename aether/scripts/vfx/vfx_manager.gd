@@ -269,7 +269,7 @@ func _on_plate_dropped(_id: int, at: Vector3) -> void:
 func _on_boss_awakened(ascended: bool, at: Vector3) -> void:
 	var color: Color = Color(0.75, 0.3, 1.0) if ascended else Color(1.0, 0.22, 0.08)
 	Fx.pulse(self, at + Vector3.UP * 4.0, 180.0, color, 2.2)
-	Fx.beam(self, at, at + Vector3.UP * 600.0, 9.0, color, 4.0)
+	Fx.beam(self, at, at + Vector3.UP * 600.0, 1.8, color, 1.6)
 	_flash(at + Vector3.UP * 30.0, color, 16.0, 260.0, 3.5)
 	_explode(at, 20.0)
 	for camera_kick: int in 4:

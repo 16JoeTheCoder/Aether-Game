@@ -25,12 +25,18 @@ halo_color = Color(0.3, 1, 0.7, 1)
 looping_clips = Array[String]([])
 clip_species = "puglin"
 clip_map = {
+"throw": "OverhandThrow",
+"land": "NinjaJump_Land",
+"air": "NinjaJump_Idle",
+"windup": "Crouch_Idle",
+"cross": "Punch_Cross",
+"swat": "Zombie_Scratch",
 "idle": "Idle",
 "march": "Walk",
-"roar": "Spell_Simple_Enter",
+"roar": "Chest_Open",
 "stagger": "Hit_Knockback",
 "topple": "Death01",
 "flurry": "Punch_Jab",
-"leap": "Jump_Start",
+"leap": "NinjaJump_Start",
 "kneel": "Crouch_Idle"
 }

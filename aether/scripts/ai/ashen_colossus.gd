@@ -29,6 +29,11 @@ func _cancel_attacks() -> void:
 	_beam.visible = false
 
 
+func _perform_siege(at: Vector3) -> void:
+	super(at)
+	swing("slam", 0.4, 1.0)
+
+
 # --- Attacks -------------------------------------------------------------------------------------
 
 func _choose_attack() -> void:
@@ -77,7 +82,7 @@ func _barrage() -> void:
 @rpc("authority", "call_local", "reliable")
 func _rpc_barrage(spots: PackedVector3Array) -> void:
 	_busy = 2.2
-	_play("hurl", 0.8, true)
+	swing("hurl", 0.38, 0.7, 1.0)
 	for i: int in spots.size():
 		_lob(spots[i], 0.7 + i * 0.16)
 
@@ -111,9 +116,12 @@ func _perform(kind: String, at: Vector3) -> void:
 	match kind:
 		"swat":
 			perform_melee_swat(at, "swat")
+			swing("sweep", 0.64, 0.9)
 		"missiles":
 			_busy = 2.4
 			_play("roar", 0.7, true)
+			for i: int in (4 if _ascended else 3):
+				_later(0.85 + i * 0.22 - 0.2, "missiles", swing.bind("hurl", 0.38, 0.2))
 			warn_ground(global_position, 10.0, 0.85)
 			var target: Node3D = Fx.nearest(get_tree(), &"heroes", at, 140.0)
 			if target != null:
@@ -123,7 +131,7 @@ func _perform(kind: String, at: Vector3) -> void:
 							fire_homing_missile(get_socket_position("Socket_FistR") + Vector3.UP * 2.5, target))
 		"sweep":
 			_busy = 2.8
-			_play("sweep", 1.0, true)
+			swing("sweep", 0.64, 1.0)
 			var forward: Vector3 = (at - global_position)
 			forward.y = 0.0
 			var hit_at: Vector3 = global_position + forward.normalized() * minf(9.0, forward.length())
@@ -138,7 +146,7 @@ func _perform(kind: String, at: Vector3) -> void:
 					on_heavy_dodged())
 		"roar":
 			_busy = 3.4
-			_play("roar", 0.5, true)
+			swing("roar", 0.7, 2.5, 0.8)
 			for i: int in 5:
 				_later(i * 0.5, "roar", func() -> void: Fx.pulse(get_parent(), get_socket_position("Socket_Mouth"), 7.0 + i * 1.5, WARN, 0.5, true))
 			_later(2.5, "roar", _roar)
@@ -155,7 +163,7 @@ func _perform(kind: String, at: Vector3) -> void:
 			_twin_angle = 0.0
 		"fissures":
 			_busy = 2.0
-			_play("slam", 0.8, true)
+			swing("slam", 0.4, 1.4, 0.5)
 			for i: int in 8:
 				var angle: float = i * TAU / 8.0 + _clock
 				for ring: int in 2:
@@ -168,7 +176,7 @@ func _perform(kind: String, at: Vector3) -> void:
 						_strike(spot, 4.8, 100.0, 26.0, "fissure"))
 		"invert":
 			_busy = 1.6
-			_play("roar", 0.8, true)
+			swing("roar", 0.7, 0.9)
 			Fx.pulse(get_parent(), global_position + Vector3.UP, 25.0, Color(0.7, 0.4, 1.0), 1.4, true)
 			_later(0.9, "invert", _invert)
 
@@ -193,6 +201,7 @@ func _invert() -> void:
 
 
 func _tick_attacks(delta: float) -> void:
+	hold_kneel(0.75)
 	_beam.visible = false
 	if _beam_warm > 0.0 or _beam_left > 0.0:
 		_run_tracking_beam(delta)
