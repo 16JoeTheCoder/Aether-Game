@@ -55,3 +55,8 @@ assets/tools/asset-pipeline/_p1a_tmp/
 
 # Exported builds
 /build/
+
+# Living world: animals and dinosaurs (no licence file in the download) and the spare raider skins (QAL).
+# Recreate: cd assets && node tools/asset-pipeline/sync-living-world.mjs
+aether/assets/packs/animals/
+aether/assets/packs/mobs/variants/
