@@ -386,24 +386,24 @@
       "glb_lod0": "res://assets/models/pairs/a1-homes/house_townhouse/house_townhouse_destroyed_lod0.glb",
       "glb_lod1": "res://assets/models/pairs/a1-homes/house_townhouse/house_townhouse_destroyed_lod1.glb",
       "lod1_begin_distance_m": 45,
-      "triangles_lod0": 7060,
-      "triangles_lod1": 2522,
+      "triangles_lod0": 6926,
+      "triangles_lod1": 2570,
       "bounds_min": [
-        -3.194,
+        -3.199,
         0,
-        -3.211
+        -3.213
       ],
       "bounds_max": [
-        3.35,
-        4.255,
-        4.186
+        3.226,
+        3.229,
+        4.247
       ],
       "size": [
-        6.54,
-        4.26,
-        7.4
+        6.42,
+        3.23,
+        7.46
       ],
-      "height": 4.26,
+      "height": 3.23,
       "colliders": [
         {
           "type": "box",

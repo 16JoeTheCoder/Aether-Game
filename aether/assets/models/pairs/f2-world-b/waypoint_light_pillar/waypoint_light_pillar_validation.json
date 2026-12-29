@@ -12,19 +12,19 @@
     },
     {
       "ok": true,
-      "msg": "waypoint_light_pillar: LOD0 triangles 5790 <= budget 9000"
+      "msg": "waypoint_light_pillar: LOD0 triangles 5724 <= budget 9000"
     },
     {
       "ok": true,
-      "msg": "waypoint_light_pillar: metadata lod0_triangles 5790 matches GLB 5790"
+      "msg": "waypoint_light_pillar: metadata lod0_triangles 5724 matches GLB 5724"
     },
     {
       "ok": true,
-      "msg": "waypoint_light_pillar: metadata lod1_triangles 1108 matches GLB 1108"
+      "msg": "waypoint_light_pillar: metadata lod1_triangles 1053 matches GLB 1053"
     },
     {
       "ok": true,
-      "msg": "waypoint_light_pillar: far LOD lighter (1108 vs 5790, <=75%)"
+      "msg": "waypoint_light_pillar: far LOD lighter (1053 vs 5724, <=75%)"
     },
     {
       "ok": true,

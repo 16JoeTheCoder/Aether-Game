@@ -2,7 +2,7 @@ class_name StructureController
 extends Node3D
 
 ## One placed building instance. All state scenes (under_construction / intact / damaged / destroyed) are
-## instantiated once at setup; state changes toggle visibility, process_mode and deferred collider disabled flags.
+## separate models; only the one that shows exists, the next one loads in the background when the building is hit.
 ## Host decides (apply_damage / set_construction / repair); rpc_set_state relays (state_index, time, seed, kind) once.
 ##
 ## Catalog contract (role keys):
@@ -41,14 +41,13 @@ var current_state: String = "intact"
 var instance_seed: int = 0
 
 var _state_roots: Dictionary = {}      # String -> Node3D
-var _state_shapes: Dictionary = {}     # String -> Array[CollisionShape3D]
+var _fetching: Dictionary = {}         # String -> path being loaded
 var _collapse: Dictionary = {}         # collapse-story entry (may be empty)
 var _transition_left: float = 0.0
 var _pending_state: String = ""
 var _pending_kind: String = ""
 var _transition_seed: int = 0
 var _swapped: bool = true
-var _collapse_fx: CollapseFx
 
 
 static func preload_collapse_data() -> void:
@@ -81,44 +80,46 @@ func _ready() -> void:
 	add_to_group("late_sync")
 	set_process(false)
 	_load_collapse_story()
-	_load_states()
-	_collapse_fx = CollapseFx.new()
-	_collapse_fx.name = "CollapseFx"
-	add_child(_collapse_fx)
-	_apply_state(current_state, true)
+	_apply_state(current_state)
 
 
-func _load_states() -> void:
-	for st: String in STATES:
-		var role: String = "structures.%s.%s" % [asset_id, st]
-		var scene: PackedScene = AssetResolver.load_scene(role)
-		if scene == null:
-			continue
-		var root: Node3D = scene.instantiate() as Node3D
-		if root == null:
-			continue
-		root.name = "State_" + st
-		add_child(root)
-		_state_roots[st] = root
-		for body_node: Node in root.find_children("*", "StaticBody3D", true, false):
-			var body: StaticBody3D = body_node as StaticBody3D
-			if body != null:
-				body.collision_layer = COLLISION_LAYER_BUILT
-				body.collision_mask = 0
-		var shapes: Array[CollisionShape3D] = []
-		for found: Node in root.find_children("*", "CollisionShape3D", true, false):
-			var shape: CollisionShape3D = found as CollisionShape3D
-			if shape != null:
-				shapes.append(shape)
-		_state_shapes[st] = shapes
-		# LOD0 hides exactly when LOD1 begins (pair scenes only set LOD1.visibility_range_begin).
-		var lod0: GeometryInstance3D = root.find_child("LOD0", true, false) as GeometryInstance3D
-		var lod1: GeometryInstance3D = root.find_child("LOD1", true, false) as GeometryInstance3D
-		if lod0 != null and lod1 != null and lod1.visibility_range_begin > 0.0:
-			lod0.visibility_range_end = lod1.visibility_range_begin
-			lod0.visibility_range_end_margin = 0.0
-		root.visible = false
-		root.process_mode = Node.PROCESS_MODE_DISABLED
+func has_state(st: String) -> bool:
+	return not AssetResolver.get_path_for_role("structures.%s.%s" % [asset_id, st]).is_empty()
+
+
+## The next state loads in the background as soon as a building takes harm: a run has over a hundred buildings, and
+## most never need three of their four models.
+func _fetch(st: String) -> void:
+	var path: String = AssetResolver.get_path_for_role("structures.%s.%s" % [asset_id, st])
+	if not _state_roots.has(st) and not path.is_empty() and not _fetching.has(st) and not ResourceLoader.has_cached(path):
+		_fetching[st] = path
+		ResourceLoader.load_threaded_request(path)
+
+
+func _is_fetched(st: String) -> bool:
+	return not _fetching.has(st) or ResourceLoader.load_threaded_get_status(_fetching[st]) != ResourceLoader.THREAD_LOAD_IN_PROGRESS
+
+
+func _build_state(st: String) -> void:
+	if _state_roots.has(st) or not has_state(st):
+		return
+	var scene: PackedScene = (ResourceLoader.load_threaded_get(_fetching[st]) if _fetching.has(st) else load(AssetResolver.get_path_for_role("structures.%s.%s" % [asset_id, st]))) as PackedScene
+	_fetching.erase(st)
+	var root: Node3D = scene.instantiate() as Node3D if scene != null else null
+	if root == null:
+		return
+	root.name = "State_" + st
+	add_child(root)
+	_state_roots[st] = root
+	for found: Node in root.find_children("*", "StaticBody3D", true, false):
+		(found as StaticBody3D).collision_layer = COLLISION_LAYER_BUILT
+		(found as StaticBody3D).collision_mask = 0
+	# LOD0 hides exactly when LOD1 begins (pair scenes only set LOD1.visibility_range_begin).
+	var lod0: GeometryInstance3D = root.find_child("LOD0", true, false) as GeometryInstance3D
+	var lod1: GeometryInstance3D = root.find_child("LOD1", true, false) as GeometryInstance3D
+	if lod0 != null and lod1 != null and lod1.visibility_range_begin > 0.0:
+		lod0.visibility_range_end = lod1.visibility_range_begin
+		lod0.visibility_range_end_margin = 0.0
 
 
 func _load_collapse_story() -> void:
@@ -128,22 +129,15 @@ func _load_collapse_story() -> void:
 		_collapse = entry as Dictionary
 
 
-## Visibility / process / collider swap. Collider toggles are deferred so physics queries are safe.
-func _apply_state(next_state: String, _instant: bool = false) -> void:
+## Builds the new state and drops the old one.
+func _apply_state(next_state: String) -> void:
+	_build_state(next_state)
 	if not _state_roots.has(next_state):
 		return
-	for st_key: Variant in _state_roots.keys():
-		var st: String = str(st_key)
-		var root: Node3D = _state_roots[st] as Node3D
-		var active: bool = st == next_state
-		if root != null:
-			root.visible = active
-			root.process_mode = Node.PROCESS_MODE_INHERIT if active else Node.PROCESS_MODE_DISABLED
-		if _state_shapes.has(st):
-			var shapes: Array[CollisionShape3D] = _state_shapes[st] as Array[CollisionShape3D]
-			for shape: CollisionShape3D in shapes:
-				if shape != null:
-					shape.set_deferred("disabled", not active)
+	for st: String in _state_roots.keys():
+		if st != next_state:
+			(_state_roots[st] as Node).queue_free()
+			_state_roots.erase(st)
 	current_state = next_state
 	_swapped = true
 	set_process(false)
@@ -161,13 +155,14 @@ func get_state_index() -> int:
 
 ## Brings a peer that joins late up to date.
 func sync_peer(peer_id: int) -> void:
-	if current_state != "intact":
-		_rpc_join_state.rpc_id(peer_id, get_state_index())
+	var state: String = current_state if _swapped else _pending_state
+	if state != "intact":
+		_rpc_join_state.rpc_id(peer_id, int(STATE_INDEX[state]))
 
 
 @rpc("authority", "call_remote", "reliable")
 func _rpc_join_state(state_index: int) -> void:
-	_apply_state(STATES[clampi(state_index, 0, STATES.size() - 1)], true)
+	_apply_state(STATES[clampi(state_index, 0, STATES.size() - 1)])
 
 
 func apply_damage(payload: Dictionary) -> void:
@@ -188,6 +183,8 @@ func repair(amount: float) -> void:
 ## Host-only: asks for a state transition through the thresholds (no-op when state does not change).
 func set_hp(value: float) -> void:
 	hp = clampf(value, 0.0, max_hp)
+	if hp < max_hp:
+		_fetch("destroyed" if current_state == "damaged" else "damaged")
 	if current_state == "intact" and hp <= max_hp * damaged_ratio:
 		_host_transition("damaged" if hp > 0.0 else "destroyed")
 	elif current_state == "damaged":
@@ -207,7 +204,7 @@ func set_construction(progress: float) -> void:
 
 
 func _host_transition(target: String, kind: String = "") -> void:
-	if not _state_roots.has(target) or target == current_state:
+	if not has_state(target) or target == (current_state if _swapped else _pending_state):
 		return
 	var k: String = kind if not kind.is_empty() else target
 	instance_seed = int(instance_seed + 1) & 0x7fffffff
@@ -224,22 +221,24 @@ func rpc_set_state(state_index: int, server_time_ms: int, fx_seed: int, kind: St
 
 ## Called on host (via RPC call_local) and on every client. Starts VFX + audio now, swaps after the masked delay.
 func begin_transition(target: String, _server_time_ms: int, fx_seed: int, kind: String) -> void:
-	if not _state_roots.has(target) or target == current_state:
+	if not has_state(target):
+		return
+	if target == current_state:
+		_swapped = true
 		return
 	_transition_seed = fx_seed
 	_pending_state = target
 	_pending_kind = kind
 	_swapped = false
+	_fetch(target)
 	_transition_left = _delay_for(target, kind)
 	var origin: Vector3 = global_position + _breach_offset()
 	var scale_hint: float = float(_collapse.get("effect_scale", 1.0))
-	if _collapse_fx != null:
-		_collapse_fx.play_collapse(global_position, origin, _transition_seed, target, kind, scale_hint)
+	var fx: CollapseFx = get_tree().get_first_node_in_group("collapse_fx") as CollapseFx
+	if fx != null:
+		fx.play_collapse(global_position, origin, _transition_seed, target, kind, scale_hint)
 	AudioMixer.play_structure_transition(asset_id, kind if not kind.is_empty() else target, origin, _transition_seed)
-	if _transition_left <= 0.0:
-		_finish_transition()
-	else:
-		set_process(true)
+	set_process(true)
 
 
 func _delay_for(target: String, kind: String) -> float:
@@ -255,7 +254,7 @@ func _delay_for(target: String, kind: String) -> float:
 func _finish_transition() -> void:
 	if _swapped or _pending_state.is_empty():
 		return
-	_apply_state(_pending_state, false)
+	_apply_state(_pending_state)
 	_pending_state = ""
 
 
@@ -264,7 +263,7 @@ func _process(delta: float) -> void:
 		set_process(false)
 		return
 	_transition_left -= delta
-	if _transition_left <= 0.0:
+	if _transition_left <= 0.0 and _is_fetched(_pending_state):
 		_finish_transition()
 
 

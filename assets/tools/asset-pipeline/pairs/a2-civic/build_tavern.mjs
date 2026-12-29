@@ -12,7 +12,7 @@ import {
   roofSurfaceY, buildChimneyTop, addGlassPane, buildFlowerBox, buildLantern, addBarrel, addBench, addWoodPile, addPot, addRubblePile, addAtticShade,
   addPlankDoor, addHangingSign, addAwning, addSack, addTable, addStool, addLadder, addScaffold, addTimberStack, addBlockStack,
   addNoticeBoard, addRoundKiln, addBanner, addWallShield, addHerbBundle, addQuoins, addDiamond, emitAsset, addKit, localPt,
-  addCollapsedRoof, addKitClipped, addFallenPlankDoor, destroyedScorch, destroyedGrade,
+  addCollapsedRoof, addChimneyStump, addFallenBeam, addKitClipped, addFallenPlankDoor, destroyedScorch, destroyedGrade,
 } from './lib_civic_parts.mjs';
 
 const ASSET_ID = 'tavern';
@@ -322,7 +322,6 @@ function buildDestroyed() {
   stub('Wall_Plaster_Window_Wide_Round', WL(-1), (x, z) => 1.35 + 0.65 * hash3(x * 2.7, 4, z));
   stub('Wall_Plaster_Straight', WR(-3), (x, z) => 0.85 + 0.4 * hash3(x * 2.9, 5, z));
   stub('Wall_UnevenBrick_Straight', WB(1), (x) => 0.9 + 0.4 * hash3(x * 3.1, 6, 4));
-  stub('Wall_Plaster_Straight', WL(-3, up()), (x, z) => 1.15 * smooth(-3.8, -2.9, z) + 0.3 * hash3(x * 3.3, 7, z));
   mark(mesh, 'wall stubs');
 
   // collapsed roof planes (round 3): primary plane leans from the surviving left wall stub onto the rubble
@@ -347,13 +346,10 @@ function buildDestroyed() {
     addBox(mesh, { center: [x, floorY + h / 2, z], size: [0.26, h, 0.26], bevel: 0.028, color: charC(P.timber, 0.72), basis: eulerBasis([lean[0], 0, lean[1]]) });
     addSpike(mesh, { at: [x + lean[0] * 0.02, floorY + h, z], dir: [lean[0] * 0.02, 1, -lean[1] * 0.02], len: 0.34, r: 0.085, sides: 5, color: P.charMid, phase: rnd() });
   }
-  addBeam(mesh, { from: [-1.6, 0.5, 3.5], to: [1.35, 2.15, -1.5], width: 0.19, height: 0.22, bevel: 0.03, color: charC(P.timberDark, 0.75) });
-  for (const [a, b] of [[[-1.45, 1.15, -3.6], [-0.2, 2.55, -1.4]], [[0.9, 0.32, 0.9], [2.5, 1.65, -0.5]], [[-1.1, 0.36, 3.2], [0.3, 1.25, 1.2]], [[1.3, 0.3, 3.1], [2.45, 1.0, 1.6]]]) addBeam(mesh, { from: a, to: b, width: 0.12, height: 0.15, bevel: 0.022, color: charC(P.timberLight, 0.66) });
-  const chY = 2.4;   // broken shaft: survives to 5.58, jagged top below the old ridge
-  K('Prop_Chimney', { x: CHIMNEY.x, y: chY, z: CHIMNEY.z });
-  buildChimneyTop(mesh, rnd, CHIMNEY.x, chY + 3.18, CHIMNEY.z, { ruined: true, charred: 0.8 });
+  addFallenBeam(mesh, { from: [-1.6, 0.5, 3.5], to: [1.35, 2.15, -1.5], width: 0.19, height: 0.22, bevel: 0.03, color: charC(P.timberDark, 0.75) });
+  for (const [a, b] of [[[-1.45, 1.15, -3.6], [-0.2, 2.55, -1.4]], [[0.9, 0.32, 0.9], [2.5, 1.65, -0.5]], [[-1.1, 0.36, 3.2], [0.3, 1.25, 1.2]], [[1.3, 0.3, 3.1], [2.45, 1.0, 1.6]]]) addFallenBeam(mesh, { from: a, to: b, width: 0.12, height: 0.15, bevel: 0.022, color: charC(P.timberLight, 0.66) });
+  addChimneyStump(mesh, rnd, CHIMNEY.x, CHIMNEY.z);
   // broken balcony deck hanging over the door + fallen door leaf
-  addBeam(mesh, { from: [-0.2, up() - 0.05, halfD + 0.3], to: [2.1, up() - 0.05, halfD + 0.3], width: 0.12, height: 0.16, bevel: 0.02, color: charC(P.timberDark, 0.6) });
   if (!LOD1.on) addFallenPlankDoor(mesh, rnd, { x: 0.75, z: halfD + 0.5, w: 1.04, h: 2.16, yaw: 84, y: 0.17, planks: 4, strapRows: 2, color: mixc(P.timber, P.char, 0.45) });
   // charred joists / floor boards at the back
   for (const z of [-3.1, -2.0, -0.9]) addBeam(mesh, { from: [-halfW + 0.1, floorY - 0.03, z], to: [halfW - 0.1, floorY - 0.03, z + (rnd() - 0.5) * 0.25], width: 0.11, height: 0.14, bevel: 0.018, color: charC(P.timberDark, 0.68) });

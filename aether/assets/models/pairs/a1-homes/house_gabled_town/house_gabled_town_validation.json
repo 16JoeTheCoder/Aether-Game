@@ -88,32 +88,32 @@
         "glb_lod1_kb": 692
       },
       "destroyed": {
-        "triangles_lod0": 8220,
-        "triangles_lod1": 2811,
+        "triangles_lod0": 7838,
+        "triangles_lod1": 2859,
         "materials": 1,
         "roughness": [
           0.8
         ],
         "primitives": 1,
         "colliders": 4,
-        "height": 4.36,
+        "height": 3.39,
         "bounds_min": [
-          -4.119,
+          -3.974,
           0,
-          -5.211
+          -5.226
         ],
         "bounds_max": [
-          4.325,
-          4.362,
-          6.205
+          4.227,
+          3.389,
+          6.186
         ],
         "size": [
-          8.44,
-          4.36,
-          11.42
+          8.2,
+          3.39,
+          11.41
         ],
-        "glb_lod0_kb": 1124.5,
-        "glb_lod1_kb": 173.2
+        "glb_lod0_kb": 1047.5,
+        "glb_lod1_kb": 176.1
       }
     },
     "centre_spread_m": 0.645
@@ -421,7 +421,7 @@
     },
     {
       "ok": true,
-      "msg": "house_gabled_town_destroyed: triangles 8220 <= 15000"
+      "msg": "house_gabled_town_destroyed: triangles 7838 <= 15000"
     },
     {
       "ok": true,
@@ -441,7 +441,7 @@
     },
     {
       "ok": true,
-      "msg": "house_gabled_town_destroyed: far LOD lighter (2811 < 8220)"
+      "msg": "house_gabled_town_destroyed: far LOD lighter (2859 < 7838)"
     },
     {
       "ok": true,
@@ -457,11 +457,11 @@
     },
     {
       "ok": true,
-      "msg": "house_gabled_town_destroyed: metadata triangle counts match GLBs (8220/2811)"
+      "msg": "house_gabled_town_destroyed: metadata triangle counts match GLBs (7838/2859)"
     },
     {
       "ok": true,
-      "msg": "house_gabled_town_destroyed: metadata height 4.36 ~ bounds max y 4.36"
+      "msg": "house_gabled_town_destroyed: metadata height 3.39 ~ bounds max y 3.39"
     },
     {
       "ok": true,

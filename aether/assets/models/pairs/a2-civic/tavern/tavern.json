@@ -328,24 +328,24 @@
       "glb_lod0": "res://assets/models/pairs/a2-civic/tavern/tavern_destroyed_lod0.glb",
       "glb_lod1": "res://assets/models/pairs/a2-civic/tavern/tavern_destroyed_lod1.glb",
       "lod1_begin_distance_m": 45,
-      "triangles_lod0": 9012,
+      "triangles_lod0": 8345,
       "triangles_lod1": 1733,
       "bounds_min": [
         -2.227,
         0,
-        -5.46
+        -5.323
       ],
       "bounds_max": [
-        3.613,
-        5.838,
-        5.453
+        3.682,
+        3.289,
+        5.689
       ],
       "size": [
-        5.84,
-        5.84,
-        10.91
+        5.91,
+        3.29,
+        11.01
       ],
-      "height": 5.84,
+      "height": 3.29,
       "colliders": [
         {
           "type": "box",

@@ -133,7 +133,7 @@ func _on_peer_connected(peer_id: int) -> void:
 			_spawn_hero(peer_id)
 		_rpc_hero_pick.rpc_id(peer_id, get_hero_pick(get_local_peer_id()))
 		NetProtocol.set_cosmetic_preset.rpc_id(peer_id, _profile.active_cosmetic)
-		_rpc_catch_up.rpc_id(peer_id, _aether, _companion_tier, _launched_seed, _mutators)
+		_rpc_catch_up.rpc_id(peer_id, _aether, _companion_tier, _launched_seed, _mutators, _world().get_plan().to_dict() if _launched_seed != 0 else {})
 		# After the seed: the joining peer has built its island by the time these arrive.
 		var director: RunDirector = get_tree().get_first_node_in_group("run_director") as RunDirector
 		if _launched_seed != 0 and director != null:
@@ -365,13 +365,13 @@ func clear_saved_leavers() -> void:
 
 
 @rpc("authority", "call_remote", "reliable")
-func _rpc_catch_up(aether: int, tier: int, launched_seed: int, mutators: Array[int]) -> void:
+func _rpc_catch_up(aether: int, tier: int, launched_seed: int, mutators: Array[int], plan: Dictionary) -> void:
 	_sync_aether(aether, 0)
 	_mutators = mutators
 	if tier > 1:
 		_rpc_companion_tier(tier)
 	if launched_seed != 0:
-		_rpc_world_seed(launched_seed, mutators)
+		_rpc_world(launched_seed, mutators, plan)
 
 
 # --- Heroes --------------------------------------------------------------------------------------
@@ -677,23 +677,29 @@ func _on_cosmetic_updated(peer_id: int, preset_id: int) -> void:
 		hero.call("apply_cosmetic", preset_id)
 
 
+func _world() -> WorldGenerator:
+	return get_tree().get_first_node_in_group("world_generator") as WorldGenerator
+
+
 # --- Run lifecycle -------------------------------------------------------------------------------
 
-## Host only: picks the 64-bit seed and starts the run on every peer.
+## Host only: picks the 64-bit seed, plans the island and starts the run on every peer.
 func launch_run() -> void:
 	if not is_host() or _launched_seed != 0:
 		return
 	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 	rng.randomize()
-	_rpc_world_seed.rpc((rng.randi() << 31) | rng.randi() | 1, _mutators)
+	var world_seed: int = (rng.randi() << 31) | rng.randi() | 1
+	_rpc_world.rpc(world_seed, _mutators, IslandPlan.make(world_seed).to_dict())
 
 
 @rpc("authority", "call_local", "reliable")
-func _rpc_world_seed(world_seed: int, mutators: Array[int]) -> void:
+func _rpc_world(world_seed: int, mutators: Array[int], plan: Dictionary) -> void:
 	_launched_seed = world_seed
 	_mutators = mutators.duplicate()
 	PhysicsImpactBus.set_active_mutators(_mutators)
 	_profile.record_stat("runs")
+	_world().next_plan = IslandPlan.from_dict(plan)
 	GameEvents.world_seed_ready.emit(world_seed, _mutators)
 
 

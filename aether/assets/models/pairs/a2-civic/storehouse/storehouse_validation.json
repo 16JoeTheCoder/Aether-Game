@@ -28,8 +28,8 @@
       "checks_failed": 0
     },
     "destroyed": {
-      "triangles_lod0": 9510,
-      "triangles_lod1": 1776,
+      "triangles_lod0": 9421,
+      "triangles_lod1": 1729,
       "height": 3.3,
       "colliders": 5,
       "checks_failed": 0

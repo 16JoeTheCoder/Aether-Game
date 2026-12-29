@@ -18,6 +18,7 @@ var _quick: bool = false
 ## Clock, stability, beast stage and beaten bosses live here; the director only acts on them.
 var rules: RunRules = RunRules.new()
 var _clock_emit: float = 0.0
+var _discover_clock: float = 0.0
 var _tier: int = GameTypes.StabilityTier.GOLDEN_MYTHIC
 var _sent_stability: float = 100.0
 var _mutators: Array[int] = []
@@ -218,7 +219,7 @@ func on_boss_beaten(boss: BossBase) -> void:
 	var id: StringName = boss.get_kit().boss_id
 	if not NetProtocol.is_server_authority() or not rules.mark_beaten(id):
 		return
-	_rpc_ledger.rpc(rules.beaten)
+	_rpc_ledger.rpc(rules.beaten, rules.found)
 	var tool_id: String = _tool_for_boss(id)
 	if not tool_id.is_empty():
 		_rpc_boss_tool.rpc(tool_id, boss.get_display_name())
@@ -236,8 +237,31 @@ func on_boss_beaten(boss: BossBase) -> void:
 
 
 @rpc("authority", "call_local", "reliable")
-func _rpc_ledger(ids: Array[StringName]) -> void:
+func _rpc_ledger(ids: Array[StringName], met: Array[StringName]) -> void:
 	rules.beaten = ids.duplicate()
+	rules.found = met.duplicate()
+
+
+func is_boss_found(id: StringName) -> bool:
+	return rules.found.has(id) or rules.is_beaten(id) or get_boss_by_id(id) != null
+
+
+## Host, once a second: a lair somebody comes near, or a boss that is up, is known to the whole crew from then on.
+func _watch_discovery() -> void:
+	var reach: float = GameConfig.num("world.lair_discover_m", 110.0)
+	for lair: Dictionary in _world().get_lairs():
+		var id: StringName = lair["id"]
+		if rules.found.has(id):
+			continue
+		if get_boss_by_id(id) != null or _heroes().any(func(h: Node3D) -> bool: return h.global_position.distance_to(lair["pos"]) < reach):
+			rules.found.append(id)
+			_rpc_ledger.rpc(rules.beaten, rules.found)
+			_rpc_found.rpc(_boss_name(id))
+
+
+@rpc("authority", "call_local", "reliable")
+func _rpc_found(boss_name: String) -> void:
+	Fx.ticker("Lair found: %s" % boss_name)
 
 
 static func _boss_name(id: StringName) -> String:
@@ -552,6 +576,10 @@ func _physics_process(delta: float) -> void:
 	if not _running:
 		return
 	_clock_emit += delta
+	_discover_clock += delta
+	if _discover_clock >= 1.0 and NetProtocol.is_server_authority():
+		_discover_clock = 0.0
+		_watch_discovery()
 	if _clock_emit >= 0.25:
 		_clock_emit = 0.0
 		GameEvents.run_clock_updated.emit(rules.elapsed_s, maxf(0.0, get_run_duration_s() - rules.elapsed_s))
@@ -620,9 +648,9 @@ func _populate() -> void:
 		var angle: float = randf() * TAU
 		var at: Vector3 = hero.global_position + Vector3(cos(angle), 0, sin(angle)) * randf_range(26.0, 62.0)
 		var biome: int = world.get_biome_at(at)
-		if biome == GameTypes.BiomeType.COMPOUND_PLATEAU or Vector2(at.x, at.z).length() < 72.0 or world.get_terrain_height_at(at) < 0.0:
+		if biome == GameTypes.BiomeType.COMPOUND_PLATEAU or Vector2(at.x, at.z).length() < 72.0 or world.is_settled(at) or world.get_terrain_height_at(at) < 0.0:
 			continue
-		var signature: int = GameTypes.EnemyGimmickType[String(GameConfig.list("world.biome_rings")[biome - 1]["signature_gimmick"])]
+		var signature: int = GameTypes.EnemyGimmickType[String(GameConfig.list("world.biomes")[biome - 1]["signature_gimmick"])]
 		var pack: int = randi_range(3, 5)
 		for i: int in pack:
 			var spot: Vector3 = at + Vector3(randf_range(-6, 6), 0, randf_range(-6, 6))

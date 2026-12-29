@@ -214,6 +214,12 @@ func _draw_compass() -> void:
 			_text(Vector2(x, y + 4), COMPASS[i / 3], 17 if i % 6 == 0 else 13, Color(BONE, fade), HORIZONTAL_ALIGNMENT_CENTER)
 		else:
 			draw_line(Vector2(x, y - 6), Vector2(x, y + 2), Color(BONE, 0.45 * fade), 1.5)
+	# Everyone's ping: a diamond in their colour. Out of view it waits at the end of the compass.
+	var board: PingBoard = get_tree().get_first_node_in_group("ping_board") as PingBoard
+	for peer: int in board.get_pings() if board != null else {} as Dictionary[int, Vector3]:
+		var to: Vector3 = board.get_pings()[peer] - camera.global_position
+		var bearing: float = clampf(wrapf(rad_to_deg(atan2(to.x, -to.z)) - heading, -180.0, 180.0), -64.0, 64.0)
+		_diamond(Vector2(size.x * 0.5 + bearing * 5.2, y + 13.0), 6.0, PingBoard.color_of(peer, get_tree()))
 
 
 func _draw_world_state() -> void:

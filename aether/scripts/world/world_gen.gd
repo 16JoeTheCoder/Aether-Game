@@ -1,13 +1,13 @@
 class_name WorldGenerator
 extends Node3D
 
-## Seeded island: a flat compound plateau inside four concentric biome rings. Same seed, same island on every peer.
+## Builds the island of an IslandPlan: terrain, water, grass, scatter and everything that stands on the sites.
+## The host makes the plan and sends it (NetManager), so every peer builds the same island with the same node names.
 
-const HALF_EXTENT_M: float = 800.0
-const PLATEAU_FLAT_M: float = 48.0
-const PLATEAU_BLEND_M: float = 74.0
-const WATER_Y: float = -2.0
-const POI_FLATTEN_M: float = 26.0
+const HALF_EXTENT_M: float = IslandPlan.HALF_EXTENT_M
+const WATER_Y: float = IslandPlan.WATER_Y
+const PATH: Color = Color(0.5, 0.42, 0.3)
+const STRUCTURE_HP: Vector2 = Vector2(300.0, 1200.0)
 const GRASS_PATCH_M: float = 96.0
 const GRASS_SIDE: int = 210
 const PROP_CELL_M: float = 160.0
@@ -22,19 +22,16 @@ var _generated: bool = false
 var _seed: int = 0
 var _res: int = 257
 var _step: float = 6.25
-var _heights: PackedFloat32Array = PackedFloat32Array()
-var _rings: Array[Vector2] = []
-var _radius: float = 750.0
+var _plan: IslandPlan
+## The host's island, put here by NetManager just before the run starts.
+var next_plan: IslandPlan
 var _pois: Array[Vector3] = []
 var _poi_biomes: Array[int] = []
 var _poi_kinds: Array[String] = []
 var _lairs: Array[Dictionary] = []
 var _decor_holders: Array[MultiMeshInstance3D] = []
-var _rolling: FastNoiseLite
-var _detail: FastNoiseLite
-var _carve: FastNoiseLite
-var _warp: FastNoiseLite
 var _content: Node3D
+var _tint: FastNoiseLite = FastNoiseLite.new()
 var _grass: ShaderMaterial
 var _carpet: MultiMesh
 var _ground: ShaderMaterial
@@ -42,6 +39,7 @@ var _ground: ShaderMaterial
 
 func _ready() -> void:
 	add_to_group("world_generator")
+	_tint.frequency = 0.02
 
 
 # --- API -----------------------------------------------------------------------------------------
@@ -74,6 +72,37 @@ func get_lairs() -> Array[Dictionary]:
 	return _lairs
 
 
+func get_plan() -> IslandPlan:
+	return _plan
+
+
+func get_sites(kind: String) -> Array[Dictionary]:
+	return _plan.sites.filter(func(s: Dictionary) -> bool: return s["kind"] == kind) if _plan != null else [] as Array[Dictionary]
+
+
+## 0 at the village, 1 at the far shore: how dangerous a place is.
+func get_danger_at(at: Vector3) -> float:
+	return clampf((Vector2(at.x, at.z).length() - 70.0) / 600.0, 0.0, 1.0)
+
+
+## Inside the village or an outlying settlement: no beast is born there.
+func is_settled(at: Vector3) -> bool:
+	for site: Dictionary in _plan.sites if _plan != null else [] as Array[Dictionary]:
+		if site["kind"] in ["village", "settlement"] and Vector2(at.x - site["pos"].x, at.z - site["pos"].z).length() < float(site["r"]) + 12.0:
+			return true
+	return false
+
+
+## Names, places and turns of everything on the sites, as one number. Equal on every peer.
+func layout_hash() -> int:
+	var lines: PackedStringArray = PackedStringArray()
+	for node: Node in get_tree().get_nodes_in_group("island_site"):
+		var n: Node3D = node as Node3D
+		lines.append("%s %d %d %d %d" % [n.get_path(), roundi(n.global_position.x * 10.0), roundi(n.global_position.y * 10.0), roundi(n.global_position.z * 10.0), roundi(n.global_rotation.y * 100.0)])
+	lines.sort()
+	return hash("\n".join(lines))
+
+
 ## POI positions of one biome (GameTypes.BiomeType).
 func get_pois_in(biome: int) -> Array[Vector3]:
 	var out: Array[Vector3] = []
@@ -88,7 +117,7 @@ func clear_world() -> void:
 	_grass = null
 	_carpet = null
 	_ground = null
-	_heights = PackedFloat32Array()
+	_plan = null
 	_pois.clear()
 	_poi_biomes.clear()
 	_poi_kinds.clear()
@@ -100,186 +129,76 @@ func clear_world() -> void:
 		_content = null
 
 
+## Without a plan from the host (tests, tools) the island is made from the seed.
 func generate(world_seed: int, _active_mutators: Array[int] = []) -> void:
 	clear_world()
 	_seed = world_seed
-	_load_rings()
-	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
-	rng.seed = world_seed
-	_rolling = _noise(rng, 0.0055, 3)
-	_detail = _noise(rng, 0.02, 2)
-	_carve = _noise(rng, 0.0068, 2)
-	_warp = _noise(rng, 0.004, 2)
+	_plan = next_plan if next_plan != null and next_plan.seed == world_seed else IslandPlan.make(world_seed)
+	next_plan = null
+	_res = _plan.res
+	_step = _plan.step
 	_content = Node3D.new()
 	_content.name = "Island"
 	add_child(_content)
-	_place_pois(rng)
-	_build_heights()
-	_flatten_pois()
 	_generated = true
 	_build_terrain()
 	_build_water()
-	_build_home_village()
-	_build_outposts(rng)
-	_build_lairs(rng)
-	_build_water_props(rng)
-	for i: int in _pois.size():
-		PoiBuilder.build(_content, _pois[i], _poi_kinds[i], _poi_biomes[i] - 1, rng)
-	_build_scatter(rng)
-	_build_hazards(rng)
+	for site: Dictionary in _plan.sites:
+		_build_site(site)
+	_build_scatter()
+	_build_hazards()
 	apply_quality()
 
 
 func get_biome_at(world_pos: Vector3) -> int:
-	var r: float = Vector2(world_pos.x, world_pos.z).length()
-	if r < GameConfig.num("world.compound_plateau_radius_m", 45.0):
+	if Vector2(world_pos.x, world_pos.z).length() < GameConfig.num("world.compound_plateau_radius_m", 45.0) or _plan == null:
 		return GameTypes.BiomeType.COMPOUND_PLATEAU
-	if _rings.is_empty():
-		_load_rings()
-	var warped: float = _warped(world_pos.x, world_pos.z, r)
-	for i: int in _rings.size():
-		if warped < _rings[i].y:
-			return GameTypes.BiomeType.SUNLIT_WILDS + i
-	return GameTypes.BiomeType.ASH_RIFT
+	return _plan.biome_at(world_pos.x, world_pos.z)
 
 
 ## Height of the terrain surface, on the same triangles as the mesh. 0 before generation.
 func get_terrain_height_at(world_pos: Vector3) -> float:
-	if _heights.is_empty():
-		return 0.0
-	var gx: float = clampf((world_pos.x + HALF_EXTENT_M) / _step, 0.0, _res - 1.001)
-	var gz: float = clampf((world_pos.z + HALF_EXTENT_M) / _step, 0.0, _res - 1.001)
-	var ix: int = int(gx)
-	var iz: int = int(gz)
-	var fx: float = gx - ix
-	var fz: float = gz - iz
-	var at: int = iz * _res + ix
-	var h10: float = _heights[at + 1]
-	var h01: float = _heights[at + _res]
-	if fx + fz <= 1.0:
-		var h00: float = _heights[at]
-		return h00 + (h10 - h00) * fx + (h01 - h00) * fz
-	var h11: float = _heights[at + _res + 1]
-	return h11 + (h01 - h11) * (1.0 - fx) + (h10 - h11) * (1.0 - fz)
+	return _plan.height_at(world_pos.x, world_pos.z) if _plan != null else 0.0
 
 
 func is_in_water(world_pos: Vector3) -> bool:
 	return _generated and world_pos.y < WATER_Y
 
 
-## Deterministic dry positions inside a biome ring.
+## Deterministic dry positions inside a biome.
 func get_spawn_points(biome: int, count: int) -> Array[Vector3]:
-	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
-	rng.seed = _seed ^ (biome * 7919)
 	var out: Array[Vector3] = []
-	for i: int in count * 8:
-		if out.size() >= count:
-			break
-		var p: Vector3 = _random_in_ring(rng, biome - 1, 20.0)
-		if p.y > WATER_Y + 0.5:
-			out.append(p)
+	for i: int in count:
+		var spot: Vector3 = _spot_in(biome - 1, hash([biome, i, "spawn"]), 14.0)
+		if spot != Vector3.INF:
+			out.append(spot)
 	return out
 
 
-# --- Height field --------------------------------------------------------------------------------
-
-func _load_rings() -> void:
-	_rings.clear()
-	for ring: Dictionary in GameConfig.list("world.biome_rings"):
-		_rings.append(Vector2(float(ring["inner_radius_m"]), float(ring["outer_radius_m"])))
-	_radius = GameConfig.num("world.island_radius_m", 750.0)
-	_res = int(GameConfig.num("world.terrain_resolution", 257.0))
-	_step = HALF_EXTENT_M * 2.0 / (_res - 1)
-
-
-func _noise(rng: RandomNumberGenerator, frequency: float, octaves: int) -> FastNoiseLite:
-	var n: FastNoiseLite = FastNoiseLite.new()
-	n.seed = rng.randi() & 0x7fffffff
-	n.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
-	n.frequency = frequency
-	n.fractal_octaves = octaves
-	return n
-
-
-func _warped(x: float, z: float, r: float) -> float:
-	return r + (_warp.get_noise_2d(x, z) * 30.0 if _warp != null else 0.0)
-
-
-func _raw_height(x: float, z: float) -> float:
-	var r: float = sqrt(x * x + z * z)
-	if r <= PLATEAU_FLAT_M:
-		return 0.0
-	var roll: float = _rolling.get_noise_2d(x, z)
-	var fine: float = _detail.get_noise_2d(x, z)
-	var cut: float = _carve.get_noise_2d(x, z)
-	var wr: float = _warped(x, z, r)
-	var h: float = 5.0 + roll * 18.0 + fine * 3.0
-	var t: float = smoothstep(_rings[1].x - 28.0, _rings[1].x + 28.0, wr)
-	if t > 0.0:
-		var walls: float = 30.0 + roll * 26.0 + fine * 3.0
-		h = lerpf(h, lerpf(3.0, walls, smoothstep(0.03, 0.16, absf(cut))), t)
-	t = smoothstep(_rings[2].x - 28.0, _rings[2].x + 28.0, wr)
-	if t > 0.0:
-		h = lerpf(h, 44.0 + roll * 16.0 + fine * 2.0 + smoothstep(0.1, 0.24, cut) * 30.0, t)
-	t = smoothstep(_rings[3].x - 28.0, _rings[3].x + 28.0, wr)
-	if t > 0.0:
-		h = lerpf(h, 22.0 + absf(roll) * 70.0 + fine * 6.0 - smoothstep(0.2, 0.35, cut) * 22.0, t)
-	h *= smoothstep(PLATEAU_FLAT_M, PLATEAU_BLEND_M, r)
-	h = lerpf(h, -16.0, smoothstep(_radius - 25.0, _radius + 25.0, r))
-	return minf(h, GameConfig.num("world.max_elevation_m", 95.0)) if h > 90.0 else h
-
-
-func _build_heights() -> void:
-	_heights.resize(_res * _res)
-	var at: int = 0
-	for iz: int in _res:
-		var z: float = iz * _step - HALF_EXTENT_M
-		for ix: int in _res:
-			_heights[at] = _raw_height(ix * _step - HALF_EXTENT_M, z)
-			at += 1
-
-
-func _flatten_pois() -> void:
-	var reach: int = int(ceilf(POI_FLATTEN_M / _step))
-	for p: int in _pois.size():
-		var poi: Vector3 = _pois[p]
-		var cx: int = int((poi.x + HALF_EXTENT_M) / _step)
-		var cz: int = int((poi.z + HALF_EXTENT_M) / _step)
-		for iz: int in range(maxi(0, cz - reach), mini(_res, cz + reach + 2)):
-			for ix: int in range(maxi(0, cx - reach), mini(_res, cx + reach + 2)):
-				var d: float = Vector2(ix * _step - HALF_EXTENT_M - poi.x, iz * _step - HALF_EXTENT_M - poi.z).length()
-				var at: int = iz * _res + ix
-				_heights[at] = lerpf(poi.y, _heights[at], smoothstep(15.0, POI_FLATTEN_M, d))
-
-
-func _place_pois(rng: RandomNumberGenerator) -> void:
-	var per_biome: int = int(GameConfig.num("world.poi_count_per_biome", 4.0))
-	for b: int in _rings.size():
-		var phase: float = rng.randf() * TAU
-		for i: int in per_biome:
-			var angle: float = phase + (i + rng.randf_range(-0.25, 0.25)) * TAU / per_biome
-			var inner: float = maxf(_rings[b].x, 110.0) + 35.0
-			var r: float = rng.randf_range(inner, _rings[b].y - 35.0)
-			var x: float = cos(angle) * r
-			var z: float = sin(angle) * r
-			_pois.append(Vector3(x, maxf(_raw_height(x, z), 2.0), z))
-			_poi_biomes.append(GameTypes.BiomeType.SUNLIT_WILDS + b)
-			_poi_kinds.append(PoiBuilder.KINDS[0] if i == 0 else PoiBuilder.KINDS[1 + (b + i) % (PoiBuilder.KINDS.size() - 1)])
-
-
-func _random_in_ring(rng: RandomNumberGenerator, ring: int, margin: float) -> Vector3:
-	var angle: float = rng.randf() * TAU
-	var inner: float = maxf(_rings[ring].x, 80.0) + margin
-	var r: float = sqrt(rng.randf_range(inner * inner, pow(_rings[ring].y - margin, 2.0)))
-	var p: Vector3 = Vector3(cos(angle) * r, 0, sin(angle) * r)
-	p.y = get_terrain_height_at(p)
-	return p
+## A dry place in the middle of a biome, off the roads and `clear` metres from every site. Each place has its own
+## dice, so one rounding difference between two machines can never shift all the others.
+func _spot_in(ring: int, salt: int, clear: float) -> Vector3:
+	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
+	rng.seed = hash([_seed, salt])
+	for attempt: int in 60:
+		var angle: float = rng.randf() * TAU
+		var r: float = sqrt(rng.randf_range(80.0 * 80.0, _plan.radius * _plan.radius))
+		var p: Vector3 = Vector3(cos(angle) * r, 0, sin(angle) * r)
+		if _plan.share_at(p.x, p.z)[ring] < 0.7 or _plan.road_at(p.x, p.z) > 0.0:
+			continue
+		p.y = _plan.height_at(p.x, p.z)
+		if p.y < WATER_Y + 1.4:
+			continue
+		if _plan.sites.all(func(s: Dictionary) -> bool: return Vector2(p.x - s["pos"].x, p.z - s["pos"].z).length() > float(s["r"]) + clear):
+			return p
+	return Vector3.INF
 
 
 # --- Meshes --------------------------------------------------------------------------------------
 
 func _build_terrain() -> void:
 	var count: int = _res * _res
+	var heights: PackedFloat32Array = _plan.heights
 	var verts: PackedVector3Array = PackedVector3Array()
 	var normals: PackedVector3Array = PackedVector3Array()
 	var colors: PackedColorArray = PackedColorArray()
@@ -292,13 +211,13 @@ func _build_terrain() -> void:
 		var z: float = iz * _step - HALF_EXTENT_M
 		for ix: int in _res:
 			var x: float = ix * _step - HALF_EXTENT_M
-			var h: float = _heights[at]
+			var h: float = heights[at]
 			verts[at] = Vector3(x, h, z)
-			var dx: float = _heights[at - 1 if ix > 0 else at] - _heights[at + 1 if ix < last else at]
-			var dz: float = _heights[at - _res if iz > 0 else at] - _heights[at + _res if iz < last else at]
+			var dx: float = heights[at - 1 if ix > 0 else at] - heights[at + 1 if ix < last else at]
+			var dz: float = heights[at - _res if iz > 0 else at] - heights[at + _res if iz < last else at]
 			var n: Vector3 = Vector3(dx, _step * 2.0, dz).normalized()
 			normals[at] = n
-			colors[at] = _ground_color(x, z, h, n.y)
+			colors[at] = _ground_color(at, x, z, h, n.y)
 			at += 1
 	var indices: PackedInt32Array = PackedInt32Array()
 	indices.resize(last * last * 6)
@@ -333,20 +252,19 @@ func _build_terrain() -> void:
 	_build_grass(colors)
 
 
-func _ground_color(x: float, z: float, h: float, up: float) -> Color:
-	var r: float = sqrt(x * x + z * z)
-	var wr: float = _warped(x, z, r)
-	var flat: Color = GROUND[0]
-	var steep: Color = CLIFF[0]
-	for i: int in range(1, _rings.size()):
-		var t: float = smoothstep(_rings[i].x - 24.0, _rings[i].x + 24.0, wr)
-		flat = flat.lerp(GROUND[i], t)
-		steep = steep.lerp(CLIFF[i], t)
+func _ground_color(at: int, x: float, z: float, h: float, up: float) -> Color:
+	var share: Color = _plan.weights[at]
+	var flat: Color = Color(0, 0, 0)
+	var steep: Color = Color(0, 0, 0)
+	for i: int in 4:
+		flat += GROUND[i] * share[i]
+		steep += CLIFF[i] * share[i]
+	flat = flat.lerp(PATH.lerp(flat, 0.35), _plan.paved[at])
 	var c: Color = steep.lerp(flat, smoothstep(0.72, 0.9, up))
-	if h < 0.5 and r > PLATEAU_BLEND_M:
+	if h < 0.5 and x * x + z * z > 7000.0:
 		c = c.lerp(Color(0.62, 0.55, 0.38), smoothstep(0.5, -1.5, h) * 0.8)
-	c = (c * (0.92 + 0.22 * _detail.get_noise_2d(x * 3.0, z * 3.0))).srgb_to_linear()
-	c.a = smoothstep(_rings[3].x - 24.0, _rings[3].x + 24.0, wr)
+	c = (c * (0.92 + 0.22 * _tint.get_noise_2d(x * 3.0, z * 3.0))).srgb_to_linear()
+	c.a = share.a
 	return c
 
 
@@ -376,22 +294,23 @@ func _terrain_material() -> Material:
 
 ## Grass around the camera only. Blade seats come from two small textures: terrain height, and turf colour + density.
 func _build_grass(colors: PackedColorArray) -> void:
-	var heights: Image = Image.create_from_data(_res, _res, false, Image.FORMAT_RF, _heights.to_byte_array())
+	var heights: Image = Image.create_from_data(_res, _res, false, Image.FORMAT_RF, _plan.heights.to_byte_array())
 	var turf: Image = Image.create(_res, _res, false, Image.FORMAT_RGBA8)
 	var density: Array[float] = [1.0, 0.3, 0.55, 0.0]
-	var last: int = _heights.size() - 1
+	var heights_m: PackedFloat32Array = _plan.heights
+	var last: int = heights_m.size() - 1
 	var at: int = 0
 	for iz: int in _res:
 		var z: float = iz * _step - HALF_EXTENT_M
 		for ix: int in _res:
 			var x: float = ix * _step - HALF_EXTENT_M
 			var r: float = sqrt(x * x + z * z)
-			var wr: float = _warped(x, z, r)
-			var d: float = density[0]
-			for i: int in range(1, _rings.size()):
-				d = lerpf(d, density[i], smoothstep(_rings[i].x - 24.0, _rings[i].x + 24.0, wr))
-			d *= smoothstep(50.0, 60.0, r) * (0.55 + 0.6 * clampf(_detail.get_noise_2d(x * 1.6, z * 1.6) + 0.5, 0.0, 1.0))
-			var slope: Vector2 = Vector2(_heights[mini(at + 1, last)] - _heights[at], _heights[mini(at + _res, last)] - _heights[at]) / _step
+			var share: Color = _plan.weights[at]
+			var d: float = 0.0
+			for i: int in 4:
+				d += density[i] * share[i]
+			d *= smoothstep(50.0, 60.0, r) * (1.0 - _plan.paved[at]) * (0.55 + 0.6 * clampf(_tint.get_noise_2d(x * 1.6, z * 1.6) + 0.5, 0.0, 1.0))
+			var slope: Vector2 = Vector2(heights_m[mini(at + 1, last)] - heights_m[at], heights_m[mini(at + _res, last)] - heights_m[at]) / _step
 			d *= 1.0 - smoothstep(0.45, 0.65, slope.length())
 			var c: Color = colors[at].linear_to_srgb()
 			turf.set_pixel(ix, iz, Color(c.r, c.g, c.b, clampf(d, 0.0, 1.0)))
@@ -526,8 +445,8 @@ func _pack_mesh(path: String) -> Mesh:
 	return out
 
 
-func _build_scatter(rng: RandomNumberGenerator) -> void:
-	for b: int in _rings.size():
+func _build_scatter() -> void:
+	for b: int in 4:
 		var trees: Array[Mesh] = []
 		var rocks: Array[Mesh] = []
 		var decor: Array[Mesh] = []
@@ -546,62 +465,54 @@ func _build_scatter(rng: RandomNumberGenerator) -> void:
 		if rocks.is_empty():
 			rocks.append(Fx.ball(1.4))
 		for i: int in trees.size():
-			_chunk(rng, b, b * 100 + i, trees[i], [96, 44, 40, 40][b] / trees.size() + 6, Vector2(0.9, 1.7), Vector3(0.8, 5.0, 0.8), false)
+			_chunk(b, b * 100 + i, trees[i], [96, 44, 40, 40][b] / trees.size() + 6, Vector2(0.9, 1.7), Vector3(0.8, 5.0, 0.8), false)
 		for i: int in rocks.size():
-			_chunk(rng, b, b * 100 + 40 + i, rocks[i], 22, Vector2(0.9, 2.6), Vector3(2.3, 1.7, 2.3), false)
+			_chunk(b, b * 100 + 40 + i, rocks[i], 22, Vector2(0.9, 2.6), Vector3(2.3, 1.7, 2.3), false)
 		var pillar: CylinderMesh = Fx.tube(1.1, 11.0, 0.95)
 		pillar.radial_segments = 6
 		pillar.material = Fx.stone(CLIFF[b].darkened(0.1), 0.6 if b == 0 else 0.0, Vector2(9.0, 1.3))
-		_chunk(rng, b, b * 100 + 80, pillar, 14, Vector2(0.8, 1.35), Vector3(1.8, 11.0, 1.8), true)
+		_chunk(b, b * 100 + 80, pillar, 14, Vector2(0.8, 1.35), Vector3(1.8, 11.0, 1.8), true)
 		for shape: Mesh in decor:
-			_decorate(rng, b, shape, 110)
-
-
-func _scatter_transform(rng: RandomNumberGenerator, ring: int, scale_range: Vector2) -> Transform3D:
-	for attempt: int in 12:
-		var p: Vector3 = _random_in_ring(rng, ring, 6.0)
-		var clear: bool = p.y > WATER_Y + 1.2
-		for poi: Vector3 in _pois:
-			clear = clear and Vector2(p.x - poi.x, p.z - poi.z).length() > 20.0
-		if clear:
-			var s: float = rng.randf_range(scale_range.x, scale_range.y)
-			return Transform3D(Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3.ONE * s), p)
-	return Transform3D(Basis.IDENTITY.scaled(Vector3.ONE * 0.01), Vector3(0, -60, 0))
+			_decorate(b, b * 1000 + decor.find(shape), shape, 110)
 
 
 ## Scattered seats sorted into square cells, so the renderer can skip what is off screen and thin out what is far.
-func _cells(rng: RandomNumberGenerator, ring: int, count: int, scale_range: Vector2, cell: float) -> Array[Array]:
+## Every seat keeps its own number, whatever cell it lands in.
+func _cells(ring: int, salt: int, count: int, scale_range: Vector2, cell: float) -> Array[Dictionary]:
 	var cells: Dictionary = {}
 	for i: int in count:
-		var spot: Transform3D = _scatter_transform(rng, ring, scale_range)
-		var key: Vector2i = Vector2i((Vector2(spot.origin.x, spot.origin.z) / cell).floor())
+		var p: Vector3 = _spot_in(ring, hash([salt, i]), 3.0)
+		if p == Vector3.INF:
+			continue
+		var rng: RandomNumberGenerator = RandomNumberGenerator.new()
+		rng.seed = hash([_seed, salt, i, "turn"])
+		var spot: Transform3D = Transform3D(Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3.ONE * rng.randf_range(scale_range.x, scale_range.y)), p)
+		var key: Vector2i = Vector2i((Vector2(p.x, p.z) / cell).floor())
 		if not cells.has(key):
-			cells[key] = []
-		(cells[key] as Array).append(spot)
-	var out: Array[Array] = []
+			cells[key] = {}
+		cells[key][i] = spot
+	var out: Array[Dictionary] = []
 	out.assign(cells.values())
 	return out
 
 
-func _chunk(rng: RandomNumberGenerator, ring: int, chunk_id: int, shape: Mesh, count: int, scale_range: Vector2, collider: Vector3, domino: bool) -> void:
-	var index: int = 0
-	for cell: Array in _cells(rng, ring, count, scale_range, PROP_CELL_M):
-		var spots: Array[Transform3D] = []
-		spots.assign(cell)
+func _chunk(ring: int, chunk_id: int, shape: Mesh, count: int, scale_range: Vector2, collider: Vector3, domino: bool) -> void:
+	for cell: Dictionary in _cells(ring, chunk_id, count, scale_range, PROP_CELL_M):
 		var scatter: DestructibleScatter = DestructibleScatter.new()
 		_content.add_child(scatter)
-		scatter.build(chunk_id * 100 + index, shape, spots, collider, domino)
-		index += 1
+		scatter.build(chunk_id, shape, cell, collider, domino)
 
 
-func _decorate(rng: RandomNumberGenerator, ring: int, shape: Mesh, count: int) -> void:
-	for cell: Array in _cells(rng, ring, count, Vector2(0.8, 1.6), DECOR_CELL_M):
+func _decorate(ring: int, salt: int, shape: Mesh, count: int) -> void:
+	for cell: Dictionary in _cells(ring, salt + 50000, count, Vector2(0.8, 1.6), DECOR_CELL_M):
 		var mm: MultiMesh = MultiMesh.new()
 		mm.transform_format = MultiMesh.TRANSFORM_3D
 		mm.mesh = shape
 		mm.instance_count = cell.size()
-		for i: int in cell.size():
-			mm.set_instance_transform(i, cell[i])
+		var seat: int = 0
+		for i: int in cell:
+			mm.set_instance_transform(seat, cell[i])
+			seat += 1
 		var holder: MultiMeshInstance3D = MultiMeshInstance3D.new()
 		holder.multimesh = mm
 		holder.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -610,106 +521,109 @@ func _decorate(rng: RandomNumberGenerator, ring: int, shape: Mesh, count: int) -
 		_decor_holders.append(holder)
 
 
-# --- Pass 8: Dwarf village, outposts, lairs & water props ----------------------------------------
+# --- Sites ---------------------------------------------------------------------------------------
 
-func _build_home_village() -> void:
-	var village_root: Node3D = Node3D.new()
-	village_root.name = "DwarfHomeVillage"
-	_content.add_child(village_root)
-	# Place destructible/repairable dwarf village buildings around the home plateau rim.
-	var buildings: Array[Array] = [
-		["house_01", Vector3(-24.0, 0.0, -18.0), 0.4],
-		["house_cottage_small", Vector3(24.0, 0.0, -16.0), -0.5],
-		["forge", Vector3(-22.0, 0.0, 18.0), 2.4],
-		["elder_hall", Vector3(22.0, 0.0, 18.0), -2.2],
-	]
-	for i: int in buildings.size():
-		var spec: Array = buildings[i]
-		var ctrl: StructureController = StructureController.new()
-		ctrl.name = "Village_%s_%d" % [str(spec[0]), i]
-		ctrl.setup(str(spec[0]), "intact", 900.0, 100 + i)
-		ctrl.position = spec[1]
-		ctrl.rotation.y = float(spec[2])
-		village_root.add_child(ctrl)
-	# Spawn 6 allied dwarves in the home village.
-	var dwarf_specs: Array[Array] = [
-		["dwarf_elder", Vector3(16.0, 0.2, 14.0)],
-		["dwarf_miner", Vector3(-16.0, 0.2, -12.0)],
-		["dwarf_smith", Vector3(-17.0, 0.2, 13.0)],
-		["dwarf_guard", Vector3(0.0, 0.2, -26.0)],
-		["dwarf_farmer", Vector3(18.0, 0.2, -11.0)],
-		["dwarf_matron", Vector3(-10.0, 0.2, 20.0)],
-	]
-	for i: int in dwarf_specs.size():
-		var ds: Array = dwarf_specs[i]
-		var npc: DwarfAlly = DwarfAlly.new()
-		npc.name = "Home_%s" % str(ds[0])
-		village_root.add_child(npc)
-		npc.setup(str(ds[0]), ds[1])
+func _build_site(site: Dictionary) -> void:
+	var pos: Vector3 = site["pos"]
+	var type: String = str(site["type"])
+	var node: Node3D
+	match str(site["kind"]):
+		"village", "settlement":
+			node = _build_settlement(site)
+		"lair":
+			node = _build_lair(site)
+		"outpost":
+			var post: OutpostController = OutpostController.new()
+			post.name = site["name"]
+			_content.add_child(post)
+			post.setup(type, type, pos)
+			post.set_meta("asset", type)
+			node = post
+		"poi":
+			_pois.append(pos)
+			_poi_biomes.append(int(site["biome"]))
+			_poi_kinds.append(type)
+			var rng: RandomNumberGenerator = RandomNumberGenerator.new()
+			rng.seed = hash([_seed, site["name"]])
+			node = PoiBuilder.build(_content, pos, type, int(site["biome"]) - 1, rng)
+			node.name = site["name"]
+		_:
+			node = _prop(type)
+			node.name = site["name"]
+			_content.add_child(node)
+			node.position = pos
+	if site["kind"] != "village":
+		node.rotation.y = float(site["yaw"])
+	node.add_to_group("island_site")
 
 
-func _build_outposts(rng: RandomNumberGenerator) -> void:
-	var outpost_specs: Array[Array] = [
-		["outpost_wilds", "outpost_watchpost", 0, 175.0],
-		["outpost_canyons", "outpost_supply_depot", 1, 330.0],
-		["outpost_highlands", "outpost_signal_post", 2, 510.0],
-	]
-	for i: int in outpost_specs.size():
-		var spec: Array = outpost_specs[i]
-		var angle: float = rng.randf_range(0.0, TAU)
-		var pos: Vector3 = Vector3(cos(angle), 0.0, sin(angle)) * float(spec[3])
-		pos.y = maxf(get_terrain_height_at(pos), WATER_Y + 2.0)
-		var ctrl: OutpostController = OutpostController.new()
-		ctrl.name = str(spec[0])
-		_content.add_child(ctrl)
-		ctrl.setup(str(spec[0]), str(spec[1]), pos)
+func _prop(id: String) -> Node3D:
+	var entry: Dictionary = IslandPlan.assets()[id]
+	var size: Array = entry["size"]
+	var prop: Node3D = Identity.model(str(entry["scene"]), Vector3(size[0], size[1], size[2]), Color(0.4, 0.38, 0.35))
+	prop.set_meta("asset", id)
+	return prop
 
 
-func _build_lairs(rng: RandomNumberGenerator) -> void:
-	var specs: Array = GameConfig.list("world.lairs")
-	var base_ang: float = rng.randf() * TAU
-	for i: int in specs.size():
-		var spec: Dictionary = specs[i]
-		var skulls: int = int(spec["skulls"])
-		var ang: float = base_ang + i * (TAU / specs.size()) + rng.randf_range(-0.12, 0.12)
-		var pos: Vector3 = Vector3(cos(ang), 0.0, sin(ang)) * (235.0 + 205.0 * (skulls - 1))
-		pos.y = maxf(get_terrain_height_at(pos), 2.5)
-		_add_lair(StringName(str(spec["boss"])), skulls, pos)
+## One of the layouts in data/settlement_templates.json, turned as a whole.
+func _build_settlement(site: Dictionary) -> Node3D:
+	var root: Node3D = Node3D.new()
+	root.name = site["name"]
+	_content.add_child(root)
+	root.position = site["pos"]
+	root.rotation.y = float(site["yaw"])
+	root.set_meta("settlement", str(IslandPlan.theme(site["type"])["name"]))
+	var pieces: Array = IslandPlan.theme(site["type"])["layouts"][int(site["layout"])]["pieces"]
+	for i: int in pieces.size():
+		var piece: Dictionary = pieces[i]
+		var id: String = piece["asset"]
+		var entry: Dictionary = IslandPlan.assets()[id]
+		var at: Vector3 = Vector3(float(piece["x"]), 0.0, float(piece["z"]))
+		var node: Node3D
+		match str(entry["kind"]):
+			"structure":
+				var size: Array = entry["size"]
+				var house: StructureController = StructureController.new()
+				house.setup(id, "intact", clampf(260.0 + float(size[0]) * float(size[2]) * 9.0, STRUCTURE_HP.x, STRUCTURE_HP.y), hash([_seed, site["name"], i]) & 0x7fffffff)
+				house.set_meta("reach", clampf(minf(size[0], size[2]) * 0.5, 0.5, 5.0))
+				node = house
+			"dwarf":
+				node = DwarfAlly.new()
+			_:
+				node = _prop(id)
+		node.name = "%s_%d" % [id, i]
+		node.set_meta("asset", id)
+		node.position = at
+		node.rotation.y = deg_to_rad(float(piece["yaw"]))
+		root.add_child(node)
+		if node is DwarfAlly:
+			(node as DwarfAlly).setup(id, root.to_global(at + Vector3.UP * 0.2))
+		else:
+			node.add_to_group("island_site")
+	return root
 
 
-func _add_lair(id: StringName, skulls: int, pos: Vector3) -> void:
-	var role: String = "world_objects." + ["lair_easy", "lair_hard", "lair_deadly"][clampi(skulls, 1, 3) - 1]
+func _build_lair(site: Dictionary) -> Node3D:
+	var id: StringName = StringName(str(site["type"]))
+	var skulls: int = int(site["skulls"])
 	var title: String = Roster.boss_kits()[Roster.boss_index(id)].display_name
-	var lair: Node3D = Identity.model(AssetResolver.get_path_for_role(role), Vector3(18.0, 10.0, 18.0), BEACON[clampi(skulls, 1, 3)])
-	lair.name = "Lair_%s" % id
-	lair.position = pos
-	lair.rotation.y = atan2(-pos.x, -pos.z)
+	var lair: Node3D = _prop(["lair_easy", "lair_hard", "lair_deadly"][clampi(skulls, 1, 3) - 1])
+	lair.name = site["name"]
+	lair.position = site["pos"]
 	lair.add_to_group("boss_lairs")
 	lair.set_meta("boss_id", id)
 	lair.set_meta("boss_name", title)
 	lair.set_meta("skulls", skulls)
 	_content.add_child(lair)
-	_lairs.append({"id": id, "name": title, "skulls": skulls, "pos": pos, "node": lair})
+	_lairs.append({"id": id, "name": title, "skulls": skulls, "pos": site["pos"], "node": lair})
+	return lair
 
 
-func _build_water_props(rng: RandomNumberGenerator) -> void:
-	var keys: Array[String] = ["dock_ruin", "shipwreck_boat", "sea_stack_cluster", "tide_lantern_buoy", "sunken_obelisk", "drowned_statue_head", "lily_reed_cluster"]
-	for i: int in keys.size():
-		var path: String = AssetResolver.get_path_for_role("water_props." + keys[i])
-		if path.is_empty() or not ResourceLoader.exists(path):
+func _build_hazards() -> void:
+	for b: int in 4:
+		var spot: Vector3 = _spot_in(b, 9000 + b, 12.0)
+		if spot == Vector3.INF:
 			continue
-		var ang: float = (float(i) + rng.randf_range(-0.2, 0.2)) * TAU / float(keys.size())
-		var radius: float = _radius + rng.randf_range(12.0, 42.0)
-		var prop: Node3D = Identity.model(path, Vector3(5.0, 4.0, 5.0), Color(0.3, 0.45, 0.5))
-		prop.name = "Water_%s" % keys[i]
-		prop.position = Vector3(cos(ang) * radius, WATER_Y, sin(ang) * radius)
-		prop.rotation.y = ang + PI
-		_content.add_child(prop)
-
-
-func _build_hazards(rng: RandomNumberGenerator) -> void:
-	for b: int in _rings.size():
-		var spot: Vector3 = _random_in_ring(rng, b, 60.0)
 		var beacon: Node3D = Identity.model("res://assets/models/custom/skyline_beacon_monolith_lod0.glb", Vector3(3, 13, 3), BEACON[b])
 		beacon.scale = Vector3.ONE * 2.6
 		beacon.position = spot - Vector3.UP
@@ -719,26 +633,31 @@ func _build_hazards(rng: RandomNumberGenerator) -> void:
 		column.position = spot + Vector3.UP * 236.0
 		_content.add_child(column)
 	for i: int in 7:
-		_zone(rng, 1, "steam", 7.0, 70.0, Color(0.95, 0.95, 1.0))
+		_zone(1, 9100 + i, "steam", 7.0, 70.0, Color(0.95, 0.95, 1.0))
 	for i: int in 7:
-		_zone(rng, 2, "ley_stream", 9.0, 46.0, Color(0.45, 0.75, 1.0))
+		_zone(2, 9200 + i, "ley_stream", 9.0, 46.0, Color(0.45, 0.75, 1.0))
 	for i: int in 10:
-		_zone(rng, 1 if i % 2 == 0 else 3, "magma_vent", 6.0, 6.0, Color(1.0, 0.4, 0.1))
-	var index: int = 0
+		_zone(1 if i % 2 == 0 else 3, 9300 + i, "magma_vent", 6.0, 6.0, Color(1.0, 0.4, 0.1))
 	for cluster: int in 10:
-		var center: Vector3 = _random_in_ring(rng, 2, 30.0)
+		var center: Vector3 = _spot_in(2, 9400 + cluster, 16.0)
+		if center == Vector3.INF:
+			continue
+		var rng: RandomNumberGenerator = RandomNumberGenerator.new()
+		rng.seed = hash([_seed, cluster, "crystals"])
 		for i: int in 4:
 			var at: Vector3 = center + Vector3(rng.randf_range(-11, 11), 0, rng.randf_range(-11, 11))
 			at.y = get_terrain_height_at(at)
 			var crystal: VolatileCrystal = VolatileCrystal.new()
-			crystal.setup(index, rng.randf_range(1.0, 2.1))
+			crystal.setup(cluster * 4 + i, rng.randf_range(1.0, 2.1))
 			crystal.position = at
 			_content.add_child(crystal)
-			index += 1
 
 
-func _zone(rng: RandomNumberGenerator, ring: int, kind: String, radius: float, height: float, color: Color) -> void:
+func _zone(ring: int, salt: int, kind: String, radius: float, height: float, color: Color) -> void:
+	var at: Vector3 = _spot_in(ring, salt, radius + 6.0)
+	if at == Vector3.INF:
+		return
 	var zone: WorldZone = WorldZone.new()
 	zone.setup_column(kind, radius, height, color)
-	zone.position = _random_in_ring(rng, ring, 30.0)
+	zone.position = at
 	_content.add_child(zone)

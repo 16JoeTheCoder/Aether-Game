@@ -573,6 +573,26 @@ export function addRubblePile(mesh, rnd, { cx, cz, rx, rz, count, yMax = 0.9, bi
  * weathered roof grade, charred underside + jagged broken edges, with charred rafters still attached
  * underneath. Slope clamped to 20-45 deg from horizontal; nothing vertical, nothing floating.
  */
+/** Snapped chimney: a low stack of sooted blocks standing on the ground (same shape in LOD0 and LOD1). */
+export function addChimneyStump(mesh, rnd, x, z, { h = 2.1, w = 0.9 } = {}) {
+  const courses = 6, ch = h / courses;
+  for (let i = 0; i < courses; i += 1) {
+    const broken = i >= courses - 2;
+    const s = broken ? w * (i === courses - 1 ? 0.45 : 0.7) : w;
+    const off = broken ? (w - s) / 2 : 0;
+    addStone(mesh, rnd, { center: [x - off, ch * (i + 0.5), z - off * 0.6], size: [s, ch * 1.04, s], color: mixc(vary(P.stone[1], rnd, 0.08), P.char, 0.3 + 0.07 * i), rotY: (rnd() - 0.5) * 7 });
+  }
+}
+
+/** A fallen beam: low end on the ground, high end no higher than the rubble mounds can carry. */
+export function addFallenBeam(mesh, opts) {
+  const { from, to } = opts;
+  const flip = from[1] > to[1];
+  const lo = flip ? to : from, hi = flip ? from : to;
+  const low = [lo[0], Math.min(lo[1], 0.3), lo[2]], high = [hi[0], Math.min(hi[1], 1.15), hi[2]];
+  addBeam(mesh, { ...opts, from: flip ? high : low, to: flip ? low : high });
+}
+
 export function addCollapsedRoof(mesh, rnd, {
   high, dx, dz, len = 2.6, wid = 1.9, lowY = 0.22, grade = null, rows = 4, cols = 3, rafters = 3, jag = 0.34,
 }) {

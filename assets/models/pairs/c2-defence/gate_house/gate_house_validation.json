@@ -61,11 +61,11 @@
         "glb_lod1_kb": 125.2
       },
       "destroyed": {
-        "triangles_lod0": 6506,
+        "triangles_lod0": 6330,
         "triangles_lod1": 1032,
         "materials": 1,
         "colliders": 3,
-        "height": 3.09,
+        "height": 2.45,
         "bounds_min": [
           -3.446,
           0,
@@ -73,10 +73,10 @@
         ],
         "bounds_max": [
           3.602,
-          3.09,
+          2.452,
           2.618
         ],
-        "glb_lod0_kb": 903,
+        "glb_lod0_kb": 879.9,
         "glb_lod1_kb": 65.2
       }
     }
@@ -392,7 +392,7 @@
     },
     {
       "ok": true,
-      "msg": "gate_house_destroyed: triangles 6506 <= budget 15000"
+      "msg": "gate_house_destroyed: triangles 6330 <= budget 15000"
     },
     {
       "ok": true,
@@ -412,7 +412,7 @@
     },
     {
       "ok": true,
-      "msg": "gate_house_destroyed: far LOD lighter (1032 < 6506)"
+      "msg": "gate_house_destroyed: far LOD lighter (1032 < 6330)"
     },
     {
       "ok": true,
@@ -424,7 +424,7 @@
     },
     {
       "ok": true,
-      "msg": "gate_house_destroyed: metadata triangle counts match GLBs (6526/1032 vs 6506/1032; builder count includes degenerate tris dropped on pack)"
+      "msg": "gate_house_destroyed: metadata triangle counts match GLBs (6350/1032 vs 6330/1032; builder count includes degenerate tris dropped on pack)"
     },
     {
       "ok": true,
@@ -432,7 +432,7 @@
     },
     {
       "ok": true,
-      "msg": "gate_house_destroyed: metadata height 3.09 ~ bounds max y 3.09"
+      "msg": "gate_house_destroyed: metadata height 2.45 ~ bounds max y 2.45"
     },
     {
       "ok": true,

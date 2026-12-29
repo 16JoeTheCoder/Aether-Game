@@ -61,23 +61,23 @@
         "glb_lod1_kb": 197.9
       },
       "destroyed": {
-        "triangles_lod0": 11312,
-        "triangles_lod1": 1560,
+        "triangles_lod0": 11132,
+        "triangles_lod1": 1492,
         "materials": 1,
         "colliders": 2,
-        "height": 3.76,
+        "height": 2.57,
         "bounds_min": [
           -3.65,
           0,
           -2.665
         ],
         "bounds_max": [
-          4.617,
-          3.763,
+          4.508,
+          2.565,
           3.548
         ],
-        "glb_lod0_kb": 1539.3,
-        "glb_lod1_kb": 101.3
+        "glb_lod0_kb": 1519.5,
+        "glb_lod1_kb": 98.3
       }
     }
   },
@@ -392,7 +392,7 @@
     },
     {
       "ok": true,
-      "msg": "watchtower_destroyed: triangles 11312 <= budget 18000"
+      "msg": "watchtower_destroyed: triangles 11132 <= budget 18000"
     },
     {
       "ok": true,
@@ -412,7 +412,7 @@
     },
     {
       "ok": true,
-      "msg": "watchtower_destroyed: far LOD lighter (1560 < 11312)"
+      "msg": "watchtower_destroyed: far LOD lighter (1492 < 11132)"
     },
     {
       "ok": true,
@@ -424,7 +424,7 @@
     },
     {
       "ok": true,
-      "msg": "watchtower_destroyed: metadata triangle counts match GLBs (11332/1560 vs 11312/1560; builder count includes degenerate tris dropped on pack)"
+      "msg": "watchtower_destroyed: metadata triangle counts match GLBs (11152/1492 vs 11132/1492; builder count includes degenerate tris dropped on pack)"
     },
     {
       "ok": true,
@@ -432,7 +432,7 @@
     },
     {
       "ok": true,
-      "msg": "watchtower_destroyed: metadata height 3.76 ~ bounds max y 3.76"
+      "msg": "watchtower_destroyed: metadata height 2.57 ~ bounds max y 2.57"
     },
     {
       "ok": true,
@@ -440,7 +440,7 @@
     },
     {
       "ok": true,
-      "msg": "watchtower_destroyed: GLB size covers tile without runaway spill (8.27 x 6.21 m vs tile 4 x 4 + spill 5.2 m)"
+      "msg": "watchtower_destroyed: GLB size covers tile without runaway spill (8.16 x 6.21 m vs tile 4 x 4 + spill 5.2 m)"
     },
     {
       "ok": true,
@@ -468,7 +468,7 @@
     },
     {
       "ok": true,
-      "msg": "watchtower: four states share the footprint centre (max offset from intact 0.57 m)"
+      "msg": "watchtower: four states share the footprint centre (max offset from intact 0.53 m)"
     }
   ]
 }

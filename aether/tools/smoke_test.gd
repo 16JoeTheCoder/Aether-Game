@@ -460,12 +460,51 @@ func _check_worldgen() -> void:
 			high = maxf(high, h)
 	_want(high - low <= 0.05, "plateau is not flat (%.3f m)" % (high - low))
 	var biomes: Dictionary = {}
-	for r: int in range(60, 740, 10):
-		biomes[_world.get_biome_at(Vector3(r, 0, 0))] = true
+	for x: int in range(-600, 601, 40):
+		for z: int in range(-600, 601, 40):
+			biomes[_world.get_biome_at(Vector3(x, 0, z))] = true
 	biomes.erase(GameTypes.BiomeType.COMPOUND_PLATEAU)
 	_want(biomes.size() == 4, "%d biomes instead of 4" % biomes.size())
 	_want(slowest < 4000, "generation took %d ms" % slowest)
+	var plan: IslandPlan = _world.get_plan()
+	var wrong: PackedStringArray = plan.problems()
+	_want(wrong.is_empty(), "; ".join(wrong))
+	# A client builds from what the host sent, and must stand on the very same island.
+	var here: int = _world.layout_hash()
+	_world.next_plan = IslandPlan.from_dict(bytes_to_var(var_to_bytes(plan.to_dict())) as Dictionary)
+	_world.generate(SEED, [] as Array[int])
+	_want(_world.get_plan() != plan and _world.layout_hash() == here, "the sent island differs from the host's")
+	_verdict("38", "Every asset has its place", _check_assets_placed())
 	_verdict("02", "Deterministic world", "%d places, %d ms" % [(shots[0][0] as Array).size(), slowest])
+
+
+## Every folder under assets/models/pairs is on the island, in the sky, a creature or an icon, or on the short list of
+## exceptions with a reason. All 34 destructible buildings stand on every island, whichever layouts were drawn.
+func _check_assets_placed() -> String:
+	var catalog: Dictionary = IslandPlan.assets()
+	var placed: Dictionary = {}
+	for node: Node in _world.find_children("*", "Node3D", true, false):
+		if node.has_meta("asset"):
+			placed[node.get_meta("asset")] = true
+	var folders: int = 0
+	var root: String = "res://assets/models/pairs"
+	for family: String in DirAccess.get_directories_at(root):
+		for id: String in DirAccess.get_directories_at(root + "/" + family):
+			folders += 1
+			if not _want(catalog.has(id), "%s is not in site_assets.json" % id):
+				continue
+			var kind: String = catalog[id]["kind"]
+			if kind in ["structure", "outpost", "prop", "landmark", "lair", "water", "dwarf"]:
+				_want(placed.has(id) or IslandPlan.NOT_PLACED.has(id), "%s stands nowhere" % id)
+			elif kind == "creature":
+				_want(EnemyBase.uses_model(id), "%s is no beast" % id)
+			elif kind == "sky":
+				_want(EnvironmentController.SKY_PROPS.has(id), "%s is not in the sky" % id)
+	for theme: Dictionary in IslandPlan.templates():
+		for layout: Dictionary in theme["layouts"]:
+			for piece: Dictionary in layout["pieces"]:
+				placed[piece["asset"]] = true
+	return "%d folders, %d unplaced on purpose" % [folders, IslandPlan.NOT_PLACED.size()]
 
 
 # --- 03, 04, 08 ----------------------------------------------------------------------------------
@@ -677,12 +716,27 @@ func _check_pass_8_world() -> void:
 	var wp_ok: bool = false
 	if _want(map != null, "WorldMapOverlay missing in group 'world_map'"):
 		boards = map.get_guide_board_count()
-		_want(boards == 3, "guide board count %d != 3" % boards)
+		_want(boards == 8, "guide board count %d != 8" % boards)
 		var target_wp: Vector3 = Vector3(120, 0, -90)
 		map.drop_waypoint(target_wp)
 		var got_wp: Vector3 = map.get_waypoint()
 		wp_ok = is_equal_approx(got_wp.x, 120.0) and is_equal_approx(got_wp.z, -90.0)
 		_want(wp_ok, "waypoint (%.1f, %.1f) != (120.0, -90.0)" % [got_wp.x, got_wp.z])
+	var beams: PingBoard = get_tree().get_first_node_in_group("ping_board") as PingBoard
+	_want(beams.get_pings().size() == 1, "%d pings for one player" % beams.get_pings().size())
+	map.drop_waypoint(Vector3(-60, 0, 40))
+	_want(beams.get_pings().size() == 1 and is_equal_approx(map.get_waypoint().x, -60.0), "a second ping did not replace the first")
+	beams.remove_own()
+	_want(beams.get_pings().is_empty(), "the ping stayed after its owner removed it")
+	# A boss is a question mark until somebody comes near its lair.
+	_director.rules.found.clear()
+	_want(map.get_boss_state(&"AEGIS_TITAN") == "Unknown", "an unmet boss shows as %s" % map.get_boss_state(&"AEGIS_TITAN"))
+	var scout: Node3D = get_tree().get_first_node_in_group("heroes") as Node3D
+	var from: Vector3 = scout.global_position
+	scout.global_position = _director.get_lair_position(&"AEGIS_TITAN") + Vector3(30, 20, 0)
+	_director.call("_watch_discovery")
+	scout.global_position = from
+	_want(map.get_boss_state(&"AEGIS_TITAN") != "Unknown", "coming near the lair did not reveal the boss")
 	_verdict("26", "Pass 8: dwarves, outposts, lairs & world map", "dwarves=%d outposts=%d lairs=%d boards=%d wp=%s" % [dwarves.size(), outposts.size(), lairs.size(), boards, str(wp_ok)])
 
 
@@ -832,8 +886,11 @@ func _check_siege() -> void:
 		boss.global_position = spot
 		await _until(func() -> bool: return health.call() < full, 8.0)
 		_want(health.call() < full, "a boss in the village breaks nothing while nobody watches")
-		_hit(boss, boss.get_max_hp() * 0.16 + 10.0, "test", 1, boss.global_position + Vector3.UP * 500.0)
-		_want(not boss.is_marching_on_settlement(), "15% damage did not turn it back")
+		# More than one blow: the Archon's wards let little through.
+		for i: int in 3:
+			if boss.is_marching_on_settlement():
+				_hit(boss, boss.get_max_hp() * 0.16 + 10.0, "test", 1, boss.global_position + Vector3.UP * 500.0)
+		_want(not boss.is_marching_on_settlement(), "15%% damage did not turn %s back" % boss.get_kit().boss_id)
 		for house: Node in houses:
 			(house as StructureController).repair(9999.0)
 		core.set("_hp", core.get_max_hp())

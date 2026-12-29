@@ -15,7 +15,7 @@ import {
   roofSurfaceY, buildChimneyTop, addGlassPane, buildFlowerBox, buildLantern, addBarrel, addBench, addWoodPile, addPot, addRubblePile, addAtticShade,
   addPlankDoor, addHangingSign, addAwning, addHerbBed, addHerbBundle, addSack, addTable, addStool, addLadder, addScaffold, addTimberStack, addBlockStack,
   addNoticeBoard, addRoundKiln, addBanner, addWallShield, addBelfry, addQuoins, emitAsset, addKit, localPt,
-  addCollapsedRoof, addKitClipped, addFallenPlankDoor, destroyedScorch, destroyedGrade,
+  addCollapsedRoof, addChimneyStump, addFallenBeam, addKitClipped, addFallenPlankDoor, destroyedScorch, destroyedGrade,
 } from './lib_civic_parts.mjs';
 
 const ASSET_ID = 'elder_hall';
@@ -346,14 +346,12 @@ function buildDestroyed() {
     addBox(mesh, { center: [x, floorY + h / 2, z], size: [0.28, h, 0.28], bevel: 0.028, color: charC(P.timber, 0.72), basis: eulerBasis([lean[0], 0, lean[1]]) });
     addSpike(mesh, { at: [x + lean[0] * 0.02, floorY + h, z], dir: [lean[0] * 0.02, 1, -lean[1] * 0.02], len: 0.36, r: 0.09, sides: 5, color: P.charMid, phase: rnd() });
   }
-  addBeam(mesh, { from: [-2.4, 0.5, 4.1], to: [2.3, 2.05, -0.9], width: 0.2, height: 0.24, bevel: 0.03, color: charC(P.timberDark, 0.75) });
+  addFallenBeam(mesh, { from: [-2.4, 0.5, 4.1], to: [2.3, 2.05, -0.9], width: 0.2, height: 0.24, bevel: 0.03, color: charC(P.timberDark, 0.75) });
   for (const [a, b] of [[[-2.0, 1.25, -4.3], [0.2, 2.75, -1.1]], [[1.5, 0.32, 0.6], [3.6, 1.75, -1.3]], [[-1.2, 0.36, 4.4], [0.9, 1.35, 1.9]], [[2.2, 0.3, 3.6], [3.4, 1.05, 1.3]]]) {
-    addBeam(mesh, { from: a, to: b, width: 0.12, height: 0.15, bevel: 0.022, color: charC(P.timberLight, 0.66) });
+    addFallenBeam(mesh, { from: a, to: b, width: 0.12, height: 0.15, bevel: 0.022, color: charC(P.timberLight, 0.66) });
   }
   // chimney: broken shaft (sunken pack chimney) + jagged top
-  const chY = 1.05;   // shaft top at 4.23, well below the old ridge
-  K('Prop_Chimney', { x: CHIMNEY.x, y: chY, z: CHIMNEY.z });
-  buildChimneyTop(mesh, rnd, CHIMNEY.x, chY + 3.18, CHIMNEY.z, { ruined: true, charred: 0.8 });
+  addChimneyStump(mesh, rnd, CHIMNEY.x, CHIMNEY.z);
 
   // fallen great door leaf (flat on the rubble) + charred joists + floor boards at the back
   if (!LOD1.on) addFallenPlankDoor(mesh, rnd, { x: -0.35, z: halfD + 0.52, w: 0.56, h: 2.18, yaw: 78, y: 0.17, planks: 3, strapRows: 2, color: mixc(P.timberDark, P.char, 0.45) });

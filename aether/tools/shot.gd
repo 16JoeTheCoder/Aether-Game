@@ -3,7 +3,7 @@ extends Node
 ## Dev tool: boots the real game, stages a view and saves PNGs.
 ## godot --path aether res://tools/shot.tscn -- --shots lobby,run,boss --out <folder>
 
-const PLACES: Array[String] = ["lobby", "wilds", "canyons", "highlands", "rift", "fight", "colossus", "hive", "hive_lattice", "hive_crash", "archon", "archon_tide", "archon_sky", "tempest", "tempest_fight", "skein", "skein_swing", "storm", "raiders", "hud", "coast"]
+const PLACES: Array[String] = ["lobby", "wilds", "canyons", "highlands", "rift", "fight", "colossus", "hive", "hive_lattice", "hive_crash", "archon", "archon_tide", "archon_sky", "tempest", "tempest_fight", "skein", "skein_swing", "storm", "raiders", "hud", "coast", "map", "ping", "titan", "village", "farmstead", "mining_camp", "sanctuary", "market_town", "border_fort", "bridge_stone_arch", "bridge_timber_rope", "lair_1", "lair_2", "lair_3"]
 
 var _main: Node
 var _out: String = "user://"
@@ -89,6 +89,37 @@ func _stage(shot: String) -> void:
 			hero.global_position = _on_ground(poi + Vector3(6, 0, 16))
 			_look(_on_ground(poi + Vector3(9.5, 0, 24)) + Vector3.UP * 3.0, poi + Vector3(0, 4.5, 0))
 			await _wait(1.0)
+		"map":
+			var map: WorldMapOverlay = get_tree().get_first_node_in_group("world_map") as WorldMapOverlay
+			# A crew of three, a ping, a boss on the march, a held outpost and a beaten boss, so every sign shows.
+			director.rules.mark_beaten(&"HIVE_LORD")
+			director.rules.found = [&"HIVE_LORD", &"SIEGE_CHIEFTAIN", &"RIFT_ARCHON"] as Array[StringName]
+			(get_tree().get_first_node_in_group("outposts") as OutpostController).reclaim()
+			director.challenge_lair(&"DINO_TYRANT").begin_settlement_march(Vector3.ZERO)
+			hero.global_position = _on_ground(Vector3(190, 0, 60))
+			map.drop_waypoint(Vector3(-140, 0, -230))
+			map.toggle()
+			await _wait(0.6)
+			if _arg("--zoom", "") == "1":
+				map.set("_span", 520.0)
+				map.set("_centre", Vector2(60, 0))
+				await _wait(0.3)
+		"ping":
+			var open_map: WorldMapOverlay = get_tree().get_first_node_in_group("world_map") as WorldMapOverlay
+			if open_map.is_open():
+				open_map.toggle()
+			sky.snap_to("golden")
+			(get_tree().get_first_node_in_group("ping_board") as PingBoard).ping(Vector3(-140, 0, -230))
+			_look(_on_ground(Vector3(120, 0, 160)) + Vector3.UP * 6.0, Vector3(-140, 60, -230))
+			await _wait(1.0)
+		"village", "farmstead", "mining_camp", "sanctuary", "market_town", "border_fort", "bridge_stone_arch", "bridge_timber_rope", "lair_1", "lair_2", "lair_3":
+			sky.snap_to("golden")
+			for site: Dictionary in world.get_plan().sites:
+				if site["type"] == shot or site["kind"] == shot or "lair_%d" % int(site.get("skulls", 0)) == shot:
+					var at: Vector3 = site["pos"]
+					var far: float = float(site["r"]) * 1.35 + 8.0
+					_look(at + Vector3(0.45, 0.0, 1.0).rotated(Vector3.UP, site["yaw"]) * far + Vector3.UP * far * 0.55, at + Vector3.UP * 2.0)
+			await _wait(1.2)
 		"coast":
 			sky.snap_to("golden")
 			_look(Vector3(0, 70, 840), Vector3(0, 20, 500))
@@ -103,11 +134,22 @@ func _stage(shot: String) -> void:
 			await _wait(1.2)
 			VfxManager.explosion(at + Vector3(9, 0, 3), 5.0)
 			await _wait(0.12)
+		"titan":
+			# Any titan as it stands in the open: --boss DINO_TYRANT
+			sky.snap_to("golden")
+			var any: BossBase = director.summon_boss(StringName(_arg("--boss", "DINO_TYRANT")), _on_ground(Vector3(-90, 0, 40)))
+			any.set("_cooldowns", {})
+			await _wait(1.5)
+			for m: Node in get_tree().root.find_children("*", "MeshInstance3D", true, false):
+				var box: AABB = (m as MeshInstance3D).global_transform * (m as MeshInstance3D).get_aabb()
+				if (m as MeshInstance3D).is_visible_in_tree() and box.get_center().distance_to(any.global_position) < box.size.length() and box.size.length() > 60.0 and not str(m.get_path()).contains("Terrain"):
+					print("BIG ", m.get_path(), box)
+			_look(_on_ground(Vector3(-40, 0, 70)) + Vector3.UP * 8.0, Fx.center(any))
+			await _wait(0.4)
 		"colossus", "hive", "hive_lattice", "hive_crash", "archon", "archon_tide", "archon_sky":
 			sky.snap_to("cataclysm" if shot == "colossus" else "arcane")
-			director.set("_boss_kits_picked", [&"ASHEN_COLOSSUS" if shot == "colossus" else (&"HIVE_LORD" if shot.begins_with("hive") else &"RIFT_ARCHON")] as Array[StringName])
-			director.summon_boss(director.get("_boss_kits_picked")[0], _on_ground(Vector3(-70, 0, 40)))
-			director.get_boss().get("_cooldowns")["blink"] = 99.0
+			director.summon_boss(&"ASHEN_COLOSSUS" if shot == "colossus" else (&"HIVE_LORD" if shot.begins_with("hive") else &"RIFT_ARCHON"), _on_ground(Vector3(-70, 0, 40)))
+			director.get_boss().get("_cooldowns")["rush" if shot.begins_with("hive") else "blink"] = 99.0
 			await _wait(6.0)
 			var boss: BossBase = director.get_boss()
 			var front: Vector3 = -boss.global_position.normalized()

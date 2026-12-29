@@ -41,3 +41,15 @@
 - `npm run check` now runs parse check, rules simulator and four smoke parts side by side, each with its own `user://` folder (about 40 s). A check that breaks off on a script error counts as failed.
 - Verdicts changed because the rule changed: 12c (7200 s -> 14400 s; bounty and early riser removed), 26 (3 lairs -> 8), 19 (new test-world keys), 27 (challenge uses the lair's own place). New: 36 boss ledger, 37 neglect and raids.
 - `survival_sim` plays the real `RunRules` with idle, good, average and poor teams, 20 seeds each: good wins 20/20 in 136 min, average 15/20 in 220 min, poor 0/20.
+
+## Stage 0 — Server memory spike
+- Exported Linux dedicated server (visuals stripped) idling in the lobby: peak RSS 173 MB. With a running world and fight: see Stage 5.
+
+## Stage 3 — Islands, settlements, map: done
+- `node run.mjs islands`: 504 seeds, 0 failed (about 45 s, 8 processes). `tools/site_data_check.tscn` checks the settlement templates.
+- New files: `island_plan.gd`, `ping_board.gd`, `site_assets.json`, `settlement_templates.json`, `island_chart.gdshader`, `ping_beam.gdshader`, `tools/portraits.tscn` (renders the boss coins; run it again when a boss changes its look).
+- `world.biome_rings` became `world.biomes`. Nothing assumes rings any more.
+- Verdicts: 02 and 26 follow the new world, 37 allows three blows (the shielded Archon can be the neglected boss), 38 is new (every asset has its place). 26 also covers pings and boss discovery.
+- Repaired `destroyed` states: tavern, elder hall, storehouse, healer hut, watchtower, gate house, six homes; also lair_easy, waypoint pillar, stone bridge.
+- Looked at captures of the village, five settlements, two bridges, three lairs, coast, map and ping beam. Not seen yet: teammates moving on the map in a real co-op game (Stage 6).
+- Captures: add `--disable-vsync`, or a hidden window runs at 1 fps.

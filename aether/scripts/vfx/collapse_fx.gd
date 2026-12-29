@@ -20,6 +20,7 @@ var _warmed: bool = false
 
 
 func _ready() -> void:
+	add_to_group("collapse_fx")
 	prewarm()
 
 

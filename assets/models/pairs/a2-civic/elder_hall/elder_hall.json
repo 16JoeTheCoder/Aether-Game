@@ -328,24 +328,24 @@
       "glb_lod0": "res://assets/models/pairs/a2-civic/elder_hall/elder_hall_destroyed_lod0.glb",
       "glb_lod1": "res://assets/models/pairs/a2-civic/elder_hall/elder_hall_destroyed_lod1.glb",
       "lod1_begin_distance_m": 45,
-      "triangles_lod0": 9528,
-      "triangles_lod1": 1892,
+      "triangles_lod0": 9062,
+      "triangles_lod1": 1952,
       "bounds_min": [
         -3.239,
         0,
         -5.227
       ],
       "bounds_max": [
-        4.767,
-        4.488,
-        6.623
+        4.715,
+        3.609,
+        6.274
       ],
       "size": [
-        8.01,
-        4.49,
-        11.85
+        7.95,
+        3.61,
+        11.5
       ],
-      "height": 4.49,
+      "height": 3.61,
       "colliders": [
         {
           "type": "box",

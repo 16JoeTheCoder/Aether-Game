@@ -35,6 +35,9 @@ func _ready() -> void:
 	var collapse_fx: CollapseFx = CollapseFx.new()
 	collapse_fx.name = "CollapseFx"
 	$Systems.add_child(collapse_fx)
+	var pings: PingBoard = PingBoard.new()
+	pings.name = "PingBoard"
+	add_child(pings)
 	_net.ensure_solo_host()
 	_compound.close_blast_doors()
 	var companion: HalyardWingman = (load(Identity.COMPANION_SCENE) as PackedScene).instantiate() as HalyardWingman

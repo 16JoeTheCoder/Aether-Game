@@ -32,6 +32,12 @@ const check = (name, scene, ...extra) => new Promise((done) => {
     done(code === 0);
   });
 });
+if (args[0] === 'islands') {
+  // 500 seeds over eight processes: every rule of IslandPlan.problems().
+  const ok = (await Promise.all([0, 1, 2, 3, 4, 5, 6, 7].map((i) => check(`islands ${i}`, 'island_check', `--from=${i * 63}`, '--count=63')))).every(Boolean);
+  console.log(ok ? 'ISLANDS PASSED' : 'ISLANDS FAILED');
+  process.exit(ok ? 0 : 1);
+}
 if (args[0] === 'check') {
   const ok = (await Promise.all([
     check('parse check', 'parse_check'),

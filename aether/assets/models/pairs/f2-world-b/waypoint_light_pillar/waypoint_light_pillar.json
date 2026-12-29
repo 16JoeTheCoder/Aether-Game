@@ -8,8 +8,8 @@
   "glb_lod0": "res://assets/models/pairs/f2-world-b/waypoint_light_pillar/waypoint_light_pillar_lod0.glb",
   "glb_lod1": "res://assets/models/pairs/f2-world-b/waypoint_light_pillar/waypoint_light_pillar_lod1.glb",
   "lod1_begin_distance_m": 220,
-  "lod0_triangles": 5790,
-  "lod1_triangles": 1108,
+  "lod0_triangles": 5724,
+  "lod1_triangles": 1053,
   "triangle_budget_lod0": 9000,
   "bounds_min": [
     -3.398,

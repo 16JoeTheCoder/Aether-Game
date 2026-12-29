@@ -88,35 +88,35 @@
         "glb_lod1_kb": 536.1
       },
       "destroyed": {
-        "triangles_lod0": 7236,
-        "triangles_lod1": 2532,
+        "triangles_lod0": 6858,
+        "triangles_lod1": 2568,
         "materials": 1,
         "roughness": [
           0.8
         ],
         "primitives": 1,
         "colliders": 4,
-        "height": 4.25,
+        "height": 3.31,
         "bounds_min": [
-          -2.999,
+          -2.986,
           0,
-          -4.208
+          -4.211
         ],
         "bounds_max": [
-          3.348,
-          4.249,
-          5.186
+          3.449,
+          3.309,
+          5.252
         ],
         "size": [
-          6.35,
-          4.25,
-          9.39
+          6.44,
+          3.31,
+          9.46
         ],
-        "glb_lod0_kb": 1004.1,
-        "glb_lod1_kb": 157.1
+        "glb_lod0_kb": 927.1,
+        "glb_lod1_kb": 159.3
       }
     },
-    "centre_spread_m": 0.476
+    "centre_spread_m": 0.505
   },
   "checks": [
     {
@@ -421,7 +421,7 @@
     },
     {
       "ok": true,
-      "msg": "house_longhouse_destroyed: triangles 7236 <= 15000"
+      "msg": "house_longhouse_destroyed: triangles 6858 <= 15000"
     },
     {
       "ok": true,
@@ -441,7 +441,7 @@
     },
     {
       "ok": true,
-      "msg": "house_longhouse_destroyed: far LOD lighter (2532 < 7236)"
+      "msg": "house_longhouse_destroyed: far LOD lighter (2568 < 6858)"
     },
     {
       "ok": true,
@@ -457,11 +457,11 @@
     },
     {
       "ok": true,
-      "msg": "house_longhouse_destroyed: metadata triangle counts match GLBs (7236/2532)"
+      "msg": "house_longhouse_destroyed: metadata triangle counts match GLBs (6858/2568)"
     },
     {
       "ok": true,
-      "msg": "house_longhouse_destroyed: metadata height 4.25 ~ bounds max y 4.25"
+      "msg": "house_longhouse_destroyed: metadata height 3.31 ~ bounds max y 3.31"
     },
     {
       "ok": true,
@@ -497,7 +497,7 @@
     },
     {
       "ok": true,
-      "msg": "house_longhouse: four states share the footprint centre (max offset 0.48 m, rubble/clutter spill allowed)"
+      "msg": "house_longhouse: four states share the footprint centre (max offset 0.51 m, rubble/clutter spill allowed)"
     },
     {
       "ok": true,

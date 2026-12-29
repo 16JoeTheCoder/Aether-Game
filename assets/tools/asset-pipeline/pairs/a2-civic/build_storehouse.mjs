@@ -14,7 +14,7 @@ import {
   roofSurfaceY, buildChimneyTop, addGlassPane, buildLantern, addBarrel, addPot, addRubblePile, addAtticShade,
   addPlankDoor, addHangingSign, addSack, addLadder, addScaffold, addTimberStack, addBlockStack, addNoticeBoard,
   addWallShield, addQuoins, addDiamond, emitAsset, addKit,
-  addCollapsedRoof, addKitClipped, addFallenPlankDoor, destroyedScorch, destroyedGrade,
+  addCollapsedRoof, addChimneyStump, addFallenBeam, addKitClipped, addFallenPlankDoor, destroyedScorch, destroyedGrade,
 } from './lib_civic_parts.mjs';
 
 const ASSET_ID = 'storehouse';
@@ -366,10 +366,10 @@ function buildDestroyed() {
 
   // wall stubs clipped geometrically along the same noise height fields (front-left corner survives tallest)
   const stub = (name, place, hFn) => addKitClipped(mesh, name, place, tint, (x, z) => floorY + hFn(x, z));
-  stub('Wall_UnevenBrick_Window_Thin_Round', WF(-2), (x, z) => 1.95 + 0.9 * smooth(-1.0, -2.9, x) + 0.3 * (hash3(x * 2.1, 1, z) - 0.5));
+  stub('Wall_UnevenBrick_Window_Thin_Round', WF(-2), (x, z) => 1.15 + 0.55 * smooth(-1.0, -2.9, x) + 0.3 * (hash3(x * 2.1, 1, z) - 0.5));
   stub('Wall_Plaster_Door_Round', WF(0), (x, z) => 1.25 - 0.95 * smooth(-0.5, 0.8, x) + 0.42 * (hash3(x * 2.3, 2, z) - 0.5) + 0.24 * (hash3(x * 5.1, 3.7, z * 4.3) - 0.5));
   stub('Wall_UnevenBrick_Straight', WF(2), (x, z) => 0.75 + 0.35 * hash3(x * 2.4, 3, z));
-  stub('Wall_UnevenBrick_Straight', WL(3), (x, z) => 1.55 + 1.0 * smooth(1.0, 3.2, z) + 0.3 * (hash3(x * 2.6, 4, z) - 0.5));
+  stub('Wall_UnevenBrick_Straight', WL(3), (x, z) => 0.95 + 0.65 * smooth(1.0, 3.2, z) + 0.3 * (hash3(x * 2.6, 4, z) - 0.5));
   stub('Wall_UnevenBrick_Straight', WL(1), (x, z) => 1.25 - 0.55 * smooth(0.1, 1.2, z) + 0.3 * (hash3(x * 2.8, 5, z) - 0.5));
   stub('Wall_UnevenBrick_Window_Thin_Round', WL(-1), (x, z) => 0.85 - 0.45 * smooth(-0.2, -1.2, z) + 0.25 * (hash3(x * 3.0, 6, z) - 0.5));
   stub('Wall_UnevenBrick_Straight', WB(-2), (x, z) => 0.85 + 0.3 * hash3(x * 3.2, 7, z));
@@ -423,15 +423,14 @@ function buildDestroyed() {
     addBox(mesh, { center: [x, floorY + h / 2, z], size: [0.27, h, 0.27], bevel: 0.028, color: upC, basis: eulerBasis([lean[0], 0, lean[1]]) });
     addSpike(mesh, { at: [x + lean[0] * 0.02, floorY + h, z], dir: [lean[0] * 0.02, 1, -lean[1] * 0.02], len: 0.35, r: 0.09, sides: 5, color: P.charMid, phase: rnd() });
   }
-  addBeam(mesh, { from: [-2.35, 0.52, 2.9], to: [1.75, 1.95, -1.2], width: 0.2, height: 0.24, bevel: 0.03, color: charC(P.timberDark, 0.75) });
+  addFallenBeam(mesh, { from: [-2.35, 0.52, 2.9], to: [1.75, 1.95, -1.2], width: 0.2, height: 0.24, bevel: 0.03, color: charC(P.timberDark, 0.75) });
   for (const [a, b] of [[[-2.1, 1.25, 0.5], [-0.2, 2.55, -1.9]], [[1.8, 0.32, 2.2], [3.35, 1.6, 0.4]], [[-0.9, 0.36, -3.1], [0.8, 1.3, -1.5]], [[2.4, 0.3, -2.6], [3.5, 1.05, -1.4]]]) {
-    addBeam(mesh, { from: a, to: b, width: 0.12, height: 0.15, bevel: 0.022, color: charC(P.timberLight, 0.66) });
+    addFallenBeam(mesh, { from: a, to: b, width: 0.12, height: 0.15, bevel: 0.022, color: charC(P.timberLight, 0.66) });
   }
   // fallen hoist beam + snapped rope lying over the front rubble
   addBeam(mesh, { from: [0.9, 0.34, 2.4], to: [2.35, 0.62, 4.95], width: 0.17, height: 0.2, bevel: 0.024, color: charC(P.timberDark, 0.68), up: [0, 1, 0] });
   addBox(mesh, { center: [2.42, 0.66, 4.9], size: [0.2, 0.26, 0.14], bevel: 0.02, color: P.iron });
-  addBox(mesh, { center: [2.1, 0.8, 4.6], size: [0.045, 0.045, 0.9], bevel: 0, color: mixc(P.straw, P.timberGrey, 0.35), basis: eulerBasis([12, 24, 0]) });
-  addBox(mesh, { center: [2.42, 2.55, halfD + 0.08], size: [0.08, 0.2, 0.14], bevel: 0.012, color: P.iron });
+  addBox(mesh, { center: [2.1, 0.45, 4.6], size: [0.045, 0.045, 0.9], bevel: 0, color: mixc(P.straw, P.timberGrey, 0.35), basis: eulerBasis([12, 24, 0]) });
   // charred joists + partial floor boards near the surviving front-left corner
   for (const z of [-2.2, -0.8, 0.8]) addBeam(mesh, { from: [-halfW + 0.1, floorY - 0.03, z], to: [halfW - 0.4, floorY - 0.03, z + (rnd() - 0.5) * 0.3], width: 0.11, height: 0.14, bevel: 0.018, color: charC(P.timberDark, 0.68) });
   for (let i = 0; i < 6; i += 1) addBox(mesh, { center: [-2.0 + (rnd() - 0.5) * 0.2, floorY + 0.075, 0.7 + i * 0.34], size: [1.2 + rnd() * 0.2, 0.045, 0.32], bevel: 0.012, color: mixc(vary(P.plankPale, rnd, 0.06), P.char, 0.55), basis: eulerBasis([0, (rnd() - 0.5) * 4, (rnd() - 0.5) * 2.5]) });

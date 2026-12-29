@@ -12,7 +12,7 @@ import {
   roofSurfaceY, buildChimneyTop, addGlassPane, buildFlowerBox, buildLantern, addBarrel, addBench, addWoodPile, addPot, addRubblePile, addAtticShade,
   addPlankDoor, addHangingSign, addHerbBed, addHerbBundle, addSack, addStool, addLadder, addScaffold, addTimberStack, addBlockStack,
   addRoundKiln, addWallShield, addQuoins, addDiamond, emitAsset, addKit,
-  addCollapsedRoof, addKitClipped, addFallenPlankDoor, destroyedScorch, destroyedGrade,
+  addCollapsedRoof, addChimneyStump, addFallenBeam, addKitClipped, addFallenPlankDoor, destroyedScorch, destroyedGrade,
 } from './lib_civic_parts.mjs';
 
 const ASSET_ID = 'healer_hut';
@@ -251,7 +251,7 @@ function buildDestroyed() {
   mark(mesh, 'plinth');
 
   const stub = (name, place, hFn) => addKitClipped(mesh, name, place, tint, (x, z) => floorY + hFn(x, z));
-  stub('Wall_Plaster_Window_Wide_Round', WF(-1), (x) => 1.75 + 0.95 * smooth(-2.1, -0.1, x) + 0.3 * (hash3(x * 2.1, 1, 2) - 0.5));
+  stub('Wall_Plaster_Window_Wide_Round', WF(-1), (x) => 1.35 + 0.65 * smooth(-2.1, -0.1, x) + 0.3 * (hash3(x * 2.1, 1, 2) - 0.5));
   stub('Wall_Plaster_Door_Round', WF(1), (x) => 2.2 - 1.75 * smooth(0.95, 2.05, x) + 0.25 * (hash3(x * 2.3, 2, 2) - 0.5));
   stub('Wall_Plaster_Straight', WL(-1), (x, z) => 1.55 - 0.9 * smooth(-1.9, 0.0, z) + 0.35 * (hash3(x * 2.5, 3, z) - 0.5));
   stub('Wall_Plaster_Window_Thin_Round', WL(1), (x, z) => 0.7 + 0.4 * hash3(x * 2.7, 4, z));
@@ -279,12 +279,10 @@ function buildDestroyed() {
     addBox(mesh, { center: [x, floorY + h / 2, z], size: [0.25, h, 0.25], bevel: 0.028, color: charC(P.timber, 0.72), basis: eulerBasis([lean[0], 0, lean[1]]) });
     addSpike(mesh, { at: [x + lean[0] * 0.02, floorY + h, z], dir: [lean[0] * 0.02, 1, -lean[1] * 0.02], len: 0.32, r: 0.085, sides: 5, color: P.charMid, phase: rnd() });
   }
-  addBeam(mesh, { from: [-1.4, 0.45, 1.7], to: [1.25, 1.85, -1.3], width: 0.18, height: 0.21, bevel: 0.028, color: charC(P.timberDark, 0.75) });
+  addFallenBeam(mesh, { from: [-1.4, 0.45, 1.7], to: [1.25, 1.85, -1.3], width: 0.18, height: 0.21, bevel: 0.028, color: charC(P.timberDark, 0.75) });
   for (const [a, b] of [[[-1.5, 1.1, -1.7], [-0.2, 2.35, -0.2]], [[0.9, 0.3, 0.6], [2.2, 1.45, -0.4]], [[-0.9, 0.34, 1.9], [0.5, 1.2, 0.7]]]) addBeam(mesh, { from: a, to: b, width: 0.115, height: 0.145, bevel: 0.022, color: charC(P.timberLight, 0.66) });
   // chimney shaft broken + kiln dome survives (cracked, sooty) — the healer's landmark in the ruin
-  const chY = 1.5;
-  K('Prop_Chimney', { x: CHIMNEY.x, y: chY, z: CHIMNEY.z });
-  buildChimneyTop(mesh, rnd, CHIMNEY.x, chY + 3.18, CHIMNEY.z, { ruined: true, charred: 0.8 });
+  addChimneyStump(mesh, rnd, CHIMNEY.x, CHIMNEY.z);
   addRoundKiln(mesh, rnd, KILN.x, KILN.z, { r: KILN.r, h: 1.12, rotY: KILN.rotY });
   if (!LOD1.on) addFallenPlankDoor(mesh, rnd, { x: 0.55, z: halfD + 0.42, w: 1.04, h: 2.14, yaw: 82, y: 0.17, planks: 4, strapRows: 2, color: mixc(P.herb, P.char, 0.55) });
   for (const z of [-0.9, 0.15]) addBeam(mesh, { from: [-halfW + 0.1, floorY - 0.03, z], to: [halfW - 0.1, floorY - 0.03, z + (rnd() - 0.5) * 0.2], width: 0.11, height: 0.14, bevel: 0.018, color: charC(P.timberDark, 0.68) });

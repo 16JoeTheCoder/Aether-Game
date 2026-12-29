@@ -10,6 +10,8 @@ var elapsed_s: float = 0.0
 var stability: float = 100.0
 var beast_stage: int = 1
 var beaten: Array[StringName] = []
+## Bosses the crew has met: someone came near the lair, or the boss woke. The map shows the others as a question mark.
+var found: Array[StringName] = []
 var quick: bool = false
 var mutators: Array[int] = []
 ## Play time since a boss was last awake.
@@ -177,6 +179,7 @@ func to_dict() -> Dictionary:
 	return {
 		"elapsed_s": elapsed_s, "stability": stability, "beast_stage": beast_stage, "quick": quick,
 		"beaten": beaten.map(func(id: StringName) -> String: return String(id)), "mutators": mutators.duplicate(),
+		"found": found.map(func(id: StringName) -> String: return String(id)),
 		"quiet_s": quiet_s, "last_death_cost_s": last_death_cost_s, "pack_earned": pack_earned, "pack_kills": pack_kills,
 	}
 
@@ -189,6 +192,9 @@ func from_dict(data: Dictionary) -> void:
 	beaten.clear()
 	for id: Variant in data.get("beaten", []):
 		beaten.append(StringName(str(id)))
+	found.clear()
+	for id: Variant in data.get("found", []):
+		found.append(StringName(str(id)))
 	mutators.clear()
 	for id: Variant in data.get("mutators", []):
 		mutators.append(int(id))

@@ -72,20 +72,21 @@ export function buildLairEasy(lod) {
   }
 
   // earthen berm ring (gap at gate 68..112): shaped mounds with rock outcrops + inner terrace step
-  const mounds = lod ? 8 : 13;
+  const mounds = lod ? 9 : 14;
   for (let i = 0; i < mounds; i += 1) {
     const a = 114 + (i / (mounds - 1)) * (360 - 48);
     const [x, z] = pos(R + 1.3, a);
-    const col = mixc(P.earth[i % 3], P.moss[i % 3], 0.3 + 0.25 * hash3(x, 1, z));
-    addRock(vcol, rnd, { x, z, rx: 3.1 + rnd() * 0.7, ry: 1.5 + rnd() * 0.7, rz: 2.3 + rnd() * 0.5, color: col, seg: lod ? 5 : 8, rings: lod ? 3 : 5, jit: 0.18, rot: [0, -(a) + 90, 0] });
-    if (!lod) {
-      // rock outcrop breaking the blob silhouette + terrace step on the arena side
-      const [ox, oz] = pos(R + 2.2, a + 6);
-      addRock(vcol, rnd, { x: ox, z: oz, y: 0.5, rx: 1.0 + rnd() * 0.4, ry: 0.9 + rnd() * 0.4, rz: 0.8 + rnd() * 0.3, color: vary(P.stone[i % 3], rnd, 0.1), seg: 6, rings: 3, jit: 0.24, rot: [10, -(a) + 40, 8] });
-      const [tx, tz] = pos(R - 0.4, a - 4);
-      addRock(vcol, rnd, { x: tx, z: tz, y: 0.1, rx: 1.5, ry: 0.55, rz: 1.1, color: mixc(col, P.dirtDark, 0.3), seg: 6, rings: 3, jit: 0.16, rot: [0, -(a) + 90, 0] });
-      // moss cushion on top, graded into earth at its skirt
-      addRock(vcol, rnd, { x: x * 0.99, z: z * 0.99, y: 1.15 + rnd() * 0.5, rx: 1.9 + rnd() * 0.5, ry: 0.55, rz: 1.5 + rnd() * 0.4, color: vary(P.moss[1 + (i % 2)], rnd, 0.1), seg: 7, rings: 3, jit: 0.15, rot: [0, -(a) + 90, 0], colorFn: (c, n) => scalec(mixc(P.moss[1 + (i % 2)], P.earth[i % 3], clamp01(0.55 - n[1] * 0.5)), 0.8 + 0.35 * clamp01(n[1] * 0.5 + 0.5)) });
+    // low dark earth bank with angular mossy boulders bedded into it
+    addRock(vcol, rnd, { x, z, rx: 2.5, ry: 0.55 + rnd() * 0.25, rz: 1.4, color: mixc(P.earth[i % 3], P.dirtDark, 0.35), seg: lod ? 5 : 7, rings: 3, jit: 0.3, rot: [0, -(a) + 90, 0] });
+    for (let k = 0; k < (lod ? 2 : 3); k += 1) {
+      const [bx, bz] = pos(R + 1.3 + (rnd() - 0.5) * 1.5, a + (k - (lod ? 0.5 : 1)) * 6.5 + (rnd() - 0.5) * 3);
+      const big = k === (i % 3) % (lod ? 2 : 3);
+      const st = vary(mixc(P.stone[(i + k) % 3], P.stoneDark, 0.55), rnd, 0.14);
+      addRock(vcol, rnd, {
+        x: bx, z: bz, rx: (big ? 1.35 : 0.85) + rnd() * 0.3, ry: (big ? 1.2 : 0.7) + rnd() * 0.35, rz: (big ? 1.0 : 0.7) + rnd() * 0.25,
+        color: st, seg: 5, rings: 3, jit: 0.42, rot: [(rnd() - 0.5) * 30, rnd() * 360, (rnd() - 0.5) * 30],
+        colorFn: (c, n) => scalec(n[1] > 0.62 ? mixc(P.moss[k % 3], st, 0.25) : st, 0.78 + 0.3 * clamp01(n[1] * 0.5 + 0.5)),
+      });
     }
   }
 
@@ -94,7 +95,7 @@ export function buildLairEasy(lod) {
   const stoneAngles = []; const stoneH = [];
   for (let i = 0; i < nStones; i += 1) stoneAngles.push(124 + (i / (nStones - 1)) * (360 - 68));
   stoneAngles.forEach((a, i) => {
-    const [x, z] = pos(12.4, a);
+    const [x, z] = pos(13.6, a);
     const h = 2.7 + 0.9 * Math.abs(Math.sin(i * 1.9 + 0.4)) + (i % 3 === 0 ? 0.5 : 0);
     stoneH.push(h);
     const w = 1.25 + 0.35 * hash3(i, 2, 1); const d = 0.72 + 0.2 * hash3(i, 5, 3);
@@ -104,23 +105,12 @@ export function buildLairEasy(lod) {
     addBox(vcol, { center: [x, h / 2 + 0.05, z], size: [w, h, d], bevel: 0.12, color: (f) => (f.axis === 1 && f.s === 1 ? mixc(col, P.moss[1], 0.35) : col), basis: tiltB });
     // carved rune strip (darker inset groove) facing arena centre
     if (!lod) {
-      const inx = x * 0.93, inz = z * 0.93;
+      const inx = x * 0.97, inz = z * 0.97;
       addBox(vcol, { center: [inx, h * 0.52, inz], size: [0.22, h * 0.42, d * 0.9], bevel: 0.03, color: P.stoneDark, basis: tiltB });
       // moss cap
       addBlob(vcol, { center: [x - Math.sin(lean * DEG) * h * 0.3, h + 0.02, z], radii: [w * 0.48, 0.2, d * 0.55], seg: 6, rings: 3, color: vary(P.moss[2], rnd, 0.1) });
     }
   });
-  // lintels on selected pairs (trilithons read from the air as a broken ring)
-  if (!lod) {
-    for (const pair of [0, 3, 6]) {
-      if (pair + 1 >= stoneAngles.length) continue;
-      const a0 = stoneAngles[pair], a1 = stoneAngles[pair + 1]; const am = (a0 + a1) / 2;
-      const [x0, z0] = pos(12.4, a0), [x1, z1] = pos(12.4, a1);
-      const mid = [(x0 + x1) / 2, Math.min(stoneH[pair], stoneH[pair + 1]) + 0.32, (z0 + z1) / 2]; const len = Math.hypot(x1 - x0, z1 - z0) + 1.5;
-      addBox(vcol, { center: mid, size: [len, 0.7, 0.85], bevel: 0.12, color: (f) => (f.axis === 1 && f.s === 1 ? mixc(P.stone[2], P.moss[1], 0.4) : P.stone[(pair + 1) % 3]), basis: eulerBasis([0, 90 - am, 0]) });
-    }
-  }
-
   // DEN at -Z (a = 270): boulder mound + dark mouth + hide curtain
   const denX = 0, denZ = -10.4;
   if (!lod) addBox(vcol, { center: [denX, 1.15, denZ + 0.25], size: [2.9, 2.3, 0.3], bevel: 0.01, color: P.rimDark ?? hex('#17120d') });
@@ -139,11 +129,14 @@ export function buildLairEasy(lod) {
     }
   }
   // boulder mound over the den
-  const denRocks = [[0, 4.7, -0.9, 3.6, 1.5, 2.4], [-2.9, 2.6, -1.3, 2.4, 1.8, 2.2], [2.9, 2.9, -1.2, 2.5, 1.9, 2.3], [-1.6, 5.8, -1.9, 2.2, 1.2, 1.8], [1.9, 5.6, -2.0, 2.0, 1.2, 1.7], [0.2, 6.3, -2.6, 2.4, 1.1, 1.6]];
+  const denRocks = [[0, 4.3, -1.0, 3.2, 1.6, 2.1], [-2.9, 2.9, -1.2, 2.1, 2.1, 1.9], [2.9, 3.1, -1.2, 2.2, 2.2, 2.0], [-1.3, 5.3, -1.8, 1.8, 1.6, 1.6], [1.5, 5.1, -1.9, 1.7, 1.5, 1.5]];
   for (const [dx, dy, dz, rx, ry, rz] of denRocks) {
-    addRock(vcol, rnd, { x: denX + dx, z: denZ + dz, y: dy - ry, rx, ry, rz, color: mixc(P.earth[0], P.stone[1], 0.35 + rnd() * 0.3), seg: lod ? 5 : 7, rings: lod ? 3 : 4, jit: 0.2 });
+    const st = vary(mixc(P.stone[1], P.stoneDark, 0.55), rnd, 0.14);
+    addRock(vcol, rnd, {
+      x: denX + dx, z: denZ + dz, y: Math.max(0, dy - ry), rx, ry, rz, color: st, seg: 5, rings: 3, jit: 0.36,
+      colorFn: (c, n) => scalec(n[1] > 0.62 ? mixc(P.moss[1], st, 0.25) : st, 0.78 + 0.3 * clamp01(n[1] * 0.5 + 0.5)),
+    });
   }
-  addRock(vcol, rnd, { x: denX, z: denZ - 0.4, y: 5.9, rx: 3.0, ry: 0.6, rz: 2.3, color: vary(P.moss[1], rnd, 0.1), seg: 7, rings: 3, jit: 0.12 });
   // hide curtain strips hanging in the mouth
   for (const s of [-1, 1]) {
     if (lod) break;

@@ -354,8 +354,8 @@
       "glb_lod0": "res://assets/models/pairs/a2-civic/storehouse/storehouse_destroyed_lod0.glb",
       "glb_lod1": "res://assets/models/pairs/a2-civic/storehouse/storehouse_destroyed_lod1.glb",
       "lod1_begin_distance_m": 45,
-      "triangles_lod0": 9510,
-      "triangles_lod1": 1776,
+      "triangles_lod0": 9421,
+      "triangles_lod1": 1729,
       "bounds_min": [
         -4.402,
         0,
@@ -363,7 +363,7 @@
       ],
       "bounds_max": [
         4.231,
-        3.3,
+        3.299,
         5.537
       ],
       "size": [

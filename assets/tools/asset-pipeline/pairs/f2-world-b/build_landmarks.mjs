@@ -900,8 +900,9 @@ export function buildWaypoint(lod) {
   // ── THE BEAM: tapered light sheath in vcol (graded white-cyan → deep blue → pale cyan) around a thin emissive core ──
   // Reads as light without alpha: faceted tapered sheath + hot needle core + 4 light-ray fins + halo rings + motes.
   const sheath = [[0.66, 1.72], [0.6, 2.6], [0.55, 5.2], [0.48, 10.0], [0.4, 16.0], [0.31, 22.0], [0.22, 27.5], [0.13, 31.8], [0.05, 34.6]];
-  addLathe(vcol, {
-    profile: sheath, sides: 8, phase: 22.5 * DEG, capTop: false, capBottom: false,
+  // the whole shaft is emissive (slim), so it has no shaded side and reads as light instead of a painted pole
+  addLathe(glow, {
+    profile: sheath.map(([r, y]) => [r * 0.6, y]), sides: 8, phase: 22.5 * DEG, capTop: false, capBottom: false,
     colFn: (t, u) => {
       // vertical gradation: hot white-cyan at emitter, vivid cyan, deep blue mid-shaft, pale cyan up top
       const seg = t < 0.18 ? 0 : t < 0.38 ? 1 : t < 0.58 ? 2 : t < 0.78 ? 3 : 4;
@@ -911,8 +912,7 @@ export function buildWaypoint(lod) {
       return vary(scalec(base, facet * band), rnd, 0.04);
     },
   });
-  // thin emissive filament core + hot tip beacon
-  addLathe(glow, { profile: [[0.2, 2.0], [0.17, 6.0], [0.14, 12.0], [0.11, 20.0], [0.075, 27.0], [0.03, 32.8], [0.0, 34.4]], sides: 6, colFn: () => p.beamCore, capTop: false, capBottom: false });
+  // hot tip beacon
   addCrystal(glow, { at: [0, 34.3, 0], dir: [0, 1, 0], len: 1.25, r: 0.17, sides: 5, colors: [p.beam, p.beamHot, p.beamCore, hex('#ffffff')], phase: 0.4 });
   if (!lod) {
     // light-star rays radiating from the emitter throat + a second ring of rays at the middle halo

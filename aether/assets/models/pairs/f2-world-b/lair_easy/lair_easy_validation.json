@@ -12,19 +12,19 @@
     },
     {
       "ok": true,
-      "msg": "lair_easy: LOD0 triangles 7210 <= budget 15000"
+      "msg": "lair_easy: LOD0 triangles 6310 <= budget 15000"
     },
     {
       "ok": true,
-      "msg": "lair_easy: metadata lod0_triangles 7210 matches GLB 7210"
+      "msg": "lair_easy: metadata lod0_triangles 6310 matches GLB 6310"
     },
     {
       "ok": true,
-      "msg": "lair_easy: metadata lod1_triangles 672 matches GLB 672"
+      "msg": "lair_easy: metadata lod1_triangles 808 matches GLB 808"
     },
     {
       "ok": true,
-      "msg": "lair_easy: far LOD lighter (672 vs 7210, <=75%)"
+      "msg": "lair_easy: far LOD lighter (808 vs 6310, <=75%)"
     },
     {
       "ok": true,
@@ -56,7 +56,7 @@
     },
     {
       "ok": true,
-      "msg": "lair_easy: footprint centred on pivot (centre -0.08, -0.42)"
+      "msg": "lair_easy: footprint centred on pivot (centre 0.08, -0.58)"
     },
     {
       "ok": true,
@@ -108,7 +108,7 @@
     },
     {
       "ok": true,
-      "msg": "lair_easy: lair height 7.1 m >= 5 m for 'easy' tier"
+      "msg": "lair_easy: lair height 6.8 m >= 5 m for 'easy' tier"
     },
     {
       "ok": true,

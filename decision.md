@@ -71,3 +71,12 @@
 - **Drain:** bands doubled, rates halved, pack cap halved. With no kills at all, stability reaches 0 after 213 minutes.
 - **The early-rising Colossus is gone.** Nothing but a smoke test used it since Pass 6.
 - **Test world keys:** F1–F6 heroes, SHIFT+F1–F8 bosses, H hitboxes.
+
+## Stage 3 — Islands, settlements, map
+- **One plan per run.** `scripts/world/island_plan.gd` turns a random seed into biome regions, coast, lakes, sites, roads and heights. The host sends the plan, so late joiners build the same island. The save keeps the whole plan, so a later generator can still open an old run.
+- **Wild shapes, fixed ground rules.** Outline, bays, lakes, relief and biome mix differ a lot per seed. Always true: village in the middle, all eight lairs, five settlements, every site joined by a walkable road, harder lairs further out, every one of the 34 buildings present.
+- **Two assets are not placed,** with the reason in `IslandPlan.NOT_PLACED`: the village dwarf (spawned by the dwarf system) and the waypoint pillar (stands at the foot of a ping).
+- **Buildings hold one state in memory.** The next damage state loads when the first hit lands.
+- **M map is minimal** (asked for on 2026-12-29): the island, home, dots for settlements, coins for bosses. Names on hover, roads only when zoomed in. **An unmet boss is a question mark** until one of the crew comes within 110 m of its lair or it wakes; the whole crew shares the discovery and the save keeps it.
+- **One ping per player**, in the colour of their hero: on the map, on the compass and as a beam in the sky. It ends when its owner removes it, comes within 9 m, or leaves.
+- **Boss arrival shockwave cut from 750 m to 180 m:** it tinted the whole screen red for seconds.

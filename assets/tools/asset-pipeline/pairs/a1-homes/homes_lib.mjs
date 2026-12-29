@@ -392,6 +392,16 @@ export function buildRoofTrim(mesh, rnd, { barge = true, ridge = true, finial = 
 }
 
 /** Chimney cap (our bevelled stone cap + two clay pots with soot gradient) or broken ruin stump. */
+/** Snapped chimney: a low stack of sooted blocks standing on the ground (same shape in LOD0 and LOD1). */
+function addChimneyStump(mesh, rnd, x, z, { h = 2.1, w = 0.9 } = {}) {
+  const courses = 6, ch = h / courses;
+  for (let i = 0; i < courses; i += 1) {
+    const s = i === courses - 1 ? w * 0.45 : i === courses - 2 ? w * 0.7 : w;
+    const off = (w - s) / 2;
+    addStone(mesh, rnd, { center: [x - off, ch * (i + 0.5), z - off * 0.6], size: [s, ch * 1.04, s], color: mixc(vary(P.stone[1], rnd, 0.08), P.char, 0.3 + 0.07 * i), rotY: (rnd() - 0.5) * 7 });
+  }
+}
+
 export function buildChimneyTop(mesh, rnd, x, yTop, z, { ruined = false, charred = 0 } = {}) {
   if (LOD1) return;
   const stone = mixc(vary(P.stone[1], rnd, 0.08), P.char, clamp01(charred));
@@ -1217,9 +1227,7 @@ function buildDestroyed(mesh, rnd) {
     // chimney stump
     const stump = SPEC.destroy?.stump && (SPEC.destroy.stump.block ?? 0) === bi ? SPEC.destroy.stump : (block.chimneys?.[0] ? { x: block.chimneys[0].x, z: block.chimneys[0].z } : null);
     if (stump) {
-      const chY = 0.45 + 0.1 * ridgeRise;
-      K(sub, 'Prop_Chimney', { x: stump.x, y: chY, z: stump.z });
-      buildChimneyTop(sub, rnd, stump.x, chY + 3.18, stump.z, { ruined: true, charred: 0.8 });
+      addChimneyStump(sub, rnd, stump.x, stump.z);
     }
     // foundation: mostly intact at the surviving corner, missing toward the collapsed corner
     const perim = 2 * (halfW + halfD);

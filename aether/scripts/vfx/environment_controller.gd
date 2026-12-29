@@ -16,6 +16,18 @@ const MOODS: Dictionary = {
 	"arcane": [Color(0.55, 0.6, 1.0), 0.65, Color(0.02, 0.02, 0.09), Color(0.16, 0.15, 0.36), Color(0.36, 0.36, 0.66), Color(0.04, 0.04, 0.12), 0.95, 0.4, 0.0, Color(0.14, 0.14, 0.3), 0.003, 0.85, 1.2, 1.05],
 	"ash": [Color(0.85, 0.72, 0.6), 0.55, Color(0.2, 0.18, 0.17), Color(0.36, 0.32, 0.29), Color(0.5, 0.45, 0.42), Color(0.2, 0.18, 0.17), 1.0, 0.0, 0.0, Color(0.33, 0.29, 0.26), 0.017, 0.9, 1.1, 0.75],
 }
+## Sky model -> [place around the camera, scale, moods it shows in (empty: always)].
+const SKY_PROPS: Dictionary = {
+	"rift_moon": [Vector3(-180.0, 170.0, -240.0), 1.6, ["golden", "fractured"]],
+	"moon_eclipse": [Vector3(-180.0, 170.0, -240.0), 2.2, ["storm", "cataclysm", "blood"]],
+	"sky_rift_tear": [Vector3(140.0, 135.0, -190.0), 1.4, []],
+	"sky_aurora_arc": [Vector3(0.0, 185.0, -260.0), 1.6, []],
+	"sky_cloud_bank": [Vector3(-160.0, 95.0, 120.0), 1.5, []],
+	"sky_cloud_lenticular": [Vector3(210.0, 120.0, 90.0), 2.4, ["golden", "fractured"]],
+	"sky_cloud_storm": [Vector3(190.0, 110.0, 110.0), 2.2, ["storm", "cataclysm"]],
+	"sky_floating_isle": [Vector3(-230.0, 120.0, -30.0), 2.2, []],
+	"sky_constellation_shards": [Vector3(60.0, 215.0, 190.0), 2.4, []],
+}
 const TIER_MOODS: Array[String] = ["golden", "fractured", "storm", "cataclysm"]
 const WEATHER_MOODS: Array[String] = ["", "blood", "lowg", "arcane", "ash"]
 
@@ -33,6 +45,7 @@ var _flash: float = 0.0
 var _flash_wait: float = 3.0
 var _motes: GPUParticles3D
 var _sky_anchor: Node3D
+var _sky_mood: String = ""
 var _boss_fight_active: bool = false
 var _boss_focus: float = 0.0
 
@@ -145,19 +158,15 @@ func _build_sky_props() -> void:
 	_sky_anchor = Node3D.new()
 	_sky_anchor.name = "SkyPropAnchor"
 	add_child(_sky_anchor)
-	var specs: Array[Array] = [
-		["sky_objects.rift_moon", Vector3(-180.0, 170.0, -240.0), 1.6],
-		["sky_objects.sky_rift_tear", Vector3(140.0, 135.0, -190.0), 1.4],
-		["sky_objects.sky_aurora_arc", Vector3(0.0, 185.0, -260.0), 1.6],
-		["sky_objects.sky_cloud_bank", Vector3(-160.0, 95.0, 120.0), 1.5],
-	]
-	for s: Array in specs:
-		var path: String = AssetResolver.get_path_for_role(str(s[0]))
+	for id: String in SKY_PROPS:
+		var s: Array = SKY_PROPS[id]
+		var path: String = AssetResolver.get_path_for_role("sky_objects." + id)
 		if path.is_empty() or not ResourceLoader.exists(path):
 			continue
 		var prop: Node3D = Identity.model(path, Vector3.ONE * 10.0, Color(0.5, 0.7, 0.9))
-		prop.position = s[1]
-		prop.scale = Vector3.ONE * float(s[2])
+		prop.name = id
+		prop.position = s[0]
+		prop.scale = Vector3.ONE * float(s[1])
 		for mi: Node in prop.find_children("*", "GeometryInstance3D", true, false):
 			(mi as GeometryInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		_sky_anchor.add_child(prop)
@@ -185,6 +194,14 @@ func _build_motes() -> void:
 	_motes.visibility_aabb = AABB(Vector3(-40, -20, -40), Vector3(80, 40, 80))
 	_motes.emitting = true
 	add_child(_motes)
+
+
+## Shows what belongs to the mood of the sky.
+func _dress_sky(mood: String) -> void:
+	_sky_mood = mood
+	for prop: Node in _sky_anchor.get_children():
+		var moods: Array = SKY_PROPS[String(prop.name)][2]
+		(prop as Node3D).visible = moods.is_empty() or moods.has(mood)
 
 
 func get_mood() -> String:
@@ -215,6 +232,8 @@ func _on_phase(phase: int) -> void:
 func _process(delta: float) -> void:
 	_weather_left = maxf(0.0, _weather_left - delta)
 	var goal: Array = MOODS[get_mood()]
+	if get_mood() != _sky_mood:
+		_dress_sky(get_mood())
 	var t: float = 1.0 - exp(-RATE * delta)
 	for i: int in goal.size():
 		_current[i] = lerp(_current[i], goal[i], t)

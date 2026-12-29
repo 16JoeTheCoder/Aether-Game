@@ -386,24 +386,24 @@
       "glb_lod0": "res://assets/models/pairs/a1-homes/house_timber_hall/house_timber_hall_destroyed_lod0.glb",
       "glb_lod1": "res://assets/models/pairs/a1-homes/house_timber_hall/house_timber_hall_destroyed_lod1.glb",
       "lod1_begin_distance_m": 45,
-      "triangles_lod0": 8830,
-      "triangles_lod1": 2831,
+      "triangles_lod0": 7916,
+      "triangles_lod1": 2855,
       "bounds_min": [
-        -5.119,
+        -5.029,
         0,
-        -5.219
+        -5.223
       ],
       "bounds_max": [
-        5.358,
-        4.488,
+        5.26,
+        3.389,
         6.206
       ],
       "size": [
-        10.48,
-        4.49,
-        11.42
+        10.29,
+        3.39,
+        11.43
       ],
-      "height": 4.49,
+      "height": 3.39,
       "colliders": [
         {
           "type": "box",

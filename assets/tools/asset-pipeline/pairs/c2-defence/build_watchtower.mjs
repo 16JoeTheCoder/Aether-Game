@@ -455,26 +455,27 @@ function buildDestroyed() {
     return mixc(col, mixc(P.char, P.soot, hash3(c[0] * 5, c[1] * 5, c[2] * 5)), k);
   });
   // jagged stone stump: courses 0..2 partial, taller broken corner fragment at back-left
-  addStoneRing(mesh, rnd, {
-    sides: SIDES, y0: 0, courses: 3, courseH: 0.5, depth: 0.34, protrude: 0.05, blockMin: 0.95, blockMax: 1.45, wrap: 0.17, darken: 0.38, gap: 0.04, mossy: 0.08,
+  // ragged stump: each side keeps a core of its own height so it never reads as a closed tray
+  for (const [name, coreH] of [['front', 0.5], ['back', 1.0], ['right', 0.5], ['left', 1.0]]) addStoneRing(mesh, rnd, {
+    sides: SIDES.filter((sd) => sd.name === name), coreH, y0: 0, courses: 3, courseH: 0.5, depth: 0.34, protrude: 0.05, blockMin: 0.95, blockMax: 1.45, wrap: 0.17, darken: 0.38, gap: 0.04, mossy: 0.08,
     skip: (side, along, course) => {
       if (course < 0) return false;
       if (side === 'front' && Math.abs(along) < 0.74) return true;
       const h = hash3(along * 1.7 + side.length, course * 2.3, side.charCodeAt(0));
       if (course === 0) return h < 0.12;
-      if (course === 1) return h < 0.22 && !(side === 'back' || (side === 'left' && along < 0.6));
+      if (course === 1) return h < 0.7 && !(side === 'back' || (side === 'left' && along < 0.6));
       // course 2: only a broken back-left fragment remains
       return !(side === 'back' && along < -0.35) || h < 0.5;
     },
   });
   // broken corner pillar fragment (two more jagged courses at back-left)
-  for (const [px, pz, yy, sx, sz] of [[-1.62, -1.62, 1.62, 0.72, 0.62], [-1.56, -1.60, 2.04, 0.58, 0.5], [-1.72, -1.5, 2.32, 0.36, 0.34]]) {
+  for (const [px, pz, yy, sx, sz] of [[-1.66, -1.66, 0.75, 0.78, 0.66], [-1.64, -1.64, 1.19, 0.76, 0.64], [-1.62, -1.62, 1.62, 0.72, 0.62], [-1.56, -1.60, 2.04, 0.58, 0.5], [-1.72, -1.5, 2.32, 0.36, 0.34]]) {
     addStone(mesh, rnd, { center: [px, yy, pz], size: [sx, 0.44, sz], rotY: (rnd() - 0.5) * 8, tiltX: (rnd() - 0.5) * 8, tiltZ: (rnd() - 0.5) * 8, darken: 0.45 });
   }
   // loose rim stones / fallen cap blocks around the stump top
   if (!LOD1) for (let i = 0; i < 7; i += 1) {
     const a = (i / 7) * Math.PI * 2 + 0.5;
-    addStone(mesh, rnd, { center: [Math.cos(a) * 1.62, 1.38 + rnd() * 0.22, Math.sin(a) * 1.62], size: [0.52 + rnd() * 0.22, 0.3 + rnd() * 0.16, 0.42 + rnd() * 0.16], rotY: rnd() * 180, tiltX: (rnd() - 0.5) * 34, tiltZ: (rnd() - 0.5) * 34, darken: 0.42 });
+    addStone(mesh, rnd, { center: [Math.cos(a) * 1.62, 0.22 + rnd() * 0.22, Math.sin(a) * 1.62], size: [0.52 + rnd() * 0.22, 0.3 + rnd() * 0.16, 0.42 + rnd() * 0.16], rotY: rnd() * 180, tiltX: (rnd() - 0.5) * 34, tiltZ: (rnd() - 0.5) * 34, darken: 0.42 });
   }
   // charred interior floor / ash bed
   addBox(mesh, { center: [0.1, 0.04, 0.1], size: [2.15, 0.08, 2.15], bevel: 0, color: mixc(P.soot, P.char, 0.55), basis: eulerBasis([0, 6, 0]) });
@@ -485,7 +486,8 @@ function buildDestroyed() {
   // broken charred framing standing on the stub
   const cc = mixc(P.timberDark, P.char, 0.55);
   const stubs = [[-1.9, 2.3, -1.9, 1.25], [-1.9, 2.3, 1.85, 0.75], [1.9, 2.3, -1.9, 0.95], [1.9, 2.3, 0.2, 0.55], [-0.6, 2.3, -1.95, 0.85], [0.4, 2.3, -1.95, 0.5], [-1.95, 2.3, -0.5, 0.7], [1.2, 2.3, 1.9, 0.45]];
-  for (const [sx, sy, sz, sh] of stubs) {
+  for (const [sx, , sz, len] of stubs) {
+    const sy = 0, sh = 1.1 + len; // posts stand on the ground
     addBox(mesh, { center: [sx, sy + sh / 2, sz], size: [0.16, sh, 0.16], bevel: 0.024, color: vary(cc, rnd, 0.08), basis: eulerBasis([(rnd() - 0.5) * 22, 0, (rnd() - 0.5) * 22]) });
     if (!LOD1) addSpike(mesh, { at: [sx, sy + sh, sz], dir: [(rnd() - 0.5) * 0.4, 1, (rnd() - 0.5) * 0.4], len: 0.22, r: 0.06, sides: 4, color: P.charMid });
   }

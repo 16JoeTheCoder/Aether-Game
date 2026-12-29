@@ -341,24 +341,24 @@
       "glb_lod0": "res://assets/models/pairs/a2-civic/healer_hut/healer_hut_destroyed_lod0.glb",
       "glb_lod1": "res://assets/models/pairs/a2-civic/healer_hut/healer_hut_destroyed_lod1.glb",
       "lod1_begin_distance_m": 45,
-      "triangles_lod0": 7785,
-      "triangles_lod1": 1533,
+      "triangles_lod0": 7082,
+      "triangles_lod1": 1580,
       "bounds_min": [
         -3.651,
         0,
-        -2.273
+        -2.34
       ],
       "bounds_max": [
-        2.65,
-        4.926,
-        3.219
+        2.571,
+        3.119,
+        3.331
       ],
       "size": [
-        6.3,
-        4.93,
-        5.49
+        6.22,
+        3.12,
+        5.67
       ],
-      "height": 4.93,
+      "height": 3.12,
       "colliders": [
         {
           "type": "box",

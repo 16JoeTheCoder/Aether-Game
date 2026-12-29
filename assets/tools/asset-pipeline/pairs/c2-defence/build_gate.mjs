@@ -21,7 +21,7 @@ const ch = (s, k) => s.charCodeAt(k % s.length);
 
 // ---------------------------------------------------------------- gatehouse helpers
 /** One pier (x pierIn..halfW or -halfW..-pierIn, z -halfD..halfD). sgn = +1 right, -1 left. */
-function pier(mesh, rnd, sgn, { y0 = 0, courses = G.courses, courseH = G.courseH, skip = null, darken = 0, faces = ['front', 'back', 'outer', 'inner'], blockMin = 1.0, blockMax = 1.5, depth = 0.28, protrude = 0.055 } = {}) {
+function pier(mesh, rnd, sgn, { y0 = 0, courses = G.courses, courseH = G.courseH, skip = null, darken = 0, faces = ['front', 'back', 'outer', 'inner'], blockMin = 1.0, blockMax = 1.5, depth = 0.28, protrude = 0.055, coreH = null } = {}) {
   const off = sgn * (G.pierIn + G.halfW) / 2;            // +-2.1
   const lenX = G.halfW - G.pierIn;                        // 1.8
   const wrap = 0.05;
@@ -32,7 +32,7 @@ function pier(mesh, rnd, sgn, { y0 = 0, courses = G.courses, courseH = G.courseH
     { name: 'inner', axis: 'z', len: 2 * G.halfD - 2 * wrap, offset: 0, fixed: sgn * (G.pierIn + 0.20), out: -sgn },
   ];
   const sides = all.filter((s) => faces.includes(s.name));
-  addStoneRing(mesh, rnd, { sides, y0, courses, courseH, depth, protrude, blockMin, blockMax, wrap, darken, skip });
+  addStoneRing(mesh, rnd, { sides, y0, courses, courseH, depth, protrude, blockMin, blockMax, wrap, darken, skip, coreH });
 }
 /** One course of blocks across the top of the opening on a face (z = +-halfD outward). */
 function lintelFace(mesh, rnd, { sgn, y0 = G.lintelY, courses = 2, courseH = 0.52, skip = null, darken = 0 }) {
@@ -133,7 +133,7 @@ function hinges(mesh, { y = [0.55, 2.3], z = [0.75, 1.15] } = {}) {
   }
 }
 /** Flagstone threshold slabs + dark ceiling joists inside the passage. */
-function passageDressing(mesh, rnd, { darken = 0, skipZ = [] } = {}) {
+function passageDressing(mesh, rnd, { darken = 0, skipZ = [], joists = true } = {}) {
   for (let i = 0; i < 5; i += 1) {
     const z = -1.14 + i * 0.58;
     if (skipZ.some(([a, b]) => z > a && z < b)) continue;
@@ -141,7 +141,8 @@ function passageDressing(mesh, rnd, { darken = 0, skipZ = [] } = {}) {
     addBox(mesh, { center: [(rnd() - 0.5) * 0.12, 0.045, z], size: [2.28, 0.07, 0.52], bevel: 0.022, color: ({ axis, s: sg }) => (axis === 1 ? scalec(c, sg > 0 ? 1.12 : 0.7) : c), edgeColor: scalec(c, 1.16), basis: eulerBasis([0, (rnd() - 0.5) * 2, 0]) });
   }
   if (!LOD1) for (const z of [-1.05, -0.35, 0.35, 1.05]) {
-    addBox(mesh, { center: [0, G.lintelY - 0.14, z], size: [2.36, 0.16, 0.14], bevel: 0.02, color: mixc(vary(P.timberDark, rnd, 0.08), P.char, 0.2 + darken) });
+    const color = mixc(vary(P.timberDark, rnd, 0.08), P.char, 0.2 + darken); // drawn even without joists so the rubble seed does not move
+    if (joists) addBox(mesh, { center: [0, G.lintelY - 0.14, z], size: [2.36, 0.16, 0.14], bevel: 0.02, color });
   }
 }
 function gateDressing(mesh, rnd, { tatter = 0, rightOnly = false, charred = 0, skipBanner = false } = {}) {
@@ -275,11 +276,11 @@ function gateHouseDamaged() {
 function gateHouseDestroyed() {
   const mesh = new ColourMesh(); const rnd = rng(604);
   // jagged stumps of both piers (2-3 courses)
-  pier(mesh, rnd, 1, { darken: 0.32, courses: 4, skip: (s, a, c) => (c === 3 && !(s === 'front' && a > 0.6) && !(s === 'outer' && a < 0.3)) || (c === 2 && s === 'back' && a < -0.3) });
-  pier(mesh, rnd, -1, { darken: 0.36, courses: 4, skip: (s, a, c) => (c >= 2 && !(s === 'front' && a < 0.25 && c === 2)) });
-  pierPlug(mesh, rnd, 1, 2.3, { darken: 0.35, capStones: 4 });
-  pierPlug(mesh, rnd, -1, 1.72, { darken: 0.4, capStones: 4 });
-  passageDressing(mesh, rnd, { darken: 0.35, skipZ: [[-1.3, 0.9]] });
+  pier(mesh, rnd, 1, { darken: 0.32, courses: 4, coreH: 1.8, skip: (s, a, c) => (c === 3 && !(s === 'front' && a > 0.6) && !(s === 'outer' && a < 0.3)) || (c === 2 && s === 'back' && a < -0.3) });
+  pier(mesh, rnd, -1, { darken: 0.36, courses: 4, coreH: 1.2, skip: (s, a, c) => (c >= 2 && !(s === 'front' && a < 0.25 && c === 2)) });
+  pierPlug(mesh, rnd, 1, 1.75, { darken: 0.35, capStones: 4 });
+  pierPlug(mesh, rnd, -1, 1.15, { darken: 0.4, capStones: 4 });
+  passageDressing(mesh, rnd, { darken: 0.35, skipZ: [[-1.3, 0.9]], joists: false });
   // fallen lintel: snapped into two charred pieces across the passage rear (front half stays walkable)
   addFallenBeam(mesh, rnd, [-2.5, 0.2, -1.1], [-0.35, 0.26, -1.22], { color: P.timberDark, darken: 0.62, w: 0.24, h: 0.24 });
   addFallenBeam(mesh, rnd, [0.15, 0.18, -1.2], [2.55, 0.42, -0.7], { color: P.timberDark, darken: 0.55, w: 0.23, h: 0.23 });
@@ -295,7 +296,7 @@ function gateHouseDestroyed() {
     }
   }
   // charred stubs where the lintel met the piers
-  for (const [x, y, z, h] of [[-1.25, 1.6, 1.3, 0.8], [1.25, 2.3, 1.3, 0.7], [-1.3, 1.6, -1.3, 0.6], [1.3, 2.3, -1.3, 0.55]]) addBox(mesh, { center: [x, y + h / 2, z], size: [0.15, h, 0.15], bevel: 0.022, color: mixc(P.timberDark, P.char, 0.6), basis: eulerBasis([(rnd() - 0.5) * 24, 0, (rnd() - 0.5) * 24]) });
+  for (const [x, y, z, h] of [[-1.25, 1.15, 1.3, 0.8], [1.25, 1.75, 1.3, 0.7], [-1.3, 1.15, -1.3, 0.6], [1.3, 1.75, -1.3, 0.55]]) addBox(mesh, { center: [x, y + h / 2, z], size: [0.15, h, 0.15], bevel: 0.022, color: mixc(P.timberDark, P.char, 0.6), basis: eulerBasis([(rnd() - 0.5) * 24, 0, (rnd() - 0.5) * 24]) });
   addRubblePile(mesh, rnd, { cx: -2.3, cz: 1.9, rx: 1.1, rz: 0.8, count: 18, yMax: 0.55, big: 0.42, small: 0.12, darken: 0.4, chips: 6 });
   addRubblePile(mesh, rnd, { cx: 2.3, cz: -1.9, rx: 1.1, rz: 0.8, count: 18, yMax: 0.55, big: 0.42, small: 0.12, darken: 0.42, chips: 6 });
   addRubblePile(mesh, rnd, { cx: 0, cz: -0.2, rx: 0.9, rz: 0.55, count: 12, yMax: 0.3, big: 0.3, small: 0.1, darken: 0.45 });

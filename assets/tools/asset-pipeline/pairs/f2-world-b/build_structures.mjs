@@ -12,8 +12,8 @@ import {
 
 export const PAL_STRUCT = {
   stone: {
-    block: ['#8c8575', '#756e60', '#9c9584', '#666055', '#847b68', '#a39b86'], blockMoss: '#6f8444', blockDark: '#4a453d', mortar: '#38332c', ochre: '#9c7a4c',
-    keystone: '#bdb69f', deck: ['#777168', '#655f56', '#847e72', '#6d675c'], post: '#8f897a', postCap: '#b6b09c', moss: '#6f8f45', mossDark: '#4f6833', iron: '#34353c', puddle: '#3c4c58', wear: '#9d988a',
+    block: ['#6c695f', '#57544c', '#7a776c', '#4a4842', '#666055', '#807c6f'], blockMoss: '#6f8444', blockDark: '#4a453d', mortar: '#38332c', ochre: '#9c7a4c',
+    keystone: '#908b7a', deck: ['#5c5952', '#4d4a44', '#67645b', '#545149'], post: '#6b685e', postCap: '#868273', moss: '#6f8f45', mossDark: '#4f6833', iron: '#34353c', puddle: '#3c4c58', wear: '#76736a',
   },
   timber: {
     plank: ['#9a7042', '#845c35', '#a87c4c', '#6f4e2d', '#7d5a38', '#b08654'], beam: '#5c4128', beamDark: '#3c2a18', tower: '#73522f', towerHi: '#8c673c',

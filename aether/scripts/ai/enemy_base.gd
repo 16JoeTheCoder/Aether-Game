@@ -110,6 +110,10 @@ static func _load_beast_db() -> Dictionary:
 	return _beast_db
 
 
+static func uses_model(asset_id: String) -> bool:
+	return JSON.stringify(_load_beast_db()["species"]).contains("/%s/" % asset_id)
+
+
 static func pick_beast_species(biome: int, seed_id: int) -> String:
 	var list: Array = BIOME_BEASTS[clampi(biome, 0, BIOME_BEASTS.size() - 1)]
 	return str(list[absi(seed_id) % list.size()])
@@ -128,6 +132,13 @@ func _stage_scale_factor() -> float:
 	return [1.0, 1.0, 1.25, 1.5][clampi(_beast_stage, 1, 3)]
 
 
+## Monsters grow with the distance from the village. The place travels with the spawn message, so every peer agrees.
+func _native_scale() -> float:
+	var danger: float = clampf((Vector2(position.x, position.z).length() - 70.0) / 600.0, 0.0, 1.0)
+	var middle: float = lerpf(GameConfig.num("world.monster_scale_near", 1.5), GameConfig.num("world.monster_scale_far", 3.5), danger)
+	return middle + 0.5 * (fmod(net_id * 0.37, 1.0) - 0.5)
+
+
 func _ready() -> void:
 	add_to_group("enemies")
 	add_to_group("damageable")
@@ -136,11 +147,10 @@ func _ready() -> void:
 	collision_layer = 8
 	collision_mask = 1 | 2
 	var stats: Array = STATS[_gimmick]
-	var ring: Dictionary = GameConfig.list("world.biome_rings")[clampi(_biome - 1, 0, 3)]
 	if not _beast_species.is_empty():
 		_size = _stage_scale_factor() * _scale_mult
 	else:
-		_size = lerpf(float(ring["monster_scale_min"]), float(ring["monster_scale_max"]), fmod(net_id * 0.37, 1.0)) * float(stats[3]) * _scale_mult
+		_size = _native_scale() * float(stats[3]) * _scale_mult
 		if _scale_mult >= 2.0:
 			_size = _scale_mult * float(stats[3])
 	var stage_hp: float = [1.0, 1.0, 1.45, 2.0][clampi(_beast_stage, 1, 3)] if not _beast_species.is_empty() else 1.0

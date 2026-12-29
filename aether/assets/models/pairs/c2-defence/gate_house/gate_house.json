@@ -315,7 +315,7 @@
       "glb_lod0": "res://assets/models/pairs/c2-defence/gate_house/gate_house_destroyed_lod0.glb",
       "glb_lod1": "res://assets/models/pairs/c2-defence/gate_house/gate_house_destroyed_lod1.glb",
       "lod1_begin_distance_m": 55,
-      "triangles_lod0": 6526,
+      "triangles_lod0": 6350,
       "triangles_lod1": 1032,
       "triangle_budget": 15000,
       "bounds_min": [
@@ -325,15 +325,15 @@
       ],
       "bounds_max": [
         3.602,
-        3.09,
+        2.452,
         2.618
       ],
       "size": [
         7.05,
-        3.09,
+        2.45,
         5.25
       ],
-      "height": 3.09,
+      "height": 2.45,
       "colliders": [
         {
           "type": "box",
@@ -375,7 +375,7 @@
           ]
         }
       ],
-      "lod1_bounds_max_y": 3.01,
+      "lod1_bounds_max_y": 2.46,
       "door_clearance": {
         "x_min": -1.2,
         "x_max": 1.2,

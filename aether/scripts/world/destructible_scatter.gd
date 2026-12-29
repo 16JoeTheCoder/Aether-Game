@@ -9,33 +9,36 @@ const MAX_DEBRIS: int = 24
 static var _debris: Array[RigidBody3D] = []
 
 var chunk_id: int = 0
-var _spots: Array[Transform3D] = []
-var _proxies: Array[ScatterProp] = []
+## Keyed by the number of the prop, which is the same on every peer. `_seat` is its place in this cell's MultiMesh.
+var _spots: Dictionary[int, Transform3D] = {}
+var _proxies: Dictionary[int, ScatterProp] = {}
+var _seat: Dictionary[int, int] = {}
 var _multimesh: MultiMesh
 var _size: Vector3 = Vector3.ONE
 var _domino: bool = false
 
 
-func build(id: int, shape: Mesh, spots: Array[Transform3D], collider: Vector3, domino: bool) -> void:
+func build(id: int, shape: Mesh, spots: Dictionary, collider: Vector3, domino: bool) -> void:
 	chunk_id = id
-	name = "Scatter_%d" % id
-	_spots = spots
+	name = "Scatter_%d_%d" % [id, spots.keys()[0]]
+	_spots.assign(spots)
 	_size = collider
 	_domino = domino
 	_multimesh = MultiMesh.new()
 	_multimesh.transform_format = MultiMesh.TRANSFORM_3D
 	_multimesh.mesh = shape
 	_multimesh.instance_count = spots.size()
-	for i: int in spots.size():
+	for i: int in _spots:
+		_seat[i] = _seat.size()
 		var spot: Transform3D = spots[i]
 		if domino:
 			spot.origin.y += collider.y * 0.5 * spot.basis.y.length() - 0.6
-		_multimesh.set_instance_transform(i, spot)
+		_multimesh.set_instance_transform(_seat[i], spot)
 		var proxy: ScatterProp = ScatterProp.new()
 		proxy.setup(self, i, collider * spot.basis.y.length())
 		proxy.position = spots[i].origin
 		add_child(proxy)
-		_proxies.append(proxy)
+		_proxies[i] = proxy
 	var holder: MultiMeshInstance3D = MultiMeshInstance3D.new()
 	holder.multimesh = _multimesh
 	add_child(holder)
@@ -43,7 +46,7 @@ func build(id: int, shape: Mesh, spots: Array[Transform3D], collider: Vector3, d
 
 
 func is_alive(index: int) -> bool:
-	return index >= 0 and index < _proxies.size() and _proxies[index] != null
+	return _proxies.has(index)
 
 
 func destroy(index: int, impulse: Vector3) -> void:
@@ -52,7 +55,7 @@ func destroy(index: int, impulse: Vector3) -> void:
 
 
 func shatter_region(center: Vector3, radius: float, impulse: Vector3) -> void:
-	for i: int in _spots.size():
+	for i: int in _spots:
 		if is_alive(i) and _spots[i].origin.distance_to(center) <= radius:
 			destroy(i, impulse)
 
@@ -61,11 +64,11 @@ func _on_prop_destroyed(chunk: int, index: int, at: Vector3, impulse: Vector3) -
 	if chunk != chunk_id or not is_alive(index):
 		return
 	_proxies[index].queue_free()
-	_proxies[index] = null
+	_proxies.erase(index)
 	if _domino:
 		_topple(index, impulse)
 	else:
-		_multimesh.set_instance_transform(index, Transform3D(Basis.IDENTITY.scaled(Vector3.ONE * 0.001), at))
+		_multimesh.set_instance_transform(_seat[index], Transform3D(Basis.IDENTITY.scaled(Vector3.ONE * 0.001), at))
 		_throw_debris(at + Vector3.UP * _size.y * 0.4, impulse)
 
 
@@ -83,7 +86,7 @@ func _topple(index: int, impulse: Vector3) -> void:
 
 func _lean(angle: float, index: int, foot: Vector3, axis: Vector3, stretch: float, length: float) -> void:
 	var tilt: Basis = Basis(axis, angle)
-	_multimesh.set_instance_transform(index, Transform3D(tilt * Basis.IDENTITY.scaled(Vector3.ONE * stretch), foot + tilt.y * length * 0.5))
+	_multimesh.set_instance_transform(_seat[index], Transform3D(tilt * Basis.IDENTITY.scaled(Vector3.ONE * stretch), foot + tilt.y * length * 0.5))
 
 
 func _crush(foot: Vector3, direction: Vector3, length: float) -> void:
