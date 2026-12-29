@@ -9,6 +9,8 @@ const KEEP: String = "user://smoke_kept_profile.json"
 const NO_PROFILE: String = "user://smoke_kept_nothing"
 const TELEMETRY: String = "user://telemetry"
 const SEED: int = 1337
+## `-- --part=<name>` plays one of these alone, so `npm run check` can run them side by side.
+const PARTS: Array[String] = ["lobby", "world", "fight", "ends"]
 const DECK: Vector3 = Vector3(0, 160, 0)
 const KEYS: Dictionary = {
 	"weapon_slot_1": KEY_1, "weapon_slot_2": KEY_2, "weapon_slot_3": KEY_3, "ability_q": KEY_Q, "ability_e": KEY_E,
@@ -119,7 +121,6 @@ func _close_game() -> void:
 
 func _start_run() -> void:
 	_director.set_sandbox(true)
-	_director.set_bounty(&"ASHEN_COLOSSUS")
 	GameEvents.world_seed_ready.emit(SEED, [] as Array[int])
 	await _wait(0.3)
 
@@ -196,56 +197,69 @@ func _run() -> void:
 		_seen["completed_ms"] = Time.get_ticks_msec()
 		_seen["victory"] = victory)
 
-	await _open_game()
-	_net.get_profile_store().reset_for_tests()
-	_check_config()
-	_check_keys()
-	_check_kits_and_bus()
-	await _check_building()
-	_check_clean_hud()
-	await _check_companion()
-	_check_profile_and_lobby()
-	_check_worldgen()
-	await _start_run()
-	await _build_deck()
-	await _check_flight()
-	await _check_anim_spine()
-	await _check_structure_controller()
-	await _check_passes_2_3()
-	await _check_pass_4_and_dismember()
-	await _check_pass_7_beasts()
-	await _check_pass_8_world()
-	await _check_pass_9_combat_and_boss()
-	await _check_pass_9_optional_bosses()
-	await _check_pass_10_combo_and_speed()
-	await _check_pass_10_heroes_4_5_6()
-	await _check_pass_11_coop()
-	await _check_power_core()
-	_companion.process_mode = Node.PROCESS_MODE_DISABLED
-	await _check_petrel_kit()
-	await _check_tempest_kit()
-	await _check_skein_kit()
-	await _check_pools()
-	await _check_boss_trigger()
-	await _check_hive_lord()
-	await _check_rift_archon()
-	_companion.process_mode = Node.PROCESS_MODE_INHERIT
-	await _check_last_stand()
-	await _check_overlord()
-	await _close_game()
-
-	await _open_game()
-	await _check_victory()
-	await _close_game()
-
-	await _open_game()
-	await _check_test_world()
-	await _close_game()
+	var part: String = ""
+	for arg: String in OS.get_cmdline_user_args():
+		if arg.begins_with("--part="):
+			part = arg.trim_prefix("--part=")
+	for name: String in PARTS:
+		if part.is_empty() or part == name:
+			await call("_part_" + name)
 
 	_return_user_files()
 	var seconds: float = (Time.get_ticks_msec() - started) / 1000.0
 	print("SMOKE TEST passed=%d failed=%d seconds=%.1f" % [_passed, _failed, seconds])
 	get_tree().quit(0 if _failed == 0 else 1)
+
+
+## Runs checks one by one. A check that breaks off on a script error never reaches its verdict: that is a failure too.
+func _steps(checks: Array[Callable]) -> void:
+	for check: Callable in checks:
+		var before: int = _passed + _failed
+		await check.call()
+		if _passed + _failed == before:
+			_want(false, "broke off before its verdict")
+			_verdict("--", String(check.get_method()))
+
+
+func _open_run() -> void:
+	await _open_game()
+	_net.get_profile_store().reset_for_tests()
+	await _start_run()
+	await _build_deck()
+
+
+func _part_lobby() -> void:
+	await _open_game()
+	_net.get_profile_store().reset_for_tests()
+	await _steps([_check_config, _check_keys, _check_kits_and_bus, _check_building, _check_clean_hud, _check_companion, _check_profile_and_lobby, _check_worldgen])
+	await _start_run()
+	await _build_deck()
+	await _steps([_check_flight, _check_anim_spine, _check_structure_controller, _check_passes_2_3, _check_pass_4_and_dismember, _check_pass_7_beasts])
+	await _close_game()
+
+
+func _part_world() -> void:
+	await _open_run()
+	await _steps([_check_pass_8_world, _check_pass_9_combat_and_boss, _check_pass_9_optional_bosses, _check_run_rules, _check_siege, _check_pass_10_combo_and_speed, _check_pass_10_heroes_4_5_6, _check_pass_11_coop, _check_power_core])
+	await _close_game()
+
+
+func _part_fight() -> void:
+	await _open_run()
+	_companion.process_mode = Node.PROCESS_MODE_DISABLED
+	await _steps([_check_petrel_kit, _check_tempest_kit, _check_skein_kit, _check_pools, _check_boss_trigger, _check_hive_lord, _check_rift_archon])
+	_companion.process_mode = Node.PROCESS_MODE_INHERIT
+	await _steps([_check_last_stand, _check_overlord])
+	await _close_game()
+
+
+func _part_ends() -> void:
+	await _open_game()
+	await _steps([_check_victory])
+	await _close_game()
+	await _open_game()
+	await _steps([_check_test_world])
+	await _close_game()
 
 
 # --- 01, keys, 11 --------------------------------------------------------------------------------
@@ -640,7 +654,7 @@ func _check_pass_8_world() -> void:
 	var outposts: Array[Node] = get_tree().get_nodes_in_group("outposts")
 	_want(outposts.size() == 3, "outposts count %d != 3" % outposts.size())
 	var lairs: Array[Dictionary] = _world.get_lairs()
-	_want(lairs.size() == 3, "lairs count %d != 3" % lairs.size())
+	_want(lairs.size() == 8, "lairs count %d != 8" % lairs.size())
 	var reclaimed_ok: bool = false
 	var overrun_ok: bool = false
 	if not outposts.is_empty():
@@ -686,7 +700,7 @@ func _check_pass_9_combat_and_boss() -> void:
 	await _clear_foes()
 
 	var spot: Vector3 = _world.get_spawn_points(GameTypes.BiomeType.SUNLIT_WILDS, 1)[0]
-	var boss: BossBase = _director.challenge_lair(&"HIVE_LORD", spot)
+	var boss: BossBase = _director.challenge_lair(&"HIVE_LORD")
 	if not _want(boss != null, "challenge_lair(HIVE_LORD) returned null"):
 		_verdict("27", "Pass 9: aim assist, melee anchor, stagger, march, missile & boss tool")
 		return
@@ -744,7 +758,6 @@ func _check_pass_9_combat_and_boss() -> void:
 	_want(got_tool, "collapsing HIVE_LORD did not grant storm_grapple boss tool (down=%s phase=%d)" % [str(boss.is_down()), boss.get_boss_phase()])
 	await _clear_foes()
 	_director.clear_bosses()
-	_director.set_bounty(&"ASHEN_COLOSSUS")
 	await get_tree().process_frame
 	_verdict("27", "Pass 9: aim assist, melee anchor, stagger, march, missile & boss tool", "bend=%.2fdeg anchors=%d stagger=true retreat=true tool=storm_grapple" % [bend_deg, anchors])
 
@@ -763,6 +776,89 @@ func _check_pass_9_optional_bosses() -> void:
 	_director.clear_bosses()
 	await get_tree().process_frame
 	_verdict("28", "Pass 9: 5 optional bosses spawn & size-check audit", "roster=%d valid=%d/5" % [Roster.boss_kits().size(), valid_count])
+
+
+## Superpass stage 1: who gets the credit, what is sealed, and what a neglected village brings.
+func _check_run_rules() -> void:
+	var before: Dictionary = _director.rules.to_dict()
+	_director.rules.beaten = [] as Array[StringName]
+	_want(_director.challenge_lair(RunRules.FINAL_BOSS) == null, "the finale opened with bosses left")
+	var first: BossBase = _director.challenge_lair(&"SIEGE_CHIEFTAIN")
+	var second: BossBase = _director.challenge_lair(&"AEGIS_TITAN")
+	if _want(first != null and second != null and first != second, "two lairs did not give two bosses"):
+		_same(first.global_position.distance_to(_director.get_lair_position(&"SIEGE_CHIEFTAIN")), 0.0, "distance from its own lair", 3.0)
+		first.begin_fight_now()
+		_hit(first, 9999999.0, "test", 1, first.global_position + Vector3.UP * 500.0)
+		_want(_director.rules.beaten == ([&"SIEGE_CHIEFTAIN"] as Array[StringName]), "the kill was credited to %s" % str(_director.rules.beaten))
+		_want(not _director.is_won() and _director.is_boss_alive(), "one kill ended the run, or hid the other boss")
+		_want(_director.challenge_lair(&"SIEGE_CHIEFTAIN") == null, "a beaten boss got up again")
+		_director.clear_bosses()
+		_want(not _director.is_boss_alive(), "missions stay blocked after the fight")
+	for kit: BossKitResource in Roster.boss_kits():
+		if kit.boss_id != RunRules.FINAL_BOSS:
+			_director.rules.mark_beaten(kit.boss_id)
+	var last: BossBase = _director.challenge_lair(RunRules.FINAL_BOSS)
+	_want(last != null and last.is_ascended(), "seven down, but the finale did not wake ascended")
+	_want(not _director.is_won(), "seven bosses already won the run")
+	_director.clear_bosses()
+	_director.rules.mark_beaten(RunRules.FINAL_BOSS)
+	_want(_director.is_won(), "the finale did not win the run")
+	_director.rules.from_dict(before)
+	await _clear_foes()
+	_verdict("36", "Boss ledger: own credit, sealed finale, seven then one")
+
+
+func _check_siege() -> void:
+	var before: Dictionary = _director.rules.to_dict()
+	_director.rules.beaten = [] as Array[StringName]
+	_director.rules.elapsed_s = 1300.0
+	_director.rules.quiet_s = 901.0
+	_director.call("_watch_neglect")
+	var boss: BossBase = _director.get_boss()
+	if _want(boss != null and boss.get_kit().boss_id != RunRules.FINAL_BOSS and boss.is_marching_on_settlement() and boss.get_march_target() == Vector3.ZERO, "neglect sent nobody to the village"):
+		_want(_director.get_marching_bosses().has(boss), "the map does not know")
+		_hero().recall_to(DECK + Vector3.UP * 0.2)
+		var houses: Array[Node] = get_tree().get_nodes_in_group("built_structure").filter(func(n: Node) -> bool: return (n as Node3D).global_position.length() < 60.0)
+		var core: CompoundCore = _lobby.get_compound_core()
+		var health: Callable = func() -> float:
+			var sum: float = core.get_hp()
+			for house: Node in houses:
+				sum += (house as StructureController).get_hp()
+			return sum
+		var full: float = health.call()
+		boss.begin_fight_now()
+		var spot: Vector3 = (houses[0] as Node3D).global_position + (houses[0] as Node3D).global_position.normalized() * 14.0
+		spot.y = _world.get_terrain_height_at(spot) + 0.3
+		boss.global_position = spot
+		await _until(func() -> bool: return health.call() < full, 8.0)
+		_want(health.call() < full, "a boss in the village breaks nothing while nobody watches")
+		_hit(boss, boss.get_max_hp() * 0.16 + 10.0, "test", 1, boss.global_position + Vector3.UP * 500.0)
+		_want(not boss.is_marching_on_settlement(), "15% damage did not turn it back")
+		for house: Node in houses:
+			(house as StructureController).repair(9999.0)
+		core.set("_hp", core.get_max_hp())
+	_director.clear_bosses()
+	var raider: EnemyBase = _director.spawn_beast(Vector3(20, 1, 0), GameTypes.BiomeType.SUNLIT_WILDS)
+	raider.raiding = true
+	raider.call("_pick_target")
+	_want(raider.get("_target") is StructureController or raider.get("_target") is CompoundCore, "a raider ignores the village")
+	var prey: Array[Node] = get_tree().get_nodes_in_group("built_structure")
+	var target: StructureController = prey[0] as StructureController
+	var hp: float = target.get_hp()
+	raider.set("_target", target)
+	raider.global_position = target.global_position + Vector3(1, 0, 0)
+	raider.call("_strike")
+	_want(target.get_hp() < hp, "a raider's bite does not hurt a building")
+	target.repair(9999.0)
+	var post: OutpostController = get_tree().get_first_node_in_group("outposts") as OutpostController
+	post.reclaim()
+	var stood: float = post.hp
+	PhysicsImpactBus.impact(post, 0, 50.0, "boss_siege", Vector3.ZERO, post.global_position)
+	_want(post.hp < stood, "an outpost cannot be hurt")
+	post.overrun()
+	_director.rules.from_dict(before)
+	await _clear_foes()
+	_verdict("37", "Neglect and raids: buildings, outposts and the beacon can be lost")
 
 
 func _check_pass_10_combo_and_speed() -> void:
@@ -899,7 +995,7 @@ func _check_pass_11_coop() -> void:
 	if h202 != null:
 		h202.set_state(GameTypes.MovementState.DOWNED)
 	var stab_before_down_leave: float = _director.get_stability()
-	_director.set("_last_death_cost_s", -1000.0)
+	_director.rules.last_death_cost_s = -1000.0
 	_net.handle_peer_leave(202)
 	_want(_director.get_stability() < stab_before_down_leave, "leaving while DOWNED did not reduce stability (%.1f -> %.1f)" % [stab_before_down_leave, _director.get_stability()])
 
@@ -956,7 +1052,7 @@ func _check_power_core() -> void:
 	_net.add_aether(1000)
 	var stab_before: float = _director.get_stability()
 	var aether_before: int = _net.get_shared_aether()
-	_director.set("_last_death_cost_s", -999.0)
+	_director.rules.last_death_cost_s = -999.0
 	_director.report_hero_death(1)
 	_same(stab_before - _director.get_stability(), 6.0, "solo death stability penalty", 0.1)
 	_same(float(aether_before - _net.get_shared_aether()), minf(150.0, roundf(float(aether_before) * 0.15)), "death aether penalty", 1.0)
@@ -1171,10 +1267,9 @@ func _check_pools() -> void:
 
 
 func _check_boss_trigger() -> void:
-	_same(_director.get_run_duration_s(), 7200.0, "run length")
+	_same(_director.get_run_duration_s(), 14400.0, "run length")
 	_director.set_quick_test(true)
 	_same(_director.get_run_duration_s(), 600.0, "quick run length")
-	_same(_director.get_early_rise_time_s(), 240.0, "quick early rise")
 	_director.set_quick_test(false)
 	var all_contracts: Array[int] = [
 		GameTypes.MutatorId.PINBALL_CHAOS,
@@ -1184,24 +1279,22 @@ func _check_boss_trigger() -> void:
 		GameTypes.MutatorId.IRONMAN_BRUTALITY,
 		GameTypes.MutatorId.DOUBLE_FEATURE,
 	]
-	_same(RunDirector.compute_contract_multiplier(all_contracts), 2.5, "all contracts cap", 0.01)
-	_same(RunDirector.compute_contract_multiplier([GameTypes.MutatorId.RAPID_COLLAPSE, GameTypes.MutatorId.PINBALL_CHAOS] as Array[int]), 1.4, "mid contracts mult", 0.01)
-	_want(_director.get_bounty().size() == 1 and _director.get_bounty()[0] == &"ASHEN_COLOSSUS", "bounty was not pinned")
-	_director.spawn_early_rising_colossus()
+	_same(RunRules.contract_multiplier(all_contracts), 2.5, "all contracts cap", 0.01)
+	_same(RunRules.contract_multiplier([GameTypes.MutatorId.RAPID_COLLAPSE, GameTypes.MutatorId.PINBALL_CHAOS] as Array[int]), 1.4, "mid contracts mult", 0.01)
+	_director.summon_boss(&"ASHEN_COLOSSUS", _world.get_spawn_points(GameTypes.BiomeType.SUNLIT_WILDS, 1)[0])
 	await _wait(0.3)
-	var boss: BossBase = _director.get_boss()
-	_want(boss != null and boss.is_in_group("boss") and boss.get_boss_phase() == GameTypes.BossPhase.EARLY_RISING and not _director.is_boss_awakened(), "no early riser")
 	_want(get_tree().get_nodes_in_group("boss_surface").any(func(n: Node) -> bool: return n is CollisionObject3D and ((n as CollisionObject3D).collision_layer & 2) != 0), "nothing to climb on")
-	_verdict("12c", "2h pacing, contract cap & early riser", "7200s, cap=2.5x, mid=1.4x")
+	_director.clear_bosses()
+	_verdict("12c", "4h pacing, contract cap & climbable Colossus", "14400s, cap=2.5x, mid=1.4x")
 	var heralds: Array[int] = []
 	for pct: float in [100.0, 50.0, 25.0, 1.0]:
 		var before: int = _count("herald")
 		_director.set_stability(pct)
 		heralds.append(_count("herald") - before)
-		_want(not _director.is_boss_awakened(), "boss woke at %d%%" % int(pct))
+		_want(not _director.is_boss_alive(), "boss woke at %d%%" % int(pct))
 	_want(heralds == [0, 1, 1, 0], "heralds came at the wrong time %s" % str(heralds))
 	_director.set_stability(0.0)
-	_want(not _director.is_boss_awakened(), "0%% stability must not auto-awaken boss in Pass 6")
+	_want(not _director.is_boss_alive(), "0%% stability must not auto-awaken boss in Pass 6")
 	_want(_director.get_beast_stage() == 3, "stage at 0%% is %d, expected 3" % _director.get_beast_stage())
 	_director.set_stability(10.0)
 	var gained: float = _director.restore_stability(10.0, "test_catchup")
@@ -1371,14 +1464,17 @@ func _check_test_world() -> void:
 	_main.add_child(lab)
 	await _until(func() -> bool: return _director.is_running(), 12.0)
 	await _wait(0.3)
-	for i: int in 3:
-		lab.run_command([KEY_F2, KEY_F3, KEY_F1][i])
+	for i: int in 6:
+		lab.run_command([KEY_F2, KEY_F3, KEY_F4, KEY_F5, KEY_F6, KEY_F1][i])
 		await _wait(0.5)
-		_want(_net.get_hero_pick(1) == [1, 2, 0][i], "hero key %d did not swap" % i)
-	for i: int in 3:
-		lab.run_command([KEY_F4, KEY_F5, KEY_F6][i])
+		_want(_net.get_hero_pick(1) == [1, 2, 3, 4, 5, 0][i], "hero key %d did not swap" % i)
+	for i: int in 8:
+		lab.run_command(KEY_F1 + i, true)
 		await _wait(0.2)
-		_want(_director.get_boss() != null and _director.get_boss().get_kit().boss_id == [&"ASHEN_COLOSSUS", &"HIVE_LORD", &"RIFT_ARCHON"][i], "boss key %d summoned the wrong titan" % i)
+		_want(_director.get_boss() != null and _director.get_boss().get_kit().boss_id == Roster.boss_kits()[i].boss_id, "boss key %d summoned the wrong titan" % i)
+	lab.run_command(KEY_H)
+	_want(BossBase.debug_hitboxes, "H did not show the hitboxes")
+	lab.run_command(KEY_H)
 	var boss: BossBase = _director.get_boss()
 	await _until(func() -> bool: return boss.get_boss_phase() == GameTypes.BossPhase.PHASE_1_ARMORED_MARCH, 6.0)
 	var seals: int = boss.get_plates_remaining()
@@ -1398,7 +1494,7 @@ func _check_test_world() -> void:
 	_want(_net.get_shared_aether() == aether + 1000 and _hero().get_augments().size() >= 3, "F10 gave nothing")
 	lab.run_command(KEY_F11)
 	lab.run_command(KEY_0)
-	_verdict("19", "Test world keys", "F1-F12 and 0")
+	_verdict("19", "Test world keys", "6 heroes, 8 bosses, hitboxes, F7-F12 and 0")
 
 
 # --- The player's own files ----------------------------------------------------------------------

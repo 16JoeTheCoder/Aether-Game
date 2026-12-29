@@ -374,7 +374,6 @@ func _draw_reticle() -> void:
 func _draw_boss() -> void:
 	var width: float = minf(720.0, size.x * 0.5)
 	var at: Vector2 = Vector2((size.x - width) * 0.5, 122.0)
-	var rising: bool = boss_phase == GameTypes.BossPhase.EARLY_RISING
 	_text(Vector2(size.x * 0.5, at.y - 8), boss_name.to_upper(), 20, BONE, HORIZONTAL_ALIGNMENT_CENTER)
 	_bar(at, Vector2(width, 14), boss_hp / boss_max, RED, _boss_lag, 10)
 	for i: int in 4:
@@ -386,5 +385,5 @@ func _draw_boss() -> void:
 	if not second_boss.is_empty():
 		_text(Vector2(at.x + width, at.y + 34), str(second_boss[0]).to_upper(), 13, DIM, HORIZONTAL_ALIGNMENT_RIGHT)
 		_bar(Vector2(at.x + width - 220.0, at.y + 40), Vector2(216, 6), float(second_boss[1]), RED)
-	if meltdown > 0.0 and not rising:
+	if meltdown > 0.0:
 		_text(Vector2(size.x * 0.5, at.y + 66), "MELTDOWN %d" % ceili(meltdown), 28, Color(RED, 0.75 + 0.25 * sin(_time * 7.0)), HORIZONTAL_ALIGNMENT_CENTER)

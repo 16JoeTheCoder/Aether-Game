@@ -87,13 +87,13 @@ func _process(delta: float) -> void:
 	if current_phase != GameTypes.GamePhase.ACTIVE_RUN and current_phase != GameTypes.GamePhase.DESPERATE_LAST_STAND:
 		return
 	_poll += delta
-	if _poll < 0.25:
+	if _poll < 0.25 or not NetProtocol.is_server_authority():
 		return
 	_wipe_clock = _wipe_clock + _poll if _everyone_out() else 0.0
 	_poll = 0.0
 	if _wipe_clock > (UPLINK_GRACE_S if _halyard_up() else WIPE_GRACE_S):
 		_wipe_clock = 0.0
-		GameEvents.run_completed.emit(false, {"reason": "squad_wipe"})
+		NetProtocol.end_run.rpc("squad_wipe")
 
 
 func _everyone_out() -> bool:

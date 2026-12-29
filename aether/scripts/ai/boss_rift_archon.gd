@@ -20,6 +20,7 @@ const WEAR: Array[Array] = [
 	["lowerarm_r", Vector3(-0.06, 0, 0), Vector3(0, 0, -90), 1.0, "archon_sleeve"],
 ]
 
+const CROWN_HEIGHT_M: float = 20.0
 var _rim: ShaderMaterial
 var _prisms: Array[MirrorPrism] = []
 var _regrow: Array[float] = []
@@ -30,11 +31,12 @@ var _crown: Node3D
 var _crown_light: OmniLight3D
 var _hit_mult: float = 1.0
 var _graves: Array[Array] = []
-var _lonely: float = 0.0
 var _home: Vector3 = Vector3.INF
 var _core_id: int = 0
 var _orb_id: int = 0
 var _portals: Array[Node3D] = []
+## Ground under the last phase: he rises where he stood.
+var _arena: Vector3 = Vector3.ZERO
 var _portal_beams: Array[MeshInstance3D] = []
 var _portal_clock: float = 0.0
 var _orb_clock: float = 0.0
@@ -175,7 +177,7 @@ func _rpc_shatter(index: int, core_id: int) -> void:
 	get_parent().add_child(core)
 	core.global_position = at
 	core.linear_velocity = ((at - global_position) * Vector3(1, 0, 1)).normalized() * 7.0 + Vector3.UP * 5.0
-	if get_prisms_standing() == 0 and not is_crown_open() and _phase != GameTypes.BossPhase.EARLY_RISING:
+	if get_prisms_standing() == 0 and not is_crown_open():
 		_exposed_left = _num("exposed_s", 9.0)
 		_busy = _exposed_left
 		_action = ""
@@ -220,7 +222,7 @@ func _is_afloat() -> bool:
 
 func _process(delta: float) -> void:
 	super(delta)
-	if _phase == GameTypes.BossPhase.EARLY_RISING or _phase == GameTypes.BossPhase.SKY_TEAR_INTRO:
+	if _phase == GameTypes.BossPhase.SKY_TEAR_INTRO:
 		return
 	var grow: float = _scale * kit.model_factor
 	var height: float = _num("hover_height_m", 5.0) if not is_exposed() else 0.6
@@ -266,26 +268,24 @@ func _turn_prisms(delta: float) -> void:
 		_prisms[i].global_transform = Transform3D(Basis(Vector3.UP, angle), spot)
 
 
-## He floats: no gravity, no collisions, just a place he would rather be.
-func _march(delta: float) -> void:
-	var target: Node3D = Fx.nearest(get_tree(), &"heroes", global_position, 150.0)
-	_lonely = 0.0 if target != null else _lonely + delta
-	var goal: Vector3 = _home
+## He keeps to his shrine, circles at range in the second phase and hangs over the arena in the last.
+func _fight_goal(target: Node3D) -> Vector3:
 	if is_crown_open():
-		goal = Vector3(0, 0, 0)
-	elif target != null and _phase == GameTypes.BossPhase.PHASE_2_SKY_BREAKER:
+		return _arena
+	if target == null:
+		return _home_lair
+	if _phase == GameTypes.BossPhase.PHASE_2_SKY_BREAKER:
 		var away: Vector3 = ((global_position - target.global_position) * Vector3(1, 0, 1)).normalized()
-		goal = target.global_position + away * 24.0
-	goal.y = _height_at(global_position) + (20.0 if is_crown_open() else 0.0)
-	var step: Vector3 = goal - global_position
-	var speed: float = 0.0 if is_exposed() else kit.march_speed
-	var flat: Vector3 = Vector3(step.x, 0, step.z).limit_length(speed)
-	global_position += Vector3(flat.x, clampf(step.y * 2.0, -14.0, 14.0), flat.z) * delta
-	if target != null:
-		var face: Vector3 = target.global_position - global_position
-		_model.rotation.y = lerp_angle(_model.rotation.y, atan2(face.x, face.z), 1.0 - exp(-2.0 * delta))
-	if _busy <= 0.0:
-		_play("idle", 0.5)
+		return target.global_position + away * 24.0
+	return _home
+
+
+## He floats: no gravity and no collisions, only a smooth drift.
+func _walk(flat: Vector3, delta: float) -> void:
+	velocity = velocity.move_toward(Vector3.ZERO if is_exposed() else flat, 12.0 * delta)
+	var height: float = _height_at(global_position) + (CROWN_HEIGHT_M if is_crown_open() else 0.0)
+	global_position += velocity * delta
+	global_position.y = move_toward(global_position.y, height, (9.0 if is_crown_open() else 14.0) * delta)
 
 
 # --- Attacks -------------------------------------------------------------------------------------
@@ -293,11 +293,6 @@ func _march(delta: float) -> void:
 func _choose_attack() -> void:
 	var hero: Node3D = Fx.nearest(get_tree(), &"heroes", global_position, 150.0)
 	if hero == null:
-		if _lonely > 45.0 and global_position.length() > 60.0:
-			_lonely = 0.0
-			_rpc_attack.rpc("blink", Vector3(34, _height_at(Vector3(34, 0, 0)), 0))
-		elif global_position.length() < 60.0 and _ready_for("lances", 7.0):
-			_rpc_attack.rpc("lances", Vector3.ZERO)
 		return
 	if is_crown_open():
 		if _ready_for("lances", 8.0):
@@ -324,19 +319,18 @@ func _choose_attack() -> void:
 ## The next shrine of the highlands or the rift within reach, else the far side of the fight.
 func _next_shrine(from: Vector3) -> Vector3:
 	var best: Vector3 = Vector3.INF
-	var best_d: float = 170.0
+	var best_d: float = 80.0
 	var world: WorldGenerator = get_tree().get_first_node_in_group("world_generator") as WorldGenerator
 	if world != null:
 		for biome: int in [GameTypes.BiomeType.CRYSTAL_HIGHLANDS, GameTypes.BiomeType.ASH_RIFT]:
 			for shrine: Vector3 in world.get_pois_in(biome):
 				var d: float = shrine.distance_to(from)
-				if shrine.distance_to(global_position) > 30.0 and d < best_d:
+				if _flat_distance(shrine) > 30.0 and _flat_distance(shrine) < 110.0 and d < best_d:
 					best_d = d
 					best = shrine
 	if best == Vector3.INF:
 		best = from + ((from - global_position) * Vector3(1, 0, 1)).normalized().rotated(Vector3.UP, randf_range(-0.9, 0.9)) * 30.0
-	best.y = _height_at(best)
-	return best
+	return _reachable(best, 110.0, true)
 
 
 func _perform(kind: String, at: Vector3) -> void:
@@ -354,12 +348,15 @@ func _perform(kind: String, at: Vector3) -> void:
 						if is_instance_valid(target):
 							fire_homing_missile(Fx.center(self) + Vector3.UP * 2.0, target))
 		"blink":
-			_busy = 1.6
-			_play("cast", 0.5, true)
+			var seconds: float = maxf(0.6, _flat_distance(at) / 48.0)
+			_busy = 1.8 + seconds
+			_play("roar", 0.8, true)
 			Fx.pulse(get_parent(), Fx.center(self), 12.0, VIOLET, 0.7, true)
-			warn_ground(at, 9.0, 0.9)
-			Fx.beam(get_parent(), at, at + Vector3.UP * 90.0, 0.8, VIOLET, 0.9)
-			_later(0.9, kind, func() -> void: _appear(at))
+			warn_ground(at, 9.0, 0.9 + seconds)
+			Fx.beam(get_parent(), at, at + Vector3.UP * 90.0, 0.8, VIOLET, 0.9 + seconds)
+			_later(0.9, kind, func() -> void:
+				_play("channel", 1.0)
+				_travel(kind, at, seconds, 9.0, _alight.bind(at)))
 		"orbs":
 			_busy = 1.6
 			_play("cast", 0.5, true)
@@ -396,10 +393,9 @@ func _side(offset: float) -> Vector3:
 	return _model.global_basis.x.normalized() * offset
 
 
-func _appear(at: Vector3) -> void:
-	global_position = at
+func _alight(at: Vector3) -> void:
 	_home = at
-	reset_physics_interpolation()
+	_play("cast", 1.0, true)
 	Fx.pulse(get_parent(), Fx.center(self), 14.0, GOLD, 0.5, true)
 	VfxManager.sound("sonic_boom", at)
 	_strike(at, 9.0, 60.0, 30.0, "archon_blink")
@@ -463,11 +459,10 @@ func _rpc_phase(phase: int) -> void:
 		if prism.is_standing():
 			_rpc_shatter(prism.index, _core_id + 1)
 	Fx.pulse(get_parent(), Fx.center(self), 16.0, VIOLET, 0.6, true)
-	global_position = Vector3(0, _height_at(Vector3.ZERO) + 20.0, 0)
-	reset_physics_interpolation()
+	_arena = Vector3(global_position.x, _height_at(global_position), global_position.z)
 	_open_portals()
 	if NetProtocol.is_server_authority():
-		Fx.ticker("%s hangs over the compound. Break the crown." % get_display_name())
+		Fx.ticker("%s rises into the sky. Break the crown." % get_display_name())
 
 
 func get_portal_count() -> int:
@@ -492,9 +487,9 @@ func _open_portals() -> void:
 			gate.add_child(shard)
 		add_child(gate)
 		var angle: float = i * TAU / PORTALS + 0.5
-		var spot: Vector3 = Vector3(sin(angle) * 34.0, global_position.y + 9.0, cos(angle) * 34.0)
+		var spot: Vector3 = _arena + Vector3(sin(angle) * 34.0, CROWN_HEIGHT_M + 9.0, cos(angle) * 34.0)
 		# The disc lies in XZ, so its axis is turned towards the middle of the arena.
-		var axis: Vector3 = (Vector3(0, global_position.y - 14.0, 0) - spot).normalized()
+		var axis: Vector3 = (_arena + Vector3.UP * (CROWN_HEIGHT_M - 14.0) - spot).normalized()
 		var side: Vector3 = axis.cross(Vector3.UP).normalized()
 		gate.global_transform = Transform3D(Basis(side, axis, side.cross(axis)), spot)
 		gate.scale = Vector3.ONE * 0.05
@@ -524,7 +519,8 @@ func _run_portals(delta: float) -> void:
 			continue
 		var warm: bool = t < BEAM_WARM_S
 		var from: Vector3 = _portals[i].global_position
-		var base: float = atan2(-from.x, -from.z) + sin((t / BEAM_S - 0.5) * PI) * 0.7
+		var inward: Vector3 = _arena - from
+		var base: float = atan2(inward.x, inward.z) + sin((t / BEAM_S - 0.5) * PI) * 0.7
 		var to: Vector3 = from * Vector3(1, 0, 1) + Vector3(sin(base), 0, cos(base)) * 62.0
 		to.y = _height_at(to)
 		Fx.stretch(_portal_beams[i], from, to, 0.1 if warm else 0.7 + 0.1 * sin(_clock * 40.0))
@@ -550,7 +546,7 @@ func _on_fallen(direction: Vector3) -> void:
 	for gate: Node3D in _portals:
 		Fx.pulse(get_parent(), gate.global_position, 7.0, VIOLET, 0.5, true)
 		gate.visible = false
-	var spot: Vector3 = global_position + direction * 26.0 if global_position.length() < 20.0 else global_position
+	var spot: Vector3 = global_position
 	spot.y = _height_at(spot)
 	create_tween().tween_property(self, "global_position", spot, 1.5).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	var loose: RigidBody3D = RigidBody3D.new()

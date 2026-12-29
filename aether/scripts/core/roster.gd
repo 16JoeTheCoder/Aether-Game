@@ -21,11 +21,10 @@ const BOSS_KITS: Array[String] = [
 	"res://data/bosses/dino_tyrant_kit.tres",
 	"res://data/bosses/mech_overlord_kit.tres",
 ]
-const CORE_BOSS_IDS: Array[StringName] = [&"HIVE_LORD", &"RIFT_ARCHON", &"ASHEN_COLOSSUS"]
 
 
-static func is_core_boss(id: StringName) -> bool:
-	return CORE_BOSS_IDS.has(id)
+static func has_boss(id: StringName) -> bool:
+	return boss_kits().any(func(kit: BossKitResource) -> bool: return kit.boss_id == id)
 
 
 static func hero_count() -> int:
@@ -46,7 +45,7 @@ static func is_hero_ready(index: int) -> bool:
 	return index >= 0 and index < HERO_KITS.size() and ResourceLoader.exists(hero_kit(index).hero_scene_path)
 
 
-## Kits whose scene exists. Unfinished bosses never enter the bounty draw.
+## Kits whose scene exists. Unfinished bosses never get a lair.
 static func boss_kits() -> Array[BossKitResource]:
 	var out: Array[BossKitResource] = []
 	for path: String in BOSS_KITS:

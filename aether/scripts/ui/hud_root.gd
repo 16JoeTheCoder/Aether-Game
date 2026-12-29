@@ -250,20 +250,6 @@ func _build_menu() -> void:
 		if _net() != null:
 			_net().set_quick_test(on))
 	left.add_child(quick)
-	left.add_child(_label("Bounty", 18, AMBER))
-	var bounty: Button = _button("Target: dealer's choice", func() -> void: pass)
-	bounty.set_meta("lobby_host", true)
-	bounty.set_meta("choice", -1)
-	bounty.pressed.connect(func() -> void:
-		var kits: Array[BossKitResource] = Roster.boss_kits()
-		var choice: int = int(bounty.get_meta("choice")) + 1
-		choice = -1 if choice >= kits.size() else choice
-		bounty.set_meta("choice", choice)
-		bounty.text = "Target: %s" % (kits[choice].display_name if choice >= 0 else "dealer's choice")
-		var director: RunDirector = get_tree().get_first_node_in_group("run_director") as RunDirector
-		if director != null:
-			director.set_bounty(kits[choice].boss_id if choice >= 0 else &""))
-	left.add_child(bounty)
 
 	right.add_child(_label("Hero", 18, AMBER))
 	var crew_row: HBoxContainer = HBoxContainer.new()
@@ -394,9 +380,6 @@ func _connect_events() -> void:
 		show_banner("HERALD", "Bring it down for a suit upgrade"))
 	GameEvents.boss_awakened.connect(_on_boss_awakened)
 	GameEvents.terminal_requested.connect(func() -> void: _show_menu(true))
-	GameEvents.colossus_early_risen.connect(func(at: Vector3) -> void:
-		_visor.add_ping(GameTypes.PingType.BOSS_WEAKPOINT, at)
-		show_banner("SOMETHING STOOD UP", "It sleeps. Climb it and break its plates"))
 	GameEvents.desperate_last_stand_triggered.connect(func() -> void: show_banner("LAST STAND", "The beacon is gone. No more respawns"))
 	GameEvents.mission_completed.connect(func(_t: int, stability: float, aether: int) -> void: _feed(_ticker, "Mission done. +%d aether, +%d%% stability" % [aether, int(stability)], 15, TEAL, 7.0, 5))
 	GameEvents.hero_origin_upgraded.connect(func(peer: int, tier: int) -> void: if _is_local(peer): show_banner("SUIT MK %d" % (tier + 1), "Refit complete"))
@@ -438,7 +421,7 @@ func _on_phase(phase: int) -> void:
 		_augments.visible = false
 		_set_uplink(false)
 	if phase == GameTypes.GamePhase.ACTIVE_RUN:
-		show_banner("DOORS OPEN", "Reclaim outposts, hunt alphas, challenge the three titans")
+		show_banner("DOORS OPEN", "Reclaim outposts, hunt alphas, beat seven bosses, then the last")
 		get_tree().create_timer(45.0).timeout.connect(func() -> void: _keys.visible = false)
 	_refresh_mouse()
 
@@ -608,7 +591,7 @@ func _on_contract(on: bool, id: int) -> void:
 func _update_contract_multiplier_label() -> void:
 	if _contract_mult_label == null:
 		return
-	var mult: float = RunDirector.compute_contract_multiplier(_mutator_picks)
+	var mult: float = RunRules.contract_multiplier(_mutator_picks)
 	_contract_mult_label.text = "REWARD x%.2f" % mult
 	_contract_mult_label.add_theme_color_override("font_color", AMBER if mult >= 2.0 else TEAL)
 
@@ -717,7 +700,7 @@ func _process(_delta: float) -> void:
 			_visor.boss_plates = boss.get_plates_remaining()
 			_visor.boss_phase = 0 if boss.is_down() else boss.get_boss_phase()
 			_visor.second_boss = director.get_second_boss_line()
-			_visor.meltdown = boss.get_meltdown_left() if boss.get_boss_phase() == GameTypes.BossPhase.PHASE_3_CORE_MELTDOWN else 0.0
+			_visor.meltdown = boss.get_meltdown_left()
 	if hero != null and Input.is_action_just_pressed("fire_repulsor"):
 		_visor.kick = 1.0
 	_update_prompt(hero)
@@ -747,7 +730,7 @@ func _update_prompt(hero: PetrelHero) -> void:
 # --- Summary -------------------------------------------------------------------------------------
 
 func _write_summary() -> void:
-	var out: String = "[font_size=40]%s[/font_size]\n" % ("%s down" % (_director().get_bounty_text() if _director() != null else "Titan") if _victory else "The island is lost")
+	var out: String = "[font_size=40]%s[/font_size]\n" % ("The island is saved" if _victory else "The island is lost")
 	out += "[color=#ffffff80]Ran %02d:%02d, stability %d%%, %d aether earned[/color]\n\n" % [int(_visor.elapsed) / 60, int(_visor.elapsed) % 60, int(_visor.stability), _aether_earned]
 	if not _highlights.is_empty():
 		out += "[color=#ff9e3d]Black box[/color]\n%s\n\n" % ", ".join(_highlights.slice(-6))

@@ -27,7 +27,6 @@ const LINES: Dictionary = {
 	"supercharged_boss": "That one's bigger than the chart said. I never liked the chart.",
 	"aerial_execution": "Clean catch. I'll be scrubbing the hull till spring.",
 	"upgrade": "New rigging fitted. Feels a decade younger. Sounds a decade older.",
-	"early_rise": "Horizon just stood up, Captain.",
 }
 
 const ROASTS: Array[String] = [

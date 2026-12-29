@@ -1,7 +1,7 @@
 class_name AshenColossus
 extends BossBase
 
-## The Ashen Colossus: a twenty-metre basalt titan that sleeps in the Ash Rift, then marches on the compound.
+## The Ashen Colossus: a twenty-metre basalt titan that sleeps in the Ash Rift, and wakes only when the other seven have fallen.
 
 const ROAR_RADIUS_M: float = 45.0
 
@@ -53,8 +53,6 @@ func _choose_attack() -> void:
 		_rpc_attack.rpc("fissures", global_position)
 	elif hero != null and _ready_for("barrage", 9.0):
 		_barrage()
-	elif hero == null and global_position.length() < 24.0 and _ready_for("sweep", 6.0):
-		_rpc_attack.rpc("sweep", Vector3.ZERO)
 
 
 func _summon_hunters() -> void:

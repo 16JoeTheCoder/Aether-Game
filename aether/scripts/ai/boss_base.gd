@@ -9,7 +9,12 @@ const HOT: Color = Color(1.0, 0.32, 0.06)
 const SHARED: String = "res://assets/models/shared_attachments/"
 const WARN: Color = Color(1.0, 0.2, 0.05)
 
-## Debug hitbox wireframe toggle (F7). Shared so heroes & bosses draw simple capsule/box shapes.
+## Things a boss breaks: whatever stands in a settlement, and whatever the crew built.
+const SIEGE_GROUPS: Array[StringName] = [&"built_structure", &"outposts", &"compound_core", &"built_module"]
+const SIEGE_CLIPS: Array[String] = ["slam", "smash", "sweep", "bite", "flurry", "punch", "roar"]
+const SIEGE_RANGE_M: float = 70.0
+
+## Debug hitbox wireframe toggle (H in the test world). Shared so heroes & bosses draw simple capsule/box shapes.
 static var debug_hitboxes: bool = false
 static var _boss_missile_script: Script = null
 
@@ -32,7 +37,7 @@ class Hide:
 
 @export var kit: BossKitResource
 
-## Place in the bounty (0 or 1). Keeps salvage ids of two titans apart.
+## Place in the roster. Keeps salvage ids of two titans apart.
 var slot: int = 0
 var hp_mult: float = 1.0
 var _halo: MeshInstance3D
@@ -74,6 +79,16 @@ var _idle_no_hero_s: float = 0.0
 var _march_damage_taken: float = 0.0
 var _debug_mesh: MeshInstance3D
 var _missile_seq: int = 0
+var _siege_cd: float = 0.0
+var _walk_speed: float = 0.0
+var _travel_left: float = 0.0
+var _travel_s: float = 1.0
+var _travel_arc: float = 0.0
+var _travel_from: Vector3 = Vector3.ZERO
+var _travel_to: Vector3 = Vector3.ZERO
+var _travel_kind: String = ""
+var _travel_done: Callable
+var _travel_sweep: Dictionary = {}
 var _recent_lunge_ms: int = 0
 
 
@@ -133,13 +148,6 @@ func _ready() -> void:
 	_apply_size()
 	_build_debug_wireframe()
 	_play("idle", 0.4)
-
-
-func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventKey:
-		var k: InputEventKey = event as InputEventKey
-		if k.pressed and not k.echo and k.keycode == KEY_F7:
-			BossBase.set_debug_hitboxes(not BossBase.debug_hitboxes)
 
 
 static func set_debug_hitboxes(enabled: bool) -> void:
@@ -346,7 +354,7 @@ func _footfall() -> void:
 	VfxManager.dust(global_position, 6.0)
 	VfxManager.shake_at(global_position, 0.5, 90.0)
 	if NetProtocol.is_server_authority():
-		var groups: Array[StringName] = [&"enemies", &"built_module"]
+		var groups: Array[StringName] = [&"enemies", &"built_module", &"built_structure", &"outposts"]
 		Fx.blast(get_tree(), groups, global_position, 5.0, 60.0, 16.0, 0, "boss_step")
 
 
@@ -357,6 +365,10 @@ func _cancel_attacks() -> void:
 
 func get_kit() -> BossKitResource:
 	return kit
+
+
+func _director() -> RunDirector:
+	return get_tree().get_first_node_in_group("run_director") as RunDirector
 
 
 # --- API -----------------------------------------------------------------------------------------
@@ -381,6 +393,10 @@ func is_down() -> bool:
 	return _phase == GameTypes.BossPhase.COLLAPSE_MONUMENT
 
 
+func is_fighting() -> bool:
+	return _phase != GameTypes.BossPhase.DORMANT and not is_down()
+
+
 ## True when a loose object is up against the body, whatever its height.
 func touches(at: Vector3, margin: float) -> bool:
 	var base: Vector3 = _shape.global_position
@@ -392,8 +408,13 @@ func get_visual_scale() -> float:
 	return _scale
 
 
+## Seconds until the finale takes the island with it. Only the last boss carries that clock.
 func get_meltdown_left() -> float:
-	return _meltdown_left
+	return _meltdown_left if _has_meltdown() else 0.0
+
+
+func _has_meltdown() -> bool:
+	return kit.boss_id == RunRules.FINAL_BOSS and _phase == GameTypes.BossPhase.PHASE_3_CORE_MELTDOWN
 
 
 func get_display_name() -> String:
@@ -627,7 +648,7 @@ func perform_melee_swat(target_pos: Vector3, kind: String = "swat") -> void:
 			on_heavy_dodged())
 
 
-# --- Marching Bosses (Pass 9) --------------------------------------------------------------------
+# --- Errands: marching on a settlement, laying siege, walking home --------------------------------
 
 func is_marching_on_settlement() -> bool:
 	return _marching_to_settlement and not is_down()
@@ -645,45 +666,134 @@ func set_home_lair(pos: Vector3) -> void:
 	_home_lair = pos
 
 
-## Host: force boss into settlement march (used when team flees/wipes or in smoke tests).
-func begin_settlement_march() -> void:
+## Host: walk to a settlement and take it apart. Without a target the nearest one that may fall is picked.
+func begin_settlement_march(to: Vector3 = Vector3.INF) -> void:
 	if not NetProtocol.is_server_authority() or is_down():
 		return
-	var target: Vector3 = _pick_settlement_target()
+	var target: Vector3 = to if to != Vector3.INF else _pick_settlement_target()
 	if target == Vector3.INF:
 		return
-	_marching_to_settlement = true
-	_retreating_to_lair = false
-	_march_target = target
 	_march_damage_taken = 0.0
-	Fx.ticker("%s is marching toward a settlement! Intercept it on the map!" % get_display_name())
+	_rpc_errand.rpc(true, false, target)
+	if to == Vector3.INF:
+		Fx.ticker("%s is marching on a settlement! Intercept it on the map!" % get_display_name())
 
 
+@rpc("authority", "call_local", "reliable")
+func _rpc_errand(marching: bool, retreating: bool, target: Vector3) -> void:
+	_marching_to_settlement = marching
+	_retreating_to_lair = retreating
+	_march_target = target
+
+
+## Outposts fall first. The village is only picked once none stands and the run is half an hour old.
 func _pick_settlement_target() -> Vector3:
-	# Outposts fall first; home village targeted only when no outpost stands AND >= minute 30.
-	var best_op: Vector3 = Vector3.INF
+	var best: Vector3 = Vector3.INF
 	var best_d: float = INF
 	for node: Node in get_tree().get_nodes_in_group("outposts"):
-		var op: Node3D = node as Node3D
-		if op != null and op.has_method("is_reclaimed") and bool(op.call("is_reclaimed")):
-			var d: float = op.global_position.distance_squared_to(global_position)
-			if d < best_d:
-				best_d = d
-				best_op = op.global_position
-	if best_op != Vector3.INF:
-		return best_op
-	var director: Node = get_tree().get_first_node_in_group("run_director")
-	var elapsed: float = float(director.call("get_elapsed_s")) if director != null and director.has_method("get_elapsed_s") else 0.0
-	if elapsed >= GameConfig.num("combat_pass9.boss_village_min_elapsed_s", 1800.0):
-		return Vector3.ZERO
-	return Vector3.INF
+		var op: OutpostController = node as OutpostController
+		if op != null and op.is_reclaimed() and op.global_position.distance_squared_to(global_position) < best_d:
+			best_d = op.global_position.distance_squared_to(global_position)
+			best = op.global_position
+	if best != Vector3.INF:
+		return best
+	var director: RunDirector = _director()
+	return Vector3.ZERO if director != null and director.get_elapsed_s() >= GameConfig.num("combat_pass9.boss_village_min_elapsed_s", 1800.0) else Vector3.INF
 
 
 func _retreat_to_lair() -> void:
-	_marching_to_settlement = false
-	_retreating_to_lair = true
 	_march_damage_taken = 0.0
-	Fx.ticker("%s driven back! It retreats toward its lair!" % get_display_name())
+	_rpc_errand.rpc(false, true, _home_lair)
+	Fx.ticker("%s turns back toward its lair." % get_display_name())
+
+
+func _feel_march_damage(amount: float) -> void:
+	if not _marching_to_settlement:
+		return
+	_march_damage_taken += amount
+	if _march_damage_taken >= _max_hp * GameConfig.num("combat_pass9.boss_march_retreat_hp_ratio", 0.15):
+		_retreat_to_lair()
+
+
+func _run_errand(target: Node3D, delta: float) -> void:
+	if _retreating_to_lair:
+		if _flat_distance(_home_lair) < 18.0:
+			_rpc_errand.rpc(false, false, _home_lair)
+			_idle_no_hero_s = 0.0
+			if target == null and _director() != null:
+				_director().put_boss_to_sleep(self)
+	elif _marching_to_settlement:
+		if _flat_distance(_march_target) < 20.0 and _siege_prey() == null:
+			var next: Vector3 = _pick_settlement_target()
+			if next == Vector3.INF or next == _march_target:
+				_retreat_to_lair()
+			else:
+				_rpc_errand.rpc(true, false, next)
+	else:
+		_idle_no_hero_s = 0.0 if target != null else _idle_no_hero_s + delta
+		if _idle_no_hero_s >= GameConfig.num("combat_pass9.boss_march_idle_s", 25.0):
+			_idle_no_hero_s = 0.0
+			begin_settlement_march()
+			if not _marching_to_settlement:
+				_retreat_to_lair()
+
+
+## The nearest thing still standing in the settlement this boss came for.
+func _siege_prey() -> Node3D:
+	if not _marching_to_settlement or _flat_distance(_march_target) > SIEGE_RANGE_M:
+		return null
+	var best: Node3D = null
+	var best_d: float = INF
+	for group: StringName in SIEGE_GROUPS:
+		for prey: Node3D in Fx.near(get_tree(), group, _march_target, SIEGE_RANGE_M):
+			var d: float = _flat_distance(prey.global_position) - float(prey.get_meta("reach", 0.0))
+			if d < best_d and is_standing(prey):
+				best = prey
+				best_d = d
+	return best
+
+
+## True while a building, outpost, core or module can still be broken.
+static func is_standing(prey: Node3D) -> bool:
+	if prey is StructureController:
+		return (prey as StructureController).current_state in ["intact", "damaged"]
+	if prey is OutpostController:
+		return (prey as OutpostController).is_reclaimed()
+	if prey is CompoundCore:
+		return not (prey as CompoundCore).is_destroyed()
+	return true
+
+
+## Buildings are attacked on their own clock, so a settlement burns whether or not a hero is there to see it.
+func _try_siege() -> bool:
+	if _siege_cd > 0.0 or is_staggered():
+		return false
+	var prey: Node3D = _siege_prey()
+	if prey == null or _flat_distance(prey.global_position) > 16.0 + float(prey.get_meta("reach", 0.0)):
+		return false
+	_siege_cd = GameConfig.num("survival.siege_interval_s", 4.0)
+	_rpc_attack.rpc("siege", prey.global_position)
+	return true
+
+
+func _perform_siege(at: Vector3) -> void:
+	_busy = 2.4
+	for clip: String in SIEGE_CLIPS:
+		if _has_clip(clip):
+			_play(clip, 1.0, true)
+			break
+	warn_ground(at, 8.0, 1.0)
+	_later(1.0, "siege", func() -> void:
+		VfxManager.explosion(at, 6.0)
+		VfxManager.shake_at(at, 0.8, 90.0)
+		if NetProtocol.is_server_authority():
+			Fx.blast(get_tree(), SIEGE_GROUPS, at, 8.0, GameConfig.num("survival.siege_damage", 220.0), 0.0, 0, "boss_siege")
+			var crew: Array[StringName] = [&"heroes", &"enemies"]
+			Fx.blast(get_tree(), crew, at, 8.0, 90.0, 26.0, 0, "boss_siege"))
+
+
+func _flat_distance(to: Vector3) -> float:
+	return Vector2(to.x - global_position.x, to.z - global_position.z).length()
 
 
 func get_socket_position(socket: String) -> Vector3:
@@ -693,21 +803,13 @@ func get_socket_position(socket: String) -> Vector3:
 
 # --- Awakening -----------------------------------------------------------------------------------
 
-## Rises on the horizon long before the fight. Plates can already be sabotaged.
-func begin_early_rise() -> void:
-	_phase = GameTypes.BossPhase.EARLY_RISING
-	_climb_out(GameConfig.num("colossus_early_rise.rise_duration_s", 8.0), true)
-
-
 func awaken(ascended: bool) -> void:
-	var was_risen: bool = _phase == GameTypes.BossPhase.EARLY_RISING
-	if _ascended != ascended or not was_risen:
-		_ascended = ascended
-		_apply_size()
+	_ascended = ascended
+	_apply_size()
 	_phase = GameTypes.BossPhase.SKY_TEAR_INTRO
 	var seconds: float = GameConfig.num("boss_colossus.sky_tear_intro_duration_s", 4.0)
-	if not was_risen:
-		_climb_out(seconds * 0.8, false)
+	_model.position.y = -1.8 * _scale * kit.model_factor
+	create_tween().tween_property(_model, "position:y", 0.0, seconds * 0.8).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	_play("roar", 0.4, true)
 	_set_heat(1.6)
 	GameEvents.boss_awakened.emit(_ascended, global_position)
@@ -715,15 +817,27 @@ func awaken(ascended: bool) -> void:
 	get_tree().create_timer(seconds).timeout.connect(_begin_march)
 
 
-func _climb_out(seconds: float, announce: bool) -> void:
-	var depth: float = 1.8 * _scale * kit.model_factor
-	_model.position.y = -depth
-	if announce:
-		GameEvents.colossus_rising_started.emit(global_position, seconds)
-	var tw: Tween = create_tween()
-	tw.tween_property(_model, "position:y", 0.0, seconds).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	if announce:
-		tw.tween_callback(func() -> void: GameEvents.colossus_early_risen.emit(global_position))
+## What a peer that joins mid-fight has to know about this boss.
+func get_join_state() -> Dictionary:
+	return {"phase": _phase, "hp": _hp, "plates": _plate_hp, "meltdown": _meltdown_left, "home": _home_lair, "marching": _marching_to_settlement, "retreating": _retreating_to_lair, "target": _march_target}
+
+
+func join_in_progress(ascended: bool, state: Dictionary) -> void:
+	_ascended = ascended
+	_apply_size()
+	_phase = int(state["phase"])
+	_hp = float(state["hp"])
+	_plate_hp.assign(state["plates"])
+	for i: int in _plate_hp.size():
+		if _plates[i] != null:
+			_plates[i].visible = _plate_hp[i] > 0.0
+	_meltdown_left = float(state["meltdown"])
+	_home_lair = state["home"]
+	_rpc_errand(bool(state["marching"]), bool(state["retreating"]), state["target"])
+	if _phase == GameTypes.BossPhase.SKY_TEAR_INTRO:
+		_begin_march()
+	GameEvents.boss_awakened.emit(_ascended, global_position)
+	_emit_hp()
 
 
 func _begin_march() -> void:
@@ -758,29 +872,21 @@ func apply_damage(payload: Dictionary) -> void:
 	var plate: int = _plate_near(at)
 	if plate >= 0:
 		_plate_hp[plate] -= amount
-		if _marching_to_settlement:
-			_march_damage_taken += amount
-			if _march_damage_taken >= _max_hp * GameConfig.num("combat_pass9.boss_march_retreat_hp_ratio", 0.15):
-				_retreat_to_lair()
+		_feel_march_damage(amount)
 		if _plate_hp[plate] <= 0.0:
 			_rpc_break_plate.rpc(plate)
-	elif _phase != GameTypes.BossPhase.EARLY_RISING:
+	else:
 		if _phase == GameTypes.BossPhase.PHASE_3_CORE_MELTDOWN:
 			amount *= 1.5
 		amount *= _damage_mult()
 		if is_staggered():
 			amount *= GameConfig.num("combat_pass9.stagger_kneel_damage_mult", 1.6)
 		_hp = maxf(0.0, _hp - amount)
-		if _marching_to_settlement:
-			_march_damage_taken += amount
-			if _march_damage_taken >= _max_hp * GameConfig.num("combat_pass9.boss_march_retreat_hp_ratio", 0.15):
-				_retreat_to_lair()
+		_feel_march_damage(amount)
 		var stag_tag: String = str(payload.get("source_tag", ""))
 		var stag_mult: float = 0.45 if stag_tag in ["storm_hammer", "hammer_recall", "impact_web", "taser_web", "web_ball", "zip_kick", "double_tether", "melee_anchor_strike", "ring_saw"] else 0.22
 		add_stagger(amount * stag_mult)
 	_rpc_vitals.rpc(_hp, _plate_hp)
-	if _phase == GameTypes.BossPhase.EARLY_RISING:
-		return
 	if _hp <= 0.0:
 		_rpc_collapse.rpc(Vector3(global_position.x, 0, global_position.z).normalized())
 	elif _hp < _max_hp * GameConfig.num("boss_colossus.phase_3_hp_ratio", 0.3) and _phase != GameTypes.BossPhase.PHASE_3_CORE_MELTDOWN:
@@ -847,8 +953,7 @@ func _rpc_break_plate(index: int) -> void:
 	get_parent().add_child(core)
 	core.global_position = at + (at - Fx.center(self)).normalized() * 2.0
 	core.linear_velocity = (at - Fx.center(self)).normalized() * 9.0 + Vector3.UP * 6.0
-	if _phase != GameTypes.BossPhase.EARLY_RISING:
-		_play("stagger", 0.5, true)
+	_play("stagger", 0.5, true)
 	_emit_hp()
 
 
@@ -915,29 +1020,34 @@ func _physics_process(delta: float) -> void:
 	if _home_lair == Vector3.INF:
 		_home_lair = global_position
 	_tick_attacks(delta)
-	if _phase == GameTypes.BossPhase.EARLY_RISING or _phase == GameTypes.BossPhase.SKY_TEAR_INTRO:
+	if _phase == GameTypes.BossPhase.SKY_TEAR_INTRO:
 		_settle(delta)
 		return
 	if _phase == GameTypes.BossPhase.PHASE_3_CORE_MELTDOWN:
 		_meltdown_left -= delta
+	if _travel_left > 0.0:
+		_run_travel(delta)
 	if not NetProtocol.is_server_authority():
-		_follow_host(delta)
+		if _travel_left <= 0.0:
+			_follow_host(delta)
 		return
+	_siege_cd -= delta
 	for key: String in _cooldowns:
 		_cooldowns[key] = float(_cooldowns[key]) - delta
-	if _phase == GameTypes.BossPhase.PHASE_3_CORE_MELTDOWN and _meltdown_left <= 0.0:
+	if _has_meltdown() and _meltdown_left <= 0.0 and not (_director() != null and _director().is_sandbox()):
 		_halted = true
-		GameEvents.run_completed.emit(false, {"reason": "cataclysm_countdown"})
+		NetProtocol.end_run.rpc("cataclysm_countdown")
 		return
 	if _ascended and get_plates_remaining() > 0 and _hp < _max_hp:
 		_hp = minf(_max_hp, _hp + _max_hp * GameConfig.num("boss_colossus.ascended_regen_plates_pct_per_s", 0.8) * 0.01 * delta)
-	if _busy <= 0.0:
+	if _busy <= 0.0 and not _try_siege():
 		_choose_attack()
-	_march(delta)
+	if _travel_left <= 0.0:
+		_march(delta)
 	_sync_clock += delta
 	if _sync_clock > 0.1:
 		_sync_clock = 0.0
-		_rpc_motion.rpc(Transform3D(Basis(Vector3.UP, _model.rotation.y), global_position), velocity.length() > 0.5)
+		_rpc_motion.rpc(Transform3D(Basis(Vector3.UP, _model.rotation.y), global_position), _walk_speed)
 
 
 ## Hides follow the bones, so heroes can ride the titan while it walks.
@@ -960,69 +1070,138 @@ func _settle(delta: float) -> void:
 
 func _march(delta: float) -> void:
 	var target: Node3D = Fx.nearest(get_tree(), &"heroes", global_position, 150.0)
-	if target == null and not _marching_to_settlement and not _retreating_to_lair:
-		_idle_no_hero_s += delta
-		if _idle_no_hero_s >= GameConfig.num("combat_pass9.boss_march_idle_s", 25.0):
-			_idle_no_hero_s = 0.0
-			begin_settlement_march()
-	elif target != null:
-		_idle_no_hero_s = 0.0
-	var goal: Vector3 = _home_lair if _home_lair != Vector3.INF else Vector3.ZERO
-	var speed_cap: float = kit.march_speed
+	_run_errand(target, delta)
+	var goal: Vector3 = _fight_goal(target)
+	var speed: float = kit.march_speed
+	var stop: float = 13.0 if target != null else 10.0
 	if _marching_to_settlement:
-		goal = _march_target
-		var min_dur: float = GameConfig.num("combat_pass9.boss_march_min_duration_s", 240.0)
-		var lair_dist: float = maxf(180.0, _home_lair.distance_to(_march_target))
-		speed_cap = minf(kit.march_speed, lair_dist / min_dur)
-		if global_position.distance_to(_march_target) < 18.0:
-			for node: Node in get_tree().get_nodes_in_group("outposts"):
-				var op: Node3D = node as Node3D
-				if op != null and op.global_position.distance_to(_march_target) < 28.0 and op.has_method("overrun"):
-					op.call("overrun")
-					_marching_to_settlement = false
+		var prey: Node3D = _siege_prey()
+		goal = prey.global_position if prey != null else _march_target
+		stop = 11.0 + float(prey.get_meta("reach", 0.0)) if prey != null else 4.0
+		# Four minutes at the very least, so the crew can always cut it off.
+		speed = minf(speed, maxf(180.0, _home_lair.distance_to(_march_target)) / GameConfig.num("combat_pass9.boss_march_min_duration_s", 240.0))
 	elif _retreating_to_lair:
 		goal = _home_lair
-		if global_position.distance_to(_home_lair) < 18.0:
-			_retreating_to_lair = false
-	elif target != null:
-		goal = target.global_position
-	var to: Vector3 = goal - global_position
-	to.y = 0.0
-	var stop_dist: float = 13.0 if target != null and not _marching_to_settlement and not _retreating_to_lair else 10.0
-	var walking: bool = _busy <= 0.0 and not is_staggered() and to.length() > stop_dist
+	var to: Vector3 = (goal - global_position) * Vector3(1, 0, 1)
+	var walking: bool = _busy <= 0.0 and not is_staggered() and to.length() > stop
 	var face: Vector3 = to
 	if not walking and target != null:
 		face = target.global_position - global_position
 	if Vector2(face.x, face.z).length() > 1.0:
 		_model.rotation.y = lerp_angle(_model.rotation.y, atan2(face.x, face.z), 1.0 - exp(-1.6 * delta))
-	var flat: Vector3 = to.normalized() * speed_cap if walking else Vector3.ZERO
-	velocity.x = move_toward(velocity.x, flat.x, 8.0 * delta)
-	velocity.z = move_toward(velocity.z, flat.z, 8.0 * delta)
+	_walk(to.normalized() * speed if walking else Vector3.ZERO, delta)
+	_walk_speed = Vector2(velocity.x, velocity.z).length()
+	_animate_walk(_walk_speed, delta)
+
+
+## Where this boss wants to stand in a fight. Without a hero in reach it goes home.
+func _fight_goal(target: Node3D) -> Vector3:
+	return target.global_position if target != null else _home_lair
+
+
+## Moves the body one tick toward a flat velocity. Floating bosses override this.
+func _walk(flat: Vector3, delta: float) -> void:
+	var grip: float = 8.0 if flat != Vector3.ZERO else 24.0
+	velocity.x = move_toward(velocity.x, flat.x, grip * delta)
+	velocity.z = move_toward(velocity.z, flat.z, grip * delta)
 	velocity.y = -4.0 if is_on_floor() else velocity.y - 30.0 * delta
 	move_and_slide()
-	if is_on_wall() and walking:
+	if is_on_wall() and flat != Vector3.ZERO:
 		global_position.y += 6.0 * delta
-	_animate_walk(walking, delta)
 
 
-func _animate_walk(walking: bool, delta: float) -> void:
+## The walk clip runs as fast as the feet really move, so nothing slides.
+func _animate_walk(speed: float, delta: float) -> void:
 	if _busy > 0.0:
 		return
+	var walking: bool = speed > 0.4
 	_play("march" if walking else "idle", 0.55 if walking else 0.4)
 	if not walking:
 		return
-	_step_clock += delta
+	if _player != null:
+		_player.speed_scale = clampf(speed / kit.march_speed, 0.3, 1.4)
+	_step_clock += delta * speed / kit.march_speed
 	if _step_clock < 1.2:
 		return
 	_step_clock = 0.0
 	_footfall()
 
 
+# --- Travel --------------------------------------------------------------------------------------
+
+## The far end of a charge or leap: on the island, dry, and (without an arc) reachable over ground a body can climb.
+func _reachable(to: Vector3, max_m: float, leaps: bool = false) -> Vector3:
+	var way: Vector3 = (to - global_position) * Vector3(1, 0, 1)
+	var length: float = minf(max_m, way.length())
+	way = way.normalized()
+	var best: Vector3 = global_position
+	var height: float = _height_at(global_position)
+	var along: float = 0.0
+	while along < length:
+		along = minf(length, along + 1.5)
+		var spot: Vector3 = global_position + way * along
+		spot.y = _height_at(spot)
+		if spot.y < 0.5 or (not leaps and spot.y - height > 2.0):
+			if not leaps:
+				break
+			continue
+		height = spot.y
+		best = spot
+	return best
+
+
+## Carries the body to `to` in `seconds`, the same on every peer. `arc` is the height of a leap, 0 hugs the ground.
+## Call it from a _later beat after the wind-up; `on_arrive` runs when the body is there. `sweep` = {radius, damage,
+## push, tag} also hits each hero once on the way.
+func _travel(kind: String, to: Vector3, seconds: float, arc: float, on_arrive: Callable, sweep: Dictionary = {}) -> void:
+	_travel_kind = kind
+	_travel_from = global_position
+	_travel_to = to
+	_travel_s = maxf(0.1, seconds)
+	_travel_left = _travel_s
+	_travel_arc = arc
+	_travel_done = on_arrive
+	_travel_sweep = sweep.duplicate()
+	_travel_sweep["hit"] = {}
+	_busy = maxf(_busy, seconds + 0.2)
+
+
+func is_travelling() -> bool:
+	return _travel_left > 0.0
+
+
+func _run_travel(delta: float) -> void:
+	if _travel_kind != "" and _action != _travel_kind:
+		# Knocked out of the move: drop to the ground right here.
+		_travel("", Vector3(global_position.x, _height_at(global_position), global_position.z), 0.35, 0.0, Callable())
+	_travel_left = maxf(0.0, _travel_left - delta)
+	var t: float = 1.0 - _travel_left / _travel_s
+	var at: Vector3 = _travel_from.lerp(_travel_to, t)
+	var ground: float = _height_at(at)
+	if _travel_kind == "":
+		at.y = maxf(ground, at.y)
+	else:
+		at.y = ground if _travel_arc <= 0.0 else maxf(ground, at.y + _travel_arc * 4.0 * t * (1.0 - t))
+	var way: Vector3 = _travel_to - _travel_from
+	if Vector2(way.x, way.z).length() > 1.0:
+		_model.rotation.y = lerp_angle(_model.rotation.y, atan2(way.x, way.z), 1.0 - exp(-14.0 * delta))
+	velocity = Vector3.ZERO
+	global_position = at
+	_remote.origin = at
+	if _travel_sweep.has("tag") and NetProtocol.is_server_authority():
+		for hero: Node3D in Fx.near(get_tree(), &"heroes", at, float(_travel_sweep["radius"])):
+			if not _travel_sweep["hit"].has(hero):
+				_travel_sweep["hit"][hero] = true
+				PhysicsImpactBus.impact(hero, 0, float(_travel_sweep["damage"]), str(_travel_sweep["tag"]), way.normalized() * float(_travel_sweep["push"]) + Vector3.UP * 8.0, Fx.center(hero))
+	if _travel_left <= 0.0 and _travel_kind != "" and _travel_done.is_valid():
+		_travel_done.call()
+
+
 @rpc("authority", "call_remote", "unreliable_ordered")
-func _rpc_motion(at: Transform3D, walking: bool) -> void:
+func _rpc_motion(at: Transform3D, speed: float) -> void:
 	_remote = at
 	_has_remote = true
-	_animate_walk(walking, 0.1)
+	_animate_walk(speed, 0.1)
 
 
 func _follow_host(delta: float) -> void:
@@ -1033,14 +1212,19 @@ func _follow_host(delta: float) -> void:
 	_model.rotation.y = lerp_angle(_model.rotation.y, _remote.basis.get_euler().y, ease_in)
 
 
+func _has_clip(clip: String) -> bool:
+	return _player != null and _player.has_animation(str(kit.clip_map.get(clip, clip)))
+
+
 func _play(clip: String, speed: float, restart: bool = false) -> void:
-	clip = str(kit.clip_map.get(clip, clip))
-	if _player == null or not _player.has_animation(clip):
+	if not _has_clip(clip):
 		return
-	if restart:
-		_player.stop(true)
+	clip = str(kit.clip_map.get(clip, clip))
 	if restart or _player.current_animation != clip:
-		_player.play(clip, -1.0, speed)
+		_player.speed_scale = 1.0
+		if restart and _player.current_animation == clip:
+			_player.stop(true)
+		_player.play(clip, 0.2 if restart else -1.0, speed)
 
 
 # --- Attack helpers -------------------------------------------------------------------------------
@@ -1048,7 +1232,10 @@ func _play(clip: String, speed: float, restart: bool = false) -> void:
 @rpc("authority", "call_local", "reliable")
 func _rpc_attack(kind: String, at: Vector3) -> void:
 	_action = kind
-	_perform(kind, at)
+	if kind == "siege":
+		_perform_siege(at)
+	else:
+		_perform(kind, at)
 
 
 func _ready_for(key: String, cooldown: float) -> bool:
@@ -1086,7 +1273,7 @@ func warn_ground(at: Vector3, radius: float, duration_s: float) -> void:
 func _strike(at: Vector3, radius: float, damage: float, push: float, tag: String) -> void:
 	if not NetProtocol.is_server_authority():
 		return
-	var groups: Array[StringName] = [&"heroes", &"built_module", &"compound_core", &"enemies"]
+	var groups: Array[StringName] = [&"heroes", &"built_module", &"built_structure", &"outposts", &"compound_core", &"enemies"]
 	Fx.blast(get_tree(), groups, at, radius, damage, push, 0, tag)
 
 
@@ -1098,7 +1285,7 @@ func _later(seconds: float, kind: String, beat: Callable) -> void:
 
 
 func _burn_line(from: Vector3, to: Vector3, width: float, damage: float) -> void:
-	for group: StringName in [&"heroes", &"built_module"]:
+	for group: StringName in [&"heroes", &"built_module", &"built_structure", &"outposts"]:
 		for body: Node3D in Fx.near(get_tree(), group, global_position, 160.0):
 			var at: Vector3 = Fx.center(body)
 			if Geometry3D.get_closest_point_to_segment(at, from, to).distance_to(at) < width:
@@ -1119,6 +1306,8 @@ func _rpc_collapse(direction: Vector3) -> void:
 	_phase = GameTypes.BossPhase.COLLAPSE_MONUMENT
 	_action = ""
 	_cancel_attacks()
+	if NetProtocol.is_server_authority() and _director() != null:
+		_director().on_boss_beaten(self)
 	collision_layer = 0
 	if direction.length() < 0.5:
 		direction = Vector3.BACK
@@ -1149,3 +1338,5 @@ func _land(direction: Vector3) -> void:
 	for hide: Hide in _hides:
 		hide.collision_layer = 1
 	GameEvents.boss_collapsed.emit(global_position + direction * 6.0, _ascended)
+	if kit.boss_id != RunRules.FINAL_BOSS:
+		get_tree().create_timer(GameConfig.num("survival.boss_corpse_s", 60.0)).timeout.connect(queue_free)

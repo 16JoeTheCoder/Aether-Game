@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url)), GAME = path.join(ROOT, 'aether');
@@ -19,5 +19,26 @@ if (!fs.existsSync(path.join(GAME, '.godot', 'imported'))) {
   console.log('First start: importing assets, this takes a few minutes.');
   run(['--headless', '--import']);
 }
-if (args[0] === 'check') process.exit(run(['--headless', 'res://tools/parse_check.tscn']) || run(['--headless', 'res://tools/smoke_test.tscn']));
+// Every part plays in its own process and its own user:// folder, so they can run side by side and never touch the profile.
+const check = (name, scene, ...extra) => new Promise((done) => {
+  const home = fs.mkdtempSync(path.join(os.tmpdir(), 'aether-check-'));
+  const p = spawn(godot, ['--path', GAME, '--headless', `res://tools/${scene}.tscn`, '--', ...extra], { env: { ...process.env, XDG_DATA_HOME: home, APPDATA: home } });
+  let out = '';
+  p.stdout.on('data', (d) => { out += d; });
+  p.stderr.on('data', (d) => { out += d; });
+  p.on('close', (code) => {
+    fs.rmSync(home, { recursive: true, force: true });
+    console.log(`=== ${name}: ${code === 0 ? 'ok' : `FAILED (${code})`}\n${out}`);
+    done(code === 0);
+  });
+});
+if (args[0] === 'check') {
+  const ok = (await Promise.all([
+    check('parse check', 'parse_check'),
+    check('rules', 'survival_sim'),
+    ...['lobby', 'world', 'fight', 'ends'].map((part) => check(`smoke ${part}`, 'smoke_test', `--part=${part}`)),
+  ])).every(Boolean);
+  console.log(ok ? 'CHECK PASSED' : 'CHECK FAILED');
+  process.exit(ok ? 0 : 1);
+}
 process.exit(run(args.length ? ['--', ...args] : []));

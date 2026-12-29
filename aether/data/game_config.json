@@ -3,7 +3,7 @@
   "engine": "Godot 4.8-stable",
   "renderer": "Forward Plus",
   "match": {
-    "run_duration_s": 7200,
+    "run_duration_s": 14400,
     "min_players": 1,
     "max_players": 5,
     "friendly_fire_hp_multiplier": 0.2,
@@ -106,7 +106,41 @@
       "ley_stream_speed_bonus": 1.65,
       "magma_vent_launch_impulse": 36,
       "kinetic_domino_crush_damage": 450
-    }
+    },
+    "lairs": [
+      {
+        "boss": "HIVE_LORD",
+        "skulls": 1
+      },
+      {
+        "boss": "SIEGE_CHIEFTAIN",
+        "skulls": 1
+      },
+      {
+        "boss": "IMP_SWARM_CAPTAIN",
+        "skulls": 1
+      },
+      {
+        "boss": "DINO_TYRANT",
+        "skulls": 2
+      },
+      {
+        "boss": "AEGIS_TITAN",
+        "skulls": 2
+      },
+      {
+        "boss": "RIFT_ARCHON",
+        "skulls": 2
+      },
+      {
+        "boss": "MECH_OVERLORD",
+        "skulls": 3
+      },
+      {
+        "boss": "ASHEN_COLOSSUS",
+        "skulls": 3
+      }
+    ]
   },
   "hero_iron_man": {
     "max_hp": 200,
@@ -423,7 +457,6 @@
     },
     "DOUBLE_FEATURE": {
       "boss_hp_mult": 0.7,
-      "second_arrival_hp_ratio": 0.5,
       "badge_mult": 1.5
     }
   },
@@ -520,12 +553,9 @@
     "wall_of_shame_min_distance_m": 12
   },
   "colossus_early_rise": {
-    "standard_rise_time_s": 1500,
-    "rise_duration_s": 8,
     "climbable_anchor_layer": 2,
     "max_anchored_heroes": 5,
-    "surface_anchor_enabled": true,
-    "quick_test_rise_time_s": 240
+    "surface_anchor_enabled": true
   },
   "tactical_overlord": {
     "enabled_in_last_stand": true,
@@ -543,7 +573,6 @@
     "run_duration_s": 600,
     "time_scale_pacing": 6,
     "stability_drain_mult": 3,
-    "colossus_early_rise_s": 240,
     "meteor_interval_min_s": 90,
     "meteor_interval_max_s": 130,
     "rift_weather_interval_s": 75
@@ -745,22 +774,40 @@
     "prism_reflect": "chip",
     "enemy_melee": "chip",
     "mirror_reflect": "chip",
-    "beast_bite": "chip"
+    "beast_bite": "chip",
+    "siege_swat": "launch",
+    "siege_slam": "launch",
+    "siege_boulder": "launch",
+    "siege_charge": "launch",
+    "imp_swat": "stagger",
+    "imp_flurry": "stagger",
+    "imp_pounce": "launch",
+    "aegis_swat": "launch",
+    "aegis_slam": "launch",
+    "aegis_dash": "launch",
+    "tyrant_swat": "launch",
+    "tyrant_bite": "stagger",
+    "tyrant_tail_sweep": "launch",
+    "tyrant_charge": "launch",
+    "mech_punch": "stagger",
+    "mech_slash": "launch",
+    "mech_kick": "launch",
+    "boss_siege": "launch"
   },
   "survival": {
-    "run_duration_s": 7200,
-    "drain_tier1_per_min": 0.5,
-    "drain_tier1_end_min": 40.0,
-    "drain_tier2_per_min": 1.0,
-    "drain_tier2_end_min": 80.0,
-    "drain_tier3_per_min": 1.5,
+    "run_duration_s": 14400,
+    "drain_tier1_per_min": 0.25,
+    "drain_tier1_end_min": 80.0,
+    "drain_tier2_per_min": 0.5,
+    "drain_tier2_end_min": 160.0,
+    "drain_tier3_per_min": 0.75,
     "death_stability_solo": 6.0,
     "death_stability_full_team": 3.0,
     "death_stash_loss_pct": 0.15,
     "death_stash_loss_cap": 150,
     "death_cost_cooldown_s": 60.0,
     "pack_kill_stability": 1.0,
-    "pack_kill_max_per_min": 0.25,
+    "pack_kill_max_per_min": 0.125,
     "alpha_kill_stability": 5.0,
     "alpha_kill_aether": 90,
     "outpost_reclaim_stability": 10.0,
@@ -776,13 +823,19 @@
     "crawl_speed": 2.4,
     "contract_max_multiplier": 2.5,
     "contract_bonuses": {
-      "PINBALL_CHAOS": 0.10,
-      "ORBITAL_LOW_G": 0.10,
-      "RAPID_COLLAPSE": 0.30,
-      "GLASS_CANNON": 0.30,
-      "IRONMAN_BRUTALITY": 0.40,
-      "DOUBLE_FEATURE": 0.40
-    }
+      "PINBALL_CHAOS": 0.1,
+      "ORBITAL_LOW_G": 0.1,
+      "RAPID_COLLAPSE": 0.3,
+      "GLASS_CANNON": 0.3,
+      "IRONMAN_BRUTALITY": 0.4,
+      "DOUBLE_FEATURE": 0.4
+    },
+    "neglect_after_s": 900.0,
+    "neglect_min_elapsed_s": 1200.0,
+    "challenge_reach_m": 40.0,
+    "siege_interval_s": 4.0,
+    "siege_damage": 120.0,
+    "boss_corpse_s": 60.0
   },
   "dwarves": {
     "mine_interval_s": 5.0,
@@ -791,7 +844,8 @@
     "low_stability_mult": 0.5,
     "raid_no_kill_s": 300.0,
     "raid_warning_s": 90.0,
-    "village_raid_min_elapsed_s": 1800.0
+    "village_raid_min_elapsed_s": 1800.0,
+    "raid_duration_s": 75.0
   },
   "combat_pass9": {
     "aim_assist_max_bend_deg": 5.5,

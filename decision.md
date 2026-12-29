@@ -57,3 +57,17 @@
 ## Pass 12 — Balance Check & Final Polish
 - **2-hour cap verified:** `survival_sim.tscn` confirms the 120-minute cap (`run_duration_s = 7200`) produces clean separation across team profiles without altering starting tuning: `idle_zero_kills` drains to 0% at `106.7 min` (timeout at 120 min), `good_team` finishes all 3 core bosses at `65.0 min` (`VICTORY`), `average_team` scrapes through all 3 core bosses at `114.2 min` (`CLOSE_VICTORY`), and `poor_team` falls at `75.0 min` (`DEFEAT_VILLAGE_FALL`). Keep `run_duration_s = 7200` as the baseline until Josef's hands-on playtest.
 - **Benchmarking & docs:** Extended `aether/tools/hitch.gd` with `beast dismember` and `house collapse` first-time hitch checks; updated `PLAN.md` and `HANDOFF.md` with complete Pass 1–12 evidence and Josef's hands-on playtest checklist.
+
+# Superpass (2026-12-29)
+
+## Stage 1 — Run rules
+- **One place for the rules.** `scripts/world/run_rules.gd` holds clock, stability, beast stage, beaten bosses and neglect. The director, the simulator, late join and the save all use it.
+- **The last boss wakes when challenged, not by itself.** When the seventh boss falls its lair opens and everyone is told. It is always ascended.
+- **Abandoned fights end.** A boss with no hero within 150 m for 25 s marches on a reclaimed outpost (or the village after minute 30), or walks home. Home and alone, it goes back to sleep at full health, so missions and the neglect clock start again.
+- **Neglect counts quiet time:** 15 minutes in which no boss is awake, never before minute 20. A boss on its way resets the clock.
+- **Sieges run on their own clock** (one blow every 4 s, 120 damage), so a village falls with nobody watching: about half a minute per building, under a minute for the beacon.
+- **Raids** last 75 s; raiders go for buildings unless a hero is within 9 m.
+- **Fallen bosses vanish after 60 s** (not the Colossus), so late joiners and early players see the same world.
+- **Drain:** bands doubled, rates halved, pack cap halved. With no kills at all, stability reaches 0 after 213 minutes.
+- **The early-rising Colossus is gone.** Nothing but a smoke test used it since Pass 6.
+- **Test world keys:** F1–F6 heroes, SHIFT+F1–F8 bosses, H hitboxes.

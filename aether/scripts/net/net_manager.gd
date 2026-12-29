@@ -134,6 +134,10 @@ func _on_peer_connected(peer_id: int) -> void:
 		_rpc_hero_pick.rpc_id(peer_id, get_hero_pick(get_local_peer_id()))
 		NetProtocol.set_cosmetic_preset.rpc_id(peer_id, _profile.active_cosmetic)
 		_rpc_catch_up.rpc_id(peer_id, _aether, _companion_tier, _launched_seed, _mutators)
+		# After the seed: the joining peer has built its island by the time these arrive.
+		var director: RunDirector = get_tree().get_first_node_in_group("run_director") as RunDirector
+		if _launched_seed != 0 and director != null:
+			director.sync_peer(peer_id)
 	else:
 		_spawn_hero(peer_id)
 
@@ -729,7 +733,7 @@ func _on_boss_collapsed(world_pos: Vector3, is_ascended: bool) -> void:
 	if _victory_sent or not is_host():
 		return
 	var director: RunDirector = get_tree().get_first_node_in_group("run_director") as RunDirector
-	if director != null and (director.is_sandbox() or not director.are_bosses_down()):
+	if director != null and (director.is_sandbox() or not director.is_won()):
 		return
 	_victory_sent = true
 	var states: Array = []

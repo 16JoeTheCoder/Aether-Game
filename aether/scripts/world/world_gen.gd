@@ -666,29 +666,30 @@ func _build_outposts(rng: RandomNumberGenerator) -> void:
 
 
 func _build_lairs(rng: RandomNumberGenerator) -> void:
-	# Skull order from CODE_PASSES.md: 1 Hive-Lord (lair_easy), 2 Rift-Archon (lair_hard), 3 Colossus (lair_deadly).
-	var lair_specs: Array[Array] = [
-		[&"HIVE_LORD", "Hive-Lord", 1, "world_objects.lair_easy", 235.0],
-		[&"RIFT_ARCHON", "Rift-Archon", 2, "world_objects.lair_hard", 455.0],
-		[&"ASHEN_COLOSSUS", "Ashen Colossus", 3, "world_objects.lair_deadly", 645.0],
-	]
+	var specs: Array = GameConfig.list("world.lairs")
 	var base_ang: float = rng.randf() * TAU
-	for i: int in lair_specs.size():
-		var spec: Array = lair_specs[i]
-		var ang: float = base_ang + i * (TAU / 3.0) + rng.randf_range(-0.25, 0.25)
-		var pos: Vector3 = Vector3(cos(ang), 0.0, sin(ang)) * float(spec[4])
+	for i: int in specs.size():
+		var spec: Dictionary = specs[i]
+		var skulls: int = int(spec["skulls"])
+		var ang: float = base_ang + i * (TAU / specs.size()) + rng.randf_range(-0.12, 0.12)
+		var pos: Vector3 = Vector3(cos(ang), 0.0, sin(ang)) * (235.0 + 205.0 * (skulls - 1))
 		pos.y = maxf(get_terrain_height_at(pos), 2.5)
-		var path: String = AssetResolver.get_path_for_role(str(spec[3]))
-		var lair_node: Node3D = Identity.model(path, Vector3(18.0, 10.0, 18.0), BEACON[mini(i + 1, 3)])
-		lair_node.name = "Lair_%s" % String(spec[0])
-		lair_node.position = pos
-		lair_node.rotation.y = atan2(-pos.x, -pos.z)
-		lair_node.add_to_group("boss_lairs")
-		lair_node.set_meta("boss_id", spec[0])
-		lair_node.set_meta("boss_name", str(spec[1]))
-		lair_node.set_meta("skulls", int(spec[2]))
-		_content.add_child(lair_node)
-		_lairs.append({"id": spec[0], "name": str(spec[1]), "skulls": int(spec[2]), "pos": pos, "node": lair_node})
+		_add_lair(StringName(str(spec["boss"])), skulls, pos)
+
+
+func _add_lair(id: StringName, skulls: int, pos: Vector3) -> void:
+	var role: String = "world_objects." + ["lair_easy", "lair_hard", "lair_deadly"][clampi(skulls, 1, 3) - 1]
+	var title: String = Roster.boss_kits()[Roster.boss_index(id)].display_name
+	var lair: Node3D = Identity.model(AssetResolver.get_path_for_role(role), Vector3(18.0, 10.0, 18.0), BEACON[clampi(skulls, 1, 3)])
+	lair.name = "Lair_%s" % id
+	lair.position = pos
+	lair.rotation.y = atan2(-pos.x, -pos.z)
+	lair.add_to_group("boss_lairs")
+	lair.set_meta("boss_id", id)
+	lair.set_meta("boss_name", title)
+	lair.set_meta("skulls", skulls)
+	_content.add_child(lair)
+	_lairs.append({"id": id, "name": title, "skulls": skulls, "pos": pos, "node": lair})
 
 
 func _build_water_props(rng: RandomNumberGenerator) -> void:

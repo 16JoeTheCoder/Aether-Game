@@ -42,7 +42,6 @@ func _ready() -> void:
 	GameEvents.sky_drop_pod_called.connect(func(_p: int, at: Vector3, _t: int) -> void: Fx.beam(self, at, at + Vector3.UP * 160.0, 0.5, GOLD, 1.4))
 	GameEvents.wall_splat_occurred.connect(_on_wall_splat)
 	GameEvents.colossus_rising_started.connect(_on_rising)
-	GameEvents.colossus_early_risen.connect(func(at: Vector3) -> void: Fx.pulse(self, at + Vector3.UP * 4.0, 60.0, FIRE, 1.6))
 	GameEvents.build_module_placed.connect(func(_id: int, _t: int, at: Vector3, _y: float) -> void: _dust_at(at, 1.4))
 	GameEvents.build_module_destroyed.connect(func(_id: int, at: Vector3) -> void: _explode(at, 2.5))
 	GameEvents.herald_spawned.connect(func(_b: int, at: Vector3) -> void: _explode(at, 9.0))

@@ -38,6 +38,8 @@ func setup(p_outpost_id: String, p_asset_key: String, world_pos: Vector3) -> voi
 
 func _ready() -> void:
 	add_to_group("outposts")
+	add_to_group("late_sync")
+	set_meta("reach", 4.0)
 	_build_states()
 	_build_beacon()
 	_apply_visual_state(reclaimed)
@@ -172,6 +174,18 @@ func get_respawn_position() -> Vector3:
 
 func get_hp() -> float:
 	return hp
+
+
+func sync_peer(peer_id: int) -> void:
+	if reclaimed:
+		_rpc_join_state.rpc_id(peer_id)
+
+
+@rpc("authority", "call_remote", "reliable")
+func _rpc_join_state() -> void:
+	_apply_visual_state(true)
+	_ever_reclaimed = true
+	_spawn_allies()
 
 
 func apply_damage(payload: Dictionary) -> void:

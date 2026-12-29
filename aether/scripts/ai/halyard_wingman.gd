@@ -87,7 +87,6 @@ func _ready() -> void:
 	GameEvents.desperate_last_stand_triggered.connect(func() -> void: _toast("last_stand"))
 	GameEvents.boss_awakened.connect(func(ascended: bool, _at: Vector3) -> void: _toast("supercharged_boss" if ascended else ""))
 	GameEvents.aerial_execution_triggered.connect(func(_p: int, _at: Vector3) -> void: _toast("aerial_execution"))
-	GameEvents.colossus_rising_started.connect(func(_at: Vector3, _s: float) -> void: _toast("early_rise"))
 	GameEvents.overlord_mode_exited.connect(func(peer: int) -> void: set_manual_pilot(peer, false))
 	multiplayer.peer_connected.connect(func(_id: int) -> void: _refresh_presence())
 	multiplayer.peer_disconnected.connect(func(_id: int) -> void: _refresh_presence())
@@ -348,8 +347,7 @@ func _fight(delta: float) -> void:
 
 
 func _boss_target(reach: float) -> Node3D:
-	var boss: Node3D = Fx.nearest(get_tree(), &"boss", global_position, reach)
-	return boss if boss != null and int(boss.call("get_boss_phase")) != GameTypes.BossPhase.EARLY_RISING else null
+	return Fx.nearest(get_tree(), &"boss", global_position, reach)
 
 
 func _hurt(target: Node3D, damage: float, tag: String) -> void:

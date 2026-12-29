@@ -32,6 +32,8 @@ const BIOME_BEASTS: Array[Array] = [
 static var _beast_db: Dictionary = {}
 static var _beast_db_loaded: bool = false
 
+## Part of a raid: goes for buildings before heroes. Host only.
+var raiding: bool = false
 var net_id: int = 0
 
 var _biome: int = GameTypes.BiomeType.SUNLIT_WILDS
@@ -585,14 +587,27 @@ func _brake(delta: float) -> void:
 		velocity.y = move_toward(velocity.y, 0.0, 40.0 * delta)
 
 
+## Raiders and breachers come for the settlement: any building, outpost or module still standing, then the beacon.
+func _settlement_target() -> Node3D:
+	var best: Node3D = null
+	var best_d: float = INF
+	for group: StringName in [&"built_module", &"built_structure", &"outposts"]:
+		for prey: Node3D in Fx.near(get_tree(), group, global_position, 45.0):
+			var d: float = prey.global_position.distance_squared_to(global_position)
+			if d < best_d and BossBase.is_standing(prey):
+				best = prey
+				best_d = d
+	var core: CompoundCore = get_tree().get_first_node_in_group("compound_core") as CompoundCore
+	if best == null and core != null and not core.is_destroyed() and (not raiding or core.global_position.distance_to(global_position) < 90.0):
+		best = core
+	return best
+
+
 func _pick_target() -> void:
 	var reach: float = float(STATS[_gimmick][4]) * _aggro_mult
 	_target = null
-	if _gimmick == GameTypes.EnemyGimmickType.SIEGE_BREACHER:
-		var core: CompoundCore = get_tree().get_first_node_in_group("compound_core") as CompoundCore
-		_target = Fx.nearest(get_tree(), &"built_module", global_position, 26.0)
-		if _target == null and core != null and not core.is_destroyed():
-			_target = core
+	if _gimmick == GameTypes.EnemyGimmickType.SIEGE_BREACHER or (raiding and Fx.nearest(get_tree(), &"heroes", global_position, 9.0) == null):
+		_target = _settlement_target()
 		if _target != null:
 			return
 	var best: float = INF
@@ -712,7 +727,7 @@ func _strike() -> void:
 		return
 	var stage_dmg: float = [1.0, 1.0, 1.35, 1.75][clampi(_beast_stage, 1, 3)] if not _beast_species.is_empty() else 1.0
 	var damage: float = float(STATS[_gimmick][2]) * stage_dmg * _damage_mult * (1.6 if _elite else 1.0)
-	var structure: bool = _target is BuildModule or _target is CompoundCore or _target.is_in_group("outposts")
+	var structure: bool = _target is BuildModule or _target is CompoundCore or _target is StructureController or _target.is_in_group("outposts")
 	if structure and _gimmick == GameTypes.EnemyGimmickType.SIEGE_BREACHER:
 		damage *= 4.0
 	var tag: String = "siege_breacher" if structure else "enemy_melee"

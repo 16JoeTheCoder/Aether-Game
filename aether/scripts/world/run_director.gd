@@ -15,10 +15,11 @@ const STANDARD: int = GameTypes.EnemyGimmickType.STANDARD
 
 var _running: bool = false
 var _quick: bool = false
-var _elapsed: float = 0.0
+## Clock, stability, beast stage and beaten bosses live here; the director only acts on them.
+var rules: RunRules = RunRules.new()
 var _clock_emit: float = 0.0
-var _stability: float = 100.0
 var _tier: int = GameTypes.StabilityTier.GOLDEN_MYTHIC
+var _sent_stability: float = 100.0
 var _mutators: Array[int] = []
 var _phase: int = GameTypes.GamePhase.LOBBY_DANGER_ROOM
 var _heralds_called: Dictionary = {}
@@ -26,10 +27,6 @@ var _heralds_slain: int = 0
 var _catalysts: Dictionary = {}
 var _force_maxed: bool = false
 var _bosses: Array[BossBase] = []
-var _boss_kits_picked: Array[StringName] = []
-var _bounty: StringName = &""
-var _second_due: bool = false
-var _awakened: bool = false
 var _sandbox: bool = false
 var _enemies: Dictionary = {}
 var _next_id: int = 1
@@ -65,13 +62,8 @@ var _launches: int = 0
 var _slope: Array[float] = []
 var _slope_clock: float = 0.0
 var _trace_written: bool = false
-var _beast_stage: int = 1
-var _last_death_cost_s: float = -1000.0
-var _pack_stab_earned: float = 0.0
-var _pack_kill_counter: int = 0
 var _reclaimed_outposts: Dictionary = {}
 var _respawn_points: Array[Vector3] = [Vector3(5.0, 0.3, 3.0)]
-var _bosses_slain_ids: Dictionary = {}
 var _last_threat_kill_s: float = 0.0
 var _mine_clock: float = 0.0
 var _active_raid: bool = false
@@ -85,16 +77,10 @@ func _ready() -> void:
 	GameEvents.hero_telemetry_updated.connect(_on_telemetry)
 	GameEvents.wall_splat_occurred.connect(_on_wall_splat)
 	GameEvents.friendly_launch_recorded.connect(_on_friendly_launch)
-	GameEvents.boss_collapsed.connect(_on_boss_collapsed)
 	GameEvents.run_completed.connect(func(_v: bool, _s: Dictionary) -> void: _finish())
-	multiplayer.peer_connected.connect(_on_peer_connected)
 
 
 # --- API -----------------------------------------------------------------------------------------
-
-func _pace() -> float:
-	return GameConfig.num("quick_test_pacing.time_scale_pacing", 6.0) if _quick else 1.0
-
 
 func _timing(quick_key: String, standard_path: String, fallback: float) -> float:
 	return GameConfig.num("quick_test_pacing." + quick_key, fallback) if _quick else GameConfig.num(standard_path, fallback)
@@ -102,6 +88,7 @@ func _timing(quick_key: String, standard_path: String, fallback: float) -> float
 
 func set_quick_test(enabled: bool) -> void:
 	_quick = enabled
+	rules.quick = enabled
 
 
 func is_quick_test() -> bool:
@@ -118,31 +105,15 @@ func is_sandbox() -> bool:
 
 
 func get_run_duration_s() -> float:
-	return _timing("run_duration_s", "match.run_duration_s", 7200.0)
-
-
-func get_early_rise_time_s() -> float:
-	return _timing("colossus_early_rise_s", "colossus_early_rise.standard_rise_time_s", 1500.0)
-
-
-## Additive contract multiplier capped at 2.5x (applies to boss rewards, outpost rewards & score, never pack drops).
-static func compute_contract_multiplier(mutators: Array[int]) -> float:
-	var bonuses: Dictionary = GameConfig.section("survival.contract_bonuses")
-	var mult: float = 1.0
-	var names: Array = GameTypes.MutatorId.keys()
-	for id: int in mutators:
-		if id >= 0 and id < names.size():
-			var key: String = str(names[id])
-			mult += float(bonuses.get(key, 0.0))
-	return minf(mult, GameConfig.num("survival.contract_max_multiplier", 2.5))
+	return rules.duration_s()
 
 
 func get_contract_multiplier() -> float:
-	return compute_contract_multiplier(_mutators)
+	return RunRules.contract_multiplier(_mutators)
 
 
 func get_beast_stage() -> int:
-	return _beast_stage
+	return rules.beast_stage
 
 
 func get_nearest_respawn_point(from_pos: Vector3) -> Vector3:
@@ -180,11 +151,11 @@ func get_active_mutators() -> Array[int]:
 
 func start_run() -> void:
 	_running = true
-	_elapsed = 0.0
-	if NetProtocol.is_server_authority():
-		_post_bounty()
+	rules = RunRules.new()
+	rules.start(_quick, _mutators)
 	_roll_meteor()
-	_apply_stability(GameConfig.num("mutators.RAPID_COLLAPSE.start_stability", 50.0) if _mutators.has(GameTypes.MutatorId.RAPID_COLLAPSE) else GameConfig.num("stability_and_director.start_stability", 100.0), true)
+	if NetProtocol.is_server_authority():
+		_apply_stability(rules.stability, true)
 
 
 func is_running() -> bool:
@@ -192,15 +163,16 @@ func is_running() -> bool:
 
 
 func get_elapsed_s() -> float:
-	return _elapsed
+	return rules.elapsed_s
 
 
 func get_stability() -> float:
-	return _stability
+	return rules.stability
 
 
-func is_boss_awakened() -> bool:
-	return _awakened
+## True while a boss is up. Missions, meteors and void hunters wait until it is over.
+func is_boss_alive() -> bool:
+	return _bosses.any(func(b: BossBase) -> bool: return is_instance_valid(b) and b.is_fighting())
 
 
 func get_boss() -> BossBase:
@@ -220,68 +192,56 @@ func get_second_boss_line() -> Array:
 	return [up[1].get_display_name(), up[1].get_hp() / maxf(1.0, up[1].get_max_hp())] if up.size() > 1 else []
 
 
-## True once every titan on the bounty has risen and fallen.
-func are_bosses_down() -> bool:
-	return _bosses.size() >= maxi(1, _boss_kits_picked.size()) and _bosses.all(func(b: BossBase) -> bool: return is_instance_valid(b) and b.is_down())
+# --- Beaten bosses -------------------------------------------------------------------------------
+
+func is_won() -> bool:
+	return rules.is_won()
 
 
-# --- Bounty --------------------------------------------------------------------------------------
-
-## Names the titan for the next run. An empty id lets the director draw one.
-func set_bounty(id: StringName) -> void:
-	_bounty = id
+func is_boss_beaten(id: StringName) -> bool:
+	return rules.is_beaten(id)
 
 
-func get_bounty() -> Array[StringName]:
-	return _boss_kits_picked
+func is_boss_locked(id: StringName) -> bool:
+	return rules.is_locked(id)
 
 
-func get_bounty_text() -> String:
-	var names: PackedStringArray = PackedStringArray()
-	for id: StringName in _boss_kits_picked:
-		names.append(Roster.boss_kits()[Roster.boss_index(id)].display_name)
-	return " and ".join(names)
+func get_boss_by_id(id: StringName) -> BossBase:
+	for boss: BossBase in _bosses:
+		if is_instance_valid(boss) and not boss.is_queued_for_deletion() and boss.get_kit().boss_id == id:
+			return boss
+	return null
 
 
-func _post_bounty() -> void:
-	var picked: Array[StringName] = _boss_kits_picked.duplicate()
-	if picked.is_empty():
-		var pool: Array[StringName] = []
-		for kit: BossKitResource in Roster.boss_kits():
-			if Roster.is_core_boss(kit.boss_id):
-				pool.append(kit.boss_id)
-		pool.shuffle()
-		if pool.has(_bounty):
-			pool.erase(_bounty)
-			pool.push_front(_bounty)
-		picked = pool.slice(0, 2 if _mutators.has(GameTypes.MutatorId.DOUBLE_FEATURE) else 1)
-	_rpc_bounty.rpc(picked)
+## Host: the boss that fell reports itself, so two bosses at once can never swap their credit.
+func on_boss_beaten(boss: BossBase) -> void:
+	var id: StringName = boss.get_kit().boss_id
+	if not NetProtocol.is_server_authority() or not rules.mark_beaten(id):
+		return
+	_rpc_ledger.rpc(rules.beaten)
+	var tool_id: String = _tool_for_boss(id)
+	if not tool_id.is_empty():
+		_rpc_boss_tool.rpc(tool_id, boss.get_display_name())
+	restore_stability(GameConfig.num("survival.boss_kill_stability", 20.0), "boss")
+	var net: NetManager = _net()
+	if net != null:
+		net.add_aether(int(round(GameConfig.num("survival.boss_kill_aether", 350.0) * get_contract_multiplier())))
+	_last_threat_kill_s = rules.elapsed_s
+	if is_won():
+		_running = _sandbox
+	elif rules.unbeaten().is_empty():
+		Fx.ticker("Seven down. The %s stirs in its lair: challenge it to end this." % _boss_name(RunRules.FINAL_BOSS))
+	else:
+		Fx.ticker("%s is beaten. %d more before the last lair opens." % [boss.get_display_name(), rules.unbeaten().size()])
 
 
 @rpc("authority", "call_local", "reliable")
-func _rpc_bounty(picked: Array[StringName]) -> void:
-	_boss_kits_picked = picked
+func _rpc_ledger(ids: Array[StringName]) -> void:
+	rules.beaten = ids.duplicate()
 
 
-func _on_boss_collapsed(_at: Vector3, _ascended: bool) -> void:
-	if NetProtocol.is_server_authority():
-		var latest: BossBase = get_newest_boss()
-		if latest != null and latest.get_kit() != null:
-			var bid: StringName = latest.get_kit().boss_id
-			_bosses_slain_ids[bid] = true
-			var tool_id: String = _tool_for_boss(bid)
-			if not tool_id.is_empty():
-				_rpc_boss_tool.rpc(tool_id, latest.get_display_name())
-		restore_stability(GameConfig.num("survival.boss_kill_stability", 20.0), "boss")
-		var net: NetManager = _net()
-		if net != null:
-			var aether_gain: int = int(round(GameConfig.num("survival.boss_kill_aether", 350.0) * get_contract_multiplier()))
-			net.add_aether(aether_gain)
-		_last_threat_kill_s = _elapsed
-	if are_bosses_down():
-		_running = _sandbox
-	elif NetProtocol.is_server_authority():
-		_call_second_boss()
+static func _boss_name(id: StringName) -> String:
+	return Roster.boss_kits()[Roster.boss_index(id)].display_name
 
 
 static func _tool_for_boss(boss_id: StringName) -> String:
@@ -295,50 +255,41 @@ static func _tool_for_boss(boss_id: StringName) -> String:
 	return ""
 
 
+## Tools earned so far, for heroes that join or come back later.
+func get_boss_tools() -> Array[String]:
+	var out: Array[String] = []
+	for id: StringName in rules.beaten:
+		if not _tool_for_boss(id).is_empty():
+			out.append(_tool_for_boss(id))
+	return out
+
+
 @rpc("authority", "call_local", "reliable")
 func _rpc_boss_tool(tool_id: String, boss_name: String) -> void:
 	for node: Node in get_tree().get_nodes_in_group("heroes"):
-		if node.has_method("get_combat"):
-			var c: Node = node.call("get_combat") as Node
-			if c != null and c.has_method("grant_boss_tool"):
-				c.call("grant_boss_tool", tool_id)
+		(node as PetrelHero).get_combat().grant_boss_tool(tool_id)
 	var label: String = {"storm_grapple": "Storm-Core Grapple (+35% melee lunge reach)", "prism_lens": "Prism Anti-Armor Lens (+35% plate break)", "titan_core": "Titan Core Overcharge (+25% reactor)"}.get(tool_id, tool_id)
 	Fx.ticker("%s defeated! Unlocked %s." % [boss_name, label])
 
 
 func get_marching_bosses() -> Array[BossBase]:
-	var out: Array[BossBase] = []
-	for boss: BossBase in _bosses:
-		if is_instance_valid(boss) and boss.is_marching_on_settlement():
-			out.append(boss)
-	return out
+	return _bosses.filter(func(b: BossBase) -> bool: return is_instance_valid(b) and b.is_marching_on_settlement())
 
 
-func are_core_bosses_down() -> bool:
-	for cid: StringName in Roster.CORE_BOSS_IDS:
-		if not _bosses_slain_ids.has(cid):
-			return false
-	return true
+# --- Neglect -------------------------------------------------------------------------------------
 
-
-## Double Feature: the second titan walks in when the first is half beaten, or falls.
-func _watch_double_feature() -> void:
-	if not _awakened or _bosses.size() >= _boss_kits_picked.size():
+## A quarter of an hour without a boss fight and one of them comes to the village by itself.
+func _watch_neglect() -> void:
+	if is_boss_alive() or not rules.is_neglect_due():
 		return
-	var first: BossBase = _bosses[0]
-	if first.get_hp() < first.get_max_hp() * GameConfig.num("mutators.DOUBLE_FEATURE.second_arrival_hp_ratio", 0.5):
-		_call_second_boss()
-
-
-func _call_second_boss() -> void:
-	if _second_due or _bosses.size() >= _boss_kits_picked.size():
-		return
-	_second_due = true
-	var at: Vector3 = _spawn_spot_for_boss()
-	at = Vector3(-at.x, at.y, -at.z) * 0.35
-	var world: WorldGenerator = _world()
-	at.y = world.get_terrain_height_at(at) if world != null else at.y
-	_rpc_awaken.rpc(_bosses.size(), at, is_maxed_run())
+	var pool: Array[StringName] = rules.unbeaten()
+	pool.shuffle()
+	var count: int = rules.neglect_count()
+	rules.quiet_s = 0.0
+	for id: StringName in pool.slice(0, count):
+		var boss: BossBase = _wake(id, get_lair_position(id), is_maxed_run(), GameConfig.num("mutators.DOUBLE_FEATURE.boss_hp_mult", 0.7) if count > 1 else 1.0)
+		boss.begin_settlement_march(Vector3.ZERO)
+		Fx.ticker("%s grew tired of waiting. It is walking to the village: cut it off!" % boss.get_display_name())
 
 
 ## All four biome catalysts, or four heralds down: the ascended ending.
@@ -368,47 +319,30 @@ func drain_stability(amount: float) -> void:
 	if not NetProtocol.is_server_authority():
 		_rpc_drain.rpc_id(1, amount)
 		return
-	if _running and not are_bosses_down():
-		set_stability(_stability - amount * (GameConfig.num("quick_test_pacing.stability_drain_mult", 3.0) if _quick else 1.0))
+	if _running and not is_won():
+		_change_stability(func() -> void: rules.drain(amount))
 
 
-## Restores stability with Pass 6 anti-spiral rules (<25% restores are 1.5x; pack kills capped at +0.25/min avg).
+## Returns what was really gained (see RunRules.restore).
 func restore_stability(amount: float, source: String = "generic") -> float:
-	if not NetProtocol.is_server_authority() or amount <= 0.0:
+	if not NetProtocol.is_server_authority():
 		return 0.0
-	var gain: float = amount
-	if _stability < GameConfig.num("survival.low_stability_threshold", 25.0):
-		gain *= GameConfig.num("survival.low_stability_restore_mult", 1.5)
-	if source == "pack":
-		var minutes: float = maxf(4.0, _elapsed / 60.0)
-		var cap_total: float = minutes * GameConfig.num("survival.pack_kill_max_per_min", 0.25)
-		gain = minf(gain, maxf(0.0, cap_total - _pack_stab_earned))
-		_pack_stab_earned += gain
-	if gain > 0.0:
-		set_stability(_stability + gain)
-	return gain
+	var gained: Array[float] = [0.0]
+	_change_stability(func() -> void: gained[0] = rules.restore(amount, source))
+	return gained[0]
 
 
-## Applies Pass 6 death cost: -6 solo / -3 full team, 15% stash (max 150), max once per 60 s (anti-spiral), 2x Brutality.
+## Death costs stability and part of the shared stash, at most once a minute.
 func report_hero_death(_peer_id: int) -> void:
 	if not NetProtocol.is_server_authority():
 		_rpc_report_death.rpc_id(1, _peer_id)
 		return
-	var cd: float = GameConfig.num("survival.death_cost_cooldown_s", 60.0)
-	if _elapsed - _last_death_cost_s < cd and _last_death_cost_s >= 0.0:
-		return
-	_last_death_cost_s = _elapsed
 	var net: NetManager = _net()
-	var players: int = clampi(net.get_peer_count() if net != null else 1, 1, 5)
-	var solo_cost: float = GameConfig.num("survival.death_stability_solo", 6.0)
-	var team_cost: float = GameConfig.num("survival.death_stability_full_team", 3.0)
-	var stab_loss: float = lerpf(solo_cost, team_cost, float(players - 1) / 4.0)
-	var mult: float = 2.0 if _mutators.has(GameTypes.MutatorId.IRONMAN_BRUTALITY) else 1.0
-	set_stability(_stability - stab_loss * mult)
-	if net != null:
-		var pct: float = GameConfig.num("survival.death_stash_loss_pct", 0.15)
-		var cap: int = int(GameConfig.num("survival.death_stash_loss_cap", 150.0) * mult)
-		var loss: int = mini(cap, int(round(float(net.get_shared_aether()) * pct * mult)))
+	var players: int = net.get_peer_count() if net != null else 1
+	var share: Array[float] = [0.0]
+	_change_stability(func() -> void: share[0] = rules.on_death(players))
+	if net != null and share[0] > 0.0:
+		var loss: int = mini(rules.death_stash_cap(), int(round(net.get_shared_aether() * share[0])))
 		if loss > 0:
 			net.spend_aether(loss)
 
@@ -429,40 +363,12 @@ func on_outpost_reclaimed(outpost_id: String, respawn_pos: Vector3) -> void:
 		if net != null:
 			var gain: int = int(round(GameConfig.num("survival.outpost_reclaim_aether", 120.0) * get_contract_multiplier()))
 			net.add_aether(gain)
-		_last_threat_kill_s = _elapsed
-
-
-func _drain_rate_per_min() -> float:
-	var mins: float = _elapsed / 60.0
-	if mins < GameConfig.num("survival.drain_tier1_end_min", 40.0):
-		return GameConfig.num("survival.drain_tier1_per_min", 0.5)
-	if mins < GameConfig.num("survival.drain_tier2_end_min", 80.0):
-		return GameConfig.num("survival.drain_tier2_per_min", 1.0)
-	return GameConfig.num("survival.drain_tier3_per_min", 1.5)
-
-
-func _update_beast_stage() -> void:
-	var hyst: float = GameConfig.num("survival.stage_recovery_hysteresis", 15.0)
-	var before: int = _beast_stage
-	if _stability <= 25.0:
-		_beast_stage = 3
-	elif _stability <= 50.0:
-		if _beast_stage < 2:
-			_beast_stage = 2
-		elif _beast_stage == 3 and _stability > 25.0 + hyst:
-			_beast_stage = 2
-	else:
-		if _beast_stage == 3 and _stability > 25.0 + hyst:
-			_beast_stage = 2
-		if _beast_stage == 2 and _stability > 50.0 + hyst:
-			_beast_stage = 1
-	if _beast_stage != before:
-		_rpc_beast_stage.rpc(_beast_stage)
+		_last_threat_kill_s = rules.elapsed_s
 
 
 @rpc("authority", "call_local", "reliable")
 func _rpc_beast_stage(stage: int) -> void:
-	_beast_stage = stage
+	rules.beast_stage = stage
 	for id: int in _enemies:
 		if is_instance_valid(_enemies[id]) and _enemies[id].has_method("set_beast_stage"):
 			_enemies[id].call("set_beast_stage", stage)
@@ -479,27 +385,34 @@ func set_stability(pct: float) -> void:
 
 
 func _apply_stability(pct: float, fresh: bool) -> void:
-	var before: float = _stability
-	_stability = clampf(pct, 0.0, 100.0)
-	var tier: int = _tier_for(_stability)
-	if fresh or tier != _tier or absf(before - _stability) >= 0.01:
-		_rpc_stability.rpc(_stability, tier)
-	_update_beast_stage()
+	_change_stability(func() -> void: rules.set_stability(pct), fresh)
+
+
+## Lets the rules change stability, then tells every peer and sets off whatever the change crossed.
+func _change_stability(change: Callable, fresh: bool = false) -> void:
+	var before: float = rules.stability
+	var stage: int = rules.beast_stage
+	change.call()
+	var tier: int = _tier_for(rules.stability)
+	if fresh or tier != _tier or absf(_sent_stability - rules.stability) >= 0.05:
+		_sent_stability = rules.stability
+		_rpc_stability.rpc(rules.stability, tier)
+	if fresh or rules.beast_stage != stage:
+		_rpc_beast_stage.rpc(rules.beast_stage)
 	if fresh:
 		return
 	for trigger: float in GameConfig.list("stability_and_director.herald_triggers"):
-		if _stability <= trigger and before > trigger and not _heralds_called.has(trigger):
+		if rules.stability <= trigger and before > trigger and not _heralds_called.has(trigger):
 			_heralds_called[trigger] = true
 			_call_herald(trigger >= 50.0)
-	# Pass 6: Bosses appear ONLY when challenged at their lair. At 0%, Cataclysm & raids begin instead.
-	if _stability <= 0.0 and before > 0.0:
+	if rules.stability <= 0.0 and before > 0.0:
 		Fx.ticker("CATACLYSM: stability hit 0%! Raids are marching on the village!")
 		_send_breachers()
 
 
 @rpc("authority", "call_local", "reliable")
 func _rpc_stability(pct: float, tier: int) -> void:
-	_stability = pct
+	rules.stability = pct
 	_tier = tier
 	GameEvents.stability_changed.emit(pct, tier)
 
@@ -521,97 +434,111 @@ func _boss_root() -> Node:
 	return root if root != null else get_parent()
 
 
-func _spawn_spot_for_boss() -> Vector3:
+## Where this boss sleeps. The host never takes a position from a client.
+func get_lair_position(id: StringName) -> Vector3:
 	var world: WorldGenerator = _world()
-	var angle: float = 0.9
-	var at: Vector3 = Vector3(cos(angle), 0, sin(angle)) * 670.0
-	if world != null and world.is_generated():
-		for i: int in 16:
-			var a: float = angle + i * TAU / 16.0
-			var spot: Vector3 = Vector3(cos(a), 0, sin(a)) * 670.0
-			spot.y = world.get_terrain_height_at(spot)
-			if spot.y > 6.0:
-				return spot
-		at.y = world.get_terrain_height_at(at)
-	return at
-
-
-func _place_boss(slot: int, at: Vector3, override_id: StringName = &"") -> BossBase:
-	_bosses = _bosses.filter(func(b: BossBase) -> bool: return is_instance_valid(b) and not b.is_queued_for_deletion())
-	if override_id == &"" and slot < _bosses.size() and is_instance_valid(_bosses[slot]):
-		return _bosses[slot]
-	var kits: Array[BossKitResource] = Roster.boss_kits()
-	var wanted_id: StringName = override_id if override_id != &"" else (_boss_kits_picked[slot] if slot < _boss_kits_picked.size() else &"")
-	var kit: BossKitResource = kits[Roster.boss_index(wanted_id) if wanted_id != &"" else 0]
-	var boss: BossBase = (load(kit.boss_scene_path) as PackedScene).instantiate() as BossBase
-	boss.name = "Boss_%d" % _bosses.size()
-	boss.slot = slot
-	if _boss_kits_picked.size() > 1:
-		boss.hp_mult = GameConfig.num("mutators.DOUBLE_FEATURE.boss_hp_mult", 0.7)
-	boss.position = at
-	_boss_root().add_child(boss)
-	_bosses.append(boss)
-	return boss
+	if world != null:
+		for lair: Dictionary in world.get_lairs():
+			if lair["id"] == id:
+				return lair["pos"]
+	return Vector3(0, 0, 120)
 
 
 func clear_bosses() -> void:
 	for boss: BossBase in _bosses:
 		if is_instance_valid(boss):
-			if boss.get_parent() != null:
-				boss.get_parent().remove_child(boss)
-			boss.queue_free()
+			_drop_boss(boss)
 	_bosses.clear()
-	_second_due = false
-	_awakened = false
-	if _bounty != &"":
-		_boss_kits_picked = [_bounty]
 
 
-## Challenge a boss at its lair (Pass 9): bosses appear ONLY when challenged!
-func request_challenge_lair(boss_id: StringName, at: Vector3) -> void:
+func _drop_boss(boss: BossBase) -> void:
+	if boss.get_parent() != null:
+		boss.get_parent().remove_child(boss)
+	boss.queue_free()
+
+
+## F at a lair. The host checks the rules and stands the boss in its own lair.
+func request_challenge_lair(boss_id: StringName) -> void:
 	if NetProtocol.is_server_authority():
-		challenge_lair(boss_id, at)
+		_answer_challenge(_net().get_local_peer_id(), boss_id)
 	else:
-		_rpc_request_challenge.rpc_id(1, boss_id, at)
+		_rpc_request_challenge.rpc_id(1, boss_id)
 
 
 @rpc("any_peer", "call_remote", "reliable")
-func _rpc_request_challenge(boss_id: StringName, at: Vector3) -> void:
+func _rpc_request_challenge(boss_id: StringName) -> void:
 	if NetProtocol.is_server_authority():
-		challenge_lair(boss_id, at)
+		_answer_challenge(multiplayer.get_remote_sender_id(), boss_id)
 
 
-func challenge_lair(boss_id: StringName, at: Vector3) -> BossBase:
-	if not NetProtocol.is_server_authority():
+func _answer_challenge(peer_id: int, boss_id: StringName) -> void:
+	var hero: Node3D = _net().get_hero(peer_id) if _net() != null else null
+	if hero == null or hero.global_position.distance_to(get_lair_position(boss_id)) > GameConfig.num("survival.challenge_reach_m", 40.0):
+		return
+	if challenge_lair(boss_id) == null:
+		Fx.ticker("The last lair is sealed until the other seven have fallen." if rules.is_locked(boss_id) else "That lair is empty.")
+
+
+## Host. Returns null when this boss is beaten, locked or not on the roster.
+func challenge_lair(boss_id: StringName) -> BossBase:
+	if not NetProtocol.is_server_authority() or not Roster.has_boss(boss_id) or rules.is_beaten(boss_id) or rules.is_locked(boss_id):
 		return null
-	for b: BossBase in _bosses:
-		if is_instance_valid(b) and not b.is_down() and b.get_kit() != null and b.get_kit().boss_id == boss_id:
-			return b
-	var world: WorldGenerator = _world()
-	var spot: Vector3 = at
-	if world != null and world.is_generated():
-		spot.y = world.get_terrain_height_at(spot)
-	var new_slot: int = _bosses.size()
-	_rpc_awaken.rpc(new_slot, spot, is_maxed_run(), boss_id)
-	var spawned: BossBase = get_newest_boss()
-	if spawned != null:
-		spawned.set_home_lair(spot)
-		Fx.ticker("Lair challenged: %s awakens!" % spawned.get_display_name())
-	return spawned
+	var up: BossBase = get_boss_by_id(boss_id)
+	if up != null:
+		return up
+	rules.quiet_s = 0.0
+	# The finale always comes ascended: by then the team has seven bosses' worth of upgrades.
+	var boss: BossBase = _wake(boss_id, get_lair_position(boss_id), boss_id == RunRules.FINAL_BOSS or is_maxed_run(), 1.0)
+	Fx.ticker("Lair challenged: %s awakens!" % boss.get_display_name())
+	return boss
 
 
-## Test world and smoke test: clears any titan and brings this one in at `at`.
+## Test world and smoke test: clears any titan and brings this one in at `at`, whatever the ledger says.
 func summon_boss(id: StringName, at: Vector3, ascended: bool = false) -> BossBase:
-	for boss: BossBase in _bosses:
-		if is_instance_valid(boss):
-			boss.get_parent().remove_child(boss)
-			boss.queue_free()
-	_bosses.clear()
-	_boss_kits_picked = [id]
-	_second_due = false
-	_awakened = true
-	_rpc_awaken.rpc(0, at, ascended)
-	return get_newest_boss()
+	clear_bosses()
+	return _wake(id, at, ascended, 1.0)
+
+
+func _wake(id: StringName, at: Vector3, ascended: bool, hp_mult: float) -> BossBase:
+	_rpc_awaken.rpc(id, at, ascended, hp_mult, {})
+	return get_boss_by_id(id)
+
+
+## `state` is empty for a fresh arrival, or BossBase.get_join_state() for a peer that joins mid-fight.
+@rpc("authority", "call_local", "reliable")
+func _rpc_awaken(id: StringName, at: Vector3, ascended: bool, hp_mult: float, state: Dictionary) -> void:
+	_bosses = _bosses.filter(func(b: BossBase) -> bool: return is_instance_valid(b) and not b.is_queued_for_deletion())
+	var old: BossBase = get_boss_by_id(id)
+	if old != null:
+		_bosses.erase(old)
+		_drop_boss(old)
+	var index: int = Roster.boss_index(id)
+	var boss: BossBase = (load(Roster.boss_kits()[index].boss_scene_path) as PackedScene).instantiate() as BossBase
+	boss.name = "Boss_%s" % id
+	boss.slot = index
+	boss.hp_mult = hp_mult
+	boss.position = at
+	_boss_root().add_child(boss)
+	boss.set_home_lair(get_lair_position(id) if state.is_empty() and not _sandbox else at)
+	_bosses.append(boss)
+	if state.is_empty():
+		boss.awaken(ascended)
+	else:
+		boss.join_in_progress(ascended, state)
+
+
+## Host: a boss that walked home with nobody in sight lies down again, at full strength for the next challenge.
+func put_boss_to_sleep(boss: BossBase) -> void:
+	Fx.ticker("%s went back to sleep in its lair." % boss.get_display_name())
+	_rpc_sleep.rpc(boss.get_kit().boss_id)
+
+
+@rpc("authority", "call_local", "reliable")
+func _rpc_sleep(id: StringName) -> void:
+	var boss: BossBase = get_boss_by_id(id)
+	if boss != null:
+		_bosses.erase(boss)
+		_drop_boss(boss)
 
 
 func clear_enemies() -> void:
@@ -619,48 +546,32 @@ func clear_enemies() -> void:
 		_rpc_despawn.rpc(id)
 
 
-func spawn_early_rising_colossus() -> void:
-	if get_boss() == null and NetProtocol.is_server_authority():
-		_rpc_early_rise.rpc(_spawn_spot_for_boss())
-
-
-@rpc("authority", "call_local", "reliable")
-func _rpc_early_rise(at: Vector3) -> void:
-	_place_boss(0, at).begin_early_rise()
-
-
-@rpc("authority", "call_local", "reliable")
-func _rpc_awaken(slot: int, at: Vector3, ascended: bool, override_id: StringName = &"") -> void:
-	_awakened = true
-	_place_boss(slot, at, override_id).awaken(ascended)
-
-
 # --- Frame ---------------------------------------------------------------------------------------
 
 func _physics_process(delta: float) -> void:
 	if not _running:
 		return
-	_elapsed += delta
 	_clock_emit += delta
 	if _clock_emit >= 0.25:
 		_clock_emit = 0.0
-		GameEvents.run_clock_updated.emit(_elapsed, maxf(0.0, get_run_duration_s() - _elapsed))
+		GameEvents.run_clock_updated.emit(rules.elapsed_s, maxf(0.0, get_run_duration_s() - rules.elapsed_s))
 	_slope_clock += delta
 	if _slope_clock >= 15.0:
 		_slope_clock = 0.0
-		_slope.append(_stability)
+		_slope.append(rules.stability)
 	if not NetProtocol.is_server_authority():
+		rules.elapsed_s += delta
 		return
 	if _sandbox:
+		rules.elapsed_s += delta
 		_check_beams()
 		return
-	# Pass 6: Stability keeps draining while bosses are unbeaten; no timed early rise or auto-boss at 0%.
-	if not are_bosses_down():
-		drain_stability((_drain_rate_per_min() / 60.0) * delta)
-	if _elapsed >= get_run_duration_s() and not are_bosses_down():
+	_change_stability(func() -> void: rules.tick(delta, is_boss_alive()))
+	if rules.is_time_up():
 		_running = false
-		GameEvents.run_completed.emit(false, {"reason": "time_cap_expired"})
+		NetProtocol.end_run.rpc("time_cap_expired")
 		return
+	_watch_neglect()
 	_spawn_clock += delta
 	if _spawn_clock >= SPAWN_INTERVAL_S:
 		_spawn_clock = 0.0
@@ -670,7 +581,6 @@ func _physics_process(delta: float) -> void:
 	_run_raids(delta)
 	_run_dwarf_mining(delta)
 	_check_beams()
-	_watch_double_feature()
 	_sync_clock += delta
 	if _sync_clock >= SYNC_S:
 		_sync_clock = 0.0
@@ -696,7 +606,7 @@ func _populate() -> void:
 		var enemy: EnemyBase = _enemies[id] as EnemyBase if is_instance_valid(_enemies[id]) else null
 		if enemy == null:
 			_enemies.erase(id)
-		elif not enemy.is_elite() and Fx.nearest(get_tree(), &"heroes", enemy.global_position, DESPAWN_M) == null and enemy.get_gimmick() != GameTypes.EnemyGimmickType.SIEGE_BREACHER:
+		elif not enemy.is_elite() and Fx.nearest(get_tree(), &"heroes", enemy.global_position, DESPAWN_M) == null and enemy.get_gimmick() != GameTypes.EnemyGimmickType.SIEGE_BREACHER and not enemy.raiding:
 			_rpc_despawn.rpc(id)
 	var heroes: Array[Node3D] = _heroes()
 	var world: WorldGenerator = _world()
@@ -720,7 +630,7 @@ func _populate() -> void:
 			if signature == GameTypes.EnemyGimmickType.RIFT_LEECH_JUGGERNAUT and randf() < 0.6:
 				special = false
 			if not special and randf() < 0.7:
-				spawn_beast(spot, biome, EnemyBase.pick_beast_species(biome, _next_id + i), _beast_stage)
+				spawn_beast(spot, biome, EnemyBase.pick_beast_species(biome, _next_id + i), rules.beast_stage)
 			else:
 				spawn_enemy(spot, biome, signature if special else STANDARD)
 		return
@@ -729,7 +639,7 @@ func _populate() -> void:
 ## Host only. Spawns a mutated quadruped beast with 3-stage evolution & animal dismemberment.
 func spawn_beast(at: Vector3, biome: int, species: String = "", stage: int = -1, elite: bool = false) -> EnemyBase:
 	var use_species: String = species if not species.is_empty() else EnemyBase.pick_beast_species(biome, _next_id)
-	var use_stage: int = _beast_stage if stage < 1 else clampi(stage, 1, 3)
+	var use_stage: int = rules.beast_stage if stage < 1 else clampi(stage, 1, 3)
 	return spawn_enemy(at, biome, STANDARD, elite, 1.0, use_species, use_stage)
 
 
@@ -799,21 +709,36 @@ func _rpc_motion(ids: PackedInt32Array, spots: PackedVector3Array, yaws: PackedF
 			(_enemies[ids[i]] as EnemyBase).apply_remote(spots[i], yaws[i])
 
 
-func _on_peer_connected(peer_id: int) -> void:
+## Everything a peer that joins mid-run needs from the director.
+func sync_peer(peer_id: int) -> void:
 	if not NetProtocol.is_server_authority() or not _running:
 		return
+	_rpc_rules.rpc_id(peer_id, rules.to_dict())
+	get_tree().call_group("late_sync", "sync_peer", peer_id)
 	for id: int in _enemies:
 		var enemy: EnemyBase = _enemies[id] as EnemyBase if is_instance_valid(_enemies[id]) else null
 		if enemy != null:
 			_rpc_spawn.rpc_id(peer_id, id, enemy.global_position, enemy.get_biome(), enemy.get_gimmick(), enemy.is_elite(), 1.0, enemy.is_charged(), enemy.get_beast_species(), enemy.get_beast_stage())
-	_rpc_stability.rpc_id(peer_id, _stability, _tier)
-	_rpc_beast_stage.rpc_id(peer_id, _beast_stage)
-	_rpc_bounty.rpc_id(peer_id, _boss_kits_picked)
+	for boss: BossBase in _bosses:
+		if is_instance_valid(boss) and boss.is_fighting():
+			_rpc_awaken.rpc_id(peer_id, boss.get_kit().boss_id, boss.global_position, boss.is_ascended(), boss.hp_mult, boss.get_join_state())
+	if _weather != GameTypes.RiftWeatherType.CLEAR:
+		_rpc_weather.rpc_id(peer_id, _weather, _weather_left)
+	if _mission >= 0:
+		_rpc_mission.rpc_id(peer_id, _mission, _mission_at)
+
+
+@rpc("authority", "call_remote", "reliable")
+func _rpc_rules(data: Dictionary) -> void:
+	rules.from_dict(data)
+	_quick = rules.quick
+	_rpc_stability(rules.stability, _tier_for(rules.stability))
+	_rpc_beast_stage(rules.beast_stage)
 
 
 func on_enemy_died(enemy: EnemyBase, _source: int, tag: String) -> void:
 	_enemies.erase(enemy.net_id)
-	_last_threat_kill_s = _elapsed
+	_last_threat_kill_s = rules.elapsed_s
 	var net: NetManager = _net()
 	if net != null:
 		net.on_enemy_killed(tag)
@@ -829,10 +754,7 @@ func on_enemy_died(enemy: EnemyBase, _source: int, tag: String) -> void:
 		if enemy.has_meta("herald"):
 			_herald_slain(enemy)
 	else:
-		_pack_kill_counter += 1
-		if _pack_kill_counter >= 3:
-			_pack_kill_counter = 0
-			restore_stability(GameConfig.num("survival.pack_kill_stability", 1.0), "pack")
+		_change_stability(func() -> void: rules.on_pack_kill())
 	if enemy.has_meta("mission_foe"):
 		_mission_foes -= 1
 
@@ -913,7 +835,7 @@ func _run_weather(delta: float) -> void:
 		if _bolt_clock >= GameConfig.num("stability_and_director.weather_effects.ARCANE_LIGHTNING_STORM.bolt_interval_s", 5.0):
 			_bolt_clock = 0.0
 			_strike_bolt()
-	if _tier == GameTypes.StabilityTier.RIFT_STORM and not _awakened:
+	if _tier == GameTypes.StabilityTier.RIFT_STORM and not is_boss_alive():
 		_hunter_clock += delta
 		if _hunter_clock >= GameConfig.num("stability_and_director.tier_effects.RIFT_STORM.void_hunter_interval_s", 30.0):
 			_hunter_clock = 0.0
@@ -990,7 +912,7 @@ func _run_dwarf_mining(delta: float) -> void:
 		if node.has_method("is_reclaimed") and bool(node.call("is_reclaimed")):
 			reclaimed += 1
 	var gain: float = GameConfig.num("dwarves.base_aether_per_tick", 6.0) + float(reclaimed) * GameConfig.num("dwarves.outpost_bonus_per_tick", 4.0)
-	if _stability < 50.0:
+	if rules.stability < 50.0:
 		gain *= GameConfig.num("dwarves.low_stability_mult", 0.5)
 	var net: NetManager = _net()
 	if net != null and gain >= 1.0:
@@ -1006,8 +928,8 @@ func _run_raids(delta: float) -> void:
 		return
 	# Pass 8: No threat beaten for 5 minutes -> raid nearest standing outpost with 90 s map warning.
 	var no_kill_s: float = GameConfig.num("dwarves.raid_no_kill_s", 300.0) / (3.0 if _quick else 1.0)
-	if _elapsed - _last_threat_kill_s >= no_kill_s and not _active_raid:
-		_last_threat_kill_s = _elapsed
+	if rules.elapsed_s - _last_threat_kill_s >= no_kill_s and not _active_raid:
+		_last_threat_kill_s = rules.elapsed_s
 		var target_spot: Vector3 = _pick_raid_target()
 		if target_spot != Vector3.INF:
 			_raid_target_pos = target_spot
@@ -1058,7 +980,7 @@ func _pick_raid_target() -> Vector3:
 	if best != Vector3.INF:
 		return best
 	var min_s: float = GameConfig.num("dwarves.village_raid_min_elapsed_s", 1800.0) / (6.0 if _quick else 1.0)
-	if _elapsed >= min_s or _stability <= 0.0:
+	if rules.elapsed_s >= min_s or rules.stability <= 0.0:
 		return Vector3.ZERO
 	return Vector3.INF
 
@@ -1071,9 +993,12 @@ func _launch_raid_at(at: Vector3) -> void:
 		biome = GameTypes.BiomeType.SUNLIT_WILDS
 	for i: int in 4:
 		var offset: Vector3 = Vector3(cos(i * TAU / 4.0), 0.0, sin(i * TAU / 4.0)) * 32.0
-		spawn_beast(at + offset, biome, EnemyBase.pick_beast_species(biome, _next_id + i), _beast_stage, i == 0)
-	get_tree().create_timer(45.0).timeout.connect(func() -> void:
+		spawn_beast(at + offset, biome, EnemyBase.pick_beast_species(biome, _next_id + i), rules.beast_stage, i == 0).raiding = true
+	get_tree().create_timer(GameConfig.num("dwarves.raid_duration_s", 75.0)).timeout.connect(func() -> void:
 		_active_raid = false
+		for enemy: Variant in _enemies.values():
+			if is_instance_valid(enemy):
+				(enemy as EnemyBase).raiding = false
 		_rpc_raid_warning.rpc(false, Vector3.ZERO)
 		get_tree().call_group("dwarves", "set_raid_alert", false))
 
@@ -1105,7 +1030,7 @@ func _run_missions(delta: float) -> void:
 	_meteor_clock += delta
 	if _mission < 0:
 		_mission_next -= delta
-		if _awakened:
+		if is_boss_alive():
 			return
 		if _meteor_clock >= _meteor_due:
 			_roll_meteor()
@@ -1232,7 +1157,7 @@ func _end_mission(won: bool) -> void:
 	_rpc_mission_over.rpc(won)
 	_mission_next = randf_range(75.0, 120.0) / (2.0 if _quick else 1.0)
 	if won:
-		set_stability(_stability + GameConfig.num("stability_and_director.spire_restore_amount", 15.0) * (1.0 if type == GameTypes.MissionType.AETHER_SIPHON_SPIRE else 0.4))
+		set_stability(rules.stability + GameConfig.num("stability_and_director.spire_restore_amount", 15.0) * (1.0 if type == GameTypes.MissionType.AETHER_SIPHON_SPIRE else 0.4))
 		var net: NetManager = _net()
 		if net != null:
 			net.add_aether(int(MISSION_AETHER[type] * EnemyBase._player_scaling("aether_gain")))
@@ -1298,12 +1223,12 @@ func _on_telemetry(_peer: int, _hp: float, _mhp: float, _e: float, _h: float, _s
 
 
 func _on_wall_splat(_name: String, at: Vector3, _normal: Vector3, _speed: float) -> void:
-	_splats = _splats.filter(func(s: Dictionary) -> bool: return _elapsed - float(s["t"]) < 5.0)
+	_splats = _splats.filter(func(s: Dictionary) -> bool: return rules.elapsed_s - float(s["t"]) < 5.0)
 	for s: Dictionary in _splats:
 		if (s["at"] as Vector3).distance_to(at) < 15.0:
 			_multi_splats += 1
 			break
-	_splats.append({"t": _elapsed, "at": at})
+	_splats.append({"t": rules.elapsed_s, "at": at})
 
 
 func _on_friendly_launch(_culprit: int, _victim: int, _distance: float, _speed: float) -> void:
@@ -1313,18 +1238,18 @@ func _on_friendly_launch(_culprit: int, _victim: int, _distance: float, _speed: 
 
 func record_spike(tag: String) -> void:
 	if not _spikes.is_empty():
-		_gaps.append(_elapsed - float(_spikes[-1]["elapsed_s"]))
-	_spikes.append({"tag": tag, "elapsed_s": _elapsed})
-	GameEvents.telemetry_spike_logged.emit(tag, _elapsed)
+		_gaps.append(rules.elapsed_s - float(_spikes[-1]["elapsed_s"]))
+	_spikes.append({"tag": tag, "elapsed_s": rules.elapsed_s})
+	GameEvents.telemetry_spike_logged.emit(tag, rules.elapsed_s)
 
 
 func get_spectacle_trace() -> Dictionary:
 	return {
 		"quick_test": _quick,
-		"elapsed_s": _elapsed,
-		"final_stability": _stability,
+		"elapsed_s": rules.elapsed_s,
+		"final_stability": rules.stability,
 		"spikes": _spikes.duplicate(true),
-		"spikes_per_minute": _spikes.size() / maxf(1.0, _elapsed / 60.0),
+		"spikes_per_minute": _spikes.size() / maxf(1.0, rules.elapsed_s / 60.0),
 		"seconds_between_spectacle_spikes": _gaps.duplicate(),
 		"flight_vs_ground_uptime_ratio": float(_flight_frames) / maxf(1.0, _frames),
 		"multi_mob_wall_splat_count": _multi_splats,

@@ -14,6 +14,7 @@ func _ready() -> void:
 	collision_layer = 2
 	collision_mask = 0
 	add_to_group("compound_core")
+	add_to_group("late_sync")
 	set_meta("player_built", true)
 	add_to_group("damageable")
 	_max_hp = GameConfig.num("building.compound_core_max_hp", 1500.0)
@@ -44,6 +45,11 @@ func get_max_hp() -> float:
 
 func is_destroyed() -> bool:
 	return _destroyed
+
+
+func sync_peer(peer_id: int) -> void:
+	if _hp < _max_hp:
+		_rpc_hp.rpc_id(peer_id, _hp)
 
 
 func apply_damage(payload: Dictionary) -> void:

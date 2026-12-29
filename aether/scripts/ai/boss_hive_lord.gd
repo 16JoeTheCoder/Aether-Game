@@ -64,7 +64,7 @@ func _set_heat(value: float) -> void:
 
 func _build_extras() -> void:
 	collision_mask = 0
-	_cooldowns = {"brood": 6.0, "sweep": 3.0, "shards": 4.0, "blink": 8.0, "lattice": 6.0, "wells": 5.0, "rings": 8.0, "missiles": 5.5, "swat": 4.5}
+	_cooldowns = {"brood": 6.0, "sweep": 3.0, "shards": 4.0, "rush": 8.0, "lattice": 6.0, "wells": 5.0, "rings": 8.0, "missiles": 5.5, "swat": 4.5}
 	for i: int in SEALS.size():
 		var seal: Node3D = _mount(SEALS[i], "glowing_armor_plate")
 		seal.name = "Plate_%d" % i
@@ -104,8 +104,8 @@ func _footfall() -> void:
 
 
 ## The hitbox floats with the body, so gravity must not pull the feet to the ground: the terrain height does that.
-func _march(delta: float) -> void:
-	super(delta)
+func _walk(flat: Vector3, delta: float) -> void:
+	super(flat, delta)
 	_stand()
 
 
@@ -121,8 +121,8 @@ func _stand() -> void:
 func _process(delta: float) -> void:
 	super(delta)
 	var grow: float = _scale * kit.model_factor
-	var afloat: bool = not is_crashed() and _phase != GameTypes.BossPhase.COLLAPSE_MONUMENT and _phase != GameTypes.BossPhase.EARLY_RISING and _phase != GameTypes.BossPhase.SKY_TEAR_INTRO and _phase != GameTypes.BossPhase.DORMANT
-	if _phase != GameTypes.BossPhase.EARLY_RISING and _phase != GameTypes.BossPhase.SKY_TEAR_INTRO:
+	var afloat: bool = not is_crashed() and _phase != GameTypes.BossPhase.COLLAPSE_MONUMENT and _phase != GameTypes.BossPhase.SKY_TEAR_INTRO and _phase != GameTypes.BossPhase.DORMANT
+	if _phase != GameTypes.BossPhase.SKY_TEAR_INTRO:
 		_lift = move_toward(_lift, _num("hover_height_m", 3.5) if afloat else 0.0, delta * (4.0 if afloat else 26.0))
 		_model.position.y = _lift + (sin(_clock * 1.6) * 0.5 if afloat and _lift > 1.0 else 0.0)
 		_shape.position.y = 0.875 * grow + _lift
@@ -187,8 +187,7 @@ func _choose_attack() -> void:
 	if _ready_for("brood", 26.0):
 		_rpc_attack.rpc("brood", global_position)
 	elif hero == null:
-		if global_position.length() < 24.0 and _ready_for("sweep", 6.0):
-			_rpc_attack.rpc("sweep", Vector3.ZERO)
+		pass
 	elif has_nearby_melee_lunge() and _ready_for("swat", 5.5):
 		_rpc_attack.rpc("swat", hero.global_position)
 	elif airborne and _ready_for("missiles", 8.5):
@@ -199,11 +198,10 @@ func _choose_attack() -> void:
 		_rpc_attack.rpc("wells", predict_target_pos(hero, 22.0))
 	elif prism and hero.global_position.distance_to(global_position) < 40.0 and _ready_for("lattice", 17.0):
 		_rpc_attack.rpc("lattice", global_position)
-	elif prism and hero.global_position.distance_to(global_position) > 26.0 and _ready_for("blink", 12.0):
+	elif prism and hero.global_position.distance_to(global_position) > 26.0 and _ready_for("rush", 12.0):
 		var side: Vector3 = (global_position - hero.global_position) * Vector3(1, 0, 1)
 		var spot: Vector3 = hero.global_position + side.normalized().rotated(Vector3.UP, randf_range(-0.8, 0.8)) * 14.0
-		spot.y = _height_at(spot)
-		_rpc_attack.rpc("blink", spot)
+		_rpc_attack.rpc("rush", _reachable(spot, 70.0, true))
 	elif hero.global_position.distance_to(global_position) < 15.0 and _ready_for("sweep", 5.5):
 		_rpc_attack.rpc("sweep", predict_target_pos(hero, 22.0))
 	elif _ready_for("shards", 6.0 if _ascended else 8.0):
@@ -252,17 +250,18 @@ func _perform(kind: String, at: Vector3) -> void:
 				var along: float = (i - 3) * 4.2
 				var side: float = 0.0 if i % 2 == 0 else (3.6 if i % 4 == 1 else -3.6)
 				_drop_shard(at + line * along + line.cross(Vector3.UP) * side, 0.9 + i * 0.09, kind)
-		"blink":
-			_busy = 1.5
+		"rush":
+			var seconds: float = maxf(0.45, _flat_distance(at) / 55.0)
+			_busy = 1.6 + seconds
 			_play("cast", 0.5, true)
 			Fx.pulse(get_parent(), Fx.center(self), 10.0, VIOLET, 0.6, true)
-			Fx.pulse(get_parent(), at + Vector3.UP * 0.5, 7.0, WARN, 0.9)
+			warn_ground(at, 8.0, 0.9 + seconds)
 			_later(0.9, kind, func() -> void:
-				global_position = at + Vector3.UP * 0.3
-				reset_physics_interpolation()
-				Fx.pulse(get_parent(), Fx.center(self), 12.0, ICE, 0.5, true)
-				VfxManager.sound("sonic_boom", at)
-				_strike(at, 8.0, 80.0, 30.0, "hive_blink"))
+				_play("sweep", 1.0 / seconds, true)
+				VfxManager.sound("sonic_boom", global_position)
+				_travel(kind, at, seconds, 0.0, func() -> void:
+					Fx.pulse(get_parent(), Fx.center(self), 12.0, ICE, 0.5, true)
+					_strike(at, 8.0, 80.0, 30.0, "hive_blink")))
 		"lattice":
 			_busy = 6.4
 			_play("channel", 0.6, true)

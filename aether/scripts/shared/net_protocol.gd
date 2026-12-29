@@ -138,6 +138,11 @@ func sync_player_visual_state(peer_id: int, state_dict: Dictionary) -> void:
 func start_victory_cutscene(colossus_pos: Vector3, squad_states: Array) -> void:
 	GameEvents.victory_cutscene_started.emit(colossus_pos, squad_states)
 
+## The host ends a lost run on every peer at once.
+@rpc("authority", "call_local", "reliable")
+func end_run(reason: String) -> void:
+	GameEvents.run_completed.emit(false, {"reason": reason})
+
 # --- v2.1 (POST_ZIP_DELTA): Tactical Overlord Mode & Wall of Shame ---
 
 signal rpc_overlord_action_received(peer_id: int, action: int, target_pos: Vector3, target_path: NodePath)

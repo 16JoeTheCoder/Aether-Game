@@ -78,6 +78,7 @@ func setup(p_asset_id: String, initial_state: String = "intact", p_max_hp: float
 func _ready() -> void:
 	add_to_group("damageable")
 	add_to_group("built_structure")
+	add_to_group("late_sync")
 	set_process(false)
 	_load_collapse_story()
 	_load_states()
@@ -156,6 +157,17 @@ func get_hp() -> float:
 
 func get_state_index() -> int:
 	return int(STATE_INDEX.get(current_state, 1))
+
+
+## Brings a peer that joins late up to date.
+func sync_peer(peer_id: int) -> void:
+	if current_state != "intact":
+		_rpc_join_state.rpc_id(peer_id, get_state_index())
+
+
+@rpc("authority", "call_remote", "reliable")
+func _rpc_join_state(state_index: int) -> void:
+	_apply_state(STATES[clampi(state_index, 0, STATES.size() - 1)], true)
 
 
 func apply_damage(payload: Dictionary) -> void:

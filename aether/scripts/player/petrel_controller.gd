@@ -707,7 +707,7 @@ func interact() -> void:
 			var lair: Node3D = _nearest_lair()
 			var director: RunDirector = get_tree().get_first_node_in_group("run_director") as RunDirector
 			if lair != null and director != null:
-				director.request_challenge_lair(StringName(str(lair.get_meta("boss_id", &"HIVE_LORD"))), lair.global_position)
+				director.request_challenge_lair(StringName(str(lair.get_meta("boss_id"))))
 		"shove":
 			_combat.shove()
 
@@ -739,7 +739,8 @@ func _interaction() -> Array[String]:
 		return ["terminal", "F: ship's locker"]
 	var lair: Node3D = _nearest_lair()
 	if lair != null:
-		return ["challenge_lair", "F: challenge %s" % str(lair.get_meta("boss_name", "Boss"))]
+		var locked: bool = (get_tree().get_first_node_in_group("run_director") as RunDirector).is_boss_locked(StringName(str(lair.get_meta("boss_id"))))
+		return ["", "Sealed: beat the other seven first"] if locked else ["challenge_lair", "F: challenge %s" % str(lair.get_meta("boss_name", "Boss"))]
 	if Fx.nearest(get_tree(), &"enemies", global_position, 3.2) != null:
 		return ["shove", "F: shove"]
 	return ["", ""]
@@ -752,13 +753,8 @@ func _nearest_lair() -> Node3D:
 		var lair: Node3D = node as Node3D
 		if lair != null and lair.global_position.distance_to(global_position) < 26.0:
 			var bid: StringName = StringName(str(lair.get_meta("boss_id", "")))
-			var awake: bool = false
-			for bnode: Node in get_tree().get_nodes_in_group("boss"):
-				var b: BossBase = bnode as BossBase
-				if b != null and not b.is_down() and b.get_kit() != null and b.get_kit().boss_id == bid:
-					awake = true
-					break
-			if not awake:
+			var director: RunDirector = get_tree().get_first_node_in_group("run_director") as RunDirector
+			if director.get_boss_by_id(bid) == null and not director.is_boss_beaten(bid):
 				return lair
 	return null
 

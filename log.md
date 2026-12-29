@@ -34,3 +34,10 @@
 - Extended `aether/tools/hitch.gd` with beast dismemberment & house collapse benchmarks.
 - Updated `PLAN.md`, `HANDOFF.md`, `decision.md`, `log.md`.
 - Running final full gate suite (`parse_check`, `smoke_test`, `survival_sim`, `check-catalog.mjs`, `assets/smoke-test.mjs`) before final commit & push.
+
+# Superpass log (branch `superpass`, tag `pre-superpass`)
+
+## Stage 1 — Run rules: done
+- `npm run check` now runs parse check, rules simulator and four smoke parts side by side, each with its own `user://` folder (about 40 s). A check that breaks off on a script error counts as failed.
+- Verdicts changed because the rule changed: 12c (7200 s -> 14400 s; bounty and early riser removed), 26 (3 lairs -> 8), 19 (new test-world keys), 27 (challenge uses the lair's own place). New: 36 boss ledger, 37 neglect and raids.
+- `survival_sim` plays the real `RunRules` with idle, good, average and poor teams, 20 seeds each: good wins 20/20 in 136 min, average 15/20 in 220 min, poor 0/20.

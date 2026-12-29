@@ -7,9 +7,11 @@ extends CanvasLayer
 const SEED: int = 1337
 const SKIES: Array[String] = ["golden", "fractured", "storm", "arcane", "cataclysm"]
 const HELP: String = """TEST WORLD   (0 hides this)
-F1  Petrel    F2  Tempest    F3  Skein
-F4  Ashen Colossus   F5  Hive-Lord   F6  Rift-Archon
+F1-F6  Petrel, Tempest, Skein, Ringwright, Rootcaller, Hexhand
+SHIFT+F1-F8  Colossus, Hive-Lord, Archon, Chieftain,
+             Imp Captain, Aegis, Dino Tyrant, Mech Overlord
 F7  Raider pack      F8  Next suit Mark
+H   Hitboxes on or off
 F9  Break a boss seal   SHIFT+F9  Next boss phase
 F10 All refits, full tank, +1000 aether
 F11 Next sky         F12 Clear enemies"""
@@ -77,18 +79,17 @@ func _unhandled_key_input(event: InputEvent) -> void:
 
 func run_command(key: int, shifted: bool = false) -> void:
 	var hero: PetrelHero = _hero()
+	if shifted and key >= KEY_F1 and key < KEY_F1 + Roster.boss_kits().size():
+		_director().summon_boss(Roster.boss_kits()[key - KEY_F1].boss_id, _ahead(60.0))
+		return
 	match key:
-		KEY_F1, KEY_F2, KEY_F3:
+		KEY_F1, KEY_F2, KEY_F3, KEY_F4, KEY_F5, KEY_F6:
 			var tier: int = hero.get_origin_tier()
 			_net().rpc("_rpc_hero_pick", key - KEY_F1)
 			await get_tree().create_timer(0.2).timeout
 			_hero().set_origin_tier(tier)
-		KEY_F4:
-			_director().summon_boss(&"ASHEN_COLOSSUS", _ahead(70.0))
-		KEY_F5:
-			_director().summon_boss(&"HIVE_LORD", _ahead(45.0))
-		KEY_F6:
-			_director().summon_boss(&"RIFT_ARCHON", _ahead(50.0))
+		KEY_H:
+			BossBase.set_debug_hitboxes(not BossBase.debug_hitboxes)
 		KEY_F7:
 			_pack += 1
 			for i: int in 6:
