@@ -592,7 +592,8 @@ func fire_repulsor() -> void:
 	_right_hand = not _right_hand
 	var animator: HeroRigAnimator = _hero.get_animator()
 	animator.kick(_right_hand)
-	animator.play_once("repulsor_aim_r" if _hero.is_on_floor() else "repulsor_dual_fire", 0.3)
+	animator.set_aim_target(_hero.get_aim_direction(), 0.35, 1 if _right_hand else -1)
+	_hero.broadcast_anim("repulsor_aim_r" if _hero.is_on_floor() else "repulsor_dual_fire", 0.3, true)
 	_hero.face_aim(0.6)
 	var palm: Vector3 = animator.get_socket("palm_r" if _right_hand else "palm_l").global_position
 	VfxManager.sound("repulsor", palm)
@@ -623,7 +624,8 @@ func cast_gravity_well() -> void:
 	add_heat(6.0)
 	_hero.face_aim(0.6)
 	var animator: HeroRigAnimator = _hero.get_animator()
-	animator.play_once("repulsor_dual_fire", 0.4)
+	animator.set_aim_target(_hero.get_aim_direction(), 0.45, 0)
+	_hero.broadcast_anim("repulsor_dual_fire", 0.4, true)
 	var at: Vector3 = _hero.get_aim_point(45.0)
 	var reach: float = _cfg("well_radius_m", 10.0) * (1.5 if _augments.has(GameTypes.AugmentType.REPULSOR_GRAVITY_WELL) else 1.0)
 	_show("bolt", animator.get_socket("palm_r").global_position, at, 2.0)
@@ -643,7 +645,8 @@ func cut_with_laser(delta: float) -> void:
 	_laser_tick = LASER_TICK_S
 	add_heat(1.5)
 	_hero.face_aim(0.3)
-	_hero.get_animator().play_once("repulsor_aim_r", 0.2)
+	_hero.get_animator().set_aim_target(_hero.get_aim_direction(), 0.25, 1)
+	_hero.broadcast_anim("repulsor_aim_r", 0.2, true)
 	var palm: Vector3 = _hero.get_animator().get_socket("palm_r").global_position
 	for aim: Vector3 in fan(palm, _gimbal(_hero.get_aim_direction(), LASER_RANGE_M)):
 		var hit: Dictionary = _hero.aim_ray(LASER_RANGE_M, aim)
@@ -662,7 +665,8 @@ func cone_punt() -> void:
 	cooldowns["alt"] = _cfg("punt_cooldown_s", 2.2)
 	add_heat(7.0)
 	_hero.face_aim(0.6)
-	_hero.get_animator().play_once("repulsor_dual_fire", 0.35)
+	_hero.get_animator().set_aim_target(_hero.get_aim_direction(), 0.4, 0)
+	_hero.broadcast_anim("repulsor_dual_fire", 0.35, true)
 	_hero.get_camera_rig().add_shake(0.35)
 	var aim: Vector3 = _hero.get_aim_direction()
 	_show("dome", _chest() + aim * 3.0, Vector3.ZERO, 3.0)
@@ -830,7 +834,8 @@ func _update_beam(delta: float) -> void:
 		return
 	_beam_left -= delta
 	_hero.face_aim(0.3)
-	_hero.get_animator().play_once("keelbeam_brace", 0.2)
+	_hero.get_animator().set_aim_target(_hero.get_aim_direction(), 0.25, 0)
+	_hero.broadcast_anim("keelbeam_brace", 0.2, true)
 	add_heat(9.0 * delta)
 	var hit: Dictionary = _hero.aim_ray(BEAM_RANGE_M)
 	_beam_end = hit.get("position", _hero.get_aim_point(BEAM_RANGE_M))
@@ -889,13 +894,13 @@ func start_slam() -> void:
 		return
 	if _hero.is_on_floor():
 		_slam_cd = 0.8
-		_hero.get_animator().play_once("slam_impact_pose", 0.45)
+		_hero.broadcast_anim("slam_impact_pose", 0.45, false)
 		_shockwave(_cfg("slam_base_radius_m", 8.0) * 0.55, _cfg("slam_base_damage", 85.0) * 0.6, 20.0)
 		return
 	_slamming = true
 	_slam_age = 0.0
 	_slam_speed = SLAM_DIVE_SPEED
-	_hero.get_animator().play_once("slam_dive", 6.0)
+	_hero.broadcast_anim("slam_dive", 6.0, false)
 
 
 func _update_slam(delta: float) -> void:
@@ -918,7 +923,7 @@ func _land_slam() -> void:
 	_slam_cd = 0.8
 	heat = maxf(0.0, heat - 40.0)
 	_hero.on_slam_landed()
-	_hero.get_animator().play_once("slam_impact_pose", 0.5)
+	_hero.broadcast_anim("slam_impact_pose", 0.5, false)
 	var radius: float = _cfg("slam_base_radius_m", 8.0) + _cfg("slam_velocity_radius_scale", 0.22) * _slam_speed
 	var push: float = 34.0
 	if _augments.has(GameTypes.AugmentType.METEOR_DIVE_THRUSTERS) or _augments.has(GameTypes.AugmentType.METEOR_ANVIL):
@@ -1158,7 +1163,7 @@ func _tag_team(at: Vector3) -> void:
 
 func shove() -> void:
 	_hero.face_aim(0.4)
-	_hero.get_animator().play_once("aerial_exec_grab", 0.35)
+	_hero.broadcast_anim("aerial_exec_grab", 0.35, false)
 	_hero.get_camera_rig().add_shake(0.12)
 	if punch_cone(3.4, 0.3, 14.0, 24.0, "shove") > 0:
 		VfxManager.sound("friendly_bonk", _hero.global_position)

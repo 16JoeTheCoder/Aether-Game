@@ -293,7 +293,18 @@
     "countdown_tick": "res://assets/packs/audio/clock_tick.wav",
     "hitstop_bass": null,
     "boss_step": "res://assets/packs/audio/harsh_thud.wav",
-    "boss_hit": "res://assets/packs/audio/explosion_medium.wav"
+    "boss_hit": "res://assets/packs/audio/explosion_medium.wav",
+    "structure_collapse_burst_01": "res://assets/packs/audio/structure_collapse_burst_01.wav",
+    "structure_collapse_burst_02": "res://assets/packs/audio/structure_collapse_burst_02.wav",
+    "structure_collapse_burst_03": "res://assets/packs/audio/structure_collapse_burst_03.wav",
+    "structure_collapse_rumble_01": "res://assets/packs/audio/structure_collapse_rumble_01.wav",
+    "structure_collapse_rumble_02": "res://assets/packs/audio/structure_collapse_rumble_02.wav",
+    "structure_debris_01": "res://assets/packs/audio/structure_debris_01.wav",
+    "structure_debris_02": "res://assets/packs/audio/structure_debris_02.wav",
+    "structure_damage_01": "res://assets/packs/audio/structure_damage_01.wav",
+    "structure_damage_02": "res://assets/packs/audio/structure_damage_02.wav",
+    "structure_build_complete": "res://assets/packs/audio/structure_build_complete.wav",
+    "structure_repair": "res://assets/packs/audio/structure_repair.wav"
   },
   "vfx_extra": {
     "fire_rain": "res://fire_rain/fire_rain.tscn",
@@ -328,5 +339,353 @@
     "super_charge_core": "res://assets/models/custom/super_charge_core_lod0.glb",
     "targeting_pylon_top": "res://assets/models/custom/targeting_pylon_top_lod0.glb",
     "unstable_relic": "res://assets/models/custom/unstable_relic_lod0.glb"
+  },
+  "structures": {
+    "house_01": {
+      "meta": "res://assets/models/pairs/gate/house_01/house_01.json",
+      "under_construction": "res://assets/models/pairs/gate/house_01/house_01_under_construction.tscn",
+      "intact": "res://assets/models/pairs/gate/house_01/house_01_intact.tscn",
+      "damaged": "res://assets/models/pairs/gate/house_01/house_01_damaged.tscn",
+      "destroyed": "res://assets/models/pairs/gate/house_01/house_01_destroyed.tscn"
+    },
+    "house_cottage_small": {
+      "meta": "res://assets/models/pairs/a1-homes/house_cottage_small/house_cottage_small.json",
+      "under_construction": "res://assets/models/pairs/a1-homes/house_cottage_small/house_cottage_small_under_construction.tscn",
+      "intact": "res://assets/models/pairs/a1-homes/house_cottage_small/house_cottage_small_intact.tscn",
+      "damaged": "res://assets/models/pairs/a1-homes/house_cottage_small/house_cottage_small_damaged.tscn",
+      "destroyed": "res://assets/models/pairs/a1-homes/house_cottage_small/house_cottage_small_destroyed.tscn"
+    },
+    "house_longhouse": {
+      "meta": "res://assets/models/pairs/a1-homes/house_longhouse/house_longhouse.json",
+      "under_construction": "res://assets/models/pairs/a1-homes/house_longhouse/house_longhouse_under_construction.tscn",
+      "intact": "res://assets/models/pairs/a1-homes/house_longhouse/house_longhouse_intact.tscn",
+      "damaged": "res://assets/models/pairs/a1-homes/house_longhouse/house_longhouse_damaged.tscn",
+      "destroyed": "res://assets/models/pairs/a1-homes/house_longhouse/house_longhouse_destroyed.tscn"
+    },
+    "house_townhouse": {
+      "meta": "res://assets/models/pairs/a1-homes/house_townhouse/house_townhouse.json",
+      "under_construction": "res://assets/models/pairs/a1-homes/house_townhouse/house_townhouse_under_construction.tscn",
+      "intact": "res://assets/models/pairs/a1-homes/house_townhouse/house_townhouse_intact.tscn",
+      "damaged": "res://assets/models/pairs/a1-homes/house_townhouse/house_townhouse_damaged.tscn",
+      "destroyed": "res://assets/models/pairs/a1-homes/house_townhouse/house_townhouse_destroyed.tscn"
+    },
+    "house_farmhouse_l": {
+      "meta": "res://assets/models/pairs/a1-homes/house_farmhouse_l/house_farmhouse_l.json",
+      "under_construction": "res://assets/models/pairs/a1-homes/house_farmhouse_l/house_farmhouse_l_under_construction.tscn",
+      "intact": "res://assets/models/pairs/a1-homes/house_farmhouse_l/house_farmhouse_l_intact.tscn",
+      "damaged": "res://assets/models/pairs/a1-homes/house_farmhouse_l/house_farmhouse_l_damaged.tscn",
+      "destroyed": "res://assets/models/pairs/a1-homes/house_farmhouse_l/house_farmhouse_l_destroyed.tscn"
+    },
+    "house_gabled_town": {
+      "meta": "res://assets/models/pairs/a1-homes/house_gabled_town/house_gabled_town.json",
+      "under_construction": "res://assets/models/pairs/a1-homes/house_gabled_town/house_gabled_town_under_construction.tscn",
+      "intact": "res://assets/models/pairs/a1-homes/house_gabled_town/house_gabled_town_intact.tscn",
+      "damaged": "res://assets/models/pairs/a1-homes/house_gabled_town/house_gabled_town_damaged.tscn",
+      "destroyed": "res://assets/models/pairs/a1-homes/house_gabled_town/house_gabled_town_destroyed.tscn"
+    },
+    "house_timber_hall": {
+      "meta": "res://assets/models/pairs/a1-homes/house_timber_hall/house_timber_hall.json",
+      "under_construction": "res://assets/models/pairs/a1-homes/house_timber_hall/house_timber_hall_under_construction.tscn",
+      "intact": "res://assets/models/pairs/a1-homes/house_timber_hall/house_timber_hall_intact.tscn",
+      "damaged": "res://assets/models/pairs/a1-homes/house_timber_hall/house_timber_hall_damaged.tscn",
+      "destroyed": "res://assets/models/pairs/a1-homes/house_timber_hall/house_timber_hall_destroyed.tscn"
+    },
+    "stable": {
+      "meta": "res://assets/models/pairs/a1-homes/stable/stable.json",
+      "under_construction": "res://assets/models/pairs/a1-homes/stable/stable_under_construction.tscn",
+      "intact": "res://assets/models/pairs/a1-homes/stable/stable_intact.tscn",
+      "damaged": "res://assets/models/pairs/a1-homes/stable/stable_damaged.tscn",
+      "destroyed": "res://assets/models/pairs/a1-homes/stable/stable_destroyed.tscn"
+    },
+    "bathhouse": {
+      "meta": "res://assets/models/pairs/a1-homes/bathhouse/bathhouse.json",
+      "under_construction": "res://assets/models/pairs/a1-homes/bathhouse/bathhouse_under_construction.tscn",
+      "intact": "res://assets/models/pairs/a1-homes/bathhouse/bathhouse_intact.tscn",
+      "damaged": "res://assets/models/pairs/a1-homes/bathhouse/bathhouse_damaged.tscn",
+      "destroyed": "res://assets/models/pairs/a1-homes/bathhouse/bathhouse_destroyed.tscn"
+    },
+    "library": {
+      "meta": "res://assets/models/pairs/a1-homes/library/library.json",
+      "under_construction": "res://assets/models/pairs/a1-homes/library/library_under_construction.tscn",
+      "intact": "res://assets/models/pairs/a1-homes/library/library_intact.tscn",
+      "damaged": "res://assets/models/pairs/a1-homes/library/library_damaged.tscn",
+      "destroyed": "res://assets/models/pairs/a1-homes/library/library_destroyed.tscn"
+    },
+    "elder_hall": {
+      "meta": "res://assets/models/pairs/a2-civic/elder_hall/elder_hall.json",
+      "under_construction": "res://assets/models/pairs/a2-civic/elder_hall/elder_hall_under_construction.tscn",
+      "intact": "res://assets/models/pairs/a2-civic/elder_hall/elder_hall_intact.tscn",
+      "damaged": "res://assets/models/pairs/a2-civic/elder_hall/elder_hall_damaged.tscn",
+      "destroyed": "res://assets/models/pairs/a2-civic/elder_hall/elder_hall_destroyed.tscn"
+    },
+    "tavern": {
+      "meta": "res://assets/models/pairs/a2-civic/tavern/tavern.json",
+      "under_construction": "res://assets/models/pairs/a2-civic/tavern/tavern_under_construction.tscn",
+      "intact": "res://assets/models/pairs/a2-civic/tavern/tavern_intact.tscn",
+      "damaged": "res://assets/models/pairs/a2-civic/tavern/tavern_damaged.tscn",
+      "destroyed": "res://assets/models/pairs/a2-civic/tavern/tavern_destroyed.tscn"
+    },
+    "healer_hut": {
+      "meta": "res://assets/models/pairs/a2-civic/healer_hut/healer_hut.json",
+      "under_construction": "res://assets/models/pairs/a2-civic/healer_hut/healer_hut_under_construction.tscn",
+      "intact": "res://assets/models/pairs/a2-civic/healer_hut/healer_hut_intact.tscn",
+      "damaged": "res://assets/models/pairs/a2-civic/healer_hut/healer_hut_damaged.tscn",
+      "destroyed": "res://assets/models/pairs/a2-civic/healer_hut/healer_hut_destroyed.tscn"
+    },
+    "storehouse": {
+      "meta": "res://assets/models/pairs/a2-civic/storehouse/storehouse.json",
+      "under_construction": "res://assets/models/pairs/a2-civic/storehouse/storehouse_under_construction.tscn",
+      "intact": "res://assets/models/pairs/a2-civic/storehouse/storehouse_intact.tscn",
+      "damaged": "res://assets/models/pairs/a2-civic/storehouse/storehouse_damaged.tscn",
+      "destroyed": "res://assets/models/pairs/a2-civic/storehouse/storehouse_destroyed.tscn"
+    },
+    "forge": {
+      "meta": "res://assets/models/pairs/b1-work-a/forge/forge.json",
+      "under_construction": "res://assets/models/pairs/b1-work-a/forge/forge_under_construction.tscn",
+      "intact": "res://assets/models/pairs/b1-work-a/forge/forge_intact.tscn",
+      "damaged": "res://assets/models/pairs/b1-work-a/forge/forge_damaged.tscn",
+      "destroyed": "res://assets/models/pairs/b1-work-a/forge/forge_destroyed.tscn"
+    },
+    "aether_mine": {
+      "meta": "res://assets/models/pairs/b1-work-a/aether_mine/aether_mine.json",
+      "under_construction": "res://assets/models/pairs/b1-work-a/aether_mine/aether_mine_under_construction.tscn",
+      "intact": "res://assets/models/pairs/b1-work-a/aether_mine/aether_mine_intact.tscn",
+      "damaged": "res://assets/models/pairs/b1-work-a/aether_mine/aether_mine_damaged.tscn",
+      "destroyed": "res://assets/models/pairs/b1-work-a/aether_mine/aether_mine_destroyed.tscn"
+    },
+    "refinery": {
+      "meta": "res://assets/models/pairs/b1-work-a/refinery/refinery.json",
+      "under_construction": "res://assets/models/pairs/b1-work-a/refinery/refinery_under_construction.tscn",
+      "intact": "res://assets/models/pairs/b1-work-a/refinery/refinery_intact.tscn",
+      "damaged": "res://assets/models/pairs/b1-work-a/refinery/refinery_damaged.tscn",
+      "destroyed": "res://assets/models/pairs/b1-work-a/refinery/refinery_destroyed.tscn"
+    },
+    "workshop": {
+      "meta": "res://assets/models/pairs/b2-work-b/workshop/workshop.json",
+      "under_construction": "res://assets/models/pairs/b2-work-b/workshop/workshop_under_construction.tscn",
+      "intact": "res://assets/models/pairs/b2-work-b/workshop/workshop_intact.tscn",
+      "damaged": "res://assets/models/pairs/b2-work-b/workshop/workshop_damaged.tscn",
+      "destroyed": "res://assets/models/pairs/b2-work-b/workshop/workshop_destroyed.tscn"
+    },
+    "market_stalls": {
+      "meta": "res://assets/models/pairs/b2-work-b/market_stalls/market_stalls.json",
+      "under_construction": "res://assets/models/pairs/b2-work-b/market_stalls/market_stalls_under_construction.tscn",
+      "intact": "res://assets/models/pairs/b2-work-b/market_stalls/market_stalls_intact.tscn",
+      "damaged": "res://assets/models/pairs/b2-work-b/market_stalls/market_stalls_damaged.tscn",
+      "destroyed": "res://assets/models/pairs/b2-work-b/market_stalls/market_stalls_destroyed.tscn"
+    },
+    "granary": {
+      "meta": "res://assets/models/pairs/b2-work-b/granary/granary.json",
+      "under_construction": "res://assets/models/pairs/b2-work-b/granary/granary_under_construction.tscn",
+      "intact": "res://assets/models/pairs/b2-work-b/granary/granary_intact.tscn",
+      "damaged": "res://assets/models/pairs/b2-work-b/granary/granary_damaged.tscn",
+      "destroyed": "res://assets/models/pairs/b2-work-b/granary/granary_destroyed.tscn"
+    },
+    "windmill": {
+      "meta": "res://assets/models/pairs/b2-work-b/windmill/windmill.json",
+      "under_construction": "res://assets/models/pairs/b2-work-b/windmill/windmill_under_construction.tscn",
+      "intact": "res://assets/models/pairs/b2-work-b/windmill/windmill_intact.tscn",
+      "damaged": "res://assets/models/pairs/b2-work-b/windmill/windmill_damaged.tscn",
+      "destroyed": "res://assets/models/pairs/b2-work-b/windmill/windmill_destroyed.tscn"
+    },
+    "sawmill": {
+      "meta": "res://assets/models/pairs/b2-work-b/sawmill/sawmill.json",
+      "under_construction": "res://assets/models/pairs/b2-work-b/sawmill/sawmill_under_construction.tscn",
+      "intact": "res://assets/models/pairs/b2-work-b/sawmill/sawmill_intact.tscn",
+      "damaged": "res://assets/models/pairs/b2-work-b/sawmill/sawmill_damaged.tscn",
+      "destroyed": "res://assets/models/pairs/b2-work-b/sawmill/sawmill_destroyed.tscn"
+    },
+    "church": {
+      "meta": "res://assets/models/pairs/c1-faith-a/church/church.json",
+      "under_construction": "res://assets/models/pairs/c1-faith-a/church/church_under_construction.tscn",
+      "intact": "res://assets/models/pairs/c1-faith-a/church/church_intact.tscn",
+      "damaged": "res://assets/models/pairs/c1-faith-a/church/church_damaged.tscn",
+      "destroyed": "res://assets/models/pairs/c1-faith-a/church/church_destroyed.tscn"
+    },
+    "chapel": {
+      "meta": "res://assets/models/pairs/c1-faith-a/chapel/chapel.json",
+      "under_construction": "res://assets/models/pairs/c1-faith-a/chapel/chapel_under_construction.tscn",
+      "intact": "res://assets/models/pairs/c1-faith-a/chapel/chapel_intact.tscn",
+      "damaged": "res://assets/models/pairs/c1-faith-a/chapel/chapel_damaged.tscn",
+      "destroyed": "res://assets/models/pairs/c1-faith-a/chapel/chapel_destroyed.tscn"
+    },
+    "bell_tower": {
+      "meta": "res://assets/models/pairs/c1-faith-a/bell_tower/bell_tower.json",
+      "under_construction": "res://assets/models/pairs/c1-faith-a/bell_tower/bell_tower_under_construction.tscn",
+      "intact": "res://assets/models/pairs/c1-faith-a/bell_tower/bell_tower_intact.tscn",
+      "damaged": "res://assets/models/pairs/c1-faith-a/bell_tower/bell_tower_damaged.tscn",
+      "destroyed": "res://assets/models/pairs/c1-faith-a/bell_tower/bell_tower_destroyed.tscn"
+    },
+    "crypt": {
+      "meta": "res://assets/models/pairs/c1-faith-a/crypt/crypt.json",
+      "under_construction": "res://assets/models/pairs/c1-faith-a/crypt/crypt_under_construction.tscn",
+      "intact": "res://assets/models/pairs/c1-faith-a/crypt/crypt_intact.tscn",
+      "damaged": "res://assets/models/pairs/c1-faith-a/crypt/crypt_damaged.tscn",
+      "destroyed": "res://assets/models/pairs/c1-faith-a/crypt/crypt_destroyed.tscn"
+    },
+    "watchtower": {
+      "meta": "res://assets/models/pairs/c2-defence/watchtower/watchtower.json",
+      "under_construction": "res://assets/models/pairs/c2-defence/watchtower/watchtower_under_construction.tscn",
+      "intact": "res://assets/models/pairs/c2-defence/watchtower/watchtower_intact.tscn",
+      "damaged": "res://assets/models/pairs/c2-defence/watchtower/watchtower_damaged.tscn",
+      "destroyed": "res://assets/models/pairs/c2-defence/watchtower/watchtower_destroyed.tscn"
+    },
+    "wall_straight": {
+      "meta": "res://assets/models/pairs/c2-defence/wall_straight/wall_straight.json",
+      "under_construction": "res://assets/models/pairs/c2-defence/wall_straight/wall_straight_under_construction.tscn",
+      "intact": "res://assets/models/pairs/c2-defence/wall_straight/wall_straight_intact.tscn",
+      "damaged": "res://assets/models/pairs/c2-defence/wall_straight/wall_straight_damaged.tscn",
+      "destroyed": "res://assets/models/pairs/c2-defence/wall_straight/wall_straight_destroyed.tscn"
+    },
+    "wall_corner": {
+      "meta": "res://assets/models/pairs/c2-defence/wall_corner/wall_corner.json",
+      "under_construction": "res://assets/models/pairs/c2-defence/wall_corner/wall_corner_under_construction.tscn",
+      "intact": "res://assets/models/pairs/c2-defence/wall_corner/wall_corner_intact.tscn",
+      "damaged": "res://assets/models/pairs/c2-defence/wall_corner/wall_corner_damaged.tscn",
+      "destroyed": "res://assets/models/pairs/c2-defence/wall_corner/wall_corner_destroyed.tscn"
+    },
+    "gate_house": {
+      "meta": "res://assets/models/pairs/c2-defence/gate_house/gate_house.json",
+      "under_construction": "res://assets/models/pairs/c2-defence/gate_house/gate_house_under_construction.tscn",
+      "intact": "res://assets/models/pairs/c2-defence/gate_house/gate_house_intact.tscn",
+      "damaged": "res://assets/models/pairs/c2-defence/gate_house/gate_house_damaged.tscn",
+      "destroyed": "res://assets/models/pairs/c2-defence/gate_house/gate_house_destroyed.tscn"
+    },
+    "gate_leaf": {
+      "meta": "res://assets/models/pairs/c2-defence/gate_leaf/gate_leaf.json",
+      "under_construction": "res://assets/models/pairs/c2-defence/gate_leaf/gate_leaf_under_construction.tscn",
+      "intact": "res://assets/models/pairs/c2-defence/gate_leaf/gate_leaf_intact.tscn",
+      "damaged": "res://assets/models/pairs/c2-defence/gate_leaf/gate_leaf_damaged.tscn",
+      "destroyed": "res://assets/models/pairs/c2-defence/gate_leaf/gate_leaf_destroyed.tscn"
+    },
+    "barricade_stakes": {
+      "meta": "res://assets/models/pairs/c2-defence/barricade_stakes/barricade_stakes.json",
+      "under_construction": "res://assets/models/pairs/c2-defence/barricade_stakes/barricade_stakes_under_construction.tscn",
+      "intact": "res://assets/models/pairs/c2-defence/barricade_stakes/barricade_stakes_intact.tscn",
+      "damaged": "res://assets/models/pairs/c2-defence/barricade_stakes/barricade_stakes_damaged.tscn",
+      "destroyed": "res://assets/models/pairs/c2-defence/barricade_stakes/barricade_stakes_destroyed.tscn"
+    },
+    "barricade_cheval": {
+      "meta": "res://assets/models/pairs/c2-defence/barricade_cheval/barricade_cheval.json",
+      "under_construction": "res://assets/models/pairs/c2-defence/barricade_cheval/barricade_cheval_under_construction.tscn",
+      "intact": "res://assets/models/pairs/c2-defence/barricade_cheval/barricade_cheval_intact.tscn",
+      "damaged": "res://assets/models/pairs/c2-defence/barricade_cheval/barricade_cheval_damaged.tscn",
+      "destroyed": "res://assets/models/pairs/c2-defence/barricade_cheval/barricade_cheval_destroyed.tscn"
+    },
+    "barricade_cart": {
+      "meta": "res://assets/models/pairs/c2-defence/barricade_cart/barricade_cart.json",
+      "under_construction": "res://assets/models/pairs/c2-defence/barricade_cart/barricade_cart_under_construction.tscn",
+      "intact": "res://assets/models/pairs/c2-defence/barricade_cart/barricade_cart_intact.tscn",
+      "damaged": "res://assets/models/pairs/c2-defence/barricade_cart/barricade_cart_damaged.tscn",
+      "destroyed": "res://assets/models/pairs/c2-defence/barricade_cart/barricade_cart_destroyed.tscn"
+    }
+  },
+  "structure_props": {
+    "outpost_watchpost": {
+      "meta": "res://assets/models/pairs/f1-world-a/outpost_watchpost/outpost_watchpost.json",
+      "broken": "res://assets/models/pairs/f1-world-a/outpost_watchpost/outpost_watchpost_broken.tscn",
+      "rebuilt": "res://assets/models/pairs/f1-world-a/outpost_watchpost/outpost_watchpost_rebuilt.tscn"
+    },
+    "outpost_supply_depot": {
+      "meta": "res://assets/models/pairs/f1-world-a/outpost_supply_depot/outpost_supply_depot.json",
+      "broken": "res://assets/models/pairs/f1-world-a/outpost_supply_depot/outpost_supply_depot_broken.tscn",
+      "rebuilt": "res://assets/models/pairs/f1-world-a/outpost_supply_depot/outpost_supply_depot_rebuilt.tscn"
+    },
+    "outpost_signal_post": {
+      "meta": "res://assets/models/pairs/f1-world-a/outpost_signal_post/outpost_signal_post.json",
+      "broken": "res://assets/models/pairs/f1-world-a/outpost_signal_post/outpost_signal_post_broken.tscn",
+      "rebuilt": "res://assets/models/pairs/f1-world-a/outpost_signal_post/outpost_signal_post_rebuilt.tscn"
+    },
+    "dwarf_shrine": "res://assets/models/pairs/f1-world-a/dwarf_shrine/dwarf_shrine_ruined_stone.tscn",
+    "ruined_church": "res://assets/models/pairs/f1-world-a/ruined_church/ruined_church_ruined.tscn",
+    "prop_lantern_post": "res://assets/models/pairs/f1-world-a/prop_lantern_post/prop_lantern_post.tscn",
+    "prop_banner_post": "res://assets/models/pairs/f1-world-a/prop_banner_post/prop_banner_post.tscn",
+    "prop_well": "res://assets/models/pairs/f1-world-a/prop_well/prop_well.tscn",
+    "prop_barricade": "res://assets/models/pairs/f1-world-a/prop_barricade/prop_barricade.tscn",
+    "mine_cart": "res://assets/models/pairs/b2-work-b/mine_cart/mine_cart.tscn",
+    "graveyard": "res://assets/models/pairs/c1-faith-a/graveyard/graveyard.tscn",
+    "ruined_castle": "res://assets/models/pairs/c1-faith-a/ruined_castle/ruined_castle_ruined.tscn"
+  },
+  "world_objects": {
+    "lair_easy": "res://assets/models/pairs/f2-world-b/lair_easy/lair_easy.tscn",
+    "lair_hard": "res://assets/models/pairs/f2-world-b/lair_hard/lair_hard.tscn",
+    "lair_deadly": "res://assets/models/pairs/f2-world-b/lair_deadly/lair_deadly.tscn",
+    "lm_sunlit_wilds": "res://assets/models/pairs/f2-world-b/lm_sunlit_wilds/lm_sunlit_wilds.tscn",
+    "lm_basalt_canyons": "res://assets/models/pairs/f2-world-b/lm_basalt_canyons/lm_basalt_canyons.tscn",
+    "lm_crystal_highlands": "res://assets/models/pairs/f2-world-b/lm_crystal_highlands/lm_crystal_highlands.tscn",
+    "lm_ash_rift": "res://assets/models/pairs/f2-world-b/lm_ash_rift/lm_ash_rift.tscn",
+    "waypoint_light_pillar": "res://assets/models/pairs/f2-world-b/waypoint_light_pillar/waypoint_light_pillar.tscn",
+    "bridge_stone_arch": "res://assets/models/pairs/f2-world-b/bridge_stone_arch/bridge_stone_arch.tscn",
+    "bridge_timber_rope": "res://assets/models/pairs/f2-world-b/bridge_timber_rope/bridge_timber_rope.tscn",
+    "well": "res://assets/models/pairs/f2-world-b/well/well.tscn",
+    "rock_arch": "res://assets/models/pairs/f2-world-b/rock_arch/rock_arch.tscn",
+    "giant_roots": "res://assets/models/pairs/f2-world-b/giant_roots/giant_roots.tscn",
+    "crystal_field": "res://assets/models/pairs/f2-world-b/crystal_field/crystal_field.tscn",
+    "campsite": "res://assets/models/pairs/f2-world-b/campsite/campsite.tscn",
+    "beast_nest": "res://assets/models/pairs/f2-world-b/beast_nest/beast_nest.tscn",
+    "bone_pile": "res://assets/models/pairs/f2-world-b/bone_pile/bone_pile.tscn",
+    "dwarf_workbench": "res://assets/models/pairs/f2-world-b/dwarf_workbench/dwarf_workbench.tscn"
+  },
+  "sky_objects": {
+    "rift_moon": "res://assets/models/pairs/f3-sky/rift_moon/rift_moon.tscn",
+    "moon_eclipse": "res://assets/models/pairs/f3-sky/moon_eclipse/moon_eclipse.tscn",
+    "sky_rift_tear": "res://assets/models/pairs/f3-sky/sky_rift_tear/sky_rift_tear.tscn",
+    "sky_cloud_bank": "res://assets/models/pairs/f3-sky/sky_cloud_bank/sky_cloud_bank.tscn",
+    "sky_cloud_storm": "res://assets/models/pairs/f3-sky/sky_cloud_storm/sky_cloud_storm.tscn",
+    "sky_cloud_lenticular": "res://assets/models/pairs/f3-sky/sky_cloud_lenticular/sky_cloud_lenticular.tscn",
+    "sky_floating_isle": "res://assets/models/pairs/f3-sky/sky_floating_isle/sky_floating_isle.tscn",
+    "sky_aurora_arc": "res://assets/models/pairs/f3-sky/sky_aurora_arc/sky_aurora_arc.tscn",
+    "sky_constellation_shards": "res://assets/models/pairs/f3-sky/sky_constellation_shards/sky_constellation_shards.tscn"
+  },
+  "water_props": {
+    "shipwreck_boat": "res://assets/models/pairs/f3-water/shipwreck_boat/shipwreck_boat.tscn",
+    "sunken_arch_ruin": "res://assets/models/pairs/f3-water/sunken_arch_ruin/sunken_arch_ruin.tscn",
+    "sea_stack_cluster": "res://assets/models/pairs/f3-water/sea_stack_cluster/sea_stack_cluster.tscn",
+    "dock_ruin": "res://assets/models/pairs/f3-water/dock_ruin/dock_ruin.tscn",
+    "lily_reed_cluster": "res://assets/models/pairs/f3-water/lily_reed_cluster/lily_reed_cluster.tscn",
+    "drowned_statue_head": "res://assets/models/pairs/f3-water/drowned_statue_head/drowned_statue_head.tscn",
+    "driftwood_debris": "res://assets/models/pairs/f3-water/driftwood_debris/driftwood_debris.tscn",
+    "tide_lantern_buoy": "res://assets/models/pairs/f3-water/tide_lantern_buoy/tide_lantern_buoy.tscn",
+    "sunken_obelisk": "res://assets/models/pairs/f3-water/sunken_obelisk/sunken_obelisk.tscn",
+    "coral_crystal_garden": "res://assets/models/pairs/f3-water/coral_crystal_garden/coral_crystal_garden.tscn"
+  },
+  "creatures": {
+    "wolf_mutated": "res://assets/models/pairs/gate/wolf_mutated/wolf_mutated.tscn",
+    "bull_mutated_s1": "res://assets/models/pairs/d-creatures/bull_mutated_s1/bull_mutated_s1.tscn",
+    "bull_mutated_s2": "res://assets/models/pairs/d-creatures/bull_mutated_s2/bull_mutated_s2.tscn",
+    "bull_mutated_s3": "res://assets/models/pairs/d-creatures/bull_mutated_s3/bull_mutated_s3.tscn",
+    "fox_mutated_s1": "res://assets/models/pairs/d-creatures/fox_mutated_s1/fox_mutated_s1.tscn",
+    "fox_mutated_s2": "res://assets/models/pairs/d-creatures/fox_mutated_s2/fox_mutated_s2.tscn",
+    "fox_mutated_s3": "res://assets/models/pairs/d-creatures/fox_mutated_s3/fox_mutated_s3.tscn",
+    "husky_mutated_s1": "res://assets/models/pairs/d-creatures/husky_mutated_s1/husky_mutated_s1.tscn",
+    "husky_mutated_s2": "res://assets/models/pairs/d-creatures/husky_mutated_s2/husky_mutated_s2.tscn",
+    "husky_mutated_s3": "res://assets/models/pairs/d-creatures/husky_mutated_s3/husky_mutated_s3.tscn",
+    "stag_mutated_s1": "res://assets/models/pairs/d-creatures/stag_mutated_s1/stag_mutated_s1.tscn",
+    "stag_mutated_s2": "res://assets/models/pairs/d-creatures/stag_mutated_s2/stag_mutated_s2.tscn",
+    "stag_mutated_s3": "res://assets/models/pairs/d-creatures/stag_mutated_s3/stag_mutated_s3.tscn"
+  },
+  "dwarves": {
+    "dwarf_miner": "res://assets/models/pairs/e1-dwarves/dwarf_miner/dwarf_miner.tscn",
+    "dwarf_smith": "res://assets/models/pairs/e1-dwarves/dwarf_smith/dwarf_smith.tscn",
+    "dwarf_elder": "res://assets/models/pairs/e1-dwarves/dwarf_elder/dwarf_elder.tscn",
+    "dwarf_guard": "res://assets/models/pairs/e1-dwarves/dwarf_guard/dwarf_guard.tscn",
+    "dwarf_farmer": "res://assets/models/pairs/e1-dwarves/dwarf_farmer/dwarf_farmer.tscn",
+    "dwarf_matron": "res://assets/models/pairs/e1-dwarves/dwarf_matron/dwarf_matron.tscn"
+  },
+  "village": {
+    "village_dwarf": "res://assets/models/pairs/f1-world-a/village_dwarf/village_dwarf.tscn"
+  },
+  "icons": {
+    "church": "res://assets/models/pairs/f2-world-b/icons/church.svg",
+    "house": "res://assets/models/pairs/f2-world-b/icons/house.svg",
+    "lair": "res://assets/models/pairs/f2-world-b/icons/lair.svg",
+    "landmark": "res://assets/models/pairs/f2-world-b/icons/landmark.svg",
+    "mine": "res://assets/models/pairs/f2-world-b/icons/mine.svg",
+    "outpost": "res://assets/models/pairs/f2-world-b/icons/outpost.svg"
+  },
+  "boss_portraits": {
+    "ashen_colossus": "res://assets/models/pairs/f2-world-b/boss_portraits/ashen_colossus.png",
+    "hive_lord": "res://assets/models/pairs/f2-world-b/boss_portraits/hive_lord.png",
+    "rift_archon": "res://assets/models/pairs/f2-world-b/boss_portraits/rift_archon.png"
   }
 }

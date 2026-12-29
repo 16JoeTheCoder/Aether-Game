@@ -680,5 +680,24 @@
     "orb_speed": 17,
     "portal_beam_dps": 95,
     "crown_hp": 1500
+  },
+  "structures": {
+    "damaged_ratio": 0.6,
+    "heal_ratio": 0.95,
+    "swap_delay_damage_s": 0.05,
+    "swap_delay_destroy_s": 0.16,
+    "swap_delay_build_s": 0.45,
+    "swap_delay_repair_s": 0.12,
+    "effect_scale_min": 0.7,
+    "effect_scale_max": 2.2,
+    "collapse_shake_strength": 0.55,
+    "collapse_shake_reach_m": 90.0,
+    "debris_offset_s": 0.12,
+    "burst_gain_db": 0.0,
+    "rumble_gain_db": -8.0,
+    "debris_gain_db": -4.0,
+    "damage_gain_db": 0.0,
+    "build_complete_gain_db": -1.0,
+    "repair_gain_db": -2.0
   }
 }

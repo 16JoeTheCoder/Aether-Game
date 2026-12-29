@@ -367,6 +367,26 @@ func _physics_process(delta: float) -> void:
 		GameEvents.hero_telemetry_updated.emit(_peer_id, _hp, _max_hp, _combat.energy, _combat.heat, velocity.length(), maxf(0.0, global_position.y - ground_point(global_position).y), _combat.suit_mode, _state)
 
 
+## Plays an animation locally and replicates it to remote peers (upper-body or full-body).
+func broadcast_anim(clip: String, seconds: float, upper_only: bool = false) -> void:
+	if upper_only:
+		_animator.play_upper(clip, seconds)
+	else:
+		_animator.play_once(clip, seconds)
+	if is_local() and multiplayer.has_multiplayer_peer() and not (multiplayer.multiplayer_peer is OfflineMultiplayerPeer):
+		_rpc_anim_event.rpc(clip, seconds, upper_only)
+
+
+@rpc("any_peer", "call_remote", "unreliable")
+func _rpc_anim_event(clip: String, seconds: float, upper_only: bool) -> void:
+	if _animator == null:
+		return
+	if upper_only:
+		_animator.play_upper(clip, seconds)
+	else:
+		_animator.play_once(clip, seconds)
+
+
 func _can_act() -> bool:
 	if not _input_enabled or _overlord or _phase == GameTypes.GamePhase.VICTORY_CUTSCENE or _phase == GameTypes.GamePhase.POST_RUN_SUMMARY:
 		return false
@@ -438,6 +458,7 @@ func _handle_jump(_delta: float) -> void:
 		_toggle_flight()
 	elif _state == GameTypes.MovementState.GROUNDED and is_on_floor():
 		velocity.y = GameConfig.num("hero_iron_man.jump_velocity", 10.5)
+		broadcast_anim("takeoff", 0.36, false)
 
 
 ## Double tap: ground -> hover -> cruise -> hover. Holding descend while double-tapping cuts the jets.
@@ -449,6 +470,7 @@ func _toggle_flight() -> void:
 	else:
 		if _state == GameTypes.MovementState.GROUNDED:
 			velocity.y = maxf(velocity.y, 7.0)
+			broadcast_anim("takeoff_b", 0.38, false)
 		set_state(GameTypes.MovementState.HOVER)
 
 
@@ -490,7 +512,7 @@ func _air_brake() -> void:
 		velocity += _camera.get_yaw_basis().x * signf(side) * 30.0
 	else:
 		velocity *= 0.08
-	_animator.play_once("air_brake_flip", 0.5)
+	broadcast_anim("air_brake_flip", 0.5, false)
 	VfxManager.sound("air_brake", global_position)
 
 
@@ -879,7 +901,14 @@ func _track_launch(delta: float) -> void:
 # --- Network snapshots ---------------------------------------------------------------------------
 
 func get_motion_snapshot() -> Array:
-	return [global_position, velocity, _facing, _state + (100 if is_eliminated() else 0), _hp, get_origin_tier() + (10 if _mortal else 0), _combat.get_beam_end()]
+	var flags: int = 0
+	if is_on_floor():
+		flags |= 1
+	if _animator != null and _animator.is_upper_layer_active():
+		flags |= 2
+	var pitch_q: int = clampi(int(round((get_aim_direction().y + 1.0) * 127.0)), 0, 255)
+	flags |= (pitch_q << 8)
+	return [global_position, velocity, _facing, _state + (100 if is_eliminated() else 0), _hp, get_origin_tier() + (10 if _mortal else 0), _combat.get_beam_end(), flags]
 
 
 func apply_motion_snapshot(snapshot: Array) -> void:
@@ -903,4 +932,9 @@ func _follow_snapshot(delta: float) -> void:
 		_animator.set_mortal(mortal)
 	_animator.set_origin_tier(int(_remote[5]) % 10)
 	_combat.show_remote_beam(_remote[6])
-	_animator.update_pose(_state, velocity, _facing, absf(velocity.y) < 0.5, deg_to_rad(_kit.max_roll_bank_deg), delta)
+	var on_floor_sync: bool = (int(_remote[7]) & 1) != 0 if _remote.size() >= 8 else absf(velocity.y) < 0.5
+	if _remote.size() >= 8 and (int(_remote[7]) & 2) != 0:
+		var pitch_y: float = float((int(_remote[7]) >> 8) & 255) / 127.0 - 1.0
+		var horiz: float = sqrt(maxf(0.0, 1.0 - pitch_y * pitch_y))
+		_animator.set_aim_target(Vector3(sin(_facing) * horiz, pitch_y, cos(_facing) * horiz), 0.15)
+	_animator.update_pose(_state, velocity, _facing, on_floor_sync, deg_to_rad(_kit.max_roll_bank_deg), delta)

@@ -69,7 +69,7 @@ func sky_leap(charge: float) -> void:
 	velocity.y = lerpf(GameConfig.num("hero_iron_man.jump_velocity", 10.5), _num("leap_velocity", 44.0), charge)
 	if charge < FULL_LEAP:
 		return
-	_animator.play_once("leap_launch", 0.6)
+	broadcast_anim("leap_launch", 0.6, false)
 	_camera.add_shake(0.25 * charge)
 	VfxManager.dust(global_position, 3.0 * charge)
 	VfxManager.sound("sonic_boom", global_position)
@@ -109,7 +109,7 @@ func _body_check() -> void:
 		if now - int(_checked.get(id, -CHECK_REPEAT_MS)) < CHECK_REPEAT_MS or (victim.global_position - global_position).dot(ahead) < 0.0:
 			continue
 		_checked[id] = now
-		_animator.play_once("body_check", 0.4)
+		broadcast_anim("body_check", 0.4, true)
 		_camera.add_shake(0.2)
 		VfxManager.sound("friendly_bonk", victim.global_position)
 		PhysicsImpactBus.impact(victim, _peer_id, _num("body_check_damage", 45.0), "body_check", ahead * _num("body_check_impulse", 30.0) + Vector3.UP * 6.0, Fx.center(victim))

@@ -7,12 +7,24 @@ extends Node
 const RATE: int = 22050
 const LOOP_S: float = 8.0
 const VOICES: int = 14
+const STRUCTURE_VOICES: int = 6
 const LAYERS: Array[String] = ["calm", "drive", "wind", "dread"]
+const SFX_MANIFEST_PATH: String = "res://data/sfx_structure_manifest.json"
+const COLLAPSE_DATA_PATH: String = "res://data/structure_collapse.json"
+const STRUCTURE_BURSTS: Array[String] = ["structure_collapse_burst_01", "structure_collapse_burst_02", "structure_collapse_burst_03"]
+const STRUCTURE_RUMBLES: Array[String] = ["structure_collapse_rumble_01", "structure_collapse_rumble_02"]
+const STRUCTURE_DEBRIS: Array[String] = ["structure_debris_01", "structure_debris_02"]
+const STRUCTURE_DAMAGE: Array[String] = ["structure_damage_01", "structure_damage_02"]
 
 static var _instance: AudioMixer
+static var _sfx_mix_guide: Dictionary = {}
+static var _sfx_manifest_loaded: bool = false
+static var _suggested_bursts: Dictionary = {}
 
 var _voices: Array[AudioStreamPlayer3D] = []
 var _next_voice: int = 0
+var _structure_voices: Array[AudioStreamPlayer3D] = []
+var _next_structure_voice: int = 0
 var _ui: Array[AudioStreamPlayer] = []
 var _next_ui: int = 0
 var _streams: Dictionary = {}
@@ -47,6 +59,14 @@ func _ready() -> void:
 		voice.attenuation_filter_cutoff_hz = 9000.0
 		add_child(voice)
 		_voices.append(voice)
+	for i: int in STRUCTURE_VOICES:
+		var svoice: AudioStreamPlayer3D = AudioStreamPlayer3D.new()
+		svoice.unit_size = 20.0
+		svoice.max_distance = 360.0
+		svoice.attenuation_filter_cutoff_hz = 9000.0
+		add_child(svoice)
+		_structure_voices.append(svoice)
+	_load_structure_manifest()
 	for i: int in 5:
 		var player: AudioStreamPlayer = AudioStreamPlayer.new()
 		player.volume_db = -8.0
@@ -90,6 +110,129 @@ static func play_at(tag: String, at: Vector3) -> void:
 static func play_ui(tag: String) -> void:
 	if is_instance_valid(_instance):
 		_instance._ui_voice(tag)
+
+
+## Plays a positional SFX with explicit gain, pitch, optional delay, and unit size on a dedicated
+## structure voice pool when tuned structure cues are used (so collapses don't starve combat voices).
+static func play_at_tuned(key: String, world_pos: Vector3, volume_db: float, pitch_scale: float, delay_s: float = 0.0, unit_size: float = 14.0) -> void:
+	if not is_instance_valid(_instance):
+		return
+	if delay_s > 0.0:
+		var inst: AudioMixer = _instance
+		inst.get_tree().create_timer(delay_s).timeout.connect(func() -> void:
+			if is_instance_valid(inst):
+				inst._voice_tuned(key, world_pos, volume_db, pitch_scale, unit_size)
+		)
+		return
+	_instance._voice_tuned(key, world_pos, volume_db, pitch_scale, unit_size)
+
+
+## Plays a deterministic multi-layer structure transition recipe read from sfx_structure_manifest.json.
+## `kind` accepts: "destroyed" / "to_destroyed", "damaged" / "to_damaged", "build" / "build_complete" / "intact", "repair".
+static func play_structure_transition(asset_id: String, kind: String, world_pos: Vector3, seed_val: int) -> void:
+	if not is_instance_valid(_instance):
+		return
+	_load_structure_manifest()
+	var k: String = kind.to_lower()
+	if k == "under_construction" or k == "to_under_construction":
+		return
+	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
+	rng.seed = seed_val
+	if k == "destroyed" or k == "to_destroyed":
+		var burst_key: String = _pick_burst_for_asset(asset_id, rng)
+		var large: bool = burst_key == "structure_collapse_burst_02"
+		var rumble_key: String = STRUCTURE_RUMBLES[1 if large else 0]
+		var debris_key: String = STRUCTURE_DEBRIS[0 if rng.randf() < 0.5 else 1]
+		var burst_gain: float = _guide_float("burst", "gain_db", 0.0)
+		var burst_pitch_pct: float = _guide_float("burst", "pitch_randomise_pct", 6.0) / 100.0
+		var rumble_gain: float = _guide_float("rumble", "gain_db", -8.0)
+		var rumble_pitch_pct: float = _guide_float("rumble", "pitch_randomise_pct", 5.0) / 100.0
+		var debris_gain: float = _guide_float("debris", "gain_db", -4.0)
+		var debris_pitch_pct: float = _guide_float("debris", "pitch_randomise_pct", 7.0) / 100.0
+		var debris_offset: float = _guide_float("debris", "offset_s", 0.12)
+		play_at_tuned(burst_key, world_pos, burst_gain, 1.0 + rng.randf_range(-burst_pitch_pct, burst_pitch_pct), 0.0, 24.0)
+		play_at_tuned(rumble_key, world_pos, rumble_gain, 1.0 + rng.randf_range(-rumble_pitch_pct, rumble_pitch_pct), 0.0, 30.0)
+		play_at_tuned(debris_key, world_pos, debris_gain, 1.0 + rng.randf_range(-debris_pitch_pct, debris_pitch_pct), debris_offset, 20.0)
+		return
+	if k == "damaged" or k == "to_damaged":
+		var dmg_key: String = STRUCTURE_DAMAGE[0 if rng.randf() < 0.5 else 1]
+		var dmg_gain: float = _guide_float("damage", "gain_db", 0.0)
+		var dmg_pitch_pct: float = _guide_float("damage", "pitch_randomise_pct", 7.0) / 100.0
+		play_at_tuned(dmg_key, world_pos, dmg_gain, 1.0 + rng.randf_range(-dmg_pitch_pct, dmg_pitch_pct), 0.0, 18.0)
+		return
+	if k == "repair":
+		var rep_gain: float = _guide_float("repair", "gain_db", -2.0)
+		var rep_pitch_pct: float = _guide_float("repair", "pitch_randomise_pct", 4.0) / 100.0
+		play_at_tuned("structure_repair", world_pos, rep_gain, 1.0 + rng.randf_range(-rep_pitch_pct, rep_pitch_pct), 0.0, 16.0)
+		return
+	if k == "build" or k == "build_complete" or k == "intact" or k == "to_intact" or k == "to_intact_build":
+		var bld_gain: float = _guide_float("build_complete", "gain_db", -1.0)
+		var bld_pitch_pct: float = _guide_float("build_complete", "pitch_randomise_pct", 4.0) / 100.0
+		play_at_tuned("structure_build_complete", world_pos, bld_gain, 1.0 + rng.randf_range(-bld_pitch_pct, bld_pitch_pct), 0.0, 18.0)
+
+
+static func _load_structure_manifest() -> void:
+	if _sfx_manifest_loaded:
+		return
+	_sfx_manifest_loaded = true
+	if FileAccess.file_exists(SFX_MANIFEST_PATH):
+		var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(SFX_MANIFEST_PATH))
+		if parsed is Dictionary:
+			var guide: Variant = (parsed as Dictionary).get("transition_mix_guide", {})
+			if guide is Dictionary:
+				_sfx_mix_guide = guide as Dictionary
+	if FileAccess.file_exists(COLLAPSE_DATA_PATH):
+		var cparsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(COLLAPSE_DATA_PATH))
+		if cparsed is Dictionary:
+			var assets: Variant = (cparsed as Dictionary).get("assets", {})
+			if assets is Dictionary:
+				var assets_dict: Dictionary = assets as Dictionary
+				for aid: Variant in assets_dict.keys():
+					var entry: Variant = assets_dict[aid]
+					if entry is Dictionary:
+						var sb: String = str((entry as Dictionary).get("suggested_burst", ""))
+						if not sb.is_empty():
+							_suggested_bursts[str(aid)] = sb
+
+
+static func _guide_float(group: String, field: String, fallback: float) -> float:
+	var grp: Variant = _sfx_mix_guide.get(group, null)
+	if grp is Dictionary:
+		return float((grp as Dictionary).get(field, fallback))
+	return fallback
+
+
+static func _pick_burst_for_asset(asset_id: String, rng: RandomNumberGenerator) -> String:
+	var sb: String = str(_suggested_bursts.get(asset_id, ""))
+	if sb == "burst_01":
+		return STRUCTURE_BURSTS[0]
+	if sb == "burst_02":
+		return STRUCTURE_BURSTS[1]
+	if sb == "burst_03":
+		return STRUCTURE_BURSTS[2]
+	var roll: int = rng.randi_range(0, 2)
+	return STRUCTURE_BURSTS[roll]
+
+
+func _voice_tuned(tag: String, at: Vector3, gain_db: float, pitch: float, unit: float) -> void:
+	var stream: AudioStream = _stream(tag)
+	if stream == null or _throttled("tuned_" + tag, 30):
+		return
+	var use_structure_pool: bool = tag.begins_with("structure_") and not _structure_voices.is_empty()
+	var voice: AudioStreamPlayer3D
+	if use_structure_pool:
+		voice = _structure_voices[_next_structure_voice]
+		_next_structure_voice = (_next_structure_voice + 1) % _structure_voices.size()
+	else:
+		voice = _voices[_next_voice]
+		_next_voice = (_next_voice + 1) % VOICES
+	voice.stream = stream
+	voice.pitch_scale = maxf(0.1, pitch)
+	voice.volume_db = gain_db
+	voice.unit_size = unit
+	voice.max_distance = maxf(260.0, unit * 18.0)
+	voice.global_position = at
+	voice.play()
 
 
 func _stream(tag: String) -> AudioStream:

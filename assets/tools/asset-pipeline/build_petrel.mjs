@@ -331,20 +331,7 @@ function buildMk2() {
 
 function buildOmega() {
   const m = new Model(LEVEL.detail, LEVEL.simple);
-  // long primaries: five narrow flight feathers per side, plus a forked tail
-  const root = TORSO.point(150, 1.42, 0.02);
-  m.begin(S3).box(TORSO.point(152, 1.4, 0.022), [0.028, 0.075, 0.016], 0.006, GUN);
-  for (let i = 0; i < 5; i += 1) {
-    const a = ((38 - i * 21) * Math.PI) / 180, len = 0.78 - i * 0.085, w = 0.075;
-    const u = norm([Math.cos(a), Math.sin(a), -0.42 - i * 0.05]), v = norm(sub(Y, mul(u, dot(u, Y))));
-    const o = [root[0] - 0.005, 1.465 - i * 0.026, root[2] - 0.004 - i * 0.008];
-    m.begin(S3).plate(o, u, v, [[0, -w * 0.2], [len * 0.7, -w * 0.42], [len, -w * 0.05], [len * 0.8, w * 0.34], [0, w * 0.24]], 0.011, 0.004, i % 2 ? NAVY_D : NAVY, BONE);
-    const n = norm(cross(u, v));
-    for (const s of [-1, 1]) m.begin(S3).plate(add(o, mul(n, s * 0.0062)), u, v, [[len * 0.2, -w * 0.05], [len * 0.9, -w * 0.06], [len * 0.9, w * 0.02], [len * 0.2, w * 0.05]], 0.004, 0.001, GLOW, GLOW_HOT);
-  }
-  m.begin('pelvis').plate([0.03, 1.0, TORSO.point(180, 1.0)[2] - 0.012], norm([0.3, -0.75, -0.6]), norm([1, 0.2, 0.25]), [[0, -0.03], [0.3, -0.026], [0.46, 0.012], [0.28, 0.03], [0, 0.03]], 0.01, 0.004, NAVY, BONE);
-  m.mirror(0);
-  // breast lantern opens: four slats spread around the kite
+  // Pass 2: back feathers and forked tail removed; keep the open chest lantern slats around the kite.
   const z = TORSO.point(0, 1.36)[2] + 0.03;
   for (const [x, y, dx, dy] of [[0.062, 1.44, 0.5, -1], [-0.062, 1.44, -0.5, -1], [0.052, 1.3, -0.36, -1], [-0.052, 1.3, 0.36, -1]]) {
     const u = norm([dx, dy, 0]);

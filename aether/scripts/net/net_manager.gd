@@ -250,7 +250,7 @@ func _physics_process(delta: float) -> void:
 @rpc("any_peer", "call_remote", "unreliable_ordered")
 func _rpc_motion(snapshot: Array) -> void:
 	var hero: Node3D = get_hero(multiplayer.get_remote_sender_id())
-	if hero != null and snapshot.size() == 7:
+	if hero != null and snapshot.size() >= 7:
 		hero.call("apply_motion_snapshot", snapshot)
 
 

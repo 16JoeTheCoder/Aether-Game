@@ -1,10 +1,23 @@
 class_name HeroRigAnimator
 extends Node3D
 
-## Hero visuals: model, sockets, clips, mark meshes, armor shader, jet trails and the unarmoured stand-in.
+## Hero visuals & AnimationTree spine: model, sockets, authored superhero poses,
+## upper-body attack blending (shooting mid-flight keeps the legs flying), takeoff/freefall/landing
+## locomotion transitions, armor shader, jet trails and the unarmoured stand-in.
 
 const SHADER: String = "res://assets/shaders/hero_armor.gdshader"
-const LOOPING: Array[String] = ["idle_grounded", "run_sprint", "mortal_sprint", "hover_idle", "flight_cruise", "flight_boost", "stall_tumble", "keelbeam_brace", "slam_dive", "leap_charge"]
+const LOOPING: Array[String] = [
+	"idle_grounded", "idle_var_a", "idle_var_b", "run_sprint", "mortal_sprint",
+	"hover_idle", "hover_hero", "flight_cruise", "flight_cruise_hero", "flight_boost", "flight_boost_hero",
+	"freefall", "stall_tumble", "tumble_back", "down_ground", "keelbeam_brace", "slam_dive",
+	"leap_charge", "wall_run_l", "wall_run_r", "swing_back", "swing_bottom",
+]
+## Clips that route to the upper-body blend layer so legs stay in flight/run/swing posture.
+const UPPER_ATTACK_CLIPS: Array[String] = [
+	"repulsor_aim_r", "repulsor_dual_fire", "keelbeam_brace",
+	"swing_a", "swing_b", "swing_heavy", "hammer_throw", "call_storm", "block",
+	"web_shot", "web_throw", "web_yank", "jab", "cross", "sense", "body_check",
+]
 const WAIST: float = 0.95
 
 var _kit: HeroKitResource
@@ -12,6 +25,7 @@ var _pivot: Node3D
 var _model: Node3D
 var _mortal_body: Node3D
 var _player: AnimationPlayer
+var _tree: AnimationTree
 var _mortal_player: AnimationPlayer
 var _modifier: HeroFlightModifier
 var _sockets: Dictionary = {}
@@ -21,10 +35,36 @@ var _trails: Array[Trail3D] = []
 var _visor_trail: Trail3D
 var _sparks: GPUParticles3D
 var _tier: int = GameTypes.OriginTier.MK1_SCRAP
+
+# AnimationTree state
+var _clip_slots: Dictionary = {}
+var _base_clip: String = ""
+var _upper_clip: String = ""
+var _upper_blend: float = 0.0
+var _upper_until_ms: int = 0
+var _upper_filter_count: int = 0
 var _override: String = ""
 var _override_until_ms: int = 0
+
+# Locomotion state tracking (takeoff, freefall, landing, idle variants)
+var _was_on_floor: bool = true
+var _air_time: float = 0.0
+var _peak_fall_speed: float = 0.0
+var _loco_clip: String = ""
+var _loco_until_ms: int = 0
+var _idle_time: float = 0.0
+var _idle_variant: int = 0
+var _takeoff_count: int = 0
+
+# Dynamic orientation & aim-while-flying
 var _bank: float = 0.0
 var _last_yaw: float = 0.0
+var _last_velocity: Vector3 = Vector3.ZERO
+var _aim_dir: Vector3 = Vector3.ZERO
+var _aim_until_ms: int = 0
+var _aim_hand: int = 0
+var _extra_pitch: float = 0.0
+var _extra_roll: float = 0.0
 
 
 func configure(kit: HeroKitResource) -> void:
@@ -40,16 +80,19 @@ func _ready() -> void:
 	_model.position.y = -WAIST
 	_pivot.add_child(_model)
 	_player = _model.find_child("AnimationPlayer", true, false) as AnimationPlayer
+	var skeleton: Skeleton3D = _model.find_child("Skeleton3D", true, false) as Skeleton3D
+	if _player != null and skeleton != null:
+		HeroPoseBank.author_clips(_player, skeleton, _kit.hero_id)
 	if _player != null:
 		_player.playback_default_blend_time = 0.15
 		for clip: String in LOOPING:
 			if _player.has_animation(clip):
 				_player.get_animation(clip).loop_mode = Animation.LOOP_LINEAR
+		_build_animation_tree(skeleton)
 	for key: String in _kit.socket_map.keys():
 		_sockets[key] = _model.find_child(String(_kit.socket_map[key]), true, false)
 	for tier: String in _kit.mark_submeshes.keys():
 		_marks[int(GameTypes.OriginTier[tier])] = _model.find_child(String(_kit.mark_submeshes[tier]), true, false)
-	var skeleton: Skeleton3D = _model.find_child("Skeleton3D", true, false) as Skeleton3D
 	if skeleton != null:
 		_modifier = HeroFlightModifier.new()
 		skeleton.add_child(_modifier)
@@ -59,6 +102,66 @@ func _ready() -> void:
 	set_origin_tier(_tier)
 	for body: Node in [_model, _mortal_body]:
 		body.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+
+
+func _build_animation_tree(skeleton: Skeleton3D) -> void:
+	if _player == null:
+		return
+	var clips: PackedStringArray = _player.get_animation_list()
+	if clips.is_empty():
+		return
+	var blend_tree: AnimationNodeBlendTree = AnimationNodeBlendTree.new()
+	var base_trans: AnimationNodeTransition = AnimationNodeTransition.new()
+	base_trans.xfade_time = 0.16
+	base_trans.allow_transition_to_self = false
+	base_trans.input_count = clips.size()
+
+	var upper_trans: AnimationNodeTransition = AnimationNodeTransition.new()
+	upper_trans.xfade_time = 0.08
+	upper_trans.allow_transition_to_self = true
+	upper_trans.input_count = clips.size()
+
+	blend_tree.add_node(&"base_trans", base_trans, Vector2(0, 0))
+	blend_tree.add_node(&"upper_trans", upper_trans, Vector2(0, 260))
+
+	for i: int in clips.size():
+		var clip_name: String = String(clips[i])
+		var slot: StringName = StringName("c_%d" % i)
+		_clip_slots[clip_name] = slot
+		base_trans.set_input_name(i, String(slot))
+		upper_trans.set_input_name(i, String(slot))
+
+		var b_node: AnimationNodeAnimation = AnimationNodeAnimation.new()
+		b_node.animation = StringName(clip_name)
+		var b_name: StringName = StringName("b_%d" % i)
+		blend_tree.add_node(b_name, b_node, Vector2(-320, i * 24))
+		blend_tree.connect_node(&"base_trans", i, b_name)
+
+		var u_node: AnimationNodeAnimation = AnimationNodeAnimation.new()
+		u_node.animation = StringName(clip_name)
+		var u_name: StringName = StringName("u_%d" % i)
+		blend_tree.add_node(u_name, u_node, Vector2(-320, 400 + i * 24))
+		blend_tree.connect_node(&"upper_trans", i, u_name)
+
+	var upper_blend: AnimationNodeBlend2 = AnimationNodeBlend2.new()
+	upper_blend.filter_enabled = true
+	var upper_paths: Array[NodePath] = HeroPoseBank.upper_body_filter_paths(_player, skeleton)
+	_upper_filter_count = upper_paths.size()
+	for p: NodePath in upper_paths:
+		upper_blend.set_filter_path(p, true)
+	blend_tree.add_node(&"upper_blend", upper_blend, Vector2(260, 80))
+	blend_tree.connect_node(&"upper_blend", 0, &"base_trans")
+	blend_tree.connect_node(&"upper_blend", 1, &"upper_trans")
+	blend_tree.connect_node(&"output", 0, &"upper_blend")
+
+	_tree = AnimationTree.new()
+	_tree.name = "HeroAnimationTree"
+	_tree.tree_root = blend_tree
+	_model.add_child(_tree)
+	_tree.anim_player = _tree.get_path_to(_player)
+	_tree.active = true
+	_tree.set(&"parameters/upper_blend/blend_amount", 0.0)
+	_set_base_clip("idle_grounded")
 
 
 func _bind_shader() -> void:
@@ -100,6 +203,34 @@ func has_all_sockets() -> bool:
 
 func get_animation_player() -> AnimationPlayer:
 	return _player
+
+
+func get_animation_tree() -> AnimationTree:
+	return _tree
+
+
+func get_base_clip() -> String:
+	return _base_clip
+
+
+func get_upper_clip() -> String:
+	return _upper_clip
+
+
+func get_upper_blend() -> float:
+	return _upper_blend
+
+
+func is_upper_layer_active() -> bool:
+	return Time.get_ticks_msec() < _upper_until_ms or _upper_blend > 0.05
+
+
+func get_upper_filter_count() -> int:
+	return _upper_filter_count
+
+
+func get_loco_clip() -> String:
+	return _loco_clip if Time.get_ticks_msec() < _loco_until_ms else _base_clip
 
 
 func set_origin_tier(tier: int) -> void:
@@ -148,10 +279,61 @@ func set_mortal(mortal: bool) -> void:
 	_mortal_body.visible = mortal
 
 
-## Plays a clip over the state-driven one for a moment.
-func play_once(clip: String, seconds: float) -> void:
+## Plays a clip on the upper-body layer ONLY so legs/pelvis keep flying, sprinting or swinging.
+func play_upper(clip: String, seconds: float) -> void:
+	if seconds <= 0.0:
+		_upper_until_ms = 0
+		return
+	if not _has_clip(clip):
+		return
+	_upper_clip = clip
+	_upper_until_ms = Time.get_ticks_msec() + int(seconds * 1000.0)
+	if _tree != null and _clip_slots.has(clip):
+		_tree.set(&"parameters/upper_trans/transition_request", _clip_slots[clip])
+
+
+## Plays a clip. Upper-body attack clips automatically use the upper-body blend layer so shooting
+## mid-flight never cancels the flight pose; full-body actions play on the base layer.
+func play_once(clip: String, seconds: float, force_full_body: bool = false) -> void:
+	if seconds <= 0.0:
+		_override = ""
+		_override_until_ms = 0
+		return
+	if not force_full_body and UPPER_ATTACK_CLIPS.has(clip) and _tree != null:
+		play_upper(clip, seconds)
+		return
 	_override = clip
 	_override_until_ms = Time.get_ticks_msec() + int(seconds * 1000.0)
+
+
+## Sets the aim vector for upper-body tracking while firing/aiming mid-flight.
+func set_aim_target(world_dir: Vector3, seconds: float, hand: int = 0) -> void:
+	if world_dir.length_squared() < 0.001:
+		return
+	_aim_dir = world_dir.normalized()
+	_aim_until_ms = maxi(_aim_until_ms, Time.get_ticks_msec() + int(seconds * 1000.0))
+	_aim_hand = hand
+
+
+## Optional extra pivot pitch/roll used by subclasses (e.g. swing alignment, wall-run tilt, hit tumble).
+func set_extra_tilt(pitch: float, roll: float) -> void:
+	_extra_pitch = pitch
+	_extra_roll = roll
+
+
+func trigger_takeoff() -> void:
+	_takeoff_count += 1
+	var clip: String = "takeoff" if _takeoff_count % 2 == 1 else "takeoff_b"
+	if _has_clip(clip):
+		_loco_clip = clip
+		_loco_until_ms = Time.get_ticks_msec() + 380
+
+
+func trigger_landing(heavy: bool) -> void:
+	var clip: String = "landing_heavy" if heavy and _has_clip("landing_heavy") else "landing"
+	if _has_clip(clip):
+		_loco_clip = clip
+		_loco_until_ms = Time.get_ticks_msec() + (540 if heavy else 320)
 
 
 func kick(right: bool) -> void:
@@ -172,49 +354,139 @@ func _has_jets() -> bool:
 	return true
 
 
+## Heroes with jet/superhero flight use the authored superhero flight poses.
+func _uses_authored_flight() -> bool:
+	return true
+
+
 ## Called every physics frame by the controller with the facing yaw, velocity and movement state.
 func update_pose(state: int, velocity: Vector3, yaw: float, on_floor: bool, max_bank: float, delta: float) -> void:
 	var flying: bool = state == GameTypes.MovementState.HOVER or state == GameTypes.MovementState.FLIGHT_CRUISE or state == GameTypes.MovementState.FLIGHT_BOOST
 	var speed: float = velocity.length()
 	var turn: float = angle_difference(_last_yaw, yaw) / maxf(delta, 0.001)
 	_last_yaw = yaw
-	var bank_target: float = clampf(-turn * 0.35, -1.0, 1.0) * max_bank * clampf(speed / 30.0, 0.0, 1.0) if flying else 0.0
-	_bank = lerpf(_bank, bank_target, 1.0 - exp(-7.0 * delta))
+
+	# Detect floor <-> air transitions for takeoff & landing states (local & remote alike!).
+	if _was_on_floor and not on_floor and state != GameTypes.MovementState.RAGDOLL and state != GameTypes.MovementState.DOWNED:
+		if velocity.y > 1.5 or flying:
+			trigger_takeoff()
+		_air_time = 0.0
+		_peak_fall_speed = 0.0
+	elif not on_floor:
+		_air_time += delta
+		_peak_fall_speed = maxf(_peak_fall_speed, -velocity.y)
+	elif not _was_on_floor and on_floor:
+		if (_air_time >= 0.22 or _peak_fall_speed >= 5.5) and state != GameTypes.MovementState.RAGDOLL and state != GameTypes.MovementState.DOWNED:
+			trigger_landing(_peak_fall_speed >= 15.0)
+		_air_time = 0.0
+		_peak_fall_speed = 0.0
+	_was_on_floor = on_floor
+
+	# Acceleration-aware lean and banking.
+	var accel: Vector3 = (velocity - _last_velocity) / maxf(delta, 0.001)
+	_last_velocity = velocity
+	var fwd: Vector3 = Vector3(sin(yaw), 0.0, cos(yaw))
+	var right_vec: Vector3 = Vector3(cos(yaw), 0.0, -sin(yaw))
+	var lat_accel: float = accel.dot(right_vec)
+	var fwd_accel: float = accel.dot(fwd)
+	var bank_target: float = 0.0
+	if flying:
+		var turn_bank: float = clampf(-turn * 0.35, -1.0, 1.0) * clampf(speed / 26.0, 0.0, 1.0)
+		var accel_bank: float = clampf(-lat_accel / 48.0, -0.75, 0.75)
+		bank_target = clampf(turn_bank + accel_bank, -1.0, 1.0) * max_bank
+	_bank = lerpf(_bank, bank_target, 1.0 - exp(-7.5 * delta))
+
 	var pitch: float = 0.0
-	if flying and speed > 6.0:
+	if flying and speed > 4.0:
 		var climb: float = -asin(clampf(velocity.y / speed, -1.0, 1.0))
-		pitch = climb * (0.85 if state != GameTypes.MovementState.HOVER else 0.25)
+		var base_scale: float = 0.65 if state == GameTypes.MovementState.FLIGHT_BOOST else (0.75 if state == GameTypes.MovementState.FLIGHT_CRUISE else 0.22)
+		var accel_tilt: float = clampf(fwd_accel / 65.0, -0.22, 0.26)
+		pitch = climb * base_scale + accel_tilt
 	rotation.y = lerp_angle(rotation.y, yaw, 1.0 - exp(-14.0 * delta))
-	_pivot.rotation.x = lerp_angle(_pivot.rotation.x, pitch, 1.0 - exp(-8.0 * delta))
-	_pivot.rotation.z = _bank * 0.7
+	_pivot.rotation.x = lerp_angle(_pivot.rotation.x, pitch + _extra_pitch, 1.0 - exp(-9.0 * delta))
+	_pivot.rotation.z = lerp_angle(_pivot.rotation.z, _bank * 0.7 + _extra_roll, 1.0 - exp(-9.0 * delta))
+
 	if _modifier != null:
 		_modifier.bank = _bank
 		_modifier.lean = clampf(speed / 62.0, 0.0, 1.0) * 0.2 if state == GameTypes.MovementState.HOVER else 0.0
+		_modifier.accel_pitch = clampf(fwd_accel / 70.0, -0.35, 0.4) if flying else 0.0
+		var aim_active: bool = Time.get_ticks_msec() < _aim_until_ms or is_upper_layer_active()
+		var target_w: float = 1.0 if (aim_active and _aim_dir.length_squared() > 0.1) else 0.0
+		_modifier.aim_weight = move_toward(_modifier.aim_weight, target_w, delta * 9.0)
+		if target_w > 0.0:
+			var aim_yaw_world: float = atan2(_aim_dir.x, _aim_dir.z)
+			_modifier.aim_yaw = clampf(angle_difference(rotation.y, aim_yaw_world), -1.1, 1.1)
+			_modifier.aim_pitch = clampf(-asin(clampf(_aim_dir.y, -0.95, 0.95)) - _pivot.rotation.x * 0.6, -0.9, 0.9)
+			_modifier.aim_hand = _aim_hand
+
 	for trail: Trail3D in _trails:
 		trail.emitting = flying and speed > 8.0 and _has_jets()
+
+	# Smoothly blend upper-body attack layer in/out without interrupting base locomotion.
+	var want_upper: float = 1.0 if Time.get_ticks_msec() < _upper_until_ms else 0.0
+	_upper_blend = move_toward(_upper_blend, want_upper, delta * (14.0 if want_upper > 0.5 else 7.0))
+	if _tree != null:
+		_tree.set(&"parameters/upper_blend/blend_amount", _upper_blend)
+
+	# Idle variant cycling when standing still on the ground.
+	if on_floor and state == GameTypes.MovementState.GROUNDED and Vector2(velocity.x, velocity.z).length() <= 1.0:
+		_idle_time += delta
+		if _idle_time > 4.5:
+			_idle_time = 0.0
+			_idle_variant = (_idle_variant + 1) % 3
+	else:
+		_idle_time = 0.0
+
 	if _mortal_body.visible:
 		_play_mortal(velocity, on_floor)
 	else:
-		_play(_clip_for(state, velocity, on_floor))
+		_set_base_clip(_clip_for(state, velocity, on_floor))
 
 
 func _clip_for(state: int, velocity: Vector3, on_floor: bool) -> String:
-	if Time.get_ticks_msec() < _override_until_ms:
+	var now: int = Time.get_ticks_msec()
+	if now < _override_until_ms and not _override.is_empty():
 		return _override
 	match state:
 		GameTypes.MovementState.HOVER:
-			return "hover_idle"
+			if now < _loco_until_ms and _loco_clip.begins_with("takeoff"):
+				return _loco_clip
+			return _prefer("hover_hero", "hover_idle") if _uses_authored_flight() else "hover_idle"
 		GameTypes.MovementState.FLIGHT_CRUISE:
-			return "flight_cruise" if velocity.length() > 8.0 else "hover_idle"
+			if now < _loco_until_ms and _loco_clip.begins_with("takeoff"):
+				return _loco_clip
+			if velocity.length() > 6.0:
+				return _prefer("flight_cruise_hero", "flight_cruise") if _uses_authored_flight() else "flight_cruise"
+			return _prefer("hover_hero", "hover_idle") if _uses_authored_flight() else "hover_idle"
 		GameTypes.MovementState.FLIGHT_BOOST:
-			return "flight_boost"
-		GameTypes.MovementState.ICING_STALL, GameTypes.MovementState.RAGDOLL, GameTypes.MovementState.DOWNED:
+			return _prefer("flight_boost_hero", "flight_boost") if _uses_authored_flight() else "flight_boost"
+		GameTypes.MovementState.ICING_STALL:
 			return "stall_tumble"
+		GameTypes.MovementState.RAGDOLL:
+			return _prefer("tumble_back", "stall_tumble")
+		GameTypes.MovementState.DOWNED:
+			return _prefer("down_ground", "stall_tumble")
 		GameTypes.MovementState.AERIAL_EXECUTION:
 			return "aerial_exec_grab"
+	if now < _loco_until_ms and not _loco_clip.is_empty():
+		return _loco_clip
 	if not on_floor:
-		return "hover_idle"
-	return "run_sprint" if Vector2(velocity.x, velocity.z).length() > 1.0 else "idle_grounded"
+		return _prefer("freefall", "hover_idle")
+	if Vector2(velocity.x, velocity.z).length() > 1.0:
+		return "run_sprint"
+	if _idle_variant == 1 and _has_clip("idle_var_a"):
+		return "idle_var_a"
+	if _idle_variant == 2 and _has_clip("idle_var_b"):
+		return "idle_var_b"
+	return "idle_grounded"
+
+
+func _prefer(primary: String, fallback: String) -> String:
+	return primary if _has_clip(primary) else fallback
+
+
+func _has_clip(clip: String) -> bool:
+	return _player != null and _player.has_animation(clip)
 
 
 func _play_mortal(velocity: Vector3, on_floor: bool) -> void:
@@ -225,6 +497,11 @@ func _play_mortal(velocity: Vector3, on_floor: bool) -> void:
 		_mortal_player.play(clip)
 
 
-func _play(clip: String) -> void:
-	if _player != null and _player.has_animation(clip) and _player.current_animation != clip:
+func _set_base_clip(clip: String) -> void:
+	if clip.is_empty() or clip == _base_clip or not _has_clip(clip):
+		return
+	_base_clip = clip
+	if _tree != null and _clip_slots.has(clip):
+		_tree.set(&"parameters/base_trans/transition_request", _clip_slots[clip])
+	elif _player != null:
 		_player.play(clip)

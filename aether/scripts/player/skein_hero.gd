@@ -106,7 +106,7 @@ func _handle_jump(_delta: float) -> void:
 	if tapped and is_on_floor():
 		_double_tapped()
 		velocity.y = GameConfig.num("hero_iron_man.jump_velocity", 10.5)
-		_animator.play_once("leap_launch", 0.25)
+		broadcast_anim("leap_launch", 0.25, false)
 	elif tapped and _on_wall:
 		_kick_off()
 	elif tapped and _double_tapped():
@@ -145,7 +145,7 @@ func release_line() -> void:
 	velocity = velocity * 1.06 + Vector3.UP * 5.0
 	set_state(GameTypes.MovementState.GROUNDED)
 	_drop_line()
-	_animator.play_once("air_brake_flip" if velocity.y > 10.0 else "leap_launch", 0.4)
+	broadcast_anim("air_brake_flip" if velocity.y > 10.0 else "leap_launch", 0.4, false)
 
 
 func _drop_line() -> void:
@@ -250,7 +250,7 @@ func _kick_off() -> void:
 	velocity = get_wall_normal() * 11.0 + Vector3.UP * 12.0 + get_aim_direction() * 6.0
 	_on_wall = false
 	_wall_left = maxf(0.0, _wall_left - 0.5)
-	_animator.play_once("air_brake_flip", 0.4)
+	broadcast_anim("air_brake_flip", 0.4, false)
 	VfxManager.dust(global_position, 1.5)
 
 
@@ -263,7 +263,7 @@ func apply_damage(payload: Dictionary) -> void:
 			_last_hit_ms = Time.get_ticks_msec()
 			_side = -_side
 			velocity += _camera.get_yaw_basis().x * _side * 13.0
-			_animator.play_once("air_brake_flip", 0.35)
+			broadcast_anim("air_brake_flip", 0.35, false)
 			Fx.pulse(get_parent(), global_position + Vector3.UP, 1.8, _kit.emissive_color, 0.25)
 		return
 	super(payload)

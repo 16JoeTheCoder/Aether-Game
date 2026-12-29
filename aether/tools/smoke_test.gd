@@ -208,6 +208,8 @@ func _run() -> void:
 	await _start_run()
 	await _build_deck()
 	await _check_flight()
+	await _check_anim_spine()
+	await _check_structure_controller()
 	await _check_power_core()
 	_companion.process_mode = Node.PROCESS_MODE_DISABLED
 	await _check_petrel_kit()
@@ -438,6 +440,61 @@ func _check_flight() -> void:
 	_verdict("03", "Flight and heat", "ground, hover, cruise, boost, stall, slam")
 	_want(masks == [3, 3], "spring arm mask %s" % str(masks))
 	_verdict("04", "Camera mask", "3 on the ground and in the air")
+
+
+func _check_anim_spine() -> void:
+	var hero: PetrelHero = await _use_hero(0)
+	var animator: HeroRigAnimator = hero.get_animator()
+	var combat: HeroCombat = hero.get_combat()
+	var tree: AnimationTree = animator.get_animation_tree()
+	_want(tree != null and tree.active, "AnimationTree missing or inactive")
+	_want(animator.get_upper_filter_count() >= 20, "upper filter count %d < 20" % animator.get_upper_filter_count())
+	await _until(func() -> bool: return animator.get_base_clip() != "slam_impact_pose", 1.0)
+	hero.recall_to(DECK + Vector3(0, 20, 0))
+	await get_tree().physics_frame
+	hero.set_state(GameTypes.MovementState.FLIGHT_CRUISE)
+	Input.action_press("jet_boost")
+	for i: int in 4:
+		await get_tree().physics_frame
+	var base_before: String = animator.get_base_clip()
+	_want(base_before == "flight_boost_hero" or base_before == "flight_boost", "base clip before fire is '%s'" % base_before)
+	combat.set("_fire_cd", 0.0)
+	combat.fire_repulsor()
+	for i: int in 2:
+		await get_tree().physics_frame
+	var upper_clip: String = animator.get_upper_clip()
+	var base_after: String = animator.get_base_clip()
+	Input.action_release("jet_boost")
+	_want(animator.is_upper_layer_active(), "upper layer not active after repulsor fire")
+	_want(upper_clip == "repulsor_dual_fire" or upper_clip == "repulsor_aim_r", "upper clip is '%s'" % upper_clip)
+	_want(base_after == "flight_boost_hero" or base_after == "flight_boost", "base clip changed to '%s' while firing" % base_after)
+	var snap: Array = hero.get_motion_snapshot()
+	_want(snap.size() >= 8, "motion snapshot size %d < 8" % snap.size())
+	if snap.size() >= 8:
+		var floor_bit: bool = (int(snap[7]) & 1) != 0
+		_want(floor_bit == hero.is_on_floor(), "snapshot on_floor bit %s != %s" % [str(floor_bit), str(hero.is_on_floor())])
+	_verdict("20", "Animation spine: upper-body flight fire & sync", "filters=%d base=%s upper=%s" % [animator.get_upper_filter_count(), base_after, upper_clip])
+
+
+func _check_structure_controller() -> void:
+	var ctrl: StructureController = StructureController.new()
+	ctrl.setup("house_01", "intact", 1000.0, 42)
+	_main.add_child(ctrl)
+	ctrl.global_position = DECK + Vector3(30, 0, 20)
+	await get_tree().physics_frame
+	_want(ctrl.get_state_index() == 1 and ctrl.current_state == "intact", "initial state %d (%s), expected 1 (intact)" % [ctrl.get_state_index(), ctrl.current_state])
+	_hit(ctrl, 500.0, "test", 1)
+	await _until(func() -> bool: return ctrl.get_state_index() == 2, 1.0)
+	_want(ctrl.get_state_index() == 2 and ctrl.current_state == "damaged", "damaged state %d (%s), expected 2 (damaged)" % [ctrl.get_state_index(), ctrl.current_state])
+	ctrl.repair(500.0)
+	await _until(func() -> bool: return ctrl.get_state_index() == 1, 1.0)
+	_want(ctrl.get_state_index() == 1 and ctrl.current_state == "intact", "repaired state %d (%s), expected 1 (intact)" % [ctrl.get_state_index(), ctrl.current_state])
+	_hit(ctrl, 1200.0, "test", 1)
+	await _until(func() -> bool: return ctrl.get_state_index() == 3, 1.0)
+	_want(ctrl.get_state_index() == 3 and ctrl.current_state == "destroyed", "destroyed state %d (%s), expected 3 (destroyed)" % [ctrl.get_state_index(), ctrl.current_state])
+	ctrl.queue_free()
+	await get_tree().physics_frame
+	_verdict("21", "Structure controller & collapse states", "house_01: intact(1)->damaged(2)->repaired(1)->destroyed(3)")
 
 
 func _check_power_core() -> void:
