@@ -1,0 +1,15 @@
+{
+  "id": "offering_wall",
+  "size_m": [
+    2.412,
+    2,
+    0.39
+  ],
+  "place": "wall",
+  "solid": false,
+  "tris_lod0": 3348,
+  "tris_lod1": 1344,
+  "folder": "interior_rooms",
+  "notes": "Chapel offering wall (back z=0, faces +Z): plaster-and-stone wall with three recessed arched niches, stone voussoirs/jambs, corner quoins, carved tiny blind-arch string course, trefoil plaque, stone shelves with pebbles, folded paper stars, dried flowers, brass bowl, hanging star twine; candle stubs + flames as emissive_slot (soft warm amber).",
+  "emissive_slot": true
+}

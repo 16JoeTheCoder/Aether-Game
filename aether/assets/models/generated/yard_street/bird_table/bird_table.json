@@ -1,0 +1,14 @@
+{
+  "id": "bird_table",
+  "size_m": [
+    0.614,
+    1.515,
+    0.594
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 2564,
+  "tris_lod1": 932,
+  "folder": "yard_street",
+  "notes": "Post bird table on stone base with gabled roof, seed tray, brace, two perched birds"
+}

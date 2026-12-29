@@ -1,0 +1,14 @@
+{
+  "id": "fish_trap",
+  "size_m": [
+    0.6,
+    0.5,
+    1.2
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 1698,
+  "tris_lod1": 750,
+  "folder": "yard_street",
+  "notes": "authored LOD1; palette sat<=0.51; LOD1 size 0.60x0.49x1.20"
+}

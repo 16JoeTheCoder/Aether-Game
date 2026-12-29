@@ -1,0 +1,14 @@
+{
+  "id": "bread_shelf",
+  "size_m": [
+    1.441,
+    1.8,
+    0.449
+  ],
+  "place": "wall",
+  "solid": false,
+  "tris_lod0": 3254,
+  "tris_lod1": 1172,
+  "folder": "interior_rooms",
+  "notes": "Pegged wall bread rack (back z=0 faces +Z): 4 shelves of loaves, rounds, pastries, cloth liners, rolling pin on pegs"
+}

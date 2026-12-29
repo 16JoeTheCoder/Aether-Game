@@ -1,0 +1,15 @@
+{
+  "id": "shrine_niche",
+  "size_m": [
+    0.892,
+    1.714,
+    0.61
+  ],
+  "place": "wall",
+  "solid": false,
+  "tris_lod0": 2256,
+  "tris_lod1": 844,
+  "emissive_slot": true,
+  "folder": "yard_street",
+  "notes": "Wayside wall shrine: back at z=0 facing +Z; stone plinth, timber posts, carved stone arch, gabled shingle roof, clay bowl with pebbles/dried flowers, blank carved plaque; candle flame is the emissive_slot node (origin at candle base [0.105, 0.667, 0.22])."
+}

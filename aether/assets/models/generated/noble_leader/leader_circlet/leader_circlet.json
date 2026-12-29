@@ -1,0 +1,26 @@
+{
+  "id": "leader_circlet",
+  "size_m": [
+    0.234,
+    0.095,
+    0.23
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 1246,
+  "tris_lod1": 596,
+  "folder": "noble_leader",
+  "attach_bone": "Head",
+  "attach_offset_m": [
+    0,
+    -1.569,
+    -0.005
+  ],
+  "material_class": "aged_brass",
+  "roughness_range": [
+    0.38,
+    0.52
+  ],
+  "spring_bone_ready": false,
+  "notes": "Rigid crested circlet authored in UAL rest-pose world space around head (band y=1.655-1.70, x=+-0.10, z=+-0.09; min_y is above the character floor because it is worn). attach_offset_m = -boneRestWorld for Head (moves model origin onto the Head bone in rest world axes). Wing-motif brass crest (3 layered feathers per side), front gold sun medallion with slate cabochon, leaf finial, diamond back clasp plaque."
+}

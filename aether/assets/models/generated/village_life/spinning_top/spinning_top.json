@@ -1,0 +1,13 @@
+{
+  "id": "spinning_top",
+  "size_m": [
+    0.146,
+    0.18,
+    0.146
+  ],
+  "place": "table_top",
+  "solid": false,
+  "tris_lod0": 904,
+  "tris_lod1": 488,
+  "folder": "village_life"
+}

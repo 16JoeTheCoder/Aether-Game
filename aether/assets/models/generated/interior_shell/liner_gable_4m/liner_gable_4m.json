@@ -1,0 +1,12 @@
+{
+  "id": "liner_gable_4m",
+  "size_m": [
+    4,
+    2,
+    0.12
+  ],
+  "place": "wall",
+  "solid": true,
+  "tris_lod0": 812,
+  "tris_lod1": 320
+}

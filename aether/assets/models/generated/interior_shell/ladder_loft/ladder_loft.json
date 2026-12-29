@@ -1,0 +1,12 @@
+{
+  "id": "ladder_loft",
+  "size_m": [
+    0.6,
+    2.8,
+    0.3
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 1116,
+  "tris_lod1": 456
+}

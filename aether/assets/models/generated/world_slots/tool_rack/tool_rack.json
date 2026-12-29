@@ -1,0 +1,12 @@
+{
+  "id": "tool_rack",
+  "size_m": [
+    1.63,
+    1.71,
+    0.4
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 2048,
+  "tris_lod1": 844
+}

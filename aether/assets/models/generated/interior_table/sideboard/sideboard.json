@@ -1,0 +1,14 @@
+{
+  "id": "sideboard",
+  "size_m": [
+    1.5,
+    0.965,
+    0.52
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 2040,
+  "tris_lod1": 796,
+  "folder": "interior_table",
+  "notes": "Timber sideboard, folky carved cupboard doors, brass ring pulls, knobs, plinth, bowl with fruit + brass candlestick"
+}

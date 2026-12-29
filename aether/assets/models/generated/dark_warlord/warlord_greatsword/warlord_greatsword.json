@@ -1,0 +1,26 @@
+{
+  "id": "warlord_greatsword",
+  "size_m": [
+    0.304,
+    1.85,
+    0.077
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 2026,
+  "tris_lod1": 922,
+  "folder": "dark_warlord",
+  "attach_bone": "hand_r",
+  "attach_offset_m": [
+    0,
+    -0.24,
+    0.0
+  ],
+  "material_class": "forged_iron_leather",
+  "roughness_range": [
+    0.4,
+    0.82
+  ],
+  "spring_bone_ready": false,
+  "notes": "1.85 m brutal relic greatsword: origin at pommel (grip centre ~y=0.24), blade up +Y, front flat faces -Z; chipped concave blade with hooked parrying notch + fuller, wrapped leather grip, hooked guard with dull brass relic inlays; attach to hand_r, attach_offset_m maps hand_r grip socket to the pommel origin."
+}

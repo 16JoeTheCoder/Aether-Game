@@ -1,0 +1,14 @@
+{
+  "id": "linen_stack",
+  "folder": "interior_cloth",
+  "size_m": [
+    0.504,
+    0.36,
+    0.409
+  ],
+  "place": "table_top",
+  "solid": false,
+  "tris_lod0": 1552,
+  "tris_lod1": 600,
+  "notes": "Neatly folded stack of 4 linens (cream, faded blue, sage, striped cream top) with folded edge rolls, woven stripes, embroidered sage sprig with rose berries and an ochre ribbon tie with bow. Base at y=0."
+}

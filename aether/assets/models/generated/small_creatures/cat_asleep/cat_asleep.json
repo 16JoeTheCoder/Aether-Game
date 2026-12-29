@@ -1,0 +1,24 @@
+{
+  "id": "cat_asleep",
+  "size_m": [
+    0.4,
+    0.15,
+    0.35
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 334,
+  "tris_lod1": 0,
+  "folder": "small_creatures",
+  "material_class": "matte_feather_fur_chitin_scales",
+  "roughness_range": [
+    0.78,
+    0.94
+  ],
+  "target_size_m": [
+    0.4,
+    0.15,
+    0.35
+  ],
+  "notes": "Curled grey tabby asleep: rounded loaf body with cream underside, chin resting on tucked cream paws, closed eye slits, ears relaxed, tail wrapped around flank and over the nose."
+}

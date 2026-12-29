@@ -1,0 +1,14 @@
+{
+  "id": "sofa_sapling",
+  "size_m": [
+    2.072,
+    2.467,
+    1.04
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 3288,
+  "tris_lod1": 1184,
+  "folder": "interior_rooms",
+  "notes": "Overgrown Downtown flat: old sagging dusty-rose sofa on worn feet (brick/shim), rolled arms (right arm torn with batten + batting + hanging flap), panelled back with 3 plump cushions (middle ripped, sage patch + stitches), sagging seat (left cushion intact, right broken with jagged gap, torn flaps, exposed slats and popped coil spring), sage throw; birch sapling growing up through the broken seat with S-curved trunk, bark lenticels, root flare, branches/twigs and leaf sprays; fallen plaster chunks/slab, rubble, moss blobs and trailing vine."
+}

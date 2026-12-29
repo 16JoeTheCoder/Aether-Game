@@ -1,0 +1,15 @@
+{
+  "id": "orrery_salvage",
+  "size_m": [
+    1.32,
+    1.807,
+    1.244
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 3276,
+  "tris_lod1": 1372,
+  "spin_pivot": "spin_pivot",
+  "folder": "interior_rooms",
+  "notes": "Salvaged ship-parts orrery: twin timber trestle, brass armillary rings, brass sun and planets; ring assembly on spin_pivot at axis"
+}

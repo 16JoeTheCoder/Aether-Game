@@ -1,0 +1,12 @@
+{
+  "id": "loom",
+  "size_m": [
+    1.76,
+    1.71,
+    1.28
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 1916,
+  "tris_lod1": 724
+}

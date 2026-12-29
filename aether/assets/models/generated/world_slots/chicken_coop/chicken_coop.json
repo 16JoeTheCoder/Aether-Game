@@ -1,0 +1,12 @@
+{
+  "id": "chicken_coop",
+  "size_m": [
+    1.8,
+    1.71,
+    1.41
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 1236,
+  "tris_lod1": 568
+}

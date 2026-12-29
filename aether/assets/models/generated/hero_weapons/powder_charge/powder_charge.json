@@ -1,0 +1,27 @@
+{
+  "id": "powder_charge",
+  "size_m": [
+    0.227,
+    0.138,
+    0.138
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 992,
+  "tris_lod1": 556,
+  "attach_bone": "pelvis",
+  "attach_offset_m": [
+    0,
+    -0.062,
+    0
+  ],
+  "material_class": "canvas_leather_twine_and_brass",
+  "roughness_range": [
+    0.55,
+    0.94
+  ],
+  "lod1_ratio": 0.56,
+  "min_y": 0,
+  "lod0_root": "powder_charge",
+  "notes": "Wrapped cloth powder charge parcel, ~0.22 x 0.14 x 0.14 m, long axis X, rests on its belly (min y = 0). Stitched canvas parcel with sage repair patch, laced top seam with tied cloth ears, leather band with brass buckle, twine wraps + knot and tails, short braided fuse cord with frayed tip, brass ring on twine loop, small brass pin. attach_offset_m maps the parcel center (model y = 0.062) to the pelvis/belt line. No text/markings."
+}

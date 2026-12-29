@@ -1,0 +1,14 @@
+{
+  "id": "cluster_breakfast",
+  "size_m": [
+    0.491,
+    0.198,
+    0.41
+  ],
+  "place": "table_top",
+  "solid": false,
+  "tris_lod0": 810,
+  "tris_lod1": 350,
+  "folder": "interior_small",
+  "notes": "Table-top breakfast cluster: glazed plate with faded-blue rim, half-eaten bread (cut crumb face + holes), cut cheese wedge with holes, preserve jar with sage cloth lid + twine, two clay cups, folded striped napkin, crumbs."
+}

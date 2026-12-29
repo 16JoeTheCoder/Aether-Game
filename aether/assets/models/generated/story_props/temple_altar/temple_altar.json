@@ -1,0 +1,14 @@
+{
+  "id": "temple_altar",
+  "size_m": [
+    2.208,
+    1.147,
+    1.23
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 3240,
+  "tris_lod1": 1248,
+  "folder": "story_props",
+  "notes": "Carved stone meditation altar: two-step plinth, plumb body with carved sun/ripple plaque, hollowed stone basin with still dark-teal water disc, concentric ripple rings, four unlit candle stubs, small brass chime rod, moss crevices."
+}

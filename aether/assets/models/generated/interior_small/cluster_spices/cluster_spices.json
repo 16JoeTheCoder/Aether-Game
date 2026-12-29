@@ -1,0 +1,14 @@
+{
+  "id": "cluster_spices",
+  "size_m": [
+    0.501,
+    0.248,
+    0.208
+  ],
+  "place": "table_top",
+  "solid": false,
+  "tris_lod0": 1238,
+  "tris_lod1": 634,
+  "folder": "interior_small",
+  "notes": "Table-top spice cluster: 4 glass jars + 1 small front jar with draped cloth lids, twine bands and knots (ochre, rose, sage, cream, russet contents), 2 herb sprigs tucked under twine rising to 0.24, loose sprig, wooden scoop, stone mortar with leaning pestle."
+}

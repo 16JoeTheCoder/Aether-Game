@@ -1,0 +1,13 @@
+{
+  "id": "street_lamp",
+  "size_m": [
+    0.52,
+    3.6,
+    0.48
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 1730,
+  "tris_lod1": 696,
+  "emissive_slot": true
+}

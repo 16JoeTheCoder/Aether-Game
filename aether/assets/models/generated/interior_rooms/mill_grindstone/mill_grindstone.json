@@ -1,0 +1,24 @@
+{
+  "id": "mill_grindstone",
+  "size_m": [
+    2.375,
+    2.641,
+    2.356
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 3336,
+  "tris_lod1": 1400,
+  "folder": "interior_rooms",
+  "target_size_m": [
+    2.4,
+    2.6,
+    2.4
+  ],
+  "material_class": "matte_wood_stone_cloth",
+  "roughness_range": [
+    0.8,
+    0.94
+  ],
+  "notes": "Two stacked millstones on a pegged timber frame with gear standard, big cog + pinion, drive crank, square hopper with grain, sloped wooden chute feeding an open flour sack, bucket, flour dust patches and a hanging mill pick."
+}

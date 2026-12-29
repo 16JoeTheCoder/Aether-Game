@@ -1,0 +1,12 @@
+{
+  "id": "herb_rack",
+  "size_m": [
+    1.64,
+    1.71,
+    0.5
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 2692,
+  "tris_lod1": 1160
+}

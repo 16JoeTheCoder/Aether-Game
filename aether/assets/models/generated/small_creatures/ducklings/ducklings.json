@@ -1,0 +1,24 @@
+{
+  "id": "ducklings",
+  "size_m": [
+    0.5,
+    0.12,
+    0.3
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 592,
+  "tris_lod1": 0,
+  "folder": "small_creatures",
+  "material_class": "matte_feather_fur_chitin_scales",
+  "roughness_range": [
+    0.78,
+    0.94
+  ],
+  "target_size_m": [
+    0.5,
+    0.12,
+    0.3
+  ],
+  "notes": "Group of four fluffy ducklings: golden and warm brown tones, perky upturned tails, rounded heads with flat ochre bills and tiny webbed feet, painted flank wing facets, varied yaw/pose flocking together."
+}

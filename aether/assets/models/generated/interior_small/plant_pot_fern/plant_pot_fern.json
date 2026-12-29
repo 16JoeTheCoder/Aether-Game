@@ -1,0 +1,14 @@
+{
+  "id": "plant_pot_fern",
+  "size_m": [
+    0.441,
+    0.592,
+    0.456
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 1752,
+  "tris_lod1": 772,
+  "folder": "interior_small",
+  "notes": "Terracotta pot on saucer with soil, moss and 8 layered arching fern fronds (LOD1 5 fronds). Trimesh collider from LOD0."
+}

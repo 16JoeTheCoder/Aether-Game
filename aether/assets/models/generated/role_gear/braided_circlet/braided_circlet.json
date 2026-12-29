@@ -1,0 +1,25 @@
+{
+  "id": "braided_circlet",
+  "folder": "role_gear",
+  "size_m": [
+    0.233,
+    0.07,
+    0.234
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 1268,
+  "tris_lod1": 508,
+  "attach_bone": "Head",
+  "attach_offset_m": [
+    0,
+    0.105,
+    0.005
+  ],
+  "material_class": "aged_brass_metal",
+  "roughness_range": [
+    0.38,
+    0.55
+  ],
+  "notes": "Delicate 3-strand braided aged-brass circlet with laurel/wing diadem, sage cabochon, dangling bead and back clasp; origin at band underside centre (min_y=0). attach_offset_m from UAL Head bone to origin (forehead band)."
+}

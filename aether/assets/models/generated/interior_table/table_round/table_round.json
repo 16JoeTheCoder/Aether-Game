@@ -1,0 +1,14 @@
+{
+  "id": "table_round",
+  "folder": "interior_table",
+  "size_m": [
+    1.19,
+    0.774,
+    1.19
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 1254,
+  "tris_lod1": 476,
+  "notes": "Round trestle table: thick chamfered slab top with grain grooves, four splayed legs, apron frame, through stretcher ring, brass pegs, clay bowl + resting wooden spoon."
+}

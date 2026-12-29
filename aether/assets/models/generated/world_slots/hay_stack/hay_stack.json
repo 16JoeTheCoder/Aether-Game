@@ -1,0 +1,12 @@
+{
+  "id": "hay_stack",
+  "size_m": [
+    2.66,
+    2.4,
+    2.58
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 1172,
+  "tris_lod1": 484
+}

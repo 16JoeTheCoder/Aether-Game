@@ -1,0 +1,12 @@
+{
+  "id": "liner_wall_window_2m",
+  "size_m": [
+    2,
+    2.6,
+    0.12
+  ],
+  "place": "wall",
+  "solid": true,
+  "tris_lod0": 1148,
+  "tris_lod1": 472
+}

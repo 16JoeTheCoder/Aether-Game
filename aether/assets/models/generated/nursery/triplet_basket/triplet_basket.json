@@ -1,0 +1,24 @@
+{
+  "id": "triplet_basket",
+  "size_m": [
+    0.837,
+    0.468,
+    0.471
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 2584,
+  "tris_lod1": 1426,
+  "folder": "nursery",
+  "material_class": "matte_wood_willow_linen",
+  "roughness_range": [
+    0.82,
+    0.94
+  ],
+  "target_size_m": [
+    0.82,
+    0.46,
+    0.46
+  ],
+  "notes": "Wide woven willow triplet carry basket with twin arched handles and lashings, three swaddled sleeping infants nestled inside, cream blanket corner with dusty-rose stripes and sage patch draped over the front rim."
+}

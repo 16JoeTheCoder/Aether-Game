@@ -1,0 +1,14 @@
+{
+  "id": "hearth_shrine_marker",
+  "size_m": [
+    0.524,
+    1.247,
+    0.344
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 1676,
+  "tris_lod1": 770,
+  "folder": "story_props",
+  "notes": "Wayside hearth-shrine marker: cleft fieldstone pillar, tiny roofed niche with clay oil bowl, pebble offerings, faded rose ribbon, carved sun/ripple mark, moss and sprig."
+}

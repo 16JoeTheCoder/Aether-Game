@@ -1,0 +1,12 @@
+{
+  "id": "floor_plank_2m",
+  "size_m": [
+    2,
+    0.06,
+    2
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 1468,
+  "tris_lod1": 612
+}

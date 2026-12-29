@@ -1,0 +1,24 @@
+{
+  "id": "rocking_bassinet",
+  "size_m": [
+    1,
+    0.921,
+    0.556
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 2516,
+  "tris_lod1": 1328,
+  "folder": "nursery",
+  "material_class": "matte_wood_willow_linen",
+  "roughness_range": [
+    0.82,
+    0.94
+  ],
+  "target_size_m": [
+    1,
+    0.9,
+    0.55
+  ],
+  "notes": "Curved bent-wood rockers with cross runners, woven willow basket body, woven willow hood canopy, linen pad, small sage-trimmed pillow, rose blanket with front drape, hanging wooden ring/star toy."
+}

@@ -1,0 +1,14 @@
+{
+  "id": "harmonic_cable_anchor",
+  "size_m": [
+    0.918,
+    1.235,
+    0.871
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 2434,
+  "tris_lod1": 918,
+  "folder": "story_props",
+  "notes": "Rusted steel socket anchor block on stone footing with mooring ring, dead ceramic insulator stack, turnbuckle, four braided harmonic cables snaking into ground clamps, moss and pebbles."
+}

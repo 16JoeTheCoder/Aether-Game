@@ -1,0 +1,14 @@
+{
+  "id": "rug_runner",
+  "folder": "interior_cloth",
+  "size_m": [
+    0.8,
+    0.03,
+    2.605
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 2296,
+  "tris_lod1": 944,
+  "notes": "Woven runner with geometric border, 5 diamond motifs, a hand-mended darning patch, woven ribs, slight lengthwise waviness, curled corner and fringed ends. Base at y=0."
+}

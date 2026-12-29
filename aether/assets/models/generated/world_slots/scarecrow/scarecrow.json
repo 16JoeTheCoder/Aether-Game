@@ -1,0 +1,12 @@
+{
+  "id": "scarecrow",
+  "size_m": [
+    1.4,
+    2.11,
+    0.5
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 1422,
+  "tris_lod1": 518
+}

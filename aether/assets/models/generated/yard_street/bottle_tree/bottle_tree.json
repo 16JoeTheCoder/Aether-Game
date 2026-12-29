@@ -1,0 +1,14 @@
+{
+  "id": "bottle_tree",
+  "size_m": [
+    1.4,
+    2.4,
+    1.4
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 2768,
+  "tris_lod1": 1128,
+  "folder": "yard_street",
+  "notes": "authored LOD1; palette sat<=0.58; LOD1 size 1.40x2.37x1.40"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "ribbon_pole",
+  "size_m": [
+    0.81,
+    3.8,
+    0.8
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 1156,
+  "tris_lod1": 476,
+  "sway_pivot": true
+}

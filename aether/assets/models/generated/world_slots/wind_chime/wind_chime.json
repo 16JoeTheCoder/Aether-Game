@@ -1,0 +1,13 @@
+{
+  "id": "wind_chime",
+  "size_m": [
+    0.59,
+    1.09,
+    0.6
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 1314,
+  "tris_lod1": 544,
+  "sway_pivot": true
+}

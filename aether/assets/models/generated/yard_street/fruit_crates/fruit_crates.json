@@ -1,0 +1,13 @@
+{
+  "id": "fruit_crates",
+  "size_m": [
+    1.2,
+    0.6,
+    0.6
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 2070,
+  "tris_lod1": 758,
+  "folder": "yard_street"
+}

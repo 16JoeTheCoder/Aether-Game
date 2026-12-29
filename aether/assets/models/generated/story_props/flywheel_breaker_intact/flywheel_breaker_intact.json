@@ -1,0 +1,14 @@
+{
+  "id": "flywheel_breaker_intact",
+  "size_m": [
+    1.176,
+    1.57,
+    0.803
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 2488,
+  "tris_lod1": 876,
+  "folder": "story_props",
+  "notes": "Upright locked Acoustic Scar flywheel breaker lever: riveted steel housing, front flywheel, lever held in latch clasp, muted ochre/charcoal warning stripes, moss at base. Dead tech, no glow."
+}

@@ -1,0 +1,13 @@
+{
+  "id": "plough",
+  "size_m": [
+    0.8,
+    1,
+    1.9
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 1452,
+  "tris_lod1": 596,
+  "folder": "yard_street"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "brass_lantern",
+  "size_m": [
+    0.221,
+    0.359,
+    0.223
+  ],
+  "place": "table_top",
+  "solid": false,
+  "tris_lod0": 1586,
+  "tris_lod1": 752,
+  "emissive_slot": true,
+  "folder": "village_life"
+}

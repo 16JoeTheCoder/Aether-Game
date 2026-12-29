@@ -1,0 +1,26 @@
+{
+  "id": "leader_pauldrons",
+  "size_m": [
+    0.624,
+    0.256,
+    0.296
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 1894,
+  "tris_lod1": 786,
+  "folder": "noble_leader",
+  "attach_bone": "spine_03",
+  "attach_offset_m": [
+    0,
+    -1.315,
+    0.005
+  ],
+  "material_class": "aged_brass_and_cloth",
+  "roughness_range": [
+    0.42,
+    0.55
+  ],
+  "spring_bone_ready": false,
+  "notes": "Rigid twin pauldrons authored in UAL rest-pose world space (root at world origin, shoulder height y=1.376-1.63, x=+-0.31; min_y is above the character floor because it is worn). attach_offset_m = -boneRestWorld for spine_03 (moves model origin onto the spine_03 bone in rest world axes). Three layered aged-brass lames per shoulder, drooping ivory cloth arming-cap underlay with gold/slate hem, gold sun bosses + rivets, swept wing crests, ivory/slate back yoke with sun stud."
+}

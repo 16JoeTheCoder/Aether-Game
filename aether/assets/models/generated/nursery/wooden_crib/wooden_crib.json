@@ -1,0 +1,24 @@
+{
+  "id": "wooden_crib",
+  "size_m": [
+    1.274,
+    0.949,
+    0.744
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 2948,
+  "tris_lod1": 1336,
+  "folder": "nursery",
+  "material_class": "matte_wood_willow_linen",
+  "roughness_range": [
+    0.82,
+    0.94
+  ],
+  "target_size_m": [
+    1.25,
+    0.95,
+    0.72
+  ],
+  "notes": "Carved pine crib: slatted sides, corner posts with turned finials, arched head/foot boards with star-flower medallions, teething rail, mattress, bolster, quilt with corner drape, hanging wooden star/ring mobile."
+}

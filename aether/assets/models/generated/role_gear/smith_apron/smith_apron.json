@@ -1,0 +1,25 @@
+{
+  "id": "smith_apron",
+  "folder": "role_gear",
+  "size_m": [
+    0.51,
+    0.918,
+    0.062
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 1586,
+  "tris_lod1": 604,
+  "attach_bone": "spine_03",
+  "attach_offset_m": [
+    0,
+    -0.85,
+    -0.12
+  ],
+  "material_class": "thick_saddle_leather",
+  "roughness_range": [
+    0.72,
+    0.86
+  ],
+  "notes": "Thick draped leather smith bib apron with crossed back straps, neck loop, brass buckles/rivets, front pocket with tongs, right-hip hammer loop + hammer, mended patch; outer face -Z, origin at hem centre (min_y=0). attach_offset_m approximate from UAL spine_03 chest bone to hem origin (tune on rig)."
+}

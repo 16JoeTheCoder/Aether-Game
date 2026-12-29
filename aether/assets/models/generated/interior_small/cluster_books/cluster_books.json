@@ -1,0 +1,14 @@
+{
+  "id": "cluster_books",
+  "size_m": [
+    0.403,
+    0.295,
+    0.309
+  ],
+  "place": "table_top",
+  "solid": false,
+  "tris_lod0": 660,
+  "tris_lod1": 336,
+  "folder": "interior_small",
+  "notes": "Table-top reading cluster: crooked stack of 4 thick leather-bound books (raised spine bands, brass corner caps), open book on top (arched pages, ink text lines, rose ribbon hanging over stack), octagonal inkwell with brass collar + cork."
+}

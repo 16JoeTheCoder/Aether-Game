@@ -1,0 +1,14 @@
+{
+  "id": "chest_blanket",
+  "size_m": [
+    1.01,
+    0.553,
+    0.519
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 2294,
+  "tris_lod1": 1032,
+  "folder": "interior_sleep",
+  "notes": "Closed iron-banded timber chest on two skids: plank walls, domed 5-plank lid with shaped end caps and pegged lid edges, three iron straps with rivets and back hinges, brass escutcheon/hasp/clasp ring + keyhole at front (-Z), brass corner caps, iron drop handles, small key on twine, bent spare nail, chipped corner wear."
+}

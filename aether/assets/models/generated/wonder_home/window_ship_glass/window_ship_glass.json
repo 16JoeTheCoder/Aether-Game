@@ -1,0 +1,15 @@
+{
+  "id": "window_ship_glass",
+  "size_m": [
+    0.9,
+    1.1,
+    0.102
+  ],
+  "place": "wall",
+  "solid": false,
+  "tris_lod0": 1340,
+  "tris_lod1": 628,
+  "folder": "wonder_home",
+  "notes": "Salvaged ship-window (fits liner_wall_window_2m opening 0.9x1.1; wall piece, back at z=0 facing +Z): painted ship-steel frame with corner blocks, brass corner gussets, 16 hand rivets (one brass replacement), weathered dark gasket + tarred rope bead, sill ledge, brass dog-latch, leaded cross mullion, tiny taped corner repair + hairline crack, paper tag. Glowing pane is the emissive_slot node (faceted leaded panes, soft pale cream-blue).",
+  "emissive_slot": true
+}

@@ -1,0 +1,14 @@
+{
+  "id": "plate_rack",
+  "size_m": [
+    1.18,
+    0.9,
+    0.202
+  ],
+  "place": "wall",
+  "solid": false,
+  "tris_lod0": 2782,
+  "tris_lod1": 1242,
+  "folder": "interior_table",
+  "notes": "Wall plate rack, back at z=0 facing +Z, pegged shelf, 5 leaning plates, hanging + shelf mugs, crest"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "wheelbarrow",
+  "size_m": [
+    0.718,
+    0.73,
+    1.495
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 2138,
+  "tris_lod1": 944,
+  "folder": "yard_street",
+  "notes": "Wooden wheelbarrow with spoked wheel, wrapped handles, legs, loaded with soil and veg sacks"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "infant_bundle_single",
+  "size_m": [
+    0.557,
+    0.22,
+    0.274
+  ],
+  "place": "table_top",
+  "solid": false,
+  "tris_lod0": 1300,
+  "tris_lod1": 548,
+  "folder": "nursery",
+  "material_class": "matte_wood_willow_linen",
+  "roughness_range": [
+    0.82,
+    0.94
+  ],
+  "target_size_m": [
+    0.55,
+    0.22,
+    0.28
+  ],
+  "notes": "Single swaddled infant bundle, sage bonnet, cream/sage/terracotta linen wraps, star applique, table ribbon."
+}

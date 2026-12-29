@@ -1,0 +1,13 @@
+{
+  "id": "crop_wheat",
+  "size_m": [
+    2,
+    1.1,
+    0.8
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 1764,
+  "tris_lod1": 852,
+  "folder": "yard_street"
+}

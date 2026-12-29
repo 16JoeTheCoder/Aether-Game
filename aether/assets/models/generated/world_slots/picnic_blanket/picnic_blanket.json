@@ -1,0 +1,12 @@
+{
+  "id": "picnic_blanket",
+  "size_m": [
+    2.02,
+    0.39,
+    2.02
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 2172,
+  "tris_lod1": 912
+}

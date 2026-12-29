@@ -1,0 +1,15 @@
+{
+  "id": "festival_garland",
+  "size_m": [
+    5.002,
+    0.902,
+    0.197
+  ],
+  "place": "wall",
+  "solid": false,
+  "tris_lod0": 2964,
+  "tris_lod1": 1288,
+  "sway_pivot": true,
+  "folder": "yard_street",
+  "notes": "Wall garland across X (centered at 0), back at z=0 facing +Z, origin at mount rail height y=0 hanging toward -Y. Two iron wall brackets; sway_pivot node (rope + 6 folded paper lanterns + cloth ribbons + brass bells) has origin at top-left bracket hook apex [-2.435, 0, 0.105]."
+}

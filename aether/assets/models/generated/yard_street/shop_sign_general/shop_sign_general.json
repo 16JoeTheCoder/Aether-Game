@@ -1,0 +1,14 @@
+{
+  "id": "shop_sign_general",
+  "size_m": [
+    0.8,
+    0.796,
+    0.097
+  ],
+  "place": "wall",
+  "solid": false,
+  "tris_lod0": 1080,
+  "tris_lod1": 616,
+  "folder": "yard_street",
+  "notes": "Wall shop sign: back at z=0 facing +Z, bracket arm on the left, iron bracket + chains, raised painted pictogram (no letters), board hangs y 0.10-0.62."
+}

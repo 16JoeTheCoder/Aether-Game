@@ -1,0 +1,14 @@
+{
+  "id": "tapestry_valley",
+  "folder": "interior_cloth",
+  "size_m": [
+    1.396,
+    1.806,
+    0.051
+  ],
+  "place": "wall",
+  "solid": false,
+  "tris_lod0": 3124,
+  "tris_lod1": 1244,
+  "notes": "Rolling green hills with a winding faded-blue river, pale sky with sun and clouds, stitched pine-tree appliqués on the foreground hill, patterned woven border, rod with loops and tassel hem. Origin at top rod (y=0); hangs to y~-1.80; rod back at z~0 facing +Z."
+}

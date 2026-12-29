@@ -1,0 +1,31 @@
+{
+  "id": "warlord_mantle",
+  "size_m": [
+    1.035,
+    0.955,
+    0.324
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 3032,
+  "tris_lod1": 1452,
+  "folder": "dark_warlord",
+  "attach_bone": "spine_03",
+  "attach_offset_m": [
+    0,
+    -0.72,
+    -0.005
+  ],
+  "material_class": "cloth_matte_skinned",
+  "roughness_range": [
+    0.85,
+    0.94
+  ],
+  "spring_bone_ready": true,
+  "notes": "Skinned to UAL 65-joint skeleton (spine_01/02/03 + clavicle_l/r, <=4 influences), no body mesh; authored floor-rest (collar top y=0.955, hem y=0), attach_offset_m places local origin on spine_03 at y=0.595 so collar top sits at y=1.55 on the 1.80 m UAL body (skin_bind_shift_m is the floor-rest lift); cloth panels 20-24 mm thick, crimson ragged lining, iron clasp/chain.",
+  "skin_bind_shift_m": [
+    0,
+    0.595,
+    0
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "string_lanterns",
+  "size_m": [
+    6.1,
+    2.8,
+    0.3
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 1776,
+  "tris_lod1": 804,
+  "emissive_slot": true
+}

@@ -1,0 +1,12 @@
+{
+  "id": "moon_bench",
+  "size_m": [
+    1.94,
+    1.35,
+    0.81
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 1768,
+  "tris_lod1": 660
+}

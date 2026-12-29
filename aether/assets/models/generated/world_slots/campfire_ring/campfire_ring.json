@@ -1,0 +1,12 @@
+{
+  "id": "campfire_ring",
+  "size_m": [
+    1.58,
+    0.41,
+    1.6
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 1430,
+  "tris_lod1": 538
+}

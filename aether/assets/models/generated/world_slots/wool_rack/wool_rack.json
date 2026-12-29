@@ -1,0 +1,12 @@
+{
+  "id": "wool_rack",
+  "size_m": [
+    2.03,
+    1.71,
+    0.52
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 2420,
+  "tris_lod1": 1068
+}

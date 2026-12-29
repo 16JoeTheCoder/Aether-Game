@@ -1,0 +1,15 @@
+{
+  "id": "chime_arch",
+  "size_m": [
+    2.416,
+    2.453,
+    0.418
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 2410,
+  "tris_lod1": 934,
+  "folder": "story_props",
+  "notes": "Wood-and-brass wind-chime arch: two crooked living-wood posts with root spurs and stone footings, bent-branch arch with twigs/leaves, lashings, apex brass bracket; sway_pivot node at top arch centre with carousel of 8 varied brass tubes, 2 plates, 2 paper tags.",
+  "sway_pivot": true
+}

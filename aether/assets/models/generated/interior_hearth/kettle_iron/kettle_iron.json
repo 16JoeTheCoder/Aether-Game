@@ -1,0 +1,14 @@
+{
+  "id": "kettle_iron",
+  "size_m": [
+    0.338,
+    0.349,
+    0.307
+  ],
+  "place": "table_top",
+  "solid": false,
+  "tris_lod0": 950,
+  "tris_lod1": 386,
+  "folder": "interior_hearth",
+  "notes": "Soot-worn cast-iron kettle with curved spout, domed lid with aged brass knob, forged lugs, bail handle with turned wooden grip, riveted repair patch."
+}

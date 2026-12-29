@@ -1,0 +1,14 @@
+{
+  "id": "bookshelf_tall",
+  "size_m": [
+    1.1,
+    2.1,
+    0.351
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 3156,
+  "tris_lod1": 1204,
+  "folder": "interior_table",
+  "notes": "Tall tilted-books bookshelf, carved cornice + crest, urn, scrolls, library ladder in footprint"
+}

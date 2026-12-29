@@ -1,0 +1,24 @@
+{
+  "id": "yarn_wall",
+  "size_m": [
+    1.8,
+    1.8,
+    0.301
+  ],
+  "place": "wall",
+  "solid": false,
+  "tris_lod0": 3422,
+  "tris_lod1": 1290,
+  "folder": "interior_rooms",
+  "target_size_m": [
+    1.8,
+    1.8,
+    0.3
+  ],
+  "material_class": "matte_wood_stone_cloth",
+  "roughness_range": [
+    0.8,
+    0.94
+  ],
+  "notes": "Wall-mounted timber yarn rack (back z=0, faces +Z): framed plank backboard with 11 crooked wooden pegs holding muted wool hanks (sage, ochre, dusty rose, faded blue, cream, rust) with loose strands, plus a small bracketed shelf with woven basket, yarn balls and knitting needles."
+}

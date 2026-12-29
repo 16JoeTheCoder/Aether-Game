@@ -1,0 +1,14 @@
+{
+  "id": "net_mending_frame",
+  "size_m": [
+    1.585,
+    1.717,
+    0.604
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 3196,
+  "tris_lod1": 1346,
+  "folder": "interior_rooms",
+  "notes": "Timber A-frame net mending rack, draped faded-blue fishing net as solid cords, wooden needle, twine spool, tied floats, rope lashings"
+}

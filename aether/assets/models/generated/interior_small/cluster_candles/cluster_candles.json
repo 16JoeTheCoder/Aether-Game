@@ -1,0 +1,15 @@
+{
+  "id": "cluster_candles",
+  "size_m": [
+    0.351,
+    0.302,
+    0.294
+  ],
+  "place": "table_top",
+  "solid": false,
+  "tris_lod0": 1088,
+  "tris_lod1": 438,
+  "emissive_slot": true,
+  "folder": "interior_small",
+  "notes": "Table-top candle cluster: oval terracotta dish, 4 wax candle stubs (one in an aged-brass chamberstick, leaning, drip runs, wicks), wax pools, two burnt matches; flames in separate emissive_slot node (soft warm amber)."
+}

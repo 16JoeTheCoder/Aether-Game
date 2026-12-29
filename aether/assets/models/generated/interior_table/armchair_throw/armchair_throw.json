@@ -1,0 +1,14 @@
+{
+  "id": "armchair_throw",
+  "size_m": [
+    0.887,
+    1.002,
+    0.882
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 1556,
+  "tris_lod1": 552,
+  "folder": "interior_table",
+  "notes": "Plump patched armchair, knitted throw draped over right arm, turned legs, front faces -Z"
+}

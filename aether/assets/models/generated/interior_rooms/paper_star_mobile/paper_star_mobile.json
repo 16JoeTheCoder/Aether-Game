@@ -1,0 +1,15 @@
+{
+  "id": "paper_star_mobile",
+  "size_m": [
+    0.997,
+    1.195,
+    0.99
+  ],
+  "place": "ceiling",
+  "solid": false,
+  "tris_lod0": 2654,
+  "tris_lod1": 1012,
+  "folder": "interior_rooms",
+  "notes": "Hanging folded paper-star mobile (origin at ceiling hook y=0, hangs to y=-1.2): brass ceiling rose + iron hook static root; swinging part as sway_pivot with brass cage rods, wooden outer hoop with rose/ochre ribbon wraps and twine lashings, inner hoop + spokes, 9 large folded paper stars (cream/ochre/rose/faded-blue/sage) + smaller inner stars, string beads, ribbon streamers with tassels, paper crescent and centre-drop star.",
+  "sway_pivot": true
+}

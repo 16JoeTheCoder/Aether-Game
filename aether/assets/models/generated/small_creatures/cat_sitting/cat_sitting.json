@@ -1,0 +1,24 @@
+{
+  "id": "cat_sitting",
+  "size_m": [
+    0.2,
+    0.4,
+    0.35
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 456,
+  "tris_lod1": 0,
+  "folder": "small_creatures",
+  "material_class": "matte_feather_fur_chitin_scales",
+  "roughness_range": [
+    0.78,
+    0.94
+  ],
+  "target_size_m": [
+    0.2,
+    0.4,
+    0.35
+  ],
+  "notes": "Ginger tabby sitting upright with cream chest/paws, pink inner ears, dark eyes, rose nose, whisker hints, tail curling around the side to the front paws."
+}

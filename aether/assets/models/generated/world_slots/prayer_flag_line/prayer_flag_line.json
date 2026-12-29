@@ -1,0 +1,13 @@
+{
+  "id": "prayer_flag_line",
+  "size_m": [
+    6.2,
+    2.62,
+    0.3
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 1564,
+  "tris_lod1": 592,
+  "sway_pivot": true
+}

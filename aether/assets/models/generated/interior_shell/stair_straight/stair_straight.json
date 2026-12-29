@@ -1,0 +1,12 @@
+{
+  "id": "stair_straight",
+  "size_m": [
+    1,
+    2.8,
+    3.2
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 1860,
+  "tris_lod1": 720
+}

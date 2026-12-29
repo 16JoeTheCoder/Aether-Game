@@ -1,0 +1,14 @@
+{
+  "id": "cold_frame",
+  "size_m": [
+    1.435,
+    0.515,
+    0.896
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 2134,
+  "tris_lod1": 1060,
+  "folder": "yard_street",
+  "notes": "Low timber cold frame, tilted glazed lid with panes and patch, seedling rows, brick/stone weights"
+}

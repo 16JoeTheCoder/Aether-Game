@@ -1,0 +1,14 @@
+{
+  "id": "map_table",
+  "size_m": [
+    1.55,
+    0.884,
+    1.06
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 3338,
+  "tris_lod1": 1368,
+  "folder": "interior_rooms",
+  "notes": "Timber map table with planked top, breadboard ends, turned legs (one with shim repair + brass cuff), drawer with brass pull, H-stretcher slatted shelf with rolled maps. Top: pinned large valley map with flat-facet terraced hills, faded-blue river + tributary, contour rings, trail dashes, forest triangles, ochre compass rose, wax seals, brass tacks, brass pocket compass with needle, dividers, brass weights, wooden markers, straightedge, pencil, 5 little cloth flag pins, ink pot + quill, note card with seal."
+}

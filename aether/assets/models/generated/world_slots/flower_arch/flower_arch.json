@@ -1,0 +1,12 @@
+{
+  "id": "flower_arch",
+  "size_m": [
+    2.19,
+    2.52,
+    0.71
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 2364,
+  "tris_lod1": 898
+}

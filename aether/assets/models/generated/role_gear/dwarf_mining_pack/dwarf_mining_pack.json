@@ -1,0 +1,25 @@
+{
+  "id": "dwarf_mining_pack",
+  "folder": "role_gear",
+  "size_m": [
+    0.433,
+    0.507,
+    0.285
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 2582,
+  "tris_lod1": 1030,
+  "attach_bone": "spine_03",
+  "attach_offset_m": [
+    0,
+    -0.4,
+    0.18
+  ],
+  "material_class": "waxed_canvas_leather_brass",
+  "roughness_range": [
+    0.74,
+    0.9
+  ],
+  "notes": "Stout waxed-canvas pack with leather base/flap, front pocket, side pouch, top wool bedroll, strapped miner pick on left side, brass lantern hook + hanging lantern on right, rope coil and patch; origin at pack base centre (min_y=0). attach_offset_m from UAL spine_03 to pack base behind back."
+}

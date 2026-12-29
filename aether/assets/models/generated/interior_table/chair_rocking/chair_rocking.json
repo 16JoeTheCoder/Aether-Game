@@ -1,0 +1,14 @@
+{
+  "id": "chair_rocking",
+  "folder": "interior_table",
+  "size_m": [
+    0.671,
+    1.087,
+    0.868
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 1468,
+  "tris_lod1": 576,
+  "notes": "Wooden rocking chair: curved rockers with saddle cleats, raked back with five spindles + arched crest, sloped armrests with scroll knobs, dusty-rose cushion, faded-blue folded throw draped over armrest."
+}

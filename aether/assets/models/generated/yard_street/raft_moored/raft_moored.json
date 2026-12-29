@@ -1,0 +1,14 @@
+{
+  "id": "raft_moored",
+  "size_m": [
+    2.2,
+    0.4,
+    3
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 1708,
+  "tris_lod1": 654,
+  "folder": "yard_street",
+  "notes": "authored LOD1; palette sat<=0.58; LOD1 size 2.20x0.40x3.00"
+}

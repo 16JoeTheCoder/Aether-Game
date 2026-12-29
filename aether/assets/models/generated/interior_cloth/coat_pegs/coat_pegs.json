@@ -1,0 +1,14 @@
+{
+  "id": "coat_pegs",
+  "folder": "interior_cloth",
+  "size_m": [
+    1.104,
+    1.086,
+    0.247
+  ],
+  "place": "wall",
+  "solid": false,
+  "tris_lod0": 2622,
+  "tris_lod1": 1082,
+  "notes": "Timber peg rail (back z=0 facing +Z) with 5 turned pegs; hanging sage patched cloak, ochre coat with blue collar and toggles, long blue/cream striped scarf with fringe, straw hat with rose band on a cord. Origin at wall base: rail near top (y~1.03), min_y=0 at cloak hem for easy floor/wall alignment."
+}

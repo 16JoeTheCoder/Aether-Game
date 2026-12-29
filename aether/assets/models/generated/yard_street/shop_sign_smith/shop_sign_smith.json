@@ -1,0 +1,13 @@
+{
+  "id": "shop_sign_smith",
+  "size_m": [
+    0.8,
+    0.8,
+    0.1
+  ],
+  "place": "wall",
+  "solid": false,
+  "tris_lod0": 870,
+  "tris_lod1": 364,
+  "folder": "yard_street"
+}

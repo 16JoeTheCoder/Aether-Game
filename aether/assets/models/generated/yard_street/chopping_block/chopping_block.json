@@ -1,0 +1,14 @@
+{
+  "id": "chopping_block",
+  "size_m": [
+    0.697,
+    0.905,
+    0.702
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 1020,
+  "tris_lod1": 490,
+  "folder": "yard_street",
+  "notes": "Thick round chopping stump on wooden base, embedded axe, split log, scattered wood chips"
+}

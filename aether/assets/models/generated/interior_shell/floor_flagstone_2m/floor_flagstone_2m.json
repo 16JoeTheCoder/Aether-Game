@@ -1,0 +1,12 @@
+{
+  "id": "floor_flagstone_2m",
+  "size_m": [
+    2,
+    0.06,
+    2
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 1132,
+  "tris_lod1": 484
+}

@@ -1,0 +1,13 @@
+{
+  "id": "crystal_spire",
+  "size_m": [
+    1.23,
+    2.61,
+    1.17
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 1980,
+  "tris_lod1": 856,
+  "emissive_slot": true
+}

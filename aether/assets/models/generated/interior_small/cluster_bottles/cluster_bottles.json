@@ -1,0 +1,14 @@
+{
+  "id": "cluster_bottles",
+  "size_m": [
+    0.487,
+    0.342,
+    0.2
+  ],
+  "place": "table_top",
+  "solid": false,
+  "tris_lod0": 1020,
+  "tris_lod1": 424,
+  "folder": "interior_small",
+  "notes": "Table-top bottle row: 5 muted glass bottles (amber, sage, blue-grey, olive, pale sage; corked, varied shapes/heights) + one tipped dusty-rose bottle with wrapped blank cream label and blank paper tag tied with twine."
+}

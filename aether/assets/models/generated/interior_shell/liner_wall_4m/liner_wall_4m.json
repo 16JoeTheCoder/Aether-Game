@@ -1,0 +1,12 @@
+{
+  "id": "liner_wall_4m",
+  "size_m": [
+    4,
+    2.6,
+    0.12
+  ],
+  "place": "wall",
+  "solid": true,
+  "tris_lod0": 1692,
+  "tris_lod1": 668
+}

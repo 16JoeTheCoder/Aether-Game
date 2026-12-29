@@ -1,0 +1,26 @@
+{
+  "id": "leader_banner_blade",
+  "size_m": [
+    0.318,
+    1.85,
+    0.189
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 2496,
+  "tris_lod1": 1268,
+  "folder": "noble_leader",
+  "attach_bone": "hand_r",
+  "attach_offset_m": [
+    0,
+    -1.02,
+    0
+  ],
+  "material_class": "aged_steel_brass_and_wood",
+  "roughness_range": [
+    0.4,
+    0.55
+  ],
+  "spring_bone_ready": false,
+  "notes": "Ceremonial pole-blade grounded at origin (min_y=0, tip y=1.85, grip centre at y~1.0). attach_offset_m = grip offset from hand_r rest position (origin sits 1.02 m below the grip in rest world axes; hand_r rest world = [-0.739,1.441,-0.065]). Carved dark-wood shaft, brass collars, leather grip, leaf/halberd steel blade with gold sun inlay, swept wing lugs, cross-bar with swallowtail ivory/gold banner (closed pleated cloth) and tassels. Actual depth ~0.19 m (suggested 0.50 assumed streaming cloth; kept plausible closed folds)."
+}

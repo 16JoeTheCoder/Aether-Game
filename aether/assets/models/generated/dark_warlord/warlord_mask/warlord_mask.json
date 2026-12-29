@@ -1,0 +1,26 @@
+{
+  "id": "warlord_mask",
+  "size_m": [
+    0.22,
+    0.294,
+    0.181
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 1572,
+  "tris_lod1": 584,
+  "folder": "dark_warlord",
+  "attach_bone": "Head",
+  "attach_offset_m": [
+    0,
+    -0.049,
+    -0.045
+  ],
+  "material_class": "forged_iron",
+  "roughness_range": [
+    0.52,
+    0.72
+  ],
+  "spring_bone_ready": false,
+  "notes": "Fractured pre-war iron face mask: asymmetric brow/welded seam/vent slots; grounded on chin (min_y=0), attach to Head facing -Z; attach_offset_m places chin at y=1.52 so mask spans y 1.52-1.81 against the 1.80 m UAL face (Head rest [0,1.569,0.005]). Static mesh."
+}

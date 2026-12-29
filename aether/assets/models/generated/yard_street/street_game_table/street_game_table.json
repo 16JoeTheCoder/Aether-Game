@@ -1,0 +1,14 @@
+{
+  "id": "street_game_table",
+  "size_m": [
+    0.997,
+    0.793,
+    0.994
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 1756,
+  "tris_lod1": 652,
+  "folder": "yard_street",
+  "notes": "Plank table + two diagonal three-legged stools, carved grid board with sage/rose pegs, two dice, clay mug with tea on front-right, striped rose/sage/cream scarf draped over the free front-left corner."
+}

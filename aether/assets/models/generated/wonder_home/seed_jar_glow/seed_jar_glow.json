@@ -1,0 +1,15 @@
+{
+  "id": "seed_jar_glow",
+  "size_m": [
+    0.256,
+    0.36,
+    0.259
+  ],
+  "place": "table_top",
+  "solid": false,
+  "tris_lod0": 1488,
+  "tris_lod1": 814,
+  "folder": "wonder_home",
+  "notes": "Salvaged faceted glass jar (opaque glass per contract): glass base cup + shoulder/neck, broken-out mid glass replaced by a 4-rib brass wire cage with brass + twine hoops so the softly glowing seed pod core shows (emissive_slot node = warm amber/cream pod + seam + two glow seeds + sage sprout). Cork stopper with twine wrap/bow, neck coils, hanging label tag with painted sprout mark, homespun charm (wooden bead + dried paper rose) on twine.",
+  "emissive_slot": true
+}

@@ -1,0 +1,14 @@
+{
+  "id": "plant_pot_flower",
+  "size_m": [
+    0.351,
+    0.488,
+    0.337
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 1282,
+  "tris_lod1": 702,
+  "folder": "interior_small",
+  "notes": "Clay pot with painted dusty-rose band on saucer, chamomile/daisy cluster (5 open flowers + 2 buds + leaves). Trimesh collider from LOD0."
+}

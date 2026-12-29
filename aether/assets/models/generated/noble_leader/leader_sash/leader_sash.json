@@ -1,0 +1,26 @@
+{
+  "id": "leader_sash",
+  "size_m": [
+    0.461,
+    0.752,
+    0.239
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 1930,
+  "tris_lod1": 950,
+  "folder": "noble_leader",
+  "attach_bone": "spine_02",
+  "attach_offset_m": [
+    0,
+    0,
+    0
+  ],
+  "material_class": "cloth_matte_with_brass",
+  "roughness_range": [
+    0.82,
+    0.94
+  ],
+  "spring_bone_ready": true,
+  "notes": "Skinned to UAL 65-joint skeleton (pelvis/spine_01/spine_02/spine_03/clavicle_l/thigh_r) in rest-pose world space; min_y is above the character floor because it is worn. Diagonal ivory/gold baldric with front sun brooch, slate waist sash with ivory/gold belt cord, hip knot + brass sun medallion, two asymmetric hanging tails with tassels, shoulder rosette. Actual depth ~0.24 m because it wraps the torso (suggested 0.14 was too shallow for a full torso loop)."
+}

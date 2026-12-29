@@ -1,0 +1,14 @@
+{
+  "id": "wash_stand",
+  "size_m": [
+    0.729,
+    0.948,
+    0.45
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 2386,
+  "tris_lod1": 972,
+  "folder": "interior_table",
+  "notes": "Wash stand, basin + jug, soap dish, folded towel, towel rail, small arched mirror stand"
+}

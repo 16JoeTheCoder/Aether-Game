@@ -1,0 +1,12 @@
+{
+  "id": "heather_bale",
+  "size_m": [
+    1.15,
+    0.8,
+    0.82
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 2834,
+  "tris_lod1": 1060
+}

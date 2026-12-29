@@ -1,0 +1,24 @@
+{
+  "id": "frog",
+  "size_m": [
+    0.12,
+    0.08,
+    0.12
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 340,
+  "tris_lod1": 0,
+  "folder": "small_creatures",
+  "material_class": "matte_feather_fur_chitin_scales",
+  "roughness_range": [
+    0.78,
+    0.94
+  ],
+  "target_size_m": [
+    0.12,
+    0.08,
+    0.12
+  ],
+  "notes": "Sitting moss-green frog: folded hind legs with thigh bulges and webbed feet, eye bumps with dark pupils, pale belly, mossy spotted back, mouth slit."
+}

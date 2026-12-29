@@ -1,0 +1,41 @@
+{
+  "id": "child_hair_a",
+  "size_m": [
+    0.22,
+    0.219,
+    0.225
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 948,
+  "tris_lod1": 354,
+  "lod1_ratio": 0.373,
+  "folder": "child_rig",
+  "lod0": "child_hair_a_lod0.glb",
+  "lod1": "child_hair_a_lod1.glb",
+  "skinned": true,
+  "rig_joints": 65,
+  "attach_bone": "Head",
+  "attach_offset_m": [
+    0,
+    0,
+    0
+  ],
+  "skin_mode": "skinned rigid to Head (weight 1.0); standalone rigid offset in armature space from Head joint (0,0.950,0) to head centre (0,1.065,0) = [0,0.115,0]",
+  "material_class": "hair_matte",
+  "roughness_range": [
+    0.78,
+    0.9
+  ],
+  "fit": "fitted to the shared child head (skull ~0.18 x 0.22 x 0.19 m, head centre y=1.065); standalone hair floats at head height (min_y 0.966)",
+  "notes": "Young Quaternius-style faceted low-poly village child (NOT chibi): ~1.18 m, 1:5.5 head-to-body, faceted low-poly surfaces with per-facet painted tonal variation, flat/creased shading (bake crease 9 deg). Exact UAL 65-joint skeleton names/order/hierarchy/rest rotations; child limb offsets shortened: upper arm 0.165 m (60% of UAL 0.274), forearm 0.140 m (52% of 0.273), thigh 0.230 m (57% of 0.400), calf 0.213 m (50% of 0.429), pelvis->Head 0.445 m (68% of 0.652). Relaxed A-pose (~40 deg upper arm, ~36 deg forearm from vertical), facing -Z, feet/soles at y=0. Neutral white baseColorFactor, COLOR_0 vertex colours (linear, per-facet varied), FLOAT POSITION/NORMAL/TANGENT, 1 embedded buffer, gltfpack -noq -kn -km -si 1.0, no meshopt/quantization. Short/mid tousled chestnut hair built from a faceted cap plus overlapping sculpted planar locks with sharp tapered tips: side-swept fringe above the brows, swept crown tufts, layered sideburn/behind-ear/back locks, and a small twisted left-temple lock tied with an ochre linen cord. Skinned rigid to UAL bone \"Head\" so it overlays both bodies.",
+  "bounds_min_y_m": {
+    "lod0": 0.966,
+    "lod1": 0.972
+  },
+  "lod1_size_m": [
+    0.213,
+    0.201,
+    0.214
+  ]
+}

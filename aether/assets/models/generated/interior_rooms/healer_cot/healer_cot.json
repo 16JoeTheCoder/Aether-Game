@@ -1,0 +1,14 @@
+{
+  "id": "healer_cot",
+  "size_m": [
+    0.908,
+    0.621,
+    1.955
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 2840,
+  "tris_lod1": 1254,
+  "folder": "interior_rooms",
+  "notes": "Timber treatment cot, padded mattress, folded sage linen sheet, rolled bandages, pillow, under-frame shelf with clay jar, foot rail"
+}

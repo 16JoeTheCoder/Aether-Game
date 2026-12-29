@@ -1,0 +1,14 @@
+{
+  "id": "jetty_ladder",
+  "size_m": [
+    0.6,
+    2,
+    0.2
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 1316,
+  "tris_lod1": 642,
+  "folder": "yard_street",
+  "notes": "authored LOD1; palette sat<=0.44; LOD1 size 0.60x2.00x0.19"
+}

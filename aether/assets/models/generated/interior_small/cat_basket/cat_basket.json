@@ -1,0 +1,14 @@
+{
+  "id": "cat_basket",
+  "size_m": [
+    0.621,
+    0.359,
+    0.489
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 1570,
+  "tris_lod1": 682,
+  "folder": "interior_small",
+  "notes": "Wicker basket with braided rim, handles, dusty-rose tufted cushion (linen patch) and a curled sleeping ginger tabby cat with tail wrap. One mesh."
+}

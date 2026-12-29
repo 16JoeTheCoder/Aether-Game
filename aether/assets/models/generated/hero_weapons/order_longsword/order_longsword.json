@@ -1,0 +1,27 @@
+{
+  "id": "order_longsword",
+  "size_m": [
+    0.294,
+    1.12,
+    0.073
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 1536,
+  "tris_lod1": 576,
+  "attach_bone": "hand_r",
+  "attach_offset_m": [
+    0,
+    -0.105,
+    0
+  ],
+  "material_class": "forged_steel_and_leather",
+  "roughness_range": [
+    0.38,
+    0.55
+  ],
+  "lod1_ratio": 0.375,
+  "min_y": 0,
+  "lod0_root": "order_longsword",
+  "notes": "Order Longsword, 1.12 m total; grounded upright on pommel (min y = 0), blade along +Y, edges along X, flat faces toward +/-Z. Grip center at model y ~= 0.105 m; attach_offset_m is the translation from hand_r grip socket to the model origin (pommel base). Hollow-ground fuller, beveled double edge with two subtle edge nicks, aged-brass compass-rose crossguard, ribbed leather grip, octagonal wheel pommel with raised emblems. Node parts: pommel, grip, crossguard, langet, blade."
+}

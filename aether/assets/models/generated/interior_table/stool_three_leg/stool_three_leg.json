@@ -1,0 +1,14 @@
+{
+  "id": "stool_three_leg",
+  "folder": "interior_table",
+  "size_m": [
+    0.398,
+    0.457,
+    0.398
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 840,
+  "tris_lod1": 324,
+  "notes": "Three-legged kitchen/milking stool: thick faceted slab seat with worn patch + brass tacks, three turned splayed legs, triangle apron rails + rung stretchers, brass pegs, sage cloth with ochre stripe."
+}

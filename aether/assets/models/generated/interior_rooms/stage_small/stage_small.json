@@ -1,0 +1,24 @@
+{
+  "id": "stage_small",
+  "size_m": [
+    2.608,
+    0.309,
+    1.841
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 3388,
+  "tris_lod1": 1258,
+  "folder": "interior_rooms",
+  "target_size_m": [
+    2.6,
+    0.3,
+    1.8
+  ],
+  "material_class": "matte_wood_stone_cloth",
+  "roughness_range": [
+    0.8,
+    0.94
+  ],
+  "notes": "Low plank performance dais (0.3 m tall) with pegged joists, dark nosing and plinth rail with ochre line, brass corner-post bosses, rod-hung fuller dusty-rose swag valance with deeper scallops, ochre braid, bound hem, double tassels and a crooked tacked paper playbill; on deck a chunky three-leg carved footstool with folded linen pad and rose tie, unlit brass ship-glass candle lantern, larger sage tufted hassock with ochre tassels, crossed wooden clappers, coiled pale hemp rope and scuffed planks."
+}

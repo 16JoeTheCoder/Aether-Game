@@ -1,0 +1,13 @@
+{
+  "id": "crop_squash",
+  "size_m": [
+    2,
+    0.5,
+    1
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 1752,
+  "tris_lod1": 706,
+  "folder": "yard_street"
+}

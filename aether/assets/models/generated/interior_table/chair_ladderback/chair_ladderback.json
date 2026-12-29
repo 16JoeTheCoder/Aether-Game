@@ -1,0 +1,14 @@
+{
+  "id": "chair_ladderback",
+  "folder": "interior_table",
+  "size_m": [
+    0.466,
+    0.951,
+    0.463
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 1368,
+  "tris_lod1": 520,
+  "notes": "Ladder-back dining chair: raked rear stiles, three back slats + crest with brass diamond inlay, three-plank worn seat, H stretchers, pegged joints, dusty-rose seat cushion with sage ties."
+}

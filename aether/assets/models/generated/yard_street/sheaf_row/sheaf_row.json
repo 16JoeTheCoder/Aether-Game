@@ -1,0 +1,14 @@
+{
+  "id": "sheaf_row",
+  "size_m": [
+    2.348,
+    1.18,
+    0.819
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 2532,
+  "tris_lod1": 1152,
+  "folder": "yard_street",
+  "notes": "Four tied wheat sheaves standing in a row, twine, golden grain heads, fallen stalks and grain"
+}

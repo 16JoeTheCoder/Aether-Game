@@ -1,0 +1,26 @@
+{
+  "id": "leader_cloak",
+  "size_m": [
+    0.945,
+    0.999,
+    0.29
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 3164,
+  "tris_lod1": 1646,
+  "folder": "noble_leader",
+  "attach_bone": "spine_03",
+  "attach_offset_m": [
+    0,
+    0,
+    0
+  ],
+  "material_class": "cloth_matte_with_brass",
+  "roughness_range": [
+    0.82,
+    0.94
+  ],
+  "spring_bone_ready": true,
+  "notes": "Skinned to UAL 65-joint skeleton (pelvis/spine_01/spine_02/spine_03/neck_01/clavicle_l+r) in rest-pose world space; floor y=0 is the character floor. Ivory cloak with gold-embroidered chevron hem, slate lining, high collar, twin-tier mantle, back sun-badge, front sun clasp, tassels."
+}

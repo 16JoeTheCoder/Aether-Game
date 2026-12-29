@@ -1,0 +1,14 @@
+{
+  "id": "crop_cabbage",
+  "size_m": [
+    2,
+    0.341,
+    0.581
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 2076,
+  "tris_lod1": 772,
+  "folder": "yard_street",
+  "notes": "Row of 6 cabbages in tilled soil strip, periodic along X (tiles flush)"
+}

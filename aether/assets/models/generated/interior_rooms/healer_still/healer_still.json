@@ -1,0 +1,24 @@
+{
+  "id": "healer_still",
+  "size_m": [
+    0.873,
+    0.921,
+    0.508
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 3060,
+  "tris_lod1": 1228,
+  "folder": "interior_rooms",
+  "target_size_m": [
+    0.9,
+    0.9,
+    0.5
+  ],
+  "material_class": "matte_wood_stone_cloth",
+  "roughness_range": [
+    0.8,
+    0.94
+  ],
+  "notes": "Low-tech healer distillation still on a small drawered timber table: clay spirit burner under iron tripod, ship-glass boiling flask, swan-neck tube clamped to an iron ring stand, amber receiving flask with brass spigot and drip dish, hose to a stoneware jug, test-tube rack, corked amber/sage/blue bottles, stone mortar + pestle and linen cloths."
+}

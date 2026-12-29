@@ -1,0 +1,14 @@
+{
+  "id": "spotting_scope",
+  "size_m": [
+    0.832,
+    1.594,
+    1.123
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 3206,
+  "tris_lod1": 1154,
+  "folder": "interior_rooms",
+  "notes": "Dead analog brass spotting scope on timber tripod (10 deg up-tilt toward -Z): long two-step brass tube with flared hood and rolled rim, recessed dark lens, eyepiece, focus/elevation/azimuth knurled knobs, tooled leather band with stitching + hanging strap + lens cap, brass yoke/trunnion, spreader hub, braced legs with brass ferrules and iron foot pads, worn leather carry case with buckles/handle/tag at the foot, rolled cleaning cloth, shim stone."
+}

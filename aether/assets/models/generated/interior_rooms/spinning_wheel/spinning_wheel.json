@@ -1,0 +1,25 @@
+{
+  "id": "spinning_wheel",
+  "size_m": [
+    0.863,
+    1.093,
+    0.49
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 3318,
+  "tris_lod1": 1304,
+  "folder": "interior_rooms",
+  "spin_pivot": "spin_pivot",
+  "target_size_m": [
+    0.9,
+    1.1,
+    0.5
+  ],
+  "material_class": "matte_wood_stone_cloth",
+  "roughness_range": [
+    0.8,
+    0.94
+  ],
+  "notes": "Wooden spinning wheel with separate spin_pivot wheel (origin at axle, 8 spokes, iron hub collar, crank peg), drive band, treadle + pitman rod, two maidens with spindle/whorl/bobbin yarn/flyer, and a leaning distaff with tied wool roving."
+}

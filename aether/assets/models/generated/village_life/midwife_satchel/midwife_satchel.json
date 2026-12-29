@@ -1,0 +1,13 @@
+{
+  "id": "midwife_satchel",
+  "size_m": [
+    0.367,
+    0.33,
+    0.201
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 1618,
+  "tris_lod1": 888,
+  "folder": "village_life"
+}

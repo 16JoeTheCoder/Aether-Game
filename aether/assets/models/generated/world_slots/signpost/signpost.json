@@ -1,0 +1,12 @@
+{
+  "id": "signpost",
+  "size_m": [
+    1.11,
+    2.4,
+    0.3
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 1016,
+  "tris_lod1": 440
+}

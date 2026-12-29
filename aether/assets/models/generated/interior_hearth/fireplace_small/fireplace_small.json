@@ -1,0 +1,14 @@
+{
+  "id": "fireplace_small",
+  "size_m": [
+    1.444,
+    2.405,
+    0.622
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 2960,
+  "tris_lod1": 1472,
+  "folder": "interior_hearth",
+  "notes": "Stone-and-plaster fireplace surround; empty firebox (no flame mesh) with iron grate; soot-stained lintel; hearth flags; carved plaque + hanging sage sprig; leaning poker."
+}

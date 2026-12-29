@@ -1,0 +1,14 @@
+{
+  "id": "rain_barrel",
+  "size_m": [
+    0.696,
+    1.005,
+    0.688
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 1934,
+  "tris_lod1": 766,
+  "folder": "yard_street",
+  "notes": "Staved oak barrel with iron hoops, flat water surface, half-open plank lid, wooden spout and cup, moss"
+}

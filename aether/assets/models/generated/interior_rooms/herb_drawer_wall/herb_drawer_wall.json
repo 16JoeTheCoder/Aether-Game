@@ -1,0 +1,24 @@
+{
+  "id": "herb_drawer_wall",
+  "size_m": [
+    1.8,
+    2.162,
+    0.465
+  ],
+  "place": "wall",
+  "solid": false,
+  "tris_lod0": 2674,
+  "tris_lod1": 1380,
+  "folder": "interior_rooms",
+  "target_size_m": [
+    1.8,
+    2.1,
+    0.45
+  ],
+  "material_class": "matte_wood_stone_cloth",
+  "roughness_range": [
+    0.8,
+    0.94
+  ],
+  "notes": "Apothecary cabinet (back z=0, faces +Z): molded carcass with dentil cornice and 5x6 grid of tiny drawers (brass knobs, wooden bar pulls, blank paper labels in brass holders), three drawers ajar with herb bundles, crooked fronts and one crooked label; top holds two tied herb bundles, clay jar with dried sprigs, brass dish and a drooping sprig."
+}

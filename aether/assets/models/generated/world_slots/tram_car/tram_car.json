@@ -1,0 +1,12 @@
+{
+  "id": "tram_car",
+  "size_m": [
+    2.64,
+    3.14,
+    7.29
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 3484,
+  "tris_lod1": 1344
+}

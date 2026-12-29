@@ -1,0 +1,14 @@
+{
+  "id": "pot_crane",
+  "size_m": [
+    0.9,
+    0.985,
+    0.503
+  ],
+  "place": "wall",
+  "solid": false,
+  "tris_lod0": 1400,
+  "tris_lod1": 666,
+  "folder": "interior_hearth",
+  "notes": "Wrought-iron wall-mounted hearth crane: wide riveted back straps + bar (back at z=0, faces +Z), diagonal braces, hinged swing arm with hook, ratchet rack, chain, soot-worn hanging cauldron with bail handle and sage cloth."
+}

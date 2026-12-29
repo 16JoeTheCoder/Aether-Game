@@ -1,0 +1,15 @@
+{
+  "id": "lamp_thruster_ring",
+  "size_m": [
+    0.708,
+    0.901,
+    0.7
+  ],
+  "place": "ceiling",
+  "solid": false,
+  "tris_lod0": 2000,
+  "tris_lod1": 844,
+  "folder": "wonder_home",
+  "notes": "Hanging lamp made from a salvaged ship thruster ring: origin at the ceiling hook (y=0), hangs to y=-0.90. Brass/iron ceiling rose, 6-link chain, forged yoke + crossbar, painted thruster duct ring (outer dia 0.70) with inner nozzle lip, 4 gusset fins, 8 hex bolts, hull patch plate, brass valve stub; faceted warm paper/glass lantern globe in the centre is the emissive_slot node; three dangling small bolts on curved wires (longest ends at y=-0.90).",
+  "emissive_slot": true
+}

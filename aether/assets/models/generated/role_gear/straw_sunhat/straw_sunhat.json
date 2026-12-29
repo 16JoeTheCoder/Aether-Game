@@ -1,0 +1,25 @@
+{
+  "id": "straw_sunhat",
+  "folder": "role_gear",
+  "size_m": [
+    0.441,
+    0.179,
+    0.445
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 1764,
+  "tris_lod1": 684,
+  "attach_bone": "Head",
+  "attach_offset_m": [
+    0,
+    0.115,
+    0.005
+  ],
+  "material_class": "woven_straw_cloth_matte",
+  "roughness_range": [
+    0.84,
+    0.93
+  ],
+  "notes": "Wide harvest sunhat; origin at brim underside centre (min_y=0), crown opening fits ~0.19 m head. attach_offset_m is offset from UAL Head bone origin to asset origin. Woven coils + banded straw COLOR_0, clay ribbon accent."
+}

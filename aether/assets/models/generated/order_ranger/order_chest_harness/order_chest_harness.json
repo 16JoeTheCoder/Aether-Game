@@ -1,0 +1,28 @@
+{
+  "id": "order_chest_harness",
+  "size_m": [
+    0.409,
+    0.418,
+    0.166
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 1374,
+  "tris_lod1": 622,
+  "folder": "order_ranger",
+  "attach_bone": "spine_03",
+  "attach_offset_m": [
+    0,
+    -0.245,
+    0.005
+  ],
+  "attach_offset_space": "rest-pose world axes (Y up, front -Z); asset_origin = bone_bind_pos + attach_offset_m. Floor-rest drop = body-space (0, anatMinY, 0).",
+  "skinned": false,
+  "material_class": "leather_brass",
+  "roughness_range": [
+    0.45,
+    0.8
+  ],
+  "spring_bone_ready": false,
+  "notes": "Crossing saddle-leather chest harness: two continuous diagonal straps (front waist -> X chest -> over shoulder -> back X -> back waist) with stitch rows, full waist band, back X through octagonal back plate + brass O-ring, center aged-brass compass-rose buckle, stitched repair patch + brass rivets. Rigid: attach to spine_03 (or spine_02); placement via attach_offset_m."
+}

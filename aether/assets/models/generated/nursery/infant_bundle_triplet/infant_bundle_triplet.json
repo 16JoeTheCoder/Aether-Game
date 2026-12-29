@@ -1,0 +1,24 @@
+{
+  "id": "infant_bundle_triplet",
+  "size_m": [
+    0.742,
+    0.257,
+    0.336
+  ],
+  "place": "table_top",
+  "solid": false,
+  "tris_lod0": 1420,
+  "tris_lod1": 752,
+  "folder": "nursery",
+  "material_class": "matte_wood_willow_linen",
+  "roughness_range": [
+    0.82,
+    0.94
+  ],
+  "target_size_m": [
+    0.76,
+    0.26,
+    0.34
+  ],
+  "notes": "Three swaddled infants fanned together (sage/rose/terracotta bonnets) under a shared terracotta quilt with sage patch."
+}

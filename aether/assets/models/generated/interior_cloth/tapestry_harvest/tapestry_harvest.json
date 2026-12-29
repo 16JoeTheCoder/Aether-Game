@@ -1,0 +1,14 @@
+{
+  "id": "tapestry_harvest",
+  "folder": "interior_cloth",
+  "size_m": [
+    1.396,
+    1.806,
+    0.051
+  ],
+  "place": "wall",
+  "solid": false,
+  "tris_lod0": 3236,
+  "tris_lod1": 1248,
+  "notes": "Harvest tapestry: stitched sun disc, three golden wheat sheaves with rust ties on an ochre furrow field, four flying bird silhouettes, sage stubble band, patterned border, tassel hem. Origin at top rod (y=0); hangs to y~-1.80; rod back at z~0 facing +Z."
+}

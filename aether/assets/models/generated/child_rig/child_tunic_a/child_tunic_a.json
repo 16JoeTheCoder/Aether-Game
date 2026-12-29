@@ -1,0 +1,61 @@
+{
+  "id": "child_tunic_a",
+  "size_m": [
+    0.502,
+    0.9,
+    0.238
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 2500,
+  "tris_lod1": 1388,
+  "lod1_ratio": 0.555,
+  "folder": "child_rig",
+  "lod0": "child_tunic_a_lod0.glb",
+  "lod1": "child_tunic_a_lod1.glb",
+  "skinned": true,
+  "rig_joints": 65,
+  "material_class": "cloth_leather_matte",
+  "roughness_range": [
+    0.84,
+    0.94
+  ],
+  "includes": [
+    "long linen tunic with side slits + rolled sleeves",
+    "olive laced jerkin with linen V insert and criss-cross cords",
+    "woven leather belt + brass buckle + hanging tail + pouch",
+    "soft leather ankle boots (skinned to foot/calf)",
+    "stitched blue skirt patch"
+  ],
+  "limb_shortening": {
+    "skeleton": "UAL 65-joint names / hierarchy / rest rotations (rig-manifest.json), child rest offsets; relaxed A-pose arms ~40 deg from vertical",
+    "upperarm_m": 0.165,
+    "upperarm_vs_UAL": "60% of 0.274",
+    "forearm_m": 0.1404,
+    "forearm_vs_UAL": "52% of 0.273",
+    "thigh_m": 0.2301,
+    "thigh_vs_UAL": "57% of 0.400",
+    "calf_m": 0.2133,
+    "calf_vs_UAL": "50% of 0.429",
+    "spine_chain_pelvis_to_head_m": 0.445,
+    "spine_chain_vs_UAL": "68% of 0.652",
+    "anchors_y": {
+      "pelvis": 0.505,
+      "spine_01": 0.575,
+      "spine_02": 0.66,
+      "spine_03": 0.77,
+      "neck_01": 0.886,
+      "Head": 0.95
+    }
+  },
+  "notes": "Young Quaternius-style faceted low-poly village child (NOT chibi): ~1.18 m, 1:5.5 head-to-body, faceted low-poly surfaces with per-facet painted tonal variation, flat/creased shading (bake crease 9 deg). Exact UAL 65-joint skeleton names/order/hierarchy/rest rotations; child limb offsets shortened: upper arm 0.165 m (60% of UAL 0.274), forearm 0.140 m (52% of 0.273), thigh 0.230 m (57% of 0.400), calf 0.213 m (50% of 0.429), pelvis->Head 0.445 m (68% of 0.652). Relaxed A-pose (~40 deg upper arm, ~36 deg forearm from vertical), facing -Z, feet/soles at y=0. Neutral white baseColorFactor, COLOR_0 vertex colours (linear, per-facet varied), FLOAT POSITION/NORMAL/TANGENT, 1 embedded buffer, gltfpack -noq -kn -km -si 1.0, no meshopt/quantization. Boy layered village outfit worn over child_body_a/b at the same rest pose: cream linen mid-thigh tunic with side slits and ochre trim/cuffs, muted-olive sleeveless jerkin with V-neck linen insert and criss-cross lacing, woven two-tone leather belt with brass buckle, hanging tail and hip pouch, soft leather ankle boots included, stitched patch on skirt. Boots ground the asset at y=0.",
+  "bounds_min_y_m": {
+    "lod0": 0,
+    "lod1": 0
+  },
+  "lod1_size_m": [
+    0.5,
+    0.9,
+    0.231
+  ]
+}

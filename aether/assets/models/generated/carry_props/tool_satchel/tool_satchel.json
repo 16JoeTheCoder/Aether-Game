@@ -1,0 +1,25 @@
+{
+  "id": "tool_satchel",
+  "size_m": [
+    0.366,
+    0.288,
+    0.141
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 1976,
+  "tris_lod1": 840,
+  "folder": "carry_props",
+  "attach_bone": "spine_02",
+  "attach_offset_m": [
+    0.18,
+    -0.16,
+    0.05
+  ],
+  "material_class": "leather_wood_cloth_matte",
+  "roughness_range": [
+    0.82,
+    0.94
+  ],
+  "notes": "Origin at satchel base centre (y=0), front faces -Z. Worn at the right hip/back by the arched shoulder strap (apex y~0.28); attach to spine_02 with attach_offset_m, or hold the strap loop in right_hand. Side pocket holds a small hammer + two chisels."
+}

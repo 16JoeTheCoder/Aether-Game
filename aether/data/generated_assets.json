@@ -1,0 +1,5211 @@
+{
+ "schema": 1,
+ "source": "open-world analog valley generated waves 1-3",
+ "license": "own procedural meshes, no third-party geometry",
+ "count": 241,
+ "assets": [
+  {
+   "id": "awning_stall",
+   "size_m": [
+    2.6,
+    2.6,
+    1.79
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2760,
+   "tris_lod1": 1104,
+   "sway_pivot": true,
+   "folder": "world_slots",
+   "aether_use": "outdoor village, road and wild dressing",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/world_slots/awning_stall/awning_stall_lod0.glb",
+   "lod1": "res://assets/models/generated/world_slots/awning_stall/awning_stall_lod1.glb"
+  },
+  {
+   "id": "beehive",
+   "size_m": [
+    0.7,
+    1.2,
+    0.7
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 1060,
+   "tris_lod1": 404,
+   "folder": "world_slots",
+   "aether_use": "outdoor village, road and wild dressing",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/world_slots/beehive/beehive_lod0.glb",
+   "lod1": "res://assets/models/generated/world_slots/beehive/beehive_lod1.glb"
+  },
+  {
+   "id": "bench",
+   "size_m": [
+    1.8,
+    0.89,
+    0.6
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 1392,
+   "tris_lod1": 580,
+   "folder": "world_slots",
+   "aether_use": "outdoor village, road and wild dressing",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/world_slots/bench/bench_lod0.glb",
+   "lod1": "res://assets/models/generated/world_slots/bench/bench_lod1.glb"
+  },
+  {
+   "id": "campfire_ring",
+   "size_m": [
+    1.58,
+    0.41,
+    1.6
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 1430,
+   "tris_lod1": 538,
+   "folder": "world_slots",
+   "aether_use": "outdoor village, road and wild dressing",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/world_slots/campfire_ring/campfire_ring_lod0.glb",
+   "lod1": "res://assets/models/generated/world_slots/campfire_ring/campfire_ring_lod1.glb"
+  },
+  {
+   "id": "cargo_crane",
+   "size_m": [
+    2.36,
+    4.58,
+    1.22
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2244,
+   "tris_lod1": 918,
+   "folder": "world_slots",
+   "aether_use": "outdoor village, road and wild dressing",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/world_slots/cargo_crane/cargo_crane_lod0.glb",
+   "lod1": "res://assets/models/generated/world_slots/cargo_crane/cargo_crane_lod1.glb"
+  },
+  {
+   "id": "chicken_coop",
+   "size_m": [
+    1.8,
+    1.71,
+    1.41
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 1236,
+   "tris_lod1": 568,
+   "folder": "world_slots",
+   "aether_use": "outdoor village, road and wild dressing",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/world_slots/chicken_coop/chicken_coop_lod0.glb",
+   "lod1": "res://assets/models/generated/world_slots/chicken_coop/chicken_coop_lod1.glb"
+  },
+  {
+   "id": "crab_pots",
+   "size_m": [
+    1.43,
+    0.94,
+    1.03
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2076,
+   "tris_lod1": 758,
+   "folder": "world_slots",
+   "aether_use": "outdoor village, road and wild dressing",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/world_slots/crab_pots/crab_pots_lod0.glb",
+   "lod1": "res://assets/models/generated/world_slots/crab_pots/crab_pots_lod1.glb"
+  },
+  {
+   "id": "crystal_spire",
+   "size_m": [
+    1.23,
+    2.61,
+    1.17
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 1980,
+   "tris_lod1": 856,
+   "emissive_slot": true,
+   "folder": "world_slots",
+   "aether_use": "outdoor village, road and wild dressing",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/world_slots/crystal_spire/crystal_spire_lod0.glb",
+   "lod1": "res://assets/models/generated/world_slots/crystal_spire/crystal_spire_lod1.glb"
+  },
+  {
+   "id": "dye_vat",
+   "size_m": [
+    1.3,
+    1.1,
+    1.27
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2060,
+   "tris_lod1": 856,
+   "folder": "world_slots",
+   "aether_use": "outdoor village, road and wild dressing",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/world_slots/dye_vat/dye_vat_lod0.glb",
+   "lod1": "res://assets/models/generated/world_slots/dye_vat/dye_vat_lod1.glb"
+  },
+  {
+   "id": "fish_crate",
+   "size_m": [
+    0.83,
+    0.45,
+    0.62
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 1088,
+   "tris_lod1": 420,
+   "folder": "world_slots",
+   "aether_use": "outdoor village, road and wild dressing",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/world_slots/fish_crate/fish_crate_lod0.glb",
+   "lod1": "res://assets/models/generated/world_slots/fish_crate/fish_crate_lod1.glb"
+  },
+  {
+   "id": "fish_rack",
+   "size_m": [
+    2.06,
+    1.74,
+    0.62
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2420,
+   "tris_lod1": 1016,
+   "folder": "world_slots",
+   "aether_use": "outdoor village, road and wild dressing",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/world_slots/fish_rack/fish_rack_lod0.glb",
+   "lod1": "res://assets/models/generated/world_slots/fish_rack/fish_rack_lod1.glb"
+  },
+  {
+   "id": "flower_arch",
+   "size_m": [
+    2.19,
+    2.52,
+    0.71
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 2364,
+   "tris_lod1": 898,
+   "folder": "world_slots",
+   "aether_use": "outdoor village, road and wild dressing",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/world_slots/flower_arch/flower_arch_lod0.glb",
+   "lod1": "res://assets/models/generated/world_slots/flower_arch/flower_arch_lod1.glb"
+  },
+  {
+   "id": "giant_mushroom",
+   "size_m": [
+    1.81,
+    2.2,
+    1.83
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2550,
+   "tris_lod1": 1064,
+   "emissive_slot": true,
+   "folder": "world_slots",
+   "aether_use": "outdoor village, road and wild dressing",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/world_slots/giant_mushroom/giant_mushroom_lod0.glb",
+   "lod1": "res://assets/models/generated/world_slots/giant_mushroom/giant_mushroom_lod1.glb"
+  },
+  {
+   "id": "hay_cart",
+   "size_m": [
+    3.4,
+    2.06,
+    1.74
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2110,
+   "tris_lod1": 766,
+   "folder": "world_slots",
+   "aether_use": "outdoor village, road and wild dressing",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/world_slots/hay_cart/hay_cart_lod0.glb",
+   "lod1": "res://assets/models/generated/world_slots/hay_cart/hay_cart_lod1.glb"
+  },
+  {
+   "id": "hay_stack",
+   "size_m": [
+    2.66,
+    2.4,
+    2.58
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 1172,
+   "tris_lod1": 484,
+   "folder": "world_slots",
+   "aether_use": "outdoor village, road and wild dressing",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/world_slots/hay_stack/hay_stack_lod0.glb",
+   "lod1": "res://assets/models/generated/world_slots/hay_stack/hay_stack_lod1.glb"
+  },
+  {
+   "id": "heather_bale",
+   "size_m": [
+    1.15,
+    0.8,
+    0.82
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2834,
+   "tris_lod1": 1060,
+   "folder": "world_slots",
+   "aether_use": "outdoor village, road and wild dressing",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/world_slots/heather_bale/heather_bale_lod0.glb",
+   "lod1": "res://assets/models/generated/world_slots/heather_bale/heather_bale_lod1.glb"
+  },
+  {
+   "id": "herb_rack",
+   "size_m": [
+    1.64,
+    1.71,
+    0.5
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2692,
+   "tris_lod1": 1160,
+   "folder": "world_slots",
+   "aether_use": "outdoor village, road and wild dressing",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/world_slots/herb_rack/herb_rack_lod0.glb",
+   "lod1": "res://assets/models/generated/world_slots/herb_rack/herb_rack_lod1.glb"
+  },
+  {
+   "id": "loom",
+   "size_m": [
+    1.76,
+    1.71,
+    1.28
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 1916,
+   "tris_lod1": 724,
+   "folder": "world_slots",
+   "aether_use": "outdoor village, road and wild dressing",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/world_slots/loom/loom_lod0.glb",
+   "lod1": "res://assets/models/generated/world_slots/loom/loom_lod1.glb"
+  },
+  {
+   "id": "milestone",
+   "size_m": [
+    0.51,
+    0.82,
+    0.34
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 862,
+   "tris_lod1": 354,
+   "folder": "world_slots",
+   "aether_use": "outdoor village, road and wild dressing",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/world_slots/milestone/milestone_lod0.glb",
+   "lod1": "res://assets/models/generated/world_slots/milestone/milestone_lod1.glb"
+  },
+  {
+   "id": "moon_bench",
+   "size_m": [
+    1.94,
+    1.35,
+    0.81
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 1768,
+   "tris_lod1": 660,
+   "folder": "world_slots",
+   "aether_use": "outdoor village, road and wild dressing",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/world_slots/moon_bench/moon_bench_lod0.glb",
+   "lod1": "res://assets/models/generated/world_slots/moon_bench/moon_bench_lod1.glb"
+  },
+  {
+   "id": "net_rack",
+   "size_m": [
+    2.46,
+    1.92,
+    0.6
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2152,
+   "tris_lod1": 816,
+   "folder": "world_slots",
+   "aether_use": "outdoor village, road and wild dressing",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/world_slots/net_rack/net_rack_lod0.glb",
+   "lod1": "res://assets/models/generated/world_slots/net_rack/net_rack_lod1.glb"
+  },
+  {
+   "id": "picnic_blanket",
+   "size_m": [
+    2.02,
+    0.39,
+    2.02
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 2172,
+   "tris_lod1": 912,
+   "folder": "world_slots",
+   "aether_use": "outdoor village, road and wild dressing",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/world_slots/picnic_blanket/picnic_blanket_lod0.glb",
+   "lod1": "res://assets/models/generated/world_slots/picnic_blanket/picnic_blanket_lod1.glb"
+  },
+  {
+   "id": "prayer_flag_line",
+   "size_m": [
+    6.2,
+    2.62,
+    0.3
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 1564,
+   "tris_lod1": 592,
+   "sway_pivot": true,
+   "folder": "world_slots",
+   "aether_use": "outdoor village, road and wild dressing",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/world_slots/prayer_flag_line/prayer_flag_line_lod0.glb",
+   "lod1": "res://assets/models/generated/world_slots/prayer_flag_line/prayer_flag_line_lod1.glb"
+  },
+  {
+   "id": "pumpkin_patch",
+   "size_m": [
+    3.05,
+    0.59,
+    2.37
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 1710,
+   "tris_lod1": 700,
+   "folder": "world_slots",
+   "aether_use": "outdoor village, road and wild dressing",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/world_slots/pumpkin_patch/pumpkin_patch_lod0.glb",
+   "lod1": "res://assets/models/generated/world_slots/pumpkin_patch/pumpkin_patch_lod1.glb"
+  },
+  {
+   "id": "ribbon_pole",
+   "size_m": [
+    0.81,
+    3.8,
+    0.8
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 1156,
+   "tris_lod1": 476,
+   "sway_pivot": true,
+   "folder": "world_slots",
+   "aether_use": "outdoor village, road and wild dressing",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/world_slots/ribbon_pole/ribbon_pole_lod0.glb",
+   "lod1": "res://assets/models/generated/world_slots/ribbon_pole/ribbon_pole_lod1.glb"
+  },
+  {
+   "id": "rope_swing",
+   "size_m": [
+    1.02,
+    3.6,
+    0.3
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 1620,
+   "tris_lod1": 608,
+   "sway_pivot": true,
+   "folder": "world_slots",
+   "aether_use": "outdoor village, road and wild dressing",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/world_slots/rope_swing/rope_swing_lod0.glb",
+   "lod1": "res://assets/models/generated/world_slots/rope_swing/rope_swing_lod1.glb"
+  },
+  {
+   "id": "rowboat",
+   "size_m": [
+    1.42,
+    0.72,
+    3.45
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2012,
+   "tris_lod1": 760,
+   "folder": "world_slots",
+   "aether_use": "outdoor village, road and wild dressing",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/world_slots/rowboat/rowboat_lod0.glb",
+   "lod1": "res://assets/models/generated/world_slots/rowboat/rowboat_lod1.glb"
+  },
+  {
+   "id": "scarecrow",
+   "size_m": [
+    1.4,
+    2.11,
+    0.5
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 1422,
+   "tris_lod1": 518,
+   "folder": "world_slots",
+   "aether_use": "outdoor village, road and wild dressing",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/world_slots/scarecrow/scarecrow_lod0.glb",
+   "lod1": "res://assets/models/generated/world_slots/scarecrow/scarecrow_lod1.glb"
+  },
+  {
+   "id": "signpost",
+   "size_m": [
+    1.11,
+    2.4,
+    0.3
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 1016,
+   "tris_lod1": 440,
+   "folder": "world_slots",
+   "aether_use": "outdoor village, road and wild dressing",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/world_slots/signpost/signpost_lod0.glb",
+   "lod1": "res://assets/models/generated/world_slots/signpost/signpost_lod1.glb"
+  },
+  {
+   "id": "stone_crane",
+   "size_m": [
+    2.94,
+    4.77,
+    1.64
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2598,
+   "tris_lod1": 980,
+   "folder": "world_slots",
+   "aether_use": "outdoor village, road and wild dressing",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/world_slots/stone_crane/stone_crane_lod0.glb",
+   "lod1": "res://assets/models/generated/world_slots/stone_crane/stone_crane_lod1.glb"
+  },
+  {
+   "id": "stone_sled",
+   "size_m": [
+    2.19,
+    0.78,
+    1.17
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 1080,
+   "tris_lod1": 408,
+   "folder": "world_slots",
+   "aether_use": "outdoor village, road and wild dressing",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/world_slots/stone_sled/stone_sled_lod0.glb",
+   "lod1": "res://assets/models/generated/world_slots/stone_sled/stone_sled_lod1.glb"
+  },
+  {
+   "id": "street_lamp",
+   "size_m": [
+    0.52,
+    3.6,
+    0.48
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 1730,
+   "tris_lod1": 696,
+   "emissive_slot": true,
+   "folder": "world_slots",
+   "aether_use": "outdoor village, road and wild dressing",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/world_slots/street_lamp/street_lamp_lod0.glb",
+   "lod1": "res://assets/models/generated/world_slots/street_lamp/street_lamp_lod1.glb"
+  },
+  {
+   "id": "string_lanterns",
+   "size_m": [
+    6.1,
+    2.8,
+    0.3
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 1776,
+   "tris_lod1": 804,
+   "emissive_slot": true,
+   "folder": "world_slots",
+   "aether_use": "outdoor village, road and wild dressing",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/world_slots/string_lanterns/string_lanterns_lod0.glb",
+   "lod1": "res://assets/models/generated/world_slots/string_lanterns/string_lanterns_lod1.glb"
+  },
+  {
+   "id": "tool_rack",
+   "size_m": [
+    1.63,
+    1.71,
+    0.4
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2048,
+   "tris_lod1": 844,
+   "folder": "world_slots",
+   "aether_use": "outdoor village, road and wild dressing",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/world_slots/tool_rack/tool_rack_lod0.glb",
+   "lod1": "res://assets/models/generated/world_slots/tool_rack/tool_rack_lod1.glb"
+  },
+  {
+   "id": "trade_tent",
+   "size_m": [
+    3.24,
+    2.64,
+    3.24
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2600,
+   "tris_lod1": 1100,
+   "folder": "world_slots",
+   "aether_use": "outdoor village, road and wild dressing",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/world_slots/trade_tent/trade_tent_lod0.glb",
+   "lod1": "res://assets/models/generated/world_slots/trade_tent/trade_tent_lod1.glb"
+  },
+  {
+   "id": "tram_car",
+   "size_m": [
+    2.64,
+    3.14,
+    7.29
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 3484,
+   "tris_lod1": 1344,
+   "folder": "world_slots",
+   "aether_use": "outdoor village, road and wild dressing",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/world_slots/tram_car/tram_car_lod0.glb",
+   "lod1": "res://assets/models/generated/world_slots/tram_car/tram_car_lod1.glb"
+  },
+  {
+   "id": "water_trough",
+   "size_m": [
+    2,
+    0.72,
+    0.72
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 884,
+   "tris_lod1": 360,
+   "folder": "world_slots",
+   "aether_use": "outdoor village, road and wild dressing",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/world_slots/water_trough/water_trough_lod0.glb",
+   "lod1": "res://assets/models/generated/world_slots/water_trough/water_trough_lod1.glb"
+  },
+  {
+   "id": "weather_vane",
+   "size_m": [
+    0.91,
+    1.3,
+    0.91
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 1166,
+   "tris_lod1": 444,
+   "sway_pivot": true,
+   "folder": "world_slots",
+   "aether_use": "outdoor village, road and wild dressing",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/world_slots/weather_vane/weather_vane_lod0.glb",
+   "lod1": "res://assets/models/generated/world_slots/weather_vane/weather_vane_lod1.glb"
+  },
+  {
+   "id": "wind_chime",
+   "size_m": [
+    0.59,
+    1.09,
+    0.6
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 1314,
+   "tris_lod1": 544,
+   "sway_pivot": true,
+   "folder": "world_slots",
+   "aether_use": "outdoor village, road and wild dressing",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/world_slots/wind_chime/wind_chime_lod0.glb",
+   "lod1": "res://assets/models/generated/world_slots/wind_chime/wind_chime_lod1.glb"
+  },
+  {
+   "id": "wind_turbine_relic",
+   "size_m": [
+    2.88,
+    6.96,
+    2.91
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 3436,
+   "tris_lod1": 1268,
+   "folder": "world_slots",
+   "aether_use": "outdoor village, road and wild dressing",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/world_slots/wind_turbine_relic/wind_turbine_relic_lod0.glb",
+   "lod1": "res://assets/models/generated/world_slots/wind_turbine_relic/wind_turbine_relic_lod1.glb"
+  },
+  {
+   "id": "woodpile",
+   "size_m": [
+    2.23,
+    1.33,
+    0.82
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 1968,
+   "tris_lod1": 788,
+   "folder": "world_slots",
+   "aether_use": "outdoor village, road and wild dressing",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/world_slots/woodpile/woodpile_lod0.glb",
+   "lod1": "res://assets/models/generated/world_slots/woodpile/woodpile_lod1.glb"
+  },
+  {
+   "id": "wool_rack",
+   "size_m": [
+    2.03,
+    1.71,
+    0.52
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2420,
+   "tris_lod1": 1068,
+   "folder": "world_slots",
+   "aether_use": "outdoor village, road and wild dressing",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/world_slots/wool_rack/wool_rack_lod0.glb",
+   "lod1": "res://assets/models/generated/world_slots/wool_rack/wool_rack_lod1.glb"
+  },
+  {
+   "id": "infant_bundle_single",
+   "size_m": [
+    0.557,
+    0.22,
+    0.274
+   ],
+   "place": "table_top",
+   "solid": false,
+   "tris_lod0": 1300,
+   "tris_lod1": 548,
+   "folder": "nursery",
+   "material_class": "matte_wood_willow_linen",
+   "roughness_range": [
+    0.82,
+    0.94
+   ],
+   "target_size_m": [
+    0.55,
+    0.22,
+    0.28
+   ],
+   "notes": "Single swaddled infant bundle, sage bonnet, cream/sage/terracotta linen wraps, star applique, table ribbon.",
+   "aether_use": "village family props and interior set dressing",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/nursery/infant_bundle_single/infant_bundle_single_lod0.glb",
+   "lod1": "res://assets/models/generated/nursery/infant_bundle_single/infant_bundle_single_lod1.glb"
+  },
+  {
+   "id": "infant_bundle_triplet",
+   "size_m": [
+    0.742,
+    0.257,
+    0.336
+   ],
+   "place": "table_top",
+   "solid": false,
+   "tris_lod0": 1420,
+   "tris_lod1": 752,
+   "folder": "nursery",
+   "material_class": "matte_wood_willow_linen",
+   "roughness_range": [
+    0.82,
+    0.94
+   ],
+   "target_size_m": [
+    0.76,
+    0.26,
+    0.34
+   ],
+   "notes": "Three swaddled infants fanned together (sage/rose/terracotta bonnets) under a shared terracotta quilt with sage patch.",
+   "aether_use": "village family props and interior set dressing",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/nursery/infant_bundle_triplet/infant_bundle_triplet_lod0.glb",
+   "lod1": "res://assets/models/generated/nursery/infant_bundle_triplet/infant_bundle_triplet_lod1.glb"
+  },
+  {
+   "id": "infant_bundle_twin",
+   "size_m": [
+    0.604,
+    0.235,
+    0.331
+   ],
+   "place": "table_top",
+   "solid": false,
+   "tris_lod0": 1384,
+   "tris_lod1": 624,
+   "folder": "nursery",
+   "material_class": "matte_wood_willow_linen",
+   "roughness_range": [
+    0.82,
+    0.94
+   ],
+   "target_size_m": [
+    0.62,
+    0.24,
+    0.32
+   ],
+   "notes": "Two swaddled infants side by side (sage + dusty-rose bonnets) under a shared dusty-rose quilt with sage patch.",
+   "aether_use": "village family props and interior set dressing",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/nursery/infant_bundle_twin/infant_bundle_twin_lod0.glb",
+   "lod1": "res://assets/models/generated/nursery/infant_bundle_twin/infant_bundle_twin_lod1.glb"
+  },
+  {
+   "id": "rocking_bassinet",
+   "size_m": [
+    1,
+    0.921,
+    0.556
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2516,
+   "tris_lod1": 1328,
+   "folder": "nursery",
+   "material_class": "matte_wood_willow_linen",
+   "roughness_range": [
+    0.82,
+    0.94
+   ],
+   "target_size_m": [
+    1,
+    0.9,
+    0.55
+   ],
+   "notes": "Curved bent-wood rockers with cross runners, woven willow basket body, woven willow hood canopy, linen pad, small sage-trimmed pillow, rose blanket with front drape, hanging wooden ring/star toy.",
+   "aether_use": "village family props and interior set dressing",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/nursery/rocking_bassinet/rocking_bassinet_lod0.glb",
+   "lod1": "res://assets/models/generated/nursery/rocking_bassinet/rocking_bassinet_lod1.glb"
+  },
+  {
+   "id": "triplet_basket",
+   "size_m": [
+    0.837,
+    0.468,
+    0.471
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2584,
+   "tris_lod1": 1426,
+   "folder": "nursery",
+   "material_class": "matte_wood_willow_linen",
+   "roughness_range": [
+    0.82,
+    0.94
+   ],
+   "target_size_m": [
+    0.82,
+    0.46,
+    0.46
+   ],
+   "notes": "Wide woven willow triplet carry basket with twin arched handles and lashings, three swaddled sleeping infants nestled inside, cream blanket corner with dusty-rose stripes and sage patch draped over the front rim.",
+   "aether_use": "village family props and interior set dressing",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/nursery/triplet_basket/triplet_basket_lod0.glb",
+   "lod1": "res://assets/models/generated/nursery/triplet_basket/triplet_basket_lod1.glb"
+  },
+  {
+   "id": "wooden_crib",
+   "size_m": [
+    1.274,
+    0.949,
+    0.744
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2948,
+   "tris_lod1": 1336,
+   "folder": "nursery",
+   "material_class": "matte_wood_willow_linen",
+   "roughness_range": [
+    0.82,
+    0.94
+   ],
+   "target_size_m": [
+    1.25,
+    0.95,
+    0.72
+   ],
+   "notes": "Carved pine crib: slatted sides, corner posts with turned finials, arched head/foot boards with star-flower medallions, teething rail, mattress, bolster, quilt with corner drape, hanging wooden star/ring mobile.",
+   "aether_use": "village family props and interior set dressing",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/nursery/wooden_crib/wooden_crib_lod0.glb",
+   "lod1": "res://assets/models/generated/nursery/wooden_crib/wooden_crib_lod1.glb"
+  },
+  {
+   "id": "birth_ribbon_garland",
+   "size_m": [
+    2.496,
+    0.551,
+    0.098
+   ],
+   "place": "wall",
+   "solid": false,
+   "tris_lod0": 1772,
+   "tris_lod1": 660,
+   "sway_pivot": true,
+   "folder": "village_life",
+   "aether_use": "village noticeboards, lanterns and family props",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/village_life/birth_ribbon_garland/birth_ribbon_garland_lod0.glb",
+   "lod1": "res://assets/models/generated/village_life/birth_ribbon_garland/birth_ribbon_garland_lod1.glb"
+  },
+  {
+   "id": "brass_lantern",
+   "size_m": [
+    0.221,
+    0.359,
+    0.223
+   ],
+   "place": "table_top",
+   "solid": false,
+   "tris_lod0": 1586,
+   "tris_lod1": 752,
+   "emissive_slot": true,
+   "folder": "village_life",
+   "aether_use": "village noticeboards, lanterns and family props",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/village_life/brass_lantern/brass_lantern_lod0.glb",
+   "lod1": "res://assets/models/generated/village_life/brass_lantern/brass_lantern_lod1.glb"
+  },
+  {
+   "id": "census_noticeboard",
+   "size_m": [
+    1.7,
+    2.279,
+    0.468
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 3072,
+   "tris_lod1": 1268,
+   "folder": "village_life",
+   "aether_use": "village noticeboards, lanterns and family props",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/village_life/census_noticeboard/census_noticeboard_lod0.glb",
+   "lod1": "res://assets/models/generated/village_life/census_noticeboard/census_noticeboard_lod1.glb"
+  },
+  {
+   "id": "midwife_satchel",
+   "size_m": [
+    0.367,
+    0.33,
+    0.201
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 1618,
+   "tris_lod1": 888,
+   "folder": "village_life",
+   "aether_use": "village noticeboards, lanterns and family props",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/village_life/midwife_satchel/midwife_satchel_lod0.glb",
+   "lod1": "res://assets/models/generated/village_life/midwife_satchel/midwife_satchel_lod1.glb"
+  },
+  {
+   "id": "spinning_top",
+   "size_m": [
+    0.146,
+    0.18,
+    0.146
+   ],
+   "place": "table_top",
+   "solid": false,
+   "tris_lod0": 904,
+   "tris_lod1": 488,
+   "folder": "village_life",
+   "aether_use": "village noticeboards, lanterns and family props",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/village_life/spinning_top/spinning_top_lod0.glb",
+   "lod1": "res://assets/models/generated/village_life/spinning_top/spinning_top_lod1.glb"
+  },
+  {
+   "id": "wooden_toy_horse",
+   "size_m": [
+    0.353,
+    0.298,
+    0.154
+   ],
+   "place": "table_top",
+   "solid": false,
+   "tris_lod0": 1380,
+   "tris_lod1": 776,
+   "folder": "village_life",
+   "aether_use": "village noticeboards, lanterns and family props",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/village_life/wooden_toy_horse/wooden_toy_horse_lod0.glb",
+   "lod1": "res://assets/models/generated/village_life/wooden_toy_horse/wooden_toy_horse_lod1.glb"
+  },
+  {
+   "id": "braided_circlet",
+   "folder": "role_gear",
+   "size_m": [
+    0.233,
+    0.07,
+    0.234
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 1268,
+   "tris_lod1": 508,
+   "attach_bone": "Head",
+   "attach_offset_m": [
+    0,
+    0.105,
+    0.005
+   ],
+   "material_class": "aged_brass_metal",
+   "roughness_range": [
+    0.38,
+    0.55
+   ],
+   "notes": "Delicate 3-strand braided aged-brass circlet with laurel/wing diadem, sage cabochon, dangling bead and back clasp; origin at band underside centre (min_y=0). attach_offset_m from UAL Head bone to origin (forehead band).",
+   "aether_use": "villager and dwarf wearable kit",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/role_gear/braided_circlet/braided_circlet_lod0.glb",
+   "lod1": "res://assets/models/generated/role_gear/braided_circlet/braided_circlet_lod1.glb"
+  },
+  {
+   "id": "dwarf_mining_pack",
+   "folder": "role_gear",
+   "size_m": [
+    0.433,
+    0.507,
+    0.285
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 2582,
+   "tris_lod1": 1030,
+   "attach_bone": "spine_03",
+   "attach_offset_m": [
+    0,
+    -0.4,
+    0.18
+   ],
+   "material_class": "waxed_canvas_leather_brass",
+   "roughness_range": [
+    0.74,
+    0.9
+   ],
+   "notes": "Stout waxed-canvas pack with leather base/flap, front pocket, side pouch, top wool bedroll, strapped miner pick on left side, brass lantern hook + hanging lantern on right, rope coil and patch; origin at pack base centre (min_y=0). attach_offset_m from UAL spine_03 to pack base behind back.",
+   "aether_use": "villager and dwarf wearable kit",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/role_gear/dwarf_mining_pack/dwarf_mining_pack_lod0.glb",
+   "lod1": "res://assets/models/generated/role_gear/dwarf_mining_pack/dwarf_mining_pack_lod1.glb"
+  },
+  {
+   "id": "herbalist_hood",
+   "folder": "role_gear",
+   "size_m": [
+    0.353,
+    0.32,
+    0.329
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 1708,
+   "tris_lod1": 620,
+   "attach_bone": "Head",
+   "attach_offset_m": [
+    0,
+    -0.045,
+    0.015
+   ],
+   "material_class": "heavy_linen_cloth_matte",
+   "roughness_range": [
+    0.86,
+    0.94
+   ],
+   "notes": "Soft sage hood with draped cowl, piped face opening, dark interior lens, mended patch and brass leaf clasp; origin at hem-bottom centre (min_y=0). attach_offset_m from UAL Head bone to hem origin; face opening centre sits ~0.17 m above origin.",
+   "aether_use": "villager and dwarf wearable kit",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/role_gear/herbalist_hood/herbalist_hood_lod0.glb",
+   "lod1": "res://assets/models/generated/role_gear/herbalist_hood/herbalist_hood_lod1.glb"
+  },
+  {
+   "id": "ranger_bedroll",
+   "folder": "role_gear",
+   "size_m": [
+    0.562,
+    0.247,
+    0.263
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 1724,
+   "tris_lod1": 716,
+   "attach_bone": "spine_03",
+   "attach_offset_m": [
+    0,
+    0.16,
+    0.18
+   ],
+   "material_class": "wool_blanket_leather",
+   "roughness_range": [
+    0.82,
+    0.93
+   ],
+   "notes": "Rolled wool blanket with inner rolled linen, two leather cinch straps with brass buckles, carry handle, hemp cord wrap and mended patch; axis along X, origin at underside centre (min_y=0). attach_offset_m from UAL spine_03 to carry position on upper back / horse saddle.",
+   "aether_use": "villager and dwarf wearable kit",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/role_gear/ranger_bedroll/ranger_bedroll_lod0.glb",
+   "lod1": "res://assets/models/generated/role_gear/ranger_bedroll/ranger_bedroll_lod1.glb"
+  },
+  {
+   "id": "smith_apron",
+   "folder": "role_gear",
+   "size_m": [
+    0.51,
+    0.918,
+    0.062
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 1586,
+   "tris_lod1": 604,
+   "attach_bone": "spine_03",
+   "attach_offset_m": [
+    0,
+    -0.85,
+    -0.12
+   ],
+   "material_class": "thick_saddle_leather",
+   "roughness_range": [
+    0.72,
+    0.86
+   ],
+   "notes": "Thick draped leather smith bib apron with crossed back straps, neck loop, brass buckles/rivets, front pocket with tongs, right-hip hammer loop + hammer, mended patch; outer face -Z, origin at hem centre (min_y=0). attach_offset_m approximate from UAL spine_03 chest bone to hem origin (tune on rig).",
+   "aether_use": "villager and dwarf wearable kit",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/role_gear/smith_apron/smith_apron_lod0.glb",
+   "lod1": "res://assets/models/generated/role_gear/smith_apron/smith_apron_lod1.glb"
+  },
+  {
+   "id": "straw_sunhat",
+   "folder": "role_gear",
+   "size_m": [
+    0.441,
+    0.179,
+    0.445
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 1764,
+   "tris_lod1": 684,
+   "attach_bone": "Head",
+   "attach_offset_m": [
+    0,
+    0.115,
+    0.005
+   ],
+   "material_class": "woven_straw_cloth_matte",
+   "roughness_range": [
+    0.84,
+    0.93
+   ],
+   "notes": "Wide harvest sunhat; origin at brim underside centre (min_y=0), crown opening fits ~0.19 m head. attach_offset_m is offset from UAL Head bone origin to asset origin. Woven coils + banded straw COLOR_0, clay ribbon accent.",
+   "aether_use": "villager and dwarf wearable kit",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/role_gear/straw_sunhat/straw_sunhat_lod0.glb",
+   "lod1": "res://assets/models/generated/role_gear/straw_sunhat/straw_sunhat_lod1.glb"
+  },
+  {
+   "id": "banner_pole",
+   "size_m": [
+    0.462,
+    2.1,
+    0.061
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 2416,
+   "tris_lod1": 992,
+   "folder": "carry_props",
+   "attach_bone": "right_hand",
+   "attach_offset_m": [
+    0,
+    -1.04,
+    0
+   ],
+   "material_class": "leather_wood_cloth_matte",
+   "roughness_range": [
+    0.82,
+    0.94
+   ],
+   "notes": "Origin at pole foot centre (y=0), pole stands on y=0. Leather hand-grip zone on the pole at y=0.92-1.18; attach_offset_m aligns the grip to right_hand. Banner is a closed thick cloth sheet (folded, swallowtail) hanging from the lashed crossbar in the XY plane with its decorated face toward -Z; crossbar extends +X; brass leaf finial tops out at 2.10 m.",
+   "aether_use": "villager work and carry props",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/carry_props/banner_pole/banner_pole_lod0.glb",
+   "lod1": "res://assets/models/generated/carry_props/banner_pole/banner_pole_lod1.glb"
+  },
+  {
+   "id": "firewood_bundle",
+   "size_m": [
+    0.418,
+    0.349,
+    0.306
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 1290,
+   "tris_lod1": 540,
+   "folder": "carry_props",
+   "attach_bone": "spine_03",
+   "attach_offset_m": [
+    0,
+    0.05,
+    0.26
+   ],
+   "material_class": "leather_wood_cloth_matte",
+   "roughness_range": [
+    0.82,
+    0.94
+   ],
+   "notes": "Origin at bundle base centre (y=0), logs run along X. Back-carry prop: attach to spine_03 (or hold in both arms), attach_offset_m is bone-to-origin offset.",
+   "aether_use": "villager work and carry props",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/carry_props/firewood_bundle/firewood_bundle_lod0.glb",
+   "lod1": "res://assets/models/generated/carry_props/firewood_bundle/firewood_bundle_lod1.glb"
+  },
+  {
+   "id": "harvest_basket",
+   "size_m": [
+    0.404,
+    0.36,
+    0.332
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 2340,
+   "tris_lod1": 1174,
+   "folder": "carry_props",
+   "attach_bone": "left_hand",
+   "attach_offset_m": [
+    0,
+    -0.325,
+    0
+   ],
+   "material_class": "leather_wood_cloth_matte",
+   "roughness_range": [
+    0.82,
+    0.94
+   ],
+   "notes": "Origin at basket base centre (y=0). Grip is the cloth-wrapped apex of the arched handle at y~0.325; attach to left_hand with attach_offset_m so the handle sits in the palm. Rim radius 0.20 m x 0.16 m, handle apex ~0.36 m.",
+   "aether_use": "villager work and carry props",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/carry_props/harvest_basket/harvest_basket_lod0.glb",
+   "lod1": "res://assets/models/generated/carry_props/harvest_basket/harvest_basket_lod1.glb"
+  },
+  {
+   "id": "tool_satchel",
+   "size_m": [
+    0.366,
+    0.288,
+    0.141
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 1976,
+   "tris_lod1": 840,
+   "folder": "carry_props",
+   "attach_bone": "spine_02",
+   "attach_offset_m": [
+    0.18,
+    -0.16,
+    0.05
+   ],
+   "material_class": "leather_wood_cloth_matte",
+   "roughness_range": [
+    0.82,
+    0.94
+   ],
+   "notes": "Origin at satchel base centre (y=0), front faces -Z. Worn at the right hip/back by the arched shoulder strap (apex y~0.28); attach to spine_02 with attach_offset_m, or hold the strap loop in right_hand. Side pocket holds a small hammer + two chisels.",
+   "aether_use": "villager work and carry props",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/carry_props/tool_satchel/tool_satchel_lod0.glb",
+   "lod1": "res://assets/models/generated/carry_props/tool_satchel/tool_satchel_lod1.glb"
+  },
+  {
+   "id": "walking_staff",
+   "size_m": [
+    0.1,
+    1.464,
+    0.1
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 1448,
+   "tris_lod1": 746,
+   "folder": "carry_props",
+   "attach_bone": "right_hand",
+   "attach_offset_m": [
+    0,
+    -0.86,
+    0
+   ],
+   "material_class": "leather_wood_cloth_matte",
+   "roughness_range": [
+    0.82,
+    0.94
+   ],
+   "notes": "Origin at base centre (y=0); hand-held prop, attach to right_hand with attach_offset_m = bone-to-model-origin offset.",
+   "aether_use": "villager work and carry props",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/carry_props/walking_staff/walking_staff_lod0.glb",
+   "lod1": "res://assets/models/generated/carry_props/walking_staff/walking_staff_lod1.glb"
+  },
+  {
+   "id": "water_bucket",
+   "size_m": [
+    0.311,
+    0.326,
+    0.301
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 1542,
+   "tris_lod1": 640,
+   "folder": "carry_props",
+   "attach_bone": "left_hand",
+   "attach_offset_m": [
+    0,
+    -0.3,
+    0
+   ],
+   "material_class": "leather_wood_cloth_matte",
+   "roughness_range": [
+    0.82,
+    0.94
+   ],
+   "notes": "Origin at base centre (y=0); rope-bail grip wraps across the apex at y~0.30. Attach to left_hand with attach_offset_m so the bail sits in the palm. Water surface at y=0.168; wooden ladle rests over the rim.",
+   "aether_use": "villager work and carry props",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/carry_props/water_bucket/water_bucket_lod0.glb",
+   "lod1": "res://assets/models/generated/carry_props/water_bucket/water_bucket_lod1.glb"
+  },
+  {
+   "id": "order_belt_pouches",
+   "size_m": [
+    0.444,
+    0.179,
+    0.258
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 1838,
+   "tris_lod1": 660,
+   "folder": "order_ranger",
+   "attach_bone": "pelvis",
+   "attach_offset_m": [
+    0,
+    -0.068,
+    0.05
+   ],
+   "attach_offset_space": "rest-pose world axes (Y up, front -Z); asset_origin = bone_bind_pos + attach_offset_m. Floor-rest drop = body-space (0, anatMinY, 0).",
+   "skinned": false,
+   "material_class": "leather_brass",
+   "roughness_range": [
+    0.45,
+    0.82
+   ],
+   "spring_bone_ready": false,
+   "notes": "Wide saddle-leather belt w/ stitch rows, aged-brass frame buckle + prong, belt tail w/ brass tip + keeper, 4 varied flap pouches (front-left/right, left-hip satchel, right-rear) each on a stitched belt loop w/ brass studs (slightly tilted, uneven), brass D-ring on front leather tab. Rigid: attach to pelvis.",
+   "aether_use": "hero outfit kit",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/order_ranger/order_belt_pouches/order_belt_pouches_lod0.glb",
+   "lod1": "res://assets/models/generated/order_ranger/order_belt_pouches/order_belt_pouches_lod1.glb"
+  },
+  {
+   "id": "order_cape",
+   "size_m": [
+    0.976,
+    0.994,
+    0.301
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 2714,
+   "tris_lod1": 1202,
+   "folder": "order_ranger",
+   "attach_bone": "spine_03",
+   "attach_offset_m": [
+    0,
+    -0.776,
+    0.005
+   ],
+   "attach_offset_space": "rest-pose world axes (Y up, front -Z); asset_origin = bone_bind_pos + attach_offset_m. Floor-rest drop = body-space (0, anatMinY, 0).",
+   "skin_bind_shift_m": [
+    0,
+    0.539,
+    0
+   ],
+   "skinned": true,
+   "material_class": "cloth_matte",
+   "roughness_range": [
+    0.85,
+    0.94
+   ],
+   "spring_bone_ready": true,
+   "notes": "Skinned on all 65 UAL joints (weights pelvis/spine_01-03 + clavicle_l/r shoulders, <=4 influences); warm slate-teal shoulder mantle + mid drape layer + long tattered back cape w/ cream rim piping, stitched patches, leather collar, aged-brass compass-rose clasp. spring_bone_ready: add spring chain / SpringBoneSimulator3D to the hem.",
+   "aether_use": "hero outfit kit",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/order_ranger/order_cape/order_cape_lod0.glb",
+   "lod1": "res://assets/models/generated/order_ranger/order_cape/order_cape_lod1.glb"
+  },
+  {
+   "id": "order_chest_harness",
+   "size_m": [
+    0.409,
+    0.418,
+    0.166
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 1374,
+   "tris_lod1": 622,
+   "folder": "order_ranger",
+   "attach_bone": "spine_03",
+   "attach_offset_m": [
+    0,
+    -0.245,
+    0.005
+   ],
+   "attach_offset_space": "rest-pose world axes (Y up, front -Z); asset_origin = bone_bind_pos + attach_offset_m. Floor-rest drop = body-space (0, anatMinY, 0).",
+   "skinned": false,
+   "material_class": "leather_brass",
+   "roughness_range": [
+    0.45,
+    0.8
+   ],
+   "spring_bone_ready": false,
+   "notes": "Crossing saddle-leather chest harness: two continuous diagonal straps (front waist -> X chest -> over shoulder -> back X -> back waist) with stitch rows, full waist band, back X through octagonal back plate + brass O-ring, center aged-brass compass-rose buckle, stitched repair patch + brass rivets. Rigid: attach to spine_03 (or spine_02); placement via attach_offset_m.",
+   "aether_use": "hero outfit kit",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/order_ranger/order_chest_harness/order_chest_harness_lod0.glb",
+   "lod1": "res://assets/models/generated/order_ranger/order_chest_harness/order_chest_harness_lod1.glb"
+  },
+  {
+   "id": "order_hood_scarf",
+   "size_m": [
+    0.391,
+    0.367,
+    0.386
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 2168,
+   "tris_lod1": 1014,
+   "folder": "order_ranger",
+   "attach_bone": "neck_01",
+   "attach_offset_m": [
+    0,
+    -0.026,
+    0.011
+   ],
+   "attach_offset_space": "rest-pose world axes (Y up, front -Z); asset_origin = bone_bind_pos + attach_offset_m. Floor-rest drop = body-space (0, anatMinY, 0).",
+   "skinned": false,
+   "material_class": "cloth_matte",
+   "roughness_range": [
+    0.85,
+    0.94
+   ],
+   "spring_bone_ready": false,
+   "notes": "Hooded traveler cowl: teal hood shell w/ rolled cream lining rim + stitched repair patch, two bundled scarf loops at neck (crooked/tilted), leather-cord wrapped knot w/ brass rosette pin front-left, two rippled fringed scarf tails. Rigid: attach to neck_01 (or Head for full head-follow; sits over UAL head ~1.46-1.83 m).",
+   "aether_use": "hero outfit kit",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/order_ranger/order_hood_scarf/order_hood_scarf_lod0.glb",
+   "lod1": "res://assets/models/generated/order_ranger/order_hood_scarf/order_hood_scarf_lod1.glb"
+  },
+  {
+   "id": "order_pauldron_left",
+   "size_m": [
+    0.283,
+    0.231,
+    0.302
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 1570,
+   "tris_lod1": 676,
+   "folder": "order_ranger",
+   "attach_bone": "upperarm_l",
+   "attach_offset_m": [
+    -0.192,
+    -0.094,
+    0.065
+   ],
+   "attach_offset_space": "rest-pose world axes (Y up, front -Z); asset_origin = bone_bind_pos + attach_offset_m. Floor-rest drop = body-space (0, anatMinY, 0).",
+   "skinned": false,
+   "material_class": "leather_brass_plate",
+   "roughness_range": [
+    0.42,
+    0.55
+   ],
+   "spring_bone_ready": false,
+   "notes": "Left-shoulder (+X) asymmetric pauldron: teal lacquered main plate w/ brass rim + low brass crest ridge & compass-rose boss, two cascading saddle-leather lames, leather under-pad, two arm-loop straps w/ brass buckles, brass rivets. Rigid: attach to upperarm_l (or clavicle_l for shoulder-only motion); placement via attach_offset_m.",
+   "aether_use": "hero outfit kit",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/order_ranger/order_pauldron_left/order_pauldron_left_lod0.glb",
+   "lod1": "res://assets/models/generated/order_ranger/order_pauldron_left/order_pauldron_left_lod1.glb"
+  },
+  {
+   "id": "hunting_arrow",
+   "size_m": [
+    0.038,
+    0.78,
+    0.035
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 754,
+   "tris_lod1": 344,
+   "attach_bone": "hand_r",
+   "attach_offset_m": [
+    0,
+    -0.39,
+    0
+   ],
+   "material_class": "wood_steel_and_feather",
+   "roughness_range": [
+    0.45,
+    0.9
+   ],
+   "lod1_ratio": 0.456,
+   "min_y": 0,
+   "lod0_root": "hunting_arrow",
+   "notes": "Fletched hunting arrow, 0.78 m long; grounded on the nock (min y = 0), shaft along +Y, broadhead tip at y = 0.78. Shaft center at model y = 0.39 m; attach_offset_m maps shaft center to hand_r. Three sage/cream sage fletching vanes, thread bindings, painted cresting bands, forked horn nock, steel socket + leaf broadhead.",
+   "folder": "hero_weapons",
+   "aether_use": "hero signature weapon and back gear",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/hero_weapons/hunting_arrow/hunting_arrow_lod0.glb",
+   "lod1": "res://assets/models/generated/hero_weapons/hunting_arrow/hunting_arrow_lod1.glb"
+  },
+  {
+   "id": "hunting_bow",
+   "size_m": [
+    0.205,
+    1.35,
+    0.055
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 1552,
+   "tris_lod1": 718,
+   "attach_bone": "hand_l",
+   "attach_offset_m": [
+    0,
+    -0.675,
+    0
+   ],
+   "material_class": "wood_horn_and_leather",
+   "roughness_range": [
+    0.58,
+    0.94
+   ],
+   "lod1_ratio": 0.463,
+   "min_y": 0,
+   "lod0_root": "hunting_bow",
+   "notes": "Recurved hunting bow, 1.35 m tall; grounded on lower horn nock (min y = 0), limbs in XY plane (belly toward +X, recurved tips/string toward -X), thickness along Z. Leather grip center at model y ~= 0.675 m; attach_offset_m maps grip center to hand_l. Separate mesh nodes: bow_string (linen string, thin solid rod), string_marker_top and string_marker_bottom (ochre whipping wraps at string ends; node origins at the markers).",
+   "folder": "hero_weapons",
+   "aether_use": "hero signature weapon and back gear",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/hero_weapons/hunting_bow/hunting_bow_lod0.glb",
+   "lod1": "res://assets/models/generated/hero_weapons/hunting_bow/hunting_bow_lod1.glb"
+  },
+  {
+   "id": "order_longsword",
+   "size_m": [
+    0.294,
+    1.12,
+    0.073
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 1536,
+   "tris_lod1": 576,
+   "attach_bone": "hand_r",
+   "attach_offset_m": [
+    0,
+    -0.105,
+    0
+   ],
+   "material_class": "forged_steel_and_leather",
+   "roughness_range": [
+    0.38,
+    0.55
+   ],
+   "lod1_ratio": 0.375,
+   "min_y": 0,
+   "lod0_root": "order_longsword",
+   "notes": "Order Longsword, 1.12 m total; grounded upright on pommel (min y = 0), blade along +Y, edges along X, flat faces toward +/-Z. Grip center at model y ~= 0.105 m; attach_offset_m is the translation from hand_r grip socket to the model origin (pommel base). Hollow-ground fuller, beveled double edge with two subtle edge nicks, aged-brass compass-rose crossguard, ribbed leather grip, octagonal wheel pommel with raised emblems. Node parts: pommel, grip, crossguard, langet, blade.",
+   "folder": "hero_weapons",
+   "aether_use": "hero signature weapon and back gear",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/hero_weapons/order_longsword/order_longsword_lod0.glb",
+   "lod1": "res://assets/models/generated/hero_weapons/order_longsword/order_longsword_lod1.glb"
+  },
+  {
+   "id": "order_scabbard",
+   "size_m": [
+    0.08,
+    0.86,
+    0.1
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 1680,
+   "tris_lod1": 908,
+   "attach_bone": "spine_03",
+   "attach_offset_m": [
+    0,
+    -0.43,
+    0.145
+   ],
+   "material_class": "leather_and_aged_brass",
+   "roughness_range": [
+    0.42,
+    0.55
+   ],
+   "lod1_ratio": 0.54,
+   "min_y": 0,
+   "lod0_root": "order_scabbard",
+   "notes": "Matching Order scabbard, 0.86 m long; grounded mouth-up (tip at y = 0, closed brass mouth at y = 0.86), gentle curve toward +Z, flat faces toward +/-Z. attach_offset_m places the hang midpoint (model y = 0.43) against the back on spine_03 (origin z = +0.14 behind torso); suspension D-loops sit on the +Z side. Brass chape + locket with compass-rose medallions, closed solid mouth, leather ridges, thread stitching, mid brass band.",
+   "folder": "hero_weapons",
+   "aether_use": "hero signature weapon and back gear",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/hero_weapons/order_scabbard/order_scabbard_lod0.glb",
+   "lod1": "res://assets/models/generated/hero_weapons/order_scabbard/order_scabbard_lod1.glb"
+  },
+  {
+   "id": "powder_charge",
+   "size_m": [
+    0.227,
+    0.138,
+    0.138
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 992,
+   "tris_lod1": 556,
+   "attach_bone": "pelvis",
+   "attach_offset_m": [
+    0,
+    -0.062,
+    0
+   ],
+   "material_class": "canvas_leather_twine_and_brass",
+   "roughness_range": [
+    0.55,
+    0.94
+   ],
+   "lod1_ratio": 0.56,
+   "min_y": 0,
+   "lod0_root": "powder_charge",
+   "notes": "Wrapped cloth powder charge parcel, ~0.22 x 0.14 x 0.14 m, long axis X, rests on its belly (min y = 0). Stitched canvas parcel with sage repair patch, laced top seam with tied cloth ears, leather band with brass buckle, twine wraps + knot and tails, short braided fuse cord with frayed tip, brass ring on twine loop, small brass pin. attach_offset_m maps the parcel center (model y = 0.062) to the pelvis/belt line. No text/markings.",
+   "folder": "hero_weapons",
+   "aether_use": "hero signature weapon and back gear",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/hero_weapons/powder_charge/powder_charge_lod0.glb",
+   "lod1": "res://assets/models/generated/hero_weapons/powder_charge/powder_charge_lod1.glb"
+  },
+  {
+   "id": "child_body_a",
+   "size_m": [
+    0.672,
+    1.179,
+    0.207
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 4362,
+   "tris_lod1": 2250,
+   "lod1_ratio": 0.516,
+   "folder": "child_rig",
+   "lod0": "res://assets/models/generated/child_rig/child_body_a/child_body_a_lod0.glb",
+   "lod1": "res://assets/models/generated/child_rig/child_body_a/child_body_a_lod1.glb",
+   "skinned": true,
+   "rig_joints": 65,
+   "height_m": 1.179,
+   "head_to_body": "1:5.5",
+   "material_class": "skin_linen_cloth_matte",
+   "roughness_range": [
+    0.84,
+    0.94
+   ],
+   "variant": "Boy base layer: faceted oval face with calm almond dark-brown eyes, planed nose, closed smile, cropped auburn hair cap; oatmeal linen knee-length chemise with laced criss-cross collar, rolled sleeves to elbow; sage rolled breeches below knee with linen rolled cuffs; bare feet with low-poly toes; small stitched ochre patch on chemise hem.",
+   "palette_value_zones": [
+    "skin #D8AB8A",
+    "linen #CBBDA1 / sage #737E5B",
+    "hair #744A31 / eyes #352C30"
+   ],
+   "limb_shortening": {
+    "skeleton": "UAL 65-joint names / hierarchy / rest rotations (rig-manifest.json), child rest offsets; relaxed A-pose arms ~40 deg from vertical",
+    "upperarm_m": 0.165,
+    "upperarm_vs_UAL": "60% of 0.274",
+    "forearm_m": 0.1404,
+    "forearm_vs_UAL": "52% of 0.273",
+    "thigh_m": 0.2301,
+    "thigh_vs_UAL": "57% of 0.400",
+    "calf_m": 0.2133,
+    "calf_vs_UAL": "50% of 0.429",
+    "spine_chain_pelvis_to_head_m": 0.445,
+    "spine_chain_vs_UAL": "68% of 0.652",
+    "anchors_y": {
+     "pelvis": 0.505,
+     "spine_01": 0.575,
+     "spine_02": 0.66,
+     "spine_03": 0.77,
+     "neck_01": 0.886,
+     "Head": 0.95
+    }
+   },
+   "notes": "Young Quaternius-style faceted low-poly village child (NOT chibi): ~1.18 m, 1:5.5 head-to-body, faceted low-poly surfaces with per-facet painted tonal variation, flat/creased shading (bake crease 9 deg). Exact UAL 65-joint skeleton names/order/hierarchy/rest rotations; child limb offsets shortened: upper arm 0.165 m (60% of UAL 0.274), forearm 0.140 m (52% of 0.273), thigh 0.230 m (57% of 0.400), calf 0.213 m (50% of 0.429), pelvis->Head 0.445 m (68% of 0.652). Relaxed A-pose (~40 deg upper arm, ~36 deg forearm from vertical), facing -Z, feet/soles at y=0. Neutral white baseColorFactor, COLOR_0 vertex colours (linear, per-facet varied), FLOAT POSITION/NORMAL/TANGENT, 1 embedded buffer, gltfpack -noq -kn -km -si 1.0, no meshopt/quantization. Simple medieval linen base layer (no modern T-shirt/denim); pairs with child_tunic_a and child_hair_a on the shared child skeleton.",
+   "bounds_min_y_m": {
+    "lod0": 0,
+    "lod1": 0
+   },
+   "lod1_size_m": [
+    0.677,
+    1.179,
+    0.203
+   ],
+   "aether_use": "child villager body, tunic and hair",
+   "source": "open-world/assets/models/custom"
+  },
+  {
+   "id": "child_body_b",
+   "size_m": [
+    0.672,
+    1.179,
+    0.211
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 3996,
+   "tris_lod1": 2026,
+   "lod1_ratio": 0.507,
+   "folder": "child_rig",
+   "lod0": "res://assets/models/generated/child_rig/child_body_b/child_body_b_lod0.glb",
+   "lod1": "res://assets/models/generated/child_rig/child_body_b/child_body_b_lod1.glb",
+   "skinned": true,
+   "rig_joints": 65,
+   "height_m": 1.179,
+   "head_to_body": "1:5.5",
+   "material_class": "skin_linen_cloth_matte",
+   "roughness_range": [
+    0.84,
+    0.94
+   ],
+   "variant": "Girl base layer: faceted oval face with slim jaw, calm almond moss-green eyes, planed nose, closed smile, centre-parted dark walnut hair cap; pale-sage calf-length linen underdress with pleated skirt, rose hem trim, laced neckline with small bow, rolled sleeves to elbow; cream linen cloth foot-wraps with rose cord straps.",
+   "palette_value_zones": [
+    "skin #BE8E6C",
+    "sage-pale #9AA588 / linen #CBBDA1",
+    "hair #46362E / eyes #2F4035"
+   ],
+   "limb_shortening": {
+    "skeleton": "UAL 65-joint names / hierarchy / rest rotations (rig-manifest.json), child rest offsets; relaxed A-pose arms ~40 deg from vertical",
+    "upperarm_m": 0.165,
+    "upperarm_vs_UAL": "60% of 0.274",
+    "forearm_m": 0.1404,
+    "forearm_vs_UAL": "52% of 0.273",
+    "thigh_m": 0.2301,
+    "thigh_vs_UAL": "57% of 0.400",
+    "calf_m": 0.2133,
+    "calf_vs_UAL": "50% of 0.429",
+    "spine_chain_pelvis_to_head_m": 0.445,
+    "spine_chain_vs_UAL": "68% of 0.652",
+    "anchors_y": {
+     "pelvis": 0.505,
+     "spine_01": 0.575,
+     "spine_02": 0.66,
+     "spine_03": 0.77,
+     "neck_01": 0.886,
+     "Head": 0.95
+    }
+   },
+   "notes": "Young Quaternius-style faceted low-poly village child (NOT chibi): ~1.18 m, 1:5.5 head-to-body, faceted low-poly surfaces with per-facet painted tonal variation, flat/creased shading (bake crease 9 deg). Exact UAL 65-joint skeleton names/order/hierarchy/rest rotations; child limb offsets shortened: upper arm 0.165 m (60% of UAL 0.274), forearm 0.140 m (52% of 0.273), thigh 0.230 m (57% of 0.400), calf 0.213 m (50% of 0.429), pelvis->Head 0.445 m (68% of 0.652). Relaxed A-pose (~40 deg upper arm, ~36 deg forearm from vertical), facing -Z, feet/soles at y=0. Neutral white baseColorFactor, COLOR_0 vertex colours (linear, per-facet varied), FLOAT POSITION/NORMAL/TANGENT, 1 embedded buffer, gltfpack -noq -kn -km -si 1.0, no meshopt/quantization. Simple medieval linen base layer; pairs with child_tunic_b and child_hair_b on the shared child skeleton.",
+   "bounds_min_y_m": {
+    "lod0": 0,
+    "lod1": 0
+   },
+   "lod1_size_m": [
+    0.677,
+    1.179,
+    0.211
+   ],
+   "aether_use": "child villager body, tunic and hair",
+   "source": "open-world/assets/models/custom"
+  },
+  {
+   "id": "child_hair_a",
+   "size_m": [
+    0.22,
+    0.219,
+    0.225
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 948,
+   "tris_lod1": 354,
+   "lod1_ratio": 0.373,
+   "folder": "child_rig",
+   "lod0": "res://assets/models/generated/child_rig/child_hair_a/child_hair_a_lod0.glb",
+   "lod1": "res://assets/models/generated/child_rig/child_hair_a/child_hair_a_lod1.glb",
+   "skinned": true,
+   "rig_joints": 65,
+   "attach_bone": "Head",
+   "attach_offset_m": [
+    0,
+    0,
+    0
+   ],
+   "skin_mode": "skinned rigid to Head (weight 1.0); standalone rigid offset in armature space from Head joint (0,0.950,0) to head centre (0,1.065,0) = [0,0.115,0]",
+   "material_class": "hair_matte",
+   "roughness_range": [
+    0.78,
+    0.9
+   ],
+   "fit": "fitted to the shared child head (skull ~0.18 x 0.22 x 0.19 m, head centre y=1.065); standalone hair floats at head height (min_y 0.966)",
+   "notes": "Young Quaternius-style faceted low-poly village child (NOT chibi): ~1.18 m, 1:5.5 head-to-body, faceted low-poly surfaces with per-facet painted tonal variation, flat/creased shading (bake crease 9 deg). Exact UAL 65-joint skeleton names/order/hierarchy/rest rotations; child limb offsets shortened: upper arm 0.165 m (60% of UAL 0.274), forearm 0.140 m (52% of 0.273), thigh 0.230 m (57% of 0.400), calf 0.213 m (50% of 0.429), pelvis->Head 0.445 m (68% of 0.652). Relaxed A-pose (~40 deg upper arm, ~36 deg forearm from vertical), facing -Z, feet/soles at y=0. Neutral white baseColorFactor, COLOR_0 vertex colours (linear, per-facet varied), FLOAT POSITION/NORMAL/TANGENT, 1 embedded buffer, gltfpack -noq -kn -km -si 1.0, no meshopt/quantization. Short/mid tousled chestnut hair built from a faceted cap plus overlapping sculpted planar locks with sharp tapered tips: side-swept fringe above the brows, swept crown tufts, layered sideburn/behind-ear/back locks, and a small twisted left-temple lock tied with an ochre linen cord. Skinned rigid to UAL bone \"Head\" so it overlays both bodies.",
+   "bounds_min_y_m": {
+    "lod0": 0.966,
+    "lod1": 0.972
+   },
+   "lod1_size_m": [
+    0.213,
+    0.201,
+    0.214
+   ],
+   "aether_use": "child villager body, tunic and hair",
+   "source": "open-world/assets/models/custom"
+  },
+  {
+   "id": "child_hair_b",
+   "size_m": [
+    0.244,
+    0.443,
+    0.242
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 1062,
+   "tris_lod1": 594,
+   "lod1_ratio": 0.559,
+   "folder": "child_rig",
+   "lod0": "res://assets/models/generated/child_rig/child_hair_b/child_hair_b_lod0.glb",
+   "lod1": "res://assets/models/generated/child_rig/child_hair_b/child_hair_b_lod1.glb",
+   "skinned": true,
+   "rig_joints": 65,
+   "attach_bone": "Head",
+   "attach_offset_m": [
+    0,
+    0,
+    0
+   ],
+   "skin_mode": "skinned rigid to Head (weight 1.0); standalone rigid offset in armature space from Head joint (0,0.950,0) to head centre (0,1.065,0) = [0,0.115,0]",
+   "material_class": "hair_matte",
+   "roughness_range": [
+    0.78,
+    0.9
+   ],
+   "fit": "fitted to the shared child head (head centre y=1.065); long back locks fall to upper back (~y 0.86), front side braid with woven ribbon tie hangs to ~y 0.73",
+   "notes": "Young Quaternius-style faceted low-poly village child (NOT chibi): ~1.18 m, 1:5.5 head-to-body, faceted low-poly surfaces with per-facet painted tonal variation, flat/creased shading (bake crease 9 deg). Exact UAL 65-joint skeleton names/order/hierarchy/rest rotations; child limb offsets shortened: upper arm 0.165 m (60% of UAL 0.274), forearm 0.140 m (52% of 0.273), thigh 0.230 m (57% of 0.400), calf 0.213 m (50% of 0.429), pelvis->Head 0.445 m (68% of 0.652). Relaxed A-pose (~40 deg upper arm, ~36 deg forearm from vertical), facing -Z, feet/soles at y=0. Neutral white baseColorFactor, COLOR_0 vertex colours (linear, per-facet varied), FLOAT POSITION/NORMAL/TANGENT, 1 embedded buffer, gltfpack -noq -kn -km -si 1.0, no meshopt/quantization. Long dark-walnut hair: sleek centre/side-parted faceted cap, two-wing side-swept fringe, sleek crown ridge locks, face-framing side locks, layered long back hair mass in five overlapping tapered blades, small woven ribbon tie at the back, and a cheek-to-shoulder side braid over the character's right shoulder (+X) with alternating faceted segments, ochre/rose woven ribbon bow and short ribbon tails. Skinned rigid to UAL bone \"Head\" so it overlays both bodies.",
+   "bounds_min_y_m": {
+    "lod0": 0.73,
+    "lod1": 0.73
+   },
+   "lod1_size_m": [
+    0.241,
+    0.443,
+    0.242
+   ],
+   "aether_use": "child villager body, tunic and hair",
+   "source": "open-world/assets/models/custom"
+  },
+  {
+   "id": "child_tunic_a",
+   "size_m": [
+    0.502,
+    0.9,
+    0.238
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 2500,
+   "tris_lod1": 1388,
+   "lod1_ratio": 0.555,
+   "folder": "child_rig",
+   "lod0": "res://assets/models/generated/child_rig/child_tunic_a/child_tunic_a_lod0.glb",
+   "lod1": "res://assets/models/generated/child_rig/child_tunic_a/child_tunic_a_lod1.glb",
+   "skinned": true,
+   "rig_joints": 65,
+   "material_class": "cloth_leather_matte",
+   "roughness_range": [
+    0.84,
+    0.94
+   ],
+   "includes": [
+    "long linen tunic with side slits + rolled sleeves",
+    "olive laced jerkin with linen V insert and criss-cross cords",
+    "woven leather belt + brass buckle + hanging tail + pouch",
+    "soft leather ankle boots (skinned to foot/calf)",
+    "stitched blue skirt patch"
+   ],
+   "limb_shortening": {
+    "skeleton": "UAL 65-joint names / hierarchy / rest rotations (rig-manifest.json), child rest offsets; relaxed A-pose arms ~40 deg from vertical",
+    "upperarm_m": 0.165,
+    "upperarm_vs_UAL": "60% of 0.274",
+    "forearm_m": 0.1404,
+    "forearm_vs_UAL": "52% of 0.273",
+    "thigh_m": 0.2301,
+    "thigh_vs_UAL": "57% of 0.400",
+    "calf_m": 0.2133,
+    "calf_vs_UAL": "50% of 0.429",
+    "spine_chain_pelvis_to_head_m": 0.445,
+    "spine_chain_vs_UAL": "68% of 0.652",
+    "anchors_y": {
+     "pelvis": 0.505,
+     "spine_01": 0.575,
+     "spine_02": 0.66,
+     "spine_03": 0.77,
+     "neck_01": 0.886,
+     "Head": 0.95
+    }
+   },
+   "notes": "Young Quaternius-style faceted low-poly village child (NOT chibi): ~1.18 m, 1:5.5 head-to-body, faceted low-poly surfaces with per-facet painted tonal variation, flat/creased shading (bake crease 9 deg). Exact UAL 65-joint skeleton names/order/hierarchy/rest rotations; child limb offsets shortened: upper arm 0.165 m (60% of UAL 0.274), forearm 0.140 m (52% of 0.273), thigh 0.230 m (57% of 0.400), calf 0.213 m (50% of 0.429), pelvis->Head 0.445 m (68% of 0.652). Relaxed A-pose (~40 deg upper arm, ~36 deg forearm from vertical), facing -Z, feet/soles at y=0. Neutral white baseColorFactor, COLOR_0 vertex colours (linear, per-facet varied), FLOAT POSITION/NORMAL/TANGENT, 1 embedded buffer, gltfpack -noq -kn -km -si 1.0, no meshopt/quantization. Boy layered village outfit worn over child_body_a/b at the same rest pose: cream linen mid-thigh tunic with side slits and ochre trim/cuffs, muted-olive sleeveless jerkin with V-neck linen insert and criss-cross lacing, woven two-tone leather belt with brass buckle, hanging tail and hip pouch, soft leather ankle boots included, stitched patch on skirt. Boots ground the asset at y=0.",
+   "bounds_min_y_m": {
+    "lod0": 0,
+    "lod1": 0
+   },
+   "lod1_size_m": [
+    0.5,
+    0.9,
+    0.231
+   ],
+   "aether_use": "child villager body, tunic and hair",
+   "source": "open-world/assets/models/custom"
+  },
+  {
+   "id": "child_tunic_b",
+   "size_m": [
+    0.626,
+    0.906,
+    0.256
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 2590,
+   "tris_lod1": 1456,
+   "lod1_ratio": 0.562,
+   "folder": "child_rig",
+   "lod0": "res://assets/models/generated/child_rig/child_tunic_b/child_tunic_b_lod0.glb",
+   "lod1": "res://assets/models/generated/child_rig/child_tunic_b/child_tunic_b_lod1.glb",
+   "skinned": true,
+   "rig_joints": 65,
+   "material_class": "cloth_leather_matte",
+   "roughness_range": [
+    0.84,
+    0.94
+   ],
+   "includes": [
+    "cream linen underdress with pleated full skirt to mid-calf + embroidered hem border",
+    "long fitted linen sleeves with rose cuffs",
+    "dusty-rose laced bodice",
+    "ochre shoulder capelet with folds, ragged zigzag hem, embroidered edge, brass clasp and stitched mend",
+    "woven striped sash + knot + tails with fringe",
+    "soft leather shoes",
+    "stitched blue skirt patch"
+   ],
+   "limb_shortening": {
+    "skeleton": "UAL 65-joint names / hierarchy / rest rotations (rig-manifest.json), child rest offsets; relaxed A-pose arms ~40 deg from vertical",
+    "upperarm_m": 0.165,
+    "upperarm_vs_UAL": "60% of 0.274",
+    "forearm_m": 0.1404,
+    "forearm_vs_UAL": "52% of 0.273",
+    "thigh_m": 0.2301,
+    "thigh_vs_UAL": "57% of 0.400",
+    "calf_m": 0.2133,
+    "calf_vs_UAL": "50% of 0.429",
+    "spine_chain_pelvis_to_head_m": 0.445,
+    "spine_chain_vs_UAL": "68% of 0.652",
+    "anchors_y": {
+     "pelvis": 0.505,
+     "spine_01": 0.575,
+     "spine_02": 0.66,
+     "spine_03": 0.77,
+     "neck_01": 0.886,
+     "Head": 0.95
+    }
+   },
+   "notes": "Young Quaternius-style faceted low-poly village child (NOT chibi): ~1.18 m, 1:5.5 head-to-body, faceted low-poly surfaces with per-facet painted tonal variation, flat/creased shading (bake crease 9 deg). Exact UAL 65-joint skeleton names/order/hierarchy/rest rotations; child limb offsets shortened: upper arm 0.165 m (60% of UAL 0.274), forearm 0.140 m (52% of 0.273), thigh 0.230 m (57% of 0.400), calf 0.213 m (50% of 0.429), pelvis->Head 0.445 m (68% of 0.652). Relaxed A-pose (~40 deg upper arm, ~36 deg forearm from vertical), facing -Z, feet/soles at y=0. Neutral white baseColorFactor, COLOR_0 vertex colours (linear, per-facet varied), FLOAT POSITION/NORMAL/TANGENT, 1 embedded buffer, gltfpack -noq -kn -km -si 1.0, no meshopt/quantization. Girl village outfit worn over child_body_b at the same rest pose: cream linen underdress with pleated calf-length skirt and two-row embroidered hem border, dusty-rose laced bodice, muted-ochre shoulder capelet with radial folds/zigzag ragged hem/embroidered edge/brass clasp, woven striped sash with knot, fringe tails, soft leather shoes with instep straps. Shoes ground the asset at y=0.",
+   "bounds_min_y_m": {
+    "lod0": 0,
+    "lod1": 0
+   },
+   "lod1_size_m": [
+    0.625,
+    0.906,
+    0.256
+   ],
+   "aether_use": "child villager body, tunic and hair",
+   "source": "open-world/assets/models/custom"
+  },
+  {
+   "id": "leader_banner_blade",
+   "size_m": [
+    0.318,
+    1.85,
+    0.189
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 2496,
+   "tris_lod1": 1268,
+   "folder": "noble_leader",
+   "attach_bone": "hand_r",
+   "attach_offset_m": [
+    0,
+    -1.02,
+    0
+   ],
+   "material_class": "aged_steel_brass_and_wood",
+   "roughness_range": [
+    0.4,
+    0.55
+   ],
+   "spring_bone_ready": false,
+   "notes": "Ceremonial pole-blade grounded at origin (min_y=0, tip y=1.85, grip centre at y~1.0). attach_offset_m = grip offset from hand_r rest position (origin sits 1.02 m below the grip in rest world axes; hand_r rest world = [-0.739,1.441,-0.065]). Carved dark-wood shaft, brass collars, leather grip, leaf/halberd steel blade with gold sun inlay, swept wing lugs, cross-bar with swallowtail ivory/gold banner (closed pleated cloth) and tassels. Actual depth ~0.19 m (suggested 0.50 assumed streaming cloth; kept plausible closed folds).",
+   "aether_use": "noble and elder outfit kit",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/noble_leader/leader_banner_blade/leader_banner_blade_lod0.glb",
+   "lod1": "res://assets/models/generated/noble_leader/leader_banner_blade/leader_banner_blade_lod1.glb"
+  },
+  {
+   "id": "leader_circlet",
+   "size_m": [
+    0.234,
+    0.095,
+    0.23
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 1246,
+   "tris_lod1": 596,
+   "folder": "noble_leader",
+   "attach_bone": "Head",
+   "attach_offset_m": [
+    0,
+    -1.569,
+    -0.005
+   ],
+   "material_class": "aged_brass",
+   "roughness_range": [
+    0.38,
+    0.52
+   ],
+   "spring_bone_ready": false,
+   "notes": "Rigid crested circlet authored in UAL rest-pose world space around head (band y=1.655-1.70, x=+-0.10, z=+-0.09; min_y is above the character floor because it is worn). attach_offset_m = -boneRestWorld for Head (moves model origin onto the Head bone in rest world axes). Wing-motif brass crest (3 layered feathers per side), front gold sun medallion with slate cabochon, leaf finial, diamond back clasp plaque.",
+   "aether_use": "noble and elder outfit kit",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/noble_leader/leader_circlet/leader_circlet_lod0.glb",
+   "lod1": "res://assets/models/generated/noble_leader/leader_circlet/leader_circlet_lod1.glb"
+  },
+  {
+   "id": "leader_cloak",
+   "size_m": [
+    0.945,
+    0.999,
+    0.29
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 3164,
+   "tris_lod1": 1646,
+   "folder": "noble_leader",
+   "attach_bone": "spine_03",
+   "attach_offset_m": [
+    0,
+    0,
+    0
+   ],
+   "material_class": "cloth_matte_with_brass",
+   "roughness_range": [
+    0.82,
+    0.94
+   ],
+   "spring_bone_ready": true,
+   "notes": "Skinned to UAL 65-joint skeleton (pelvis/spine_01/spine_02/spine_03/neck_01/clavicle_l+r) in rest-pose world space; floor y=0 is the character floor. Ivory cloak with gold-embroidered chevron hem, slate lining, high collar, twin-tier mantle, back sun-badge, front sun clasp, tassels.",
+   "aether_use": "noble and elder outfit kit",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/noble_leader/leader_cloak/leader_cloak_lod0.glb",
+   "lod1": "res://assets/models/generated/noble_leader/leader_cloak/leader_cloak_lod1.glb"
+  },
+  {
+   "id": "leader_pauldrons",
+   "size_m": [
+    0.624,
+    0.256,
+    0.296
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 1894,
+   "tris_lod1": 786,
+   "folder": "noble_leader",
+   "attach_bone": "spine_03",
+   "attach_offset_m": [
+    0,
+    -1.315,
+    0.005
+   ],
+   "material_class": "aged_brass_and_cloth",
+   "roughness_range": [
+    0.42,
+    0.55
+   ],
+   "spring_bone_ready": false,
+   "notes": "Rigid twin pauldrons authored in UAL rest-pose world space (root at world origin, shoulder height y=1.376-1.63, x=+-0.31; min_y is above the character floor because it is worn). attach_offset_m = -boneRestWorld for spine_03 (moves model origin onto the spine_03 bone in rest world axes). Three layered aged-brass lames per shoulder, drooping ivory cloth arming-cap underlay with gold/slate hem, gold sun bosses + rivets, swept wing crests, ivory/slate back yoke with sun stud.",
+   "aether_use": "noble and elder outfit kit",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/noble_leader/leader_pauldrons/leader_pauldrons_lod0.glb",
+   "lod1": "res://assets/models/generated/noble_leader/leader_pauldrons/leader_pauldrons_lod1.glb"
+  },
+  {
+   "id": "leader_sash",
+   "size_m": [
+    0.461,
+    0.752,
+    0.239
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 1930,
+   "tris_lod1": 950,
+   "folder": "noble_leader",
+   "attach_bone": "spine_02",
+   "attach_offset_m": [
+    0,
+    0,
+    0
+   ],
+   "material_class": "cloth_matte_with_brass",
+   "roughness_range": [
+    0.82,
+    0.94
+   ],
+   "spring_bone_ready": true,
+   "notes": "Skinned to UAL 65-joint skeleton (pelvis/spine_01/spine_02/spine_03/clavicle_l/thigh_r) in rest-pose world space; min_y is above the character floor because it is worn. Diagonal ivory/gold baldric with front sun brooch, slate waist sash with ivory/gold belt cord, hip knot + brass sun medallion, two asymmetric hanging tails with tassels, shoulder rosette. Actual depth ~0.24 m because it wraps the torso (suggested 0.14 was too shallow for a full torso loop).",
+   "aether_use": "noble and elder outfit kit",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/noble_leader/leader_sash/leader_sash_lod0.glb",
+   "lod1": "res://assets/models/generated/noble_leader/leader_sash/leader_sash_lod1.glb"
+  },
+  {
+   "id": "warlord_crown",
+   "size_m": [
+    0.263,
+    0.241,
+    0.268
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 1190,
+   "tris_lod1": 564,
+   "folder": "dark_warlord",
+   "attach_bone": "Head",
+   "attach_offset_m": [
+    0,
+    0.081,
+    0.0
+   ],
+   "material_class": "forged_iron_brass",
+   "roughness_range": [
+    0.5,
+    0.74
+   ],
+   "spring_bone_ready": false,
+   "notes": "Asymmetric jagged iron crown: bent spikes, wire wraps, relic rivets, welded patch, crimson rag; band inner radius 0.087 m fits UAL head, attach_offset_m puts band at y 1.65-1.73 on Head (rest [0,1.569,0.005]) with spikes to ~1.89.",
+   "aether_use": "boss and raid-leader kit",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/dark_warlord/warlord_crown/warlord_crown_lod0.glb",
+   "lod1": "res://assets/models/generated/dark_warlord/warlord_crown/warlord_crown_lod1.glb"
+  },
+  {
+   "id": "warlord_greatsword",
+   "size_m": [
+    0.304,
+    1.85,
+    0.077
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 2026,
+   "tris_lod1": 922,
+   "folder": "dark_warlord",
+   "attach_bone": "hand_r",
+   "attach_offset_m": [
+    0,
+    -0.24,
+    0.0
+   ],
+   "material_class": "forged_iron_leather",
+   "roughness_range": [
+    0.4,
+    0.82
+   ],
+   "spring_bone_ready": false,
+   "notes": "1.85 m brutal relic greatsword: origin at pommel (grip centre ~y=0.24), blade up +Y, front flat faces -Z; chipped concave blade with hooked parrying notch + fuller, wrapped leather grip, hooked guard with dull brass relic inlays; attach to hand_r, attach_offset_m maps hand_r grip socket to the pommel origin.",
+   "aether_use": "boss and raid-leader kit",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/dark_warlord/warlord_greatsword/warlord_greatsword_lod0.glb",
+   "lod1": "res://assets/models/generated/dark_warlord/warlord_greatsword/warlord_greatsword_lod1.glb"
+  },
+  {
+   "id": "warlord_mantle",
+   "size_m": [
+    1.035,
+    0.955,
+    0.324
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 3032,
+   "tris_lod1": 1452,
+   "folder": "dark_warlord",
+   "attach_bone": "spine_03",
+   "attach_offset_m": [
+    0,
+    -0.72,
+    -0.005
+   ],
+   "material_class": "cloth_matte_skinned",
+   "roughness_range": [
+    0.85,
+    0.94
+   ],
+   "spring_bone_ready": true,
+   "notes": "Skinned to UAL 65-joint skeleton (spine_01/02/03 + clavicle_l/r, <=4 influences), no body mesh; authored floor-rest (collar top y=0.955, hem y=0), attach_offset_m places local origin on spine_03 at y=0.595 so collar top sits at y=1.55 on the 1.80 m UAL body (skin_bind_shift_m is the floor-rest lift); cloth panels 20-24 mm thick, crimson ragged lining, iron clasp/chain.",
+   "skin_bind_shift_m": [
+    0,
+    0.595,
+    0
+   ],
+   "aether_use": "boss and raid-leader kit",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/dark_warlord/warlord_mantle/warlord_mantle_lod0.glb",
+   "lod1": "res://assets/models/generated/dark_warlord/warlord_mantle/warlord_mantle_lod1.glb"
+  },
+  {
+   "id": "warlord_mask",
+   "size_m": [
+    0.22,
+    0.294,
+    0.181
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 1572,
+   "tris_lod1": 584,
+   "folder": "dark_warlord",
+   "attach_bone": "Head",
+   "attach_offset_m": [
+    0,
+    -0.049,
+    -0.045
+   ],
+   "material_class": "forged_iron",
+   "roughness_range": [
+    0.52,
+    0.72
+   ],
+   "spring_bone_ready": false,
+   "notes": "Fractured pre-war iron face mask: asymmetric brow/welded seam/vent slots; grounded on chin (min_y=0), attach to Head facing -Z; attach_offset_m places chin at y=1.52 so mask spans y 1.52-1.81 against the 1.80 m UAL face (Head rest [0,1.569,0.005]). Static mesh.",
+   "aether_use": "boss and raid-leader kit",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/dark_warlord/warlord_mask/warlord_mask_lod0.glb",
+   "lod1": "res://assets/models/generated/dark_warlord/warlord_mask/warlord_mask_lod1.glb"
+  },
+  {
+   "id": "warlord_pauldrons",
+   "size_m": [
+    0.67,
+    0.278,
+    0.326
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 2596,
+   "tris_lod1": 1080,
+   "folder": "dark_warlord",
+   "attach_bone": "clavicle_l",
+   "attach_offset_m": [
+    -0.019,
+    -0.058,
+    -0.071
+   ],
+   "material_class": "forged_iron_leather",
+   "roughness_range": [
+    0.5,
+    0.78
+   ],
+   "spring_bone_ready": false,
+   "notes": "Asymmetric layered shoulder lames (3 per side) with rolled rims, horns, crimson seam gaskets, chained front strap and leather back yoke; pair authored torso-centred (origin = torso centre), attach_offset_m puts origin at [0,1.40,0] from clavicle_l rest [0.019,1.458,0.071] so it spans y 1.40-1.68, z -0.17..+0.16 mirroring the UAL shoulders; left on clavicle_l, right on clavicle_r.",
+   "aether_use": "boss and raid-leader kit",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/dark_warlord/warlord_pauldrons/warlord_pauldrons_lod0.glb",
+   "lod1": "res://assets/models/generated/dark_warlord/warlord_pauldrons/warlord_pauldrons_lod1.glb"
+  },
+  {
+   "id": "chime_arch",
+   "size_m": [
+    2.416,
+    2.453,
+    0.418
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2410,
+   "tris_lod1": 934,
+   "folder": "story_props",
+   "notes": "Wood-and-brass wind-chime arch: two crooked living-wood posts with root spurs and stone footings, bent-branch arch with twigs/leaves, lashings, apex brass bracket; sway_pivot node at top arch centre with carousel of 8 varied brass tubes, 2 plates, 2 paper tags.",
+   "sway_pivot": true,
+   "aether_use": "landmark, shrine and lair dressing",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/story_props/chime_arch/chime_arch_lod0.glb",
+   "lod1": "res://assets/models/generated/story_props/chime_arch/chime_arch_lod1.glb"
+  },
+  {
+   "id": "flywheel_breaker_intact",
+   "size_m": [
+    1.176,
+    1.57,
+    0.803
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2488,
+   "tris_lod1": 876,
+   "folder": "story_props",
+   "notes": "Upright locked Acoustic Scar flywheel breaker lever: riveted steel housing, front flywheel, lever held in latch clasp, muted ochre/charcoal warning stripes, moss at base. Dead tech, no glow.",
+   "aether_use": "landmark, shrine and lair dressing",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/story_props/flywheel_breaker_intact/flywheel_breaker_intact_lod0.glb",
+   "lod1": "res://assets/models/generated/story_props/flywheel_breaker_intact/flywheel_breaker_intact_lod1.glb"
+  },
+  {
+   "id": "flywheel_breaker_tripped",
+   "size_m": [
+    1.389,
+    1.221,
+    1.09
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2184,
+   "tris_lod1": 870,
+   "folder": "story_props",
+   "notes": "Thrown-open Acoustic Scar flywheel breaker: matching base/housing, lever swung ~80 deg forward, broken latch with hanging chain, displaced tilted wheel ring, bent guard, scorch/ash staining. Dead tech.",
+   "aether_use": "landmark, shrine and lair dressing",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/story_props/flywheel_breaker_tripped/flywheel_breaker_tripped_lod0.glb",
+   "lod1": "res://assets/models/generated/story_props/flywheel_breaker_tripped/flywheel_breaker_tripped_lod1.glb"
+  },
+  {
+   "id": "harmonic_cable_anchor",
+   "size_m": [
+    0.918,
+    1.235,
+    0.871
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2434,
+   "tris_lod1": 918,
+   "folder": "story_props",
+   "notes": "Rusted steel socket anchor block on stone footing with mooring ring, dead ceramic insulator stack, turnbuckle, four braided harmonic cables snaking into ground clamps, moss and pebbles.",
+   "aether_use": "landmark, shrine and lair dressing",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/story_props/harmonic_cable_anchor/harmonic_cable_anchor_lod0.glb",
+   "lod1": "res://assets/models/generated/story_props/harmonic_cable_anchor/harmonic_cable_anchor_lod1.glb"
+  },
+  {
+   "id": "hearth_shrine_marker",
+   "size_m": [
+    0.524,
+    1.247,
+    0.344
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 1676,
+   "tris_lod1": 770,
+   "folder": "story_props",
+   "notes": "Wayside hearth-shrine marker: cleft fieldstone pillar, tiny roofed niche with clay oil bowl, pebble offerings, faded rose ribbon, carved sun/ripple mark, moss and sprig.",
+   "aether_use": "landmark, shrine and lair dressing",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/story_props/hearth_shrine_marker/hearth_shrine_marker_lod0.glb",
+   "lod1": "res://assets/models/generated/story_props/hearth_shrine_marker/hearth_shrine_marker_lod1.glb"
+  },
+  {
+   "id": "temple_altar",
+   "size_m": [
+    2.208,
+    1.147,
+    1.23
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 3240,
+   "tris_lod1": 1248,
+   "folder": "story_props",
+   "notes": "Carved stone meditation altar: two-step plinth, plumb body with carved sun/ripple plaque, hollowed stone basin with still dark-teal water disc, concentric ripple rings, four unlit candle stubs, small brass chime rod, moss crevices.",
+   "aether_use": "landmark, shrine and lair dressing",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/story_props/temple_altar/temple_altar_lod0.glb",
+   "lod1": "res://assets/models/generated/story_props/temple_altar/temple_altar_lod1.glb"
+  },
+  {
+   "id": "ceiling_beam_2m",
+   "size_m": [
+    2,
+    0.25,
+    2
+   ],
+   "place": "ceiling",
+   "solid": true,
+   "tris_lod0": 800,
+   "tris_lod1": 348,
+   "folder": "interior_shell",
+   "aether_use": "building interior shells",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/interior_shell/ceiling_beam_2m/ceiling_beam_2m_lod0.glb",
+   "lod1": "res://assets/models/generated/interior_shell/ceiling_beam_2m/ceiling_beam_2m_lod1.glb"
+  },
+  {
+   "id": "floor_flagstone_2m",
+   "size_m": [
+    2,
+    0.06,
+    2
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 1132,
+   "tris_lod1": 484,
+   "folder": "interior_shell",
+   "aether_use": "building interior shells",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/interior_shell/floor_flagstone_2m/floor_flagstone_2m_lod0.glb",
+   "lod1": "res://assets/models/generated/interior_shell/floor_flagstone_2m/floor_flagstone_2m_lod1.glb"
+  },
+  {
+   "id": "floor_plank_2m",
+   "size_m": [
+    2,
+    0.06,
+    2
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 1468,
+   "tris_lod1": 612,
+   "folder": "interior_shell",
+   "aether_use": "building interior shells",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/interior_shell/floor_plank_2m/floor_plank_2m_lod0.glb",
+   "lod1": "res://assets/models/generated/interior_shell/floor_plank_2m/floor_plank_2m_lod1.glb"
+  },
+  {
+   "id": "ladder_loft",
+   "size_m": [
+    0.6,
+    2.8,
+    0.3
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 1116,
+   "tris_lod1": 456,
+   "folder": "interior_shell",
+   "aether_use": "building interior shells",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/interior_shell/ladder_loft/ladder_loft_lod0.glb",
+   "lod1": "res://assets/models/generated/interior_shell/ladder_loft/ladder_loft_lod1.glb"
+  },
+  {
+   "id": "liner_gable_4m",
+   "size_m": [
+    4,
+    2,
+    0.12
+   ],
+   "place": "wall",
+   "solid": true,
+   "tris_lod0": 812,
+   "tris_lod1": 320,
+   "folder": "interior_shell",
+   "aether_use": "building interior shells",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/interior_shell/liner_gable_4m/liner_gable_4m_lod0.glb",
+   "lod1": "res://assets/models/generated/interior_shell/liner_gable_4m/liner_gable_4m_lod1.glb"
+  },
+  {
+   "id": "liner_wall_2m",
+   "size_m": [
+    2,
+    2.6,
+    0.12
+   ],
+   "place": "wall",
+   "solid": true,
+   "tris_lod0": 896,
+   "tris_lod1": 352,
+   "folder": "interior_shell",
+   "aether_use": "building interior shells",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/interior_shell/liner_wall_2m/liner_wall_2m_lod0.glb",
+   "lod1": "res://assets/models/generated/interior_shell/liner_wall_2m/liner_wall_2m_lod1.glb"
+  },
+  {
+   "id": "liner_wall_4m",
+   "size_m": [
+    4,
+    2.6,
+    0.12
+   ],
+   "place": "wall",
+   "solid": true,
+   "tris_lod0": 1692,
+   "tris_lod1": 668,
+   "folder": "interior_shell",
+   "aether_use": "building interior shells",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/interior_shell/liner_wall_4m/liner_wall_4m_lod0.glb",
+   "lod1": "res://assets/models/generated/interior_shell/liner_wall_4m/liner_wall_4m_lod1.glb"
+  },
+  {
+   "id": "liner_wall_door_2m",
+   "size_m": [
+    2,
+    2.6,
+    0.12
+   ],
+   "place": "wall",
+   "solid": true,
+   "tris_lod0": 984,
+   "tris_lod1": 452,
+   "folder": "interior_shell",
+   "aether_use": "building interior shells",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/interior_shell/liner_wall_door_2m/liner_wall_door_2m_lod0.glb",
+   "lod1": "res://assets/models/generated/interior_shell/liner_wall_door_2m/liner_wall_door_2m_lod1.glb"
+  },
+  {
+   "id": "liner_wall_window_2m",
+   "size_m": [
+    2,
+    2.6,
+    0.12
+   ],
+   "place": "wall",
+   "solid": true,
+   "tris_lod0": 1148,
+   "tris_lod1": 472,
+   "folder": "interior_shell",
+   "aether_use": "building interior shells",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/interior_shell/liner_wall_window_2m/liner_wall_window_2m_lod0.glb",
+   "lod1": "res://assets/models/generated/interior_shell/liner_wall_window_2m/liner_wall_window_2m_lod1.glb"
+  },
+  {
+   "id": "stair_straight",
+   "size_m": [
+    1,
+    2.8,
+    3.2
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 1860,
+   "tris_lod1": 720,
+   "folder": "interior_shell",
+   "aether_use": "building interior shells",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/interior_shell/stair_straight/stair_straight_lod0.glb",
+   "lod1": "res://assets/models/generated/interior_shell/stair_straight/stair_straight_lod1.glb"
+  },
+  {
+   "id": "bread_oven",
+   "size_m": [
+    1.826,
+    1.905,
+    1.484
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2376,
+   "tris_lod1": 924,
+   "folder": "interior_hearth",
+   "notes": "Domed clay/daub bread oven on stacked stone plinth, soot-stained arched stone mouth with dark empty cavity, repair patches, crooked chimney stub, leaning wooden peel with sage rag, cooling loaves.",
+   "aether_use": "interior hearth and kitchen props",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/interior_hearth/bread_oven/bread_oven_lod0.glb",
+   "lod1": "res://assets/models/generated/interior_hearth/bread_oven/bread_oven_lod1.glb"
+  },
+  {
+   "id": "fireplace_large",
+   "size_m": [
+    2.452,
+    2.6,
+    0.832
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2984,
+   "tris_lod1": 1632,
+   "folder": "interior_hearth",
+   "notes": "Inglenook fireplace: stacked stone piers + quoins, raised hearth flags, empty firebox with andirons/fireback/grate, carved oak mantel shelf, corbels, chimney breast, poker rest, jug + candlestick.",
+   "aether_use": "interior hearth and kitchen props",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/interior_hearth/fireplace_large/fireplace_large_lod0.glb",
+   "lod1": "res://assets/models/generated/interior_hearth/fireplace_large/fireplace_large_lod1.glb"
+  },
+  {
+   "id": "fireplace_small",
+   "size_m": [
+    1.444,
+    2.405,
+    0.622
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2960,
+   "tris_lod1": 1472,
+   "folder": "interior_hearth",
+   "notes": "Stone-and-plaster fireplace surround; empty firebox (no flame mesh) with iron grate; soot-stained lintel; hearth flags; carved plaque + hanging sage sprig; leaning poker.",
+   "aether_use": "interior hearth and kitchen props",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/interior_hearth/fireplace_small/fireplace_small_lod0.glb",
+   "lod1": "res://assets/models/generated/interior_hearth/fireplace_small/fireplace_small_lod1.glb"
+  },
+  {
+   "id": "herb_drying_beam",
+   "size_m": [
+    1.612,
+    0.603,
+    0.2
+   ],
+   "place": "ceiling",
+   "solid": false,
+   "tris_lod0": 1590,
+   "tris_lod1": 692,
+   "folder": "interior_hearth",
+   "notes": "Ceiling-suspended drying beam (origin at ceiling mounts y=0, hangs to y=-0.6): two riveted iron ceiling plates with eye rings/chains, timber beam with straps and 9 iron hooks, 9 varied twine-tied herb bundles (sage, straw, dried rose).",
+   "aether_use": "interior hearth and kitchen props",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/interior_hearth/herb_drying_beam/herb_drying_beam_lod0.glb",
+   "lod1": "res://assets/models/generated/interior_hearth/herb_drying_beam/herb_drying_beam_lod1.glb"
+  },
+  {
+   "id": "kettle_iron",
+   "size_m": [
+    0.338,
+    0.349,
+    0.307
+   ],
+   "place": "table_top",
+   "solid": false,
+   "tris_lod0": 950,
+   "tris_lod1": 386,
+   "folder": "interior_hearth",
+   "notes": "Soot-worn cast-iron kettle with curved spout, domed lid with aged brass knob, forged lugs, bail handle with turned wooden grip, riveted repair patch.",
+   "aether_use": "interior hearth and kitchen props",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/interior_hearth/kettle_iron/kettle_iron_lod0.glb",
+   "lod1": "res://assets/models/generated/interior_hearth/kettle_iron/kettle_iron_lod1.glb"
+  },
+  {
+   "id": "log_basket",
+   "size_m": [
+    0.601,
+    0.493,
+    0.513
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 1372,
+   "tris_lod1": 550,
+   "folder": "interior_hearth",
+   "notes": "Oval woven wicker log basket with braided rim, hoops, stakes and twisted carry handle, heaped split logs with fresh end grain plus a pale birch log.",
+   "aether_use": "interior hearth and kitchen props",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/interior_hearth/log_basket/log_basket_lod0.glb",
+   "lod1": "res://assets/models/generated/interior_hearth/log_basket/log_basket_lod1.glb"
+  },
+  {
+   "id": "poker_set",
+   "size_m": [
+    0.301,
+    0.8,
+    0.298
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 1102,
+   "tris_lod1": 616,
+   "folder": "interior_hearth",
+   "notes": "Wrought-iron tripod hearth tool stand with round base ring, forged post, aged brass finial, rack ring with shovel, poker (ochre wrapped grip) and tongs.",
+   "aether_use": "interior hearth and kitchen props",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/interior_hearth/poker_set/poker_set_lod0.glb",
+   "lod1": "res://assets/models/generated/interior_hearth/poker_set/poker_set_lod1.glb"
+  },
+  {
+   "id": "pot_crane",
+   "size_m": [
+    0.9,
+    0.985,
+    0.503
+   ],
+   "place": "wall",
+   "solid": false,
+   "tris_lod0": 1400,
+   "tris_lod1": 666,
+   "folder": "interior_hearth",
+   "notes": "Wrought-iron wall-mounted hearth crane: wide riveted back straps + bar (back at z=0, faces +Z), diagonal braces, hinged swing arm with hook, ratchet rack, chain, soot-worn hanging cauldron with bail handle and sage cloth.",
+   "aether_use": "interior hearth and kitchen props",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/interior_hearth/pot_crane/pot_crane_lod0.glb",
+   "lod1": "res://assets/models/generated/interior_hearth/pot_crane/pot_crane_lod1.glb"
+  },
+  {
+   "id": "bed_double",
+   "size_m": [
+    1.742,
+    1.2,
+    2.113
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 3022,
+   "tris_lod1": 1116,
+   "folder": "interior_sleep",
+   "notes": "Wide timber bed: turned posts, carved triple-crest headboard with inset panels, 8-petal rosette + side diamonds, footboard, patchwork quilt (6x5 muted tiles), two tilted pillows, folded sheet, sage fringe blanket draped over the foot corner; front faces -Z.",
+   "aether_use": "interior bedroom props",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/interior_sleep/bed_double/bed_double_lod0.glb",
+   "lod1": "res://assets/models/generated/interior_sleep/bed_double/bed_double_lod1.glb"
+  },
+  {
+   "id": "bed_nook",
+   "size_m": [
+    2.2,
+    2.4,
+    1.205
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 3180,
+   "tris_lod1": 1596,
+   "folder": "interior_sleep",
+   "notes": "Built-in timber box bunk (two tiers along X) with plank back, posts, scalloped valance, guard rail, ladder, head shelf + book, carved heart, two patchwork quilts and pillows. Full-width curtains hang at the front upper bunk: left panel in root, right panel is sway_pivot (pivot at rod [0.66,2.07,-0.556]); a third gathered curtain hangs at lower-bunk foot. Front faces -Z.",
+   "sway_pivot": true,
+   "aether_use": "interior bedroom props",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/interior_sleep/bed_nook/bed_nook_lod0.glb",
+   "lod1": "res://assets/models/generated/interior_sleep/bed_nook/bed_nook_lod1.glb"
+  },
+  {
+   "id": "bed_single",
+   "size_m": [
+    1,
+    1.1,
+    2.1
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2134,
+   "tris_lod1": 844,
+   "folder": "interior_sleep",
+   "notes": "Timber-frame single bed with turned corner posts (head posts taller), arched headboard + footboard, carved rosette boss, patchwork quilt with side/foot drapes, folded sheet hem, ochre-striped folded throw, turned-back corner, linen pillow with stitched patch; front faces -Z (footboard).",
+   "aether_use": "interior bedroom props",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/interior_sleep/bed_single/bed_single_lod0.glb",
+   "lod1": "res://assets/models/generated/interior_sleep/bed_single/bed_single_lod1.glb"
+  },
+  {
+   "id": "chest_blanket",
+   "size_m": [
+    1.01,
+    0.553,
+    0.519
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2294,
+   "tris_lod1": 1032,
+   "folder": "interior_sleep",
+   "notes": "Closed iron-banded timber chest on two skids: plank walls, domed 5-plank lid with shaped end caps and pegged lid edges, three iron straps with rivets and back hinges, brass escutcheon/hasp/clasp ring + keyhole at front (-Z), brass corner caps, iron drop handles, small key on twine, bent spare nail, chipped corner wear.",
+   "aether_use": "interior bedroom props",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/interior_sleep/chest_blanket/chest_blanket_lod0.glb",
+   "lod1": "res://assets/models/generated/interior_sleep/chest_blanket/chest_blanket_lod1.glb"
+  },
+  {
+   "id": "nightstand",
+   "size_m": [
+    0.45,
+    0.6,
+    0.413
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 1596,
+   "tris_lod1": 632,
+   "folder": "interior_sleep",
+   "notes": "Small pegged bedside table: four turned legs, H-stretchers, apron + slightly crooked drawer with wooden knob, breadboard top, brass candle dish and a lit wax candle (emissive_slot node = wax stub + drips + wick + flame, soft warm flame colours, top at y=0.600), twine repair wrap, linen cloth caught in the drawer edge. Front (-Z) has the drawer.",
+   "emissive_slot": true,
+   "aether_use": "interior bedroom props",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/interior_sleep/nightstand/nightstand_lod0.glb",
+   "lod1": "res://assets/models/generated/interior_sleep/nightstand/nightstand_lod1.glb"
+  },
+  {
+   "id": "straw_mattress",
+   "size_m": [
+    0.903,
+    0.206,
+    1.886
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 1462,
+   "tris_lod1": 676,
+   "folder": "interior_sleep",
+   "notes": "Ticking mattress on low timber slat frame with feet, faded-blue ticking stripes, tuft buttons, darned sage patch with cross stitches, straw wisps poking out at the side seam, flattened linen pillow at head (+Z), folded dusty-rose blanket with cream stripes + fringe at foot (-Z). Low profile (~0.20 m) as specced.",
+   "aether_use": "interior bedroom props",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/interior_sleep/straw_mattress/straw_mattress_lod0.glb",
+   "lod1": "res://assets/models/generated/interior_sleep/straw_mattress/straw_mattress_lod1.glb"
+  },
+  {
+   "id": "wardrobe_painted",
+   "size_m": [
+    1.2,
+    2,
+    0.61
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2984,
+   "tris_lod1": 1164,
+   "folder": "interior_sleep",
+   "notes": "Faded-blue painted two-door wardrobe on bracket feet + scalloped plinth apron, raised door panels with painted folk rosettes/leaves/berries (thin closed facets, no text), one chipped petal showing bare wood, hairline crack, painted frieze swag, brass ring pulls + escutcheons + keyhole, sage ribbon on left pull, strap hinges, joinery pegs, dentilled cornice with worn timber cap. Front faces -Z.",
+   "aether_use": "interior bedroom props",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/interior_sleep/wardrobe_painted/wardrobe_painted_lod0.glb",
+   "lod1": "res://assets/models/generated/interior_sleep/wardrobe_painted/wardrobe_painted_lod1.glb"
+  },
+  {
+   "id": "armchair_throw",
+   "size_m": [
+    0.887,
+    1.002,
+    0.882
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 1556,
+   "tris_lod1": 552,
+   "folder": "interior_table",
+   "notes": "Plump patched armchair, knitted throw draped over right arm, turned legs, front faces -Z",
+   "aether_use": "interior table and food props",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/interior_table/armchair_throw/armchair_throw_lod0.glb",
+   "lod1": "res://assets/models/generated/interior_table/armchair_throw/armchair_throw_lod1.glb"
+  },
+  {
+   "id": "bench_indoor",
+   "folder": "interior_table",
+   "size_m": [
+    1.854,
+    0.466,
+    0.353
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 980,
+   "tris_lod1": 404,
+   "notes": "Backless plank bench: three worn planks, four splayed legs, under-seat battens, through centre stretcher, dusty-rose cushion with leather straps + brass buckles, brass pegs.",
+   "aether_use": "interior table and food props",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/interior_table/bench_indoor/bench_indoor_lod0.glb",
+   "lod1": "res://assets/models/generated/interior_table/bench_indoor/bench_indoor_lod1.glb"
+  },
+  {
+   "id": "bookshelf_tall",
+   "size_m": [
+    1.1,
+    2.1,
+    0.351
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 3156,
+   "tris_lod1": 1204,
+   "folder": "interior_table",
+   "notes": "Tall tilted-books bookshelf, carved cornice + crest, urn, scrolls, library ladder in footprint",
+   "aether_use": "interior table and food props",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/interior_table/bookshelf_tall/bookshelf_tall_lod0.glb",
+   "lod1": "res://assets/models/generated/interior_table/bookshelf_tall/bookshelf_tall_lod1.glb"
+  },
+  {
+   "id": "chair_ladderback",
+   "folder": "interior_table",
+   "size_m": [
+    0.466,
+    0.951,
+    0.463
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 1368,
+   "tris_lod1": 520,
+   "notes": "Ladder-back dining chair: raked rear stiles, three back slats + crest with brass diamond inlay, three-plank worn seat, H stretchers, pegged joints, dusty-rose seat cushion with sage ties.",
+   "aether_use": "interior table and food props",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/interior_table/chair_ladderback/chair_ladderback_lod0.glb",
+   "lod1": "res://assets/models/generated/interior_table/chair_ladderback/chair_ladderback_lod1.glb"
+  },
+  {
+   "id": "chair_rocking",
+   "folder": "interior_table",
+   "size_m": [
+    0.671,
+    1.087,
+    0.868
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 1468,
+   "tris_lod1": 576,
+   "notes": "Wooden rocking chair: curved rockers with saddle cleats, raked back with five spindles + arched crest, sloped armrests with scroll knobs, dusty-rose cushion, faded-blue folded throw draped over armrest.",
+   "aether_use": "interior table and food props",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/interior_table/chair_rocking/chair_rocking_lod0.glb",
+   "lod1": "res://assets/models/generated/interior_table/chair_rocking/chair_rocking_lod1.glb"
+  },
+  {
+   "id": "plate_rack",
+   "size_m": [
+    1.18,
+    0.9,
+    0.202
+   ],
+   "place": "wall",
+   "solid": false,
+   "tris_lod0": 2782,
+   "tris_lod1": 1242,
+   "folder": "interior_table",
+   "notes": "Wall plate rack, back at z=0 facing +Z, pegged shelf, 5 leaning plates, hanging + shelf mugs, crest",
+   "aether_use": "interior table and food props",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/interior_table/plate_rack/plate_rack_lod0.glb",
+   "lod1": "res://assets/models/generated/interior_table/plate_rack/plate_rack_lod1.glb"
+  },
+  {
+   "id": "shelf_wall_filled",
+   "size_m": [
+    1.2,
+    0.5,
+    0.25
+   ],
+   "place": "wall",
+   "solid": false,
+   "tris_lod0": 2180,
+   "tris_lod1": 796,
+   "folder": "interior_table",
+   "notes": "Wall shelf, back at z=0 facing +Z, jars, books, lidded pot, folded cloth, hanging herb bundle, brackets",
+   "aether_use": "interior table and food props",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/interior_table/shelf_wall_filled/shelf_wall_filled_lod0.glb",
+   "lod1": "res://assets/models/generated/interior_table/shelf_wall_filled/shelf_wall_filled_lod1.glb"
+  },
+  {
+   "id": "sideboard",
+   "size_m": [
+    1.5,
+    0.965,
+    0.52
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2040,
+   "tris_lod1": 796,
+   "folder": "interior_table",
+   "notes": "Timber sideboard, folky carved cupboard doors, brass ring pulls, knobs, plinth, bowl with fruit + brass candlestick",
+   "aether_use": "interior table and food props",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/interior_table/sideboard/sideboard_lod0.glb",
+   "lod1": "res://assets/models/generated/interior_table/sideboard/sideboard_lod1.glb"
+  },
+  {
+   "id": "stool_three_leg",
+   "folder": "interior_table",
+   "size_m": [
+    0.398,
+    0.457,
+    0.398
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 840,
+   "tris_lod1": 324,
+   "notes": "Three-legged kitchen/milking stool: thick faceted slab seat with worn patch + brass tacks, three turned splayed legs, triangle apron rails + rung stretchers, brass pegs, sage cloth with ochre stripe.",
+   "aether_use": "interior table and food props",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/interior_table/stool_three_leg/stool_three_leg_lod0.glb",
+   "lod1": "res://assets/models/generated/interior_table/stool_three_leg/stool_three_leg_lod1.glb"
+  },
+  {
+   "id": "table_long",
+   "folder": "interior_table",
+   "size_m": [
+    2.412,
+    0.787,
+    0.899
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 1592,
+   "tris_lod1": 604,
+   "notes": "Tavern table: five thick staggered plank top, two pegged trestles with splayed legs, through stretcher with wedges, bench notches, board with half loaf + crumbs, brass-banded tankard, folded napkin.",
+   "aether_use": "interior table and food props",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/interior_table/table_long/table_long_lod0.glb",
+   "lod1": "res://assets/models/generated/interior_table/table_long/table_long_lod1.glb"
+  },
+  {
+   "id": "table_round",
+   "folder": "interior_table",
+   "size_m": [
+    1.19,
+    0.774,
+    1.19
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 1254,
+   "tris_lod1": 476,
+   "notes": "Round trestle table: thick chamfered slab top with grain grooves, four splayed legs, apron frame, through stretcher ring, brass pegs, clay bowl + resting wooden spoon.",
+   "aether_use": "interior table and food props",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/interior_table/table_round/table_round_lod0.glb",
+   "lod1": "res://assets/models/generated/interior_table/table_round/table_round_lod1.glb"
+  },
+  {
+   "id": "wash_stand",
+   "size_m": [
+    0.729,
+    0.948,
+    0.45
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2386,
+   "tris_lod1": 972,
+   "folder": "interior_table",
+   "notes": "Wash stand, basin + jug, soap dish, folded towel, towel rail, small arched mirror stand",
+   "aether_use": "interior table and food props",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/interior_table/wash_stand/wash_stand_lod0.glb",
+   "lod1": "res://assets/models/generated/interior_table/wash_stand/wash_stand_lod1.glb"
+  },
+  {
+   "id": "bunting_indoor",
+   "folder": "interior_cloth",
+   "size_m": [
+    2.994,
+    0.491,
+    0.052
+   ],
+   "place": "wall",
+   "solid": false,
+   "tris_lod0": 1594,
+   "tris_lod1": 692,
+   "sway_pivot": "sway_pivot",
+   "notes": "Sagging hemp cord (attached at two timber wall hooks, back z=0) with 11 muted cloth pennants (rose/sage/ochre/blue/cream/rust) with header bands, diamonds/chevrons and a stitched repair patch, plus tassel ends. sway_pivot origin at top-centre cord mount (0,0,0.028); cord ends at y~-0.02, flags hang to y~-0.49.",
+   "aether_use": "interior cloth props",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/interior_cloth/bunting_indoor/bunting_indoor_lod0.glb",
+   "lod1": "res://assets/models/generated/interior_cloth/bunting_indoor/bunting_indoor_lod1.glb"
+  },
+  {
+   "id": "coat_pegs",
+   "folder": "interior_cloth",
+   "size_m": [
+    1.104,
+    1.086,
+    0.247
+   ],
+   "place": "wall",
+   "solid": false,
+   "tris_lod0": 2622,
+   "tris_lod1": 1082,
+   "notes": "Timber peg rail (back z=0 facing +Z) with 5 turned pegs; hanging sage patched cloak, ochre coat with blue collar and toggles, long blue/cream striped scarf with fringe, straw hat with rose band on a cord. Origin at wall base: rail near top (y~1.03), min_y=0 at cloak hem for easy floor/wall alignment.",
+   "aether_use": "interior cloth props",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/interior_cloth/coat_pegs/coat_pegs_lod0.glb",
+   "lod1": "res://assets/models/generated/interior_cloth/coat_pegs/coat_pegs_lod1.glb"
+  },
+  {
+   "id": "curtain_closed",
+   "folder": "interior_cloth",
+   "size_m": [
+    1.244,
+    1.429,
+    0.12
+   ],
+   "place": "wall",
+   "solid": false,
+   "tris_lod0": 2504,
+   "tris_lod1": 1004,
+   "sway_pivot": "sway_pivot",
+   "notes": "Pair of dusty-rose curtains drawn closed with gathered vertical folds, timber rail, rings, woven cream/ochre border bands and uneven hems. sway_pivot at rail center (0,0,0.055); cloth hangs to y=-1.38.",
+   "aether_use": "interior cloth props",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/interior_cloth/curtain_closed/curtain_closed_lod0.glb",
+   "lod1": "res://assets/models/generated/interior_cloth/curtain_closed/curtain_closed_lod1.glb"
+  },
+  {
+   "id": "curtain_open",
+   "folder": "interior_cloth",
+   "size_m": [
+    1.244,
+    1.429,
+    0.149
+   ],
+   "place": "wall",
+   "solid": false,
+   "tris_lod0": 2504,
+   "tris_lod1": 1004,
+   "sway_pivot": "sway_pivot",
+   "notes": "Pair of linen curtains pulled open to the sides on a turned timber rail with bracketed ends, brass-toned rings and sage/ochre woven borders. sway_pivot at rail center (0,0,0.055); cloth hangs to y=-1.38.",
+   "aether_use": "interior cloth props",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/interior_cloth/curtain_open/curtain_open_lod0.glb",
+   "lod1": "res://assets/models/generated/interior_cloth/curtain_open/curtain_open_lod1.glb"
+  },
+  {
+   "id": "linen_stack",
+   "folder": "interior_cloth",
+   "size_m": [
+    0.504,
+    0.36,
+    0.409
+   ],
+   "place": "table_top",
+   "solid": false,
+   "tris_lod0": 1552,
+   "tris_lod1": 600,
+   "notes": "Neatly folded stack of 4 linens (cream, faded blue, sage, striped cream top) with folded edge rolls, woven stripes, embroidered sage sprig with rose berries and an ochre ribbon tie with bow. Base at y=0.",
+   "aether_use": "interior cloth props",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/interior_cloth/linen_stack/linen_stack_lod0.glb",
+   "lod1": "res://assets/models/generated/interior_cloth/linen_stack/linen_stack_lod1.glb"
+  },
+  {
+   "id": "rug_oval",
+   "folder": "interior_cloth",
+   "size_m": [
+    2.014,
+    0.029,
+    1.303
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 2040,
+   "tris_lod1": 920,
+   "notes": "Braided rag rug: 4 concentric braided coils + woven medallion, fringed at both short ends. Base at y=0.",
+   "aether_use": "interior cloth props",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/interior_cloth/rug_oval/rug_oval_lod0.glb",
+   "lod1": "res://assets/models/generated/interior_cloth/rug_oval/rug_oval_lod1.glb"
+  },
+  {
+   "id": "rug_runner",
+   "folder": "interior_cloth",
+   "size_m": [
+    0.8,
+    0.03,
+    2.605
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 2296,
+   "tris_lod1": 944,
+   "notes": "Woven runner with geometric border, 5 diamond motifs, a hand-mended darning patch, woven ribs, slight lengthwise waviness, curled corner and fringed ends. Base at y=0.",
+   "aether_use": "interior cloth props",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/interior_cloth/rug_runner/rug_runner_lod0.glb",
+   "lod1": "res://assets/models/generated/interior_cloth/rug_runner/rug_runner_lod1.glb"
+  },
+  {
+   "id": "tapestry_harvest",
+   "folder": "interior_cloth",
+   "size_m": [
+    1.396,
+    1.806,
+    0.051
+   ],
+   "place": "wall",
+   "solid": false,
+   "tris_lod0": 3236,
+   "tris_lod1": 1248,
+   "notes": "Harvest tapestry: stitched sun disc, three golden wheat sheaves with rust ties on an ochre furrow field, four flying bird silhouettes, sage stubble band, patterned border, tassel hem. Origin at top rod (y=0); hangs to y~-1.80; rod back at z~0 facing +Z.",
+   "aether_use": "interior cloth props",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/interior_cloth/tapestry_harvest/tapestry_harvest_lod0.glb",
+   "lod1": "res://assets/models/generated/interior_cloth/tapestry_harvest/tapestry_harvest_lod1.glb"
+  },
+  {
+   "id": "tapestry_stars",
+   "folder": "interior_cloth",
+   "size_m": [
+    1.396,
+    1.806,
+    0.051
+   ],
+   "place": "wall",
+   "solid": false,
+   "tris_lod0": 3320,
+   "tris_lod1": 1320,
+   "notes": "Night-sky tapestry: deep indigo field with sparse woven stars, stitched crescent-moon and 4-point star appliqu\u00e9s, layered hill silhouette with pines, a tiny hillside cabin with warm window light, patterned border, tassel hem. Origin at top rod (y=0); hangs to y~-1.80; rod back at z~0 facing +Z.",
+   "aether_use": "interior cloth props",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/interior_cloth/tapestry_stars/tapestry_stars_lod0.glb",
+   "lod1": "res://assets/models/generated/interior_cloth/tapestry_stars/tapestry_stars_lod1.glb"
+  },
+  {
+   "id": "tapestry_valley",
+   "folder": "interior_cloth",
+   "size_m": [
+    1.396,
+    1.806,
+    0.051
+   ],
+   "place": "wall",
+   "solid": false,
+   "tris_lod0": 3124,
+   "tris_lod1": 1244,
+   "notes": "Rolling green hills with a winding faded-blue river, pale sky with sun and clouds, stitched pine-tree appliqu\u00e9s on the foreground hill, patterned woven border, rod with loops and tassel hem. Origin at top rod (y=0); hangs to y~-1.80; rod back at z~0 facing +Z.",
+   "aether_use": "interior cloth props",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/interior_cloth/tapestry_valley/tapestry_valley_lod0.glb",
+   "lod1": "res://assets/models/generated/interior_cloth/tapestry_valley/tapestry_valley_lod1.glb"
+  },
+  {
+   "id": "cat_basket",
+   "size_m": [
+    0.621,
+    0.359,
+    0.489
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 1570,
+   "tris_lod1": 682,
+   "folder": "interior_small",
+   "notes": "Wicker basket with braided rim, handles, dusty-rose tufted cushion (linen patch) and a curled sleeping ginger tabby cat with tail wrap. One mesh.",
+   "aether_use": "interior small props",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/interior_small/cat_basket/cat_basket_lod0.glb",
+   "lod1": "res://assets/models/generated/interior_small/cat_basket/cat_basket_lod1.glb"
+  },
+  {
+   "id": "cluster_books",
+   "size_m": [
+    0.403,
+    0.295,
+    0.309
+   ],
+   "place": "table_top",
+   "solid": false,
+   "tris_lod0": 660,
+   "tris_lod1": 336,
+   "folder": "interior_small",
+   "notes": "Table-top reading cluster: crooked stack of 4 thick leather-bound books (raised spine bands, brass corner caps), open book on top (arched pages, ink text lines, rose ribbon hanging over stack), octagonal inkwell with brass collar + cork.",
+   "aether_use": "interior small props",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/interior_small/cluster_books/cluster_books_lod0.glb",
+   "lod1": "res://assets/models/generated/interior_small/cluster_books/cluster_books_lod1.glb"
+  },
+  {
+   "id": "cluster_boots",
+   "size_m": [
+    0.514,
+    0.348,
+    0.343
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 1332,
+   "tris_lod1": 492,
+   "folder": "interior_small",
+   "notes": "Muddy leather boots by the door: one standing, one tipped on its side, loose trailing lace, mud caked on toes and crumbs on the floor. One mesh.",
+   "aether_use": "interior small props",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/interior_small/cluster_boots/cluster_boots_lod0.glb",
+   "lod1": "res://assets/models/generated/interior_small/cluster_boots/cluster_boots_lod1.glb"
+  },
+  {
+   "id": "cluster_bottles",
+   "size_m": [
+    0.487,
+    0.342,
+    0.2
+   ],
+   "place": "table_top",
+   "solid": false,
+   "tris_lod0": 1020,
+   "tris_lod1": 424,
+   "folder": "interior_small",
+   "notes": "Table-top bottle row: 5 muted glass bottles (amber, sage, blue-grey, olive, pale sage; corked, varied shapes/heights) + one tipped dusty-rose bottle with wrapped blank cream label and blank paper tag tied with twine.",
+   "aether_use": "interior small props",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/interior_small/cluster_bottles/cluster_bottles_lod0.glb",
+   "lod1": "res://assets/models/generated/interior_small/cluster_bottles/cluster_bottles_lod1.glb"
+  },
+  {
+   "id": "cluster_breakfast",
+   "size_m": [
+    0.491,
+    0.198,
+    0.41
+   ],
+   "place": "table_top",
+   "solid": false,
+   "tris_lod0": 810,
+   "tris_lod1": 350,
+   "folder": "interior_small",
+   "notes": "Table-top breakfast cluster: glazed plate with faded-blue rim, half-eaten bread (cut crumb face + holes), cut cheese wedge with holes, preserve jar with sage cloth lid + twine, two clay cups, folded striped napkin, crumbs.",
+   "aether_use": "interior small props",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/interior_small/cluster_breakfast/cluster_breakfast_lod0.glb",
+   "lod1": "res://assets/models/generated/interior_small/cluster_breakfast/cluster_breakfast_lod1.glb"
+  },
+  {
+   "id": "cluster_candles",
+   "size_m": [
+    0.351,
+    0.302,
+    0.294
+   ],
+   "place": "table_top",
+   "solid": false,
+   "tris_lod0": 1088,
+   "tris_lod1": 438,
+   "emissive_slot": true,
+   "folder": "interior_small",
+   "notes": "Table-top candle cluster: oval terracotta dish, 4 wax candle stubs (one in an aged-brass chamberstick, leaning, drip runs, wicks), wax pools, two burnt matches; flames in separate emissive_slot node (soft warm amber).",
+   "aether_use": "interior small props",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/interior_small/cluster_candles/cluster_candles_lod0.glb",
+   "lod1": "res://assets/models/generated/interior_small/cluster_candles/cluster_candles_lod1.glb"
+  },
+  {
+   "id": "cluster_letters",
+   "size_m": [
+    0.437,
+    0.151,
+    0.344
+   ],
+   "place": "table_top",
+   "solid": false,
+   "tris_lod0": 1306,
+   "tris_lod1": 518,
+   "folder": "interior_small",
+   "notes": "Folded sealed letters with wax seals, ribbon, open inked letter, glazed ink pot with quill, brass letter opener and ink blot. One mesh.",
+   "aether_use": "interior small props",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/interior_small/cluster_letters/cluster_letters_lod0.glb",
+   "lod1": "res://assets/models/generated/interior_small/cluster_letters/cluster_letters_lod1.glb"
+  },
+  {
+   "id": "cluster_sewing",
+   "size_m": [
+    0.406,
+    0.253,
+    0.354
+   ],
+   "place": "table_top",
+   "solid": false,
+   "tris_lod0": 930,
+   "tris_lod1": 472,
+   "folder": "interior_small",
+   "notes": "Table-top sewing cluster: woven wicker basket with braided rim + arched handle and folded cloth inside, stack of three folded fabrics (sage patch, linen button), three thread spools (one tipped, thread trailing), two needles, opened steel scissors on the cloth.",
+   "aether_use": "interior small props",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/interior_small/cluster_sewing/cluster_sewing_lod0.glb",
+   "lod1": "res://assets/models/generated/interior_small/cluster_sewing/cluster_sewing_lod1.glb"
+  },
+  {
+   "id": "cluster_spices",
+   "size_m": [
+    0.501,
+    0.248,
+    0.208
+   ],
+   "place": "table_top",
+   "solid": false,
+   "tris_lod0": 1238,
+   "tris_lod1": 634,
+   "folder": "interior_small",
+   "notes": "Table-top spice cluster: 4 glass jars + 1 small front jar with draped cloth lids, twine bands and knots (ochre, rose, sage, cream, russet contents), 2 herb sprigs tucked under twine rising to 0.24, loose sprig, wooden scoop, stone mortar with leaning pestle.",
+   "aether_use": "interior small props",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/interior_small/cluster_spices/cluster_spices_lod0.glb",
+   "lod1": "res://assets/models/generated/interior_small/cluster_spices/cluster_spices_lod1.glb"
+  },
+  {
+   "id": "cluster_supper",
+   "size_m": [
+    0.606,
+    0.25,
+    0.499
+   ],
+   "place": "table_top",
+   "solid": false,
+   "tris_lod0": 1006,
+   "tris_lod1": 424,
+   "folder": "interior_small",
+   "notes": "Table-top supper cluster: three-plank board with scored boule loaf + cut slice (crumb face), nested turned wooden bowls, two hollow clay tumblers (ochre slip), small clay jug with loop handle, wooden spoon, crumbs.",
+   "aether_use": "interior small props",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/interior_small/cluster_supper/cluster_supper_lod0.glb",
+   "lod1": "res://assets/models/generated/interior_small/cluster_supper/cluster_supper_lod1.glb"
+  },
+  {
+   "id": "fiddle_stand",
+   "size_m": [
+    0.384,
+    0.87,
+    0.353
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 1434,
+   "tris_lod1": 680,
+   "folder": "interior_small",
+   "notes": "Wooden music stand with cross feet, tapered post, tilted two-plank desk, blank staff sheet, brass neck hook holding a leaning fiddle, bow and rosin block.",
+   "aether_use": "interior small props",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/interior_small/fiddle_stand/fiddle_stand_lod0.glb",
+   "lod1": "res://assets/models/generated/interior_small/fiddle_stand/fiddle_stand_lod1.glb"
+  },
+  {
+   "id": "plant_pot_fern",
+   "size_m": [
+    0.441,
+    0.592,
+    0.456
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 1752,
+   "tris_lod1": 772,
+   "folder": "interior_small",
+   "notes": "Terracotta pot on saucer with soil, moss and 8 layered arching fern fronds (LOD1 5 fronds). Trimesh collider from LOD0.",
+   "aether_use": "interior small props",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/interior_small/plant_pot_fern/plant_pot_fern_lod0.glb",
+   "lod1": "res://assets/models/generated/interior_small/plant_pot_fern/plant_pot_fern_lod1.glb"
+  },
+  {
+   "id": "plant_pot_flower",
+   "size_m": [
+    0.351,
+    0.488,
+    0.337
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 1282,
+   "tris_lod1": 702,
+   "folder": "interior_small",
+   "notes": "Clay pot with painted dusty-rose band on saucer, chamomile/daisy cluster (5 open flowers + 2 buds + leaves). Trimesh collider from LOD0.",
+   "aether_use": "interior small props",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/interior_small/plant_pot_flower/plant_pot_flower_lod0.glb",
+   "lod1": "res://assets/models/generated/interior_small/plant_pot_flower/plant_pot_flower_lod1.glb"
+  },
+  {
+   "id": "plant_pot_trailing",
+   "size_m": [
+    0.409,
+    0.698,
+    0.404
+   ],
+   "place": "ceiling",
+   "solid": false,
+   "tris_lod0": 1788,
+   "tris_lod1": 664,
+   "folder": "interior_small",
+   "notes": "Hanging clay pot in a 3-cord macrame hanger with knots, tassels and trailing vines; origin at ceiling hook y=0, hangs to y=-0.70 (hanging exception).",
+   "aether_use": "interior small props",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/interior_small/plant_pot_trailing/plant_pot_trailing_lod0.glb",
+   "lod1": "res://assets/models/generated/interior_small/plant_pot_trailing/plant_pot_trailing_lod1.glb"
+  },
+  {
+   "id": "bread_shelf",
+   "size_m": [
+    1.441,
+    1.8,
+    0.449
+   ],
+   "place": "wall",
+   "solid": false,
+   "tris_lod0": 3254,
+   "tris_lod1": 1172,
+   "folder": "interior_rooms",
+   "notes": "Pegged wall bread rack (back z=0 faces +Z): 4 shelves of loaves, rounds, pastries, cloth liners, rolling pin on pegs",
+   "aether_use": "complete interior room sets",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/interior_rooms/bread_shelf/bread_shelf_lod0.glb",
+   "lod1": "res://assets/models/generated/interior_rooms/bread_shelf/bread_shelf_lod1.glb"
+  },
+  {
+   "id": "cask_rack",
+   "size_m": [
+    1.968,
+    1.716,
+    0.971
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 3234,
+   "tris_lod1": 1314,
+   "folder": "interior_rooms",
+   "target_size_m": [
+    2,
+    1.7,
+    1
+   ],
+   "material_class": "matte_wood_stone_cloth",
+   "roughness_range": [
+    0.8,
+    0.94
+   ],
+   "notes": "Heavy pegged timber cask rack holding three hooped oak casks (two bottom, one upper) with brass taps, bungs, chalk marks, cradle rails and chocks; long brass-lined drip tray with puddle, side mug rack with three hanging mugs, spare bungs, mallet, cloth and brass funnel.",
+   "aether_use": "complete interior room sets",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/interior_rooms/cask_rack/cask_rack_lod0.glb",
+   "lod1": "res://assets/models/generated/interior_rooms/cask_rack/cask_rack_lod1.glb"
+  },
+  {
+   "id": "dough_trough",
+   "size_m": [
+    1.452,
+    0.827,
+    0.595
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2488,
+   "tris_lod1": 1276,
+   "folder": "interior_rooms",
+   "notes": "Wide kneading trough on splayed legs, rising dough under linen cloth with sage stripe, flour dusting, rolling pin, wooden baker peel",
+   "aether_use": "complete interior room sets",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/interior_rooms/dough_trough/dough_trough_lod0.glb",
+   "lod1": "res://assets/models/generated/interior_rooms/dough_trough/dough_trough_lod1.glb"
+  },
+  {
+   "id": "flour_sacks",
+   "size_m": [
+    1.168,
+    0.926,
+    0.799
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2912,
+   "tris_lod1": 1400,
+   "folder": "interior_rooms",
+   "target_size_m": [
+    1.2,
+    0.9,
+    0.8
+   ],
+   "material_class": "matte_wood_stone_cloth",
+   "roughness_range": [
+    0.8,
+    0.94
+   ],
+   "notes": "Pile of five plump burlap flour sacks with tied ends, rope wraps, stitched seams, dusty-rose and faded-blue patches, blank mill tag, spilled flour mounds and a wooden scoop.",
+   "aether_use": "complete interior room sets",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/interior_rooms/flour_sacks/flour_sacks_lod0.glb",
+   "lod1": "res://assets/models/generated/interior_rooms/flour_sacks/flour_sacks_lod1.glb"
+  },
+  {
+   "id": "forge_bellows_hearth",
+   "size_m": [
+    2.216,
+    2.438,
+    1.437
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 3270,
+   "tris_lod1": 1244,
+   "emissive_slot": "emissive_slot",
+   "folder": "interior_rooms",
+   "notes": "Stone forge hearth with tapered hood and timber bellows; coals on emissive_slot in soft muted ember; poker, tongs, fuel basket",
+   "aether_use": "complete interior room sets",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/interior_rooms/forge_bellows_hearth/forge_bellows_hearth_lod0.glb",
+   "lod1": "res://assets/models/generated/interior_rooms/forge_bellows_hearth/forge_bellows_hearth_lod1.glb"
+  },
+  {
+   "id": "healer_cot",
+   "size_m": [
+    0.908,
+    0.621,
+    1.955
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2840,
+   "tris_lod1": 1254,
+   "folder": "interior_rooms",
+   "notes": "Timber treatment cot, padded mattress, folded sage linen sheet, rolled bandages, pillow, under-frame shelf with clay jar, foot rail",
+   "aether_use": "complete interior room sets",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/interior_rooms/healer_cot/healer_cot_lod0.glb",
+   "lod1": "res://assets/models/generated/interior_rooms/healer_cot/healer_cot_lod1.glb"
+  },
+  {
+   "id": "healer_still",
+   "size_m": [
+    0.873,
+    0.921,
+    0.508
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 3060,
+   "tris_lod1": 1228,
+   "folder": "interior_rooms",
+   "target_size_m": [
+    0.9,
+    0.9,
+    0.5
+   ],
+   "material_class": "matte_wood_stone_cloth",
+   "roughness_range": [
+    0.8,
+    0.94
+   ],
+   "notes": "Low-tech healer distillation still on a small drawered timber table: clay spirit burner under iron tripod, ship-glass boiling flask, swan-neck tube clamped to an iron ring stand, amber receiving flask with brass spigot and drip dish, hose to a stoneware jug, test-tube rack, corked amber/sage/blue bottles, stone mortar + pestle and linen cloths.",
+   "aether_use": "complete interior room sets",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/interior_rooms/healer_still/healer_still_lod0.glb",
+   "lod1": "res://assets/models/generated/interior_rooms/healer_still/healer_still_lod1.glb"
+  },
+  {
+   "id": "herb_drawer_wall",
+   "size_m": [
+    1.8,
+    2.162,
+    0.465
+   ],
+   "place": "wall",
+   "solid": false,
+   "tris_lod0": 2674,
+   "tris_lod1": 1380,
+   "folder": "interior_rooms",
+   "target_size_m": [
+    1.8,
+    2.1,
+    0.45
+   ],
+   "material_class": "matte_wood_stone_cloth",
+   "roughness_range": [
+    0.8,
+    0.94
+   ],
+   "notes": "Apothecary cabinet (back z=0, faces +Z): molded carcass with dentil cornice and 5x6 grid of tiny drawers (brass knobs, wooden bar pulls, blank paper labels in brass holders), three drawers ajar with herb bundles, crooked fronts and one crooked label; top holds two tied herb bundles, clay jar with dried sprigs, brass dish and a drooping sprig.",
+   "aether_use": "complete interior room sets",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/interior_rooms/herb_drawer_wall/herb_drawer_wall_lod0.glb",
+   "lod1": "res://assets/models/generated/interior_rooms/herb_drawer_wall/herb_drawer_wall_lod1.glb"
+  },
+  {
+   "id": "kitchen_enamel_ruin",
+   "size_m": [
+    2.396,
+    1.603,
+    0.707
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 3386,
+   "tris_lod1": 1394,
+   "folder": "interior_rooms",
+   "notes": "Old city enamel stove + sink unit overgrown: cream enamel range with cast-iron feet, two burners with grates and a dented copper kettle, lower oven door with brass handle, upper door ajar revealing dark cavity with two pots on a shelf, backguard with warming shelf, brass rail + ladle, iron flue stub; sink unit with drainboard ridges, recessed stained basin + drain, two dead verdigris taps (one bent, one missing handle), backsplash + shelf with enamel jug and herb pot, under-sink doors (one hanging crooked); chipped enamel/rust patches, riveted repair plate, rag cloth, moss, three vines with leaves, grass tufts, soil drifts, fallen enamel mug and rusty lid.",
+   "aether_use": "complete interior room sets",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/interior_rooms/kitchen_enamel_ruin/kitchen_enamel_ruin_lod0.glb",
+   "lod1": "res://assets/models/generated/interior_rooms/kitchen_enamel_ruin/kitchen_enamel_ruin_lod1.glb"
+  },
+  {
+   "id": "lectern",
+   "size_m": [
+    0.602,
+    1.204,
+    0.515
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2452,
+   "tris_lod1": 1068,
+   "folder": "interior_rooms",
+   "notes": "Carved timber lectern, turned column on stepped base, slanted top with open book, ribbon bookmark, small rear candle shelf with brass candlestick",
+   "aether_use": "complete interior room sets",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/interior_rooms/lectern/lectern_lod0.glb",
+   "lod1": "res://assets/models/generated/interior_rooms/lectern/lectern_lod1.glb"
+  },
+  {
+   "id": "listening_horn",
+   "size_m": [
+    0.715,
+    0.799,
+    0.603
+   ],
+   "place": "table_top",
+   "solid": false,
+   "tris_lod0": 2652,
+   "tris_lod1": 1120,
+   "folder": "interior_rooms",
+   "notes": "Dead analog listening-horn receiver on a dovetailed timber instrument box: curved flared brass/wood horn with rolled rim, dark recessed mouth, rivets and collar bands; tooled leather throat wrap, brass socket, timber support post with brass cradle ring; 3 tuning plugs with coloured caps, rotary dial, small side crank with wooden knob, brass plaque, latches; dusty-rose coiled cloth cord with brass ferrules to a brass ear receiver cup; tray with spare plugs and folded note.",
+   "aether_use": "complete interior room sets",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/interior_rooms/listening_horn/listening_horn_lod0.glb",
+   "lod1": "res://assets/models/generated/interior_rooms/listening_horn/listening_horn_lod1.glb"
+  },
+  {
+   "id": "map_drawers",
+   "size_m": [
+    1.302,
+    0.989,
+    0.836
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 3436,
+   "tris_lod1": 1264,
+   "folder": "interior_rooms",
+   "notes": "Flat-file map cabinet, 3x4 shallow drawers, some ajar with rolled maps, brass cup pulls, paper labels, rolled maps and peeking map corner on top",
+   "aether_use": "complete interior room sets",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/interior_rooms/map_drawers/map_drawers_lod0.glb",
+   "lod1": "res://assets/models/generated/interior_rooms/map_drawers/map_drawers_lod1.glb"
+  },
+  {
+   "id": "map_table",
+   "size_m": [
+    1.55,
+    0.884,
+    1.06
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 3338,
+   "tris_lod1": 1368,
+   "folder": "interior_rooms",
+   "notes": "Timber map table with planked top, breadboard ends, turned legs (one with shim repair + brass cuff), drawer with brass pull, H-stretcher slatted shelf with rolled maps. Top: pinned large valley map with flat-facet terraced hills, faded-blue river + tributary, contour rings, trail dashes, forest triangles, ochre compass rose, wax seals, brass tacks, brass pocket compass with needle, dividers, brass weights, wooden markers, straightedge, pencil, 5 little cloth flag pins, ink pot + quill, note card with seal.",
+   "aether_use": "complete interior room sets",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/interior_rooms/map_table/map_table_lod0.glb",
+   "lod1": "res://assets/models/generated/interior_rooms/map_table/map_table_lod1.glb"
+  },
+  {
+   "id": "mill_grindstone",
+   "size_m": [
+    2.375,
+    2.641,
+    2.356
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 3336,
+   "tris_lod1": 1400,
+   "folder": "interior_rooms",
+   "target_size_m": [
+    2.4,
+    2.6,
+    2.4
+   ],
+   "material_class": "matte_wood_stone_cloth",
+   "roughness_range": [
+    0.8,
+    0.94
+   ],
+   "notes": "Two stacked millstones on a pegged timber frame with gear standard, big cog + pinion, drive crank, square hopper with grain, sloped wooden chute feeding an open flour sack, bucket, flour dust patches and a hanging mill pick.",
+   "aether_use": "complete interior room sets",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/interior_rooms/mill_grindstone/mill_grindstone_lod0.glb",
+   "lod1": "res://assets/models/generated/interior_rooms/mill_grindstone/mill_grindstone_lod1.glb"
+  },
+  {
+   "id": "net_mending_frame",
+   "size_m": [
+    1.585,
+    1.717,
+    0.604
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 3196,
+   "tris_lod1": 1346,
+   "folder": "interior_rooms",
+   "notes": "Timber A-frame net mending rack, draped faded-blue fishing net as solid cords, wooden needle, twine spool, tied floats, rope lashings",
+   "aether_use": "complete interior room sets",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/interior_rooms/net_mending_frame/net_mending_frame_lod0.glb",
+   "lod1": "res://assets/models/generated/interior_rooms/net_mending_frame/net_mending_frame_lod1.glb"
+  },
+  {
+   "id": "offering_wall",
+   "size_m": [
+    2.412,
+    2,
+    0.39
+   ],
+   "place": "wall",
+   "solid": false,
+   "tris_lod0": 3348,
+   "tris_lod1": 1344,
+   "folder": "interior_rooms",
+   "notes": "Chapel offering wall (back z=0, faces +Z): plaster-and-stone wall with three recessed arched niches, stone voussoirs/jambs, corner quoins, carved tiny blind-arch string course, trefoil plaque, stone shelves with pebbles, folded paper stars, dried flowers, brass bowl, hanging star twine; candle stubs + flames as emissive_slot (soft warm amber).",
+   "emissive_slot": true,
+   "aether_use": "complete interior room sets",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/interior_rooms/offering_wall/offering_wall_lod0.glb",
+   "lod1": "res://assets/models/generated/interior_rooms/offering_wall/offering_wall_lod1.glb"
+  },
+  {
+   "id": "orrery_salvage",
+   "size_m": [
+    1.32,
+    1.807,
+    1.244
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 3276,
+   "tris_lod1": 1372,
+   "spin_pivot": "spin_pivot",
+   "folder": "interior_rooms",
+   "notes": "Salvaged ship-parts orrery: twin timber trestle, brass armillary rings, brass sun and planets; ring assembly on spin_pivot at axis",
+   "aether_use": "complete interior room sets",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/interior_rooms/orrery_salvage/orrery_salvage_lod0.glb",
+   "lod1": "res://assets/models/generated/interior_rooms/orrery_salvage/orrery_salvage_lod1.glb"
+  },
+  {
+   "id": "paper_star_mobile",
+   "size_m": [
+    0.997,
+    1.195,
+    0.99
+   ],
+   "place": "ceiling",
+   "solid": false,
+   "tris_lod0": 2654,
+   "tris_lod1": 1012,
+   "folder": "interior_rooms",
+   "notes": "Hanging folded paper-star mobile (origin at ceiling hook y=0, hangs to y=-1.2): brass ceiling rose + iron hook static root; swinging part as sway_pivot with brass cage rods, wooden outer hoop with rose/ochre ribbon wraps and twine lashings, inner hoop + spokes, 9 large folded paper stars (cream/ochre/rose/faded-blue/sage) + smaller inner stars, string beads, ribbon streamers with tassels, paper crescent and centre-drop star.",
+   "sway_pivot": true,
+   "aether_use": "complete interior room sets",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/interior_rooms/paper_star_mobile/paper_star_mobile_lod0.glb",
+   "lod1": "res://assets/models/generated/interior_rooms/paper_star_mobile/paper_star_mobile_lod1.glb"
+  },
+  {
+   "id": "pew",
+   "size_m": [
+    2.208,
+    0.958,
+    0.54
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 3026,
+   "tris_lod1": 1080,
+   "folder": "interior_rooms",
+   "notes": "Timber chapel pew: curved scroll end panels with rosette bosses, three worn seat planks, panelled back with pierced star medallion, arched crest rail with carved bosses, padded leather kneeler on brackets, turned pegs with hanging tag, sleeper feet, dusty-rose tied cushion, sage scarf, hymn book and prayer card.",
+   "aether_use": "complete interior room sets",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/interior_rooms/pew/pew_lod0.glb",
+   "lod1": "res://assets/models/generated/interior_rooms/pew/pew_lod1.glb"
+  },
+  {
+   "id": "quench_trough",
+   "size_m": [
+    1.246,
+    0.71,
+    0.52
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2500,
+   "tris_lod1": 1198,
+   "folder": "interior_rooms",
+   "notes": "Iron-bound timber quench trough, dark water surface, resting tongs, wet band and drips, faded-blue rag, low splayed stand legs",
+   "aether_use": "complete interior room sets",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/interior_rooms/quench_trough/quench_trough_lod0.glb",
+   "lod1": "res://assets/models/generated/interior_rooms/quench_trough/quench_trough_lod1.glb"
+  },
+  {
+   "id": "sofa_sapling",
+   "size_m": [
+    2.072,
+    2.467,
+    1.04
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 3288,
+   "tris_lod1": 1184,
+   "folder": "interior_rooms",
+   "notes": "Overgrown Downtown flat: old sagging dusty-rose sofa on worn feet (brick/shim), rolled arms (right arm torn with batten + batting + hanging flap), panelled back with 3 plump cushions (middle ripped, sage patch + stitches), sagging seat (left cushion intact, right broken with jagged gap, torn flaps, exposed slats and popped coil spring), sage throw; birch sapling growing up through the broken seat with S-curved trunk, bark lenticels, root flare, branches/twigs and leaf sprays; fallen plaster chunks/slab, rubble, moss blobs and trailing vine.",
+   "aether_use": "complete interior room sets",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/interior_rooms/sofa_sapling/sofa_sapling_lod0.glb",
+   "lod1": "res://assets/models/generated/interior_rooms/sofa_sapling/sofa_sapling_lod1.glb"
+  },
+  {
+   "id": "spinning_wheel",
+   "size_m": [
+    0.863,
+    1.093,
+    0.49
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 3318,
+   "tris_lod1": 1304,
+   "folder": "interior_rooms",
+   "spin_pivot": "spin_pivot",
+   "target_size_m": [
+    0.9,
+    1.1,
+    0.5
+   ],
+   "material_class": "matte_wood_stone_cloth",
+   "roughness_range": [
+    0.8,
+    0.94
+   ],
+   "notes": "Wooden spinning wheel with separate spin_pivot wheel (origin at axle, 8 spokes, iron hub collar, crank peg), drive band, treadle + pitman rod, two maidens with spindle/whorl/bobbin yarn/flyer, and a leaning distaff with tied wool roving.",
+   "aether_use": "complete interior room sets",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/interior_rooms/spinning_wheel/spinning_wheel_lod0.glb",
+   "lod1": "res://assets/models/generated/interior_rooms/spinning_wheel/spinning_wheel_lod1.glb"
+  },
+  {
+   "id": "spotting_scope",
+   "size_m": [
+    0.832,
+    1.594,
+    1.123
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 3206,
+   "tris_lod1": 1154,
+   "folder": "interior_rooms",
+   "notes": "Dead analog brass spotting scope on timber tripod (10 deg up-tilt toward -Z): long two-step brass tube with flared hood and rolled rim, recessed dark lens, eyepiece, focus/elevation/azimuth knurled knobs, tooled leather band with stitching + hanging strap + lens cap, brass yoke/trunnion, spreader hub, braced legs with brass ferrules and iron foot pads, worn leather carry case with buckles/handle/tag at the foot, rolled cleaning cloth, shim stone.",
+   "aether_use": "complete interior room sets",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/interior_rooms/spotting_scope/spotting_scope_lod0.glb",
+   "lod1": "res://assets/models/generated/interior_rooms/spotting_scope/spotting_scope_lod1.glb"
+  },
+  {
+   "id": "stage_small",
+   "size_m": [
+    2.608,
+    0.309,
+    1.841
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 3388,
+   "tris_lod1": 1258,
+   "folder": "interior_rooms",
+   "target_size_m": [
+    2.6,
+    0.3,
+    1.8
+   ],
+   "material_class": "matte_wood_stone_cloth",
+   "roughness_range": [
+    0.8,
+    0.94
+   ],
+   "notes": "Low plank performance dais (0.3 m tall) with pegged joists, dark nosing and plinth rail with ochre line, brass corner-post bosses, rod-hung fuller dusty-rose swag valance with deeper scallops, ochre braid, bound hem, double tassels and a crooked tacked paper playbill; on deck a chunky three-leg carved footstool with folded linen pad and rose tie, unlit brass ship-glass candle lantern, larger sage tufted hassock with ochre tassels, crossed wooden clappers, coiled pale hemp rope and scuffed planks.",
+   "aether_use": "complete interior room sets",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/interior_rooms/stage_small/stage_small_lod0.glb",
+   "lod1": "res://assets/models/generated/interior_rooms/stage_small/stage_small_lod1.glb"
+  },
+  {
+   "id": "tavern_bar",
+   "size_m": [
+    3.175,
+    1.161,
+    0.815
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 3394,
+   "tris_lod1": 1334,
+   "folder": "interior_rooms",
+   "target_size_m": [
+    3.2,
+    1.15,
+    0.8
+   ],
+   "material_class": "matte_wood_stone_cloth",
+   "roughness_range": [
+    0.8,
+    0.94
+   ],
+   "notes": "Long plank-fronted timber tavern bar with brass foot rail and lip rail, carved diamond medallions and end bosses, planked counter top with clay/wooden/pewter tankards, wooden bowl + spoon, small banded cask with brass tap, bell and draped linen cloth; bartender-side shelves with corked bottles and stacked mugs.",
+   "aether_use": "complete interior room sets",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/interior_rooms/tavern_bar/tavern_bar_lod0.glb",
+   "lod1": "res://assets/models/generated/interior_rooms/tavern_bar/tavern_bar_lod1.glb"
+  },
+  {
+   "id": "yarn_wall",
+   "size_m": [
+    1.8,
+    1.8,
+    0.301
+   ],
+   "place": "wall",
+   "solid": false,
+   "tris_lod0": 3422,
+   "tris_lod1": 1290,
+   "folder": "interior_rooms",
+   "target_size_m": [
+    1.8,
+    1.8,
+    0.3
+   ],
+   "material_class": "matte_wood_stone_cloth",
+   "roughness_range": [
+    0.8,
+    0.94
+   ],
+   "notes": "Wall-mounted timber yarn rack (back z=0, faces +Z): framed plank backboard with 11 crooked wooden pegs holding muted wool hanks (sage, ochre, dusty rose, faded blue, cream, rust) with loose strands, plus a small bracketed shelf with woven basket, yarn balls and knitting needles.",
+   "aether_use": "complete interior room sets",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/interior_rooms/yarn_wall/yarn_wall_lod0.glb",
+   "lod1": "res://assets/models/generated/interior_rooms/yarn_wall/yarn_wall_lod1.glb"
+  },
+  {
+   "id": "lamp_thruster_ring",
+   "size_m": [
+    0.708,
+    0.901,
+    0.7
+   ],
+   "place": "ceiling",
+   "solid": false,
+   "tris_lod0": 2000,
+   "tris_lod1": 844,
+   "folder": "wonder_home",
+   "notes": "Hanging lamp made from a salvaged ship thruster ring: origin at the ceiling hook (y=0), hangs to y=-0.90. Brass/iron ceiling rose, 6-link chain, forged yoke + crossbar, painted thruster duct ring (outer dia 0.70) with inner nozzle lip, 4 gusset fins, 8 hex bolts, hull patch plate, brass valve stub; faceted warm paper/glass lantern globe in the centre is the emissive_slot node; three dangling small bolts on curved wires (longest ends at y=-0.90).",
+   "emissive_slot": true,
+   "aether_use": "hero home and trophy-room props",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/wonder_home/lamp_thruster_ring/lamp_thruster_ring_lod0.glb",
+   "lod1": "res://assets/models/generated/wonder_home/lamp_thruster_ring/lamp_thruster_ring_lod1.glb"
+  },
+  {
+   "id": "moth_lantern",
+   "size_m": [
+    0.355,
+    0.5,
+    0.349
+   ],
+   "place": "ceiling",
+   "solid": false,
+   "tris_lod0": 1608,
+   "tris_lod1": 594,
+   "folder": "wonder_home",
+   "notes": "Hanging paper moth lantern: origin at hook (y=0), hangs to y=-0.50; wings span 0.35 x 0.35 in the XZ plane (head at -Z). Brass ceiling cup + hook + wire + glass bead; faceted glowing paper body core along Z is emissive_slot (warm cream-amber with paper wire hoops); paper head, eyes, feathery antennae; folded paper forewings + hindwings (closed thick panels, 2 folds per wing) with painted eye-spots, pale hindwing tips, brass root hinge pins and a lapped paper mend with twine stitches on the left wing; tassel tail (cord, brass bead, rose collar, 6 splayed strands to y=-0.50).",
+   "emissive_slot": true,
+   "aether_use": "hero home and trophy-room props",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/wonder_home/moth_lantern/moth_lantern_lod0.glb",
+   "lod1": "res://assets/models/generated/wonder_home/moth_lantern/moth_lantern_lod1.glb"
+  },
+  {
+   "id": "seed_jar_glow",
+   "size_m": [
+    0.256,
+    0.36,
+    0.259
+   ],
+   "place": "table_top",
+   "solid": false,
+   "tris_lod0": 1488,
+   "tris_lod1": 814,
+   "folder": "wonder_home",
+   "notes": "Salvaged faceted glass jar (opaque glass per contract): glass base cup + shoulder/neck, broken-out mid glass replaced by a 4-rib brass wire cage with brass + twine hoops so the softly glowing seed pod core shows (emissive_slot node = warm amber/cream pod + seam + two glow seeds + sage sprout). Cork stopper with twine wrap/bow, neck coils, hanging label tag with painted sprout mark, homespun charm (wooden bead + dried paper rose) on twine.",
+   "emissive_slot": true,
+   "aether_use": "hero home and trophy-room props",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/wonder_home/seed_jar_glow/seed_jar_glow_lod0.glb",
+   "lod1": "res://assets/models/generated/wonder_home/seed_jar_glow/seed_jar_glow_lod1.glb"
+  },
+  {
+   "id": "sensor_dome_flowers",
+   "size_m": [
+    0.39,
+    0.5,
+    0.405
+   ],
+   "place": "table_top",
+   "solid": false,
+   "tris_lod0": 1908,
+   "tris_lod1": 780,
+   "folder": "wonder_home",
+   "notes": "Old sensor dome turned terrarium: stepped brass instrument base with mounting lugs, rivets, salvaged knob + dial, soil/moss bed; 8 brass wire dome ribs + hoop + finial cap (0.50 tall); faceted opaque celadon glass panels on 5 of 8 sectors with 3 front sectors open (and one cracked shard) showing dried blooms (rose, ochre daisy, cream bud), seed-pod twig, sage leaves and dry grass; tiny twine-tied label tag with painted mark.",
+   "aether_use": "hero home and trophy-room props",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/wonder_home/sensor_dome_flowers/sensor_dome_flowers_lod0.glb",
+   "lod1": "res://assets/models/generated/wonder_home/sensor_dome_flowers/sensor_dome_flowers_lod1.glb"
+  },
+  {
+   "id": "window_ship_glass",
+   "size_m": [
+    0.9,
+    1.1,
+    0.102
+   ],
+   "place": "wall",
+   "solid": false,
+   "tris_lod0": 1340,
+   "tris_lod1": 628,
+   "folder": "wonder_home",
+   "notes": "Salvaged ship-window (fits liner_wall_window_2m opening 0.9x1.1; wall piece, back at z=0 facing +Z): painted ship-steel frame with corner blocks, brass corner gussets, 16 hand rivets (one brass replacement), weathered dark gasket + tarred rope bead, sill ledge, brass dog-latch, leaded cross mullion, tiny taped corner repair + hairline crack, paper tag. Glowing pane is the emissive_slot node (faceted leaded panes, soft pale cream-blue).",
+   "emissive_slot": true,
+   "aether_use": "hero home and trophy-room props",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/wonder_home/window_ship_glass/window_ship_glass_lod0.glb",
+   "lod1": "res://assets/models/generated/wonder_home/window_ship_glass/window_ship_glass_lod1.glb"
+  },
+  {
+   "id": "bird_table",
+   "size_m": [
+    0.614,
+    1.515,
+    0.594
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2564,
+   "tris_lod1": 932,
+   "folder": "yard_street",
+   "notes": "Post bird table on stone base with gabled roof, seed tray, brace, two perched birds",
+   "aether_use": "settlement, farm and market dressing",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/yard_street/bird_table/bird_table_lod0.glb",
+   "lod1": "res://assets/models/generated/yard_street/bird_table/bird_table_lod1.glb"
+  },
+  {
+   "id": "bottle_tree",
+   "size_m": [
+    1.4,
+    2.4,
+    1.4
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2768,
+   "tris_lod1": 1128,
+   "folder": "yard_street",
+   "notes": "authored LOD1; palette sat<=0.58; LOD1 size 1.40x2.37x1.40",
+   "aether_use": "settlement, farm and market dressing",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/yard_street/bottle_tree/bottle_tree_lod0.glb",
+   "lod1": "res://assets/models/generated/yard_street/bottle_tree/bottle_tree_lod1.glb"
+  },
+  {
+   "id": "chopping_block",
+   "size_m": [
+    0.697,
+    0.905,
+    0.702
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 1020,
+   "tris_lod1": 490,
+   "folder": "yard_street",
+   "notes": "Thick round chopping stump on wooden base, embedded axe, split log, scattered wood chips",
+   "aether_use": "settlement, farm and market dressing",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/yard_street/chopping_block/chopping_block_lod0.glb",
+   "lod1": "res://assets/models/generated/yard_street/chopping_block/chopping_block_lod1.glb"
+  },
+  {
+   "id": "cold_frame",
+   "size_m": [
+    1.435,
+    0.515,
+    0.896
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2134,
+   "tris_lod1": 1060,
+   "folder": "yard_street",
+   "notes": "Low timber cold frame, tilted glazed lid with panes and patch, seedling rows, brick/stone weights",
+   "aether_use": "settlement, farm and market dressing",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/yard_street/cold_frame/cold_frame_lod0.glb",
+   "lod1": "res://assets/models/generated/yard_street/cold_frame/cold_frame_lod1.glb"
+  },
+  {
+   "id": "compost_heap",
+   "size_m": [
+    1.377,
+    0.784,
+    1.221
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2070,
+   "tris_lod1": 822,
+   "folder": "yard_street",
+   "notes": "Layered compost mound with stakes, retaining boards, spade, pitchfork, veg scraps, leaves, scrap sack",
+   "aether_use": "settlement, farm and market dressing",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/yard_street/compost_heap/compost_heap_lod0.glb",
+   "lod1": "res://assets/models/generated/yard_street/compost_heap/compost_heap_lod1.glb"
+  },
+  {
+   "id": "crop_beans",
+   "size_m": [
+    2,
+    1.9,
+    0.7
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 1760,
+   "tris_lod1": 776,
+   "folder": "yard_street",
+   "aether_use": "settlement, farm and market dressing",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/yard_street/crop_beans/crop_beans_lod0.glb",
+   "lod1": "res://assets/models/generated/yard_street/crop_beans/crop_beans_lod1.glb"
+  },
+  {
+   "id": "crop_cabbage",
+   "size_m": [
+    2,
+    0.341,
+    0.581
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 2076,
+   "tris_lod1": 772,
+   "folder": "yard_street",
+   "notes": "Row of 6 cabbages in tilled soil strip, periodic along X (tiles flush)",
+   "aether_use": "settlement, farm and market dressing",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/yard_street/crop_cabbage/crop_cabbage_lod0.glb",
+   "lod1": "res://assets/models/generated/yard_street/crop_cabbage/crop_cabbage_lod1.glb"
+  },
+  {
+   "id": "crop_squash",
+   "size_m": [
+    2,
+    0.5,
+    1
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 1752,
+   "tris_lod1": 706,
+   "folder": "yard_street",
+   "aether_use": "settlement, farm and market dressing",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/yard_street/crop_squash/crop_squash_lod0.glb",
+   "lod1": "res://assets/models/generated/yard_street/crop_squash/crop_squash_lod1.glb"
+  },
+  {
+   "id": "crop_wheat",
+   "size_m": [
+    2,
+    1.1,
+    0.8
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 1764,
+   "tris_lod1": 852,
+   "folder": "yard_street",
+   "aether_use": "settlement, farm and market dressing",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/yard_street/crop_wheat/crop_wheat_lod0.glb",
+   "lod1": "res://assets/models/generated/yard_street/crop_wheat/crop_wheat_lod1.glb"
+  },
+  {
+   "id": "dog_kennel",
+   "size_m": [
+    0.918,
+    0.948,
+    1.144
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2190,
+   "tris_lod1": 786,
+   "folder": "yard_street",
+   "notes": "Plank kennel with pitched roof, arched entrance, blank name plaque, chain hook, bowl, sleeping dog snout",
+   "aether_use": "settlement, farm and market dressing",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/yard_street/dog_kennel/dog_kennel_lod0.glb",
+   "lod1": "res://assets/models/generated/yard_street/dog_kennel/dog_kennel_lod1.glb"
+  },
+  {
+   "id": "festival_garland",
+   "size_m": [
+    5.002,
+    0.902,
+    0.197
+   ],
+   "place": "wall",
+   "solid": false,
+   "tris_lod0": 2964,
+   "tris_lod1": 1288,
+   "sway_pivot": true,
+   "folder": "yard_street",
+   "notes": "Wall garland across X (centered at 0), back at z=0 facing +Z, origin at mount rail height y=0 hanging toward -Y. Two iron wall brackets; sway_pivot node (rope + 6 folded paper lanterns + cloth ribbons + brass bells) has origin at top-left bracket hook apex [-2.435, 0, 0.105].",
+   "aether_use": "settlement, farm and market dressing",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/yard_street/festival_garland/festival_garland_lod0.glb",
+   "lod1": "res://assets/models/generated/yard_street/festival_garland/festival_garland_lod1.glb"
+  },
+  {
+   "id": "fish_trap",
+   "size_m": [
+    0.6,
+    0.5,
+    1.2
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 1698,
+   "tris_lod1": 750,
+   "folder": "yard_street",
+   "notes": "authored LOD1; palette sat<=0.51; LOD1 size 0.60x0.49x1.20",
+   "aether_use": "settlement, farm and market dressing",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/yard_street/fish_trap/fish_trap_lod0.glb",
+   "lod1": "res://assets/models/generated/yard_street/fish_trap/fish_trap_lod1.glb"
+  },
+  {
+   "id": "flower_cart",
+   "size_m": [
+    1.837,
+    1.462,
+    0.879
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2994,
+   "tris_lod1": 1628,
+   "folder": "yard_street",
+   "notes": "Wooden market flower cart: two spoked wheels, handles toward -Z, tiered trays of clay pots with poppies/daisies/lavender/sunflowers, blue tin watering can with brass fittings, painted daisy emblem on front board, iron straps front and back.",
+   "aether_use": "settlement, farm and market dressing",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/yard_street/flower_cart/flower_cart_lod0.glb",
+   "lod1": "res://assets/models/generated/yard_street/flower_cart/flower_cart_lod1.glb"
+  },
+  {
+   "id": "fruit_crates",
+   "size_m": [
+    1.2,
+    0.6,
+    0.6
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2070,
+   "tris_lod1": 758,
+   "folder": "yard_street",
+   "aether_use": "settlement, farm and market dressing",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/yard_street/fruit_crates/fruit_crates_lod0.glb",
+   "lod1": "res://assets/models/generated/yard_street/fruit_crates/fruit_crates_lod1.glb"
+  },
+  {
+   "id": "jetty_ladder",
+   "size_m": [
+    0.6,
+    2,
+    0.2
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 1316,
+   "tris_lod1": 642,
+   "folder": "yard_street",
+   "notes": "authored LOD1; palette sat<=0.44; LOD1 size 0.60x2.00x0.19",
+   "aether_use": "settlement, farm and market dressing",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/yard_street/jetty_ladder/jetty_ladder_lod0.glb",
+   "lod1": "res://assets/models/generated/yard_street/jetty_ladder/jetty_ladder_lod1.glb"
+  },
+  {
+   "id": "kite_string",
+   "size_m": [
+    1,
+    1.4,
+    0.3
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 958,
+   "tris_lod1": 420,
+   "sway_pivot": true,
+   "folder": "yard_street",
+   "notes": "authored LOD1; palette sat<=0.61; LOD1 size 0.99x1.40x0.27",
+   "aether_use": "settlement, farm and market dressing",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/yard_street/kite_string/kite_string_lod0.glb",
+   "lod1": "res://assets/models/generated/yard_street/kite_string/kite_string_lod1.glb"
+  },
+  {
+   "id": "moss_lamp",
+   "size_m": [
+    0.4,
+    0.6,
+    0.4
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 1236,
+   "tris_lod1": 458,
+   "emissive_slot": true,
+   "folder": "yard_street",
+   "notes": "authored LOD1; palette sat<=0.44; LOD1 size 0.38x0.60x0.41",
+   "aether_use": "settlement, farm and market dressing",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/yard_street/moss_lamp/moss_lamp_lod0.glb",
+   "lod1": "res://assets/models/generated/yard_street/moss_lamp/moss_lamp_lod1.glb"
+  },
+  {
+   "id": "orchard_ladder",
+   "size_m": [
+    0.6,
+    2.6,
+    0.9
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 1482,
+   "tris_lod1": 570,
+   "folder": "yard_street",
+   "aether_use": "settlement, farm and market dressing",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/yard_street/orchard_ladder/orchard_ladder_lod0.glb",
+   "lod1": "res://assets/models/generated/yard_street/orchard_ladder/orchard_ladder_lod1.glb"
+  },
+  {
+   "id": "painted_stones",
+   "size_m": [
+    0.8,
+    0.2,
+    0.6
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 1444,
+   "tris_lod1": 844,
+   "folder": "yard_street",
+   "notes": "authored LOD1; palette sat<=0.58; LOD1 size 0.80x0.20x0.59",
+   "aether_use": "settlement, farm and market dressing",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/yard_street/painted_stones/painted_stones_lod0.glb",
+   "lod1": "res://assets/models/generated/yard_street/painted_stones/painted_stones_lod1.glb"
+  },
+  {
+   "id": "plough",
+   "size_m": [
+    0.8,
+    1,
+    1.9
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 1452,
+   "tris_lod1": 596,
+   "folder": "yard_street",
+   "aether_use": "settlement, farm and market dressing",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/yard_street/plough/plough_lod0.glb",
+   "lod1": "res://assets/models/generated/yard_street/plough/plough_lod1.glb"
+  },
+  {
+   "id": "rabbit_hutch",
+   "size_m": [
+    1.401,
+    1.008,
+    0.705
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2172,
+   "tris_lod1": 1036,
+   "folder": "yard_street",
+   "notes": "Slatted timber hutch, wire-mesh door front, hay, ramp, clay dish, grey rabbit visible",
+   "aether_use": "settlement, farm and market dressing",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/yard_street/rabbit_hutch/rabbit_hutch_lod0.glb",
+   "lod1": "res://assets/models/generated/yard_street/rabbit_hutch/rabbit_hutch_lod1.glb"
+  },
+  {
+   "id": "raft_moored",
+   "size_m": [
+    2.2,
+    0.4,
+    3
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 1708,
+   "tris_lod1": 654,
+   "folder": "yard_street",
+   "notes": "authored LOD1; palette sat<=0.58; LOD1 size 2.20x0.40x3.00",
+   "aether_use": "settlement, farm and market dressing",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/yard_street/raft_moored/raft_moored_lod0.glb",
+   "lod1": "res://assets/models/generated/yard_street/raft_moored/raft_moored_lod1.glb"
+  },
+  {
+   "id": "rain_barrel",
+   "size_m": [
+    0.696,
+    1.005,
+    0.688
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 1934,
+   "tris_lod1": 766,
+   "folder": "yard_street",
+   "notes": "Staved oak barrel with iron hoops, flat water surface, half-open plank lid, wooden spout and cup, moss",
+   "aether_use": "settlement, farm and market dressing",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/yard_street/rain_barrel/rain_barrel_lod0.glb",
+   "lod1": "res://assets/models/generated/yard_street/rain_barrel/rain_barrel_lod1.glb"
+  },
+  {
+   "id": "sheaf_row",
+   "size_m": [
+    2.348,
+    1.18,
+    0.819
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 2532,
+   "tris_lod1": 1152,
+   "folder": "yard_street",
+   "notes": "Four tied wheat sheaves standing in a row, twine, golden grain heads, fallen stalks and grain",
+   "aether_use": "settlement, farm and market dressing",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/yard_street/sheaf_row/sheaf_row_lod0.glb",
+   "lod1": "res://assets/models/generated/yard_street/sheaf_row/sheaf_row_lod1.glb"
+  },
+  {
+   "id": "shop_sign_bakery",
+   "size_m": [
+    0.8,
+    0.8,
+    0.1
+   ],
+   "place": "wall",
+   "solid": false,
+   "tris_lod0": 978,
+   "tris_lod1": 382,
+   "folder": "yard_street",
+   "aether_use": "settlement, farm and market dressing",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/yard_street/shop_sign_bakery/shop_sign_bakery_lod0.glb",
+   "lod1": "res://assets/models/generated/yard_street/shop_sign_bakery/shop_sign_bakery_lod1.glb"
+  },
+  {
+   "id": "shop_sign_books",
+   "size_m": [
+    0.8,
+    0.796,
+    0.101
+   ],
+   "place": "wall",
+   "solid": false,
+   "tris_lod0": 988,
+   "tris_lod1": 476,
+   "folder": "yard_street",
+   "notes": "Wall shop sign: back at z=0 facing +Z, bracket arm on the left, iron bracket + chains, raised painted pictogram (no letters), board hangs y 0.10-0.62.",
+   "aether_use": "settlement, farm and market dressing",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/yard_street/shop_sign_books/shop_sign_books_lod0.glb",
+   "lod1": "res://assets/models/generated/yard_street/shop_sign_books/shop_sign_books_lod1.glb"
+  },
+  {
+   "id": "shop_sign_fisher",
+   "size_m": [
+    0.79,
+    0.796,
+    0.099
+   ],
+   "place": "wall",
+   "solid": false,
+   "tris_lod0": 994,
+   "tris_lod1": 464,
+   "folder": "yard_street",
+   "notes": "Wall shop sign: back at z=0 facing +Z, bracket arm on the left, iron bracket + chains, raised painted pictogram (no letters), board hangs y 0.10-0.62.",
+   "aether_use": "settlement, farm and market dressing",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/yard_street/shop_sign_fisher/shop_sign_fisher_lod0.glb",
+   "lod1": "res://assets/models/generated/yard_street/shop_sign_fisher/shop_sign_fisher_lod1.glb"
+  },
+  {
+   "id": "shop_sign_general",
+   "size_m": [
+    0.8,
+    0.796,
+    0.097
+   ],
+   "place": "wall",
+   "solid": false,
+   "tris_lod0": 1080,
+   "tris_lod1": 616,
+   "folder": "yard_street",
+   "notes": "Wall shop sign: back at z=0 facing +Z, bracket arm on the left, iron bracket + chains, raised painted pictogram (no letters), board hangs y 0.10-0.62.",
+   "aether_use": "settlement, farm and market dressing",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/yard_street/shop_sign_general/shop_sign_general_lod0.glb",
+   "lod1": "res://assets/models/generated/yard_street/shop_sign_general/shop_sign_general_lod1.glb"
+  },
+  {
+   "id": "shop_sign_healer",
+   "size_m": [
+    0.795,
+    0.796,
+    0.097
+   ],
+   "place": "wall",
+   "solid": false,
+   "tris_lod0": 980,
+   "tris_lod1": 540,
+   "folder": "yard_street",
+   "notes": "Wall shop sign: back at z=0 facing +Z, bracket arm on the left, iron bracket + chains, raised painted pictogram (no letters), board hangs y 0.10-0.62.",
+   "aether_use": "settlement, farm and market dressing",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/yard_street/shop_sign_healer/shop_sign_healer_lod0.glb",
+   "lod1": "res://assets/models/generated/yard_street/shop_sign_healer/shop_sign_healer_lod1.glb"
+  },
+  {
+   "id": "shop_sign_smith",
+   "size_m": [
+    0.8,
+    0.8,
+    0.1
+   ],
+   "place": "wall",
+   "solid": false,
+   "tris_lod0": 870,
+   "tris_lod1": 364,
+   "folder": "yard_street",
+   "aether_use": "settlement, farm and market dressing",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/yard_street/shop_sign_smith/shop_sign_smith_lod0.glb",
+   "lod1": "res://assets/models/generated/yard_street/shop_sign_smith/shop_sign_smith_lod1.glb"
+  },
+  {
+   "id": "shop_sign_tavern",
+   "size_m": [
+    0.8,
+    0.8,
+    0.1
+   ],
+   "place": "wall",
+   "solid": false,
+   "tris_lod0": 1014,
+   "tris_lod1": 400,
+   "folder": "yard_street",
+   "aether_use": "settlement, farm and market dressing",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/yard_street/shop_sign_tavern/shop_sign_tavern_lod0.glb",
+   "lod1": "res://assets/models/generated/yard_street/shop_sign_tavern/shop_sign_tavern_lod1.glb"
+  },
+  {
+   "id": "shop_sign_weaver",
+   "size_m": [
+    0.79,
+    0.796,
+    0.1
+   ],
+   "place": "wall",
+   "solid": false,
+   "tris_lod0": 932,
+   "tris_lod1": 480,
+   "folder": "yard_street",
+   "notes": "Wall shop sign: back at z=0 facing +Z, bracket arm on the left, iron bracket + chains, raised painted pictogram (no letters), board hangs y 0.10-0.62.",
+   "aether_use": "settlement, farm and market dressing",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/yard_street/shop_sign_weaver/shop_sign_weaver_lod0.glb",
+   "lod1": "res://assets/models/generated/yard_street/shop_sign_weaver/shop_sign_weaver_lod1.glb"
+  },
+  {
+   "id": "shrine_niche",
+   "size_m": [
+    0.892,
+    1.714,
+    0.61
+   ],
+   "place": "wall",
+   "solid": false,
+   "tris_lod0": 2256,
+   "tris_lod1": 844,
+   "emissive_slot": true,
+   "folder": "yard_street",
+   "notes": "Wayside wall shrine: back at z=0 facing +Z; stone plinth, timber posts, carved stone arch, gabled shingle roof, clay bowl with pebbles/dried flowers, blank carved plaque; candle flame is the emissive_slot node (origin at candle base [0.105, 0.667, 0.22]).",
+   "aether_use": "settlement, farm and market dressing",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/yard_street/shrine_niche/shrine_niche_lod0.glb",
+   "lod1": "res://assets/models/generated/yard_street/shrine_niche/shrine_niche_lod1.glb"
+  },
+  {
+   "id": "sluice_gate",
+   "size_m": [
+    1.4,
+    1.3,
+    0.4
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2062,
+   "tris_lod1": 748,
+   "folder": "yard_street",
+   "aether_use": "settlement, farm and market dressing",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/yard_street/sluice_gate/sluice_gate_lod0.glb",
+   "lod1": "res://assets/models/generated/yard_street/sluice_gate/sluice_gate_lod1.glb"
+  },
+  {
+   "id": "street_game_table",
+   "size_m": [
+    0.997,
+    0.793,
+    0.994
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 1756,
+   "tris_lod1": 652,
+   "folder": "yard_street",
+   "notes": "Plank table + two diagonal three-legged stools, carved grid board with sage/rose pegs, two dice, clay mug with tea on front-right, striped rose/sage/cream scarf draped over the free front-left corner.",
+   "aether_use": "settlement, farm and market dressing",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/yard_street/street_game_table/street_game_table_lod0.glb",
+   "lod1": "res://assets/models/generated/yard_street/street_game_table/street_game_table_lod1.glb"
+  },
+  {
+   "id": "tiny_root_door",
+   "size_m": [
+    0.5,
+    0.6,
+    0.2
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 1486,
+   "tris_lod1": 544,
+   "folder": "yard_street",
+   "notes": "authored LOD1; palette sat<=0.61; LOD1 size 0.49x0.60x0.20",
+   "aether_use": "settlement, farm and market dressing",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/yard_street/tiny_root_door/tiny_root_door_lod0.glb",
+   "lod1": "res://assets/models/generated/yard_street/tiny_root_door/tiny_root_door_lod1.glb"
+  },
+  {
+   "id": "washing_stones",
+   "size_m": [
+    1.8,
+    0.4,
+    1.2
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 1794,
+   "tris_lod1": 664,
+   "folder": "yard_street",
+   "notes": "authored LOD1; palette sat<=0.56; LOD1 size 1.82x0.39x1.20",
+   "aether_use": "settlement, farm and market dressing",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/yard_street/washing_stones/washing_stones_lod0.glb",
+   "lod1": "res://assets/models/generated/yard_street/washing_stones/washing_stones_lod1.glb"
+  },
+  {
+   "id": "water_lily_lantern",
+   "size_m": [
+    0.5,
+    0.3,
+    0.5
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 1542,
+   "tris_lod1": 560,
+   "emissive_slot": true,
+   "folder": "yard_street",
+   "notes": "authored LOD1; palette sat<=0.61; LOD1 size 0.50x0.30x0.51",
+   "aether_use": "settlement, farm and market dressing",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/yard_street/water_lily_lantern/water_lily_lantern_lod0.glb",
+   "lod1": "res://assets/models/generated/yard_street/water_lily_lantern/water_lily_lantern_lod1.glb"
+  },
+  {
+   "id": "water_pump",
+   "size_m": [
+    0.597,
+    1.394,
+    0.802
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 1880,
+   "tris_lod1": 702,
+   "folder": "yard_street",
+   "notes": "Cast-iron column hand pump on wet dark stone base with moss: curved spout toward -Z, hand lever + wood grip toward +Z, stave bucket with water under the spout, brass plaque.",
+   "aether_use": "settlement, farm and market dressing",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/yard_street/water_pump/water_pump_lod0.glb",
+   "lod1": "res://assets/models/generated/yard_street/water_pump/water_pump_lod1.glb"
+  },
+  {
+   "id": "wheelbarrow",
+   "size_m": [
+    0.718,
+    0.73,
+    1.495
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2138,
+   "tris_lod1": 944,
+   "folder": "yard_street",
+   "notes": "Wooden wheelbarrow with spoked wheel, wrapped handles, legs, loaded with soil and veg sacks",
+   "aether_use": "settlement, farm and market dressing",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/yard_street/wheelbarrow/wheelbarrow_lod0.glb",
+   "lod1": "res://assets/models/generated/yard_street/wheelbarrow/wheelbarrow_lod1.glb"
+  },
+  {
+   "id": "bee",
+   "size_m": [
+    0.05,
+    0.04,
+    0.06
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 252,
+   "tris_lod1": 0,
+   "folder": "small_creatures",
+   "material_class": "matte_feather_fur_chitin_scales",
+   "roughness_range": [
+    0.78,
+    0.94
+   ],
+   "target_size_m": [
+    0.05,
+    0.04,
+    0.06
+   ],
+   "notes": "Tiny chubby bee: amber/umber striped abdomen, fuzzy amber thorax, dark eyes, pale swept-back wings, antennae, six tiny legs, stinger.",
+   "aether_use": "ambient village and shoreline life",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/small_creatures/bee/bee_lod0.glb",
+   "lod1": "res://assets/models/generated/small_creatures/bee/bee_lod1.glb"
+  },
+  {
+   "id": "butterfly",
+   "size_m": [
+    0.1,
+    0.02,
+    0.08
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 268,
+   "tris_lod1": 0,
+   "folder": "small_creatures",
+   "material_class": "matte_feather_fur_chitin_scales",
+   "roughness_range": [
+    0.78,
+    0.94
+   ],
+   "target_size_m": [
+    0.1,
+    0.02,
+    0.08
+   ],
+   "notes": "Butterfly with separate wing_l / wing_r child nodes pivoted at the body hinge: cream inner wing cells, ochre mid band, dusty-blue outer wing, dark edges, umber body and antennae.",
+   "child_nodes": [
+    "wing_l",
+    "wing_r"
+   ],
+   "aether_use": "ambient village and shoreline life",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/small_creatures/butterfly/butterfly_lod0.glb",
+   "lod1": "res://assets/models/generated/small_creatures/butterfly/butterfly_lod1.glb"
+  },
+  {
+   "id": "cat_asleep",
+   "size_m": [
+    0.4,
+    0.15,
+    0.35
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 334,
+   "tris_lod1": 0,
+   "folder": "small_creatures",
+   "material_class": "matte_feather_fur_chitin_scales",
+   "roughness_range": [
+    0.78,
+    0.94
+   ],
+   "target_size_m": [
+    0.4,
+    0.15,
+    0.35
+   ],
+   "notes": "Curled grey tabby asleep: rounded loaf body with cream underside, chin resting on tucked cream paws, closed eye slits, ears relaxed, tail wrapped around flank and over the nose.",
+   "aether_use": "ambient village and shoreline life",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/small_creatures/cat_asleep/cat_asleep_lod0.glb",
+   "lod1": "res://assets/models/generated/small_creatures/cat_asleep/cat_asleep_lod1.glb"
+  },
+  {
+   "id": "cat_sitting",
+   "size_m": [
+    0.2,
+    0.4,
+    0.35
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 456,
+   "tris_lod1": 0,
+   "folder": "small_creatures",
+   "material_class": "matte_feather_fur_chitin_scales",
+   "roughness_range": [
+    0.78,
+    0.94
+   ],
+   "target_size_m": [
+    0.2,
+    0.4,
+    0.35
+   ],
+   "notes": "Ginger tabby sitting upright with cream chest/paws, pink inner ears, dark eyes, rose nose, whisker hints, tail curling around the side to the front paws.",
+   "aether_use": "ambient village and shoreline life",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/small_creatures/cat_sitting/cat_sitting_lod0.glb",
+   "lod1": "res://assets/models/generated/small_creatures/cat_sitting/cat_sitting_lod1.glb"
+  },
+  {
+   "id": "duck",
+   "size_m": [
+    0.25,
+    0.35,
+    0.4
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 456,
+   "tris_lod1": 0,
+   "folder": "small_creatures",
+   "material_class": "matte_feather_fur_chitin_scales",
+   "roughness_range": [
+    0.78,
+    0.94
+   ],
+   "target_size_m": [
+    0.25,
+    0.35,
+    0.4
+   ],
+   "notes": "Standing mallard drake: green-grey head with cream collar ring, ochre bill, chestnut breast, grey folded wings with dusty-blue speculum, upturned tail, webbed feet.",
+   "aether_use": "ambient village and shoreline life",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/small_creatures/duck/duck_lod0.glb",
+   "lod1": "res://assets/models/generated/small_creatures/duck/duck_lod1.glb"
+  },
+  {
+   "id": "ducklings",
+   "size_m": [
+    0.5,
+    0.12,
+    0.3
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 592,
+   "tris_lod1": 0,
+   "folder": "small_creatures",
+   "material_class": "matte_feather_fur_chitin_scales",
+   "roughness_range": [
+    0.78,
+    0.94
+   ],
+   "target_size_m": [
+    0.5,
+    0.12,
+    0.3
+   ],
+   "notes": "Group of four fluffy ducklings: golden and warm brown tones, perky upturned tails, rounded heads with flat ochre bills and tiny webbed feet, painted flank wing facets, varied yaw/pose flocking together.",
+   "aether_use": "ambient village and shoreline life",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/small_creatures/ducklings/ducklings_lod0.glb",
+   "lod1": "res://assets/models/generated/small_creatures/ducklings/ducklings_lod1.glb"
+  },
+  {
+   "id": "fish_trout",
+   "size_m": [
+    0.08,
+    0.12,
+    0.4
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 296,
+   "tris_lod1": 0,
+   "folder": "small_creatures",
+   "material_class": "matte_feather_fur_chitin_scales",
+   "roughness_range": [
+    0.78,
+    0.94
+   ],
+   "target_size_m": [
+    0.08,
+    0.12,
+    0.4
+   ],
+   "notes": "Resting trout: olive spotted back, rose-tan flank with rosy lateral stripe, cream belly, dorsal/adipose/anal/pelvic/pectoral fins and forked tail.",
+   "aether_use": "ambient village and shoreline life",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/small_creatures/fish_trout/fish_trout_lod0.glb",
+   "lod1": "res://assets/models/generated/small_creatures/fish_trout/fish_trout_lod1.glb"
+  },
+  {
+   "id": "frog",
+   "size_m": [
+    0.12,
+    0.08,
+    0.12
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 340,
+   "tris_lod1": 0,
+   "folder": "small_creatures",
+   "material_class": "matte_feather_fur_chitin_scales",
+   "roughness_range": [
+    0.78,
+    0.94
+   ],
+   "target_size_m": [
+    0.12,
+    0.08,
+    0.12
+   ],
+   "notes": "Sitting moss-green frog: folded hind legs with thigh bulges and webbed feet, eye bumps with dark pupils, pale belly, mossy spotted back, mouth slit.",
+   "aether_use": "ambient village and shoreline life",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/small_creatures/frog/frog_lod0.glb",
+   "lod1": "res://assets/models/generated/small_creatures/frog/frog_lod1.glb"
+  },
+  {
+   "id": "hen",
+   "size_m": [
+    0.3,
+    0.4,
+    0.4
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 552,
+   "tris_lod1": 0,
+   "folder": "small_creatures",
+   "material_class": "matte_feather_fur_chitin_scales",
+   "roughness_range": [
+    0.78,
+    0.94
+   ],
+   "target_size_m": [
+    0.3,
+    0.4,
+    0.4
+   ],
+   "notes": "Plump hen in pecking pose: lowered ochre head with red comb + wattle, layered brown feather facets, folded wing reliefs, fanned tail plumes, three-toed feet.",
+   "aether_use": "ambient village and shoreline life",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/small_creatures/hen/hen_lod0.glb",
+   "lod1": "res://assets/models/generated/small_creatures/hen/hen_lod1.glb"
+  },
+  {
+   "id": "rooster",
+   "size_m": [
+    0.35,
+    0.55,
+    0.45
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 596,
+   "tris_lod1": 0,
+   "folder": "small_creatures",
+   "material_class": "matte_feather_fur_chitin_scales",
+   "roughness_range": [
+    0.78,
+    0.94
+   ],
+   "target_size_m": [
+    0.35,
+    0.55,
+    0.45
+   ],
+   "notes": "Tall proud rooster: chestnut breast, ochre hackle, four-lobe red comb, double wattle, dark green-grey arched sickle tail plumes, spurs.",
+   "aether_use": "ambient village and shoreline life",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/small_creatures/rooster/rooster_lod0.glb",
+   "lod1": "res://assets/models/generated/small_creatures/rooster/rooster_lod1.glb"
+  },
+  {
+   "id": "songbird",
+   "size_m": [
+    0.08,
+    0.12,
+    0.15
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 304,
+   "tris_lod1": 0,
+   "folder": "small_creatures",
+   "material_class": "matte_feather_fur_chitin_scales",
+   "roughness_range": [
+    0.78,
+    0.94
+   ],
+   "target_size_m": [
+    0.08,
+    0.12,
+    0.15
+   ],
+   "notes": "Tiny perched songbird: olive back/crown, rust breast, cream belly, folded dark wings with pale wingbar, three tail feathers, small horn beak, short legs with tiny toes.",
+   "aether_use": "ambient village and shoreline life",
+   "source": "open-world/assets/models/custom",
+   "lod0": "res://assets/models/generated/small_creatures/songbird/songbird_lod0.glb",
+   "lod1": "res://assets/models/generated/small_creatures/songbird/songbird_lod1.glb"
+  }
+ ]
+}

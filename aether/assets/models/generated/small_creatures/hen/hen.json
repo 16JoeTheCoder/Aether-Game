@@ -1,0 +1,24 @@
+{
+  "id": "hen",
+  "size_m": [
+    0.3,
+    0.4,
+    0.4
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 552,
+  "tris_lod1": 0,
+  "folder": "small_creatures",
+  "material_class": "matte_feather_fur_chitin_scales",
+  "roughness_range": [
+    0.78,
+    0.94
+  ],
+  "target_size_m": [
+    0.3,
+    0.4,
+    0.4
+  ],
+  "notes": "Plump hen in pecking pose: lowered ochre head with red comb + wattle, layered brown feather facets, folded wing reliefs, fanned tail plumes, three-toed feet."
+}

@@ -1,0 +1,14 @@
+{
+  "id": "table_long",
+  "folder": "interior_table",
+  "size_m": [
+    2.412,
+    0.787,
+    0.899
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 1592,
+  "tris_lod1": 604,
+  "notes": "Tavern table: five thick staggered plank top, two pegged trestles with splayed legs, through stretcher with wedges, bench notches, board with half loaf + crumbs, brass-banded tankard, folded napkin."
+}

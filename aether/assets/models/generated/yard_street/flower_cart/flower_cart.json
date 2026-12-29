@@ -1,0 +1,14 @@
+{
+  "id": "flower_cart",
+  "size_m": [
+    1.837,
+    1.462,
+    0.879
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 2994,
+  "tris_lod1": 1628,
+  "folder": "yard_street",
+  "notes": "Wooden market flower cart: two spoked wheels, handles toward -Z, tiered trays of clay pots with poppies/daisies/lavender/sunflowers, blue tin watering can with brass fittings, painted daisy emblem on front board, iron straps front and back."
+}

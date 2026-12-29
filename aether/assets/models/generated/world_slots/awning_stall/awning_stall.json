@@ -1,0 +1,13 @@
+{
+  "id": "awning_stall",
+  "size_m": [
+    2.6,
+    2.6,
+    1.79
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 2760,
+  "tris_lod1": 1104,
+  "sway_pivot": true
+}

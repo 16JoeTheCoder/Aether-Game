@@ -1,0 +1,28 @@
+{
+  "id": "order_belt_pouches",
+  "size_m": [
+    0.444,
+    0.179,
+    0.258
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 1838,
+  "tris_lod1": 660,
+  "folder": "order_ranger",
+  "attach_bone": "pelvis",
+  "attach_offset_m": [
+    0,
+    -0.068,
+    0.05
+  ],
+  "attach_offset_space": "rest-pose world axes (Y up, front -Z); asset_origin = bone_bind_pos + attach_offset_m. Floor-rest drop = body-space (0, anatMinY, 0).",
+  "skinned": false,
+  "material_class": "leather_brass",
+  "roughness_range": [
+    0.45,
+    0.82
+  ],
+  "spring_bone_ready": false,
+  "notes": "Wide saddle-leather belt w/ stitch rows, aged-brass frame buckle + prong, belt tail w/ brass tip + keeper, 4 varied flap pouches (front-left/right, left-hip satchel, right-rear) each on a stitched belt loop w/ brass studs (slightly tilted, uneven), brass D-ring on front leather tab. Rigid: attach to pelvis."
+}

@@ -1,0 +1,33 @@
+{
+  "id": "order_cape",
+  "size_m": [
+    0.976,
+    0.994,
+    0.301
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 2714,
+  "tris_lod1": 1202,
+  "folder": "order_ranger",
+  "attach_bone": "spine_03",
+  "attach_offset_m": [
+    0,
+    -0.776,
+    0.005
+  ],
+  "attach_offset_space": "rest-pose world axes (Y up, front -Z); asset_origin = bone_bind_pos + attach_offset_m. Floor-rest drop = body-space (0, anatMinY, 0).",
+  "skin_bind_shift_m": [
+    0,
+    0.539,
+    0
+  ],
+  "skinned": true,
+  "material_class": "cloth_matte",
+  "roughness_range": [
+    0.85,
+    0.94
+  ],
+  "spring_bone_ready": true,
+  "notes": "Skinned on all 65 UAL joints (weights pelvis/spine_01-03 + clavicle_l/r shoulders, <=4 influences); warm slate-teal shoulder mantle + mid drape layer + long tattered back cape w/ cream rim piping, stitched patches, leather collar, aged-brass compass-rose clasp. spring_bone_ready: add spring chain / SpringBoneSimulator3D to the hem."
+}

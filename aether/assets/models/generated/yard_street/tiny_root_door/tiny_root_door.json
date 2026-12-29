@@ -1,0 +1,14 @@
+{
+  "id": "tiny_root_door",
+  "size_m": [
+    0.5,
+    0.6,
+    0.2
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 1486,
+  "tris_lod1": 544,
+  "folder": "yard_street",
+  "notes": "authored LOD1; palette sat<=0.61; LOD1 size 0.49x0.60x0.20"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "dough_trough",
+  "size_m": [
+    1.452,
+    0.827,
+    0.595
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 2488,
+  "tris_lod1": 1276,
+  "folder": "interior_rooms",
+  "notes": "Wide kneading trough on splayed legs, rising dough under linen cloth with sage stripe, flour dusting, rolling pin, wooden baker peel"
+}

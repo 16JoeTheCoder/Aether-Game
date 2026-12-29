@@ -1,0 +1,14 @@
+{
+  "id": "bed_double",
+  "size_m": [
+    1.742,
+    1.2,
+    2.113
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 3022,
+  "tris_lod1": 1116,
+  "folder": "interior_sleep",
+  "notes": "Wide timber bed: turned posts, carved triple-crest headboard with inset panels, 8-petal rosette + side diamonds, footboard, patchwork quilt (6x5 muted tiles), two tilted pillows, folded sheet, sage fringe blanket draped over the foot corner; front faces -Z."
+}

@@ -1,0 +1,14 @@
+{
+  "id": "flywheel_breaker_tripped",
+  "size_m": [
+    1.389,
+    1.221,
+    1.09
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 2184,
+  "tris_lod1": 870,
+  "folder": "story_props",
+  "notes": "Thrown-open Acoustic Scar flywheel breaker: matching base/housing, lever swung ~80 deg forward, broken latch with hanging chain, displaced tilted wheel ring, bent guard, scorch/ash staining. Dead tech."
+}

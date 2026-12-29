@@ -1,0 +1,12 @@
+{
+  "id": "beehive",
+  "size_m": [
+    0.7,
+    1.2,
+    0.7
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 1060,
+  "tris_lod1": 404
+}

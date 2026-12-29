@@ -1,0 +1,27 @@
+{
+  "id": "hunting_bow",
+  "size_m": [
+    0.205,
+    1.35,
+    0.055
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 1552,
+  "tris_lod1": 718,
+  "attach_bone": "hand_l",
+  "attach_offset_m": [
+    0,
+    -0.675,
+    0
+  ],
+  "material_class": "wood_horn_and_leather",
+  "roughness_range": [
+    0.58,
+    0.94
+  ],
+  "lod1_ratio": 0.463,
+  "min_y": 0,
+  "lod0_root": "hunting_bow",
+  "notes": "Recurved hunting bow, 1.35 m tall; grounded on lower horn nock (min y = 0), limbs in XY plane (belly toward +X, recurved tips/string toward -X), thickness along Z. Leather grip center at model y ~= 0.675 m; attach_offset_m maps grip center to hand_l. Separate mesh nodes: bow_string (linen string, thin solid rod), string_marker_top and string_marker_bottom (ochre whipping wraps at string ends; node origins at the markers)."
+}

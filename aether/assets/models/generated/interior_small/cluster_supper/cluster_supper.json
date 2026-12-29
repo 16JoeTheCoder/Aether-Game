@@ -1,0 +1,14 @@
+{
+  "id": "cluster_supper",
+  "size_m": [
+    0.606,
+    0.25,
+    0.499
+  ],
+  "place": "table_top",
+  "solid": false,
+  "tris_lod0": 1006,
+  "tris_lod1": 424,
+  "folder": "interior_small",
+  "notes": "Table-top supper cluster: three-plank board with scored boule loaf + cut slice (crumb face), nested turned wooden bowls, two hollow clay tumblers (ochre slip), small clay jug with loop handle, wooden spoon, crumbs."
+}

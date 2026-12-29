@@ -1,0 +1,12 @@
+{
+  "id": "pumpkin_patch",
+  "size_m": [
+    3.05,
+    0.59,
+    2.37
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 1710,
+  "tris_lod1": 700
+}

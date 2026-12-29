@@ -1,0 +1,15 @@
+{
+  "id": "forge_bellows_hearth",
+  "size_m": [
+    2.216,
+    2.438,
+    1.437
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 3270,
+  "tris_lod1": 1244,
+  "emissive_slot": "emissive_slot",
+  "folder": "interior_rooms",
+  "notes": "Stone forge hearth with tapered hood and timber bellows; coals on emissive_slot in soft muted ember; poker, tongs, fuel basket"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "banner_pole",
+  "size_m": [
+    0.462,
+    2.1,
+    0.061
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 2416,
+  "tris_lod1": 992,
+  "folder": "carry_props",
+  "attach_bone": "right_hand",
+  "attach_offset_m": [
+    0,
+    -1.04,
+    0
+  ],
+  "material_class": "leather_wood_cloth_matte",
+  "roughness_range": [
+    0.82,
+    0.94
+  ],
+  "notes": "Origin at pole foot centre (y=0), pole stands on y=0. Leather hand-grip zone on the pole at y=0.92-1.18; attach_offset_m aligns the grip to right_hand. Banner is a closed thick cloth sheet (folded, swallowtail) hanging from the lashed crossbar in the XY plane with its decorated face toward -Z; crossbar extends +X; brass leaf finial tops out at 2.10 m."
+}

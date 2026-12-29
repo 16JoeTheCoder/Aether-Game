@@ -1,0 +1,24 @@
+{
+  "id": "tavern_bar",
+  "size_m": [
+    3.175,
+    1.161,
+    0.815
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 3394,
+  "tris_lod1": 1334,
+  "folder": "interior_rooms",
+  "target_size_m": [
+    3.2,
+    1.15,
+    0.8
+  ],
+  "material_class": "matte_wood_stone_cloth",
+  "roughness_range": [
+    0.8,
+    0.94
+  ],
+  "notes": "Long plank-fronted timber tavern bar with brass foot rail and lip rail, carved diamond medallions and end bosses, planked counter top with clay/wooden/pewter tankards, wooden bowl + spoon, small banded cask with brass tap, bell and draped linen cloth; bartender-side shelves with corked bottles and stacked mugs."
+}

@@ -1,0 +1,15 @@
+{
+  "id": "moth_lantern",
+  "size_m": [
+    0.355,
+    0.5,
+    0.349
+  ],
+  "place": "ceiling",
+  "solid": false,
+  "tris_lod0": 1608,
+  "tris_lod1": 594,
+  "folder": "wonder_home",
+  "notes": "Hanging paper moth lantern: origin at hook (y=0), hangs to y=-0.50; wings span 0.35 x 0.35 in the XZ plane (head at -Z). Brass ceiling cup + hook + wire + glass bead; faceted glowing paper body core along Z is emissive_slot (warm cream-amber with paper wire hoops); paper head, eyes, feathery antennae; folded paper forewings + hindwings (closed thick panels, 2 folds per wing) with painted eye-spots, pale hindwing tips, brass root hinge pins and a lapped paper mend with twine stitches on the left wing; tassel tail (cord, brass bead, rose collar, 6 splayed strands to y=-0.50).",
+  "emissive_slot": true
+}

@@ -1,0 +1,24 @@
+{
+  "id": "cask_rack",
+  "size_m": [
+    1.968,
+    1.716,
+    0.971
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 3234,
+  "tris_lod1": 1314,
+  "folder": "interior_rooms",
+  "target_size_m": [
+    2,
+    1.7,
+    1
+  ],
+  "material_class": "matte_wood_stone_cloth",
+  "roughness_range": [
+    0.8,
+    0.94
+  ],
+  "notes": "Heavy pegged timber cask rack holding three hooped oak casks (two bottom, one upper) with brass taps, bungs, chalk marks, cradle rails and chocks; long brass-lined drip tray with puddle, side mug rack with three hanging mugs, spare bungs, mallet, cloth and brass funnel."
+}

@@ -1,0 +1,26 @@
+{
+  "id": "warlord_crown",
+  "size_m": [
+    0.263,
+    0.241,
+    0.268
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 1190,
+  "tris_lod1": 564,
+  "folder": "dark_warlord",
+  "attach_bone": "Head",
+  "attach_offset_m": [
+    0,
+    0.081,
+    0.0
+  ],
+  "material_class": "forged_iron_brass",
+  "roughness_range": [
+    0.5,
+    0.74
+  ],
+  "spring_bone_ready": false,
+  "notes": "Asymmetric jagged iron crown: bent spikes, wire wraps, relic rivets, welded patch, crimson rag; band inner radius 0.087 m fits UAL head, attach_offset_m puts band at y 1.65-1.73 on Head (rest [0,1.569,0.005]) with spikes to ~1.89."
+}

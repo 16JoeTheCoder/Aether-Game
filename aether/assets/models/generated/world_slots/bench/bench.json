@@ -1,0 +1,12 @@
+{
+  "id": "bench",
+  "size_m": [
+    1.8,
+    0.89,
+    0.6
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 1392,
+  "tris_lod1": 580
+}

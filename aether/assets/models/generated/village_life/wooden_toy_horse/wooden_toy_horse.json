@@ -1,0 +1,13 @@
+{
+  "id": "wooden_toy_horse",
+  "size_m": [
+    0.353,
+    0.298,
+    0.154
+  ],
+  "place": "table_top",
+  "solid": false,
+  "tris_lod0": 1380,
+  "tris_lod1": 776,
+  "folder": "village_life"
+}

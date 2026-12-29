@@ -1,0 +1,25 @@
+{
+  "id": "herbalist_hood",
+  "folder": "role_gear",
+  "size_m": [
+    0.353,
+    0.32,
+    0.329
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 1708,
+  "tris_lod1": 620,
+  "attach_bone": "Head",
+  "attach_offset_m": [
+    0,
+    -0.045,
+    0.015
+  ],
+  "material_class": "heavy_linen_cloth_matte",
+  "roughness_range": [
+    0.86,
+    0.94
+  ],
+  "notes": "Soft sage hood with draped cowl, piped face opening, dark interior lens, mended patch and brass leaf clasp; origin at hem-bottom centre (min_y=0). attach_offset_m from UAL Head bone to hem origin; face opening centre sits ~0.17 m above origin."
+}

@@ -1,0 +1,14 @@
+{
+  "id": "fireplace_large",
+  "size_m": [
+    2.452,
+    2.6,
+    0.832
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 2984,
+  "tris_lod1": 1632,
+  "folder": "interior_hearth",
+  "notes": "Inglenook fireplace: stacked stone piers + quoins, raised hearth flags, empty firebox with andirons/fireback/grate, carved oak mantel shelf, corbels, chimney breast, poker rest, jug + candlestick."
+}

@@ -1,0 +1,12 @@
+{
+  "id": "woodpile",
+  "size_m": [
+    2.23,
+    1.33,
+    0.82
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 1968,
+  "tris_lod1": 788
+}

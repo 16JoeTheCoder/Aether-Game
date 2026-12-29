@@ -1,0 +1,24 @@
+{
+  "id": "songbird",
+  "size_m": [
+    0.08,
+    0.12,
+    0.15
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 304,
+  "tris_lod1": 0,
+  "folder": "small_creatures",
+  "material_class": "matte_feather_fur_chitin_scales",
+  "roughness_range": [
+    0.78,
+    0.94
+  ],
+  "target_size_m": [
+    0.08,
+    0.12,
+    0.15
+  ],
+  "notes": "Tiny perched songbird: olive back/crown, rust breast, cream belly, folded dark wings with pale wingbar, three tail feathers, small horn beak, short legs with tiny toes."
+}

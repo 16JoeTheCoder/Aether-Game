@@ -1,0 +1,14 @@
+{
+  "id": "cluster_boots",
+  "size_m": [
+    0.514,
+    0.348,
+    0.343
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 1332,
+  "tris_lod1": 492,
+  "folder": "interior_small",
+  "notes": "Muddy leather boots by the door: one standing, one tipped on its side, loose trailing lace, mud caked on toes and crumbs on the floor. One mesh."
+}

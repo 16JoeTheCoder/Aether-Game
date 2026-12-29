@@ -1,0 +1,15 @@
+{
+  "id": "bunting_indoor",
+  "folder": "interior_cloth",
+  "size_m": [
+    2.994,
+    0.491,
+    0.052
+  ],
+  "place": "wall",
+  "solid": false,
+  "tris_lod0": 1594,
+  "tris_lod1": 692,
+  "sway_pivot": "sway_pivot",
+  "notes": "Sagging hemp cord (attached at two timber wall hooks, back z=0) with 11 muted cloth pennants (rose/sage/ochre/blue/cream/rust) with header bands, diamonds/chevrons and a stitched repair patch, plus tassel ends. sway_pivot origin at top-centre cord mount (0,0,0.028); cord ends at y~-0.02, flags hang to y~-0.49."
+}

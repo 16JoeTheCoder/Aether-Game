@@ -1,0 +1,25 @@
+{
+  "id": "walking_staff",
+  "size_m": [
+    0.1,
+    1.464,
+    0.1
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 1448,
+  "tris_lod1": 746,
+  "folder": "carry_props",
+  "attach_bone": "right_hand",
+  "attach_offset_m": [
+    0,
+    -0.86,
+    0
+  ],
+  "material_class": "leather_wood_cloth_matte",
+  "roughness_range": [
+    0.82,
+    0.94
+  ],
+  "notes": "Origin at base centre (y=0); hand-held prop, attach to right_hand with attach_offset_m = bone-to-model-origin offset."
+}

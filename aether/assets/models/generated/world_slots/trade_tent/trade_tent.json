@@ -1,0 +1,12 @@
+{
+  "id": "trade_tent",
+  "size_m": [
+    3.24,
+    2.64,
+    3.24
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 2600,
+  "tris_lod1": 1100
+}

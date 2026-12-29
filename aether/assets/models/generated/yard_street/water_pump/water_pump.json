@@ -1,0 +1,14 @@
+{
+  "id": "water_pump",
+  "size_m": [
+    0.597,
+    1.394,
+    0.802
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 1880,
+  "tris_lod1": 702,
+  "folder": "yard_street",
+  "notes": "Cast-iron column hand pump on wet dark stone base with moss: curved spout toward -Z, hand lever + wood grip toward +Z, stave bucket with water under the spout, brass plaque."
+}

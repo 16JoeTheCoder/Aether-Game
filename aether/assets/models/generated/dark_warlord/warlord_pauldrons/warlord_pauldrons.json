@@ -1,0 +1,26 @@
+{
+  "id": "warlord_pauldrons",
+  "size_m": [
+    0.67,
+    0.278,
+    0.326
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 2596,
+  "tris_lod1": 1080,
+  "folder": "dark_warlord",
+  "attach_bone": "clavicle_l",
+  "attach_offset_m": [
+    -0.019,
+    -0.058,
+    -0.071
+  ],
+  "material_class": "forged_iron_leather",
+  "roughness_range": [
+    0.5,
+    0.78
+  ],
+  "spring_bone_ready": false,
+  "notes": "Asymmetric layered shoulder lames (3 per side) with rolled rims, horns, crimson seam gaskets, chained front strap and leather back yoke; pair authored torso-centred (origin = torso centre), attach_offset_m puts origin at [0,1.40,0] from clavicle_l rest [0.019,1.458,0.071] so it spans y 1.40-1.68, z -0.17..+0.16 mirroring the UAL shoulders; left on clavicle_l, right on clavicle_r."
+}

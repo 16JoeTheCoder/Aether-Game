@@ -1,0 +1,15 @@
+{
+  "id": "bed_nook",
+  "size_m": [
+    2.2,
+    2.4,
+    1.205
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 3180,
+  "tris_lod1": 1596,
+  "folder": "interior_sleep",
+  "notes": "Built-in timber box bunk (two tiers along X) with plank back, posts, scalloped valance, guard rail, ladder, head shelf + book, carved heart, two patchwork quilts and pillows. Full-width curtains hang at the front upper bunk: left panel in root, right panel is sway_pivot (pivot at rod [0.66,2.07,-0.556]); a third gathered curtain hangs at lower-bunk foot. Front faces -Z.",
+  "sway_pivot": true
+}

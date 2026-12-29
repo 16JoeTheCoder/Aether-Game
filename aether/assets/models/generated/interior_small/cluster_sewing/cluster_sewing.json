@@ -1,0 +1,14 @@
+{
+  "id": "cluster_sewing",
+  "size_m": [
+    0.406,
+    0.253,
+    0.354
+  ],
+  "place": "table_top",
+  "solid": false,
+  "tris_lod0": 930,
+  "tris_lod1": 472,
+  "folder": "interior_small",
+  "notes": "Table-top sewing cluster: woven wicker basket with braided rim + arched handle and folded cloth inside, stack of three folded fabrics (sage patch, linen button), three thread spools (one tipped, thread trailing), two needles, opened steel scissors on the cloth."
+}

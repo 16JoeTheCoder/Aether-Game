@@ -1,0 +1,24 @@
+{
+  "id": "flour_sacks",
+  "size_m": [
+    1.168,
+    0.926,
+    0.799
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 2912,
+  "tris_lod1": 1400,
+  "folder": "interior_rooms",
+  "target_size_m": [
+    1.2,
+    0.9,
+    0.8
+  ],
+  "material_class": "matte_wood_stone_cloth",
+  "roughness_range": [
+    0.8,
+    0.94
+  ],
+  "notes": "Pile of five plump burlap flour sacks with tied ends, rope wraps, stitched seams, dusty-rose and faded-blue patches, blank mill tag, spilled flour mounds and a wooden scoop."
+}

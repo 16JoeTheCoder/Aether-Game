@@ -1,0 +1,14 @@
+{
+  "id": "bench_indoor",
+  "folder": "interior_table",
+  "size_m": [
+    1.854,
+    0.466,
+    0.353
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 980,
+  "tris_lod1": 404,
+  "notes": "Backless plank bench: three worn planks, four splayed legs, under-seat battens, through centre stretcher, dusty-rose cushion with leather straps + brass buckles, brass pegs."
+}

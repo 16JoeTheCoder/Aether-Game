@@ -1,0 +1,15 @@
+{
+  "id": "nightstand",
+  "size_m": [
+    0.45,
+    0.6,
+    0.413
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 1596,
+  "tris_lod1": 632,
+  "folder": "interior_sleep",
+  "notes": "Small pegged bedside table: four turned legs, H-stretchers, apron + slightly crooked drawer with wooden knob, breadboard top, brass candle dish and a lit wax candle (emissive_slot node = wax stub + drips + wick + flame, soft warm flame colours, top at y=0.600), twine repair wrap, linen cloth caught in the drawer edge. Front (-Z) has the drawer.",
+  "emissive_slot": true
+}

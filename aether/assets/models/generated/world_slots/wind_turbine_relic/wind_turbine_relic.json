@@ -1,0 +1,12 @@
+{
+  "id": "wind_turbine_relic",
+  "size_m": [
+    2.88,
+    6.96,
+    2.91
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 3436,
+  "tris_lod1": 1268
+}

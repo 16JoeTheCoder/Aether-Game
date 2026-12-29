@@ -1,0 +1,14 @@
+{
+  "id": "rabbit_hutch",
+  "size_m": [
+    1.401,
+    1.008,
+    0.705
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 2172,
+  "tris_lod1": 1036,
+  "folder": "yard_street",
+  "notes": "Slatted timber hutch, wire-mesh door front, hay, ramp, clay dish, grey rabbit visible"
+}

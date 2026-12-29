@@ -1,0 +1,14 @@
+{
+  "id": "cluster_letters",
+  "size_m": [
+    0.437,
+    0.151,
+    0.344
+  ],
+  "place": "table_top",
+  "solid": false,
+  "tris_lod0": 1306,
+  "tris_lod1": 518,
+  "folder": "interior_small",
+  "notes": "Folded sealed letters with wax seals, ribbon, open inked letter, glazed ink pot with quill, brass letter opener and ink blot. One mesh."
+}

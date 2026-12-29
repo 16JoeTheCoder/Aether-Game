@@ -1,0 +1,14 @@
+{
+  "id": "shelf_wall_filled",
+  "size_m": [
+    1.2,
+    0.5,
+    0.25
+  ],
+  "place": "wall",
+  "solid": false,
+  "tris_lod0": 2180,
+  "tris_lod1": 796,
+  "folder": "interior_table",
+  "notes": "Wall shelf, back at z=0 facing +Z, jars, books, lidded pot, folded cloth, hanging herb bundle, brackets"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "kite_string",
+  "size_m": [
+    1,
+    1.4,
+    0.3
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 958,
+  "tris_lod1": 420,
+  "sway_pivot": true,
+  "folder": "yard_street",
+  "notes": "authored LOD1; palette sat<=0.61; LOD1 size 0.99x1.40x0.27"
+}

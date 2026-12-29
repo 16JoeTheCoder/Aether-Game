@@ -1,0 +1,15 @@
+{
+  "id": "curtain_open",
+  "folder": "interior_cloth",
+  "size_m": [
+    1.244,
+    1.429,
+    0.149
+  ],
+  "place": "wall",
+  "solid": false,
+  "tris_lod0": 2504,
+  "tris_lod1": 1004,
+  "sway_pivot": "sway_pivot",
+  "notes": "Pair of linen curtains pulled open to the sides on a turned timber rail with bracketed ends, brass-toned rings and sage/ochre woven borders. sway_pivot at rail center (0,0,0.055); cloth hangs to y=-1.38."
+}

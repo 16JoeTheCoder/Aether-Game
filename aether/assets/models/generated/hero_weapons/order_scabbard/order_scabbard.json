@@ -1,0 +1,27 @@
+{
+  "id": "order_scabbard",
+  "size_m": [
+    0.08,
+    0.86,
+    0.1
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 1680,
+  "tris_lod1": 908,
+  "attach_bone": "spine_03",
+  "attach_offset_m": [
+    0,
+    -0.43,
+    0.145
+  ],
+  "material_class": "leather_and_aged_brass",
+  "roughness_range": [
+    0.42,
+    0.55
+  ],
+  "lod1_ratio": 0.54,
+  "min_y": 0,
+  "lod0_root": "order_scabbard",
+  "notes": "Matching Order scabbard, 0.86 m long; grounded mouth-up (tip at y = 0, closed brass mouth at y = 0.86), gentle curve toward +Z, flat faces toward +/-Z. attach_offset_m places the hang midpoint (model y = 0.43) against the back on spine_03 (origin z = +0.14 behind torso); suspension D-loops sit on the +Z side. Brass chape + locket with compass-rose medallions, closed solid mouth, leather ridges, thread stitching, mid brass band."
+}

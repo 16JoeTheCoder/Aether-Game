@@ -1,0 +1,14 @@
+{
+  "id": "bed_single",
+  "size_m": [
+    1,
+    1.1,
+    2.1
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 2134,
+  "tris_lod1": 844,
+  "folder": "interior_sleep",
+  "notes": "Timber-frame single bed with turned corner posts (head posts taller), arched headboard + footboard, carved rosette boss, patchwork quilt with side/foot drapes, folded sheet hem, ochre-striped folded throw, turned-back corner, linen pillow with stitched patch; front faces -Z (footboard)."
+}

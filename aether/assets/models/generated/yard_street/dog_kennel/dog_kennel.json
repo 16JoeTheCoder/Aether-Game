@@ -1,0 +1,14 @@
+{
+  "id": "dog_kennel",
+  "size_m": [
+    0.918,
+    0.948,
+    1.144
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 2190,
+  "tris_lod1": 786,
+  "folder": "yard_street",
+  "notes": "Plank kennel with pitched roof, arched entrance, blank name plaque, chain hook, bowl, sleeping dog snout"
+}

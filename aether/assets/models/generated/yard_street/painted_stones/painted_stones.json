@@ -1,0 +1,14 @@
+{
+  "id": "painted_stones",
+  "size_m": [
+    0.8,
+    0.2,
+    0.6
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 1444,
+  "tris_lod1": 844,
+  "folder": "yard_street",
+  "notes": "authored LOD1; palette sat<=0.58; LOD1 size 0.80x0.20x0.59"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "plant_pot_trailing",
+  "size_m": [
+    0.409,
+    0.698,
+    0.404
+  ],
+  "place": "ceiling",
+  "solid": false,
+  "tris_lod0": 1788,
+  "tris_lod1": 664,
+  "folder": "interior_small",
+  "notes": "Hanging clay pot in a 3-cord macrame hanger with knots, tassels and trailing vines; origin at ceiling hook y=0, hangs to y=-0.70 (hanging exception)."
+}

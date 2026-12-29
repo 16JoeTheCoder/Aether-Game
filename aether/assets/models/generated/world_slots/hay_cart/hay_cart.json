@@ -1,0 +1,12 @@
+{
+  "id": "hay_cart",
+  "size_m": [
+    3.4,
+    2.06,
+    1.74
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 2110,
+  "tris_lod1": 766
+}

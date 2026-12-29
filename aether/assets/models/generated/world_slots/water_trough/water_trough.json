@@ -1,0 +1,12 @@
+{
+  "id": "water_trough",
+  "size_m": [
+    2,
+    0.72,
+    0.72
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 884,
+  "tris_lod1": 360
+}

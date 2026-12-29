@@ -1,0 +1,14 @@
+{
+  "id": "log_basket",
+  "size_m": [
+    0.601,
+    0.493,
+    0.513
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 1372,
+  "tris_lod1": 550,
+  "folder": "interior_hearth",
+  "notes": "Oval woven wicker log basket with braided rim, hoops, stakes and twisted carry handle, heaped split logs with fresh end grain plus a pale birch log."
+}

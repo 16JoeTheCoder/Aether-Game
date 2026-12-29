@@ -1,0 +1,25 @@
+{
+  "id": "water_bucket",
+  "size_m": [
+    0.311,
+    0.326,
+    0.301
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 1542,
+  "tris_lod1": 640,
+  "folder": "carry_props",
+  "attach_bone": "left_hand",
+  "attach_offset_m": [
+    0,
+    -0.3,
+    0
+  ],
+  "material_class": "leather_wood_cloth_matte",
+  "roughness_range": [
+    0.82,
+    0.94
+  ],
+  "notes": "Origin at base centre (y=0); rope-bail grip wraps across the apex at y~0.30. Attach to left_hand with attach_offset_m so the bail sits in the palm. Water surface at y=0.168; wooden ladle rests over the rim."
+}

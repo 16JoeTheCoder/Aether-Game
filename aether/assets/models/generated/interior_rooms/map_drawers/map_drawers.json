@@ -1,0 +1,14 @@
+{
+  "id": "map_drawers",
+  "size_m": [
+    1.302,
+    0.989,
+    0.836
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 3436,
+  "tris_lod1": 1264,
+  "folder": "interior_rooms",
+  "notes": "Flat-file map cabinet, 3x4 shallow drawers, some ajar with rolled maps, brass cup pulls, paper labels, rolled maps and peeking map corner on top"
+}

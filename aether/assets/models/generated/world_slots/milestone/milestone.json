@@ -1,0 +1,12 @@
+{
+  "id": "milestone",
+  "size_m": [
+    0.51,
+    0.82,
+    0.34
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 862,
+  "tris_lod1": 354
+}

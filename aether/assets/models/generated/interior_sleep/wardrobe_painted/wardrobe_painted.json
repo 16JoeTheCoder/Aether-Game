@@ -1,0 +1,14 @@
+{
+  "id": "wardrobe_painted",
+  "size_m": [
+    1.2,
+    2,
+    0.61
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 2984,
+  "tris_lod1": 1164,
+  "folder": "interior_sleep",
+  "notes": "Faded-blue painted two-door wardrobe on bracket feet + scalloped plinth apron, raised door panels with painted folk rosettes/leaves/berries (thin closed facets, no text), one chipped petal showing bare wood, hairline crack, painted frieze swag, brass ring pulls + escutcheons + keyhole, sage ribbon on left pull, strap hinges, joinery pegs, dentilled cornice with worn timber cap. Front faces -Z."
+}

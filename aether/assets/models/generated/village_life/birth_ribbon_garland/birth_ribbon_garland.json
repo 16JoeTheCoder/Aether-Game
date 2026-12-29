@@ -1,0 +1,14 @@
+{
+  "id": "birth_ribbon_garland",
+  "size_m": [
+    2.496,
+    0.551,
+    0.098
+  ],
+  "place": "wall",
+  "solid": false,
+  "tris_lod0": 1772,
+  "tris_lod1": 660,
+  "sway_pivot": true,
+  "folder": "village_life"
+}

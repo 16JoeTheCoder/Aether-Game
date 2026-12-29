@@ -1,0 +1,13 @@
+{
+  "id": "rope_swing",
+  "size_m": [
+    1.02,
+    3.6,
+    0.3
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 1620,
+  "tris_lod1": 608,
+  "sway_pivot": true
+}

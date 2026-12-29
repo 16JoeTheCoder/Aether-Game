@@ -1,0 +1,12 @@
+{
+  "id": "ceiling_beam_2m",
+  "size_m": [
+    2,
+    0.25,
+    2
+  ],
+  "place": "ceiling",
+  "solid": true,
+  "tris_lod0": 800,
+  "tris_lod1": 348
+}

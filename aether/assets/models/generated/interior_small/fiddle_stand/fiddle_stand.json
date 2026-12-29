@@ -1,0 +1,14 @@
+{
+  "id": "fiddle_stand",
+  "size_m": [
+    0.384,
+    0.87,
+    0.353
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 1434,
+  "tris_lod1": 680,
+  "folder": "interior_small",
+  "notes": "Wooden music stand with cross feet, tapered post, tilted two-plank desk, blank staff sheet, brass neck hook holding a leaning fiddle, bow and rosin block."
+}

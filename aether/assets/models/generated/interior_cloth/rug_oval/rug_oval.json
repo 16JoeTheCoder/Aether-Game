@@ -1,0 +1,14 @@
+{
+  "id": "rug_oval",
+  "folder": "interior_cloth",
+  "size_m": [
+    2.014,
+    0.029,
+    1.303
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 2040,
+  "tris_lod1": 920,
+  "notes": "Braided rag rug: 4 concentric braided coils + woven medallion, fringed at both short ends. Base at y=0."
+}

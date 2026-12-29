@@ -1,0 +1,28 @@
+{
+  "id": "order_pauldron_left",
+  "size_m": [
+    0.283,
+    0.231,
+    0.302
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 1570,
+  "tris_lod1": 676,
+  "folder": "order_ranger",
+  "attach_bone": "upperarm_l",
+  "attach_offset_m": [
+    -0.192,
+    -0.094,
+    0.065
+  ],
+  "attach_offset_space": "rest-pose world axes (Y up, front -Z); asset_origin = bone_bind_pos + attach_offset_m. Floor-rest drop = body-space (0, anatMinY, 0).",
+  "skinned": false,
+  "material_class": "leather_brass_plate",
+  "roughness_range": [
+    0.42,
+    0.55
+  ],
+  "spring_bone_ready": false,
+  "notes": "Left-shoulder (+X) asymmetric pauldron: teal lacquered main plate w/ brass rim + low brass crest ridge & compass-rose boss, two cascading saddle-leather lames, leather under-pad, two arm-loop straps w/ brass buckles, brass rivets. Rigid: attach to upperarm_l (or clavicle_l for shoulder-only motion); placement via attach_offset_m."
+}

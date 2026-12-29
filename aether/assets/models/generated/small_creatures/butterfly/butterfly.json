@@ -1,0 +1,28 @@
+{
+  "id": "butterfly",
+  "size_m": [
+    0.1,
+    0.02,
+    0.08
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 268,
+  "tris_lod1": 0,
+  "folder": "small_creatures",
+  "material_class": "matte_feather_fur_chitin_scales",
+  "roughness_range": [
+    0.78,
+    0.94
+  ],
+  "target_size_m": [
+    0.1,
+    0.02,
+    0.08
+  ],
+  "notes": "Butterfly with separate wing_l / wing_r child nodes pivoted at the body hinge: cream inner wing cells, ochre mid band, dusty-blue outer wing, dark edges, umber body and antennae.",
+  "child_nodes": [
+    "wing_l",
+    "wing_r"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "ranger_bedroll",
+  "folder": "role_gear",
+  "size_m": [
+    0.562,
+    0.247,
+    0.263
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 1724,
+  "tris_lod1": 716,
+  "attach_bone": "spine_03",
+  "attach_offset_m": [
+    0,
+    0.16,
+    0.18
+  ],
+  "material_class": "wool_blanket_leather",
+  "roughness_range": [
+    0.82,
+    0.93
+  ],
+  "notes": "Rolled wool blanket with inner rolled linen, two leather cinch straps with brass buckles, carry handle, hemp cord wrap and mended patch; axis along X, origin at underside centre (min_y=0). attach_offset_m from UAL spine_03 to carry position on upper back / horse saddle."
+}

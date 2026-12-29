@@ -1,0 +1,14 @@
+{
+  "id": "compost_heap",
+  "size_m": [
+    1.377,
+    0.784,
+    1.221
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 2070,
+  "tris_lod1": 822,
+  "folder": "yard_street",
+  "notes": "Layered compost mound with stakes, retaining boards, spade, pitchfork, veg scraps, leaves, scrap sack"
+}

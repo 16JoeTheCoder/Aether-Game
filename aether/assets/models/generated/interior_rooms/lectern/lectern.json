@@ -1,0 +1,14 @@
+{
+  "id": "lectern",
+  "size_m": [
+    0.602,
+    1.204,
+    0.515
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 2452,
+  "tris_lod1": 1068,
+  "folder": "interior_rooms",
+  "notes": "Carved timber lectern, turned column on stepped base, slanted top with open book, ribbon bookmark, small rear candle shelf with brass candlestick"
+}

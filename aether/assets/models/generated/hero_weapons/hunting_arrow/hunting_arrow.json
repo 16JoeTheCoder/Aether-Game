@@ -1,0 +1,27 @@
+{
+  "id": "hunting_arrow",
+  "size_m": [
+    0.038,
+    0.78,
+    0.035
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 754,
+  "tris_lod1": 344,
+  "attach_bone": "hand_r",
+  "attach_offset_m": [
+    0,
+    -0.39,
+    0
+  ],
+  "material_class": "wood_steel_and_feather",
+  "roughness_range": [
+    0.45,
+    0.9
+  ],
+  "lod1_ratio": 0.456,
+  "min_y": 0,
+  "lod0_root": "hunting_arrow",
+  "notes": "Fletched hunting arrow, 0.78 m long; grounded on the nock (min y = 0), shaft along +Y, broadhead tip at y = 0.78. Shaft center at model y = 0.39 m; attach_offset_m maps shaft center to hand_r. Three sage/cream sage fletching vanes, thread bindings, painted cresting bands, forked horn nock, steel socket + leaf broadhead."
+}

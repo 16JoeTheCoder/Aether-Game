@@ -1,0 +1,13 @@
+{
+  "id": "giant_mushroom",
+  "size_m": [
+    1.81,
+    2.2,
+    1.83
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 2550,
+  "tris_lod1": 1064,
+  "emissive_slot": true
+}

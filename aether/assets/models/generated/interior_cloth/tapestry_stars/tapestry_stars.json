@@ -1,0 +1,14 @@
+{
+  "id": "tapestry_stars",
+  "folder": "interior_cloth",
+  "size_m": [
+    1.396,
+    1.806,
+    0.051
+  ],
+  "place": "wall",
+  "solid": false,
+  "tris_lod0": 3320,
+  "tris_lod1": 1320,
+  "notes": "Night-sky tapestry: deep indigo field with sparse woven stars, stitched crescent-moon and 4-point star appliqués, layered hill silhouette with pines, a tiny hillside cabin with warm window light, patterned border, tassel hem. Origin at top rod (y=0); hangs to y~-1.80; rod back at z~0 facing +Z."
+}

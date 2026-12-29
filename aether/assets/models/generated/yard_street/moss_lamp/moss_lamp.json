@@ -1,0 +1,15 @@
+{
+  "id": "moss_lamp",
+  "size_m": [
+    0.4,
+    0.6,
+    0.4
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 1236,
+  "tris_lod1": 458,
+  "emissive_slot": true,
+  "folder": "yard_street",
+  "notes": "authored LOD1; palette sat<=0.44; LOD1 size 0.38x0.60x0.41"
+}

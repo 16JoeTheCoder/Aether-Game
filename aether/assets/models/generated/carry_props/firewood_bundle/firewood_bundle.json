@@ -1,0 +1,25 @@
+{
+  "id": "firewood_bundle",
+  "size_m": [
+    0.418,
+    0.349,
+    0.306
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 1290,
+  "tris_lod1": 540,
+  "folder": "carry_props",
+  "attach_bone": "spine_03",
+  "attach_offset_m": [
+    0,
+    0.05,
+    0.26
+  ],
+  "material_class": "leather_wood_cloth_matte",
+  "roughness_range": [
+    0.82,
+    0.94
+  ],
+  "notes": "Origin at bundle base centre (y=0), logs run along X. Back-carry prop: attach to spine_03 (or hold in both arms), attach_offset_m is bone-to-origin offset."
+}

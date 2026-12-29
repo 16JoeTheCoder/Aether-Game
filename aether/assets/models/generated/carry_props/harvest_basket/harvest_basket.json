@@ -1,0 +1,25 @@
+{
+  "id": "harvest_basket",
+  "size_m": [
+    0.404,
+    0.36,
+    0.332
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 2340,
+  "tris_lod1": 1174,
+  "folder": "carry_props",
+  "attach_bone": "left_hand",
+  "attach_offset_m": [
+    0,
+    -0.325,
+    0
+  ],
+  "material_class": "leather_wood_cloth_matte",
+  "roughness_range": [
+    0.82,
+    0.94
+  ],
+  "notes": "Origin at basket base centre (y=0). Grip is the cloth-wrapped apex of the arched handle at y~0.325; attach to left_hand with attach_offset_m so the handle sits in the palm. Rim radius 0.20 m x 0.16 m, handle apex ~0.36 m."
+}

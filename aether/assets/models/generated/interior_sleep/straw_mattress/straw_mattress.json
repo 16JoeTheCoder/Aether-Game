@@ -1,0 +1,14 @@
+{
+  "id": "straw_mattress",
+  "size_m": [
+    0.903,
+    0.206,
+    1.886
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 1462,
+  "tris_lod1": 676,
+  "folder": "interior_sleep",
+  "notes": "Ticking mattress on low timber slat frame with feet, faded-blue ticking stripes, tuft buttons, darned sage patch with cross stitches, straw wisps poking out at the side seam, flattened linen pillow at head (+Z), folded dusty-rose blanket with cream stripes + fringe at foot (-Z). Low profile (~0.20 m) as specced."
+}

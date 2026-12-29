@@ -1,0 +1,14 @@
+{
+  "id": "bread_oven",
+  "size_m": [
+    1.826,
+    1.905,
+    1.484
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 2376,
+  "tris_lod1": 924,
+  "folder": "interior_hearth",
+  "notes": "Domed clay/daub bread oven on stacked stone plinth, soot-stained arched stone mouth with dark empty cavity, repair patches, crooked chimney stub, leaning wooden peel with sage rag, cooling loaves."
+}

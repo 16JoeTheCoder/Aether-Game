@@ -1,0 +1,14 @@
+{
+  "id": "poker_set",
+  "size_m": [
+    0.301,
+    0.8,
+    0.298
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 1102,
+  "tris_lod1": 616,
+  "folder": "interior_hearth",
+  "notes": "Wrought-iron tripod hearth tool stand with round base ring, forged post, aged brass finial, rack ring with shovel, poker (ochre wrapped grip) and tongs."
+}

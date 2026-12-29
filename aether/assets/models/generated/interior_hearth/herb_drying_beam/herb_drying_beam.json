@@ -1,0 +1,14 @@
+{
+  "id": "herb_drying_beam",
+  "size_m": [
+    1.612,
+    0.603,
+    0.2
+  ],
+  "place": "ceiling",
+  "solid": false,
+  "tris_lod0": 1590,
+  "tris_lod1": 692,
+  "folder": "interior_hearth",
+  "notes": "Ceiling-suspended drying beam (origin at ceiling mounts y=0, hangs to y=-0.6): two riveted iron ceiling plates with eye rings/chains, timber beam with straps and 9 iron hooks, 9 varied twine-tied herb bundles (sage, straw, dried rose)."
+}

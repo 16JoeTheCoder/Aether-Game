@@ -1,0 +1,24 @@
+{
+  "id": "infant_bundle_twin",
+  "size_m": [
+    0.604,
+    0.235,
+    0.331
+  ],
+  "place": "table_top",
+  "solid": false,
+  "tris_lod0": 1384,
+  "tris_lod1": 624,
+  "folder": "nursery",
+  "material_class": "matte_wood_willow_linen",
+  "roughness_range": [
+    0.82,
+    0.94
+  ],
+  "target_size_m": [
+    0.62,
+    0.24,
+    0.32
+  ],
+  "notes": "Two swaddled infants side by side (sage + dusty-rose bonnets) under a shared dusty-rose quilt with sage patch."
+}

@@ -1,0 +1,13 @@
+{
+  "id": "census_noticeboard",
+  "size_m": [
+    1.7,
+    2.279,
+    0.468
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 3072,
+  "tris_lod1": 1268,
+  "folder": "village_life"
+}

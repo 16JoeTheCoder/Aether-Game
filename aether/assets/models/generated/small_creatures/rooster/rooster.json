@@ -1,0 +1,24 @@
+{
+  "id": "rooster",
+  "size_m": [
+    0.35,
+    0.55,
+    0.45
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 596,
+  "tris_lod1": 0,
+  "folder": "small_creatures",
+  "material_class": "matte_feather_fur_chitin_scales",
+  "roughness_range": [
+    0.78,
+    0.94
+  ],
+  "target_size_m": [
+    0.35,
+    0.55,
+    0.45
+  ],
+  "notes": "Tall proud rooster: chestnut breast, ochre hackle, four-lobe red comb, double wattle, dark green-grey arched sickle tail plumes, spurs."
+}

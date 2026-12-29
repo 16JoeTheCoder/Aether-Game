@@ -1,0 +1,13 @@
+{
+  "id": "shop_sign_tavern",
+  "size_m": [
+    0.8,
+    0.8,
+    0.1
+  ],
+  "place": "wall",
+  "solid": false,
+  "tris_lod0": 1014,
+  "tris_lod1": 400,
+  "folder": "yard_street"
+}

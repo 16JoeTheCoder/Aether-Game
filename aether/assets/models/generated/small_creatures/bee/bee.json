@@ -1,0 +1,24 @@
+{
+  "id": "bee",
+  "size_m": [
+    0.05,
+    0.04,
+    0.06
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 252,
+  "tris_lod1": 0,
+  "folder": "small_creatures",
+  "material_class": "matte_feather_fur_chitin_scales",
+  "roughness_range": [
+    0.78,
+    0.94
+  ],
+  "target_size_m": [
+    0.05,
+    0.04,
+    0.06
+  ],
+  "notes": "Tiny chubby bee: amber/umber striped abdomen, fuzzy amber thorax, dark eyes, pale swept-back wings, antennae, six tiny legs, stinger."
+}

@@ -1,0 +1,14 @@
+{
+  "id": "quench_trough",
+  "size_m": [
+    1.246,
+    0.71,
+    0.52
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 2500,
+  "tris_lod1": 1198,
+  "folder": "interior_rooms",
+  "notes": "Iron-bound timber quench trough, dark water surface, resting tongs, wet band and drips, faded-blue rag, low splayed stand legs"
+}

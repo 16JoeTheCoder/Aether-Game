@@ -1,0 +1,14 @@
+{
+  "id": "washing_stones",
+  "size_m": [
+    1.8,
+    0.4,
+    1.2
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 1794,
+  "tris_lod1": 664,
+  "folder": "yard_street",
+  "notes": "authored LOD1; palette sat<=0.56; LOD1 size 1.82x0.39x1.20"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "pew",
+  "size_m": [
+    2.208,
+    0.958,
+    0.54
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 3026,
+  "tris_lod1": 1080,
+  "folder": "interior_rooms",
+  "notes": "Timber chapel pew: curved scroll end panels with rosette bosses, three worn seat planks, panelled back with pierced star medallion, arched crest rail with carved bosses, padded leather kneeler on brackets, turned pegs with hanging tag, sleeper feet, dusty-rose tied cushion, sage scarf, hymn book and prayer card."
+}
