@@ -60,3 +60,6 @@ assets/tools/asset-pipeline/_p1a_tmp/
 # Recreate: cd assets && node tools/asset-pipeline/sync-living-world.mjs
 aether/assets/packs/animals/
 aether/assets/packs/mobs/variants/
+
+# Generated-asset wave scratch (raw GLBs, QC PNGs, logs) — never commit
+_work/
