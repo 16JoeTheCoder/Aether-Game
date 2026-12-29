@@ -36,7 +36,7 @@ const RIG_MANIFEST = path.join(REPO_ROOT, 'assets', 'rig-ref', 'rig-manifest.jso
 
 const VALID_PLACES = new Set(['floor', 'wall', 'ceiling', 'table_top', 'wearable']);
 const PIVOT_KEYS = ['emissive_slot', 'sway_pivot', 'spin_pivot'];
-const HERO_GEAR_FOLDERS = new Set(['hero_ringwright', 'hero_rootcaller', 'hero_hexhand', 'hero_wearables', 'hero_cores_plates']);
+const HERO_GEAR_FOLDERS = new Set(['hero_ringwright', 'hero_rootcaller', 'hero_hexhand', 'hero_wearables', 'hero_cores_plates', 'hero_alt_gear']);
 
 let RIG_BONES = null;
 function rigBones() {
