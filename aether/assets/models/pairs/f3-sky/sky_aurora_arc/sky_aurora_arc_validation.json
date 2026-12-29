@@ -1,0 +1,334 @@
+{
+  "asset_id": "sky_aurora_arc",
+  "ok": true,
+  "checks": [
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc_lod0: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc_lod1: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: LOD0 triangles 3014 <= budget 4000"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: LOD1 triangles 656 <= LOD1 budget 1800"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: far LOD lighter (656 vs 3014, <=75%)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: metadata lod0_triangles 3014 matches GLB 3014"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: metadata lod1_triangles 656 matches GLB 656"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: metadata budgets 4000/1800"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: material count 2/2 (expected 2)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc_lod0: only sky_vcol / sky_glow materials (sky_vcol, sky_glow)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc_lod0: roughness in 0.68..0.85 (0.8, 0.72)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc_lod0: metallic 0"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc_lod0: white base factor, untextured"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc_lod0: zero textures/images"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc_lod0: first material sky_vcol roughness 0.8"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc_lod0: second material sky_glow roughness 0.72"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc_lod0: documented emissiveFactor [0.42,0.95,0.88] (got [0.42,0.95,0.88])"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc_lod1: only sky_vcol / sky_glow materials (sky_vcol, sky_glow)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc_lod1: roughness in 0.68..0.85 (0.800000012, 0.720000029)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc_lod1: metallic 0"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc_lod1: white base factor, untextured"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc_lod1: zero textures/images"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc_lod1: first material sky_vcol roughness 0.8"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc_lod1: second material sky_glow roughness 0.72"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc_lod1: documented emissiveFactor [0.42,0.95,0.88] (got [0.419999987,0.949999988,0.879999995])"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: vcol richness — 329 distinct colours >= 40"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: vcol luminance span 0.99 >= 0.5 (3-tone grading)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: near-white vertex fraction 0.5% <= 30%"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: mean vertex luminance 0.31 in 0.04..0.62"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: max dimension 26.08 m in 22..30 m"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: height 21.54 m >= 17 m"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: not flat (min dimension 6.64 m >= 1.2 m)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: pivot centred on visual centre, axis x offset 0.31 m (<= 3.28 m)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: pivot centred on visual centre, axis y offset -0.94 m (<= 2.73 m)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: pivot centred on visual centre, axis z offset -0.28 m (<= 0.95 m)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: LOD1 stays within the LOD0 envelope (±0.8 m)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: metadata id/kind/sky_role (aurora)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: metadata 'name' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: metadata 'units' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: metadata 'pivot' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: metadata 'usage_note' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: metadata 'silhouette_note' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: metadata 'lod_note' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: metadata 'palette_note' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: units declare +Y up"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: pivot documented ('visual centre (0, 0, 0)…')"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: metadata scene res:// path"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: metadata GLB res:// paths"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: metadata lod1_begin_distance_m 240"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: metadata bounds match LOD0 GLB"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: metadata size [26.08,21.54,6.64] matches GLB"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: metadata footprint matches bounds (26.08 x 6.64 x 21.54)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: placement.distance_m [110,340]"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: placement.scale [0.8,2.6]"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: placement.height_m [110,260]"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: placement.rotation_note present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: mood_palette.best within the 8 moods ([\"arcane\",\"storm\",\"lowg\",\"cataclysm\"])"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: mood_palette covers all 8 moods"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: mood_palette.note present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: sky object has no colliders"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: metadata materials [\"sky_vcol\",\"sky_glow\"] (2)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: metadata documents glow_emissive_factor [0.42,0.95,0.88]"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: glow primitive non-empty (380 tris)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: scene instances LOD0 + LOD1 via res://"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: scene sets LOD1 visibility_range_begin = 240.0"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: both LOD instances cast_shadow = 0 (sky object)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: scene has no colliders"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: scene header load_steps=3"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: layer-1 mirror sky_aurora_arc_lod0.glb identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: layer-1 mirror sky_aurora_arc_lod1.glb identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: layer-1 mirror sky_aurora_arc.tscn identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: layer-1 mirror sky_aurora_arc.json identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: _lod0.glb.import sidecar present (godot --import)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc: _lod1.glb.import sidecar present (godot --import)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc_quad: render is 1280x800 (1280x800)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc_quad: render shows a subject (79.3% non-background pixels)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc_quad: render has tonal range (490 colour buckets)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc_quad: render has highlight detail (108925 bright pixels)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc_lod1_quad: render is 1280x800 (1280x800)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc_lod1_quad: render shows a subject (79.9% non-background pixels)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc_lod1_quad: render has tonal range (392 colour buckets)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_aurora_arc_lod1_quad: render has highlight detail (114877 bright pixels)"
+    }
+  ]
+}

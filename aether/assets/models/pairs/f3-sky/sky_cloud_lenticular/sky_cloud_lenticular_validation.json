@@ -1,0 +1,314 @@
+{
+  "asset_id": "sky_cloud_lenticular",
+  "ok": true,
+  "checks": [
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular_lod0: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular_lod1: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: LOD0 triangles 1608 <= budget 3000"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: LOD1 triangles 134 <= LOD1 budget 1400"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: far LOD lighter (134 vs 1608, <=75%)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: metadata lod0_triangles 1608 matches GLB 1608"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: metadata lod1_triangles 134 matches GLB 134"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: metadata budgets 3000/1400"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: material count 1/1 (expected 1)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular_lod0: only sky_vcol / sky_glow materials (sky_vcol)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular_lod0: roughness in 0.68..0.85 (0.8)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular_lod0: metallic 0"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular_lod0: white base factor, untextured"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular_lod0: zero textures/images"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular_lod0: first material sky_vcol roughness 0.8"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular_lod1: only sky_vcol / sky_glow materials (sky_vcol)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular_lod1: roughness in 0.68..0.85 (0.800000012)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular_lod1: metallic 0"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular_lod1: white base factor, untextured"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular_lod1: zero textures/images"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular_lod1: first material sky_vcol roughness 0.8"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: vcol richness — 133 distinct colours >= 30"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: vcol luminance span 0.47 >= 0.45 (3-tone grading)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: near-white vertex fraction 0.0% <= 30%"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: mean vertex luminance 0.23 in 0.04..0.62"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: max dimension 15.34 m in 12.5..18 m"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: height 7.54 m >= 6 m"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: not flat (min dimension 7.54 m >= 1.2 m)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: pivot centred on visual centre, axis x offset -0.06 m (<= 1.99 m)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: pivot centred on visual centre, axis y offset 0.22 m (<= 1.05 m)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: pivot centred on visual centre, axis z offset 0.15 m (<= 1.14 m)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: LOD1 stays within the LOD0 envelope (±0.8 m)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: metadata id/kind/sky_role (cloud)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: metadata 'name' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: metadata 'units' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: metadata 'pivot' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: metadata 'usage_note' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: metadata 'silhouette_note' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: metadata 'lod_note' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: metadata 'palette_note' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: units declare +Y up"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: pivot documented ('visual centre (0, 0, 0)…')"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: metadata scene res:// path"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: metadata GLB res:// paths"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: metadata lod1_begin_distance_m 260"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: metadata bounds match LOD0 GLB"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: metadata size [15.34,7.54,8.29] matches GLB"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: metadata footprint matches bounds (15.34 x 8.29 x 7.54)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: placement.distance_m [120,380]"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: placement.scale [0.8,2.6]"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: placement.height_m [90,240]"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: placement.rotation_note present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: mood_palette.best within the 8 moods ([\"golden\",\"fractured\",\"lowg\",\"arcane\"])"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: mood_palette covers all 8 moods"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: mood_palette.note present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: sky object has no colliders"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: metadata materials [\"sky_vcol\"] (1)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: pure vcol — no glow material documented"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: scene instances LOD0 + LOD1 via res://"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: scene sets LOD1 visibility_range_begin = 260.0"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: both LOD instances cast_shadow = 0 (sky object)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: scene has no colliders"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: scene header load_steps=3"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: layer-1 mirror sky_cloud_lenticular_lod0.glb identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: layer-1 mirror sky_cloud_lenticular_lod1.glb identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: layer-1 mirror sky_cloud_lenticular.tscn identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: layer-1 mirror sky_cloud_lenticular.json identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: _lod0.glb.import sidecar present (godot --import)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular: _lod1.glb.import sidecar present (godot --import)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular_quad: render is 1280x800 (1280x800)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular_quad: render shows a subject (84.1% non-background pixels)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular_quad: render has tonal range (193 colour buckets)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular_quad: render has highlight detail (168477 bright pixels)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular_lod1_quad: render is 1280x800 (1280x800)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular_lod1_quad: render shows a subject (84.1% non-background pixels)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular_lod1_quad: render has tonal range (115 colour buckets)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_lenticular_lod1_quad: render has highlight detail (171559 bright pixels)"
+    }
+  ]
+}

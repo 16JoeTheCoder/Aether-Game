@@ -1,0 +1,74 @@
+{
+  "asset_id": "sky_cloud_storm",
+  "name": "Sky Cloud Storm",
+  "kind": "sky_prop",
+  "sky_role": "cloud",
+  "units": "metres, +Y up, +Z = front (viewer-facing side)",
+  "pivot": "visual centre (0, 0, 0)",
+  "scene": "res://assets/models/pairs/f3-sky/sky_cloud_storm/sky_cloud_storm.tscn",
+  "glb_lod0": "res://assets/models/pairs/f3-sky/sky_cloud_storm/sky_cloud_storm_lod0.glb",
+  "glb_lod1": "res://assets/models/pairs/f3-sky/sky_cloud_storm/sky_cloud_storm_lod1.glb",
+  "lod1_begin_distance_m": 280,
+  "lod0_triangles": 4794,
+  "lod1_triangles": 726,
+  "triangle_budget_lod0": 5000,
+  "triangle_budget_lod1": 2400,
+  "bounds_min": [
+    -16.452,
+    -9.543,
+    -4.49
+  ],
+  "bounds_max": [
+    17.381,
+    8.547,
+    5.1
+  ],
+  "size": [
+    33.83,
+    18.09,
+    9.59
+  ],
+  "footprint": {
+    "width": 33.83,
+    "depth": 9.59,
+    "height": 18.09
+  },
+  "materials": [
+    "sky_vcol"
+  ],
+  "colliders": [],
+  "usage_note": "Cumulonimbus storm front: towering billow column, wide sheared anvil top with lit gold rim, dark ragged shelf base, scud puffs, rain shafts and a pale lightning ribbon. Pure vertex colour.",
+  "placement": {
+    "distance_m": [
+      90,
+      340
+    ],
+    "scale": [
+      0.8,
+      2.8
+    ],
+    "height_m": [
+      55,
+      190
+    ],
+    "rotation_note": "Lit rim is authored on +X/+Y (upper-right) and the anvil shears toward -X; turn it to face the gameplay view."
+  },
+  "mood_palette": {
+    "best": [
+      "storm",
+      "cataclysm",
+      "blood",
+      "ash",
+      "arcane",
+      "fractured"
+    ],
+    "ok": [
+      "golden",
+      "lowg"
+    ],
+    "note": "Slate/indigo body with pale gold rim; in golden it reads as a distant thunderhead, in storm it nearly merges with the sky (intended)."
+  },
+  "silhouette_note": "30 m wide, 16 m tall cumulonimbus: sheared anvil slab, billowing tower, dark shelf base, hanging rain curtains, jagged lightning ribbon.",
+  "lod_note": "LOD0: ~34 billow lobes + anvil plates + shelf/scud + rain shafts + lightning. LOD1: 15 lobes, 4 rain shafts, 1 lightning bolt.",
+  "palette_note": "Palette is authored for golden → fractured → storm/cataclysm; check per-asset fit in SKY_OBJECTS.md."
+}

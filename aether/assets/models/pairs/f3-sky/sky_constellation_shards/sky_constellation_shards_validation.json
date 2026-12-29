@@ -1,0 +1,334 @@
+{
+  "asset_id": "sky_constellation_shards",
+  "ok": true,
+  "checks": [
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards_lod0: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards_lod1: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: LOD0 triangles 2340 <= budget 3000"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: LOD1 triangles 510 <= LOD1 budget 1400"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: far LOD lighter (510 vs 2340, <=75%)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: metadata lod0_triangles 2340 matches GLB 2340"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: metadata lod1_triangles 510 matches GLB 510"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: metadata budgets 3000/1400"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: material count 2/2 (expected 2)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards_lod0: only sky_vcol / sky_glow materials (sky_vcol, sky_glow)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards_lod0: roughness in 0.68..0.85 (0.8, 0.72)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards_lod0: metallic 0"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards_lod0: white base factor, untextured"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards_lod0: zero textures/images"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards_lod0: first material sky_vcol roughness 0.8"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards_lod0: second material sky_glow roughness 0.72"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards_lod0: documented emissiveFactor [0.66,0.88,1] (got [0.66,0.88,1])"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards_lod1: only sky_vcol / sky_glow materials (sky_vcol, sky_glow)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards_lod1: roughness in 0.68..0.85 (0.800000012, 0.720000029)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards_lod1: metallic 0"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards_lod1: white base factor, untextured"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards_lod1: zero textures/images"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards_lod1: first material sky_vcol roughness 0.8"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards_lod1: second material sky_glow roughness 0.72"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards_lod1: documented emissiveFactor [0.66,0.88,1] (got [0.660000026,0.879999995,1])"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: vcol richness — 35 distinct colours >= 30"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: vcol luminance span 0.97 >= 0.45 (3-tone grading)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: near-white vertex fraction 12.6% <= 35%"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: mean vertex luminance 0.53 in 0.04..0.62"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: max dimension 15.39 m in 12..18 m"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: height 9.47 m >= 8.5 m"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: not flat (min dimension 2.59 m >= 1.2 m)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: pivot centred on visual centre, axis x offset 0.21 m (<= 2.00 m)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: pivot centred on visual centre, axis y offset 0.28 m (<= 1.29 m)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: pivot centred on visual centre, axis z offset -0.28 m (<= 0.46 m)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: LOD1 stays within the LOD0 envelope (±0.8 m)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: metadata id/kind/sky_role (star)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: metadata 'name' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: metadata 'units' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: metadata 'pivot' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: metadata 'usage_note' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: metadata 'silhouette_note' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: metadata 'lod_note' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: metadata 'palette_note' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: units declare +Y up"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: pivot documented ('visual centre (0, 0, 0)…')"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: metadata scene res:// path"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: metadata GLB res:// paths"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: metadata lod1_begin_distance_m 240"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: metadata bounds match LOD0 GLB"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: metadata size [15.39,9.47,2.59] matches GLB"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: metadata footprint matches bounds (15.39 x 2.59 x 9.47)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: placement.distance_m [140,420]"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: placement.scale [0.9,2.8]"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: placement.height_m [130,280]"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: placement.rotation_note present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: mood_palette.best within the 8 moods ([\"arcane\",\"storm\",\"blood\",\"lowg\",\"fractured\"])"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: mood_palette covers all 8 moods"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: mood_palette.note present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: sky object has no colliders"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: metadata materials [\"sky_vcol\",\"sky_glow\"] (2)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: metadata documents glow_emissive_factor [0.66,0.88,1]"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: glow primitive non-empty (1010 tris)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: scene instances LOD0 + LOD1 via res://"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: scene sets LOD1 visibility_range_begin = 240.0"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: both LOD instances cast_shadow = 0 (sky object)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: scene has no colliders"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: scene header load_steps=3"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: layer-1 mirror sky_constellation_shards_lod0.glb identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: layer-1 mirror sky_constellation_shards_lod1.glb identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: layer-1 mirror sky_constellation_shards.tscn identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: layer-1 mirror sky_constellation_shards.json identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: _lod0.glb.import sidecar present (godot --import)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards: _lod1.glb.import sidecar present (godot --import)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards_quad: render is 1280x800 (1280x800)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards_quad: render shows a subject (82.8% non-background pixels)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards_quad: render has tonal range (327 colour buckets)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards_quad: render has highlight detail (160914 bright pixels)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards_lod1_quad: render is 1280x800 (1280x800)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards_lod1_quad: render shows a subject (82.9% non-background pixels)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards_lod1_quad: render has tonal range (193 colour buckets)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_constellation_shards_lod1_quad: render has highlight detail (162049 bright pixels)"
+    }
+  ]
+}

@@ -1,0 +1,314 @@
+{
+  "asset_id": "sky_floating_isle",
+  "ok": true,
+  "checks": [
+    {
+      "ok": true,
+      "msg": "sky_floating_isle_lod0: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle_lod1: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: LOD0 triangles 6550 <= budget 8000"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: LOD1 triangles 1122 <= LOD1 budget 3600"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: far LOD lighter (1122 vs 6550, <=75%)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: metadata lod0_triangles 6550 matches GLB 6550"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: metadata lod1_triangles 1122 matches GLB 1122"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: metadata budgets 8000/3600"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: material count 1/1 (expected 1)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle_lod0: only sky_vcol / sky_glow materials (sky_vcol)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle_lod0: roughness in 0.68..0.85 (0.8)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle_lod0: metallic 0"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle_lod0: white base factor, untextured"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle_lod0: zero textures/images"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle_lod0: first material sky_vcol roughness 0.8"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle_lod1: only sky_vcol / sky_glow materials (sky_vcol)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle_lod1: roughness in 0.68..0.85 (0.800000012)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle_lod1: metallic 0"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle_lod1: white base factor, untextured"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle_lod1: zero textures/images"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle_lod1: first material sky_vcol roughness 0.8"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: vcol richness — 234 distinct colours >= 60"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: vcol luminance span 0.99 >= 0.5 (3-tone grading)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: near-white vertex fraction 1.2% <= 20%"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: mean vertex luminance 0.27 in 0.04..0.62"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: max dimension 17.55 m in 14..20 m"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: height 17.55 m >= 15 m"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: not flat (min dimension 14.60 m >= 1.2 m)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: horizontal centre near pivot (-0.03, -0.06)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: keel/debris hang below pivot and tree/shrine rise above (y -13.0 .. 4.6)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: plateau surface lies on the pivot plane y≈0 (544 vertices)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: LOD1 stays within the LOD0 envelope (±0.8 m)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: metadata id/kind/sky_role (island)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: metadata 'name' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: metadata 'units' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: metadata 'pivot' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: metadata 'usage_note' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: metadata 'silhouette_note' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: metadata 'lod_note' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: metadata 'palette_note' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: units declare +Y up"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: pivot documented ('plateau top centre (y = 0): grass plateau ≈ y 0.…')"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: metadata scene res:// path"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: metadata GLB res:// paths"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: metadata lod1_begin_distance_m 130"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: metadata bounds match LOD0 GLB"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: metadata size [14.6,17.55,15.87] matches GLB"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: metadata footprint matches bounds (14.6 x 15.87 x 17.55)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: placement.distance_m [35,160]"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: placement.scale [0.7,2.4]"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: placement.height_m [18,90]"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: placement.rotation_note present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: mood_palette.best within the 8 moods ([\"golden\",\"lowg\",\"fractured\",\"arcane\"])"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: mood_palette covers all 8 moods"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: mood_palette.note present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: sky object has no colliders"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: metadata materials [\"sky_vcol\"] (1)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: pure vcol — no glow material documented"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: scene instances LOD0 + LOD1 via res://"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: scene sets LOD1 visibility_range_begin = 130.0"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: both LOD instances cast_shadow = 0 (sky object)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: scene has no colliders"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: scene header load_steps=3"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: layer-1 mirror sky_floating_isle_lod0.glb identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: layer-1 mirror sky_floating_isle_lod1.glb identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: layer-1 mirror sky_floating_isle.tscn identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: layer-1 mirror sky_floating_isle.json identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: _lod0.glb.import sidecar present (godot --import)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle: _lod1.glb.import sidecar present (godot --import)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle_quad: render is 1280x800 (1280x800)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle_quad: render shows a subject (80.6% non-background pixels)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle_quad: render has tonal range (476 colour buckets)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle_quad: render has highlight detail (126131 bright pixels)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle_lod1_quad: render is 1280x800 (1280x800)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle_lod1_quad: render shows a subject (81.0% non-background pixels)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle_lod1_quad: render has tonal range (320 colour buckets)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_floating_isle_lod1_quad: render has highlight detail (132269 bright pixels)"
+    }
+  ]
+}

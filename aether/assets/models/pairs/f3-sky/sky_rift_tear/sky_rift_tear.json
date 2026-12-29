@@ -1,0 +1,82 @@
+{
+  "asset_id": "sky_rift_tear",
+  "name": "Sky Rift Tear",
+  "kind": "sky_prop",
+  "sky_role": "rift",
+  "units": "metres, +Y up, +Z = front (viewer-facing side)",
+  "pivot": "visual centre (0, 0, 0)",
+  "scene": "res://assets/models/pairs/f3-sky/sky_rift_tear/sky_rift_tear.tscn",
+  "glb_lod0": "res://assets/models/pairs/f3-sky/sky_rift_tear/sky_rift_tear_lod0.glb",
+  "glb_lod1": "res://assets/models/pairs/f3-sky/sky_rift_tear/sky_rift_tear_lod1.glb",
+  "lod1_begin_distance_m": 170,
+  "lod0_triangles": 3596,
+  "lod1_triangles": 1178,
+  "triangle_budget_lod0": 4000,
+  "triangle_budget_lod1": 1900,
+  "bounds_min": [
+    -7.389,
+    -5.51,
+    -1.571
+  ],
+  "bounds_max": [
+    7.152,
+    5.577,
+    1.68
+  ],
+  "size": [
+    14.54,
+    11.09,
+    3.25
+  ],
+  "footprint": {
+    "width": 14.54,
+    "depth": 3.25,
+    "height": 11.09
+  },
+  "materials": [
+    "sky_vcol",
+    "sky_glow"
+  ],
+  "glow_emissive_factor": [
+    0.6,
+    0.92,
+    1
+  ],
+  "glow_material": "sky_glow",
+  "glow_triangles_lod0": 864,
+  "colliders": [],
+  "usage_note": "The sky is breaking: a 15 m torn slit with peeled-back indigo lips, layered violet → cyan → white-hot core, branching cracks, orbiting torn shards, energy filaments and ribbon arcs.",
+  "placement": {
+    "distance_m": [
+      100,
+      320
+    ],
+    "scale": [
+      0.7,
+      2.2
+    ],
+    "height_m": [
+      70,
+      220
+    ],
+    "rotation_note": "Default tilt is -24 deg in the XY plane facing +Z; roll about Z freely for a vertical seam."
+  },
+  "mood_palette": {
+    "best": [
+      "storm",
+      "cataclysm",
+      "arcane",
+      "fractured",
+      "blood"
+    ],
+    "ok": [
+      "golden",
+      "lowg",
+      "ash"
+    ],
+    "note": "Deep indigo lips and cyan/violet/white core; reads as an anomaly against every mood, brightest vs storm/arcane."
+  },
+  "silhouette_note": "Elongated torn eye, canted 24 deg, peeling sky plates, 16 shards, 7 branch cracks, 6 ribbon arcs, 5 energy filaments.",
+  "lod_note": "LOD0: 40-station layered lips/core, 16 shards, 7 branches, 6 arcs, 5 filaments. LOD1: 18-station lips/core, 6 shards, 3 arc ribbons, simplified glow core.",
+  "palette_note": "Palette is authored for golden → fractured → storm/cataclysm; check per-asset fit in SKY_OBJECTS.md."
+}

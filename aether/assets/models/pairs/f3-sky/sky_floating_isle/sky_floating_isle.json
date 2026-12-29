@@ -1,0 +1,74 @@
+{
+  "asset_id": "sky_floating_isle",
+  "name": "Sky Floating Isle",
+  "kind": "sky_prop",
+  "sky_role": "island",
+  "units": "metres, +Y up, +Z = front (viewer-facing side)",
+  "pivot": "plateau top centre (y = 0): grass plateau ≈ y 0..0.35, rock keel/debris hang below to y ≈ -13, tree/shrine rise above",
+  "scene": "res://assets/models/pairs/f3-sky/sky_floating_isle/sky_floating_isle.tscn",
+  "glb_lod0": "res://assets/models/pairs/f3-sky/sky_floating_isle/sky_floating_isle_lod0.glb",
+  "glb_lod1": "res://assets/models/pairs/f3-sky/sky_floating_isle/sky_floating_isle_lod1.glb",
+  "lod1_begin_distance_m": 130,
+  "lod0_triangles": 6550,
+  "lod1_triangles": 1122,
+  "triangle_budget_lod0": 8000,
+  "triangle_budget_lod1": 3600,
+  "bounds_min": [
+    -7.326,
+    -12.995,
+    -7.991
+  ],
+  "bounds_max": [
+    7.271,
+    4.551,
+    7.879
+  ],
+  "size": [
+    14.6,
+    17.55,
+    15.87
+  ],
+  "footprint": {
+    "width": 14.6,
+    "depth": 15.87,
+    "height": 17.55
+  },
+  "materials": [
+    "sky_vcol"
+  ],
+  "colliders": [],
+  "usage_note": "Small floating sky island: grassy plateau with turf lip, stratified rock rim, jagged inverted keel with hanging spires and debris chains, wind-bent tree, ruined shrine with amber lantern, turquoise stream + waterfall on the front-right flank, crystal vein, orbiting stone chips and two mini islets.",
+  "placement": {
+    "distance_m": [
+      35,
+      160
+    ],
+    "scale": [
+      0.7,
+      2.4
+    ],
+    "height_m": [
+      18,
+      90
+    ],
+    "rotation_note": "Front (+Z) shows the waterfall and shrine; tree leans toward +X. Pivot sits on the plateau plane so you can place the walkable-looking top at the desired altitude."
+  },
+  "mood_palette": {
+    "best": [
+      "golden",
+      "lowg",
+      "fractured",
+      "arcane"
+    ],
+    "ok": [
+      "storm",
+      "cataclysm",
+      "blood",
+      "ash"
+    ],
+    "note": "Warm sandstone + green plateau + turquoise water + amber lantern; holds up in storm/arcane thanks to the bright water and lantern accents."
+  },
+  "silhouette_note": "11 m plateau over a 9 m inverted rock keel with spires and dangling debris; wind-bent tree left-back, ruined shrine right-back, waterfall front-right, orbiting chips.",
+  "lod_note": "LOD0: full plateau (5 rings x 28), strata, keel, spires, debris, tree (clumps + leaf blades), shrine, water, crystals, chips. LOD1: 14-seg plateau/strata, coarse keel, 3 spires, 4 tree clumps, simplified shrine, 2-strip fall, 4 chips.",
+  "palette_note": "Palette is authored for golden → fractured → storm/cataclysm; check per-asset fit in SKY_OBJECTS.md."
+}

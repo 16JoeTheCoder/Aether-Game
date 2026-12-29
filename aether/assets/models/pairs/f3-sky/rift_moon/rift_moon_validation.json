@@ -1,0 +1,334 @@
+{
+  "asset_id": "rift_moon",
+  "ok": true,
+  "checks": [
+    {
+      "ok": true,
+      "msg": "rift_moon_lod0: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon_lod1: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: LOD0 triangles 9202 <= budget 12000"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: LOD1 triangles 2286 <= LOD1 budget 3000"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: far LOD lighter (2286 vs 9202, <=75%)"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: metadata lod0_triangles 9202 matches GLB 9202"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: metadata lod1_triangles 2286 matches GLB 2286"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: metadata budgets 12000/3000"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: material count 2/2 (expected 2)"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon_lod0: only sky_vcol / sky_glow materials (sky_vcol, sky_glow)"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon_lod0: roughness in 0.68..0.85 (0.8, 0.72)"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon_lod0: metallic 0"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon_lod0: white base factor, untextured"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon_lod0: zero textures/images"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon_lod0: first material sky_vcol roughness 0.8"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon_lod0: second material sky_glow roughness 0.72"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon_lod0: documented emissiveFactor [0.55,0.9,1] (got [0.55,0.9,1])"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon_lod1: only sky_vcol / sky_glow materials (sky_vcol, sky_glow)"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon_lod1: roughness in 0.68..0.85 (0.800000012, 0.720000029)"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon_lod1: metallic 0"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon_lod1: white base factor, untextured"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon_lod1: zero textures/images"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon_lod1: first material sky_vcol roughness 0.8"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon_lod1: second material sky_glow roughness 0.72"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon_lod1: documented emissiveFactor [0.55,0.9,1] (got [0.550000012,0.899999976,1])"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: vcol richness — 292 distinct colours >= 60"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: vcol luminance span 0.99 >= 0.55 (3-tone grading)"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: near-white vertex fraction 0.8% <= 35%"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: mean vertex luminance 0.31 in 0.04..0.62"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: max dimension 13.39 m in 11.5..16 m"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: height 12.36 m >= 10.5 m"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: not flat (min dimension 12.36 m >= 1.2 m)"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: pivot centred on visual centre, axis x offset -0.02 m (<= 1.76 m)"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: pivot centred on visual centre, axis y offset -0.02 m (<= 1.63 m)"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: pivot centred on visual centre, axis z offset 1.26 m (<= 1.75 m)"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: LOD1 stays within the LOD0 envelope (±0.8 m)"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: metadata id/kind/sky_role (moon)"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: metadata 'name' present"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: metadata 'units' present"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: metadata 'pivot' present"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: metadata 'usage_note' present"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: metadata 'silhouette_note' present"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: metadata 'lod_note' present"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: metadata 'palette_note' present"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: units declare +Y up"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: pivot documented ('visual centre (0, 0, 0)…')"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: metadata scene res:// path"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: metadata GLB res:// paths"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: metadata lod1_begin_distance_m 200"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: metadata bounds match LOD0 GLB"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: metadata size [13.39,12.36,13.32] matches GLB"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: metadata footprint matches bounds (13.39 x 13.32 x 12.36)"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: placement.distance_m [150,420]"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: placement.scale [0.8,2.6]"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: placement.height_m [120,260]"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: placement.rotation_note present"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: mood_palette.best within the 8 moods ([\"golden\",\"fractured\",\"lowg\",\"arcane\",\"storm\"])"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: mood_palette covers all 8 moods"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: mood_palette.note present"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: sky object has no colliders"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: metadata materials [\"sky_vcol\",\"sky_glow\"] (2)"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: metadata documents glow_emissive_factor [0.55,0.9,1]"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: glow primitive non-empty (608 tris)"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: scene instances LOD0 + LOD1 via res://"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: scene sets LOD1 visibility_range_begin = 200.0"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: both LOD instances cast_shadow = 0 (sky object)"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: scene has no colliders"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: scene header load_steps=3"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: layer-1 mirror rift_moon_lod0.glb identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: layer-1 mirror rift_moon_lod1.glb identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: layer-1 mirror rift_moon.tscn identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: layer-1 mirror rift_moon.json identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: _lod0.glb.import sidecar present (godot --import)"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon: _lod1.glb.import sidecar present (godot --import)"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon_quad: render is 1280x800 (1280x800)"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon_quad: render shows a subject (82.3% non-background pixels)"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon_quad: render has tonal range (506 colour buckets)"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon_quad: render has highlight detail (143736 bright pixels)"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon_lod1_quad: render is 1280x800 (1280x800)"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon_lod1_quad: render shows a subject (82.7% non-background pixels)"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon_lod1_quad: render has tonal range (339 colour buckets)"
+    },
+    {
+      "ok": true,
+      "msg": "rift_moon_lod1_quad: render has highlight detail (147969 bright pixels)"
+    }
+  ]
+}

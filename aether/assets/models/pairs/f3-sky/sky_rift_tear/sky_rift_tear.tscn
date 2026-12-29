@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/pairs/f3-sky/sky_rift_tear/sky_rift_tear_lod0.glb" id="1_lod0"]
+[ext_resource type="PackedScene" path="res://assets/models/pairs/f3-sky/sky_rift_tear/sky_rift_tear_lod1.glb" id="2_lod1"]
+
+[node name="SkyRiftTear" type="Node3D"]
+
+[node name="LOD0" parent="." instance=ExtResource("1_lod0")]
+cast_shadow = 0
+
+[node name="LOD1" parent="." instance=ExtResource("2_lod1")]
+cast_shadow = 0
+visibility_range_begin = 170.0

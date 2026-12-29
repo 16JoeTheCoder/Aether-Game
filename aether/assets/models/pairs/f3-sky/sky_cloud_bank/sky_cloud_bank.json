@@ -1,0 +1,74 @@
+{
+  "asset_id": "sky_cloud_bank",
+  "name": "Sky Cloud Bank",
+  "kind": "sky_prop",
+  "sky_role": "cloud",
+  "units": "metres, +Y up, +Z = front (viewer-facing side)",
+  "pivot": "visual centre (0, 0, 0)",
+  "scene": "res://assets/models/pairs/f3-sky/sky_cloud_bank/sky_cloud_bank.tscn",
+  "glb_lod0": "res://assets/models/pairs/f3-sky/sky_cloud_bank/sky_cloud_bank_lod0.glb",
+  "glb_lod1": "res://assets/models/pairs/f3-sky/sky_cloud_bank/sky_cloud_bank_lod1.glb",
+  "lod1_begin_distance_m": 260,
+  "lod0_triangles": 3366,
+  "lod1_triangles": 504,
+  "triangle_budget_lod0": 4500,
+  "triangle_budget_lod1": 2100,
+  "bounds_min": [
+    -13.935,
+    -3.672,
+    -4.216
+  ],
+  "bounds_max": [
+    14.018,
+    3.933,
+    3.624
+  ],
+  "size": [
+    27.95,
+    7.6,
+    7.84
+  ],
+  "footprint": {
+    "width": 27.95,
+    "depth": 7.84,
+    "height": 7.6
+  },
+  "materials": [
+    "sky_vcol"
+  ],
+  "colliders": [],
+  "usage_note": "Fair-weather cumulus bank: three stacked billow towers on a flat shadowed shelf, with trailing wisps and small rim tufts. Pure vertex colour (no emissive).",
+  "placement": {
+    "distance_m": [
+      80,
+      300
+    ],
+    "scale": [
+      0.8,
+      2.8
+    ],
+    "height_m": [
+      45,
+      160
+    ],
+    "rotation_note": "Lit side is authored toward +X/+Y/+Z (upper-right-front); rotate so the lit crowns face the sun."
+  },
+  "mood_palette": {
+    "best": [
+      "golden",
+      "lowg",
+      "fractured",
+      "blood"
+    ],
+    "ok": [
+      "cataclysm",
+      "ash",
+      "arcane",
+      "storm"
+    ],
+    "note": "Warm ivory crowns + lavender/peach undersides; under storm/arcane lighting it darkens naturally with the scene sun."
+  },
+  "silhouette_note": "26 m wide bank, 9 m tall: left tower, tall centre-right cumulus tower, low right shoulder; flat base shelf, trailing wisps, dimpled billows.",
+  "lod_note": "LOD0: ~24 billow lobes (10x6) + wisps/tufts. LOD1: 11 lobes (5x3) + 4 wisps.",
+  "palette_note": "Palette is authored for golden → fractured → storm/cataclysm; check per-asset fit in SKY_OBJECTS.md."
+}

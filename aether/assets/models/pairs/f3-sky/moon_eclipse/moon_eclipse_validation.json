@@ -1,0 +1,334 @@
+{
+  "asset_id": "moon_eclipse",
+  "ok": true,
+  "checks": [
+    {
+      "ok": true,
+      "msg": "moon_eclipse_lod0: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse_lod1: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: LOD0 triangles 4774 <= budget 5000"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: LOD1 triangles 1184 <= LOD1 budget 2400"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: far LOD lighter (1184 vs 4774, <=75%)"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: metadata lod0_triangles 4774 matches GLB 4774"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: metadata lod1_triangles 1184 matches GLB 1184"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: metadata budgets 5000/2400"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: material count 2/2 (expected 2)"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse_lod0: only sky_vcol / sky_glow materials (sky_vcol, sky_glow)"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse_lod0: roughness in 0.68..0.85 (0.8, 0.72)"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse_lod0: metallic 0"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse_lod0: white base factor, untextured"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse_lod0: zero textures/images"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse_lod0: first material sky_vcol roughness 0.8"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse_lod0: second material sky_glow roughness 0.72"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse_lod0: documented emissiveFactor [1,0.74,0.36] (got [1,0.74,0.36])"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse_lod1: only sky_vcol / sky_glow materials (sky_vcol, sky_glow)"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse_lod1: roughness in 0.68..0.85 (0.800000012, 0.720000029)"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse_lod1: metallic 0"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse_lod1: white base factor, untextured"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse_lod1: zero textures/images"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse_lod1: first material sky_vcol roughness 0.8"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse_lod1: second material sky_glow roughness 0.72"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse_lod1: documented emissiveFactor [1,0.74,0.36] (got [1,0.74000001,0.360000014])"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: vcol richness — 137 distinct colours >= 40"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: vcol luminance span 1.00 >= 0.5 (3-tone grading)"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: near-white vertex fraction 0.1% <= 20%"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: mean vertex luminance 0.29 in 0.04..0.62"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: max dimension 13.38 m in 11.5..16 m"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: height 12.79 m >= 10.5 m"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: not flat (min dimension 2.94 m >= 1.2 m)"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: pivot centred on visual centre, axis x offset -0.15 m (<= 1.76 m)"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: pivot centred on visual centre, axis y offset 0.44 m (<= 1.68 m)"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: pivot centred on visual centre, axis z offset 0.22 m (<= 0.50 m)"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: LOD1 stays within the LOD0 envelope (±0.8 m)"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: metadata id/kind/sky_role (eclipse)"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: metadata 'name' present"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: metadata 'units' present"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: metadata 'pivot' present"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: metadata 'usage_note' present"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: metadata 'silhouette_note' present"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: metadata 'lod_note' present"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: metadata 'palette_note' present"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: units declare +Y up"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: pivot documented ('visual centre (0, 0, 0)…')"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: metadata scene res:// path"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: metadata GLB res:// paths"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: metadata lod1_begin_distance_m 220"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: metadata bounds match LOD0 GLB"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: metadata size [13.38,12.79,2.94] matches GLB"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: metadata footprint matches bounds (13.38 x 2.94 x 12.79)"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: placement.distance_m [180,460]"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: placement.scale [0.9,2.4]"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: placement.height_m [140,300]"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: placement.rotation_note present"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: mood_palette.best within the 8 moods ([\"cataclysm\",\"blood\",\"fractured\",\"storm\"])"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: mood_palette covers all 8 moods"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: mood_palette.note present"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: sky object has no colliders"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: metadata materials [\"sky_vcol\",\"sky_glow\"] (2)"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: metadata documents glow_emissive_factor [1,0.74,0.36]"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: glow primitive non-empty (726 tris)"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: scene instances LOD0 + LOD1 via res://"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: scene sets LOD1 visibility_range_begin = 220.0"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: both LOD instances cast_shadow = 0 (sky object)"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: scene has no colliders"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: scene header load_steps=3"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: layer-1 mirror moon_eclipse_lod0.glb identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: layer-1 mirror moon_eclipse_lod1.glb identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: layer-1 mirror moon_eclipse.tscn identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: layer-1 mirror moon_eclipse.json identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: _lod0.glb.import sidecar present (godot --import)"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse: _lod1.glb.import sidecar present (godot --import)"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse_quad: render is 1280x800 (1280x800)"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse_quad: render shows a subject (82.1% non-background pixels)"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse_quad: render has tonal range (499 colour buckets)"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse_quad: render has highlight detail (136619 bright pixels)"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse_lod1_quad: render is 1280x800 (1280x800)"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse_lod1_quad: render shows a subject (82.0% non-background pixels)"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse_lod1_quad: render has tonal range (438 colour buckets)"
+    },
+    {
+      "ok": true,
+      "msg": "moon_eclipse_lod1_quad: render has highlight detail (136469 bright pixels)"
+    }
+  ]
+}

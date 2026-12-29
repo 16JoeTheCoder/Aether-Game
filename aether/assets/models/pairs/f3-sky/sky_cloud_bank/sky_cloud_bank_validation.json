@@ -1,0 +1,314 @@
+{
+  "asset_id": "sky_cloud_bank",
+  "ok": true,
+  "checks": [
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank_lod0: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank_lod1: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: LOD0 triangles 3366 <= budget 4500"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: LOD1 triangles 504 <= LOD1 budget 2100"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: far LOD lighter (504 vs 3366, <=75%)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: metadata lod0_triangles 3366 matches GLB 3366"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: metadata lod1_triangles 504 matches GLB 504"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: metadata budgets 4500/2100"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: material count 1/1 (expected 1)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank_lod0: only sky_vcol / sky_glow materials (sky_vcol)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank_lod0: roughness in 0.68..0.85 (0.8)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank_lod0: metallic 0"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank_lod0: white base factor, untextured"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank_lod0: zero textures/images"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank_lod0: first material sky_vcol roughness 0.8"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank_lod1: only sky_vcol / sky_glow materials (sky_vcol)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank_lod1: roughness in 0.68..0.85 (0.800000012)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank_lod1: metallic 0"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank_lod1: white base factor, untextured"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank_lod1: zero textures/images"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank_lod1: first material sky_vcol roughness 0.8"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: vcol richness — 164 distinct colours >= 40"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: vcol luminance span 0.49 >= 0.45 (3-tone grading)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: near-white vertex fraction 0.0% <= 28%"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: mean vertex luminance 0.15 in 0.04..0.62"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: max dimension 27.95 m in 23..32 m"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: height 7.60 m >= 6 m"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: not flat (min dimension 7.60 m >= 1.2 m)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: pivot centred on visual centre, axis x offset 0.04 m (<= 3.50 m)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: pivot centred on visual centre, axis y offset 0.13 m (<= 1.06 m)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: pivot centred on visual centre, axis z offset -0.30 m (<= 1.09 m)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: LOD1 stays within the LOD0 envelope (±0.8 m)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: metadata id/kind/sky_role (cloud)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: metadata 'name' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: metadata 'units' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: metadata 'pivot' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: metadata 'usage_note' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: metadata 'silhouette_note' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: metadata 'lod_note' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: metadata 'palette_note' present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: units declare +Y up"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: pivot documented ('visual centre (0, 0, 0)…')"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: metadata scene res:// path"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: metadata GLB res:// paths"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: metadata lod1_begin_distance_m 260"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: metadata bounds match LOD0 GLB"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: metadata size [27.95,7.6,7.84] matches GLB"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: metadata footprint matches bounds (27.95 x 7.84 x 7.6)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: placement.distance_m [80,300]"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: placement.scale [0.8,2.8]"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: placement.height_m [45,160]"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: placement.rotation_note present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: mood_palette.best within the 8 moods ([\"golden\",\"lowg\",\"fractured\",\"blood\"])"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: mood_palette covers all 8 moods"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: mood_palette.note present"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: sky object has no colliders"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: metadata materials [\"sky_vcol\"] (1)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: pure vcol — no glow material documented"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: scene instances LOD0 + LOD1 via res://"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: scene sets LOD1 visibility_range_begin = 260.0"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: both LOD instances cast_shadow = 0 (sky object)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: scene has no colliders"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: scene header load_steps=3"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: layer-1 mirror sky_cloud_bank_lod0.glb identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: layer-1 mirror sky_cloud_bank_lod1.glb identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: layer-1 mirror sky_cloud_bank.tscn identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: layer-1 mirror sky_cloud_bank.json identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: _lod0.glb.import sidecar present (godot --import)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank: _lod1.glb.import sidecar present (godot --import)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank_quad: render is 1280x800 (1280x800)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank_quad: render shows a subject (80.5% non-background pixels)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank_quad: render has tonal range (183 colour buckets)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank_quad: render has highlight detail (133277 bright pixels)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank_lod1_quad: render is 1280x800 (1280x800)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank_lod1_quad: render shows a subject (83.5% non-background pixels)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank_lod1_quad: render has tonal range (140 colour buckets)"
+    },
+    {
+      "ok": true,
+      "msg": "sky_cloud_bank_lod1_quad: render has highlight detail (163461 bright pixels)"
+    }
+  ]
+}
