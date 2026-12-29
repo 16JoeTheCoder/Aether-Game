@@ -13,6 +13,7 @@ static var _instance: VfxManager
 
 var _dust_mesh: QuadMesh
 var _live: int = 0
+var _chip_meshes: Dictionary = {}
 var _tethers: Array[MeshInstance3D] = []
 var _tether_left: float = 0.0
 var _rise_left: float = 0.0
@@ -67,6 +68,21 @@ static func dust(at: Vector3, radius: float) -> void:
 static func spark(at: Vector3, normal: Vector3, color: Color, amount: int = 14) -> void:
 	if is_instance_valid(_instance):
 		_instance._sparks(at, normal, color, amount)
+
+
+## What flies off a surface when it is struck: sparks from metal, chips and dust from stone, splinters, shards, blood.
+static func debris(at: Vector3, normal: Vector3, surface: String, sparks: int, chips: int) -> void:
+	if not is_instance_valid(_instance):
+		return
+	var color: Color = HitFeel.SURFACE_COLORS[surface]
+	if surface in ["metal", "crystal"]:
+		_instance._sparks(at, normal, color, sparks)
+	else:
+		_instance._sparks(at, normal, GOLD, maxi(3, sparks / 3))
+	if surface == "stone" and chips > 6:
+		_instance._dust_at(at, 0.9)
+	if chips > 0:
+		_instance._chips(at, normal, color, chips)
 
 
 static func lightning(from: Vector3, to: Vector3) -> void:
@@ -195,6 +211,26 @@ func _sparks(at: Vector3, normal: Vector3, color: Color, amount: int) -> void:
 	(p.process_material as ParticleProcessMaterial).spread = 48.0
 	p.emitting = true
 	_drop(p, at, 0.6)
+
+
+## Small solid pieces that fall.
+func _chips(at: Vector3, normal: Vector3, color: Color, amount: int) -> void:
+	if not _chip_meshes.has(color):
+		var chip: BoxMesh = BoxMesh.new()
+		chip.size = Vector3(0.09, 0.05, 0.12)
+		chip.material = Fx.matte(color, 0.8)
+		_chip_meshes[color] = chip
+	var p: GPUParticles3D = Fx.burst(color, amount, 7.5, 0.9)
+	var pm: ParticleProcessMaterial = p.process_material as ParticleProcessMaterial
+	pm.direction = (normal + Vector3.UP * 0.7).normalized()
+	pm.spread = 40.0
+	pm.gravity = Vector3(0, -19.0, 0)
+	pm.angular_velocity_min = -600.0
+	pm.angular_velocity_max = 600.0
+	pm.particle_flag_rotate_y = true
+	p.draw_pass_1 = _chip_meshes[color]
+	p.emitting = true
+	_drop(p, at, 1.0)
 
 
 func _explode(at: Vector3, radius: float) -> void:

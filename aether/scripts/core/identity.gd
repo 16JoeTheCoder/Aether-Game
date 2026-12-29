@@ -79,6 +79,7 @@ static func model(path: String, size: Vector3, color: Color) -> Node3D:
 			var built: Node3D = scene.instantiate() as Node3D
 			if path.contains("/models/custom/") or path.contains("/models/shared_attachments/"):
 				SurfaceKit.dress_prop(built)
+			ArtStyle.dress(built)
 			return built
 	var holder: Node3D = Node3D.new()
 	var box: MeshInstance3D = Fx.mesh(Fx.box(size), Fx.matte(color))

@@ -891,5 +891,40 @@
   },
   "hero_hexhand": {
     "max_hp": 185.0
+  },
+  "hit_feel": {
+    "classes": {
+      "light": {"stop_ms": 35, "kick": 0.25, "sparks": 10, "chips": 5, "thump_db": -14},
+      "medium": {"stop_ms": 65, "kick": 0.55, "sparks": 18, "chips": 10, "thump_db": -6},
+      "heavy": {"stop_ms": 110, "kick": 1.0, "sparks": 34, "chips": 20, "thump_db": 0},
+      "shot": {"stop_ms": 0, "kick": 0.0, "sparks": 7, "chips": 3, "thump_db": -60}
+    },
+    "tags": {
+      "storm_hammer": "medium", "storm_maul": "heavy", "superhero_slam": "heavy", "thunderclap": "heavy", "body_check": "medium",
+      "ground_breaker": "heavy", "storm_crescent": "medium", "meteor_anvil": "heavy", "storm_boulder": "heavy", "aerial_execution": "heavy",
+      "zip_kick": "medium", "web_blitz": "light", "loom_flurry": "light", "impact_web": "light", "web_ball": "shot", "kinetic_domino": "medium",
+      "hex_staff_burst": "medium", "hex_card": "shot", "ring_saw": "light", "ring_twin": "light", "ring_volley": "shot", "rootquake": "heavy",
+      "thorn_burst": "medium", "shield_parry": "heavy", "melee": "medium", "fastball_toss": "heavy", "earth_launch": "heavy",
+      "keel_beam": "none", "crossed_unibeam": "none", "relic_burn": "none", "napalm": "none", "gravity_well": "none", "static_vortex": "none", "thunder_aura": "none"
+    },
+    "default_class": "shot",
+    "min_gap_ms": 45,
+    "boss_surfaces": {"ASHEN_COLOSSUS": "stone", "HIVE_LORD": "flesh", "RIFT_ARCHON": "crystal", "SIEGE_CHIEFTAIN": "flesh", "IMP_SWARM_CAPTAIN": "flesh", "AEGIS_TITAN": "metal", "DINO_TYRANT": "flesh", "MECH_OVERLORD": "metal"}
+  },
+  "sound": {
+    "music_volume": 0.5,
+    "music_file_volume_db": -9.0,
+    "crossfade_s": 3.5,
+    "ambience_volume": 0.4,
+    "footstep_db": -13.0,
+    "call_interval_s": [9.0, 24.0]
+  },
+  "sky": {
+    "day_length_s": 1800,
+    "start_hour": 8.0,
+    "lobby_hour": 17.6,
+    "weather_slot_s": 260,
+    "night_ambient": 1.7,
+    "moon_radius_rad": 0.12
   }
 }

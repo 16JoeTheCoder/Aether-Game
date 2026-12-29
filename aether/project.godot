@@ -171,6 +171,13 @@ common/max_physics_steps_per_frame=4
 common/physics_jitter_fix=0.0
 3d/physics_engine="Jolt Physics"
 
+[shader_globals]
+
+night_share={
+"type": "float",
+"value": 0.0
+}
+
 [rendering]
 
 textures/streaming/enabled=true

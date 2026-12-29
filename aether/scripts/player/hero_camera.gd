@@ -21,6 +21,8 @@ var _shoulder: Vector3 = Vector3(0.85, 1.75, 0)
 var _lag_offset: Vector3 = Vector3.ZERO
 var _lag_goal: Vector3 = Vector3.ZERO
 var _last_vel: Vector3 = Vector3.ZERO
+var _kick: Vector3 = Vector3.ZERO
+var _kick_speed: Vector3 = Vector3.ZERO
 
 
 func _ready() -> void:
@@ -59,6 +61,13 @@ func activate() -> void:
 
 func add_shake(strength: float) -> void:
 	_trauma = minf(1.0, _trauma + strength)
+
+
+## A short, sprung knock along the blow. `strength` 1 is the heaviest hit.
+func kick(way: Vector3, strength: float) -> void:
+	_kick_speed += (get_yaw_basis().inverse() * way * 2.6 + Vector3(0, 0, -1.2)) * strength
+	_fov -= 3.5 * strength
+	add_shake(0.22 * strength)
 
 
 func get_yaw() -> float:
@@ -121,6 +130,10 @@ func _process(delta: float) -> void:
 	_trauma = maxf(0.0, _trauma - delta * 1.4)
 	var yaw_basis: Basis = get_yaw_basis()
 	global_transform = Transform3D(yaw_basis * Basis(Vector3.RIGHT, _pitch), hero.get_global_transform_interpolated().origin + yaw_basis * _shoulder + _lag_offset)
+	var step: float = minf(delta, 0.033)
+	_kick_speed += (-_kick * 420.0 - _kick_speed * 26.0) * step
+	_kick += _kick_speed * step
+	_camera.position = _kick.limit_length(0.35)
 	_camera.fov = _fov
 	var shake: float = _trauma * _trauma
 	var t: float = Time.get_ticks_msec() * 0.001

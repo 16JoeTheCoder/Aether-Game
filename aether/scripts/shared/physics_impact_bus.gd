@@ -100,6 +100,7 @@ func apply_impact(target: Node, payload: GameTypes.DamagePayload) -> bool:
 		"is_friendly_allowed": payload.is_friendly_allowed,
 		"source_tag": payload.source_tag,
 	}
+	HitFeel.strike(target, payload_dict)
 	var net: Node = get_node_or_null("/root/NetProtocol")
 	if net != null and net.has_method("request_apply_damage"):
 		_send_damage(net, target.get_path(), payload_dict)
@@ -131,6 +132,7 @@ func apply_impact_dict(target: Node, payload_dict: Dictionary) -> bool:
 	var imp: Variant = payload_dict.get("impulse", Vector3.ZERO)
 	if imp is Vector3:
 		normalized["impulse"] = (imp as Vector3) * get_impulse_multiplier()
+	HitFeel.strike(target, normalized)
 	var net: Node = get_node_or_null("/root/NetProtocol")
 	if net != null and net.has_method("request_apply_damage"):
 		_send_damage(net, target.get_path(), normalized)

@@ -1058,6 +1058,7 @@ func _launch_raid_at(at: Vector3) -> void:
 
 @rpc("authority", "call_local", "reliable")
 func _rpc_raid_warning(active: bool, at: Vector3) -> void:
+	AudioMixer.raid = active
 	for node: Node in get_tree().get_nodes_in_group("world_map"):
 		if node.has_method("set_raid_warning"):
 			node.call("set_raid_warning", active, at)

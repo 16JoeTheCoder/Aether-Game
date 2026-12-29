@@ -1,0 +1,10 @@
+{
+  "attack_combo_a": {"clip": "Spell_Simple_Enter", "from": 0.22, "hit": 0.45, "to": 0.53, "hit_s": 0.04, "end_s": 0.24, "then": "Spell_Simple_Exit", "then_from": 0.0, "then_to": 0.4, "then_s": 0.16, "mirror": true, "body": "auto", "in": 0.03, "out": 0.14},
+  "attack_combo_b": {"clip": "Punch_Jab", "from": 0.08, "hit": 0.22, "to": 0.34, "hit_s": 0.05, "end_s": 0.24, "then": "Punch_Jab", "then_from": 0.4, "then_to": 0.8, "then_s": 0.16, "body": "auto", "in": 0.03, "out": 0.14},
+
+  "punt_blast": {"clip": "Punch_Cross", "from": 0.14, "hit": 0.32, "to": 0.5, "hit_s": 0.06, "end_s": 0.36, "then": "Punch_Cross", "then_from": 0.55, "then_to": 0.95, "then_s": 0.22, "body": "auto", "in": 0.03, "out": 0.18},
+  "well_cast": {"clip": "OverhandThrow", "from": 0.18, "hit": 0.42, "to": 0.62, "hit_s": 0.09, "end_s": 0.38, "then": "OverhandThrow", "then_from": 0.62, "then_to": 1.25, "then_s": 0.3, "body": "auto", "in": 0.04, "out": 0.18},
+
+  "aerial_exec_grab": {"clip": "Melee_Hook", "from": 0.06, "hit": 0.29, "to": 0.42, "hit_s": 0.09, "end_s": 0.36, "then": "Melee_Hook_Rec", "then_from": 0.0, "then_to": 0.55, "then_s": 0.4, "body": "auto", "in": 0.04, "out": 0.18},
+  "slam_impact_pose": {"clip": "Sword_Attack", "from": 0.36, "hit": 0.52, "to": 0.68, "hit_s": 0.06, "end_s": 0.4, "then": "Sword_Attack", "then_from": 0.8, "then_to": 1.45, "then_s": 0.36, "body": "full", "in": 0.04, "out": 0.22}
+}

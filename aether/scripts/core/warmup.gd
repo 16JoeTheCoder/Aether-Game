@@ -74,6 +74,7 @@ func _place(path: String) -> Node3D:
 		return null
 	_kept.append(scene)
 	var model: Node3D = scene.instantiate() as Node3D
+	ArtStyle.dress(model)
 	add_child(model)
 	return model
 
@@ -87,5 +88,7 @@ func _process(_delta: float) -> void:
 	if _frames == 2:
 		VfxManager.explosion(global_position, 2.0)
 		VfxManager.spark(global_position, Vector3.UP, Color.WHITE, 4)
+		for surface: String in HitFeel.SURFACE_COLORS:
+			VfxManager.debris(global_position, Vector3.UP, surface, 4, 8)
 	elif _frames > 4:
 		queue_free()

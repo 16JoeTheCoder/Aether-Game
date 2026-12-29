@@ -109,6 +109,7 @@ func _build_state(st: String) -> void:
 	if root == null:
 		return
 	root.name = "State_" + st
+	ArtStyle.dress(root, st == "intact")
 	add_child(root)
 	_state_roots[st] = root
 	for found: Node in root.find_children("*", "StaticBody3D", true, false):

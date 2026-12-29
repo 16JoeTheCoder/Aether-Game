@@ -9,7 +9,8 @@ extends HeroCombat
 
 const MAX_FLYING_ROCKS: int = 6
 const MAX_ROCK_WALLS: int = 3
-const CAST_CLIPS: Array[String] = ["hammer_throw", "swing_heavy", "call_storm"]
+const ROCK_CLIPS: Array[String] = ["rock_hurl_a", "rock_hurl_b"]
+const THORN_CLIPS: Array[String] = ["thorn_fling_a", "thorn_fling_b"]
 
 var _cast_idx: int = 0
 var _live_rocks: Array[Node3D] = []
@@ -51,7 +52,7 @@ func lift_and_throw_rock() -> void:
 	_fire_cd = 0.62
 	_cast_idx += 1
 	_hero.face_aim(0.7)
-	_hero.broadcast_anim(CAST_CLIPS[_cast_idx % CAST_CLIPS.size()], 0.45, true)
+	_hero.broadcast_anim(ROCK_CLIPS[_cast_idx % ROCK_CLIPS.size()], 0.45, true)
 	var from: Vector3 = _hero.global_position + Vector3.UP * 2.4
 	var aim: Vector3 = assist_aim(from, (_hero.get_aim_point(85.0) - from).normalized(), 85.0)
 	_show("steam", _hero.global_position, Vector3.ZERO, 2.6)
@@ -85,7 +86,7 @@ func scatter_stones() -> void:
 		return
 	cooldowns["alt"] = 2.6
 	_hero.face_aim(0.6)
-	_hero.broadcast_anim("swing_heavy", 0.45, true)
+	_hero.broadcast_anim("stone_sweep", 0.45, true)
 	var from: Vector3 = _hero.global_position + Vector3.UP * 2.0
 	var aim: Vector3 = _hero.get_aim_direction()
 	for ang: float in [-0.16, 0.0, 0.16]:
@@ -99,7 +100,7 @@ func cast_root_snare() -> void:
 	cooldowns["alt"] = 2.8
 	_fire_cd = 0.45
 	_hero.face_aim(0.5)
-	_hero.broadcast_anim("call_storm", 0.45, true)
+	_hero.broadcast_anim("root_snare", 0.45, true)
 	var at: Vector3 = _hero.ground_point(_hero.get_aim_point(55.0))
 	_show("ring", at + Vector3.UP * 0.4, Vector3.ZERO, 9.0)
 	VfxManager.dust(at, 4.5)
@@ -115,7 +116,7 @@ func fire_thorn_burst() -> void:
 	_fire_cd = 0.34
 	_cast_idx += 1
 	_hero.face_aim(0.5)
-	_hero.broadcast_anim(CAST_CLIPS[_cast_idx % CAST_CLIPS.size()], 0.3, true)
+	_hero.broadcast_anim(THORN_CLIPS[_cast_idx % THORN_CLIPS.size()], 0.3, true)
 	var hand: Vector3 = _hero.get_animator().get_socket("palm_r").global_position
 	var base: Vector3 = assist_aim(hand, _hero.get_aim_direction(), 58.0)
 	VfxManager.sound("harpoon_fire", hand)
@@ -136,7 +137,7 @@ func ability_q() -> void:
 		return
 	cooldowns["q"] = 6.0
 	_hero.face_aim(0.5)
-	_hero.broadcast_anim("call_storm", 0.5, true)
+	_hero.broadcast_anim("wall_raise", 0.5, true)
 	var at: Vector3 = _hero.ground_point(_hero.get_aim_point(24.0))
 	var yaw: float = atan2(_hero.get_aim_direction().x, _hero.get_aim_direction().z)
 	_rpc_rock_wall.rpc(at, yaw)
@@ -180,7 +181,7 @@ func ability_e() -> void:
 		return
 	cooldowns["e"] = 4.5
 	_hero.face_aim(0.6)
-	_hero.broadcast_anim("swing_heavy", 0.5, true)
+	_hero.broadcast_anim("earth_launch", 0.5, true)
 	var at: Vector3 = _hero.ground_point(_hero.global_position + (_hero.get_aim_direction() * Vector3(1, 0, 1)).normalized() * 8.0)
 	_show("steam", at, Vector3.ZERO, 6.5)
 	_show("ring", at + Vector3.UP * 0.4, Vector3.ZERO, 7.5)
@@ -197,7 +198,7 @@ func start_beam() -> void:
 	if not _supercharged and not _spend(45.0):
 		return
 	_supercharged = false
-	_hero.broadcast_anim("call_storm", 0.9, true)
+	_hero.broadcast_anim("rootquake", 0.9, true)
 	var center: Vector3 = _hero.ground_point(_hero.get_aim_point(60.0))
 	for beat: int in 4:
 		get_tree().create_timer(0.2 + beat * 0.45).timeout.connect(func() -> void:

@@ -15,6 +15,12 @@ static func has_vertex_color(mesh: Mesh) -> bool:
 	return mesh is ArrayMesh and mesh.get_surface_count() > 0 and ((mesh as ArrayMesh).surface_get_format(0) & Mesh.ARRAY_FORMAT_COLOR) != 0
 
 
+## Textured skin and dyed clothes keep their paint: the armour shader knows vertex colours only and would turn them white.
+static func _has_own_paint(mi: MeshInstance3D) -> bool:
+	var source: BaseMaterial3D = mi.mesh.surface_get_material(0) as BaseMaterial3D
+	return mi.has_meta("worn") or (source != null and source.albedo_texture != null)
+
+
 ## Applies `shader_path` to every mesh below `root` and returns one material per mesh.
 static func dress(root: Node3D, shader_path: String) -> Array[ShaderMaterial]:
 	var out: Array[ShaderMaterial] = []
@@ -23,7 +29,7 @@ static func dress(root: Node3D, shader_path: String) -> Array[ShaderMaterial]:
 	var shader: Shader = load(shader_path) as Shader
 	for found: Node in root.find_children("*", "MeshInstance3D", true, false):
 		var mi: MeshInstance3D = found as MeshInstance3D
-		if not has_vertex_color(mi.mesh):
+		if not has_vertex_color(mi.mesh) or _has_own_paint(mi):
 			continue
 		var mat: ShaderMaterial = ShaderMaterial.new()
 		mat.shader = shader
@@ -48,6 +54,34 @@ static func dress_prop(root: Node3D) -> void:
 		var mi: MeshInstance3D = found as MeshInstance3D
 		if has_vertex_color(mi.mesh) and mi.skin == null:
 			mi.material_override = _prop_material
+
+
+## Clothes fitted to one of the pack bodies, moved onto the wearer's own skeleton and dyed.
+static func wear(model: Node3D, gear: String, dye: Color) -> void:
+	var path: String = "res://assets/models/raider_gear/%s_gear_lod0.glb" % gear
+	var skeleton: Skeleton3D = model.find_child("Skeleton3D", true, false) as Skeleton3D
+	if skeleton == null or not ResourceLoader.exists(path):
+		return
+	var set_of_gear: Node3D = Identity.model(path, Vector3.ONE, dye)
+	for found: Node in set_of_gear.find_children("*", "MeshInstance3D", true, false):
+		var piece: MeshInstance3D = found as MeshInstance3D
+		piece.owner = null
+		piece.reparent(skeleton, false)
+		piece.skeleton = NodePath("..")
+		piece.set_meta("worn", true)
+		for s: int in piece.mesh.get_surface_count():
+			var cloth: ShaderMaterial = piece.get_active_material(s) as ShaderMaterial
+			if cloth != null:
+				cloth = cloth.duplicate() as ShaderMaterial
+				cloth.set_shader_parameter("tint", dye)
+				piece.set_surface_override_material(s, cloth)
+	set_of_gear.free()
+
+
+## A dye that keeps the light and dark of the cloth and only shifts its hue.
+static func dye_of(color: Color, depth: float = 1.35) -> Color:
+	var top: float = maxf(maxf(color.r, color.g), maxf(color.b, 0.01))
+	return (Color(color.r / top, color.g / top, color.b / top).lerp(Color.WHITE, 0.4) * depth)
 
 
 static func with_rest_positions(mesh: ArrayMesh) -> ArrayMesh:

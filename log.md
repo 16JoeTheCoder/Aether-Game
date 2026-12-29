@@ -76,3 +76,14 @@
 - Teammates seen moving live on the map in a real three-player session.
 - Known noise: headless clients print `Parameter "material" is null` (dummy renderer). SIGTERM loses up to 60 s of play, because Godot has no hook for it.
 - Not covered: real internet latency and packet loss, the actual server machine, a four-hour session, feel.
+
+# Next pass (branch `nextpass`)
+## Stage 1 — Animation: built, not judged
+- All hand-keyed melee, hit, roll and throw moves of the six heroes now come from library clips (`data/hero_moves/*.json`), contact frame on the hit time. Enemies, titans, dwarves and beasts match stride to speed; clients now see enemy attacks and flinches (they never did). Dwarves no longer draw three bodies at once.
+- Only stills were looked at. Whether it feels right is for Josef to say.
+## Stage 2 — Impact and sound: built, not heard
+- Hit-stop on the two fighters only, camera kick, debris by surface, footsteps by ground, six synthesized music layers, slots in `aether/assets/music/README.md`.
+## Stage 3b — One art style: done
+- `ArtStyle` puts one shared shader on every borrowed model. Judged on `tools/shot.tscn -- --shots style --hour 12` and `--hour 0`.
+## Stage 4 — Sky: done
+- Day and night from the run clock (`DayClock`), so nothing to sync or save. Big moon, stars, aurora, weather by region, lit windows.

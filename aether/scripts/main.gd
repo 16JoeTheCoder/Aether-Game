@@ -56,6 +56,7 @@ func _exit_tree() -> void:
 	CreatureAnims.release()
 	HeroMotion.release()
 	SurfaceKit.release()
+	ArtStyle.release()
 	Warmup.release()
 	Identity.release()
 	DismemberPool.clear_mesh_cache()

@@ -442,6 +442,7 @@ func _pack_mesh(path: String) -> Mesh:
 	var found: Array[Node] = root.find_children("*", "MeshInstance3D", true, false)
 	var out: Mesh = (found[0] as MeshInstance3D).mesh if not found.is_empty() else null
 	root.free()
+	ArtStyle.dress_mesh(out)
 	return out
 
 

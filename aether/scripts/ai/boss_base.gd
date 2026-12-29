@@ -13,6 +13,10 @@ const WARN: Color = Color(1.0, 0.2, 0.05)
 const SIEGE_GROUPS: Array[StringName] = [&"built_structure", &"outposts", &"compound_core", &"built_module"]
 const SIEGE_CLIPS: Array[String] = ["slam", "smash", "sweep", "bite", "flurry", "punch", "roar"]
 const SIEGE_RANGE_M: float = 70.0
+## Ground speed of each gait clip at model scale 1: library clips on hips UAL_HIP_M high, own rigs as dressed.
+const STRIDES: Dictionary = {"Walk": 1.0, "Jog_Fwd": 5.3, "Sprint": 8.1, "march": 1.0,
+	"Armature|TRex_Walk": 2.0, "Armature|TRex_Run": 4.5, "Walk_Tall": 3.8, "Run_Tall": 7.2}
+const UAL_HIP_M: float = 0.92
 
 ## Debug hitbox wireframe toggle (H in the test world). Shared so heroes & bosses draw simple capsule/box shapes.
 static var debug_hitboxes: bool = false
@@ -81,6 +85,7 @@ var _debug_mesh: MeshInstance3D
 var _missile_seq: int = 0
 var _siege_cd: float = 0.0
 var _walk_speed: float = 0.0
+var _hip_ratio: float = 1.0
 var _travel_left: float = 0.0
 var _travel_s: float = 1.0
 var _travel_arc: float = 0.0
@@ -106,6 +111,7 @@ func _ready() -> void:
 	_model = Identity.model(kit.model_path, Vector3(1.0, 1.9, 0.6), Color(0.35, 0.3, 0.3))
 	add_child(_model)
 	_materials = _dress_model()
+	ArtStyle.dress(_model)
 	if kit.clip_species.is_empty():
 		_player = _model.find_child("AnimationPlayer", true, false) as AnimationPlayer
 	else:
@@ -146,6 +152,9 @@ func _ready() -> void:
 	_light.light_energy = 5.0
 	add_child(_light)
 	_apply_size()
+	if _skeleton != null and not kit.clip_species.is_empty():
+		var hip: Vector3 = _skeleton.global_transform * _skeleton.get_bone_global_rest(_skeleton.find_bone("pelvis")).origin
+		_hip_ratio = maxf(0.2, (hip.y - global_position.y) / UAL_HIP_M / (_scale * kit.model_factor))
 	_build_debug_wireframe()
 	_play("idle", 0.4)
 
@@ -1160,16 +1169,24 @@ func _animate_walk(speed: float, delta: float) -> void:
 	if _busy > 0.0:
 		return
 	var walking: bool = speed > 0.4
-	_play("march" if walking else "idle", 0.55 if walking else 0.4)
+	_play("march" if walking else "idle", 1.0 if walking else 0.4)
 	if not walking:
 		return
-	if _player != null:
-		_player.speed_scale = clampf(speed / kit.march_speed, 0.3, 1.4)
+	_pace_feet("march", speed)
 	_step_clock += delta * speed / kit.march_speed
 	if _step_clock < 1.2:
 		return
 	_step_clock = 0.0
 	_footfall()
+
+
+## Runs a gait clip at the pace of the ground, so the feet of a titan do not skate. Floaters have no stride.
+func _pace_feet(clip: String, speed: float) -> void:
+	var named: String = str(kit.clip_map.get(clip, clip))
+	if _player == null or _player.current_animation != named or not STRIDES.has(named):
+		return
+	var stride: float = float(STRIDES[named]) * _hip_ratio * _scale * kit.model_factor
+	_player.speed_scale = clampf(speed / stride, 0.2, 1.8)
 
 
 # --- Travel --------------------------------------------------------------------------------------
@@ -1230,6 +1247,12 @@ func _run_travel(delta: float) -> void:
 	var way: Vector3 = _travel_to - _travel_from
 	if Vector2(way.x, way.z).length() > 1.0:
 		_model.rotation.y = lerp_angle(_model.rotation.y, atan2(way.x, way.z), 1.0 - exp(-14.0 * delta))
+	if _travel_kind == "charge":
+		# The run clip was started at its own speed; only its pace follows the ground.
+		var named: String = str(kit.clip_map.get("charge", "charge"))
+		if _player != null and _player.current_animation == named and STRIDES.has(named):
+			_player.play(named, -1.0, 1.0)
+			_pace_feet("charge", Vector2(at.x - global_position.x, at.z - global_position.z).length() / delta)
 	velocity = Vector3.ZERO
 	global_position = at
 	_remote.origin = at
@@ -1267,9 +1290,15 @@ func _play(clip: String, speed: float, restart: bool = false) -> void:
 	clip = str(kit.clip_map.get(clip, clip))
 	if restart or _player.current_animation != clip:
 		_player.speed_scale = 1.0
+		# Short into a blow, long back to rest, and slower the bigger the body.
+		var blend: float = 0.1
+		if clip == str(kit.clip_map.get("idle", "idle")):
+			blend = 0.25
+		elif clip == str(kit.clip_map.get("march", "march")):
+			blend = 0.3
 		if restart and _player.current_animation == clip:
 			_player.stop(true)
-		_player.play(clip, 0.2 if restart else -1.0, speed)
+		_player.play(clip, blend * clampf(sqrt(_scale * kit.model_factor / 3.0), 1.0, 1.8), speed)
 
 
 # --- Attack helpers -------------------------------------------------------------------------------

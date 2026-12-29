@@ -7,7 +7,7 @@ extends HeroCombat
 
 const STORM: Color = Color(0.45, 0.85, 1.0)
 const SWING_GAP_S: Array[float] = [0.38, 0.42, 0.7]
-const SWING_CLIPS: Array[String] = ["swing_a", "swing_b", "aerial_exec_grab"]
+const SWING_CLIPS: Array[String] = ["swing_a", "swing_b", "swing_heavy"]
 const COMBO_WINDOW_MS: int = 1100
 const CAGE_BOLTS: int = 12
 const AURA_TICK_S: float = 0.5
@@ -210,8 +210,7 @@ func swing() -> void:
 	_beat_ms = now
 	_fire_cd = SWING_GAP_S[_beat]
 	add_heat(1.0)
-	var swing_clip: String = _hero.get_animator().next_combo_clip(["swing_a", "swing_b", "attack_combo_c", "swing_heavy"] as Array[String])
-	_rpc_pose.rpc(swing_clip, SWING_GAP_S[_beat])
+	_rpc_pose.rpc(SWING_CLIPS[_beat], SWING_GAP_S[_beat])
 	_hero.face_aim(0.6)
 	if _hero.is_on_floor():
 		var aim: Vector3 = _hero.get_aim_direction()
@@ -301,7 +300,7 @@ func arc_lightning() -> void:
 	_fire_cd = 0.3
 	add_heat(2.0)
 	_hero.face_aim(0.5)
-	_rpc_pose.rpc("keelbeam_brace", 0.3)
+	_rpc_pose.rpc("arc_cast", 0.3)
 	var hand: Vector3 = _rig().get_socket("palm_l").global_position
 	VfxManager.sound("repulsor", hand)
 	var reach: float = _num("arc_range_m", 32.0)
@@ -356,7 +355,7 @@ func call_bolt() -> void:
 		return
 	cooldowns["alt"] = _num("bolt_cooldown_s", 3.0)
 	add_heat(6.0)
-	_rpc_pose.rpc("call_storm", 0.6)
+	_rpc_pose.rpc("call_bolt", 0.6)
 	var at: Vector3 = _hero.get_aim_point(70.0)
 	_show("ring", at + Vector3.UP * 0.4, Vector3.ZERO, 5.0)
 	get_tree().create_timer(0.35).timeout.connect(func() -> void:
@@ -379,7 +378,7 @@ func break_ground() -> void:
 	_fire_cd = 1.0
 	add_heat(6.0)
 	_hero.face_aim(0.8)
-	_rpc_pose.rpc("swing_heavy", 0.7)
+	_rpc_pose.rpc("ground_break", 0.7)
 	var from: Vector3 = _hero.global_position
 	var way: Vector3 = (_hero.get_aim_direction() * Vector3(1, 0, 1)).normalized()
 	for i: int in 7:
@@ -404,7 +403,7 @@ func hurl_boulder() -> void:
 	cooldowns["alt"] = _num("boulder_cooldown_s", 2.6)
 	add_heat(8.0)
 	_hero.face_aim(0.8)
-	_rpc_pose.rpc("hammer_throw", 0.5)
+	_rpc_pose.rpc("boulder_heave", 0.5)
 	var from: Vector3 = _hero.global_position + Vector3.UP * 2.6
 	_show("steam", _hero.global_position, Vector3.ZERO, 3.0)
 	_rpc_boulder.rpc(from, (_hero.get_aim_point(90.0) - from).normalized())
@@ -509,7 +508,7 @@ func start_beam() -> void:
 		return
 	_supercharged = false
 	_strike_cd = _num("strike_cooldown_s", 6.0)
-	_rpc_pose.rpc("call_storm", 0.8)
+	_rpc_pose.rpc("call_strike", 0.8)
 	call_strike(_hero.get_aim_point(BEAM_RANGE_M), _hero.get_aim_direction())
 
 

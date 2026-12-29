@@ -499,7 +499,9 @@ func _check_assets_placed() -> String:
 			elif kind == "creature":
 				_want(EnemyBase.uses_model(id), "%s is no beast" % id)
 			elif kind == "sky":
-				_want(EnvironmentController.SKY_PROPS.has(id), "%s is not in the sky" % id)
+				_want(EnvironmentController.SKY_PROPS.has(id) or IslandPlan.NOT_PLACED.has(id), "%s is not in the sky" % id)
+	_want(DayClock.moon_way(0.0).y > 0.3 and DayClock.moon_way(12.0).y < 0.0, "the moon does not rise at night")
+	_want(GameConfig.num("sky.moon_radius_rad", 0.0) >= 0.08, "the moon is small")
 	for theme: Dictionary in IslandPlan.templates():
 		for layout: Dictionary in theme["layouts"]:
 			for piece: Dictionary in layout["pieces"]:

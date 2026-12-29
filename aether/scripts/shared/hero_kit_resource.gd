@@ -40,6 +40,8 @@ extends Resource
 @export var passive_marker: String = "MRK-1"
 ## Appended in Pass 1B: what a new hero needs so that nothing else has to know its name.
 @export var model_path: String = ""
+## Clothes for a pack body, by species (assets/models/raider_gear). Empty: the model comes dressed.
+@export var gear: String = ""
 @export_multiline var controls_hint: String = ""
 ## The shared key layout, in this hero's words: slots 1-3 as [name, LMB / RMB], stances of Z, and Q, E, R, V, X.
 @export var weapon_names: Array[String] = ["Weapon 1", "Weapon 2", "Weapon 3"]

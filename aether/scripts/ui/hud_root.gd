@@ -554,12 +554,12 @@ func show_banner(title: String, subtitle: String) -> void:
 	tw.tween_property(_banner, "modulate:a", 0.0, 0.5)
 
 
-## Black-box moment: the world almost stops for a blink, then the title card lands.
+## Black-box moment: the world almost stops for a blink, then the title card lands. With a crew the world never stops.
 func _on_highlight(title: String, subtitle: String, hit_stop_ms: int) -> void:
 	_highlights.append(title)
 	_visor.banner = 1.0
 	show_banner(title, subtitle)
-	if hit_stop_ms <= 0:
+	if hit_stop_ms <= 0 or not multiplayer.get_peers().is_empty():
 		return
 	_stop_id += 1
 	var id: int = _stop_id

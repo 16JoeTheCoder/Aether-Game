@@ -4,10 +4,19 @@ extends HeroRigAnimator
 ## Hexhand's visual extras: glowing arcane bo-staff mounted in the right hand
 ## plus 4 orbiting talisman card quads circling the chest core.
 
+## Middle of the right fist in the hand bone, and how far the staff's middle sits above it.
+const GRIP_AT: Vector3 = Vector3(-0.035, 0.085, 0.0)
+const GRIP_BASIS: Basis = Basis(Vector3(1, 0, 0), Vector3(0, 0, 1), Vector3(0, -1, 0))
+const GRIP_SLIDE: float = 0.22
+## Standing still the staff is set upright beside her, its foot on the ground.
+const PLANT_SLIDE: float = 0.06
+const PLANTED: Array[String] = ["idle_grounded", "idle_var_a", "idle_var_b"]
+
 var _staff: Node3D
 var _card_root: Node3D
 var _cards: Array[MeshInstance3D] = []
 var _orbit: float = 0.0
+var _plant: float = 0.0
 
 
 func _has_jets() -> bool:
@@ -35,6 +44,8 @@ func _ready() -> void:
 		hand_sock = get_socket("palm_r")
 	if hand_sock != null:
 		hand_sock.add_child(_staff)
+		# Across the fist, thumb side up: the line a sword lies on in the library clips.
+		_staff.transform = Transform3D(GRIP_BASIS, GRIP_AT + GRIP_BASIS.y * GRIP_SLIDE)
 	else:
 		add_child(_staff)
 		_staff.position = Vector3(-0.35, 1.1, 0.15)
@@ -58,9 +69,22 @@ func _ready() -> void:
 
 func update_pose(state: int, velocity: Vector3, yaw: float, on_floor: bool, max_bank: float, delta: float) -> void:
 	super(state, velocity, yaw, on_floor, max_bank, delta)
+	_hold_staff(on_floor, delta)
 	_orbit += delta * (3.2 if PetrelHero.AIR_STATES.has(state) else 1.5)
 	for i: int in _cards.size():
 		var ang: float = _orbit + float(i) * (TAU / 4.0)
 		var card: MeshInstance3D = _cards[i]
 		card.position = Vector3(cos(ang) * 0.42, sin(_orbit * 1.4 + float(i)) * 0.08, sin(ang) * 0.42)
 		card.rotation = Vector3(0.0, -ang + PI * 0.5, sin(_orbit * 2.0 + float(i)) * 0.18)
+
+
+## Between upright at rest and across the fist in a fight or on the move.
+func _hold_staff(on_floor: bool, delta: float) -> void:
+	var socket: Node3D = _staff.get_parent() as Node3D
+	if socket == null or socket == self or not socket.is_inside_tree():
+		return
+	var resting: bool = on_floor and not _moving and PLANTED.has(get_base_clip()) and get_upper_blend() < 0.05
+	_plant = move_toward(_plant, 1.0 if resting else 0.0, delta * (4.0 if resting else 16.0))
+	var upright: Basis = socket.global_basis.orthonormalized().inverse() * global_basis.orthonormalized()
+	var held: Basis = Basis(GRIP_BASIS.get_rotation_quaternion().slerp(upright.get_rotation_quaternion(), _plant))
+	_staff.transform = Transform3D(held, GRIP_AT + held.y * lerpf(GRIP_SLIDE, PLANT_SLIDE, _plant))

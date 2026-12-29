@@ -3,7 +3,7 @@ extends Node
 ## Dev tool: boots the real game, stages a view and saves PNGs.
 ## godot --path aether res://tools/shot.tscn -- --shots lobby,run,boss --out <folder>
 
-const PLACES: Array[String] = ["lobby", "wilds", "canyons", "highlands", "rift", "fight", "colossus", "hive", "hive_lattice", "hive_crash", "archon", "archon_tide", "archon_sky", "tempest", "tempest_fight", "skein", "skein_swing", "storm", "raiders", "hud", "coast", "map", "ping", "titan", "village", "farmstead", "mining_camp", "sanctuary", "market_town", "border_fort", "bridge_stone_arch", "bridge_timber_rope", "lair_1", "lair_2", "lair_3"]
+const PLACES: Array[String] = ["lobby", "wilds", "canyons", "highlands", "rift", "fight", "colossus", "hive", "hive_lattice", "hive_crash", "archon", "archon_tide", "archon_sky", "tempest", "tempest_fight", "skein", "skein_swing", "storm", "raiders", "hud", "coast", "moon", "style", "map", "ping", "titan", "village", "farmstead", "mining_camp", "sanctuary", "market_town", "border_fort", "bridge_stone_arch", "bridge_timber_rope", "lair_1", "lair_2", "lair_3"]
 
 var _main: Node
 var _out: String = "user://"
@@ -33,6 +33,8 @@ func _run() -> void:
 	_main = (load("res://scenes/main.tscn") as PackedScene).instantiate()
 	add_child(_main)
 	await _wait(1.5)
+	if OS.get_cmdline_user_args().has("--no-hud"):
+		(_main.get_node("HudLayer") as CanvasLayer).visible = false
 	if shots.has("skein") or shots.has("skein_swing"):
 		(get_tree().get_first_node_in_group("net_manager") as NetManager).rpc("_rpc_hero_pick", 2)
 		await _wait(0.5)
@@ -56,6 +58,10 @@ func _run() -> void:
 		_view = []
 		if shot != "lobby":
 			await _stage(shot)
+			var hour: float = float(_arg("--hour", "-1"))
+			if hour >= 0.0:
+				(get_tree().get_first_node_in_group("environment_controller") as EnvironmentController).hold_hour(hour)
+				await _wait(0.7)
 			await _save(shot)
 	get_tree().quit()
 
@@ -120,6 +126,53 @@ func _stage(shot: String) -> void:
 					var far: float = float(site["r"]) * 1.35 + 8.0
 					_look(at + Vector3(0.45, 0.0, 1.0).rotated(Vector3.UP, site["yaw"]) * far + Vector3.UP * far * 0.55, at + Vector3.UP * 2.0)
 			await _wait(1.2)
+		"moon":
+			sky.snap_to("golden")
+			var up: Vector3 = DayClock.moon_way(float(_arg("--hour", "23")))
+			var from: Vector3 = _on_ground(-Vector3(up.x, 0, up.z).normalized() * 120.0) + Vector3.UP * 9.0
+			_look(from, from + (up - Vector3.UP * 0.22) * 100.0)
+			await _wait(1.0)
+		"style":
+			# One of everything in one row, to judge whether it looks like one game.
+			sky.snap_to("golden")
+			var base: Vector3 = Vector3(0, 160, 300)
+			var stage: StaticBody3D = StaticBody3D.new()
+			stage.add_child(Fx.mesh(Fx.box(Vector3(70, 1, 40)), Fx.stone(Color(0.4, 0.42, 0.36), 0.4)))
+			stage.add_child(Fx.box_collider(Vector3(70, 1, 40)))
+			world.add_child(stage)
+			stage.global_position = base + Vector3.DOWN * 0.5
+			var house: StructureController = StructureController.new()
+			house.setup("house_gabled_town", "intact", 900.0, 5)
+			world.add_child(house)
+			house.global_position = (base + Vector3(-13, 0, -9))
+			var titan: BossBase = director.summon_boss(&"SIEGE_CHIEFTAIN", (base + Vector3(12, 0, -14)))
+			titan.set_physics_process(false)
+			for i: int in 6:
+				var one: PetrelHero = Roster.hero_scene(i).instantiate() as PetrelHero
+				one.setup(700 + i)
+				world.add_child(one)
+				one.global_position = (base + Vector3(-7.5 + i * 1.9, 0, 0))
+				one.set_origin_tier(GameTypes.OriginTier.OMEGA_SUIT)
+				one.set_physics_process(false)
+			var row: Array[Node3D] = []
+			for biome: int in 4:
+				row.append(director.spawn_enemy((base + Vector3(-7.0 + biome * 2.6, 0, -4)), biome + 1, 0))
+			var beast: EnemyBase = (load("res://scenes/enemies/enemy_base.tscn") as PackedScene).instantiate() as EnemyBase
+			beast.setup(1, 0, false, 1.0, "wolf_mutated", 2)
+			world.add_child(beast)
+			beast.global_position = (base + Vector3(5.5, 0, -3))
+			var dwarf: DwarfAlly = DwarfAlly.new()
+			world.add_child(dwarf)
+			dwarf.setup("dwarf_smith", (base + Vector3(5.5, 0, 0.5)))
+			row.append_array([beast, dwarf])
+			for who: Node3D in row:
+				if who != null:
+					who.set_physics_process(false)
+			await _wait(1.5)
+			for who: Node in get_tree().get_nodes_in_group("heroes"):
+				(who as PetrelHero).get_animator().rotation.y = 0.0
+			_look(base + Vector3(-1.5, 1.8, 7.0), base + Vector3(-1, 1.5, 0))
+			await _wait(0.4)
 		"coast":
 			sky.snap_to("golden")
 			_look(Vector3(0, 70, 840), Vector3(0, 20, 500))

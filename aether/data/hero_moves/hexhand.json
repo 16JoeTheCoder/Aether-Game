@@ -1,0 +1,21 @@
+{
+  "idle_var_a": {"clip": "Idle", "loop": true, "in": 0.45},
+
+  "swing_a": {"clip": "Sword_Regular_A", "from": 0.1, "hit": 0.25, "to": 0.43, "hit_s": 0.07, "end_s": 0.34, "then": "Sword_Regular_A_Rec", "then_s": 0.42, "body": "auto", "in": 0.04, "out": 0.18},
+  "swing_b": {"clip": "Sword_Regular_B", "from": 0.06, "hit": 0.27, "to": 0.45, "hit_s": 0.08, "end_s": 0.38, "then": "Sword_Regular_B_Rec", "then_s": 0.45, "body": "auto", "in": 0.05, "out": 0.18},
+  "swing_heavy": {"clip": "Sword_Attack", "from": 0.26, "hit": 0.52, "to": 0.85, "hit_s": 0.09, "end_s": 0.5, "then": "Sword_Attack", "then_from": 0.85, "then_to": 1.53, "then_s": 0.34, "body": "auto", "in": 0.05, "out": 0.2},
+  "slam_impact_pose": {"clip": "Sword_Heavy_Combo", "from": 2.56, "hit": 2.76, "to": 3.2, "hit_s": 0.07, "end_s": 0.55, "then": "Sword_Heavy_Combo", "then_from": 3.4, "then_to": 4.0, "then_s": 0.32, "body": "full", "in": 0.04, "out": 0.2},
+  "slam_dive": {"clip": "Sword_Attack", "from": 0.2, "hit": 0.34, "to": 0.37, "hit_s": 0.14, "end_s": 6.0, "hold": true, "body": "full", "in": 0.08, "out": 0.1},
+  "aerial_exec_grab": {"clip": "Sword_Dash", "from": 0.08, "hit": 0.33, "to": 0.52, "hit_s": 0.07, "end_s": 0.28, "then": "Sword_Regular_B_Rec", "then_from": 0.1, "then_s": 0.4, "body": "full", "in": 0.04, "out": 0.18},
+
+  "web_shot": {"clip": "Spell_Simple_Enter", "from": 0.26, "hit": 0.5, "to": 0.53, "hit_s": 0.05, "end_s": 0.18, "then": "Spell_Simple_Exit", "then_from": 0.0, "then_to": 0.4, "then_s": 0.2, "mirror": true, "body": "auto", "in": 0.04, "out": 0.14},
+  "jab": {"clip": "Shield_OneShot", "from": 0.02, "hit": 0.2, "to": 0.4, "hit_s": 0.05, "end_s": 0.22, "then": "Shield_OneShot", "then_from": 0.4, "then_to": 0.83, "then_s": 0.18, "body": "auto", "in": 0.04, "out": 0.14},
+  "cross": {"clip": "Sword_Regular_A", "from": 0.18, "hit": 0.27, "to": 0.4, "hit_s": 0.05, "end_s": 0.24, "body": "upper", "in": 0.05, "out": 0.18},
+  "web_throw": {"clip": "Sword_Regular_A", "from": 0.1, "hit": 0.25, "to": 0.43, "hit_s": 0.07, "end_s": 0.34, "then": "Sword_Regular_A_Rec", "then_s": 0.36, "mirror": true, "body": "auto", "in": 0.04, "out": 0.18},
+
+  "repulsor_dual_fire": {"clip": "Sword_Block", "from": 0.0, "hit": 0.2, "to": 0.5, "hit_s": 0.08, "end_s": 0.45, "body": "auto", "in": 0.04, "out": 0.22},
+  "call_storm": {"clip": "Sword_Attack", "from": 0.06, "hit": 0.34, "to": 0.37, "hit_s": 0.16, "end_s": 0.85, "body": "auto", "in": 0.05, "out": 0.25},
+  "air_brake_flip": {"clip": "Sword_Regular_C", "from": 0.12, "hit": 0.45, "to": 0.7, "hit_s": 0.2, "end_s": 0.6, "body": "full", "in": 0.05, "out": 0.2},
+
+  "landing": {"clip": "Jump_Land", "from": 0.3, "hit": 0.42, "to": 0.95, "hit_s": 0.08, "end_s": 0.45, "in": 0.08, "out": 0.22}
+}

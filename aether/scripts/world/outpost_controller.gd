@@ -62,6 +62,7 @@ func _instantiate_state(state_name: String) -> Node3D:
 		var path: String = "res://assets/models/pairs/f1-world-a/%s/%s_%s.tscn" % [asset_key, asset_key, state_name]
 		root = Identity.model(path, Vector3(6.0, 4.0, 6.0), Color(0.5, 0.45, 0.4) if state_name == "rebuilt" else Color(0.28, 0.25, 0.22))
 	root.name = "State_" + state_name
+	ArtStyle.dress(root, state_name == "rebuilt")
 	add_child(root)
 	for body_node: Node in root.find_children("*", "StaticBody3D", true, false):
 		var body: StaticBody3D = body_node as StaticBody3D

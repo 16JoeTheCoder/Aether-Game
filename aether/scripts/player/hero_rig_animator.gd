@@ -105,6 +105,8 @@ func _ready() -> void:
 	add_child(_pivot)
 	_model = Identity.model(_kit.model_path, Vector3(0.9, 1.8, 0.6), Color(0.1, 0.24, 0.4))
 	_model.position.y = -WAIST
+	if not _kit.gear.is_empty():
+		SurfaceKit.wear(_model, _kit.gear, SurfaceKit.dye_of(_kit.primary_color))
 	_pivot.add_child(_model)
 	_player = _model.find_child("AnimationPlayer", true, false) as AnimationPlayer
 	var skeleton: Skeleton3D = _model.find_child("Skeleton3D", true, false) as Skeleton3D
@@ -654,6 +656,7 @@ func update_pose(state: int, velocity: Vector3, yaw: float, on_floor: bool, max_
 	_moving = ground_speed > 1.5
 	_set_run(ground_speed)
 	if _feet != null:
+		_feet.stepping = on_floor and _moving
 		var planted: bool = on_floor and not flying and state != GameTypes.MovementState.RAGDOLL and state != GameTypes.MovementState.DOWNED
 		_feet.weight = move_toward(_feet.weight, clampf(1.0 - ground_speed / 7.0, 0.0, 1.0) if planted else 0.0, delta * 6.0)
 

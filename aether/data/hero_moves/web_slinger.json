@@ -1,0 +1,26 @@
+{
+  "idle_var_a": {"clip": "Crouch_Idle", "loop": true, "in": 0.45, "out": 0.35},
+
+  "web_shot": {"clip": "Spell_Simple_Enter", "from": 0.3, "hit": 0.5, "to": 0.53, "hit_s": 0.05, "end_s": 0.14, "then": "Spell_Simple_Exit", "then_from": 0.0, "then_to": 0.4, "then_s": 0.18, "body": "auto", "in": 0.03, "out": 0.12},
+  "jab": {"clip": "Spell_Simple_Enter", "from": 0.3, "hit": 0.5, "to": 0.53, "hit_s": 0.05, "end_s": 0.14, "then": "Spell_Simple_Exit", "then_from": 0.0, "then_to": 0.4, "then_s": 0.18, "mirror": true, "body": "auto", "in": 0.03, "out": 0.12},
+  "cross": {"clip": "Pistol_Shoot", "from": 0.0, "hit": 0.05, "to": 0.3, "hit_s": 0.05, "end_s": 0.26, "body": "auto", "in": 0.04, "out": 0.16},
+  "web_throw": {"clip": "OverhandThrow", "from": 0.22, "hit": 0.38, "to": 0.58, "hit_s": 0.07, "end_s": 0.36, "body": "auto", "in": 0.03, "out": 0.2},
+  "web_yank": {"clip": "OverhandThrow", "from": 0.46, "hit": 0.3, "to": 0.25, "hit_s": 0.13, "end_s": 0.38, "body": "auto", "in": 0.06, "out": 0.2},
+
+  "wall_cling": {"clip": "NinjaJump_Land", "from": 0.06, "hit": 0.24, "to": 0.34, "hit_s": 0.18, "end_s": 0.3, "body": "full", "in": 0.05, "out": 0.02},
+  "slam_dive": {"clip": "Slide_Start", "from": 0.16, "hit": 0.55, "to": 0.83, "hit_s": 0.14, "end_s": 6.0, "hold": true, "body": "full", "in": 0.06, "out": 0.18},
+  "slam_impact_pose": {"clip": "OverhandThrow", "from": 0.3, "hit": 0.46, "to": 0.75, "hit_s": 0.06, "end_s": 0.5, "then": "OverhandThrow", "then_from": 0.75, "then_to": 1.33, "then_s": 0.3, "body": "full", "in": 0.04, "out": 0.2},
+  "aerial_exec_grab": {"clip": "Melee_Hook", "from": 0.1, "hit": 0.27, "to": 0.47, "hit_s": 0.07, "end_s": 0.25, "then": "Melee_Hook_Rec", "then_s": 0.32, "body": "full", "in": 0.04, "out": 0.16},
+
+  "blitz_dash": {"clip": "Sword_Regular_C", "from": 0.14, "hit": 0.45, "to": 0.68, "hit_s": 0.15, "end_s": 0.55, "body": "full", "in": 0.05, "out": 0.18},
+  "loom_flurry": {"clip": "Sword_Heavy_Combo", "from": 0.36, "hit": 0.5, "to": 0.75, "hit_s": 0.1, "end_s": 0.7, "body": "full", "in": 0.05, "out": 0.22},
+  "sense": {"clip": "Crouch_Idle", "from": 0.0, "to": 0.5, "end_s": 0.5, "body": "auto", "in": 0.08, "out": 0.25},
+
+  "leap_launch": {"clip": "NinjaJump_Start", "from": 0.04, "hit": 0.2, "to": 0.6, "hit_s": 0.06, "end_s": 0.36, "body": "full", "in": 0.04, "out": 0.18},
+  "swing_release": {"clip": "NinjaJump_Start", "from": 0.1, "hit": 0.32, "to": 0.9, "hit_s": 0.14, "end_s": 0.6, "body": "full", "mirror": true, "in": 0.1, "out": 0.25},
+  "trick_frontflip": {"clip": "Roll", "from": 0.06, "hit": 0.55, "to": 0.95, "hit_s": 0.26, "end_s": 0.6, "body": "full", "in": 0.08, "out": 0.18},
+  "trick_twist": {"clip": "Sword_Regular_C", "from": 0.14, "hit": 0.45, "to": 0.66, "hit_s": 0.28, "end_s": 0.58, "mirror": true, "body": "full", "in": 0.08, "out": 0.2},
+  "trick_dive": {"clip": "Roll", "from": 0.03, "hit": 0.2, "to": 0.3, "hit_s": 0.18, "end_s": 0.58, "body": "full", "in": 0.1, "out": 0.22},
+
+  "landing": {"clip": "NinjaJump_Land", "from": 0.05, "hit": 0.2, "to": 0.9, "hit_s": 0.08, "end_s": 0.45, "in": 0.04, "out": 0.2}
+}

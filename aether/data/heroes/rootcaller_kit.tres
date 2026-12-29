@@ -33,6 +33,7 @@ accent_color = Color(0.52, 0.38, 0.24, 1)
 emissive_color = Color(0.45, 0.96, 0.38, 1)
 ultimate_id = &"titan_rootquake"
 passive_marker = "RTC-5"
+gear = "orc_female"
 model_path = "res://assets/packs/mobs/orc_female.glb"
 controls_hint = "1 Lift/Throw  2 Root Snare  3 Thorn Burst  Q Rock Wall  E Earth Launch  X Rootquake"
 weapon_names = Array[String](["Lift & Throw", "Root Snare", "Thorn Burst"])

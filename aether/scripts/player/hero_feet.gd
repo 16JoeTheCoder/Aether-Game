@@ -8,6 +8,8 @@ const REACH_M: float = 0.55
 const LEGS: Array[Array] = [["thigh_l", "calf_l", "foot_l"], ["thigh_r", "calf_r", "foot_r"]]
 
 var body: CharacterBody3D
+## True while the hero walks or runs: every foot that comes down makes a step.
+var stepping: bool = false
 ## 1 standing, 0 in the air or sprinting.
 var weight: float = 0.0
 
@@ -16,6 +18,7 @@ var _pelvis: int = -1
 var _lift: PackedFloat32Array = [0.0, 0.0]
 var _tilt: Array[Vector3] = [Vector3.UP, Vector3.UP]
 var _dip: float = 0.0
+var _down: Array[bool] = [true, true]
 var _dip_speed: float = 0.0
 
 
@@ -35,6 +38,8 @@ func _process_modification_with_delta(delta: float) -> void:
 	var skeleton: Skeleton3D = get_skeleton()
 	if skeleton == null or _pelvis < 0 or body == null:
 		return
+	if stepping:
+		_listen(skeleton)
 	# A spring that is almost, but not quite, without bounce: weight, not rubber.
 	_dip_speed += (-_dip * 170.0 - _dip_speed * 21.0) * delta
 	_dip = clampf(_dip + _dip_speed * delta, -0.42, 0.04)
@@ -69,6 +74,31 @@ func _process_modification_with_delta(delta: float) -> void:
 		var lean: Quaternion = Quaternion.IDENTITY.slerp(Quaternion(Vector3.UP, _tilt[i]), weight)
 		goal.basis = to_bones.basis.orthonormalized() * Basis(lean) * to_world.basis.orthonormalized() * goal.basis
 		_bend(skeleton, _bones[i], goal)
+
+
+## A step sounds when the ankle comes down past a hand's width above the ground.
+func _listen(skeleton: Skeleton3D) -> void:
+	for i: int in 2:
+		var foot: Vector3 = skeleton.global_transform * skeleton.get_bone_global_pose(_bones[i][2]).origin
+		var height: float = foot.y - body.global_position.y
+		if height > 0.2:
+			_down[i] = false
+		elif height < 0.15 and not _down[i]:
+			_down[i] = true
+			var speed: float = Vector2(body.velocity.x, body.velocity.z).length()
+			AudioMixer.footstep(foot, ground_at(foot), 0.4, clampf(speed * 0.5 - 3.0, -3.0, 3.0))
+
+
+## What lies underfoot: water and built floors first, then the region.
+func ground_at(at: Vector3) -> String:
+	var world: WorldGenerator = body.get_tree().get_first_node_in_group("world_generator") as WorldGenerator
+	if world == null:
+		return "stone"
+	if world.is_in_water(at):
+		return "water"
+	if at.y > world.get_terrain_height_at(at) + 0.6:
+		return "wood"
+	return ["stone", "grass", "gravel", "snow", "gravel"][world.get_biome_at(at)]
 
 
 ## Two bones, one goal: sets the knee from the distance, then swings the whole leg onto the goal.

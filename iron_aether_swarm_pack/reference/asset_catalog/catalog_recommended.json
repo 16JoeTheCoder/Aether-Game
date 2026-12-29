@@ -1844,6 +1844,206 @@
    "bytes": 8856
   },
   {
+   "src": "Sound/400 Sounds Pack/Combat and Gore/punch.wav",
+   "dest": "assets/packs/audio/punch.wav",
+   "bytes": 98348
+  },
+  {
+   "src": "Sound/400 Sounds Pack/Combat and Gore/punch_2.wav",
+   "dest": "assets/packs/audio/punch_2.wav",
+   "bytes": 31756
+  },
+  {
+   "src": "Sound/400 Sounds Pack/Combat and Gore/punch_3.wav",
+   "dest": "assets/packs/audio/punch_3.wav",
+   "bytes": 70116
+  },
+  {
+   "src": "Sound/400 Sounds Pack/Combat and Gore/kick.wav",
+   "dest": "assets/packs/audio/kick.wav",
+   "bytes": 51868
+  },
+  {
+   "src": "Sound/400 Sounds Pack/Combat and Gore/crunch_quick.wav",
+   "dest": "assets/packs/audio/crunch_quick.wav",
+   "bytes": 61484
+  },
+  {
+   "src": "Sound/400 Sounds Pack/Combat and Gore/swipe.wav",
+   "dest": "assets/packs/audio/swipe.wav",
+   "bytes": 68708
+  },
+  {
+   "src": "Sound/400 Sounds Pack/Weapons/sword_light.wav",
+   "dest": "assets/packs/audio/sword_light.wav",
+   "bytes": 63532
+  },
+  {
+   "src": "Sound/400 Sounds Pack/Weapons/sword_slice.wav",
+   "dest": "assets/packs/audio/sword_slice.wav",
+   "bytes": 135212
+  },
+  {
+   "src": "Sound/400 Sounds Pack/Weapons/sword_clash_2.wav",
+   "dest": "assets/packs/audio/sword_clash_2.wav",
+   "bytes": 47148
+  },
+  {
+   "src": "Sound/400 Sounds Pack/Weapons/sword_drop.wav",
+   "dest": "assets/packs/audio/sword_drop.wav",
+   "bytes": 170028
+  },
+  {
+   "src": "Sound/400 Sounds Pack/Materials/stone_push_short.wav",
+   "dest": "assets/packs/audio/stone_push_short.wav",
+   "bytes": 163884
+  },
+  {
+   "src": "Sound/400 Sounds Pack/Materials/stone_push_medium.wav",
+   "dest": "assets/packs/audio/stone_push_medium.wav",
+   "bytes": 307244
+  },
+  {
+   "src": "Sound/400 Sounds Pack/Materials/wood_small_drop.wav",
+   "dest": "assets/packs/audio/wood_small_drop.wav",
+   "bytes": 94252
+  },
+  {
+   "src": "Sound/400 Sounds Pack/Materials/wood_small_hollow.wav",
+   "dest": "assets/packs/audio/wood_small_hollow.wav",
+   "bytes": 79916
+  },
+  {
+   "src": "Sound/400 Sounds Pack/Materials/bamboo_drop.wav",
+   "dest": "assets/packs/audio/bamboo_drop.wav",
+   "bytes": 54316
+  },
+  {
+   "src": "Sound/400 Sounds Pack/Materials/glass_ping_big.wav",
+   "dest": "assets/packs/audio/glass_ping_big.wav",
+   "bytes": 206892
+  },
+  {
+   "src": "Sound/400 Sounds Pack/Materials/glass_ping_small.wav",
+   "dest": "assets/packs/audio/glass_ping_small.wav",
+   "bytes": 118828
+  },
+  {
+   "src": "Sound/400 Sounds Pack/Materials/metal_blunt_tap.wav",
+   "dest": "assets/packs/audio/metal_blunt_tap.wav",
+   "bytes": 73772
+  },
+  {
+   "src": "Sound/400 Sounds Pack/Materials/pottery_clang.wav",
+   "dest": "assets/packs/audio/pottery_clang.wav",
+   "bytes": 98348
+  },
+  {
+   "src": "Sound/400 Sounds Pack/Footsteps/digital/digital_footstep_grass_1.wav",
+   "dest": "assets/packs/audio/digital_footstep_grass_1.wav",
+   "bytes": 27970
+  },
+  {
+   "src": "Sound/400 Sounds Pack/Footsteps/digital/digital_footstep_grass_2.wav",
+   "dest": "assets/packs/audio/digital_footstep_grass_2.wav",
+   "bytes": 26260
+  },
+  {
+   "src": "Sound/400 Sounds Pack/Footsteps/digital/digital_footstep_grass_3.wav",
+   "dest": "assets/packs/audio/digital_footstep_grass_3.wav",
+   "bytes": 27272
+  },
+  {
+   "src": "Sound/400 Sounds Pack/Footsteps/digital/digital_footstep_grass_4.wav",
+   "dest": "assets/packs/audio/digital_footstep_grass_4.wav",
+   "bytes": 31118
+  },
+  {
+   "src": "Sound/400 Sounds Pack/Footsteps/digital/digital_footstep_gravel_1.wav",
+   "dest": "assets/packs/audio/digital_footstep_gravel_1.wav",
+   "bytes": 27970
+  },
+  {
+   "src": "Sound/400 Sounds Pack/Footsteps/digital/digital_footstep_gravel_2.wav",
+   "dest": "assets/packs/audio/digital_footstep_gravel_2.wav",
+   "bytes": 26260
+  },
+  {
+   "src": "Sound/400 Sounds Pack/Footsteps/digital/digital_footstep_gravel_3.wav",
+   "dest": "assets/packs/audio/digital_footstep_gravel_3.wav",
+   "bytes": 27272
+  },
+  {
+   "src": "Sound/400 Sounds Pack/Footsteps/digital/digital_footstep_gravel_4.wav",
+   "dest": "assets/packs/audio/digital_footstep_gravel_4.wav",
+   "bytes": 31118
+  },
+  {
+   "src": "Sound/400 Sounds Pack/Footsteps/digital/digital_footstep_snow_1.wav",
+   "dest": "assets/packs/audio/digital_footstep_snow_1.wav",
+   "bytes": 27970
+  },
+  {
+   "src": "Sound/400 Sounds Pack/Footsteps/digital/digital_footstep_snow_2.wav",
+   "dest": "assets/packs/audio/digital_footstep_snow_2.wav",
+   "bytes": 26260
+  },
+  {
+   "src": "Sound/400 Sounds Pack/Footsteps/digital/digital_footstep_snow_3.wav",
+   "dest": "assets/packs/audio/digital_footstep_snow_3.wav",
+   "bytes": 27272
+  },
+  {
+   "src": "Sound/400 Sounds Pack/Footsteps/digital/digital_footstep_snow_4.wav",
+   "dest": "assets/packs/audio/digital_footstep_snow_4.wav",
+   "bytes": 31118
+  },
+  {
+   "src": "Sound/400 Sounds Pack/Footsteps/digital/digital_footstep_wood_1.wav",
+   "dest": "assets/packs/audio/digital_footstep_wood_1.wav",
+   "bytes": 27970
+  },
+  {
+   "src": "Sound/400 Sounds Pack/Footsteps/digital/digital_footstep_wood_2.wav",
+   "dest": "assets/packs/audio/digital_footstep_wood_2.wav",
+   "bytes": 26260
+  },
+  {
+   "src": "Sound/400 Sounds Pack/Footsteps/digital/digital_footstep_wood_3.wav",
+   "dest": "assets/packs/audio/digital_footstep_wood_3.wav",
+   "bytes": 27272
+  },
+  {
+   "src": "Sound/400 Sounds Pack/Footsteps/digital/digital_footstep_wood_4.wav",
+   "dest": "assets/packs/audio/digital_footstep_wood_4.wav",
+   "bytes": 31118
+  },
+  {
+   "src": "Sound/400 Sounds Pack/Footsteps/foley_footstep_concrete_1.wav",
+   "dest": "assets/packs/audio/foley_footstep_concrete_1.wav",
+   "bytes": 50732
+  },
+  {
+   "src": "Sound/400 Sounds Pack/Footsteps/foley_footstep_concrete_2.wav",
+   "dest": "assets/packs/audio/foley_footstep_concrete_2.wav",
+   "bytes": 49708
+  },
+  {
+   "src": "Sound/400 Sounds Pack/Footsteps/foley_footstep_concrete_3.wav",
+   "dest": "assets/packs/audio/foley_footstep_concrete_3.wav",
+   "bytes": 43052
+  },
+  {
+   "src": "Sound/400 Sounds Pack/Footsteps/foley_footstep_concrete_4.wav",
+   "dest": "assets/packs/audio/foley_footstep_concrete_4.wav",
+   "bytes": 46124
+  },
+  {
+   "src": "Sound/400 Sounds Pack/Environment/water_splashing.wav",
+   "dest": "assets/packs/audio/water_splashing.wav",
+   "bytes": 202796
+  },
+  {
    "src": "Sound/400 Sounds Pack/Weapons/shot_muffled.wav",
    "dest": "assets/packs/audio/repulsor.wav",
    "bytes": 98860
@@ -2308,6 +2508,20 @@
   },
   "vfx": {},
   "audio": {
+    "hit_flesh": ["res://assets/packs/audio/punch.wav", "res://assets/packs/audio/punch_2.wav", "res://assets/packs/audio/punch_3.wav", "res://assets/packs/audio/kick.wav"],
+    "hit_flesh_wet": ["res://assets/packs/audio/crunch_quick.wav", "res://assets/packs/audio/splat_quick.wav", "res://assets/packs/audio/squelching_2.wav"],
+    "hit_stone": ["res://assets/packs/audio/stone_push_short.wav", "res://assets/packs/audio/stone_push_medium.wav", "res://assets/packs/audio/harsh_thud.wav"],
+    "hit_metal": ["res://assets/packs/audio/metal_clang.wav", "res://assets/packs/audio/sword_clash_2.wav", "res://assets/packs/audio/metal_blunt_tap.wav"],
+    "hit_wood": ["res://assets/packs/audio/wood_small_drop.wav", "res://assets/packs/audio/wood_small_hollow.wav", "res://assets/packs/audio/bamboo_drop.wav"],
+    "hit_crystal": ["res://assets/packs/audio/glass_ping_big.wav", "res://assets/packs/audio/glass_ping_small.wav", "res://assets/packs/audio/pottery_clang.wav"],
+    "swing_light": ["res://assets/packs/audio/swipe.wav", "res://assets/packs/audio/sword_light.wav"],
+    "swing_heavy": ["res://assets/packs/audio/whoosh_1.wav", "res://assets/packs/audio/sword_slice.wav"],
+    "step_grass": ["res://assets/packs/audio/digital_footstep_grass_1.wav", "res://assets/packs/audio/digital_footstep_grass_2.wav", "res://assets/packs/audio/digital_footstep_grass_3.wav", "res://assets/packs/audio/digital_footstep_grass_4.wav"],
+    "step_gravel": ["res://assets/packs/audio/digital_footstep_gravel_1.wav", "res://assets/packs/audio/digital_footstep_gravel_2.wav", "res://assets/packs/audio/digital_footstep_gravel_3.wav", "res://assets/packs/audio/digital_footstep_gravel_4.wav"],
+    "step_snow": ["res://assets/packs/audio/digital_footstep_snow_1.wav", "res://assets/packs/audio/digital_footstep_snow_2.wav", "res://assets/packs/audio/digital_footstep_snow_3.wav", "res://assets/packs/audio/digital_footstep_snow_4.wav"],
+    "step_wood": ["res://assets/packs/audio/digital_footstep_wood_1.wav", "res://assets/packs/audio/digital_footstep_wood_2.wav", "res://assets/packs/audio/digital_footstep_wood_3.wav", "res://assets/packs/audio/digital_footstep_wood_4.wav"],
+    "step_stone": ["res://assets/packs/audio/foley_footstep_concrete_1.wav", "res://assets/packs/audio/foley_footstep_concrete_2.wav", "res://assets/packs/audio/foley_footstep_concrete_3.wav", "res://assets/packs/audio/foley_footstep_concrete_4.wav"],
+    "step_water": ["res://assets/packs/audio/water_splashing.wav"],
    "repulsor": "res://assets/packs/audio/repulsor.wav",
    "repulsor_charge": "res://assets/packs/audio/repulsor_charge.wav",
    "missile": "res://assets/packs/audio/missile_whoosh.wav",

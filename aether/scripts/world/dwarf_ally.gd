@@ -18,6 +18,12 @@ const REPAIR_HP_PER_S: float = 12.0
 const COWER_STABILITY_PCT: float = 40.0
 const CHEER_DURATION_S: float = 4.0
 const COLLISION_MASK_WORLD: int = 1 | 2
+## Ground speed of the dwarf clips themselves; above RUN_FROM_M_S a walk would be a blur, so they trot.
+const WALK_STRIDE: float = 0.75
+const RUN_STRIDE: float = 2.6
+const RUN_FROM_M_S: float = 1.2
+## Standing about, borrowed from the animation library and added to the dwarf's own clips.
+const IDLES: Array[String] = ["Idle_FoldArms", "Idle_Talking", "Idle_No", "Yes"]
 
 var role_id: String = "dwarf_miner"
 var home_pos: Vector3 = Vector3.ZERO
@@ -33,6 +39,12 @@ var _raid_active: bool = false
 var _patrol_target: Vector3 = Vector3.ZERO
 var _patrol_wait: float = 1.5
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
+var _pace: float = 1.0
+var _idle_left: float = 0.0
+var _idle_pick: String = "idle"
+var _yaw: float = INF
+
+static var _library: Dictionary = {}
 
 
 ## Call before or after add_child(). `p_role_id` is one of:
@@ -65,10 +77,58 @@ func _build_visual() -> void:
 	_visual = Identity.model(model_path, Vector3(0.7, 1.32, 0.7), Color(0.55, 0.42, 0.3))
 	_visual.name = "Model"
 	add_child(_visual)
+	# The scene's distance ranges sit on plain Node3Ds and do nothing, so the two far bodies would stand in their
+	# T-pose on top of the animated near one.
+	for far_body: String in ["LOD1", "LOD2"]:
+		var extra: Node3D = _visual.get_node_or_null(far_body) as Node3D
+		if extra != null:
+			extra.visible = false
 	var anim_node: Node = _visual.find_child("AnimationPlayer", true, false)
 	if anim_node is AnimationPlayer:
 		_anim = anim_node as AnimationPlayer
+		# The visual's own random numbers: the patrol's stay as they were.
+		var mix: float = fposmod(home_pos.x * 0.73 + home_pos.z * 0.41, 1.0)
+		_pace = 0.9 + 0.2 * mix
+		_add_idles()
 		_play_clip(_default_clip())
+		if _anim.current_animation != "":
+			_anim.seek(mix * _anim.current_animation_length, false)
+
+
+func _add_idles() -> void:
+	var skeleton: Skeleton3D = _anim.get_parent().find_child("Skeleton3D", true, false) as Skeleton3D
+	if skeleton == null or _anim.has_animation_library("ual"):
+		return
+	var key: String = str(_anim.get_parent().get_path_to(skeleton))
+	if not _library.has(key):
+		var library: AnimationLibrary = AnimationLibrary.new()
+		var root: Node = _anim.get_node(_anim.root_node)
+		for clip: String in IDLES:
+			var source: Animation = CreatureAnims.source_clip(clip)
+			if source == null:
+				continue
+			var frames: Array[Array] = []
+			var count: int = int(ceilf(source.length * CreatureAnims.BAKE_FPS)) + 1
+			for f: int in count:
+				var at: float = minf(source.length, f * source.length / (count - 1))
+				frames.append([source, at, at])
+			library.add_animation(clip, CreatureAnims.bake(frames, skeleton, str(root.get_path_to(skeleton)), true))
+		_library[key] = library
+	_anim.add_animation_library("ual", _library[key] as AnimationLibrary)
+
+
+## Now and then a dwarf with nothing to do shifts to another way of standing.
+func _idle_variant(dt: float) -> String:
+	_idle_left -= dt
+	if _idle_left <= 0.0:
+		_idle_left = 4.0 + fposmod(_idle_left * 7.3 + _pace * 31.0, 4.0)
+		var options: Array[String] = ["idle"]
+		for clip: String in IDLES:
+			if _anim != null and _anim.has_animation("ual/" + clip):
+				options.append("ual/" + clip)
+		var next: int = (options.find(_idle_pick) + 1 + int(_pace * 97.0) % 2) % options.size()
+		_idle_pick = options[next]
+	return _idle_pick
 
 
 func set_raid_alert(active: bool) -> void:
@@ -101,14 +161,26 @@ func _default_clip() -> String:
 
 
 func _play_clip(clip_name: String) -> void:
-	if _anim == null or clip_name == _current_clip or clip_name.is_empty():
+	if _anim == null or clip_name.is_empty():
 		return
-	if _anim.has_animation(clip_name):
-		_anim.play(clip_name, 0.2)
-		_current_clip = clip_name
-	elif _anim.has_animation("idle"):
-		_anim.play("idle", 0.2)
-		_current_clip = "idle"
+	var speed: float = Vector2(velocity.x, velocity.z).length()
+	var rate: float = _pace
+	if clip_name == "walk" and speed > 0.0:
+		if speed > RUN_FROM_M_S:
+			clip_name = "run"
+			rate = clampf(speed / RUN_STRIDE, 0.6, 1.4)
+		else:
+			rate = clampf(speed / WALK_STRIDE, 0.6, 1.8)
+	_anim.speed_scale = rate
+	if clip_name == _current_clip:
+		return
+	if not _anim.has_animation(clip_name):
+		clip_name = "idle"
+	if not _anim.has_animation(clip_name):
+		return
+	var still: bool = clip_name == "idle" or clip_name.begins_with("ual/")
+	_anim.play(clip_name, 0.3 if still else 0.15)
+	_current_clip = clip_name
 
 
 func _camera_distance() -> float:
@@ -121,6 +193,9 @@ func _camera_distance() -> float:
 func _physics_process(delta: float) -> void:
 	if _cheer_left > 0.0:
 		_cheer_left = maxf(0.0, _cheer_left - delta)
+
+	if _yaw != INF:
+		rotation.y = lerp_angle(rotation.y, _yaw, 1.0 - exp(-7.0 * delta))
 
 	_behavior_dt += delta
 	_tick_left -= delta
@@ -172,10 +247,10 @@ func _run_behavior(dt: float) -> void:
 				var dir: Vector3 = to_s.normalized()
 				velocity.x = dir.x * PATROL_SPEED
 				velocity.z = dir.z * PATROL_SPEED
-				rotation.y = atan2(dir.x, dir.z)
+				_yaw = atan2(dir.x, dir.z)
 				_play_clip("walk")
 			else:
-				rotation.y = atan2(to_s.x, to_s.z) if to_s.length_squared() > 0.01 else rotation.y
+				_yaw = atan2(to_s.x, to_s.z) if to_s.length_squared() > 0.01 else _yaw
 				_play_clip("repair")
 				if NetProtocol.is_server_authority() and damaged.has_method("repair"):
 					damaged.call("repair", REPAIR_HP_PER_S * dt)
@@ -189,7 +264,7 @@ func _run_behavior(dt: float) -> void:
 		to_p.y = 0.0
 		if to_p.length() < 1.0:
 			_patrol_wait -= dt
-			_play_clip("idle")
+			_play_clip(_idle_variant(dt))
 			if _patrol_wait <= 0.0:
 				_patrol_wait = _rng.randf_range(1.5, 3.5)
 				var ang: float = _rng.randf() * TAU
@@ -199,19 +274,18 @@ func _run_behavior(dt: float) -> void:
 			var pdir: Vector3 = to_p.normalized()
 			velocity.x = pdir.x * (PATROL_SPEED * 0.85)
 			velocity.z = pdir.z * (PATROL_SPEED * 0.85)
-			rotation.y = atan2(pdir.x, pdir.z)
+			_yaw = atan2(pdir.x, pdir.z)
 			_play_clip("walk")
 		return
 
-	# 5. Elder alternates idle / talk near the guide board; others use their role loop
-	if role_id == "dwarf_elder":
-		_patrol_wait -= dt
-		if _patrol_wait <= 0.0:
-			_patrol_wait = _rng.randf_range(2.5, 5.0)
-			_play_clip("talk" if _current_clip != "talk" else "idle")
+	# 5. Those whose work is standing about vary how they stand; the elder mostly talks.
+	var work: String = _default_clip()
+	if work == "idle" or work == "talk":
+		var pick: String = _idle_variant(dt)
+		_play_clip("talk" if work == "talk" and pick == "idle" else pick)
 		return
 
-	_play_clip(_default_clip())
+	_play_clip(work)
 
 
 func _find_damaged_structure() -> Node3D:

@@ -6,7 +6,7 @@ extends CharacterBody3D
 enum Mode { SPAWN, CHASE, WINDUP, RECOVER, STAGGER, RAGDOLL, DEAD }
 
 const GRAVITY: float = 26.0
-const CLIPS: Array[String] = ["Idle", "Walk", "Sprint", "Zombie_Walk_Fwd", "Zombie_Scratch", "Sword_Attack", "Sword_Heavy_Combo", "Hit_Chest", "Death01", "Swim_Idle", "NinjaJump_Idle", "Hit_Knockback", "Idle_Shield", "Spell_Simple_Shoot"]
+const CLIPS: Array[String] = ["Idle", "Walk", "Sprint", "Zombie_Walk_Fwd", "Zombie_Scratch", "Sword_Attack", "Sword_Heavy_Combo", "Hit_Chest", "Death01", "Swim_Idle", "NinjaJump_Idle", "Hit_Knockback", "Idle_Shield", "Spell_Simple_Shoot", "Jog_Fwd", "Zombie_Idle", "Hit_Head", "LayToIdle", "Melee_Hook", "Melee_Hook_Rec", "Sword_Regular_A", "Sword_Regular_A_Rec", "Sword_Regular_B", "Sword_Regular_B_Rec", "Sword_Regular_C"]
 const BIOME_KEYS: Array[String] = ["SUNLIT_WILDS", "SUNLIT_WILDS", "BASALT_CANYONS", "CRYSTAL_HIGHLANDS", "ASH_RIFT"]
 const RIM: Array[Color] = [Color(1, 0.8, 0.4), Color(1.0, 0.8, 0.35), Color(1.0, 0.45, 0.15), Color(0.45, 0.7, 1.0), Color(1.0, 0.2, 0.1)]
 ## gimmick -> [hp, speed, melee damage, model scale, aggro, display name]
@@ -19,7 +19,17 @@ const STATS: Array[Array] = [
 	[1200.0, 5.0, 40.0, 1.35, 300.0, "Siege Breacher"],
 	[300.0, 17.0, 26.0, 0.8, 140.0, "Void Hunter"],
 ]
-const HIT_REACH: Array[String] = ["Sword_Attack", "Zombie_Scratch", "Sword_Heavy_Combo"]
+## Attack clips and the seconds into each at which the blow lands (tools/clip_probe.gd). Picture only: the host's
+## wind-up timer says when the blow is dealt, and the clip is retimed to meet it.
+const SWINGS: Dictionary = {"Sword_Attack": 0.38, "Zombie_Scratch": 0.57, "Melee_Hook": 0.25, "Sword_Regular_A": 0.25, "Sword_Regular_B": 0.27}
+const BIG_SWINGS: Dictionary = {"Sword_Heavy_Combo": 0.38, "Sword_Regular_C": 0.65}
+## Beast species -> [contact in the "charge" clip, ground speed of "stalk", of "run"], at model scale 1.
+const BEASTS: Dictionary = {"wolf_mutated": [0.3, 1.3, 5.0], "bull_mutated": [0.52, 1.1, 3.5], "fox_mutated": [0.3, 0.9, 3.2],
+	"husky_mutated": [0.3, 1.1, 3.2], "stag_mutated": [0.42, 1.2, 5.0]}
+const BEAST_KNOCKDOWN_HIT_S: float = 0.25
+## Ground speed of the library gaits on a body whose hips are UAL_HIP_M high.
+const STRIDES: Dictionary = {"Walk": 1.0, "Jog_Fwd": 5.3, "Sprint": 8.1, "Zombie_Walk_Fwd": 0.9}
+const UAL_HIP_M: float = 0.92
 const BEAST_DB_PATH: String = "res://data/beast_dismember.json"
 const BIOME_BEASTS: Array[Array] = [
 	["wolf_mutated", "fox_mutated", "stag_mutated", "husky_mutated"],
@@ -77,6 +87,17 @@ var _hit_react_idx: int = 0
 var _strafe: float = 1.0
 var _remote_pos: Vector3 = Vector3.INF
 var _remote_yaw: float = 0.0
+
+# Picture only.
+var _stride_ratio: float = 1.0
+var _ground_speed: float = 0.0
+var _last_at: Vector3 = Vector3.INF
+var _gait: String = ""
+var _act_left: float = 0.0
+var _act_t: float = 0.0
+var _act_hit: float = 0.0
+var _act_windup: float = 0.0
+var _swings: int = 0
 
 var _visual: Node3D
 var _player: AnimationPlayer
@@ -167,7 +188,7 @@ func _ready() -> void:
 	_build_visual()
 	_init_dismember_parts()
 	Fx.smooth(self, [_visual.get_child(0), _tether_mesh])
-	_clip(_beast_clip("idle"))
+	_clip(_idle_clip(), 0.0, true)
 	if _gimmick == GameTypes.EnemyGimmickType.BILE_TICK:
 		add_to_group("tractorable")
 	Fx.pulse(get_parent(), global_position + Vector3.UP * 0.2, 1.6 * _size, RIM[_biome], 0.6)
@@ -192,13 +213,17 @@ func _build_visual() -> void:
 	var model: Node3D = Identity.model(path, Vector3(0.8, 1.8, 0.6), RIM[_biome].darkened(0.5))
 	_visual.add_child(model)
 	_player = CreatureAnims.attach(model, path.get_file(), CLIPS)
+	var skeleton: Skeleton3D = model.find_child("Skeleton3D", true, false) as Skeleton3D
+	if _player != null and skeleton != null:
+		var hip: Vector3 = skeleton.global_transform * skeleton.get_bone_global_rest(skeleton.find_bone("pelvis")).origin
+		_stride_ratio = maxf(0.2, (hip.y - global_position.y) / UAL_HIP_M / _size)
 	_rim = ShaderMaterial.new()
 	if ResourceLoader.exists("res://assets/shaders/biome_rim.gdshader"):
 		_rim.shader = load("res://assets/shaders/biome_rim.gdshader") as Shader
 		_rim.set_shader_parameter("rim_color", RIM[_biome] * (1.8 if _elite or _charged else 0.7))
 		for found: Node in model.find_children("*", "MeshInstance3D", true, false):
 			(found as MeshInstance3D).material_overlay = _rim
-	_wear_gear(model, path.get_file().get_basename())
+	SurfaceKit.wear(model, path.get_file().get_basename(), Color.WHITE.lerp(RIM[_biome], 0.35))
 	match _gimmick:
 		GameTypes.EnemyGimmickType.HOOK_HARPY:
 			_add_wings(model)
@@ -229,7 +254,7 @@ func _build_beast_visual() -> void:
 	_visual.add_child(model)
 	_player = model.find_child("AnimationPlayer", true, false) as AnimationPlayer
 	if _player != null:
-		_player.playback_default_blend_time = 0.14
+		_player.playback_default_blend_time = 0.2
 		for loop_clip: String in ["idle", "stalk", "run"]:
 			if _player.has_animation(loop_clip):
 				_player.get_animation(loop_clip).loop_mode = Animation.LOOP_LINEAR
@@ -267,25 +292,6 @@ func _beast_clip(role: String) -> String:
 		return {"idle": "Idle", "walk": "Walk", "run": "Sprint", "stalk": "Walk", "attack": "Sword_Attack", "hurt": "Hit_Chest", "death": "Death01"}.get(role, "Idle")
 	var clips: Dictionary = _beast_spec().get("clips", {}) as Dictionary
 	return str(clips.get(role, role))
-
-
-## Clothes the elves and orcs: outfit meshes fitted to each body, moved onto the creature's own skeleton.
-func _wear_gear(model: Node3D, species: String) -> void:
-	var path: String = "res://assets/models/raider_gear/%s_gear_lod0.glb" % species
-	var skeleton: Skeleton3D = model.find_child("Skeleton3D", true, false) as Skeleton3D
-	if skeleton == null or not ResourceLoader.exists(path):
-		return
-	var set_of_gear: Node3D = (load(path) as PackedScene).instantiate() as Node3D
-	var dye: StandardMaterial3D = Fx.matte(Color.WHITE.lerp(RIM[_biome], 0.35), 0.8)
-	dye.vertex_color_use_as_albedo = true
-	for found: Node in set_of_gear.find_children("*", "MeshInstance3D", true, false):
-		var piece: MeshInstance3D = found as MeshInstance3D
-		piece.owner = null
-		piece.reparent(skeleton, false)
-		piece.skeleton = NodePath("..")
-		piece.material_override = dye
-		piece.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	set_of_gear.free()
 
 
 ## Hangs a scaled armour plate on a bone, so the big brutes read as armoured from far away.
@@ -472,7 +478,7 @@ func raise_undead() -> void:
 	_rim.set_shader_parameter("charge", 0.1)
 	_visual.position.y = -1.6 * _size
 	create_tween().tween_property(_visual, "position:y", 0.0, 1.2).set_trans(Tween.TRANS_SINE)
-	_clip("Zombie_Walk_Fwd")
+	_act("LayToIdle", 1.3, 1.53 / 1.3)
 
 
 func is_undead() -> bool:
@@ -550,10 +556,14 @@ func _physics_process(delta: float) -> void:
 		return
 	if not NetProtocol.is_server_authority():
 		_follow_host(delta)
+		_animate(delta)
 		return
 	if Time.get_ticks_msec() < _stasis_until_ms:
 		velocity = velocity.move_toward(Vector3.UP * 0.4, 30.0 * delta)
 		move_and_slide()
+		_act_left = 0.0
+		if _player != null:
+			_player.speed_scale = 1.0
 		_clip("Swim_Idle")
 		return
 	_mode_left -= delta
@@ -586,6 +596,7 @@ func _physics_process(delta: float) -> void:
 	if not _is_flyer() and not is_on_floor():
 		velocity.y -= GRAVITY * delta
 	move_and_slide()
+	_animate(delta)
 	if global_position.y < -14.0:
 		_perish(false)
 
@@ -643,7 +654,6 @@ func _chase(delta: float) -> void:
 	var speed: float = float(STATS[_gimmick][1]) * stage_spd * _speed_mult * cripple_mult * (0.3 if is_snared() else 1.0)
 	if not is_instance_valid(_target):
 		_brake(delta)
-		_clip("Swim_Idle" if _is_flyer() else _beast_clip("idle"))
 		return
 	_face(_target, delta)
 	_run_special()
@@ -659,14 +669,14 @@ func _chase(delta: float) -> void:
 			_howled = true
 			_mode = Mode.STAGGER
 			_mode_left = 0.65
-			_clip(_beast_clip("howl"), true)
+			_rpc_act.rpc(_beast_clip("howl"), 0.65, 1.5, 0.0)
 			VfxManager.sound("boss_roar", global_position)
 			return
 		if _beast_stage >= 2 and _pounce_cd <= 0.0 and dist > 6.5 and dist < 16.0 and is_on_floor():
 			_pounce_cd = 4.2 if _beast_stage == 2 else 3.0
 			var leap_dir: Vector3 = flat.normalized()
 			velocity = leap_dir * (speed * 1.95) + Vector3.UP * 8.5
-			_clip(_beast_clip("pounce" if _beast_stage == 2 else "knockdown"), true)
+			_rpc_act.rpc(_beast_clip("pounce" if _beast_stage == 2 else "knockdown"), 0.8, 1.2, 0.0)
 			return
 	var melee: float = 1.5 * _size + float(_target.get_meta("reach", 0.8))
 	if flat.length() < melee and absf(to.y) < 2.6 * _size:
@@ -691,19 +701,15 @@ func _chase(delta: float) -> void:
 	var move_spd: float = speed * (0.58 if stalking else 1.0)
 	velocity.x = move_toward(velocity.x, heading.x * move_spd, 45.0 * delta)
 	velocity.z = move_toward(velocity.z, heading.z * move_spd, 45.0 * delta)
-	if not _beast_species.is_empty():
-		_clip(_beast_clip("stalk") if (stalking or _cripple_state > 0) else _beast_clip("run"))
-	else:
-		_clip("Zombie_Walk_Fwd" if _undead or _gimmick == GameTypes.EnemyGimmickType.RIFT_LEECH_JUGGERNAUT else ("Sprint" if speed > 6.5 else "Walk"))
 
 
 func _fly(to: Vector3, speed: float, delta: float) -> void:
-	_clip("Swim_Idle")
 	var flat: Vector3 = Vector3(to.x, 0, to.z)
 	var wanted: Vector3
 	if _gimmick == GameTypes.EnemyGimmickType.VOID_HUNTER and _attack_cd <= 0.0:
 		wanted = to.normalized() * speed * 1.7
 		if to.length() < 2.4 * _size:
+			_rpc_act.rpc("Sword_Regular_A", 0.45, 1.0, 0.06)
 			_strike()
 			velocity = Vector3.UP * 12.0 - to.normalized() * 8.0
 			return
@@ -717,10 +723,14 @@ func _fly(to: Vector3, speed: float, delta: float) -> void:
 func _wind_up() -> void:
 	_mode = Mode.WINDUP
 	_mode_left = 0.6 if _explodes() else 0.42
+	_swings += 1
+	var clip: String
 	if not _beast_species.is_empty():
-		_clip(_beast_clip("knockdown" if _beast_stage >= 3 else "attack"), true)
+		clip = _beast_clip("knockdown" if _beast_stage >= 3 else "attack")
 	else:
-		_clip(HIT_REACH[net_id % 2] if _size < 2.8 else "Sword_Heavy_Combo", true)
+		var from: Array = (BIG_SWINGS if _size >= 2.8 else SWINGS).keys()
+		clip = from[(net_id + _swings) % from.size()]
+	_rpc_act.rpc(clip, _mode_left + 0.45, 1.0, _mode_left)
 
 
 func _strike() -> void:
@@ -921,7 +931,7 @@ func _rpc_sever_part(part_key: String, impulse: Vector3) -> void:
 		"crawl":
 			_cripple_state = 2
 			_bleed_dps = maxf(_bleed_dps, _max_hp * 0.10)
-			_clip(_beast_clip("hurt"), true)
+			_act(_beast_clip("hurt"), 0.5, 1.2)
 		"limp":
 			var legs_lost: int = 0
 			for lk: String in ["leg_fl", "leg_fr", "leg_bl", "leg_br"]:
@@ -929,10 +939,10 @@ func _rpc_sever_part(part_key: String, impulse: Vector3) -> void:
 					legs_lost += 1
 			_cripple_state = 2 if legs_lost >= 2 else 1
 			_bleed_dps = maxf(_bleed_dps, _max_hp * (0.10 if _cripple_state >= 2 else 0.05))
-			_clip(_beast_clip("hurt"), true)
+			_act(_beast_clip("hurt"), 0.5, 1.2)
 		_:
 			_bleed_dps = maxf(_bleed_dps, _max_hp * 0.04)
-			_clip(_beast_clip("hurt"), true)
+			_act(_beast_clip("hurt"), 0.5, 1.2)
 
 
 func _apply_sever_visual(part_key: String) -> void:
@@ -983,9 +993,10 @@ func apply_knockback(impulse: Vector3) -> void:
 func _play_varied_hit_react() -> void:
 	_hit_react_idx = (_hit_react_idx + 1) % 3
 	if not _beast_species.is_empty():
-		_clip(_beast_clip("hurt"), true)
+		_rpc_act.rpc(_beast_clip("hurt"), 0.35, 1.4, 0.0)
 	else:
-		_clip("Hit_Knockback" if _hit_react_idx == 2 else "Hit_Chest", true)
+		var head: bool = _hit_react_idx == 1
+		_rpc_act.rpc("Hit_Head" if head else "Hit_Chest", 0.35, 1.2 if head else 0.95, 0.0)
 	if _visual != null:
 		var tilt: float = -0.22 if _hit_react_idx == 0 else (0.22 if _hit_react_idx == 1 else 0.0)
 		var back: float = -0.26 if _hit_react_idx == 2 else -0.10
@@ -1030,8 +1041,11 @@ func _rpc_perish(gore: bool, impulse: Vector3, source: int, tag: String) -> void
 	if gore:
 		queue_free()
 		return
+	_act_left = 0.0
+	if _player != null:
+		_player.speed_scale = 1.0
 	if not was_ragdoll:
-		_clip(_beast_clip("death"), true)
+		_clip(_beast_clip("death"), 0.12, true)
 	var tw: Tween = create_tween()
 	tw.tween_interval(2.2)
 	tw.tween_property(_visual, "position:y", -2.0 * _size, 1.0)
@@ -1044,7 +1058,7 @@ func on_ragdoll_started() -> void:
 	_release_tether()
 	_mode = Mode.RAGDOLL
 	collision_layer = 0
-	_clip("Hit_Knockback", true)
+	_act("Hit_Knockback" if _beast_species.is_empty() else _beast_clip("hurt"), 0.0, 1.0)
 
 
 func on_ragdoll_finished() -> void:
@@ -1056,6 +1070,9 @@ func on_ragdoll_finished() -> void:
 	velocity = Vector3.ZERO
 	_mode = Mode.STAGGER
 	_mode_left = 0.5
+	_last_at = Vector3.INF
+	if _beast_species.is_empty():
+		_act("LayToIdle", 0.5, 2.4, 0.0, 0.33)
 
 
 func on_hard_impact() -> void:
@@ -1080,16 +1097,125 @@ func _follow_host(delta: float) -> void:
 	var step: Vector3 = _remote_pos - global_position
 	global_position += step * (1.0 - exp(-10.0 * delta))
 	_visual.rotation.y = lerp_angle(_visual.rotation.y, _remote_yaw, 1.0 - exp(-10.0 * delta))
-	if _is_flyer():
-		_clip("Swim_Idle")
-	else:
-		_clip("Sprint" if step.length() > 0.5 else ("Walk" if step.length() > 0.1 else "Idle"))
 
 
-func _clip(clip: String, restart: bool = false) -> void:
+# --- Animation -----------------------------------------------------------------------------------
+# Picture only: nothing here moves a body or deals a blow.
+
+## A one-off move from the host: `lock` seconds before the gaits take over again. With a `windup` the clip is
+## retimed so that its contact falls on the end of it.
+@rpc("authority", "call_local", "unreliable")
+func _rpc_act(clip: String, lock: float, rate: float, windup: float) -> void:
+	_act(clip, lock, rate, windup)
+
+
+func _act(clip: String, lock: float, rate: float, windup: float = 0.0, from: float = 0.0) -> void:
+	_act_left = lock
+	_act_t = 0.0
+	_act_windup = windup
+	_gait = ""
 	if _player == null or not _player.has_animation(clip):
 		return
-	if restart:
+	_act_hit = _contact_s(clip) if windup > 0.0 else 0.0
+	_player.speed_scale = rate
+	if windup > 0.0:
+		_pace_swing()
+	_clip(clip, 0.08, true)
+	if from > 0.0:
+		_player.seek(from, false)
+	if _player.has_animation(clip + "_Rec"):
+		_player.queue(clip + "_Rec")
+
+
+func _contact_s(clip: String) -> float:
+	if not _beast_species.is_empty():
+		return BEAST_KNOCKDOWN_HIT_S if clip == "knockdown" else float((BEASTS.get(_beast_species, [0.3]) as Array)[0])
+	return float(SWINGS.get(clip, BIG_SWINGS.get(clip, 0.35)))
+
+
+## Slow gathering, then a sharp blow that meets the host's timer, then the clip as it was made.
+func _pace_swing() -> void:
+	var lead: float = minf(0.14, _act_windup * 0.35)
+	var rate: float = 1.0
+	if _act_t < _act_windup - lead:
+		rate = _act_hit * 0.55 / (_act_windup - lead)
+	elif _act_t < _act_windup:
+		rate = _act_hit * 0.45 / lead
+	_player.speed_scale = rate
+
+
+func _animate(delta: float) -> void:
+	var moved: float = 0.0
+	if _last_at != Vector3.INF:
+		moved = Vector2(global_position.x - _last_at.x, global_position.z - _last_at.z).length()
+	_last_at = global_position
+	if moved < 3.0:
+		_ground_speed = lerpf(_ground_speed, moved / delta, 1.0 - exp(-12.0 * delta))
+	if _player == null:
+		return
+	if _act_left > 0.0:
+		_act_left -= delta
+		_act_t += delta
+		if _act_windup > 0.0:
+			_pace_swing()
+		return
+	# Small differences, so a pack does not breathe in step.
+	var jitter: float = 0.92 + 0.16 * fposmod(net_id * 0.618, 1.0)
+	if _is_flyer():
+		_player.speed_scale = jitter
+		_clip("Swim_Idle", 0.25)
+	elif _ground_speed < 0.4:
+		_gait = ""
+		_player.speed_scale = jitter
+		_clip(_idle_clip(), 0.25)
+	elif not _beast_species.is_empty():
+		var feet: Array = BEASTS.get(_beast_species, [0.3, 1.2, 4.0])
+		var walk: float = float(feet[1]) * _size
+		var run: float = float(feet[2]) * _size
+		var slow: bool = _cripple_state > 0 or _ground_speed < sqrt(walk * run) * (1.1 if _gait == "stalk" else 0.9)
+		_gait = "stalk" if slow else "run"
+		_player.speed_scale = clampf(_ground_speed / (walk if slow else run), 0.5, 2.3)
+		_clip(_beast_clip(_gait), 0.18)
+	else:
+		_gait = _pick_gait()
+		_player.speed_scale = clampf(_ground_speed / (float(STRIDES[_gait]) * _stride_ratio * _size), 0.4, 2.2)
+		_clip(_gait, 0.18)
+
+
+## The gait whose own pace is nearest to the real one, with a little loyalty to the current one.
+func _pick_gait() -> String:
+	if _undead or _gimmick == GameTypes.EnemyGimmickType.RIFT_LEECH_JUGGERNAUT:
+		return "Zombie_Walk_Fwd"
+	var best: String = "Walk"
+	var best_cost: float = INF
+	for gait: String in ["Walk", "Jog_Fwd", "Sprint"]:
+		var cost: float = absf(log(_ground_speed / (float(STRIDES[gait]) * _stride_ratio * _size))) - (0.2 if gait == _gait else 0.0)
+		if cost < best_cost:
+			best_cost = cost
+			best = gait
+	return best
+
+
+func _idle_clip() -> String:
+	if not _beast_species.is_empty():
+		return _beast_clip("idle")
+	if _undead or _gimmick == GameTypes.EnemyGimmickType.RIFT_LEECH_JUGGERNAUT:
+		return "Zombie_Idle"
+	if _gimmick == GameTypes.EnemyGimmickType.MIRROR_SENTINEL:
+		return "Idle_Shield"
+	return "Swim_Idle" if _is_flyer() else "Idle"
+
+
+## Cross-fades to `clip`. A loop starts at this creature's own point in its cycle.
+func _clip(clip: String, blend: float = 0.18, restart: bool = false) -> void:
+	if _player == null or not _player.has_animation(clip):
+		return
+	if not restart and _player.assigned_animation == clip:
+		return
+	_player.clear_queue()
+	if restart and _player.current_animation == clip:
 		_player.stop(true)
-	if restart or _player.current_animation != clip:
-		_player.play(clip)
+	_player.play(clip, blend)
+	var anim: Animation = _player.get_animation(clip)
+	if anim.loop_mode != Animation.LOOP_NONE:
+		_player.seek(fposmod(net_id * 0.618, 1.0) * anim.length, false)

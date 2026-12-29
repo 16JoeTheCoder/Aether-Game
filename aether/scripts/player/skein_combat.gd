@@ -512,7 +512,7 @@ func _loom_flurry() -> void:
 	if not is_inside_tree():
 		return
 	_rig().flurry(0.8)
-	_rpc_pose.rpc("cross", 0.8)
+	_rpc_pose.rpc("loom_flurry", 0.8)
 	for beat: int in 5:
 		get_tree().create_timer(beat * 0.14).timeout.connect(func() -> void:
 			if is_inside_tree():

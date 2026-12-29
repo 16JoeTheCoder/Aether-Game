@@ -16,6 +16,7 @@ var _rim: ShaderMaterial
 
 
 func _dress_model() -> Array[ShaderMaterial]:
+	SurfaceKit.wear(_model, "orc_male", Color(1.5, 1.1, 0.85))
 	_rim = ShaderMaterial.new()
 	_rim.shader = load("res://assets/shaders/biome_rim.gdshader") as Shader
 	_rim.set_shader_parameter("rim_color", EMBER)

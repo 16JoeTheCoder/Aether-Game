@@ -1,7 +1,8 @@
 class_name EnvironmentController
 extends Node3D
 
-## Sun, sky, fog and grading. Stability sets the mood; rift weather pushes it further for a while.
+## Sun, moon, sky, fog, everyday weather and grading. The hour sets the light (DayClock), the region tints it, stability
+## sets the mood and rift weather pushes it further for a while.
 
 const RATE: float = 0.7
 
@@ -16,10 +17,23 @@ const MOODS: Dictionary = {
 	"arcane": [Color(0.55, 0.6, 1.0), 0.65, Color(0.02, 0.02, 0.09), Color(0.16, 0.15, 0.36), Color(0.36, 0.36, 0.66), Color(0.04, 0.04, 0.12), 0.95, 0.4, 0.0, Color(0.14, 0.14, 0.3), 0.003, 0.85, 1.2, 1.05],
 	"ash": [Color(0.85, 0.72, 0.6), 0.55, Color(0.2, 0.18, 0.17), Color(0.36, 0.32, 0.29), Color(0.5, 0.45, 0.42), Color(0.2, 0.18, 0.17), 1.0, 0.0, 0.0, Color(0.33, 0.29, 0.26), 0.017, 0.9, 1.1, 0.75],
 }
+## The same columns through a day: [hour, look]. In between they blend.
+const HOURS: Array[Array] = [[0.0, "night"], [4.7, "night"], [6.2, "dawn"], [8.6, "golden"], [16.4, "golden"], [18.7, "dusk"], [20.6, "night"], [24.0, "night"]]
+const LIGHTS: Dictionary = {
+	"night": [Color(0.66, 0.78, 1.0), 0.95, Color(0.016, 0.045, 0.15), Color(0.13, 0.24, 0.42), Color(0.46, 0.56, 0.8), Color(0.07, 0.1, 0.2), 0.34, 0.0, 1.0, Color(0.13, 0.21, 0.35), 0.0008, 1.0, 1.35, 1.0],
+	"dawn": [Color(1.0, 0.8, 0.64), 1.7, Color(0.2, 0.36, 0.72), Color(0.98, 0.76, 0.66), Color(1.0, 0.87, 0.82), Color(0.56, 0.52, 0.72), 0.42, 0.0, 0.2, Color(0.72, 0.68, 0.76), 0.0008, 1.0, 1.05, 1.14],
+	"dusk": [Color(1.0, 0.7, 0.46), 1.9, Color(0.17, 0.2, 0.52), Color(0.95, 0.62, 0.46), Color(1.0, 0.77, 0.66), Color(0.46, 0.4, 0.62), 0.46, 0.0, 0.25, Color(0.62, 0.53, 0.62), 0.0008, 1.05, 1.16, 1.08],
+}
+## Region -> [light tint, fog tint, saturation, exposure]
+const REGIONS: Array[Array] = [
+	[Color(1, 1, 1), Color(1, 1, 1), 1.0, 1.0],
+	[Color(1.0, 0.99, 0.94), Color(0.96, 1.03, 0.98), 1.04, 1.0],
+	[Color(1.05, 0.95, 0.86), Color(1.12, 0.96, 0.84), 1.0, 1.0],
+	[Color(0.92, 0.98, 1.08), Color(0.92, 1.0, 1.12), 1.0, 1.03],
+	[Color(1.08, 0.88, 0.78), Color(1.15, 0.78, 0.68), 0.94, 0.97],
+]
 ## Sky model -> [place around the camera, scale, moods it shows in (empty: always)].
 const SKY_PROPS: Dictionary = {
-	"rift_moon": [Vector3(-180.0, 170.0, -240.0), 1.6, ["golden", "fractured"]],
-	"moon_eclipse": [Vector3(-180.0, 170.0, -240.0), 2.2, ["storm", "cataclysm", "blood"]],
 	"sky_rift_tear": [Vector3(140.0, 135.0, -190.0), 1.4, []],
 	"sky_aurora_arc": [Vector3(0.0, 185.0, -260.0), 1.6, []],
 	"sky_cloud_bank": [Vector3(-160.0, 95.0, 120.0), 1.5, []],
@@ -48,6 +62,18 @@ var _sky_anchor: Node3D
 var _sky_mood: String = ""
 var _boss_fight_active: bool = false
 var _boss_focus: float = 0.0
+var _elapsed: float = 0.0
+var _hour: float = 17.6
+var _fixed_hour: float = -1.0
+var _seed: int = 0
+var _region: Array = (REGIONS[0] as Array).duplicate()
+var _biome: int = 0
+var _scan: float = 0.0
+var _weather_kind: String = "clear"
+var _falling: Dictionary = {}
+var _mist: float = 0.0
+var _wet: float = 0.0
+var _aurora: float = 0.0
 
 
 func _ready() -> void:
@@ -57,6 +83,8 @@ func _ready() -> void:
 	_apply()
 	GameEvents.stability_changed.connect(func(_pct: float, tier: int) -> void: _tier = tier)
 	GameEvents.weather_anomaly_changed.connect(_on_weather)
+	GameEvents.run_clock_updated.connect(func(elapsed_s: float, _left: float) -> void: _elapsed = elapsed_s)
+	GameEvents.world_seed_ready.connect(func(world_seed: int, _mutators: Array[int]) -> void: _seed = world_seed)
 	GameEvents.game_phase_changed.connect(_on_phase)
 	GameEvents.boss_awakened.connect(func(_a: bool, _at: Vector3) -> void:
 		_flash = 1.0
@@ -150,6 +178,7 @@ func _build() -> void:
 	world.camera_attributes = _attributes
 	add_child(world)
 	_build_motes()
+	_build_weather()
 	_build_sky_props()
 	apply_quality()
 
@@ -196,6 +225,48 @@ func _build_motes() -> void:
 	add_child(_motes)
 
 
+## Rain, petals, snow and embers around the camera; one of them falls at a time.
+func _build_weather() -> void:
+	var looks: Dictionary = {
+		"drizzle": [Color(0.75, 0.85, 1.0, 0.34), Vector2(0.012, 0.6), 900, 1.1, Vector3(1.2, -17.0, 0.6)],
+		"petals": [Color(1.0, 0.72, 0.8, 0.95), Vector2(0.09, 0.07), 260, 9.0, Vector3(1.1, -1.0, 0.5)],
+		"snowfall": [Color(0.95, 0.98, 1.0, 0.9), Vector2(0.055, 0.055), 700, 8.0, Vector3(0.7, -1.8, 0.4)],
+		"embers": [Color(1.0, 0.42, 0.12, 1.0), Vector2(0.05, 0.05), 200, 6.0, Vector3(0.6, 1.1, 0.3)],
+	}
+	for kind: String in looks:
+		var look: Array = looks[kind]
+		var p: GPUParticles3D = Fx.burst(look[0], look[2], 0.5, look[3])
+		p.one_shot = false
+		p.explosiveness = 0.0
+		p.local_coords = false
+		p.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		p.visibility_aabb = AABB(Vector3(-40, -30, -40), Vector3(80, 60, 80))
+		var pm: ParticleProcessMaterial = p.process_material as ParticleProcessMaterial
+		pm.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_BOX
+		pm.emission_box_extents = Vector3(24, 2 if kind == "drizzle" else 12, 24)
+		pm.gravity = Vector3.ZERO
+		pm.direction = (look[4] as Vector3).normalized()
+		pm.spread = 2.0 if kind == "drizzle" else 25.0
+		pm.initial_velocity_min = (look[4] as Vector3).length() * 0.8
+		pm.initial_velocity_max = (look[4] as Vector3).length() * 1.2
+		if kind != "drizzle":
+			pm.turbulence_enabled = true
+			pm.turbulence_noise_strength = 0.8
+			pm.angle_max = 360.0
+			pm.angular_velocity_max = 160.0
+		var quad: QuadMesh = p.draw_pass_1 as QuadMesh
+		quad.size = look[1]
+		var mat: StandardMaterial3D = quad.material as StandardMaterial3D
+		if kind == "petals" or kind == "snowfall":
+			# Lit, so petals and flakes darken with the night instead of glowing.
+			mat.emission_enabled = false
+			mat.shading_mode = BaseMaterial3D.SHADING_MODE_PER_VERTEX
+		mat.billboard_mode = BaseMaterial3D.BILLBOARD_FIXED_Y if kind == "drizzle" else BaseMaterial3D.BILLBOARD_PARTICLES
+		p.emitting = false
+		add_child(p)
+		_falling[kind] = p
+
+
 ## Shows what belongs to the mood of the sky.
 func _dress_sky(mood: String) -> void:
 	_sky_mood = mood
@@ -220,6 +291,51 @@ func snap_to(mood: String) -> void:
 	_apply()
 
 
+## Holds the sky at an hour, for pictures and scenes. Negative lets it run again.
+func hold_hour(hour: float) -> void:
+	_fixed_hour = hour
+	if hour >= 0.0:
+		_hour = hour
+		_current = _look_at_hour()
+		_apply()
+
+
+func get_hour() -> float:
+	return _hour
+
+
+## What the light should be: the hour, bent by the state of the world.
+func _look_at_hour() -> Array:
+	var from: Array = HOURS[0]
+	var to: Array = HOURS[1]
+	for i: int in HOURS.size() - 1:
+		if _hour >= float(HOURS[i][0]):
+			from = HOURS[i]
+			to = HOURS[i + 1]
+	var t: float = smoothstep(float(from[0]), float(to[0]), _hour)
+	var a: Array = LIGHTS.get(from[1], MOODS["golden"])
+	var b: Array = LIGHTS.get(to[1], MOODS["golden"])
+	var out: Array = []
+	for i: int in a.size():
+		out.append(lerp(a[i], b[i], t))
+	var mood: String = get_mood()
+	if mood == "golden":
+		return out
+	# A broken sky keeps some of the hour in it, and its nights are dark blue-black under the moon.
+	var bent: Array = MOODS[mood]
+	var night: float = DayClock.night(_hour)
+	var share: float = 0.6 if mood == "fractured" else 0.85
+	for i: int in out.size():
+		var goal: Variant = bent[i]
+		if goal is Color and i in [2, 3, 4, 5, 9]:
+			goal = (goal as Color).darkened(night * 0.55)
+		elif i == 1:
+			goal = float(goal) * lerpf(1.0, 0.5, night)
+		out[i] = lerp(out[i], goal, share)
+	out[8] = maxf(float(out[8]), float(bent[8]))
+	return out
+
+
 func _on_weather(weather: int, seconds: float) -> void:
 	_weather = weather
 	_weather_left = seconds
@@ -231,7 +347,11 @@ func _on_phase(phase: int) -> void:
 
 func _process(delta: float) -> void:
 	_weather_left = maxf(0.0, _weather_left - delta)
-	var goal: Array = MOODS[get_mood()]
+	_elapsed += delta
+	if _fixed_hour < 0.0:
+		_hour = GameConfig.num("sky.lobby_hour", 17.6) if _calm else DayClock.hour(_elapsed)
+	var goal: Array = _look_at_hour()
+	_scan_region(delta)
 	if get_mood() != _sky_mood:
 		_dress_sky(get_mood())
 	var t: float = 1.0 - exp(-RATE * delta)
@@ -252,28 +372,77 @@ func _process(delta: float) -> void:
 			_sky_anchor.global_position = Vector3(camera.global_position.x, 0.0, camera.global_position.z)
 
 
+## Region under the camera and its weather, twice a second; the change itself is slow.
+func _scan_region(delta: float) -> void:
+	_scan -= delta
+	var camera: Camera3D = get_viewport().get_camera_3d()
+	if _scan <= 0.0 and camera != null:
+		_scan = 0.5
+		var world: WorldGenerator = get_tree().get_first_node_in_group("world_generator") as WorldGenerator
+		_biome = world.get_biome_at(camera.global_position) if world != null and not _calm else 0
+		_weather_kind = "clear" if _calm else DayClock.weather(_seed, _elapsed, _biome)
+	for i: int in 4:
+		_region[i] = lerp(_region[i], REGIONS[_biome][i], 1.0 - exp(-0.8 * delta))
+	var wet: bool = _weather_kind == "drizzle"
+	_wet = move_toward(_wet, 1.0 if wet else 0.0, delta * 0.12)
+	_mist = move_toward(_mist, 1.0 if _weather_kind == "mist" else (0.35 if wet else 0.0), delta * 0.08)
+	var night: float = DayClock.night(_hour)
+	_aurora = move_toward(_aurora, night if DayClock.has_aurora(_seed, _elapsed) and _tier < 2 else 0.0, delta * 0.1)
+	AudioMixer.night = night
+	AudioMixer.rain = _wet
+	for kind: String in _falling:
+		var fall: GPUParticles3D = _falling[kind]
+		fall.emitting = kind == _weather_kind
+		if camera != null:
+			fall.global_position = camera.global_position - camera.global_basis.z * 10.0 + Vector3.UP * (9.0 if kind == "drizzle" else 3.0)
+
+
 func _apply() -> void:
-	_sun.light_color = _current[0]
-	_sun.light_energy = float(_current[1]) + _flash * 2.5
+	var sun_way: Vector3 = DayClock.sun_way(_hour)
+	var moon_way: Vector3 = DayClock.moon_way(_hour)
+	var by_sun: bool = sun_way.y > 0.0
+	var night: float = DayClock.night(_hour)
+	# One light, handed over between sun and moon while both are at the horizon and it is out.
+	var lamp: Vector3 = sun_way if by_sun else moon_way
+	lamp.y = maxf(lamp.y, 0.1)
+	_sun.look_at_from_position(Vector3.ZERO, -lamp.normalized(), Vector3.UP)
+	var handover: float = smoothstep(0.0, 0.1, sun_way.y if by_sun else minf(moon_way.y, -sun_way.y))
+	_sun.light_color = (_current[0] as Color) * (_region[0] as Color)
+	_sun.light_energy = float(_current[1]) * handover + _flash * 2.5
+	_sun.light_angular_distance = lerpf(0.6, 2.0, night)
+	_sun.light_specular = lerpf(1.0, 0.35, night)
+	RenderingServer.global_shader_parameter_set(&"night_share", night)
+	_fill.light_energy = lerpf(0.22, 0.12, night)
+	_sky.set_shader_parameter("sun_way", sun_way)
+	_sky.set_shader_parameter("sun_color", _current[0])
+	_sky.set_shader_parameter("moon_way", moon_way)
+	_sky.set_shader_parameter("moon_glow", lerpf(0.12, 1.0, night))
+	_sky.set_shader_parameter("moon_size", GameConfig.num("sky.moon_radius_rad", 0.12))
+	_sky.set_shader_parameter("moon_color", Color(1.0, 0.3, 0.22) if get_mood() == "blood" else Color(0.88, 0.93, 1.0).lerp(Color(1.0, 0.8, 0.62), 1.0 - smoothstep(0.05, 0.4, moon_way.y)))
+	_sky.set_shader_parameter("aurora", _aurora)
 	var names: Array[String] = ["zenith", "horizon", "cloud_lit", "cloud_dark", "cloud_cover", "rift", "stars"]
 	for i: int in names.size():
 		_sky.set_shader_parameter(names[i], _current[i + 2])
 	_sky.set_shader_parameter("ground", (_current[3] as Color).darkened(0.65))
 	var focus: float = _boss_focus
-	_environment.fog_light_color = _current[9]
-	_environment.fog_density = float(_current[10]) * lerpf(1.0, 0.45, focus)
-	_environment.volumetric_fog_albedo = (_current[9] as Color).lightened(0.35)
-	_environment.volumetric_fog_density = 0.004 * lerpf(1.0, 0.4, focus)
-	_environment.ambient_light_energy = (float(_current[11]) + _flash * 0.8) * lerpf(1.0, 0.78, focus)
-	_environment.tonemap_exposure = float(_current[12]) * lerpf(1.0, 0.84, focus)
-	_environment.adjustment_saturation = float(_current[13]) * lerpf(1.0, 0.72, focus)
+	var haze: Color = (_current[9] as Color) * (_region[1] as Color)
+	_environment.fog_light_color = haze
+	_environment.fog_density = (float(_current[10]) + _mist * 0.0035) * lerpf(1.0, 0.45, focus)
+	_environment.volumetric_fog_albedo = haze.lightened(0.35)
+	_environment.volumetric_fog_density = (0.004 + _mist * 0.012) * lerpf(1.0, 0.4, focus)
+	# Nights stay readable: part of the ambient light comes from a blue floor instead of the dark sky.
+	_environment.ambient_light_color = Color(0.36, 0.45, 0.66)
+	_environment.ambient_light_sky_contribution = lerpf(1.0, 0.3, night)
+	_environment.ambient_light_energy = (maxf(float(_current[11]), GameConfig.num("sky.night_ambient", 1.0) * night) + _flash * 0.8) * lerpf(1.0, 0.78, focus)
+	_environment.tonemap_exposure = float(_current[12]) * float(_region[3]) * lerpf(1.0, 0.84, focus)
+	_environment.adjustment_saturation = float(_current[13]) * float(_region[2]) * lerpf(1.0, 0.72, focus)
 	_environment.glow_intensity = 0.7 * lerpf(1.0, 0.48, focus)
 	_environment.glow_bloom = 0.04 * lerpf(1.0, 0.35, focus)
 	if is_inside_tree():
 		var world: WorldGenerator = get_tree().get_first_node_in_group("world_generator") as WorldGenerator
 		if world != null:
 			var storm: float = smoothstep(0.7, 0.95, float(_current[6])) * (1.0 - smoothstep(0.004, 0.012, float(_current[10])))
-			world.set_weather_look(storm * 0.8, 1.0 + storm * 1.6, 0.8 + float(_current[7]) * 1.2)
+			world.set_weather_look(maxf(storm * 0.8, _wet * 0.7), 1.0 + storm * 1.6, 0.8 + float(_current[7]) * 1.2)
 	var mote: StandardMaterial3D = (_motes.draw_pass_1 as QuadMesh).material as StandardMaterial3D
 	var hot: float = float(_current[7])
 	var mote_alpha: float = lerpf(0.35, 0.9, hot) * lerpf(1.0, 0.35, focus)

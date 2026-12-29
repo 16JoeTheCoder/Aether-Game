@@ -7,7 +7,7 @@ extends HeroCombat
 ## Slot 3: Ring Cage (expanding snare dome)
 ## Q: Ring Guard (parry + shield)  |  E: Ring Step (blink dash)  |  X: Grand Ring Barrage
 
-const VOLLEY_CLIPS: Array[String] = ["repulsor_aim_r", "web_throw", "repulsor_dual_fire"]
+const VOLLEY_CLIPS: Array[String] = ["ring_slash_c", "ring_slash_a", "ring_slash_b"]
 
 var _volley_idx: int = 0
 var _ring_saw: Node3D
@@ -174,6 +174,8 @@ func _catch_ring_saw() -> void:
 	_ring_saw = null
 	if _hero.get_animator().has_method("set_ring_held"):
 		_hero.get_animator().call("set_ring_held", true)
+	if _hero.get_animator().get_hit_phase() == GameTypes.HitPhase.NONE:
+		_hero.broadcast_anim("ring_catch", 0.3, true)
 	VfxManager.sound("build_snap", _hero.global_position)
 
 
@@ -183,7 +185,7 @@ func cast_ring_cage() -> void:
 	cooldowns["alt"] = 4.5
 	_fire_cd = 0.45
 	_hero.face_aim(0.5)
-	_hero.broadcast_anim("web_throw", 0.4, true)
+	_hero.broadcast_anim("ring_cage", 0.4, true)
 	var at: Vector3 = _hero.get_aim_point(50.0)
 	_show("ring", at + Vector3.UP * 0.5, Vector3.ZERO, 8.5)
 	_show("dome", at + Vector3.UP * 0.8, Vector3.ZERO, 8.0)

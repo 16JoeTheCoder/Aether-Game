@@ -95,3 +95,10 @@
 - **A sixth player is told "room full"**, a wrong password, another version or a fallen village likewise.
 - **Password goes over the wire as a hash, not encrypted.** Good enough for a room of friends, so `SERVER.md` says: no reused password.
 - **Host leaves their own game:** the friends are sent to their lobby with a message. Handing the run to a friend was not asked for.
+
+## Next pass: animation, impact, style, sky
+- **Day clock is a function of run time and seed**, not a synced value: late joiners and old saves get the right hour for free.
+- **One house shader instead of tuned materials** (`house_style.gdshaderinc`): lifts near-black paint, caps saturation, cools shadows, one roughness, one rim, no outlines. Source materials are shared, so draw calls stay the same.
+- **Lit windows are found by paint colour** (`lamps` in `world_body.gdshaderinc`): the builders used one glass blue and one lantern amber, so no model had to be rebuilt.
+- **Kits can name a `gear` set**: Ringwright, Rootcaller and the Siege Chieftain were bare pack bodies; they now wear the raider outfits, dyed. The armour shader skips textured skin, which it used to turn white.
+- **Moon models retired** (`rift_moon`, `moon_eclipse`): the sky shader draws the moon.

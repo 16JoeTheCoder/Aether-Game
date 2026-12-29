@@ -28,6 +28,8 @@ const ASSETS_PATH: String = "res://data/site_assets.json"
 ## Land assets with no site of their own, and why.
 const NOT_PLACED: Dictionary = {
 	"village_dwarf": "an old village baked into one model; the home village templates replace it",
+	"rift_moon": "the moon is drawn by the sky itself, three times as large",
+	"moon_eclipse": "as above; the blood moon tints the same disc",
 	"waypoint_light_pillar": "the marker a player drops from the map",
 }
 const POI_PER_BIOME: int = 4

@@ -33,6 +33,7 @@ accent_color = Color(0.95, 0.78, 0.28, 1)
 emissive_color = Color(0.28, 0.92, 0.85, 1)
 ultimate_id = &"grand_ring_barrage"
 passive_marker = "RNG-4"
+gear = "elf_female"
 model_path = "res://assets/packs/mobs/elf_female.glb"
 controls_hint = "1 Volley  2 Ring Saw  3 Ring Cage  Q Ring Guard  E Ring Step  X Grand Barrage"
 weapon_names = Array[String](["Ring Volley", "Ring Saw", "Ring Cage"])
