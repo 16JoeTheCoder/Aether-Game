@@ -1,0 +1,589 @@
+{
+  "asset_id": "refinery",
+  "kind": "building",
+  "name": "Aether Refinery",
+  "door_direction": "+Z",
+  "footprint": {
+    "width": 11.5,
+    "depth": 10.4,
+    "wall_w": 6,
+    "wall_d": 6,
+    "note": "wall rectangle 6.0 x 6.0 m (halfW 3, halfD 3); bounds include the two external stills at x ±3.6, z -1.2 (radius ~1.05 + pedestal 1.02), the front crystal hopper (x 1.95, z 3.62), steps and roof overhang (roof 8.24 x 8.03 m)."
+  },
+  "door_clearance": {
+    "x_min": -0.58,
+    "x_max": 0.58,
+    "z": 3,
+    "height": 2.3,
+    "note": "walkable door opening on the +Z face, centre x=0; steps in front are 0-0.3 m high (no collider)"
+  },
+  "region_tag": "temperate_village",
+  "role": "aether crystal refining / distilling station",
+  "states_swap_in_place": true,
+  "identity": {
+    "still_xy": [
+      [
+        -3.6,
+        -1.2
+      ],
+      [
+        3.6,
+        -1.2
+      ]
+    ],
+    "still_bodies": [
+      "copper",
+      "iron"
+    ],
+    "still_height_m": 8.6,
+    "converter_xy_z": [
+      0,
+      9.8,
+      0
+    ],
+    "hopper_xy": [
+      1.95,
+      3.62
+    ],
+    "roof_ridge_y": 8.309999999999999,
+    "window_glow": "#9fe6ff",
+    "still_fire_glow": "#ffb347",
+    "crystal_blue": "#8ee6ff",
+    "crystal_violet": "#c79eff"
+  },
+  "source_packs": [
+    "Medieval Village MegaKit (Quaternius, CC0)",
+    "Fantasy Props MegaKit (Quaternius, CC0): Prop_Crate"
+  ],
+  "units": "metres, +Y up, +Z = door/front side",
+  "pivot": "ground centre of the footprint",
+  "material": "one shared white PBR vertex-colour material (roughness 0.8, metallic 0)",
+  "sampling": [
+    "under_construction",
+    "intact",
+    "damaged",
+    "destroyed"
+  ],
+  "states": {
+    "under_construction": {
+      "scene": "res://assets/models/pairs/b1-work-a/refinery/refinery_under_construction.tscn",
+      "glb_lod0": "res://assets/models/pairs/b1-work-a/refinery/refinery_under_construction_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/b1-work-a/refinery/refinery_under_construction_lod1.glb",
+      "lod1_begin_distance_m": 45,
+      "triangles_lod0": 10220,
+      "triangles_lod1": 4144,
+      "bounds_min": [
+        -4.67,
+        0,
+        -4.013
+      ],
+      "bounds_max": [
+        4.571,
+        9.38,
+        4.306
+      ],
+      "size": [
+        9.24,
+        9.38,
+        8.32
+      ],
+      "height": 9.38,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            2,
+            -3
+          ],
+          "size": [
+            6.5,
+            4,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -3,
+            2,
+            -1
+          ],
+          "size": [
+            0.5,
+            4,
+            4.3
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -3.6,
+            2.8,
+            -1.2
+          ],
+          "size": [
+            2.4,
+            5.6,
+            2.4
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            3.6,
+            1.4,
+            -1.2
+          ],
+          "size": [
+            2.2,
+            2.8,
+            2.2
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            3,
+            2,
+            0
+          ],
+          "size": [
+            0.5,
+            4,
+            5.6
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -1.85,
+            2,
+            3
+          ],
+          "size": [
+            2.3,
+            4,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            1.85,
+            2,
+            3
+          ],
+          "size": [
+            2.3,
+            4,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            0,
+            1,
+            3.95
+          ],
+          "size": [
+            6,
+            2,
+            1
+          ]
+        }
+      ]
+    },
+    "intact": {
+      "scene": "res://assets/models/pairs/b1-work-a/refinery/refinery_intact.tscn",
+      "glb_lod0": "res://assets/models/pairs/b1-work-a/refinery/refinery_intact_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/b1-work-a/refinery/refinery_intact_lod1.glb",
+      "lod1_begin_distance_m": 45,
+      "triangles_lod0": 14104,
+      "triangles_lod1": 7218,
+      "bounds_min": [
+        -4.67,
+        0,
+        -4.013
+      ],
+      "bounds_max": [
+        4.67,
+        9.852,
+        4.248
+      ],
+      "size": [
+        9.34,
+        9.85,
+        8.26
+      ],
+      "height": 9.85,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            2,
+            -3
+          ],
+          "size": [
+            6.5,
+            4,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -3,
+            2,
+            0
+          ],
+          "size": [
+            0.5,
+            4,
+            6.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            3,
+            2,
+            0
+          ],
+          "size": [
+            0.5,
+            4,
+            6.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -1.85,
+            2,
+            3
+          ],
+          "size": [
+            2.3,
+            4,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            1.85,
+            2,
+            3
+          ],
+          "size": [
+            2.3,
+            4,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -3.6,
+            4.3,
+            -1.2
+          ],
+          "size": [
+            2.4,
+            8.6,
+            2.4
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            3.6,
+            4.3,
+            -1.2
+          ],
+          "size": [
+            2.4,
+            8.6,
+            2.4
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            1.95,
+            0.9,
+            3.62
+          ],
+          "size": [
+            1.35,
+            1.8,
+            1.15
+          ]
+        }
+      ]
+    },
+    "damaged": {
+      "scene": "res://assets/models/pairs/b1-work-a/refinery/refinery_damaged.tscn",
+      "glb_lod0": "res://assets/models/pairs/b1-work-a/refinery/refinery_damaged_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/b1-work-a/refinery/refinery_damaged_lod1.glb",
+      "lod1_begin_distance_m": 45,
+      "triangles_lod0": 14904,
+      "triangles_lod1": 7407,
+      "bounds_min": [
+        -4.67,
+        0,
+        -4.013
+      ],
+      "bounds_max": [
+        5.17,
+        9.819,
+        4.333
+      ],
+      "size": [
+        9.84,
+        9.82,
+        8.35
+      ],
+      "height": 9.82,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            2,
+            -3
+          ],
+          "size": [
+            6.5,
+            4,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -3,
+            2,
+            0
+          ],
+          "size": [
+            0.5,
+            4,
+            6.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            3,
+            2,
+            -1.5
+          ],
+          "size": [
+            0.5,
+            4,
+            3.6
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            3.05,
+            1,
+            2
+          ],
+          "size": [
+            0.75,
+            1.8,
+            2
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -1.85,
+            2,
+            3
+          ],
+          "size": [
+            2.3,
+            4,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            1.85,
+            2,
+            3
+          ],
+          "size": [
+            2.3,
+            4,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -3.6,
+            4.3,
+            -1.2
+          ],
+          "size": [
+            2.4,
+            8.6,
+            2.4
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            3.7,
+            3.8,
+            -1.2
+          ],
+          "size": [
+            2.4,
+            7.6,
+            2.4
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            1.95,
+            0.9,
+            3.62
+          ],
+          "size": [
+            1.35,
+            1.8,
+            1.15
+          ]
+        }
+      ]
+    },
+    "destroyed": {
+      "scene": "res://assets/models/pairs/b1-work-a/refinery/refinery_destroyed.tscn",
+      "glb_lod0": "res://assets/models/pairs/b1-work-a/refinery/refinery_destroyed_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/b1-work-a/refinery/refinery_destroyed_lod1.glb",
+      "lod1_begin_distance_m": 45,
+      "triangles_lod0": 14116,
+      "triangles_lod1": 2896,
+      "bounds_min": [
+        -5.184,
+        0,
+        -4.058
+      ],
+      "bounds_max": [
+        5.267,
+        3.552,
+        4.789
+      ],
+      "size": [
+        10.45,
+        3.55,
+        8.85
+      ],
+      "height": 3.55,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0.4,
+            0.65,
+            0.3
+          ],
+          "size": [
+            4.2,
+            1.3,
+            3.6
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -3.6,
+            1.5,
+            -1.2
+          ],
+          "size": [
+            2.5,
+            3,
+            2.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            3.6,
+            1.4,
+            -1.2
+          ],
+          "size": [
+            2.5,
+            2.8,
+            2.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -1.9,
+            0.75,
+            -3
+          ],
+          "size": [
+            2.2,
+            1.5,
+            0.9
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -2.9,
+            0.8,
+            1.7
+          ],
+          "size": [
+            1.2,
+            1.6,
+            1.1
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            2.3,
+            0.6,
+            -1.9
+          ],
+          "size": [
+            2.2,
+            1.2,
+            1
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            1.95,
+            0.5,
+            3.62
+          ],
+          "size": [
+            1.5,
+            1,
+            1.2
+          ]
+        }
+      ]
+    }
+  }
+}

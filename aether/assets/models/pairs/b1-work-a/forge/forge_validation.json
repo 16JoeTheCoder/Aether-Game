@@ -1,0 +1,456 @@
+{
+  "asset_id": "forge",
+  "ok": true,
+  "stats": {
+    "under_construction": {
+      "triangles_lod0": 9554,
+      "triangles_lod1": 3620,
+      "materials": 1,
+      "primitives": 1,
+      "colliders": 6,
+      "bounds_min": [
+        -4.832,
+        0,
+        -2.515
+      ],
+      "bounds_max": [
+        4.58,
+        8.37,
+        3.636
+      ],
+      "glb_lod0_kb": 1317.5,
+      "glb_lod1_kb": 258.3
+    },
+    "intact": {
+      "triangles_lod0": 14884,
+      "triangles_lod1": 6026,
+      "materials": 1,
+      "primitives": 1,
+      "colliders": 6,
+      "bounds_min": [
+        -4.89,
+        0,
+        -2.794
+      ],
+      "bounds_max": [
+        5.025,
+        11.05,
+        3.507
+      ],
+      "glb_lod0_kb": 2259.6,
+      "glb_lod1_kb": 480.3
+    },
+    "damaged": {
+      "triangles_lod0": 14947,
+      "triangles_lod1": 5340,
+      "materials": 1,
+      "primitives": 1,
+      "colliders": 7,
+      "bounds_min": [
+        -5.068,
+        0,
+        -3.285
+      ],
+      "bounds_max": [
+        5.067,
+        9.537,
+        3.555
+      ],
+      "glb_lod0_kb": 2246.1,
+      "glb_lod1_kb": 425.6
+    },
+    "destroyed": {
+      "triangles_lod0": 13261,
+      "triangles_lod1": 3909,
+      "materials": 1,
+      "primitives": 1,
+      "colliders": 5,
+      "bounds_min": [
+        -4.669,
+        0,
+        -2.343
+      ],
+      "bounds_max": [
+        4.896,
+        5.922,
+        3.722
+      ],
+      "glb_lod0_kb": 1863,
+      "glb_lod1_kb": 262
+    }
+  },
+  "checks": [
+    {
+      "ok": true,
+      "msg": "forge: metadata id/kind"
+    },
+    {
+      "ok": true,
+      "msg": "forge: door_direction +Z"
+    },
+    {
+      "ok": true,
+      "msg": "forge: region_tag temperate_village"
+    },
+    {
+      "ok": true,
+      "msg": "forge: footprint wall rect 6 x 4"
+    },
+    {
+      "ok": true,
+      "msg": "forge: sampling lists the 4 swap states"
+    },
+    {
+      "ok": true,
+      "msg": "forge_under_construction_lod0: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "forge_under_construction_lod1: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "forge_under_construction: triangles 9554 <= 15000"
+    },
+    {
+      "ok": true,
+      "msg": "forge_under_construction: one shared material (1)"
+    },
+    {
+      "ok": true,
+      "msg": "forge_under_construction: one mesh / one primitive (1/1)"
+    },
+    {
+      "ok": true,
+      "msg": "forge_under_construction: roughness 0.8 in 0.68..0.85"
+    },
+    {
+      "ok": true,
+      "msg": "forge_under_construction: metallic 0"
+    },
+    {
+      "ok": true,
+      "msg": "forge_under_construction: texture-free vertex-colour GLB"
+    },
+    {
+      "ok": true,
+      "msg": "forge_under_construction: far LOD lighter (3620 < 9554)"
+    },
+    {
+      "ok": true,
+      "msg": "forge_under_construction: LOD1 shares the single material"
+    },
+    {
+      "ok": true,
+      "msg": "forge_under_construction: pivot at ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "forge_under_construction: LOD1 grounded at same height"
+    },
+    {
+      "ok": true,
+      "msg": "forge_under_construction: pivots near footprint centre (bounds centre -0.13, 0.56; spill allowed <= 0.85)"
+    },
+    {
+      "ok": true,
+      "msg": "forge_under_construction: metadata triangle counts match GLBs (9554/3620)"
+    },
+    {
+      "ok": true,
+      "msg": "forge_under_construction: metadata height 8.37 ~ bounds max y 8.37"
+    },
+    {
+      "ok": true,
+      "msg": "forge_under_construction: scene exists res://assets/models/pairs/b1-work-a/forge/forge_under_construction.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "forge_under_construction: scene instances LOD0 + LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "forge_under_construction: scene LOD1 starts at 45 m"
+    },
+    {
+      "ok": true,
+      "msg": "forge_under_construction: scene has 6 box colliders (metadata 6)"
+    },
+    {
+      "ok": true,
+      "msg": "forge_under_construction: metadata colliders well formed (6)"
+    },
+    {
+      "ok": true,
+      "msg": "forge_under_construction: door opening x -0.58..0.58 at z=2 is walkable (no collider overlaps)"
+    },
+    {
+      "ok": true,
+      "msg": "forge_under_construction: Godot .import sidecars exist (godot --headless --path aether --import)"
+    },
+    {
+      "ok": true,
+      "msg": "forge_intact_lod0: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "forge_intact_lod1: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "forge_intact: triangles 14884 <= 15000"
+    },
+    {
+      "ok": true,
+      "msg": "forge_intact: one shared material (1)"
+    },
+    {
+      "ok": true,
+      "msg": "forge_intact: one mesh / one primitive (1/1)"
+    },
+    {
+      "ok": true,
+      "msg": "forge_intact: roughness 0.8 in 0.68..0.85"
+    },
+    {
+      "ok": true,
+      "msg": "forge_intact: metallic 0"
+    },
+    {
+      "ok": true,
+      "msg": "forge_intact: texture-free vertex-colour GLB"
+    },
+    {
+      "ok": true,
+      "msg": "forge_intact: far LOD lighter (6026 < 14884)"
+    },
+    {
+      "ok": true,
+      "msg": "forge_intact: LOD1 shares the single material"
+    },
+    {
+      "ok": true,
+      "msg": "forge_intact: pivot at ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "forge_intact: LOD1 grounded at same height"
+    },
+    {
+      "ok": true,
+      "msg": "forge_intact: pivots near footprint centre (bounds centre 0.07, 0.36; spill allowed <= 0.85)"
+    },
+    {
+      "ok": true,
+      "msg": "forge_intact: metadata triangle counts match GLBs (14884/6026)"
+    },
+    {
+      "ok": true,
+      "msg": "forge_intact: metadata height 11.05 ~ bounds max y 11.05"
+    },
+    {
+      "ok": true,
+      "msg": "forge_intact: scene exists res://assets/models/pairs/b1-work-a/forge/forge_intact.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "forge_intact: scene instances LOD0 + LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "forge_intact: scene LOD1 starts at 45 m"
+    },
+    {
+      "ok": true,
+      "msg": "forge_intact: scene has 6 box colliders (metadata 6)"
+    },
+    {
+      "ok": true,
+      "msg": "forge_intact: metadata colliders well formed (6)"
+    },
+    {
+      "ok": true,
+      "msg": "forge_intact: door opening x -0.58..0.58 at z=2 is walkable (no collider overlaps)"
+    },
+    {
+      "ok": true,
+      "msg": "forge_intact: Godot .import sidecars exist (godot --headless --path aether --import)"
+    },
+    {
+      "ok": true,
+      "msg": "forge_damaged_lod0: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "forge_damaged_lod1: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "forge_damaged: triangles 14947 <= 15000"
+    },
+    {
+      "ok": true,
+      "msg": "forge_damaged: one shared material (1)"
+    },
+    {
+      "ok": true,
+      "msg": "forge_damaged: one mesh / one primitive (1/1)"
+    },
+    {
+      "ok": true,
+      "msg": "forge_damaged: roughness 0.8 in 0.68..0.85"
+    },
+    {
+      "ok": true,
+      "msg": "forge_damaged: metallic 0"
+    },
+    {
+      "ok": true,
+      "msg": "forge_damaged: texture-free vertex-colour GLB"
+    },
+    {
+      "ok": true,
+      "msg": "forge_damaged: far LOD lighter (5340 < 14947)"
+    },
+    {
+      "ok": true,
+      "msg": "forge_damaged: LOD1 shares the single material"
+    },
+    {
+      "ok": true,
+      "msg": "forge_damaged: pivot at ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "forge_damaged: LOD1 grounded at same height"
+    },
+    {
+      "ok": true,
+      "msg": "forge_damaged: pivots near footprint centre (bounds centre -0.00, 0.14; spill allowed <= 0.85)"
+    },
+    {
+      "ok": true,
+      "msg": "forge_damaged: metadata triangle counts match GLBs (14947/5340)"
+    },
+    {
+      "ok": true,
+      "msg": "forge_damaged: metadata height 9.54 ~ bounds max y 9.54"
+    },
+    {
+      "ok": true,
+      "msg": "forge_damaged: scene exists res://assets/models/pairs/b1-work-a/forge/forge_damaged.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "forge_damaged: scene instances LOD0 + LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "forge_damaged: scene LOD1 starts at 45 m"
+    },
+    {
+      "ok": true,
+      "msg": "forge_damaged: scene has 7 box colliders (metadata 7)"
+    },
+    {
+      "ok": true,
+      "msg": "forge_damaged: metadata colliders well formed (7)"
+    },
+    {
+      "ok": true,
+      "msg": "forge_damaged: door opening x -0.58..0.58 at z=2 is walkable (no collider overlaps)"
+    },
+    {
+      "ok": true,
+      "msg": "forge_damaged: Godot .import sidecars exist (godot --headless --path aether --import)"
+    },
+    {
+      "ok": true,
+      "msg": "forge_destroyed_lod0: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "forge_destroyed_lod1: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "forge_destroyed: triangles 13261 <= 15000"
+    },
+    {
+      "ok": true,
+      "msg": "forge_destroyed: one shared material (1)"
+    },
+    {
+      "ok": true,
+      "msg": "forge_destroyed: one mesh / one primitive (1/1)"
+    },
+    {
+      "ok": true,
+      "msg": "forge_destroyed: roughness 0.8 in 0.68..0.85"
+    },
+    {
+      "ok": true,
+      "msg": "forge_destroyed: metallic 0"
+    },
+    {
+      "ok": true,
+      "msg": "forge_destroyed: texture-free vertex-colour GLB"
+    },
+    {
+      "ok": true,
+      "msg": "forge_destroyed: far LOD lighter (3909 < 13261)"
+    },
+    {
+      "ok": true,
+      "msg": "forge_destroyed: LOD1 shares the single material"
+    },
+    {
+      "ok": true,
+      "msg": "forge_destroyed: pivot at ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "forge_destroyed: LOD1 grounded at same height"
+    },
+    {
+      "ok": true,
+      "msg": "forge_destroyed: pivots near footprint centre (bounds centre 0.11, 0.69; spill allowed <= 0.85)"
+    },
+    {
+      "ok": true,
+      "msg": "forge_destroyed: metadata triangle counts match GLBs (13261/3909)"
+    },
+    {
+      "ok": true,
+      "msg": "forge_destroyed: metadata height 5.92 ~ bounds max y 5.92"
+    },
+    {
+      "ok": true,
+      "msg": "forge_destroyed: scene exists res://assets/models/pairs/b1-work-a/forge/forge_destroyed.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "forge_destroyed: scene instances LOD0 + LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "forge_destroyed: scene LOD1 starts at 45 m"
+    },
+    {
+      "ok": true,
+      "msg": "forge_destroyed: scene has 5 box colliders (metadata 5)"
+    },
+    {
+      "ok": true,
+      "msg": "forge_destroyed: metadata colliders well formed (5)"
+    },
+    {
+      "ok": true,
+      "msg": "forge_destroyed: Godot .import sidecars exist (godot --headless --path aether --import)"
+    },
+    {
+      "ok": true,
+      "msg": "forge: four states share one footprint centre (max offset from intact 0.34 m)"
+    }
+  ]
+}

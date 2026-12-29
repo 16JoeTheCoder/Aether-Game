@@ -1,0 +1,452 @@
+{
+  "asset_id": "aether_mine",
+  "ok": true,
+  "stats": {
+    "under_construction": {
+      "triangles_lod0": 6560,
+      "triangles_lod1": 1460,
+      "materials": 1,
+      "primitives": 1,
+      "colliders": 6,
+      "bounds_min": [
+        -5.08,
+        0,
+        -4.055
+      ],
+      "bounds_max": [
+        5.102,
+        6.753,
+        5.692
+      ],
+      "glb_lod0_kb": 941.9,
+      "glb_lod1_kb": 103.3
+    },
+    "intact": {
+      "triangles_lod0": 8338,
+      "triangles_lod1": 1832,
+      "materials": 1,
+      "primitives": 1,
+      "colliders": 6,
+      "bounds_min": [
+        -4.939,
+        0,
+        -4.312
+      ],
+      "bounds_max": [
+        5.007,
+        6.914,
+        5.689
+      ],
+      "glb_lod0_kb": 1212.5,
+      "glb_lod1_kb": 137.3
+    },
+    "damaged": {
+      "triangles_lod0": 7564,
+      "triangles_lod1": 1342,
+      "materials": 1,
+      "primitives": 1,
+      "colliders": 7,
+      "bounds_min": [
+        -5.095,
+        0,
+        -4.48
+      ],
+      "bounds_max": [
+        5.021,
+        6.895,
+        5.689
+      ],
+      "glb_lod0_kb": 1108.4,
+      "glb_lod1_kb": 100.1
+    },
+    "destroyed": {
+      "triangles_lod0": 11191,
+      "triangles_lod1": 1357,
+      "materials": 1,
+      "primitives": 1,
+      "colliders": 5,
+      "bounds_min": [
+        -5.236,
+        0,
+        -4.061
+      ],
+      "bounds_max": [
+        5.131,
+        3.558,
+        5.891
+      ],
+      "glb_lod0_kb": 1599.7,
+      "glb_lod1_kb": 95.5
+    }
+  },
+  "checks": [
+    {
+      "ok": true,
+      "msg": "aether_mine: metadata id/kind"
+    },
+    {
+      "ok": true,
+      "msg": "aether_mine: door_direction +Z"
+    },
+    {
+      "ok": true,
+      "msg": "aether_mine: region_tag aether_mine_quarry"
+    },
+    {
+      "ok": true,
+      "msg": "aether_mine: footprint wall rect 6 x 4"
+    },
+    {
+      "ok": true,
+      "msg": "aether_mine: sampling lists the 4 swap states"
+    },
+    {
+      "ok": true,
+      "msg": "aether_mine_under_construction_lod0: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "aether_mine_under_construction_lod1: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "aether_mine_under_construction: triangles 6560 <= 15000"
+    },
+    {
+      "ok": true,
+      "msg": "aether_mine_under_construction: one shared material (1)"
+    },
+    {
+      "ok": true,
+      "msg": "aether_mine_under_construction: one mesh / one primitive (1/1)"
+    },
+    {
+      "ok": true,
+      "msg": "aether_mine_under_construction: roughness 0.8 in 0.68..0.85"
+    },
+    {
+      "ok": true,
+      "msg": "aether_mine_under_construction: metallic 0"
+    },
+    {
+      "ok": true,
+      "msg": "aether_mine_under_construction: texture-free vertex-colour GLB"
+    },
+    {
+      "ok": true,
+      "msg": "aether_mine_under_construction: far LOD lighter (1460 < 6560)"
+    },
+    {
+      "ok": true,
+      "msg": "aether_mine_under_construction: LOD1 shares the single material"
+    },
+    {
+      "ok": true,
+      "msg": "aether_mine_under_construction: pivot at ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "aether_mine_under_construction: LOD1 grounded at same height"
+    },
+    {
+      "ok": true,
+      "msg": "aether_mine_under_construction: pivots near footprint centre (bounds centre 0.01, 0.82; spill allowed <= 1.35)"
+    },
+    {
+      "ok": true,
+      "msg": "aether_mine_under_construction: metadata triangle counts match GLBs (6560/1460)"
+    },
+    {
+      "ok": true,
+      "msg": "aether_mine_under_construction: metadata height 6.75 ~ bounds max y 6.75"
+    },
+    {
+      "ok": true,
+      "msg": "aether_mine_under_construction: scene exists res://assets/models/pairs/b1-work-a/aether_mine/aether_mine_under_construction.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "aether_mine_under_construction: scene instances LOD0 + LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "aether_mine_under_construction: scene LOD1 starts at 45 m"
+    },
+    {
+      "ok": true,
+      "msg": "aether_mine_under_construction: scene has 6 box colliders (metadata 6)"
+    },
+    {
+      "ok": true,
+      "msg": "aether_mine_under_construction: metadata colliders well formed (6)"
+    },
+    {
+      "ok": true,
+      "msg": "aether_mine_under_construction: Godot .import sidecars exist (godot --headless --path aether --import)"
+    },
+    {
+      "ok": true,
+      "msg": "aether_mine_intact_lod0: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "aether_mine_intact_lod1: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "aether_mine_intact: triangles 8338 <= 15000"
+    },
+    {
+      "ok": true,
+      "msg": "aether_mine_intact: one shared material (1)"
+    },
+    {
+      "ok": true,
+      "msg": "aether_mine_intact: one mesh / one primitive (1/1)"
+    },
+    {
+      "ok": true,
+      "msg": "aether_mine_intact: roughness 0.8 in 0.68..0.85"
+    },
+    {
+      "ok": true,
+      "msg": "aether_mine_intact: metallic 0"
+    },
+    {
+      "ok": true,
+      "msg": "aether_mine_intact: texture-free vertex-colour GLB"
+    },
+    {
+      "ok": true,
+      "msg": "aether_mine_intact: far LOD lighter (1832 < 8338)"
+    },
+    {
+      "ok": true,
+      "msg": "aether_mine_intact: LOD1 shares the single material"
+    },
+    {
+      "ok": true,
+      "msg": "aether_mine_intact: pivot at ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "aether_mine_intact: LOD1 grounded at same height"
+    },
+    {
+      "ok": true,
+      "msg": "aether_mine_intact: pivots near footprint centre (bounds centre 0.03, 0.69; spill allowed <= 1.35)"
+    },
+    {
+      "ok": true,
+      "msg": "aether_mine_intact: metadata triangle counts match GLBs (8338/1832)"
+    },
+    {
+      "ok": true,
+      "msg": "aether_mine_intact: metadata height 6.91 ~ bounds max y 6.91"
+    },
+    {
+      "ok": true,
+      "msg": "aether_mine_intact: scene exists res://assets/models/pairs/b1-work-a/aether_mine/aether_mine_intact.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "aether_mine_intact: scene instances LOD0 + LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "aether_mine_intact: scene LOD1 starts at 45 m"
+    },
+    {
+      "ok": true,
+      "msg": "aether_mine_intact: scene has 6 box colliders (metadata 6)"
+    },
+    {
+      "ok": true,
+      "msg": "aether_mine_intact: metadata colliders well formed (6)"
+    },
+    {
+      "ok": true,
+      "msg": "aether_mine_intact: door opening x -1.18..1.18 at z=1.3 is walkable (no collider overlaps)"
+    },
+    {
+      "ok": true,
+      "msg": "aether_mine_intact: Godot .import sidecars exist (godot --headless --path aether --import)"
+    },
+    {
+      "ok": true,
+      "msg": "aether_mine_damaged_lod0: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "aether_mine_damaged_lod1: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "aether_mine_damaged: triangles 7564 <= 15000"
+    },
+    {
+      "ok": true,
+      "msg": "aether_mine_damaged: one shared material (1)"
+    },
+    {
+      "ok": true,
+      "msg": "aether_mine_damaged: one mesh / one primitive (1/1)"
+    },
+    {
+      "ok": true,
+      "msg": "aether_mine_damaged: roughness 0.8 in 0.68..0.85"
+    },
+    {
+      "ok": true,
+      "msg": "aether_mine_damaged: metallic 0"
+    },
+    {
+      "ok": true,
+      "msg": "aether_mine_damaged: texture-free vertex-colour GLB"
+    },
+    {
+      "ok": true,
+      "msg": "aether_mine_damaged: far LOD lighter (1342 < 7564)"
+    },
+    {
+      "ok": true,
+      "msg": "aether_mine_damaged: LOD1 shares the single material"
+    },
+    {
+      "ok": true,
+      "msg": "aether_mine_damaged: pivot at ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "aether_mine_damaged: LOD1 grounded at same height"
+    },
+    {
+      "ok": true,
+      "msg": "aether_mine_damaged: pivots near footprint centre (bounds centre -0.04, 0.60; spill allowed <= 1.35)"
+    },
+    {
+      "ok": true,
+      "msg": "aether_mine_damaged: metadata triangle counts match GLBs (7564/1342)"
+    },
+    {
+      "ok": true,
+      "msg": "aether_mine_damaged: metadata height 6.89 ~ bounds max y 6.89"
+    },
+    {
+      "ok": true,
+      "msg": "aether_mine_damaged: scene exists res://assets/models/pairs/b1-work-a/aether_mine/aether_mine_damaged.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "aether_mine_damaged: scene instances LOD0 + LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "aether_mine_damaged: scene LOD1 starts at 45 m"
+    },
+    {
+      "ok": true,
+      "msg": "aether_mine_damaged: scene has 7 box colliders (metadata 7)"
+    },
+    {
+      "ok": true,
+      "msg": "aether_mine_damaged: metadata colliders well formed (7)"
+    },
+    {
+      "ok": true,
+      "msg": "aether_mine_damaged: door opening x -1.18..1.18 at z=1.3 is walkable (no collider overlaps)"
+    },
+    {
+      "ok": true,
+      "msg": "aether_mine_damaged: Godot .import sidecars exist (godot --headless --path aether --import)"
+    },
+    {
+      "ok": true,
+      "msg": "aether_mine_destroyed_lod0: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "aether_mine_destroyed_lod1: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "aether_mine_destroyed: triangles 11191 <= 15000"
+    },
+    {
+      "ok": true,
+      "msg": "aether_mine_destroyed: one shared material (1)"
+    },
+    {
+      "ok": true,
+      "msg": "aether_mine_destroyed: one mesh / one primitive (1/1)"
+    },
+    {
+      "ok": true,
+      "msg": "aether_mine_destroyed: roughness 0.8 in 0.68..0.85"
+    },
+    {
+      "ok": true,
+      "msg": "aether_mine_destroyed: metallic 0"
+    },
+    {
+      "ok": true,
+      "msg": "aether_mine_destroyed: texture-free vertex-colour GLB"
+    },
+    {
+      "ok": true,
+      "msg": "aether_mine_destroyed: far LOD lighter (1357 < 11191)"
+    },
+    {
+      "ok": true,
+      "msg": "aether_mine_destroyed: LOD1 shares the single material"
+    },
+    {
+      "ok": true,
+      "msg": "aether_mine_destroyed: pivot at ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "aether_mine_destroyed: LOD1 grounded at same height"
+    },
+    {
+      "ok": true,
+      "msg": "aether_mine_destroyed: pivots near footprint centre (bounds centre -0.05, 0.92; spill allowed <= 1.35)"
+    },
+    {
+      "ok": true,
+      "msg": "aether_mine_destroyed: metadata triangle counts match GLBs (11191/1357)"
+    },
+    {
+      "ok": true,
+      "msg": "aether_mine_destroyed: metadata height 3.56 ~ bounds max y 3.56"
+    },
+    {
+      "ok": true,
+      "msg": "aether_mine_destroyed: scene exists res://assets/models/pairs/b1-work-a/aether_mine/aether_mine_destroyed.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "aether_mine_destroyed: scene instances LOD0 + LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "aether_mine_destroyed: scene LOD1 starts at 45 m"
+    },
+    {
+      "ok": true,
+      "msg": "aether_mine_destroyed: scene has 5 box colliders (metadata 5)"
+    },
+    {
+      "ok": true,
+      "msg": "aether_mine_destroyed: metadata colliders well formed (5)"
+    },
+    {
+      "ok": true,
+      "msg": "aether_mine_destroyed: Godot .import sidecars exist (godot --headless --path aether --import)"
+    },
+    {
+      "ok": true,
+      "msg": "aether_mine: four states share one footprint centre (max offset from intact 0.24 m)"
+    }
+  ]
+}
