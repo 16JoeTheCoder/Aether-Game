@@ -1,0 +1,112 @@
+{
+  "asset_id": "mine_cart",
+  "name": "Mine cart (aether crystal ore cart on rails)",
+  "kind": "prop",
+  "pair": "b2-work-b",
+  "source_pack": "Medieval Village MegaKit (Quaternius, CC0)",
+  "units": "metres, +Y up, +Z = door / customer side",
+  "pivot": "ground centre of the footprint",
+  "door_direction": "+X (track axis; static prop, no door)",
+  "footprint": {
+    "width": 2.86,
+    "depth": 1.6,
+    "note": "static prop, single intact state: 2.62 m rail/sleeper section along X, ballast stones + crystal shard spill to z ±0.80; cart tub 1.54 x 0.93 m on 4 iron-tyred wheels, crystals to 1.68 m."
+  },
+  "region_tag": "temperate_village",
+  "material": "one shared white PBR vertex-colour material (roughness 0.8, metallic 0)",
+  "states": {
+    "intact": {
+      "scene": "res://assets/models/pairs/b2-work-b/mine_cart/mine_cart_intact.tscn",
+      "glb_lod0": "res://assets/models/pairs/b2-work-b/mine_cart/mine_cart_intact_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/b2-work-b/mine_cart/mine_cart_intact_lod1.glb",
+      "lod1_begin_distance_m": 45,
+      "triangles_lod0": 2510,
+      "triangles_lod1": 794,
+      "bounds_min": [
+        -1.436,
+        0,
+        -0.803
+      ],
+      "bounds_max": [
+        1.422,
+        1.676,
+        0.797
+      ],
+      "size": [
+        2.86,
+        1.68,
+        1.6
+      ],
+      "height": 1.68,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0.05,
+            0.62,
+            0
+          ],
+          "size": [
+            1.76,
+            1.24,
+            1.08
+          ],
+          "note": "mine cart body (tub + wheels)"
+        },
+        {
+          "type": "box",
+          "center": [
+            0,
+            0.1,
+            0
+          ],
+          "size": [
+            2.64,
+            0.2,
+            1.3
+          ],
+          "note": "sleeper/rail/ballast bed"
+        }
+      ]
+    }
+  },
+  "lod": {
+    "far_lod_begin_distance_m": 45,
+    "method": "authored LOD1 (bevelled boxes -> plain boxes, detail dropped, heavy kit parts swapped) packed with gltfpack -noq -kn -km -si 1.0",
+    "swap": "LOD1 node visibility_range_begin in the .tscn"
+  },
+  "prop": true,
+  "states_note": "static prop: single intact state (no under_construction/damaged/destroyed swap states). Top-level mine_cart.tscn alias points at the intact scene.",
+  "lod_scene_alias": "res://assets/models/pairs/b2-work-b/mine_cart/mine_cart.tscn",
+  "palette_note": "weathered dark timber planks, iron straps/hubs/rails with rust, dark ore rock bed, bright cyan / violet / blue vertex-colour aether crystals (no textures)",
+  "colliders": [
+    {
+      "type": "box",
+      "center": [
+        0.05,
+        0.62,
+        0
+      ],
+      "size": [
+        1.76,
+        1.24,
+        1.08
+      ],
+      "note": "mine cart body (tub + wheels)"
+    },
+    {
+      "type": "box",
+      "center": [
+        0,
+        0.1,
+        0
+      ],
+      "size": [
+        2.64,
+        0.2,
+        1.3
+      ],
+      "note": "sleeper/rail/ballast bed"
+    }
+  ]
+}

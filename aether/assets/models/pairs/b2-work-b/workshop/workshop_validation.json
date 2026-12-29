@@ -1,0 +1,691 @@
+{
+  "asset": "workshop",
+  "generated_by": "validate_b.mjs",
+  "ok": true,
+  "passed": 148,
+  "failed": 0,
+  "states": {
+    "under_construction": {
+      "tris_lod0": 10788,
+      "tris_lod1": 2764,
+      "colliders": 6,
+      "height": 7.06,
+      "size": [
+        8.4,
+        7.06,
+        6.35
+      ],
+      "bounds_min": [
+        -4,
+        0,
+        -2.76
+      ],
+      "bounds_max": [
+        4.4,
+        7.06,
+        3.59
+      ],
+      "material_roughness": 0.8
+    },
+    "intact": {
+      "tris_lod0": 14919,
+      "tris_lod1": 4101,
+      "colliders": 6,
+      "height": 8.05,
+      "size": [
+        8.58,
+        8.05,
+        7.06
+      ],
+      "bounds_min": [
+        -4.42,
+        0,
+        -2.76
+      ],
+      "bounds_max": [
+        4.16,
+        8.05,
+        4.3
+      ],
+      "material_roughness": 0.8
+    },
+    "damaged": {
+      "tris_lod0": 13835,
+      "tris_lod1": 3867,
+      "colliders": 6,
+      "height": 7.62,
+      "size": [
+        8.91,
+        7.62,
+        7.06
+      ],
+      "bounds_min": [
+        -4.42,
+        0,
+        -2.76
+      ],
+      "bounds_max": [
+        4.5,
+        7.62,
+        4.3
+      ],
+      "material_roughness": 0.8
+    },
+    "destroyed": {
+      "tris_lod0": 8975,
+      "tris_lod1": 1715,
+      "colliders": 4,
+      "height": 2.91,
+      "size": [
+        7.84,
+        2.91,
+        7.61
+      ],
+      "bounds_min": [
+        -4.2,
+        0,
+        -3.12
+      ],
+      "bounds_max": [
+        3.64,
+        2.91,
+        4.49
+      ],
+      "material_roughness": 0.8
+    }
+  },
+  "checks": [
+    {
+      "ok": true,
+      "msg": "workshop: metadata json exists"
+    },
+    {
+      "ok": true,
+      "msg": "workshop: layer-1 metadata copy exists"
+    },
+    {
+      "ok": true,
+      "msg": "workshop: asset_id"
+    },
+    {
+      "ok": true,
+      "msg": "workshop: kind = building"
+    },
+    {
+      "ok": true,
+      "msg": "workshop: footprint width/depth"
+    },
+    {
+      "ok": true,
+      "msg": "workshop: door_direction '+Z'"
+    },
+    {
+      "ok": true,
+      "msg": "workshop: region_tag"
+    },
+    {
+      "ok": true,
+      "msg": "workshop: lod block (far_lod_begin_distance_m)"
+    },
+    {
+      "ok": true,
+      "msg": "workshop: top-level colliders array referencing the intact state (6, 3..8)"
+    },
+    {
+      "ok": true,
+      "msg": "workshop: all 4 states present in metadata"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_under_construction_lod0: verify-glb vcol profile (0 error(s)) "
+    },
+    {
+      "ok": true,
+      "msg": "workshop_under_construction_lod0: no glTF extensions ()"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_under_construction_lod1: verify-glb vcol profile (0 error(s)) "
+    },
+    {
+      "ok": true,
+      "msg": "workshop_under_construction_lod1: no glTF extensions ()"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_under_construction: layer-1 GLB copies exist"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_under_construction: layer-1 tscn copy exists"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_under_construction_lod0: one mesh, one primitive (1/1)"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_under_construction_lod1: one mesh, one primitive (1/1)"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_under_construction: one shared material per state (1/1)"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_under_construction_lod0: matte material roughness 0.8 in 0.68..0.85, metallic 0"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_under_construction_lod0: white baseColorFactor (vertex colours carry albedo)"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_under_construction_lod0: 10788 tris <= 15000"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_under_construction_lod0: not an empty/placeholder state (10788 tris >= 3500)"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_under_construction_lod1: far LOD 2764 tris < 45% of LOD0 (10788)"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_under_construction_lod0: pivot on ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_under_construction_lod1: pivot on ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_under_construction: LOD1 height roughly matches LOD0 (7.23 vs 7.06)"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_under_construction: metadata triangle counts match GLBs (10788/2764 vs 10788/2764)"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_under_construction: metadata height 7.06 / size match GLB bounds"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_under_construction: metadata res:// paths"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_under_construction.tscn exists"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_under_construction.tscn: references LOD0 + LOD1 GLBs"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_under_construction.tscn: LOD1 visibility_range_begin = 45.0"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_under_construction.tscn: has StaticBody3D"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_under_construction.tscn: 6 BoxShape3D box colliders (3..8)"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_under_construction: tscn colliders (6) == metadata colliders (6)"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_under_construction: collider entry is a positive box [-2,1.9,-2]"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_under_construction: collider entry is a positive box [-3,1.9,-1.05]"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_under_construction: collider entry is a positive box [0.9,1.71,-2]"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_under_construction: collider entry is a positive box [3,1.71,-0.5]"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_under_construction: collider entry is a positive box [2.35,2.2,2.7]"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_under_construction: collider entry is a positive box [0,1.71,2]"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_intact_lod0: verify-glb vcol profile (0 error(s)) "
+    },
+    {
+      "ok": true,
+      "msg": "workshop_intact_lod0: no glTF extensions ()"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_intact_lod1: verify-glb vcol profile (0 error(s)) "
+    },
+    {
+      "ok": true,
+      "msg": "workshop_intact_lod1: no glTF extensions ()"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_intact: layer-1 GLB copies exist"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_intact: layer-1 tscn copy exists"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_intact_lod0: one mesh, one primitive (1/1)"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_intact_lod1: one mesh, one primitive (1/1)"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_intact: one shared material per state (1/1)"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_intact_lod0: matte material roughness 0.8 in 0.68..0.85, metallic 0"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_intact_lod0: white baseColorFactor (vertex colours carry albedo)"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_intact_lod0: 14919 tris <= 15000"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_intact_lod0: not an empty/placeholder state (14919 tris >= 3500)"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_intact_lod1: far LOD 4101 tris < 45% of LOD0 (14919)"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_intact_lod0: pivot on ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_intact_lod1: pivot on ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_intact: LOD1 height roughly matches LOD0 (8.05 vs 8.05)"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_intact: metadata triangle counts match GLBs (14919/4101 vs 14919/4101)"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_intact: metadata height 8.05 / size match GLB bounds"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_intact: metadata res:// paths"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_intact: swap-in-place footprint overlaps intact (100% x, 100% z)"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_intact: footprint centre within 0.6 m of intact (dx 0.00, dz 0.00)"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_intact.tscn exists"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_intact.tscn: references LOD0 + LOD1 GLBs"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_intact.tscn: LOD1 visibility_range_begin = 45.0"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_intact.tscn: has StaticBody3D"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_intact.tscn: 6 BoxShape3D box colliders (3..8)"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_intact: tscn colliders (6) == metadata colliders (6)"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_intact: collider entry is a positive box [0,1.71,-2]"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_intact: collider entry is a positive box [-3,2.21,-0.5]"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_intact: collider entry is a positive box [3,2.21,-0.5]"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_intact: collider entry is a positive box [0,0.8,-1.24]"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_intact: collider entry is a positive box [-3,1.71,2]"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_intact: collider entry is a positive box [3,1.71,2]"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_intact: door/customer opening free of colliders (0 blocker(s), open front between the front posts)"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_damaged_lod0: verify-glb vcol profile (0 error(s)) "
+    },
+    {
+      "ok": true,
+      "msg": "workshop_damaged_lod0: no glTF extensions ()"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_damaged_lod1: verify-glb vcol profile (0 error(s)) "
+    },
+    {
+      "ok": true,
+      "msg": "workshop_damaged_lod1: no glTF extensions ()"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_damaged: layer-1 GLB copies exist"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_damaged: layer-1 tscn copy exists"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_damaged_lod0: one mesh, one primitive (1/1)"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_damaged_lod1: one mesh, one primitive (1/1)"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_damaged: one shared material per state (1/1)"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_damaged_lod0: matte material roughness 0.8 in 0.68..0.85, metallic 0"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_damaged_lod0: white baseColorFactor (vertex colours carry albedo)"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_damaged_lod0: 13835 tris <= 15000"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_damaged_lod0: not an empty/placeholder state (13835 tris >= 3500)"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_damaged_lod1: far LOD 3867 tris < 45% of LOD0 (13835)"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_damaged_lod0: pivot on ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_damaged_lod1: pivot on ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_damaged: LOD1 height roughly matches LOD0 (7.62 vs 7.62)"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_damaged: metadata triangle counts match GLBs (13835/3867 vs 13835/3867)"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_damaged: metadata height 7.62 / size match GLB bounds"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_damaged: metadata res:// paths"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_damaged: swap-in-place footprint overlaps intact (100% x, 100% z)"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_damaged: footprint centre within 0.6 m of intact (dx 0.17, dz 0.00)"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_damaged.tscn exists"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_damaged.tscn: references LOD0 + LOD1 GLBs"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_damaged.tscn: LOD1 visibility_range_begin = 45.0"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_damaged.tscn: has StaticBody3D"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_damaged.tscn: 6 BoxShape3D box colliders (3..8)"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_damaged: tscn colliders (6) == metadata colliders (6)"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_damaged: collider entry is a positive box [0,1.71,-2]"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_damaged: collider entry is a positive box [-3,2.21,-0.5]"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_damaged: collider entry is a positive box [3,1.71,-1.1]"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_damaged: collider entry is a positive box [-0.3,0.85,-1.24]"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_damaged: collider entry is a positive box [-3,1.71,2]"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_damaged: collider entry is a positive box [3,1.71,2]"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_damaged: door/customer opening free of colliders (0 blocker(s), open front between the front posts)"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_destroyed_lod0: verify-glb vcol profile (0 error(s)) "
+    },
+    {
+      "ok": true,
+      "msg": "workshop_destroyed_lod0: no glTF extensions ()"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_destroyed_lod1: verify-glb vcol profile (0 error(s)) "
+    },
+    {
+      "ok": true,
+      "msg": "workshop_destroyed_lod1: no glTF extensions ()"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_destroyed: layer-1 GLB copies exist"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_destroyed: layer-1 tscn copy exists"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_destroyed_lod0: one mesh, one primitive (1/1)"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_destroyed_lod1: one mesh, one primitive (1/1)"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_destroyed: one shared material per state (1/1)"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_destroyed_lod0: matte material roughness 0.8 in 0.68..0.85, metallic 0"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_destroyed_lod0: white baseColorFactor (vertex colours carry albedo)"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_destroyed_lod0: 8975 tris <= 15000"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_destroyed_lod0: not an empty/placeholder state (8975 tris >= 3500)"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_destroyed_lod1: far LOD 1715 tris < 45% of LOD0 (8975)"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_destroyed_lod0: pivot on ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_destroyed_lod1: pivot on ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_destroyed: LOD1 height roughly matches LOD0 (2.91 vs 2.91)"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_destroyed: metadata triangle counts match GLBs (8975/1715 vs 8975/1715)"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_destroyed: metadata height 2.91 / size match GLB bounds"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_destroyed: metadata res:// paths"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_destroyed: swap-in-place footprint overlaps intact (91% x, 100% z)"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_destroyed: footprint centre within 0.6 m of intact (dx -0.15, dz -0.08)"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_destroyed.tscn exists"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_destroyed.tscn: references LOD0 + LOD1 GLBs"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_destroyed.tscn: LOD1 visibility_range_begin = 45.0"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_destroyed.tscn: has StaticBody3D"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_destroyed.tscn: 4 BoxShape3D box colliders (3..8)"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_destroyed: tscn colliders (4) == metadata colliders (4)"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_destroyed: collider entry is a positive box [0.4,0.6,0.5]"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_destroyed: collider entry is a positive box [-1.9,0.75,-2.3]"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_destroyed: collider entry is a positive box [-2.6,0.8,1.36]"
+    },
+    {
+      "ok": true,
+      "msg": "workshop_destroyed: collider entry is a positive box [2.6,0.6,-1.9]"
+    },
+    {
+      "ok": true,
+      "msg": "workshop: intact width 8.58 matches declared footprint.width 8.6 (±15%)"
+    },
+    {
+      "ok": true,
+      "msg": "workshop: intact depth 7.06 matches declared footprint.depth 7.1 (±15%)"
+    },
+    {
+      "ok": true,
+      "msg": "workshop: intact height 8.05 plausible (2.5..12 m)"
+    },
+    {
+      "ok": true,
+      "msg": "workshop: material documented in metadata"
+    }
+  ]
+}

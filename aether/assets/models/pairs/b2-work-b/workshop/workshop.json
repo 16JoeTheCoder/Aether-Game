@@ -1,0 +1,530 @@
+{
+  "asset_id": "workshop",
+  "name": "Craftsman workshop (open-fronted shed)",
+  "kind": "building",
+  "pair": "b2-work-b",
+  "source_pack": "Medieval Village MegaKit (Quaternius, CC0)",
+  "units": "metres, +Y up, +Z = door / customer side",
+  "pivot": "ground centre of the footprint",
+  "door_direction": "+Z",
+  "footprint": {
+    "width": 8.6,
+    "depth": 7.1,
+    "wall_w": 6,
+    "wall_d": 4,
+    "note": "intact bounds 8.58 x 7.06 (x -4.42..+4.16, z -2.76..+4.30): wall centre planes 6.0 x 4.0, roof eaves z ±2.76, awning to z=+3.73, hanging sign to z=+4.30, grindstone/log pile flank to x -4.42 / +4.16"
+  },
+  "region_tag": "temperate_village",
+  "material": "one shared white PBR vertex-colour material (roughness 0.8, metallic 0)",
+  "door_clearance": {
+    "note": "no door: open front between the two front posts (x -2.9..+2.9, z=+2.0) above the low side walls; workbench sits inside along the back wall",
+    "region": "front"
+  },
+  "states": {
+    "under_construction": {
+      "scene": "res://assets/models/pairs/b2-work-b/workshop/workshop_under_construction.tscn",
+      "glb_lod0": "res://assets/models/pairs/b2-work-b/workshop/workshop_under_construction_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/b2-work-b/workshop/workshop_under_construction_lod1.glb",
+      "lod1_begin_distance_m": 45,
+      "triangles_lod0": 10788,
+      "triangles_lod1": 2764,
+      "bounds_min": [
+        -3.999,
+        0,
+        -2.756
+      ],
+      "bounds_max": [
+        4.403,
+        7.06,
+        3.592
+      ],
+      "size": [
+        8.4,
+        7.06,
+        6.35
+      ],
+      "height": 7.06,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            -2,
+            1.9,
+            -2
+          ],
+          "size": [
+            2.6,
+            3.7,
+            0.5
+          ],
+          "note": "back-left built wall bay"
+        },
+        {
+          "type": "box",
+          "center": [
+            -3,
+            1.9,
+            -1.05
+          ],
+          "size": [
+            0.5,
+            3.7,
+            2.3
+          ],
+          "note": "left built wall bay"
+        },
+        {
+          "type": "box",
+          "center": [
+            0.9,
+            1.71,
+            -2
+          ],
+          "size": [
+            0.4,
+            3.42,
+            0.4
+          ],
+          "note": "back stud frame"
+        },
+        {
+          "type": "box",
+          "center": [
+            3,
+            1.71,
+            -0.5
+          ],
+          "size": [
+            0.34,
+            3.42,
+            3
+          ],
+          "note": "right stud frame"
+        },
+        {
+          "type": "box",
+          "center": [
+            2.35,
+            2.2,
+            2.7
+          ],
+          "size": [
+            2.9,
+            4.5,
+            0.95
+          ],
+          "note": "front-right scaffold"
+        },
+        {
+          "type": "box",
+          "center": [
+            0,
+            1.71,
+            2
+          ],
+          "size": [
+            2,
+            3.42,
+            0.3
+          ],
+          "note": "front header + centre posts"
+        }
+      ]
+    },
+    "intact": {
+      "scene": "res://assets/models/pairs/b2-work-b/workshop/workshop_intact.tscn",
+      "glb_lod0": "res://assets/models/pairs/b2-work-b/workshop/workshop_intact_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/b2-work-b/workshop/workshop_intact_lod1.glb",
+      "lod1_begin_distance_m": 45,
+      "triangles_lod0": 14919,
+      "triangles_lod1": 4101,
+      "bounds_min": [
+        -4.417,
+        0,
+        -2.757
+      ],
+      "bounds_max": [
+        4.163,
+        8.05,
+        4.301
+      ],
+      "size": [
+        8.58,
+        8.05,
+        7.06
+      ],
+      "height": 8.05,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            1.71,
+            -2
+          ],
+          "size": [
+            6.5,
+            3.42,
+            0.6
+          ],
+          "note": "back wall"
+        },
+        {
+          "type": "box",
+          "center": [
+            -3,
+            2.21,
+            -0.5
+          ],
+          "size": [
+            0.45,
+            4.42,
+            3.6
+          ],
+          "note": "left wall + low side wall"
+        },
+        {
+          "type": "box",
+          "center": [
+            3,
+            2.21,
+            -0.5
+          ],
+          "size": [
+            0.45,
+            4.42,
+            3.6
+          ],
+          "note": "right wall + low side wall"
+        },
+        {
+          "type": "box",
+          "center": [
+            0,
+            0.8,
+            -1.24
+          ],
+          "size": [
+            3.9,
+            1.5,
+            0.92
+          ],
+          "note": "workbench"
+        },
+        {
+          "type": "box",
+          "center": [
+            -3,
+            1.71,
+            2
+          ],
+          "size": [
+            0.36,
+            3.42,
+            0.36
+          ],
+          "note": "front-left post"
+        },
+        {
+          "type": "box",
+          "center": [
+            3,
+            1.71,
+            2
+          ],
+          "size": [
+            0.36,
+            3.42,
+            0.36
+          ],
+          "note": "front-right post"
+        }
+      ]
+    },
+    "damaged": {
+      "scene": "res://assets/models/pairs/b2-work-b/workshop/workshop_damaged.tscn",
+      "glb_lod0": "res://assets/models/pairs/b2-work-b/workshop/workshop_damaged_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/b2-work-b/workshop/workshop_damaged_lod1.glb",
+      "lod1_begin_distance_m": 45,
+      "triangles_lod0": 13835,
+      "triangles_lod1": 3867,
+      "bounds_min": [
+        -4.417,
+        0,
+        -2.757
+      ],
+      "bounds_max": [
+        4.496,
+        7.62,
+        4.301
+      ],
+      "size": [
+        8.91,
+        7.62,
+        7.06
+      ],
+      "height": 7.62,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            1.71,
+            -2
+          ],
+          "size": [
+            6.5,
+            3.42,
+            0.6
+          ],
+          "note": "back wall"
+        },
+        {
+          "type": "box",
+          "center": [
+            -3,
+            2.21,
+            -0.5
+          ],
+          "size": [
+            0.45,
+            4.42,
+            3.6
+          ],
+          "note": "left wall + low side wall"
+        },
+        {
+          "type": "box",
+          "center": [
+            3,
+            1.71,
+            -1.1
+          ],
+          "size": [
+            0.45,
+            3.42,
+            2.2
+          ],
+          "note": "right wall rear bay (front bay smashed, walkable)"
+        },
+        {
+          "type": "box",
+          "center": [
+            -0.3,
+            0.85,
+            -1.24
+          ],
+          "size": [
+            3.3,
+            1.6,
+            0.92
+          ],
+          "note": "broken workbench"
+        },
+        {
+          "type": "box",
+          "center": [
+            -3,
+            1.71,
+            2
+          ],
+          "size": [
+            0.36,
+            3.42,
+            0.36
+          ],
+          "note": "front-left post"
+        },
+        {
+          "type": "box",
+          "center": [
+            3,
+            1.71,
+            2
+          ],
+          "size": [
+            0.36,
+            3.42,
+            0.36
+          ],
+          "note": "front-right post"
+        }
+      ]
+    },
+    "destroyed": {
+      "scene": "res://assets/models/pairs/b2-work-b/workshop/workshop_destroyed.tscn",
+      "glb_lod0": "res://assets/models/pairs/b2-work-b/workshop/workshop_destroyed_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/b2-work-b/workshop/workshop_destroyed_lod1.glb",
+      "lod1_begin_distance_m": 45,
+      "triangles_lod0": 8975,
+      "triangles_lod1": 1715,
+      "bounds_min": [
+        -4.202,
+        0,
+        -3.116
+      ],
+      "bounds_max": [
+        3.641,
+        2.912,
+        4.495
+      ],
+      "size": [
+        7.84,
+        2.91,
+        7.61
+      ],
+      "height": 2.91,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0.4,
+            0.6,
+            0.5
+          ],
+          "size": [
+            3.4,
+            1.2,
+            3.6
+          ],
+          "note": "rubble + collapsed roof mound"
+        },
+        {
+          "type": "box",
+          "center": [
+            -1.9,
+            0.75,
+            -2.3
+          ],
+          "size": [
+            2.6,
+            1.5,
+            0.9
+          ],
+          "note": "back-left wall remnant + roof"
+        },
+        {
+          "type": "box",
+          "center": [
+            -2.6,
+            0.8,
+            1.36
+          ],
+          "size": [
+            1,
+            1.6,
+            0.5
+          ],
+          "note": "left wall stub + post"
+        },
+        {
+          "type": "box",
+          "center": [
+            2.6,
+            0.6,
+            -1.9
+          ],
+          "size": [
+            1.2,
+            1.2,
+            1
+          ],
+          "note": "right-rear wall stub + rubble"
+        }
+      ]
+    }
+  },
+  "lod": {
+    "far_lod_begin_distance_m": 45,
+    "method": "authored LOD1 (bevelled boxes -> plain boxes, detail dropped, heavy kit parts swapped) packed with gltfpack -noq -kn -km -si 1.0",
+    "swap": "LOD1 node visibility_range_begin in the .tscn"
+  },
+  "palette_note": "burnt orange / cream / deep green striped awning, warm timber, aged plaster + uneven brick, clay roof tiles; single vertex-colour material",
+  "colliders": [
+    {
+      "type": "box",
+      "center": [
+        0,
+        1.71,
+        -2
+      ],
+      "size": [
+        6.5,
+        3.42,
+        0.6
+      ],
+      "note": "back wall"
+    },
+    {
+      "type": "box",
+      "center": [
+        -3,
+        2.21,
+        -0.5
+      ],
+      "size": [
+        0.45,
+        4.42,
+        3.6
+      ],
+      "note": "left wall + low side wall"
+    },
+    {
+      "type": "box",
+      "center": [
+        3,
+        2.21,
+        -0.5
+      ],
+      "size": [
+        0.45,
+        4.42,
+        3.6
+      ],
+      "note": "right wall + low side wall"
+    },
+    {
+      "type": "box",
+      "center": [
+        0,
+        0.8,
+        -1.24
+      ],
+      "size": [
+        3.9,
+        1.5,
+        0.92
+      ],
+      "note": "workbench"
+    },
+    {
+      "type": "box",
+      "center": [
+        -3,
+        1.71,
+        2
+      ],
+      "size": [
+        0.36,
+        3.42,
+        0.36
+      ],
+      "note": "front-left post"
+    },
+    {
+      "type": "box",
+      "center": [
+        3,
+        1.71,
+        2
+      ],
+      "size": [
+        0.36,
+        3.42,
+        0.36
+      ],
+      "note": "front-right post"
+    }
+  ],
+  "states_note": "intact: full shed with awning, sign, workbench, grindstone, log pile, chimney. under_construction: plinth/joists, 2 wall panels + stud framing, roof skeleton + half tiles, scaffold. damaged: roof hole front-left + charred rafters, right low side wall smashed, right awning third torn, sign askew, broken workbench. destroyed: wall stubs, sagging back-left roof remnant, fallen ridge/rafters, rubble + ash + torn cloth."
+}
