@@ -17,7 +17,7 @@ const FARM_PROPS: Array[String] = ["crop_beans", "crop_cabbage", "crop_squash", 
 const MARKET_PROPS: Array[String] = ["awning_stall", "trade_tent", "bench", "street_lamp", "string_lanterns", "signpost", "fruit_crates", "flower_cart", "wheelbarrow", "loom", "dye_vat", "wool_rack", "herb_rack", "woodpile", "water_trough", "street_game_table", "bottle_tree", "moss_lamp", "census_noticeboard", "kite_string"]
 
 const THEME_POOLS: Dictionary = {
-	"home_village": ["awning_stall", "trade_tent", "bench", "campfire_ring", "street_lamp", "string_lanterns", "signpost", "woodpile", "water_trough", "hay_stack", "hay_cart", "heather_bale", "tool_rack", "pumpkin_patch", "chicken_coop", "beehive", "herb_rack", "picnic_blanket", "ribbon_pole", "moon_bench", "scarecrow", "flower_arch", "census_noticeboard", "moss_lamp", "crop_beans", "crop_wheat", "wheelbarrow", "chopping_block", "rain_barrel", "fruit_crates", "crystal_spire", "giant_mushroom"],
+	"home_village": ["awning_stall", "trade_tent", "bench", "campfire_ring", "street_lamp", "string_lanterns", "signpost", "woodpile", "water_trough", "hay_stack", "hay_cart", "heather_bale", "tool_rack", "pumpkin_patch", "chicken_coop", "beehive", "herb_rack", "picnic_blanket", "ribbon_pole", "moon_bench", "scarecrow", "flower_arch", "census_noticeboard", "midwife_satchel", "rocking_bassinet", "triplet_basket", "wooden_crib", "moss_lamp", "crop_beans", "crop_wheat", "wheelbarrow", "chopping_block", "rain_barrel", "fruit_crates", "crystal_spire", "giant_mushroom"],
 	"village": ["awning_stall", "trade_tent", "bench", "campfire_ring", "street_lamp", "string_lanterns", "signpost", "woodpile", "water_trough", "tool_rack", "pumpkin_patch", "beehive", "moon_bench", "scarecrow", "moss_lamp", "chopping_block", "wheelbarrow"],
 	"farmstead": FARM_PROPS + ["street_lamp", "signpost", "woodpile", "tool_rack", "bench"],
 	"mining_camp": ["campfire_ring", "bench", "woodpile", "tool_rack", "stone_crane", "stone_sled", "cargo_crane", "signpost", "milestone", "water_trough", "street_lamp", "crystal_spire", "bottle_tree", "loom", "hazard"],
@@ -28,7 +28,7 @@ const THEME_POOLS: Dictionary = {
 	"lair": ["crystal_spire", "giant_mushroom", "milestone", "signpost", "campfire_ring", "ribbon_pole", "prayer_flag_line", "wind_chime", "painted_stones", "crystal_spire", "campfire_ring"],
 	"elf_grove": ["flower_arch", "moon_bench", "wind_chime", "chime_arch", "prayer_flag_line", "giant_mushroom", "crystal_spire", "heather_bale", "herb_rack", "beehive", "bird_table", "bottle_tree", "campfire_ring", "milestone"],
 	"orc_hold": ["campfire_ring", "bench", "woodpile", "tool_rack", "stone_crane", "stone_sled", "cargo_crane", "water_trough", "hay_stack", "scarecrow", "signpost", "bottle_tree", "street_lamp", "ribbon_pole"],
-	"human_haven": ["awning_stall", "trade_tent", "bench", "campfire_ring", "street_lamp", "string_lanterns", "signpost", "woodpile", "water_trough", "hay_stack", "tool_rack", "pumpkin_patch", "chicken_coop", "beehive", "herb_rack", "picnic_blanket", "ribbon_pole", "moon_bench", "flower_arch", "moss_lamp", "wheelbarrow", "chopping_block"],
+	"human_haven": ["awning_stall", "trade_tent", "bench", "campfire_ring", "street_lamp", "string_lanterns", "signpost", "woodpile", "water_trough", "hay_stack", "tool_rack", "pumpkin_patch", "chicken_coop", "beehive", "herb_rack", "picnic_blanket", "ribbon_pole", "moon_bench", "flower_arch", "moss_lamp", "wheelbarrow", "chopping_block", "census_noticeboard", "midwife_satchel", "rocking_bassinet", "triplet_basket", "wooden_crib"],
 }
 
 const SITE_CRITTERS: Dictionary = {
