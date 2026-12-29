@@ -111,7 +111,7 @@ func update_pose(state: int, velocity: Vector3, yaw: float, on_floor: bool, max_
 
 func _clip_for(state: int, velocity: Vector3, on_floor: bool) -> String:
 	var now: int = Time.get_ticks_msec()
-	if now < _override_until_ms and not _override.is_empty():
+	if now < _override_until_ms and not _override.is_empty() and not (_override_standing and (_moving or not on_floor)):
 		return _override
 	if _swing_anchor != Vector3.INF and state == GameTypes.MovementState.FLIGHT_CRUISE:
 		if not _swing_phase_clip.is_empty() and _has_clip(_swing_phase_clip):

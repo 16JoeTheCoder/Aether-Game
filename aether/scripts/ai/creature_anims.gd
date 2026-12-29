@@ -65,61 +65,96 @@ static func release() -> void:
 
 
 static func _bake(source: Animation, skeleton: Skeleton3D, path: String, loops: bool) -> Animation:
+	var frames: Array[Array] = []
+	var count: int = maxi(2, int(ceilf(source.length * BAKE_FPS)) + 1)
+	for f: int in count:
+		var time: float = minf(source.length, f * source.length / (count - 1))
+		frames.append([source, time, time])
+	return bake(frames, skeleton, path, loops)
+
+
+## A library clip by name, or null.
+static func source_clip(clip: String) -> Animation:
+	_load_sources()
+	return _source_clips.get(clip) as Animation
+
+
+## Bone name -> rotation track, and the hip's position track under "".
+static func _tracks_of(source: Animation) -> Dictionary:
+	if not source.has_meta("bone_tracks"):
+		var found: Dictionary = {}
+		for t: int in source.get_track_count():
+			var bone: String = str(source.track_get_path(t)).get_slice(":", 1)
+			if source.track_get_type(t) == Animation.TYPE_ROTATION_3D:
+				found[bone] = t
+			elif source.track_get_type(t) == Animation.TYPE_POSITION_3D and bone == "pelvis":
+				found[""] = t
+		source.set_meta("bone_tracks", found)
+	return source.get_meta("bone_tracks")
+
+
+## Every frame is [library clip, time in it, time in the result], so a move can be cut, retimed and joined from
+## several clips. `mirror` swaps left and right. `in_place` takes out how far the hips travel over the ground.
+static func bake(frames: Array[Array], skeleton: Skeleton3D, path: String, loops: bool, mirror: bool = false, in_place: bool = false) -> Animation:
+	_load_sources()
 	var out: Animation = Animation.new()
-	out.length = source.length
+	out.length = frames[-1][2]
 	out.loop_mode = Animation.LOOP_LINEAR if loops else Animation.LOOP_NONE
 	var count: int = skeleton.get_bone_count()
 	var src_bone: PackedInt32Array = PackedInt32Array()
-	var rot_track: PackedInt32Array = PackedInt32Array()
 	var out_track: PackedInt32Array = PackedInt32Array()
 	var fix: Array[Quaternion] = []
-	var src_tracks: Dictionary = {}
-	var pelvis_track: int = -1
-	for t: int in source.get_track_count():
-		var bone: String = str(source.track_get_path(t)).get_slice(":", 1)
-		if source.track_get_type(t) == Animation.TYPE_ROTATION_3D:
-			src_tracks[bone] = t
-		elif source.track_get_type(t) == Animation.TYPE_POSITION_3D and bone == "pelvis":
-			pelvis_track = t
 	for b: int in count:
 		var bone: String = skeleton.get_bone_name(b)
-		var s: int = _source_skeleton.find_bone(bone)
+		var from: String = bone
+		if mirror and (bone.ends_with("_l") or bone.ends_with("_r")):
+			from = bone.left(-1) + ("r" if bone.ends_with("_l") else "l")
+		var s: int = _source_skeleton.find_bone(from)
 		src_bone.append(s)
-		rot_track.append(int(src_tracks.get(bone, -1)))
 		var rest: Quaternion = skeleton.get_bone_global_rest(b).basis.get_rotation_quaternion()
-		fix.append(_source_skeleton.get_bone_global_rest(s).basis.get_rotation_quaternion().inverse() * rest if s >= 0 else Quaternion.IDENTITY)
+		var src_rest: Quaternion = _source_skeleton.get_bone_global_rest(s).basis.get_rotation_quaternion() if s >= 0 else Quaternion.IDENTITY
+		# Mirrored, the turn away from rest is reflected first and then laid on this side's own rest.
+		fix.append(rest if mirror else src_rest.inverse() * rest)
 		var t: int = out.add_track(Animation.TYPE_ROTATION_3D)
 		out.track_set_path(t, NodePath("%s:%s" % [path, bone]))
 		out_track.append(t)
-	var pelvis: int = skeleton.find_bone("pelvis")
-	var hip: Vector3 = skeleton.get_bone_rest(pelvis).origin
+	var hip: Vector3 = skeleton.get_bone_rest(skeleton.find_bone("pelvis")).origin
 	var src_hip: Vector3 = _source_skeleton.get_bone_rest(_source_skeleton.find_bone("pelvis")).origin
 	var hip_track: int = out.add_track(Animation.TYPE_POSITION_3D)
 	out.track_set_path(hip_track, NodePath("%s:pelvis" % path))
 	var ratio: float = hip.length() / maxf(0.01, src_hip.length())
-	var frames: int = maxi(2, int(ceilf(source.length * BAKE_FPS)) + 1)
+	var up: Vector3 = Vector3.ZERO
+	up[src_hip.abs().max_axis_index()] = 1.0
 	var src_count: int = _source_skeleton.get_bone_count()
-	var src_track: PackedInt32Array = PackedInt32Array()
-	for s: int in src_count:
-		src_track.append(int(src_tracks.get(_source_skeleton.get_bone_name(s), -1)))
 	var src_global: Array[Quaternion] = []
 	src_global.resize(src_count)
 	var global: Array[Quaternion] = []
 	global.resize(count)
-	for f: int in frames:
-		var time: float = minf(source.length, f * source.length / (frames - 1))
+	for frame: Array in frames:
+		var source: Animation = frame[0]
+		var time: float = frame[1]
+		var tracks: Dictionary = _tracks_of(source)
 		for s: int in src_count:
-			var local: Quaternion = source.rotation_track_interpolate(src_track[s], time) if src_track[s] >= 0 else _source_skeleton.get_bone_rest(s).basis.get_rotation_quaternion()
+			var track: int = int(tracks.get(_source_skeleton.get_bone_name(s), -1))
+			var local: Quaternion = source.rotation_track_interpolate(track, time) if track >= 0 else _source_skeleton.get_bone_rest(s).basis.get_rotation_quaternion()
 			var parent: int = _source_skeleton.get_bone_parent(s)
 			src_global[s] = src_global[parent] * local if parent >= 0 else local
 		for b: int in count:
 			var parent: int = skeleton.get_bone_parent(b)
 			var above: Quaternion = global[parent] if parent >= 0 else Quaternion.IDENTITY
-			if src_bone[b] >= 0:
-				global[b] = (src_global[src_bone[b]] * fix[b]).normalized()
-			else:
+			var s: int = src_bone[b]
+			if s < 0:
 				global[b] = above * skeleton.get_bone_rest(b).basis.get_rotation_quaternion()
-			out.rotation_track_insert_key(out_track[b], time, (above.inverse() * global[b]).normalized())
-		var shift: Vector3 = source.position_track_interpolate(pelvis_track, time) - src_hip if pelvis_track >= 0 else Vector3.ZERO
-		out.position_track_insert_key(hip_track, time, hip + shift * ratio)
+			elif mirror:
+				var turn: Quaternion = src_global[s] * _source_skeleton.get_bone_global_rest(s).basis.get_rotation_quaternion().inverse()
+				global[b] = (Quaternion(turn.x, -turn.y, -turn.z, turn.w) * fix[b]).normalized()
+			else:
+				global[b] = (src_global[s] * fix[b]).normalized()
+			out.rotation_track_insert_key(out_track[b], float(frame[2]), (above.inverse() * global[b]).normalized())
+		var shift: Vector3 = source.position_track_interpolate(int(tracks[""]), time) - src_hip if tracks.has("") else Vector3.ZERO
+		if in_place:
+			shift = shift.project(up)
+		if mirror:
+			shift.x = -shift.x
+		out.position_track_insert_key(hip_track, float(frame[2]), hip + shift * ratio)
 	return out

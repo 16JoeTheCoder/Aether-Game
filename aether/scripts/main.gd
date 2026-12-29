@@ -54,6 +54,7 @@ func _ready() -> void:
 
 func _exit_tree() -> void:
 	CreatureAnims.release()
+	HeroMotion.release()
 	SurfaceKit.release()
 	Warmup.release()
 	Identity.release()

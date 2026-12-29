@@ -29,6 +29,9 @@ const PACK_SOCKET_BONES: Dictionary = {
 }
 const HIT_REACTIONS: Array[String] = ["hit_react_l", "hit_react_r", "hit_react_back"]
 const WAIST: float = 0.95
+## How fast the feet of each running clip cover the ground (tools/clip_probe.gd). Playback follows the real speed.
+const STRIDES: Dictionary = {"walk": 1.05, "jog": 5.3, "run_sprint": 8.1}
+const RUN_SLOT: String = "c_run"
 
 var _kit: HeroKitResource
 var _pivot: Node3D
@@ -48,12 +51,20 @@ var _tier: int = GameTypes.OriginTier.MK1_SCRAP
 
 # AnimationTree state
 var _clip_slots: Dictionary = {}
+var _base_trans: AnimationNodeTransition
+var _upper_trans: AnimationNodeTransition
 var _base_clip: String = ""
 var _upper_clip: String = ""
 var _upper_blend: float = 0.0
 var _upper_until_ms: int = 0
 var _upper_filter_count: int = 0
 var _override: String = ""
+## An override that lets go as soon as the hero starts to move: the legs run on under the same swing.
+var _override_standing: bool = false
+var _restart: bool = false
+var _moves: Dictionary = {}
+var _feet: HeroFeet
+var _moving: bool = false
 var _override_until_ms: int = 0
 
 # Locomotion state tracking (takeoff, freefall, landing, idle variants)
@@ -101,6 +112,8 @@ func _ready() -> void:
 		_attach_pack_clips(skeleton)
 	if _player != null and skeleton != null:
 		HeroPoseBank.author_clips(_player, skeleton, _kit.hero_id)
+		_moves = HeroMotion.table(_kit.hero_id)
+		HeroMotion.fill(_player, skeleton, _kit.hero_id)
 	if _player != null:
 		_player.playback_default_blend_time = 0.15
 		for clip: String in LOOPING:
@@ -116,6 +129,10 @@ func _ready() -> void:
 	if skeleton != null:
 		_modifier = HeroFlightModifier.new()
 		skeleton.add_child(_modifier)
+		if get_parent() is CharacterBody3D:
+			_feet = HeroFeet.new()
+			_feet.body = get_parent() as CharacterBody3D
+			skeleton.add_child(_feet)
 	_bind_shader()
 	_build_mortal_body()
 	_build_effects()
@@ -133,11 +150,13 @@ func _build_animation_tree(skeleton: Skeleton3D) -> void:
 	var blend_tree: AnimationNodeBlendTree = AnimationNodeBlendTree.new()
 	var base_trans: AnimationNodeTransition = AnimationNodeTransition.new()
 	base_trans.xfade_time = 0.16
-	base_trans.allow_transition_to_self = false
-	base_trans.input_count = clips.size()
+	base_trans.xfade_curve = _ease_curve()
+	base_trans.allow_transition_to_self = true
+	base_trans.input_count = clips.size() + 1
 
 	var upper_trans: AnimationNodeTransition = AnimationNodeTransition.new()
 	upper_trans.xfade_time = 0.08
+	upper_trans.xfade_curve = _ease_curve()
 	upper_trans.allow_transition_to_self = true
 	upper_trans.input_count = clips.size()
 
@@ -163,6 +182,10 @@ func _build_animation_tree(skeleton: Skeleton3D) -> void:
 		blend_tree.add_node(u_name, u_node, Vector2(-320, 400 + i * 24))
 		blend_tree.connect_node(&"upper_trans", i, u_name)
 
+	_base_trans = base_trans
+	_upper_trans = upper_trans
+	_add_run(blend_tree, base_trans, clips.size())
+
 	var upper_blend: AnimationNodeBlend2 = AnimationNodeBlend2.new()
 	upper_blend.filter_enabled = true
 	var upper_paths: Array[NodePath] = HeroPoseBank.upper_body_filter_paths(_player, skeleton)
@@ -182,6 +205,41 @@ func _build_animation_tree(skeleton: Skeleton3D) -> void:
 	_tree.active = true
 	_tree.set(&"parameters/upper_blend/blend_amount", 0.0)
 	_set_base_clip("idle_grounded")
+
+
+## Walk, jog and sprint in step with each other. update_pose sets the mix and the pace from the speed over the ground.
+func _add_run(tree: AnimationNodeBlendTree, into: AnimationNodeTransition, input: int) -> void:
+	if not (_has_clip("walk") and _has_clip("jog")):
+		return
+	var space: AnimationNodeBlendSpace1D = AnimationNodeBlendSpace1D.new()
+	space.min_space = 0.0
+	space.max_space = float(STRIDES["run_sprint"])
+	space.sync = true
+	for clip: String in STRIDES:
+		var node: AnimationNodeAnimation = AnimationNodeAnimation.new()
+		node.animation = StringName(clip)
+		space.add_blend_point(node, float(STRIDES[clip]), -1, StringName(clip))
+	tree.add_node(&"run", space, Vector2(-520, -160))
+	tree.add_node(&"run_pace", AnimationNodeTimeScale.new(), Vector2(-320, -160))
+	tree.connect_node(&"run_pace", 0, &"run")
+	into.set_input_name(input, RUN_SLOT)
+	tree.connect_node(&"base_trans", input, &"run_pace")
+	_clip_slots["run_sprint"] = StringName(RUN_SLOT)
+
+
+func _set_run(speed: float) -> void:
+	if _tree == null or _clip_slots.get("run_sprint") != StringName(RUN_SLOT):
+		return
+	var mix: float = clampf(speed, float(STRIDES["walk"]), float(STRIDES["run_sprint"]))
+	_tree.set(&"parameters/run/blend_position", mix)
+	_tree.set(&"parameters/run_pace/scale", clampf(speed / mix, 0.6, 1.9))
+
+
+static func _ease_curve() -> Curve:
+	var curve: Curve = Curve.new()
+	curve.add_point(Vector2.ZERO, 0.0, 0.0)
+	curve.add_point(Vector2.ONE, 0.0, 0.0)
+	return curve
 
 
 func _attach_pack_clips(skeleton: Skeleton3D) -> void:
@@ -382,17 +440,34 @@ func set_mortal(mortal: bool) -> void:
 	_mortal_body.visible = mortal
 
 
-## Plays a clip on the upper-body layer ONLY so legs/pelvis keep flying, sprinting or swinging.
+## How long a clip plays: a move from the tables knows its own length, anything else lasts as long as the caller says.
+func _length_of(clip: String, seconds: float) -> float:
+	var spec: Dictionary = _moves.get(clip, {})
+	if spec.is_empty() or bool(spec.get("loop", false)) or bool(spec.get("hold", false)):
+		return seconds
+	return _player.get_animation(clip).length
+
+
+## Plays a clip on the upper-body layer, so legs and pelvis keep flying, sprinting or swinging. A move marked "auto"
+## takes the whole body while the hero stands: nobody throws a punch with resting legs.
 func play_upper(clip: String, seconds: float) -> void:
 	if seconds <= 0.0:
 		_upper_until_ms = 0
 		return
 	if not _has_clip(clip):
 		return
+	var body: String = str((_moves.get(clip, {}) as Dictionary).get("body", "upper"))
+	if body == "full":
+		_play_full(clip, seconds)
+		return
+	if body == "auto" and _was_on_floor and not _moving:
+		_play_full(clip, seconds)
+		_override_standing = true
 	_upper_clip = clip
-	_upper_until_ms = Time.get_ticks_msec() + int(seconds * 1000.0)
+	_upper_until_ms = Time.get_ticks_msec() + int(maxf(0.05, _length_of(clip, seconds) - _blend(clip, "out", 0.14)) * 1000.0)
 	if _tree != null and _clip_slots.has(clip):
-		_tree.set(&"parameters/upper_trans/transition_request", _clip_slots[clip])
+		_upper_trans.xfade_time = _blend(clip, "in", 0.08)
+		_tree.set(&"parameters/upper_trans/transition_request", _clip_slots[clip] if clip != "run_sprint" else &"")
 
 
 ## Plays a clip. Upper-body attack clips automatically use the upper-body blend layer so shooting
@@ -402,11 +477,22 @@ func play_once(clip: String, seconds: float, force_full_body: bool = false) -> v
 		_override = ""
 		_override_until_ms = 0
 		return
-	if not force_full_body and UPPER_ATTACK_CLIPS.has(clip) and _tree != null:
+	var body: String = str((_moves.get(clip, {}) as Dictionary).get("body", ""))
+	if not force_full_body and _tree != null and body != "full" and (UPPER_ATTACK_CLIPS.has(clip) or not body.is_empty()):
 		play_upper(clip, seconds)
 		return
+	_play_full(clip, seconds)
+
+
+func _play_full(clip: String, seconds: float) -> void:
 	_override = clip
-	_override_until_ms = Time.get_ticks_msec() + int(seconds * 1000.0)
+	_override_standing = false
+	_restart = true
+	_override_until_ms = Time.get_ticks_msec() + int(maxf(0.05, _length_of(clip, seconds) - (_blend(clip, "out", 0.16) if _moves.has(clip) else 0.0)) * 1000.0)
+
+
+func _blend(clip: String, side: String, fallback: float) -> float:
+	return float((_moves.get(clip, {}) as Dictionary).get(side, fallback))
 
 
 ## Sets the aim vector for upper-body tracking while firing/aiming mid-flight.
@@ -430,7 +516,7 @@ func trigger_takeoff() -> void:
 	var clip: String = picks[_takeoff_count % picks.size()]
 	if _has_clip(clip):
 		_loco_clip = clip
-		_loco_until_ms = Time.get_ticks_msec() + 380
+		_loco_until_ms = Time.get_ticks_msec() + int((_length_of(clip, 0.38) - _blend(clip, "out", 0.0)) * 1000.0)
 
 
 func trigger_landing(heavy: bool, horizontal_speed: float = 0.0) -> void:
@@ -444,7 +530,7 @@ func trigger_landing(heavy: bool, horizontal_speed: float = 0.0) -> void:
 		ms = 460
 	if _has_clip(clip):
 		_loco_clip = clip
-		_loco_until_ms = Time.get_ticks_msec() + ms
+		_loco_until_ms = Time.get_ticks_msec() + int((_length_of(clip, ms / 1000.0) - _blend(clip, "out", 0.0)) * 1000.0)
 
 
 ## Pass 4: drives back-first tumble, impact, ground-down and get-up visually on local & remote peers.
@@ -507,6 +593,8 @@ func update_pose(state: int, velocity: Vector3, yaw: float, on_floor: bool, max_
 		if (_air_time >= 0.22 or _peak_fall_speed >= 5.5) and state != GameTypes.MovementState.RAGDOLL and state != GameTypes.MovementState.DOWNED:
 			var horiz_speed: float = Vector2(velocity.x, velocity.z).length()
 			trigger_landing(_peak_fall_speed >= 15.0, horiz_speed)
+			if _feet != null:
+				_feet.land(_peak_fall_speed)
 			if _peak_fall_speed >= 8.0:
 				VfxManager.dust(global_position, clampf(_peak_fall_speed * 0.14, 1.4, 3.8))
 		_air_time = 0.0
@@ -562,9 +650,16 @@ func update_pose(state: int, velocity: Vector3, yaw: float, on_floor: bool, max_
 	for trail: Trail3D in _trails:
 		trail.emitting = flying and speed > 8.0 and _has_jets()
 
+	var ground_speed: float = Vector2(velocity.x, velocity.z).length()
+	_moving = ground_speed > 1.5
+	_set_run(ground_speed)
+	if _feet != null:
+		var planted: bool = on_floor and not flying and state != GameTypes.MovementState.RAGDOLL and state != GameTypes.MovementState.DOWNED
+		_feet.weight = move_toward(_feet.weight, clampf(1.0 - ground_speed / 7.0, 0.0, 1.0) if planted else 0.0, delta * 6.0)
+
 	# Smoothly blend upper-body attack layer in/out without interrupting base locomotion.
 	var want_upper: float = 1.0 if Time.get_ticks_msec() < _upper_until_ms else 0.0
-	_upper_blend = move_toward(_upper_blend, want_upper, delta * (14.0 if want_upper > 0.5 else 7.0))
+	_upper_blend = move_toward(_upper_blend, want_upper, delta / maxf(0.02, _blend(_upper_clip, "in", 0.07) if want_upper > 0.5 else _blend(_upper_clip, "out", 0.14)))
 	if _tree != null:
 		_tree.set(&"parameters/upper_blend/blend_amount", _upper_blend)
 
@@ -585,7 +680,7 @@ func update_pose(state: int, velocity: Vector3, yaw: float, on_floor: bool, max_
 
 func _clip_for(state: int, velocity: Vector3, on_floor: bool) -> String:
 	var now: int = Time.get_ticks_msec()
-	if now < _override_until_ms and not _override.is_empty():
+	if now < _override_until_ms and not _override.is_empty() and not (_override_standing and (_moving or not on_floor)):
 		return _override
 	match state:
 		GameTypes.MovementState.HOVER:
@@ -642,10 +737,15 @@ func _play_mortal(velocity: Vector3, on_floor: bool) -> void:
 
 
 func _set_base_clip(clip: String) -> void:
-	if clip.is_empty() or clip == _base_clip or not _has_clip(clip):
+	var again: bool = _restart and clip == _override
+	if clip.is_empty() or (clip == _base_clip and not again) or not _has_clip(clip):
 		return
+	_restart = false
+	# Leaving a move takes its "out", entering the next one its "in"; the longer of the two wins.
+	var leaving: float = float((_moves.get(_base_clip, {}) as Dictionary).get("out", 0.0))
 	_base_clip = clip
 	if _tree != null and _clip_slots.has(clip):
+		_base_trans.xfade_time = maxf(_blend(clip, "in", 0.16), leaving if clip != _override else 0.0)
 		_tree.set(&"parameters/base_trans/transition_request", _clip_slots[clip])
 	elif _player != null:
 		_player.play(clip)

@@ -1,0 +1,25 @@
+{
+  "idle_grounded": {"clip": "Idle", "loop": true, "in": 0.25},
+  "idle_var_a": {"clip": "Idle_FoldArms", "loop": true, "in": 0.45},
+  "idle_var_b": {"clip": "Idle_Talking", "loop": true, "in": 0.45},
+  "walk": {"clip": "Walk", "loop": true},
+  "jog": {"clip": "Jog_Fwd", "loop": true},
+  "run_sprint": {"clip": "Sprint", "loop": true, "in": 0.18},
+
+  "takeoff": {"clip": "NinjaJump_Start", "from": 0.05, "hit": 0.2, "to": 0.9, "hit_s": 0.07, "end_s": 0.5, "in": 0.06, "out": 0.25},
+  "takeoff_b": {"clip": "Jump_Start", "from": 0.05, "hit": 0.23, "to": 0.9, "hit_s": 0.08, "end_s": 0.5, "in": 0.06, "out": 0.25},
+  "takeoff_c": {"clip": "NinjaJump_Start", "from": 0.05, "hit": 0.2, "to": 0.9, "hit_s": 0.07, "end_s": 0.5, "mirror": true, "in": 0.06, "out": 0.25},
+  "freefall": {"clip": "NinjaJump_Idle", "loop": true, "in": 0.3},
+  "landing": {"clip": "Jump_Land", "from": 0.03, "hit": 0.2, "to": 0.85, "hit_s": 0.09, "end_s": 0.5, "in": 0.05, "out": 0.22},
+  "landing_heavy": {"clip": "NinjaJump_Land", "from": 0.03, "hit": 0.2, "to": 1.2, "hit_s": 0.08, "end_s": 0.85, "in": 0.04, "out": 0.25},
+  "landing_roll": {"clip": "Roll", "from": 0.05, "hit": 0.7, "to": 1.3, "hit_s": 0.28, "end_s": 0.62, "in": 0.05, "out": 0.16},
+  "air_brake_flip": {"clip": "Roll", "from": 0.05, "hit": 0.6, "to": 1.2, "hit_s": 0.22, "end_s": 0.5, "in": 0.06, "out": 0.18},
+
+  "tumble_back": {"clip": "Hit_Knockback", "from": 0.02, "hit": 0.37, "to": 0.5, "hit_s": 0.3, "end_s": 0.7, "in": 0.05},
+  "down_ground": {"clip": "LayToIdle", "from": 0.0, "to": 0.06, "end_s": 1.4, "loop": true, "in": 0.14},
+  "get_up": {"clip": "LayToIdle", "from": 0.1, "hit": 0.6, "to": 1.45, "hit_s": 0.22, "end_s": 0.65, "in": 0.1, "out": 0.2},
+  "stall_tumble": {"clip": "Hit_Knockback", "from": 0.02, "to": 0.4, "end_s": 0.6, "hold": true, "in": 0.1, "out": 0.25},
+  "hit_react_l": {"clip": "Hit_Head", "from": 0.0, "hit": 0.12, "to": 0.43, "hit_s": 0.05, "end_s": 0.34, "body": "upper", "in": 0.03, "out": 0.2},
+  "hit_react_r": {"clip": "Hit_Head", "from": 0.0, "hit": 0.12, "to": 0.43, "hit_s": 0.05, "end_s": 0.34, "body": "upper", "mirror": true, "in": 0.03, "out": 0.2},
+  "hit_react_back": {"clip": "Hit_Chest", "from": 0.0, "hit": 0.1, "to": 0.33, "hit_s": 0.05, "end_s": 0.32, "body": "upper", "in": 0.03, "out": 0.2}
+}
