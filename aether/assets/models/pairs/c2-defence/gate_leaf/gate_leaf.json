@@ -1,0 +1,207 @@
+{
+  "asset_id": "gate_leaf",
+  "name": "Gate leaf",
+  "kind": "defence_gate_leaf",
+  "units": "metres, +Y up",
+  "pair": "C2 Faith & defence - Wave 1 second half",
+  "source_pack": "Custom bevelled geometry in MegaKit palette",
+  "pivot": "ground centre of the 2.4 x 3.0 m leaf (x -1.2..1.2, z -0.07..0.07)",
+  "facing": "front face +Z (iron straps); swings about the hinge edge at x = -1.2",
+  "door_direction": "+Z",
+  "footprint": {
+    "width": 2.4,
+    "depth": 0.22,
+    "height": 3,
+    "note": "leaf thickness 0.14; glb bounds include iron straps/knocker"
+  },
+  "hinge_offset_m": [
+    -1.2,
+    0,
+    0
+  ],
+  "open_angle_deg": {
+    "closed": 0,
+    "inward_open": -96
+  },
+  "region_tag": "temperate_village",
+  "material": "one shared white PBR vertex-colour material (roughness 0.8, metallic 0)",
+  "placement": "closed: centre (0, 0, 0.55) inside gate_house; rotate about local hinge line x = -1.2 to open inward (towards -Z)",
+  "lod": "LOD0 full geometry; LOD1 authored (bevel-free boxes, dropped studs/knocker/battens) + gltfpack -noq -kn -km -si 1.0",
+  "states": {
+    "under_construction": {
+      "scene": "res://assets/models/pairs/c2-defence/gate_leaf/gate_leaf_under_construction.tscn",
+      "glb_lod0": "res://assets/models/pairs/c2-defence/gate_leaf/gate_leaf_under_construction_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/c2-defence/gate_leaf/gate_leaf_under_construction_lod1.glb",
+      "lod1_begin_distance_m": 45,
+      "triangles_lod0": 924,
+      "triangles_lod1": 168,
+      "triangle_budget": 6000,
+      "bounds_min": [
+        -1.195,
+        0,
+        -0.075
+      ],
+      "bounds_max": [
+        1.517,
+        3,
+        0.54
+      ],
+      "size": [
+        2.71,
+        3,
+        0.62
+      ],
+      "height": 3,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            1.25,
+            0
+          ],
+          "size": [
+            2.4,
+            2.5,
+            0.34
+          ]
+        }
+      ],
+      "lod1_bounds_max_y": 3,
+      "closed": false,
+      "walkable": false,
+      "note": "unfinished leaf blocks the opening"
+    },
+    "intact": {
+      "scene": "res://assets/models/pairs/c2-defence/gate_leaf/gate_leaf_intact.tscn",
+      "glb_lod0": "res://assets/models/pairs/c2-defence/gate_leaf/gate_leaf_intact_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/c2-defence/gate_leaf/gate_leaf_intact_lod1.glb",
+      "lod1_begin_distance_m": 45,
+      "triangles_lod0": 2348,
+      "triangles_lod1": 264,
+      "triangle_budget": 6000,
+      "bounds_min": [
+        -1.307,
+        0,
+        -0.135
+      ],
+      "bounds_max": [
+        1.195,
+        3,
+        0.175
+      ],
+      "size": [
+        2.5,
+        3,
+        0.31
+      ],
+      "height": 3,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            1.5,
+            0
+          ],
+          "size": [
+            2.4,
+            3,
+            0.22
+          ]
+        }
+      ],
+      "lod1_bounds_max_y": 3,
+      "closed": true,
+      "walkable": false
+    },
+    "damaged": {
+      "scene": "res://assets/models/pairs/c2-defence/gate_leaf/gate_leaf_damaged.tscn",
+      "glb_lod0": "res://assets/models/pairs/c2-defence/gate_leaf/gate_leaf_damaged_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/c2-defence/gate_leaf/gate_leaf_damaged_lod1.glb",
+      "lod1_begin_distance_m": 45,
+      "triangles_lod0": 1440,
+      "triangles_lod1": 228,
+      "triangle_budget": 6000,
+      "bounds_min": [
+        -1.19,
+        0,
+        -0.11
+      ],
+      "bounds_max": [
+        1.162,
+        3.356,
+        0.711
+      ],
+      "size": [
+        2.35,
+        3.36,
+        0.82
+      ],
+      "height": 3.36,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            -0.1,
+            1.5,
+            0
+          ],
+          "size": [
+            2.2,
+            3,
+            0.24
+          ]
+        }
+      ],
+      "lod1_bounds_max_y": 3,
+      "closed": false,
+      "walkable": false,
+      "note": "lower-right corner broken away; collider kept for gameplay unless the state is swapped to destroyed"
+    },
+    "destroyed": {
+      "scene": "res://assets/models/pairs/c2-defence/gate_leaf/gate_leaf_destroyed.tscn",
+      "glb_lod0": "res://assets/models/pairs/c2-defence/gate_leaf/gate_leaf_destroyed_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/c2-defence/gate_leaf/gate_leaf_destroyed_lod1.glb",
+      "lod1_begin_distance_m": 45,
+      "triangles_lod0": 604,
+      "triangles_lod1": 108,
+      "triangle_budget": 6000,
+      "bounds_min": [
+        -1.242,
+        0,
+        -0.775
+      ],
+      "bounds_max": [
+        1.055,
+        0.468,
+        0.718
+      ],
+      "size": [
+        2.3,
+        0.47,
+        1.49
+      ],
+      "height": 0.47,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            0.14,
+            0
+          ],
+          "size": [
+            2.2,
+            0.28,
+            1.2
+          ]
+        }
+      ],
+      "lod1_bounds_max_y": 0.48,
+      "closed": false,
+      "walkable": false,
+      "note": "opening walkable over the debris: top of debris 0.24 m, collider is a low step (game may drop it)"
+    }
+  }
+}

@@ -1,0 +1,318 @@
+{
+  "asset_id": "wall_corner",
+  "name": "Curtain wall - L corner with bastion",
+  "kind": "defence_wall",
+  "units": "metres, +Y up",
+  "pair": "C2 Faith & defence - Wave 1 second half",
+  "source_pack": "Medieval Village MegaKit (Quaternius, CC0) + custom bevelled stone geometry",
+  "pivot": "ground level at the OUTER corner of the L (0,0,0); all geometry extends into +X and +Z",
+  "facing": "outer faces toward -X and -Z",
+  "footprint": {
+    "width": 4,
+    "depth": 4,
+    "arm_thickness": 0.84,
+    "arm_length": 4,
+    "note": "L occupies x 0..4, z 0..0.84 and x 0..0.84, z 0..4; bastion centre (0.66, 0.66) radius 0.80, cap to 5.9 m"
+  },
+  "tile": {
+    "module_m": 4,
+    "snap": "Place corner with its outer corner at the wall-line intersection. Straight segment A (rot 0) centre = (6.0, 0, 0.42). Straight segment B (rotY 90, run along Z) centre = (0.42, 0, 6.0).",
+    "occupancy": "x 0..4.0, z 0..4.0 (arm strips 0.84 wide)",
+    "height_bastion_finial": 6.48
+  },
+  "region_tag": "temperate_village",
+  "material": "one shared white PBR vertex-colour material (roughness 0.8, metallic 0)",
+  "lod": "LOD0 full geometry; LOD1 authored (bevel-free boxes, dropped slits/planks/moss, fewer rubble stones) + gltfpack -noq -kn -km -si 1.0",
+  "door_direction": "n/a (solid wall; walkable breach on damaged X leg only)",
+  "states": {
+    "under_construction": {
+      "scene": "res://assets/models/pairs/c2-defence/wall_corner/wall_corner_under_construction.tscn",
+      "glb_lod0": "res://assets/models/pairs/c2-defence/wall_corner/wall_corner_under_construction_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/c2-defence/wall_corner/wall_corner_under_construction_lod1.glb",
+      "lod1_begin_distance_m": 45,
+      "triangles_lod0": 3450,
+      "triangles_lod1": 1078,
+      "triangle_budget": 15000,
+      "bounds_min": [
+        -0.122,
+        0,
+        -0.122
+      ],
+      "bounds_max": [
+        4.014,
+        2.704,
+        4.015
+      ],
+      "size": [
+        4.14,
+        2.7,
+        4.14
+      ],
+      "height": 2.7,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0.84,
+            1.3,
+            0.84
+          ],
+          "size": [
+            1.68,
+            2.6,
+            1.68
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            2.43,
+            0.95,
+            0.42
+          ],
+          "size": [
+            3.14,
+            1.9,
+            0.84
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            0.42,
+            0.95,
+            2.43
+          ],
+          "size": [
+            0.84,
+            1.9,
+            3.14
+          ]
+        }
+      ],
+      "lod1_bounds_max_y": 2.71
+    },
+    "intact": {
+      "scene": "res://assets/models/pairs/c2-defence/wall_corner/wall_corner_intact.tscn",
+      "glb_lod0": "res://assets/models/pairs/c2-defence/wall_corner/wall_corner_intact_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/c2-defence/wall_corner/wall_corner_intact_lod1.glb",
+      "lod1_begin_distance_m": 45,
+      "triangles_lod0": 8038,
+      "triangles_lod1": 1564,
+      "triangle_budget": 15000,
+      "bounds_min": [
+        -0.288,
+        0,
+        -0.288
+      ],
+      "bounds_max": [
+        4.016,
+        6.48,
+        4.015
+      ],
+      "size": [
+        4.3,
+        6.48,
+        4.3
+      ],
+      "height": 6.48,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0.84,
+            2.6,
+            0.84
+          ],
+          "size": [
+            1.68,
+            5.2,
+            1.68
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            2.43,
+            1.68,
+            0.42
+          ],
+          "size": [
+            3.14,
+            3.36,
+            0.84
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            0.42,
+            1.68,
+            2.43
+          ],
+          "size": [
+            0.84,
+            3.36,
+            3.14
+          ]
+        }
+      ],
+      "lod1_bounds_max_y": 6.48
+    },
+    "damaged": {
+      "scene": "res://assets/models/pairs/c2-defence/wall_corner/wall_corner_damaged.tscn",
+      "glb_lod0": "res://assets/models/pairs/c2-defence/wall_corner/wall_corner_damaged_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/c2-defence/wall_corner/wall_corner_damaged_lod1.glb",
+      "lod1_begin_distance_m": 45,
+      "triangles_lod0": 7752,
+      "triangles_lod1": 1476,
+      "triangle_budget": 15000,
+      "bounds_min": [
+        -0.474,
+        0,
+        -0.288
+      ],
+      "bounds_max": [
+        4.015,
+        5.158,
+        4.048
+      ],
+      "size": [
+        4.49,
+        5.16,
+        4.34
+      ],
+      "height": 5.16,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0.84,
+            2.6,
+            0.84
+          ],
+          "size": [
+            1.68,
+            5.2,
+            1.68
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            1.21,
+            1.68,
+            0.42
+          ],
+          "size": [
+            0.7,
+            3.36,
+            0.84
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            3.14,
+            1.68,
+            0.42
+          ],
+          "size": [
+            1.72,
+            3.36,
+            0.84
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            0.42,
+            1.68,
+            3.14
+          ],
+          "size": [
+            0.84,
+            3.36,
+            1.72
+          ]
+        }
+      ],
+      "lod1_bounds_max_y": 4.87,
+      "breach_clearance": {
+        "x_min": 1.56,
+        "x_max": 2.28,
+        "z": 0.42,
+        "height": 2.5,
+        "walkable": true,
+        "note": "walkable breach in the X leg near the bastion"
+      }
+    },
+    "destroyed": {
+      "scene": "res://assets/models/pairs/c2-defence/wall_corner/wall_corner_destroyed.tscn",
+      "glb_lod0": "res://assets/models/pairs/c2-defence/wall_corner/wall_corner_destroyed_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/c2-defence/wall_corner/wall_corner_destroyed_lod1.glb",
+      "lod1_begin_distance_m": 45,
+      "triangles_lod0": 5856,
+      "triangles_lod1": 766,
+      "triangle_budget": 15000,
+      "bounds_min": [
+        -0.212,
+        0,
+        -0.203
+      ],
+      "bounds_max": [
+        4,
+        2.7,
+        4
+      ],
+      "size": [
+        4.21,
+        2.7,
+        4.2
+      ],
+      "height": 2.7,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0.9,
+            1,
+            0.9
+          ],
+          "size": [
+            2.2,
+            2,
+            2.2
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            2.55,
+            0.5,
+            0.42
+          ],
+          "size": [
+            2.9,
+            1,
+            0.9
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            0.42,
+            0.5,
+            2.55
+          ],
+          "size": [
+            0.9,
+            1,
+            2.9
+          ]
+        }
+      ],
+      "lod1_bounds_max_y": 2.7
+    }
+  }
+}

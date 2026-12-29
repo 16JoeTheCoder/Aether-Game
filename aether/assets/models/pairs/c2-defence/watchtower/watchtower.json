@@ -1,0 +1,408 @@
+{
+  "asset_id": "watchtower",
+  "name": "Watchtower",
+  "kind": "defence_tower",
+  "units": "metres, +Y up",
+  "pair": "C2 Faith & defence — Wave 1 second half",
+  "source_pack": "Medieval Village MegaKit (Quaternius, CC0) + custom bevelled geometry",
+  "pivot": "ground centre of the 4.0 x 4.0 m wall square (wall centre planes x = ±2.0, z = ±2.0)",
+  "facing": "+Z (door, ladder, banner)",
+  "door_direction": "+Z",
+  "footprint": {
+    "width": 4,
+    "depth": 4,
+    "wall_w": 4,
+    "wall_d": 4,
+    "note": "wall centre planes; gallery overhang 0.40 m → 4.8 m, roof overhang 5.65 m diameter"
+  },
+  "tile_module_m": 4,
+  "region_tag": "temperate_village",
+  "region_tags_note": "single vertex-colour material works in all biomes; primary tag matches house_01",
+  "material": "one shared white PBR vertex-colour material (roughness 0.8, metallic 0)",
+  "door_clearance": {
+    "x_min": -0.56,
+    "x_max": 0.56,
+    "z": 2,
+    "height": 2.05,
+    "note": "walkable ground-floor doorway on +Z (open in under_construction, intact, damaged; destroyed = stump blocker)"
+  },
+  "ladder": {
+    "x": 1.35,
+    "foot_z": 3.22,
+    "gallery_y": 2.5,
+    "note": "leaning ladder to the gallery ring, right of the door"
+  },
+  "mount_points": {
+    "banner_top": [
+      -0.55,
+      4.78,
+      2.5
+    ],
+    "vane_top": [
+      0,
+      13.45,
+      0
+    ],
+    "door_center": [
+      0,
+      0,
+      2
+    ]
+  },
+  "lod": "LOD0 full geometry; LOD1 authored (bevel-free boxes, dropped braces/railings/window frames, cone roof stand-in, kit panels kept) + gltfpack -noq -kn -km -si 1.0",
+  "tile_notes": "gallery outer edge at ±2.40; roof eave radius 2.83; keep 2.4 m clear around the footprint for the ladder and props on +Z.",
+  "states": {
+    "under_construction": {
+      "scene": "res://assets/models/pairs/c2-defence/watchtower/watchtower_under_construction.tscn",
+      "glb_lod0": "res://assets/models/pairs/c2-defence/watchtower/watchtower_under_construction_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/c2-defence/watchtower/watchtower_under_construction_lod1.glb",
+      "lod1_begin_distance_m": 55,
+      "triangles_lod0": 10888,
+      "triangles_lod1": 2450,
+      "triangle_budget": 18000,
+      "bounds_min": [
+        -2.774,
+        0,
+        -2.6
+      ],
+      "bounds_max": [
+        2.782,
+        11.91,
+        3.214
+      ],
+      "size": [
+        5.56,
+        11.91,
+        5.81
+      ],
+      "height": 11.91,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            1.25,
+            -2
+          ],
+          "size": [
+            4.5,
+            2.5,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -2,
+            1.25,
+            0
+          ],
+          "size": [
+            0.5,
+            2.5,
+            4.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            2,
+            1.25,
+            0
+          ],
+          "size": [
+            0.5,
+            2.5,
+            4.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -1.485,
+            1.25,
+            2
+          ],
+          "size": [
+            1.53,
+            2.5,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            1.485,
+            1.25,
+            2
+          ],
+          "size": [
+            1.53,
+            2.5,
+            0.5
+          ]
+        }
+      ],
+      "lod1_bounds_max_y": 11.91,
+      "door_clearance": {
+        "x_min": -0.56,
+        "x_max": 0.56,
+        "z": 2,
+        "height": 2.05,
+        "walkable": true
+      }
+    },
+    "intact": {
+      "scene": "res://assets/models/pairs/c2-defence/watchtower/watchtower_intact.tscn",
+      "glb_lod0": "res://assets/models/pairs/c2-defence/watchtower/watchtower_intact_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/c2-defence/watchtower/watchtower_intact_lod1.glb",
+      "lod1_begin_distance_m": 55,
+      "triangles_lod0": 16938,
+      "triangles_lod1": 2752,
+      "triangle_budget": 18000,
+      "bounds_min": [
+        -2.825,
+        0,
+        -2.988
+      ],
+      "bounds_max": [
+        2.837,
+        13.4,
+        3.232
+      ],
+      "size": [
+        5.66,
+        13.4,
+        6.22
+      ],
+      "height": 13.4,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            2.81,
+            -2
+          ],
+          "size": [
+            4.5,
+            5.62,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -2,
+            2.81,
+            0
+          ],
+          "size": [
+            0.5,
+            5.62,
+            4.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            2,
+            2.81,
+            0
+          ],
+          "size": [
+            0.5,
+            5.62,
+            4.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -1.485,
+            2.81,
+            2
+          ],
+          "size": [
+            1.53,
+            5.62,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            1.485,
+            2.81,
+            2
+          ],
+          "size": [
+            1.53,
+            5.62,
+            0.5
+          ]
+        }
+      ],
+      "lod1_bounds_max_y": 12.67
+    },
+    "damaged": {
+      "scene": "res://assets/models/pairs/c2-defence/watchtower/watchtower_damaged.tscn",
+      "glb_lod0": "res://assets/models/pairs/c2-defence/watchtower/watchtower_damaged_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/c2-defence/watchtower/watchtower_damaged_lod1.glb",
+      "lod1_begin_distance_m": 55,
+      "triangles_lod0": 17956,
+      "triangles_lod1": 2784,
+      "triangle_budget": 18000,
+      "bounds_min": [
+        -2.825,
+        0,
+        -2.988
+      ],
+      "bounds_max": [
+        3.81,
+        13.4,
+        3.36
+      ],
+      "size": [
+        6.63,
+        13.4,
+        6.35
+      ],
+      "height": 13.4,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            2.81,
+            -2
+          ],
+          "size": [
+            4.5,
+            5.62,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -2,
+            2.81,
+            0
+          ],
+          "size": [
+            0.5,
+            5.62,
+            4.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            2,
+            2.81,
+            -0.55
+          ],
+          "size": [
+            0.5,
+            5.62,
+            3.4
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -1.485,
+            2.81,
+            2
+          ],
+          "size": [
+            1.53,
+            5.62,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            1.485,
+            2.81,
+            2
+          ],
+          "size": [
+            1.53,
+            5.62,
+            0.5
+          ]
+        }
+      ],
+      "lod1_bounds_max_y": 12.67,
+      "door_clearance": {
+        "x_min": -0.56,
+        "x_max": 0.56,
+        "z": 2,
+        "height": 2.05,
+        "walkable": true
+      },
+      "roof_breach_center": [
+        1.1,
+        7.720000000000001,
+        0.7
+      ]
+    },
+    "destroyed": {
+      "scene": "res://assets/models/pairs/c2-defence/watchtower/watchtower_destroyed.tscn",
+      "glb_lod0": "res://assets/models/pairs/c2-defence/watchtower/watchtower_destroyed_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/c2-defence/watchtower/watchtower_destroyed_lod1.glb",
+      "lod1_begin_distance_m": 55,
+      "triangles_lod0": 11332,
+      "triangles_lod1": 1560,
+      "triangle_budget": 18000,
+      "bounds_min": [
+        -3.65,
+        0,
+        -2.665
+      ],
+      "bounds_max": [
+        4.617,
+        3.763,
+        3.548
+      ],
+      "size": [
+        8.27,
+        3.76,
+        6.21
+      ],
+      "height": 3.76,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            0.75,
+            0
+          ],
+          "size": [
+            4.5,
+            1.5,
+            4.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            2.9,
+            0.5,
+            -1.5
+          ],
+          "size": [
+            2.6,
+            1,
+            2.8
+          ]
+        }
+      ],
+      "lod1_bounds_max_y": 3.56
+    }
+  }
+}

@@ -1,0 +1,191 @@
+{
+  "asset_id": "barricade_stakes",
+  "name": "Stake palisade barricade",
+  "kind": "defence_barricade",
+  "units": "metres, +Y up",
+  "pair": "C2 Faith & defence - Wave 1 second half",
+  "source_pack": "Medieval Village MegaKit (Prop_Wagon) + custom bevelled geometry",
+  "region_tag": "temperate_village",
+  "material": "one shared white PBR vertex-colour material (roughness 0.8, metallic 0)",
+  "pivot": "ground centre of the 3.0 x 0.6 m footprint",
+  "facing": "+Z (iron bands + streamer face the approach)",
+  "door_direction": "n/a (barricade; blocks along X, walk around ends)",
+  "footprint": {
+    "width": 3,
+    "depth": 0.6,
+    "note": "15-stake palisade along X, ledger rails behind (-Z), foot stones; debris spill in damaged/destroyed"
+  },
+  "lod": "LOD0 full bevelled geometry; LOD1 bevel-free simplified stakes/rails/bands + reduced rubble; gltfpack -noq -kn -km -si 1.0",
+  "states": {
+    "under_construction": {
+      "scene": "res://assets/models/pairs/c2-defence/barricade_stakes/barricade_stakes_under_construction.tscn",
+      "glb_lod0": "res://assets/models/pairs/c2-defence/barricade_stakes/barricade_stakes_under_construction_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/c2-defence/barricade_stakes/barricade_stakes_under_construction_lod1.glb",
+      "lod1_begin_distance_m": 40,
+      "triangles_lod0": 1380,
+      "triangles_lod1": 451,
+      "triangle_budget": 3000,
+      "bounds_min": [
+        -1.533,
+        0,
+        -0.638
+      ],
+      "bounds_max": [
+        1.524,
+        1.564,
+        0.653
+      ],
+      "size": [
+        3.06,
+        1.56,
+        1.29
+      ],
+      "height": 1.56,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            -0.5,
+            0.66,
+            0
+          ],
+          "size": [
+            2.42,
+            1.32,
+            0.5
+          ]
+        }
+      ],
+      "lod1_bounds_max_y": 1.56,
+      "note": "under construction: left half of the palisade set (x -1.45..0.45), right side timber on the ground"
+    },
+    "intact": {
+      "scene": "res://assets/models/pairs/c2-defence/barricade_stakes/barricade_stakes_intact.tscn",
+      "glb_lod0": "res://assets/models/pairs/c2-defence/barricade_stakes/barricade_stakes_intact_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/c2-defence/barricade_stakes/barricade_stakes_intact_lod1.glb",
+      "lod1_begin_distance_m": 40,
+      "triangles_lod0": 1668,
+      "triangles_lod1": 448,
+      "triangle_budget": 3000,
+      "bounds_min": [
+        -1.519,
+        0,
+        -0.508
+      ],
+      "bounds_max": [
+        1.469,
+        1.642,
+        0.486
+      ],
+      "size": [
+        2.99,
+        1.64,
+        0.99
+      ],
+      "height": 1.64,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            0.78,
+            0
+          ],
+          "size": [
+            3,
+            1.56,
+            0.62
+          ]
+        }
+      ],
+      "lod1_bounds_max_y": 1.64,
+      "door_clearance": {
+        "note": "linear palisade blocker; blocks along X"
+      }
+    },
+    "damaged": {
+      "scene": "res://assets/models/pairs/c2-defence/barricade_stakes/barricade_stakes_damaged.tscn",
+      "glb_lod0": "res://assets/models/pairs/c2-defence/barricade_stakes/barricade_stakes_damaged_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/c2-defence/barricade_stakes/barricade_stakes_damaged_lod1.glb",
+      "lod1_begin_distance_m": 40,
+      "triangles_lod0": 1344,
+      "triangles_lod1": 472,
+      "triangle_budget": 3000,
+      "bounds_min": [
+        -1.461,
+        0,
+        -0.523
+      ],
+      "bounds_max": [
+        1.49,
+        1.55,
+        0.545
+      ],
+      "size": [
+        2.95,
+        1.55,
+        1.07
+      ],
+      "height": 1.55,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            0.72,
+            0
+          ],
+          "size": [
+            2.92,
+            1.44,
+            0.62
+          ]
+        }
+      ],
+      "lod1_bounds_max_y": 1.55,
+      "note": "damaged: centre snapped, right-hand stakes leaning outward, left-hand run holds"
+    },
+    "destroyed": {
+      "scene": "res://assets/models/pairs/c2-defence/barricade_stakes/barricade_stakes_destroyed.tscn",
+      "glb_lod0": "res://assets/models/pairs/c2-defence/barricade_stakes/barricade_stakes_destroyed_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/c2-defence/barricade_stakes/barricade_stakes_destroyed_lod1.glb",
+      "lod1_begin_distance_m": 40,
+      "triangles_lod0": 1360,
+      "triangles_lod1": 524,
+      "triangle_budget": 3000,
+      "bounds_min": [
+        -1.674,
+        0,
+        -0.545
+      ],
+      "bounds_max": [
+        1.554,
+        0.56,
+        0.582
+      ],
+      "size": [
+        3.23,
+        0.56,
+        1.13
+      ],
+      "height": 0.56,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            0.17,
+            0
+          ],
+          "size": [
+            2.95,
+            0.34,
+            0.86
+          ]
+        }
+      ],
+      "lod1_bounds_max_y": 0.56,
+      "note": "destroyed: low debris field, top surface <= 0.45 m"
+    }
+  }
+}

@@ -1,0 +1,191 @@
+{
+  "asset_id": "barricade_cheval",
+  "name": "Cheval-de-frise barricade",
+  "kind": "defence_barricade",
+  "units": "metres, +Y up",
+  "pair": "C2 Faith & defence - Wave 1 second half",
+  "source_pack": "Medieval Village MegaKit (Prop_Wagon) + custom bevelled geometry",
+  "region_tag": "temperate_village",
+  "material": "one shared white PBR vertex-colour material (roughness 0.8, metallic 0)",
+  "pivot": "ground centre of the 3.0 x 1.0 m footprint",
+  "facing": "symmetric in Z (crossed sharpened beams form an X in the Y-Z plane; spine runs along X)",
+  "door_direction": "n/a (barricade; blocks along X, walk around ends)",
+  "footprint": {
+    "width": 3,
+    "depth": 1,
+    "note": "6 crossed stake pairs on a central spine at y 0.72, two ground runners at z +-0.41; debris spill in damaged/destroyed"
+  },
+  "lod": "LOD0 full bevelled crossed stakes + rope lashings + stones; LOD1 bevel-free stakes/spine/runners, reduced lashings/rubble; gltfpack -noq -kn -km -si 1.0",
+  "states": {
+    "under_construction": {
+      "scene": "res://assets/models/pairs/c2-defence/barricade_cheval/barricade_cheval_under_construction.tscn",
+      "glb_lod0": "res://assets/models/pairs/c2-defence/barricade_cheval/barricade_cheval_under_construction_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/c2-defence/barricade_cheval/barricade_cheval_under_construction_lod1.glb",
+      "lod1_begin_distance_m": 40,
+      "triangles_lod0": 1208,
+      "triangles_lod1": 443,
+      "triangle_budget": 2500,
+      "bounds_min": [
+        -1.504,
+        0,
+        -0.634
+      ],
+      "bounds_max": [
+        1.569,
+        1.491,
+        0.71
+      ],
+      "size": [
+        3.07,
+        1.49,
+        1.34
+      ],
+      "height": 1.49,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            -0.28,
+            0.64,
+            0
+          ],
+          "size": [
+            2.42,
+            1.28,
+            0.86
+          ]
+        }
+      ],
+      "lod1_bounds_max_y": 1.49,
+      "note": "under construction: left pairs tied to the spine on trestles; right side stakes loose on the ground"
+    },
+    "intact": {
+      "scene": "res://assets/models/pairs/c2-defence/barricade_cheval/barricade_cheval_intact.tscn",
+      "glb_lod0": "res://assets/models/pairs/c2-defence/barricade_cheval/barricade_cheval_intact_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/c2-defence/barricade_cheval/barricade_cheval_intact_lod1.glb",
+      "lod1_begin_distance_m": 40,
+      "triangles_lod0": 1292,
+      "triangles_lod1": 400,
+      "triangle_budget": 2500,
+      "bounds_min": [
+        -1.494,
+        0,
+        -0.672
+      ],
+      "bounds_max": [
+        1.49,
+        1.51,
+        0.66
+      ],
+      "size": [
+        2.98,
+        1.51,
+        1.33
+      ],
+      "height": 1.51,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            0.72,
+            0
+          ],
+          "size": [
+            3,
+            1.44,
+            0.92
+          ]
+        }
+      ],
+      "lod1_bounds_max_y": 1.51,
+      "door_clearance": {
+        "note": "chevaux-de-frise anti-infantry obstacle; blocks along X, depth 1.0 m"
+      }
+    },
+    "damaged": {
+      "scene": "res://assets/models/pairs/c2-defence/barricade_cheval/barricade_cheval_damaged.tscn",
+      "glb_lod0": "res://assets/models/pairs/c2-defence/barricade_cheval/barricade_cheval_damaged_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/c2-defence/barricade_cheval/barricade_cheval_damaged_lod1.glb",
+      "lod1_begin_distance_m": 40,
+      "triangles_lod0": 1204,
+      "triangles_lod1": 460,
+      "triangle_budget": 2500,
+      "bounds_min": [
+        -1.516,
+        0,
+        -0.829
+      ],
+      "bounds_max": [
+        1.569,
+        1.491,
+        0.767
+      ],
+      "size": [
+        3.08,
+        1.49,
+        1.6
+      ],
+      "height": 1.49,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            0.62,
+            0
+          ],
+          "size": [
+            2.95,
+            1.24,
+            0.9
+          ]
+        }
+      ],
+      "lod1_bounds_max_y": 1.49,
+      "note": "damaged: spine snapped at x ~ 0.05, right pairs collapsed, left pairs hold"
+    },
+    "destroyed": {
+      "scene": "res://assets/models/pairs/c2-defence/barricade_cheval/barricade_cheval_destroyed.tscn",
+      "glb_lod0": "res://assets/models/pairs/c2-defence/barricade_cheval/barricade_cheval_destroyed_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/c2-defence/barricade_cheval/barricade_cheval_destroyed_lod1.glb",
+      "lod1_begin_distance_m": 40,
+      "triangles_lod0": 1392,
+      "triangles_lod1": 532,
+      "triangle_budget": 2500,
+      "bounds_min": [
+        -1.618,
+        0,
+        -0.829
+      ],
+      "bounds_max": [
+        1.531,
+        0.554,
+        1.099
+      ],
+      "size": [
+        3.15,
+        0.55,
+        1.93
+      ],
+      "height": 0.55,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            0.18,
+            0
+          ],
+          "size": [
+            2.95,
+            0.36,
+            0.98
+          ]
+        }
+      ],
+      "lod1_bounds_max_y": 0.55,
+      "note": "destroyed: low debris field, top surface <= 0.48 m"
+    }
+  }
+}
