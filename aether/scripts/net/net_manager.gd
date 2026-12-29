@@ -5,6 +5,7 @@ extends Node
 ## Tactical Overlord routing and run results. Solo play is "host with no peer".
 
 const PORT: int = 7777
+const MAX_PLAYERS: int = 5
 const MOTION_INTERVAL_S: float = 0.05
 const OVERLORD_CHECK_S: float = 0.25
 const TURRET_PICK_RADIUS_M: float = 60.0
@@ -15,6 +16,8 @@ var _companion_tier: int = 1
 var _heroes: Dictionary = {}
 var _cosmetics: Dictionary = {}
 var _hero_picks: Dictionary = {}
+var _peer_tokens: Dictionary = {}
+var _saved_leavers: Dictionary = {}
 var _mutators: Array[int] = []
 var _phase: int = GameTypes.GamePhase.LOBBY_DANGER_ROOM
 var _overlords: Dictionary = {}
@@ -78,8 +81,11 @@ func _exit_tree() -> void:
 # --- Transport -----------------------------------------------------------------------------------
 
 func ensure_solo_host() -> void:
+	_profile.ensure_player_token()
 	if _heroes.is_empty():
-		_spawn_hero(get_local_peer_id())
+		var local_id: int = get_local_peer_id()
+		_peer_tokens[local_id] = _profile.ensure_player_token()
+		_spawn_hero(local_id)
 
 
 func host_game(port: int = PORT, max_players: int = 5) -> void:
@@ -122,20 +128,18 @@ func get_profile_store() -> ProfileStore:
 
 
 func _on_peer_connected(peer_id: int) -> void:
-	_spawn_hero(peer_id)
-	_rpc_hero_pick.rpc_id(peer_id, get_hero_pick(get_local_peer_id()))
-	NetProtocol.set_cosmetic_preset.rpc_id(peer_id, _profile.active_cosmetic)
 	if is_host():
+		if _phase == GameTypes.GamePhase.LOBBY_DANGER_ROOM:
+			_spawn_hero(peer_id)
+		_rpc_hero_pick.rpc_id(peer_id, get_hero_pick(get_local_peer_id()))
+		NetProtocol.set_cosmetic_preset.rpc_id(peer_id, _profile.active_cosmetic)
 		_rpc_catch_up.rpc_id(peer_id, _aether, _companion_tier, _launched_seed, _mutators)
+	else:
+		_spawn_hero(peer_id)
 
 
 func _on_peer_disconnected(peer_id: int) -> void:
-	var hero: Node = get_hero(peer_id)
-	if hero != null:
-		hero.queue_free()
-	_heroes.erase(peer_id)
-	_hero_picks.erase(peer_id)
-	_overlords.erase(peer_id)
+	handle_peer_leave(peer_id)
 
 
 func _on_connected_to_server() -> void:
@@ -146,12 +150,214 @@ func _on_connected_to_server() -> void:
 	_spawn_hero(multiplayer.get_unique_id())
 	for id: int in multiplayer.get_peers():
 		_spawn_hero(id)
+	_rpc_register_token.rpc_id(1, _profile.ensure_player_token(), get_hero_pick(get_local_peer_id()))
 
 
 func _on_server_disconnected() -> void:
-	GameEvents.chaos_ticker_logged.emit("Lost the host. Returning to the hangar.")
+	GameEvents.chaos_ticker_logged.emit("Host left the session. Run ended.")
+	if _phase != GameTypes.GamePhase.LOBBY_DANGER_ROOM:
+		GameEvents.run_completed.emit(false, {"reason": "host_disconnected"})
 	multiplayer.multiplayer_peer = OfflineMultiplayerPeer.new()
 	get_tree().reload_current_scene.call_deferred()
+
+
+# --- Pass 11 Co-op: Token Leave, Rejoin, Sub-in & Post-Village-Fall Rules ------------------------
+
+@rpc("any_peer", "call_remote", "reliable")
+func _rpc_register_token(token: String, preferred_hero: int = -1) -> void:
+	if not is_host():
+		return
+	var peer_id: int = multiplayer.get_remote_sender_id()
+	var res: Dictionary = register_peer_token(peer_id, token, preferred_hero)
+	if not bool(res.get("accepted", false)):
+		_rpc_join_rejected.rpc_id(peer_id, str(res.get("reason", "rejected")))
+		if is_networked():
+			(multiplayer.multiplayer_peer as ENetMultiplayerPeer).disconnect_peer(peer_id)
+
+
+@rpc("authority", "call_remote", "reliable")
+func _rpc_join_rejected(reason: String) -> void:
+	GameEvents.chaos_ticker_logged.emit("Could not join run: %s" % reason)
+
+
+## Host-authoritative leave handler: saves hero, Mark level, position & augments against token.
+## Leaving while downed counts as a death.
+func handle_peer_leave(peer_id: int) -> Dictionary:
+	var hero: Node3D = get_hero(peer_id)
+	var token: String = str(_peer_tokens.get(peer_id, ""))
+	var saved: Dictionary = {}
+	if is_host() and hero != null and not token.is_empty() and _phase != GameTypes.GamePhase.LOBBY_DANGER_ROOM:
+		var was_downed: bool = int(hero.call("get_movement_state")) == GameTypes.MovementState.DOWNED
+		if was_downed:
+			var director: RunDirector = get_tree().get_first_node_in_group("run_director") as RunDirector
+			if director != null:
+				director.report_hero_death(peer_id)
+		var was_eliminated: bool = bool(hero.call("is_eliminated"))
+		var dead_after_fall: bool = was_eliminated or (was_downed and _phase == GameTypes.GamePhase.DESPERATE_LAST_STAND)
+		var augs: Array[int] = []
+		if hero.has_method("get_augments"):
+			augs = (hero.call("get_augments") as Array[int]).duplicate()
+		saved = {
+			"hero_pick": get_hero_pick(peer_id),
+			"origin_tier": int(hero.call("get_origin_tier")),
+			"position": hero.global_position,
+			"hp": float(hero.call("get_hp")) if hero.has_method("get_hp") else 100.0,
+			"augments": augs,
+			"dead_after_fall": dead_after_fall,
+			"slot_taken": false,
+		}
+		_saved_leavers[token] = saved
+		Fx.ticker("%s disconnected. Their hero and gear are saved for rejoin." % get_display_name(peer_id))
+	if hero != null:
+		if hero.get_parent() != null:
+			hero.get_parent().remove_child(hero)
+		hero.queue_free()
+	_heroes.erase(peer_id)
+	_hero_picks.erase(peer_id)
+	_peer_tokens.erase(peer_id)
+	_overlords.erase(peer_id)
+	return saved
+
+
+## Host-authoritative join/rejoin/sub-in handler. Returns {accepted, mode, hero_pick, origin_tier, reason, dead}.
+func register_peer_token(peer_id: int, token: String, preferred_hero: int = -1) -> Dictionary:
+	if not is_host():
+		return {"accepted": false, "reason": "not_host"}
+	if _heroes.has(peer_id) and str(_peer_tokens.get(peer_id, "")) == token:
+		return {"accepted": true, "mode": "already_joined", "hero_pick": get_hero_pick(peer_id), "origin_tier": int(get_hero(peer_id).call("get_origin_tier"))}
+	var active_count: int = _heroes.size() - (1 if _heroes.has(peer_id) else 0)
+	if active_count >= MAX_PLAYERS:
+		return {"accepted": false, "reason": "room_full"}
+	var village_fallen: bool = _phase == GameTypes.GamePhase.DESPERATE_LAST_STAND
+
+	# 1. Returning leaver with matching token
+	if _saved_leavers.has(token):
+		var saved: Dictionary = _saved_leavers[token] as Dictionary
+		var slot_taken: bool = bool(saved.get("slot_taken", false))
+		var stay_dead: bool = village_fallen and bool(saved.get("dead_after_fall", false))
+		if not slot_taken:
+			var pick: int = int(saved.get("hero_pick", 0))
+			var tier: int = int(saved.get("origin_tier", 0))
+			var pos: Vector3 = saved.get("position", Vector3(5, 0.5, 3)) as Vector3
+			var hp: float = float(saved.get("hp", 100.0))
+			var augs: Array = saved.get("augments", []) as Array
+			_saved_leavers.erase(token)
+			_peer_tokens[peer_id] = token
+			_hero_picks[peer_id] = pick
+			_spawn_or_replace_hero(peer_id)
+			var h: Node3D = get_hero(peer_id)
+			if h != null:
+				h.call("set_origin_tier", tier)
+				h.global_position = pos
+				h.reset_physics_interpolation()
+				if h.has_method("debug_set_hp") and hp > 0.0:
+					h.call("debug_set_hp", hp)
+				for a: Variant in augs:
+					h.call("grant_augment", int(a))
+				if stay_dead:
+					if h.has_method("vanish"):
+						h.call("vanish")
+					if h.has_method("get_mortal_respawn"):
+						var mr: Node = h.call("get_mortal_respawn") as Node
+						if mr != null:
+							mr.set("_eliminated", true)
+					enter_overlord_mode(peer_id)
+			_rpc_apply_join_state.rpc(peer_id, pick, tier, pos, stay_dead)
+			return {"accepted": true, "mode": "rejoin_restored", "hero_pick": pick, "origin_tier": tier, "position": pos, "dead": stay_dead}
+		# Place was taken: treat as new player sub-in if village still stands.
+		_saved_leavers.erase(token)
+
+	# 2. New player sub-in (blocked after home village falls!)
+	if village_fallen:
+		return {"accepted": false, "reason": "village_fallen"}
+	var chosen_pick: int = pick_available_hero(preferred_hero)
+	var avg_tier: int = get_team_average_tier()
+	# If this sub-in takes a leaver's hero or fills a reserved slot, mark that leaver's place taken.
+	for ltok: String in _saved_leavers.keys():
+		var rec: Dictionary = _saved_leavers[ltok] as Dictionary
+		if not bool(rec.get("slot_taken", false)):
+			var took_hero: bool = int(rec.get("hero_pick", -1)) == chosen_pick
+			var slots_full: bool = active_count + 1 + _count_open_leavers() > MAX_PLAYERS
+			if took_hero or slots_full:
+				rec["slot_taken"] = true
+				_saved_leavers[ltok] = rec
+				break
+	_peer_tokens[peer_id] = token
+	_hero_picks[peer_id] = chosen_pick
+	_spawn_or_replace_hero(peer_id)
+	var sub_hero: Node3D = get_hero(peer_id)
+	var spawn_pos: Vector3 = Vector3(5.0, 0.5, 3.0)
+	var director: RunDirector = get_tree().get_first_node_in_group("run_director") as RunDirector
+	if director != null:
+		spawn_pos = director.get_nearest_respawn_point(Vector3.ZERO)
+	if sub_hero != null:
+		sub_hero.call("set_origin_tier", avg_tier)
+		sub_hero.global_position = spawn_pos
+		sub_hero.reset_physics_interpolation()
+	_rpc_apply_join_state.rpc(peer_id, chosen_pick, avg_tier, spawn_pos, false)
+	return {"accepted": true, "mode": "sub_in", "hero_pick": chosen_pick, "origin_tier": avg_tier, "position": spawn_pos, "dead": false}
+
+
+@rpc("authority", "call_remote", "reliable")
+func _rpc_apply_join_state(peer_id: int, hero_pick: int, origin_tier: int, pos: Vector3, dead: bool) -> void:
+	_hero_picks[peer_id] = hero_pick
+	_spawn_or_replace_hero(peer_id)
+	var h: Node3D = get_hero(peer_id)
+	if h != null:
+		h.call("set_origin_tier", origin_tier)
+		h.global_position = pos
+		h.reset_physics_interpolation()
+		if dead and h.has_method("vanish"):
+			h.call("vanish")
+
+
+func _spawn_or_replace_hero(peer_id: int) -> void:
+	var old: Node3D = get_hero(peer_id)
+	if old != null and old.is_inside_tree():
+		old.get_parent().remove_child(old)
+		old.queue_free()
+	_heroes.erase(peer_id)
+	_spawn_hero(peer_id)
+
+
+func pick_available_hero(preferred: int = -1) -> int:
+	var used: Dictionary = {}
+	for id: int in _heroes.keys():
+		if is_instance_valid(_heroes[id]):
+			used[get_hero_pick(id)] = true
+	if preferred >= 0 and preferred < Roster.hero_count() and Roster.is_hero_ready(preferred) and not used.has(preferred):
+		return preferred
+	for i: int in Roster.hero_count():
+		if Roster.is_hero_ready(i) and not used.has(i):
+			return i
+	return clampi(preferred if preferred >= 0 else 0, 0, Roster.hero_count() - 1)
+
+
+func get_team_average_tier() -> int:
+	var total: int = 0
+	var count: int = 0
+	for id: int in _heroes.keys():
+		var h: Node3D = get_hero(id)
+		if h != null and h.has_method("get_origin_tier"):
+			total += int(h.call("get_origin_tier"))
+			count += 1
+	return int(round(float(total) / float(maxi(1, count)))) if count > 0 else 0
+
+
+func _count_open_leavers() -> int:
+	var n: int = 0
+	for rec: Variant in _saved_leavers.values():
+		if rec is Dictionary and not bool((rec as Dictionary).get("slot_taken", false)):
+			n += 1
+	return n
+
+
+func get_saved_leaver(token: String) -> Dictionary:
+	return (_saved_leavers.get(token, {}) as Dictionary).duplicate(true)
+
+
+func clear_saved_leavers() -> void:
+	_saved_leavers.clear()
 
 
 @rpc("authority", "call_remote", "reliable")

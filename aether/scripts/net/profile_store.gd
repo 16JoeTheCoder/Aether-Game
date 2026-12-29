@@ -11,6 +11,7 @@ var unlocked_cosmetics: Array[int] = [0]
 var active_cosmetic: int = 0
 var active_hero: int = 0
 var unlocked_heroes: Array[int] = [0]
+var player_token: String = ""
 var lifetime_stats: Dictionary = {}
 var black_box_reel: Array[Dictionary] = []
 var last_wall_of_shame: Dictionary = {}
@@ -27,6 +28,7 @@ func reset_for_tests() -> void:
 	active_cosmetic = 0
 	active_hero = 0
 	unlocked_heroes = [0]
+	player_token = ""
 	lifetime_stats = {}
 	black_box_reel = []
 	last_wall_of_shame = {}
@@ -52,6 +54,7 @@ func load_profile() -> void:
 	for id: Variant in d.get("unlocked_heroes", []):
 		if not unlocked_heroes.has(int(id)):
 			unlocked_heroes.append(int(id))
+	player_token = str(d.get("player_token", ""))
 	lifetime_stats = d.get("lifetime_stats", {})
 	for item: Variant in d.get("black_box_reel", []):
 		if item is Dictionary:
@@ -74,6 +77,7 @@ func save() -> void:
 		"active_cosmetic": active_cosmetic,
 		"active_hero": active_hero,
 		"unlocked_heroes": unlocked_heroes,
+		"player_token": player_token,
 		"lifetime_stats": lifetime_stats,
 		"black_box_reel": black_box_reel,
 		"last_wall_of_shame": last_wall_of_shame,
@@ -150,3 +154,14 @@ func set_last_telemetry_trace(trace: Dictionary) -> void:
 
 func get_last_telemetry_trace() -> Dictionary:
 	return last_telemetry_trace
+
+
+## Persistent per-PC token used in Pass 11 co-op to restore a leaver's hero, Mark level & position on rejoin.
+func ensure_player_token() -> String:
+	if not player_token.is_empty():
+		return player_token
+	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
+	rng.randomize()
+	player_token = "tok_%x_%x_%x" % [int(Time.get_unix_time_from_system()), rng.randi(), rng.randi()]
+	save()
+	return player_token

@@ -219,6 +219,7 @@ func _run() -> void:
 	await _check_pass_9_optional_bosses()
 	await _check_pass_10_combo_and_speed()
 	await _check_pass_10_heroes_4_5_6()
+	await _check_pass_11_coop()
 	await _check_power_core()
 	_companion.process_mode = Node.PROCESS_MODE_DISABLED
 	await _check_petrel_kit()
@@ -852,6 +853,87 @@ func _check_pass_10_heroes_4_5_6() -> void:
 
 	await _use_hero(0)
 	_verdict("30", "Pass 10: Heroes 4-6 (Ringwright, Rootcaller, Hexhand)", "ring_sh=%.0f step=%.1fm rocks=%d walls=%d hex_vy=%.1f" % [r_shield, r_step_m, rocks, walls, hex_vy])
+
+
+func _check_pass_11_coop() -> void:
+	var tok: String = _net.get_profile_store().ensure_player_token()
+	_want(not tok.is_empty(), "ensure_player_token returned empty string")
+
+	var host: PetrelHero = await _use_hero(0, GameTypes.OriginTier.OMEGA_SUIT)
+	var old_phase: int = int(_net.get("_phase"))
+	var old_stab: float = _director.get_stability()
+	var old_sandbox: bool = bool(_director.get("_sandbox"))
+	_director.set_sandbox(false)
+	_director.set_stability(100.0)
+	_net.set("_phase", GameTypes.GamePhase.ACTIVE_RUN)
+	host.set_origin_tier(2)
+	_net.clear_saved_leavers()
+
+	# 2. Remote sub-in joins with preferred hero 1 (Tempest), matches host's tier 2.
+	var r1: Dictionary = _net.register_peer_token(201, "tok_p2", 1)
+	_want(bool(r1.get("accepted", false)), "p2 sub_in rejected: %s" % str(r1))
+	_want(str(r1.get("mode", "")) == "sub_in", "p2 mode '%s' != 'sub_in'" % str(r1.get("mode", "")))
+	_want(int(r1.get("hero_pick", -1)) == 1, "p2 hero_pick %d != 1" % int(r1.get("hero_pick", -1)))
+	_want(int(r1.get("origin_tier", -1)) == 2, "p2 origin_tier %d != 2" % int(r1.get("origin_tier", -1)))
+
+	# 3. Move p2 hero and leave.
+	var h201: PetrelHero = _net.get_hero(201)
+	if _want(h201 != null, "peer 201 hero missing"):
+		h201.global_position = Vector3(42.0, 2.0, -18.0)
+		h201.set_origin_tier(2)
+	_net.handle_peer_leave(201)
+	var saved: Dictionary = _net.get_saved_leaver("tok_p2")
+	_want(int(saved.get("hero_pick", -1)) == 1, "saved hero_pick %d != 1" % int(saved.get("hero_pick", -1)))
+	_want(int(saved.get("origin_tier", -1)) == 2, "saved origin_tier %d != 2" % int(saved.get("origin_tier", -1)))
+	var saved_pos: Vector3 = saved.get("position", Vector3.ZERO)
+	_want(saved_pos.distance_to(Vector3(42.0, 2.0, -18.0)) < 1.0, "saved pos %s not near (42,2,-18)" % str(saved_pos))
+
+	# 4. Rejoin restores hero, tier, and position.
+	var r2: Dictionary = _net.register_peer_token(202, "tok_p2", 1)
+	_want(str(r2.get("mode", "")) == "rejoin_restored", "rejoin mode '%s' != 'rejoin_restored'" % str(r2.get("mode", "")))
+	_want(int(r2.get("hero_pick", -1)) == 1 and int(r2.get("origin_tier", -1)) == 2, "rejoin hero/tier mismatch: %s" % str(r2))
+	var h202: PetrelHero = _net.get_hero(202)
+	_want(h202 != null and h202.global_position.distance_to(Vector3(42.0, 2.0, -18.0)) < 1.5, "restored hero position mismatch")
+
+	# 5. Leaving while DOWNED counts as a death and drops stability.
+	if h202 != null:
+		h202.set_state(GameTypes.MovementState.DOWNED)
+	var stab_before_down_leave: float = _director.get_stability()
+	_director.set("_last_death_cost_s", -1000.0)
+	_net.handle_peer_leave(202)
+	_want(_director.get_stability() < stab_before_down_leave, "leaving while DOWNED did not reduce stability (%.1f -> %.1f)" % [stab_before_down_leave, _director.get_stability()])
+
+	# 6. Sub-in takes leaver's hero 1; leaver rejoins on a different unused hero.
+	var r3: Dictionary = _net.register_peer_token(203, "tok_p3", 1)
+	_want(bool(r3.get("accepted", false)) and int(r3.get("hero_pick", -1)) == 1, "p3 did not take hero 1: %s" % str(r3))
+	_want(bool(_net.get_saved_leaver("tok_p2").get("slot_taken", false)), "tok_p2 slot_taken not true after sub-in")
+	var r4: Dictionary = _net.register_peer_token(204, "tok_p2", 1)
+	var p4_pick: int = int(r4.get("hero_pick", -1))
+	_want(str(r4.get("mode", "")) == "sub_in" and p4_pick != 0 and p4_pick != 1, "p4 rejoin after slot_taken got %s" % str(r4))
+
+	# 7. Post-village-fall rules (DESPERATE_LAST_STAND).
+	_net.set("_phase", GameTypes.GamePhase.DESPERATE_LAST_STAND)
+	var h204: PetrelHero = _net.get_hero(204)
+	if h204 != null:
+		h204.set_state(GameTypes.MovementState.DOWNED)
+	_net.handle_peer_leave(204)
+	_want(bool(_net.get_saved_leaver("tok_p2").get("dead_after_fall", false)), "tok_p2 dead_after_fall not true")
+	var r9: Dictionary = _net.register_peer_token(209, "tok_p9", 2)
+	_want(not bool(r9.get("accepted", true)) and str(r9.get("reason", "")) == "village_fallen", "new join after village fall not rejected: %s" % str(r9))
+	var r5: Dictionary = _net.register_peer_token(205, "tok_p2", 2)
+	_want(bool(r5.get("dead", false)) and _net.is_peer_overlord(205), "dead leaver rejoin not put into overlord: %s" % str(r5))
+
+	# 8. Cleanup synthetic peers & restore state.
+	_net.handle_peer_leave(203)
+	_net.handle_peer_leave(205)
+	NetProtocol.set_overlord_mode.rpc(205, false)
+	_seen["overlord"] = 0
+	_net.clear_saved_leavers()
+	_net.set("_phase", old_phase)
+	_director.set_stability(old_stab)
+	_director.set_sandbox(old_sandbox)
+	await _use_hero(0, GameTypes.OriginTier.OMEGA_SUIT)
+	_verdict("31", "Pass 11: co-op token, leave/rejoin, sub-in & post-fall rules", "p4_pick=%d rej=village_fallen overlord=true" % p4_pick)
 
 
 func _check_power_core() -> void:

@@ -25,3 +25,7 @@
 - Added `ringwright_hero/combat/animator/kit/scene`, `rootcaller_hero/combat/animator/kit/scene`, `hexhand_hero/combat/animator/kit/scene`.
 - Upgraded `hero_pose_bank.gd`, `hero_rig_animator.gd`, `hero_combat.gd`, `tempest_combat.gd`, `skein_combat.gd`, `petrel_controller.gd`, `enemy_base.gd`, `roster.gd`, `identity.gd`, `lobby_controller.gd`, `game_config.json`.
 - Fixed Pass 9 `HeroCombat.assist_aim` camera-ray parallax so close-range repulsor shots always stay dead-center on target.
+
+## Pass 11 (Co-op Leave, Rejoin & Sub-in) — In Verification
+- Updated `aether/scripts/net/profile_store.gd` with persistent `player_token` & `ensure_player_token()`.
+- Updated `aether/scripts/net/net_manager.gd` with `_rpc_register_token`, `handle_peer_leave`, `register_peer_token`, `pick_available_hero`, `get_team_average_tier`, post-village-fall rejoin/rejection rules, and clean host-disconnect run end.
