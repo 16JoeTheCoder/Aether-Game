@@ -1,0 +1,19 @@
+{
+  "id": "airfield_windsock",
+  "size_m": [
+    1.92,
+    4.19,
+    1.25
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 2016,
+  "tris_lod1": 816,
+  "wave": 2,
+  "lane": "W2-G",
+  "theme": "airfield",
+  "tags": [
+    "airfield"
+  ],
+  "aether_use": "Tall striped windsock on a stone-ballasted timber pole marking the airfield landing approach."
+}

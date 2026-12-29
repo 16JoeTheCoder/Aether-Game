@@ -1,0 +1,20 @@
+{
+  "id": "giant_bramble",
+  "size_m": [
+    2.46,
+    2.31,
+    2.37
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 2428,
+  "tris_lod1": 1168,
+  "wave": 2,
+  "lane": "W2-L",
+  "theme": "wild",
+  "tags": [
+    "super_nature",
+    "wild"
+  ],
+  "aether_use": "Two-and-a-half-metre tangled wild bramble bush with chunky conical thorns, web-red berries and a snapped cane."
+}

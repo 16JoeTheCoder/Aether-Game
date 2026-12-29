@@ -1,0 +1,20 @@
+{
+  "id": "plane_cargo_straps",
+  "size_m": [
+    1.12,
+    0.36,
+    1.17
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 1488,
+  "tris_lod1": 668,
+  "wave": 2,
+  "lane": "W2-J",
+  "theme": "airfield",
+  "tags": [
+    "plane_kit",
+    "airfield"
+  ],
+  "aether_use": "Low floor tie-down kit with planks, brass anchor rings, crossed buckled straps, rope coil and wooden chocks."
+}

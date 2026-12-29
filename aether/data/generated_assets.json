@@ -2,7 +2,7 @@
  "schema": 1,
  "source": "open-world analog valley waves 1-3 + Aether super-waves procedural",
  "license": "own procedural meshes, no third-party geometry",
- "count": 313,
+ "count": 382,
  "assets": [
   {
    "id": "awning_stall",
@@ -7185,6 +7185,1704 @@
    "lod1": "res://assets/models/generated/lair_mech/trophy_mech_core/trophy_mech_core_lod1.glb",
    "wave": 1,
    "lane": "W1-N"
+  },
+  {
+   "id": "airfield_fuel_drums",
+   "size_m": [
+    1.83,
+    1.42,
+    1.17
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2584,
+   "tris_lod1": 1026,
+   "tags": [
+    "airfield"
+   ],
+   "theme": "airfield",
+   "folder": "airfield_a",
+   "aether_use": "Three riveted fuel drums on a timber pallet with a brass hand pump, hose, drip tray and rope tie.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/airfield_a/airfield_fuel_drums/airfield_fuel_drums_lod0.glb",
+   "lod1": "res://assets/models/generated/airfield_a/airfield_fuel_drums/airfield_fuel_drums_lod1.glb",
+   "wave": 2,
+   "lane": "W2-G"
+  },
+  {
+   "id": "airfield_windsock",
+   "size_m": [
+    1.92,
+    4.19,
+    1.25
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2016,
+   "tris_lod1": 816,
+   "tags": [
+    "airfield"
+   ],
+   "theme": "airfield",
+   "folder": "airfield_a",
+   "aether_use": "Tall striped windsock on a stone-ballasted timber pole marking the airfield landing approach.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/airfield_a/airfield_windsock/airfield_windsock_lod0.glb",
+   "lod1": "res://assets/models/generated/airfield_a/airfield_windsock/airfield_windsock_lod1.glb",
+   "wave": 2,
+   "lane": "W2-G"
+  },
+  {
+   "id": "runway_edge_light",
+   "size_m": [
+    0.42,
+    0.7,
+    0.42
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 912,
+   "tris_lod1": 464,
+   "emissive_slot": true,
+   "tags": [
+    "airfield"
+   ],
+   "theme": "airfield",
+   "folder": "airfield_a",
+   "aether_use": "Squat riveted runway edge marker light with a caged amber lens and orange base ring.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/airfield_a/runway_edge_light/runway_edge_light_lod0.glb",
+   "lod1": "res://assets/models/generated/airfield_a/runway_edge_light/runway_edge_light_lod1.glb",
+   "wave": 2,
+   "lane": "W2-G"
+  },
+  {
+   "id": "runway_strip_marker",
+   "size_m": [
+    4,
+    0.06,
+    0.8
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 1360,
+   "tris_lod1": 720,
+   "tags": [
+    "airfield"
+   ],
+   "theme": "airfield",
+   "folder": "airfield_a",
+   "aether_use": "Flat four-metre painted runway strip marker with chevron pictograms and dashed centre line.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/airfield_a/runway_strip_marker/runway_strip_marker_lod0.glb",
+   "lod1": "res://assets/models/generated/airfield_a/runway_strip_marker/runway_strip_marker_lod1.glb",
+   "wave": 2,
+   "lane": "W2-G"
+  },
+  {
+   "id": "airfield_control_tower",
+   "size_m": [
+    2.97,
+    6.53,
+    2.97
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 3430,
+   "tris_lod1": 1216,
+   "tags": [
+    "airfield"
+   ],
+   "theme": "airfield",
+   "folder": "airfield_b",
+   "aether_use": "Timber airfield control tower with braced legs, side ladder, open lantern room and pennant mast.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/airfield_b/airfield_control_tower/airfield_control_tower_lod0.glb",
+   "lod1": "res://assets/models/generated/airfield_b/airfield_control_tower/airfield_control_tower_lod1.glb",
+   "wave": 2,
+   "lane": "W2-H"
+  },
+  {
+   "id": "airfield_hangar_frame",
+   "size_m": [
+    5.98,
+    4.26,
+    3.2
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 3240,
+   "tris_lod1": 1692,
+   "tags": [
+    "airfield"
+   ],
+   "theme": "airfield",
+   "folder": "airfield_b",
+   "aether_use": "Open six-metre timber-and-iron hangar portal frame skeleton with brass joints and guy stakes.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/airfield_b/airfield_hangar_frame/airfield_hangar_frame_lod0.glb",
+   "lod1": "res://assets/models/generated/airfield_b/airfield_hangar_frame/airfield_hangar_frame_lod1.glb",
+   "wave": 2,
+   "lane": "W2-H"
+  },
+  {
+   "id": "airfield_repair_crane",
+   "size_m": [
+    3.52,
+    4.5,
+    2.2
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2700,
+   "tris_lod1": 1340,
+   "tags": [
+    "airfield"
+   ],
+   "theme": "airfield",
+   "folder": "airfield_b",
+   "aether_use": "Timber and iron jib crane on sleeper skids with hand winch, pulley, hanging chain hook and counterweight.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/airfield_b/airfield_repair_crane/airfield_repair_crane_lod0.glb",
+   "lod1": "res://assets/models/generated/airfield_b/airfield_repair_crane/airfield_repair_crane_lod1.glb",
+   "wave": 2,
+   "lane": "W2-H"
+  },
+  {
+   "id": "airfield_tool_cart",
+   "size_m": [
+    1.72,
+    1.44,
+    1.03
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 1846,
+   "tris_lod1": 796,
+   "tags": [
+    "airfield"
+   ],
+   "theme": "airfield",
+   "folder": "airfield_b",
+   "aether_use": "Two-wheel timber tool cart loaded with a toolbox, wrench, hammer, oil can and rags.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/airfield_b/airfield_tool_cart/airfield_tool_cart_lod0.glb",
+   "lod1": "res://assets/models/generated/airfield_b/airfield_tool_cart/airfield_tool_cart_lod1.glb",
+   "wave": 2,
+   "lane": "W2-H"
+  },
+  {
+   "id": "break_barrel_broken",
+   "size_m": [
+    0.98,
+    0.53,
+    0.97
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 1156,
+   "tris_lod1": 652,
+   "break_pair": "break_barrel_intact",
+   "tags": [
+    "breakable",
+    "break_pair",
+    "barrel"
+   ],
+   "theme": "village",
+   "folder": "breakables_pairs",
+   "aether_use": "Smashed lower half of the village barrel with its popped hoop, loose staves and torn lid half.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/breakables_pairs/break_barrel_broken/break_barrel_broken_lod0.glb",
+   "lod1": "res://assets/models/generated/breakables_pairs/break_barrel_broken/break_barrel_broken_lod1.glb",
+   "wave": 2,
+   "lane": "W2-M"
+  },
+  {
+   "id": "break_barrel_intact",
+   "size_m": [
+    0.98,
+    1.1,
+    0.98
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 1412,
+   "tris_lod1": 600,
+   "break_pair": "break_barrel_broken",
+   "tags": [
+    "breakable",
+    "break_pair",
+    "barrel"
+   ],
+   "theme": "village",
+   "folder": "breakables_pairs",
+   "aether_use": "Intact coopered village barrel that breaks into break_barrel_broken when smashed.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/breakables_pairs/break_barrel_intact/break_barrel_intact_lod0.glb",
+   "lod1": "res://assets/models/generated/breakables_pairs/break_barrel_intact/break_barrel_intact_lod1.glb",
+   "wave": 2,
+   "lane": "W2-M"
+  },
+  {
+   "id": "break_crate_broken",
+   "size_m": [
+    1.07,
+    0.54,
+    1.05
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 1020,
+   "tris_lod1": 536,
+   "break_pair": "break_crate_intact",
+   "tags": [
+    "breakable",
+    "break_pair",
+    "crate"
+   ],
+   "theme": "village",
+   "folder": "breakables_pairs",
+   "aether_use": "Shattered crate remains with two broken panels, a split lid and scattered jagged slats.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/breakables_pairs/break_crate_broken/break_crate_broken_lod0.glb",
+   "lod1": "res://assets/models/generated/breakables_pairs/break_crate_broken/break_crate_broken_lod1.glb",
+   "wave": 2,
+   "lane": "W2-M"
+  },
+  {
+   "id": "break_crate_intact",
+   "size_m": [
+    1.06,
+    1.02,
+    1.08
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 1540,
+   "tris_lod1": 682,
+   "break_pair": "break_crate_broken",
+   "tags": [
+    "breakable",
+    "break_pair",
+    "crate"
+   ],
+   "theme": "village",
+   "folder": "breakables_pairs",
+   "aether_use": "Intact plank supply crate with rope tie and cog-and-arrow stencil that swaps to break_crate_broken.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/breakables_pairs/break_crate_intact/break_crate_intact_lod0.glb",
+   "lod1": "res://assets/models/generated/breakables_pairs/break_crate_intact/break_crate_intact_lod1.glb",
+   "wave": 2,
+   "lane": "W2-M"
+  },
+  {
+   "id": "break_pot_broken",
+   "size_m": [
+    0.88,
+    0.34,
+    0.89
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 736,
+   "tris_lod1": 304,
+   "break_pair": "break_pot_intact",
+   "tags": [
+    "breakable",
+    "break_pair",
+    "pot"
+   ],
+   "theme": "village",
+   "folder": "breakables_pairs",
+   "aether_use": "Broken clay pot remains: base ring, curved painted shards spread outward and spilled seed lumps.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/breakables_pairs/break_pot_broken/break_pot_broken_lod0.glb",
+   "lod1": "res://assets/models/generated/breakables_pairs/break_pot_broken/break_pot_broken_lod1.glb",
+   "wave": 2,
+   "lane": "W2-M"
+  },
+  {
+   "id": "break_pot_intact",
+   "size_m": [
+    0.8,
+    0.8,
+    0.7
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 998,
+   "tris_lod1": 466,
+   "break_pair": "break_pot_broken",
+   "tags": [
+    "breakable",
+    "break_pair",
+    "pot"
+   ],
+   "theme": "village",
+   "folder": "breakables_pairs",
+   "aether_use": "Intact painted clay storage pot with ear handles and a chipped rim that swaps to break_pot_broken.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/breakables_pairs/break_pot_intact/break_pot_intact_lod0.glb",
+   "lod1": "res://assets/models/generated/breakables_pairs/break_pot_intact/break_pot_intact_lod1.glb",
+   "wave": 2,
+   "lane": "W2-M"
+  },
+  {
+   "id": "break_sign_broken",
+   "size_m": [
+    1.37,
+    1.07,
+    0.82
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 1192,
+   "tris_lod1": 704,
+   "break_pair": "break_sign_intact",
+   "tags": [
+    "breakable",
+    "break_pair",
+    "sign"
+   ],
+   "theme": "village",
+   "folder": "breakables_pairs",
+   "aether_use": "Broken village sign: snapped post stub, the mug sign board split in two and a fallen bracket arm.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/breakables_pairs/break_sign_broken/break_sign_broken_lod0.glb",
+   "lod1": "res://assets/models/generated/breakables_pairs/break_sign_broken/break_sign_broken_lod1.glb",
+   "wave": 2,
+   "lane": "W2-M"
+  },
+  {
+   "id": "break_sign_intact",
+   "size_m": [
+    1.43,
+    2,
+    0.49
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 1236,
+   "tris_lod1": 712,
+   "break_pair": "break_sign_broken",
+   "tags": [
+    "breakable",
+    "break_pair",
+    "sign"
+   ],
+   "theme": "village",
+   "folder": "breakables_pairs",
+   "aether_use": "Intact village hanging sign on a stone-wedged post with a mug pictogram and small orange pennant.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/breakables_pairs/break_sign_intact/break_sign_intact_lod0.glb",
+   "lod1": "res://assets/models/generated/breakables_pairs/break_sign_intact/break_sign_intact_lod1.glb",
+   "wave": 2,
+   "lane": "W2-M"
+  },
+  {
+   "id": "plane_prop_engine",
+   "size_m": [
+    1.79,
+    1.98,
+    0.92
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2276,
+   "tris_lod1": 894,
+   "tags": [
+    "plane_kit",
+    "airfield"
+   ],
+   "theme": "airfield",
+   "folder": "plane_kit_a",
+   "aether_use": "Dwarf-built radial three-blade propeller engine standing on a low timber cradle.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/plane_kit_a/plane_prop_engine/plane_prop_engine_lod0.glb",
+   "lod1": "res://assets/models/generated/plane_kit_a/plane_prop_engine/plane_prop_engine_lod1.glb",
+   "wave": 2,
+   "lane": "W2-I"
+  },
+  {
+   "id": "plane_ramp",
+   "size_m": [
+    1.98,
+    1.62,
+    2.74
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 1956,
+   "tris_lod1": 876,
+   "tags": [
+    "plane_kit",
+    "airfield"
+   ],
+   "theme": "airfield",
+   "folder": "plane_kit_a",
+   "aether_use": "Dwarf-built deployed cargo ramp with ribbed slats, linen grip strips and brass hinge barrels.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/plane_kit_a/plane_ramp/plane_ramp_lod0.glb",
+   "lod1": "res://assets/models/generated/plane_kit_a/plane_ramp/plane_ramp_lod1.glb",
+   "wave": 2,
+   "lane": "W2-I"
+  },
+  {
+   "id": "plane_seat",
+   "size_m": [
+    0.94,
+    1.11,
+    0.88
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 1700,
+   "tris_lod1": 760,
+   "tags": [
+    "plane_kit",
+    "airfield"
+   ],
+   "theme": "airfield",
+   "folder": "plane_kit_a",
+   "aether_use": "Chunky riveted brass and teal-gray bucket seat with linen cushions and harness straps.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/plane_kit_a/plane_seat/plane_seat_lod0.glb",
+   "lod1": "res://assets/models/generated/plane_kit_a/plane_seat/plane_seat_lod1.glb",
+   "wave": 2,
+   "lane": "W2-I"
+  },
+  {
+   "id": "plane_wing_brace",
+   "size_m": [
+    1.72,
+    2.82,
+    1.14
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 1188,
+   "tris_lod1": 580,
+   "tags": [
+    "plane_kit",
+    "airfield"
+   ],
+   "theme": "airfield",
+   "folder": "plane_kit_a",
+   "aether_use": "Long ribbed brass and teal wing brace strut resting on a timber block and stone plinth.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/plane_kit_a/plane_wing_brace/plane_wing_brace_lod0.glb",
+   "lod1": "res://assets/models/generated/plane_kit_a/plane_wing_brace/plane_wing_brace_lod1.glb",
+   "wave": 2,
+   "lane": "W2-I"
+  },
+  {
+   "id": "plane_cargo_straps",
+   "size_m": [
+    1.12,
+    0.36,
+    1.17
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 1488,
+   "tris_lod1": 668,
+   "tags": [
+    "plane_kit",
+    "airfield"
+   ],
+   "theme": "airfield",
+   "folder": "plane_kit_b",
+   "aether_use": "Low floor tie-down kit with planks, brass anchor rings, crossed buckled straps, rope coil and wooden chocks.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/plane_kit_b/plane_cargo_straps/plane_cargo_straps_lod0.glb",
+   "lod1": "res://assets/models/generated/plane_kit_b/plane_cargo_straps/plane_cargo_straps_lod1.glb",
+   "wave": 2,
+   "lane": "W2-J"
+  },
+  {
+   "id": "plane_cockpit_frame",
+   "size_m": [
+    1.56,
+    1.81,
+    2.54
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 3316,
+   "tris_lod1": 1236,
+   "tags": [
+    "plane_kit",
+    "airfield"
+   ],
+   "theme": "airfield",
+   "folder": "plane_kit_b",
+   "aether_use": "Open riveted cockpit tub with a bucket seat, three-gauge instrument panel and five open brass and timber canopy hoops.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/plane_kit_b/plane_cockpit_frame/plane_cockpit_frame_lod0.glb",
+   "lod1": "res://assets/models/generated/plane_kit_b/plane_cockpit_frame/plane_cockpit_frame_lod1.glb",
+   "wave": 2,
+   "lane": "W2-J"
+  },
+  {
+   "id": "plane_wreck_tail",
+   "size_m": [
+    3.08,
+    3.8,
+    1.69
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2280,
+   "tris_lod1": 834,
+   "tags": [
+    "plane_kit",
+    "airfield"
+   ],
+   "theme": "airfield",
+   "folder": "plane_kit_b",
+   "aether_use": "Snapped and tilted tail wreck with a riveted fin, linen rudder on brass hinges and a braced horizontal stabilizer.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/plane_kit_b/plane_wreck_tail/plane_wreck_tail_lod0.glb",
+   "lod1": "res://assets/models/generated/plane_kit_b/plane_wreck_tail/plane_wreck_tail_lod1.glb",
+   "wave": 2,
+   "lane": "W2-J"
+  },
+  {
+   "id": "plane_wreck_wing",
+   "size_m": [
+    4.46,
+    1.72,
+    2.07
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 1948,
+   "tris_lod1": 726,
+   "tags": [
+    "plane_kit",
+    "airfield"
+   ],
+   "theme": "airfield",
+   "folder": "plane_kit_b",
+   "aether_use": "Bent four-and-a-half metre wrecked wing resting on its torn root with exposed ribs, twisted flap and strut stub.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/plane_kit_b/plane_wreck_wing/plane_wreck_wing_lod0.glb",
+   "lod1": "res://assets/models/generated/plane_kit_b/plane_wreck_wing/plane_wreck_wing_lod1.glb",
+   "wave": 2,
+   "lane": "W2-J"
+  },
+  {
+   "id": "dwarf_brew_vat",
+   "size_m": [
+    1.74,
+    1.91,
+    1.48
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2590,
+   "tris_lod1": 1368,
+   "tags": [
+    "race",
+    "dwarf",
+    "mining_camp"
+   ],
+   "theme": "mining_camp",
+   "folder": "race_dwarf",
+   "aether_use": "A riveted copper brew vat on iron legs with domed lid, brass valve wheel, gauge, bent pipe run, front tap and drip-tray mug.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/race_dwarf/dwarf_brew_vat/dwarf_brew_vat_lod0.glb",
+   "lod1": "res://assets/models/generated/race_dwarf/dwarf_brew_vat/dwarf_brew_vat_lod1.glb",
+   "wave": 2,
+   "lane": "W2-D"
+  },
+  {
+   "id": "dwarf_deep_lamp",
+   "size_m": [
+    1.01,
+    3.29,
+    1
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 1860,
+   "tris_lod1": 972,
+   "emissive_slot": true,
+   "tags": [
+    "race",
+    "dwarf",
+    "mining_camp"
+   ],
+   "theme": "mining_camp",
+   "folder": "race_dwarf",
+   "aether_use": "A tall riveted iron lamp post on a stone foot with a caged amber lantern head, hanging tool ring and orange paint bands.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/race_dwarf/dwarf_deep_lamp/dwarf_deep_lamp_lod0.glb",
+   "lod1": "res://assets/models/generated/race_dwarf/dwarf_deep_lamp/dwarf_deep_lamp_lod1.glb",
+   "wave": 2,
+   "lane": "W2-D"
+  },
+  {
+   "id": "dwarf_mine_winch",
+   "size_m": [
+    2.01,
+    2.98,
+    1.66
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 3008,
+   "tris_lod1": 1270,
+   "tags": [
+    "race",
+    "dwarf",
+    "mining_camp"
+   ],
+   "theme": "mining_camp",
+   "folder": "race_dwarf",
+   "aether_use": "A stout timber A-frame mine winch with a rope-wrapped drum, ratchet pawl, crank handle and pulley bucket.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/race_dwarf/dwarf_mine_winch/dwarf_mine_winch_lod0.glb",
+   "lod1": "res://assets/models/generated/race_dwarf/dwarf_mine_winch/dwarf_mine_winch_lod1.glb",
+   "wave": 2,
+   "lane": "W2-D"
+  },
+  {
+   "id": "dwarf_mining_stack",
+   "size_m": [
+    1.93,
+    1.92,
+    1.35
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2348,
+   "tris_lod1": 1040,
+   "tags": [
+    "race",
+    "dwarf",
+    "mining_camp"
+   ],
+   "theme": "mining_camp",
+   "folder": "race_dwarf",
+   "aether_use": "A mining supply stack of two banded crates, a small barrel, leaning pickaxe and shovel, rope coil, lantern and a lamp helmet.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/race_dwarf/dwarf_mining_stack/dwarf_mining_stack_lod0.glb",
+   "lod1": "res://assets/models/generated/race_dwarf/dwarf_mining_stack/dwarf_mining_stack_lod1.glb",
+   "wave": 2,
+   "lane": "W2-D"
+  },
+  {
+   "id": "dwarf_ore_cart",
+   "size_m": [
+    2.21,
+    1.84,
+    1.41
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2930,
+   "tris_lod1": 1240,
+   "tags": [
+    "race",
+    "dwarf",
+    "mining_camp"
+   ],
+   "theme": "mining_camp",
+   "folder": "race_dwarf",
+   "aether_use": "A loaded V-sided teal ore cart with brass bands, four spoked wheels on rail sleepers, lamp box and storm-cyan crystals.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/race_dwarf/dwarf_ore_cart/dwarf_ore_cart_lod0.glb",
+   "lod1": "res://assets/models/generated/race_dwarf/dwarf_ore_cart/dwarf_ore_cart_lod1.glb",
+   "wave": 2,
+   "lane": "W2-D"
+  },
+  {
+   "id": "dwarf_rune_anvil",
+   "size_m": [
+    1.72,
+    1.74,
+    1.15
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 1442,
+   "tris_lod1": 602,
+   "emissive_slot": true,
+   "tags": [
+    "race",
+    "dwarf",
+    "mining_camp"
+   ],
+   "theme": "mining_camp",
+   "folder": "race_dwarf",
+   "aether_use": "A massive riveted rune anvil on a stone stand with orange-hot rune inlay, resting hammer, tongs and a glowing ember coal box.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/race_dwarf/dwarf_rune_anvil/dwarf_rune_anvil_lod0.glb",
+   "lod1": "res://assets/models/generated/race_dwarf/dwarf_rune_anvil/dwarf_rune_anvil_lod1.glb",
+   "wave": 2,
+   "lane": "W2-D"
+  },
+  {
+   "id": "elf_leaf_banner",
+   "size_m": [
+    1.3,
+    3.37,
+    0.69
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 1476,
+   "tris_lod1": 540,
+   "tags": [
+    "race",
+    "elf",
+    "elf_grove"
+   ],
+   "theme": "elf_grove",
+   "folder": "race_elf",
+   "aether_use": "Tall leaf-cut cloth banner marking an elf grove hall or gathering place.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/race_elf/elf_leaf_banner/elf_leaf_banner_lod0.glb",
+   "lod1": "res://assets/models/generated/race_elf/elf_leaf_banner/elf_leaf_banner_lod1.glb",
+   "wave": 2,
+   "lane": "W2-A"
+  },
+  {
+   "id": "elf_living_arch",
+   "size_m": [
+    4.94,
+    4.14,
+    1.5
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 3284,
+   "tris_lod1": 1220,
+   "tags": [
+    "race",
+    "elf",
+    "elf_grove"
+   ],
+   "theme": "elf_grove",
+   "folder": "race_elf",
+   "aether_use": "Passable living-bough elf arch framing grove entrances and sanctuaries.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/race_elf/elf_living_arch/elf_living_arch_lod0.glb",
+   "lod1": "res://assets/models/generated/race_elf/elf_living_arch/elf_living_arch_lod1.glb",
+   "wave": 2,
+   "lane": "W2-A"
+  },
+  {
+   "id": "elf_moon_basin",
+   "size_m": [
+    2,
+    1.37,
+    1.98
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2184,
+   "tris_lod1": 768,
+   "tags": [
+    "race",
+    "elf",
+    "elf_grove"
+   ],
+   "theme": "elf_grove",
+   "folder": "race_elf",
+   "aether_use": "Carved stone birdbath basin with a crescent-moon rim inlay and still teal water.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/race_elf/elf_moon_basin/elf_moon_basin_lod0.glb",
+   "lod1": "res://assets/models/generated/race_elf/elf_moon_basin/elf_moon_basin_lod1.glb",
+   "wave": 2,
+   "lane": "W2-A"
+  },
+  {
+   "id": "elf_seed_rack",
+   "size_m": [
+    1.82,
+    1.93,
+    0.96
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2138,
+   "tris_lod1": 1040,
+   "tags": [
+    "race",
+    "elf",
+    "elf_grove"
+   ],
+   "theme": "elf_grove",
+   "folder": "race_elf",
+   "aether_use": "Two-tier elf timber seed rack holding pots of seedlings, seed bags and leaf tag plaques.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/race_elf/elf_seed_rack/elf_seed_rack_lod0.glb",
+   "lod1": "res://assets/models/generated/race_elf/elf_seed_rack/elf_seed_rack_lod1.glb",
+   "wave": 2,
+   "lane": "W2-A"
+  },
+  {
+   "id": "elf_standing_shrine",
+   "size_m": [
+    1.12,
+    1.5,
+    0.91
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2044,
+   "tris_lod1": 964,
+   "tags": [
+    "race",
+    "elf",
+    "elf_grove"
+   ],
+   "theme": "elf_grove",
+   "folder": "race_elf",
+   "aether_use": "Small slanted rune-tablet elf shrine with a stone bowl and flowers for grove offerings.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/race_elf/elf_standing_shrine/elf_standing_shrine_lod0.glb",
+   "lod1": "res://assets/models/generated/race_elf/elf_standing_shrine/elf_standing_shrine_lod1.glb",
+   "wave": 2,
+   "lane": "W2-A"
+  },
+  {
+   "id": "elf_star_lantern",
+   "size_m": [
+    1.15,
+    2.86,
+    1.21
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 1872,
+   "tris_lod1": 820,
+   "emissive_slot": true,
+   "tags": [
+    "race",
+    "elf",
+    "elf_grove"
+   ],
+   "theme": "elf_grove",
+   "folder": "race_elf",
+   "aether_use": "Curved elf post lantern with a hanging cyan star lamp lighting grove paths at dusk.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/race_elf/elf_star_lantern/elf_star_lantern_lod0.glb",
+   "lod1": "res://assets/models/generated/race_elf/elf_star_lantern/elf_star_lantern_lod1.glb",
+   "wave": 2,
+   "lane": "W2-A"
+  },
+  {
+   "id": "elf_waystone",
+   "size_m": [
+    1.06,
+    2.61,
+    0.92
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 1490,
+   "tris_lod1": 554,
+   "emissive_slot": true,
+   "tags": [
+    "race",
+    "elf",
+    "elf_grove"
+   ],
+   "theme": "elf_grove",
+   "folder": "race_elf",
+   "aether_use": "Elf grove waystone monolith with glowing cyan rune strips marking paths through the wood.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/race_elf/elf_waystone/elf_waystone_lod0.glb",
+   "lod1": "res://assets/models/generated/race_elf/elf_waystone/elf_waystone_lod1.glb",
+   "wave": 2,
+   "lane": "W2-A"
+  },
+  {
+   "id": "human_ale_rack",
+   "size_m": [
+    1.91,
+    1.83,
+    1.09
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2410,
+   "tris_lod1": 1236,
+   "tags": [
+    "race",
+    "human",
+    "human_haven"
+   ],
+   "theme": "human_haven",
+   "folder": "race_human",
+   "aether_use": "A timber two-post ale rack holding two hooped casks, a tray of mugs and a pitcher, with a draped linen cloth.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/race_human/human_ale_rack/human_ale_rack_lod0.glb",
+   "lod1": "res://assets/models/generated/race_human/human_ale_rack/human_ale_rack_lod1.glb",
+   "wave": 2,
+   "lane": "W2-C"
+  },
+  {
+   "id": "human_bell_frame",
+   "size_m": [
+    2.6,
+    3.56,
+    1.56
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 1296,
+   "tris_lod1": 580,
+   "tags": [
+    "race",
+    "human",
+    "human_haven"
+   ],
+   "theme": "human_haven",
+   "folder": "race_human",
+   "aether_use": "A stout timber bell frame with a bronze bell, clapper and knotted pull rope for the human haven square.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/race_human/human_bell_frame/human_bell_frame_lod0.glb",
+   "lod1": "res://assets/models/generated/race_human/human_bell_frame/human_bell_frame_lod1.glb",
+   "wave": 2,
+   "lane": "W2-C"
+  },
+  {
+   "id": "human_gravestone_pair",
+   "size_m": [
+    1.46,
+    1.51,
+    0.66
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 1008,
+   "tris_lod1": 456,
+   "tags": [
+    "race",
+    "human",
+    "human_haven"
+   ],
+   "theme": "human_haven",
+   "folder": "race_human",
+   "aether_use": "A pair of leaning human headstones with star, tree and shield pictograms, moss and a brass wreath ring.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/race_human/human_gravestone_pair/human_gravestone_pair_lod0.glb",
+   "lod1": "res://assets/models/generated/race_human/human_gravestone_pair/human_gravestone_pair_lod1.glb",
+   "wave": 2,
+   "lane": "W2-C"
+  },
+  {
+   "id": "human_market_sign",
+   "size_m": [
+    1.63,
+    2.63,
+    0.78
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 1084,
+   "tris_lod1": 488,
+   "tags": [
+    "race",
+    "human",
+    "human_haven"
+   ],
+   "theme": "human_haven",
+   "folder": "race_human",
+   "aether_use": "A freestanding timber market sign post with a curled iron bracket and a painted apple pictogram board (no letters).",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/race_human/human_market_sign/human_market_sign_lod0.glb",
+   "lod1": "res://assets/models/generated/race_human/human_market_sign/human_market_sign_lod1.glb",
+   "wave": 2,
+   "lane": "W2-C"
+  },
+  {
+   "id": "human_plough",
+   "size_m": [
+    2.36,
+    1.17,
+    0.95
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 1082,
+   "tris_lod1": 464,
+   "tags": [
+    "race",
+    "human",
+    "human_haven"
+   ],
+   "theme": "human_haven",
+   "folder": "race_human",
+   "aether_use": "A resting wooden beam plough with iron share, coulter, curved handles, rope hitch stub and a small depth wheel.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/race_human/human_plough/human_plough_lod0.glb",
+   "lod1": "res://assets/models/generated/race_human/human_plough/human_plough_lod1.glb",
+   "wave": 2,
+   "lane": "W2-C"
+  },
+  {
+   "id": "human_town_noticeboard",
+   "size_m": [
+    2.04,
+    2.13,
+    0.7
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 1152,
+   "tris_lod1": 552,
+   "tags": [
+    "race",
+    "human",
+    "human_haven"
+   ],
+   "theme": "human_haven",
+   "folder": "race_human",
+   "aether_use": "A roofed timber town noticeboard with pinned blank notices, wax seals and pictogram marks (no letters).",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/race_human/human_town_noticeboard/human_town_noticeboard_lod0.glb",
+   "lod1": "res://assets/models/generated/race_human/human_town_noticeboard/human_town_noticeboard_lod1.glb",
+   "wave": 2,
+   "lane": "W2-C"
+  },
+  {
+   "id": "human_well_shrine",
+   "size_m": [
+    2.41,
+    2.8,
+    1.92
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2364,
+   "tris_lod1": 1208,
+   "tags": [
+    "race",
+    "human",
+    "human_haven"
+   ],
+   "theme": "human_haven",
+   "folder": "race_human",
+   "aether_use": "A roofed round stone well with winch roller, rope and bucket plus a small brass-clasped shrine shelf.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/race_human/human_well_shrine/human_well_shrine_lod0.glb",
+   "lod1": "res://assets/models/generated/race_human/human_well_shrine/human_well_shrine_lod1.glb",
+   "wave": 2,
+   "lane": "W2-C"
+  },
+  {
+   "id": "orc_champion_post",
+   "size_m": [
+    1.46,
+    2.78,
+    1.16
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2268,
+   "tris_lod1": 992,
+   "tags": [
+    "race",
+    "orc",
+    "orc_hold"
+   ],
+   "theme": "orc_hold",
+   "folder": "race_orc",
+   "aether_use": "Carved fanged champion post with hanging chains marking an orc duelling ground.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/race_orc/orc_champion_post/orc_champion_post_lod0.glb",
+   "lod1": "res://assets/models/generated/race_orc/orc_champion_post/orc_champion_post_lod1.glb",
+   "wave": 2,
+   "lane": "W2-B"
+  },
+  {
+   "id": "orc_forge_anvil",
+   "size_m": [
+    1.62,
+    1.59,
+    1.28
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2466,
+   "tris_lod1": 884,
+   "emissive_slot": true,
+   "tags": [
+    "race",
+    "orc",
+    "orc_hold"
+   ],
+   "theme": "orc_hold",
+   "folder": "race_orc",
+   "aether_use": "Orc field forge with an iron anvil, glowing ember bed, hand bellows and hanging tools.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/race_orc/orc_forge_anvil/orc_forge_anvil_lod0.glb",
+   "lod1": "res://assets/models/generated/race_orc/orc_forge_anvil/orc_forge_anvil_lod1.glb",
+   "wave": 2,
+   "lane": "W2-B"
+  },
+  {
+   "id": "orc_hide_rack",
+   "size_m": [
+    2.25,
+    2.13,
+    0.98
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 1652,
+   "tris_lod1": 640,
+   "tags": [
+    "race",
+    "orc",
+    "orc_hold"
+   ],
+   "theme": "orc_hold",
+   "folder": "race_orc",
+   "aether_use": "Rough timber A-frame rack stretching three orc hides with a hanging scraping tool.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/race_orc/orc_hide_rack/orc_hide_rack_lod0.glb",
+   "lod1": "res://assets/models/generated/race_orc/orc_hide_rack/orc_hide_rack_lod1.glb",
+   "wave": 2,
+   "lane": "W2-B"
+  },
+  {
+   "id": "orc_spiked_fence",
+   "size_m": [
+    3.14,
+    1.74,
+    0.89
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2000,
+   "tris_lod1": 736,
+   "tags": [
+    "race",
+    "orc",
+    "orc_hold"
+   ],
+   "theme": "orc_hold",
+   "folder": "race_orc",
+   "aether_use": "Lashed spiked-log palisade section with red paint bands guarding orc hold borders.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/race_orc/orc_spiked_fence/orc_spiked_fence_lod0.glb",
+   "lod1": "res://assets/models/generated/race_orc/orc_spiked_fence/orc_spiked_fence_lod1.glb",
+   "wave": 2,
+   "lane": "W2-B"
+  },
+  {
+   "id": "orc_totem",
+   "size_m": [
+    1.82,
+    4.93,
+    1.71
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2636,
+   "tris_lod1": 976,
+   "tags": [
+    "race",
+    "orc",
+    "orc_hold"
+   ],
+   "theme": "orc_hold",
+   "folder": "race_orc",
+   "aether_use": "Five-metre tusked orc war totem marking the heart of an orc hold camp.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/race_orc/orc_totem/orc_totem_lod0.glb",
+   "lod1": "res://assets/models/generated/race_orc/orc_totem/orc_totem_lod1.glb",
+   "wave": 2,
+   "lane": "W2-B"
+  },
+  {
+   "id": "orc_war_banner",
+   "size_m": [
+    1.56,
+    3.95,
+    0.78
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 1788,
+   "tris_lod1": 732,
+   "tags": [
+    "race",
+    "orc",
+    "orc_hold"
+   ],
+   "theme": "orc_hold",
+   "folder": "race_orc",
+   "aether_use": "Torn hide war banner with a red fist pictogram raised over orc camps and warbands.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/race_orc/orc_war_banner/orc_war_banner_lod0.glb",
+   "lod1": "res://assets/models/generated/race_orc/orc_war_banner/orc_war_banner_lod1.glb",
+   "wave": 2,
+   "lane": "W2-B"
+  },
+  {
+   "id": "orc_weapon_pile",
+   "size_m": [
+    1.71,
+    1.54,
+    1.64
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2598,
+   "tris_lod1": 1092,
+   "tags": [
+    "race",
+    "orc",
+    "orc_hold"
+   ],
+   "theme": "orc_hold",
+   "folder": "race_orc",
+   "aether_use": "Heap of round shields, spears, cleavers and a battered helm piled on a hide mat.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/race_orc/orc_weapon_pile/orc_weapon_pile_lod0.glb",
+   "lod1": "res://assets/models/generated/race_orc/orc_weapon_pile/orc_weapon_pile_lod1.glb",
+   "wave": 2,
+   "lane": "W2-B"
+  },
+  {
+   "id": "slap_bounce_pad",
+   "size_m": [
+    2.33,
+    0.89,
+    2.33
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2676,
+   "tris_lod1": 1060,
+   "tags": [
+    "slapstick",
+    "village"
+   ],
+   "theme": "village",
+   "folder": "slapstick_toys",
+   "aether_use": "Big taut hide bounce pad on four splayed legs with twin coil springs and a painted orange bullseye.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/slapstick_toys/slap_bounce_pad/slap_bounce_pad_lod0.glb",
+   "lod1": "res://assets/models/generated/slapstick_toys/slap_bounce_pad/slap_bounce_pad_lod1.glb",
+   "wave": 2,
+   "lane": "W2-N"
+  },
+  {
+   "id": "slap_spring_glove",
+   "size_m": [
+    1.49,
+    2.2,
+    1.49
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 1940,
+   "tris_lod1": 772,
+   "tags": [
+    "slapstick",
+    "village"
+   ],
+   "theme": "village",
+   "folder": "slapstick_toys",
+   "aether_use": "Oversized bouncy boxing glove on a tall coil spring, a comic village slapstick toy that wobbles when bonked.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/slapstick_toys/slap_spring_glove/slap_spring_glove_lod0.glb",
+   "lod1": "res://assets/models/generated/slapstick_toys/slap_spring_glove/slap_spring_glove_lod1.glb",
+   "wave": 2,
+   "lane": "W2-N"
+  },
+  {
+   "id": "giant_fern",
+   "size_m": [
+    3.57,
+    3.45,
+    3.5
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2136,
+   "tris_lod1": 932,
+   "tags": [
+    "super_nature",
+    "wild"
+   ],
+   "theme": "wild",
+   "folder": "super_nature_a",
+   "aether_use": "Oversized 3.5 m wild fern with a curled fiddlehead spiral and seven arching fronds for the super-nature jungle floor.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/super_nature_a/giant_fern/giant_fern_lod0.glb",
+   "lod1": "res://assets/models/generated/super_nature_a/giant_fern/giant_fern_lod1.glb",
+   "wave": 2,
+   "lane": "W2-K"
+  },
+  {
+   "id": "giant_grass_clump",
+   "size_m": [
+    2.11,
+    1.61,
+    2
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 1964,
+   "tris_lod1": 970,
+   "tags": [
+    "super_nature",
+    "wild"
+   ],
+   "theme": "wild",
+   "folder": "super_nature_a",
+   "aether_use": "Chest-high super-nature grass clump with chunky arching blades and three grain seed heads.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/super_nature_a/giant_grass_clump/giant_grass_clump_lod0.glb",
+   "lod1": "res://assets/models/generated/super_nature_a/giant_grass_clump/giant_grass_clump_lod1.glb",
+   "wave": 2,
+   "lane": "W2-K"
+  },
+  {
+   "id": "giant_pod_plant",
+   "size_m": [
+    2.7,
+    3,
+    2.43
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2672,
+   "tris_lod1": 1132,
+   "tags": [
+    "super_nature",
+    "wild"
+   ],
+   "theme": "wild",
+   "folder": "super_nature_a",
+   "aether_use": "Three-metre wild pod plant with three splitting seed pods full of pearl seeds and curling tendrils.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/super_nature_a/giant_pod_plant/giant_pod_plant_lod0.glb",
+   "lod1": "res://assets/models/generated/super_nature_a/giant_pod_plant/giant_pod_plant_lod1.glb",
+   "wave": 2,
+   "lane": "W2-K"
+  },
+  {
+   "id": "giant_sunflower",
+   "size_m": [
+    2.34,
+    4.79,
+    2.27
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2242,
+   "tris_lod1": 1042,
+   "tags": [
+    "super_nature",
+    "wild"
+   ],
+   "theme": "wild",
+   "folder": "super_nature_a",
+   "aether_use": "Towering 4.8 m giant sunflower with a 1.3 m two-ring head and chunky broad leaves, landmark flora of the wild biome.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/super_nature_a/giant_sunflower/giant_sunflower_lod0.glb",
+   "lod1": "res://assets/models/generated/super_nature_a/giant_sunflower/giant_sunflower_lod1.glb",
+   "wave": 2,
+   "lane": "W2-K"
+  },
+  {
+   "id": "giant_bramble",
+   "size_m": [
+    2.46,
+    2.31,
+    2.37
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2428,
+   "tris_lod1": 1168,
+   "tags": [
+    "super_nature",
+    "wild"
+   ],
+   "theme": "wild",
+   "folder": "super_nature_b",
+   "aether_use": "Two-and-a-half-metre tangled wild bramble bush with chunky conical thorns, web-red berries and a snapped cane.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/super_nature_b/giant_bramble/giant_bramble_lod0.glb",
+   "lod1": "res://assets/models/generated/super_nature_b/giant_bramble/giant_bramble_lod1.glb",
+   "wave": 2,
+   "lane": "W2-L"
+  },
+  {
+   "id": "giant_clover_patch",
+   "size_m": [
+    2.37,
+    0.23,
+    2.45
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 1956,
+   "tris_lod1": 984,
+   "tags": [
+    "super_nature",
+    "wild"
+   ],
+   "theme": "wild",
+   "folder": "super_nature_b",
+   "aether_use": "Flat non-solid super-nature clover patch ground cover with chunky three-leaflet clovers and small linen flower puffs.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/super_nature_b/giant_clover_patch/giant_clover_patch_lod0.glb",
+   "lod1": "res://assets/models/generated/super_nature_b/giant_clover_patch/giant_clover_patch_lod1.glb",
+   "wave": 2,
+   "lane": "W2-L"
+  },
+  {
+   "id": "giant_creeper_root",
+   "size_m": [
+    4.18,
+    3.3,
+    1.79
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2178,
+   "tris_lod1": 932,
+   "tags": [
+    "super_nature",
+    "wild"
+   ],
+   "theme": "wild",
+   "folder": "super_nature_b",
+   "aether_use": "Four-metre braided creeper root arch rising from two mossy mounds, framing a clear wild-biome passage.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/super_nature_b/giant_creeper_root/giant_creeper_root_lod0.glb",
+   "lod1": "res://assets/models/generated/super_nature_b/giant_creeper_root/giant_creeper_root_lod1.glb",
+   "wave": 2,
+   "lane": "W2-L"
+  },
+  {
+   "id": "giant_luminous_mushroom",
+   "size_m": [
+    2.9,
+    3.8,
+    2.84
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2436,
+   "tris_lod1": 1152,
+   "emissive_slot": true,
+   "tags": [
+    "super_nature",
+    "wild"
+   ],
+   "theme": "wild",
+   "folder": "super_nature_b",
+   "aether_use": "Giant three-mushroom cluster with spotted caps and a storm-cyan glowing gill underside for the wild woodland biome.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/super_nature_b/giant_luminous_mushroom/giant_luminous_mushroom_lod0.glb",
+   "lod1": "res://assets/models/generated/super_nature_b/giant_luminous_mushroom/giant_luminous_mushroom_lod1.glb",
+   "wave": 2,
+   "lane": "W2-L"
+  },
+  {
+   "id": "hero_wanted_board",
+   "size_m": [
+    2.09,
+    2.21,
+    0.63
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2374,
+   "tris_lod1": 916,
+   "tags": [
+    "village_life",
+    "village"
+   ],
+   "theme": "village",
+   "folder": "village_life_a",
+   "aether_use": "A two-post shingled wanted board with three empty portrait frames, three crime pictograms, a red wax seal and a hanging lantern hook.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/village_life_a/hero_wanted_board/hero_wanted_board_lod0.glb",
+   "lod1": "res://assets/models/generated/village_life_a/hero_wanted_board/hero_wanted_board_lod1.glb",
+   "wave": 2,
+   "lane": "W2-E"
+  },
+  {
+   "id": "training_dummy",
+   "size_m": [
+    1.79,
+    2.15,
+    0.95
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 1810,
+   "tris_lod1": 722,
+   "tags": [
+    "village_life",
+    "village"
+   ],
+   "theme": "village",
+   "folder": "village_life_a",
+   "aether_use": "A battered village training dummy with a patched linen torso, pot helm, coiled spring arm and wooden club.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/village_life_a/training_dummy/training_dummy_lod0.glb",
+   "lod1": "res://assets/models/generated/village_life_a/training_dummy/training_dummy_lod1.glb",
+   "wave": 2,
+   "lane": "W2-E"
+  },
+  {
+   "id": "trophy_cabinet",
+   "size_m": [
+    1.4,
+    1.79,
+    0.69
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 1496,
+   "tris_lod1": 832,
+   "tags": [
+    "village_life",
+    "village"
+   ],
+   "theme": "village",
+   "folder": "village_life_a",
+   "aether_use": "An open freestanding timber trophy cabinet with three empty shelves, brass hooks, blank plaques and a red cloth runner.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/village_life_a/trophy_cabinet/trophy_cabinet_lod0.glb",
+   "lod1": "res://assets/models/generated/village_life_a/trophy_cabinet/trophy_cabinet_lod1.glb",
+   "wave": 2,
+   "lane": "W2-E"
+  },
+  {
+   "id": "wrestling_ring_post",
+   "size_m": [
+    1.05,
+    2.39,
+    0.96
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 1316,
+   "tris_lod1": 600,
+   "tags": [
+    "village_life",
+    "village"
+   ],
+   "theme": "village",
+   "folder": "village_life_a",
+   "aether_use": "A corner post of the village wrestling ring wrapped in rope turns with a torn orange-red pennant and stone weights.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/village_life_a/wrestling_ring_post/wrestling_ring_post_lod0.glb",
+   "lod1": "res://assets/models/generated/village_life_a/wrestling_ring_post/wrestling_ring_post_lod1.glb",
+   "wave": 2,
+   "lane": "W2-E"
+  },
+  {
+   "id": "birdhouse_tower",
+   "size_m": [
+    1.04,
+    2.49,
+    1.06
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2110,
+   "tris_lod1": 798,
+   "tags": [
+    "village_life",
+    "village"
+   ],
+   "theme": "village",
+   "folder": "village_life_b",
+   "aether_use": "A crooked timber post stacked with four mismatched birdhouses, a tin-can hat topper, vines and ladder rungs.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/village_life_b/birdhouse_tower/birdhouse_tower_lod0.glb",
+   "lod1": "res://assets/models/generated/village_life_b/birdhouse_tower/birdhouse_tower_lod1.glb",
+   "wave": 2,
+   "lane": "W2-F"
+  },
+  {
+   "id": "clothesline",
+   "size_m": [
+    3.26,
+    2.21,
+    0.7
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 1598,
+   "tris_lod1": 920,
+   "tags": [
+    "village_life",
+    "village"
+   ],
+   "theme": "village",
+   "folder": "village_life_b",
+   "aether_use": "Two forked timber poles holding a sagging clothesline with four pegged cloths, one flapping in the breeze.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/village_life_b/clothesline/clothesline_lod0.glb",
+   "lod1": "res://assets/models/generated/village_life_b/clothesline/clothesline_lod1.glb",
+   "wave": 2,
+   "lane": "W2-F"
+  },
+  {
+   "id": "festival_long_table",
+   "size_m": [
+    3,
+    1.07,
+    1.82
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2108,
+   "tris_lod1": 944,
+   "tags": [
+    "village_life",
+    "village"
+   ],
+   "theme": "village",
+   "folder": "village_life_b",
+   "aether_use": "A festival trestle table with two benches, a striped woven runner, plates, mugs, bread, a flower jug and a banner scrap.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/village_life_b/festival_long_table/festival_long_table_lod0.glb",
+   "lod1": "res://assets/models/generated/village_life_b/festival_long_table/festival_long_table_lod1.glb",
+   "wave": 2,
+   "lane": "W2-F"
+  },
+  {
+   "id": "village_bell",
+   "size_m": [
+    2.41,
+    2.83,
+    1.28
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2542,
+   "tris_lod1": 1062,
+   "tags": [
+    "village_life",
+    "village"
+   ],
+   "theme": "village",
+   "folder": "village_life_b",
+   "aether_use": "A gable-frame village bell with a shingled teal roof, brass-capped log beam, bronze bell, clapper and an orange-tasselled pull rope.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/village_life_b/village_bell/village_bell_lod0.glb",
+   "lod1": "res://assets/models/generated/village_life_b/village_bell/village_bell_lod1.glb",
+   "wave": 2,
+   "lane": "W2-F"
   }
  ]
 }

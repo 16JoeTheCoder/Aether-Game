@@ -1,0 +1,21 @@
+{
+  "id": "human_bell_frame",
+  "size_m": [
+    2.6,
+    3.56,
+    1.56
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 1296,
+  "tris_lod1": 580,
+  "wave": 2,
+  "lane": "W2-C",
+  "theme": "human_haven",
+  "tags": [
+    "race",
+    "human",
+    "human_haven"
+  ],
+  "aether_use": "A stout timber bell frame with a bronze bell, clapper and knotted pull rope for the human haven square."
+}

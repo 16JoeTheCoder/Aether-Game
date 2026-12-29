@@ -1,0 +1,21 @@
+{
+  "id": "dwarf_brew_vat",
+  "size_m": [
+    1.74,
+    1.91,
+    1.48
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 2590,
+  "tris_lod1": 1368,
+  "wave": 2,
+  "lane": "W2-D",
+  "theme": "mining_camp",
+  "tags": [
+    "race",
+    "dwarf",
+    "mining_camp"
+  ],
+  "aether_use": "A riveted copper brew vat on iron legs with domed lid, brass valve wheel, gauge, bent pipe run, front tap and drip-tray mug."
+}

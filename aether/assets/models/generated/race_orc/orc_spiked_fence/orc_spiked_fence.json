@@ -1,0 +1,21 @@
+{
+  "id": "orc_spiked_fence",
+  "size_m": [
+    3.14,
+    1.74,
+    0.89
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 2000,
+  "tris_lod1": 736,
+  "aether_use": "Lashed spiked-log palisade section with red paint bands guarding orc hold borders.",
+  "wave": 2,
+  "lane": "W2-B",
+  "theme": "orc_hold",
+  "tags": [
+    "race",
+    "orc",
+    "orc_hold"
+  ]
+}

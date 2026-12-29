@@ -1,0 +1,22 @@
+{
+  "id": "break_barrel_intact",
+  "size_m": [
+    0.98,
+    1.1,
+    0.98
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 1412,
+  "tris_lod1": 600,
+  "wave": 2,
+  "lane": "W2-M",
+  "theme": "village",
+  "tags": [
+    "breakable",
+    "break_pair",
+    "barrel"
+  ],
+  "aether_use": "Intact coopered village barrel that breaks into break_barrel_broken when smashed.",
+  "break_pair": "break_barrel_broken"
+}

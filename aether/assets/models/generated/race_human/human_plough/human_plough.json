@@ -1,0 +1,21 @@
+{
+  "id": "human_plough",
+  "size_m": [
+    2.36,
+    1.17,
+    0.95
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 1082,
+  "tris_lod1": 464,
+  "wave": 2,
+  "lane": "W2-C",
+  "theme": "human_haven",
+  "tags": [
+    "race",
+    "human",
+    "human_haven"
+  ],
+  "aether_use": "A resting wooden beam plough with iron share, coulter, curved handles, rope hitch stub and a small depth wheel."
+}

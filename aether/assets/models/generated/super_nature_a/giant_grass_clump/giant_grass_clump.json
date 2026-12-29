@@ -1,0 +1,20 @@
+{
+  "id": "giant_grass_clump",
+  "size_m": [
+    2.11,
+    1.61,
+    2
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 1964,
+  "tris_lod1": 970,
+  "wave": 2,
+  "lane": "W2-K",
+  "theme": "wild",
+  "tags": [
+    "super_nature",
+    "wild"
+  ],
+  "aether_use": "Chest-high super-nature grass clump with chunky arching blades and three grain seed heads."
+}

@@ -1,0 +1,22 @@
+{
+  "id": "break_pot_broken",
+  "size_m": [
+    0.88,
+    0.34,
+    0.89
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 736,
+  "tris_lod1": 304,
+  "wave": 2,
+  "lane": "W2-M",
+  "theme": "village",
+  "tags": [
+    "breakable",
+    "break_pair",
+    "pot"
+  ],
+  "aether_use": "Broken clay pot remains: base ring, curved painted shards spread outward and spilled seed lumps.",
+  "break_pair": "break_pot_intact"
+}

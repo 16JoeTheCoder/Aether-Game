@@ -1,0 +1,21 @@
+{
+  "id": "dwarf_mining_stack",
+  "size_m": [
+    1.93,
+    1.92,
+    1.35
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 2348,
+  "tris_lod1": 1040,
+  "wave": 2,
+  "lane": "W2-D",
+  "theme": "mining_camp",
+  "tags": [
+    "race",
+    "dwarf",
+    "mining_camp"
+  ],
+  "aether_use": "A mining supply stack of two banded crates, a small barrel, leaning pickaxe and shovel, rope coil, lantern and a lamp helmet."
+}

@@ -1,0 +1,21 @@
+{
+  "id": "elf_seed_rack",
+  "size_m": [
+    1.82,
+    1.93,
+    0.96
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 2138,
+  "tris_lod1": 1040,
+  "aether_use": "Two-tier elf timber seed rack holding pots of seedlings, seed bags and leaf tag plaques.",
+  "wave": 2,
+  "lane": "W2-A",
+  "theme": "elf_grove",
+  "tags": [
+    "race",
+    "elf",
+    "elf_grove"
+  ]
+}

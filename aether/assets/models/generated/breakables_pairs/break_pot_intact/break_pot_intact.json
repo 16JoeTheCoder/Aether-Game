@@ -1,0 +1,22 @@
+{
+  "id": "break_pot_intact",
+  "size_m": [
+    0.8,
+    0.8,
+    0.7
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 998,
+  "tris_lod1": 466,
+  "wave": 2,
+  "lane": "W2-M",
+  "theme": "village",
+  "tags": [
+    "breakable",
+    "break_pair",
+    "pot"
+  ],
+  "aether_use": "Intact painted clay storage pot with ear handles and a chipped rim that swaps to break_pot_broken.",
+  "break_pair": "break_pot_broken"
+}

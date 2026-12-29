@@ -1,0 +1,22 @@
+{
+  "id": "elf_star_lantern",
+  "size_m": [
+    1.15,
+    2.86,
+    1.21
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 1872,
+  "tris_lod1": 820,
+  "aether_use": "Curved elf post lantern with a hanging cyan star lamp lighting grove paths at dusk.",
+  "wave": 2,
+  "lane": "W2-A",
+  "theme": "elf_grove",
+  "tags": [
+    "race",
+    "elf",
+    "elf_grove"
+  ],
+  "emissive_slot": true
+}

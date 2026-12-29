@@ -1,0 +1,22 @@
+{
+  "id": "break_crate_intact",
+  "size_m": [
+    1.06,
+    1.02,
+    1.08
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 1540,
+  "tris_lod1": 682,
+  "wave": 2,
+  "lane": "W2-M",
+  "theme": "village",
+  "tags": [
+    "breakable",
+    "break_pair",
+    "crate"
+  ],
+  "aether_use": "Intact plank supply crate with rope tie and cog-and-arrow stencil that swaps to break_crate_broken.",
+  "break_pair": "break_crate_broken"
+}

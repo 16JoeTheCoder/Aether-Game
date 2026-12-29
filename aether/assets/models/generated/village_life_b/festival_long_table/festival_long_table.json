@@ -1,0 +1,20 @@
+{
+  "id": "festival_long_table",
+  "size_m": [
+    3,
+    1.07,
+    1.82
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 2108,
+  "tris_lod1": 944,
+  "aether_use": "A festival trestle table with two benches, a striped woven runner, plates, mugs, bread, a flower jug and a banner scrap.",
+  "wave": 2,
+  "lane": "W2-F",
+  "theme": "village",
+  "tags": [
+    "village_life",
+    "village"
+  ]
+}

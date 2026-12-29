@@ -1,0 +1,21 @@
+{
+  "id": "human_town_noticeboard",
+  "size_m": [
+    2.04,
+    2.13,
+    0.7
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 1152,
+  "tris_lod1": 552,
+  "wave": 2,
+  "lane": "W2-C",
+  "theme": "human_haven",
+  "tags": [
+    "race",
+    "human",
+    "human_haven"
+  ],
+  "aether_use": "A roofed timber town noticeboard with pinned blank notices, wax seals and pictogram marks (no letters)."
+}

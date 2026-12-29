@@ -1,0 +1,21 @@
+{
+  "id": "orc_totem",
+  "size_m": [
+    1.82,
+    4.93,
+    1.71
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 2636,
+  "tris_lod1": 976,
+  "aether_use": "Five-metre tusked orc war totem marking the heart of an orc hold camp.",
+  "wave": 2,
+  "lane": "W2-B",
+  "theme": "orc_hold",
+  "tags": [
+    "race",
+    "orc",
+    "orc_hold"
+  ]
+}

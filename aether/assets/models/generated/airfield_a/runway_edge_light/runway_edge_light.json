@@ -1,0 +1,20 @@
+{
+  "id": "runway_edge_light",
+  "size_m": [
+    0.42,
+    0.7,
+    0.42
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 912,
+  "tris_lod1": 464,
+  "wave": 2,
+  "lane": "W2-G",
+  "theme": "airfield",
+  "tags": [
+    "airfield"
+  ],
+  "aether_use": "Squat riveted runway edge marker light with a caged amber lens and orange base ring.",
+  "emissive_slot": true
+}

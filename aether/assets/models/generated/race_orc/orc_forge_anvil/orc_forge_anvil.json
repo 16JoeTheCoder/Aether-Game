@@ -1,0 +1,22 @@
+{
+  "id": "orc_forge_anvil",
+  "size_m": [
+    1.62,
+    1.59,
+    1.28
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 2466,
+  "tris_lod1": 884,
+  "aether_use": "Orc field forge with an iron anvil, glowing ember bed, hand bellows and hanging tools.",
+  "wave": 2,
+  "lane": "W2-B",
+  "theme": "orc_hold",
+  "tags": [
+    "race",
+    "orc",
+    "orc_hold"
+  ],
+  "emissive_slot": true
+}

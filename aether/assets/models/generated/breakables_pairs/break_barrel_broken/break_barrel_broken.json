@@ -1,0 +1,22 @@
+{
+  "id": "break_barrel_broken",
+  "size_m": [
+    0.98,
+    0.53,
+    0.97
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 1156,
+  "tris_lod1": 652,
+  "wave": 2,
+  "lane": "W2-M",
+  "theme": "village",
+  "tags": [
+    "breakable",
+    "break_pair",
+    "barrel"
+  ],
+  "aether_use": "Smashed lower half of the village barrel with its popped hoop, loose staves and torn lid half.",
+  "break_pair": "break_barrel_intact"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "airfield_tool_cart",
+  "size_m": [
+    1.72,
+    1.44,
+    1.03
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 1846,
+  "tris_lod1": 796,
+  "wave": 2,
+  "lane": "W2-H",
+  "theme": "airfield",
+  "tags": [
+    "airfield"
+  ],
+  "aether_use": "Two-wheel timber tool cart loaded with a toolbox, wrench, hammer, oil can and rags."
+}

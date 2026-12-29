@@ -1,0 +1,20 @@
+{
+  "id": "training_dummy",
+  "size_m": [
+    1.79,
+    2.15,
+    0.95
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 1810,
+  "tris_lod1": 722,
+  "aether_use": "A battered village training dummy with a patched linen torso, pot helm, coiled spring arm and wooden club.",
+  "wave": 2,
+  "lane": "W2-E",
+  "theme": "village",
+  "tags": [
+    "village_life",
+    "village"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "elf_leaf_banner",
+  "size_m": [
+    1.3,
+    3.37,
+    0.69
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 1476,
+  "tris_lod1": 540,
+  "aether_use": "Tall leaf-cut cloth banner marking an elf grove hall or gathering place.",
+  "wave": 2,
+  "lane": "W2-A",
+  "theme": "elf_grove",
+  "tags": [
+    "race",
+    "elf",
+    "elf_grove"
+  ]
+}

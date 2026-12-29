@@ -1,0 +1,21 @@
+{
+  "id": "human_well_shrine",
+  "size_m": [
+    2.41,
+    2.8,
+    1.92
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 2364,
+  "tris_lod1": 1208,
+  "wave": 2,
+  "lane": "W2-C",
+  "theme": "human_haven",
+  "tags": [
+    "race",
+    "human",
+    "human_haven"
+  ],
+  "aether_use": "A roofed round stone well with winch roller, rope and bucket plus a small brass-clasped shrine shelf."
+}

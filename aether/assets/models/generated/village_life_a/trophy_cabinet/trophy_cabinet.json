@@ -1,0 +1,20 @@
+{
+  "id": "trophy_cabinet",
+  "size_m": [
+    1.4,
+    1.79,
+    0.69
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 1496,
+  "tris_lod1": 832,
+  "aether_use": "An open freestanding timber trophy cabinet with three empty shelves, brass hooks, blank plaques and a red cloth runner.",
+  "wave": 2,
+  "lane": "W2-E",
+  "theme": "village",
+  "tags": [
+    "village_life",
+    "village"
+  ]
+}

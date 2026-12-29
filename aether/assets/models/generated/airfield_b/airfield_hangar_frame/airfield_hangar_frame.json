@@ -1,0 +1,19 @@
+{
+  "id": "airfield_hangar_frame",
+  "size_m": [
+    5.98,
+    4.26,
+    3.2
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 3240,
+  "tris_lod1": 1692,
+  "wave": 2,
+  "lane": "W2-H",
+  "theme": "airfield",
+  "tags": [
+    "airfield"
+  ],
+  "aether_use": "Open six-metre timber-and-iron hangar portal frame skeleton with brass joints and guy stakes."
+}

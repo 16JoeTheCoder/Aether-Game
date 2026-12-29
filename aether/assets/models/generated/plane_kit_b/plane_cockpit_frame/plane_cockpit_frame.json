@@ -1,0 +1,20 @@
+{
+  "id": "plane_cockpit_frame",
+  "size_m": [
+    1.56,
+    1.81,
+    2.54
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 3316,
+  "tris_lod1": 1236,
+  "wave": 2,
+  "lane": "W2-J",
+  "theme": "airfield",
+  "tags": [
+    "plane_kit",
+    "airfield"
+  ],
+  "aether_use": "Open riveted cockpit tub with a bucket seat, three-gauge instrument panel and five open brass and timber canopy hoops."
+}

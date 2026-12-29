@@ -1,0 +1,20 @@
+{
+  "id": "giant_clover_patch",
+  "size_m": [
+    2.37,
+    0.23,
+    2.45
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 1956,
+  "tris_lod1": 984,
+  "wave": 2,
+  "lane": "W2-L",
+  "theme": "wild",
+  "tags": [
+    "super_nature",
+    "wild"
+  ],
+  "aether_use": "Flat non-solid super-nature clover patch ground cover with chunky three-leaflet clovers and small linen flower puffs."
+}

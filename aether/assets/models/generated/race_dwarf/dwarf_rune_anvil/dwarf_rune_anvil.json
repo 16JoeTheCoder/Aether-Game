@@ -1,0 +1,22 @@
+{
+  "id": "dwarf_rune_anvil",
+  "size_m": [
+    1.72,
+    1.74,
+    1.15
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 1442,
+  "tris_lod1": 602,
+  "wave": 2,
+  "lane": "W2-D",
+  "theme": "mining_camp",
+  "tags": [
+    "race",
+    "dwarf",
+    "mining_camp"
+  ],
+  "emissive_slot": true,
+  "aether_use": "A massive riveted rune anvil on a stone stand with orange-hot rune inlay, resting hammer, tongs and a glowing ember coal box."
+}

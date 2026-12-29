@@ -1,0 +1,21 @@
+{
+  "id": "elf_standing_shrine",
+  "size_m": [
+    1.12,
+    1.5,
+    0.91
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 2044,
+  "tris_lod1": 964,
+  "aether_use": "Small slanted rune-tablet elf shrine with a stone bowl and flowers for grove offerings.",
+  "wave": 2,
+  "lane": "W2-A",
+  "theme": "elf_grove",
+  "tags": [
+    "race",
+    "elf",
+    "elf_grove"
+  ]
+}

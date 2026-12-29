@@ -1,0 +1,21 @@
+{
+  "id": "orc_hide_rack",
+  "size_m": [
+    2.25,
+    2.13,
+    0.98
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 1652,
+  "tris_lod1": 640,
+  "aether_use": "Rough timber A-frame rack stretching three orc hides with a hanging scraping tool.",
+  "wave": 2,
+  "lane": "W2-B",
+  "theme": "orc_hold",
+  "tags": [
+    "race",
+    "orc",
+    "orc_hold"
+  ]
+}

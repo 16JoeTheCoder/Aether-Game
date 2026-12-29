@@ -1,0 +1,20 @@
+{
+  "id": "plane_wing_brace",
+  "size_m": [
+    1.72,
+    2.82,
+    1.14
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 1188,
+  "tris_lod1": 580,
+  "wave": 2,
+  "lane": "W2-I",
+  "theme": "airfield",
+  "tags": [
+    "plane_kit",
+    "airfield"
+  ],
+  "aether_use": "Long ribbed brass and teal wing brace strut resting on a timber block and stone plinth."
+}

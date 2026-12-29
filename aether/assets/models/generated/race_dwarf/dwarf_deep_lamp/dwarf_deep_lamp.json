@@ -1,0 +1,22 @@
+{
+  "id": "dwarf_deep_lamp",
+  "size_m": [
+    1.01,
+    3.29,
+    1
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 1860,
+  "tris_lod1": 972,
+  "wave": 2,
+  "lane": "W2-D",
+  "theme": "mining_camp",
+  "tags": [
+    "race",
+    "dwarf",
+    "mining_camp"
+  ],
+  "emissive_slot": true,
+  "aether_use": "A tall riveted iron lamp post on a stone foot with a caged amber lantern head, hanging tool ring and orange paint bands."
+}

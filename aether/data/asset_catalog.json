@@ -1087,6 +1087,103 @@
       "lair_mech_cable_stack": "res://assets/models/generated/lair_mech/lair_mech_cable_stack/lair_mech_cable_stack_lod0.glb",
       "lair_mech_engine_block": "res://assets/models/generated/lair_mech/lair_mech_engine_block/lair_mech_engine_block_lod0.glb",
       "trophy_mech_core": "res://assets/models/generated/lair_mech/trophy_mech_core/trophy_mech_core_lod0.glb"
+    },
+    "airfield_a": {
+      "airfield_fuel_drums": "res://assets/models/generated/airfield_a/airfield_fuel_drums/airfield_fuel_drums_lod0.glb",
+      "airfield_windsock": "res://assets/models/generated/airfield_a/airfield_windsock/airfield_windsock_lod0.glb",
+      "runway_edge_light": "res://assets/models/generated/airfield_a/runway_edge_light/runway_edge_light_lod0.glb",
+      "runway_strip_marker": "res://assets/models/generated/airfield_a/runway_strip_marker/runway_strip_marker_lod0.glb"
+    },
+    "airfield_b": {
+      "airfield_control_tower": "res://assets/models/generated/airfield_b/airfield_control_tower/airfield_control_tower_lod0.glb",
+      "airfield_hangar_frame": "res://assets/models/generated/airfield_b/airfield_hangar_frame/airfield_hangar_frame_lod0.glb",
+      "airfield_repair_crane": "res://assets/models/generated/airfield_b/airfield_repair_crane/airfield_repair_crane_lod0.glb",
+      "airfield_tool_cart": "res://assets/models/generated/airfield_b/airfield_tool_cart/airfield_tool_cart_lod0.glb"
+    },
+    "breakables_pairs": {
+      "break_barrel_broken": "res://assets/models/generated/breakables_pairs/break_barrel_broken/break_barrel_broken_lod0.glb",
+      "break_barrel_intact": "res://assets/models/generated/breakables_pairs/break_barrel_intact/break_barrel_intact_lod0.glb",
+      "break_crate_broken": "res://assets/models/generated/breakables_pairs/break_crate_broken/break_crate_broken_lod0.glb",
+      "break_crate_intact": "res://assets/models/generated/breakables_pairs/break_crate_intact/break_crate_intact_lod0.glb",
+      "break_pot_broken": "res://assets/models/generated/breakables_pairs/break_pot_broken/break_pot_broken_lod0.glb",
+      "break_pot_intact": "res://assets/models/generated/breakables_pairs/break_pot_intact/break_pot_intact_lod0.glb",
+      "break_sign_broken": "res://assets/models/generated/breakables_pairs/break_sign_broken/break_sign_broken_lod0.glb",
+      "break_sign_intact": "res://assets/models/generated/breakables_pairs/break_sign_intact/break_sign_intact_lod0.glb"
+    },
+    "plane_kit_a": {
+      "plane_prop_engine": "res://assets/models/generated/plane_kit_a/plane_prop_engine/plane_prop_engine_lod0.glb",
+      "plane_ramp": "res://assets/models/generated/plane_kit_a/plane_ramp/plane_ramp_lod0.glb",
+      "plane_seat": "res://assets/models/generated/plane_kit_a/plane_seat/plane_seat_lod0.glb",
+      "plane_wing_brace": "res://assets/models/generated/plane_kit_a/plane_wing_brace/plane_wing_brace_lod0.glb"
+    },
+    "plane_kit_b": {
+      "plane_cargo_straps": "res://assets/models/generated/plane_kit_b/plane_cargo_straps/plane_cargo_straps_lod0.glb",
+      "plane_cockpit_frame": "res://assets/models/generated/plane_kit_b/plane_cockpit_frame/plane_cockpit_frame_lod0.glb",
+      "plane_wreck_tail": "res://assets/models/generated/plane_kit_b/plane_wreck_tail/plane_wreck_tail_lod0.glb",
+      "plane_wreck_wing": "res://assets/models/generated/plane_kit_b/plane_wreck_wing/plane_wreck_wing_lod0.glb"
+    },
+    "race_dwarf": {
+      "dwarf_brew_vat": "res://assets/models/generated/race_dwarf/dwarf_brew_vat/dwarf_brew_vat_lod0.glb",
+      "dwarf_deep_lamp": "res://assets/models/generated/race_dwarf/dwarf_deep_lamp/dwarf_deep_lamp_lod0.glb",
+      "dwarf_mine_winch": "res://assets/models/generated/race_dwarf/dwarf_mine_winch/dwarf_mine_winch_lod0.glb",
+      "dwarf_mining_stack": "res://assets/models/generated/race_dwarf/dwarf_mining_stack/dwarf_mining_stack_lod0.glb",
+      "dwarf_ore_cart": "res://assets/models/generated/race_dwarf/dwarf_ore_cart/dwarf_ore_cart_lod0.glb",
+      "dwarf_rune_anvil": "res://assets/models/generated/race_dwarf/dwarf_rune_anvil/dwarf_rune_anvil_lod0.glb"
+    },
+    "race_elf": {
+      "elf_leaf_banner": "res://assets/models/generated/race_elf/elf_leaf_banner/elf_leaf_banner_lod0.glb",
+      "elf_living_arch": "res://assets/models/generated/race_elf/elf_living_arch/elf_living_arch_lod0.glb",
+      "elf_moon_basin": "res://assets/models/generated/race_elf/elf_moon_basin/elf_moon_basin_lod0.glb",
+      "elf_seed_rack": "res://assets/models/generated/race_elf/elf_seed_rack/elf_seed_rack_lod0.glb",
+      "elf_standing_shrine": "res://assets/models/generated/race_elf/elf_standing_shrine/elf_standing_shrine_lod0.glb",
+      "elf_star_lantern": "res://assets/models/generated/race_elf/elf_star_lantern/elf_star_lantern_lod0.glb",
+      "elf_waystone": "res://assets/models/generated/race_elf/elf_waystone/elf_waystone_lod0.glb"
+    },
+    "race_human": {
+      "human_ale_rack": "res://assets/models/generated/race_human/human_ale_rack/human_ale_rack_lod0.glb",
+      "human_bell_frame": "res://assets/models/generated/race_human/human_bell_frame/human_bell_frame_lod0.glb",
+      "human_gravestone_pair": "res://assets/models/generated/race_human/human_gravestone_pair/human_gravestone_pair_lod0.glb",
+      "human_market_sign": "res://assets/models/generated/race_human/human_market_sign/human_market_sign_lod0.glb",
+      "human_plough": "res://assets/models/generated/race_human/human_plough/human_plough_lod0.glb",
+      "human_town_noticeboard": "res://assets/models/generated/race_human/human_town_noticeboard/human_town_noticeboard_lod0.glb",
+      "human_well_shrine": "res://assets/models/generated/race_human/human_well_shrine/human_well_shrine_lod0.glb"
+    },
+    "race_orc": {
+      "orc_champion_post": "res://assets/models/generated/race_orc/orc_champion_post/orc_champion_post_lod0.glb",
+      "orc_forge_anvil": "res://assets/models/generated/race_orc/orc_forge_anvil/orc_forge_anvil_lod0.glb",
+      "orc_hide_rack": "res://assets/models/generated/race_orc/orc_hide_rack/orc_hide_rack_lod0.glb",
+      "orc_spiked_fence": "res://assets/models/generated/race_orc/orc_spiked_fence/orc_spiked_fence_lod0.glb",
+      "orc_totem": "res://assets/models/generated/race_orc/orc_totem/orc_totem_lod0.glb",
+      "orc_war_banner": "res://assets/models/generated/race_orc/orc_war_banner/orc_war_banner_lod0.glb",
+      "orc_weapon_pile": "res://assets/models/generated/race_orc/orc_weapon_pile/orc_weapon_pile_lod0.glb"
+    },
+    "slapstick_toys": {
+      "slap_bounce_pad": "res://assets/models/generated/slapstick_toys/slap_bounce_pad/slap_bounce_pad_lod0.glb",
+      "slap_spring_glove": "res://assets/models/generated/slapstick_toys/slap_spring_glove/slap_spring_glove_lod0.glb"
+    },
+    "super_nature_a": {
+      "giant_fern": "res://assets/models/generated/super_nature_a/giant_fern/giant_fern_lod0.glb",
+      "giant_grass_clump": "res://assets/models/generated/super_nature_a/giant_grass_clump/giant_grass_clump_lod0.glb",
+      "giant_pod_plant": "res://assets/models/generated/super_nature_a/giant_pod_plant/giant_pod_plant_lod0.glb",
+      "giant_sunflower": "res://assets/models/generated/super_nature_a/giant_sunflower/giant_sunflower_lod0.glb"
+    },
+    "super_nature_b": {
+      "giant_bramble": "res://assets/models/generated/super_nature_b/giant_bramble/giant_bramble_lod0.glb",
+      "giant_clover_patch": "res://assets/models/generated/super_nature_b/giant_clover_patch/giant_clover_patch_lod0.glb",
+      "giant_creeper_root": "res://assets/models/generated/super_nature_b/giant_creeper_root/giant_creeper_root_lod0.glb",
+      "giant_luminous_mushroom": "res://assets/models/generated/super_nature_b/giant_luminous_mushroom/giant_luminous_mushroom_lod0.glb"
+    },
+    "village_life_a": {
+      "hero_wanted_board": "res://assets/models/generated/village_life_a/hero_wanted_board/hero_wanted_board_lod0.glb",
+      "training_dummy": "res://assets/models/generated/village_life_a/training_dummy/training_dummy_lod0.glb",
+      "trophy_cabinet": "res://assets/models/generated/village_life_a/trophy_cabinet/trophy_cabinet_lod0.glb",
+      "wrestling_ring_post": "res://assets/models/generated/village_life_a/wrestling_ring_post/wrestling_ring_post_lod0.glb"
+    },
+    "village_life_b": {
+      "birdhouse_tower": "res://assets/models/generated/village_life_b/birdhouse_tower/birdhouse_tower_lod0.glb",
+      "clothesline": "res://assets/models/generated/village_life_b/clothesline/clothesline_lod0.glb",
+      "festival_long_table": "res://assets/models/generated/village_life_b/festival_long_table/festival_long_table_lod0.glb",
+      "village_bell": "res://assets/models/generated/village_life_b/village_bell/village_bell_lod0.glb"
     }
   }
 }

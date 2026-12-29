@@ -1,0 +1,20 @@
+{
+  "id": "hero_wanted_board",
+  "size_m": [
+    2.09,
+    2.21,
+    0.63
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 2374,
+  "tris_lod1": 916,
+  "aether_use": "A two-post shingled wanted board with three empty portrait frames, three crime pictograms, a red wax seal and a hanging lantern hook.",
+  "wave": 2,
+  "lane": "W2-E",
+  "theme": "village",
+  "tags": [
+    "village_life",
+    "village"
+  ]
+}

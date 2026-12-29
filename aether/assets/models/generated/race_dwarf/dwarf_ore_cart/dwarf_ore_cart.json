@@ -1,0 +1,21 @@
+{
+  "id": "dwarf_ore_cart",
+  "size_m": [
+    2.21,
+    1.84,
+    1.41
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 2930,
+  "tris_lod1": 1240,
+  "wave": 2,
+  "lane": "W2-D",
+  "theme": "mining_camp",
+  "tags": [
+    "race",
+    "dwarf",
+    "mining_camp"
+  ],
+  "aether_use": "A loaded V-sided teal ore cart with brass bands, four spoked wheels on rail sleepers, lamp box and storm-cyan crystals."
+}

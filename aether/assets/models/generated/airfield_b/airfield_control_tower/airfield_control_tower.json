@@ -1,0 +1,19 @@
+{
+  "id": "airfield_control_tower",
+  "size_m": [
+    2.97,
+    6.53,
+    2.97
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 3430,
+  "tris_lod1": 1216,
+  "wave": 2,
+  "lane": "W2-H",
+  "theme": "airfield",
+  "tags": [
+    "airfield"
+  ],
+  "aether_use": "Timber airfield control tower with braced legs, side ladder, open lantern room and pennant mast."
+}

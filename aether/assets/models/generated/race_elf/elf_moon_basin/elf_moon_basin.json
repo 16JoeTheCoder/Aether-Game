@@ -1,0 +1,21 @@
+{
+  "id": "elf_moon_basin",
+  "size_m": [
+    2,
+    1.37,
+    1.98
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 2184,
+  "tris_lod1": 768,
+  "aether_use": "Carved stone birdbath basin with a crescent-moon rim inlay and still teal water.",
+  "wave": 2,
+  "lane": "W2-A",
+  "theme": "elf_grove",
+  "tags": [
+    "race",
+    "elf",
+    "elf_grove"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "airfield_repair_crane",
+  "size_m": [
+    3.52,
+    4.5,
+    2.2
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 2700,
+  "tris_lod1": 1340,
+  "wave": 2,
+  "lane": "W2-H",
+  "theme": "airfield",
+  "tags": [
+    "airfield"
+  ],
+  "aether_use": "Timber and iron jib crane on sleeper skids with hand winch, pulley, hanging chain hook and counterweight."
+}

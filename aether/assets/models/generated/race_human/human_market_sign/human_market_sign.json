@@ -1,0 +1,21 @@
+{
+  "id": "human_market_sign",
+  "size_m": [
+    1.63,
+    2.63,
+    0.78
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 1084,
+  "tris_lod1": 488,
+  "wave": 2,
+  "lane": "W2-C",
+  "theme": "human_haven",
+  "tags": [
+    "race",
+    "human",
+    "human_haven"
+  ],
+  "aether_use": "A freestanding timber market sign post with a curled iron bracket and a painted apple pictogram board (no letters)."
+}

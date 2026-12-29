@@ -1,0 +1,22 @@
+{
+  "id": "elf_waystone",
+  "size_m": [
+    1.06,
+    2.61,
+    0.92
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 1490,
+  "tris_lod1": 554,
+  "aether_use": "Elf grove waystone monolith with glowing cyan rune strips marking paths through the wood.",
+  "wave": 2,
+  "lane": "W2-A",
+  "theme": "elf_grove",
+  "tags": [
+    "race",
+    "elf",
+    "elf_grove"
+  ],
+  "emissive_slot": true
+}

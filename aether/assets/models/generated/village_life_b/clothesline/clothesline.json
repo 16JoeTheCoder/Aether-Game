@@ -1,0 +1,20 @@
+{
+  "id": "clothesline",
+  "size_m": [
+    3.26,
+    2.21,
+    0.7
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 1598,
+  "tris_lod1": 920,
+  "aether_use": "Two forked timber poles holding a sagging clothesline with four pegged cloths, one flapping in the breeze.",
+  "wave": 2,
+  "lane": "W2-F",
+  "theme": "village",
+  "tags": [
+    "village_life",
+    "village"
+  ]
+}

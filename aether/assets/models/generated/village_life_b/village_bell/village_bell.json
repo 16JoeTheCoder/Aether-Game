@@ -1,0 +1,20 @@
+{
+  "id": "village_bell",
+  "size_m": [
+    2.41,
+    2.83,
+    1.28
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 2542,
+  "tris_lod1": 1062,
+  "aether_use": "A gable-frame village bell with a shingled teal roof, brass-capped log beam, bronze bell, clapper and an orange-tasselled pull rope.",
+  "wave": 2,
+  "lane": "W2-F",
+  "theme": "village",
+  "tags": [
+    "village_life",
+    "village"
+  ]
+}

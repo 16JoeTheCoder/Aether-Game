@@ -1,0 +1,21 @@
+{
+  "id": "orc_weapon_pile",
+  "size_m": [
+    1.71,
+    1.54,
+    1.64
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 2598,
+  "tris_lod1": 1092,
+  "aether_use": "Heap of round shields, spears, cleavers and a battered helm piled on a hide mat.",
+  "wave": 2,
+  "lane": "W2-B",
+  "theme": "orc_hold",
+  "tags": [
+    "race",
+    "orc",
+    "orc_hold"
+  ]
+}

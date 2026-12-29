@@ -1,0 +1,21 @@
+{
+  "id": "orc_champion_post",
+  "size_m": [
+    1.46,
+    2.78,
+    1.16
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 2268,
+  "tris_lod1": 992,
+  "aether_use": "Carved fanged champion post with hanging chains marking an orc duelling ground.",
+  "wave": 2,
+  "lane": "W2-B",
+  "theme": "orc_hold",
+  "tags": [
+    "race",
+    "orc",
+    "orc_hold"
+  ]
+}

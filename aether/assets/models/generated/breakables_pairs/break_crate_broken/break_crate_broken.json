@@ -1,0 +1,22 @@
+{
+  "id": "break_crate_broken",
+  "size_m": [
+    1.07,
+    0.54,
+    1.05
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 1020,
+  "tris_lod1": 536,
+  "wave": 2,
+  "lane": "W2-M",
+  "theme": "village",
+  "tags": [
+    "breakable",
+    "break_pair",
+    "crate"
+  ],
+  "aether_use": "Shattered crate remains with two broken panels, a split lid and scattered jagged slats.",
+  "break_pair": "break_crate_intact"
+}

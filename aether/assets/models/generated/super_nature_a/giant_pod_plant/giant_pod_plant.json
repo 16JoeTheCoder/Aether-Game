@@ -1,0 +1,20 @@
+{
+  "id": "giant_pod_plant",
+  "size_m": [
+    2.7,
+    3,
+    2.43
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 2672,
+  "tris_lod1": 1132,
+  "wave": 2,
+  "lane": "W2-K",
+  "theme": "wild",
+  "tags": [
+    "super_nature",
+    "wild"
+  ],
+  "aether_use": "Three-metre wild pod plant with three splitting seed pods full of pearl seeds and curling tendrils."
+}

@@ -1,0 +1,20 @@
+{
+  "id": "plane_seat",
+  "size_m": [
+    0.94,
+    1.11,
+    0.88
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 1700,
+  "tris_lod1": 760,
+  "wave": 2,
+  "lane": "W2-I",
+  "theme": "airfield",
+  "tags": [
+    "plane_kit",
+    "airfield"
+  ],
+  "aether_use": "Chunky riveted brass and teal-gray bucket seat with linen cushions and harness straps."
+}

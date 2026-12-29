@@ -1,0 +1,21 @@
+{
+  "id": "elf_living_arch",
+  "size_m": [
+    4.94,
+    4.14,
+    1.5
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 3284,
+  "tris_lod1": 1220,
+  "aether_use": "Passable living-bough elf arch framing grove entrances and sanctuaries.",
+  "wave": 2,
+  "lane": "W2-A",
+  "theme": "elf_grove",
+  "tags": [
+    "race",
+    "elf",
+    "elf_grove"
+  ]
+}

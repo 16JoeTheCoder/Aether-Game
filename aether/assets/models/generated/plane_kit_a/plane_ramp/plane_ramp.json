@@ -1,0 +1,20 @@
+{
+  "id": "plane_ramp",
+  "size_m": [
+    1.98,
+    1.62,
+    2.74
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 1956,
+  "tris_lod1": 876,
+  "wave": 2,
+  "lane": "W2-I",
+  "theme": "airfield",
+  "tags": [
+    "plane_kit",
+    "airfield"
+  ],
+  "aether_use": "Dwarf-built deployed cargo ramp with ribbed slats, linen grip strips and brass hinge barrels."
+}

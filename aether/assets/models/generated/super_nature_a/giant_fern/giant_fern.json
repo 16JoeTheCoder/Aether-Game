@@ -1,0 +1,20 @@
+{
+  "id": "giant_fern",
+  "size_m": [
+    3.57,
+    3.45,
+    3.5
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 2136,
+  "tris_lod1": 932,
+  "wave": 2,
+  "lane": "W2-K",
+  "theme": "wild",
+  "tags": [
+    "super_nature",
+    "wild"
+  ],
+  "aether_use": "Oversized 3.5 m wild fern with a curled fiddlehead spiral and seven arching fronds for the super-nature jungle floor."
+}

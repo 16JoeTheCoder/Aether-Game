@@ -1,0 +1,22 @@
+{
+  "id": "break_sign_intact",
+  "size_m": [
+    1.43,
+    2,
+    0.49
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 1236,
+  "tris_lod1": 712,
+  "wave": 2,
+  "lane": "W2-M",
+  "theme": "village",
+  "tags": [
+    "breakable",
+    "break_pair",
+    "sign"
+  ],
+  "aether_use": "Intact village hanging sign on a stone-wedged post with a mug pictogram and small orange pennant.",
+  "break_pair": "break_sign_broken"
+}

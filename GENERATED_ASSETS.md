@@ -66,3 +66,59 @@ aether/assets/models/generated/<folder>/<name>/<name>_lod0.glb
 - Villagers/dwarves: attach `role_gear` and `carry_props`; use `child_rig` for child villagers.
 - Heroes/bosses: optional kitbash passes with `hero_weapons`, `order_ranger`, `noble_leader`, `dark_warlord`.
 - Interiors/wonder_home: use if buildings become enterable or for a trophy room; they are not placed in the open world by default.
+
+---
+
+## Super-waves 1–2 — Aether procedural additions (Dec 2026, branch `nextpass`)
+
+**141 new original procedural assets** (282 GLBs with LOD1) were added in 28 new folders under the
+same layout and are indexed in `aether/data/generated_assets.json` (total **382 assets**) and exposed
+as `generated.<folder>.<id>` in `aether/data/asset_catalog.json`. They are our own vertex-colour-only
+Node ESM meshes (zero textures, zero third-party geometry, deterministic generators under
+`assets/tools/generated-pipeline/generators/<folder>/`). **The 241 imported assets above are
+untouched.** None of the new folders are wired into game code yet — Stage 3 wiring (hero animators,
+lair dressing, Dressing pools, airfield, breakables) is the next Opus 5.6 pass and is specified in
+`assets/tools/generated-pipeline/waves/ASSET_BIBLE_AND_HANDOFF.md` + the two WIRING_MAP files.
+
+### Wave 1 — Hero & Boss Identity (72 assets, 14 folders)
+
+| Folder | Count | Use in Aether |
+| :--- | ---: | :--- |
+| `hero_ringwright` | 7 | Ringwright gear: chakram, great chakram, halo (`spin_pivot`), wrist rings, chest sun, pauldron |
+| `hero_rootcaller` | 7 | Rootcaller gear: gauntlets, root pauldron, seed-pod belt, thorn crown, stone bracer, back roots |
+| `hero_hexhand` | 7 | Hexhand gear: card holster/fan/card, staff head, half cape, collar, arcane orb |
+| `hero_wearables` | 5 | Shared hero kit: shoulder plates, rocket pack (`emissive_slot`), utility belt, short cape |
+| `hero_cores_plates` | 7 | Shared chest cores (`emissive_slot`), greaves (`calf_l/r`), 3 boss break plates (floor) |
+| `lair_hive` | 7 | Hive-Lord lair: gate, pod cluster, pillar, sac, ribcage arch, defender throne, hive-heart trophy |
+| `lair_archon` | 7 | Rift-Archon lair: ring gate, pylon, mirror shard, plinth, rune ring, halo + mask trophies |
+| `lair_colossus` | 4 | Ashen Colossus lair: broken chain, broken plate, cracked chime, giant shackle |
+| `colossus_plates` | 4 | Separable Colossus armour plates a/b/c (matching fracture/emblem) + core trophy |
+| `lair_chieftain` | 5 | Siege Chieftain raid camp: war tent, totem, war drum, weapon rack, horn trophy |
+| `lair_imp` | 3 | Imp Swarm Captain lair: cage pile, crooked standard, crown trophy |
+| `lair_aegis` | 3 | Aegis Titan lair: guardian statue, shield rack, captured-shield trophy |
+| `lair_dino` | 3 | Dino Tyrant lair: ribcage arch, nest with 5 eggs, tooth trophy |
+| `lair_mech` | 3 | Mech Overlord lair: cable stack, ruined engine block, core trophy |
+
+### Wave 2 — Living World & Airfield (69 assets, 14 folders)
+
+| Folder | Count | Use in Aether |
+| :--- | ---: | :--- |
+| `race_elf` | 7 | Elf grove dressing (`theme:elf_grove`): waystone, living arch, star lantern, leaf banner, moon basin, seed rack, standing shrine |
+| `race_orc` | 7 | Orc hold dressing (`theme:orc_hold`): totem, war banner, hide rack, spiked fence, forge anvil, champion post, weapon pile |
+| `race_human` | 7 | Human haven dressing (`theme:human_haven`): bell frame, market sign, ale rack, noticeboard, plough, well shrine, gravestone pair |
+| `race_dwarf` | 6 | Dwarf mining camp dressing (`theme:mining_camp`): winch, ore cart (distinct from `mine_cart`), rune anvil, brew vat, deep lamp, mining stack |
+| `village_life_a` | 4 | Village life/comedy: training dummy, wrestling post, trophy cabinet, wanted board |
+| `village_life_b` | 4 | Village life/festival: gable bell, clothesline, birdhouse tower, festival long table |
+| `airfield_a` | 4 | Airfield ground kit: windsock, edge light, strip marker, fuel drums |
+| `airfield_b` | 4 | Airfield structures: hangar arch frame, tool cart, control tower, repair crane |
+| `plane_kit_a` | 4 | Dwarf-built plane parts: ramp, seat, radial prop engine, wing brace |
+| `plane_kit_b` | 4 | Plane parts/wrecks: cockpit frame (no glass), cargo straps, wreck tail, wreck wing |
+| `super_nature_a` | 4 | Oversized super-nature: giant fern, sunflower, pod plant, grass clump |
+| `super_nature_b` | 4 | Luminous/thorn super-nature: mushroom (`emissive_slot`), creeper root, bramble, clover patch |
+| `breakables_pairs` | 8 | 4 intact/broken pairs (barrel, crate, pot, sign) with `break_pair` links; matching footprints |
+| `slapstick_toys` | 2 | Comedy: spring boxing glove, bounce pad |
+
+Sidecars carry the new fields (`wave`, `lane`, `aether_use`, `tags`, optional `theme`/`boss`/
+`socket_role`/`attach_bone`/`attach_offset_m`/`break_pair`) and every asset has authored LOD1
+(35–60%). QC evidence: `assets/tools/generated-pipeline/waves/wave1/gate_report.md`,
+`waves/wave2/gate_report.md`; full catalogue in `waves/ASSET_BIBLE_AND_HANDOFF.md`.

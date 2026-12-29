@@ -1,0 +1,22 @@
+{
+  "id": "break_sign_broken",
+  "size_m": [
+    1.37,
+    1.07,
+    0.82
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 1192,
+  "tris_lod1": 704,
+  "wave": 2,
+  "lane": "W2-M",
+  "theme": "village",
+  "tags": [
+    "breakable",
+    "break_pair",
+    "sign"
+  ],
+  "aether_use": "Broken village sign: snapped post stub, the mug sign board split in two and a fallen bracket arm.",
+  "break_pair": "break_sign_intact"
+}

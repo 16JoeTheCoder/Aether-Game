@@ -1,0 +1,19 @@
+{
+  "id": "runway_strip_marker",
+  "size_m": [
+    4,
+    0.06,
+    0.8
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 1360,
+  "tris_lod1": 720,
+  "wave": 2,
+  "lane": "W2-G",
+  "theme": "airfield",
+  "tags": [
+    "airfield"
+  ],
+  "aether_use": "Flat four-metre painted runway strip marker with chevron pictograms and dashed centre line."
+}

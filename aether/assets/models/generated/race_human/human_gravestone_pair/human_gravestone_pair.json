@@ -1,0 +1,21 @@
+{
+  "id": "human_gravestone_pair",
+  "size_m": [
+    1.46,
+    1.51,
+    0.66
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 1008,
+  "tris_lod1": 456,
+  "wave": 2,
+  "lane": "W2-C",
+  "theme": "human_haven",
+  "tags": [
+    "race",
+    "human",
+    "human_haven"
+  ],
+  "aether_use": "A pair of leaning human headstones with star, tree and shield pictograms, moss and a brass wreath ring."
+}

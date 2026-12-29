@@ -1,0 +1,20 @@
+{
+  "id": "plane_prop_engine",
+  "size_m": [
+    1.79,
+    1.98,
+    0.92
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 2276,
+  "tris_lod1": 894,
+  "wave": 2,
+  "lane": "W2-I",
+  "theme": "airfield",
+  "tags": [
+    "plane_kit",
+    "airfield"
+  ],
+  "aether_use": "Dwarf-built radial three-blade propeller engine standing on a low timber cradle."
+}

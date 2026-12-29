@@ -1,0 +1,19 @@
+{
+  "id": "airfield_fuel_drums",
+  "size_m": [
+    1.83,
+    1.42,
+    1.17
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 2584,
+  "tris_lod1": 1026,
+  "wave": 2,
+  "lane": "W2-G",
+  "theme": "airfield",
+  "tags": [
+    "airfield"
+  ],
+  "aether_use": "Three riveted fuel drums on a timber pallet with a brass hand pump, hose, drip tray and rope tie."
+}
