@@ -49,6 +49,16 @@ func _run() -> void:
 			for i: int in 6:
 				director.spawn_enemy(at + Vector3(12, 1, 0).rotated(Vector3.UP, i * TAU / 6.0), biome, 0))
 	await _event("explosion", func() -> void: VfxManager.explosion(at + Vector3(6, 0, 0), 5.0))
+	await _event("beast dismember", func() -> void:
+		var wolf: EnemyBase = director.spawn_beast(at + Vector3(8, 0.2, 0), 1, "wolf_mutated", 2)
+		if wolf != null:
+			wolf.apply_damage({"amount": 180.0, "source_peer_id": 1, "hit_position": wolf.global_position + Vector3(0.4, 0.5, 0.4), "source_tag": "test"}))
+	await _event("house collapse", func() -> void:
+		var h: StructureController = StructureController.new()
+		h.setup("house_01", "intact", 100.0, 42)
+		h.position = at + Vector3(-14, 0, 0)
+		world.add_child(h)
+		h.apply_damage({"amount": 200.0, "source_peer_id": 1, "hit_position": h.global_position, "source_tag": "test"}))
 	await _event("mass death", func() -> void: Fx.blast(get_tree(), [&"enemies"] as Array[StringName], at, 40.0, 9999.0, 30.0, 1, "test", false, true))
 	for id: StringName in [&"ASHEN_COLOSSUS", &"HIVE_LORD", &"RIFT_ARCHON"]:
 		await _event(String(id), func() -> void: director.summon_boss(id, at + Vector3(0, 0, -50)), 6.0)

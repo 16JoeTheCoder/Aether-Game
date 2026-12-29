@@ -98,3 +98,17 @@ Cause: effect scenes were read from disk each time. Loading a run takes about 6 
 - Co-op over a real network has not been played. Balance and feel need hands on the keyboard.
 - `iron_man` and `jarvis_companion` first-pass models, `build_iron_man.mjs` and `iron_man_kit.tres` are no longer shown; the smoke test still reads the kit.
 - Licences: see `HANDOFF_PASS1A.md`.
+
+## Execution Pass Log — Code Passes 1–12 & Asset Wiring (2026-12-29)
+
+Completed all 12 passes of `CODE_PASSES.md` plus `WIRINGPASS.md` asset wiring autonomously on `main`.
+
+| Pass | Scope | Commit | Gate Result |
+| :--- | :--- | :--- | :--- |
+| Pass 1 + Wiring A + Petrel fix | `HeroPoseBank`, `AnimationTree` upper-body blend, 34-building `StructureController` + `CollapseFx` + 6-voice structure SFX, Petrel back-feather removal & rebuild | `8ef2329` | Parse 105/0, Smoke 25/25, vcol 3/3 |
+| Passes 2–4 + Opt/Dismember | Flight poses/lean/camera lag/FOV/dust/wind, Skein swing/wall-run/tricks, 4-phase superhero tumble hits, zero-alloc `RagdollPool` (16) + `DismemberPool` (32) + `DismemberModifier`, `Quality` budgets | `4d5d7f8` | Parse 107/0, Smoke 27/27 |
+| Passes 5–6 + Boss prep | Clean HUD + boss scene dimming/outline, simplified keys (`F` / `Hold Z + 1 2 3` / `M`), 2-hour survival rules/contracts/anti-spiral, `survival_sim.tscn`, curated `trex_boss.fbx` & `mech_george.gltf` | `fdeb404` | Parse 108/0, Smoke 28/28, Sim 6/6 (`idle_zero=106.67m`) |
+| Passes 7–8 | 5 mutated beast species (3 stages + host-authoritative limb/tail/head dismemberment -> limp/crawl/bleed/decap), dwarf village/allies/mining/raids, 3 outposts, 3 lairs, `WorldMapOverlay` + Elder's Board + waypoints, sky/water props, tighter scatter cells | `de47f12` | Parse 111/0, Smoke 30/30 |
+| Passes 9–10 | Aim assist + curving throws, melee anchor lunge & boss stagger kneel, 3D boss aim-ahead + shootable/LOS-breakable `BossMissile`, lair challenge (`F`), marching boss intercept/retreat, boss tool rewards, 5 optional bosses (8 total), `F7` hitbox debug draw, combo/hit-react variety, Skein speed damage, playable Heroes 4–6 (`Ringwright`, `Rootcaller`, `Hexhand`) | `601b2d2` | Parse 126/0, Smoke 34/34 |
+| Pass 11 | Persistent `ProfileStore.player_token`, `NetManager` leave/rejoin restore, downed-leave death penalty, sub-in unused hero + team average Mark level, post-village-fall dead-stay-dead & new-join rejection, clean host-disconnect run end | `143f626` | Parse 126/0, Smoke 35/35, Sim 6/6 |
+| Pass 12 | Final 2-hour pacing balance audit, `hitch.gd` collapse/dismember benchmarks, catalog & asset pipeline verification, updated `HANDOFF.md` & `PLAN.md` | HEAD | Parse 126/0, Smoke 35/35, Sim 6/6, Catalog 437/541 |
