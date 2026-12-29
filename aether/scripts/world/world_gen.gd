@@ -10,9 +10,9 @@ const WATER_Y: float = -2.0
 const POI_FLATTEN_M: float = 26.0
 const GRASS_PATCH_M: float = 96.0
 const GRASS_SIDE: int = 210
-const PROP_CELL_M: float = 400.0
-const DECOR_CELL_M: float = 130.0
-const DECOR_REACH_M: float = 190.0
+const PROP_CELL_M: float = 160.0
+const DECOR_CELL_M: float = 90.0
+const DECOR_REACH_M: float = 175.0
 const BIOMES: Array[String] = ["SUNLIT_WILDS", "BASALT_CANYONS", "CRYSTAL_HIGHLANDS", "ASH_RIFT"]
 const GROUND: Array[Color] = [Color(0.36, 0.52, 0.2), Color(0.45, 0.32, 0.25), Color(0.4, 0.46, 0.6), Color(0.23, 0.19, 0.2)]
 const CLIFF: Array[Color] = [Color(0.42, 0.37, 0.28), Color(0.24, 0.2, 0.21), Color(0.56, 0.54, 0.7), Color(0.4, 0.17, 0.11)]
@@ -28,6 +28,8 @@ var _radius: float = 750.0
 var _pois: Array[Vector3] = []
 var _poi_biomes: Array[int] = []
 var _poi_kinds: Array[String] = []
+var _lairs: Array[Dictionary] = []
+var _decor_holders: Array[MultiMeshInstance3D] = []
 var _rolling: FastNoiseLite
 var _detail: FastNoiseLite
 var _carve: FastNoiseLite
@@ -68,6 +70,10 @@ func get_poi_kind(index: int) -> String:
 	return _poi_kinds[index]
 
 
+func get_lairs() -> Array[Dictionary]:
+	return _lairs
+
+
 ## POI positions of one biome (GameTypes.BiomeType).
 func get_pois_in(biome: int) -> Array[Vector3]:
 	var out: Array[Vector3] = []
@@ -86,6 +92,8 @@ func clear_world() -> void:
 	_pois.clear()
 	_poi_biomes.clear()
 	_poi_kinds.clear()
+	_lairs.clear()
+	_decor_holders.clear()
 	if _content != null:
 		remove_child(_content)
 		_content.queue_free()
@@ -111,10 +119,15 @@ func generate(world_seed: int, _active_mutators: Array[int] = []) -> void:
 	_generated = true
 	_build_terrain()
 	_build_water()
+	_build_home_village()
+	_build_outposts(rng)
+	_build_lairs(rng)
+	_build_water_props(rng)
 	for i: int in _pois.size():
 		PoiBuilder.build(_content, _pois[i], _poi_kinds[i], _poi_biomes[i] - 1, rng)
 	_build_scatter(rng)
 	_build_hazards(rng)
+	apply_quality()
 
 
 func get_biome_at(world_pos: Vector3) -> int:
@@ -425,6 +438,10 @@ func _build_grass(colors: PackedColorArray) -> void:
 func apply_quality() -> void:
 	if _carpet != null:
 		_carpet.visible_instance_count = int(_carpet.instance_count * Quality.grass_share())
+	var dist_scale: float = Quality.scatter_distance_scale()
+	for holder: MultiMeshInstance3D in _decor_holders:
+		if is_instance_valid(holder):
+			holder.visibility_range_end = DECOR_REACH_M * dist_scale
 
 
 ## Five curved blades in a fan.
@@ -588,8 +605,105 @@ func _decorate(rng: RandomNumberGenerator, ring: int, shape: Mesh, count: int) -
 		var holder: MultiMeshInstance3D = MultiMeshInstance3D.new()
 		holder.multimesh = mm
 		holder.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		holder.visibility_range_end = DECOR_REACH_M
+		holder.visibility_range_end = DECOR_REACH_M * Quality.scatter_distance_scale()
 		_content.add_child(holder)
+		_decor_holders.append(holder)
+
+
+# --- Pass 8: Dwarf village, outposts, lairs & water props ----------------------------------------
+
+func _build_home_village() -> void:
+	var village_root: Node3D = Node3D.new()
+	village_root.name = "DwarfHomeVillage"
+	_content.add_child(village_root)
+	# Place destructible/repairable dwarf village buildings around the home plateau rim.
+	var buildings: Array[Array] = [
+		["house_01", Vector3(-24.0, 0.0, -18.0), 0.4],
+		["house_cottage_small", Vector3(24.0, 0.0, -16.0), -0.5],
+		["forge", Vector3(-22.0, 0.0, 18.0), 2.4],
+		["elder_hall", Vector3(22.0, 0.0, 18.0), -2.2],
+	]
+	for i: int in buildings.size():
+		var spec: Array = buildings[i]
+		var ctrl: StructureController = StructureController.new()
+		ctrl.name = "Village_%s_%d" % [str(spec[0]), i]
+		ctrl.setup(str(spec[0]), "intact", 900.0, 100 + i)
+		ctrl.position = spec[1]
+		ctrl.rotation.y = float(spec[2])
+		village_root.add_child(ctrl)
+	# Spawn 6 allied dwarves in the home village.
+	var dwarf_specs: Array[Array] = [
+		["dwarf_elder", Vector3(16.0, 0.2, 14.0)],
+		["dwarf_miner", Vector3(-16.0, 0.2, -12.0)],
+		["dwarf_smith", Vector3(-17.0, 0.2, 13.0)],
+		["dwarf_guard", Vector3(0.0, 0.2, -26.0)],
+		["dwarf_farmer", Vector3(18.0, 0.2, -11.0)],
+		["dwarf_matron", Vector3(-10.0, 0.2, 20.0)],
+	]
+	for i: int in dwarf_specs.size():
+		var ds: Array = dwarf_specs[i]
+		var npc: DwarfAlly = DwarfAlly.new()
+		npc.name = "Home_%s" % str(ds[0])
+		village_root.add_child(npc)
+		npc.setup(str(ds[0]), ds[1])
+
+
+func _build_outposts(rng: RandomNumberGenerator) -> void:
+	var outpost_specs: Array[Array] = [
+		["outpost_wilds", "outpost_watchpost", 0, 175.0],
+		["outpost_canyons", "outpost_supply_depot", 1, 330.0],
+		["outpost_highlands", "outpost_signal_post", 2, 510.0],
+	]
+	for i: int in outpost_specs.size():
+		var spec: Array = outpost_specs[i]
+		var angle: float = rng.randf_range(0.0, TAU)
+		var pos: Vector3 = Vector3(cos(angle), 0.0, sin(angle)) * float(spec[3])
+		pos.y = maxf(get_terrain_height_at(pos), WATER_Y + 2.0)
+		var ctrl: OutpostController = OutpostController.new()
+		ctrl.name = str(spec[0])
+		_content.add_child(ctrl)
+		ctrl.setup(str(spec[0]), str(spec[1]), pos)
+
+
+func _build_lairs(rng: RandomNumberGenerator) -> void:
+	# Skull order from CODE_PASSES.md: 1 Hive-Lord (lair_easy), 2 Rift-Archon (lair_hard), 3 Colossus (lair_deadly).
+	var lair_specs: Array[Array] = [
+		[&"HIVE_LORD", "Hive-Lord", 1, "world_objects.lair_easy", 235.0],
+		[&"RIFT_ARCHON", "Rift-Archon", 2, "world_objects.lair_hard", 455.0],
+		[&"ASHEN_COLOSSUS", "Ashen Colossus", 3, "world_objects.lair_deadly", 645.0],
+	]
+	var base_ang: float = rng.randf() * TAU
+	for i: int in lair_specs.size():
+		var spec: Array = lair_specs[i]
+		var ang: float = base_ang + i * (TAU / 3.0) + rng.randf_range(-0.25, 0.25)
+		var pos: Vector3 = Vector3(cos(ang), 0.0, sin(ang)) * float(spec[4])
+		pos.y = maxf(get_terrain_height_at(pos), 2.5)
+		var path: String = AssetResolver.get_path_for_role(str(spec[3]))
+		var lair_node: Node3D = Identity.model(path, Vector3(18.0, 10.0, 18.0), BEACON[mini(i + 1, 3)])
+		lair_node.name = "Lair_%s" % String(spec[0])
+		lair_node.position = pos
+		lair_node.rotation.y = atan2(-pos.x, -pos.z)
+		lair_node.add_to_group("boss_lairs")
+		lair_node.set_meta("boss_id", spec[0])
+		lair_node.set_meta("boss_name", str(spec[1]))
+		lair_node.set_meta("skulls", int(spec[2]))
+		_content.add_child(lair_node)
+		_lairs.append({"id": spec[0], "name": str(spec[1]), "skulls": int(spec[2]), "pos": pos, "node": lair_node})
+
+
+func _build_water_props(rng: RandomNumberGenerator) -> void:
+	var keys: Array[String] = ["dock_ruin", "shipwreck_boat", "sea_stack_cluster", "tide_lantern_buoy", "sunken_obelisk", "drowned_statue_head", "lily_reed_cluster"]
+	for i: int in keys.size():
+		var path: String = AssetResolver.get_path_for_role("water_props." + keys[i])
+		if path.is_empty() or not ResourceLoader.exists(path):
+			continue
+		var ang: float = (float(i) + rng.randf_range(-0.2, 0.2)) * TAU / float(keys.size())
+		var radius: float = _radius + rng.randf_range(12.0, 42.0)
+		var prop: Node3D = Identity.model(path, Vector3(5.0, 4.0, 5.0), Color(0.3, 0.45, 0.5))
+		prop.name = "Water_%s" % keys[i]
+		prop.position = Vector3(cos(ang) * radius, WATER_Y, sin(ang) * radius)
+		prop.rotation.y = ang + PI
+		_content.add_child(prop)
 
 
 func _build_hazards(rng: RandomNumberGenerator) -> void:

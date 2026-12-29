@@ -783,5 +783,14 @@
       "IRONMAN_BRUTALITY": 0.40,
       "DOUBLE_FEATURE": 0.40
     }
+  },
+  "dwarves": {
+    "mine_interval_s": 5.0,
+    "base_aether_per_tick": 6.0,
+    "outpost_bonus_per_tick": 4.0,
+    "low_stability_mult": 0.5,
+    "raid_no_kill_s": 300.0,
+    "raid_warning_s": 90.0,
+    "village_raid_min_elapsed_s": 1800.0
   }
 }

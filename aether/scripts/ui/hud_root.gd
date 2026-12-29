@@ -65,6 +65,7 @@ var _address: LineEdit
 var _menu_aether: Label
 var _contract_mult_label: Label
 var _boss_active: bool = false
+var _map: WorldMapOverlay
 
 
 func _ready() -> void:
@@ -83,6 +84,10 @@ func _ready() -> void:
 	_build_augments()
 	_build_uplink()
 	_build_summary()
+	_map = WorldMapOverlay.new()
+	_map.name = "WorldMapOverlay"
+	_map.add_to_group("world_map")
+	add_child(_map)
 	_connect_events()
 	_refresh_mouse()
 
@@ -535,7 +540,11 @@ func _exit_tree() -> void:
 # --- Menus and mouse -----------------------------------------------------------------------------
 
 func _wants_cursor() -> bool:
-	return _menu.visible or _augments.visible or _summary.visible or is_overlord_overlay_visible()
+	return _menu.visible or _augments.visible or _summary.visible or is_overlord_overlay_visible() or (_map != null and _map.is_open())
+
+
+func get_map_overlay() -> WorldMapOverlay:
+	return _map
 
 
 func _refresh_mouse() -> void:
@@ -573,7 +582,16 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	if key == null or not key.pressed or key.echo or _summary.visible or _phase == GameTypes.GamePhase.VICTORY_CUTSCENE:
 		return
 	if key.physical_keycode == KEY_TAB or key.physical_keycode == KEY_ESCAPE:
-		_show_menu(not _menu.visible)
+		if _map != null and _map.is_open():
+			_map.toggle()
+			_refresh_mouse()
+		else:
+			_show_menu(not _menu.visible)
+		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("map_toggle") and not _menu.visible:
+		if _map != null:
+			_map.toggle()
+			_refresh_mouse()
 		get_viewport().set_input_as_handled()
 
 

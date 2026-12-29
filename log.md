@@ -12,3 +12,6 @@
   - Updated `project.godot`, `AGENTS.md`, `game_config.json`, `hero_combat.gd`, `petrel_controller.gd`, `mortal_respawn.gd`, `build_manager.gd`, `lobby_controller.gd`, `hud_root.gd`, `visor_overlay.gd`, `environment_controller.gd`, `boss_base.gd`, `run_director.gd`.
   - Curated Pass 9 source copies `aether/assets/packs/bosses/trex_boss.fbx` & `mech_george.gltf` + `asset_catalog.json` (437 roles / 541 paths).
   - Created `aether/tools/survival_sim.gd` & `.tscn` (6/6 PASS).
+- **2026-12-29 Passes 7–8:**
+  - Created `aether/scripts/world/dwarf_ally.gd`, `aether/scripts/world/outpost_controller.gd`, `aether/scripts/ui/world_map_overlay.gd`.
+  - Updated `enemy_base.gd`, `world_gen.gd`, `run_director.gd`, `environment_controller.gd`, `hud_root.gd`, `warmup.gd`, `game_config.json`.

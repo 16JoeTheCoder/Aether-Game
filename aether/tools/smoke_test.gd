@@ -213,6 +213,8 @@ func _run() -> void:
 	await _check_structure_controller()
 	await _check_passes_2_3()
 	await _check_pass_4_and_dismember()
+	await _check_pass_7_beasts()
+	await _check_pass_8_world()
 	await _check_power_core()
 	_companion.process_mode = Node.PROCESS_MODE_DISABLED
 	await _check_petrel_kit()
@@ -598,6 +600,71 @@ func _check_pass_4_and_dismember() -> void:
 		_want(threw, "DismemberPool.throw_limb returned false")
 		_want(active_limbs >= 1, "DismemberPool active count %d < 1" % active_limbs)
 	_verdict("23", "Pass 4 + pools: tagged Colossus launch->down->get_up & dismember pool", "down=%s get_up=%s immune=%s limb=%s(%d)" % [str(saw_down), str(saw_get_up), str(hero.is_hit_immune()), str(threw), active_limbs])
+
+
+func _check_pass_7_beasts() -> void:
+	var wolf: EnemyBase = _director.spawn_beast(DECK + Vector3(0, 0, -12), GameTypes.BiomeType.SUNLIT_WILDS, "wolf_mutated", 1)
+	if not _want(wolf != null, "failed to spawn wolf_mutated"):
+		_verdict("25", "Pass 7: 3-stage wolf beast & animal dismemberment")
+		return
+	wolf.set_physics_process(false)
+	_want(wolf.get_beast_species() == "wolf_mutated", "species '%s' != 'wolf_mutated'" % wolf.get_beast_species())
+	_want(wolf.get_beast_stage() == 1, "stage %d != 1" % wolf.get_beast_stage())
+	_want(wolf.is_in_group("beasts"), "wolf not in group 'beasts'")
+	wolf.set_beast_stage(3)
+	_want(wolf.get_beast_stage() == 3, "stage %d != 3 after escalate" % wolf.get_beast_stage())
+	var visual: Node3D = wolf.get_visual()
+	_want(visual != null and visual.scale.x >= 1.45, "stage 3 visual scale %.2f < 1.45" % (visual.scale.x if visual != null else 0.0))
+	var sev_fl: bool = wolf.sever_part("leg_fl", Vector3(6, 5, 0))
+	_want(sev_fl and wolf.get_severed_parts().has("leg_fl"), "sever leg_fl failed")
+	_want(wolf.get_cripple_state() >= 1, "cripple state %d < 1 after leg_fl" % wolf.get_cripple_state())
+	var pool: DismemberPool = get_tree().get_first_node_in_group("dismember_pool") as DismemberPool
+	_want(pool != null and pool.get_active_count() >= 1, "DismemberPool active count < 1 after sever")
+	var sev_bl: bool = wolf.sever_part("leg_bl", Vector3(-6, 5, 0))
+	_want(sev_bl and wolf.get_cripple_state() == 2, "cripple state %d != 2 after leg_bl" % wolf.get_cripple_state())
+	var sev_head: bool = wolf.sever_part("head", Vector3(0, 8, 4))
+	_want(sev_head and wolf.is_dead(), "head sever was not fatal")
+	var limb_count: int = pool.get_active_count() if pool != null else 0
+	await _clear_foes()
+	_verdict("25", "Pass 7: 3-stage wolf beast & animal dismemberment", "scale=%.2f cripple=2 decap=true limbs=%d" % [visual.scale.x if visual != null else 0.0, limb_count])
+
+
+func _check_pass_8_world() -> void:
+	var dwarves: Array[Node] = get_tree().get_nodes_in_group("dwarves")
+	_want(dwarves.size() >= 6, "dwarves count %d < 6" % dwarves.size())
+	var outposts: Array[Node] = get_tree().get_nodes_in_group("outposts")
+	_want(outposts.size() == 3, "outposts count %d != 3" % outposts.size())
+	var lairs: Array[Dictionary] = _world.get_lairs()
+	_want(lairs.size() == 3, "lairs count %d != 3" % lairs.size())
+	var reclaimed_ok: bool = false
+	var overrun_ok: bool = false
+	if not outposts.is_empty():
+		var op: OutpostController = outposts[0] as OutpostController
+		if _want(op != null, "outpost 0 is not OutpostController"):
+			var stab_keep: float = _director.get_stability()
+			var aether_keep: int = _net.get_shared_aether()
+			op.reclaim()
+			reclaimed_ok = op.is_reclaimed()
+			_want(reclaimed_ok, "outpost.reclaim() did not set reclaimed=true")
+			op.overrun()
+			overrun_ok = not op.is_reclaimed()
+			_want(overrun_ok, "outpost.overrun() did not set reclaimed=false")
+			_director.set_stability(stab_keep)
+			var delta_aether: int = _net.get_shared_aether() - aether_keep
+			if delta_aether > 0:
+				_net.spend_aether(delta_aether)
+	var map: WorldMapOverlay = get_tree().get_first_node_in_group("world_map") as WorldMapOverlay
+	var boards: int = 0
+	var wp_ok: bool = false
+	if _want(map != null, "WorldMapOverlay missing in group 'world_map'"):
+		boards = map.get_guide_board_count()
+		_want(boards == 3, "guide board count %d != 3" % boards)
+		var target_wp: Vector3 = Vector3(120, 0, -90)
+		map.drop_waypoint(target_wp)
+		var got_wp: Vector3 = map.get_waypoint()
+		wp_ok = is_equal_approx(got_wp.x, 120.0) and is_equal_approx(got_wp.z, -90.0)
+		_want(wp_ok, "waypoint (%.1f, %.1f) != (120.0, -90.0)" % [got_wp.x, got_wp.z])
+	_verdict("26", "Pass 8: dwarves, outposts, lairs & world map", "dwarves=%d outposts=%d lairs=%d boards=%d wp=%s" % [dwarves.size(), outposts.size(), lairs.size(), boards, str(wp_ok)])
 
 
 func _check_power_core() -> void:

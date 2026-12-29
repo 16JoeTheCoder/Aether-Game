@@ -32,6 +32,7 @@ var _calm: bool = true
 var _flash: float = 0.0
 var _flash_wait: float = 3.0
 var _motes: GPUParticles3D
+var _sky_anchor: Node3D
 var _boss_fight_active: bool = false
 var _boss_focus: float = 0.0
 
@@ -136,7 +137,30 @@ func _build() -> void:
 	world.camera_attributes = _attributes
 	add_child(world)
 	_build_motes()
+	_build_sky_props()
 	apply_quality()
+
+
+func _build_sky_props() -> void:
+	_sky_anchor = Node3D.new()
+	_sky_anchor.name = "SkyPropAnchor"
+	add_child(_sky_anchor)
+	var specs: Array[Array] = [
+		["sky_objects.rift_moon", Vector3(-180.0, 170.0, -240.0), 1.6],
+		["sky_objects.sky_rift_tear", Vector3(140.0, 135.0, -190.0), 1.4],
+		["sky_objects.sky_aurora_arc", Vector3(0.0, 185.0, -260.0), 1.6],
+		["sky_objects.sky_cloud_bank", Vector3(-160.0, 95.0, 120.0), 1.5],
+	]
+	for s: Array in specs:
+		var path: String = AssetResolver.get_path_for_role(str(s[0]))
+		if path.is_empty() or not ResourceLoader.exists(path):
+			continue
+		var prop: Node3D = Identity.model(path, Vector3.ONE * 10.0, Color(0.5, 0.7, 0.9))
+		prop.position = s[1]
+		prop.scale = Vector3.ONE * float(s[2])
+		for mi: Node in prop.find_children("*", "GeometryInstance3D", true, false):
+			(mi as GeometryInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		_sky_anchor.add_child(prop)
 
 
 func apply_quality() -> void:
@@ -205,6 +229,8 @@ func _process(delta: float) -> void:
 	var camera: Camera3D = get_viewport().get_camera_3d()
 	if camera != null:
 		_motes.global_position = camera.global_position - camera.global_basis.z * 14.0
+		if _sky_anchor != null:
+			_sky_anchor.global_position = Vector3(camera.global_position.x, 0.0, camera.global_position.z)
 
 
 func _apply() -> void:

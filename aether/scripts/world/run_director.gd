@@ -73,6 +73,10 @@ var _reclaimed_outposts: Dictionary = {}
 var _respawn_points: Array[Vector3] = [Vector3(5.0, 0.3, 3.0)]
 var _bosses_slain_ids: Dictionary = {}
 var _last_threat_kill_s: float = 0.0
+var _mine_clock: float = 0.0
+var _active_raid: bool = false
+var _raid_warning_left: float = 0.0
+var _raid_target_pos: Vector3 = Vector3.ZERO
 
 
 func _ready() -> void:
@@ -574,6 +578,7 @@ func _physics_process(delta: float) -> void:
 	_run_weather(delta)
 	_run_missions(delta)
 	_run_raids(delta)
+	_run_dwarf_mining(delta)
 	_check_beams()
 	_watch_double_feature()
 	_sync_clock += delta
@@ -624,12 +629,22 @@ func _populate() -> void:
 			var special: bool = i == 0 or (signature == GameTypes.EnemyGimmickType.BILE_TICK and i == 1)
 			if signature == GameTypes.EnemyGimmickType.RIFT_LEECH_JUGGERNAUT and randf() < 0.6:
 				special = false
-			spawn_enemy(spot, biome, signature if special else STANDARD)
+			if not special and randf() < 0.7:
+				spawn_beast(spot, biome, EnemyBase.pick_beast_species(biome, _next_id + i), _beast_stage)
+			else:
+				spawn_enemy(spot, biome, signature if special else STANDARD)
 		return
 
 
+## Host only. Spawns a mutated quadruped beast with 3-stage evolution & animal dismemberment.
+func spawn_beast(at: Vector3, biome: int, species: String = "", stage: int = -1, elite: bool = false) -> EnemyBase:
+	var use_species: String = species if not species.is_empty() else EnemyBase.pick_beast_species(biome, _next_id)
+	var use_stage: int = _beast_stage if stage < 1 else clampi(stage, 1, 3)
+	return spawn_enemy(at, biome, STANDARD, elite, 1.0, use_species, use_stage)
+
+
 ## Host only. `scale_mult` >= 2 replaces the biome scale instead of multiplying it.
-func spawn_enemy(at: Vector3, biome: int, gimmick: int, elite: bool = false, scale_mult: float = 1.0) -> EnemyBase:
+func spawn_enemy(at: Vector3, biome: int, gimmick: int, elite: bool = false, scale_mult: float = 1.0, beast_species: String = "", beast_stage: int = 1) -> EnemyBase:
 	var world: WorldGenerator = _world()
 	if world != null:
 		at.y = maxf(at.y, world.get_terrain_height_at(at) + 0.2)
@@ -638,16 +653,16 @@ func spawn_enemy(at: Vector3, biome: int, gimmick: int, elite: bool = false, sca
 	var charged: bool = _tier != GameTypes.StabilityTier.GOLDEN_MYTHIC and randf() < GameConfig.num("stability_and_director.tier_effects.FRACTURED_SKY.aether_charged_chance", 0.35)
 	var id: int = _next_id
 	_next_id += 1
-	_rpc_spawn.rpc(id, at, biome, gimmick, elite, scale_mult, charged)
+	_rpc_spawn.rpc(id, at, biome, gimmick, elite, scale_mult, charged, beast_species, beast_stage)
 	return _enemies[id] as EnemyBase
 
 
 @rpc("authority", "call_local", "reliable")
-func _rpc_spawn(id: int, at: Vector3, biome: int, gimmick: int, elite: bool, scale_mult: float, charged: bool) -> void:
+func _rpc_spawn(id: int, at: Vector3, biome: int, gimmick: int, elite: bool, scale_mult: float, charged: bool, beast_species: String = "", beast_stage: int = 1) -> void:
 	var enemy: EnemyBase = (load("res://scenes/enemies/enemy_base.tscn") as PackedScene).instantiate() as EnemyBase
 	enemy.name = "Enemy_%d" % id
 	enemy.net_id = id
-	enemy.setup(biome, gimmick, elite, scale_mult)
+	enemy.setup(biome, gimmick, elite, scale_mult, beast_species, beast_stage)
 	if charged:
 		enemy.set_charged()
 	enemy.position = at
@@ -700,8 +715,9 @@ func _on_peer_connected(peer_id: int) -> void:
 	for id: int in _enemies:
 		var enemy: EnemyBase = _enemies[id] as EnemyBase if is_instance_valid(_enemies[id]) else null
 		if enemy != null:
-			_rpc_spawn.rpc_id(peer_id, id, enemy.global_position, enemy.get_biome(), enemy.get_gimmick(), enemy.is_elite(), 1.0, enemy.is_charged())
+			_rpc_spawn.rpc_id(peer_id, id, enemy.global_position, enemy.get_biome(), enemy.get_gimmick(), enemy.is_elite(), 1.0, enemy.is_charged(), enemy.get_beast_species(), enemy.get_beast_stage())
 	_rpc_stability.rpc_id(peer_id, _stability, _tier)
+	_rpc_beast_stage.rpc_id(peer_id, _beast_stage)
 	_rpc_bounty.rpc_id(peer_id, _boss_kits_picked)
 
 
@@ -869,12 +885,48 @@ func _rpc_bolt(at: Vector3) -> void:
 			Fx.blast(get_tree(), groups, at, 4.5, GameConfig.num("stability_and_director.weather_effects.ARCANE_LIGHTNING_STORM.ground_strike_damage", 60.0), 18.0, 0, "lightning"))
 
 
-# --- Raids ---------------------------------------------------------------------------------------
+# --- Dwarves Mining & Pass 8 Raids ---------------------------------------------------------------
+
+func _run_dwarf_mining(delta: float) -> void:
+	if _active_raid:
+		return
+	_mine_clock += delta
+	var interval: float = GameConfig.num("dwarves.mine_interval_s", 5.0)
+	if _mine_clock < interval:
+		return
+	_mine_clock = 0.0
+	var reclaimed: int = 0
+	for node: Node in get_tree().get_nodes_in_group("outposts"):
+		if node.has_method("is_reclaimed") and bool(node.call("is_reclaimed")):
+			reclaimed += 1
+	var gain: float = GameConfig.num("dwarves.base_aether_per_tick", 6.0) + float(reclaimed) * GameConfig.num("dwarves.outpost_bonus_per_tick", 4.0)
+	if _stability < 50.0:
+		gain *= GameConfig.num("dwarves.low_stability_mult", 0.5)
+	var net: NetManager = _net()
+	if net != null and gain >= 1.0:
+		net.add_aether(int(round(gain)))
+
 
 func _run_raids(delta: float) -> void:
 	_raid_cd -= delta
+	if _raid_warning_left > 0.0:
+		_raid_warning_left -= delta
+		if _raid_warning_left <= 0.0:
+			_launch_raid_at(_raid_target_pos)
+		return
+	# Pass 8: No threat beaten for 5 minutes -> raid nearest standing outpost with 90 s map warning.
+	var no_kill_s: float = GameConfig.num("dwarves.raid_no_kill_s", 300.0) / (3.0 if _quick else 1.0)
+	if _elapsed - _last_threat_kill_s >= no_kill_s and not _active_raid:
+		_last_threat_kill_s = _elapsed
+		var target_spot: Vector3 = _pick_raid_target()
+		if target_spot != Vector3.INF:
+			_raid_target_pos = target_spot
+			_raid_warning_left = GameConfig.num("dwarves.raid_warning_s", 90.0) / (3.0 if _quick else 1.0)
+			_rpc_raid_warning.rpc(true, _raid_target_pos)
+			Fx.ticker("RAID WARNING: beasts massing! 90 s to defend.")
+			return
 	var heroes: Array[Node3D] = _heroes()
-	if heroes.is_empty() or _awakened:
+	if heroes.is_empty():
 		return
 	var world: WorldGenerator = _world()
 	var height: float = 0.0
@@ -900,6 +952,47 @@ func _run_raids(delta: float) -> void:
 	elif _tier == GameTypes.StabilityTier.CATACLYSM:
 		rush = GameConfig.num("stability_and_director.tier_effects.CATACLYSM.raid_frequency_mult", 2.0)
 	_raid_cd = maxf(45.0, 110.0 / rush / (2.0 if _quick else 1.0))
+
+
+func _pick_raid_target() -> Vector3:
+	# Outposts fall first; home village targeted only when no outpost stands and after minute 30 (or Cataclysm).
+	var best: Vector3 = Vector3.INF
+	var best_d: float = INF
+	for node: Node in get_tree().get_nodes_in_group("outposts"):
+		if node is Node3D and node.has_method("is_reclaimed") and bool(node.call("is_reclaimed")):
+			var p: Vector3 = (node as Node3D).global_position
+			var d: float = p.length_squared()
+			if d < best_d:
+				best_d = d
+				best = p
+	if best != Vector3.INF:
+		return best
+	var min_s: float = GameConfig.num("dwarves.village_raid_min_elapsed_s", 1800.0) / (6.0 if _quick else 1.0)
+	if _elapsed >= min_s or _stability <= 0.0:
+		return Vector3.ZERO
+	return Vector3.INF
+
+
+func _launch_raid_at(at: Vector3) -> void:
+	_active_raid = true
+	get_tree().call_group("dwarves", "set_raid_alert", true)
+	var biome: int = _world().get_biome_at(at) if _world() != null else GameTypes.BiomeType.SUNLIT_WILDS
+	if biome == GameTypes.BiomeType.COMPOUND_PLATEAU:
+		biome = GameTypes.BiomeType.SUNLIT_WILDS
+	for i: int in 4:
+		var offset: Vector3 = Vector3(cos(i * TAU / 4.0), 0.0, sin(i * TAU / 4.0)) * 32.0
+		spawn_beast(at + offset, biome, EnemyBase.pick_beast_species(biome, _next_id + i), _beast_stage, i == 0)
+	get_tree().create_timer(45.0).timeout.connect(func() -> void:
+		_active_raid = false
+		_rpc_raid_warning.rpc(false, Vector3.ZERO)
+		get_tree().call_group("dwarves", "set_raid_alert", false))
+
+
+@rpc("authority", "call_local", "reliable")
+func _rpc_raid_warning(active: bool, at: Vector3) -> void:
+	for node: Node in get_tree().get_nodes_in_group("world_map"):
+		if node.has_method("set_raid_warning"):
+			node.call("set_raid_warning", active, at)
 
 
 func _send_breachers() -> Array[EnemyBase]:
