@@ -12,7 +12,7 @@ const SEED: int = 1337
 const DECK: Vector3 = Vector3(0, 160, 0)
 const KEYS: Dictionary = {
 	"weapon_slot_1": KEY_1, "weapon_slot_2": KEY_2, "weapon_slot_3": KEY_3, "ability_q": KEY_Q, "ability_e": KEY_E,
-	"ultimate_x": KEY_X, "interact_f": KEY_F, "refresh_r": KEY_R, "finisher_v": KEY_V, "stance_z": KEY_Z,
+	"ultimate_x": KEY_X, "interact_f": KEY_F, "refresh_r": KEY_R, "stance_z": KEY_Z, "map_toggle": KEY_M,
 }
 
 var _faults: PackedStringArray = PackedStringArray()
@@ -202,6 +202,7 @@ func _run() -> void:
 	_check_keys()
 	_check_kits_and_bus()
 	await _check_building()
+	_check_clean_hud()
 	await _check_companion()
 	_check_profile_and_lobby()
 	_check_worldgen()
@@ -285,7 +286,42 @@ func _check_keys() -> void:
 				if owners.has(code) and action != &"build_rotate":
 					_want(false, "%s and %s share a key" % [owners[code], action])
 				owners[code] = action
-	_verdict("13", "Shared key contract", "1 2 3 Q E X F R V Z; only R is shared, with build mode")
+	for removed: String in ["finisher_v", "tractor_grab", "build_mode_toggle", "protocol_orbital_barrage", "call_sky_drop", "recall_beacon"]:
+		_want(not InputMap.has_action(removed), "removed action '%s' still in InputMap" % removed)
+	if InputMap.has_action("descend_crouch"):
+		for event: InputEvent in InputMap.action_get_events("descend_crouch"):
+			if event is InputEventKey:
+				var kc: int = (event as InputEventKey).physical_keycode if (event as InputEventKey).physical_keycode != 0 else (event as InputEventKey).keycode
+				_want(kc != KEY_C, "KEY_C still bound to descend_crouch")
+	_want(InputMap.has_action("map_toggle"), "map_toggle missing")
+	_verdict("13", "Shared key contract", "1 2 3 Q E X F R Z M; removed legacy keys; only R shared with build mode")
+
+
+func _check_clean_hud() -> void:
+	var huds: Array[Node] = _main.find_children("*", "HudRoot", true, false)
+	if not _want(not huds.is_empty(), "HudRoot missing"):
+		_verdict("24", "Pass 5: clean screen & boss focus")
+		return
+	var hud: HudRoot = huds[0] as HudRoot
+	var banner_title: Label = hud.get("_banner_title") as Label
+	var ticker: Control = hud.get("_ticker") as Control
+	var visor: VisorOverlay = hud.get("_visor") as VisorOverlay
+	var font_sz: int = banner_title.get_theme_font_size("font_size") if banner_title != null else 0
+	_want(banner_title != null and font_sz <= 32, "banner font size %d > 32" % font_sz)
+	if _want(ticker != null and visor != null, "ticker or visor missing"):
+		var was_in_run: bool = visor.in_run
+		var aether_keep: int = _net.get_shared_aether()
+		visor.in_run = true
+		ticker.visible = true
+		hud.call("_on_boss_awakened", false, Vector3.ZERO)
+		_want(not ticker.visible, "ticker stayed visible during boss fight")
+		GameEvents.boss_collapsed.emit(Vector3.ZERO, false)
+		_want(ticker.visible, "ticker did not return after boss collapse")
+		var delta_aether: int = _net.get_shared_aether() - aether_keep
+		if delta_aether > 0:
+			_net.spend_aether(delta_aether)
+		visor.in_run = was_in_run
+	_verdict("24", "Pass 5: clean screen & boss focus", "banner=%dpt ticker hides on boss & returns" % font_sz)
 
 
 func _check_kits_and_bus() -> void:
@@ -565,19 +601,36 @@ func _check_pass_4_and_dismember() -> void:
 
 
 func _check_power_core() -> void:
-	var hero: PetrelHero = await _use_hero(0)
+	var hero: PetrelHero = await _use_hero(0, GameTypes.OriginTier.OMEGA_SUIT)
+	var respawn: MortalRespawn = hero.get("_respawn") as MortalRespawn
+	_want(respawn != null, "MortalRespawn missing on hero")
 	hero.set("_invulnerable_until_ms", 0)
 	_hit(hero, 99999.0, "test", 0)
-	_want(_count("mortal") == 1 and hero.get_movement_state() == GameTypes.MovementState.MORTAL_DEPOWERED, "death did not strip the suit (mortal=%d state=%d hp=%.1f elim=%s arm=%s lobby=%s inv=%s)" % [_count("mortal"), hero.get_movement_state(), hero.get_hp(), str(hero.is_eliminated()), str(hero.is_armored()), str(hero.is_in_lobby()), str(hero.get("_invulnerable_until_ms"))])
-	var core: Node3D = hero.get_power_core_node()
-	if _want(core != null, "no power core dropped"):
-		await _wait(0.2)
-		hero.recall_to(core.global_position + Vector3.UP * 0.2)
-		await _until(func() -> bool: return _count("reclaimed") > 0, 1.5)
-		if _count("reclaimed") == 0:
-			await _tap("interact_f")
-	_want(_count("reclaimed") == 1 and hero.is_armored() and hero.get_movement_state() == GameTypes.MovementState.GROUNDED, "suit was not reclaimed")
-	_verdict("08", "Mortal run and power core")
+	_want(respawn != null and respawn.is_respawning(), "solo fatal hit did not start respawn")
+	_want(hero.get_power_core_node() == null, "power core dropped despite Pass 6 survival respawn")
+	_want(hero.get_origin_tier() == GameTypes.OriginTier.OMEGA_SUIT, "Mark tier dropped on death")
+	if respawn != null:
+		respawn.set("_respawn_left", 0.05)
+		await _until(func() -> bool: return not respawn.is_respawning(), 1.5)
+		_want(not respawn.is_respawning() and hero.is_armored(), "hero did not reappear armored")
+		_want(respawn.is_smoked(), "respawned hero lacks smoke protection")
+		_want(hero.get_origin_tier() == GameTypes.OriginTier.OMEGA_SUIT, "Mark tier lost after respawn")
+	_director.set_sandbox(false)
+	_director.set_stability(80.0)
+	_net.add_aether(1000)
+	var stab_before: float = _director.get_stability()
+	var aether_before: int = _net.get_shared_aether()
+	_director.set("_last_death_cost_s", -999.0)
+	_director.report_hero_death(1)
+	_same(stab_before - _director.get_stability(), 6.0, "solo death stability penalty", 0.1)
+	_same(float(aether_before - _net.get_shared_aether()), minf(150.0, roundf(float(aether_before) * 0.15)), "death aether penalty", 1.0)
+	var stab_after_first: float = _director.get_stability()
+	var aether_after_first: int = _net.get_shared_aether()
+	_director.report_hero_death(1)
+	_same(_director.get_stability(), stab_after_first, "anti-spiral blocked second stability loss", 0.01)
+	_same(float(_net.get_shared_aether()), float(aether_after_first), "anti-spiral blocked second aether loss", 0.01)
+	_director.set_sandbox(true)
+	_verdict("08", "Survival respawn, smoke & death penalty cooldown", "OMEGA kept, smoke active, -6 stab / 60s cd")
 
 
 # --- Heroes --------------------------------------------------------------------------------------
@@ -619,9 +672,9 @@ func _check_petrel_kit() -> void:
 	var weak: EnemyBase = _dummy(DECK + Vector3(0, 0, -3), 100.0)
 	_hit(weak, 90.0)
 	await _aim(hero, Fx.center(weak))
-	await _tap("finisher_v")
+	await _tap("interact_f")
 	await _wait(0.2)
-	_want(not is_instance_valid(weak) or weak.is_dead(), "V did not finish a foe at 10%")
+	_want(not is_instance_valid(weak) or weak.is_dead(), "F did not finish a foe at 10%")
 	await _wait(0.9)
 	await _clear_foes()
 	hero.repair_full()
@@ -782,19 +835,28 @@ func _check_pools() -> void:
 
 
 func _check_boss_trigger() -> void:
-	_same(_director.get_run_duration_s(), 3600.0, "run length")
-	_same(_director.get_early_rise_time_s(), 1500.0, "early rise")
+	_same(_director.get_run_duration_s(), 7200.0, "run length")
 	_director.set_quick_test(true)
 	_same(_director.get_run_duration_s(), 600.0, "quick run length")
 	_same(_director.get_early_rise_time_s(), 240.0, "quick early rise")
 	_director.set_quick_test(false)
+	var all_contracts: Array[int] = [
+		GameTypes.MutatorId.PINBALL_CHAOS,
+		GameTypes.MutatorId.ORBITAL_LOW_G,
+		GameTypes.MutatorId.RAPID_COLLAPSE,
+		GameTypes.MutatorId.GLASS_CANNON,
+		GameTypes.MutatorId.IRONMAN_BRUTALITY,
+		GameTypes.MutatorId.DOUBLE_FEATURE,
+	]
+	_same(RunDirector.compute_contract_multiplier(all_contracts), 2.5, "all contracts cap", 0.01)
+	_same(RunDirector.compute_contract_multiplier([GameTypes.MutatorId.RAPID_COLLAPSE, GameTypes.MutatorId.PINBALL_CHAOS] as Array[int]), 1.4, "mid contracts mult", 0.01)
 	_want(_director.get_bounty().size() == 1 and _director.get_bounty()[0] == &"ASHEN_COLOSSUS", "bounty was not pinned")
 	_director.spawn_early_rising_colossus()
 	await _wait(0.3)
 	var boss: BossBase = _director.get_boss()
 	_want(boss != null and boss.is_in_group("boss") and boss.get_boss_phase() == GameTypes.BossPhase.EARLY_RISING and not _director.is_boss_awakened(), "no early riser")
 	_want(get_tree().get_nodes_in_group("boss_surface").any(func(n: Node) -> bool: return n is CollisionObject3D and ((n as CollisionObject3D).collision_layer & 2) != 0), "nothing to climb on")
-	_verdict("12c", "Quick test pacing and early riser")
+	_verdict("12c", "2h pacing, contract cap & early riser", "7200s, cap=2.5x, mid=1.4x")
 	var heralds: Array[int] = []
 	for pct: float in [100.0, 50.0, 25.0, 1.0]:
 		var before: int = _count("herald")
@@ -803,13 +865,17 @@ func _check_boss_trigger() -> void:
 		_want(not _director.is_boss_awakened(), "boss woke at %d%%" % int(pct))
 	_want(heralds == [0, 1, 1, 0], "heralds came at the wrong time %s" % str(heralds))
 	_director.set_stability(0.0)
-	_want(_director.is_boss_awakened() and boss != null and _director.get_boss() == boss, "boss did not wake at 0%")
-	if boss != null:
-		_want(not boss.is_ascended(), "plain run woke the ascended boss")
-		_same(boss.get_max_hp(), 8500.0, "boss health")
-		_same(boss.get_visual_scale(), 4.5, "boss scale")
+	_want(not _director.is_boss_awakened(), "0%% stability must not auto-awaken boss in Pass 6")
+	_want(_director.get_beast_stage() == 3, "stage at 0%% is %d, expected 3" % _director.get_beast_stage())
+	_director.set_stability(10.0)
+	var gained: float = _director.restore_stability(10.0, "test_catchup")
+	_same(gained, 15.0, "catch-up restore at <25%", 0.01)
+	_director.set_stability(35.0)
+	_want(_director.get_beast_stage() == 3, "stage at 35%% dropped early to %d" % _director.get_beast_stage())
+	_director.set_stability(45.0)
+	_want(_director.get_beast_stage() == 2, "stage at 45%% did not recover to 2 (got %d)" % _director.get_beast_stage())
 	await _clear_foes()
-	_verdict("06", "Stability, heralds and boss", "heralds at 50 and 25, 8500 HP, x4.5")
+	_verdict("06", "Stability, heralds, catch-up & hysteresis", "heralds 50/25, no auto-boss, 1.5x catch-up, stage 3->2 at 45%")
 
 
 # --- Bosses 2 and 3 ------------------------------------------------------------------------------
@@ -941,8 +1007,8 @@ func _check_overlord() -> void:
 func _check_victory() -> void:
 	await _start_run()
 	_director.set_maxed_run(true)
-	_director.set_stability(0.0)
-	var boss: BossBase = _director.get_boss()
+	var spot: Vector3 = _world.get_spawn_points(GameTypes.BiomeType.SUNLIT_WILDS, 1)[0]
+	var boss: BossBase = _director.summon_boss(&"ASHEN_COLOSSUS", spot, true)
 	if not _want(boss != null and boss.is_ascended(), "maxed run did not ascend the boss"):
 		_verdict("10", "Ascended boss and victory")
 		return

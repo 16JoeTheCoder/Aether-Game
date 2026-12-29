@@ -33,6 +33,8 @@ aether/assets/packs/mobs/*.png
 # Boss bodies: same Quaternius licence. Recreate: copy Bestiary Imp.glb to aether/assets/packs/bosses/hive_lord.glb and
 # Fantasy Races Kit Elf_Male.glb to aether/assets/packs/bosses/rift_archon.glb
 aether/assets/packs/bosses/*.glb
+aether/assets/packs/bosses/*.gltf
+aether/assets/packs/bosses/*.fbx
 aether/assets/packs/bosses/*.png
 aether/assets/packs/audio/*.wav
 # ...except the project-owned structure_* bank: 100% procedural synthesis (CC0, no third-party samples)

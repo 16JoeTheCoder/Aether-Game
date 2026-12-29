@@ -1,18 +1,21 @@
 class_name MortalRespawn
 extends Node3D
 
-## Death rules: downed -> unarmoured run back to the Power Core -> armoured again. The Last Stand removes the middle step.
+## Pass 6 survival death & respawn rules:
+## - Solo dies immediately -> respawns at home village or nearest standing outpost after 5 s with 5 s protection.
+## - Co-op: at 0 HP downed for 20 s (can crawl); teammate revives free via F or proximity; bleeding out counts as a death.
+## - No Power-Core run and no Mark loss.
+## - When the home village falls (DESPERATE_LAST_STAND), respawns disable (permadeath); downed teammates can still be revived.
 
-const DOWNED_S: float = 20.0
-const REVIVE_S: float = 3.0
-const REVIVE_RANGE_M: float = 2.5
-const CORE_THROW_M: float = 16.0
+const REVIVE_S: float = 2.5
+const REVIVE_RANGE_M: float = 3.2
 
 var _hero: PetrelHero
 var _enabled: bool = true
 var _last_stand: bool = false
 var _eliminated: bool = false
-var _core: PowerCore
+var _respawning: bool = false
+var _respawn_left: float = 0.0
 var _downed_left: float = 0.0
 var _revive: float = 0.0
 var _smoke_left: float = 0.0
@@ -31,6 +34,18 @@ func is_eliminated() -> bool:
 	return _eliminated
 
 
+func is_respawning() -> bool:
+	return _respawning
+
+
+func get_respawn_left() -> float:
+	return _respawn_left
+
+
+func get_downed_left() -> float:
+	return _downed_left
+
+
 func is_last_stand() -> bool:
 	return _last_stand
 
@@ -40,7 +55,7 @@ func is_smoked() -> bool:
 
 
 func get_core() -> PowerCore:
-	return _core if is_instance_valid(_core) else null
+	return null
 
 
 func _on_last_stand() -> void:
@@ -50,85 +65,88 @@ func _on_last_stand() -> void:
 
 
 func on_hp_depleted() -> void:
-	if _hero.get_movement_state() == GameTypes.MovementState.MORTAL_DEPOWERED:
-		_lose_mortal()
-	elif _ally_can_help():
-		_downed_left = DOWNED_S
+	if _eliminated or _respawning:
+		return
+	if _ally_can_help():
+		_downed_left = GameConfig.num("survival.bleedout_s", 20.0)
 		_revive = 0.0
 		_hero.set_state(GameTypes.MovementState.DOWNED)
+		GameEvents.chaos_ticker_logged.emit("%s is downed! Revive within %d s." % [_hero.get_kit().display_name, int(_downed_left)])
 	else:
-		_die()
+		_commit_death()
 
 
 func _ally_can_help() -> bool:
 	for other: Node in get_tree().get_nodes_in_group("heroes"):
-		if other != _hero and not (other as PetrelHero).is_eliminated() and (other as PetrelHero).is_armored():
+		var mate: PetrelHero = other as PetrelHero
+		if mate != _hero and not mate.is_eliminated() and mate.get_movement_state() != GameTypes.MovementState.DOWNED:
 			return true
 	return false
 
 
-func _die() -> void:
+func _commit_death() -> void:
+	var director: RunDirector = get_tree().get_first_node_in_group("run_director") as RunDirector
+	if director != null:
+		director.report_hero_death(_hero.get_peer_id())
+	GameEvents.hero_mortal_respawned.emit(_hero.get_peer_id(), _hero.global_position)
 	if not _enabled:
 		eliminate()
 		return
-	var crater: Vector3 = _hero.global_position
-	var away: Vector3 = Vector3(crater.x, 0, crater.z).normalized() if Vector2(crater.x, crater.z).length() > 1.0 else Vector3.BACK
-	var spot: Vector3 = _hero.ground_point(crater + away * CORE_THROW_M)
-	if is_instance_valid(_core):
-		_core.queue_free()
-	_core = PowerCore.new()
-	_core.setup(_hero.get_peer_id())
-	_hero.get_parent().add_child(_core)
-	_core.global_position = spot
-	_hero.become_mortal(_hero.ground_point(crater))
-	_smoke_left = GameConfig.num("hero_iron_man.solo_mortal_smoke_duration_s", 5.0)
-	GameEvents.hero_mortal_respawned.emit(_hero.get_peer_id(), crater)
+	_respawning = true
+	_respawn_left = GameConfig.num("survival.respawn_delay_s", 5.0)
+	_hero.set_state(GameTypes.MovementState.DOWNED)
+	_hero.vanish()
 
 
-## Dying without the suit costs one Mark and sends the hero back to the compound.
-func _lose_mortal() -> void:
-	if not _enabled:
-		eliminate()
-		return
-	if is_instance_valid(_core):
-		_core.queue_free()
-	_hero.set_origin_tier(maxi(0, _hero.get_origin_tier() - 1))
-	_hero.rearm()
-	_hero.recall_to(Vector3(5, 0.3, 3))
-	GameEvents.chaos_ticker_logged.emit("Suit rebuilt at the compound, one Mark poorer.")
-
-
-func reclaim(core: PowerCore) -> void:
-	if _hero.get_movement_state() != GameTypes.MovementState.MORTAL_DEPOWERED:
-		return
-	core.queue_free()
-	_core = null
-	_hero.rearm()
+func _finish_respawn() -> void:
+	_respawning = false
+	_respawn_left = 0.0
+	var protect: float = GameConfig.num("survival.respawn_protection_s", 5.0)
+	_smoke_left = protect
+	var spot: Vector3 = Vector3(5.0, 0.3, 3.0)
+	var director: RunDirector = get_tree().get_first_node_in_group("run_director") as RunDirector
+	if director != null and director.has_method("get_nearest_respawn_point"):
+		spot = director.call("get_nearest_respawn_point", _hero.global_position)
+	_hero.reappear(spot, protect)
 	GameEvents.hero_power_core_reclaimed.emit(_hero.get_peer_id())
 
 
-## Speeds up a revive in progress.
+func reclaim(_core: PowerCore) -> void:
+	pass
+
+
+## Speeds up a free teammate revive in progress (pressing F).
 func help(seconds: float) -> void:
 	_revive += seconds
 
 
 func eliminate() -> void:
 	_eliminated = true
+	_respawning = false
 	_hero.set_state(GameTypes.MovementState.DOWNED)
 	_hero.vanish()
 
 
 func tick(delta: float) -> void:
 	_smoke_left = maxf(0.0, _smoke_left - delta)
+	if _respawning:
+		_respawn_left -= delta
+		if _respawn_left <= 0.0:
+			_finish_respawn()
+		return
 	if _eliminated or _hero.get_movement_state() != GameTypes.MovementState.DOWNED:
 		return
 	_downed_left -= delta
 	var helped: bool = false
 	for other: Node in get_tree().get_nodes_in_group("heroes"):
-		if other != _hero and (other as PetrelHero).is_armored() and (other as PetrelHero).global_position.distance_to(_hero.global_position) < REVIVE_RANGE_M:
+		var mate: PetrelHero = other as PetrelHero
+		if mate != _hero and not mate.is_eliminated() and mate.is_armored() and mate.global_position.distance_to(_hero.global_position) < REVIVE_RANGE_M:
 			helped = true
-	_revive = _revive + delta if helped else maxf(0.0, _revive - delta)
+	_revive = _revive + delta if helped else maxf(0.0, _revive - delta * 0.5)
 	if _revive >= REVIVE_S:
-		_hero.revive(0.4)
+		_downed_left = 0.0
+		_revive = 0.0
+		_smoke_left = 2.0
+		_hero.revive(0.5)
 	elif _downed_left <= 0.0:
-		_die()
+		_commit_death()

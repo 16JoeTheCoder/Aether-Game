@@ -348,17 +348,23 @@ func _everyone_in_ring() -> bool:
 	return not heroes.is_empty()
 
 
+func start_recall() -> void:
+	if _offline or _recall_left > 0.0:
+		return
+	var net: NetManager = get_tree().get_first_node_in_group("net_manager") as NetManager
+	var hero: Node3D = net.get_local_hero() if net != null else null
+	if hero == null or bool(hero.call("is_eliminated")):
+		return
+	_recall_left = RECALL_S
+	GameEvents.chaos_ticker_logged.emit("Recall locked. Returning to village in %d s." % int(RECALL_S))
+
+
 func _update_recall(delta: float) -> void:
-	if _offline:
+	if _offline or _recall_left <= 0.0:
 		return
 	var net: NetManager = get_tree().get_first_node_in_group("net_manager") as NetManager
 	var hero: Node3D = net.get_local_hero() if net != null else null
 	if hero == null:
-		return
-	if _recall_left <= 0.0:
-		if Input.is_action_just_pressed("recall_beacon") and not bool(hero.call("is_eliminated")):
-			_recall_left = RECALL_S
-			GameEvents.chaos_ticker_logged.emit("Recall beacon locked. Hold tight for %d seconds." % int(RECALL_S))
 		return
 	_recall_left -= delta
 	if _recall_left <= 0.0:

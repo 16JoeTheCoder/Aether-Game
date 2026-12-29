@@ -35,6 +35,8 @@
   "boss_colossus": [
     "res://assets/packs/mobs/orc_male.glb"
   ],
+  "boss_trex": "res://assets/packs/bosses/trex_boss.fbx",
+  "boss_mech": "res://assets/packs/bosses/mech_george.gltf",
   "poi": {
     "SUNLIT_WILDS": [
       "res://assets/packs/village/Wall_Arch.gltf",

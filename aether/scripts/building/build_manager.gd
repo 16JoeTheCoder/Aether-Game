@@ -193,10 +193,11 @@ func set_build_mode(enabled: bool) -> void:
 	_ghost.visible = enabled
 
 
+func toggle_build_mode() -> void:
+	set_build_mode(not _build_mode)
+
+
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("build_mode_toggle"):
-		set_build_mode(not _build_mode)
-		return
 	if not _build_mode:
 		return
 	var count: int = BuildModule.NAMES.size()
@@ -205,6 +206,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("build_place"):
 		if _ghost_valid:
 			NetProtocol.request_place_build_module.rpc_id(1, _selected, _ghost_cell, _yaw)
+	elif event.is_action_pressed("fire_missiles"):
+		set_build_mode(false)
 	elif event is InputEventMouseButton and event.is_pressed():
 		var button: MouseButton = (event as InputEventMouseButton).button_index
 		if button == MOUSE_BUTTON_WHEEL_UP:

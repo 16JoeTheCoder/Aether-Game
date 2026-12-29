@@ -21,10 +21,17 @@ const AUGMENTS: Array[Array] = [
 	["Triple Tether", "The slingshot lands like a wrecking ball."],
 	["Rescue Slingshot", "Yanks downed crew from any angle and helps them up."],
 ]
-const CONTRACTS: Array[String] = ["Pinball Chaos: double knockback", "Orbital Low-G: light gravity", "Rapid Collapse: start at half stability", "Glass Cannon: all damage up", "Brutality: no second chances", "Double Feature: two titans"]
+const CONTRACTS: Array[String] = [
+	"Pinball Chaos (+10%): double knockback",
+	"Orbital Low-G (+10%): light gravity",
+	"Rapid Collapse (+30%): start at 50% stability",
+	"Glass Cannon (+30%): all damage up",
+	"Brutality (+40%): half village HP, double death cost",
+	"Double Feature (+40%): two titans"
+]
 const BADGES: Array[String] = ["Ascended Slayer", "Last Stand Clutch", "Untouched Compound", "Fastball Special", "Friendly Fire Menace", "Iced Out", "Sky Carrier", "Last Hero Standing", "Overclock Master"]
 const ORDERS: Array[String] = ["Fire turret", "Paint target", "Orbital barrage", "Pilot Halyard"]
-const KEYS: String = "%s\n1 2 3 weapons   Z stance (hold: orders)   F use   ALT brake\nG grab or hurl   B build   T barrage   U drop pod   H recall\nhold X: assemble   MMB ping   TAB locker"
+const KEYS: String = "%s\n1 2 3 weapons   Q E R X abilities   F use/revive/grab/finish\nZ stance (hold + 1 2 3: build, drop pod, barrage, recall, orders)   M map   TAB locker"
 
 var _visor: VisorOverlay
 var _font: SystemFont
@@ -56,6 +63,8 @@ var _mutator_picks: Array[int] = []
 var _aether_earned: int = 0
 var _address: LineEdit
 var _menu_aether: Label
+var _contract_mult_label: Label
+var _boss_active: bool = false
 
 
 func _ready() -> void:
@@ -178,10 +187,10 @@ func _build_feed() -> void:
 
 func _build_banner() -> void:
 	_banner = _column(0)
-	_place(_banner, Control.PRESET_CENTER_TOP, Vector2(-600, 210), Vector2(1200, 120))
-	_banner_title = _label("", 58)
+	_place(_banner, Control.PRESET_CENTER_TOP, Vector2(-500, 92), Vector2(1000, 76))
+	_banner_title = _label("", 30)
 	_banner_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_banner_sub = _label("", 20, AMBER)
+	_banner_sub = _label("", 15, AMBER)
 	_banner_sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_banner.add_child(_banner_title)
 	_banner.add_child(_banner_sub)
@@ -216,7 +225,13 @@ func _build_menu() -> void:
 	right.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	columns.add_child(right)
 
-	left.add_child(_label("Overclock contracts", 18, AMBER))
+	var contract_head: HBoxContainer = HBoxContainer.new()
+	var contract_title: Label = _label("Overclock contracts", 18, AMBER)
+	contract_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	contract_head.add_child(contract_title)
+	_contract_mult_label = _label("REWARD x1.00", 24, TEAL)
+	contract_head.add_child(_contract_mult_label)
+	left.add_child(contract_head)
 	for i: int in CONTRACTS.size():
 		var toggle: Button = _button(CONTRACTS[i], func() -> void: pass)
 		toggle.toggle_mode = true
@@ -361,10 +376,13 @@ func _connect_events() -> void:
 	GameEvents.hero_telemetry_updated.connect(_on_telemetry)
 	GameEvents.hero_battle_damage_state.connect(func(peer: int, critical: bool) -> void: if _is_local(peer): _visor.critical = critical)
 	GameEvents.boss_hp_changed.connect(_on_boss_hp)
-	GameEvents.boss_collapsed.connect(func(_at: Vector3, _a: bool) -> void: _visor.boss_phase = 0)
+	GameEvents.boss_collapsed.connect(func(_at: Vector3, _a: bool) -> void:
+		_visor.boss_phase = 0
+		_boss_active = false
+		_ticker.visible = _visor.in_run)
 	GameEvents.squad_ping_received.connect(func(_peer: int, kind: int, at: Vector3) -> void: _visor.add_ping(kind, at))
-	GameEvents.jarvis_toast_emitted.connect(func(line: String, _c: String) -> void: _feed(_toasts, "%s:  %s" % [Identity.COMPANION_NAME, line], 17, TEAL, 5.5, 3))
-	GameEvents.chaos_ticker_logged.connect(func(line: String) -> void: _feed(_ticker, line, 14, Color(BONE, 0.85), 7.0, 5))
+	GameEvents.jarvis_toast_emitted.connect(func(line: String, _c: String) -> void: _feed(_toasts, "%s:  %s" % [Identity.COMPANION_NAME, line], 13, TEAL, 4.5, 2))
+	GameEvents.chaos_ticker_logged.connect(func(line: String) -> void: if not _boss_active: _feed(_ticker, line, 12, Color(BONE, 0.8), 5.5, 2))
 	GameEvents.black_box_highlight_triggered.connect(_on_highlight)
 	GameEvents.herald_spawned.connect(func(_b: int, at: Vector3) -> void:
 		_visor.add_ping(GameTypes.PingType.BOSS_WEAKPOINT, at)
@@ -408,15 +426,15 @@ func _on_phase(phase: int) -> void:
 	_visor.in_run = run
 	_visor.visible = run or phase == GameTypes.GamePhase.LOBBY_DANGER_ROOM
 	_title.visible = phase == GameTypes.GamePhase.LOBBY_DANGER_ROOM
-	_ticker.visible = run
+	_ticker.visible = run and not _boss_active
 	_summary.visible = over
 	if over or phase == GameTypes.GamePhase.VICTORY_CUTSCENE:
 		_menu.visible = false
 		_augments.visible = false
 		_set_uplink(false)
 	if phase == GameTypes.GamePhase.ACTIVE_RUN:
-		show_banner("DOORS OPEN", "Bounty: %s" % _director().get_bounty_text() if _director() != null else "Keep the island stable")
-		get_tree().create_timer(25.0).timeout.connect(func() -> void: _keys.visible = false)
+		show_banner("DOORS OPEN", "Reclaim outposts, hunt alphas, challenge the three titans")
+		get_tree().create_timer(45.0).timeout.connect(func() -> void: _keys.visible = false)
 	_refresh_mouse()
 
 
@@ -446,6 +464,8 @@ func _on_boss_hp(hp: float, max_hp: float, phase: int, plates: int) -> void:
 
 
 func _on_boss_awakened(_ascended: bool, _at: Vector3) -> void:
+	_boss_active = true
+	_ticker.visible = false
 	var boss: BossBase = _director().get_newest_boss() if _director() != null else null
 	if boss != null:
 		show_banner(boss.get_display_name().to_upper(), boss.get_kit().arrival_line)
@@ -562,8 +582,17 @@ func _on_contract(on: bool, id: int) -> void:
 		_mutator_picks.append(id)
 	elif not on:
 		_mutator_picks.erase(id)
+	_update_contract_multiplier_label()
 	if NetProtocol.is_server_authority():
 		NetProtocol.set_lobby_mutators.rpc(_mutator_picks)
+
+
+func _update_contract_multiplier_label() -> void:
+	if _contract_mult_label == null:
+		return
+	var mult: float = RunDirector.compute_contract_multiplier(_mutator_picks)
+	_contract_mult_label.text = "REWARD x%.2f" % mult
+	_contract_mult_label.add_theme_color_override("font_color", AMBER if mult >= 2.0 else TEAL)
 
 
 func _call_pod() -> void:
@@ -687,7 +716,7 @@ func _update_prompt(hero: PetrelHero) -> void:
 	var builder: BuildManager = get_tree().get_first_node_in_group("build_manager") as BuildManager
 	if builder != null and builder.is_build_mode():
 		var id: int = builder.get_selected_module()
-		text = "%s   %d aether      wheel: change   R: turn   LMB: place   B: done" % [BuildModule.NAMES[id].capitalize(), builder.get_cost(id)]
+		text = "%s   %d aether      wheel: change   R: turn   LMB: place   RMB: done" % [BuildModule.NAMES[id].capitalize(), builder.get_cost(id)]
 	elif _phase == GameTypes.GamePhase.LOBBY_DANGER_ROOM and hero != null and hero.is_in_zone("armory_pad"):
 		text = "F: open the ship's locker"
 	elif _phase == GameTypes.GamePhase.LOBBY_DANGER_ROOM and hero != null and hero.is_in_zone("armory_bay"):

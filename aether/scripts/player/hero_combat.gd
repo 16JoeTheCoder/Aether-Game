@@ -20,7 +20,9 @@ const HOLD_S: float = 0.35
 const ASSEMBLE_HOLD_S: float = 0.6
 const LASER_RANGE_M: float = 34.0
 const LASER_TICK_S: float = 0.08
-const COMMANDS: Array[String] = ["Shock fence", "Orbital barrage", "Sky-drop", "Halyard's prism"]
+const COMMANDS: Array[String] = ["Build mode", "Support: Drop / Barrage / Recall", "Orders: Fence / Prism / Ping"]
+const COMMAND_SUPPORT: Array[String] = ["Sky-drop pod", "Orbital barrage", "Recall home"]
+const COMMAND_ORDERS: Array[String] = ["Shock fence", "Halyard prism", "Squad ping"]
 const HOT: Color = Color(1.0, 0.6, 0.25)
 
 static var _recent_slams: Array[Dictionary] = []
@@ -45,6 +47,7 @@ var _supercharged: bool = false
 var _assemble_left: float = 0.0
 var _x_hold: float = -1.0
 var _z_hold: float = -1.0
+var _z_page: int = 0
 var _assemble_ready_ms: int = 0
 var _fire_cd: float = 0.0
 var _right_hand: bool = true
@@ -158,6 +161,7 @@ func tick(delta: float, can_act: bool) -> void:
 	else:
 		_x_hold = -1.0
 		_z_hold = -1.0
+		_z_page = 0
 		_drop_locks()
 		_holster()
 		_beam_left = 0.0
@@ -253,22 +257,42 @@ func _spend(cost: float) -> bool:
 
 # --- Keys ----------------------------------------------------------------------------------------
 
-## True while Z is held and the number keys give orders to Halyard and the compound.
+## True while Z is held and 1 2 3 give commands (team orders, build, drop pod, barrage, recall).
 func is_command_open() -> bool:
 	return _z_hold >= HOLD_S
 
 
-## Z: a tap changes stance, holding it opens the order list.
+func get_command_lines() -> Array[String]:
+	if _z_page == 1:
+		return COMMAND_SUPPORT
+	if _z_page == 2:
+		return COMMAND_ORDERS
+	return COMMANDS
+
+
+func get_command_title() -> String:
+	if _z_page == 1:
+		return "SUPPORT (1 2 3)"
+	if _z_page == 2:
+		return "TEAM ORDERS (1 2 3)"
+	return "COMMANDS (HOLD Z, PRESS 1 2 3)"
+
+
+## Z: a tap changes stance, holding it opens the 1-2-3 command menu.
 func _read_stance(delta: float) -> void:
 	if Input.is_action_just_pressed("stance_z"):
 		_z_hold = 0.0
+		_z_page = 0
 	elif _z_hold >= 0.0 and Input.is_action_pressed("stance_z"):
 		_z_hold += delta
 	elif _z_hold >= 0.0:
 		if _z_hold < HOLD_S:
 			cycle_stance()
 		_z_hold = -1.0
+		_z_page = 0
 	if _hero.is_building():
+		if is_command_open() and Input.is_action_just_pressed("weapon_slot_1"):
+			give_order(0)
 		return
 	for i: int in 3:
 		if Input.is_action_just_pressed("weapon_slot_%d" % (i + 1)):
@@ -276,9 +300,6 @@ func _read_stance(delta: float) -> void:
 				give_order(i)
 			else:
 				select_weapon(i)
-	if is_command_open() and Input.is_physical_key_pressed(KEY_4):
-		_z_hold = -1.0
-		give_order(3)
 
 
 func select_weapon(slot: int) -> void:
@@ -297,15 +318,42 @@ func cycle_stance() -> void:
 
 
 func give_order(index: int) -> void:
-	match index:
-		0:
-			NetProtocol.trigger_compound_protocol.rpc_id(1, GameTypes.ProtocolType.SHOCK_FENCE_PULSE, _hero.global_position)
-		1:
-			NetProtocol.throw_orbital_barrage.rpc_id(1, _hero.get_aim_point(220.0))
-		2:
-			_call_sky_drop()
-		3:
-			_rpc_call_prism.rpc_id(1)
+	if _z_page == 0:
+		match index:
+			0:
+				var builder: BuildManager = get_tree().get_first_node_in_group("build_manager") as BuildManager
+				if builder != null:
+					builder.toggle_build_mode()
+				_z_hold = -1.0
+				_z_page = 0
+			1:
+				_z_page = 1
+			2:
+				_z_page = 2
+		return
+	var page: int = _z_page
+	_z_page = 0
+	_z_hold = -1.0
+	if page == 1:
+		match index:
+			0:
+				_call_sky_drop()
+			1:
+				NetProtocol.throw_orbital_barrage.rpc_id(1, _hero.get_aim_point(220.0))
+			2:
+				var lobby: LobbyController = get_tree().get_first_node_in_group("lobby_controller") as LobbyController
+				if lobby != null:
+					lobby.start_recall()
+	elif page == 2:
+		match index:
+			0:
+				NetProtocol.trigger_compound_protocol.rpc_id(1, GameTypes.ProtocolType.SHOCK_FENCE_PULSE, _hero.global_position)
+			1:
+				_rpc_call_prism.rpc_id(1)
+			2:
+				var aim: Vector3 = _hero.get_aim_point(220.0)
+				var on_boss: bool = Fx.nearest(get_tree(), &"boss", aim, 8.0) != null
+				NetProtocol.broadcast_squad_ping.rpc(GameTypes.PingType.BOSS_WEAKPOINT if on_boss else GameTypes.PingType.RALLY_HERE, aim)
 
 
 @rpc("any_peer", "call_local", "reliable")
@@ -327,10 +375,6 @@ func _read_abilities(delta: float) -> void:
 		ability_e()
 	if Input.is_action_just_pressed("refresh_r"):
 		refresh()
-	if Input.is_action_just_pressed("finisher_v"):
-		finish()
-	if Input.is_action_just_pressed("tractor_grab"):
-		toggle_tractor()
 	_read_ultimate(delta)
 
 
@@ -367,10 +411,6 @@ func call_assemble() -> bool:
 
 
 func _read_commands() -> void:
-	if Input.is_action_just_pressed("protocol_orbital_barrage"):
-		give_order(1)
-	if Input.is_action_just_pressed("call_sky_drop"):
-		_call_sky_drop()
 	if Input.is_action_just_pressed("squad_ping"):
 		var aim: Vector3 = _hero.get_aim_point(220.0)
 		var on_boss: bool = Fx.nearest(get_tree(), &"boss", aim, 8.0) != null
@@ -1007,6 +1047,22 @@ func _hurl() -> void:
 
 func get_held() -> Node3D:
 	return _held if is_instance_valid(_held) else null
+
+
+func has_tractor_target() -> bool:
+	if is_instance_valid(_held):
+		return true
+	var from: Vector3 = _hero.global_position + Vector3.UP
+	var aim: Vector3 = _hero.get_aim_direction()
+	for group: StringName in [&"tractorable", &"heroes"]:
+		for candidate: Node3D in Fx.near(get_tree(), group, from, _cfg("tractor_range_m", 28.0)):
+			if candidate != _hero and aim.dot((Fx.center(candidate) - from).normalized()) > 0.9:
+				return true
+	return false
+
+
+func has_finishable() -> bool:
+	return _finishable() != null
 
 
 func _update_held(delta: float) -> void:

@@ -592,9 +592,15 @@ func _move(delta: float, can_act: bool) -> void:
 				velocity.x = move_toward(velocity.x, 0.0, flat_drag * delta)
 				velocity.z = move_toward(velocity.z, 0.0, flat_drag * delta)
 		GameTypes.MovementState.DOWNED:
+			# Co-op downed heroes can slowly crawl toward cover or teammates.
+			var crawl: Vector2 = Input.get_vector("move_left", "move_right", "move_forward", "move_back") if (_input_enabled and not is_eliminated()) else Vector2.ZERO
+			var crawl_wish: Vector3 = yaw_basis * Vector3(crawl.x, 0, crawl.y)
+			var crawl_spd: float = GameConfig.num("survival.crawl_speed", 2.4)
+			velocity.x = move_toward(velocity.x, crawl_wish.x * crawl_spd, 18.0 * delta)
+			velocity.z = move_toward(velocity.z, crawl_wish.z * crawl_spd, 18.0 * delta)
 			velocity.y -= GRAVITY * _gravity_mult() * delta
-			if is_on_floor():
-				velocity = velocity.move_toward(Vector3.ZERO, 30.0 * delta)
+			if crawl_wish.length() > 0.1:
+				_facing = atan2(crawl_wish.x, crawl_wish.z)
 		GameTypes.MovementState.AERIAL_EXECUTION:
 			velocity = velocity.move_toward(Vector3.DOWN * 40.0, 60.0 * delta)
 		_:
@@ -682,6 +688,10 @@ func interact() -> void:
 				NetProtocol.pickup_super_charge_core.rpc_id(1, int(core.get_meta("plate_id", -1)))
 		"revive":
 			(_nearest_downed()).field_revive.rpc()
+		"finish":
+			_combat.finish()
+		"hurl", "grab":
+			_combat.toggle_tractor()
 		"reclaim":
 			_respawn.reclaim(_respawn.get_core())
 		"bay":
@@ -691,9 +701,11 @@ func interact() -> void:
 			net.launch_run()
 		"terminal":
 			GameEvents.terminal_requested.emit()
+		"shove":
+			_combat.shove()
 
 
-## [kind, hint] of the nearest thing worth pressing F for.
+## [kind, hint] of the nearest thing worth pressing F for (unified Pass 5 contextual key).
 func _interaction() -> Array[String]:
 	if is_eliminated() or _state == GameTypes.MovementState.DOWNED:
 		return ["", ""]
@@ -703,15 +715,23 @@ func _interaction() -> Array[String]:
 		var mine: PowerCore = _respawn.get_core()
 		return ["reclaim", "F: take back the suit"] if mine != null and mine.global_position.distance_to(global_position) < 4.0 else ["", ""]
 	if _nearest_downed() != null:
-		return ["revive", "F: field revive"]
+		return ["revive", "F: revive teammate"]
+	if _combat.get_held() != null:
+		return ["hurl", "F: throw"]
+	if _combat.has_finishable():
+		return ["finish", "F: finisher"]
 	if _nearest_core() != null:
-		return ["scoop", "F: absorb the core"]
+		return ["scoop", "F: absorb core"]
+	if _combat.has_tractor_target():
+		return ["grab", "F: grab"]
 	if is_in_lobby() and is_in_zone("armory_bay"):
 		return ["bay", "F: suit up"]
 	if is_in_lobby() and is_in_zone("launch_ring") and NetProtocol.is_server_authority():
 		return ["launch", "F: launch now"]
 	if is_in_zone("armory_pad"):
-		return ["terminal", "F: open the ship's locker"]
+		return ["terminal", "F: ship's locker"]
+	if Fx.nearest(get_tree(), &"enemies", global_position, 3.2) != null:
+		return ["shove", "F: shove"]
 	return ["", ""]
 
 
@@ -994,6 +1014,22 @@ func vanish() -> void:
 	visible = false
 	_shape.set_deferred("disabled", true)
 	velocity = Vector3.ZERO
+	_publish_visuals()
+
+
+func reappear(at: Vector3, protection_s: float = 5.0) -> void:
+	visible = true
+	_shape.set_deferred("disabled", false)
+	_mortal = false
+	_max_hp = _suit_hp()
+	_animator.set_mortal(false)
+	_hit_phase = GameTypes.HitPhase.NONE
+	_hit_phase_left = 0.0
+	_invulnerable_until_ms = Time.get_ticks_msec() + int(protection_s * 1000.0)
+	_hit_immunity_until_ms = _invulnerable_until_ms
+	set_state(GameTypes.MovementState.GROUNDED)
+	recall_to(at)
+	repair_full()
 	_publish_visuals()
 
 

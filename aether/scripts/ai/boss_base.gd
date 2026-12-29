@@ -147,6 +147,17 @@ func _build_contrast() -> void:
 	add_child(_halo)
 	for found: Node in _model.find_children("*", "VisualInstance3D", true, false):
 		(found as VisualInstance3D).layers |= KEY_LAYER
+	# Crisp dark silhouette outline so titans read cleanly against dimmed backgrounds without adding bloom.
+	var outline: StandardMaterial3D = StandardMaterial3D.new()
+	outline.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	outline.cull_mode = BaseMaterial3D.CULL_FRONT
+	outline.grow = true
+	outline.grow_amount = 0.035
+	outline.albedo_color = Color(0.04, 0.02, 0.04, 1.0)
+	for found: Node in _model.find_children("*", "MeshInstance3D", true, false):
+		var mi: MeshInstance3D = found as MeshInstance3D
+		if mi.material_overlay == null:
+			mi.material_overlay = outline
 	_key = OmniLight3D.new()
 	_key.top_level = true
 	_key.light_cull_mask = KEY_LAYER
@@ -629,6 +640,30 @@ func _ready_for(key: String, cooldown: float) -> bool:
 		return false
 	_cooldowns[key] = cooldown
 	return true
+
+
+## High-contrast ground warning ring + fill disc for boss telegraphs (>= 0.8 s ahead).
+func warn_ground(at: Vector3, radius: float, duration_s: float) -> void:
+	var parent: Node = get_parent()
+	if parent == null:
+		return
+	var spot: Vector3 = Vector3(at.x, _height_at(at) + 0.18, at.z)
+	var disc_mesh: CylinderMesh = Fx.tube(radius, 0.08, radius)
+	disc_mesh.radial_segments = 24
+	var fill_mat: StandardMaterial3D = StandardMaterial3D.new()
+	fill_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	fill_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	fill_mat.albedo_color = Color(WARN.r, WARN.g, WARN.b, 0.22)
+	fill_mat.no_depth_test = false
+	var disc: MeshInstance3D = Fx.mesh(disc_mesh, fill_mat)
+	disc.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	parent.add_child(disc)
+	disc.global_position = spot
+	Fx.pulse(parent, spot + Vector3.UP * 0.15, radius, WARN, duration_s)
+	var tw: Tween = disc.create_tween()
+	tw.tween_property(fill_mat, "albedo_color:a", 0.48, maxf(0.1, duration_s * 0.85))
+	tw.tween_property(fill_mat, "albedo_color:a", 0.0, maxf(0.05, duration_s * 0.15))
+	tw.tween_callback(disc.queue_free)
 
 
 ## Host-side area damage against everything the titan hates.

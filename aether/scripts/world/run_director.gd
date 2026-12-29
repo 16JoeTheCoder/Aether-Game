@@ -65,6 +65,14 @@ var _launches: int = 0
 var _slope: Array[float] = []
 var _slope_clock: float = 0.0
 var _trace_written: bool = false
+var _beast_stage: int = 1
+var _last_death_cost_s: float = -1000.0
+var _pack_stab_earned: float = 0.0
+var _pack_kill_counter: int = 0
+var _reclaimed_outposts: Dictionary = {}
+var _respawn_points: Array[Vector3] = [Vector3(5.0, 0.3, 3.0)]
+var _bosses_slain_ids: Dictionary = {}
+var _last_threat_kill_s: float = 0.0
 
 
 func _ready() -> void:
@@ -106,11 +114,55 @@ func is_sandbox() -> bool:
 
 
 func get_run_duration_s() -> float:
-	return _timing("run_duration_s", "match.run_duration_s", 3600.0)
+	return _timing("run_duration_s", "match.run_duration_s", 7200.0)
 
 
 func get_early_rise_time_s() -> float:
 	return _timing("colossus_early_rise_s", "colossus_early_rise.standard_rise_time_s", 1500.0)
+
+
+## Additive contract multiplier capped at 2.5x (applies to boss rewards, outpost rewards & score, never pack drops).
+static func compute_contract_multiplier(mutators: Array[int]) -> float:
+	var bonuses: Dictionary = GameConfig.section("survival.contract_bonuses")
+	var mult: float = 1.0
+	var names: Array = GameTypes.MutatorId.keys()
+	for id: int in mutators:
+		if id >= 0 and id < names.size():
+			var key: String = str(names[id])
+			mult += float(bonuses.get(key, 0.0))
+	return minf(mult, GameConfig.num("survival.contract_max_multiplier", 2.5))
+
+
+func get_contract_multiplier() -> float:
+	return compute_contract_multiplier(_mutators)
+
+
+func get_beast_stage() -> int:
+	return _beast_stage
+
+
+func get_nearest_respawn_point(from_pos: Vector3) -> Vector3:
+	var best: Vector3 = Vector3(5.0, 0.3, 3.0)
+	var best_d: float = from_pos.distance_squared_to(best)
+	for p: Vector3 in _respawn_points:
+		var d: float = from_pos.distance_squared_to(p)
+		if d < best_d:
+			best_d = d
+			best = p
+	return best
+
+
+func register_respawn_point(at: Vector3) -> void:
+	for p: Vector3 in _respawn_points:
+		if p.distance_to(at) < 4.0:
+			return
+	_respawn_points.append(at)
+
+
+func unregister_respawn_point(at: Vector3) -> void:
+	_respawn_points = _respawn_points.filter(func(p: Vector3) -> bool: return p.distance_to(at) >= 4.0)
+	if _respawn_points.is_empty():
+		_respawn_points.append(Vector3(5.0, 0.3, 3.0))
 
 
 func apply_mutators(mutators: Array[int]) -> void:
@@ -207,6 +259,16 @@ func _rpc_bounty(picked: Array[StringName]) -> void:
 
 
 func _on_boss_collapsed(_at: Vector3, _ascended: bool) -> void:
+	if NetProtocol.is_server_authority():
+		var latest: BossBase = get_newest_boss()
+		if latest != null and latest.get_kit() != null:
+			_bosses_slain_ids[latest.get_kit().boss_id] = true
+		restore_stability(GameConfig.num("survival.boss_kill_stability", 20.0), "boss")
+		var net: NetManager = _net()
+		if net != null:
+			var aether_gain: int = int(round(GameConfig.num("survival.boss_kill_aether", 350.0) * get_contract_multiplier()))
+			net.add_aether(aether_gain)
+		_last_threat_kill_s = _elapsed
 	if are_bosses_down():
 		_running = _sandbox
 	elif NetProtocol.is_server_authority():
@@ -260,8 +322,104 @@ func drain_stability(amount: float) -> void:
 	if not NetProtocol.is_server_authority():
 		_rpc_drain.rpc_id(1, amount)
 		return
-	if _running and not _awakened:
+	if _running and not are_bosses_down():
 		set_stability(_stability - amount * (GameConfig.num("quick_test_pacing.stability_drain_mult", 3.0) if _quick else 1.0))
+
+
+## Restores stability with Pass 6 anti-spiral rules (<25% restores are 1.5x; pack kills capped at +0.25/min avg).
+func restore_stability(amount: float, source: String = "generic") -> float:
+	if not NetProtocol.is_server_authority() or amount <= 0.0:
+		return 0.0
+	var gain: float = amount
+	if _stability < GameConfig.num("survival.low_stability_threshold", 25.0):
+		gain *= GameConfig.num("survival.low_stability_restore_mult", 1.5)
+	if source == "pack":
+		var minutes: float = maxf(4.0, _elapsed / 60.0)
+		var cap_total: float = minutes * GameConfig.num("survival.pack_kill_max_per_min", 0.25)
+		gain = minf(gain, maxf(0.0, cap_total - _pack_stab_earned))
+		_pack_stab_earned += gain
+	if gain > 0.0:
+		set_stability(_stability + gain)
+	return gain
+
+
+## Applies Pass 6 death cost: -6 solo / -3 full team, 15% stash (max 150), max once per 60 s (anti-spiral), 2x Brutality.
+func report_hero_death(_peer_id: int) -> void:
+	if not NetProtocol.is_server_authority():
+		_rpc_report_death.rpc_id(1, _peer_id)
+		return
+	var cd: float = GameConfig.num("survival.death_cost_cooldown_s", 60.0)
+	if _elapsed - _last_death_cost_s < cd and _last_death_cost_s >= 0.0:
+		return
+	_last_death_cost_s = _elapsed
+	var net: NetManager = _net()
+	var players: int = clampi(net.get_peer_count() if net != null else 1, 1, 5)
+	var solo_cost: float = GameConfig.num("survival.death_stability_solo", 6.0)
+	var team_cost: float = GameConfig.num("survival.death_stability_full_team", 3.0)
+	var stab_loss: float = lerpf(solo_cost, team_cost, float(players - 1) / 4.0)
+	var mult: float = 2.0 if _mutators.has(GameTypes.MutatorId.IRONMAN_BRUTALITY) else 1.0
+	set_stability(_stability - stab_loss * mult)
+	if net != null:
+		var pct: float = GameConfig.num("survival.death_stash_loss_pct", 0.15)
+		var cap: int = int(GameConfig.num("survival.death_stash_loss_cap", 150.0) * mult)
+		var loss: int = mini(cap, int(round(float(net.get_shared_aether()) * pct * mult)))
+		if loss > 0:
+			net.spend_aether(loss)
+
+
+@rpc("any_peer", "call_remote", "reliable")
+func _rpc_report_death(peer_id: int) -> void:
+	report_hero_death(peer_id)
+
+
+func on_outpost_reclaimed(outpost_id: String, respawn_pos: Vector3) -> void:
+	if not NetProtocol.is_server_authority():
+		return
+	register_respawn_point(respawn_pos)
+	if not _reclaimed_outposts.has(outpost_id):
+		_reclaimed_outposts[outpost_id] = true
+		restore_stability(GameConfig.num("survival.outpost_reclaim_stability", 10.0), "outpost")
+		var net: NetManager = _net()
+		if net != null:
+			var gain: int = int(round(GameConfig.num("survival.outpost_reclaim_aether", 120.0) * get_contract_multiplier()))
+			net.add_aether(gain)
+		_last_threat_kill_s = _elapsed
+
+
+func _drain_rate_per_min() -> float:
+	var mins: float = _elapsed / 60.0
+	if mins < GameConfig.num("survival.drain_tier1_end_min", 40.0):
+		return GameConfig.num("survival.drain_tier1_per_min", 0.5)
+	if mins < GameConfig.num("survival.drain_tier2_end_min", 80.0):
+		return GameConfig.num("survival.drain_tier2_per_min", 1.0)
+	return GameConfig.num("survival.drain_tier3_per_min", 1.5)
+
+
+func _update_beast_stage() -> void:
+	var hyst: float = GameConfig.num("survival.stage_recovery_hysteresis", 15.0)
+	var before: int = _beast_stage
+	if _stability <= 25.0:
+		_beast_stage = 3
+	elif _stability <= 50.0:
+		if _beast_stage < 2:
+			_beast_stage = 2
+		elif _beast_stage == 3 and _stability > 25.0 + hyst:
+			_beast_stage = 2
+	else:
+		if _beast_stage == 3 and _stability > 25.0 + hyst:
+			_beast_stage = 2
+		if _beast_stage == 2 and _stability > 50.0 + hyst:
+			_beast_stage = 1
+	if _beast_stage != before:
+		_rpc_beast_stage.rpc(_beast_stage)
+
+
+@rpc("authority", "call_local", "reliable")
+func _rpc_beast_stage(stage: int) -> void:
+	_beast_stage = stage
+	for id: int in _enemies:
+		if is_instance_valid(_enemies[id]) and _enemies[id].has_method("set_beast_stage"):
+			_enemies[id].call("set_beast_stage", stage)
 
 
 @rpc("any_peer", "call_remote", "unreliable")
@@ -280,15 +438,17 @@ func _apply_stability(pct: float, fresh: bool) -> void:
 	var tier: int = _tier_for(_stability)
 	if fresh or tier != _tier or absf(before - _stability) >= 0.01:
 		_rpc_stability.rpc(_stability, tier)
+	_update_beast_stage()
 	if fresh:
 		return
 	for trigger: float in GameConfig.list("stability_and_director.herald_triggers"):
 		if _stability <= trigger and before > trigger and not _heralds_called.has(trigger):
 			_heralds_called[trigger] = true
 			_call_herald(trigger >= 50.0)
-	if _stability <= 0.0 and not _awakened:
-		_awakened = true
-		_rpc_awaken.rpc(0, _spawn_spot_for_boss(), is_maxed_run())
+	# Pass 6: Bosses appear ONLY when challenged at their lair. At 0%, Cataclysm & raids begin instead.
+	if _stability <= 0.0 and before > 0.0:
+		Fx.ticker("CATACLYSM: stability hit 0%! Raids are marching on the village!")
+		_send_breachers()
 
 
 @rpc("authority", "call_local", "reliable")
@@ -400,12 +560,13 @@ func _physics_process(delta: float) -> void:
 	if _sandbox:
 		_check_beams()
 		return
-	if _elapsed >= get_early_rise_time_s():
-		spawn_early_rising_colossus()
-	if not _awakened:
-		drain_stability(100.0 / GameConfig.num("match.run_duration_s", 3600.0) * delta * (_pace() / 3.0 if _quick else 1.0))
-		if _elapsed >= get_run_duration_s():
-			set_stability(0.0)
+	# Pass 6: Stability keeps draining while bosses are unbeaten; no timed early rise or auto-boss at 0%.
+	if not are_bosses_down():
+		drain_stability((_drain_rate_per_min() / 60.0) * delta)
+	if _elapsed >= get_run_duration_s() and not are_bosses_down():
+		_running = false
+		GameEvents.run_completed.emit(false, {"reason": "time_cap_expired"})
+		return
 	_spawn_clock += delta
 	if _spawn_clock >= SPAWN_INTERVAL_S:
 		_spawn_clock = 0.0
@@ -546,17 +707,26 @@ func _on_peer_connected(peer_id: int) -> void:
 
 func on_enemy_died(enemy: EnemyBase, _source: int, tag: String) -> void:
 	_enemies.erase(enemy.net_id)
+	_last_threat_kill_s = _elapsed
 	var net: NetManager = _net()
 	if net != null:
 		net.on_enemy_killed(tag)
-		var reward: float = (60.0 if enemy.is_elite() else 5.0) * EnemyBase._player_scaling("aether_gain")
+		# Contracts NEVER multiply regular pack drops (Pass 6 rule).
+		var reward: float = (GameConfig.num("survival.alpha_kill_aether", 90.0) if enemy.is_elite() else 5.0) * EnemyBase._player_scaling("aether_gain")
 		if enemy.is_charged():
 			reward *= GameConfig.num("stability_and_director.tier_effects.FRACTURED_SKY.aether_charged_aether_mult", 2.0)
 		if _weather == GameTypes.RiftWeatherType.BLOOD_MOON_FRENZY:
 			reward *= GameConfig.num("stability_and_director.weather_effects.BLOOD_MOON_FRENZY.aether_mult", 2.0)
 		net.add_aether(int(reward))
-	if enemy.has_meta("herald"):
-		_herald_slain(enemy)
+	if enemy.has_meta("herald") or enemy.has_meta("alpha_beast"):
+		restore_stability(GameConfig.num("survival.alpha_kill_stability", 5.0), "alpha")
+		if enemy.has_meta("herald"):
+			_herald_slain(enemy)
+	else:
+		_pack_kill_counter += 1
+		if _pack_kill_counter >= 3:
+			_pack_kill_counter = 0
+			restore_stability(GameConfig.num("survival.pack_kill_stability", 1.0), "pack")
 	if enemy.has_meta("mission_foe"):
 		_mission_foes -= 1
 
@@ -579,11 +749,12 @@ func _call_herald(first: bool) -> void:
 			if d < best:
 				best = d
 				at = poi + Vector3(0, 0.5, 14)
-	var herald: EnemyBase = spawn_enemy(at, biome, GameTypes.EnemyGimmickType.MIRROR_SENTINEL if first else GameTypes.EnemyGimmickType.VOID_HUNTER, true, 4.0 if first else 3.5)
+	var herald: EnemyBase = spawn_enemy(at, biome, GameTypes.EnemyGimmickType.MIRROR_SENTINEL if first else GameTypes.EnemyGimmickType.VOID_HUNTER, true, 3.2 if first else 3.0)
 	herald.set_max_hp(2500.0 * EnemyBase._player_scaling("mob_hp"))
 	herald.set_meta("herald", GameTypes.OriginTier.MK2_AERIAL if first else GameTypes.OriginTier.OMEGA_SUIT)
+	herald.set_meta("alpha_beast", true)
 	_rpc_herald.rpc(biome, at)
-	Fx.ticker("A Herald walks the %s." % ("canyons" if first else "highlands"))
+	Fx.ticker("An Alpha Beast prowls the %s!" % ("canyons" if first else "highlands"))
 
 
 @rpc("authority", "call_local", "reliable")

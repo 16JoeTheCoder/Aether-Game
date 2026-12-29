@@ -46,6 +46,8 @@ var _hp_lag: float = 1.0
 var _boss_lag: float = 1.0
 var _cracks: Array[PackedVector2Array] = []
 var _time: float = 0.0
+var _hud_idle_s: float = 0.0
+var _hud_alpha: float = 1.0
 
 
 func _ready() -> void:
@@ -80,6 +82,10 @@ func _process(delta: float) -> void:
 	if is_instance_valid(hero):
 		var ratio: float = hero.get_hp() / maxf(1.0, hero.get_max_hp())
 		_hp_lag = maxf(ratio, move_toward(_hp_lag, ratio, delta * 0.35))
+		var full_idle: bool = ratio >= 0.99 and hero.get_energy() >= 99.0 and hero.get_heat() < 5.0 and not hero.is_flying() and boss_phase == 0 and hit_flash < 0.05 and kick < 0.05 and not hero.get_combat().is_command_open()
+		_hud_idle_s = _hud_idle_s + delta if full_idle else 0.0
+		var want_alpha: float = 0.34 if _hud_idle_s > 3.5 else 1.0
+		_hud_alpha = move_toward(_hud_alpha, want_alpha, delta * (1.2 if want_alpha < _hud_alpha else 5.0))
 	_boss_lag = maxf(boss_hp / boss_max, move_toward(_boss_lag, boss_hp / boss_max, delta * 0.12))
 	queue_redraw()
 
@@ -225,7 +231,7 @@ func _draw_world_state() -> void:
 	_text(Vector2(right - 24, 48), str(aether), 26, BONE, HORIZONTAL_ALIGNMENT_RIGHT)
 	_text(Vector2(right, 66), "AETHER", 11, DIM, HORIZONTAL_ALIGNMENT_RIGHT)
 	_bar(Vector2(right - 150, 78), Vector2(146, 6), core_hp, TEAL if core_hp > 0.35 else RED)
-	_text(Vector2(right, 100), "BEACON" if core_hp > 0.0 else "BEACON LOST", 11, DIM if core_hp > 0.35 else RED, HORIZONTAL_ALIGNMENT_RIGHT)
+	_text(Vector2(right, 100), "VILLAGE" if core_hp > 0.0 else "VILLAGE FALLEN", 11, DIM if core_hp > 0.35 else RED, HORIZONTAL_ALIGNMENT_RIGHT)
 	if int(mission.get("type", -1)) >= 0:
 		_text(Vector2(right, 134), str(mission["title"]), 15, AMBER, HORIZONTAL_ALIGNMENT_RIGHT)
 		_text(Vector2(right, 152), "%d s left" % ceili(float(mission["left_s"])), 13, DIM, HORIZONTAL_ALIGNMENT_RIGHT)
@@ -286,20 +292,21 @@ func _draw_weak_points(from: Vector3) -> void:
 
 
 func _draw_vitals() -> void:
-	var y: float = size.y - 66.0
+	var a: float = _hud_alpha
+	var y: float = size.y - 62.0
 	var hp: float = hero.get_hp() / maxf(1.0, hero.get_max_hp())
-	var hull: Color = BONE if hp > 0.35 else RED
-	_text(Vector2(46, y - 14), str(ceili(hero.get_hp())), 40, hull)
-	_text(Vector2(136, y - 14), hero.get_kit().display_name.to_upper() if hero.is_armored() else "UNARMOURED", 14, DIM if hero.is_armored() else RED)
-	_bar(Vector2(40, y), Vector2(290, 13), hp, hull, _hp_lag, 6)
-	_bar(Vector2(36, y + 18), Vector2(290, 6), hero.get_shield() / HeroCombat.SHIELD_MAX, TEAL)
-	_bar(Vector2(32, y + 29), Vector2(290, 6), hero.get_energy() * 0.01, AMBER)
+	var hull: Color = Color(BONE if hp > 0.35 else RED, a)
+	_text(Vector2(46, y - 14), str(ceili(hero.get_hp())), 34, hull)
+	_text(Vector2(126, y - 14), hero.get_kit().display_name.to_upper() if hero.is_armored() else "DOWNED", 13, Color(DIM if hero.is_armored() else RED, a))
+	_bar(Vector2(40, y), Vector2(260, 11), hp, hull, _hp_lag, 6)
+	_bar(Vector2(36, y + 16), Vector2(260, 5), hero.get_shield() / HeroCombat.SHIELD_MAX, Color(TEAL, a))
+	_bar(Vector2(32, y + 25), Vector2(260, 5), hero.get_energy() * 0.01, Color(AMBER, a))
 	var right: float = size.x - 40.0
 	if hero.is_armored():
 		_draw_arsenal(right, y)
 	if hero.is_flying():
-		_text(Vector2(right, y - 84), "%d" % int(speed), 34, BONE, HORIZONTAL_ALIGNMENT_RIGHT)
-		_text(Vector2(right - 80, y - 84), "M/S   ALT %d" % int(altitude), 14, DIM, HORIZONTAL_ALIGNMENT_RIGHT)
+		_text(Vector2(right, y - 80), "%d" % int(speed), 30, BONE, HORIZONTAL_ALIGNMENT_RIGHT)
+		_text(Vector2(right - 74, y - 80), "M/S   ALT %d" % int(altitude), 13, DIM, HORIZONTAL_ALIGNMENT_RIGHT)
 
 
 ## Weapon slots, what the mouse does with the chosen one, the stance, and the clocks of Q, E and R.
@@ -307,27 +314,29 @@ func _draw_arsenal(right: float, y: float) -> void:
 	var kit: HeroKitResource = hero.get_kit()
 	var combat: HeroCombat = hero.get_combat()
 	if combat.is_command_open():
-		_text(Vector2(right, y - 60), "ORDERS: HOLD Z, PRESS A NUMBER", 14, TEAL, HORIZONTAL_ALIGNMENT_RIGHT)
-		for i: int in HeroCombat.COMMANDS.size():
-			_text(Vector2(right, y - 38 + i * 21), "%s   %d" % [HeroCombat.COMMANDS[i], i + 1], 16, BONE, HORIZONTAL_ALIGNMENT_RIGHT)
+		var lines: Array[String] = combat.get_command_lines()
+		_text(Vector2(right, y - 62), combat.get_command_title(), 13, TEAL, HORIZONTAL_ALIGNMENT_RIGHT)
+		for i: int in lines.size():
+			_text(Vector2(right, y - 40 + i * 20), "%s   %d" % [lines[i], i + 1], 15, BONE, HORIZONTAL_ALIGNMENT_RIGHT)
 		return
+	var a: float = _hud_alpha
 	for i: int in 3:
 		var on: bool = combat.weapon == i
-		var x: float = right - 354.0 + i * 120.0
-		_bar(Vector2(x, y + 4), Vector2(108, 4), 1.0, AMBER if on else Color(BONE, 0.2))
-		_text(Vector2(x, y - 3), "%d  %s" % [i + 1, kit.weapon_names[i]], 14, AMBER if on else DIM)
-	_text(Vector2(right, y - 26), kit.weapon_modes[combat.weapon], 14, BONE, HORIZONTAL_ALIGNMENT_RIGHT)
+		var x: float = right - 334.0 + i * 114.0
+		_bar(Vector2(x, y + 4), Vector2(102, 4), 1.0, Color(AMBER, a) if on else Color(BONE, 0.2 * a))
+		_text(Vector2(x, y - 3), "%d  %s" % [i + 1, kit.weapon_names[i]], 13, Color(AMBER, a) if on else Color(DIM, a))
+	_text(Vector2(right, y - 24), kit.weapon_modes[combat.weapon], 13, Color(BONE, a), HORIZONTAL_ALIGNMENT_RIGHT)
 	var stance: String = kit.stance_names[combat.suit_mode]
 	if combat.get_cooldown("z") > 0.0:
 		stance += "  %d" % ceili(combat.get_cooldown("z"))
-	_text(Vector2(right, y - 46), "Z  %s" % stance, 14, TEAL, HORIZONTAL_ALIGNMENT_RIGHT)
+	_text(Vector2(right, y - 44), "Z  %s" % stance, 13, Color(TEAL, a), HORIZONTAL_ALIGNMENT_RIGHT)
 	for i: int in 3:
 		var left: float = combat.get_cooldown(ABILITY_KEYS[i].to_lower())
-		var x: float = right - 354.0 + i * 120.0
+		var x: float = right - 334.0 + i * 114.0
 		var label: String = "%s  %s" % [ABILITY_KEYS[i], kit.ability_names[i]] if left <= 0.0 else "%s  %.1f" % [ABILITY_KEYS[i], left]
-		_text(Vector2(x, y + 30), label, 13, BONE if left <= 0.0 else DIM)
+		_text(Vector2(x, y + 28), label, 12, Color(BONE if left <= 0.0 else DIM, a))
 	if combat.prism_left > 0.0:
-		_text(Vector2(right, y - 66), "PRISM SPLIT %d" % ceili(combat.prism_left), 14, TEAL, HORIZONTAL_ALIGNMENT_RIGHT)
+		_text(Vector2(right, y - 64), "PRISM SPLIT %d" % ceili(combat.prism_left), 13, TEAL, HORIZONTAL_ALIGNMENT_RIGHT)
 
 
 func _draw_reticle() -> void:
@@ -348,8 +357,12 @@ func _draw_reticle() -> void:
 	match hero.get_movement_state():
 		GameTypes.MovementState.ICING_STALL:
 			note = "ICED UP: SLAM [E] OR VENT [R]"
-		GameTypes.MovementState.MORTAL_DEPOWERED:
-			note = "REACH YOUR POWER CORE"
+		GameTypes.MovementState.DOWNED:
+			var resp: MortalRespawn = hero.get_mortal_respawn()
+			if resp != null and resp.is_respawning():
+				note = "RESPAWNING IN %d S" % ceili(resp.get_respawn_left())
+			elif resp != null and resp.get_downed_left() > 0.0:
+				note = "DOWNED: CRAWL TO COVER (%d S)" % ceili(resp.get_downed_left())
 	if hero.is_tethered():
 		note = "HARPOONED: ROLL [ALT]"
 	elif combat.is_overdriven():

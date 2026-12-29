@@ -3,7 +3,7 @@
   "engine": "Godot 4.8-stable",
   "renderer": "Forward Plus",
   "match": {
-    "run_duration_s": 3600,
+    "run_duration_s": 7200,
     "min_players": 1,
     "max_players": 5,
     "friendly_fire_hp_multiplier": 0.2,
@@ -746,5 +746,42 @@
     "enemy_melee": "chip",
     "mirror_reflect": "chip",
     "beast_bite": "chip"
+  },
+  "survival": {
+    "run_duration_s": 7200,
+    "drain_tier1_per_min": 0.5,
+    "drain_tier1_end_min": 40.0,
+    "drain_tier2_per_min": 1.0,
+    "drain_tier2_end_min": 80.0,
+    "drain_tier3_per_min": 1.5,
+    "death_stability_solo": 6.0,
+    "death_stability_full_team": 3.0,
+    "death_stash_loss_pct": 0.15,
+    "death_stash_loss_cap": 150,
+    "death_cost_cooldown_s": 60.0,
+    "pack_kill_stability": 1.0,
+    "pack_kill_max_per_min": 0.25,
+    "alpha_kill_stability": 5.0,
+    "alpha_kill_aether": 90,
+    "outpost_reclaim_stability": 10.0,
+    "outpost_reclaim_aether": 120,
+    "boss_kill_stability": 20.0,
+    "boss_kill_aether": 350,
+    "low_stability_threshold": 25.0,
+    "low_stability_restore_mult": 1.5,
+    "stage_recovery_hysteresis": 15.0,
+    "respawn_delay_s": 5.0,
+    "respawn_protection_s": 5.0,
+    "bleedout_s": 20.0,
+    "crawl_speed": 2.4,
+    "contract_max_multiplier": 2.5,
+    "contract_bonuses": {
+      "PINBALL_CHAOS": 0.10,
+      "ORBITAL_LOW_G": 0.10,
+      "RAPID_COLLAPSE": 0.30,
+      "GLASS_CANNON": 0.30,
+      "IRONMAN_BRUTALITY": 0.40,
+      "DOUBLE_FEATURE": 0.40
+    }
   }
 }

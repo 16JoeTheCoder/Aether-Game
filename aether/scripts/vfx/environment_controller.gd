@@ -32,6 +32,8 @@ var _calm: bool = true
 var _flash: float = 0.0
 var _flash_wait: float = 3.0
 var _motes: GPUParticles3D
+var _boss_fight_active: bool = false
+var _boss_focus: float = 0.0
 
 
 func _ready() -> void:
@@ -42,7 +44,11 @@ func _ready() -> void:
 	GameEvents.stability_changed.connect(func(_pct: float, tier: int) -> void: _tier = tier)
 	GameEvents.weather_anomaly_changed.connect(_on_weather)
 	GameEvents.game_phase_changed.connect(_on_phase)
-	GameEvents.boss_awakened.connect(func(_a: bool, _at: Vector3) -> void: _flash = 1.0)
+	GameEvents.boss_awakened.connect(func(_a: bool, _at: Vector3) -> void:
+		_flash = 1.0
+		_boss_fight_active = true)
+	GameEvents.boss_collapsed.connect(func(_at: Vector3, _a: bool) -> void:
+		_boss_fight_active = false)
 
 
 func _build() -> void:
@@ -194,6 +200,7 @@ func _process(delta: float) -> void:
 			_flash_wait = randf_range(1.2, 4.5)
 			_flash = 1.0
 	_flash = maxf(0.0, _flash - delta * 3.5)
+	_boss_focus = move_toward(_boss_focus, 1.0 if _boss_fight_active else 0.0, delta * 0.8)
 	_apply()
 	var camera: Camera3D = get_viewport().get_camera_3d()
 	if camera != null:
@@ -207,12 +214,16 @@ func _apply() -> void:
 	for i: int in names.size():
 		_sky.set_shader_parameter(names[i], _current[i + 2])
 	_sky.set_shader_parameter("ground", (_current[3] as Color).darkened(0.65))
+	var focus: float = _boss_focus
 	_environment.fog_light_color = _current[9]
-	_environment.fog_density = _current[10]
+	_environment.fog_density = float(_current[10]) * lerpf(1.0, 0.45, focus)
 	_environment.volumetric_fog_albedo = (_current[9] as Color).lightened(0.35)
-	_environment.ambient_light_energy = float(_current[11]) + _flash * 0.8
-	_environment.tonemap_exposure = _current[12]
-	_environment.adjustment_saturation = _current[13]
+	_environment.volumetric_fog_density = 0.004 * lerpf(1.0, 0.4, focus)
+	_environment.ambient_light_energy = (float(_current[11]) + _flash * 0.8) * lerpf(1.0, 0.78, focus)
+	_environment.tonemap_exposure = float(_current[12]) * lerpf(1.0, 0.84, focus)
+	_environment.adjustment_saturation = float(_current[13]) * lerpf(1.0, 0.72, focus)
+	_environment.glow_intensity = 0.7 * lerpf(1.0, 0.48, focus)
+	_environment.glow_bloom = 0.04 * lerpf(1.0, 0.35, focus)
 	if is_inside_tree():
 		var world: WorldGenerator = get_tree().get_first_node_in_group("world_generator") as WorldGenerator
 		if world != null:
@@ -220,6 +231,7 @@ func _apply() -> void:
 			world.set_weather_look(storm * 0.8, 1.0 + storm * 1.6, 0.8 + float(_current[7]) * 1.2)
 	var mote: StandardMaterial3D = (_motes.draw_pass_1 as QuadMesh).material as StandardMaterial3D
 	var hot: float = float(_current[7])
-	mote.albedo_color = Color(1.0, 0.95, 0.8, 0.35).lerp(Color(1.0, 0.35, 0.1, 0.9), hot)
+	var mote_alpha: float = lerpf(0.35, 0.9, hot) * lerpf(1.0, 0.35, focus)
+	mote.albedo_color = Color(1.0, 0.95, 0.8, mote_alpha).lerp(Color(1.0, 0.35, 0.1, mote_alpha), hot)
 	mote.emission = mote.albedo_color
-	mote.emission_energy_multiplier = 0.6 + hot * 5.0
+	mote.emission_energy_multiplier = (0.6 + hot * 5.0) * lerpf(1.0, 0.45, focus)
