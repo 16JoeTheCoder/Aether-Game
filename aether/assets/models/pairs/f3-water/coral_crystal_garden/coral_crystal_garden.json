@@ -1,0 +1,99 @@
+{
+  "asset_id": "coral_crystal_garden",
+  "name": "Coral & Aether Crystal Reef Garden",
+  "kind": "water_prop",
+  "units": "metres, +Y up, y = 0 is the water surface (waterline)",
+  "pivot": "waterline plane (y = 0) at footprint centre; +Z = front / approach side",
+  "waterline_y": 0,
+  "submerged_depth_m": 0.6,
+  "height_above_water_m": 1.82,
+  "scene": "res://assets/models/pairs/f3-water/coral_crystal_garden/coral_crystal_garden.tscn",
+  "glb_lod0": "res://assets/models/pairs/f3-water/coral_crystal_garden/coral_crystal_garden_lod0.glb",
+  "glb_lod1": "res://assets/models/pairs/f3-water/coral_crystal_garden/coral_crystal_garden_lod1.glb",
+  "lod1_begin_distance_m": 70,
+  "lod0_triangles": 3052,
+  "lod1_triangles": 318,
+  "triangle_budget_lod0": 4000,
+  "bounds_min": [
+    -2.109,
+    -0.603,
+    -2.005
+  ],
+  "bounds_max": [
+    2.298,
+    1.817,
+    1.89
+  ],
+  "size": [
+    4.41,
+    2.42,
+    3.89
+  ],
+  "materials": [
+    "world_vcol"
+  ],
+  "region_tag": "CRYSTAL_HIGHLANDS",
+  "placement": "shallow reef / tidal shelf in CRYSTAL_HIGHLANDS; sits at WATER_Y = -2.0 with reef rocks half submerged",
+  "footprint": {
+    "width": 4.3,
+    "depth": 4.1,
+    "note": "6 reef rocks out to r ~2.1 m; crystals reach +1.6 m; sea fan height 0.95 m"
+  },
+  "silhouette_note": "shallow reef knot: 4 branching staghorn corals (pink/orange/red/pale), 2 ribbed brain corals, 2 flat sea fans, rosette of gold tube corals, tentacled anemone, starfish + shells, and 3 clusters of bright cyan/violet aether crystals (tallest +1.6 m)",
+  "waterline_story": "reef rocks span y -1.0..+0.35 with algae band, barnacle crust, moss patches and kelp at the waterline; all corals/crystals rise from the rock tops",
+  "colliders_note": "3 box colliders around the half-submerged reef rocks (reef_main, reef_left, reef_right). Corals, sea fans, tube corals, anemone, crystals and kelp are non-colliding decoration.",
+  "swim_through": [
+    "corals",
+    "sea fans",
+    "tube corals",
+    "anemone",
+    "crystals",
+    "kelp",
+    "submerged rock bases"
+  ],
+  "lod_note": "LOD1 authored: 3 reef rocks, 2 staghorn corals, 1 brain coral, 1 sea fan (3 ribs, no cross tubes), 1 tube coral, 2 crystal clusters; no anemone/starfish/shells/kelp/moss/barnacles",
+  "colliders": [
+    {
+      "type": "box",
+      "center": [
+        -0.2,
+        0.02,
+        0
+      ],
+      "size": [
+        2.45,
+        1.1,
+        2.05
+      ],
+      "label": "reef_main"
+    },
+    {
+      "type": "box",
+      "center": [
+        -1.55,
+        -0.02,
+        0.55
+      ],
+      "size": [
+        1.35,
+        1,
+        1.2
+      ],
+      "label": "reef_left"
+    },
+    {
+      "type": "box",
+      "center": [
+        1.4,
+        -0.02,
+        -0.35
+      ],
+      "size": [
+        1.55,
+        1.05,
+        1.4
+      ],
+      "label": "reef_right"
+    }
+  ]
+}

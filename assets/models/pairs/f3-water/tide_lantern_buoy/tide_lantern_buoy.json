@@ -1,0 +1,76 @@
+{
+  "asset_id": "tide_lantern_buoy",
+  "name": "Tide Lantern Aether Buoy",
+  "kind": "water_prop",
+  "units": "metres, +Y up, y = 0 is the water surface (waterline)",
+  "pivot": "waterline plane (y = 0) at footprint centre; +Z = front / approach side",
+  "waterline_y": 0,
+  "submerged_depth_m": 1.91,
+  "height_above_water_m": 3,
+  "scene": "res://assets/models/pairs/f3-water/tide_lantern_buoy/tide_lantern_buoy.tscn",
+  "glb_lod0": "res://assets/models/pairs/f3-water/tide_lantern_buoy/tide_lantern_buoy_lod0.glb",
+  "glb_lod1": "res://assets/models/pairs/f3-water/tide_lantern_buoy/tide_lantern_buoy_lod1.glb",
+  "lod1_begin_distance_m": 120,
+  "lod0_triangles": 2402,
+  "lod1_triangles": 651,
+  "triangle_budget_lod0": 2500,
+  "bounds_min": [
+    -0.98,
+    -1.914,
+    -0.686
+  ],
+  "bounds_max": [
+    2.538,
+    3,
+    1.465
+  ],
+  "size": [
+    3.52,
+    4.91,
+    2.15
+  ],
+  "materials": [
+    "world_vcol",
+    "world_glow"
+  ],
+  "glow_emissive_factor": [
+    0.45,
+    0.86,
+    1
+  ],
+  "glow_material": "world_glow",
+  "region_tag": "CRYSTAL_HIGHLANDS",
+  "placement": "floating beacon in coastal shallows / channels in CRYSTAL_HIGHLANDS (or any night water); floats at WATER_Y = -2.0 with the lantern gem ~4.2 m above the sea plane",
+  "footprint": {
+    "width": 2.9,
+    "depth": 2.3,
+    "note": "float Ø 1.28 m at the origin; chain + anchor stone reach out to (1.9, 0.9)"
+  },
+  "silhouette_note": "painted red/white buoy float with iron rub rail and rivets, bronze mast with two guard rings, 4 curved cage ribs around a glowing cyan aether gem, bronze cap + halo ring (y ≈ +2.9 m), chain to a half-buried anchor stone",
+  "waterline_story": "float spans y -0.66..+0.60 with algae band + barnacle crust at the waterline; chain sags from the mooring eye to the anchor stone at -1.1..-1.9 m (submerged)",
+  "materials_note": "2 materials: world_vcol (matte, roughness 0.8) body + world_glow (roughness 0.72, emissiveFactor [0.45, 0.86, 1.0]) gem, inner orb, 2 halo rings, 4 shards and 4 float glyph studs. Render WITHOUT --vcol to keep the emissive material.",
+  "colliders_note": "1 box collider around the float/rig (center y 0.55, 1.35 × 2.0 × 1.35). Chain, anchor stone and kelp are swim-through / non-colliding.",
+  "swim_through": [
+    "chain",
+    "anchor stone",
+    "kelp",
+    "float bottom below y = 0"
+  ],
+  "lod_note": "LOD1 authored: 6-sided float lathe, 5-sided mast, 3-sided ribs, single gem + orb + 1 halo ring, 4-point chain without sleeves; no rivets/glyphs/kelp/barnacles",
+  "colliders": [
+    {
+      "type": "box",
+      "center": [
+        0,
+        0.55,
+        0
+      ],
+      "size": [
+        1.35,
+        2,
+        1.35
+      ],
+      "label": "buoy"
+    }
+  ]
+}

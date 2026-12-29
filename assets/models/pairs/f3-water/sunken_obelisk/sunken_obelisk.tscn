@@ -1,0 +1,41 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/pairs/f3-water/sunken_obelisk/sunken_obelisk_lod0.glb" id="1_lod0"]
+[ext_resource type="PackedScene" path="res://assets/models/pairs/f3-water/sunken_obelisk/sunken_obelisk_lod1.glb" id="2_lod1"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0"]
+size = Vector3(1.95, 1, 1.95)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1"]
+size = Vector3(1.7, 2.6, 1.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2"]
+size = Vector3(1.5, 2.3, 1.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3"]
+size = Vector3(1.1, 0.75, 1)
+
+[node name="SunkenObelisk" type="Node3D"]
+
+[node name="LOD0" parent="." instance=ExtResource("1_lod0")]
+
+[node name="LOD1" parent="." instance=ExtResource("2_lod1")]
+visibility_range_begin = 130.0
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+
+[node name="Collider0" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.66, -0.08, 0)
+shape = SubResource("BoxShape3D_0")
+
+[node name="Collider1" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22, 1.5, 0.15)
+shape = SubResource("BoxShape3D_1")
+
+[node name="Collider2" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 3.05, 0.42)
+shape = SubResource("BoxShape3D_2")
+
+[node name="Collider3" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.02, 0.16, 1.64)
+shape = SubResource("BoxShape3D_3")

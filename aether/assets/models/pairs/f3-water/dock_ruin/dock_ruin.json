@@ -1,0 +1,141 @@
+{
+  "asset_id": "dock_ruin",
+  "name": "Broken Rotten Timber Pier",
+  "kind": "water_prop",
+  "units": "metres, +Y up, y = 0 is the water surface (waterline)",
+  "pivot": "waterline plane (y = 0) at footprint centre; +Z = front / approach side",
+  "waterline_y": 0,
+  "submerged_depth_m": 2.41,
+  "height_above_water_m": 3.53,
+  "scene": "res://assets/models/pairs/f3-water/dock_ruin/dock_ruin.tscn",
+  "glb_lod0": "res://assets/models/pairs/f3-water/dock_ruin/dock_ruin_lod0.glb",
+  "glb_lod1": "res://assets/models/pairs/f3-water/dock_ruin/dock_ruin_lod1.glb",
+  "lod1_begin_distance_m": 70,
+  "lod0_triangles": 4775,
+  "lod1_triangles": 597,
+  "triangle_budget_lod0": 5000,
+  "bounds_min": [
+    -1.607,
+    -2.413,
+    -4.443
+  ],
+  "bounds_max": [
+    1.797,
+    3.533,
+    4.611
+  ],
+  "size": [
+    3.4,
+    5.95,
+    9.05
+  ],
+  "materials": [
+    "world_vcol"
+  ],
+  "region_tag": "SUNLIT_WILDS",
+  "placement": "shoreline shallows / harbour ruin; shore end at -Z, broken sea end at +Z; place at WATER_Y = -2.0 with the -Z end against a bank",
+  "footprint": {
+    "width": 3.4,
+    "depth": 10,
+    "note": "deck 2.7 m wide from z -4.4 to +2.9; collapsed end, hanging plank and floating plank reach z +4.3"
+  },
+  "silhouette_note": "crooked rotten timber pier on 8 leaning piles + 2 snapped stubs: gaps and half-planks in the deck, sagging stringers, dangling braces, a plank drooping into the water, rope coils, bollards, iron rings and a crooked lantern post (3.5 m) with a faceted amber lamp",
+  "orientation": "pier runs along Z; shore end -Z, broken sea end +Z; deck top y = +1.38 (walkable)",
+  "waterline_story": "piles descend to -2.4 m (dark soaked, algae band 0..0.46, barnacle crust); deck stands 1.38 m above water with moss/rot patches",
+  "emissive_note": "pure vcol asset (1 material). The lantern lamp is bright vertex-coloured amber glass (#ffe58f / #ffc857 / #fff6d0) inside a dark iron cage — no world_glow material, renders with --vcol",
+  "colliders_note": "6 box colliders: 3 walkable deck slabs (top y = +1.39, contiguous from z -4.3 to +2.91), lantern post, 2 bollards. Collapsed sea end beyond z +2.9 is open (no collider); underwater piles, braces and ropes are swim-through.",
+  "swim_through": [
+    "piles below y = 0",
+    "cross braces",
+    "ropes",
+    "hanging plank end",
+    "floating plank"
+  ],
+  "lod_note": "LOD1 authored: 9 straight 5-sided posts, single-segment stringers, 4 joists, ~10 plain planks + hanging plank, 1 brace, box bollard, simplified lantern post + lamp",
+  "colliders": [
+    {
+      "type": "box",
+      "center": [
+        0,
+        1.29,
+        -3.02
+      ],
+      "size": [
+        2.72,
+        0.2,
+        2.56
+      ],
+      "label": "deck_0"
+    },
+    {
+      "type": "box",
+      "center": [
+        0,
+        1.29,
+        -0.45
+      ],
+      "size": [
+        2.72,
+        0.2,
+        2.56
+      ],
+      "label": "deck_1"
+    },
+    {
+      "type": "box",
+      "center": [
+        0,
+        1.29,
+        1.86
+      ],
+      "size": [
+        2.72,
+        0.2,
+        2.1
+      ],
+      "label": "deck_2"
+    },
+    {
+      "type": "box",
+      "center": [
+        1.02,
+        1.72,
+        2.57
+      ],
+      "size": [
+        0.42,
+        3.4,
+        0.42
+      ],
+      "label": "lantern_post"
+    },
+    {
+      "type": "box",
+      "center": [
+        -0.86,
+        1.63,
+        0.9
+      ],
+      "size": [
+        0.34,
+        0.48,
+        0.34
+      ],
+      "label": "bollard_a"
+    },
+    {
+      "type": "box",
+      "center": [
+        -0.86,
+        1.63,
+        -2.3
+      ],
+      "size": [
+        0.34,
+        0.48,
+        0.34
+      ],
+      "label": "bollard_b"
+    }
+  ]
+}

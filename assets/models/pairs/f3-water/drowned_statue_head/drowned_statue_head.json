@@ -1,0 +1,110 @@
+{
+  "asset_id": "drowned_statue_head",
+  "name": "Drowned Colossal Statue Head",
+  "kind": "water_prop",
+  "units": "metres, +Y up, y = 0 is the water surface (waterline)",
+  "pivot": "waterline plane (y = 0) at footprint centre; +Z = front / approach side",
+  "waterline_y": 0,
+  "submerged_depth_m": 1.39,
+  "height_above_water_m": 2.34,
+  "scene": "res://assets/models/pairs/f3-water/drowned_statue_head/drowned_statue_head.tscn",
+  "glb_lod0": "res://assets/models/pairs/f3-water/drowned_statue_head/drowned_statue_head_lod0.glb",
+  "glb_lod1": "res://assets/models/pairs/f3-water/drowned_statue_head/drowned_statue_head_lod1.glb",
+  "lod1_begin_distance_m": 90,
+  "lod0_triangles": 4600,
+  "lod1_triangles": 560,
+  "triangle_budget_lod0": 5000,
+  "bounds_min": [
+    -2.984,
+    -1.393,
+    -1.951
+  ],
+  "bounds_max": [
+    2.363,
+    2.336,
+    2.737
+  ],
+  "size": [
+    5.35,
+    3.73,
+    4.69
+  ],
+  "materials": [
+    "world_vcol"
+  ],
+  "region_tag": "SUNLIT_WILDS",
+  "placement": "coastal shallows / sunken_citadel POI: toppled colossal statue head half under water at WATER_Y = -2.0; face looks up and toward +Z",
+  "footprint": {
+    "width": 5.3,
+    "depth": 4.7,
+    "note": "toppled bust lying on its side: head + crenellated crown ~2.5 m across, plinth block + rubble + nose fragment out to r ~2.7 m"
+  },
+  "silhouette_note": "colossal bearded king head with a broken crenellated crown, heavy frowning brow, deep-set blank eyes, smashed nose baring a dark cavity + brow crack, 16 carved beard locks, hair locks, neck and half-buried plinth — tipped 54° on its side with the crown and one brow rising above the water and the beard/cheek/plinth submerged",
+  "waterline_story": "half under water: submerged plinth, beard, right cheek and lower crown show dark soaked stone + algae band + barnacle crust; moss cushions + kelp drape the upper crown and brow; broken nose fragment and crown tooth lie in the shallows",
+  "colliders_note": "4 box colliders: head_main, crown, plinth_block, rubble_face (above-water parts). Submerged jaw/plinth underside, rubble and kelp are swim-through / non-colliding.",
+  "swim_through": [
+    "submerged plinth underside",
+    "beard tips below y = 0",
+    "rubble chips",
+    "kelp"
+  ],
+  "lod_note": "LOD1 authored: reduced blob segments, 4 lock row, alternate crown blocks, no hair locks/cracks/kelp/moss/barnacles/nose fragment; 4 rubble rocks",
+  "colliders": [
+    {
+      "type": "box",
+      "center": [
+        -0.55,
+        1.25,
+        0.55
+      ],
+      "size": [
+        2.6,
+        2.5,
+        2.3
+      ],
+      "label": "head_main"
+    },
+    {
+      "type": "box",
+      "center": [
+        0.85,
+        1.55,
+        0.15
+      ],
+      "size": [
+        1.3,
+        1.9,
+        1.5
+      ],
+      "label": "crown"
+    },
+    {
+      "type": "box",
+      "center": [
+        -2.25,
+        0.12,
+        -0.55
+      ],
+      "size": [
+        1.3,
+        0.72,
+        0.9
+      ],
+      "label": "plinth_block"
+    },
+    {
+      "type": "box",
+      "center": [
+        -0.1,
+        0.05,
+        2.2
+      ],
+      "size": [
+        1.5,
+        0.5,
+        1
+      ],
+      "label": "rubble_face"
+    }
+  ]
+}

@@ -1,0 +1,210 @@
+{
+  "asset_id": "coral_crystal_garden",
+  "ok": true,
+  "checks": [
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden_lod0: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden_lod1: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: LOD0 triangles 3052 <= budget 4000"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: metadata lod0_triangles 3052 matches GLB 3052"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: metadata lod1_triangles 318 matches GLB 318"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: far LOD lighter (318 vs 3052, <=80%)"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: material count 1 (single vcol material)"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: roughness in 0.68..0.85 (0.8)"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: metallic 0 (matte)"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: white base factor, untextured"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: zero textures/images/samplers"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: world_vcol roughness 0.8, no emissive"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: pure vcol — no emissive material"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: metadata materials list matches"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: geometry straddles the waterline (y -0.60 .. +1.82)"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: submerged depth 0.60 m >= 0.4 m"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: submerged depth 0.60 m <= 4.4 m seabed guard"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: height above water +1.82 m >= 1.2 m"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: metadata units/pivot state the waterline convention"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: footprint centred on pivot (centre 0.09, -0.06; size 4.4 x 3.9)"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: metadata waterline_y === 0"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: metadata submerged_depth_m 0.6 matches GLB 0.60"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: metadata height_above_water_m 1.82 matches GLB 1.82"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: metadata footprint width/depth positive"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: metadata footprint 4.3 x 4.1 tracks GLB 4.4 x 3.9"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: LOD1 still spans the waterline (y -0.46 .. +1.61)"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: metadata id/kind (water_prop)"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: metadata name"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: region_tag 'CRYSTAL_HIGHLANDS' valid"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: region_tag is CRYSTAL_HIGHLANDS"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: metadata silhouette_note"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: metadata waterline_story"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: metadata colliders_note"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: metadata placement mentions WATER_Y"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: metadata res:// paths"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: colliders 3 in [2, 5]"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: colliders are labelled boxes"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: colliders stay in range and reach above water"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: colliders sit inside the footprint"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: scene instances LOD0 and LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: scene sets LOD1 visibility_range_begin"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: scene has 3 box colliders (3 shapes / 3 nodes)"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: scene res:// paths correct"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: scene load_steps matches collider count"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: layer-1 lod0 present"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: layer-1 lod1 present"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: layer-1 scene present"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: layer-1 meta present"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: godot meta present"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: godot lod0 import present"
+    },
+    {
+      "ok": true,
+      "msg": "coral_crystal_garden: godot lod1 import present"
+    }
+  ]
+}

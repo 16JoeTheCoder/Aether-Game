@@ -1,0 +1,210 @@
+{
+  "asset_id": "sunken_arch_ruin",
+  "ok": true,
+  "checks": [
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin_lod0: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin_lod1: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: LOD0 triangles 6655 <= budget 8000"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: metadata lod0_triangles 6655 matches GLB 6655"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: metadata lod1_triangles 764 matches GLB 764"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: far LOD lighter (764 vs 6655, <=80%)"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: material count 1 (single vcol material)"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: roughness in 0.68..0.85 (0.8)"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: metallic 0 (matte)"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: white base factor, untextured"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: zero textures/images/samplers"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: world_vcol roughness 0.8, no emissive"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: pure vcol — no emissive material"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: metadata materials list matches"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: geometry straddles the waterline (y -1.64 .. +7.94)"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: submerged depth 1.64 m >= 1.2 m"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: submerged depth 1.64 m <= 4.4 m seabed guard"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: height above water +7.94 m >= 5 m"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: metadata units/pivot state the waterline convention"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: footprint centred on pivot (centre 0.18, 0.72; size 10.3 x 7.3)"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: metadata waterline_y === 0"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: metadata submerged_depth_m 1.64 matches GLB 1.64"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: metadata height_above_water_m 7.94 matches GLB 7.94"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: metadata footprint width/depth positive"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: metadata footprint 9.6 x 6.9 tracks GLB 10.3 x 7.3"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: LOD1 still spans the waterline (y -1.64 .. +7.80)"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: metadata id/kind (water_prop)"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: metadata name"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: region_tag 'SUNLIT_WILDS' valid"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: region_tag is SUNLIT_WILDS"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: metadata silhouette_note"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: metadata waterline_story"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: metadata colliders_note"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: metadata placement mentions WATER_Y"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: metadata res:// paths"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: colliders 8 in [6, 10]"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: colliders are labelled boxes"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: colliders stay in range and reach above water"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: colliders sit inside the footprint"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: scene instances LOD0 and LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: scene sets LOD1 visibility_range_begin"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: scene has 8 box colliders (8 shapes / 8 nodes)"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: scene res:// paths correct"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: scene load_steps matches collider count"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: layer-1 lod0 present"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: layer-1 lod1 present"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: layer-1 scene present"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: layer-1 meta present"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: godot meta present"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: godot lod0 import present"
+    },
+    {
+      "ok": true,
+      "msg": "sunken_arch_ruin: godot lod1 import present"
+    }
+  ]
+}

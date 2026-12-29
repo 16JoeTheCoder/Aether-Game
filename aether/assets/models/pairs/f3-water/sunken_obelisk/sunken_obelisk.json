@@ -1,0 +1,119 @@
+{
+  "asset_id": "sunken_obelisk",
+  "name": "Sunken Rune Obelisk",
+  "kind": "water_prop",
+  "units": "metres, +Y up, y = 0 is the water surface (waterline)",
+  "pivot": "waterline plane (y = 0) at footprint centre; +Z = front / approach side",
+  "waterline_y": 0,
+  "submerged_depth_m": 1.6,
+  "height_above_water_m": 4.52,
+  "scene": "res://assets/models/pairs/f3-water/sunken_obelisk/sunken_obelisk.tscn",
+  "glb_lod0": "res://assets/models/pairs/f3-water/sunken_obelisk/sunken_obelisk_lod0.glb",
+  "glb_lod1": "res://assets/models/pairs/f3-water/sunken_obelisk/sunken_obelisk_lod1.glb",
+  "lod1_begin_distance_m": 130,
+  "lod0_triangles": 2804,
+  "lod1_triangles": 422,
+  "triangle_budget_lod0": 4500,
+  "bounds_min": [
+    -2.605,
+    -1.6,
+    -1.568
+  ],
+  "bounds_max": [
+    2.781,
+    4.521,
+    2.163
+  ],
+  "size": [
+    5.39,
+    6.12,
+    3.73
+  ],
+  "materials": [
+    "world_vcol",
+    "world_glow"
+  ],
+  "glow_emissive_factor": [
+    0.35,
+    0.85,
+    1
+  ],
+  "glow_material": "world_glow",
+  "region_tag": "CRYSTAL_HIGHLANDS",
+  "placement": "flooded ruin / coastal shelf in CRYSTAL_HIGHLANDS near sunken_citadel; stands at WATER_Y = -2.0 with pedestal tiers sunk below the waterline",
+  "footprint": {
+    "width": 5.6,
+    "depth": 4.4,
+    "note": "pedestal 2.7 m square at the origin leaning toward +X; fallen pyramidion tip + crystals reach (2.6, 1.9)"
+  },
+  "silhouette_note": "27°-leaning square rune obelisk (shaft tip ~+4.5 m) with carved glowing cyan rune columns on two faces, spine strips + collar band, jagged broken crown; broken pyramidion tip with runes lying half in the water; stepped half-sunk pedestal; coral, aether crystals, kelp",
+  "waterline_story": "bottom pedestal tier submerged (-1.6 m), second tier below water, top tier +0.40 m proud; algae band, barnacle crust, coral + crystals at the waterline; fallen tip half submerged",
+  "materials_note": "2 materials: world_vcol (matte, roughness 0.8) + world_glow (roughness 0.72, emissiveFactor [0.35, 0.85, 1.0]) for rune glyph bars, spine strips, collar band, pedestal rune strip and fallen-tip runes. Render WITHOUT --vcol to keep the emissive material.",
+  "colliders_note": "4 box colliders: pedestal_top (walkable top y = +0.42), shaft_lower, shaft_upper (AABB steps along the leaning shaft), fallen_tip. Lower pedestal tiers (-1.6..-0.14), rubble, coral, crystals and kelp are swim-through / non-colliding.",
+  "swim_through": [
+    "lower pedestal tiers below y = 0",
+    "rubble",
+    "coral",
+    "crystals",
+    "kelp"
+  ],
+  "lod_note": "LOD1 authored: 6 shaft bands without banding grooves/collar band (runes = 3 per face), 2 crown shards, plain block pedestal, box+pyramid fallen tip, 3 rubble rocks; no coral/crystal/kelp/moss/barnacles",
+  "colliders": [
+    {
+      "type": "box",
+      "center": [
+        -0.66,
+        -0.08,
+        0
+      ],
+      "size": [
+        1.95,
+        1,
+        1.95
+      ],
+      "label": "pedestal_top"
+    },
+    {
+      "type": "box",
+      "center": [
+        0.22,
+        1.5,
+        0.15
+      ],
+      "size": [
+        1.7,
+        2.6,
+        1.5
+      ],
+      "label": "shaft_lower"
+    },
+    {
+      "type": "box",
+      "center": [
+        0.8,
+        3.05,
+        0.42
+      ],
+      "size": [
+        1.5,
+        2.3,
+        1.4
+      ],
+      "label": "shaft_upper"
+    },
+    {
+      "type": "box",
+      "center": [
+        2.02,
+        0.16,
+        1.64
+      ],
+      "size": [
+        1.1,
+        0.75,
+        1
+      ],
+      "label": "fallen_tip"
+    }
+  ]
+}
