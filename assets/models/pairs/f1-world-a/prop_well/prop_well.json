@@ -1,0 +1,73 @@
+{
+  "asset_id": "prop_well",
+  "name": "Dwarf village well",
+  "kind": "prop",
+  "source_pack": "Medieval Village MegaKit + Fantasy Props MegaKit (Quaternius, CC0)",
+  "units": "metres, +Y up",
+  "pivot": "ground centre",
+  "facing": "n/a (radial)",
+  "footprint": {
+    "width": 3.14,
+    "depth": 2.7,
+    "note": "axis-aligned bounds at rotY 0, roof overhang included"
+  },
+  "region_tag": "DWARF_VILLAGE",
+  "material": "one shared white PBR vertex-colour material (roughness 0.82, metallic 0)",
+  "states": {
+    "default": {
+      "suffix": "prop_well",
+      "scene": "res://assets/models/pairs/f1-world-a/prop_well/prop_well.tscn",
+      "glb_lod0": "res://assets/models/pairs/f1-world-a/prop_well/prop_well_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/f1-world-a/prop_well/prop_well_lod1.glb",
+      "lod1_begin_distance_m": 45,
+      "triangles_lod0": 2300,
+      "triangles_lod1": 524,
+      "bounds_min": [
+        -1.341,
+        0,
+        -1.35
+      ],
+      "bounds_max": [
+        1.802,
+        3.63,
+        1.35
+      ],
+      "size": [
+        3.143,
+        3.63,
+        2.7
+      ],
+      "height": 3.63,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            0.5,
+            0
+          ],
+          "size": [
+            2.75,
+            1,
+            2.75
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            0,
+            2.2,
+            0
+          ],
+          "size": [
+            2.3,
+            2.6,
+            0.5
+          ]
+        }
+      ]
+    }
+  },
+  "budget_tris_lod0": 3500,
+  "notes": "2.2 m stone ring, winch, bucket, tiled mini-roof, barrel."
+}

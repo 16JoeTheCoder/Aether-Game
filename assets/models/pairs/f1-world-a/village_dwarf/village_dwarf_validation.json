@@ -1,0 +1,13 @@
+{
+  "asset_id": "village_dwarf",
+  "kind": "village_layout",
+  "checks": 36,
+  "failures": [],
+  "states": {
+    "instances": 22,
+    "colliders": 60,
+    "lod0": 109718,
+    "lod1": 36396,
+    "total": 146114
+  }
+}

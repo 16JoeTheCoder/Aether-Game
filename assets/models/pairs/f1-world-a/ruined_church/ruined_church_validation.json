@@ -1,0 +1,15 @@
+{
+  "asset_id": "ruined_church",
+  "kind": "landmark",
+  "region_tag": "DWARF_VILLAGE",
+  "checks": 26,
+  "failures": [],
+  "states": {
+    "ruined": {
+      "lod0": 29933,
+      "lod1": 4483,
+      "height": 14.42,
+      "roughness": 0.82
+    }
+  }
+}

@@ -1,0 +1,3444 @@
+{
+  "schema": "aether f1-world-a/village_dwarf/1",
+  "asset_id": "village_dwarf",
+  "kind": "village_layout",
+  "name": "Dwarf village (SUNLIT_WILDS ring-0 site layout)",
+  "region_tag": "DWARF_VILLAGE",
+  "biome_ring": "SUNLIT_WILDS",
+  "region_note": "DWARF_VILLAGE site tag; sits in the SUNLIT_WILDS ring (game_config.json world.biome_rings[0], 45-250 m).",
+  "units": "metres, +Y up, +Z = main entrance (main road), ground plane X/Z",
+  "pivot": "ground centre of the central green / well at (0, 0)",
+  "lot": {
+    "min_x": -24,
+    "max_x": 24,
+    "min_z": -22,
+    "max_z": 22,
+    "width": 48,
+    "depth": 44
+  },
+  "narrative": "Friendly, lived-in, scared dwarf village: five gate cottages ring the central well/lantern green (three intact, one damaged, one destroyed), shutters closed and lanterns lit; a timber watchpost guards the +Z entrance road, the supply depot and aether shrine sit on the inner ring, banners mark the plaza and corner posts, and a stake barricade chain rings the perimeter with open gaps at the +Z main road and the -X west road.",
+  "green": {
+    "center": [
+      0,
+      0
+    ],
+    "radius": 7.5,
+    "well": "well",
+    "lanterns": [
+      "lantern_green_nw",
+      "lantern_green_ne",
+      "lantern_green_se",
+      "lantern_green_sw"
+    ],
+    "note": "central plaza around the well; four lit lantern posts face the well."
+  },
+  "roads": [
+    {
+      "id": "main_road",
+      "axis": "z",
+      "center": 0,
+      "half_width": 2.8,
+      "from": [
+        0,
+        7.8
+      ],
+      "to": [
+        0,
+        22
+      ],
+      "gap_in_perimeter": "+Z",
+      "rect": {
+        "min_x": -2.8,
+        "max_x": 2.8,
+        "min_z": 7.8,
+        "max_z": 22
+      }
+    },
+    {
+      "id": "west_road",
+      "axis": "x",
+      "center": 0,
+      "half_width": 2.4,
+      "from": [
+        -8.2,
+        0
+      ],
+      "to": [
+        -24,
+        0
+      ],
+      "gap_in_perimeter": "-X",
+      "rect": {
+        "min_x": -24,
+        "max_x": -8.2,
+        "min_z": -2.4,
+        "max_z": 2.4
+      }
+    }
+  ],
+  "perimeter": {
+    "barricades": [
+      "barricade_n_east",
+      "barricade_n_west",
+      "barricade_w_north",
+      "barricade_w_south",
+      "barricade_s_west",
+      "barricade_s_east"
+    ],
+    "gaps": [
+      {
+        "edge": "+Z",
+        "road": "main_road",
+        "x_range": [
+          -3.1,
+          3.1
+        ]
+      },
+      {
+        "edge": "-X",
+        "road": "west_road",
+        "z_range": [
+          -3.3,
+          3.3
+        ]
+      }
+    ]
+  },
+  "instances": [
+    {
+      "id": "house_west",
+      "node": "HouseWest",
+      "asset": "house_01",
+      "state": "intact",
+      "role": "home",
+      "scene": "res://assets/models/pairs/gate/house_01/house_01_intact.tscn",
+      "glb_lod0": "res://assets/models/pairs/gate/house_01/house_01_intact_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/gate/house_01/house_01_intact_lod1.glb",
+      "pos": [
+        -15,
+        0,
+        6.2
+      ],
+      "rotY": 90,
+      "facing": "+X",
+      "door_direction": "+Z (local) -> +X (world)",
+      "footprint": {
+        "source_bounds_min": [
+          -3.035,
+          0,
+          -3.83
+        ],
+        "source_bounds_max": [
+          3.303,
+          8.36,
+          3.83
+        ],
+        "world_aabb": {
+          "min_x": -18.83,
+          "max_x": -11.17,
+          "min_z": 2.897,
+          "max_z": 9.235
+        }
+      },
+      "door_clearance": {
+        "local": {
+          "x_min": 0.42,
+          "x_max": 1.58,
+          "z": 3,
+          "height": 2.3,
+          "note": "walkable opening on the +Z face, centre x=1.0"
+        },
+        "world_rect": {
+          "min_x": -12,
+          "max_x": -10.6,
+          "min_z": 4.62,
+          "max_z": 5.78
+        }
+      },
+      "triangles_lod0": 13351,
+      "triangles_lod1": 6340,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            -18,
+            1.85,
+            7.2
+          ],
+          "size": [
+            0.5,
+            3.7,
+            4.3
+          ],
+          "source_center": [
+            -1,
+            1.85,
+            -3
+          ],
+          "source_size": [
+            4.3,
+            3.7,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -15,
+            1.85,
+            8.2
+          ],
+          "size": [
+            6.3,
+            3.7,
+            0.5
+          ],
+          "source_center": [
+            -2,
+            1.85,
+            0
+          ],
+          "source_size": [
+            0.5,
+            3.7,
+            6.3
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -15,
+            1.85,
+            4.2
+          ],
+          "size": [
+            6.3,
+            3.7,
+            0.5
+          ],
+          "source_center": [
+            2,
+            1.85,
+            0
+          ],
+          "source_size": [
+            0.5,
+            3.7,
+            6.3
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -12,
+            1.85,
+            7.25
+          ],
+          "size": [
+            0.5,
+            3.7,
+            2.15
+          ],
+          "source_center": [
+            -1.05,
+            1.85,
+            3
+          ],
+          "source_size": [
+            2.15,
+            3.7,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -12,
+            1.85,
+            4.33
+          ],
+          "size": [
+            0.5,
+            3.7,
+            0.5
+          ],
+          "source_center": [
+            1.87,
+            1.85,
+            3
+          ],
+          "source_size": [
+            0.5,
+            3.7,
+            0.5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "house_south",
+      "node": "HouseSouth",
+      "asset": "house_01",
+      "state": "intact",
+      "role": "home",
+      "scene": "res://assets/models/pairs/gate/house_01/house_01_intact.tscn",
+      "glb_lod0": "res://assets/models/pairs/gate/house_01/house_01_intact_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/gate/house_01/house_01_intact_lod1.glb",
+      "pos": [
+        0,
+        0,
+        -15
+      ],
+      "rotY": 0,
+      "facing": "+Z",
+      "door_direction": "+Z (local) -> +Z (world)",
+      "footprint": {
+        "source_bounds_min": [
+          -3.035,
+          0,
+          -3.83
+        ],
+        "source_bounds_max": [
+          3.303,
+          8.36,
+          3.83
+        ],
+        "world_aabb": {
+          "min_x": -3.035,
+          "max_x": 3.303,
+          "min_z": -18.83,
+          "max_z": -11.17
+        }
+      },
+      "door_clearance": {
+        "local": {
+          "x_min": 0.42,
+          "x_max": 1.58,
+          "z": 3,
+          "height": 2.3,
+          "note": "walkable opening on the +Z face, centre x=1.0"
+        },
+        "world_rect": {
+          "min_x": 0.42,
+          "max_x": 1.58,
+          "min_z": -12,
+          "max_z": -10.6
+        }
+      },
+      "triangles_lod0": 13351,
+      "triangles_lod1": 6340,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            -1,
+            1.85,
+            -18
+          ],
+          "size": [
+            4.3,
+            3.7,
+            0.5
+          ],
+          "source_center": [
+            -1,
+            1.85,
+            -3
+          ],
+          "source_size": [
+            4.3,
+            3.7,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -2,
+            1.85,
+            -15
+          ],
+          "size": [
+            0.5,
+            3.7,
+            6.3
+          ],
+          "source_center": [
+            -2,
+            1.85,
+            0
+          ],
+          "source_size": [
+            0.5,
+            3.7,
+            6.3
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            2,
+            1.85,
+            -15
+          ],
+          "size": [
+            0.5,
+            3.7,
+            6.3
+          ],
+          "source_center": [
+            2,
+            1.85,
+            0
+          ],
+          "source_size": [
+            0.5,
+            3.7,
+            6.3
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -1.05,
+            1.85,
+            -12
+          ],
+          "size": [
+            2.15,
+            3.7,
+            0.5
+          ],
+          "source_center": [
+            -1.05,
+            1.85,
+            3
+          ],
+          "source_size": [
+            2.15,
+            3.7,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            1.87,
+            1.85,
+            -12
+          ],
+          "size": [
+            0.5,
+            3.7,
+            0.5
+          ],
+          "source_center": [
+            1.87,
+            1.85,
+            3
+          ],
+          "source_size": [
+            0.5,
+            3.7,
+            0.5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "house_east",
+      "node": "HouseEast",
+      "asset": "house_01",
+      "state": "intact",
+      "role": "home",
+      "scene": "res://assets/models/pairs/gate/house_01/house_01_intact.tscn",
+      "glb_lod0": "res://assets/models/pairs/gate/house_01/house_01_intact_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/gate/house_01/house_01_intact_lod1.glb",
+      "pos": [
+        15,
+        0,
+        1
+      ],
+      "rotY": 270,
+      "facing": "-X",
+      "door_direction": "+Z (local) -> +-X (world)",
+      "footprint": {
+        "source_bounds_min": [
+          -3.035,
+          0,
+          -3.83
+        ],
+        "source_bounds_max": [
+          3.303,
+          8.36,
+          3.83
+        ],
+        "world_aabb": {
+          "min_x": 11.17,
+          "max_x": 18.83,
+          "min_z": -2.035,
+          "max_z": 4.303
+        }
+      },
+      "door_clearance": {
+        "local": {
+          "x_min": 0.42,
+          "x_max": 1.58,
+          "z": 3,
+          "height": 2.3,
+          "note": "walkable opening on the +Z face, centre x=1.0"
+        },
+        "world_rect": {
+          "min_x": 10.6,
+          "max_x": 12,
+          "min_z": 1.42,
+          "max_z": 2.58
+        }
+      },
+      "triangles_lod0": 13351,
+      "triangles_lod1": 6340,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            18,
+            1.85,
+            0
+          ],
+          "size": [
+            0.5,
+            3.7,
+            4.3
+          ],
+          "source_center": [
+            -1,
+            1.85,
+            -3
+          ],
+          "source_size": [
+            4.3,
+            3.7,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            15,
+            1.85,
+            -1
+          ],
+          "size": [
+            6.3,
+            3.7,
+            0.5
+          ],
+          "source_center": [
+            -2,
+            1.85,
+            0
+          ],
+          "source_size": [
+            0.5,
+            3.7,
+            6.3
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            15,
+            1.85,
+            3
+          ],
+          "size": [
+            6.3,
+            3.7,
+            0.5
+          ],
+          "source_center": [
+            2,
+            1.85,
+            0
+          ],
+          "source_size": [
+            0.5,
+            3.7,
+            6.3
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            12,
+            1.85,
+            -0.05
+          ],
+          "size": [
+            0.5,
+            3.7,
+            2.15
+          ],
+          "source_center": [
+            -1.05,
+            1.85,
+            3
+          ],
+          "source_size": [
+            2.15,
+            3.7,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            12,
+            1.85,
+            2.87
+          ],
+          "size": [
+            0.5,
+            3.7,
+            0.5
+          ],
+          "source_center": [
+            1.87,
+            1.85,
+            3
+          ],
+          "source_size": [
+            0.5,
+            3.7,
+            0.5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "house_sw_damaged",
+      "node": "HouseSouthWestDamaged",
+      "asset": "house_01",
+      "state": "damaged",
+      "role": "home_damaged",
+      "scene": "res://assets/models/pairs/gate/house_01/house_01_damaged.tscn",
+      "glb_lod0": "res://assets/models/pairs/gate/house_01/house_01_damaged_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/gate/house_01/house_01_damaged_lod1.glb",
+      "pos": [
+        -14.2,
+        0,
+        -6.6
+      ],
+      "rotY": 90,
+      "facing": "+X",
+      "door_direction": "+Z (local) -> +X (world)",
+      "footprint": {
+        "source_bounds_min": [
+          -3.06,
+          0,
+          -4.025
+        ],
+        "source_bounds_max": [
+          3.535,
+          8.36,
+          3.844
+        ],
+        "world_aabb": {
+          "min_x": -18.225,
+          "max_x": -10.356,
+          "min_z": -10.135,
+          "max_z": -3.54
+        }
+      },
+      "door_clearance": {
+        "local": {
+          "x_min": 0.42,
+          "x_max": 1.58,
+          "z": 3,
+          "height": 2.3,
+          "note": "walkable opening on the +Z face, centre x=1.0"
+        },
+        "world_rect": {
+          "min_x": -11.2,
+          "max_x": -9.8,
+          "min_z": -8.18,
+          "max_z": -7.02
+        }
+      },
+      "triangles_lod0": 14668,
+      "triangles_lod1": 8039,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            -17.2,
+            1.85,
+            -5.6
+          ],
+          "size": [
+            0.5,
+            3.7,
+            4.3
+          ],
+          "source_center": [
+            -1,
+            1.85,
+            -3
+          ],
+          "source_size": [
+            4.3,
+            3.7,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -14.2,
+            1.85,
+            -4.6
+          ],
+          "size": [
+            6.3,
+            3.7,
+            0.5
+          ],
+          "source_center": [
+            -2,
+            1.85,
+            0
+          ],
+          "source_size": [
+            0.5,
+            3.7,
+            6.3
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -13.2,
+            1.85,
+            -8.6
+          ],
+          "size": [
+            4.3,
+            3.7,
+            0.5
+          ],
+          "source_center": [
+            2,
+            1.85,
+            1
+          ],
+          "source_size": [
+            0.5,
+            3.7,
+            4.3
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -16.2,
+            1.1,
+            -8.65
+          ],
+          "size": [
+            1.6,
+            1.9,
+            0.7
+          ],
+          "source_center": [
+            2.05,
+            1.1,
+            -2
+          ],
+          "source_size": [
+            0.7,
+            1.9,
+            1.6
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -11.2,
+            1.85,
+            -5.55
+          ],
+          "size": [
+            0.5,
+            3.7,
+            2.15
+          ],
+          "source_center": [
+            -1.05,
+            1.85,
+            3
+          ],
+          "source_size": [
+            2.15,
+            3.7,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -11.2,
+            1.85,
+            -8.47
+          ],
+          "size": [
+            0.5,
+            3.7,
+            0.5
+          ],
+          "source_center": [
+            1.87,
+            1.85,
+            3
+          ],
+          "source_size": [
+            0.5,
+            3.7,
+            0.5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "house_ne_destroyed",
+      "node": "HouseNorthEastDestroyed",
+      "asset": "house_01",
+      "state": "destroyed",
+      "role": "home_destroyed",
+      "scene": "res://assets/models/pairs/gate/house_01/house_01_destroyed.tscn",
+      "glb_lod0": "res://assets/models/pairs/gate/house_01/house_01_destroyed_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/gate/house_01/house_01_destroyed_lod1.glb",
+      "pos": [
+        14.6,
+        0,
+        11.4
+      ],
+      "rotY": 270,
+      "facing": "-X",
+      "door_direction": "+Z (local) -> +-X (world)",
+      "footprint": {
+        "source_bounds_min": [
+          -2.722,
+          0,
+          -3.853
+        ],
+        "source_bounds_max": [
+          3.679,
+          5.978,
+          3.624
+        ],
+        "world_aabb": {
+          "min_x": 10.976,
+          "max_x": 18.453,
+          "min_z": 8.678,
+          "max_z": 15.079
+        }
+      },
+      "triangles_lod0": 9864,
+      "triangles_lod1": 2188,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            14.8,
+            0.65,
+            11.75
+          ],
+          "size": [
+            4.6,
+            1.3,
+            3.2
+          ],
+          "source_center": [
+            0.35,
+            0.65,
+            -0.2
+          ],
+          "source_size": [
+            3.2,
+            1.3,
+            4.6
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            17.15,
+            0.75,
+            10.25
+          ],
+          "size": [
+            1.2,
+            1.5,
+            1.9
+          ],
+          "source_center": [
+            -1.15,
+            0.75,
+            -2.55
+          ],
+          "source_size": [
+            1.9,
+            1.5,
+            1.2
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            15,
+            0.5,
+            9.5
+          ],
+          "size": [
+            3.6,
+            1,
+            0.7
+          ],
+          "source_center": [
+            -1.9,
+            0.5,
+            -0.4
+          ],
+          "source_size": [
+            0.7,
+            1,
+            3.6
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            16.2,
+            0.35,
+            13.9
+          ],
+          "size": [
+            1.6,
+            0.7,
+            1.1
+          ],
+          "source_center": [
+            2.5,
+            0.35,
+            -1.6
+          ],
+          "source_size": [
+            1.1,
+            0.7,
+            1.6
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shrine",
+      "node": "DwarfShrine",
+      "asset": "dwarf_shrine",
+      "state": "ruined_stone",
+      "role": "shrine",
+      "scene": "res://assets/models/pairs/f1-world-a/dwarf_shrine/dwarf_shrine_ruined_stone.tscn",
+      "glb_lod0": "res://assets/models/pairs/f1-world-a/dwarf_shrine/dwarf_shrine_ruined_stone_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/f1-world-a/dwarf_shrine/dwarf_shrine_ruined_stone_lod1.glb",
+      "pos": [
+        -7.2,
+        0,
+        11.4
+      ],
+      "rotY": 180,
+      "facing": "-Z",
+      "door_direction": "+Z (local) -> +-Z (world)",
+      "footprint": {
+        "source_bounds_min": [
+          -3.062,
+          0,
+          -3.794
+        ],
+        "source_bounds_max": [
+          3.434,
+          9.661,
+          4.539
+        ],
+        "world_aabb": {
+          "min_x": -10.634,
+          "max_x": -4.138,
+          "min_z": 6.861,
+          "max_z": 15.194
+        }
+      },
+      "door_clearance": {
+        "local": {
+          "x_min": 0.42,
+          "x_max": 1.58,
+          "z": 3,
+          "height": 2.2,
+          "note": "walkable opening in the +Z face, centre x = 1.0"
+        },
+        "world_rect": {
+          "min_x": -8.78,
+          "max_x": -7.62,
+          "min_z": 7,
+          "max_z": 8.4
+        }
+      },
+      "triangles_lod0": 14857,
+      "triangles_lod1": 3141,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            -7.2,
+            1.92,
+            14.4
+          ],
+          "size": [
+            4.5,
+            3.85,
+            0.5
+          ],
+          "source_center": [
+            0,
+            1.92,
+            -3
+          ],
+          "source_size": [
+            4.5,
+            3.85,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -5.2,
+            1.92,
+            11.4
+          ],
+          "size": [
+            0.5,
+            3.85,
+            6.5
+          ],
+          "source_center": [
+            -2,
+            1.92,
+            0
+          ],
+          "source_size": [
+            0.5,
+            3.85,
+            6.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -9.2,
+            1.92,
+            11.4
+          ],
+          "size": [
+            0.5,
+            3.85,
+            6.5
+          ],
+          "source_center": [
+            2,
+            1.92,
+            0
+          ],
+          "source_size": [
+            0.5,
+            3.85,
+            6.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -6.285,
+            1.92,
+            8.4
+          ],
+          "size": [
+            2.67,
+            3.85,
+            0.5
+          ],
+          "source_center": [
+            -0.915,
+            1.92,
+            3
+          ],
+          "source_size": [
+            2.67,
+            3.85,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -9.115,
+            1.92,
+            8.4
+          ],
+          "size": [
+            0.67,
+            3.85,
+            0.5
+          ],
+          "source_center": [
+            1.915,
+            1.92,
+            3
+          ],
+          "source_size": [
+            0.67,
+            3.85,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -7.2,
+            0.8,
+            7.62
+          ],
+          "size": [
+            0.68,
+            1.6,
+            0.42
+          ],
+          "source_center": [
+            0,
+            0.8,
+            3.78
+          ],
+          "source_size": [
+            0.68,
+            1.6,
+            0.42
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -9.25,
+            0.8,
+            7.62
+          ],
+          "size": [
+            0.68,
+            1.6,
+            0.42
+          ],
+          "source_center": [
+            2.05,
+            0.8,
+            3.78
+          ],
+          "source_size": [
+            0.68,
+            1.6,
+            0.42
+          ]
+        }
+      ]
+    },
+    {
+      "id": "watchpost",
+      "node": "Watchpost",
+      "asset": "outpost_watchpost",
+      "state": "rebuilt",
+      "role": "watchpost",
+      "scene": "res://assets/models/pairs/f1-world-a/outpost_watchpost/outpost_watchpost_rebuilt.tscn",
+      "glb_lod0": "res://assets/models/pairs/f1-world-a/outpost_watchpost/outpost_watchpost_rebuilt_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/f1-world-a/outpost_watchpost/outpost_watchpost_rebuilt_lod1.glb",
+      "pos": [
+        7.2,
+        0,
+        16.4
+      ],
+      "rotY": 180,
+      "facing": "-Z",
+      "door_direction": "ladder on +Z, railing gap on +Z",
+      "footprint": {
+        "source_bounds_min": [
+          -2.822,
+          0,
+          -2.804
+        ],
+        "source_bounds_max": [
+          2.996,
+          9.9,
+          3.208
+        ],
+        "world_aabb": {
+          "min_x": 4.204,
+          "max_x": 10.022,
+          "min_z": 13.192,
+          "max_z": 19.204
+        }
+      },
+      "triangles_lod0": 8948,
+      "triangles_lod1": 1022,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            9.2,
+            2.35,
+            18.4
+          ],
+          "size": [
+            0.55,
+            4.7,
+            0.55
+          ],
+          "source_center": [
+            -2,
+            2.35,
+            -2
+          ],
+          "source_size": [
+            0.55,
+            4.7,
+            0.55
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            5.2,
+            2.35,
+            18.4
+          ],
+          "size": [
+            0.55,
+            4.7,
+            0.55
+          ],
+          "source_center": [
+            2,
+            2.35,
+            -2
+          ],
+          "source_size": [
+            0.55,
+            4.7,
+            0.55
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            9.2,
+            2.35,
+            14.4
+          ],
+          "size": [
+            0.55,
+            4.7,
+            0.55
+          ],
+          "source_center": [
+            -2,
+            2.35,
+            2
+          ],
+          "source_size": [
+            0.55,
+            4.7,
+            0.55
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            5.2,
+            2.35,
+            14.4
+          ],
+          "size": [
+            0.55,
+            4.7,
+            0.55
+          ],
+          "source_center": [
+            2,
+            2.35,
+            2
+          ],
+          "source_size": [
+            0.55,
+            4.7,
+            0.55
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            7.2,
+            4.95,
+            16.4
+          ],
+          "size": [
+            5,
+            0.55,
+            5
+          ],
+          "source_center": [
+            0,
+            4.95,
+            0
+          ],
+          "source_size": [
+            5,
+            0.55,
+            5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            7.2,
+            7.45,
+            16.4
+          ],
+          "size": [
+            4.8,
+            2.2,
+            4.8
+          ],
+          "source_center": [
+            0,
+            7.45,
+            0
+          ],
+          "source_size": [
+            4.8,
+            2.2,
+            4.8
+          ]
+        }
+      ]
+    },
+    {
+      "id": "depot",
+      "node": "SupplyDepot",
+      "asset": "outpost_supply_depot",
+      "state": "rebuilt",
+      "role": "depot",
+      "scene": "res://assets/models/pairs/f1-world-a/outpost_supply_depot/outpost_supply_depot_rebuilt.tscn",
+      "glb_lod0": "res://assets/models/pairs/f1-world-a/outpost_supply_depot/outpost_supply_depot_rebuilt_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/f1-world-a/outpost_supply_depot/outpost_supply_depot_rebuilt_lod1.glb",
+      "pos": [
+        7.6,
+        0,
+        -11.2
+      ],
+      "rotY": 0,
+      "facing": "+Z",
+      "door_direction": "open front on +Z",
+      "footprint": {
+        "source_bounds_min": [
+          -3.092,
+          0,
+          -2.7
+        ],
+        "source_bounds_max": [
+          3.092,
+          4.95,
+          2.8
+        ],
+        "world_aabb": {
+          "min_x": 4.508,
+          "max_x": 10.692,
+          "min_z": -13.9,
+          "max_z": -8.4
+        }
+      },
+      "triangles_lod0": 11924,
+      "triangles_lod1": 1128,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            5.6,
+            1.45,
+            -13.2
+          ],
+          "size": [
+            0.5,
+            2.9,
+            0.5
+          ],
+          "source_center": [
+            -2,
+            1.45,
+            -2
+          ],
+          "source_size": [
+            0.5,
+            2.9,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            9.6,
+            1.45,
+            -13.2
+          ],
+          "size": [
+            0.5,
+            2.9,
+            0.5
+          ],
+          "source_center": [
+            2,
+            1.45,
+            -2
+          ],
+          "source_size": [
+            0.5,
+            2.9,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            5.6,
+            1.25,
+            -9.2
+          ],
+          "size": [
+            0.5,
+            2.5,
+            0.5
+          ],
+          "source_center": [
+            -2,
+            1.25,
+            2
+          ],
+          "source_size": [
+            0.5,
+            2.5,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            9.6,
+            1.25,
+            -9.2
+          ],
+          "size": [
+            0.5,
+            2.5,
+            0.5
+          ],
+          "source_center": [
+            2,
+            1.25,
+            2
+          ],
+          "source_size": [
+            0.5,
+            2.5,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            7.6,
+            2.95,
+            -11.15
+          ],
+          "size": [
+            5.4,
+            0.8,
+            5.5
+          ],
+          "source_center": [
+            0,
+            2.95,
+            0.05
+          ],
+          "source_size": [
+            5.4,
+            0.8,
+            5.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            7.6,
+            1.55,
+            -13.25
+          ],
+          "size": [
+            4.2,
+            2.5,
+            0.42
+          ],
+          "source_center": [
+            0,
+            1.55,
+            -2.05
+          ],
+          "source_size": [
+            4.2,
+            2.5,
+            0.42
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            7.6,
+            0.55,
+            -11.75
+          ],
+          "size": [
+            3.2,
+            1.1,
+            1.7
+          ],
+          "source_center": [
+            0,
+            0.55,
+            -0.55
+          ],
+          "source_size": [
+            3.2,
+            1.1,
+            1.7
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lantern_green_nw",
+      "node": "LanternGreenNW",
+      "asset": "prop_lantern_post",
+      "state": "default",
+      "role": "lantern",
+      "scene": "res://assets/models/pairs/f1-world-a/prop_lantern_post/prop_lantern_post.tscn",
+      "glb_lod0": "res://assets/models/pairs/f1-world-a/prop_lantern_post/prop_lantern_post_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/f1-world-a/prop_lantern_post/prop_lantern_post_lod1.glb",
+      "pos": [
+        -5,
+        0,
+        5
+      ],
+      "rotY": 0,
+      "facing": "+Z",
+      "door_direction": "+X (lantern arm, cloth on -X)",
+      "footprint": {
+        "source_bounds_min": [
+          -0.52,
+          0,
+          -0.31
+        ],
+        "source_bounds_max": [
+          0.854,
+          3.44,
+          0.31
+        ],
+        "world_aabb": {
+          "min_x": -5.52,
+          "max_x": -4.146,
+          "min_z": 4.69,
+          "max_z": 5.31
+        }
+      },
+      "triangles_lod0": 708,
+      "triangles_lod1": 110,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            -5,
+            1.6,
+            5
+          ],
+          "size": [
+            0.5,
+            3.2,
+            0.5
+          ],
+          "source_center": [
+            0,
+            1.6,
+            0
+          ],
+          "source_size": [
+            0.5,
+            3.2,
+            0.5
+          ]
+        }
+      ],
+      "in_green": true
+    },
+    {
+      "id": "lantern_green_ne",
+      "node": "LanternGreenNE",
+      "asset": "prop_lantern_post",
+      "state": "default",
+      "role": "lantern",
+      "scene": "res://assets/models/pairs/f1-world-a/prop_lantern_post/prop_lantern_post.tscn",
+      "glb_lod0": "res://assets/models/pairs/f1-world-a/prop_lantern_post/prop_lantern_post_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/f1-world-a/prop_lantern_post/prop_lantern_post_lod1.glb",
+      "pos": [
+        5,
+        0,
+        5
+      ],
+      "rotY": 180,
+      "facing": "-Z",
+      "door_direction": "+X (lantern arm, cloth on -X)",
+      "footprint": {
+        "source_bounds_min": [
+          -0.52,
+          0,
+          -0.31
+        ],
+        "source_bounds_max": [
+          0.854,
+          3.44,
+          0.31
+        ],
+        "world_aabb": {
+          "min_x": 4.146,
+          "max_x": 5.52,
+          "min_z": 4.69,
+          "max_z": 5.31
+        }
+      },
+      "triangles_lod0": 708,
+      "triangles_lod1": 110,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            5,
+            1.6,
+            5
+          ],
+          "size": [
+            0.5,
+            3.2,
+            0.5
+          ],
+          "source_center": [
+            0,
+            1.6,
+            0
+          ],
+          "source_size": [
+            0.5,
+            3.2,
+            0.5
+          ]
+        }
+      ],
+      "in_green": true
+    },
+    {
+      "id": "lantern_green_se",
+      "node": "LanternGreenSE",
+      "asset": "prop_lantern_post",
+      "state": "default",
+      "role": "lantern",
+      "scene": "res://assets/models/pairs/f1-world-a/prop_lantern_post/prop_lantern_post.tscn",
+      "glb_lod0": "res://assets/models/pairs/f1-world-a/prop_lantern_post/prop_lantern_post_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/f1-world-a/prop_lantern_post/prop_lantern_post_lod1.glb",
+      "pos": [
+        5,
+        0,
+        -5
+      ],
+      "rotY": 180,
+      "facing": "-Z",
+      "door_direction": "+X (lantern arm, cloth on -X)",
+      "footprint": {
+        "source_bounds_min": [
+          -0.52,
+          0,
+          -0.31
+        ],
+        "source_bounds_max": [
+          0.854,
+          3.44,
+          0.31
+        ],
+        "world_aabb": {
+          "min_x": 4.146,
+          "max_x": 5.52,
+          "min_z": -5.31,
+          "max_z": -4.69
+        }
+      },
+      "triangles_lod0": 708,
+      "triangles_lod1": 110,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            5,
+            1.6,
+            -5
+          ],
+          "size": [
+            0.5,
+            3.2,
+            0.5
+          ],
+          "source_center": [
+            0,
+            1.6,
+            0
+          ],
+          "source_size": [
+            0.5,
+            3.2,
+            0.5
+          ]
+        }
+      ],
+      "in_green": true
+    },
+    {
+      "id": "lantern_green_sw",
+      "node": "LanternGreenSW",
+      "asset": "prop_lantern_post",
+      "state": "default",
+      "role": "lantern",
+      "scene": "res://assets/models/pairs/f1-world-a/prop_lantern_post/prop_lantern_post.tscn",
+      "glb_lod0": "res://assets/models/pairs/f1-world-a/prop_lantern_post/prop_lantern_post_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/f1-world-a/prop_lantern_post/prop_lantern_post_lod1.glb",
+      "pos": [
+        -5,
+        0,
+        -5
+      ],
+      "rotY": 0,
+      "facing": "+Z",
+      "door_direction": "+X (lantern arm, cloth on -X)",
+      "footprint": {
+        "source_bounds_min": [
+          -0.52,
+          0,
+          -0.31
+        ],
+        "source_bounds_max": [
+          0.854,
+          3.44,
+          0.31
+        ],
+        "world_aabb": {
+          "min_x": -5.52,
+          "max_x": -4.146,
+          "min_z": -5.31,
+          "max_z": -4.69
+        }
+      },
+      "triangles_lod0": 708,
+      "triangles_lod1": 110,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            -5,
+            1.6,
+            -5
+          ],
+          "size": [
+            0.5,
+            3.2,
+            0.5
+          ],
+          "source_center": [
+            0,
+            1.6,
+            0
+          ],
+          "source_size": [
+            0.5,
+            3.2,
+            0.5
+          ]
+        }
+      ],
+      "in_green": true
+    },
+    {
+      "id": "well",
+      "node": "Well",
+      "asset": "prop_well",
+      "state": "default",
+      "role": "well",
+      "scene": "res://assets/models/pairs/f1-world-a/prop_well/prop_well.tscn",
+      "glb_lod0": "res://assets/models/pairs/f1-world-a/prop_well/prop_well_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/f1-world-a/prop_well/prop_well_lod1.glb",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "rotY": 0,
+      "facing": "+Z",
+      "door_direction": "n/a (radial)",
+      "footprint": {
+        "source_bounds_min": [
+          -1.341,
+          0,
+          -1.35
+        ],
+        "source_bounds_max": [
+          1.802,
+          3.63,
+          1.35
+        ],
+        "world_aabb": {
+          "min_x": -1.341,
+          "max_x": 1.802,
+          "min_z": -1.35,
+          "max_z": 1.35
+        }
+      },
+      "triangles_lod0": 2300,
+      "triangles_lod1": 524,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            0.5,
+            0
+          ],
+          "size": [
+            2.75,
+            1,
+            2.75
+          ],
+          "source_center": [
+            0,
+            0.5,
+            0
+          ],
+          "source_size": [
+            2.75,
+            1,
+            2.75
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            0,
+            2.2,
+            0
+          ],
+          "size": [
+            2.3,
+            2.6,
+            0.5
+          ],
+          "source_center": [
+            0,
+            2.2,
+            0
+          ],
+          "source_size": [
+            2.3,
+            2.6,
+            0.5
+          ]
+        }
+      ],
+      "in_green": true
+    },
+    {
+      "id": "banner_road",
+      "node": "BannerRoad",
+      "asset": "prop_banner_post",
+      "state": "default",
+      "role": "banner",
+      "scene": "res://assets/models/pairs/f1-world-a/prop_banner_post/prop_banner_post.tscn",
+      "glb_lod0": "res://assets/models/pairs/f1-world-a/prop_banner_post/prop_banner_post_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/f1-world-a/prop_banner_post/prop_banner_post_lod1.glb",
+      "pos": [
+        -3.6,
+        0,
+        16
+      ],
+      "rotY": 0,
+      "facing": "+Z",
+      "door_direction": "+Z (cloth faces +Z/-Z)",
+      "footprint": {
+        "source_bounds_min": [
+          -0.78,
+          0,
+          -0.36
+        ],
+        "source_bounds_max": [
+          0.78,
+          4.85,
+          0.36
+        ],
+        "world_aabb": {
+          "min_x": -4.38,
+          "max_x": -2.82,
+          "min_z": 15.64,
+          "max_z": 16.36
+        }
+      },
+      "triangles_lod0": 284,
+      "triangles_lod1": 106,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            -3.6,
+            2.2,
+            16
+          ],
+          "size": [
+            0.56,
+            4.4,
+            0.42
+          ],
+          "source_center": [
+            0,
+            2.2,
+            0
+          ],
+          "source_size": [
+            0.56,
+            4.4,
+            0.42
+          ]
+        }
+      ]
+    },
+    {
+      "id": "banner_nw_corner",
+      "node": "BannerNWCorner",
+      "asset": "prop_banner_post",
+      "state": "default",
+      "role": "banner",
+      "scene": "res://assets/models/pairs/f1-world-a/prop_banner_post/prop_banner_post.tscn",
+      "glb_lod0": "res://assets/models/pairs/f1-world-a/prop_banner_post/prop_banner_post_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/f1-world-a/prop_banner_post/prop_banner_post_lod1.glb",
+      "pos": [
+        -20.8,
+        0,
+        20
+      ],
+      "rotY": 0,
+      "facing": "+Z",
+      "door_direction": "+Z (cloth faces +Z/-Z)",
+      "footprint": {
+        "source_bounds_min": [
+          -0.78,
+          0,
+          -0.36
+        ],
+        "source_bounds_max": [
+          0.78,
+          4.85,
+          0.36
+        ],
+        "world_aabb": {
+          "min_x": -21.58,
+          "max_x": -20.02,
+          "min_z": 19.64,
+          "max_z": 20.36
+        }
+      },
+      "triangles_lod0": 284,
+      "triangles_lod1": 106,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            -20.8,
+            2.2,
+            20
+          ],
+          "size": [
+            0.56,
+            4.4,
+            0.42
+          ],
+          "source_center": [
+            0,
+            2.2,
+            0
+          ],
+          "source_size": [
+            0.56,
+            4.4,
+            0.42
+          ]
+        }
+      ]
+    },
+    {
+      "id": "banner_se_corner",
+      "node": "BannerSECorner",
+      "asset": "prop_banner_post",
+      "state": "default",
+      "role": "banner",
+      "scene": "res://assets/models/pairs/f1-world-a/prop_banner_post/prop_banner_post.tscn",
+      "glb_lod0": "res://assets/models/pairs/f1-world-a/prop_banner_post/prop_banner_post_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/f1-world-a/prop_banner_post/prop_banner_post_lod1.glb",
+      "pos": [
+        20.8,
+        0,
+        -20
+      ],
+      "rotY": 0,
+      "facing": "+Z",
+      "door_direction": "+Z (cloth faces +Z/-Z)",
+      "footprint": {
+        "source_bounds_min": [
+          -0.78,
+          0,
+          -0.36
+        ],
+        "source_bounds_max": [
+          0.78,
+          4.85,
+          0.36
+        ],
+        "world_aabb": {
+          "min_x": 20.02,
+          "max_x": 21.58,
+          "min_z": -20.36,
+          "max_z": -19.64
+        }
+      },
+      "triangles_lod0": 284,
+      "triangles_lod1": 106,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            20.8,
+            2.2,
+            -20
+          ],
+          "size": [
+            0.56,
+            4.4,
+            0.42
+          ],
+          "source_center": [
+            0,
+            2.2,
+            0
+          ],
+          "source_size": [
+            0.56,
+            4.4,
+            0.42
+          ]
+        }
+      ]
+    },
+    {
+      "id": "barricade_n_east",
+      "node": "BarricadeNEast",
+      "asset": "prop_barricade",
+      "state": "default",
+      "role": "barricade",
+      "scene": "res://assets/models/pairs/f1-world-a/prop_barricade/prop_barricade.tscn",
+      "glb_lod0": "res://assets/models/pairs/f1-world-a/prop_barricade/prop_barricade_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/f1-world-a/prop_barricade/prop_barricade_lod1.glb",
+      "pos": [
+        4.4,
+        0,
+        21
+      ],
+      "rotY": 0,
+      "facing": "+Z",
+      "door_direction": "+Z (stakes face +Z)",
+      "footprint": {
+        "source_bounds_min": [
+          -1.551,
+          0,
+          -0.25
+        ],
+        "source_bounds_max": [
+          1.551,
+          1.47,
+          0.275
+        ],
+        "world_aabb": {
+          "min_x": 2.849,
+          "max_x": 5.951,
+          "min_z": 20.75,
+          "max_z": 21.275
+        }
+      },
+      "triangles_lod0": 570,
+      "triangles_lod1": 96,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            4.4,
+            0.68,
+            20.95
+          ],
+          "size": [
+            3.1,
+            1.36,
+            0.8
+          ],
+          "source_center": [
+            0,
+            0.68,
+            -0.05
+          ],
+          "source_size": [
+            3.1,
+            1.36,
+            0.8
+          ]
+        }
+      ]
+    },
+    {
+      "id": "barricade_n_west",
+      "node": "BarricadeNWest",
+      "asset": "prop_barricade",
+      "state": "default",
+      "role": "barricade",
+      "scene": "res://assets/models/pairs/f1-world-a/prop_barricade/prop_barricade.tscn",
+      "glb_lod0": "res://assets/models/pairs/f1-world-a/prop_barricade/prop_barricade_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/f1-world-a/prop_barricade/prop_barricade_lod1.glb",
+      "pos": [
+        -4.4,
+        0,
+        21
+      ],
+      "rotY": 0,
+      "facing": "+Z",
+      "door_direction": "+Z (stakes face +Z)",
+      "footprint": {
+        "source_bounds_min": [
+          -1.551,
+          0,
+          -0.25
+        ],
+        "source_bounds_max": [
+          1.551,
+          1.47,
+          0.275
+        ],
+        "world_aabb": {
+          "min_x": -5.951,
+          "max_x": -2.849,
+          "min_z": 20.75,
+          "max_z": 21.275
+        }
+      },
+      "triangles_lod0": 570,
+      "triangles_lod1": 96,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            -4.4,
+            0.68,
+            20.95
+          ],
+          "size": [
+            3.1,
+            1.36,
+            0.8
+          ],
+          "source_center": [
+            0,
+            0.68,
+            -0.05
+          ],
+          "source_size": [
+            3.1,
+            1.36,
+            0.8
+          ]
+        }
+      ]
+    },
+    {
+      "id": "barricade_w_north",
+      "node": "BarricadeWNorth",
+      "asset": "prop_barricade",
+      "state": "default",
+      "role": "barricade",
+      "scene": "res://assets/models/pairs/f1-world-a/prop_barricade/prop_barricade.tscn",
+      "glb_lod0": "res://assets/models/pairs/f1-world-a/prop_barricade/prop_barricade_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/f1-world-a/prop_barricade/prop_barricade_lod1.glb",
+      "pos": [
+        -22,
+        0,
+        4.6
+      ],
+      "rotY": 90,
+      "facing": "+X",
+      "door_direction": "+Z (stakes face +Z)",
+      "footprint": {
+        "source_bounds_min": [
+          -1.551,
+          0,
+          -0.25
+        ],
+        "source_bounds_max": [
+          1.551,
+          1.47,
+          0.275
+        ],
+        "world_aabb": {
+          "min_x": -22.25,
+          "max_x": -21.725,
+          "min_z": 3.049,
+          "max_z": 6.151
+        }
+      },
+      "triangles_lod0": 570,
+      "triangles_lod1": 96,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            -22.05,
+            0.68,
+            4.6
+          ],
+          "size": [
+            0.8,
+            1.36,
+            3.1
+          ],
+          "source_center": [
+            0,
+            0.68,
+            -0.05
+          ],
+          "source_size": [
+            3.1,
+            1.36,
+            0.8
+          ]
+        }
+      ]
+    },
+    {
+      "id": "barricade_w_south",
+      "node": "BarricadeWSouth",
+      "asset": "prop_barricade",
+      "state": "default",
+      "role": "barricade",
+      "scene": "res://assets/models/pairs/f1-world-a/prop_barricade/prop_barricade.tscn",
+      "glb_lod0": "res://assets/models/pairs/f1-world-a/prop_barricade/prop_barricade_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/f1-world-a/prop_barricade/prop_barricade_lod1.glb",
+      "pos": [
+        -22,
+        0,
+        -4.6
+      ],
+      "rotY": 90,
+      "facing": "+X",
+      "door_direction": "+Z (stakes face +Z)",
+      "footprint": {
+        "source_bounds_min": [
+          -1.551,
+          0,
+          -0.25
+        ],
+        "source_bounds_max": [
+          1.551,
+          1.47,
+          0.275
+        ],
+        "world_aabb": {
+          "min_x": -22.25,
+          "max_x": -21.725,
+          "min_z": -6.151,
+          "max_z": -3.049
+        }
+      },
+      "triangles_lod0": 570,
+      "triangles_lod1": 96,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            -22.05,
+            0.68,
+            -4.6
+          ],
+          "size": [
+            0.8,
+            1.36,
+            3.1
+          ],
+          "source_center": [
+            0,
+            0.68,
+            -0.05
+          ],
+          "source_size": [
+            3.1,
+            1.36,
+            0.8
+          ]
+        }
+      ]
+    },
+    {
+      "id": "barricade_s_west",
+      "node": "BarricadeSWest",
+      "asset": "prop_barricade",
+      "state": "default",
+      "role": "barricade",
+      "scene": "res://assets/models/pairs/f1-world-a/prop_barricade/prop_barricade.tscn",
+      "glb_lod0": "res://assets/models/pairs/f1-world-a/prop_barricade/prop_barricade_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/f1-world-a/prop_barricade/prop_barricade_lod1.glb",
+      "pos": [
+        -8,
+        0,
+        -21
+      ],
+      "rotY": 0,
+      "facing": "+Z",
+      "door_direction": "+Z (stakes face +Z)",
+      "footprint": {
+        "source_bounds_min": [
+          -1.551,
+          0,
+          -0.25
+        ],
+        "source_bounds_max": [
+          1.551,
+          1.47,
+          0.275
+        ],
+        "world_aabb": {
+          "min_x": -9.551,
+          "max_x": -6.449,
+          "min_z": -21.25,
+          "max_z": -20.725
+        }
+      },
+      "triangles_lod0": 570,
+      "triangles_lod1": 96,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            -8,
+            0.68,
+            -21.05
+          ],
+          "size": [
+            3.1,
+            1.36,
+            0.8
+          ],
+          "source_center": [
+            0,
+            0.68,
+            -0.05
+          ],
+          "source_size": [
+            3.1,
+            1.36,
+            0.8
+          ]
+        }
+      ]
+    },
+    {
+      "id": "barricade_s_east",
+      "node": "BarricadeSEast",
+      "asset": "prop_barricade",
+      "state": "default",
+      "role": "barricade",
+      "scene": "res://assets/models/pairs/f1-world-a/prop_barricade/prop_barricade.tscn",
+      "glb_lod0": "res://assets/models/pairs/f1-world-a/prop_barricade/prop_barricade_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/f1-world-a/prop_barricade/prop_barricade_lod1.glb",
+      "pos": [
+        8,
+        0,
+        -21
+      ],
+      "rotY": 0,
+      "facing": "+Z",
+      "door_direction": "+Z (stakes face +Z)",
+      "footprint": {
+        "source_bounds_min": [
+          -1.551,
+          0,
+          -0.25
+        ],
+        "source_bounds_max": [
+          1.551,
+          1.47,
+          0.275
+        ],
+        "world_aabb": {
+          "min_x": 6.449,
+          "max_x": 9.551,
+          "min_z": -21.25,
+          "max_z": -20.725
+        }
+      },
+      "triangles_lod0": 570,
+      "triangles_lod1": 96,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            8,
+            0.68,
+            -21.05
+          ],
+          "size": [
+            3.1,
+            1.36,
+            0.8
+          ],
+          "source_center": [
+            0,
+            0.68,
+            -0.05
+          ],
+          "source_size": [
+            3.1,
+            1.36,
+            0.8
+          ]
+        }
+      ]
+    }
+  ],
+  "merged_colliders": [
+    {
+      "instance": "house_west",
+      "index": 0,
+      "center": [
+        -18,
+        1.85,
+        7.2
+      ],
+      "size": [
+        0.5,
+        3.7,
+        4.3
+      ]
+    },
+    {
+      "instance": "house_west",
+      "index": 1,
+      "center": [
+        -15,
+        1.85,
+        8.2
+      ],
+      "size": [
+        6.3,
+        3.7,
+        0.5
+      ]
+    },
+    {
+      "instance": "house_west",
+      "index": 2,
+      "center": [
+        -15,
+        1.85,
+        4.2
+      ],
+      "size": [
+        6.3,
+        3.7,
+        0.5
+      ]
+    },
+    {
+      "instance": "house_west",
+      "index": 3,
+      "center": [
+        -12,
+        1.85,
+        7.25
+      ],
+      "size": [
+        0.5,
+        3.7,
+        2.15
+      ]
+    },
+    {
+      "instance": "house_west",
+      "index": 4,
+      "center": [
+        -12,
+        1.85,
+        4.33
+      ],
+      "size": [
+        0.5,
+        3.7,
+        0.5
+      ]
+    },
+    {
+      "instance": "house_south",
+      "index": 0,
+      "center": [
+        -1,
+        1.85,
+        -18
+      ],
+      "size": [
+        4.3,
+        3.7,
+        0.5
+      ]
+    },
+    {
+      "instance": "house_south",
+      "index": 1,
+      "center": [
+        -2,
+        1.85,
+        -15
+      ],
+      "size": [
+        0.5,
+        3.7,
+        6.3
+      ]
+    },
+    {
+      "instance": "house_south",
+      "index": 2,
+      "center": [
+        2,
+        1.85,
+        -15
+      ],
+      "size": [
+        0.5,
+        3.7,
+        6.3
+      ]
+    },
+    {
+      "instance": "house_south",
+      "index": 3,
+      "center": [
+        -1.05,
+        1.85,
+        -12
+      ],
+      "size": [
+        2.15,
+        3.7,
+        0.5
+      ]
+    },
+    {
+      "instance": "house_south",
+      "index": 4,
+      "center": [
+        1.87,
+        1.85,
+        -12
+      ],
+      "size": [
+        0.5,
+        3.7,
+        0.5
+      ]
+    },
+    {
+      "instance": "house_east",
+      "index": 0,
+      "center": [
+        18,
+        1.85,
+        0
+      ],
+      "size": [
+        0.5,
+        3.7,
+        4.3
+      ]
+    },
+    {
+      "instance": "house_east",
+      "index": 1,
+      "center": [
+        15,
+        1.85,
+        -1
+      ],
+      "size": [
+        6.3,
+        3.7,
+        0.5
+      ]
+    },
+    {
+      "instance": "house_east",
+      "index": 2,
+      "center": [
+        15,
+        1.85,
+        3
+      ],
+      "size": [
+        6.3,
+        3.7,
+        0.5
+      ]
+    },
+    {
+      "instance": "house_east",
+      "index": 3,
+      "center": [
+        12,
+        1.85,
+        -0.05
+      ],
+      "size": [
+        0.5,
+        3.7,
+        2.15
+      ]
+    },
+    {
+      "instance": "house_east",
+      "index": 4,
+      "center": [
+        12,
+        1.85,
+        2.87
+      ],
+      "size": [
+        0.5,
+        3.7,
+        0.5
+      ]
+    },
+    {
+      "instance": "house_sw_damaged",
+      "index": 0,
+      "center": [
+        -17.2,
+        1.85,
+        -5.6
+      ],
+      "size": [
+        0.5,
+        3.7,
+        4.3
+      ]
+    },
+    {
+      "instance": "house_sw_damaged",
+      "index": 1,
+      "center": [
+        -14.2,
+        1.85,
+        -4.6
+      ],
+      "size": [
+        6.3,
+        3.7,
+        0.5
+      ]
+    },
+    {
+      "instance": "house_sw_damaged",
+      "index": 2,
+      "center": [
+        -13.2,
+        1.85,
+        -8.6
+      ],
+      "size": [
+        4.3,
+        3.7,
+        0.5
+      ]
+    },
+    {
+      "instance": "house_sw_damaged",
+      "index": 3,
+      "center": [
+        -16.2,
+        1.1,
+        -8.65
+      ],
+      "size": [
+        1.6,
+        1.9,
+        0.7
+      ]
+    },
+    {
+      "instance": "house_sw_damaged",
+      "index": 4,
+      "center": [
+        -11.2,
+        1.85,
+        -5.55
+      ],
+      "size": [
+        0.5,
+        3.7,
+        2.15
+      ]
+    },
+    {
+      "instance": "house_sw_damaged",
+      "index": 5,
+      "center": [
+        -11.2,
+        1.85,
+        -8.47
+      ],
+      "size": [
+        0.5,
+        3.7,
+        0.5
+      ]
+    },
+    {
+      "instance": "house_ne_destroyed",
+      "index": 0,
+      "center": [
+        14.8,
+        0.65,
+        11.75
+      ],
+      "size": [
+        4.6,
+        1.3,
+        3.2
+      ]
+    },
+    {
+      "instance": "house_ne_destroyed",
+      "index": 1,
+      "center": [
+        17.15,
+        0.75,
+        10.25
+      ],
+      "size": [
+        1.2,
+        1.5,
+        1.9
+      ]
+    },
+    {
+      "instance": "house_ne_destroyed",
+      "index": 2,
+      "center": [
+        15,
+        0.5,
+        9.5
+      ],
+      "size": [
+        3.6,
+        1,
+        0.7
+      ]
+    },
+    {
+      "instance": "house_ne_destroyed",
+      "index": 3,
+      "center": [
+        16.2,
+        0.35,
+        13.9
+      ],
+      "size": [
+        1.6,
+        0.7,
+        1.1
+      ]
+    },
+    {
+      "instance": "shrine",
+      "index": 0,
+      "center": [
+        -7.2,
+        1.92,
+        14.4
+      ],
+      "size": [
+        4.5,
+        3.85,
+        0.5
+      ]
+    },
+    {
+      "instance": "shrine",
+      "index": 1,
+      "center": [
+        -5.2,
+        1.92,
+        11.4
+      ],
+      "size": [
+        0.5,
+        3.85,
+        6.5
+      ]
+    },
+    {
+      "instance": "shrine",
+      "index": 2,
+      "center": [
+        -9.2,
+        1.92,
+        11.4
+      ],
+      "size": [
+        0.5,
+        3.85,
+        6.5
+      ]
+    },
+    {
+      "instance": "shrine",
+      "index": 3,
+      "center": [
+        -6.285,
+        1.92,
+        8.4
+      ],
+      "size": [
+        2.67,
+        3.85,
+        0.5
+      ]
+    },
+    {
+      "instance": "shrine",
+      "index": 4,
+      "center": [
+        -9.115,
+        1.92,
+        8.4
+      ],
+      "size": [
+        0.67,
+        3.85,
+        0.5
+      ]
+    },
+    {
+      "instance": "shrine",
+      "index": 5,
+      "center": [
+        -7.2,
+        0.8,
+        7.62
+      ],
+      "size": [
+        0.68,
+        1.6,
+        0.42
+      ]
+    },
+    {
+      "instance": "shrine",
+      "index": 6,
+      "center": [
+        -9.25,
+        0.8,
+        7.62
+      ],
+      "size": [
+        0.68,
+        1.6,
+        0.42
+      ]
+    },
+    {
+      "instance": "watchpost",
+      "index": 0,
+      "center": [
+        9.2,
+        2.35,
+        18.4
+      ],
+      "size": [
+        0.55,
+        4.7,
+        0.55
+      ]
+    },
+    {
+      "instance": "watchpost",
+      "index": 1,
+      "center": [
+        5.2,
+        2.35,
+        18.4
+      ],
+      "size": [
+        0.55,
+        4.7,
+        0.55
+      ]
+    },
+    {
+      "instance": "watchpost",
+      "index": 2,
+      "center": [
+        9.2,
+        2.35,
+        14.4
+      ],
+      "size": [
+        0.55,
+        4.7,
+        0.55
+      ]
+    },
+    {
+      "instance": "watchpost",
+      "index": 3,
+      "center": [
+        5.2,
+        2.35,
+        14.4
+      ],
+      "size": [
+        0.55,
+        4.7,
+        0.55
+      ]
+    },
+    {
+      "instance": "watchpost",
+      "index": 4,
+      "center": [
+        7.2,
+        4.95,
+        16.4
+      ],
+      "size": [
+        5,
+        0.55,
+        5
+      ]
+    },
+    {
+      "instance": "watchpost",
+      "index": 5,
+      "center": [
+        7.2,
+        7.45,
+        16.4
+      ],
+      "size": [
+        4.8,
+        2.2,
+        4.8
+      ]
+    },
+    {
+      "instance": "depot",
+      "index": 0,
+      "center": [
+        5.6,
+        1.45,
+        -13.2
+      ],
+      "size": [
+        0.5,
+        2.9,
+        0.5
+      ]
+    },
+    {
+      "instance": "depot",
+      "index": 1,
+      "center": [
+        9.6,
+        1.45,
+        -13.2
+      ],
+      "size": [
+        0.5,
+        2.9,
+        0.5
+      ]
+    },
+    {
+      "instance": "depot",
+      "index": 2,
+      "center": [
+        5.6,
+        1.25,
+        -9.2
+      ],
+      "size": [
+        0.5,
+        2.5,
+        0.5
+      ]
+    },
+    {
+      "instance": "depot",
+      "index": 3,
+      "center": [
+        9.6,
+        1.25,
+        -9.2
+      ],
+      "size": [
+        0.5,
+        2.5,
+        0.5
+      ]
+    },
+    {
+      "instance": "depot",
+      "index": 4,
+      "center": [
+        7.6,
+        2.95,
+        -11.15
+      ],
+      "size": [
+        5.4,
+        0.8,
+        5.5
+      ]
+    },
+    {
+      "instance": "depot",
+      "index": 5,
+      "center": [
+        7.6,
+        1.55,
+        -13.25
+      ],
+      "size": [
+        4.2,
+        2.5,
+        0.42
+      ]
+    },
+    {
+      "instance": "depot",
+      "index": 6,
+      "center": [
+        7.6,
+        0.55,
+        -11.75
+      ],
+      "size": [
+        3.2,
+        1.1,
+        1.7
+      ]
+    },
+    {
+      "instance": "lantern_green_nw",
+      "index": 0,
+      "center": [
+        -5,
+        1.6,
+        5
+      ],
+      "size": [
+        0.5,
+        3.2,
+        0.5
+      ]
+    },
+    {
+      "instance": "lantern_green_ne",
+      "index": 0,
+      "center": [
+        5,
+        1.6,
+        5
+      ],
+      "size": [
+        0.5,
+        3.2,
+        0.5
+      ]
+    },
+    {
+      "instance": "lantern_green_se",
+      "index": 0,
+      "center": [
+        5,
+        1.6,
+        -5
+      ],
+      "size": [
+        0.5,
+        3.2,
+        0.5
+      ]
+    },
+    {
+      "instance": "lantern_green_sw",
+      "index": 0,
+      "center": [
+        -5,
+        1.6,
+        -5
+      ],
+      "size": [
+        0.5,
+        3.2,
+        0.5
+      ]
+    },
+    {
+      "instance": "well",
+      "index": 0,
+      "center": [
+        0,
+        0.5,
+        0
+      ],
+      "size": [
+        2.75,
+        1,
+        2.75
+      ]
+    },
+    {
+      "instance": "well",
+      "index": 1,
+      "center": [
+        0,
+        2.2,
+        0
+      ],
+      "size": [
+        2.3,
+        2.6,
+        0.5
+      ]
+    },
+    {
+      "instance": "banner_road",
+      "index": 0,
+      "center": [
+        -3.6,
+        2.2,
+        16
+      ],
+      "size": [
+        0.56,
+        4.4,
+        0.42
+      ]
+    },
+    {
+      "instance": "banner_nw_corner",
+      "index": 0,
+      "center": [
+        -20.8,
+        2.2,
+        20
+      ],
+      "size": [
+        0.56,
+        4.4,
+        0.42
+      ]
+    },
+    {
+      "instance": "banner_se_corner",
+      "index": 0,
+      "center": [
+        20.8,
+        2.2,
+        -20
+      ],
+      "size": [
+        0.56,
+        4.4,
+        0.42
+      ]
+    },
+    {
+      "instance": "barricade_n_east",
+      "index": 0,
+      "center": [
+        4.4,
+        0.68,
+        20.95
+      ],
+      "size": [
+        3.1,
+        1.36,
+        0.8
+      ]
+    },
+    {
+      "instance": "barricade_n_west",
+      "index": 0,
+      "center": [
+        -4.4,
+        0.68,
+        20.95
+      ],
+      "size": [
+        3.1,
+        1.36,
+        0.8
+      ]
+    },
+    {
+      "instance": "barricade_w_north",
+      "index": 0,
+      "center": [
+        -22.05,
+        0.68,
+        4.6
+      ],
+      "size": [
+        0.8,
+        1.36,
+        3.1
+      ]
+    },
+    {
+      "instance": "barricade_w_south",
+      "index": 0,
+      "center": [
+        -22.05,
+        0.68,
+        -4.6
+      ],
+      "size": [
+        0.8,
+        1.36,
+        3.1
+      ]
+    },
+    {
+      "instance": "barricade_s_west",
+      "index": 0,
+      "center": [
+        -8,
+        0.68,
+        -21.05
+      ],
+      "size": [
+        3.1,
+        1.36,
+        0.8
+      ]
+    },
+    {
+      "instance": "barricade_s_east",
+      "index": 0,
+      "center": [
+        8,
+        0.68,
+        -21.05
+      ],
+      "size": [
+        3.1,
+        1.36,
+        0.8
+      ]
+    }
+  ],
+  "tri_accounting": {
+    "instances": 22,
+    "lod0_total": 109718,
+    "lod1_total": 36396,
+    "total_incl_lods": 146114,
+    "budget_total_incl_lods": 150000,
+    "headroom": 3886,
+    "by_asset": {
+      "house_01": {
+        "count": 5,
+        "lod0": 64585,
+        "lod1": 29247
+      },
+      "dwarf_shrine": {
+        "count": 1,
+        "lod0": 14857,
+        "lod1": 3141
+      },
+      "outpost_watchpost": {
+        "count": 1,
+        "lod0": 8948,
+        "lod1": 1022
+      },
+      "outpost_supply_depot": {
+        "count": 1,
+        "lod0": 11924,
+        "lod1": 1128
+      },
+      "prop_lantern_post": {
+        "count": 4,
+        "lod0": 2832,
+        "lod1": 440
+      },
+      "prop_well": {
+        "count": 1,
+        "lod0": 2300,
+        "lod1": 524
+      },
+      "prop_banner_post": {
+        "count": 3,
+        "lod0": 852,
+        "lod1": 318
+      },
+      "prop_barricade": {
+        "count": 6,
+        "lod0": 3420,
+        "lod1": 576
+      }
+    },
+    "baked_proof": {
+      "lod0_triangles": 109711,
+      "lod1_triangles": 36396,
+      "total_incl_lods": 146107
+    },
+    "note": "Instance totals are the authoritative sum of source scene GLBs (validated against each source GLB). Baked proof GLBs are rebuilt through ColourMesh, which drops zero-area triangles (7 degenerate tris in outpost_supply_depot_rebuilt LOD0), so proof totals can be 1-7 tris below the instance sum."
+  },
+  "swap_in_plots": [
+    {
+      "id": "plot_a_elder_hall_tavern_storehouse",
+      "pair": "A (a1-homes + a2-civic)",
+      "center": [
+        17.5,
+        -12.5
+      ],
+      "size": [
+        8,
+        7
+      ],
+      "bounds": {
+        "min_x": 13.5,
+        "max_x": 21.5,
+        "min_z": -16,
+        "max_z": -9
+      },
+      "assets": [
+        "elder_hall",
+        "tavern",
+        "storehouse"
+      ],
+      "status": "reserved — swap-in later (wave 1 pair A)",
+      "note": "south-east civic plot between the depot and east house; replaces the destroyed-home gap with a sheltered hall/tavern."
+    },
+    {
+      "id": "plot_b_forge_refinery",
+      "pair": "B (b1-work-a + b2-work-b)",
+      "center": [
+        20.8,
+        18.4
+      ],
+      "size": [
+        5.2,
+        5.2
+      ],
+      "bounds": {
+        "min_x": 18.2,
+        "max_x": 23.4,
+        "min_z": 15.8,
+        "max_z": 21
+      },
+      "assets": [
+        "forge",
+        "refinery"
+      ],
+      "status": "reserved — swap-in later (wave 1 pair B)",
+      "note": "north-east corner behind the watchpost (downwind of homes) for the forge/refinery chimney cluster."
+    },
+    {
+      "id": "plot_c_chapel_walls",
+      "pair": "C (c1-faith-a + c2-defence)",
+      "center": [
+        -15,
+        18.8
+      ],
+      "size": [
+        9,
+        6
+      ],
+      "bounds": {
+        "min_x": -19.5,
+        "max_x": -10.5,
+        "min_z": 15.8,
+        "max_z": 21.8
+      },
+      "assets": [
+        "chapel",
+        "wall_straight",
+        "wall_corner",
+        "gate_house"
+      ],
+      "status": "reserved — swap-in later (wave 1 pair C)",
+      "note": "north-west annex behind the shrine for the chapel/high walls; current shrine + ruined_church landmark anchor the parish corner."
+    }
+  ],
+  "proofs": {
+    "scene": "res://assets/models/pairs/f1-world-a/village_dwarf/village_dwarf.tscn",
+    "glb_lod0": "res://assets/models/pairs/f1-world-a/village_dwarf/village_dwarf_lod0.glb",
+    "glb_lod1": "res://assets/models/pairs/f1-world-a/village_dwarf/village_dwarf_lod1.glb",
+    "baked_triangles_lod0": 109711,
+    "baked_triangles_lod1": 36396
+  },
+  "source_meta": {
+    "gate_house_01": "res://assets/models/pairs/gate/house_01/house_01.json",
+    "f1_shrine": "res://assets/models/pairs/f1-world-a/dwarf_shrine/dwarf_shrine.json",
+    "f1_watchpost": "res://assets/models/pairs/f1-world-a/outpost_watchpost/outpost_watchpost.json",
+    "f1_depot": "res://assets/models/pairs/f1-world-a/outpost_supply_depot/outpost_supply_depot.json",
+    "f1_props": [
+      "res://assets/models/pairs/f1-world-a/prop_lantern_post/prop_lantern_post.json",
+      "res://assets/models/pairs/f1-world-a/prop_banner_post/prop_banner_post.json",
+      "res://assets/models/pairs/f1-world-a/prop_well/prop_well.json",
+      "res://assets/models/pairs/f1-world-a/prop_barricade/prop_barricade.json"
+    ]
+  },
+  "note": "Instances reference stable res:// .tscn scenes (gate house_01_checkpoint copies + f1 fleet); baked proof GLBs are for viewer/validation only. LOD1 switch stays per-instance (45 m, shrine 45 m, watchpost/depot 45 m)."
+}

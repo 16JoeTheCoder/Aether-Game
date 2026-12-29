@@ -1,0 +1,211 @@
+{
+  "asset_id": "outpost_signal_post",
+  "name": "Signal post (stone brazier + rune stones)",
+  "kind": "outpost",
+  "source_pack": "Medieval Village MegaKit + Fantasy Props MegaKit (Quaternius, CC0)",
+  "units": "metres, +Y up",
+  "pivot": "ground centre of the 5.6 x 5.6 m outpost lot (identical for broken and rebuilt)",
+  "footprint": {
+    "width": 5.6,
+    "depth": 5.6,
+    "note": "outpost lot; geometry stays inside approx +/-2.9 m; swap-in-place states share pivot + colliders"
+  },
+  "facing": "front steps + main rune stone on +Z",
+  "region_tag": "FRONTIER_OUTPOST",
+  "material": "one shared white PBR vertex-colour material (roughness 0.82, metallic 0)",
+  "states": {
+    "broken": {
+      "suffix": "outpost_signal_post_broken",
+      "scene": "res://assets/models/pairs/f1-world-a/outpost_signal_post/outpost_signal_post_broken.tscn",
+      "glb_lod0": "res://assets/models/pairs/f1-world-a/outpost_signal_post/outpost_signal_post_broken_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/f1-world-a/outpost_signal_post/outpost_signal_post_broken_lod1.glb",
+      "lod1_begin_distance_m": 45,
+      "triangles_lod0": 3286,
+      "triangles_lod1": 736,
+      "bounds_min": [
+        -2.871,
+        0,
+        -2.564
+      ],
+      "bounds_max": [
+        3.17,
+        2.569,
+        2.652
+      ],
+      "size": [
+        6.041,
+        2.569,
+        5.216
+      ],
+      "height": 2.57,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            0.72,
+            0
+          ],
+          "size": [
+            3.9,
+            1.45,
+            3.9
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            0,
+            2.9,
+            0
+          ],
+          "size": [
+            1.95,
+            2.9,
+            1.95
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            0,
+            1.05,
+            2.38
+          ],
+          "size": [
+            0.72,
+            2.1,
+            0.44
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -2.05,
+            1,
+            -1
+          ],
+          "size": [
+            0.46,
+            2,
+            0.74
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            2.05,
+            1,
+            -1
+          ],
+          "size": [
+            0.46,
+            2,
+            0.74
+          ]
+        }
+      ]
+    },
+    "rebuilt": {
+      "suffix": "outpost_signal_post_rebuilt",
+      "scene": "res://assets/models/pairs/f1-world-a/outpost_signal_post/outpost_signal_post_rebuilt.tscn",
+      "glb_lod0": "res://assets/models/pairs/f1-world-a/outpost_signal_post/outpost_signal_post_rebuilt_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/f1-world-a/outpost_signal_post/outpost_signal_post_rebuilt_lod1.glb",
+      "lod1_begin_distance_m": 45,
+      "triangles_lod0": 3124,
+      "triangles_lod1": 984,
+      "bounds_min": [
+        -2.702,
+        0,
+        -2.09
+      ],
+      "bounds_max": [
+        2.948,
+        5.256,
+        2.593
+      ],
+      "size": [
+        5.65,
+        5.256,
+        4.683
+      ],
+      "height": 5.26,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            0.72,
+            0
+          ],
+          "size": [
+            3.9,
+            1.45,
+            3.9
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            0,
+            2.9,
+            0
+          ],
+          "size": [
+            1.95,
+            2.9,
+            1.95
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            0,
+            1.05,
+            2.38
+          ],
+          "size": [
+            0.72,
+            2.1,
+            0.44
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -2.05,
+            1,
+            -1
+          ],
+          "size": [
+            0.46,
+            2,
+            0.74
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            2.05,
+            1,
+            -1
+          ],
+          "size": [
+            0.46,
+            2,
+            0.74
+          ]
+        }
+      ]
+    }
+  },
+  "swap": {
+    "same_footprint": true,
+    "same_pivot": true,
+    "same_colliders": true,
+    "same_lod1_distance_m": true,
+    "broken_ok_rebuilt_ok": true
+  },
+  "budget_tris_lod0_per_state": 12000,
+  "notes": "broken and rebuilt are built from the same lot constants and the same collider table; LOD1 authored in the builder and packed with gltfpack -noq -kn -km -si 1.0."
+}

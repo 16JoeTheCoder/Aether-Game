@@ -1,0 +1,60 @@
+{
+  "asset_id": "prop_lantern_post",
+  "name": "Village lantern post (warm glow)",
+  "kind": "prop",
+  "source_pack": "Medieval Village MegaKit + Fantasy Props MegaKit (Quaternius, CC0)",
+  "units": "metres, +Y up",
+  "pivot": "ground centre",
+  "facing": "+X (lantern arm, cloth on -X)",
+  "footprint": {
+    "width": 1.37,
+    "depth": 0.62,
+    "note": "axis-aligned bounds at rotY 0, roof overhang included"
+  },
+  "region_tag": "DWARF_VILLAGE",
+  "material": "one shared white PBR vertex-colour material (roughness 0.82, metallic 0)",
+  "states": {
+    "default": {
+      "suffix": "prop_lantern_post",
+      "scene": "res://assets/models/pairs/f1-world-a/prop_lantern_post/prop_lantern_post.tscn",
+      "glb_lod0": "res://assets/models/pairs/f1-world-a/prop_lantern_post/prop_lantern_post_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/f1-world-a/prop_lantern_post/prop_lantern_post_lod1.glb",
+      "lod1_begin_distance_m": 45,
+      "triangles_lod0": 708,
+      "triangles_lod1": 110,
+      "bounds_min": [
+        -0.52,
+        0,
+        -0.31
+      ],
+      "bounds_max": [
+        0.854,
+        3.44,
+        0.31
+      ],
+      "size": [
+        1.374,
+        3.44,
+        0.62
+      ],
+      "height": 3.44,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            1.6,
+            0
+          ],
+          "size": [
+            0.5,
+            3.2,
+            0.5
+          ]
+        }
+      ]
+    }
+  },
+  "budget_tris_lod0": 1500,
+  "notes": "3.1 m timber post on stone base, iron lantern, red cloth pennant. Glow colour P.lamp in lib_f1.mjs."
+}

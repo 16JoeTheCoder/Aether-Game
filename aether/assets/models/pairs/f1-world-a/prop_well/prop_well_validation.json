@@ -1,0 +1,15 @@
+{
+  "asset_id": "prop_well",
+  "kind": "prop",
+  "region_tag": "DWARF_VILLAGE",
+  "checks": 17,
+  "failures": [],
+  "states": {
+    "default": {
+      "lod0": 2300,
+      "lod1": 524,
+      "height": 3.63,
+      "roughness": 0.82
+    }
+  }
+}

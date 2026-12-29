@@ -1,0 +1,15 @@
+{
+  "asset_id": "dwarf_shrine",
+  "kind": "building",
+  "region_tag": "DWARF_VILLAGE",
+  "checks": 17,
+  "failures": [],
+  "states": {
+    "ruined_stone": {
+      "lod0": 14857,
+      "lod1": 3141,
+      "height": 9.66,
+      "roughness": 0.82
+    }
+  }
+}
