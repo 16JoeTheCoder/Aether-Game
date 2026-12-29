@@ -1,0 +1,48 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/pairs/c1-faith-a/bell_tower/bell_tower_under_construction_lod0.glb" id="1_lod0"]
+[ext_resource type="PackedScene" path="res://assets/models/pairs/c1-faith-a/bell_tower/bell_tower_under_construction_lod1.glb" id="2_lod1"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0"]
+size = Vector3(3.2, 6.8, 3.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1"]
+size = Vector3(4.3, 5.2, 0.95)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2"]
+size = Vector3(0.95, 5.2, 3.7)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3"]
+size = Vector3(1.1, 1, 2.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4"]
+size = Vector3(1.2, 1, 2.4)
+
+[node name="BellTower_UnderConstruction" type="Node3D"]
+
+[node name="LOD0" parent="." instance=ExtResource("1_lod0")]
+
+[node name="LOD1" parent="." instance=ExtResource("2_lod1")]
+visibility_range_begin = 55.0
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+
+[node name="Collider0" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.4, 0)
+shape = SubResource("BoxShape3D_0")
+
+[node name="Collider1" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 2.22)
+shape = SubResource("BoxShape3D_1")
+
+[node name="Collider2" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.22, 2.6, -0.1)
+shape = SubResource("BoxShape3D_2")
+
+[node name="Collider3" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.85, 0.5, -0.9)
+shape = SubResource("BoxShape3D_3")
+
+[node name="Collider4" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 0.5, -1.5)
+shape = SubResource("BoxShape3D_4")

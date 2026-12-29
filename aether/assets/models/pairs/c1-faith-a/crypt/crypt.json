@@ -1,0 +1,429 @@
+{
+  "asset_id": "crypt",
+  "name": "Stone crypt (mausoleum)",
+  "kind": "building",
+  "family": "faith_defence_wave1",
+  "pair": "c1-faith-a",
+  "source_pack": "Medieval Village MegaKit (Quaternius, CC0) + custom vertex-colour geometry",
+  "units": "metres, +Y up, +Z = main entrance side",
+  "pivot": "ground centre of the 5.2 x 5.6 m wall rectangle",
+  "door_direction": "+Z",
+  "footprint": {
+    "width": 6.15,
+    "depth": 7.55,
+    "wall_w": 5.2,
+    "wall_d": 5.6,
+    "note": "masonry wall rectangle 5.2 x 5.6 m; buttresses/plinth/steps/urns/lantern/bollards push the base footprint to ~6.15 x 7.55 m; ridge 5.05 m, stone cross ~5.85 m"
+  },
+  "region_tag": "temperate_village",
+  "material": "one shared white PBR vertex-colour material (roughness 0.8, metallic 0)",
+  "door_clearance": {
+    "x_min": -0.75,
+    "x_max": 0.75,
+    "z": 2.8,
+    "height": 2.2,
+    "note": "arched doorway on +Z; 1.50 m clear between jambs, clear height 2.60 m at the arch apex (2.18 m at spring), iron gate leaves are swung open inward; threshold walkable"
+  },
+  "triangle_budget_per_state": 15000,
+  "lod1_begin_distance_m": 45,
+  "landmark": "local_landmark",
+  "silhouette": "gabled stone mausoleum with heavy arched doorway, open iron gate, carved gold-rune roundel plaque, dark slate roof and stone cross finial (~5.9 m)",
+  "kit_parts_used": [],
+  "note": "100% custom vertex-colour geometry (no MegaKit parts); deep slate roof, varied masonry with dark mortar joints and weather streaks.",
+  "states": {
+    "under_construction": {
+      "scene": "res://assets/models/pairs/c1-faith-a/crypt/crypt_under_construction.tscn",
+      "glb_lod0": "res://assets/models/pairs/c1-faith-a/crypt/crypt_under_construction_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/c1-faith-a/crypt/crypt_under_construction_lod1.glb",
+      "lod1_begin_distance_m": 45,
+      "triangles_lod0": 8928,
+      "triangles_lod1": 1176,
+      "budget": 15000,
+      "bounds_min": [
+        -3.054,
+        0,
+        -3.275
+      ],
+      "bounds_max": [
+        3.765,
+        5.174,
+        4.171
+      ],
+      "size": [
+        6.82,
+        5.17,
+        7.45
+      ],
+      "height": 5.17,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            1.23,
+            -2.5799999999999996
+          ],
+          "size": [
+            5.32,
+            2.46,
+            0.56
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -2.44,
+            0.81,
+            0
+          ],
+          "size": [
+            0.66,
+            1.62,
+            5.699999999999999
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            2.44,
+            0.6,
+            0
+          ],
+          "size": [
+            0.66,
+            1.2,
+            5.699999999999999
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            0,
+            1.7,
+            3.5199999999999996
+          ],
+          "size": [
+            4.9,
+            3.4,
+            0.95
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            3.3200000000000003,
+            1.7,
+            0
+          ],
+          "size": [
+            0.95,
+            3.4,
+            4.5
+          ]
+        }
+      ]
+    },
+    "intact": {
+      "scene": "res://assets/models/pairs/c1-faith-a/crypt/crypt_intact.tscn",
+      "glb_lod0": "res://assets/models/pairs/c1-faith-a/crypt/crypt_intact_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/c1-faith-a/crypt/crypt_intact_lod1.glb",
+      "lod1_begin_distance_m": 45,
+      "triangles_lod0": 13046,
+      "triangles_lod1": 1170,
+      "budget": 15000,
+      "bounds_min": [
+        -3.07,
+        0,
+        -3.27
+      ],
+      "bounds_max": [
+        3.07,
+        5.97,
+        4.28
+      ],
+      "size": [
+        6.14,
+        5.97,
+        7.55
+      ],
+      "height": 5.97,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            1.8,
+            -2.5799999999999996
+          ],
+          "size": [
+            5.32,
+            3.6,
+            0.56
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -2.44,
+            1.8,
+            0
+          ],
+          "size": [
+            0.66,
+            3.6,
+            5.699999999999999
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            2.44,
+            1.8,
+            0
+          ],
+          "size": [
+            0.66,
+            3.6,
+            5.699999999999999
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -1.7650000000000001,
+            1.8,
+            2.5999999999999996
+          ],
+          "size": [
+            1.9700000000000002,
+            3.6,
+            0.54
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            1.7650000000000001,
+            1.8,
+            2.5999999999999996
+          ],
+          "size": [
+            1.9700000000000002,
+            3.6,
+            0.54
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            1.65,
+            0.75,
+            -0.7
+          ],
+          "size": [
+            0.92,
+            1.5,
+            2.2
+          ]
+        }
+      ]
+    },
+    "damaged": {
+      "scene": "res://assets/models/pairs/c1-faith-a/crypt/crypt_damaged.tscn",
+      "glb_lod0": "res://assets/models/pairs/c1-faith-a/crypt/crypt_damaged_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/c1-faith-a/crypt/crypt_damaged_lod1.glb",
+      "lod1_begin_distance_m": 45,
+      "triangles_lod0": 14010,
+      "triangles_lod1": 1382,
+      "budget": 15000,
+      "bounds_min": [
+        -3.07,
+        0,
+        -3.27
+      ],
+      "bounds_max": [
+        3.202,
+        5.97,
+        4.802
+      ],
+      "size": [
+        6.27,
+        5.97,
+        8.07
+      ],
+      "height": 5.97,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            1.8,
+            -2.5799999999999996
+          ],
+          "size": [
+            5.32,
+            3.6,
+            0.56
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -2.44,
+            1.8,
+            0
+          ],
+          "size": [
+            0.66,
+            3.6,
+            5.699999999999999
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            2.44,
+            1.8,
+            0
+          ],
+          "size": [
+            0.66,
+            3.6,
+            5.699999999999999
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -1.7650000000000001,
+            1.8,
+            2.5999999999999996
+          ],
+          "size": [
+            1.9700000000000002,
+            3.6,
+            0.54
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            1.7650000000000001,
+            1.8,
+            2.5999999999999996
+          ],
+          "size": [
+            1.9700000000000002,
+            3.6,
+            0.54
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            2.55,
+            0.36,
+            1.85
+          ],
+          "size": [
+            1.3,
+            0.72,
+            1.5
+          ]
+        }
+      ]
+    },
+    "destroyed": {
+      "scene": "res://assets/models/pairs/c1-faith-a/crypt/crypt_destroyed.tscn",
+      "glb_lod0": "res://assets/models/pairs/c1-faith-a/crypt/crypt_destroyed_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/c1-faith-a/crypt/crypt_destroyed_lod1.glb",
+      "lod1_begin_distance_m": 45,
+      "triangles_lod0": 12132,
+      "triangles_lod1": 336,
+      "budget": 15000,
+      "bounds_min": [
+        -2.951,
+        0,
+        -3.149
+      ],
+      "bounds_max": [
+        4.241,
+        3.196,
+        4.944
+      ],
+      "size": [
+        7.19,
+        3.2,
+        8.09
+      ],
+      "height": 3.2,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            0.85,
+            -2.6399999999999997
+          ],
+          "size": [
+            5.05,
+            1.7,
+            0.6
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -2.44,
+            0.62,
+            -1.05
+          ],
+          "size": [
+            0.66,
+            1.24,
+            3.35
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -1.62,
+            0.92,
+            2.6999999999999997
+          ],
+          "size": [
+            2.1,
+            1.84,
+            0.6
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            0.95,
+            0.6,
+            0.85
+          ],
+          "size": [
+            3.5,
+            1.2,
+            3.8
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            0.25,
+            0.28,
+            3.4
+          ],
+          "size": [
+            2.2,
+            0.56,
+            1.35
+          ]
+        }
+      ]
+    }
+  }
+}

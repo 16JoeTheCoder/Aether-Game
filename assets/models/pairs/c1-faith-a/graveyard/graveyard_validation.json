@@ -1,0 +1,218 @@
+{
+  "asset_id": "graveyard",
+  "generated_by": "validate_faith.mjs",
+  "ok": true,
+  "checks": [
+    {
+      "ok": true,
+      "msg": "graveyard: metadata id/kind (prop)"
+    },
+    {
+      "ok": true,
+      "msg": "graveyard: region_tag temperate_village"
+    },
+    {
+      "ok": true,
+      "msg": "graveyard: pivot documented"
+    },
+    {
+      "ok": true,
+      "msg": "graveyard: footprint 9.98 x 7.65"
+    },
+    {
+      "ok": true,
+      "msg": "graveyard: budget_tris_lod0 6000 == 6000"
+    },
+    {
+      "ok": true,
+      "msg": "graveyard: single state 'ruined' present"
+    },
+    {
+      "ok": true,
+      "msg": "graveyard: scene file exists (graveyard.tscn or graveyard_ruined.tscn)"
+    },
+    {
+      "ok": true,
+      "msg": "graveyard_lod0: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "graveyard_lod1: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "graveyard: triangles 5992 <= 6000"
+    },
+    {
+      "ok": true,
+      "msg": "graveyard: triangles 5992 >= 2500 (not a placeholder)"
+    },
+    {
+      "ok": true,
+      "msg": "graveyard: one shared material (1)"
+    },
+    {
+      "ok": true,
+      "msg": "graveyard: one mesh / one primitive / one node"
+    },
+    {
+      "ok": true,
+      "msg": "graveyard: material roughness 0.8 in 0.68..0.85"
+    },
+    {
+      "ok": true,
+      "msg": "graveyard: material metallic 0"
+    },
+    {
+      "ok": true,
+      "msg": "graveyard: texture-free vertex-colour GLB"
+    },
+    {
+      "ok": true,
+      "msg": "graveyard: far LOD lighter (546 < 5992)"
+    },
+    {
+      "ok": true,
+      "msg": "graveyard: far LOD cheap enough (546 <= 35% / 1500)"
+    },
+    {
+      "ok": true,
+      "msg": "graveyard: LOD1 one mesh + shared material"
+    },
+    {
+      "ok": true,
+      "msg": "graveyard: pivot at ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "graveyard: LOD1 grounded like LOD0 (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "graveyard: pivot at footprint centre (cx 0.00, cz -0.16 <= 0.5)"
+    },
+    {
+      "ok": true,
+      "msg": "graveyard: footprint 9.98 x 7.65 m ~ 9-11 x 7-9"
+    },
+    {
+      "ok": true,
+      "msg": "graveyard: height 5.17 m in 4..6"
+    },
+    {
+      "ok": true,
+      "msg": "graveyard: metadata triangle counts match GLBs (5992/546)"
+    },
+    {
+      "ok": true,
+      "msg": "graveyard: metadata height 5.17 ~ bounds max y 5.17"
+    },
+    {
+      "ok": true,
+      "msg": "graveyard: metadata bounds x/z match GLB"
+    },
+    {
+      "ok": true,
+      "msg": "graveyard: 3 box colliders in 1..3"
+    },
+    {
+      "ok": true,
+      "msg": "graveyard: every collider reaches the ground"
+    },
+    {
+      "ok": true,
+      "msg": "graveyard: path corridor x -1.2..1.2, z 2.6..4 is clear of colliders"
+    },
+    {
+      "ok": true,
+      "msg": "graveyard: scene exists res://assets/models/pairs/c1-faith-a/graveyard/graveyard.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "graveyard: scene instances LOD0 + LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "graveyard: scene LOD1 starts at 45 m"
+    },
+    {
+      "ok": true,
+      "msg": "graveyard: scene has StaticBody3D + BoxShape3D colliders"
+    },
+    {
+      "ok": true,
+      "msg": "graveyard: scene has 3 box colliders (metadata 3)"
+    },
+    {
+      "ok": true,
+      "msg": "graveyard: scene paths stay inside the pair folder"
+    },
+    {
+      "ok": true,
+      "msg": "graveyard: Godot .import sidecars present"
+    },
+    {
+      "ok": true,
+      "msg": "graveyard: Godot .import sidecars present"
+    },
+    {
+      "ok": true,
+      "msg": "graveyard: layer-1 copy exists for graveyard.json"
+    },
+    {
+      "ok": true,
+      "msg": "graveyard: layer-1 copy exists for graveyard.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "graveyard: layer-1 graveyard.tscn identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "graveyard: layer-1 copy exists for graveyard_lod0.glb"
+    },
+    {
+      "ok": true,
+      "msg": "graveyard: layer-1 graveyard_lod0.glb identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "graveyard: layer-1 copy exists for graveyard_lod1.glb"
+    },
+    {
+      "ok": true,
+      "msg": "graveyard: layer-1 graveyard_lod1.glb identical to Godot copy"
+    }
+  ],
+  "stats": {
+    "ruined": {
+      "triangles_lod0": 5992,
+      "triangles_lod1": 546,
+      "budget": 6000,
+      "materials": 1,
+      "roughness": 0.8,
+      "primitives": 1,
+      "nodes": 1,
+      "bounds_min": [
+        -4.99,
+        0,
+        -3.99
+      ],
+      "bounds_max": [
+        4.99,
+        5.171,
+        3.664
+      ],
+      "size": [
+        9.98,
+        5.17,
+        7.65
+      ],
+      "height": 5.17,
+      "colliders": 3,
+      "lod1_begin_distance_m": 45,
+      "glb_lod0_kb": 790.4,
+      "glb_lod1_kb": 36.7
+    }
+  }
+}

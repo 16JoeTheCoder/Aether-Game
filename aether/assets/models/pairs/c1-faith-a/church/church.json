@@ -1,0 +1,672 @@
+{
+  "asset_id": "church",
+  "name": "Church (faith landmark)",
+  "kind": "building",
+  "family": "faith_defence_wave1",
+  "pair": "c1-faith-a",
+  "source_pack": "Medieval Village MegaKit (Quaternius, CC0) + custom vertex-colour geometry",
+  "units": "metres, +Y up, +Z = main entrance side",
+  "pivot": "ground centre of the 6 x 10 m nave wall rectangle (tower sits on the +Z facade)",
+  "door_direction": "+Z",
+  "footprint": {
+    "width": 9.6,
+    "depth": 14.6,
+    "wall_w": 6,
+    "wall_d": 10,
+    "tower": 3.5,
+    "note": "nave wall centre planes 6.0 x 10.0 m; tower 3.5 x 3.5 m centred on the +Z facade, front face z=+6.7; spire overhang ~4.7 m; overall incl. rubble/falls in destroyed state"
+  },
+  "region_tag": "temperate_village",
+  "material": "one shared white PBR vertex-colour material (roughness 0.8, metallic 0)",
+  "door_clearance": {
+    "x_min": -0.56,
+    "x_max": 0.56,
+    "z": 6.7,
+    "height": 2.45,
+    "note": "tower front door opens into the vestibule; tower rear doorway (x -0.56..0.56, z 3.2) leads into the nave; intact colliders leave both walkable"
+  },
+  "triangle_budget_per_state": 30000,
+  "lod1_begin_distance_m": 60,
+  "landmark": "region_landmark",
+  "silhouette": "steeple + tall slate spire + gold cross, tallest asset of the faith set (~22.9 m)",
+  "kit_parts_used": [
+    "Roof_RoundTiles_6x10",
+    "Roof_Front_Brick6",
+    "Wall_Plaster_Straight",
+    "Wall_Plaster_Straight_Base",
+    "Wall_UnevenBrick_Straight",
+    "DoorFrame_Round_WoodDark",
+    "Door_4_Round",
+    "Floor_Brick"
+  ],
+  "states": {
+    "under_construction": {
+      "scene": "res://assets/models/pairs/c1-faith-a/church/church_under_construction.tscn",
+      "glb_lod0": "res://assets/models/pairs/c1-faith-a/church/church_under_construction_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/c1-faith-a/church/church_under_construction_lod1.glb",
+      "lod1_begin_distance_m": 60,
+      "triangles_lod0": 19077,
+      "triangles_lod1": 2672,
+      "budget": 30000,
+      "bounds_min": [
+        -4.411,
+        0,
+        -5.898
+      ],
+      "bounds_max": [
+        4.671,
+        8.738,
+        7.885
+      ],
+      "size": [
+        9.08,
+        8.74,
+        13.78
+      ],
+      "height": 8.74,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            3.4,
+            4.95
+          ],
+          "size": [
+            3.7,
+            6.8,
+            3.7
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            0,
+            3,
+            -5.05
+          ],
+          "size": [
+            6.5,
+            6,
+            0.55
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -3.05,
+            3,
+            -3
+          ],
+          "size": [
+            0.55,
+            6,
+            4.4
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            3.05,
+            3,
+            -3
+          ],
+          "size": [
+            0.55,
+            6,
+            4.4
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            0,
+            2.6,
+            7.42
+          ],
+          "size": [
+            4.5,
+            5.2,
+            1
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -2.4699999999999998,
+            2.6,
+            4.95
+          ],
+          "size": [
+            1,
+            5.2,
+            3.9
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -4.4,
+            0.55,
+            -1.3
+          ],
+          "size": [
+            1.1,
+            1.1,
+            2.4
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            4.1,
+            0.55,
+            2.9
+          ],
+          "size": [
+            1.1,
+            1.1,
+            1.9
+          ]
+        }
+      ]
+    },
+    "intact": {
+      "scene": "res://assets/models/pairs/c1-faith-a/church/church_intact.tscn",
+      "glb_lod0": "res://assets/models/pairs/c1-faith-a/church/church_intact_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/c1-faith-a/church/church_intact_lod1.glb",
+      "lod1_begin_distance_m": 60,
+      "triangles_lod0": 28776,
+      "triangles_lod1": 2445,
+      "budget": 30000,
+      "bounds_min": [
+        -5.14,
+        0,
+        -6.03
+      ],
+      "bounds_max": [
+        4.125,
+        22.562,
+        7.54
+      ],
+      "size": [
+        9.26,
+        22.56,
+        13.57
+      ],
+      "height": 22.56,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            3.05,
+            3,
+            0
+          ],
+          "size": [
+            0.55,
+            6,
+            10.4
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -3.05,
+            3,
+            0
+          ],
+          "size": [
+            0.55,
+            6,
+            10.4
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            0,
+            3,
+            -5.05
+          ],
+          "size": [
+            6.5,
+            6,
+            0.55
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -2.42,
+            3,
+            5.05
+          ],
+          "size": [
+            1.35,
+            6,
+            0.55
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            2.42,
+            3,
+            5.05
+          ],
+          "size": [
+            1.35,
+            6,
+            0.55
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -1.53,
+            4,
+            4.95
+          ],
+          "size": [
+            0.44,
+            8,
+            3.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            1.53,
+            4,
+            4.95
+          ],
+          "size": [
+            0.44,
+            8,
+            3.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -1.19,
+            4,
+            6.48
+          ],
+          "size": [
+            1.12,
+            8,
+            0.44
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            1.19,
+            4,
+            6.48
+          ],
+          "size": [
+            1.12,
+            8,
+            0.44
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -1.17,
+            4,
+            3.4200000000000004
+          ],
+          "size": [
+            1.16,
+            8,
+            0.44
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            1.17,
+            4,
+            3.4200000000000004
+          ],
+          "size": [
+            1.16,
+            8,
+            0.44
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            0,
+            1.5,
+            -4.25
+          ],
+          "size": [
+            1.4,
+            3,
+            0.8
+          ]
+        }
+      ]
+    },
+    "damaged": {
+      "scene": "res://assets/models/pairs/c1-faith-a/church/church_damaged.tscn",
+      "glb_lod0": "res://assets/models/pairs/c1-faith-a/church/church_damaged_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/c1-faith-a/church/church_damaged_lod1.glb",
+      "lod1_begin_distance_m": 60,
+      "triangles_lod0": 29332,
+      "triangles_lod1": 2585,
+      "budget": 30000,
+      "bounds_min": [
+        -4.35,
+        0,
+        -6.03
+      ],
+      "bounds_max": [
+        4.611,
+        22.562,
+        7.595
+      ],
+      "size": [
+        8.96,
+        22.56,
+        13.62
+      ],
+      "height": 22.56,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            3.05,
+            3,
+            0
+          ],
+          "size": [
+            0.55,
+            6,
+            10.4
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -3.05,
+            3,
+            -3.25
+          ],
+          "size": [
+            0.55,
+            6,
+            3.9
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -3.05,
+            3,
+            3.25
+          ],
+          "size": [
+            0.55,
+            6,
+            3.9
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -3.1,
+            0.9,
+            0
+          ],
+          "size": [
+            0.75,
+            1.8,
+            2
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            0,
+            3,
+            -5.05
+          ],
+          "size": [
+            6.5,
+            6,
+            0.55
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -2.42,
+            3,
+            5.05
+          ],
+          "size": [
+            1.35,
+            6,
+            0.55
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            2.42,
+            3,
+            5.05
+          ],
+          "size": [
+            1.35,
+            6,
+            0.55
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -1.53,
+            4,
+            4.95
+          ],
+          "size": [
+            0.44,
+            8,
+            3.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            1.53,
+            4,
+            4.95
+          ],
+          "size": [
+            0.44,
+            8,
+            3.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -1.19,
+            4,
+            6.48
+          ],
+          "size": [
+            1.12,
+            8,
+            0.44
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            1.19,
+            4,
+            6.48
+          ],
+          "size": [
+            1.12,
+            8,
+            0.44
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -1.17,
+            4,
+            3.4200000000000004
+          ],
+          "size": [
+            1.16,
+            8,
+            0.44
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            1.17,
+            4,
+            3.4200000000000004
+          ],
+          "size": [
+            1.16,
+            8,
+            0.44
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            0,
+            1.5,
+            -4.25
+          ],
+          "size": [
+            1.4,
+            3,
+            0.8
+          ]
+        }
+      ]
+    },
+    "destroyed": {
+      "scene": "res://assets/models/pairs/c1-faith-a/church/church_destroyed.tscn",
+      "glb_lod0": "res://assets/models/pairs/c1-faith-a/church/church_destroyed_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/c1-faith-a/church/church_destroyed_lod1.glb",
+      "lod1_begin_distance_m": 60,
+      "triangles_lod0": 16478,
+      "triangles_lod1": 1576,
+      "budget": 30000,
+      "bounds_min": [
+        -4.498,
+        0,
+        -5.307
+      ],
+      "bounds_max": [
+        7.63,
+        6.041,
+        8.397
+      ],
+      "size": [
+        12.13,
+        6.04,
+        13.7
+      ],
+      "height": 6.04,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            2.8,
+            4.95
+          ],
+          "size": [
+            3.8,
+            5.6,
+            3.8
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            3.25,
+            1.35,
+            5.95
+          ],
+          "size": [
+            2.9,
+            2.7,
+            3.1
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            0.1,
+            0.75,
+            -1.1
+          ],
+          "size": [
+            5.2,
+            1.5,
+            6.6
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            0,
+            0.8,
+            -5
+          ],
+          "size": [
+            6.4,
+            1.6,
+            0.7
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -3,
+            0.75,
+            -2.4
+          ],
+          "size": [
+            0.8,
+            1.5,
+            5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -0.75,
+            0.55,
+            7.55
+          ],
+          "size": [
+            1.9,
+            1.1,
+            1.4
+          ]
+        }
+      ]
+    }
+  }
+}

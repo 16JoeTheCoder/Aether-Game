@@ -1,0 +1,89 @@
+{
+  "asset_id": "graveyard",
+  "name": "Walled graveyard (headstones, crosses, dead tree, gate posts)",
+  "kind": "prop",
+  "family": "faith_defence_wave2",
+  "pair": "c1-faith-a",
+  "source_pack": "custom vertex-colour geometry (no MegaKit parts)",
+  "units": "metres, +Y up, +Z = gate side (path)",
+  "pivot": "ground centre of the walled yard (≈10 x 8 m)",
+  "door_direction": "+Z",
+  "facing": "+Z (gate posts + path)",
+  "footprint": {
+    "width": 9.98,
+    "depth": 7.65,
+    "note": "walled yard ~9.9 x 7.9 m; gate posts on +Z, path between them (x -1.2..1.2) clear"
+  },
+  "region_tag": "temperate_village",
+  "material": "one shared white PBR vertex-colour material (roughness 0.8, metallic 0)",
+  "states": {
+    "ruined": {
+      "suffix": "graveyard",
+      "scene": "res://assets/models/pairs/c1-faith-a/graveyard/graveyard.tscn",
+      "glb_lod0": "res://assets/models/pairs/c1-faith-a/graveyard/graveyard_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/c1-faith-a/graveyard/graveyard_lod1.glb",
+      "lod1_begin_distance_m": 45,
+      "triangles_lod0": 5992,
+      "triangles_lod1": 546,
+      "bounds_min": [
+        -4.99,
+        0,
+        -3.99
+      ],
+      "bounds_max": [
+        4.99,
+        5.171,
+        3.664
+      ],
+      "size": [
+        9.98,
+        5.17,
+        7.65
+      ],
+      "height": 5.17,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            0.42,
+            -3.7
+          ],
+          "size": [
+            9.9,
+            0.84,
+            0.52
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -4.7,
+            0.42,
+            -0.3
+          ],
+          "size": [
+            0.52,
+            0.84,
+            7
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            4.7,
+            0.42,
+            -0.3
+          ],
+          "size": [
+            0.52,
+            0.84,
+            7
+          ]
+        }
+      ]
+    }
+  },
+  "budget_tris_lod0": 6000,
+  "notes": "Static prop set: 13 varied markers (round/pointed headstones, stone crosses incl. celtic ring, iron cross, obelisk, broken stub; several leaning/nibbled), low stone boundary wall on 4 sides, 2 gate posts + iron gate leaf ajar + lantern, dead tree, 4 grave mounds, ledger tomb slab, stone urn on pedestal, 12 grass tufts. 3 colliders (boundary walls), paths clear."
+}

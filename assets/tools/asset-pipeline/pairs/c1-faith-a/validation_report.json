@@ -1,0 +1,3297 @@
+{
+  "generated_by": "validate_faith.mjs",
+  "pair": "c1-faith-a",
+  "checks": [
+    {
+      "ok": true,
+      "msg": "church: metadata id/kind"
+    },
+    {
+      "ok": true,
+      "msg": "church: door_direction +Z"
+    },
+    {
+      "ok": true,
+      "msg": "church: region_tag temperate_village"
+    },
+    {
+      "ok": true,
+      "msg": "church: pivot documented"
+    },
+    {
+      "ok": true,
+      "msg": "church: footprint 9.6 x 14.6"
+    },
+    {
+      "ok": true,
+      "msg": "church: door_clearance {\"x_min\":-0.56,\"x_max\":0.56,\"z\":6.7,\"height\":2.45,\"note\":\"tower front door opens into the vestibule; tower rear doorway (x -0.56..0.56, z 3.2) leads into the nave; intact colliders leave both walkable\"}"
+    },
+    {
+      "ok": true,
+      "msg": "church: budget 30000 == 30000"
+    },
+    {
+      "ok": true,
+      "msg": "church_under_construction_lod0: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "church_under_construction_lod1: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "church_under_construction: triangles 19077 <= 30000"
+    },
+    {
+      "ok": true,
+      "msg": "church_under_construction: triangles 19077 >= 4000 (not a placeholder)"
+    },
+    {
+      "ok": true,
+      "msg": "church_under_construction: one shared material (1)"
+    },
+    {
+      "ok": true,
+      "msg": "church_under_construction: one mesh / one primitive / one node (1/1/1)"
+    },
+    {
+      "ok": true,
+      "msg": "church_under_construction: material roughness 0.8 in 0.68..0.85"
+    },
+    {
+      "ok": true,
+      "msg": "church_under_construction: material metallic 0 (stylized matte)"
+    },
+    {
+      "ok": true,
+      "msg": "church_under_construction: texture-free vertex-colour GLB"
+    },
+    {
+      "ok": true,
+      "msg": "church_under_construction: far LOD lighter (2672 < 19077)"
+    },
+    {
+      "ok": true,
+      "msg": "church_under_construction: far LOD cheap enough (2672 <= 35% / 3500)"
+    },
+    {
+      "ok": true,
+      "msg": "church_under_construction: LOD1 one mesh + shared material"
+    },
+    {
+      "ok": true,
+      "msg": "church_under_construction: pivot at ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "church_under_construction: LOD1 grounded like LOD0 (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "church_under_construction: geometry covers the declared 6 x 10 m wall footprint (pivot at its centre)"
+    },
+    {
+      "ok": true,
+      "msg": "church_under_construction: x-centred on pivot (cx 0.13)"
+    },
+    {
+      "ok": true,
+      "msg": "church_under_construction: z-centred on pivot (cz 0.99)"
+    },
+    {
+      "ok": true,
+      "msg": "church_under_construction: metadata triangle counts match GLBs (19077/2672)"
+    },
+    {
+      "ok": true,
+      "msg": "church_under_construction: metadata height 8.74 ~ bounds max y 8.74"
+    },
+    {
+      "ok": true,
+      "msg": "church_under_construction: metadata bounds y match GLB"
+    },
+    {
+      "ok": true,
+      "msg": "church_under_construction: size fits footprint (9.08 x 8.74 x 13.78 m vs 9.6 x 14.6)"
+    },
+    {
+      "ok": true,
+      "msg": "church_under_construction: metadata colliders well formed (8)"
+    },
+    {
+      "ok": true,
+      "msg": "church_under_construction: every collider reaches the ground"
+    },
+    {
+      "ok": true,
+      "msg": "church_under_construction: scene exists res://assets/models/pairs/c1-faith-a/church/church_under_construction.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "church_under_construction: scene instances LOD0 + LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "church_under_construction: scene LOD1 starts at 60 m"
+    },
+    {
+      "ok": true,
+      "msg": "church_under_construction: scene has StaticBody3D + BoxShape3D colliders"
+    },
+    {
+      "ok": true,
+      "msg": "church_under_construction: scene has 8 box colliders (metadata 8)"
+    },
+    {
+      "ok": true,
+      "msg": "church_under_construction: scene paths stay inside the pair folder"
+    },
+    {
+      "ok": true,
+      "msg": "church_intact_lod0: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "church_intact_lod1: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "church_intact: triangles 28776 <= 30000"
+    },
+    {
+      "ok": true,
+      "msg": "church_intact: triangles 28776 >= 4000 (not a placeholder)"
+    },
+    {
+      "ok": true,
+      "msg": "church_intact: one shared material (1)"
+    },
+    {
+      "ok": true,
+      "msg": "church_intact: one mesh / one primitive / one node (1/1/1)"
+    },
+    {
+      "ok": true,
+      "msg": "church_intact: material roughness 0.8 in 0.68..0.85"
+    },
+    {
+      "ok": true,
+      "msg": "church_intact: material metallic 0 (stylized matte)"
+    },
+    {
+      "ok": true,
+      "msg": "church_intact: texture-free vertex-colour GLB"
+    },
+    {
+      "ok": true,
+      "msg": "church_intact: far LOD lighter (2445 < 28776)"
+    },
+    {
+      "ok": true,
+      "msg": "church_intact: far LOD cheap enough (2445 <= 35% / 3500)"
+    },
+    {
+      "ok": true,
+      "msg": "church_intact: LOD1 one mesh + shared material"
+    },
+    {
+      "ok": true,
+      "msg": "church_intact: pivot at ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "church_intact: LOD1 grounded like LOD0 (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "church_intact: geometry covers the declared 6 x 10 m wall footprint (pivot at its centre)"
+    },
+    {
+      "ok": true,
+      "msg": "church_intact: x-centred on pivot (cx -0.51)"
+    },
+    {
+      "ok": true,
+      "msg": "church_intact: z-centred on pivot (cz 0.75)"
+    },
+    {
+      "ok": true,
+      "msg": "church_intact: metadata triangle counts match GLBs (28776/2445)"
+    },
+    {
+      "ok": true,
+      "msg": "church_intact: metadata height 22.56 ~ bounds max y 22.56"
+    },
+    {
+      "ok": true,
+      "msg": "church_intact: metadata bounds y match GLB"
+    },
+    {
+      "ok": true,
+      "msg": "church_intact: size fits footprint (9.26 x 22.56 x 13.57 m vs 9.6 x 14.6)"
+    },
+    {
+      "ok": true,
+      "msg": "church_intact: metadata colliders well formed (12)"
+    },
+    {
+      "ok": true,
+      "msg": "church_intact: every collider reaches the ground"
+    },
+    {
+      "ok": true,
+      "msg": "church_intact: scene exists res://assets/models/pairs/c1-faith-a/church/church_intact.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "church_intact: scene instances LOD0 + LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "church_intact: scene LOD1 starts at 60 m"
+    },
+    {
+      "ok": true,
+      "msg": "church_intact: scene has StaticBody3D + BoxShape3D colliders"
+    },
+    {
+      "ok": true,
+      "msg": "church_intact: scene has 12 box colliders (metadata 12)"
+    },
+    {
+      "ok": true,
+      "msg": "church_intact: scene paths stay inside the pair folder"
+    },
+    {
+      "ok": true,
+      "msg": "church_intact: door opening x -0.56..0.56 at z=6.7 is walkable (no collider overlaps)"
+    },
+    {
+      "ok": true,
+      "msg": "church_damaged_lod0: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "church_damaged_lod1: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "church_damaged: triangles 29332 <= 30000"
+    },
+    {
+      "ok": true,
+      "msg": "church_damaged: triangles 29332 >= 4000 (not a placeholder)"
+    },
+    {
+      "ok": true,
+      "msg": "church_damaged: one shared material (1)"
+    },
+    {
+      "ok": true,
+      "msg": "church_damaged: one mesh / one primitive / one node (1/1/1)"
+    },
+    {
+      "ok": true,
+      "msg": "church_damaged: material roughness 0.8 in 0.68..0.85"
+    },
+    {
+      "ok": true,
+      "msg": "church_damaged: material metallic 0 (stylized matte)"
+    },
+    {
+      "ok": true,
+      "msg": "church_damaged: texture-free vertex-colour GLB"
+    },
+    {
+      "ok": true,
+      "msg": "church_damaged: far LOD lighter (2585 < 29332)"
+    },
+    {
+      "ok": true,
+      "msg": "church_damaged: far LOD cheap enough (2585 <= 35% / 3500)"
+    },
+    {
+      "ok": true,
+      "msg": "church_damaged: LOD1 one mesh + shared material"
+    },
+    {
+      "ok": true,
+      "msg": "church_damaged: pivot at ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "church_damaged: LOD1 grounded like LOD0 (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "church_damaged: geometry covers the declared 6 x 10 m wall footprint (pivot at its centre)"
+    },
+    {
+      "ok": true,
+      "msg": "church_damaged: metadata triangle counts match GLBs (29332/2585)"
+    },
+    {
+      "ok": true,
+      "msg": "church_damaged: metadata height 22.56 ~ bounds max y 22.56"
+    },
+    {
+      "ok": true,
+      "msg": "church_damaged: metadata bounds y match GLB"
+    },
+    {
+      "ok": true,
+      "msg": "church_damaged: metadata colliders well formed (14)"
+    },
+    {
+      "ok": true,
+      "msg": "church_damaged: every collider reaches the ground"
+    },
+    {
+      "ok": true,
+      "msg": "church_damaged: scene exists res://assets/models/pairs/c1-faith-a/church/church_damaged.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "church_damaged: scene instances LOD0 + LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "church_damaged: scene LOD1 starts at 60 m"
+    },
+    {
+      "ok": true,
+      "msg": "church_damaged: scene has StaticBody3D + BoxShape3D colliders"
+    },
+    {
+      "ok": true,
+      "msg": "church_damaged: scene has 14 box colliders (metadata 14)"
+    },
+    {
+      "ok": true,
+      "msg": "church_damaged: scene paths stay inside the pair folder"
+    },
+    {
+      "ok": true,
+      "msg": "church_damaged: door opening x -0.56..0.56 at z=6.7 is walkable (no collider overlaps)"
+    },
+    {
+      "ok": true,
+      "msg": "church_destroyed_lod0: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "church_destroyed_lod1: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "church_destroyed: triangles 16478 <= 30000"
+    },
+    {
+      "ok": true,
+      "msg": "church_destroyed: triangles 16478 >= 4000 (not a placeholder)"
+    },
+    {
+      "ok": true,
+      "msg": "church_destroyed: one shared material (1)"
+    },
+    {
+      "ok": true,
+      "msg": "church_destroyed: one mesh / one primitive / one node (1/1/1)"
+    },
+    {
+      "ok": true,
+      "msg": "church_destroyed: material roughness 0.8 in 0.68..0.85"
+    },
+    {
+      "ok": true,
+      "msg": "church_destroyed: material metallic 0 (stylized matte)"
+    },
+    {
+      "ok": true,
+      "msg": "church_destroyed: texture-free vertex-colour GLB"
+    },
+    {
+      "ok": true,
+      "msg": "church_destroyed: far LOD lighter (1576 < 16478)"
+    },
+    {
+      "ok": true,
+      "msg": "church_destroyed: far LOD cheap enough (1576 <= 35% / 3500)"
+    },
+    {
+      "ok": true,
+      "msg": "church_destroyed: LOD1 one mesh + shared material"
+    },
+    {
+      "ok": true,
+      "msg": "church_destroyed: pivot at ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "church_destroyed: LOD1 grounded like LOD0 (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "church_destroyed: geometry covers the declared 6 x 10 m wall footprint (pivot at its centre)"
+    },
+    {
+      "ok": true,
+      "msg": "church_destroyed: metadata triangle counts match GLBs (16478/1576)"
+    },
+    {
+      "ok": true,
+      "msg": "church_destroyed: metadata height 6.04 ~ bounds max y 6.04"
+    },
+    {
+      "ok": true,
+      "msg": "church_destroyed: metadata bounds y match GLB"
+    },
+    {
+      "ok": true,
+      "msg": "church_destroyed: metadata colliders well formed (6)"
+    },
+    {
+      "ok": true,
+      "msg": "church_destroyed: every collider reaches the ground"
+    },
+    {
+      "ok": true,
+      "msg": "church_destroyed: scene exists res://assets/models/pairs/c1-faith-a/church/church_destroyed.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "church_destroyed: scene instances LOD0 + LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "church_destroyed: scene LOD1 starts at 60 m"
+    },
+    {
+      "ok": true,
+      "msg": "church_destroyed: scene has StaticBody3D + BoxShape3D colliders"
+    },
+    {
+      "ok": true,
+      "msg": "church_destroyed: scene has 6 box colliders (metadata 6)"
+    },
+    {
+      "ok": true,
+      "msg": "church_destroyed: scene paths stay inside the pair folder"
+    },
+    {
+      "ok": true,
+      "msg": "church: intact and under_construction share the pivot (bbox-centre delta 0.68 m <= 0.95)"
+    },
+    {
+      "ok": true,
+      "msg": "church: layer-1 copy exists for church.json"
+    },
+    {
+      "ok": true,
+      "msg": "church: layer-1 copy exists for church_damaged.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "church: layer-1 church_damaged.tscn identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "church: layer-1 copy exists for church_damaged_lod0.glb"
+    },
+    {
+      "ok": true,
+      "msg": "church: layer-1 church_damaged_lod0.glb identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "church: layer-1 copy exists for church_damaged_lod1.glb"
+    },
+    {
+      "ok": true,
+      "msg": "church: layer-1 church_damaged_lod1.glb identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "church: layer-1 copy exists for church_destroyed.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "church: layer-1 church_destroyed.tscn identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "church: layer-1 copy exists for church_destroyed_lod0.glb"
+    },
+    {
+      "ok": true,
+      "msg": "church: layer-1 church_destroyed_lod0.glb identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "church: layer-1 copy exists for church_destroyed_lod1.glb"
+    },
+    {
+      "ok": true,
+      "msg": "church: layer-1 church_destroyed_lod1.glb identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "church: layer-1 copy exists for church_intact.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "church: layer-1 church_intact.tscn identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "church: layer-1 copy exists for church_intact_lod0.glb"
+    },
+    {
+      "ok": true,
+      "msg": "church: layer-1 church_intact_lod0.glb identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "church: layer-1 copy exists for church_intact_lod1.glb"
+    },
+    {
+      "ok": true,
+      "msg": "church: layer-1 church_intact_lod1.glb identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "church: layer-1 copy exists for church_under_construction.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "church: layer-1 church_under_construction.tscn identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "church: layer-1 copy exists for church_under_construction_lod0.glb"
+    },
+    {
+      "ok": true,
+      "msg": "church: layer-1 church_under_construction_lod0.glb identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "church: layer-1 copy exists for church_under_construction_lod1.glb"
+    },
+    {
+      "ok": true,
+      "msg": "church: layer-1 church_under_construction_lod1.glb identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "chapel: metadata id/kind"
+    },
+    {
+      "ok": true,
+      "msg": "chapel: door_direction +Z"
+    },
+    {
+      "ok": true,
+      "msg": "chapel: region_tag temperate_village"
+    },
+    {
+      "ok": true,
+      "msg": "chapel: pivot documented"
+    },
+    {
+      "ok": true,
+      "msg": "chapel: footprint 5.7 x 7.9"
+    },
+    {
+      "ok": true,
+      "msg": "chapel: door_clearance {\"x_min\":-1.68,\"x_max\":-0.32,\"z\":3,\"height\":2.3,\"note\":\"door bay is the left (-X) bay of the +Z gable; kit frame leaves a 1.40 m clear opening (colliders at x <= -1.70 and x >= -0.30)\"}"
+    },
+    {
+      "ok": true,
+      "msg": "chapel: budget 15000 == 15000"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_under_construction_lod0: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "chapel_under_construction_lod1: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "chapel_under_construction: triangles 8434 <= 15000"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_under_construction: triangles 8434 >= 4000 (not a placeholder)"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_under_construction: one shared material (1)"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_under_construction: one mesh / one primitive / one node (1/1/1)"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_under_construction: material roughness 0.8 in 0.68..0.85"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_under_construction: material metallic 0 (stylized matte)"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_under_construction: texture-free vertex-colour GLB"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_under_construction: far LOD lighter (1308 < 8434)"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_under_construction: far LOD cheap enough (1308 <= 35% / 3500)"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_under_construction: LOD1 one mesh + shared material"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_under_construction: pivot at ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_under_construction: LOD1 grounded like LOD0 (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_under_construction: geometry covers the declared 4 x 6 m wall footprint (pivot at its centre)"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_under_construction: x-centred on pivot (cx 0.27)"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_under_construction: z-centred on pivot (cz 0.30)"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_under_construction: metadata triangle counts match GLBs (8434/1308)"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_under_construction: metadata height 7.18 ~ bounds max y 7.18"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_under_construction: metadata bounds y match GLB"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_under_construction: size fits footprint (6.36 x 7.18 x 8.18 m vs 5.7 x 7.9)"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_under_construction: metadata colliders well formed (5)"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_under_construction: every collider reaches the ground"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_under_construction: scene exists res://assets/models/pairs/c1-faith-a/chapel/chapel_under_construction.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_under_construction: scene instances LOD0 + LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_under_construction: scene LOD1 starts at 45 m"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_under_construction: scene has StaticBody3D + BoxShape3D colliders"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_under_construction: scene has 5 box colliders (metadata 5)"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_under_construction: scene paths stay inside the pair folder"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_intact_lod0: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "chapel_intact_lod1: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "chapel_intact: triangles 13937 <= 15000"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_intact: triangles 13937 >= 4000 (not a placeholder)"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_intact: one shared material (1)"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_intact: one mesh / one primitive / one node (1/1/1)"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_intact: material roughness 0.8 in 0.68..0.85"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_intact: material metallic 0 (stylized matte)"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_intact: texture-free vertex-colour GLB"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_intact: far LOD lighter (1073 < 13937)"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_intact: far LOD cheap enough (1073 <= 35% / 3500)"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_intact: LOD1 one mesh + shared material"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_intact: pivot at ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_intact: LOD1 grounded like LOD0 (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_intact: geometry covers the declared 4 x 6 m wall footprint (pivot at its centre)"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_intact: x-centred on pivot (cx -0.31)"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_intact: z-centred on pivot (cz 0.04)"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_intact: metadata triangle counts match GLBs (13937/1073)"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_intact: metadata height 9.73 ~ bounds max y 9.73"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_intact: metadata bounds y match GLB"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_intact: size fits footprint (6.19 x 9.73 x 7.67 m vs 5.7 x 7.9)"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_intact: metadata colliders well formed (6)"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_intact: every collider reaches the ground"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_intact: scene exists res://assets/models/pairs/c1-faith-a/chapel/chapel_intact.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_intact: scene instances LOD0 + LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_intact: scene LOD1 starts at 45 m"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_intact: scene has StaticBody3D + BoxShape3D colliders"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_intact: scene has 6 box colliders (metadata 6)"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_intact: scene paths stay inside the pair folder"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_intact: door opening x -1.68..-0.32 at z=3 is walkable (no collider overlaps)"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_damaged_lod0: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "chapel_damaged_lod1: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "chapel_damaged: triangles 14433 <= 15000"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_damaged: triangles 14433 >= 4000 (not a placeholder)"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_damaged: one shared material (1)"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_damaged: one mesh / one primitive / one node (1/1/1)"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_damaged: material roughness 0.8 in 0.68..0.85"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_damaged: material metallic 0 (stylized matte)"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_damaged: texture-free vertex-colour GLB"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_damaged: far LOD lighter (1189 < 14433)"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_damaged: far LOD cheap enough (1189 <= 35% / 3500)"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_damaged: LOD1 one mesh + shared material"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_damaged: pivot at ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_damaged: LOD1 grounded like LOD0 (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_damaged: geometry covers the declared 4 x 6 m wall footprint (pivot at its centre)"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_damaged: metadata triangle counts match GLBs (14433/1189)"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_damaged: metadata height 9.73 ~ bounds max y 9.73"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_damaged: metadata bounds y match GLB"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_damaged: metadata colliders well formed (8)"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_damaged: every collider reaches the ground"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_damaged: scene exists res://assets/models/pairs/c1-faith-a/chapel/chapel_damaged.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_damaged: scene instances LOD0 + LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_damaged: scene LOD1 starts at 45 m"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_damaged: scene has StaticBody3D + BoxShape3D colliders"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_damaged: scene has 8 box colliders (metadata 8)"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_damaged: scene paths stay inside the pair folder"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_damaged: door opening x -1.68..-0.32 at z=3 is walkable (no collider overlaps)"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_destroyed_lod0: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "chapel_destroyed_lod1: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "chapel_destroyed: triangles 8620 <= 15000"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_destroyed: triangles 8620 >= 4000 (not a placeholder)"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_destroyed: one shared material (1)"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_destroyed: one mesh / one primitive / one node (1/1/1)"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_destroyed: material roughness 0.8 in 0.68..0.85"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_destroyed: material metallic 0 (stylized matte)"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_destroyed: texture-free vertex-colour GLB"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_destroyed: far LOD lighter (876 < 8620)"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_destroyed: far LOD cheap enough (876 <= 35% / 3500)"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_destroyed: LOD1 one mesh + shared material"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_destroyed: pivot at ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_destroyed: LOD1 grounded like LOD0 (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_destroyed: geometry covers the declared 4 x 6 m wall footprint (pivot at its centre)"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_destroyed: metadata triangle counts match GLBs (8620/876)"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_destroyed: metadata height 2.11 ~ bounds max y 2.11"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_destroyed: metadata bounds y match GLB"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_destroyed: metadata colliders well formed (4)"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_destroyed: every collider reaches the ground"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_destroyed: scene exists res://assets/models/pairs/c1-faith-a/chapel/chapel_destroyed.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_destroyed: scene instances LOD0 + LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_destroyed: scene LOD1 starts at 45 m"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_destroyed: scene has StaticBody3D + BoxShape3D colliders"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_destroyed: scene has 4 box colliders (metadata 4)"
+    },
+    {
+      "ok": true,
+      "msg": "chapel_destroyed: scene paths stay inside the pair folder"
+    },
+    {
+      "ok": true,
+      "msg": "chapel: intact and under_construction share the pivot (bbox-centre delta 0.63 m <= 0.95)"
+    },
+    {
+      "ok": true,
+      "msg": "chapel: layer-1 copy exists for chapel.json"
+    },
+    {
+      "ok": true,
+      "msg": "chapel: layer-1 copy exists for chapel_damaged.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "chapel: layer-1 chapel_damaged.tscn identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "chapel: layer-1 copy exists for chapel_damaged_lod0.glb"
+    },
+    {
+      "ok": true,
+      "msg": "chapel: layer-1 chapel_damaged_lod0.glb identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "chapel: layer-1 copy exists for chapel_damaged_lod1.glb"
+    },
+    {
+      "ok": true,
+      "msg": "chapel: layer-1 chapel_damaged_lod1.glb identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "chapel: layer-1 copy exists for chapel_destroyed.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "chapel: layer-1 chapel_destroyed.tscn identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "chapel: layer-1 copy exists for chapel_destroyed_lod0.glb"
+    },
+    {
+      "ok": true,
+      "msg": "chapel: layer-1 chapel_destroyed_lod0.glb identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "chapel: layer-1 copy exists for chapel_destroyed_lod1.glb"
+    },
+    {
+      "ok": true,
+      "msg": "chapel: layer-1 chapel_destroyed_lod1.glb identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "chapel: layer-1 copy exists for chapel_intact.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "chapel: layer-1 chapel_intact.tscn identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "chapel: layer-1 copy exists for chapel_intact_lod0.glb"
+    },
+    {
+      "ok": true,
+      "msg": "chapel: layer-1 chapel_intact_lod0.glb identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "chapel: layer-1 copy exists for chapel_intact_lod1.glb"
+    },
+    {
+      "ok": true,
+      "msg": "chapel: layer-1 chapel_intact_lod1.glb identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "chapel: layer-1 copy exists for chapel_under_construction.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "chapel: layer-1 chapel_under_construction.tscn identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "chapel: layer-1 copy exists for chapel_under_construction_lod0.glb"
+    },
+    {
+      "ok": true,
+      "msg": "chapel: layer-1 chapel_under_construction_lod0.glb identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "chapel: layer-1 copy exists for chapel_under_construction_lod1.glb"
+    },
+    {
+      "ok": true,
+      "msg": "chapel: layer-1 chapel_under_construction_lod1.glb identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower: metadata id/kind"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower: door_direction +Z"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower: region_tag temperate_village"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower: pivot documented"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower: footprint 4.1 x 4.1"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower: door_clearance {\"x_min\":-0.6,\"x_max\":0.6,\"z\":1.5,\"height\":2.4,\"note\":\"single doorway on +Z, clear opening 1.20 m wide between colliders (x <= -0.62 / x >= 0.62); vestibule inside is walkable\"}"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower: budget 15000 == 15000"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_under_construction_lod0: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_under_construction_lod1: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_under_construction: triangles 11494 <= 15000"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_under_construction: triangles 11494 >= 4000 (not a placeholder)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_under_construction: one shared material (1)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_under_construction: one mesh / one primitive / one node (1/1/1)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_under_construction: material roughness 0.8 in 0.68..0.85"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_under_construction: material metallic 0 (stylized matte)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_under_construction: texture-free vertex-colour GLB"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_under_construction: far LOD lighter (1260 < 11494)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_under_construction: far LOD cheap enough (1260 <= 35% / 3500)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_under_construction: LOD1 one mesh + shared material"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_under_construction: pivot at ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_under_construction: LOD1 grounded like LOD0 (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_under_construction: geometry covers the declared 3 x 3 m wall footprint (pivot at its centre)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_under_construction: x-centred on pivot (cx 0.05)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_under_construction: z-centred on pivot (cz -0.32)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_under_construction: metadata triangle counts match GLBs (11494/1260)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_under_construction: metadata height 8.06 ~ bounds max y 8.06"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_under_construction: metadata bounds y match GLB"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_under_construction: size fits footprint (6.52 x 8.06 x 6.60 m vs 4.1 x 4.1)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_under_construction: metadata colliders well formed (5)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_under_construction: every collider reaches the ground"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_under_construction: scene exists res://assets/models/pairs/c1-faith-a/bell_tower/bell_tower_under_construction.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_under_construction: scene instances LOD0 + LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_under_construction: scene LOD1 starts at 55 m"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_under_construction: scene has StaticBody3D + BoxShape3D colliders"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_under_construction: scene has 5 box colliders (metadata 5)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_under_construction: scene paths stay inside the pair folder"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_intact_lod0: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_intact_lod1: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_intact: triangles 14538 <= 15000"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_intact: triangles 14538 >= 4000 (not a placeholder)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_intact: one shared material (1)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_intact: one mesh / one primitive / one node (1/1/1)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_intact: material roughness 0.8 in 0.68..0.85"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_intact: material metallic 0 (stylized matte)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_intact: texture-free vertex-colour GLB"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_intact: far LOD lighter (1288 < 14538)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_intact: far LOD cheap enough (1288 <= 35% / 3500)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_intact: LOD1 one mesh + shared material"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_intact: pivot at ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_intact: LOD1 grounded like LOD0 (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_intact: geometry covers the declared 3 x 3 m wall footprint (pivot at its centre)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_intact: x-centred on pivot (cx 0.00)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_intact: z-centred on pivot (cz 0.00)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_intact: metadata triangle counts match GLBs (14538/1288)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_intact: metadata height 21.91 ~ bounds max y 21.91"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_intact: metadata bounds y match GLB"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_intact: size fits footprint (5.43 x 21.91 x 5.43 m vs 4.1 x 4.1)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_intact: metadata colliders well formed (5)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_intact: every collider reaches the ground"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_intact: scene exists res://assets/models/pairs/c1-faith-a/bell_tower/bell_tower_intact.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_intact: scene instances LOD0 + LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_intact: scene LOD1 starts at 55 m"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_intact: scene has StaticBody3D + BoxShape3D colliders"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_intact: scene has 5 box colliders (metadata 5)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_intact: scene paths stay inside the pair folder"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_intact: door opening x -0.6..0.6 at z=1.5 is walkable (no collider overlaps)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_damaged_lod0: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_damaged_lod1: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_damaged: triangles 14038 <= 15000"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_damaged: triangles 14038 >= 4000 (not a placeholder)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_damaged: one shared material (1)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_damaged: one mesh / one primitive / one node (1/1/1)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_damaged: material roughness 0.8 in 0.68..0.85"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_damaged: material metallic 0 (stylized matte)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_damaged: texture-free vertex-colour GLB"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_damaged: far LOD lighter (1328 < 14038)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_damaged: far LOD cheap enough (1328 <= 35% / 3500)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_damaged: LOD1 one mesh + shared material"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_damaged: pivot at ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_damaged: LOD1 grounded like LOD0 (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_damaged: geometry covers the declared 3 x 3 m wall footprint (pivot at its centre)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_damaged: metadata triangle counts match GLBs (14038/1328)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_damaged: metadata height 21.91 ~ bounds max y 21.91"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_damaged: metadata bounds y match GLB"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_damaged: metadata colliders well formed (7)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_damaged: every collider reaches the ground"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_damaged: scene exists res://assets/models/pairs/c1-faith-a/bell_tower/bell_tower_damaged.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_damaged: scene instances LOD0 + LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_damaged: scene LOD1 starts at 55 m"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_damaged: scene has StaticBody3D + BoxShape3D colliders"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_damaged: scene has 7 box colliders (metadata 7)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_damaged: scene paths stay inside the pair folder"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_damaged: door opening x -0.6..0.6 at z=1.5 is walkable (no collider overlaps)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_destroyed_lod0: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_destroyed_lod1: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_destroyed: triangles 8920 <= 15000"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_destroyed: triangles 8920 >= 4000 (not a placeholder)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_destroyed: one shared material (1)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_destroyed: one mesh / one primitive / one node (1/1/1)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_destroyed: material roughness 0.8 in 0.68..0.85"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_destroyed: material metallic 0 (stylized matte)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_destroyed: texture-free vertex-colour GLB"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_destroyed: far LOD lighter (972 < 8920)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_destroyed: far LOD cheap enough (972 <= 35% / 3500)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_destroyed: LOD1 one mesh + shared material"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_destroyed: pivot at ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_destroyed: LOD1 grounded like LOD0 (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_destroyed: geometry covers the declared 3 x 3 m wall footprint (pivot at its centre)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_destroyed: metadata triangle counts match GLBs (8920/972)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_destroyed: metadata height 5.24 ~ bounds max y 5.24"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_destroyed: metadata bounds y match GLB"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_destroyed: metadata colliders well formed (4)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_destroyed: every collider reaches the ground"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_destroyed: scene exists res://assets/models/pairs/c1-faith-a/bell_tower/bell_tower_destroyed.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_destroyed: scene instances LOD0 + LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_destroyed: scene LOD1 starts at 55 m"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_destroyed: scene has StaticBody3D + BoxShape3D colliders"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_destroyed: scene has 4 box colliders (metadata 4)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_destroyed: scene paths stay inside the pair folder"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower: intact and under_construction share the pivot (bbox-centre delta 0.32 m <= 0.95)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower: layer-1 copy exists for bell_tower.json"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower: layer-1 copy exists for bell_tower_damaged.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower: layer-1 bell_tower_damaged.tscn identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower: layer-1 copy exists for bell_tower_damaged_lod0.glb"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower: layer-1 bell_tower_damaged_lod0.glb identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower: layer-1 copy exists for bell_tower_damaged_lod1.glb"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower: layer-1 bell_tower_damaged_lod1.glb identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower: layer-1 copy exists for bell_tower_destroyed.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower: layer-1 bell_tower_destroyed.tscn identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower: layer-1 copy exists for bell_tower_destroyed_lod0.glb"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower: layer-1 bell_tower_destroyed_lod0.glb identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower: layer-1 copy exists for bell_tower_destroyed_lod1.glb"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower: layer-1 bell_tower_destroyed_lod1.glb identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower: layer-1 copy exists for bell_tower_intact.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower: layer-1 bell_tower_intact.tscn identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower: layer-1 copy exists for bell_tower_intact_lod0.glb"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower: layer-1 bell_tower_intact_lod0.glb identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower: layer-1 copy exists for bell_tower_intact_lod1.glb"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower: layer-1 bell_tower_intact_lod1.glb identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower: layer-1 copy exists for bell_tower_under_construction.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower: layer-1 bell_tower_under_construction.tscn identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower: layer-1 copy exists for bell_tower_under_construction_lod0.glb"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower: layer-1 bell_tower_under_construction_lod0.glb identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower: layer-1 copy exists for bell_tower_under_construction_lod1.glb"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower: layer-1 bell_tower_under_construction_lod1.glb identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "hierarchy: intact heights church 22.56 > bell_tower 21.91 > chapel 9.73"
+    },
+    {
+      "ok": true,
+      "msg": "hierarchy: landmark heights (church >= 18 m, bell tower >= 15 m, chapel <= 10 m)"
+    },
+    {
+      "ok": true,
+      "msg": "hierarchy: church is the largest footprint (9.26 x 13.57 vs chapel 6.19 x 7.67, tower 5.43 x 5.43)"
+    },
+    {
+      "ok": true,
+      "msg": "hierarchy: bell tower is tall and narrow (21.91 m tall / 5.43 m wide)"
+    },
+    {
+      "ok": true,
+      "msg": "hierarchy: chapel is small (9.73 m < half the church)"
+    },
+    {
+      "ok": true,
+      "msg": "crypt: metadata id/kind"
+    },
+    {
+      "ok": true,
+      "msg": "crypt: door_direction +Z"
+    },
+    {
+      "ok": true,
+      "msg": "crypt: region_tag temperate_village"
+    },
+    {
+      "ok": true,
+      "msg": "crypt: pivot documented"
+    },
+    {
+      "ok": true,
+      "msg": "crypt: footprint ~6 x 7 m (6.15 x 7.55)"
+    },
+    {
+      "ok": true,
+      "msg": "crypt: door_clearance {\"x_min\":-0.75,\"x_max\":0.75,\"z\":2.8,\"height\":2.2,\"note\":\"arched doorway on +Z; 1.50 m clear between jambs, clear height 2.60 m at the arch apex (2.18 m at spring), iron gate leaves are swung open inward; threshold walkable\"}"
+    },
+    {
+      "ok": true,
+      "msg": "crypt: budget 15000 == 15000"
+    },
+    {
+      "ok": true,
+      "msg": "crypt: 4 states present"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_under_construction_lod0: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "crypt_under_construction_lod1: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "crypt_under_construction: triangles 8928 <= 15000"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_under_construction: triangles 8928 >= 4000 (not a placeholder)"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_under_construction: one shared material (1)"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_under_construction: one mesh / one primitive / one node"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_under_construction: material roughness 0.8 in 0.68..0.85"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_under_construction: material metallic 0"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_under_construction: texture-free vertex-colour GLB"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_under_construction: far LOD lighter (1176 < 8928)"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_under_construction: far LOD cheap enough (1176 <= 35% / 3500)"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_under_construction: LOD1 one mesh + shared material"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_under_construction: pivot at ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_under_construction: LOD1 grounded like LOD0 (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_under_construction: geometry covers the declared 5.2 x 5.6 m wall footprint"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_under_construction: x-centred on pivot (cx 0.36)"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_under_construction: z-centred on pivot (cz 0.45)"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_under_construction: metadata triangle counts match GLBs (8928/1176)"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_under_construction: metadata height 5.17 ~ bounds max y 5.17"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_under_construction: metadata bounds y match GLB"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_under_construction: metadata colliders well formed (5)"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_under_construction: every collider reaches the ground"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_under_construction: scene exists res://assets/models/pairs/c1-faith-a/crypt/crypt_under_construction.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_under_construction: scene instances LOD0 + LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_under_construction: scene LOD1 starts at 45 m"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_under_construction: scene has StaticBody3D + BoxShape3D colliders"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_under_construction: scene has 5 box colliders (metadata 5)"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_under_construction: scene paths stay inside the pair folder"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_intact_lod0: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "crypt_intact_lod1: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "crypt_intact: triangles 13046 <= 15000"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_intact: triangles 13046 >= 4000 (not a placeholder)"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_intact: one shared material (1)"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_intact: one mesh / one primitive / one node"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_intact: material roughness 0.8 in 0.68..0.85"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_intact: material metallic 0"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_intact: texture-free vertex-colour GLB"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_intact: far LOD lighter (1170 < 13046)"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_intact: far LOD cheap enough (1170 <= 35% / 3500)"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_intact: LOD1 one mesh + shared material"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_intact: pivot at ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_intact: LOD1 grounded like LOD0 (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_intact: geometry covers the declared 5.2 x 5.6 m wall footprint"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_intact: x-centred on pivot (cx 0.00)"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_intact: z-centred on pivot (cz 0.50)"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_intact: metadata triangle counts match GLBs (13046/1170)"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_intact: metadata height 5.97 ~ bounds max y 5.97"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_intact: metadata bounds y match GLB"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_intact: crypt height 5.97 m in 5..6.5 m"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_intact: intact size fits footprint (6.14 x 5.97 x 7.55 m)"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_intact: metadata colliders well formed (6)"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_intact: every collider reaches the ground"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_intact: scene exists res://assets/models/pairs/c1-faith-a/crypt/crypt_intact.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_intact: scene instances LOD0 + LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_intact: scene LOD1 starts at 45 m"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_intact: scene has StaticBody3D + BoxShape3D colliders"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_intact: scene has 6 box colliders (metadata 6)"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_intact: scene paths stay inside the pair folder"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_intact: door opening x -0.75..0.75 at z=2.8 is walkable (no collider overlaps)"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_damaged_lod0: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "crypt_damaged_lod1: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "crypt_damaged: triangles 14010 <= 15000"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_damaged: triangles 14010 >= 4000 (not a placeholder)"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_damaged: one shared material (1)"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_damaged: one mesh / one primitive / one node"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_damaged: material roughness 0.8 in 0.68..0.85"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_damaged: material metallic 0"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_damaged: texture-free vertex-colour GLB"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_damaged: far LOD lighter (1382 < 14010)"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_damaged: far LOD cheap enough (1382 <= 35% / 3500)"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_damaged: LOD1 one mesh + shared material"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_damaged: pivot at ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_damaged: LOD1 grounded like LOD0 (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_damaged: geometry covers the declared 5.2 x 5.6 m wall footprint"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_damaged: metadata triangle counts match GLBs (14010/1382)"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_damaged: metadata height 5.97 ~ bounds max y 5.97"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_damaged: metadata bounds y match GLB"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_damaged: metadata colliders well formed (6)"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_damaged: every collider reaches the ground"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_damaged: scene exists res://assets/models/pairs/c1-faith-a/crypt/crypt_damaged.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_damaged: scene instances LOD0 + LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_damaged: scene LOD1 starts at 45 m"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_damaged: scene has StaticBody3D + BoxShape3D colliders"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_damaged: scene has 6 box colliders (metadata 6)"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_damaged: scene paths stay inside the pair folder"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_damaged: door opening x -0.75..0.75 at z=2.8 is walkable (no collider overlaps)"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_destroyed_lod0: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "crypt_destroyed_lod1: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "crypt_destroyed: triangles 12132 <= 15000"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_destroyed: triangles 12132 >= 4000 (not a placeholder)"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_destroyed: one shared material (1)"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_destroyed: one mesh / one primitive / one node"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_destroyed: material roughness 0.8 in 0.68..0.85"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_destroyed: material metallic 0"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_destroyed: texture-free vertex-colour GLB"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_destroyed: far LOD lighter (336 < 12132)"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_destroyed: far LOD cheap enough (336 <= 35% / 3500)"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_destroyed: LOD1 one mesh + shared material"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_destroyed: pivot at ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_destroyed: LOD1 grounded like LOD0 (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_destroyed: geometry covers the declared 5.2 x 5.6 m wall footprint"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_destroyed: metadata triangle counts match GLBs (12132/336)"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_destroyed: metadata height 3.2 ~ bounds max y 3.20"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_destroyed: metadata bounds y match GLB"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_destroyed: metadata colliders well formed (5)"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_destroyed: every collider reaches the ground"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_destroyed: scene exists res://assets/models/pairs/c1-faith-a/crypt/crypt_destroyed.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_destroyed: scene instances LOD0 + LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_destroyed: scene LOD1 starts at 45 m"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_destroyed: scene has StaticBody3D + BoxShape3D colliders"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_destroyed: scene has 5 box colliders (metadata 5)"
+    },
+    {
+      "ok": true,
+      "msg": "crypt_destroyed: scene paths stay inside the pair folder"
+    },
+    {
+      "ok": true,
+      "msg": "crypt: intact and under_construction share the pivot (bbox-centre delta 0.36 m <= 0.95)"
+    },
+    {
+      "ok": true,
+      "msg": "crypt: destroyed height (3.2 m) collapses below 65% of intact (5.97 m)"
+    },
+    {
+      "ok": true,
+      "msg": "crypt: layer-1 copy exists for crypt.json"
+    },
+    {
+      "ok": true,
+      "msg": "crypt: layer-1 copy exists for crypt_damaged.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "crypt: layer-1 crypt_damaged.tscn identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "crypt: layer-1 copy exists for crypt_damaged_lod0.glb"
+    },
+    {
+      "ok": true,
+      "msg": "crypt: layer-1 crypt_damaged_lod0.glb identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "crypt: layer-1 copy exists for crypt_damaged_lod1.glb"
+    },
+    {
+      "ok": true,
+      "msg": "crypt: layer-1 crypt_damaged_lod1.glb identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "crypt: layer-1 copy exists for crypt_destroyed.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "crypt: layer-1 crypt_destroyed.tscn identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "crypt: layer-1 copy exists for crypt_destroyed_lod0.glb"
+    },
+    {
+      "ok": true,
+      "msg": "crypt: layer-1 crypt_destroyed_lod0.glb identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "crypt: layer-1 copy exists for crypt_destroyed_lod1.glb"
+    },
+    {
+      "ok": true,
+      "msg": "crypt: layer-1 crypt_destroyed_lod1.glb identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "crypt: layer-1 copy exists for crypt_intact.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "crypt: layer-1 crypt_intact.tscn identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "crypt: layer-1 copy exists for crypt_intact_lod0.glb"
+    },
+    {
+      "ok": true,
+      "msg": "crypt: layer-1 crypt_intact_lod0.glb identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "crypt: layer-1 copy exists for crypt_intact_lod1.glb"
+    },
+    {
+      "ok": true,
+      "msg": "crypt: layer-1 crypt_intact_lod1.glb identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "crypt: layer-1 copy exists for crypt_under_construction.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "crypt: layer-1 crypt_under_construction.tscn identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "crypt: layer-1 copy exists for crypt_under_construction_lod0.glb"
+    },
+    {
+      "ok": true,
+      "msg": "crypt: layer-1 crypt_under_construction_lod0.glb identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "crypt: layer-1 copy exists for crypt_under_construction_lod1.glb"
+    },
+    {
+      "ok": true,
+      "msg": "crypt: layer-1 crypt_under_construction_lod1.glb identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "graveyard: metadata id/kind (prop)"
+    },
+    {
+      "ok": true,
+      "msg": "graveyard: region_tag temperate_village"
+    },
+    {
+      "ok": true,
+      "msg": "graveyard: pivot documented"
+    },
+    {
+      "ok": true,
+      "msg": "graveyard: footprint 9.98 x 7.65"
+    },
+    {
+      "ok": true,
+      "msg": "graveyard: budget_tris_lod0 6000 == 6000"
+    },
+    {
+      "ok": true,
+      "msg": "graveyard: single state 'ruined' present"
+    },
+    {
+      "ok": true,
+      "msg": "graveyard: scene file exists (graveyard.tscn or graveyard_ruined.tscn)"
+    },
+    {
+      "ok": true,
+      "msg": "graveyard_lod0: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "graveyard_lod1: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "graveyard: triangles 5992 <= 6000"
+    },
+    {
+      "ok": true,
+      "msg": "graveyard: triangles 5992 >= 2500 (not a placeholder)"
+    },
+    {
+      "ok": true,
+      "msg": "graveyard: one shared material (1)"
+    },
+    {
+      "ok": true,
+      "msg": "graveyard: one mesh / one primitive / one node"
+    },
+    {
+      "ok": true,
+      "msg": "graveyard: material roughness 0.8 in 0.68..0.85"
+    },
+    {
+      "ok": true,
+      "msg": "graveyard: material metallic 0"
+    },
+    {
+      "ok": true,
+      "msg": "graveyard: texture-free vertex-colour GLB"
+    },
+    {
+      "ok": true,
+      "msg": "graveyard: far LOD lighter (546 < 5992)"
+    },
+    {
+      "ok": true,
+      "msg": "graveyard: far LOD cheap enough (546 <= 35% / 1500)"
+    },
+    {
+      "ok": true,
+      "msg": "graveyard: LOD1 one mesh + shared material"
+    },
+    {
+      "ok": true,
+      "msg": "graveyard: pivot at ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "graveyard: LOD1 grounded like LOD0 (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "graveyard: pivot at footprint centre (cx 0.00, cz -0.16 <= 0.5)"
+    },
+    {
+      "ok": true,
+      "msg": "graveyard: footprint 9.98 x 7.65 m ~ 9-11 x 7-9"
+    },
+    {
+      "ok": true,
+      "msg": "graveyard: height 5.17 m in 4..6"
+    },
+    {
+      "ok": true,
+      "msg": "graveyard: metadata triangle counts match GLBs (5992/546)"
+    },
+    {
+      "ok": true,
+      "msg": "graveyard: metadata height 5.17 ~ bounds max y 5.17"
+    },
+    {
+      "ok": true,
+      "msg": "graveyard: metadata bounds x/z match GLB"
+    },
+    {
+      "ok": true,
+      "msg": "graveyard: 3 box colliders in 1..3"
+    },
+    {
+      "ok": true,
+      "msg": "graveyard: every collider reaches the ground"
+    },
+    {
+      "ok": true,
+      "msg": "graveyard: path corridor x -1.2..1.2, z 2.6..4 is clear of colliders"
+    },
+    {
+      "ok": true,
+      "msg": "graveyard: scene exists res://assets/models/pairs/c1-faith-a/graveyard/graveyard.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "graveyard: scene instances LOD0 + LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "graveyard: scene LOD1 starts at 45 m"
+    },
+    {
+      "ok": true,
+      "msg": "graveyard: scene has StaticBody3D + BoxShape3D colliders"
+    },
+    {
+      "ok": true,
+      "msg": "graveyard: scene has 3 box colliders (metadata 3)"
+    },
+    {
+      "ok": true,
+      "msg": "graveyard: scene paths stay inside the pair folder"
+    },
+    {
+      "ok": true,
+      "msg": "graveyard: Godot .import sidecars present"
+    },
+    {
+      "ok": true,
+      "msg": "graveyard: Godot .import sidecars present"
+    },
+    {
+      "ok": true,
+      "msg": "graveyard: layer-1 copy exists for graveyard.json"
+    },
+    {
+      "ok": true,
+      "msg": "graveyard: layer-1 copy exists for graveyard.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "graveyard: layer-1 graveyard.tscn identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "graveyard: layer-1 copy exists for graveyard_lod0.glb"
+    },
+    {
+      "ok": true,
+      "msg": "graveyard: layer-1 graveyard_lod0.glb identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "graveyard: layer-1 copy exists for graveyard_lod1.glb"
+    },
+    {
+      "ok": true,
+      "msg": "graveyard: layer-1 graveyard_lod1.glb identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "ruined_castle: metadata id/kind (landmark)"
+    },
+    {
+      "ok": true,
+      "msg": "ruined_castle: region_tag temperate_village"
+    },
+    {
+      "ok": true,
+      "msg": "ruined_castle: pivot documented"
+    },
+    {
+      "ok": true,
+      "msg": "ruined_castle: footprint 19.78 x 21.31"
+    },
+    {
+      "ok": true,
+      "msg": "ruined_castle: budget_tris_lod0 30000 == 30000"
+    },
+    {
+      "ok": true,
+      "msg": "ruined_castle: single state 'ruined' present"
+    },
+    {
+      "ok": true,
+      "msg": "ruined_castle: scene file exists (ruined_castle.tscn or ruined_castle_ruined.tscn)"
+    },
+    {
+      "ok": true,
+      "msg": "ruined_castle_lod0: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "ruined_castle_lod1: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "ruined_castle: triangles 29722 <= 30000"
+    },
+    {
+      "ok": true,
+      "msg": "ruined_castle: triangles 29722 >= 12000 (not a placeholder)"
+    },
+    {
+      "ok": true,
+      "msg": "ruined_castle: one shared material (1)"
+    },
+    {
+      "ok": true,
+      "msg": "ruined_castle: one mesh / one primitive / one node"
+    },
+    {
+      "ok": true,
+      "msg": "ruined_castle: material roughness 0.8 in 0.68..0.85"
+    },
+    {
+      "ok": true,
+      "msg": "ruined_castle: material metallic 0"
+    },
+    {
+      "ok": true,
+      "msg": "ruined_castle: texture-free vertex-colour GLB"
+    },
+    {
+      "ok": true,
+      "msg": "ruined_castle: far LOD lighter (396 < 29722)"
+    },
+    {
+      "ok": true,
+      "msg": "ruined_castle: far LOD cheap enough (396 <= 35% / 6000)"
+    },
+    {
+      "ok": true,
+      "msg": "ruined_castle: LOD1 one mesh + shared material"
+    },
+    {
+      "ok": true,
+      "msg": "ruined_castle: pivot at ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "ruined_castle: LOD1 grounded like LOD0 (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "ruined_castle: pivot at footprint centre (cx -0.00, cz 0.76 <= 1.6)"
+    },
+    {
+      "ok": true,
+      "msg": "ruined_castle: footprint 19.78 x 21.31 m ~ 17-24 x 17-24"
+    },
+    {
+      "ok": true,
+      "msg": "ruined_castle: height 12.30 m in 8..18"
+    },
+    {
+      "ok": true,
+      "msg": "ruined_castle: metadata triangle counts match GLBs (29722/396)"
+    },
+    {
+      "ok": true,
+      "msg": "ruined_castle: metadata height 12.3 ~ bounds max y 12.30"
+    },
+    {
+      "ok": true,
+      "msg": "ruined_castle: metadata bounds x/z match GLB"
+    },
+    {
+      "ok": true,
+      "msg": "ruined_castle: 8 box colliders in 4..8"
+    },
+    {
+      "ok": true,
+      "msg": "ruined_castle: every collider reaches the ground"
+    },
+    {
+      "ok": true,
+      "msg": "ruined_castle: scene exists res://assets/models/pairs/c1-faith-a/ruined_castle/ruined_castle_ruined.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "ruined_castle: scene instances LOD0 + LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "ruined_castle: scene LOD1 starts at 60 m"
+    },
+    {
+      "ok": true,
+      "msg": "ruined_castle: scene has StaticBody3D + BoxShape3D colliders"
+    },
+    {
+      "ok": true,
+      "msg": "ruined_castle: scene has 8 box colliders (metadata 8)"
+    },
+    {
+      "ok": true,
+      "msg": "ruined_castle: scene paths stay inside the pair folder"
+    },
+    {
+      "ok": true,
+      "msg": "ruined_castle: Godot .import sidecars present"
+    },
+    {
+      "ok": true,
+      "msg": "ruined_castle: Godot .import sidecars present"
+    },
+    {
+      "ok": true,
+      "msg": "ruined_castle: layer-1 copy exists for ruined_castle.json"
+    },
+    {
+      "ok": true,
+      "msg": "ruined_castle: layer-1 copy exists for ruined_castle_ruined.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "ruined_castle: layer-1 ruined_castle_ruined.tscn identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "ruined_castle: layer-1 copy exists for ruined_castle_ruined_lod0.glb"
+    },
+    {
+      "ok": true,
+      "msg": "ruined_castle: layer-1 ruined_castle_ruined_lod0.glb identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "ruined_castle: layer-1 copy exists for ruined_castle_ruined_lod1.glb"
+    },
+    {
+      "ok": true,
+      "msg": "ruined_castle: layer-1 ruined_castle_ruined_lod1.glb identical to Godot copy"
+    }
+  ],
+  "stats": {
+    "church": {
+      "states": {
+        "under_construction": {
+          "triangles_lod0": 19077,
+          "triangles_lod1": 2672,
+          "budget": 30000,
+          "materials": 1,
+          "roughness": 0.8,
+          "primitives": 1,
+          "nodes": 1,
+          "bounds_min": [
+            -4.411,
+            0,
+            -5.898
+          ],
+          "bounds_max": [
+            4.671,
+            8.738,
+            7.885
+          ],
+          "size": [
+            9.08,
+            8.74,
+            13.78
+          ],
+          "height": 8.74,
+          "colliders": 8,
+          "lod1_begin_distance_m": 60,
+          "glb_lod0_kb": 2556.6,
+          "glb_lod1_kb": 169.5
+        },
+        "intact": {
+          "triangles_lod0": 28776,
+          "triangles_lod1": 2445,
+          "budget": 30000,
+          "materials": 1,
+          "roughness": 0.8,
+          "primitives": 1,
+          "nodes": 1,
+          "bounds_min": [
+            -5.14,
+            0,
+            -6.03
+          ],
+          "bounds_max": [
+            4.125,
+            22.562,
+            7.54
+          ],
+          "size": [
+            9.26,
+            22.56,
+            13.57
+          ],
+          "height": 22.56,
+          "colliders": 12,
+          "lod1_begin_distance_m": 60,
+          "glb_lod0_kb": 4044.3,
+          "glb_lod1_kb": 148.8
+        },
+        "damaged": {
+          "triangles_lod0": 29332,
+          "triangles_lod1": 2585,
+          "budget": 30000,
+          "materials": 1,
+          "roughness": 0.8,
+          "primitives": 1,
+          "nodes": 1,
+          "bounds_min": [
+            -4.35,
+            0,
+            -6.03
+          ],
+          "bounds_max": [
+            4.611,
+            22.562,
+            7.595
+          ],
+          "size": [
+            8.96,
+            22.56,
+            13.62
+          ],
+          "height": 22.56,
+          "colliders": 14,
+          "lod1_begin_distance_m": 60,
+          "glb_lod0_kb": 4130.7,
+          "glb_lod1_kb": 158.2
+        },
+        "destroyed": {
+          "triangles_lod0": 16478,
+          "triangles_lod1": 1576,
+          "budget": 30000,
+          "materials": 1,
+          "roughness": 0.8,
+          "primitives": 1,
+          "nodes": 1,
+          "bounds_min": [
+            -4.498,
+            0,
+            -5.307
+          ],
+          "bounds_max": [
+            7.63,
+            6.041,
+            8.397
+          ],
+          "size": [
+            12.13,
+            6.04,
+            13.7
+          ],
+          "height": 6.04,
+          "colliders": 6,
+          "lod1_begin_distance_m": 60,
+          "glb_lod0_kb": 2208.6,
+          "glb_lod1_kb": 100.5
+        }
+      },
+      "checks_before": 0,
+      "ok": true,
+      "checks": {
+        "passed": 145,
+        "failed": 0
+      }
+    },
+    "chapel": {
+      "states": {
+        "under_construction": {
+          "triangles_lod0": 8434,
+          "triangles_lod1": 1308,
+          "budget": 15000,
+          "materials": 1,
+          "roughness": 0.8,
+          "primitives": 1,
+          "nodes": 1,
+          "bounds_min": [
+            -2.915,
+            0,
+            -3.786
+          ],
+          "bounds_max": [
+            3.449,
+            7.178,
+            4.389
+          ],
+          "size": [
+            6.36,
+            7.18,
+            8.18
+          ],
+          "height": 7.18,
+          "colliders": 5,
+          "lod1_begin_distance_m": 45,
+          "glb_lod0_kb": 1154.3,
+          "glb_lod1_kb": 80.3
+        },
+        "intact": {
+          "triangles_lod0": 13937,
+          "triangles_lod1": 1073,
+          "budget": 15000,
+          "materials": 1,
+          "roughness": 0.8,
+          "primitives": 1,
+          "nodes": 1,
+          "bounds_min": [
+            -3.41,
+            0,
+            -3.794
+          ],
+          "bounds_max": [
+            2.785,
+            9.73,
+            3.88
+          ],
+          "size": [
+            6.19,
+            9.73,
+            7.67
+          ],
+          "height": 9.73,
+          "colliders": 6,
+          "lod1_begin_distance_m": 45,
+          "glb_lod0_kb": 2052.5,
+          "glb_lod1_kb": 66.3
+        },
+        "damaged": {
+          "triangles_lod0": 14433,
+          "triangles_lod1": 1189,
+          "budget": 15000,
+          "materials": 1,
+          "roughness": 0.8,
+          "primitives": 1,
+          "nodes": 1,
+          "bounds_min": [
+            -2.757,
+            0,
+            -3.794
+          ],
+          "bounds_max": [
+            3.408,
+            9.729,
+            3.87
+          ],
+          "size": [
+            6.16,
+            9.73,
+            7.66
+          ],
+          "height": 9.73,
+          "colliders": 8,
+          "lod1_begin_distance_m": 45,
+          "glb_lod0_kb": 2119.1,
+          "glb_lod1_kb": 74.2
+        },
+        "destroyed": {
+          "triangles_lod0": 8620,
+          "triangles_lod1": 876,
+          "budget": 15000,
+          "materials": 1,
+          "roughness": 0.8,
+          "primitives": 1,
+          "nodes": 1,
+          "bounds_min": [
+            -2.305,
+            0,
+            -3.301
+          ],
+          "bounds_max": [
+            3.105,
+            2.109,
+            4.54
+          ],
+          "size": [
+            5.41,
+            2.11,
+            7.84
+          ],
+          "height": 2.11,
+          "colliders": 4,
+          "lod1_begin_distance_m": 45,
+          "glb_lod0_kb": 1156,
+          "glb_lod1_kb": 55.8
+        }
+      },
+      "checks_before": 145,
+      "ok": true,
+      "checks": {
+        "passed": 145,
+        "failed": 0
+      }
+    },
+    "bell_tower": {
+      "states": {
+        "under_construction": {
+          "triangles_lod0": 11494,
+          "triangles_lod1": 1260,
+          "budget": 15000,
+          "materials": 1,
+          "roughness": 0.8,
+          "primitives": 1,
+          "nodes": 1,
+          "bounds_min": [
+            -3.21,
+            0,
+            -3.622
+          ],
+          "bounds_max": [
+            3.309,
+            8.062,
+            2.98
+          ],
+          "size": [
+            6.52,
+            8.06,
+            6.6
+          ],
+          "height": 8.06,
+          "colliders": 5,
+          "lod1_begin_distance_m": 55,
+          "glb_lod0_kb": 1506.4,
+          "glb_lod1_kb": 77.4
+        },
+        "intact": {
+          "triangles_lod0": 14538,
+          "triangles_lod1": 1288,
+          "budget": 15000,
+          "materials": 1,
+          "roughness": 0.8,
+          "primitives": 1,
+          "nodes": 1,
+          "bounds_min": [
+            -2.715,
+            0,
+            -2.715
+          ],
+          "bounds_max": [
+            2.715,
+            21.912,
+            2.715
+          ],
+          "size": [
+            5.43,
+            21.91,
+            5.43
+          ],
+          "height": 21.91,
+          "colliders": 5,
+          "lod1_begin_distance_m": 55,
+          "glb_lod0_kb": 1888,
+          "glb_lod1_kb": 79.1
+        },
+        "damaged": {
+          "triangles_lod0": 14038,
+          "triangles_lod1": 1328,
+          "budget": 15000,
+          "materials": 1,
+          "roughness": 0.8,
+          "primitives": 1,
+          "nodes": 1,
+          "bounds_min": [
+            -2.715,
+            0,
+            -2.715
+          ],
+          "bounds_max": [
+            3.133,
+            21.912,
+            2.774
+          ],
+          "size": [
+            5.85,
+            21.91,
+            5.49
+          ],
+          "height": 21.91,
+          "colliders": 7,
+          "lod1_begin_distance_m": 55,
+          "glb_lod0_kb": 1838.3,
+          "glb_lod1_kb": 82
+        },
+        "destroyed": {
+          "triangles_lod0": 8920,
+          "triangles_lod1": 972,
+          "budget": 15000,
+          "materials": 1,
+          "roughness": 0.8,
+          "primitives": 1,
+          "nodes": 1,
+          "bounds_min": [
+            -2.811,
+            0,
+            -2.649
+          ],
+          "bounds_max": [
+            6.135,
+            5.242,
+            3.411
+          ],
+          "size": [
+            8.95,
+            5.24,
+            6.06
+          ],
+          "height": 5.24,
+          "colliders": 4,
+          "lod1_begin_distance_m": 55,
+          "glb_lod0_kb": 1194.4,
+          "glb_lod1_kb": 62.3
+        }
+      },
+      "checks_before": 290,
+      "ok": true,
+      "checks": {
+        "passed": 145,
+        "failed": 0
+      }
+    },
+    "crypt": {
+      "states": {
+        "under_construction": {
+          "triangles_lod0": 8928,
+          "triangles_lod1": 1176,
+          "budget": 15000,
+          "materials": 1,
+          "roughness": 0.8,
+          "primitives": 1,
+          "nodes": 1,
+          "bounds_min": [
+            -3.054,
+            0,
+            -3.275
+          ],
+          "bounds_max": [
+            3.765,
+            5.174,
+            4.171
+          ],
+          "size": [
+            6.82,
+            5.17,
+            7.45
+          ],
+          "height": 5.17,
+          "colliders": 5,
+          "lod1_begin_distance_m": 45,
+          "glb_lod0_kb": 1164.9,
+          "glb_lod1_kb": 72.3
+        },
+        "intact": {
+          "triangles_lod0": 13046,
+          "triangles_lod1": 1170,
+          "budget": 15000,
+          "materials": 1,
+          "roughness": 0.8,
+          "primitives": 1,
+          "nodes": 1,
+          "bounds_min": [
+            -3.07,
+            0,
+            -3.27
+          ],
+          "bounds_max": [
+            3.07,
+            5.97,
+            4.28
+          ],
+          "size": [
+            6.14,
+            5.97,
+            7.55
+          ],
+          "height": 5.97,
+          "colliders": 6,
+          "lod1_begin_distance_m": 45,
+          "glb_lod0_kb": 1677,
+          "glb_lod1_kb": 72.4
+        },
+        "damaged": {
+          "triangles_lod0": 14010,
+          "triangles_lod1": 1382,
+          "budget": 15000,
+          "materials": 1,
+          "roughness": 0.8,
+          "primitives": 1,
+          "nodes": 1,
+          "bounds_min": [
+            -3.07,
+            0,
+            -3.27
+          ],
+          "bounds_max": [
+            3.202,
+            5.97,
+            4.802
+          ],
+          "size": [
+            6.27,
+            5.97,
+            8.07
+          ],
+          "height": 5.97,
+          "colliders": 6,
+          "lod1_begin_distance_m": 45,
+          "glb_lod0_kb": 1815.9,
+          "glb_lod1_kb": 86
+        },
+        "destroyed": {
+          "triangles_lod0": 12132,
+          "triangles_lod1": 336,
+          "budget": 15000,
+          "materials": 1,
+          "roughness": 0.8,
+          "primitives": 1,
+          "nodes": 1,
+          "bounds_min": [
+            -2.951,
+            0,
+            -3.149
+          ],
+          "bounds_max": [
+            4.241,
+            3.196,
+            4.944
+          ],
+          "size": [
+            7.19,
+            3.2,
+            8.09
+          ],
+          "height": 3.2,
+          "colliders": 5,
+          "lod1_begin_distance_m": 45,
+          "glb_lod0_kb": 1603.3,
+          "glb_lod1_kb": 21.5
+        }
+      },
+      "ok": true,
+      "checks": {
+        "passed": 147,
+        "failed": 0
+      }
+    },
+    "graveyard": {
+      "states": {
+        "ruined": {
+          "triangles_lod0": 5992,
+          "triangles_lod1": 546,
+          "budget": 6000,
+          "materials": 1,
+          "roughness": 0.8,
+          "primitives": 1,
+          "nodes": 1,
+          "bounds_min": [
+            -4.99,
+            0,
+            -3.99
+          ],
+          "bounds_max": [
+            4.99,
+            5.171,
+            3.664
+          ],
+          "size": [
+            9.98,
+            5.17,
+            7.65
+          ],
+          "height": 5.17,
+          "colliders": 3,
+          "lod1_begin_distance_m": 45,
+          "glb_lod0_kb": 790.4,
+          "glb_lod1_kb": 36.7
+        }
+      },
+      "ok": true,
+      "checks": {
+        "passed": 45,
+        "failed": 0
+      }
+    },
+    "ruined_castle": {
+      "states": {
+        "ruined": {
+          "triangles_lod0": 29722,
+          "triangles_lod1": 396,
+          "budget": 30000,
+          "materials": 1,
+          "roughness": 0.8,
+          "primitives": 1,
+          "nodes": 1,
+          "bounds_min": [
+            -9.895,
+            0,
+            -9.896
+          ],
+          "bounds_max": [
+            9.886,
+            12.298,
+            11.412
+          ],
+          "size": [
+            19.78,
+            12.3,
+            21.31
+          ],
+          "height": 12.3,
+          "colliders": 8,
+          "lod1_begin_distance_m": 60,
+          "glb_lod0_kb": 3847.9,
+          "glb_lod1_kb": 26.4
+        }
+      },
+      "ok": true,
+      "checks": {
+        "passed": 44,
+        "failed": 0
+      }
+    }
+  },
+  "ok": true,
+  "summary": {
+    "total": 676,
+    "passed": 676,
+    "failed": 0
+  }
+}

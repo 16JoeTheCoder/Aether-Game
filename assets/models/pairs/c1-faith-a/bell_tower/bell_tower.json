@@ -1,0 +1,419 @@
+{
+  "asset_id": "bell_tower",
+  "name": "Bell tower (freestanding)",
+  "kind": "building",
+  "family": "faith_defence_wave1",
+  "pair": "c1-faith-a",
+  "source_pack": "Medieval Village MegaKit (Quaternius, CC0) + custom vertex-colour geometry",
+  "units": "metres, +Y up, +Z = main entrance side",
+  "pivot": "ground centre of the 3.0 x 3.0 m shaft",
+  "door_direction": "+Z",
+  "footprint": {
+    "width": 4.1,
+    "depth": 4.1,
+    "wall_w": 3,
+    "wall_d": 3,
+    "note": "masonry shaft 3.0 x 3.0 m; timber fighting gallery and buttresses push the base footprint to ~4.1 m; spire overhang 3.8 m; destroyed debris extends east to x~6.5"
+  },
+  "region_tag": "temperate_village",
+  "material": "one shared white PBR vertex-colour material (roughness 0.8, metallic 0)",
+  "door_clearance": {
+    "x_min": -0.6,
+    "x_max": 0.6,
+    "z": 1.5,
+    "height": 2.4,
+    "note": "single doorway on +Z, clear opening 1.20 m wide between colliders (x <= -0.62 / x >= 0.62); vestibule inside is walkable"
+  },
+  "triangle_budget_per_state": 15000,
+  "lod1_begin_distance_m": 55,
+  "landmark": "defence_landmark",
+  "silhouette": "tall narrow 3 m shaft, timber gallery ring, open belfry, steep slate spire + gold cross (~22.1 m)",
+  "kit_parts_used": [
+    "DoorFrame_Round_WoodDark",
+    "Door_1_Round"
+  ],
+  "note": "Masonry, gallery, belfry and spire are 100% custom vertex-colour geometry; only door frame + iron-strapped door come from the MegaKit.",
+  "states": {
+    "under_construction": {
+      "scene": "res://assets/models/pairs/c1-faith-a/bell_tower/bell_tower_under_construction.tscn",
+      "glb_lod0": "res://assets/models/pairs/c1-faith-a/bell_tower/bell_tower_under_construction_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/c1-faith-a/bell_tower/bell_tower_under_construction_lod1.glb",
+      "lod1_begin_distance_m": 55,
+      "triangles_lod0": 11494,
+      "triangles_lod1": 1260,
+      "budget": 15000,
+      "bounds_min": [
+        -3.21,
+        0,
+        -3.622
+      ],
+      "bounds_max": [
+        3.309,
+        8.062,
+        2.98
+      ],
+      "size": [
+        6.52,
+        8.06,
+        6.6
+      ],
+      "height": 8.06,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            3.4,
+            0
+          ],
+          "size": [
+            3.2,
+            6.8,
+            3.2
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            0,
+            2.6,
+            2.2199999999999998
+          ],
+          "size": [
+            4.3,
+            5.2,
+            0.95
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            2.2199999999999998,
+            2.6,
+            -0.1
+          ],
+          "size": [
+            0.95,
+            5.2,
+            3.7
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -2.85,
+            0.5,
+            -0.9
+          ],
+          "size": [
+            1.1,
+            1,
+            2.4
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            2.6,
+            0.5,
+            -1.5
+          ],
+          "size": [
+            1.2,
+            1,
+            2.4
+          ]
+        }
+      ]
+    },
+    "intact": {
+      "scene": "res://assets/models/pairs/c1-faith-a/bell_tower/bell_tower_intact.tscn",
+      "glb_lod0": "res://assets/models/pairs/c1-faith-a/bell_tower/bell_tower_intact_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/c1-faith-a/bell_tower/bell_tower_intact_lod1.glb",
+      "lod1_begin_distance_m": 55,
+      "triangles_lod0": 14538,
+      "triangles_lod1": 1288,
+      "budget": 15000,
+      "bounds_min": [
+        -2.715,
+        0,
+        -2.715
+      ],
+      "bounds_max": [
+        2.715,
+        21.912,
+        2.715
+      ],
+      "size": [
+        5.43,
+        21.91,
+        5.43
+      ],
+      "height": 21.91,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            -1.29,
+            4,
+            0
+          ],
+          "size": [
+            0.42,
+            8,
+            3.1
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            1.29,
+            4,
+            0
+          ],
+          "size": [
+            0.42,
+            8,
+            3.1
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            0,
+            4,
+            -1.29
+          ],
+          "size": [
+            2.3,
+            8,
+            0.42
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -1.08,
+            4,
+            1.29
+          ],
+          "size": [
+            0.92,
+            8,
+            0.42
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            1.08,
+            4,
+            1.29
+          ],
+          "size": [
+            0.92,
+            8,
+            0.42
+          ]
+        }
+      ]
+    },
+    "damaged": {
+      "scene": "res://assets/models/pairs/c1-faith-a/bell_tower/bell_tower_damaged.tscn",
+      "glb_lod0": "res://assets/models/pairs/c1-faith-a/bell_tower/bell_tower_damaged_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/c1-faith-a/bell_tower/bell_tower_damaged_lod1.glb",
+      "lod1_begin_distance_m": 55,
+      "triangles_lod0": 14038,
+      "triangles_lod1": 1328,
+      "budget": 15000,
+      "bounds_min": [
+        -2.715,
+        0,
+        -2.715
+      ],
+      "bounds_max": [
+        3.133,
+        21.912,
+        2.774
+      ],
+      "size": [
+        5.85,
+        21.91,
+        5.49
+      ],
+      "height": 21.91,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            -1.29,
+            4,
+            0
+          ],
+          "size": [
+            0.42,
+            8,
+            3.1
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            1.29,
+            4,
+            -0.85
+          ],
+          "size": [
+            0.42,
+            8,
+            1.4
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            1.29,
+            4,
+            0.95
+          ],
+          "size": [
+            0.42,
+            8,
+            1.2
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            1.55,
+            0.95,
+            0.05
+          ],
+          "size": [
+            0.55,
+            1.9,
+            1.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            0,
+            4,
+            -1.29
+          ],
+          "size": [
+            2.3,
+            8,
+            0.42
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -1.08,
+            4,
+            1.29
+          ],
+          "size": [
+            0.92,
+            8,
+            0.42
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            1.08,
+            4,
+            1.29
+          ],
+          "size": [
+            0.92,
+            8,
+            0.42
+          ]
+        }
+      ]
+    },
+    "destroyed": {
+      "scene": "res://assets/models/pairs/c1-faith-a/bell_tower/bell_tower_destroyed.tscn",
+      "glb_lod0": "res://assets/models/pairs/c1-faith-a/bell_tower/bell_tower_destroyed_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/c1-faith-a/bell_tower/bell_tower_destroyed_lod1.glb",
+      "lod1_begin_distance_m": 55,
+      "triangles_lod0": 8920,
+      "triangles_lod1": 972,
+      "budget": 15000,
+      "bounds_min": [
+        -2.811,
+        0,
+        -2.649
+      ],
+      "bounds_max": [
+        6.135,
+        5.242,
+        3.411
+      ],
+      "size": [
+        8.95,
+        5.24,
+        6.06
+      ],
+      "height": 5.24,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            2.3,
+            0
+          ],
+          "size": [
+            3.1,
+            4.6,
+            3.1
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            3,
+            1.15,
+            0.4
+          ],
+          "size": [
+            3.3,
+            2.3,
+            2.6
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -1.35,
+            0.55,
+            2.35
+          ],
+          "size": [
+            1.9,
+            1.1,
+            1.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -1.5,
+            0.35,
+            -1.6
+          ],
+          "size": [
+            1.7,
+            0.7,
+            1.6
+          ]
+        }
+      ]
+    }
+  }
+}

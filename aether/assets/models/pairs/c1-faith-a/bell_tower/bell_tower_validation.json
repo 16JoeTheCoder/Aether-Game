@@ -1,0 +1,705 @@
+{
+  "asset_id": "bell_tower",
+  "generated_by": "validate_faith.mjs",
+  "ok": true,
+  "checks": [
+    {
+      "ok": true,
+      "msg": "bell_tower: metadata id/kind"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower: door_direction +Z"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower: region_tag temperate_village"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower: pivot documented"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower: footprint 4.1 x 4.1"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower: door_clearance {\"x_min\":-0.6,\"x_max\":0.6,\"z\":1.5,\"height\":2.4,\"note\":\"single doorway on +Z, clear opening 1.20 m wide between colliders (x <= -0.62 / x >= 0.62); vestibule inside is walkable\"}"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower: budget 15000 == 15000"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_under_construction_lod0: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_under_construction_lod1: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_under_construction: triangles 11494 <= 15000"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_under_construction: triangles 11494 >= 4000 (not a placeholder)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_under_construction: one shared material (1)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_under_construction: one mesh / one primitive / one node (1/1/1)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_under_construction: material roughness 0.8 in 0.68..0.85"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_under_construction: material metallic 0 (stylized matte)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_under_construction: texture-free vertex-colour GLB"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_under_construction: far LOD lighter (1260 < 11494)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_under_construction: far LOD cheap enough (1260 <= 35% / 3500)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_under_construction: LOD1 one mesh + shared material"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_under_construction: pivot at ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_under_construction: LOD1 grounded like LOD0 (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_under_construction: geometry covers the declared 3 x 3 m wall footprint (pivot at its centre)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_under_construction: x-centred on pivot (cx 0.05)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_under_construction: z-centred on pivot (cz -0.32)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_under_construction: metadata triangle counts match GLBs (11494/1260)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_under_construction: metadata height 8.06 ~ bounds max y 8.06"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_under_construction: metadata bounds y match GLB"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_under_construction: size fits footprint (6.52 x 8.06 x 6.60 m vs 4.1 x 4.1)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_under_construction: metadata colliders well formed (5)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_under_construction: every collider reaches the ground"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_under_construction: scene exists res://assets/models/pairs/c1-faith-a/bell_tower/bell_tower_under_construction.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_under_construction: scene instances LOD0 + LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_under_construction: scene LOD1 starts at 55 m"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_under_construction: scene has StaticBody3D + BoxShape3D colliders"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_under_construction: scene has 5 box colliders (metadata 5)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_under_construction: scene paths stay inside the pair folder"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_intact_lod0: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_intact_lod1: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_intact: triangles 14538 <= 15000"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_intact: triangles 14538 >= 4000 (not a placeholder)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_intact: one shared material (1)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_intact: one mesh / one primitive / one node (1/1/1)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_intact: material roughness 0.8 in 0.68..0.85"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_intact: material metallic 0 (stylized matte)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_intact: texture-free vertex-colour GLB"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_intact: far LOD lighter (1288 < 14538)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_intact: far LOD cheap enough (1288 <= 35% / 3500)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_intact: LOD1 one mesh + shared material"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_intact: pivot at ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_intact: LOD1 grounded like LOD0 (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_intact: geometry covers the declared 3 x 3 m wall footprint (pivot at its centre)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_intact: x-centred on pivot (cx 0.00)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_intact: z-centred on pivot (cz 0.00)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_intact: metadata triangle counts match GLBs (14538/1288)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_intact: metadata height 21.91 ~ bounds max y 21.91"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_intact: metadata bounds y match GLB"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_intact: size fits footprint (5.43 x 21.91 x 5.43 m vs 4.1 x 4.1)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_intact: metadata colliders well formed (5)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_intact: every collider reaches the ground"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_intact: scene exists res://assets/models/pairs/c1-faith-a/bell_tower/bell_tower_intact.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_intact: scene instances LOD0 + LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_intact: scene LOD1 starts at 55 m"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_intact: scene has StaticBody3D + BoxShape3D colliders"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_intact: scene has 5 box colliders (metadata 5)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_intact: scene paths stay inside the pair folder"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_intact: door opening x -0.6..0.6 at z=1.5 is walkable (no collider overlaps)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_damaged_lod0: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_damaged_lod1: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_damaged: triangles 14038 <= 15000"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_damaged: triangles 14038 >= 4000 (not a placeholder)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_damaged: one shared material (1)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_damaged: one mesh / one primitive / one node (1/1/1)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_damaged: material roughness 0.8 in 0.68..0.85"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_damaged: material metallic 0 (stylized matte)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_damaged: texture-free vertex-colour GLB"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_damaged: far LOD lighter (1328 < 14038)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_damaged: far LOD cheap enough (1328 <= 35% / 3500)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_damaged: LOD1 one mesh + shared material"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_damaged: pivot at ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_damaged: LOD1 grounded like LOD0 (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_damaged: geometry covers the declared 3 x 3 m wall footprint (pivot at its centre)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_damaged: metadata triangle counts match GLBs (14038/1328)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_damaged: metadata height 21.91 ~ bounds max y 21.91"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_damaged: metadata bounds y match GLB"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_damaged: metadata colliders well formed (7)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_damaged: every collider reaches the ground"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_damaged: scene exists res://assets/models/pairs/c1-faith-a/bell_tower/bell_tower_damaged.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_damaged: scene instances LOD0 + LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_damaged: scene LOD1 starts at 55 m"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_damaged: scene has StaticBody3D + BoxShape3D colliders"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_damaged: scene has 7 box colliders (metadata 7)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_damaged: scene paths stay inside the pair folder"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_damaged: door opening x -0.6..0.6 at z=1.5 is walkable (no collider overlaps)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_destroyed_lod0: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_destroyed_lod1: verify-glb vcol profile (0 errors) "
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_destroyed: triangles 8920 <= 15000"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_destroyed: triangles 8920 >= 4000 (not a placeholder)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_destroyed: one shared material (1)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_destroyed: one mesh / one primitive / one node (1/1/1)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_destroyed: material roughness 0.8 in 0.68..0.85"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_destroyed: material metallic 0 (stylized matte)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_destroyed: texture-free vertex-colour GLB"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_destroyed: far LOD lighter (972 < 8920)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_destroyed: far LOD cheap enough (972 <= 35% / 3500)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_destroyed: LOD1 one mesh + shared material"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_destroyed: pivot at ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_destroyed: LOD1 grounded like LOD0 (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_destroyed: geometry covers the declared 3 x 3 m wall footprint (pivot at its centre)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_destroyed: metadata triangle counts match GLBs (8920/972)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_destroyed: metadata height 5.24 ~ bounds max y 5.24"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_destroyed: metadata bounds y match GLB"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_destroyed: metadata colliders well formed (4)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_destroyed: every collider reaches the ground"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_destroyed: scene exists res://assets/models/pairs/c1-faith-a/bell_tower/bell_tower_destroyed.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_destroyed: scene instances LOD0 + LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_destroyed: scene LOD1 starts at 55 m"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_destroyed: scene has StaticBody3D + BoxShape3D colliders"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_destroyed: scene has 4 box colliders (metadata 4)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower_destroyed: scene paths stay inside the pair folder"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower: intact and under_construction share the pivot (bbox-centre delta 0.32 m <= 0.95)"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower: layer-1 copy exists for bell_tower.json"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower: layer-1 copy exists for bell_tower_damaged.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower: layer-1 bell_tower_damaged.tscn identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower: layer-1 copy exists for bell_tower_damaged_lod0.glb"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower: layer-1 bell_tower_damaged_lod0.glb identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower: layer-1 copy exists for bell_tower_damaged_lod1.glb"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower: layer-1 bell_tower_damaged_lod1.glb identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower: layer-1 copy exists for bell_tower_destroyed.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower: layer-1 bell_tower_destroyed.tscn identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower: layer-1 copy exists for bell_tower_destroyed_lod0.glb"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower: layer-1 bell_tower_destroyed_lod0.glb identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower: layer-1 copy exists for bell_tower_destroyed_lod1.glb"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower: layer-1 bell_tower_destroyed_lod1.glb identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower: layer-1 copy exists for bell_tower_intact.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower: layer-1 bell_tower_intact.tscn identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower: layer-1 copy exists for bell_tower_intact_lod0.glb"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower: layer-1 bell_tower_intact_lod0.glb identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower: layer-1 copy exists for bell_tower_intact_lod1.glb"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower: layer-1 bell_tower_intact_lod1.glb identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower: layer-1 copy exists for bell_tower_under_construction.tscn"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower: layer-1 bell_tower_under_construction.tscn identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower: layer-1 copy exists for bell_tower_under_construction_lod0.glb"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower: layer-1 bell_tower_under_construction_lod0.glb identical to Godot copy"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower: layer-1 copy exists for bell_tower_under_construction_lod1.glb"
+    },
+    {
+      "ok": true,
+      "msg": "bell_tower: layer-1 bell_tower_under_construction_lod1.glb identical to Godot copy"
+    }
+  ],
+  "stats": {
+    "under_construction": {
+      "triangles_lod0": 11494,
+      "triangles_lod1": 1260,
+      "budget": 15000,
+      "materials": 1,
+      "roughness": 0.8,
+      "primitives": 1,
+      "nodes": 1,
+      "bounds_min": [
+        -3.21,
+        0,
+        -3.622
+      ],
+      "bounds_max": [
+        3.309,
+        8.062,
+        2.98
+      ],
+      "size": [
+        6.52,
+        8.06,
+        6.6
+      ],
+      "height": 8.06,
+      "colliders": 5,
+      "lod1_begin_distance_m": 55,
+      "glb_lod0_kb": 1506.4,
+      "glb_lod1_kb": 77.4
+    },
+    "intact": {
+      "triangles_lod0": 14538,
+      "triangles_lod1": 1288,
+      "budget": 15000,
+      "materials": 1,
+      "roughness": 0.8,
+      "primitives": 1,
+      "nodes": 1,
+      "bounds_min": [
+        -2.715,
+        0,
+        -2.715
+      ],
+      "bounds_max": [
+        2.715,
+        21.912,
+        2.715
+      ],
+      "size": [
+        5.43,
+        21.91,
+        5.43
+      ],
+      "height": 21.91,
+      "colliders": 5,
+      "lod1_begin_distance_m": 55,
+      "glb_lod0_kb": 1888,
+      "glb_lod1_kb": 79.1
+    },
+    "damaged": {
+      "triangles_lod0": 14038,
+      "triangles_lod1": 1328,
+      "budget": 15000,
+      "materials": 1,
+      "roughness": 0.8,
+      "primitives": 1,
+      "nodes": 1,
+      "bounds_min": [
+        -2.715,
+        0,
+        -2.715
+      ],
+      "bounds_max": [
+        3.133,
+        21.912,
+        2.774
+      ],
+      "size": [
+        5.85,
+        21.91,
+        5.49
+      ],
+      "height": 21.91,
+      "colliders": 7,
+      "lod1_begin_distance_m": 55,
+      "glb_lod0_kb": 1838.3,
+      "glb_lod1_kb": 82
+    },
+    "destroyed": {
+      "triangles_lod0": 8920,
+      "triangles_lod1": 972,
+      "budget": 15000,
+      "materials": 1,
+      "roughness": 0.8,
+      "primitives": 1,
+      "nodes": 1,
+      "bounds_min": [
+        -2.811,
+        0,
+        -2.649
+      ],
+      "bounds_max": [
+        6.135,
+        5.242,
+        3.411
+      ],
+      "size": [
+        8.95,
+        5.24,
+        6.06
+      ],
+      "height": 5.24,
+      "colliders": 4,
+      "lod1_begin_distance_m": 55,
+      "glb_lod0_kb": 1194.4,
+      "glb_lod1_kb": 62.3
+    }
+  }
+}
