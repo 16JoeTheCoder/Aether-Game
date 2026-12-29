@@ -1,0 +1,470 @@
+{
+  "asset_id": "storehouse",
+  "name": "Fortified Storehouse",
+  "kind": "building",
+  "source_pack": "Medieval Village MegaKit (Quaternius, CC0)",
+  "units": "metres, +Y up, +Z = front / door side",
+  "pivot": "ground centre of the 6 x 8 m wall rectangle (wall centre planes x = +-3, z = +-4)",
+  "door_direction": "+Z",
+  "footprint": {
+    "width": 8.46,
+    "depth": 10.59,
+    "wall_w": 6,
+    "wall_d": 8,
+    "note": "includes 6x8 roof overhang, finials and the front hoist beam/sack; wall centre planes 6.0 x 8.0, 3 x 4 bays of 2 m"
+  },
+  "region_tag": "temperate_village",
+  "material": "one shared white PBR vertex-colour material (roughness 0.8, metallic 0)",
+  "door_clearance": {
+    "x_min": -0.9,
+    "x_max": 0.9,
+    "z": 4,
+    "height": 2.3,
+    "note": "double plank doors on the +Z front, centred x=0"
+  },
+  "triangle_budget": 15000,
+  "states": {
+    "under_construction": {
+      "scene": "res://assets/models/pairs/a2-civic/storehouse/storehouse_under_construction.tscn",
+      "glb_lod0": "res://assets/models/pairs/a2-civic/storehouse/storehouse_under_construction_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/a2-civic/storehouse/storehouse_under_construction_lod1.glb",
+      "lod1_begin_distance_m": 45,
+      "triangles_lod0": 10100,
+      "triangles_lod1": 2722,
+      "bounds_min": [
+        -4.123,
+        0,
+        -4.829
+      ],
+      "bounds_max": [
+        4.446,
+        8.36,
+        5.86
+      ],
+      "size": [
+        8.57,
+        8.36,
+        10.69
+      ],
+      "height": 8.36,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            1.85,
+            -4
+          ],
+          "size": [
+            6.5,
+            3.7,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -3,
+            1.85,
+            -3
+          ],
+          "size": [
+            0.5,
+            3.7,
+            2.4
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -3,
+            1.85,
+            1.5
+          ],
+          "size": [
+            0.5,
+            3.7,
+            5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            3,
+            1.85,
+            0
+          ],
+          "size": [
+            0.5,
+            3.7,
+            8.2
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            2.05,
+            1.85,
+            4
+          ],
+          "size": [
+            2.4,
+            3.7,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            1.2,
+            1.6,
+            5
+          ],
+          "size": [
+            4.3,
+            3.2,
+            1
+          ]
+        }
+      ]
+    },
+    "intact": {
+      "scene": "res://assets/models/pairs/a2-civic/storehouse/storehouse_intact.tscn",
+      "glb_lod0": "res://assets/models/pairs/a2-civic/storehouse/storehouse_intact_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/a2-civic/storehouse/storehouse_intact_lod1.glb",
+      "lod1_begin_distance_m": 45,
+      "triangles_lod0": 14755,
+      "triangles_lod1": 3713,
+      "bounds_min": [
+        -4.337,
+        0,
+        -4.9
+      ],
+      "bounds_max": [
+        4.125,
+        9.06,
+        5.694
+      ],
+      "size": [
+        8.46,
+        9.06,
+        10.59
+      ],
+      "height": 9.06,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            1.85,
+            -4
+          ],
+          "size": [
+            6.5,
+            3.7,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -3,
+            1.85,
+            0
+          ],
+          "size": [
+            0.5,
+            3.7,
+            8.4
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            3,
+            1.85,
+            0
+          ],
+          "size": [
+            0.5,
+            3.7,
+            8.4
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -2.08,
+            1.85,
+            4
+          ],
+          "size": [
+            2.34,
+            3.7,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            2.08,
+            1.85,
+            4
+          ],
+          "size": [
+            2.34,
+            3.7,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -2,
+            0.52,
+            4.78
+          ],
+          "size": [
+            1.45,
+            1.04,
+            0.95
+          ]
+        }
+      ]
+    },
+    "damaged": {
+      "scene": "res://assets/models/pairs/a2-civic/storehouse/storehouse_damaged.tscn",
+      "glb_lod0": "res://assets/models/pairs/a2-civic/storehouse/storehouse_damaged_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/a2-civic/storehouse/storehouse_damaged_lod1.glb",
+      "lod1_begin_distance_m": 45,
+      "triangles_lod0": 14804,
+      "triangles_lod1": 3927,
+      "bounds_min": [
+        -4.125,
+        0,
+        -4.9
+      ],
+      "bounds_max": [
+        4.689,
+        9.06,
+        5.627
+      ],
+      "size": [
+        8.81,
+        9.06,
+        10.53
+      ],
+      "height": 9.06,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            1.85,
+            -4
+          ],
+          "size": [
+            6.5,
+            3.7,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -3,
+            1.85,
+            0
+          ],
+          "size": [
+            0.5,
+            3.7,
+            8.4
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -2.08,
+            1.85,
+            4
+          ],
+          "size": [
+            2.34,
+            3.7,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            2.08,
+            1.85,
+            4
+          ],
+          "size": [
+            2.34,
+            3.7,
+            0.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            3,
+            1.85,
+            2.12
+          ],
+          "size": [
+            0.5,
+            3.7,
+            4.26
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            3,
+            1.85,
+            -2.98
+          ],
+          "size": [
+            0.5,
+            3.7,
+            2.46
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            3.6,
+            0.42,
+            -1
+          ],
+          "size": [
+            1.5,
+            0.85,
+            2.4
+          ]
+        }
+      ]
+    },
+    "destroyed": {
+      "scene": "res://assets/models/pairs/a2-civic/storehouse/storehouse_destroyed.tscn",
+      "glb_lod0": "res://assets/models/pairs/a2-civic/storehouse/storehouse_destroyed_lod0.glb",
+      "glb_lod1": "res://assets/models/pairs/a2-civic/storehouse/storehouse_destroyed_lod1.glb",
+      "lod1_begin_distance_m": 45,
+      "triangles_lod0": 9510,
+      "triangles_lod1": 1776,
+      "bounds_min": [
+        -4.402,
+        0,
+        -5.232
+      ],
+      "bounds_max": [
+        4.231,
+        3.3,
+        5.537
+      ],
+      "size": [
+        8.63,
+        3.3,
+        10.77
+      ],
+      "height": 3.3,
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            -0.5,
+            0.65,
+            -1.6
+          ],
+          "size": [
+            4,
+            1.3,
+            4.6
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -2.55,
+            0.8,
+            2.45
+          ],
+          "size": [
+            1.5,
+            1.6,
+            3
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            3.3,
+            0.45,
+            -1
+          ],
+          "size": [
+            1.5,
+            0.9,
+            2.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            0.3,
+            0.5,
+            -3.6
+          ],
+          "size": [
+            4.6,
+            1,
+            1.2
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            0.2,
+            0.4,
+            4.7
+          ],
+          "size": [
+            4.2,
+            0.8,
+            1.2
+          ]
+        }
+      ]
+    }
+  },
+  "layout": {
+    "halfW": 3,
+    "halfD": 4,
+    "floorY": 0.35,
+    "wallTop": 3.47,
+    "ridgeTop": 8.36,
+    "bays_x": [
+      -2,
+      0,
+      2
+    ],
+    "bays_z": [
+      -3,
+      -1,
+      1,
+      3
+    ],
+    "roof_kit": "Roof_RoundTiles_6x8",
+    "gable_kit": "Roof_Front_Brick6"
+  },
+  "lod": {
+    "lod0": "full detail (authored)",
+    "lod1": "authored stand-in (bevel-free boxes, detail dropped, heavy kit parts swapped), packed with gltfpack -noq -kn -km -si 1.0",
+    "lod1_begin_distance_m": 45,
+    "scene_switch": "LOD1 node visibility_range_begin = 45.0"
+  }
+}

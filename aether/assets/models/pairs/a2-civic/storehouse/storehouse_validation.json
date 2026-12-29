@@ -1,0 +1,39 @@
+{
+  "asset_id": "storehouse",
+  "passed": 142,
+  "failed": 0,
+  "total": 142,
+  "pass": true,
+  "triangle_budget": 15000,
+  "states": {
+    "under_construction": {
+      "triangles_lod0": 10100,
+      "triangles_lod1": 2722,
+      "height": 8.36,
+      "colliders": 6,
+      "checks_failed": 0
+    },
+    "intact": {
+      "triangles_lod0": 14755,
+      "triangles_lod1": 3713,
+      "height": 9.06,
+      "colliders": 6,
+      "checks_failed": 0
+    },
+    "damaged": {
+      "triangles_lod0": 14804,
+      "triangles_lod1": 3927,
+      "height": 9.06,
+      "colliders": 7,
+      "checks_failed": 0
+    },
+    "destroyed": {
+      "triangles_lod0": 9510,
+      "triangles_lod1": 1776,
+      "height": 3.3,
+      "colliders": 5,
+      "checks_failed": 0
+    }
+  },
+  "failures": []
+}

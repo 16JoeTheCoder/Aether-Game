@@ -1,0 +1,169 @@
+{
+  "pair": "a2-civic",
+  "checked_at": "2026-12-28T12:21:12.814Z",
+  "assets": {
+    "elder_hall": {
+      "asset_id": "elder_hall",
+      "passed": 142,
+      "failed": 0,
+      "total": 142,
+      "pass": true,
+      "triangle_budget": 18000,
+      "states": {
+        "under_construction": {
+          "triangles_lod0": 12421,
+          "triangles_lod1": 3342,
+          "height": 8.36,
+          "colliders": 6,
+          "checks_failed": 0
+        },
+        "intact": {
+          "triangles_lod0": 17957,
+          "triangles_lod1": 4703,
+          "height": 11.47,
+          "colliders": 5,
+          "checks_failed": 0
+        },
+        "damaged": {
+          "triangles_lod0": 17788,
+          "triangles_lod1": 4626,
+          "height": 11.47,
+          "colliders": 6,
+          "checks_failed": 0
+        },
+        "destroyed": {
+          "triangles_lod0": 9528,
+          "triangles_lod1": 1892,
+          "height": 4.49,
+          "colliders": 5,
+          "checks_failed": 0
+        }
+      },
+      "failures": []
+    },
+    "healer_hut": {
+      "asset_id": "healer_hut",
+      "passed": 142,
+      "failed": 0,
+      "total": 142,
+      "pass": true,
+      "triangle_budget": 15000,
+      "states": {
+        "under_construction": {
+          "triangles_lod0": 9015,
+          "triangles_lod1": 2392,
+          "height": 7.15,
+          "colliders": 6,
+          "checks_failed": 0
+        },
+        "intact": {
+          "triangles_lod0": 14966,
+          "triangles_lod1": 3692,
+          "height": 8.19,
+          "colliders": 5,
+          "checks_failed": 0
+        },
+        "damaged": {
+          "triangles_lod0": 11819,
+          "triangles_lod1": 3183,
+          "height": 8.19,
+          "colliders": 7,
+          "checks_failed": 0
+        },
+        "destroyed": {
+          "triangles_lod0": 7785,
+          "triangles_lod1": 1533,
+          "height": 4.93,
+          "colliders": 5,
+          "checks_failed": 0
+        }
+      },
+      "failures": []
+    },
+    "storehouse": {
+      "asset_id": "storehouse",
+      "passed": 142,
+      "failed": 0,
+      "total": 142,
+      "pass": true,
+      "triangle_budget": 15000,
+      "states": {
+        "under_construction": {
+          "triangles_lod0": 10100,
+          "triangles_lod1": 2722,
+          "height": 8.36,
+          "colliders": 6,
+          "checks_failed": 0
+        },
+        "intact": {
+          "triangles_lod0": 14755,
+          "triangles_lod1": 3713,
+          "height": 9.06,
+          "colliders": 6,
+          "checks_failed": 0
+        },
+        "damaged": {
+          "triangles_lod0": 14804,
+          "triangles_lod1": 3927,
+          "height": 9.06,
+          "colliders": 7,
+          "checks_failed": 0
+        },
+        "destroyed": {
+          "triangles_lod0": 9510,
+          "triangles_lod1": 1776,
+          "height": 3.3,
+          "colliders": 5,
+          "checks_failed": 0
+        }
+      },
+      "failures": []
+    },
+    "tavern": {
+      "asset_id": "tavern",
+      "passed": 142,
+      "failed": 0,
+      "total": 142,
+      "pass": true,
+      "triangle_budget": 18000,
+      "states": {
+        "under_construction": {
+          "triangles_lod0": 10602,
+          "triangles_lod1": 2944,
+          "height": 10.3,
+          "colliders": 6,
+          "checks_failed": 0
+        },
+        "intact": {
+          "triangles_lod0": 17632,
+          "triangles_lod1": 5633,
+          "height": 11.32,
+          "colliders": 5,
+          "checks_failed": 0
+        },
+        "damaged": {
+          "triangles_lod0": 17709,
+          "triangles_lod1": 5437,
+          "height": 11.32,
+          "colliders": 6,
+          "checks_failed": 0
+        },
+        "destroyed": {
+          "triangles_lod0": 9012,
+          "triangles_lod1": 1733,
+          "height": 5.84,
+          "colliders": 5,
+          "checks_failed": 0
+        }
+      },
+      "failures": []
+    }
+  },
+  "summary": {
+    "assets": 4,
+    "checks": 568,
+    "passed": 568,
+    "failed": 0,
+    "pass": true
+  }
+}
