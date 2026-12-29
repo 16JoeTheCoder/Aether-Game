@@ -1,0 +1,142 @@
+{
+  "asset_id": "bridge_timber_rope",
+  "ok": true,
+  "checks": [
+    {
+      "ok": true,
+      "msg": "bridge_timber_rope_lod0: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_timber_rope_lod1: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_timber_rope: LOD0 triangles 13424 <= budget 14000"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_timber_rope: metadata lod0_triangles 13424 matches GLB 13424"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_timber_rope: metadata lod1_triangles 632 matches GLB 632"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_timber_rope: far LOD lighter (632 vs 13424, <=75%)"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_timber_rope: material count 1 (1 matte + optional 1 emissive)"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_timber_rope: roughness in 0.68..0.85 (0.8)"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_timber_rope: metallic 0 (matte)"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_timber_rope: white base factor, untextured"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_timber_rope: zero textures/images"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_timber_rope: pivot at ground plane (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_timber_rope: LOD1 on ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_timber_rope: footprint centred on pivot (centre 0.00, -0.03)"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_timber_rope: metadata id/kind (bridge)"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_timber_rope: metadata has 'region_tag'"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_timber_rope: metadata has 'bridge_type'"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_timber_rope: metadata has 'walkable'"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_timber_rope: metadata has 'footprint'"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_timber_rope: metadata has 'crossing'"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_timber_rope: footprint width/depth positive"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_timber_rope: region_tag any"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_timber_rope: colliders 12 >= 8"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_timber_rope: colliders are valid boxes"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_timber_rope: scene instances LOD0 and LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_timber_rope: scene sets LOD1 visibility_range_begin"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_timber_rope: scene has 12 box colliders (12 shapes / 12 nodes)"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_timber_rope: scene res:// path is correct"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_timber_rope: layer-1 intermediate present (bridge_timber_rope.glb)"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_timber_rope: layer-1 intermediate present (bridge_timber_rope.tscn)"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_timber_rope: layer-1 intermediate present (bridge_timber_rope.json)"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_timber_rope: walkable deck colliders 8 >= 8"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_timber_rope: max deck collider step 0.122 m <= 0.45 m player step-up"
+    },
+    {
+      "ok": true,
+      "msg": "bridge_timber_rope: metadata walkable=true"
+    }
+  ]
+}

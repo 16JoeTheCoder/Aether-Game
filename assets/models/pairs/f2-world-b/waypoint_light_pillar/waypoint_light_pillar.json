@@ -1,0 +1,135 @@
+{
+  "asset_id": "waypoint_light_pillar",
+  "name": "Waypoint Light Pillar",
+  "kind": "waypoint_marker",
+  "units": "metres, +Y up, +Z = entrance / approach side",
+  "pivot": "ground plane (y = 0) at footprint centre",
+  "scene": "res://assets/models/pairs/f2-world-b/waypoint_light_pillar/waypoint_light_pillar.tscn",
+  "glb_lod0": "res://assets/models/pairs/f2-world-b/waypoint_light_pillar/waypoint_light_pillar_lod0.glb",
+  "glb_lod1": "res://assets/models/pairs/f2-world-b/waypoint_light_pillar/waypoint_light_pillar_lod1.glb",
+  "lod1_begin_distance_m": 220,
+  "lod0_triangles": 5790,
+  "lod1_triangles": 1108,
+  "triangle_budget_lod0": 9000,
+  "bounds_min": [
+    -3.398,
+    0,
+    -3.289
+  ],
+  "bounds_max": [
+    3.245,
+    35.55,
+    3.288
+  ],
+  "size": [
+    6.64,
+    35.55,
+    6.58
+  ],
+  "glow_emissive_factor": [
+    0.38,
+    0.86,
+    1
+  ],
+  "glow_material": "world_glow",
+  "region_tag": "any",
+  "landmark_type": "waypoint_beam",
+  "footprint": {
+    "width": 5.9,
+    "depth": 5.9,
+    "note": "octagonal dais radius 2.7 m; beam is collision-free"
+  },
+  "beam": {
+    "radius_m": 0.62,
+    "height_m": 34.5,
+    "colour": "cyan #7fe6ff (emissive factor [0.38, 0.86, 1.0])",
+    "note": "emissive column, additive halo optional in engine"
+  },
+  "silhouette_note": "bronze-and-stone dais, emissive crystal emitter, 34.5 m cyan light beam with 3 floating bronze halo rings",
+  "colliders": [
+    {
+      "type": "box",
+      "center": [
+        0,
+        0.6,
+        0
+      ],
+      "size": [
+        3.8,
+        1.2,
+        3.8
+      ],
+      "label": "dais"
+    },
+    {
+      "type": "box",
+      "center": [
+        0,
+        2,
+        0
+      ],
+      "size": [
+        1.4,
+        2.4,
+        1.4
+      ],
+      "label": "emitter"
+    },
+    {
+      "type": "box",
+      "center": [
+        1.308,
+        1.2,
+        1.308
+      ],
+      "size": [
+        0.9,
+        2.4,
+        0.9
+      ],
+      "label": "pylon_0"
+    },
+    {
+      "type": "box",
+      "center": [
+        -1.308,
+        1.2,
+        1.308
+      ],
+      "size": [
+        0.9,
+        2.4,
+        0.9
+      ],
+      "label": "pylon_1"
+    },
+    {
+      "type": "box",
+      "center": [
+        -1.308,
+        1.2,
+        -1.308
+      ],
+      "size": [
+        0.9,
+        2.4,
+        0.9
+      ],
+      "label": "pylon_2"
+    },
+    {
+      "type": "box",
+      "center": [
+        1.308,
+        1.2,
+        -1.308
+      ],
+      "size": [
+        0.9,
+        2.4,
+        0.9
+      ],
+      "label": "pylon_3"
+    }
+  ]
+}

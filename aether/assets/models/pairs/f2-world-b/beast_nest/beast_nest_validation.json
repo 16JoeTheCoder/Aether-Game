@@ -1,0 +1,158 @@
+{
+  "asset_id": "beast_nest",
+  "ok": true,
+  "checks": [
+    {
+      "ok": true,
+      "msg": "beast_nest_lod0: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "beast_nest_lod1: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "beast_nest: LOD0 triangles 3782 <= budget 4000"
+    },
+    {
+      "ok": true,
+      "msg": "beast_nest: metadata lod0_triangles 3782 matches GLB 3782"
+    },
+    {
+      "ok": true,
+      "msg": "beast_nest: metadata lod1_triangles 1029 matches GLB 1029"
+    },
+    {
+      "ok": true,
+      "msg": "beast_nest: far LOD lighter (1029 vs 3782, <=75%)"
+    },
+    {
+      "ok": true,
+      "msg": "beast_nest: material count 1 (1 matte + optional 1 emissive)"
+    },
+    {
+      "ok": true,
+      "msg": "beast_nest: roughness in 0.68..0.85 (0.8)"
+    },
+    {
+      "ok": true,
+      "msg": "beast_nest: metallic 0 (matte)"
+    },
+    {
+      "ok": true,
+      "msg": "beast_nest: white base factor, untextured"
+    },
+    {
+      "ok": true,
+      "msg": "beast_nest: zero textures/images"
+    },
+    {
+      "ok": true,
+      "msg": "beast_nest: pivot at ground plane (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "beast_nest: LOD1 on ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "beast_nest: footprint centred on pivot (centre -0.05, 0.00)"
+    },
+    {
+      "ok": true,
+      "msg": "beast_nest: metadata id/kind (world_object)"
+    },
+    {
+      "ok": true,
+      "msg": "beast_nest: metadata has 'region_tag'"
+    },
+    {
+      "ok": true,
+      "msg": "beast_nest: metadata has 'footprint'"
+    },
+    {
+      "ok": true,
+      "msg": "beast_nest: metadata has 'silhouette_note'"
+    },
+    {
+      "ok": true,
+      "msg": "beast_nest: metadata has 'placement_note'"
+    },
+    {
+      "ok": true,
+      "msg": "beast_nest: metadata has 'states'"
+    },
+    {
+      "ok": true,
+      "msg": "beast_nest: footprint width/depth positive"
+    },
+    {
+      "ok": true,
+      "msg": "beast_nest: region_tag SUNLIT_WILDS"
+    },
+    {
+      "ok": true,
+      "msg": "beast_nest: region_tag is SUNLIT_WILDS (got SUNLIT_WILDS)"
+    },
+    {
+      "ok": true,
+      "msg": "beast_nest: height 0.8 m >= 0.6 m (tall landmark)"
+    },
+    {
+      "ok": true,
+      "msg": "beast_nest: colliders 1 >= 1"
+    },
+    {
+      "ok": true,
+      "msg": "beast_nest: colliders are valid boxes"
+    },
+    {
+      "ok": true,
+      "msg": "beast_nest: scene instances LOD0 and LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "beast_nest: scene sets LOD1 visibility_range_begin"
+    },
+    {
+      "ok": true,
+      "msg": "beast_nest: scene has 1 box colliders (1 shapes / 1 nodes)"
+    },
+    {
+      "ok": true,
+      "msg": "beast_nest: scene res:// path is correct"
+    },
+    {
+      "ok": true,
+      "msg": "beast_nest: layer-1 intermediate present (beast_nest.glb)"
+    },
+    {
+      "ok": true,
+      "msg": "beast_nest: layer-1 intermediate present (beast_nest.tscn)"
+    },
+    {
+      "ok": true,
+      "msg": "beast_nest: layer-1 intermediate present (beast_nest.json)"
+    },
+    {
+      "ok": true,
+      "msg": "beast_nest: detailed geometry LOD0 3782 >= 2000 tris"
+    },
+    {
+      "ok": true,
+      "msg": "beast_nest: colliders 1 <= 1 (collider budget)"
+    },
+    {
+      "ok": true,
+      "msg": "beast_nest: height 0.76 m <= 1.2 m"
+    },
+    {
+      "ok": true,
+      "msg": "beast_nest: pure vertex-colour (1 matte material, no emissive)"
+    },
+    {
+      "ok": true,
+      "msg": "beast_nest: single-state metadata states=['intact']"
+    }
+  ]
+}

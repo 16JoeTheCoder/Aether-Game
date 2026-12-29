@@ -1,0 +1,158 @@
+{
+  "asset_id": "giant_roots",
+  "ok": true,
+  "checks": [
+    {
+      "ok": true,
+      "msg": "giant_roots_lod0: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "giant_roots_lod1: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "giant_roots: LOD0 triangles 5645 <= budget 8000"
+    },
+    {
+      "ok": true,
+      "msg": "giant_roots: metadata lod0_triangles 5645 matches GLB 5645"
+    },
+    {
+      "ok": true,
+      "msg": "giant_roots: metadata lod1_triangles 679 matches GLB 679"
+    },
+    {
+      "ok": true,
+      "msg": "giant_roots: far LOD lighter (679 vs 5645, <=75%)"
+    },
+    {
+      "ok": true,
+      "msg": "giant_roots: material count 1 (1 matte + optional 1 emissive)"
+    },
+    {
+      "ok": true,
+      "msg": "giant_roots: roughness in 0.68..0.85 (0.8)"
+    },
+    {
+      "ok": true,
+      "msg": "giant_roots: metallic 0 (matte)"
+    },
+    {
+      "ok": true,
+      "msg": "giant_roots: white base factor, untextured"
+    },
+    {
+      "ok": true,
+      "msg": "giant_roots: zero textures/images"
+    },
+    {
+      "ok": true,
+      "msg": "giant_roots: pivot at ground plane (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "giant_roots: LOD1 on ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "giant_roots: footprint centred on pivot (centre -0.35, 0.49)"
+    },
+    {
+      "ok": true,
+      "msg": "giant_roots: metadata id/kind (world_object)"
+    },
+    {
+      "ok": true,
+      "msg": "giant_roots: metadata has 'region_tag'"
+    },
+    {
+      "ok": true,
+      "msg": "giant_roots: metadata has 'footprint'"
+    },
+    {
+      "ok": true,
+      "msg": "giant_roots: metadata has 'silhouette_note'"
+    },
+    {
+      "ok": true,
+      "msg": "giant_roots: metadata has 'placement_note'"
+    },
+    {
+      "ok": true,
+      "msg": "giant_roots: metadata has 'states'"
+    },
+    {
+      "ok": true,
+      "msg": "giant_roots: footprint width/depth positive"
+    },
+    {
+      "ok": true,
+      "msg": "giant_roots: region_tag SUNLIT_WILDS"
+    },
+    {
+      "ok": true,
+      "msg": "giant_roots: region_tag is SUNLIT_WILDS (got SUNLIT_WILDS)"
+    },
+    {
+      "ok": true,
+      "msg": "giant_roots: height 4.5 m >= 4 m (tall landmark)"
+    },
+    {
+      "ok": true,
+      "msg": "giant_roots: colliders 3 >= 3"
+    },
+    {
+      "ok": true,
+      "msg": "giant_roots: colliders are valid boxes"
+    },
+    {
+      "ok": true,
+      "msg": "giant_roots: scene instances LOD0 and LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "giant_roots: scene sets LOD1 visibility_range_begin"
+    },
+    {
+      "ok": true,
+      "msg": "giant_roots: scene has 3 box colliders (3 shapes / 3 nodes)"
+    },
+    {
+      "ok": true,
+      "msg": "giant_roots: scene res:// path is correct"
+    },
+    {
+      "ok": true,
+      "msg": "giant_roots: layer-1 intermediate present (giant_roots.glb)"
+    },
+    {
+      "ok": true,
+      "msg": "giant_roots: layer-1 intermediate present (giant_roots.tscn)"
+    },
+    {
+      "ok": true,
+      "msg": "giant_roots: layer-1 intermediate present (giant_roots.json)"
+    },
+    {
+      "ok": true,
+      "msg": "giant_roots: detailed geometry LOD0 5645 >= 3500 tris"
+    },
+    {
+      "ok": true,
+      "msg": "giant_roots: colliders 3 <= 3 (collider budget)"
+    },
+    {
+      "ok": true,
+      "msg": "giant_roots: height 4.47 m <= 5.5 m"
+    },
+    {
+      "ok": true,
+      "msg": "giant_roots: pure vertex-colour (1 matte material, no emissive)"
+    },
+    {
+      "ok": true,
+      "msg": "giant_roots: single-state metadata states=['intact']"
+    }
+  ]
+}

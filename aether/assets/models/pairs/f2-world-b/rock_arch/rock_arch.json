@@ -1,0 +1,105 @@
+{
+  "asset_id": "rock_arch",
+  "name": "Natural Stone Arch",
+  "kind": "world_object",
+  "units": "metres, +Y up, +Z = entrance / approach side",
+  "pivot": "ground plane (y = 0) at footprint centre",
+  "scene": "res://assets/models/pairs/f2-world-b/rock_arch/rock_arch.tscn",
+  "glb_lod0": "res://assets/models/pairs/f2-world-b/rock_arch/rock_arch_lod0.glb",
+  "glb_lod1": "res://assets/models/pairs/f2-world-b/rock_arch/rock_arch_lod1.glb",
+  "lod1_begin_distance_m": 75,
+  "lod0_triangles": 10456,
+  "lod1_triangles": 1424,
+  "triangle_budget_lod0": 12000,
+  "bounds_min": [
+    -6.781,
+    0,
+    -3.19
+  ],
+  "bounds_max": [
+    6.885,
+    9.496,
+    3.058
+  ],
+  "size": [
+    13.67,
+    9.5,
+    6.25
+  ],
+  "region_tag": "SUNLIT_WILDS",
+  "states": [
+    "intact"
+  ],
+  "footprint": {
+    "width": 13.2,
+    "depth": 5.6,
+    "opening_clear_width_m": 5.6,
+    "opening_clear_height_m": 5.4,
+    "note": "legs at x = +/-4.3 m, walk-through along Z; arch soffit centre >= 6.2 m"
+  },
+  "silhouette_note": "two massive warm-grey strata legs wrapped in rounded boulders carrying a jittered interlocking slab arch with stepped cap wedges, brow plates and an uneven mossy crest (~9.6 m); dark undercut soffit with hanging vines; reads as a chunky broken stone ring from 60 m",
+  "placement_note": "walk-through axis along Z (approach +Z); place straddling paths/valleys; colliders on legs only, opening 5.6 m wide is unobstructed; also fits BASALT_CANYONS with a darker stone tint",
+  "clearance": {
+    "axis": "Z",
+    "clear_half_width_m": 2.8,
+    "clear_height_m": 5.4
+  },
+  "colliders": [
+    {
+      "type": "box",
+      "center": [
+        -4.3,
+        2.72,
+        0
+      ],
+      "size": [
+        2.95,
+        5.45,
+        3.15
+      ],
+      "label": "leg_left"
+    },
+    {
+      "type": "box",
+      "center": [
+        4.3,
+        2.72,
+        0
+      ],
+      "size": [
+        2.95,
+        5.45,
+        3.15
+      ],
+      "label": "leg_right"
+    },
+    {
+      "type": "box",
+      "center": [
+        -5.65,
+        0.85,
+        0.8
+      ],
+      "size": [
+        1.25,
+        1.7,
+        1.55
+      ],
+      "label": "buttress_left"
+    },
+    {
+      "type": "box",
+      "center": [
+        5.65,
+        0.85,
+        -0.8
+      ],
+      "size": [
+        1.25,
+        1.7,
+        1.55
+      ],
+      "label": "buttress_right"
+    }
+  ]
+}

@@ -1,0 +1,321 @@
+{
+  "asset_id": "lair_deadly",
+  "name": "Ashen Crater Fortress (deadly lair)",
+  "kind": "boss_lair",
+  "units": "metres, +Y up, +Z = entrance / approach side",
+  "pivot": "ground plane (y = 0) at footprint centre",
+  "scene": "res://assets/models/pairs/f2-world-b/lair_deadly/lair_deadly.tscn",
+  "glb_lod0": "res://assets/models/pairs/f2-world-b/lair_deadly/lair_deadly_lod0.glb",
+  "glb_lod1": "res://assets/models/pairs/f2-world-b/lair_deadly/lair_deadly_lod1.glb",
+  "lod1_begin_distance_m": 120,
+  "lod0_triangles": 20597,
+  "lod1_triangles": 2860,
+  "triangle_budget_lod0": 60000,
+  "bounds_min": [
+    -21.534,
+    0,
+    -21.807
+  ],
+  "bounds_max": [
+    23.078,
+    23.2,
+    22.192
+  ],
+  "size": [
+    44.61,
+    23.2,
+    44
+  ],
+  "difficulty_tag": "deadly",
+  "region_tag": "ASH_RIFT",
+  "boss_slot": "RIFT_ARCHON",
+  "gate_direction": "+Z",
+  "footprint": {
+    "width": 48,
+    "depth": 48,
+    "note": "jagged crater rim radius ~21 m, 22 m keep at the rear"
+  },
+  "silhouette_note": "crown of 9–22 m leaning obsidian teeth, horned gate pillars and a 21 m throne spire with a glowing rift crystal; lava fissures",
+  "colliders": [
+    {
+      "type": "box",
+      "center": [
+        18,
+        2.75,
+        0
+      ],
+      "size": [
+        8.886,
+        5.5,
+        4.6
+      ],
+      "label": "wall"
+    },
+    {
+      "type": "box",
+      "center": [
+        16.217,
+        2.75,
+        7.81
+      ],
+      "size": [
+        8.886,
+        5.5,
+        4.6
+      ],
+      "label": "wall"
+    },
+    {
+      "type": "box",
+      "center": [
+        11.223,
+        2.75,
+        14.073
+      ],
+      "size": [
+        8.886,
+        5.5,
+        4.6
+      ],
+      "label": "wall"
+    },
+    {
+      "type": "box",
+      "center": [
+        -11.223,
+        2.75,
+        14.073
+      ],
+      "size": [
+        8.886,
+        5.5,
+        4.6
+      ],
+      "label": "wall"
+    },
+    {
+      "type": "box",
+      "center": [
+        -16.217,
+        2.75,
+        7.81
+      ],
+      "size": [
+        8.886,
+        5.5,
+        4.6
+      ],
+      "label": "wall"
+    },
+    {
+      "type": "box",
+      "center": [
+        -18,
+        2.75,
+        0
+      ],
+      "size": [
+        8.886,
+        5.5,
+        4.6
+      ],
+      "label": "wall"
+    },
+    {
+      "type": "box",
+      "center": [
+        -16.217,
+        2.75,
+        -7.81
+      ],
+      "size": [
+        8.886,
+        5.5,
+        4.6
+      ],
+      "label": "wall"
+    },
+    {
+      "type": "box",
+      "center": [
+        -11.223,
+        2.75,
+        -14.073
+      ],
+      "size": [
+        8.886,
+        5.5,
+        4.6
+      ],
+      "label": "wall"
+    },
+    {
+      "type": "box",
+      "center": [
+        -4.005,
+        2.75,
+        -17.549
+      ],
+      "size": [
+        8.886,
+        5.5,
+        8.639
+      ],
+      "label": "wall"
+    },
+    {
+      "type": "box",
+      "center": [
+        4.005,
+        2.75,
+        -17.549
+      ],
+      "size": [
+        8.886,
+        5.5,
+        8.639
+      ],
+      "label": "wall"
+    },
+    {
+      "type": "box",
+      "center": [
+        11.223,
+        2.75,
+        -14.073
+      ],
+      "size": [
+        8.886,
+        5.5,
+        4.6
+      ],
+      "label": "wall"
+    },
+    {
+      "type": "box",
+      "center": [
+        16.217,
+        2.75,
+        -7.81
+      ],
+      "size": [
+        8.886,
+        5.5,
+        4.6
+      ],
+      "label": "wall"
+    },
+    {
+      "type": "box",
+      "center": [
+        -5.9,
+        6.5,
+        18.7
+      ],
+      "size": [
+        4.6,
+        13,
+        4.6
+      ],
+      "label": "gate_pillar_l"
+    },
+    {
+      "type": "box",
+      "center": [
+        5.9,
+        6.5,
+        18.7
+      ],
+      "size": [
+        4.6,
+        13,
+        4.6
+      ],
+      "label": "gate_pillar_r"
+    },
+    {
+      "type": "box",
+      "center": [
+        0,
+        5.5,
+        -11.2
+      ],
+      "size": [
+        10.4,
+        11,
+        10.4
+      ],
+      "label": "rift_keep"
+    },
+    {
+      "type": "box",
+      "center": [
+        7.729,
+        3,
+        6.959
+      ],
+      "size": [
+        1.8,
+        6,
+        1.8
+      ],
+      "label": "chain_pillar"
+    },
+    {
+      "type": "box",
+      "center": [
+        -7.729,
+        3,
+        6.959
+      ],
+      "size": [
+        1.8,
+        6,
+        1.8
+      ],
+      "label": "chain_pillar"
+    },
+    {
+      "type": "box",
+      "center": [
+        -7.729,
+        3,
+        -6.959
+      ],
+      "size": [
+        1.8,
+        6,
+        1.8
+      ],
+      "label": "chain_pillar"
+    },
+    {
+      "type": "box",
+      "center": [
+        7.729,
+        3,
+        -6.959
+      ],
+      "size": [
+        1.8,
+        6,
+        1.8
+      ],
+      "label": "chain_pillar"
+    },
+    {
+      "type": "box",
+      "center": [
+        0,
+        0.6,
+        0
+      ],
+      "size": [
+        4.4,
+        1.2,
+        4.4
+      ],
+      "label": "centre"
+    }
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "asset_id": "lair_hard",
+  "ok": true,
+  "checks": [
+    {
+      "ok": true,
+      "msg": "lair_hard_lod0: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "lair_hard_lod1: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "lair_hard: LOD0 triangles 29254 <= budget 30000"
+    },
+    {
+      "ok": true,
+      "msg": "lair_hard: metadata lod0_triangles 29254 matches GLB 29254"
+    },
+    {
+      "ok": true,
+      "msg": "lair_hard: metadata lod1_triangles 3840 matches GLB 3840"
+    },
+    {
+      "ok": true,
+      "msg": "lair_hard: far LOD lighter (3840 vs 29254, <=75%)"
+    },
+    {
+      "ok": true,
+      "msg": "lair_hard: material count 2 (1 matte + optional 1 emissive)"
+    },
+    {
+      "ok": true,
+      "msg": "lair_hard: roughness in 0.68..0.85 (0.8, 0.72)"
+    },
+    {
+      "ok": true,
+      "msg": "lair_hard: metallic 0 (matte)"
+    },
+    {
+      "ok": true,
+      "msg": "lair_hard: white base factor, untextured"
+    },
+    {
+      "ok": true,
+      "msg": "lair_hard: zero textures/images"
+    },
+    {
+      "ok": true,
+      "msg": "lair_hard: pivot at ground plane (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "lair_hard: LOD1 on ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "lair_hard: footprint centred on pivot (centre 0.02, 0.47)"
+    },
+    {
+      "ok": true,
+      "msg": "lair_hard: metadata id/kind (boss_lair)"
+    },
+    {
+      "ok": true,
+      "msg": "lair_hard: metadata has 'difficulty_tag'"
+    },
+    {
+      "ok": true,
+      "msg": "lair_hard: metadata has 'region_tag'"
+    },
+    {
+      "ok": true,
+      "msg": "lair_hard: metadata has 'boss_slot'"
+    },
+    {
+      "ok": true,
+      "msg": "lair_hard: metadata has 'gate_direction'"
+    },
+    {
+      "ok": true,
+      "msg": "lair_hard: metadata has 'footprint'"
+    },
+    {
+      "ok": true,
+      "msg": "lair_hard: metadata has 'silhouette_note'"
+    },
+    {
+      "ok": true,
+      "msg": "lair_hard: footprint width/depth positive"
+    },
+    {
+      "ok": true,
+      "msg": "lair_hard: region_tag BASALT_CANYONS"
+    },
+    {
+      "ok": true,
+      "msg": "lair_hard: region_tag is BASALT_CANYONS (got BASALT_CANYONS)"
+    },
+    {
+      "ok": true,
+      "msg": "lair_hard: difficulty_tag hard"
+    },
+    {
+      "ok": true,
+      "msg": "lair_hard: boss_slot ASHEN_COLOSSUS"
+    },
+    {
+      "ok": true,
+      "msg": "lair_hard: lair height 11.1 m >= 9 m for 'hard' tier"
+    },
+    {
+      "ok": true,
+      "msg": "lair_hard: colliders 25 >= 12"
+    },
+    {
+      "ok": true,
+      "msg": "lair_hard: colliders are valid boxes"
+    },
+    {
+      "ok": true,
+      "msg": "lair_hard: scene instances LOD0 and LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "lair_hard: scene sets LOD1 visibility_range_begin"
+    },
+    {
+      "ok": true,
+      "msg": "lair_hard: scene has 25 box colliders (25 shapes / 25 nodes)"
+    },
+    {
+      "ok": true,
+      "msg": "lair_hard: scene res:// path is correct"
+    },
+    {
+      "ok": true,
+      "msg": "lair_hard: layer-1 intermediate present (lair_hard.glb)"
+    },
+    {
+      "ok": true,
+      "msg": "lair_hard: layer-1 intermediate present (lair_hard.tscn)"
+    },
+    {
+      "ok": true,
+      "msg": "lair_hard: layer-1 intermediate present (lair_hard.json)"
+    },
+    {
+      "ok": true,
+      "msg": "lair_hard: gate tower/pillar collider present"
+    }
+  ]
+}

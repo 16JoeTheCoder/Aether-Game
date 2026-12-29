@@ -1,0 +1,79 @@
+{
+  "asset_id": "dwarf_workbench",
+  "name": "Dwarf Aether Workbench",
+  "kind": "prop",
+  "units": "metres, +Y up, +Z = entrance / approach side",
+  "pivot": "ground plane (y = 0) at footprint centre",
+  "scene": "res://assets/models/pairs/f2-world-b/dwarf_workbench/dwarf_workbench.tscn",
+  "glb_lod0": "res://assets/models/pairs/f2-world-b/dwarf_workbench/dwarf_workbench_lod0.glb",
+  "glb_lod1": "res://assets/models/pairs/f2-world-b/dwarf_workbench/dwarf_workbench_lod1.glb",
+  "lod1_begin_distance_m": 45,
+  "lod0_triangles": 3327,
+  "lod1_triangles": 667,
+  "triangle_budget_lod0": 3500,
+  "bounds_min": [
+    -2.091,
+    0,
+    -0.721
+  ],
+  "bounds_max": [
+    1.894,
+    1.91,
+    1.263
+  ],
+  "size": [
+    3.98,
+    1.91,
+    1.98
+  ],
+  "glow_emissive_factor": [
+    0.45,
+    0.86,
+    1
+  ],
+  "glow_material": "world_glow",
+  "region_tag": "BASALT_CANYONS",
+  "states": [
+    "intact"
+  ],
+  "footprint": {
+    "width": 3.5,
+    "depth": 2.1,
+    "note": "bench top 2.34 x 0.86 m at y 0.985..1.04 (x -1.17..1.17, z -0.47..0.39); vice +0.38 z; stool (1.28, 0.64); scrap bucket + leaning planks (-1.32, 0.6); lantern top ~1.85 m"
+  },
+  "silhouette_note": "heavy timber workbench on two A-frame trestles with iron straps, 3-plank top, front-corner iron vice with screw handle, tools laid out (hammer, tongs, chisels, mallet, whetstone), cyan-glowing aether crystal lantern on a swan-neck bracket, round 3-leg stool and a scrap bucket with leaning planks",
+  "placement_note": "single-state placeable; dwarf outpost / BASALT_CANYONS / village smithy dressing; colliders: workbench + stool (bucket/planks decorative); world_glow emissiveFactor [0.45, 0.86, 1.0] aether lantern crystal (cyan, 2-material cap kept)",
+  "interact": {
+    "lantern": "aether crystal at (-0.72, 1.52, -0.24) - decorative glow only"
+  },
+  "colliders": [
+    {
+      "type": "box",
+      "center": [
+        0,
+        0.55,
+        -0.04
+      ],
+      "size": [
+        2.5,
+        1.1,
+        0.95
+      ],
+      "label": "workbench"
+    },
+    {
+      "type": "box",
+      "center": [
+        1.28,
+        0.28,
+        0.64
+      ],
+      "size": [
+        0.56,
+        0.56,
+        0.56
+      ],
+      "label": "stool"
+    }
+  ]
+}

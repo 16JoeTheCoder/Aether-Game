@@ -1,0 +1,150 @@
+{
+  "asset_id": "lair_easy",
+  "ok": true,
+  "checks": [
+    {
+      "ok": true,
+      "msg": "lair_easy_lod0: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "lair_easy_lod1: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "lair_easy: LOD0 triangles 7210 <= budget 15000"
+    },
+    {
+      "ok": true,
+      "msg": "lair_easy: metadata lod0_triangles 7210 matches GLB 7210"
+    },
+    {
+      "ok": true,
+      "msg": "lair_easy: metadata lod1_triangles 672 matches GLB 672"
+    },
+    {
+      "ok": true,
+      "msg": "lair_easy: far LOD lighter (672 vs 7210, <=75%)"
+    },
+    {
+      "ok": true,
+      "msg": "lair_easy: material count 2 (1 matte + optional 1 emissive)"
+    },
+    {
+      "ok": true,
+      "msg": "lair_easy: roughness in 0.68..0.85 (0.8, 0.72)"
+    },
+    {
+      "ok": true,
+      "msg": "lair_easy: metallic 0 (matte)"
+    },
+    {
+      "ok": true,
+      "msg": "lair_easy: white base factor, untextured"
+    },
+    {
+      "ok": true,
+      "msg": "lair_easy: zero textures/images"
+    },
+    {
+      "ok": true,
+      "msg": "lair_easy: pivot at ground plane (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "lair_easy: LOD1 on ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "lair_easy: footprint centred on pivot (centre -0.08, -0.42)"
+    },
+    {
+      "ok": true,
+      "msg": "lair_easy: metadata id/kind (boss_lair)"
+    },
+    {
+      "ok": true,
+      "msg": "lair_easy: metadata has 'difficulty_tag'"
+    },
+    {
+      "ok": true,
+      "msg": "lair_easy: metadata has 'region_tag'"
+    },
+    {
+      "ok": true,
+      "msg": "lair_easy: metadata has 'boss_slot'"
+    },
+    {
+      "ok": true,
+      "msg": "lair_easy: metadata has 'gate_direction'"
+    },
+    {
+      "ok": true,
+      "msg": "lair_easy: metadata has 'footprint'"
+    },
+    {
+      "ok": true,
+      "msg": "lair_easy: metadata has 'silhouette_note'"
+    },
+    {
+      "ok": true,
+      "msg": "lair_easy: footprint width/depth positive"
+    },
+    {
+      "ok": true,
+      "msg": "lair_easy: region_tag SUNLIT_WILDS"
+    },
+    {
+      "ok": true,
+      "msg": "lair_easy: region_tag is SUNLIT_WILDS (got SUNLIT_WILDS)"
+    },
+    {
+      "ok": true,
+      "msg": "lair_easy: difficulty_tag easy"
+    },
+    {
+      "ok": true,
+      "msg": "lair_easy: boss_slot HIVE_LORD"
+    },
+    {
+      "ok": true,
+      "msg": "lair_easy: lair height 7.1 m >= 5 m for 'easy' tier"
+    },
+    {
+      "ok": true,
+      "msg": "lair_easy: colliders 16 >= 8"
+    },
+    {
+      "ok": true,
+      "msg": "lair_easy: colliders are valid boxes"
+    },
+    {
+      "ok": true,
+      "msg": "lair_easy: scene instances LOD0 and LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "lair_easy: scene sets LOD1 visibility_range_begin"
+    },
+    {
+      "ok": true,
+      "msg": "lair_easy: scene has 16 box colliders (16 shapes / 16 nodes)"
+    },
+    {
+      "ok": true,
+      "msg": "lair_easy: scene res:// path is correct"
+    },
+    {
+      "ok": true,
+      "msg": "lair_easy: layer-1 intermediate present (lair_easy.glb)"
+    },
+    {
+      "ok": true,
+      "msg": "lair_easy: layer-1 intermediate present (lair_easy.tscn)"
+    },
+    {
+      "ok": true,
+      "msg": "lair_easy: layer-1 intermediate present (lair_easy.json)"
+    }
+  ]
+}

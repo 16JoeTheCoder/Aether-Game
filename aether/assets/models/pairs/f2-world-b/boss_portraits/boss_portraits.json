@@ -1,0 +1,73 @@
+{
+  "schema": "f2-world-b/boss_portraits/1",
+  "kind": "boss_portraits",
+  "status": "composed procedural emblem art (512 PNG) + matched vector labelled SVG card",
+  "format": "SVG (framed card with name labels + vector emblem) + PNG 512x512 (emblem art, no text; font-free raster)",
+  "generated_by": "build_icons.mjs",
+  "portraits": [
+    {
+      "id": "ashen_colossus",
+      "boss_id": "ASHEN_COLOSSUS",
+      "display_name": "Ashen Colossus",
+      "ascended_name": "Ascended Colossus",
+      "tagline": "Cinder titan of the basalt canyons",
+      "svg": "res://assets/models/pairs/f2-world-b/boss_portraits/ashen_colossus.svg",
+      "png": "res://assets/models/pairs/f2-world-b/boss_portraits/ashen_colossus.png",
+      "size_px": [
+        512,
+        512
+      ],
+      "label_in": "svg",
+      "accent_colors": [
+        "#ff7a2a",
+        "#ffc45a",
+        "#ff5a1c"
+      ],
+      "suggested_lair_asset": "lair_hard",
+      "placeholder": true
+    },
+    {
+      "id": "hive_lord",
+      "boss_id": "HIVE_LORD",
+      "display_name": "The Hive-Lord",
+      "ascended_name": "Ascended Hive-Lord",
+      "tagline": "Winged swarm-tyrant of the wilds",
+      "svg": "res://assets/models/pairs/f2-world-b/boss_portraits/hive_lord.svg",
+      "png": "res://assets/models/pairs/f2-world-b/boss_portraits/hive_lord.png",
+      "size_px": [
+        512,
+        512
+      ],
+      "label_in": "svg",
+      "accent_colors": [
+        "#c45aff",
+        "#ff7ad9",
+        "#9b4dff"
+      ],
+      "suggested_lair_asset": "lair_easy",
+      "placeholder": true
+    },
+    {
+      "id": "rift_archon",
+      "boss_id": "RIFT_ARCHON",
+      "display_name": "The Rift-Archon",
+      "ascended_name": "Ascended Rift-Archon",
+      "tagline": "Prism sovereign of the Ashen Rift",
+      "svg": "res://assets/models/pairs/f2-world-b/boss_portraits/rift_archon.svg",
+      "png": "res://assets/models/pairs/f2-world-b/boss_portraits/rift_archon.png",
+      "size_px": [
+        512,
+        512
+      ],
+      "label_in": "svg",
+      "accent_colors": [
+        "#7a6bff",
+        "#4fd3ff",
+        "#8a5cff"
+      ],
+      "suggested_lair_asset": "lair_deadly",
+      "placeholder": true
+    }
+  ],
+  "count": 3
+}

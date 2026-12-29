@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <radialGradient id="bg_lair" cx="50%" cy="34%" r="78%"><stop offset="0" stop-color="#8a2222"/><stop offset="1" stop-color="#260a0d"/></radialGradient>
+    <radialGradient id="halo_lair" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ff8a2a" stop-opacity="0.42"/><stop offset="1" stop-color="#ff8a2a" stop-opacity="0"/></radialGradient>
+    <linearGradient id="sheen_lair" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0.26"/><stop offset="0.5" stop-color="#ffffff" stop-opacity="0.04"/><stop offset="1" stop-color="#000000" stop-opacity="0.28"/></linearGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="24" fill="url(#bg_lair)"/>
+  <circle cx="64" cy="60" r="46" fill="url(#halo_lair)"/>
+  <ellipse cx="64" cy="105" rx="38" ry="6.5" fill="#000000" opacity="0.26"/>
+  <g stroke="#210710" stroke-opacity="0.62" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+  <polygon points="64,14 80,42 74,56 54,56 48,42" fill="#ff8a2a" opacity="0.45" stroke="none"/>
+  <polygon points="10,104 18,64 30,38 38,54 44,28 54,48 64,22 74,48 84,28 90,54 98,38 110,64 118,104" fill="#3a2a44"/>
+  <polygon points="18,64 30,38 38,54 44,28 54,48 64,22 64,104 10,104" fill="#5c466e" stroke="none"/>
+  <polygon points="44,28 54,48 64,22 64,38 54,58 46,48" fill="#8a70a8" stroke="none"/>
+  <polygon points="84,28 90,54 98,38 110,64 118,104 64,104 64,22" fill="#2c1e35" stroke="none"/>
+  <polygon points="30,104 24,66 42,58 50,78 78,78 86,58 104,66 98,104" fill="#4a3557"/>
+  <polygon points="42,104 V84 a22 22 0 0 1 44 0 V104 Z" fill="#150c18"/>
+  <path d="M54 104 V86 a10 10 0 0 1 20 0 V104 Z" fill="#ff8a2a" opacity="0.55" stroke="none"/>
+  <path d="M58 104 V90 a6 6 0 0 1 12 0 V104 Z" fill="#ffd27a" stroke="none"/>
+  <polygon points="42,84 48,94 54,82 60,96 64,84 68,96 74,82 80,94 86,84 86,104 42,104" fill="#150c18"/>
+  <polygon points="44,86 50,96 56,84 62,98 64,104 42,104" fill="#21121e" stroke="none"/>
+  <line x1="30" y1="58" x2="24" y2="88" stroke="#ff8a2a" stroke-width="2.5" opacity="0.85"/>
+  <line x1="98" y1="58" x2="104" y2="88" stroke="#ff8a2a" stroke-width="2.5" opacity="0.85"/>
+  <line x1="36" y1="54" x2="40" y2="70" stroke="#ffd27a" stroke-width="1.6" opacity="0.9"/>
+  <circle cx="52" cy="68" r="3.6" fill="#ff8a2a" stroke="none"/>
+  <circle cx="76" cy="68" r="3.6" fill="#ff8a2a" stroke="none"/>
+  <circle cx="52" cy="68" r="1.4" fill="#ffe6b0" stroke="none"/>
+  <circle cx="76" cy="68" r="1.4" fill="#ffe6b0" stroke="none"/>
+  <polygon points="22,104 34,88 46,104" fill="#6b4a2c"/>
+  <polygon points="82,104 94,84 106,104" fill="#6b4a2c"/>
+  <circle cx="34" cy="44" r="2" fill="#ffb04a" opacity="0.8" stroke="none"/>
+  <circle cx="98" cy="40" r="1.8" fill="#ffb04a" opacity="0.8" stroke="none"/>
+  <circle cx="26" cy="74" r="1.6" fill="#ffd27a" opacity="0.8" stroke="none"/>
+</g>
+  <rect x="4" y="4" width="120" height="120" rx="24" fill="url(#sheen_lair)"/>
+  <rect x="4" y="4" width="120" height="120" rx="24" fill="none" stroke="#f6ecd8" stroke-width="5" stroke-opacity="0.92"/>
+  <rect x="9.5" y="9.5" width="109" height="109" rx="19" fill="none" stroke="#000000" stroke-opacity="0.3" stroke-width="2.5"/>
+</svg>

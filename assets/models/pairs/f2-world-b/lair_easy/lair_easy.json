@@ -1,0 +1,265 @@
+{
+  "asset_id": "lair_easy",
+  "name": "Mossy Den Ring (easy lair)",
+  "kind": "boss_lair",
+  "units": "metres, +Y up, +Z = entrance / approach side",
+  "pivot": "ground plane (y = 0) at footprint centre",
+  "scene": "res://assets/models/pairs/f2-world-b/lair_easy/lair_easy.tscn",
+  "glb_lod0": "res://assets/models/pairs/f2-world-b/lair_easy/lair_easy_lod0.glb",
+  "glb_lod1": "res://assets/models/pairs/f2-world-b/lair_easy/lair_easy_lod1.glb",
+  "lod1_begin_distance_m": 70,
+  "lod0_triangles": 7210,
+  "lod1_triangles": 672,
+  "triangle_budget_lod0": 15000,
+  "bounds_min": [
+    -14.564,
+    0,
+    -15.077
+  ],
+  "bounds_max": [
+    14.395,
+    7.144,
+    14.237
+  ],
+  "size": [
+    28.96,
+    7.14,
+    29.31
+  ],
+  "difficulty_tag": "easy",
+  "region_tag": "SUNLIT_WILDS",
+  "boss_slot": "HIVE_LORD",
+  "gate_direction": "+Z",
+  "footprint": {
+    "width": 29,
+    "depth": 29,
+    "note": "earthen berm + menhir ring, radius ~13.5 m"
+  },
+  "silhouette_note": "low mossy ring of mounds and menhirs around a bonfire; reads as a modest den from the air",
+  "colliders": [
+    {
+      "type": "box",
+      "center": [
+        12.2,
+        1.1,
+        0
+      ],
+      "size": [
+        7.027,
+        2.2,
+        3.2
+      ],
+      "label": "wall"
+    },
+    {
+      "type": "box",
+      "center": [
+        10.566,
+        1.1,
+        6.1
+      ],
+      "size": [
+        7.027,
+        2.2,
+        3.2
+      ],
+      "label": "wall"
+    },
+    {
+      "type": "box",
+      "center": [
+        6.1,
+        1.1,
+        10.566
+      ],
+      "size": [
+        7.027,
+        2.2,
+        3.2
+      ],
+      "label": "wall"
+    },
+    {
+      "type": "box",
+      "center": [
+        -6.1,
+        1.1,
+        10.566
+      ],
+      "size": [
+        7.027,
+        2.2,
+        6.394
+      ],
+      "label": "wall"
+    },
+    {
+      "type": "box",
+      "center": [
+        -10.566,
+        1.1,
+        6.1
+      ],
+      "size": [
+        7.027,
+        2.2,
+        3.2
+      ],
+      "label": "wall"
+    },
+    {
+      "type": "box",
+      "center": [
+        -12.2,
+        1.1,
+        0
+      ],
+      "size": [
+        7.027,
+        2.2,
+        3.2
+      ],
+      "label": "wall"
+    },
+    {
+      "type": "box",
+      "center": [
+        -10.566,
+        1.1,
+        -6.1
+      ],
+      "size": [
+        7.027,
+        2.2,
+        3.2
+      ],
+      "label": "wall"
+    },
+    {
+      "type": "box",
+      "center": [
+        -6.1,
+        1.1,
+        -10.566
+      ],
+      "size": [
+        7.027,
+        2.2,
+        3.2
+      ],
+      "label": "wall"
+    },
+    {
+      "type": "box",
+      "center": [
+        0,
+        1.1,
+        -12.2
+      ],
+      "size": [
+        7.027,
+        2.2,
+        6.394
+      ],
+      "label": "wall"
+    },
+    {
+      "type": "box",
+      "center": [
+        6.1,
+        1.1,
+        -10.566
+      ],
+      "size": [
+        7.027,
+        2.2,
+        3.2
+      ],
+      "label": "wall"
+    },
+    {
+      "type": "box",
+      "center": [
+        10.566,
+        1.1,
+        -6.1
+      ],
+      "size": [
+        7.027,
+        2.2,
+        3.2
+      ],
+      "label": "wall"
+    },
+    {
+      "type": "box",
+      "center": [
+        0,
+        1.6,
+        -9.8
+      ],
+      "size": [
+        5.2,
+        3.2,
+        1.6
+      ],
+      "label": "den_back"
+    },
+    {
+      "type": "box",
+      "center": [
+        -2.7,
+        2,
+        10.4
+      ],
+      "size": [
+        0.9,
+        4,
+        0.9
+      ],
+      "label": "totem_l"
+    },
+    {
+      "type": "box",
+      "center": [
+        2.7,
+        2,
+        10.4
+      ],
+      "size": [
+        0.9,
+        4,
+        0.9
+      ],
+      "label": "totem_r"
+    },
+    {
+      "type": "box",
+      "center": [
+        0,
+        0.5,
+        0
+      ],
+      "size": [
+        2.6,
+        1,
+        2.6
+      ],
+      "label": "bonfire"
+    },
+    {
+      "type": "box",
+      "center": [
+        7.2,
+        0.7,
+        -1.5
+      ],
+      "size": [
+        1.8,
+        1.4,
+        1.8
+      ],
+      "label": "crates"
+    }
+  ]
+}

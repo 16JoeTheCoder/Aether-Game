@@ -1,0 +1,134 @@
+{
+  "asset_id": "lm_basalt_canyons",
+  "ok": true,
+  "checks": [
+    {
+      "ok": true,
+      "msg": "lm_basalt_canyons_lod0: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_basalt_canyons_lod1: vcol GLB contract (ok)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_basalt_canyons: LOD0 triangles 9323 <= budget 22000"
+    },
+    {
+      "ok": true,
+      "msg": "lm_basalt_canyons: metadata lod0_triangles 9323 matches GLB 9323"
+    },
+    {
+      "ok": true,
+      "msg": "lm_basalt_canyons: metadata lod1_triangles 1203 matches GLB 1203"
+    },
+    {
+      "ok": true,
+      "msg": "lm_basalt_canyons: far LOD lighter (1203 vs 9323, <=75%)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_basalt_canyons: material count 2 (1 matte + optional 1 emissive)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_basalt_canyons: roughness in 0.68..0.85 (0.8, 0.72)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_basalt_canyons: metallic 0 (matte)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_basalt_canyons: white base factor, untextured"
+    },
+    {
+      "ok": true,
+      "msg": "lm_basalt_canyons: zero textures/images"
+    },
+    {
+      "ok": true,
+      "msg": "lm_basalt_canyons: pivot at ground plane (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_basalt_canyons: LOD1 on ground (min y 0.000)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_basalt_canyons: footprint centred on pivot (centre 0.07, 0.24)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_basalt_canyons: metadata id/kind (region_landmark)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_basalt_canyons: metadata has 'region_tag'"
+    },
+    {
+      "ok": true,
+      "msg": "lm_basalt_canyons: metadata has 'landmark_type'"
+    },
+    {
+      "ok": true,
+      "msg": "lm_basalt_canyons: metadata has 'footprint'"
+    },
+    {
+      "ok": true,
+      "msg": "lm_basalt_canyons: metadata has 'silhouette_note'"
+    },
+    {
+      "ok": true,
+      "msg": "lm_basalt_canyons: footprint width/depth positive"
+    },
+    {
+      "ok": true,
+      "msg": "lm_basalt_canyons: region_tag BASALT_CANYONS"
+    },
+    {
+      "ok": true,
+      "msg": "lm_basalt_canyons: region_tag is BASALT_CANYONS (got BASALT_CANYONS)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_basalt_canyons: height 48.2 m >= 30 m (tall landmark)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_basalt_canyons: colliders 6 >= 3"
+    },
+    {
+      "ok": true,
+      "msg": "lm_basalt_canyons: colliders are valid boxes"
+    },
+    {
+      "ok": true,
+      "msg": "lm_basalt_canyons: scene instances LOD0 and LOD1"
+    },
+    {
+      "ok": true,
+      "msg": "lm_basalt_canyons: scene sets LOD1 visibility_range_begin"
+    },
+    {
+      "ok": true,
+      "msg": "lm_basalt_canyons: scene has 6 box colliders (6 shapes / 6 nodes)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_basalt_canyons: scene res:// path is correct"
+    },
+    {
+      "ok": true,
+      "msg": "lm_basalt_canyons: layer-1 intermediate present (lm_basalt_canyons.glb)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_basalt_canyons: layer-1 intermediate present (lm_basalt_canyons.tscn)"
+    },
+    {
+      "ok": true,
+      "msg": "lm_basalt_canyons: layer-1 intermediate present (lm_basalt_canyons.json)"
+    }
+  ]
+}

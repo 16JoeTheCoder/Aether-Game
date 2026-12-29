@@ -1,0 +1,157 @@
+{
+  "asset_id": "lm_ash_rift",
+  "name": "Ashen Rift Monolith (ASH_RIFT)",
+  "kind": "region_landmark",
+  "units": "metres, +Y up, +Z = entrance / approach side",
+  "pivot": "ground plane (y = 0) at footprint centre",
+  "scene": "res://assets/models/pairs/f2-world-b/lm_ash_rift/lm_ash_rift.tscn",
+  "glb_lod0": "res://assets/models/pairs/f2-world-b/lm_ash_rift/lm_ash_rift_lod0.glb",
+  "glb_lod1": "res://assets/models/pairs/f2-world-b/lm_ash_rift/lm_ash_rift_lod1.glb",
+  "lod1_begin_distance_m": 260,
+  "lod0_triangles": 8056,
+  "lod1_triangles": 1457,
+  "triangle_budget_lod0": 22000,
+  "bounds_min": [
+    -10.09,
+    0,
+    -9.938
+  ],
+  "bounds_max": [
+    8.818,
+    51.902,
+    9.395
+  ],
+  "size": [
+    18.91,
+    51.9,
+    19.33
+  ],
+  "glow_emissive_factor": [
+    1,
+    0.5,
+    0.2
+  ],
+  "glow_material": "world_glow",
+  "region_tag": "ASH_RIFT",
+  "landmark_type": "sword_monolith",
+  "footprint": {
+    "width": 19,
+    "depth": 19,
+    "note": "crater mound radius 8.4 m, 4 anchor obelisks at r 9.4 m"
+  },
+  "silhouette_note": "44 m tilted colossal sword-monolith with 12 m crossguard, glowing orange rune fuller and 4 chains anchored to obelisks; charred obsidian + ember",
+  "colliders": [
+    {
+      "type": "box",
+      "center": [
+        0,
+        2,
+        0
+      ],
+      "size": [
+        13,
+        4,
+        13
+      ],
+      "label": "crater_base"
+    },
+    {
+      "type": "box",
+      "center": [
+        0,
+        9,
+        -1.2
+      ],
+      "size": [
+        4.4,
+        14,
+        4.4
+      ],
+      "label": "blade_lower"
+    },
+    {
+      "type": "box",
+      "center": [
+        0,
+        22,
+        -3.6
+      ],
+      "size": [
+        3.6,
+        12,
+        3.6
+      ],
+      "label": "blade_mid"
+    },
+    {
+      "type": "box",
+      "center": [
+        0,
+        11.5,
+        0
+      ],
+      "size": [
+        12.4,
+        5,
+        4.6
+      ],
+      "label": "crossguard"
+    },
+    {
+      "type": "box",
+      "center": [
+        6.647,
+        2.2,
+        6.647
+      ],
+      "size": [
+        2,
+        4.4,
+        2
+      ],
+      "label": "anchor_0"
+    },
+    {
+      "type": "box",
+      "center": [
+        -6.647,
+        2.2,
+        6.647
+      ],
+      "size": [
+        2,
+        4.4,
+        2
+      ],
+      "label": "anchor_1"
+    },
+    {
+      "type": "box",
+      "center": [
+        -6.647,
+        2.2,
+        -6.647
+      ],
+      "size": [
+        2,
+        4.4,
+        2
+      ],
+      "label": "anchor_2"
+    },
+    {
+      "type": "box",
+      "center": [
+        6.647,
+        2.2,
+        -6.647
+      ],
+      "size": [
+        2,
+        4.4,
+        2
+      ],
+      "label": "anchor_3"
+    }
+  ]
+}

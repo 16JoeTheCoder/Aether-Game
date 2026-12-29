@@ -1,0 +1,56 @@
+{
+  "asset_id": "beast_nest",
+  "name": "Beast Nest",
+  "kind": "world_object",
+  "units": "metres, +Y up, +Z = entrance / approach side",
+  "pivot": "ground plane (y = 0) at footprint centre",
+  "scene": "res://assets/models/pairs/f2-world-b/beast_nest/beast_nest.tscn",
+  "glb_lod0": "res://assets/models/pairs/f2-world-b/beast_nest/beast_nest_lod0.glb",
+  "glb_lod1": "res://assets/models/pairs/f2-world-b/beast_nest/beast_nest_lod1.glb",
+  "lod1_begin_distance_m": 55,
+  "lod0_triangles": 3782,
+  "lod1_triangles": 1029,
+  "triangle_budget_lod0": 4000,
+  "bounds_min": [
+    -2.377,
+    0,
+    -2.259
+  ],
+  "bounds_max": [
+    2.272,
+    0.765,
+    2.266
+  ],
+  "size": [
+    4.65,
+    0.76,
+    4.52
+  ],
+  "region_tag": "SUNLIT_WILDS",
+  "states": [
+    "intact"
+  ],
+  "footprint": {
+    "width": 4.1,
+    "depth": 4,
+    "note": "woven bowl r ~1.35 m (3.0 m across with stick ends), claw-marked dirt apron r ~1.95 m; eggs top ~0.72 m"
+  },
+  "silhouette_note": "low woven branch bowl (~1.35 m radius) with crossed twig walls, herringbone rim sticks and radial broken stick ends; hide scrap draped over the front rim, four large speckled eggs (one cracked) nested in straw, scattered bones, dark claw gouges in the dirt apron",
+  "placement_note": "single-state placeable; SUNLIT_WILDS beast territory / nest clusters; 1 collider around the bowl (dirt apron/eggs walk-adjacent); decorative only",
+  "colliders": [
+    {
+      "type": "box",
+      "center": [
+        0,
+        0.48,
+        0
+      ],
+      "size": [
+        2.75,
+        0.96,
+        2.65
+      ],
+      "label": "nest"
+    }
+  ]
+}

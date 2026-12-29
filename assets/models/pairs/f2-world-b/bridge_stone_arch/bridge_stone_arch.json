@@ -1,0 +1,344 @@
+{
+  "asset_id": "bridge_stone_arch",
+  "name": "Stone Arch Bridge",
+  "kind": "bridge",
+  "units": "metres, +Y up, +Z = entrance / approach side",
+  "pivot": "ground plane (y = 0) at footprint centre",
+  "scene": "res://assets/models/pairs/f2-world-b/bridge_stone_arch/bridge_stone_arch.tscn",
+  "glb_lod0": "res://assets/models/pairs/f2-world-b/bridge_stone_arch/bridge_stone_arch_lod0.glb",
+  "glb_lod1": "res://assets/models/pairs/f2-world-b/bridge_stone_arch/bridge_stone_arch_lod1.glb",
+  "lod1_begin_distance_m": 110,
+  "lod0_triangles": 19896,
+  "lod1_triangles": 1976,
+  "triangle_budget_lod0": 20000,
+  "bounds_min": [
+    -4.311,
+    0,
+    -15.253
+  ],
+  "bounds_max": [
+    4.342,
+    5.1,
+    15.074
+  ],
+  "size": [
+    8.65,
+    5.1,
+    30.33
+  ],
+  "region_tag": "any",
+  "bridge_type": "stone_arch",
+  "walkable": true,
+  "orientation": "span along Z, walk on +Z/-Z ends; Y up",
+  "footprint": {
+    "width": 6.6,
+    "depth": 26.6,
+    "deck_width_walkable": 4.3,
+    "span_walkable": 22,
+    "rise_center_m": 2.95,
+    "end_deck_height_m": 0.86
+  },
+  "crossing": {
+    "from_end": "-Z",
+    "to_end": "+Z",
+    "deck_profile": "stepped walkable slab tops: 16 steps, rise <= 0.43 m, length 1.375 m",
+    "clearance_under_arch_m": 1.8,
+    "deck_colliders": 15
+  },
+  "colliders": [
+    {
+      "type": "box",
+      "center": [
+        0,
+        1.074,
+        -9.625
+      ],
+      "size": [
+        4.6,
+        0.42,
+        1.455
+      ],
+      "label": "deck_0"
+    },
+    {
+      "type": "box",
+      "center": [
+        0,
+        1.471,
+        -8.25
+      ],
+      "size": [
+        4.6,
+        0.42,
+        1.455
+      ],
+      "label": "deck_1"
+    },
+    {
+      "type": "box",
+      "center": [
+        0,
+        1.832,
+        -6.875
+      ],
+      "size": [
+        4.6,
+        0.42,
+        1.455
+      ],
+      "label": "deck_2"
+    },
+    {
+      "type": "box",
+      "center": [
+        0,
+        2.144,
+        -5.5
+      ],
+      "size": [
+        4.6,
+        0.42,
+        1.455
+      ],
+      "label": "deck_3"
+    },
+    {
+      "type": "box",
+      "center": [
+        0,
+        2.399,
+        -4.125
+      ],
+      "size": [
+        4.6,
+        0.42,
+        1.455
+      ],
+      "label": "deck_4"
+    },
+    {
+      "type": "box",
+      "center": [
+        0,
+        2.586,
+        -2.75
+      ],
+      "size": [
+        4.6,
+        0.42,
+        1.455
+      ],
+      "label": "deck_5"
+    },
+    {
+      "type": "box",
+      "center": [
+        0,
+        2.701,
+        -1.375
+      ],
+      "size": [
+        4.6,
+        0.42,
+        1.455
+      ],
+      "label": "deck_6"
+    },
+    {
+      "type": "box",
+      "center": [
+        0,
+        2.74,
+        0
+      ],
+      "size": [
+        4.6,
+        0.42,
+        1.455
+      ],
+      "label": "deck_7"
+    },
+    {
+      "type": "box",
+      "center": [
+        0,
+        2.701,
+        1.375
+      ],
+      "size": [
+        4.6,
+        0.42,
+        1.455
+      ],
+      "label": "deck_8"
+    },
+    {
+      "type": "box",
+      "center": [
+        0,
+        2.586,
+        2.75
+      ],
+      "size": [
+        4.6,
+        0.42,
+        1.455
+      ],
+      "label": "deck_9"
+    },
+    {
+      "type": "box",
+      "center": [
+        0,
+        2.399,
+        4.125
+      ],
+      "size": [
+        4.6,
+        0.42,
+        1.455
+      ],
+      "label": "deck_10"
+    },
+    {
+      "type": "box",
+      "center": [
+        0,
+        2.144,
+        5.5
+      ],
+      "size": [
+        4.6,
+        0.42,
+        1.455
+      ],
+      "label": "deck_11"
+    },
+    {
+      "type": "box",
+      "center": [
+        0,
+        1.832,
+        6.875
+      ],
+      "size": [
+        4.6,
+        0.42,
+        1.455
+      ],
+      "label": "deck_12"
+    },
+    {
+      "type": "box",
+      "center": [
+        0,
+        1.471,
+        8.25
+      ],
+      "size": [
+        4.6,
+        0.42,
+        1.455
+      ],
+      "label": "deck_13"
+    },
+    {
+      "type": "box",
+      "center": [
+        0,
+        1.074,
+        9.625
+      ],
+      "size": [
+        4.6,
+        0.42,
+        1.455
+      ],
+      "label": "deck_14"
+    },
+    {
+      "type": "box",
+      "center": [
+        0,
+        0.8,
+        -11.9
+      ],
+      "size": [
+        5.4,
+        1.6,
+        3
+      ],
+      "label": "abutment"
+    },
+    {
+      "type": "box",
+      "center": [
+        -2.24,
+        1.25,
+        -11.2
+      ],
+      "size": [
+        1.3,
+        2.5,
+        1.3
+      ],
+      "label": "end_pier"
+    },
+    {
+      "type": "box",
+      "center": [
+        2.24,
+        1.25,
+        -11.2
+      ],
+      "size": [
+        1.3,
+        2.5,
+        1.3
+      ],
+      "label": "end_pier"
+    },
+    {
+      "type": "box",
+      "center": [
+        0,
+        0.8,
+        11.9
+      ],
+      "size": [
+        5.4,
+        1.6,
+        3
+      ],
+      "label": "abutment"
+    },
+    {
+      "type": "box",
+      "center": [
+        -2.24,
+        1.25,
+        11.2
+      ],
+      "size": [
+        1.3,
+        2.5,
+        1.3
+      ],
+      "label": "end_pier"
+    },
+    {
+      "type": "box",
+      "center": [
+        2.24,
+        1.25,
+        11.2
+      ],
+      "size": [
+        1.3,
+        2.5,
+        1.3
+      ],
+      "label": "end_pier"
+    }
+  ]
+}
