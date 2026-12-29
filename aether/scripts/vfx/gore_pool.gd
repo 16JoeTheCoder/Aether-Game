@@ -44,6 +44,11 @@ func set_gore_level(level: int) -> void:
 	_level = clampi(level, 0, 2)
 
 
+func apply_quality() -> void:
+	var cfg_gibs: int = int(GameConfig.num("physics_and_gore.max_active_gibs", 32.0))
+	_max_gibs = mini(cfg_gibs, Quality.limb_budget())
+
+
 func get_gore_level() -> int:
 	return _level
 

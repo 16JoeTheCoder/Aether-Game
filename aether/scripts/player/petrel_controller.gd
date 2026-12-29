@@ -48,6 +48,13 @@ var _launch_age: float = 0.0
 var _let_go_ms: int = -10000
 var _remote: Array = []
 var _remote_eliminated: bool = false
+var _flight_dust_cd: float = 0.0
+var _hit_phase: int = GameTypes.HitPhase.NONE
+var _hit_phase_left: float = 0.0
+var _hit_dir: Vector3 = Vector3.BACK
+var _hit_air_age: float = 0.0
+var _hit_immunity_until_ms: int = 0
+var _stagger_left: float = 0.0
 
 var _camera: HeroCamera
 var _animator: HeroRigAnimator
@@ -361,8 +368,10 @@ func _physics_process(delta: float) -> void:
 	_move(delta, can_act)
 	_track_launch(delta)
 	_update_wear(delta)
+	_tick_flight_dust(delta)
+	_animator.set_hit_phase(_hit_phase, _hit_dir)
 	_animator.update_pose(_state, velocity, _facing, is_on_floor(), deg_to_rad(_kit.max_roll_bank_deg), delta)
-	_camera.follow(_state, _animator.get_bank(), delta)
+	_camera.follow(_state, _animator.get_bank(), delta, velocity)
 	if _frame % 3 == 0:
 		GameEvents.hero_telemetry_updated.emit(_peer_id, _hp, _max_hp, _combat.energy, _combat.heat, velocity.length(), maxf(0.0, global_position.y - ground_point(global_position).y), _combat.suit_mode, _state)
 
@@ -390,7 +399,28 @@ func _rpc_anim_event(clip: String, seconds: float, upper_only: bool) -> void:
 func _can_act() -> bool:
 	if not _input_enabled or _overlord or _phase == GameTypes.GamePhase.VICTORY_CUTSCENE or _phase == GameTypes.GamePhase.POST_RUN_SUMMARY:
 		return false
+	if _stagger_left > 0.0:
+		return false
 	return _state != GameTypes.MovementState.RAGDOLL and _state != GameTypes.MovementState.AERIAL_EXECUTION and _state != GameTypes.MovementState.DOWNED
+
+
+func get_hit_phase() -> int:
+	return _hit_phase
+
+
+func is_hit_immune() -> bool:
+	return Time.get_ticks_msec() < _hit_immunity_until_ms
+
+
+func _tick_flight_dust(delta: float) -> void:
+	_flight_dust_cd = maxf(0.0, _flight_dust_cd - delta)
+	if not is_flying() or velocity.length() < 12.0 or _flight_dust_cd > 0.0:
+		return
+	var g: Vector3 = ground_point(global_position)
+	var alt: float = global_position.y - g.y
+	if alt >= 0.0 and alt < 7.0:
+		_flight_dust_cd = 0.24
+		VfxManager.dust(g, clampf(2.6 - alt * 0.25, 1.0, 2.6))
 
 
 func set_state(state: int, seconds: float = 0.0) -> void:
@@ -405,6 +435,7 @@ func set_state(state: int, seconds: float = 0.0) -> void:
 
 func _update_state(delta: float, can_act: bool) -> void:
 	_state_left -= delta
+	_stagger_left = maxf(0.0, _stagger_left - delta)
 	match _state:
 		GameTypes.MovementState.DOWNED:
 			return
@@ -416,7 +447,10 @@ func _update_state(delta: float, can_act: bool) -> void:
 			elif can_act and Input.is_action_just_pressed("air_brake_roll"):
 				_air_brake()
 			return
-		GameTypes.MovementState.RAGDOLL, GameTypes.MovementState.AERIAL_EXECUTION:
+		GameTypes.MovementState.RAGDOLL:
+			_tick_hit_phases(delta)
+			return
+		GameTypes.MovementState.AERIAL_EXECUTION:
 			if _state_left <= 0.0:
 				set_state(GameTypes.MovementState.GROUNDED if is_on_floor() else _air_state())
 			return
@@ -471,6 +505,8 @@ func _toggle_flight() -> void:
 		if _state == GameTypes.MovementState.GROUNDED:
 			velocity.y = maxf(velocity.y, 7.0)
 			broadcast_anim("takeoff_b", 0.38, false)
+			VfxManager.dust(global_position, 2.4)
+			VfxManager.sound("air_brake", global_position)
 		set_state(GameTypes.MovementState.HOVER)
 
 
@@ -549,7 +585,13 @@ func _move(delta: float, can_act: bool) -> void:
 			_fly(stick, lift, delta)
 		GameTypes.MovementState.ICING_STALL:
 			velocity += (Vector3.DOWN * GRAVITY * 1.3 + wish * 6.0) * delta
-		GameTypes.MovementState.RAGDOLL, GameTypes.MovementState.DOWNED:
+		GameTypes.MovementState.RAGDOLL:
+			velocity.y -= GRAVITY * _gravity_mult() * delta
+			if _hit_phase == GameTypes.HitPhase.DOWN or _hit_phase == GameTypes.HitPhase.GET_UP or _hit_phase == GameTypes.HitPhase.IMPACT:
+				var flat_drag: float = 28.0 if is_on_floor() else 6.0
+				velocity.x = move_toward(velocity.x, 0.0, flat_drag * delta)
+				velocity.z = move_toward(velocity.z, 0.0, flat_drag * delta)
+		GameTypes.MovementState.DOWNED:
 			velocity.y -= GRAVITY * _gravity_mult() * delta
 			if is_on_floor():
 				velocity = velocity.move_toward(Vector3.ZERO, 30.0 * delta)
@@ -565,6 +607,8 @@ func _move(delta: float, can_act: bool) -> void:
 		_facing = _camera.get_yaw() + MODEL_YAW_TO_AIM
 	var before: Vector3 = global_position
 	move_and_slide()
+	if _state == GameTypes.MovementState.RAGDOLL and _hit_phase == GameTypes.HitPhase.LAUNCH:
+		_check_launch_impact()
 	if is_on_wall() and is_on_floor() and wish.length() > 0.1 and before.distance_to(global_position) < 0.02:
 		_step_up(wish.normalized())
 
@@ -697,15 +741,132 @@ func let_go() -> void:
 	_let_go_ms = Time.get_ticks_msec()
 
 
-# --- Forces --------------------------------------------------------------------------------------
+# --- Forces & Superhero Hits (Pass 4) ------------------------------------------------------------
 
-func apply_external_impulse(v: Vector3) -> void:
+func apply_external_impulse(v: Vector3, tag: String = "") -> void:
 	if not is_local() or is_eliminated():
 		return
+	var hit_tag: String = _resolve_hit_tag(tag, v)
+	if hit_tag == "launch" and _state != GameTypes.MovementState.DOWNED and not _mortal:
+		_begin_superhero_launch(v)
+		return
 	velocity += v
-	if v.length() >= RAGDOLL_THRESHOLD and _state != GameTypes.MovementState.DOWNED and not _mortal:
-		_combat.cancel_slam()
-		set_state(GameTypes.MovementState.RAGDOLL, RAGDOLL_S)
+	if hit_tag == "stagger" and _state != GameTypes.MovementState.DOWNED and not _mortal and not is_hit_immune():
+		_stagger_left = maxf(_stagger_left, GameConfig.num("hero_hit_rules.stagger_s", 0.35))
+		broadcast_anim("stall_tumble", _stagger_left, true)
+		_camera.add_shake(0.28)
+
+
+func _resolve_hit_tag(source_tag: String, impulse: Vector3) -> String:
+	if not source_tag.is_empty():
+		var tags: Dictionary = GameConfig.section("hit_tags")
+		if tags.has(source_tag):
+			return str(tags[source_tag])
+	if impulse.length() >= RAGDOLL_THRESHOLD:
+		return "launch"
+	if impulse.length() >= 12.0:
+		return "stagger"
+	return "chip"
+
+
+func _begin_superhero_launch(impulse: Vector3) -> void:
+	if is_hit_immune() or _hit_phase == GameTypes.HitPhase.DOWN or _hit_phase == GameTypes.HitPhase.GET_UP:
+		velocity += impulse * 0.35
+		return
+	_combat.cancel_slam()
+	var dir: Vector3 = impulse.normalized() if impulse.length_squared() > 0.01 else Vector3(-sin(_facing), 0.25, -cos(_facing)).normalized()
+	var flat_dir: Vector3 = Vector3(dir.x, 0.0, dir.z)
+	if flat_dir.length_squared() < 0.01:
+		flat_dir = Vector3(-sin(_facing), 0.0, -cos(_facing))
+	flat_dir = flat_dir.normalized()
+	_hit_dir = flat_dir
+	# Face opposite to travel direction so the tumble is authentically back-first.
+	_facing = atan2(-flat_dir.x, -flat_dir.z)
+	var min_spd: float = GameConfig.num("hero_hit_rules.launch_min_speed", 24.0)
+	var lift: float = GameConfig.num("hero_hit_rules.launch_lift", 9.0)
+	var launch_spd: float = maxf(min_spd, Vector2(impulse.x, impulse.z).length())
+	velocity = flat_dir * launch_spd + Vector3.UP * maxf(lift, impulse.y)
+	_hit_air_age = 0.0
+	_set_hit_phase(GameTypes.HitPhase.LAUNCH, GameConfig.num("hero_hit_rules.max_launch_air_s", 2.6))
+	set_state(GameTypes.MovementState.RAGDOLL, GameConfig.num("hero_hit_rules.max_launch_air_s", 2.6))
+	_camera.add_shake(0.55)
+	VfxManager.sound("wall_splat", global_position)
+
+
+func _check_launch_impact() -> void:
+	# Small destructible props smash straight through on contact; large solids stop the hero.
+	var small_hp: float = GameConfig.num("hero_hit_rules.small_prop_max_hp", 160.0)
+	for prop: Node3D in Fx.near(get_tree(), &"destructible_props", global_position + Vector3.UP, 2.0):
+		var php: float = float(prop.call("get_hp")) if prop.has_method("get_hp") else 100.0
+		if php <= small_hp and prop.has_method("apply_damage"):
+			PhysicsImpactBus.impact(prop, _peer_id, php + 50.0, "hero_tumble_smash", velocity * 0.7, prop.global_position)
+	if _hit_air_age < 0.14:
+		return
+	var hit_wall: bool = is_on_wall()
+	var hit_floor: bool = is_on_floor() and velocity.y <= 2.0
+	if not hit_wall and not hit_floor:
+		return
+	if hit_wall:
+		var n: Vector3 = get_wall_normal()
+		velocity = n * 4.5 + Vector3.DOWN * 3.0
+		VfxManager.spark(global_position + Vector3.UP, n, Color(1.0, 0.78, 0.48), 16)
+	else:
+		velocity = velocity * 0.25
+	VfxManager.dust(global_position, 3.6)
+	VfxManager.sound("wall_splat", global_position)
+	_camera.add_shake(0.65)
+	_set_hit_phase(GameTypes.HitPhase.IMPACT, GameConfig.num("hero_hit_rules.impact_hold_s", 0.16))
+
+
+func _tick_hit_phases(delta: float) -> void:
+	_hit_phase_left -= delta
+	match _hit_phase:
+		GameTypes.HitPhase.LAUNCH:
+			_hit_air_age += delta
+			if _hit_phase_left <= 0.0:
+				_set_hit_phase(GameTypes.HitPhase.DOWN, randf_range(GameConfig.num("hero_hit_rules.down_min_s", 1.5), GameConfig.num("hero_hit_rules.down_max_s", 2.5)))
+		GameTypes.HitPhase.IMPACT:
+			if _hit_phase_left <= 0.0:
+				_set_hit_phase(GameTypes.HitPhase.DOWN, randf_range(GameConfig.num("hero_hit_rules.down_min_s", 1.5), GameConfig.num("hero_hit_rules.down_max_s", 2.5)))
+		GameTypes.HitPhase.DOWN:
+			# Allow quick tech get-up via ALT after being down at least 0.8 s.
+			var down_min: float = GameConfig.num("hero_hit_rules.down_min_s", 1.5)
+			if _hit_phase_left <= down_min - 0.8 and _input_enabled and Input.is_action_just_pressed("air_brake_roll"):
+				_hit_phase_left = 0.0
+			if _hit_phase_left <= 0.0:
+				_set_hit_phase(GameTypes.HitPhase.GET_UP, GameConfig.num("hero_hit_rules.get_up_s", 0.65))
+		GameTypes.HitPhase.GET_UP:
+			if _hit_phase_left <= 0.0:
+				_finish_hit_recovery()
+		_:
+			if _state_left <= 0.0:
+				_finish_hit_recovery()
+
+
+func _set_hit_phase(phase: int, duration_s: float) -> void:
+	_hit_phase = phase
+	_hit_phase_left = duration_s
+	_animator.set_hit_phase(phase, _hit_dir)
+	if is_local() and multiplayer.has_multiplayer_peer() and not (multiplayer.multiplayer_peer is OfflineMultiplayerPeer):
+		_rpc_hit_phase.rpc(phase, _hit_dir)
+
+
+func _finish_hit_recovery() -> void:
+	_hit_phase = GameTypes.HitPhase.NONE
+	_hit_phase_left = 0.0
+	_hit_immunity_until_ms = Time.get_ticks_msec() + int(GameConfig.num("hero_hit_rules.immunity_s", 2.5) * 1000.0)
+	_animator.set_hit_phase(GameTypes.HitPhase.NONE, _hit_dir)
+	if is_local() and multiplayer.has_multiplayer_peer() and not (multiplayer.multiplayer_peer is OfflineMultiplayerPeer):
+		_rpc_hit_phase.rpc(GameTypes.HitPhase.NONE, _hit_dir)
+	set_state(GameTypes.MovementState.GROUNDED if is_on_floor() else _air_state())
+
+
+@rpc("any_peer", "call_remote", "reliable")
+func _rpc_hit_phase(phase: int, dir: Vector3) -> void:
+	_hit_phase = phase
+	_hit_dir = dir
+	if _animator != null:
+		_animator.set_hit_phase(phase, dir)
 
 
 func apply_knockback(impulse: Vector3) -> void:
@@ -765,15 +926,17 @@ func apply_damage(payload: Dictionary) -> void:
 	var source: int = int(payload.get("source_peer_id", 0))
 	var impulse: Vector3 = payload.get("impulse", Vector3.ZERO)
 	var amount: float = float(payload.get("amount", 0.0))
+	var source_tag: String = str(payload.get("source_tag", ""))
 	var companion: Node = get_tree().get_first_node_in_group("jarvis_wingman")
 	if companion != null:
 		amount -= float(companion.call("absorb_with_aegis", amount, self))
 	if is_armored():
 		amount = _combat.absorb(amount)
-	if impulse.length() > 0.5:
+	var hit_tag: String = _resolve_hit_tag(source_tag, impulse)
+	if impulse.length() > 0.5 or hit_tag == "launch":
 		if source > 0 and impulse.length() > 14.0:
 			_begin_launch(source)
-		apply_external_impulse(impulse)
+		apply_external_impulse(impulse, source_tag)
 	if amount <= 0.0:
 		return
 	_last_hit_ms = Time.get_ticks_msec()
@@ -866,6 +1029,10 @@ func _on_gore(payload: Dictionary) -> void:
 		_splatter = minf(1.0, _splatter + 0.12)
 
 
+func set_phase(phase: int) -> void:
+	_phase = phase
+
+
 func _on_phase_changed(phase: int) -> void:
 	if phase == GameTypes.GamePhase.ACTIVE_RUN and _phase == GameTypes.GamePhase.LOBBY_DANGER_ROOM:
 		set_origin_tier(GameTypes.OriginTier.MK1_SCRAP)
@@ -908,6 +1075,7 @@ func get_motion_snapshot() -> Array:
 		flags |= 2
 	var pitch_q: int = clampi(int(round((get_aim_direction().y + 1.0) * 127.0)), 0, 255)
 	flags |= (pitch_q << 8)
+	flags |= ((_hit_phase & 7) << 16)
 	return [global_position, velocity, _facing, _state + (100 if is_eliminated() else 0), _hp, get_origin_tier() + (10 if _mortal else 0), _combat.get_beam_end(), flags]
 
 
@@ -937,4 +1105,9 @@ func _follow_snapshot(delta: float) -> void:
 		var pitch_y: float = float((int(_remote[7]) >> 8) & 255) / 127.0 - 1.0
 		var horiz: float = sqrt(maxf(0.0, 1.0 - pitch_y * pitch_y))
 		_animator.set_aim_target(Vector3(sin(_facing) * horiz, pitch_y, cos(_facing) * horiz), 0.15)
+	if _remote.size() >= 8:
+		var remote_hit: int = (int(_remote[7]) >> 16) & 7
+		if remote_hit != _hit_phase:
+			_hit_phase = remote_hit
+			_animator.set_hit_phase(_hit_phase, _hit_dir)
 	_animator.update_pose(_state, velocity, _facing, on_floor_sync, deg_to_rad(_kit.max_roll_bank_deg), delta)

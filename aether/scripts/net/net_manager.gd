@@ -187,6 +187,8 @@ func _spawn_hero(peer_id: int) -> void:
 	hero.position = Vector3(fmod(_heroes.size() * 1.6, 6.4) - 3.0, 0.2, 7.0)
 	players.add_child(hero)
 	_heroes[peer_id] = hero
+	if hero.has_method("set_phase"):
+		hero.call("set_phase", _phase)
 	hero.call("apply_cosmetic", int(_cosmetics.get(peer_id, _profile.active_cosmetic if peer_id == get_local_peer_id() else 0)))
 
 

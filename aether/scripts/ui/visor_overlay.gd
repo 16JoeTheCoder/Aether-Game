@@ -180,6 +180,16 @@ func _draw_edges() -> void:
 			for i: int in scaled_line.size():
 				scaled_line[i] += Vector2(1.5, 1.5)
 			draw_polyline(scaled_line, Color(0, 0, 0, 0.35), 1.2, true)
+	# Subtle radial speed lines at high flight / swing velocity.
+	var speed_alpha: float = smoothstep(34.0, 62.0, speed) * 0.24
+	if speed_alpha > 0.01:
+		var center: Vector2 = size * 0.5
+		var outer_r: float = size.length() * 0.54
+		for i: int in 16:
+			var ang: float = i * TAU / 16.0 + sin(_time * 7.0 + i) * 0.04
+			var dir: Vector2 = Vector2(cos(ang), sin(ang))
+			var pulse: float = 0.72 + 0.14 * fmod(_time * 3.6 + i * 0.37, 1.0)
+			draw_line(center + dir * outer_r * pulse, center + dir * outer_r, Color(0.92, 0.96, 1.0, speed_alpha), 1.4, true)
 
 
 func _draw_compass() -> void:

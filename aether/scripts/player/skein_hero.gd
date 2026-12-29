@@ -7,6 +7,7 @@ extends PetrelHero
 const AIR_DELAY_S: float = 0.16
 const REFIRE_S: float = 0.22
 const LINE_COLOR: Color = Color(0.92, 0.96, 1.0)
+const RELEASE_TRICKS: Array[String] = ["trick_frontflip", "trick_twist", "trick_dive"]
 
 var _anchor: Vector3 = Vector3.INF
 var _anchor_body: Node3D
@@ -16,8 +17,11 @@ var _by_boost: bool = false
 var _refire: float = 0.0
 var _air: float = 0.0
 var _side: float = 1.0
+var _swing_right: bool = true
+var _trick_index: int = 0
 var _wall_left: float = 0.0
 var _on_wall: bool = false
+var _wall_side: int = 0
 var _line: MeshInstance3D
 
 
@@ -63,6 +67,14 @@ func is_on_wall_run() -> bool:
 	return _on_wall
 
 
+func is_swinging_right_hand() -> bool:
+	return _swing_right
+
+
+func get_wall_side() -> int:
+	return _wall_side
+
+
 func get_anchor() -> Vector3:
 	if is_instance_valid(_anchor_body) and _anchor_body.is_inside_tree():
 		return _anchor_body.to_global(_anchor_local)
@@ -70,6 +82,11 @@ func get_anchor() -> Vector3:
 
 
 func _physics_process(delta: float) -> void:
+	if is_local() and is_swinging():
+		var flat_v: Vector3 = Vector3(velocity.x, 0.0, velocity.z)
+		if flat_v.length() > 3.0 and _face_aim_left <= 0.0:
+			_facing = atan2(flat_v.x, flat_v.z)
+	(_animator as SkeinAnimator).set_wall_side(_wall_side if _on_wall else 0)
 	super(delta)
 	if not is_local():
 		return
@@ -77,15 +94,17 @@ func _physics_process(delta: float) -> void:
 	_air = 0.0 if is_on_floor() else _air + delta
 	if is_on_floor():
 		_wall_left = _num("wall_run_s", 3.5)
+		_wall_side = 0
 	if is_swinging() and (_state != GameTypes.MovementState.FLIGHT_CRUISE or _combat.is_slamming()):
 		_drop_line()
 
 
 func _process(_delta: float) -> void:
 	_line.visible = is_swinging() and is_armored()
-	(_animator as SkeinAnimator).set_grip(get_anchor() if _line.visible else Vector3.INF)
+	(_animator as SkeinAnimator).set_grip(get_anchor() if _line.visible else Vector3.INF, _swing_right)
 	if _line.visible:
-		Fx.stretch(_line, _animator.get_socket("palm_r").global_position, get_anchor())
+		var palm: String = "palm_r" if _swing_right else "palm_l"
+		Fx.stretch(_line, _animator.get_socket(palm).global_position, get_anchor())
 
 
 # --- Input ---------------------------------------------------------------------------------------
@@ -130,7 +149,8 @@ func start_swing(by_boost: bool) -> void:
 	var body: Node3D = hold.get("body") as Node3D
 	var at: Vector3 = hold["at"]
 	_side = -_side
-	_rpc_line.rpc(at, body.get_path() if body != null else NodePath())
+	_swing_right = not _swing_right
+	_rpc_line.rpc(at, body.get_path() if body != null else NodePath(), _swing_right)
 	_length = maxf(6.0, (at - _grip()).length() * 0.94)
 	if is_on_floor():
 		velocity.y = maxf(velocity.y, 9.0)
@@ -145,16 +165,21 @@ func release_line() -> void:
 	velocity = velocity * 1.06 + Vector3.UP * 5.0
 	set_state(GameTypes.MovementState.GROUNDED)
 	_drop_line()
-	broadcast_anim("air_brake_flip" if velocity.y > 10.0 else "leap_launch", 0.4, false)
+	var clip: String = "swing_release"
+	if velocity.length() > 22.0 or velocity.y > 7.5:
+		clip = RELEASE_TRICKS[_trick_index % RELEASE_TRICKS.size()]
+		_trick_index += 1
+	broadcast_anim(clip, 0.54, false)
 
 
 func _drop_line() -> void:
-	_rpc_line.rpc(Vector3.INF, NodePath())
+	_rpc_line.rpc(Vector3.INF, NodePath(), _swing_right)
 
 
 @rpc("any_peer", "call_local", "reliable")
-func _rpc_line(at: Vector3, body: NodePath) -> void:
+func _rpc_line(at: Vector3, body: NodePath, right_hand: bool = true) -> void:
 	_anchor = at
+	_swing_right = right_hand
 	_anchor_body = get_node_or_null(body) as Node3D if not body.is_empty() else null
 	if _anchor_body != null:
 		_anchor_local = _anchor_body.to_local(at)
@@ -242,8 +267,14 @@ func _run_on_wall(wish: Vector3, delta: float) -> void:
 	var speed: float = _num("wall_run_speed", 15.0)
 	var wanted: Vector3 = along * speed + Vector3.UP * into * speed * (0.9 if along.length() < 0.6 else 0.35)
 	velocity = velocity.move_toward(wanted, 90.0 * delta) - normal * 1.5
-	_facing = atan2(-normal.x + along.x, -normal.z + along.z)
-	_animator.play_once("run_sprint", 0.12)
+	if along.length() > 0.15:
+		_facing = atan2(along.x, along.z)
+		var right_of_run: Vector3 = along.normalized().cross(Vector3.UP)
+		_wall_side = 1 if (-normal).dot(right_of_run) >= 0.0 else -1
+	else:
+		_facing = atan2(-normal.x, -normal.z)
+		_wall_side = 1
+	(_animator as SkeinAnimator).set_wall_side(_wall_side)
 
 
 func _kick_off() -> void:

@@ -210,6 +210,8 @@ func _run() -> void:
 	await _check_flight()
 	await _check_anim_spine()
 	await _check_structure_controller()
+	await _check_passes_2_3()
+	await _check_pass_4_and_dismember()
 	await _check_power_core()
 	_companion.process_mode = Node.PROCESS_MODE_DISABLED
 	await _check_petrel_kit()
@@ -497,11 +499,76 @@ func _check_structure_controller() -> void:
 	_verdict("21", "Structure controller & collapse states", "house_01: intact(1)->damaged(2)->repaired(1)->destroyed(3)")
 
 
+func _check_passes_2_3() -> void:
+	var petrel: PetrelHero = await _use_hero(0)
+	var player: AnimationPlayer = petrel.get_animator().get_animation_player()
+	var required_clips: Array[String] = [
+		"takeoff", "takeoff_b", "takeoff_c",
+		"landing", "landing_heavy", "landing_roll",
+		"idle_grounded", "idle_var_a", "idle_var_b",
+	]
+	if _want(player != null, "Petrel AnimationPlayer missing"):
+		for clip: String in required_clips:
+			_want(player.has_animation(clip), "missing authored clip '%s'" % clip)
+	var skein: SkeinHero = await _use_hero(2) as SkeinHero
+	if not _want(skein != null, "Skein hero missing"):
+		_verdict("22", "Passes 2-3: flight FOV, swing alternating hands & freefall")
+		return
+	skein.recall_to(DECK + Vector3(0, 40, 40))
+	await get_tree().physics_frame
+	await _aim(skein, skein.global_position + Vector3(0, 1.6, -60))
+	skein.start_swing(false)
+	var hand_a: bool = skein.is_swinging_right_hand()
+	skein.release_line()
+	await get_tree().physics_frame
+	skein.start_swing(false)
+	var hand_b: bool = skein.is_swinging_right_hand()
+	_want(hand_a != hand_b, "swing hands did not alternate (%s -> %s)" % [str(hand_a), str(hand_b)])
+	skein.release_line()
+	for i: int in 3:
+		await get_tree().physics_frame
+	var release_clip: String = skein.get_animator().get_base_clip()
+	_want(not skein.is_on_floor(), "Skein unexpectedly on floor after release")
+	_want(release_clip != "hover_idle" and not release_clip.is_empty(), "release base clip is '%s'" % release_clip)
+	_verdict("22", "Passes 2-3: flight FOV, swing alternating hands & freefall", "clips=%d hands=%s->%s release=%s" % [required_clips.size(), str(hand_a), str(hand_b), release_clip])
+
+
+func _check_pass_4_and_dismember() -> void:
+	var hero: PetrelHero = await _use_hero(0)
+	hero.set("_invulnerable_until_ms", 0)
+	hero.set("_hit_immunity_until_ms", 0)
+	hero.apply_damage({
+		"amount": 10.0,
+		"source_peer_id": 0,
+		"source_tag": "tectonic_sweep",
+		"impulse": Vector3(0, 0, 8),
+		"hit_position": hero.global_position + Vector3.UP,
+	})
+	_want(hero.get_movement_state() == GameTypes.MovementState.RAGDOLL, "tectonic_sweep did not enter RAGDOLL (state %d)" % hero.get_movement_state())
+	_want(hero.get_hit_phase() == GameTypes.HitPhase.LAUNCH, "tectonic_sweep hit_phase=%d, expected LAUNCH(%d)" % [hero.get_hit_phase(), GameTypes.HitPhase.LAUNCH])
+	var saw_down: bool = await _until(func() -> bool: return hero.get_hit_phase() == GameTypes.HitPhase.DOWN, 4.0)
+	_want(saw_down, "hero never entered DOWN phase (current=%d)" % hero.get_hit_phase())
+	var saw_get_up: bool = await _until(func() -> bool: return hero.get_hit_phase() == GameTypes.HitPhase.GET_UP, 3.0)
+	_want(saw_get_up, "hero never entered GET_UP phase (current=%d)" % hero.get_hit_phase())
+	var recovered: bool = await _until(func() -> bool: return hero.get_hit_phase() == GameTypes.HitPhase.NONE, 3.0)
+	_want(recovered, "hero never recovered to NONE phase (current=%d)" % hero.get_hit_phase())
+	_want(hero.is_hit_immune(), "hero lacks anti-stunlock hit immunity after recovery")
+	var pool: DismemberPool = get_tree().get_first_node_in_group("dismember_pool") as DismemberPool
+	var threw: bool = false
+	var active_limbs: int = 0
+	if _want(pool != null, "dismember_pool node missing"):
+		threw = DismemberPool.throw_limb(DECK + Vector3(0, 2, -6), Vector3(4, 5, 0), "", Color(0.5, 0.1, 0.1))
+		active_limbs = pool.get_active_count()
+		_want(threw, "DismemberPool.throw_limb returned false")
+		_want(active_limbs >= 1, "DismemberPool active count %d < 1" % active_limbs)
+	_verdict("23", "Pass 4 + pools: tagged Colossus launch->down->get_up & dismember pool", "down=%s get_up=%s immune=%s limb=%s(%d)" % [str(saw_down), str(saw_get_up), str(hero.is_hit_immune()), str(threw), active_limbs])
+
+
 func _check_power_core() -> void:
 	var hero: PetrelHero = await _use_hero(0)
 	hero.set("_invulnerable_until_ms", 0)
 	_hit(hero, 99999.0, "test", 0)
-	_want(_count("mortal") == 1 and hero.get_movement_state() == GameTypes.MovementState.MORTAL_DEPOWERED, "death did not strip the suit")
+	_want(_count("mortal") == 1 and hero.get_movement_state() == GameTypes.MovementState.MORTAL_DEPOWERED, "death did not strip the suit (mortal=%d state=%d hp=%.1f elim=%s arm=%s lobby=%s inv=%s)" % [_count("mortal"), hero.get_movement_state(), hero.get_hp(), str(hero.is_eliminated()), str(hero.is_armored()), str(hero.is_in_lobby()), str(hero.get("_invulnerable_until_ms"))])
 	var core: Node3D = hero.get_power_core_node()
 	if _want(core != null, "no power core dropped"):
 		await _wait(0.2)

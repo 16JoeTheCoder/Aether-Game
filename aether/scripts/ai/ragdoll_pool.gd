@@ -1,29 +1,84 @@
 class_name RagdollPool
 extends Node3D
 
-## At most 16 flying bodies. Each one is a tumbling capsule that carries the creature's own model,
-## bowls over whatever it meets and splats when it hits something solid at speed.
+## Pre-allocated ring pool of up to 16 tumbling capsule bodies (scaled by Quality.ragdoll_budget()).
+## Zero RigidBody3D / CollisionShape3D allocations or queue_free() during combat; bodies are reset,
+## frozen, and hidden in place on release.
 
 const DUMMY_SECONDS: float = 3.5
+const MAX_POOL: int = 16
+const RAGDOLL_LAYER: int = 32
+const RAGDOLL_MASK: int = 1 | 2
 
 
 class Tumble:
 	extends RigidBody3D
 
 	var victim: Node3D
+	var col: CollisionShape3D
+	var shape: CapsuleShape3D
 	var age: float = 0.0
 	var still: float = 0.0
 	var speed: float = 0.0
 	var splatted: bool = false
 	var height: float = 1.0
+	var in_use: bool = false
+	var bowled_ids: Dictionary = {}
 
 
+var _pool: Array[Tumble] = []
 var _active: Array[Tumble] = []
+var _cap: int = MAX_POOL
+var _pool_ready: bool = false
 
 
 func _ready() -> void:
 	add_to_group("ragdoll_pool")
+	_cap = _effective_cap()
+	_preallocate()
 	GameEvents.ragdoll_impulse_requested.connect(_on_impulse_requested)
+
+
+func _effective_cap() -> int:
+	var cfg_cap: int = int(GameConfig.num("physics_and_gore.max_active_ragdolls", float(MAX_POOL)))
+	return mini(MAX_POOL, mini(cfg_cap, Quality.ragdoll_budget()))
+
+
+func _preallocate() -> void:
+	if _pool_ready:
+		return
+	_pool_ready = true
+	for i: int in MAX_POOL:
+		var body: Tumble = Tumble.new()
+		body.name = "RagdollSlot%d" % i
+		body.collision_layer = RAGDOLL_LAYER
+		body.collision_mask = RAGDOLL_MASK
+		body.mass = 60.0
+		body.contact_monitor = true
+		body.max_contacts_reported = 2
+		body.continuous_cd = true
+		body.freeze = true
+		body.visible = false
+		body.process_mode = Node.PROCESS_MODE_DISABLED
+		var shape: CapsuleShape3D = CapsuleShape3D.new()
+		shape.radius = 0.34
+		shape.height = 1.5
+		var col: CollisionShape3D = CollisionShape3D.new()
+		col.shape = shape
+		col.disabled = true
+		body.add_child(col)
+		body.shape = shape
+		body.col = col
+		body.set_meta("tumbling", true)
+		body.body_entered.connect(_on_contact.bind(body))
+		add_child(body)
+		_pool.append(body)
+
+
+func apply_quality() -> void:
+	_cap = _effective_cap()
+	while _active.size() > _cap:
+		_release(_active[0])
 
 
 func get_active_count() -> int:
@@ -32,6 +87,19 @@ func get_active_count() -> int:
 
 func _on_impulse_requested(path: NodePath, impulse: Vector3, hit_pos: Vector3) -> void:
 	request_ragdoll(get_node_or_null(path) as Node3D, impulse, hit_pos)
+
+
+func _acquire_body() -> Tumble:
+	if not _pool_ready:
+		_preallocate()
+	for body: Tumble in _pool:
+		if not body.in_use:
+			return body
+	if not _active.is_empty():
+		var recycled: Tumble = _active[0]
+		_release(recycled)
+		return recycled
+	return null
 
 
 func request_ragdoll(target: Node3D, impulse: Vector3, _hit_pos: Vector3) -> bool:
@@ -44,29 +112,38 @@ func request_ragdoll(target: Node3D, impulse: Vector3, _hit_pos: Vector3) -> boo
 		if body.victim == target:
 			body.linear_velocity += impulse
 			body.age = 0.0
+			body.still = 0.0
 			return true
-	while _active.size() >= int(GameConfig.num("physics_and_gore.max_active_ragdolls", 16.0)):
+	_cap = _effective_cap()
+	if _cap <= 0:
+		return false
+	while _active.size() >= _cap:
 		_release(_active[0])
-	var size: float = float(target.get_meta("aim_height", 1.0))
-	var body: Tumble = Tumble.new()
+	var body: Tumble = _acquire_body()
+	if body == null:
+		return false
+	var size: float = maxf(0.3, float(target.get_meta("aim_height", 1.0)))
 	body.victim = target
 	body.height = size
-	body.collision_layer = 32
-	body.collision_mask = 1 | 2
+	body.age = 0.0
+	body.still = 0.0
+	body.speed = 0.0
+	body.splatted = false
+	body.in_use = true
+	body.collision_layer = RAGDOLL_LAYER
+	body.collision_mask = RAGDOLL_MASK
 	body.mass = 60.0
-	body.contact_monitor = true
-	body.max_contacts_reported = 2
-	body.continuous_cd = true
-	var shape: CapsuleShape3D = CapsuleShape3D.new()
-	shape.radius = 0.34 * size
-	shape.height = maxf(1.5 * size, shape.radius * 2.1)
-	body.add_child(Fx.collider(shape))
-	body.set_meta("tumbling", true)
-	add_child(body)
+	body.shape.radius = 0.34 * size
+	body.shape.height = maxf(1.5 * size, body.shape.radius * 2.1)
 	body.global_position = target.global_position + Vector3.UP * size
+	body.global_basis = Basis.IDENTITY
+	body.reset_physics_interpolation()
+	body.col.set_deferred("disabled", false)
+	body.process_mode = Node.PROCESS_MODE_INHERIT
+	body.visible = true
+	body.freeze = false
 	body.linear_velocity = impulse + Vector3.UP * 4.0
 	body.angular_velocity = impulse.cross(Vector3.UP).normalized() * -minf(9.0, impulse.length() * 0.35) if impulse.length() > 0.5 else Vector3.ZERO
-	body.body_entered.connect(_on_contact.bind(body))
 	_active.append(body)
 	if target.has_method("on_ragdoll_started"):
 		target.call("on_ragdoll_started")
@@ -77,8 +154,7 @@ func _physics_process(delta: float) -> void:
 	for i: int in range(_active.size() - 1, -1, -1):
 		var body: Tumble = _active[i]
 		if not is_instance_valid(body.victim) or not body.victim.is_inside_tree() or body.victim.is_queued_for_deletion():
-			_active.remove_at(i)
-			body.queue_free()
+			_deactivate_body(body, i)
 			continue
 		body.age += delta
 		_carry(body)
@@ -102,13 +178,13 @@ func _bowl(body: Tumble) -> void:
 	if body.speed < 6.0 or not NetProtocol.is_server_authority():
 		return
 	for other: Node3D in Fx.near(get_tree(), &"enemies", body.global_position - Vector3.UP * body.height, 1.2):
-		if other != body.victim and not other.has_meta("bowled_%d" % body.get_instance_id()):
-			other.set_meta("bowled_%d" % body.get_instance_id(), true)
+		if other != body.victim and not body.bowled_ids.has(other.get_instance_id()):
+			body.bowled_ids[other.get_instance_id()] = true
 			other.call("apply_knockback", body.linear_velocity * 0.6)
 
 
 func _on_contact(other: Node, body: Tumble) -> void:
-	if body.splatted or not is_instance_valid(body.victim) or body.speed < GameConfig.num("physics_and_gore.wall_splat_min_speed", 18.0):
+	if not body.in_use or body.splatted or not is_instance_valid(body.victim) or body.speed < GameConfig.num("physics_and_gore.wall_splat_min_speed", 18.0):
 		return
 	body.splatted = true
 	var normal: Vector3 = -body.linear_velocity.normalized() if body.linear_velocity.length() > 0.5 else Vector3.UP
@@ -125,9 +201,30 @@ func _on_contact(other: Node, body: Tumble) -> void:
 		PhysicsImpactBus.impact(body.victim, source, GameConfig.num("physics_and_gore.wall_splat_bonus_damage", 95.0), "wall_splat", Vector3.ZERO, body.global_position, normal, false, true)
 
 
+func _deactivate_body(body: Tumble, active_idx: int) -> void:
+	if active_idx >= 0 and active_idx < _active.size():
+		_active.remove_at(active_idx)
+	body.victim = null
+	body.in_use = false
+	body.age = 0.0
+	body.still = 0.0
+	body.speed = 0.0
+	body.splatted = false
+	body.bowled_ids.clear()
+	body.linear_velocity = Vector3.ZERO
+	body.angular_velocity = Vector3.ZERO
+	body.freeze = true
+	body.visible = false
+	body.process_mode = Node.PROCESS_MODE_DISABLED
+	body.col.set_deferred("disabled", true)
+
+
 func _release(body: Tumble) -> void:
-	_active.erase(body)
-	if is_instance_valid(body.victim) and body.victim.has_method("on_ragdoll_finished"):
-		body.victim.global_position = body.global_position - Vector3.UP * minf(body.height, 0.4)
-		body.victim.call("on_ragdoll_finished")
-	body.queue_free()
+	var victim: Node3D = body.victim
+	var height: float = body.height
+	var pos: Vector3 = body.global_position
+	var idx: int = _active.find(body)
+	_deactivate_body(body, idx)
+	if is_instance_valid(victim) and victim.has_method("on_ragdoll_finished"):
+		victim.global_position = pos - Vector3.UP * minf(height, 0.4)
+		victim.call("on_ragdoll_finished")

@@ -65,6 +65,9 @@ var _aim_until_ms: int = 0
 var _aim_hand: int = 0
 var _extra_pitch: float = 0.0
 var _extra_roll: float = 0.0
+var _hit_phase: int = GameTypes.HitPhase.NONE
+var _hit_dir: Vector3 = Vector3.BACK
+var _tumble_spin: float = 0.0
 
 
 func configure(kit: HeroKitResource) -> void:
@@ -323,17 +326,42 @@ func set_extra_tilt(pitch: float, roll: float) -> void:
 
 func trigger_takeoff() -> void:
 	_takeoff_count += 1
-	var clip: String = "takeoff" if _takeoff_count % 2 == 1 else "takeoff_b"
+	var picks: Array[String] = ["takeoff", "takeoff_b", "takeoff_c"]
+	var clip: String = picks[_takeoff_count % picks.size()]
 	if _has_clip(clip):
 		_loco_clip = clip
 		_loco_until_ms = Time.get_ticks_msec() + 380
 
 
-func trigger_landing(heavy: bool) -> void:
-	var clip: String = "landing_heavy" if heavy and _has_clip("landing_heavy") else "landing"
+func trigger_landing(heavy: bool, horizontal_speed: float = 0.0) -> void:
+	var clip: String = "landing"
+	var ms: int = 320
+	if heavy and _has_clip("landing_heavy"):
+		clip = "landing_heavy"
+		ms = 540
+	elif horizontal_speed >= 10.5 and _has_clip("landing_roll"):
+		clip = "landing_roll"
+		ms = 460
 	if _has_clip(clip):
 		_loco_clip = clip
-		_loco_until_ms = Time.get_ticks_msec() + (540 if heavy else 320)
+		_loco_until_ms = Time.get_ticks_msec() + ms
+
+
+## Pass 4: drives back-first tumble, impact, ground-down and get-up visually on local & remote peers.
+func set_hit_phase(phase: int, hit_dir: Vector3 = Vector3.BACK) -> void:
+	if phase != _hit_phase:
+		_hit_phase = phase
+		if phase == GameTypes.HitPhase.LAUNCH:
+			_tumble_spin = 0.0
+		elif phase == GameTypes.HitPhase.GET_UP and _has_clip("get_up"):
+			_loco_clip = "get_up"
+			_loco_until_ms = Time.get_ticks_msec() + 650
+	if hit_dir.length_squared() > 0.01:
+		_hit_dir = hit_dir.normalized()
+
+
+func get_hit_phase() -> int:
+	return _hit_phase
 
 
 func kick(right: bool) -> void:
@@ -377,7 +405,10 @@ func update_pose(state: int, velocity: Vector3, yaw: float, on_floor: bool, max_
 		_peak_fall_speed = maxf(_peak_fall_speed, -velocity.y)
 	elif not _was_on_floor and on_floor:
 		if (_air_time >= 0.22 or _peak_fall_speed >= 5.5) and state != GameTypes.MovementState.RAGDOLL and state != GameTypes.MovementState.DOWNED:
-			trigger_landing(_peak_fall_speed >= 15.0)
+			var horiz_speed: float = Vector2(velocity.x, velocity.z).length()
+			trigger_landing(_peak_fall_speed >= 15.0, horiz_speed)
+			if _peak_fall_speed >= 8.0:
+				VfxManager.dust(global_position, clampf(_peak_fall_speed * 0.14, 1.4, 3.8))
 		_air_time = 0.0
 		_peak_fall_speed = 0.0
 	_was_on_floor = on_floor
@@ -397,14 +428,23 @@ func update_pose(state: int, velocity: Vector3, yaw: float, on_floor: bool, max_
 	_bank = lerpf(_bank, bank_target, 1.0 - exp(-7.5 * delta))
 
 	var pitch: float = 0.0
-	if flying and speed > 4.0:
+	var roll_goal: float = _bank * 0.7 + _extra_roll
+	if _hit_phase == GameTypes.HitPhase.LAUNCH:
+		# Back-first superhero tumble driven purely by animation & pivot rotation (no physics ragdoll).
+		_tumble_spin = minf(PI * 1.1, _tumble_spin + delta * 4.2)
+		pitch = -0.55 - sin(_tumble_spin) * 0.45
+		roll_goal = sin(_tumble_spin * 1.7) * 0.35
+	elif _hit_phase == GameTypes.HitPhase.IMPACT or _hit_phase == GameTypes.HitPhase.DOWN:
+		pitch = 0.0
+		roll_goal = 0.0
+	elif flying and speed > 4.0:
 		var climb: float = -asin(clampf(velocity.y / speed, -1.0, 1.0))
 		var base_scale: float = 0.65 if state == GameTypes.MovementState.FLIGHT_BOOST else (0.75 if state == GameTypes.MovementState.FLIGHT_CRUISE else 0.22)
 		var accel_tilt: float = clampf(fwd_accel / 65.0, -0.22, 0.26)
 		pitch = climb * base_scale + accel_tilt
 	rotation.y = lerp_angle(rotation.y, yaw, 1.0 - exp(-14.0 * delta))
 	_pivot.rotation.x = lerp_angle(_pivot.rotation.x, pitch + _extra_pitch, 1.0 - exp(-9.0 * delta))
-	_pivot.rotation.z = lerp_angle(_pivot.rotation.z, _bank * 0.7 + _extra_roll, 1.0 - exp(-9.0 * delta))
+	_pivot.rotation.z = lerp_angle(_pivot.rotation.z, roll_goal, 1.0 - exp(-9.0 * delta))
 
 	if _modifier != null:
 		_modifier.bank = _bank
@@ -463,6 +503,10 @@ func _clip_for(state: int, velocity: Vector3, on_floor: bool) -> String:
 		GameTypes.MovementState.ICING_STALL:
 			return "stall_tumble"
 		GameTypes.MovementState.RAGDOLL:
+			if _hit_phase == GameTypes.HitPhase.DOWN or _hit_phase == GameTypes.HitPhase.IMPACT:
+				return _prefer("down_ground", "stall_tumble")
+			if _hit_phase == GameTypes.HitPhase.GET_UP:
+				return _prefer("get_up", "landing")
 			return _prefer("tumble_back", "stall_tumble")
 		GameTypes.MovementState.DOWNED:
 			return _prefer("down_ground", "stall_tumble")

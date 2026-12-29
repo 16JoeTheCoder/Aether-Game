@@ -1,8 +1,9 @@
 class_name SkeinAnimator
 extends HeroRigAnimator
 
-## Skein's attachments: spinnerets on both wrists, the knot on the chest and, from Act 3 or in Reflex Overdrive, four
-## jointed loom legs that unfold from the back.
+## Skein's attachments & Pass 3 swinging/wall-run pose controller:
+## spinnerets on both wrists, chest knot, four loom legs, alternating-hand grip IK,
+## body alignment to swing line, backswing/bottom swing clips, freefall, and tilted wall-run.
 
 const PARTS: String = "res://assets/models/web_slinger/"
 ## Hip position, tilt outwards and knee bend of each leg.
@@ -16,6 +17,10 @@ var _shins: Array[Node3D] = []
 var _open: float = 0.0
 var _flurry_until_ms: int = 0
 var _sense: bool = false
+var _swing_anchor: Vector3 = Vector3.INF
+var _swing_right: bool = true
+var _swing_phase_clip: String = ""
+var _wall_side: int = 0
 
 
 func _ready() -> void:
@@ -40,9 +45,24 @@ func _ready() -> void:
 	_pose_legs(0.0)
 
 
-func set_grip(at: Vector3) -> void:
-	if _modifier != null:
+func set_grip(at: Vector3, right_hand: bool = true) -> void:
+	_swing_anchor = at
+	_swing_right = right_hand
+	if _modifier == null:
+		return
+	if at == Vector3.INF:
+		_modifier.grip = Vector3.INF
+		_modifier.grip_l = Vector3.INF
+	elif right_hand:
 		_modifier.grip = at
+		_modifier.grip_l = Vector3.INF
+	else:
+		_modifier.grip = Vector3.INF
+		_modifier.grip_l = at
+
+
+func set_wall_side(side: int) -> void:
+	_wall_side = side
 
 
 func set_sense(active: bool) -> void:
@@ -58,15 +78,50 @@ func _has_jets() -> bool:
 	return false
 
 
+func _uses_authored_flight() -> bool:
+	return false
+
+
 func get_leg_count() -> int:
 	return _legs.size() if _open > 0.02 else 0
 
 
 func update_pose(state: int, velocity: Vector3, yaw: float, on_floor: bool, max_bank: float, delta: float) -> void:
+	# Align body tilt to the swing line (pendulum tension) or lean away from wall during wall-run.
+	if _swing_anchor != Vector3.INF:
+		var rope_up: Vector3 = (_swing_anchor - (global_position + Vector3.UP * WAIST)).normalized()
+		var fwd: Vector3 = Vector3(sin(yaw), 0.0, cos(yaw))
+		var right_vec: Vector3 = Vector3(cos(yaw), 0.0, -sin(yaw))
+		var rope_pitch: float = clampf(rope_up.dot(fwd) * 0.95, -0.75, 0.75)
+		var rope_roll: float = clampf(-rope_up.dot(right_vec) * 0.85, -0.65, 0.65)
+		set_extra_tilt(rope_pitch, rope_roll)
+		var behind: bool = rope_up.dot(fwd) > 0.18 and velocity.y < 1.5
+		_swing_phase_clip = "swing_back" if behind else "swing_bottom"
+	elif _wall_side != 0:
+		set_extra_tilt(0.18, float(_wall_side) * -0.42)
+		_swing_phase_clip = ""
+	else:
+		set_extra_tilt(0.0, 0.0)
+		_swing_phase_clip = ""
 	super(state, velocity, yaw, on_floor, max_bank, delta)
 	var wanted: bool = _sense or get_origin_tier() == GameTypes.OriginTier.OMEGA_SUIT
 	_open = move_toward(_open, 1.0 if wanted else 0.0, delta * 2.6)
 	_pose_legs(Time.get_ticks_msec() * 0.001)
+
+
+func _clip_for(state: int, velocity: Vector3, on_floor: bool) -> String:
+	var now: int = Time.get_ticks_msec()
+	if now < _override_until_ms and not _override.is_empty():
+		return _override
+	if _swing_anchor != Vector3.INF and state == GameTypes.MovementState.FLIGHT_CRUISE:
+		if not _swing_phase_clip.is_empty() and _has_clip(_swing_phase_clip):
+			return _swing_phase_clip
+		return "swing_bottom"
+	if _wall_side != 0 and not on_floor:
+		var wall_clip: String = "wall_run_r" if _wall_side > 0 else "wall_run_l"
+		if _has_clip(wall_clip):
+			return wall_clip
+	return super(state, velocity, on_floor)
 
 
 func _pose_legs(t: float) -> void:

@@ -28,6 +28,9 @@ static func set_level(level: int, tree: SceneTree) -> void:
 	file.save(PATH)
 	tree.call_group("environment_controller", "apply_quality")
 	tree.call_group("world_generator", "apply_quality")
+	tree.call_group("ragdoll_pool", "apply_quality")
+	tree.call_group("dismember_pool", "apply_quality")
+	tree.call_group("gore_pool", "apply_quality")
 
 
 ## For tools: sets the level for this run without saving it.
@@ -37,6 +40,26 @@ static func override_level(level: int) -> void:
 
 static func grass_share() -> float:
 	return [0.35, 0.7, 1.0][get_level()]
+
+
+static func ragdoll_budget() -> int:
+	return [8, 12, 16][get_level()]
+
+
+static func limb_budget() -> int:
+	return [12, 24, 32][get_level()]
+
+
+static func vfx_budget() -> int:
+	return [24, 36, 48][get_level()]
+
+
+static func ai_far_tick_s() -> float:
+	return [0.25, 0.16, 0.10][get_level()]
+
+
+static func scatter_distance_scale() -> float:
+	return [0.65, 0.85, 1.0][get_level()]
 
 
 static func apply_to(viewport: Viewport, env: Environment, sun: DirectionalLight3D) -> void:

@@ -1,7 +1,8 @@
 class_name HeroCamera
 extends Node3D
 
-## Over-the-shoulder camera. The spring arm only ever collides with terrain and structures (mask 3).
+## Over-the-shoulder camera with velocity-reactive lag, continuous speed FOV and roll banking.
+## The spring arm only ever collides with terrain and structures (mask 3).
 
 const MOUSE_SENSITIVITY: float = 0.0024
 const PITCH_LIMIT: float = 1.22
@@ -17,6 +18,9 @@ var _fov: float = 75.0
 var _fov_goal: float = 75.0
 var _bank_goal: float = 0.0
 var _shoulder: Vector3 = Vector3(0.85, 1.75, 0)
+var _lag_offset: Vector3 = Vector3.ZERO
+var _lag_goal: Vector3 = Vector3.ZERO
+var _last_vel: Vector3 = Vector3.ZERO
 
 
 func _ready() -> void:
@@ -79,18 +83,28 @@ func rotate_look(relative: Vector2) -> void:
 
 
 ## The controller reports the movement state each physics tick.
-func follow(state: int, bank: float, delta: float) -> void:
+func follow(state: int, bank: float, delta: float, hero_velocity: Vector3 = Vector3.ZERO) -> void:
+	var speed: float = hero_velocity.length()
+	var accel: Vector3 = (hero_velocity - _last_vel) / maxf(delta, 0.001)
+	_last_vel = hero_velocity
 	var length_key: String = "spring_arm_length_ground"
-	var fov_key: String = "fov_base"
 	if state == GameTypes.MovementState.FLIGHT_BOOST:
 		length_key = "spring_arm_length_boost"
-		fov_key = "fov_boost"
 	elif state == GameTypes.MovementState.HOVER or state == GameTypes.MovementState.FLIGHT_CRUISE:
 		length_key = "spring_arm_length_flight"
+	var base_fov: float = GameConfig.num("hero_iron_man.camera.fov_base", 75.0)
+	var boost_fov: float = GameConfig.num("hero_iron_man.camera.fov_boost", 95.0)
+	var speed_t: float = smoothstep(14.0, 62.0, speed)
+	if state == GameTypes.MovementState.FLIGHT_BOOST:
+		speed_t = maxf(speed_t, 0.72)
 	var ease_in: float = 1.0 - exp(-5.0 * delta)
-	_length = lerpf(_length, GameConfig.num("hero_iron_man.camera." + length_key, 4.0), ease_in)
-	_fov_goal = GameConfig.num("hero_iron_man.camera." + fov_key, 75.0)
+	var target_len: float = GameConfig.num("hero_iron_man.camera." + length_key, 4.0) + speed_t * 0.45
+	_length = lerpf(_length, target_len, ease_in)
+	_fov_goal = lerpf(base_fov, boost_fov, speed_t)
 	_bank_goal = bank * GameConfig.num("hero_iron_man.camera.banking_lag_weight", 0.14)
+	# Subtle velocity/acceleration camera lag so boost surges and swing whips feel weighty without drifting crosshair.
+	var max_lag: float = 0.85
+	_lag_goal = (-accel * 0.012 - hero_velocity * 0.009).limit_length(max_lag)
 	_arm.spring_length = _length
 
 
@@ -100,12 +114,13 @@ func _process(delta: float) -> void:
 	var hero: Node3D = get_parent() as Node3D
 	if hero == null or not _camera.current:
 		return
-	var ease_in: float = 1.0 - exp(-5.0 * delta)
+	var ease_in: float = 1.0 - exp(-6.0 * delta)
 	_fov = lerpf(_fov, _fov_goal, ease_in)
 	_roll = lerpf(_roll, _bank_goal, ease_in)
+	_lag_offset = _lag_offset.lerp(_lag_goal, 1.0 - exp(-8.5 * delta))
 	_trauma = maxf(0.0, _trauma - delta * 1.4)
 	var yaw_basis: Basis = get_yaw_basis()
-	global_transform = Transform3D(yaw_basis * Basis(Vector3.RIGHT, _pitch), hero.get_global_transform_interpolated().origin + yaw_basis * _shoulder)
+	global_transform = Transform3D(yaw_basis * Basis(Vector3.RIGHT, _pitch), hero.get_global_transform_interpolated().origin + yaw_basis * _shoulder + _lag_offset)
 	_camera.fov = _fov
 	var shake: float = _trauma * _trauma
 	var t: float = Time.get_ticks_msec() * 0.001

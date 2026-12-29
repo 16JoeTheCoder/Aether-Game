@@ -29,6 +29,12 @@ func _ready() -> void:
 	GameEvents.victory_cutscene_started.connect(func(_at: Vector3, _states: Array) -> void: _set_phase(GameTypes.GamePhase.VICTORY_CUTSCENE))
 	GameEvents.run_completed.connect(_on_run_completed)
 	_hud_layer.add_child((load("res://scenes/ui/hud_root.tscn") as PackedScene).instantiate())
+	var dismember: DismemberPool = DismemberPool.new()
+	dismember.name = "DismemberPool"
+	$Systems.add_child(dismember)
+	var collapse_fx: CollapseFx = CollapseFx.new()
+	collapse_fx.name = "CollapseFx"
+	$Systems.add_child(collapse_fx)
 	_net.ensure_solo_host()
 	_compound.close_blast_doors()
 	var companion: HalyardWingman = (load(Identity.COMPANION_SCENE) as PackedScene).instantiate() as HalyardWingman
@@ -47,6 +53,7 @@ func _exit_tree() -> void:
 	SurfaceKit.release()
 	Warmup.release()
 	Identity.release()
+	DismemberPool.clear_mesh_cache()
 
 
 func _set_phase(phase: int) -> void:

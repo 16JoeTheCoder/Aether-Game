@@ -34,6 +34,7 @@ var _gain: Dictionary = {"calm": 0.0, "drive": 0.0, "wind": 0.0, "dread": 0.0}
 var _tier: int = 0
 var _phase: int = GameTypes.GamePhase.LOBBY_DANGER_ROOM
 var _boosting: bool = false
+var _hero_speed: float = 0.0
 var _tasks: Array[int] = []
 var _baked: Dictionary = {}
 var _boss_up: bool = false
@@ -82,7 +83,9 @@ func _ready() -> void:
 			_tasks.append(WorkerThreadPool.add_task(_bake.bind(layer)))
 	GameEvents.stability_changed.connect(func(_p: float, tier: int) -> void: _tier = tier)
 	GameEvents.game_phase_changed.connect(func(phase: int) -> void: _phase = phase)
-	GameEvents.hero_telemetry_updated.connect(func(_p: int, _hp: float, _m: float, _e: float, _h: float, _s: float, _a: float, _sm: int, state: int) -> void: _boosting = state == GameTypes.MovementState.FLIGHT_BOOST)
+	GameEvents.hero_telemetry_updated.connect(func(_p: int, _hp: float, _m: float, _e: float, _h: float, spd: float, _a: float, _sm: int, state: int) -> void:
+		_boosting = state == GameTypes.MovementState.FLIGHT_BOOST
+		_hero_speed = spd)
 	GameEvents.boss_awakened.connect(func(_a: bool, _at: Vector3) -> void: _boss_up = true)
 	GameEvents.boss_collapsed.connect(func(_at: Vector3, _a: bool) -> void: _boss_up = false)
 	GameEvents.build_module_placed.connect(func(_id: int, _t: int, at: Vector3, _y: float) -> void: play_at("build_snap", at))
@@ -338,7 +341,7 @@ func _process(delta: float) -> void:
 	var goal: Dictionary = {
 		"calm": (0.5 if not run else [0.45, 0.3, 0.12, 0.0][_tier]),
 		"drive": ([0.14, 0.32, 0.5, 0.55][_tier] if run else 0.0),
-		"wind": 0.55 if _boosting else 0.04,
+		"wind": clampf(0.03 + smoothstep(12.0, 62.0, _hero_speed) * 0.58 + (0.14 if _boosting else 0.0), 0.03, 0.72),
 		"dread": 0.55 if run and (_boss_up or _phase == GameTypes.GamePhase.DESPERATE_LAST_STAND) else 0.0,
 	}
 	for layer: String in LAYERS:

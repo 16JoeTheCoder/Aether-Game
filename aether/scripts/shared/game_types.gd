@@ -200,6 +200,20 @@ enum OverlordAction {
 	PILOT_JARVIS
 }
 
+enum HitTag {
+	CHIP,
+	STAGGER,
+	LAUNCH
+}
+
+enum HitPhase {
+	NONE,
+	LAUNCH,
+	IMPACT,
+	DOWN,
+	GET_UP
+}
+
 ## Danger Room "Wall of Shame" record: the previous match's worst friendly-fire launch.
 ## Flat composed outer class inside GameTypes (never make a script inherit its own inner class).
 class WallOfShameRecord extends RefCounted:

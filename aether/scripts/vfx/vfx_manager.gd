@@ -116,7 +116,7 @@ func _soft_material() -> StandardMaterial3D:
 
 ## Puts a node in the world and frees it again after `seconds`.
 func _drop(node: Node3D, at: Vector3, seconds: float) -> bool:
-	if _live >= MAX_LIVE:
+	if _live >= mini(MAX_LIVE, Quality.vfx_budget()):
 		node.free()
 		return false
 	_live += 1
