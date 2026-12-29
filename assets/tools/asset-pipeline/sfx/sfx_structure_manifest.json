@@ -1,0 +1,348 @@
+{
+  "schema": 1,
+  "generator": "assets/tools/asset-pipeline/sfx/build_structure_sfx.mjs",
+  "regenerate": "node assets/tools/asset-pipeline/sfx/build_structure_sfx.mjs",
+  "sample_rate": 48000,
+  "channels": 1,
+  "bit_depth": 16,
+  "encoding": "PCM (canonical 44-byte RIFF/WAVE header)",
+  "license": "Original procedural synthesis (CC0 / project-owned). No external samples.",
+  "dsp_template": "Deadweight/tools/assets/sfx.mjs (pure-JS RBJ biquad, envelopes, seeded noise helpers; rewritten, no external audio)",
+  "output_dir": "aether/assets/packs/audio",
+  "duration_bounds_s": {
+    "burst": [
+      1.8,
+      2.4
+    ],
+    "rumble": [
+      2.6,
+      3
+    ],
+    "debris": [
+      1.2,
+      1.8
+    ],
+    "damage": [
+      0.55,
+      0.8
+    ],
+    "build_complete": [
+      1.2,
+      1.6
+    ],
+    "repair": [
+      0.9,
+      1.2
+    ]
+  },
+  "transition_mix_guide": {
+    "swap_window_s": [
+      0.1,
+      0.2
+    ],
+    "burst": {
+      "file": "structure_collapse_burst_0[1-3].wav",
+      "offset_s": 0,
+      "gain_db": 0,
+      "pitch_randomise_pct": 6,
+      "note": "One burst per swap, chosen at random; start at t=0 so the sharp crack lands on the first frame and the dust swell (peak 0.135-0.185 s) masks the 0.10-0.20 s swap."
+    },
+    "rumble": {
+      "file": "structure_collapse_rumble_0[1-2].wav",
+      "offset_s": 0,
+      "gain_db": -8,
+      "pitch_randomise_pct": 5,
+      "note": "Low bed; start together with the burst (slow build 0.68-0.88 s) for camera shake / collapse weight."
+    },
+    "debris": {
+      "file": "structure_debris_0[1-2].wav",
+      "offset_s": 0.12,
+      "offset_range_s": [
+        0.1,
+        0.15
+      ],
+      "gain_db": -4,
+      "pitch_randomise_pct": 7,
+      "note": "Delayed 0.10-0.15 s so rubble clatter starts as the dust swells; layer on top of the burst tail."
+    },
+    "damage": {
+      "file": "structure_damage_0[1-2].wav",
+      "offset_s": 0,
+      "gain_db": 0,
+      "pitch_randomise_pct": 7,
+      "note": "Short intact -> damaged mask; dust puff peaks ~0.03-0.035 s."
+    },
+    "build_complete": {
+      "file": "structure_build_complete.wav",
+      "offset_s": 0,
+      "gain_db": -1,
+      "pitch_randomise_pct": 4,
+      "note": "under_construction -> intact cue; last hammer lands at the reveal, latch at ~0.89 s."
+    },
+    "repair": {
+      "file": "structure_repair.wav",
+      "offset_s": 0,
+      "gain_db": -2,
+      "pitch_randomise_pct": 4,
+      "note": "Optional damaged -> intact repair cue; keep pitch randomisation small so the fifth stays in tune."
+    },
+    "peak_targets_dbfs": {
+      "burst": -1.5,
+      "rumble": -3,
+      "debris": -1.5,
+      "damage": -1.5,
+      "build_complete": -1.5,
+      "repair": -1.5
+    }
+  },
+  "tracks": [
+    {
+      "file": "structure_collapse_burst_01.wav",
+      "path": "res://assets/packs/audio/structure_collapse_burst_01.wav",
+      "group": "burst",
+      "seed": 1101,
+      "duration_s": 2.1,
+      "peak_dbfs": -1.5,
+      "rms_dbfs": -16.75,
+      "crest_db": 15.3,
+      "size_bytes": 201644,
+      "purpose": "Primary dust-mask burst for the staged state swap (baseline): sharp low-mid thud + stone crack, broadband dust rush over 0.10-0.50 s, timber cracks, debris-ticks tail.",
+      "layer_recipe": "t=0 boom(72 Hz, 85 ms) + stoneCrack(26 ms) + woodCrack; t=0.065 secondary boom(62 Hz); crunch clusters at 0.035/0.12/0.21 s; 5 wood cracks (0.028-0.43 s); dust swell peak 0.16 s, tau 0.68 s (low-mid + 1.08 kHz rush + hiss, 20 Hz flutter, 2.1x soft saturation); low dust tail (tau 0.99 s); 14 sparse debris ticks from 0.42 s; late crumble + tick; smooth 0.22 s fade.",
+      "transition": {
+        "role": "primary mask",
+        "offset_s": 0,
+        "gain_db": 0,
+        "pitch_variants_pct": 6,
+        "notes": "Start on the swap frame; dust swell peaks at ~0.16 s so the swap at 0.10-0.20 s is buried under broadband noise.",
+        "peak_target_dbfs": -1.5,
+        "pitch_range_pct": 6
+      },
+      "mask_rms_010_035_dbfs": -11.76,
+      "mask_rms_010_050_dbfs": -12.5
+    },
+    {
+      "file": "structure_collapse_burst_02.wav",
+      "path": "res://assets/packs/audio/structure_collapse_burst_02.wav",
+      "group": "burst",
+      "seed": 1207,
+      "duration_s": 2.35,
+      "peak_dbfs": -1.5,
+      "rms_dbfs": -16.05,
+      "crest_db": 14.6,
+      "size_bytes": 225644,
+      "purpose": "Primary dust-mask burst (heavier, longer): lower sub thud, denser wooden roof-member fractures, longer dust tail.",
+      "layer_recipe": "t=0 boom(58 Hz, 90 ms) + stoneCrack + woodCrack; t=0.065 secondary boom(50 Hz); 3 crunch clusters; 7 wood cracks (0.022-0.52 s, lower pitch 0.93); dust swell peak 0.185 s, tau 0.80 s, darker brightness 0.86 (2.1x soft saturation); low dust tail (tau 1.16 s); 16 debris ticks from 0.44 s; late crumble + tick; 0.25 s fade.",
+      "transition": {
+        "role": "primary mask (heavy variant)",
+        "offset_s": 0,
+        "gain_db": 0,
+        "pitch_variants_pct": 6,
+        "notes": "Use for large/multi-tile collapses; longer mask coverage (~0.10-0.60 s).",
+        "peak_target_dbfs": -1.5,
+        "pitch_range_pct": 6
+      },
+      "mask_rms_010_035_dbfs": -11.05,
+      "mask_rms_010_050_dbfs": -11.58
+    },
+    {
+      "file": "structure_collapse_burst_03.wav",
+      "path": "res://assets/packs/audio/structure_collapse_burst_03.wav",
+      "group": "burst",
+      "seed": 1319,
+      "duration_s": 1.92,
+      "peak_dbfs": -1.5,
+      "rms_dbfs": -16.87,
+      "crest_db": 15.4,
+      "size_bytes": 184364,
+      "purpose": "Primary dust-mask burst (sharper/shorter): higher-pitched crack bias, faster dust peak, more pebble ticks.",
+      "layer_recipe": "t=0 boom(86 Hz, 78 ms) + stoneCrack(pitch 1.08) + woodCrack; t=0.06 secondary boom(74 Hz); 3 crunch clusters; 6 wood cracks (0.018-0.50 s); dust swell peak 0.135 s, tau 0.55 s, brighter 1.15 (2.1x soft saturation); low dust tail (tau 0.80 s); 18 debris ticks from 0.4 s; late crumble + tick; 0.20 s fade.",
+      "transition": {
+        "role": "primary mask (short variant)",
+        "offset_s": 0,
+        "gain_db": 0,
+        "pitch_variants_pct": 6,
+        "notes": "Use for small outbuildings / fast swaps; mask still strong at 0.10-0.20 s.",
+        "peak_target_dbfs": -1.5,
+        "pitch_range_pct": 6
+      },
+      "mask_rms_010_035_dbfs": -12.01,
+      "mask_rms_010_050_dbfs": -12.76
+    },
+    {
+      "file": "structure_collapse_rumble_01.wav",
+      "path": "res://assets/packs/audio/structure_collapse_rumble_01.wav",
+      "group": "rumble",
+      "seed": 2101,
+      "duration_s": 2.8,
+      "peak_dbfs": -3,
+      "rms_dbfs": -15.87,
+      "crest_db": 12.9,
+      "size_bytes": 268844,
+      "purpose": "Low sub-rumble bed for camera-shake / collapse layering: 36->29 Hz blend with slow build (0.68 s) and decay.",
+      "layer_recipe": "3 detuned sub sines (36->29 Hz fundamental, 1.5x, 2.01x) on a build-to-0.68 s swell (tau 0.78 s); low-passed noise sub (<62 Hz); 70-210 Hz body noise with slow 0.8 Hz pulse; gated 160-700 Hz rubble grit; 10 sparse low crackle ticks; 16 Hz high-pass, 0.38 s fade.",
+      "transition": {
+        "role": "collapse bed",
+        "offset_s": 0,
+        "gain_db": -8,
+        "pitch_variants_pct": 5,
+        "notes": "Layer under the burst at low gain; raises camera-shake weight and sub pressure.",
+        "peak_target_dbfs": -3,
+        "pitch_range_pct": 5
+      }
+    },
+    {
+      "file": "structure_collapse_rumble_02.wav",
+      "path": "res://assets/packs/audio/structure_collapse_rumble_02.wav",
+      "group": "rumble",
+      "seed": 2203,
+      "duration_s": 2.95,
+      "peak_dbfs": -3,
+      "rms_dbfs": -14.15,
+      "crest_db": 11.2,
+      "size_bytes": 283244,
+      "purpose": "Low sub-rumble bed variant: deeper 32->26 Hz, later build (0.88 s), longer decay.",
+      "layer_recipe": "3 detuned sub sines (32->26 Hz fundamental, 1.5x, 2.01x) on a build-to-0.88 s swell (tau 0.9 s); low-passed noise sub; 70-200 Hz body noise; gated grit (lower brightness 0.9); 10 crackle ticks; 16 Hz high-pass, 0.42 s fade.",
+      "transition": {
+        "role": "collapse bed (deep variant)",
+        "offset_s": 0,
+        "gain_db": -8,
+        "pitch_variants_pct": 5,
+        "notes": "Pair with burst_02 or long collapses.",
+        "peak_target_dbfs": -3,
+        "pitch_range_pct": 5
+      }
+    },
+    {
+      "file": "structure_debris_01.wav",
+      "path": "res://assets/packs/audio/structure_debris_01.wav",
+      "group": "debris",
+      "seed": 3101,
+      "duration_s": 1.55,
+      "peak_dbfs": -1.5,
+      "rms_dbfs": -23.16,
+      "crest_db": 21.7,
+      "size_bytes": 148844,
+      "purpose": "Post-collapse rubble clatter: staggered stone/wood/plank hits, tumbling pebbles, light reverb tail.",
+      "layer_recipe": "14 staggered hits (stone_lg at t=0, wood, stone, stone_lg, plank, wood ... tapering to 1.24 s); pebble clusters at 0.155/0.60/0.93/1.16 s; low dusty bed (-26 dB); Schroeder reverb RT60 0.50 s wet 0.22; 0.16 s fade.",
+      "transition": {
+        "role": "debris tail",
+        "offset_s": 0.12,
+        "gain_db": -4,
+        "pitch_variants_pct": 7,
+        "notes": "Delay 0.10-0.15 s so clatter starts as the dust burst peaks; pitch-shift per instance to avoid repeats.",
+        "peak_target_dbfs": -1.5,
+        "pitch_range_pct": 7
+      }
+    },
+    {
+      "file": "structure_debris_02.wav",
+      "path": "res://assets/packs/audio/structure_debris_02.wav",
+      "group": "debris",
+      "seed": 3207,
+      "duration_s": 1.34,
+      "peak_dbfs": -1.5,
+      "rms_dbfs": -23.49,
+      "crest_db": 22,
+      "size_bytes": 128684,
+      "purpose": "Post-collapse rubble clatter variant: plank-first, lower pitch, tighter timing.",
+      "layer_recipe": "13 staggered hits (plank at t=0, stone_lg, stone, wood ... tapering to 1.08 s; pitch 0.94); pebble clusters at 0.12/0.54/0.89 s; low dusty bed (-26 dB); Schroeder reverb RT60 0.46 s wet 0.20; 0.16 s fade.",
+      "transition": {
+        "role": "debris tail (variant)",
+        "offset_s": 0.12,
+        "gain_db": -4,
+        "pitch_variants_pct": 7,
+        "notes": "Alternative to debris_01 when the same collapse repeats.",
+        "peak_target_dbfs": -1.5,
+        "pitch_range_pct": 7
+      }
+    },
+    {
+      "file": "structure_damage_01.wav",
+      "path": "res://assets/packs/audio/structure_damage_01.wav",
+      "group": "damage",
+      "seed": 4101,
+      "duration_s": 0.68,
+      "peak_dbfs": -1.5,
+      "rms_dbfs": -18.76,
+      "crest_db": 17.3,
+      "size_bytes": 65324,
+      "purpose": "`intact → damaged` impact: wood splinter crack + stone crunch + solid thud + short dust puff.",
+      "layer_recipe": "t=0 boom(78 Hz, 75 ms) + woodCrack(28 ms) + stoneCrack(30 ms); splinter wood cracks at 0.016/0.042 s; crunch clusters at 0.004/0.03 s (4 grains); dust puff peak 0.035 s, tau 0.16 s; low rubble settle (tau 0.16 s); 3 debris ticks (0.13/0.22/0.34 s); 0.12 s fade.",
+      "transition": {
+        "role": "damaged swap mask",
+        "offset_s": 0,
+        "gain_db": 0,
+        "pitch_variants_pct": 7,
+        "notes": "Short mask for intact -> damaged; dust puff covers the first ~0.18 s with swap at ~0.03-0.08 s.",
+        "peak_target_dbfs": -1.5,
+        "pitch_range_pct": 7
+      }
+    },
+    {
+      "file": "structure_damage_02.wav",
+      "path": "res://assets/packs/audio/structure_damage_02.wav",
+      "group": "damage",
+      "seed": 4203,
+      "duration_s": 0.6,
+      "peak_dbfs": -1.5,
+      "rms_dbfs": -17.62,
+      "crest_db": 16.1,
+      "size_bytes": 57644,
+      "purpose": "`intact → damaged` impact variant: tighter, brighter, faster splinter burst.",
+      "layer_recipe": "t=0 boom(94 Hz, 70 ms) + woodCrack(pitch 1.1) + stoneCrack(1.19); 3 extra splinter cracks (0.009/0.024/0.05 s); 3 crunch clusters; dust puff peak 0.03 s, tau 0.12 s, bright 1.08; low rubble settle; 3 debris ticks; 0.11 s fade.",
+      "transition": {
+        "role": "damaged swap mask (variant)",
+        "offset_s": 0,
+        "gain_db": 0,
+        "pitch_variants_pct": 7,
+        "notes": "Alternate with damage_01 on repeated hits.",
+        "peak_target_dbfs": -1.5,
+        "pitch_range_pct": 7
+      }
+    },
+    {
+      "file": "structure_build_complete.wav",
+      "path": "res://assets/packs/audio/structure_build_complete.wav",
+      "group": "build_complete",
+      "seed": 5101,
+      "duration_s": 1.45,
+      "peak_dbfs": -1.5,
+      "rms_dbfs": -22.54,
+      "crest_db": 21,
+      "size_bytes": 139244,
+      "purpose": "`under_construction → intact`: hammer/wood clack sequence + ratchet/latch + settling dust + subtle diegetic finish tone.",
+      "layer_recipe": "3 hammer hits on timber at 0/0.235/0.455 s (woodKnock 228 Hz + click 2350 Hz + 130 Hz thump, rebound ticks at +28 ms); settling dust swell from 0.42 s (peak 0.97 s, tau 0.42 s, low gain); 6 ratchet teeth 0.64-0.837 s + tightening whir; latch clack at 0.888 s; damped G3+D4 open-fifth finish tone at 0.905 s (0.52 s, low gain); final settle tick 1.12 s; 0.14 s fade.",
+      "transition": {
+        "role": "construction-complete cue",
+        "offset_s": 0,
+        "gain_db": -1,
+        "pitch_variants_pct": 4,
+        "notes": "Start on the swap frame; last hammer lands at the reveal, latch seats at ~0.89 s.",
+        "peak_target_dbfs": -1.5,
+        "pitch_range_pct": 4
+      }
+    },
+    {
+      "file": "structure_repair.wav",
+      "path": "res://assets/packs/audio/structure_repair.wav",
+      "group": "repair",
+      "seed": 5203,
+      "duration_s": 1.06,
+      "peak_dbfs": -1.5,
+      "rms_dbfs": -20.69,
+      "crest_db": 19.2,
+      "size_bytes": 101804,
+      "purpose": "Optional repair cue: accelerating ratchet tighten + final torque clack + small positive metallic chime/thunk + faint settle dust.",
+      "layer_recipe": "8 accelerating ratchet teeth 0-0.386 s with bp 2.3 kHz tightening whir + 240->330 Hz tension creak; final torque clack at 0.455 s; warm A4+E5 metallic fifth (chimeDur 0.5 s) over 165 Hz thump at 0.535 s; faint settle dust; 0.12 s fade.",
+      "transition": {
+        "role": "repair cue",
+        "offset_s": 0,
+        "gain_db": -2,
+        "pitch_variants_pct": 4,
+        "notes": "For damaged -> intact repair completions; keep negative-pitched variants within ±4 % so the chime stays in tune.",
+        "peak_target_dbfs": -1.5,
+        "pitch_range_pct": 4
+      }
+    }
+  ]
+}

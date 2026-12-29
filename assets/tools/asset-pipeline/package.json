@@ -14,6 +14,7 @@
     "verify": "node verify-glb.mjs",
     "verify:png": "node verify-png.mjs",
     "sync:godot": "node sync-to-godot.mjs",
+    "sfx:structure": "node sfx/build_structure_sfx.mjs",
     "smoke": "node smoke-test.mjs"
   }
 }
