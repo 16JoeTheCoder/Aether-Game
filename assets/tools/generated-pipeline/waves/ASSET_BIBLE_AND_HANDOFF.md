@@ -1,28 +1,33 @@
-# Aether Super-Waves — Asset Bible & Handoff for the Opus 5.6 Wiring Pass
+# Aether Super-Waves — Asset Bible & Handoff (Waves 1–3)
 
 **Branch:** `nextpass` (do not merge `main`, do not touch the pre-existing untracked files).
-**Delivered in this asset session:** Super-Wave 1 (Hero & Boss Identity, 72 assets in 14 folders) and
-Super-Wave 2 (Living World & Airfield, 69 assets in 14 folders) — **141 new original procedural GLBs**
-(282 GLB files with LOD1), 141 sidecars, generators, index/catalog entries and Godot import. **No game
-code was modified.** Stage 3 wiring is deliberately left to the Opus 5.6 session that reads this file
-(see §6). Super-Wave 3 is queued only and **not started** (do not run it without Josef's explicit
-"go wave 3").
+**Delivered across three asset super-waves:** Super-Wave 1 (Hero & Boss Identity, 72 assets in 14
+folders), Super-Wave 2 (Living World & Airfield, 69 assets in 14 folders) and Super-Wave 3 (Alternate
+Gear, Upgrades, Slapstick, Flora, Landmarks & Festivals, 72 assets in 14 folders) — **213 new original
+procedural assets** (426 GLB files with LOD1), 213 sidecars, generators, index/catalog entries and
+Godot import. **No game code was modified by the asset waves.** Waves 1–2 were wired later in the
+Stage 3/6d commits on `nextpass` (`381c678` … `49fa5b2`); **Wave 3 is delivered unwired** — its wiring
+is the next pass, specified in §7.4 + `waves/wave3/WIRING_MAP.md`.
 
 ---
 
 ## 1. Quick start for the wiring session
 
-1. Read this file, then the two detailed wiring briefs:
-   - `assets/tools/generated-pipeline/waves/wave1/WIRING_MAP.md` (hero gear + lair dressing)
-   - `assets/tools/generated-pipeline/waves/wave2/WIRING_MAP.md` (dressing pools, airfield, breakables)
-   - gate evidence: `waves/wave1/gate_report.md`, `waves/wave2/gate_report.md`.
+1. Read this file, then the detailed wiring briefs:
+   - `assets/tools/generated-pipeline/waves/wave3/WIRING_MAP.md` (**active next pass** — Wave 3)
+   - `assets/tools/generated-pipeline/waves/wave1/WIRING_MAP.md` (Wave 1, wired in Stage 3/6d — reference)
+   - `assets/tools/generated-pipeline/waves/wave2/WIRING_MAP.md` (Wave 2, wired in Stage 3/6d — reference)
+   - gate evidence: `waves/wave1/gate_report.md`, `waves/wave2/gate_report.md`, `waves/wave3/gate_report.md`.
 2. Every asset is reachable as `generated.<folder>.<id>` in `aether/data/asset_catalog.json` and as an
    entry (with `size_m`, `place`, `solid`, `lod0`, `lod1`, sockets/pivots, `theme`, `tags`,
    `aether_use`) in `aether/data/generated_assets.json`. Load with
    `Identity.model(path, size, Color.WHITE)` or `AssetResolver.get_path_for_role("generated.<folder>.<id>")`.
    Never compile-time `preload()` a generated scene; a missing file must never crash.
-3. Do the Wave 1 wiring first, commit separately from assets, push `nextpass`; then the Wave 2 wiring,
-   commit separately, push. Gates after each wiring commit are in the WIRING_MAP files.
+3. Wave 3 wiring follows the current game hooks (not the pre-Stage-3 descriptions): land dressing is
+   driven by `aether/data/dressing.json` + `Dressing` (`aether/scripts/world/dressing.gd`), reacting
+   props by `SlapstickProp`, hero wearables by `HeroGear.wear()`, limb debris by `DismemberPool` /
+   `PlateDebris`, and village growth by `WorldGenerator.grow()`. See §7.4 and `waves/wave3/WIRING_MAP.md`.
+   Commit wiring separately from assets, push `nextpass`; never merge `main`.
 4. Never hand-edit `generated_assets.json` / the `generated` section of `asset_catalog.json` for new
    generated assets — keep using `node assets/tools/generated-pipeline/build-waves-index.mjs` (it
    preserves all existing entries and `aether_use`).
@@ -55,16 +60,17 @@ code was modified.** Stage 3 wiring is deliberately left to the Opus 5.6 session
 ## 3. Pipeline, folders, sidecar schema
 
 - **Pipeline copy:** `assets/tools/generated-pipeline/` (`lib/*.mjs`, `lod.mjs`, `verify-glb.mjs`,
-  `check_asset.mjs`, `godot-import.mjs`, `build-waves-index.mjs`, `qc_run.sh`, `smoke-test.mjs`,
-  `extract-rig.mjs`, `anim.mjs`, `rig-ref/rig-manifest.json`, `README.md`, `WAVE_CONTEXT.md`, `waves/`).
-  Runtime QC scenes live in `aether/tools/generated_qc/qc_turntable.*` and `qc_anim.*`.
+  `check_asset.mjs`, `godot-import.mjs`, `build-waves-index.mjs`, `qc_run.sh`, `qc_batch.sh`,
+  `smoke-test.mjs`, `extract-rig.mjs`, `anim.mjs`, `rig-ref/rig-manifest.json`, `README.md`,
+  `WAVE_CONTEXT.md`, `waves/`). Runtime QC scenes live in `aether/tools/generated_qc/`
+  (`qc_turntable.*`, `qc_anim.*`, `qc_batch.*`).
 - **Asset layout:** `aether/assets/models/generated/<folder>/<name>/<name>_lod0.glb`,
   `<name>_lod1.glb`, `<name>.json`.
 - **Generators (tracked, deterministic):** `assets/tools/generated-pipeline/generators/<folder>/build_*.mjs`
   (one per lane; rebuild all raw GLBs + sidecars + packs GLBs through `lod.mjs -noq -kn -km -si 1.0`).
 - **Scratch (untracked, git-ignored):** `_work/generated_assets/<folder>/` (raw GLBs, QC PNGs, logs,
-  gate scratch). QC sheets for both waves: `_work/generated_assets/<folder>/<name>_qc.png` (2×2
-  front/3-4/side/back at 1280×960).
+  gate scratch). QC sheets for all three waves: `_work/generated_assets/<folder>/<name>_qc.png` (2×2
+  front/3-4/side/back at 1280×960; Wave 3 clean copies also in `_work/generated_assets/gate/w3/rr1/`).
 - **Commands:**
   ```bash
   node assets/tools/generated-pipeline/check_asset.mjs aether/assets/models/generated/<folder>
@@ -72,20 +78,28 @@ code was modified.** Stage 3 wiring is deliberately left to the Opus 5.6 session
   node assets/tools/generated-pipeline/build-waves-index.mjs      # regenerates index + inserts new folders in catalog
   node assets/tools/asset-pipeline/check-catalog.mjs
   node assets/tools/generated-pipeline/godot-import.mjs --parse   # locked import + parse sweep (lead only)
+  # Batched QC (one Godot launch per job list, one queue slot):
+  assets/tools/generated-pipeline/qc_batch.sh --preview jobs.tsv   # OpenGL 960x720 iteration
+  assets/tools/generated-pipeline/qc_batch.sh --final   jobs.tsv   # Vulkan 1280x960 final sheets
   ```
-- **Sidecar fields (new waves additionally to the core):**
-  `aether_use` (sentence), `wave` (1|2), `lane` (`W1-A`…`W2-N`), `tags`, optional `theme` (`elf_grove`,
-  `orc_hold`, `human_haven`, `mining_camp`, `village`, `airfield`, `wild`), `boss` (kit `boss_id`),
-  `socket_role`, `attach_bone` + `attach_offset_m` (for `place: "wearable"`), `break_pair` (partner id
-  in `breakables_pairs`), and boolean `emissive_slot` / `spin_pivot` / `sway_pivot` only when the LOD0
-  + LOD1 root has a node named exactly that.
-- **`place`:** `floor` (land dressing-eligible when the folder is in `Dressing.OUTDOOR_FOLDERS` and
-  `place == "floor"`), `wall`, `ceiling`, `table_top`, `wearable` (hero gear — never land dressing).
+  `qc_batch.sh` has a known intermittent capture glitch (first cell stale/cropped/blank on some
+  renders): always check all 4 quadrants of each sheet and re-render affected assets individually with
+  `qc_run.sh` (Vulkan 1280x960).
+- **Sidecar fields (new waves in addition to the core):**
+  `aether_use` (sentence), `wave` (1|2|3), `lane` (`W1-A` … `W3-N`), `tags`, optional `theme`
+  (`elf_grove`, `orc_hold`, `human_haven`, `mining_camp`, `village`, `airfield`, `wild`), `boss` (kit
+  `boss_id`), `socket_role`, `attach_bone` + `attach_offset_m` (for `place: "wearable"`), `break_pair`
+  (partner id in `breakables_pairs`, `breakables_more_a`, `breakables_more_b`), and boolean
+  `emissive_slot` / `spin_pivot` / `sway_pivot` only when the LOD0 + LOD1 root has a node named exactly that.
+- **`place`:** `floor` (land dressing-eligible when the folder is in `aether/data/dressing.json`
+  `"folders"` and `place == "floor"`), `wall`, `ceiling`, `table_top`, `wearable` (hero gear — never
+  land dressing).
 - **Strict `check_asset.mjs` rules for new wave assets (`wave` present):** both GLBs pass the
   `--profile vcol` contract; sidecar tris match the GLBs; LOD1 34–61%; declared pivot nodes exist;
   `attach_bone` is a real 65-joint UAL bone (`assets/rig-ref/rig-manifest.json`); `break_pair` sibling
-  exists; LOD0 tri budget; palette saturation/dark/white limits; floor props world `min_y` within
-  0.03 m of 0; `size_m` matches GLB bounds within max(5 cm, 10%).
+  exists; LOD0 tri budget (hero-gear folders: 450–1850, world: 600–3800); palette saturation/dark/white
+  limits; floor props world `min_y` within 0.03 m of 0; `size_m` matches GLB bounds within max(5 cm, 10%).
+  `HERO_GEAR_FOLDERS` includes `hero_alt_gear` (hero budget + hero saturation allowance).
 
 ---
 
@@ -100,7 +114,6 @@ SIEGE_CHIEFTAIN|IMP_SWARM_CAPTAIN|AEGIS_TITAN|DINO_TYRANT|MECH_OVERLORD>` (boss 
 `hero_cores_plates` are `boss_gear` without a boss tag; `colossus_plates` carries
 `boss: ASHEN_COLOSSUS`).
 Bone-name note: UAL's lower-leg bones are `calf_l` / `calf_r` (not `lowerleg_*`); the greaves use them.
-
 
 
 #### Wave 1 catalogue
@@ -454,9 +467,214 @@ theme `village`
 
 ---
 
-## 6. Wiring guide for Opus 5.6 (condensed; exact details in both WIRING_MAP.md files)
+## 6. Wave 3 — Alternate Gear, Upgrades, Slapstick, Flora, Landmarks & Festivals (72 assets, 14 folders)
 
-### 6.1 Wave 1 — hero gear → animators
+New folders: `breakables_more_a` (theme `village`, bench + chair intact/broken pairs),
+`breakables_more_b` (`village`, market stall + lamp post pairs; `break_lantern_intact` has an amber
+`emissive_slot`), `slapstick_more_a` (`village`: giant mallet, comic banana peel, crate-lid
+trampoline, coil launcher), `slapstick_more_b` (`village`: padded post, water-spray pump, helmet
+launcher, giant floor button), `giant_flora_a1` / `giant_flora_a2` / `giant_flora_b1` /
+`giant_flora_b2` (`wild` oversized flora; `giant_glow_cap`, `giant_spore_pod`, `giant_crystal_lotus`
+carry `emissive_slot`; `giant_root_arch` is a passable 5 m arch; `giant_vine_curtain` is non-solid
+with a visible gap), `hero_alt_gear` (8 `place: "wearable"` alternate hero cosmetics; all carry
+`emissive_slot`, `ringwright_alt_halo` also `spin_pivot`), `gore_dismember` (8 stylized non-gruesome
+floor debris chunks), `festival_a` / `festival_b` (`village` fairground pieces: ring toss, blank
+pictogram scoreboard, strength bell, cheer stand, confetti cannon, podium, bunting span, prize
+shelf), `landmarks` (`wild` big scenic pieces 1.6–7 m: crash pod, original hero statue, broken gate,
+offering bowl, world-tree stump, sky hook, old banner, meteor shard) and `village_upgrades`
+(`village` service upgrades; `upgrade_forge_bellows` + `upgrade_watchtower_brazier` have
+`emissive_slot`).
+
+All world assets are `place: "floor"` with `min_y = 0`; `hero_alt_gear` wearables use valid 65-joint
+UAL `attach_bone` + `attach_offset_m` + `socket_role`; `break_pair` is reciprocal both ways on all 4
+pairs; every asset has authored LOD1 (35–60%); sizes are within ±10% of the lane briefs (lead audit);
+no letters/digits anywhere (pictograms/runes only). Wave 3 was built by 7 double-lane builders + 1
+gate in the merged 8-subagent shape (`waves/wave3/W3_PLAN.md`); gate result **72 PASS / 0 REJECT / 0
+missing** (`waves/wave3/gate_report.md`). Wiring hints: `waves/wave3/WIRING_MAP.md`.
+
+
+#### Wave 3 catalogue
+
+#### `breakables_more_a` — W3-A (4 assets)
+
+theme `village`
+
+| Asset | Size w×h×d (m) | Place / solid | LOD0 / LOD1 (ratio) | Socket / pivots | Use in Aether |
+|---|---|---|---|---|---|
+| `break_bench_broken` | 1.8×0.57×1.02 | floor / no-col | 1028 / 392 (38%) | pair `break_bench_intact` | Smashed remains of the timber village bench: heaped split planks, cracked leg, snapped back rail and popped brass strap. |
+| `break_bench_intact` | 1.81×0.97×0.67 | floor / solid | 1452 / 560 (39%) | pair `break_bench_broken` | Intact chunky timber village bench with brass strap bands, a painted chevron back rail and a rope-lashed arm. |
+| `break_chair_broken` | 1.05×0.63×1.08 | floor / no-col | 1400 / 652 (47%) | pair `break_chair_intact` | Collapsed village chair on its side: split woven seat halves, snapped legs, cracked back slats, bent brass bracket and loose strands. |
+| `break_chair_intact` | 0.88×1.08×0.81 | floor / solid | 1436 / 528 (37%) | pair `break_chair_broken` | Intact oversized timber village chair with a chunky woven linen seat, ladder back, brass brackets and painted circle rail mark. |
+
+#### `breakables_more_b` — W3-B (4 assets)
+
+theme `village`
+
+| Asset | Size w×h×d (m) | Place / solid | LOD0 / LOD1 (ratio) | Socket / pivots | Use in Aether |
+|---|---|---|---|---|---|
+| `break_lantern_broken` | 1.22×0.77×1.13 | floor / no-col | 1244 / 692 (56%) | pair `break_lantern_intact` | Fallen village lamp post remains: snapped post stub on a cracked stone base, lantern cage on its side with dark empty core, bent brass bracket, splinters and shards. |
+| `break_lantern_intact` | 0.8×2.82×0.87 | floor / solid | 1536 / 860 (56%) | emissive_slot; pair `break_lantern_broken` | Intact village lamp post: timber post on a stone wedge base, rope wrap, curved brass bracket and hanging cage lantern with a glowing core. |
+| `break_stall_broken` | 2.39×1.14×1.52 | floor / no-col | 2000 / 922 (46%) | pair `break_stall_intact` | Collapsed village market stall remains: snapped posts, fallen folded awning, split counter halves, tipped baskets, broken sign board and scattered splinters. |
+| `break_stall_intact` | 2.34×2.34×1.38 | floor / solid | 2464 / 1228 (50%) | pair `break_stall_broken` | Intact village market stall with four timber posts, sloped patched linen awning, plank counter, brass hanging scale, pictogram sign and two baskets of produce. |
+
+#### `slapstick_more_a` — W3-C (4 assets)
+
+theme `village`
+
+| Asset | Size w×h×d (m) | Place / solid | LOD0 / LOD1 (ratio) | Socket / pivots | Use in Aether |
+|---|---|---|---|---|---|
+| `slap_banana_peel` | 0.92×0.49×0.93 | floor / no-col | 928 / 360 (39%) | — | Oversized comic banana peel splayed on the ground as a trip-hazard slapstick prop. |
+| `slap_giant_mallet` | 1.5×2.41×1.17 | floor / solid | 1890 / 916 (48%) | — | Giant comedic mallet standing head-up on a stone base, used as a bonk-ready slapstick village hazard. |
+| `slap_launch_spring` | 1.28×1.16×1.16 | floor / solid | 1720 / 706 (41%) | — | Vertical coil launcher with padded plunger pad, up-chevron pictogram and side pull-lever. |
+| `slap_trampoline` | 2.91×1.02×2.91 | floor / solid | 2676 / 1286 (48%) | — | Crate-lid spring pad trampoline with rope lacing and sandbag weights for bouncing slapstick stunts. |
+
+#### `slapstick_more_b` — W3-D (4 assets)
+
+theme `village`
+
+| Asset | Size w×h×d (m) | Place / solid | LOD0 / LOD1 (ratio) | Socket / pivots | Use in Aether |
+|---|---|---|---|---|---|
+| `slap_comedy_button` | 1.34×1.19×1.25 | floor / solid | 1444 / 712 (49%) | — | Giant do-not-press floor button with domed web-red cap, orange down-arrow and two brass side bells. |
+| `slap_helmet_launcher` | 1.16×1.59×1.24 | floor / solid | 2332 / 1364 (58%) | — | Spring-loaded helmet launcher with angled rail, cradle helmet, gauge dial and rope trip-line pedal. |
+| `slap_padded_post` | 0.94×2.45×0.96 | floor / solid | 1884 / 1092 (58%) | — | Striped padded bouncy post on a stone base, an oversized slapstick obstacle you bounce off. |
+| `slap_water_spray` | 0.9×1.77×1.34 | floor / solid | 2064 / 1070 (52%) | — | Hand-pump water-spray stand with riveted tank, crank handle, red hose and wide nozzle with valve wheel. |
+
+#### `giant_flora_a1` — W3-E (4 assets)
+
+theme `wild`
+
+| Asset | Size w×h×d (m) | Place / solid | LOD0 / LOD1 (ratio) | Socket / pivots | Use in Aether |
+|---|---|---|---|---|---|
+| `giant_bulb` | 2.2×2.2×2.2 | floor / solid | 1934 / 936 (48%) | — | Half-buried layered giant bulb with curling root-green shoot leaves and chunky root toes. |
+| `giant_dandelion` | 2×2.4×2 | floor / solid | 3262 / 1360 (42%) | — | Giant dandelion with a chunky linen seed-head ball, drifting tuft tips and jagged basal leaves. |
+| `giant_orchid` | 2.4×2.99×2.2 | floor / solid | 3100 / 1416 (46%) | — | Three-metre arching orchid with chunky muted hex-magenta blooms, orange throats and a closed bud. |
+| `giant_pitcher_plant` | 2.2×3×2.2 | floor / solid | 2262 / 988 (44%) | — | Oversized super-nature pitcher plant cluster with a tall veined pitcher, side pitcher and overhanging hoods. |
+
+#### `giant_flora_a2` — W3-F (4 assets)
+
+theme `wild`
+
+| Asset | Size w×h×d (m) | Place / solid | LOD0 / LOD1 (ratio) | Socket / pivots | Use in Aether |
+|---|---|---|---|---|---|
+| `giant_moss_mound` | 2.5×1.4×2.5 | floor / solid | 2308 / 912 (40%) | — | Wide layered moss mound with chunky mushrooms, bracket caps, fern fronds, stones and a little root arch. |
+| `giant_reed_cluster` | 2×3.2×2 | floor / solid | 2992 / 1360 (45%) | — | Tall cluster of jointed reeds with five sausage-shaped seed heads, linen tuft tips and thick strap leaves. |
+| `giant_seed_head` | 1.6×3×1.6 | floor / solid | 2976 / 1382 (46%) | — | Three-metre seed-head plant with a crown-ridged pod cap, open pores with chunky seed balls and curling side pods. |
+| `giant_thistle` | 1.8×2.5×1.8 | floor / solid | 2844 / 1300 (46%) | — | Giant spiny thistle with winged stem ridges and three round muted hex-magenta spiky flower heads. |
+
+#### `giant_flora_b1` — W3-G (4 assets)
+
+theme `wild`
+
+| Asset | Size w×h×d (m) | Place / solid | LOD0 / LOD1 (ratio) | Socket / pivots | Use in Aether |
+|---|---|---|---|---|---|
+| `giant_glow_cap` | 3.24×4.09×3.22 | floor / solid | 2554 / 1204 (47%) | emissive_slot | A four-metre super-nature glow mushroom landmark with a storm-cyan gill ring. |
+| `giant_root_arch` | 5.19×3.71×2.07 | floor / solid | 2798 / 1150 (41%) | — | A five-metre woven root arch with a clear 2.4 x 2.6 m passable opening. |
+| `giant_spore_pod` | 2.39×2.76×2.33 | floor / solid | 2452 / 1302 (53%) | emissive_slot | A ribbed spore pod plant split along four seams to show its glowing cyan core. |
+| `giant_tendril` | 2.25×4×2.2 | floor / solid | 2018 / 1112 (55%) | — | A four-metre curling giant vine column with hook-coiled tendrils and a closed top bud. |
+
+#### `giant_flora_b2` — W3-H (4 assets)
+
+theme `wild`
+
+| Asset | Size w×h×d (m) | Place / solid | LOD0 / LOD1 (ratio) | Socket / pivots | Use in Aether |
+|---|---|---|---|---|---|
+| `giant_bracket_fungus` | 2.15×3.03×1.91 | floor / solid | 2734 / 1196 (44%) | — | A three-metre bracket fungus cluster of banded half-moon shelves stepped up a dead stump. |
+| `giant_cattail` | 1.37×3.22×1.31 | floor / solid | 1974 / 830 (42%) | — | A three-metre super-nature cattail group with thick sausage seed heads and strap leaves. |
+| `giant_crystal_lotus` | 2.52×2.18×2.51 | floor / solid | 2296 / 1042 (45%) | emissive_slot | A crystal lotus on a wide pad leaf with layered petals and a glowing ring-teal crystal core. |
+| `giant_vine_curtain` | 2.32×5.4×1.54 | floor / no-col | 3016 / 1396 (46%) | — | A five-metre hanging vine curtain between two rooted pillars with a clear pass-through gap. |
+
+#### `hero_alt_gear` — W3-I (8 assets)
+
+| Asset | Size w×h×d (m) | Place / solid | LOD0 / LOD1 (ratio) | Socket / pivots | Use in Aether |
+|---|---|---|---|---|---|
+| `hero_alt_battle_skirt` | 0.56×0.44×0.47 | wearable / no-col | 1132 / 508 (45%) | bone `pelvis` off `0,0,0`; role `battle_skirt` | Shared alternate brass-studded belt with layered plate and cloth tassets and a split front panel. |
+| `hero_alt_jetpack` | 0.56×0.58×0.32 | wearable / no-col | 1316 / 652 (50%) | bone `spine_03` off `0,0.1,0.2`; role `jetpack`; emissive_slot | Shared alternate compact twin-thruster jetpack with linen heat wraps and cyan glowing nozzle cores. |
+| `hexhand_alt_staff` | 0.34×1.91×0.34 | wearable / no-col | 1440 / 734 (51%) | bone `hand_r` off `0,0.08,-0.02`; role `staff`; emissive_slot | Hexhand alternate twisted timber and brass staff cradling a caged magenta orb in four card-blades. |
+| `petrel_alt_bracer` | 0.23×0.3×0.28 | wearable / no-col | 904 / 408 (45%) | bone `lowerarm_r` off `-0.06,0.18,0`; role `bracer`; emissive_slot | Petrel alternate teal-gray forearm bracer with swept fin, brass latch and an orange inlay band. |
+| `ringwright_alt_halo` | 0.94×0.94×0.19 | wearable / no-col | 1124 / 628 (56%) | bone `spine_03` off `0,0.12,0.2`; role `halo`; emissive_slot; spin_pivot | Ringwright alternate armillary back halo with interlocked brass rings and a teal glowing inner band. |
+| `rootcaller_alt_crown` | 0.36×0.3×0.38 | wearable / no-col | 1048 / 424 (40%) | bone `Head` off `0,0.1,0`; role `crown`; emissive_slot | Rootcaller alternate twisted-root crown with asymmetric antler tines and a green glowing seed pearl. |
+| `skein_alt_web_shooter` | 0.28×0.33×0.3 | wearable / no-col | 1152 / 550 (48%) | bone `lowerarm_r` off `-0.06,0.18,0`; role `web_shooter`; emissive_slot | Skein alternate wrist web-shooter with brass thread spool, spare cartridges and a red glow dot. |
+| `tempest_alt_axe_head` | 0.55×0.51×0.16 | wearable / no-col | 852 / 472 (55%) | bone `hand_r` off `0,0.08,-0.02`; role `axe_head`; emissive_slot | Tempest alternate double-bit storm-axe head with brass spine bands and a cyan rune inlay strip. |
+
+#### `gore_dismember` — W3-J (8 assets)
+
+| Asset | Size w×h×d (m) | Place / solid | LOD0 / LOD1 (ratio) | Socket / pivots | Use in Aether |
+|---|---|---|---|---|---|
+| `ragdoll_armor_chunk` | 0.67×0.57×0.39 | floor / no-col | 872 / 472 (54%) | — | Broken teal armour plate shard with jagged edge, bent brass rim, orange stripe and torn strap stub. |
+| `ragdoll_boot_chunk` | 0.33×0.35×0.5 | floor / no-col | 864 / 354 (41%) | — | Loose armoured boot chunk with brass toe cap, cracked thick sole, two buckled straps and closed shin cuff. |
+| `ragdoll_helmet_cracked` | 0.54×0.57×0.59 | floor / no-col | 1492 / 708 (47%) | — | Cracked hero-style teal helmet with a big jagged wedge broken out, brass crest and dark visor. |
+| `ragdoll_limb_arm` | 0.76×0.25×0.26 | floor / no-col | 916 / 508 (55%) | — | Stylized toy-like arm debris piece with linen sleeve, vambrace plate and capped shoulder ring. |
+| `ragdoll_limb_head` | 0.47×0.5×0.5 | floor / no-col | 876 / 414 (47%) | — | Stylized dummy-style head debris piece with teal dome, brass crest and closed banded neck cap. |
+| `ragdoll_limb_leg` | 0.89×0.3×0.39 | floor / no-col | 1408 / 816 (58%) | — | Stylized toy-like leg debris piece with linen wraps, teal greave plate and chunky boot. |
+| `ragdoll_stump_cap` | 0.49×0.25×0.49 | floor / no-col | 708 / 376 (53%) | — | Loose round padded armoured cap ring with brass rim, crossed linen straps and four rivets. |
+| `ragdoll_trophy_hand` | 0.38×0.33×0.48 | floor / no-col | 1244 / 586 (47%) | — | Loose armoured gauntlet hand with teal finger plates, brass knuckle studs and banded cuff. |
+
+#### `festival_a` — W3-K (4 assets)
+
+theme `village`
+
+| Asset | Size w×h×d (m) | Place / solid | LOD0 / LOD1 (ratio) | Socket / pivots | Use in Aether |
+|---|---|---|---|---|---|
+| `festival_cheer_stand` | 4.3×2.17×2.04 | floor / solid | 2194 / 844 (38%) | — | Two-tier timber cheer stand with railing, side steps, bunting swag and flower planter for village victory ceremonies. |
+| `festival_ring_toss` | 1.32×2.04×1.3 | floor / solid | 1732 / 684 (39%) | — | Festival ring-toss post with staggered peg arms, painted target boards and rope/brass rings for village fairgrounds. |
+| `festival_scoreboard` | 1.77×2.38×0.65 | floor / solid | 1620 / 628 (39%) | — | Blank fairground scoreboard with sliding wooden bead markers and star/flag/hand pictograms for village festivals. |
+| `festival_strength_bell` | 2.25×4.5×1.82 | floor / solid | 2498 / 1032 (41%) | — | Tall fairground strength-bell tower with hanging brass bell, guide rail, sliding weight and painted orange strike plate. |
+
+#### `festival_b` — W3-L (4 assets)
+
+theme `village`
+
+| Asset | Size w×h×d (m) | Place / solid | LOD0 / LOD1 (ratio) | Socket / pivots | Use in Aether |
+|---|---|---|---|---|---|
+| `festival_confetti_cannon` | 0.93×1.69×1.25 | floor / solid | 2164 / 1064 (49%) | — | Fairground confetti cannon on a two-wheel timber carriage with brass/teal barrel and packed paper burst. |
+| `festival_flag_bunting` | 6.32×3.47×0.48 | floor / no-col | 1732 / 718 (41%) | — | Six-metre fairground bunting span between two timber poles with sagging rope, eleven flags and star medallion. |
+| `festival_podium` | 3.12×1.5×2.23 | floor / solid | 1668 / 688 (41%) | — | Three-step festival podium plinth with brass corner strips, pictogram fronts, linen runner and corner flags. |
+| `festival_prize_shelf` | 1.86×2.02×0.58 | floor / solid | 2454 / 1292 (53%) | — | Timber prize display shelf with three shelves, pictogram back board, linen runner and chunky trophy prizes. |
+
+#### `landmarks` — W3-M (8 assets)
+
+theme `wild`
+
+| Asset | Size w×h×d (m) | Place / solid | LOD0 / LOD1 (ratio) | Socket / pivots | Use in Aether |
+|---|---|---|---|---|---|
+| `landmark_aether_crash_pod` | 3.4×2.79×3.16 | floor / solid | 2314 / 1040 (45%) | — | Weathered half-buried Aether crash pod landmark half reclaimed by a crater mound. |
+| `landmark_broken_gate` | 5.33×4.26×1.72 | floor / solid | 2918 / 1524 (52%) | — | Ruined stone gateway landmark with one pier collapsed and a heavy gate leaf hanging askew. |
+| `landmark_hero_statue` | 2.25×4.36×2.14 | floor / solid | 2618 / 1440 (55%) | — | Original generic visored hero statue on a stepped stone plinth with a star plaque. |
+| `landmark_meteor_shard` | 2.45×2.21×2.84 | floor / solid | 2148 / 968 (45%) | — | Half-buried faceted meteor shard with a storm-cyan vein in a scorched crater rim. |
+| `landmark_offering_bowl` | 1.58×1.16×1.57 | floor / solid | 2292 / 958 (42%) | — | Carved stone offering bowl on a runed pedestal filled with offerings and moss. |
+| `landmark_old_banner` | 1.64×5.18×1.19 | floor / solid | 2740 / 1224 (45%) | — | Leaning 5 m war banner with a tattered sun-emblem cloth on a rocky cairn base. |
+| `landmark_sky_hook` | 2.34×6.98×2.63 | floor / solid | 3572 / 1386 (39%) | — | Crooked 7 m ruined cable-anchor pylon with a big aged-brass hook-ring, pulleys and a snapped cable. |
+| `landmark_world_tree_stump` | 4.84×5.94×4.82 | floor / solid | 3684 / 1568 (43%) | — | Giant 6 m world-tree stump with flaring buttress roots, splintered crown, runes and mushrooms. |
+
+#### `village_upgrades` — W3-N (8 assets)
+
+theme `village`
+
+| Asset | Size w×h×d (m) | Place / solid | LOD0 / LOD1 (ratio) | Socket / pivots | Use in Aether |
+|---|---|---|---|---|---|
+| `upgrade_barracks_rack` | 2.96×2.28×0.99 | floor / solid | 2640 / 1426 (54%) | — | Village barracks upgrade: long weapon rack with spears, swords, axes, shields and a chevron mark. |
+| `upgrade_forge_bellows` | 2.26×1.55×1.23 | floor / solid | 1800 / 772 (43%) | emissive_slot | Village forge upgrade: twin-chamber bellows feeding a stone hearth with a glowing ember bed. |
+| `upgrade_granary_sacks` | 2.13×1.73×1.57 | floor / solid | 2300 / 1180 (51%) | — | Village granary upgrade: stack of tied grain sacks on a timber pallet with brass grain tags and scoop. |
+| `upgrade_healer_herb_shelf` | 2.28×2.07×0.68 | floor / solid | 2512 / 1204 (48%) | — | Village healer upgrade: timber A-frame herb drying shelf with bundles, labelled jars and mortar. |
+| `upgrade_shrine_offerings` | 1.95×1.9×1.26 | floor / solid | 2566 / 1240 (48%) | — | Village shrine upgrade: small bell-arch shrine on a stepped plinth crowded with offerings and garlands. |
+| `upgrade_tavern_garden` | 3.11×1.71×2.21 | floor / solid | 2852 / 1624 (57%) | — | Village tavern upgrade: raised vegetable planter with barrels, trellis, ale sign, bench and watering can. |
+| `upgrade_watchtower_brazier` | 1.52×2.44×1.63 | floor / solid | 2366 / 1088 (46%) | emissive_slot | Village watchtower upgrade: tripod brazier with an ember core, log stack and tattered pennant pole. |
+| `upgrade_workshop_bench` | 2.45×1.62×1.29 | floor / solid | 2552 / 1090 (43%) | — | Village workshop upgrade: heavy workbench with tool board, brass vise, anvil block and half-built crate. |
+
+
+
+---
+
+## 7. Wiring guide (condensed; exact details in the three WIRING_MAP.md files)
+
+**Current state:** Waves 1–2 were wired in the Stage 3/6d commits on `nextpass` (`381c678` … `49fa5b2`):
+hero gear through `HeroGear` in the hero animators, lair dressing through `Dressing.dress_lair`
+(`aether/data/dressing.json` `lairs`), Wave 1–2 folders in `dressing.json` `folders`/pools,
+breakables/slapstick through `SlapstickProp`, airfield built by `WorldGenerator._build_airfield`.
+Subsections 7.1–7.3 are the original Wave 1–2 briefs kept as reference. **Wave 3 (§7.4) is the active
+next wiring pass** — all 14 Wave 3 folders are indexed/catalogued but not yet placed or wired.
+
+### 7.1 Wave 1 — hero gear → animators (reference; wired in Stage 3)
 
 Sockets come from `hero_rig_animator.gd`: `_kit.socket_map` keys (`back_flaps`, `boot_l`, `boot_r`,
 `chest_core`, `hand_r`, `head_visor`, `palm_l`, `palm_r`, `shoulder_l`, `shoulder_r`) plus
@@ -489,56 +707,94 @@ Vector3(w,h,d), Color.WHITE)`; never preload.
 | | `hexhand_half_cape` | `back_flaps` | hangs -Y/+Z from top-left clasp |
 | | `hexhand_collar` | BoneAttachment `neck_01` (or `chest_core`) | open toward -Z |
 | | `hexhand_card_holster` | BoneAttachment `pelvis` | belt/card case |
-| shared `hero_wearables` / `hero_cores_plates` | `hero_shoulder_plate_l/r`, `hero_rocket_pack` (`emissive_slot`), `hero_utility_belt`, `hero_cape_short`, `hero_mark_core_small/large` (`emissive_slot`), `hero_boot_greave_l/r` (`calf_l`/`calf_r`) | per sidecar | portable kit for any hero animator; not wired yet |
+| shared `hero_wearables` / `hero_cores_plates` | `hero_shoulder_plate_l/r`, `hero_rocket_pack` (`emissive_slot`), `hero_utility_belt`, `hero_cape_short`, `hero_mark_core_small/large` (`emissive_slot`), `hero_boot_greave_l/r` (`calf_l`/`calf_r`) | per sidecar | portable kit for any hero animator; surfaces also used by `HeroPlates` (`hero_plates.gd`) |
 
-### 6.2 Wave 1 — lair dressing
+### 7.2 Wave 1 — lair dressing (reference; wired in Stage 3)
 
-`WorldGenerator._build_lair(site)` (`aether/scripts/world/world_gen.gd` ~line 628) already sets
-`lair.set_meta("boss_id", id)` and `_build_site` calls `Dressing.dress_site(node, "lair", [],
-float(site["r"]), dress_seed, dress_ground)` (`r` = 20/22/28 m by skulls). Add a deterministic
-`Dressing.dress_lair(boss_id, root, radius, seed, ground)` helper (or folder-aware `dress_site`) that
-places the matching lair pieces around the generic lair model (keep it underneath/behind), avoiding
-the lair footprint (≥ 8 m from centre, ring 0.45r..0.85r), using `Dressing.make_prop` (LOD0/LOD1
-ranges, `Identity.model` → `ArtStyle.dress`, collision box for `solid`). Add the new folders to
-`Dressing.OUTDOOR_FOLDERS` (safe: existing pools pick explicit IDs) so `_eligible` accepts them
-(`place == "floor"`). Call from `_build_lair`/`_build_site`; no network/save state needed (seeded).
-Mapping: `HIVE_LORD→lair_hive`, `RIFT_ARCHON→lair_archon`, `ASHEN_COLOSSUS→lair_colossus` +
-`colossus_plates`, `SIEGE_CHIEFTAIN→lair_chieftain`, `IMP_SWARM_CAPTAIN→lair_imp`,
-`AEGIS_TITAN→lair_aegis`, `DINO_TYRANT→lair_dino`, `MECH_OVERLORD→lair_mech`. Suggested pieces per
-lair: one centrepiece (gate/arch/statue/tower) at the front side, 2–4 medium pieces on the ring, and
-optionally the matching `trophy_*` near the centre/lair side. Trophies have no existing display hook
-(defer to Stage 5/6). Boss plates: `BossBase` finds `Plate_%d` nodes in the boss model; generated
-`boss_break_plate_a/b/c` and `boss_armor_plate_a/b/c` are detached debris/plate-swap candidates —
-not wired.
+`WorldGenerator._build_lair(site)` sets `lair.set_meta("boss_id", id)` and `_build_site` calls
+`Dressing.dress_site(node, "lair", ...)` and `Dressing.dress_lair(boss_id, node, radius, seed, ground)`
+(`aether/data/dressing.json` `"lairs"` carries `front`, `ring`, `trophy` per boss). Mapping:
+`HIVE_LORD→lair_hive`, `RIFT_ARCHON→lair_archon`, `ASHEN_COLOSSUS→lair_colossus` + `colossus_plates`,
+`SIEGE_CHIEFTAIN→lair_chieftain`, `IMP_SWARM_CAPTAIN→lair_imp`, `AEGIS_TITAN→lair_aegis`,
+`DINO_TYRANT→lair_dino`, `MECH_OVERLORD→lair_mech`. Boss/debris chunks use `PlateDebris.ROLES`
+(`hero_cores_plates` + `colossus_plates`).
 
-### 6.3 Wave 2 — Dressing pools, airfield, breakables
+### 7.3 Wave 2 — Dressing pools, airfield, breakables (reference; wired in Stage 3/6d)
 
-- `dressing.gd`: add new folders to `OUTDOOR_FOLDERS`: `race_elf`, `race_orc`, `race_human`,
-  `race_dwarf`, `village_life_a`, `village_life_b`, `airfield_a`, `airfield_b`, `plane_kit_a`,
-  `plane_kit_b`, `super_nature_a`, `super_nature_b`, `breakables_pairs`, `slapstick_toys` (never
-  hero/lair folders; hero gear is `place: "wearable"` and can never be land dressing).
-  - `elf_grove` pool += elf props; `orc_hold` += orc props; `human_haven` += human props;
-    `mining_camp` / `home_village` += dwarf props (see WIRING_MAP §1 for exact suggested IDs);
-    `village` / `farmstead` / `market_town` += `village_life_a/b` props; slapstick toys rare accents;
-    `super_nature_a/b` spread across `REGION_POOLS` biomes (2 per biome, big footprints handled by
-    `_size_of` spacing and `_dress_spot` clearance). Keep `smoke_test --part=lobby` generation ≤ 4000 ms.
-- Airfield: **no `airfield` site kind exists on this branch** (kinds: village/settlement/lair/outpost/
-  poi/landmark/water/bridge). Do not invent a gameplay site; leave `airfield_a/b` + `plane_kit_a/b`
-  unplaced and document the hook (see WIRING_MAP §2; plane kit socket hints for Stage 6c assembly).
-  Optional: only `airfield_fuel_drums` / `airfield_tool_cart` / `airfield_repair_crane` near the dwarf
-  mining camp if a placeholder is wanted.
-- Breakables: `destructible_scatter.gd` (`DestructibleScatter`/`ScatterProp`) is the real breakable
-  system; pairs are matching intact/broken footprints with `break_pair` both ways. Do not fake
-  destruction with static swaps; wire later or place only intact pieces sparingly as village clutter.
-- Gates after Wave 2 wiring: parse check, `smoke_test --part=lobby` (generation ≤ 4000 ms),
-  `--part=world`, `node run.mjs islands`, `check-catalog.mjs`. Commit wiring separately; push
-  `nextpass`; never merge `main`.
+- `aether/data/dressing.json` `"folders"` includes `race_elf`, `race_orc`, `race_human`, `race_dwarf`,
+  `village_life_a`, `village_life_b`, `airfield_a`, `airfield_b`, `plane_kit_a`, `plane_kit_b`,
+  `super_nature_a`, `super_nature_b`, `breakables_pairs`, `slapstick_toys` (+ Wave 1 lair folders).
+  Pools: `elf_grove`/`orc_hold`/`human_haven`/`mining_camp`/`people`, `home_village` etc. site pools,
+  `super_nature_*` in `region_giants`; slapstick toys in `accents`/`slapstick.sites`.
+- Airfield: Stage 3/5 added the `airfield` site kind (`WorldGenerator._build_airfield`), with the
+  Wave 2 `airfield_a`/`airfield_b` kit + Stage 6/6c plane. `plane_kit_a/b` parts are assembly hints.
+- Breakables/slapstick: `SlapstickProp` (`aether/scripts/world/slapstick_prop.gd`) watches
+  `slapstick.kinds` (`bounce`, `glove`, `break`, `coop`, `hay`, `anvil`) in `dressing.json`;
+  `break` props swap `_intact` → `_broken` via `Dressing.make_prop`, host-authoritative with
+  `late_sync` + `get_save`/`load_save`. `DestructibleScatter`/`ScatterProp` remains the multimesh
+  breakable system.
+
+### 7.4 Wave 3 — active next wiring pass (full detail in `waves/wave3/WIRING_MAP.md`)
+
+Current hooks to use (not the old constant-based descriptions): `Dressing` reads
+`aether/data/dressing.json` (`folders`, `site`, `people`, `accents`, `slapstick`, `region`,
+`region_giants`); `HeroGear.wear(animator, role_id, bone, offset, turn, slot, along_bone, size)`
+mounts wearables; `DismemberPool.throw_limb(...)` / `PlateDebris.ROLES` handle debris; `WorldGenerator`
+`grow(count, instant)` / `_growth` handles village growth; `SlapstickProp` handles reacting props.
+
+1. **`dressing.json` folders:** add the 12 world folders — `breakables_more_a`,
+   `breakables_more_b`, `slapstick_more_a`, `slapstick_more_b`, `giant_flora_a1`, `giant_flora_a2`,
+   `giant_flora_b1`, `giant_flora_b2`, `festival_a`, `festival_b`, `landmarks`, `village_upgrades`.
+   Do **not** add `hero_alt_gear` (wearables) or `gore_dismember` (debris pool, not land).
+2. **Breakables (`breakables_more_a/b`):** add the 4 intact IDs to `slapstick.kinds` as `"break"`
+   (`break_bench_intact`, `break_chair_intact`, `break_stall_intact`, `break_lantern_intact`) and to
+   `slapstick.sites`/`accents` sparingly. `SlapstickProp` auto-loads the broken partner through
+   `_intact`→`_broken` (all 4 pairs follow the naming); both halves must be eligible. Optionally
+   extend the `_break()` aether-bonus ID list. Never place the `_broken` halves directly.
+3. **Slapstick more (`slapstick_more_a/b`):** `slap_trampoline` and `slap_padded_post` map cleanly to
+   existing kind `"bounce"` (add `game_config.json` `slapstick.bounce_m_s` entries; `max_props` cap
+   60). `slap_giant_mallet`, `slap_launch_spring`, `slap_helmet_launcher`, `slap_comedy_button`,
+   `slap_banana_peel`, `slap_water_spray` need small new `SlapstickProp` kinds (`mallet`/`launch`/
+   `slip`/`spray`/`button`) or can start as plain decor via `accents`/pools; keep site counts unchanged.
+4. **Giant flora (`giant_flora_a1/a2/b1/b2`):** add the 16 IDs to `region_giants` distributed across
+   the 4 biomes (keep `giants_per_biome: 3` so generation stays ~3.5 s); `giant_moss_mound` can be
+   kind `"bounce"`; other giants are visual-only (solid non-bounce needs a small `dress_region`
+   extension); `emissive_slot` glow nodes on glow-cap/spore-pod/crystal-lotus are authored emissive
+   only; `giant_root_arch` passable, `giant_vine_curtain` non-solid gap.
+5. **Landmarks:** 1.6–7 m pieces. Preferred: a rare `region_landmarks` pass in `Dressing.dress_region`
+   (1–2 picks/biome, clearance 5–6 m, `make_prop(id, true, false)` for colliders) or add them to
+   `region` sparingly; alternative: `site_assets.json` entries with `kind: "landmark"` (once-each
+   `IslandPlan` placement; measure generation ≤ 4000 ms). `landmark_broken_gate` opening faces asset Z.
+6. **Festival (`festival_a/b`):** add to `home_village`/`market_town`/`village` site pools + sparse
+   `accents`; `festival_flag_bunting` (`solid: false`, 6.3 m span, rope ~3.2 m) rare/ceremony only.
+   Optional growth piece via `settlement_templates.json` `"after": N` + `WorldGenerator.grow()`, and
+   victory/report-card staging in `recap_card.gd` / `cooked_cards.gd`. `festival_scoreboard` is a
+   blank pictogram counter (no digits).
+7. **Village upgrades (`village_upgrades`):** add to `home_village` and fitting site pools / `people`
+   (or a `grow()`-driven upgrade set); forge bellows + watchtower brazier have `emissive_slot` nodes
+   (optional `OmniLight3D` via the `_light_post` pattern, skip dedicated server).
+8. **Hero alt gear (`hero_alt_gear`):** 8 `HeroGear.wear` role IDs (`generated.hero_alt_gear.<id>`);
+   `HeroGear` works in hero model space (hero faces **+Z**, flip the sidecar's -Z front; existing
+   `ringwright_halo` call shows the sign). Per-hero alt swaps: `petrel_alt_bracer` (`lowerarm_r`),
+   `tempest_alt_axe_head` (`hand_r`), `skein_alt_web_shooter` (`lowerarm_r`), `ringwright_alt_halo`
+   (`spine_03`, spin `spin_pivot`), `rootcaller_alt_crown` (`Head`), `hexhand_alt_staff` (`hand_r`,
+   grip origin), `hero_alt_jetpack` (`spine_03`), `hero_alt_battle_skirt` (`pelvis`); all have
+   `emissive_slot`; keep Wave 1 defaults and gate alt pieces behind a cosmetic flag/loadout.
+9. **Gore (`gore_dismember`):** feed `DismemberPool.throw_limb(at, impulse, role_path, Color.WHITE,
+   scale, "")` with `generated.gore_dismember.ragdoll_limb_*` roles; append `ragdoll_armor_chunk`,
+   `ragdoll_helmet_cracked`, `ragdoll_trophy_hand`, `ragdoll_boot_chunk` to `PlateDebris.ROLES`;
+   optionally mount `ragdoll_stump_cap` in `DismemberModifier.attach_stump_cap` (keep sphere fallback).
+   Single-mesh GLBs; no `*_limbs.glb` node names required.
+10. **Gates after wiring:** parse check; `smoke_test --part=lobby` (22 checks, deterministic world
+    ≤ 4000 ms — run solo, not beside islands), `--part=world`, `--part=fight` if hero/combat touched;
+    `node run.mjs islands`; `check-catalog.mjs`. Commit wiring separately; push `nextpass`.
 
 ---
 
-## 7. Gate evidence (this session — assets only, no game-code wiring)
+## 8. Gate evidence (asset waves only, no game-code wiring)
 
-All numbers below were re-run on the final files on branch `nextpass` (2026-12-29, before 22:55 WIB).
+All numbers below were re-run on the final files on branch `nextpass` (Waves 1–2 re-verified 2026-12-29 /
+Wave 3 on 2026-12-30).
 Queue scratch is git-ignored (`_work/`); every asset's Godot `.import` files are committed with its commit.
 
 ### Contract pipeline self-test
@@ -559,7 +815,7 @@ produces 3 validated LODs via real gltfpack)
   centrepiece sheets inspected (`waves/wave1/gate_report.md`).
 - Locked import: `IMPORT exit=0 error_lines=0`; parse check at that commit: `PARSE CHECK total=149 failed=0`.
 - Index/catalog after W1: `INDEX OK count=313`; `CATALOG OK 764 roles (898 paths)`.
-- Game gates on this asset-only state: `smoke_test --part=lobby` **16/16 PASS** (deterministic world
+- Game gates on that asset-only state: `smoke_test --part=lobby` **16/16 PASS** (deterministic world
   **3602 ms** ≤ 4000 ms gate); `smoke_test --part=world` **10/10 PASS**; `node run.mjs islands`
   **ISLANDS PASSED** (504 seeds, 0 failed).
 
@@ -574,36 +830,68 @@ produces 3 validated LODs via real gltfpack)
 - Locked import: `IMPORT exit=0 error_lines=0`; parse check: `PARSE CHECK total=150 failed=0`
   (149 + new `qc_batch.gd`).
 
-### Final combined state after both waves (assets + docs, no game code changes)
+### Super-Wave 3 — Alternate Gear, Upgrades, Slapstick, Flora, Landmarks & Festivals (commit `520b557`)
+
+- **72 assets, 14 new folders**, 144 GLBs + 72 sidecars + `.import`; **144,302 LOD0 tris / 67,518 LOD1
+  tris** (LOD0 per asset 708–3,684; LOD1/LOD0 ratios 36.8–58.5%). All 4 `breakables_more_a/b`
+  reciprocal `break_pair` links verified; sizes all within ±10% of lane brief targets (lead audit: 72
+  targets parsed, 0 missing, 0 out of tolerance); `hero_alt_gear` 8 wearables all valid UAL bones /
+  offsets / `socket_role` under the hero budget (852–1440 tris).
+- `check_asset.mjs` over the 14 folders: **72/72 PASS, 14/14 folders exit 0**.
+- `verify-glb.mjs --profile vcol` over the 14 folders: **144/144 files PASS, 14/14 exit 0**
+  (`check_asset: 4/4`×8, `8/8`×6; `8/8`/`16/16` file passes per folder).
+- Independent gate/QC subagent: **72 PASS / 0 REJECT / 0 missing**; all 72 final LOD0 sheets inspected
+  (4 cells each) + 8/8 LOD1 sheets (`landmark_world_tree_stump`, `landmark_hero_statue`,
+  `landmark_sky_hook`, `festival_strength_bell`, `giant_glow_cap`, `giant_root_arch`,
+  `hero_alt_jetpack`, `hero_alt_battle_skirt`). 40/72 builder sheets had the `qc_batch` camera-capture
+  glitch (stale/zoomed/blank front quadrant); the gate re-rendered all 40 through the queue with
+  `qc_run.sh` (Vulkan 1280x960) until clean, inspected the clean copies, and those copies were synced
+  over the builder-sheet paths; 32 builder sheets were already clean. Report:
+  `waves/wave3/gate_report.md`.
+- Pivot audit: 13 assets declare `emissive_slot` + `ringwright_alt_halo` declares `spin_pivot`; every
+  declared node exists in both LOD0 and LOD1, LOD0/LOD1 node sets identical on all 72; no undeclared
+  pivot nodes.
+- Locked import: `IMPORT exit=0 error_lines=0`; parse check: **`PARSE CHECK total=175 failed=0`**.
+- Index/catalog: `build-waves-index.mjs` → `INDEX written: 454 assets (382 preserved + 72 new) across
+  63 folders`; `--check` → `INDEX OK count=454 (454 preserved + 0 new)`;
+  `check-catalog.mjs` → `CATALOG OK 905 roles (1039 paths)`.
+- Game gates on the final asset state on `nextpass` (which now carries Stage 3–6d game code):
+  - `smoke_test --part=lobby`: **`SMOKE TEST passed=22 failed=0 seconds=30.4`**, deterministic world
+    **3499 ms** ≤ 4000 ms (solo run; SMOKE 38 PASS, 105 folders, 4 unplaced on purpose).
+  - `smoke_test --part=world`: **`SMOKE TEST passed=13 failed=0 seconds=20.0`**.
+  - `node run.mjs islands`: **`ISLANDS from=0 checked=63 failed=0 avg_ms=574 slowest_ms=769
+    tries_per_island=1.00` → `ISLANDS PASSED`**.
+  - (A first lobby run launched in parallel with the islands test read 4336 ms / SMOKE 38 FAIL; the
+    solo rerun above passed — benchmark hygiene noted in §9.)
+
+### Final combined state after all three waves (assets + docs)
 
 ```
-node assets/tools/generated-pipeline/build-waves-index.mjs --check -> INDEX OK count=382 (382 preserved + 0 new)
-node assets/tools/asset-pipeline/check-catalog.mjs                -> CATALOG OK 833 roles (967 paths)
+node assets/tools/generated-pipeline/build-waves-index.mjs --check -> INDEX OK count=454 (454 preserved + 0 new)
+node assets/tools/asset-pipeline/check-catalog.mjs                -> CATALOG OK 905 roles (1039 paths)
 ```
 
-- `aether/data/generated_assets.json`: **382 assets** = 241 existing (verbatim preserved, original
-  `aether_use`) + 72 Wave 1 + 69 Wave 2, across **49 folders**.
-- `aether/data/asset_catalog.json`: `generated` now has 49 folders (`generated.<folder>.<id>` roles for
-  every new GLB; existing content untouched, new folders inserted textually).
-- Final game gates (code untouched by this session): `smoke_test --part=lobby` **16/16 PASS**
-  (deterministic world 3602 ms), `--part=world` **10/10 PASS**, `node run.mjs islands` **ISLANDS PASSED**.
-- Totals for the 141 new assets: **253,124 LOD0 tris / 112,442 LOD1 tris**.
+- `aether/data/generated_assets.json`: **454 assets** = 241 existing (verbatim preserved, original
+  `aether_use`) + 72 Wave 1 + 69 Wave 2 + 72 Wave 3, across **63 folders** (21 original + 42 new).
+- `aether/data/asset_catalog.json`: `generated` now has 63 folders (`generated.<folder>.<id>` roles
+  for every new GLB; existing content untouched, new folders inserted textually).
+- Totals for the 213 new assets: **397,426 LOD0 tris / 179,960 LOD1 tris**, 426 GLBs, 213 sidecars,
+  42 deterministic generators.
+- Wave 1–2 are wired in the Stage 3/6d game commits; **Wave 3 is indexed/catalogued but not wired**
+  (wiring brief: `waves/wave3/WIRING_MAP.md`).
 
 ### QC coverage & lead audit
 
 - Every asset has a fresh 2×2 turntable sheet: builder iterations in
-  `_work/generated_assets/<folder>/<name>_qc.png`; the gate re-rendered all stale builder sheets from
-  final GLBs into `_work/generated_assets/gate/qc/` (Wave 2) and the builder folders (Wave 1), and
-  8 LOD1 sheets per wave into `_work/generated_assets/gate/lod1_*.png`. All 141 final sheets were
-  inspected by the gate subagent **and** reviewed by the lead across the folder montages
-  (`_work/audit/`, including the final re-renders of `orc_totem`, `break_barrel_broken`,
-  `break_crate_broken`, `slap_spring_glove`, `human_plough`, `hero_wearables`, `lair_archon`,
-  `lair_colossus`). No unresolved visual or contract defects.
-- Gate-found issues were fixed before the gate report: Wave 1 archon glow colours clamped to pass the
-  world palette rule and trophy LOD1 ratios re-authored; hero_wearables shoulder plates/rocket pack
-  simplified after self-review; Wave 2 builders iterated on LOD ratios, sizes and palette to pass the
-  strict checks. (`check_asset.mjs` "near pure white" rule was corrected mid-Wave-1 to allow the
-  storm-cyan token `#6FD3FF`; fix committed with Wave 1.)
+  `_work/generated_assets/<folder>/<name>_qc.png`; gates re-rendered stale/glitched sheets from final
+  GLBs into `_work/generated_assets/gate/qc/` (Wave 2) / `_work/generated_assets/gate/w3/rr1/`
+  (Wave 3; synced over builder sheets), plus 8 LOD1 sheets per wave under `_work/generated_assets/gate/`.
+  All 213 final sheets were inspected by the independent gate subagents **and** reviewed by the lead
+  across folder montages (`_work/audit/`). No unresolved visual or contract defects.
+- Gate-found issues were fixed before the gate reports: Wave 1 archon glow colours clamped and trophy
+  LOD1 ratios re-authored; `check_asset.mjs` "near pure white" rule corrected mid-Wave-1 to allow
+  storm-cyan `#6FD3FF`; Wave 2 builders iterated LOD ratios, sizes and palette; Wave 3 had 0 rejects on
+  first gate pass (only QC capture re-renders and lead-side size audit).
 
 ### Tooling speed-ups (commit `111be60`, tested)
 
@@ -614,56 +902,88 @@ QC_BATCH=2 jobs (OpenGL preview)-> QC_BATCH done jobs=2 failed=0  (both QC_TURNT
 
 - `qc_batch.sh --final|--preview <jobs.tsv>`: one Godot launch renders a whole job list (640×480 cells
   Vulkan 1280×960 final; 480×360 cells OpenGL 960×720 preview), one queue slot held for the batch.
+  Known caveat: intermittent stale/blank first-view capture (see §9) — verify all 4 quadrants.
 - `qc_anim.gd`: one `frame_post_draw` per frame + `QC_LAYOUT=8x1` cheap 8×1 preview strip.
 - `qc_run.sh`: 0.25 s slot polling (stale-pid lock cleanup unchanged). Docs updated with the
   "re-render only changed assets" rule.
 
 ---
 
-## 8. Caveats, minor notes, deferred items, Wave 3
+## 9. Caveats, minor notes, deferred items
 
-- **No Stage 3 wiring in this session** (by instruction): `aether/scripts/**` untouched; only
-  `aether/data/generated_assets.json`, `aether/data/asset_catalog.json` (`generated` section
-  textual insert) and the new asset folders + Godot import files changed in `aether/`.
-- **Unwired asset families:** all hero wearables (`hero_ringwright`, `hero_rootcaller`,
-  `hero_hexhand`, `hero_wearables`, `hero_cores_plates`), all lair/trophy sets and boss plates
-  (`lair_*`, `colossus_plates`), all Wave 2 folders (pools not yet extended), `airfield_*` and
-  `plane_kit_*` (no airfield site), `breakables_pairs` (no breakable state), `slapstick_toys`
-  (unplaced), `super_nature_a/b` (unplaced). All are indexed and catalogued, so wiring is pure code.
+- **No game-code wiring in the asset sessions:** `aether/scripts/**` was untouched by the Wave 1–3
+  asset deliveries; only `aether/data/generated_assets.json`, `aether/data/asset_catalog.json`
+  (`generated` section textual insert) and the new asset folders + Godot `.import` files changed in
+  `aether/`. Waves 1–2 wiring and Stage 3–6d game code landed on `nextpass` in later commits
+  (`381c678` … `49fa5b2`); **Wave 3 assets (`520b557`) sit on top of that code and are not yet
+  wired** (all 14 folders indexed/catalogued, pure data/pool/code wiring remains).
+- **Unwired Wave 3 families:** `breakables_more_a/b`, `slapstick_more_a/b`, `giant_flora_a1/a2/b1/b2`,
+  `hero_alt_gear`, `gore_dismember`, `festival_a/b`, `landmarks`, `village_upgrades` — one-line hook
+  summary in §7.4, exact suggested IDs/pool placements in `waves/wave3/WIRING_MAP.md`.
 - **Bone name:** UAL manifest uses `calf_l` / `calf_r`; the original prompt's `lowerleg_l/r` does not
   exist in the 65-joint rig — greaves and the WIRING_MAP use `calf_*`.
 - **Palette check:** `check_asset.mjs` "near pure white" rule only flags low-saturation near-white so
-  the storm-cyan token `#6FD3FF` passes (fixed during Wave 1 gating).
-- **Minor visual notes** (non-blocking, recorded by builders/gate): Ringwright wrist rings read as
-  chunky bands/cuffs rather than thin hoops; Rootcaller thorn crown reads antler-crown; Colossus chain
-  is low-profile/wide; `hero_utility_belt` band is linen-cream; LOD1 pieces intentionally simplify
-  rivets/details; some `lair_*`/`race_*` palettes read bright cream under QC studio lighting.
-- **Wave 3 is prepped and queued only** (`waves/WAVE3_QUEUE.md`, `waves/wave3/w3-a.md` … `w3-o.md`,
-  `waves/wave3/W3_PLAN.md` — 72 assets in 14 new folders, merged 8-subagent plan; briefs added in a
-  parallel commit `ddec177`, which also added `hero_alt_gear` to `HERO_GEAR_FOLDERS` in
-  `check_asset.mjs`). Nothing has been generated or imported for Wave 3. Do not launch it without
-  Josef's explicit "go wave 3".
+  the storm-cyan token `#6FD3FF` passes (fixed during Wave 1 gating). World folders allow sat ≤ 0.62
+  even inside `emissive_slot`; hero gear (`hero_alt_gear`) ≤ 0.76 on glow accents.
+- **Wave 3 size audit (lead):** all 72 sidecar `size_m` values are within ±10% of the lane brief
+  targets (script comparison brief tables → sidecars; 0 violations, 0 missing).
+- **Minor visual notes** (non-blocking, recorded by builders/gate):
+  - Wave 1–2: Ringwright wrist rings read as chunky bands/cuffs; Rootcaller thorn crown reads
+    antler-crown; Colossus chain is low-profile/wide; `hero_utility_belt` band is linen-cream; LOD1
+    intentionally simplifies rivets/details; some `lair_*`/`race_*` palettes read bright cream under
+    QC studio lighting.
+  - Wave 3: `slap_launch_spring`/`slap_comedy_button` pictogram chevrons sit on the top faces (read
+    best from above); `slap_water_spray` hose is partly occluded from straight front (reads in 3/4 +
+    side); slapstick palettes use desaturated red/orange derivatives to stay ≤ 0.62 sat; some light
+    palettes (granary sacks, cream linen) read bright in full sun; `upgrade_forge_bellows` bellows
+    leather is linen-toned.
+- **QC batch capture glitch (Wave 3):** `qc_batch.sh --final`/`--preview` intermittently captured a
+  stale/zoomed/blank first (front) camera quadrant. On Wave 3 it affected many builder sheets; the
+  gate treated 40/72 builder sheets as NOT inspected and re-rendered them through the queue with
+  `qc_run.sh` (Vulkan 1280x960) until all 4 cells were clean, then inspected all 72 sheets + 8 LOD1
+  sheets. Clean re-renders live in `_work/generated_assets/gate/w3/rr1/<folder>/<name>_qc.png` and
+  were synced over the builder-sheet paths in `_work/generated_assets/<folder>/<name>_qc.png`.
+  Future waves: verify all 4 quadrants of every batch sheet and re-render glitched ones individually
+  (or fix the batch camera race).
+- **Benchmark hygiene:** the first Wave 3 lobby smoke run ran concurrently with `node run.mjs islands`
+  and measured world generation at 4336 ms (FAIL); running it solo measured 3499 ms PASS (≤ 4000 ms
+  gate). Do not run generation benchmarks in parallel.
+- **Wave 3 complete; no Wave 4 queued.** `waves/WAVE3_QUEUE.md` now records the completed status.
+- **Pre-existing untracked files left untouched** (`ASSET_WAVES_PROMPT.md`, `CONTINUE_NEXT_PASS.md`,
+  `DEPLOY_NEXT_PASS_PROMPT.md`, `DEPLOY_SERVER_PROMPT.md`, `MINI_WAVE_WIRE3_PROMPT.md`,
+  `NEXT_PASS_PROMPT.md`, `NEXT_PASS_REVISION.md`, `STAGE3_BRIEF_COMMON.md`, `SUPERPASS_PROMPT.md`,
+  `voice-booth/` if present).
 
 ---
 
-## 9. File & commit inventory
+## 10. File & commit inventory
 
-- **Wave 1 assets commit:** `e15621a` — 14 new folders under `aether/assets/models/generated/`,
-  generators under `assets/tools/generated-pipeline/generators/`, sidecars, Godot `.import` files,
-  index/catalog update, gate report, `WIRING_MAP.md`.
-- **Wave 2 assets commit:** `0417746` — 14 new folders (69 assets), generators, sidecars,
-  `.import` files, index/catalog update, `GENERATED_ASSETS.md` update, gate report, `WIRING_MAP.md`.
-- **Docs commit:** this combined `ASSET_BIBLE_AND_HANDOFF.md` (committed right after the Wave 2
-  assets commit).
 - **Prep commit:** `721085a` — pipeline copy (`assets/tools/generated-pipeline/`), `ART_STYLE.md`,
   runtime QC scenes (`aether/tools/generated_qc/`), `.gitignore` (`_work/`), lane briefs.
-- **Tooling commit:** `111be60` — batched QC renderer (`qc_batch.sh` + `qc_batch.tscn`), OpenGL preview
-  mode, cheaper `qc_anim` capture (`QC_LAYOUT=8x1`), 0.25 s queue poll, QC docs in `README.md` / `WAVE_CONTEXT.md`.
-- **Scratch (never committed):** `_work/generated_assets/` (raw GLBs, QC PNGs, logs, gate scratch),
-  `_work/audit/`.
+- **Wave 1 assets commit:** `e15621a` — 72 assets / 14 folders under
+  `aether/assets/models/generated/`, generators, sidecars, Godot `.import` files, index/catalog
+  update, gate report, `WIRING_MAP.md`.
+- **Tooling commit:** `111be60` — batched QC renderer (`qc_batch.sh` + `qc_batch.tscn`), OpenGL
+  preview mode, cheaper `qc_anim` capture (`QC_LAYOUT=8x1`), 0.25 s queue poll, QC docs.
+- **Wave 2 assets commit:** `0417746` — 69 assets / 14 folders, generators, sidecars,
+  `.import` files, index/catalog update, `GENERATED_ASSETS.md` update, gate report, `WIRING_MAP.md`.
+- **Wave 1–2 docs commits:** `19c0c16` + `a30c2ec` — first combined `ASSET_BIBLE_AND_HANDOFF.md`
+  (superseded by this Waves 1–3 revision).
+- **Wave 3 briefs/plan + parallel design commits:** `78fdf4b` (`COOKED_ARMOR_DESIGN.md`), `ddec177`
+  (Wave 3 briefs `waves/wave3/w3-a.md`…`w3-o.md`, `W3_PLAN.md`, `hero_alt_gear` in
+  `HERO_GEAR_FOLDERS` in `check_asset.mjs`).
+- **Stage 3–6d game commits between Wave 2 and Wave 3 (on `nextpass`, pre-existing):** `381c678`
+  (Stage 3 assets + wiring), `b2e462a` (Stage 3/5), `d609873` (Stage 6b), `261f8ad` (Stage 6/6c),
+  `56326d9` (Stage 6d), `49fa5b2` (finish/gate). They wired Waves 1–2 and added game code; they did
+  not modify Wave 3 asset folders.
+- **Wave 3 assets commit:** `520b557` — 72 assets / 14 new folders (144 GLBs, 72 sidecars,
+  `.import`), 14 deterministic generators, index/catalog update (`INDEX OK count=454`, 63 folders;
+  `CATALOG OK 905 roles (1039 paths)`), `GENERATED_ASSETS.md` Wave 3 section, `WAVE3_QUEUE.md`
+  completed status, `waves/wave3/gate_report.md`, `waves/wave3/WIRING_MAP.md`.
+- **Docs commit:** this combined `ASSET_BIBLE_AND_HANDOFF.md` (committed right after the Wave 3
+  assets commit).
+- **Scratch (never committed):** `_work/generated_assets/` (raw GLBs, QC PNGs incl. gate re-renders
+  `gate/w3/rr1/`, logs, gate scratch), `_work/audit/`, `_work/*.md` working sources.
 - **Pipeline docs for future waves:** `assets/tools/generated-pipeline/README.md`,
-  `WAVE_CONTEXT.md`, `waves/wave1/…`, `waves/wave2/…` (incl. `WAVE2_PLAN.md`, the 8-subagent
-  rate-limit merge plan), `waves/WAVE3_QUEUE.md`, `waves/wave3/*.md` + `waves/wave3/W3_PLAN.md`.
-- **Parallel commits on `nextpass` during this session (left intact, pushed with this branch):**
-  `78fdf4b` (`COOKED_ARMOR_DESIGN.md`), `ddec177` (Wave 3 briefs + `W3_PLAN.md` + `hero_alt_gear`
-  rule in `check_asset.mjs`). They do not modify any Wave 1–2 asset, generator or data file.
+  `WAVE_CONTEXT.md`, `waves/wave1/…`, `waves/wave2/…` (incl. `WAVE2_PLAN.md`), `waves/wave3/…`
+  (`w3-a.md`…`w3-o.md`, `W3_PLAN.md`, `WIRING_MAP.md`, `gate_report.md`), `waves/WAVE3_QUEUE.md`.
