@@ -46,6 +46,11 @@ var _hp_lag: float = 1.0
 var _boss_lag: float = 1.0
 var _cracks: Array[PackedVector2Array] = []
 var _time: float = 0.0
+## Peer -> doneness tier, as told by `tier_changed`.
+var _tiers: Dictionary = {}
+## Helmet gone: seconds into the burst of static (negative: quiet), and until the next one.
+var _burst: float = -1.0
+var _until_burst: float = 1.0
 var _hud_idle_s: float = 0.0
 var _hud_alpha: float = 1.0
 
@@ -87,7 +92,125 @@ func _process(delta: float) -> void:
 		var want_alpha: float = 0.34 if _hud_idle_s > 3.5 else 1.0
 		_hud_alpha = move_toward(_hud_alpha, want_alpha, delta * (1.2 if want_alpha < _hud_alpha else 5.0))
 	_boss_lag = maxf(boss_hp / boss_max, move_toward(_boss_lag, boss_hp / boss_max, delta * 0.12))
+	_tick_glitch(delta)
 	queue_redraw()
+
+
+# --- Cooked armour -------------------------------------------------------------------------------
+
+func set_tier(peer: int, value: int) -> void:
+	_tiers[peer] = value
+
+
+func forget_tiers() -> void:
+	_tiers.clear()
+
+
+func tier_of(peer: int) -> int:
+	return int(_tiers[peer]) if _tiers.has(peer) else CookedLedger.tier(peer)
+
+
+func badge_word(peer: int) -> String:
+	return CookedBadge.word(tier_of(peer))
+
+
+func is_glitching() -> bool:
+	return is_instance_valid(hero) and CookedLedger.lacks(hero.get_peer_id(), CookedLedger.Plate.HELMET)
+
+
+## Letters of a companion line lost to static. Spaces stay, so the line can still be read.
+static func garble(line: String, rng: RandomNumberGenerator) -> String:
+	var out: String = ""
+	for i: int in line.length():
+		var c: String = line[i]
+		out += ("▒" if rng.randf() < 0.5 else "░") if c != " " and i > 8 and rng.randf() < GameConfig.num("cooked_ui.lost_letters", 0.12) else c
+	return out
+
+
+func _tick_glitch(delta: float) -> void:
+	if not is_glitching():
+		_burst = -1.0
+		_until_burst = 0.3
+		return
+	if _burst >= 0.0:
+		_burst += delta
+		if _burst > GameConfig.num("cooked_ui.burst_s", 0.7):
+			_burst = -1.0
+			# Never less than half a second apart, so there are at most two soft pulses in any second.
+			_until_burst = maxf(0.5, randf_range(1.0, GameConfig.num("cooked_ui.burst_gap_s", 4.0)))
+	else:
+		_until_burst -= delta
+		if _until_burst <= 0.0:
+			_burst = 0.0
+
+
+## 0 to 1 and back over a burst.
+func _pulse() -> float:
+	return sin(PI * clampf(_burst / GameConfig.num("cooked_ui.burst_s", 0.7), 0.0, 1.0)) if _burst >= 0.0 else 0.0
+
+
+func _draw_glitch() -> void:
+	# A thin dim line rolls down all the time; bursts add torn strips and speckle. All of it faint.
+	var roll: float = fmod(_time * 90.0, size.y)
+	draw_rect(Rect2(0, roll, size.x, 2.0), Color(0.7, 0.9, 1.0, 0.07))
+	var strength: float = _pulse()
+	if strength <= 0.0:
+		return
+	for y: int in range(0, int(size.y), 6):
+		draw_rect(Rect2(0, y, size.x, 1.5), Color(0, 0, 0, 0.07 * strength))
+	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
+	rng.seed = int(_time * 14.0)
+	for i: int in 5:
+		draw_rect(Rect2(0, rng.randf() * size.y, size.x, rng.randf_range(3.0, 14.0)), Color(0.65, 0.85, 1.0, 0.09 * strength))
+	for i: int in 260:
+		var light: float = rng.randf()
+		draw_rect(Rect2(rng.randf() * size.x, rng.randf() * size.y, rng.randf_range(2.0, 7.0), 2.0), Color(light, light, light, 0.22 * strength))
+
+
+## A small figure of the six plates: whole, cracked or gone. Drawn only while something is wrong.
+func _draw_plates() -> void:
+	var peer: int = hero.get_peer_id()
+	var gone: int = CookedLedger.missing(peer)
+	var weak: int = CookedLedger.cracked(peer)
+	if gone == 0 and weak == 0:
+		return
+	var o: Vector2 = Vector2(266, size.y - 136)
+	draw_rect(Rect2(o - Vector2(7, 7), Vector2(56, 76)), VOID)
+	var parts: Dictionary = {
+		CookedLedger.Plate.HELMET: [Rect2(14, 0, 14, 13)],
+		CookedLedger.Plate.CHEST: [Rect2(12, 15, 18, 18)],
+		CookedLedger.Plate.PAULDRON: [Rect2(2, 14, 9, 9), Rect2(31, 14, 9, 9)],
+		CookedLedger.Plate.GAUNTLET: [Rect2(0, 27, 8, 13), Rect2(34, 27, 8, 13)],
+		CookedLedger.Plate.THRUSTER: [Rect2(14, 35, 14, 8)],
+		CookedLedger.Plate.GREAVES: [Rect2(12, 45, 8, 17), Rect2(22, 45, 8, 17)],
+	}
+	for plate: int in parts:
+		var bit: int = 1 << plate
+		for r: Rect2 in parts[plate]:
+			var at: Rect2 = Rect2(o + r.position, r.size)
+			if gone & bit != 0:
+				draw_rect(at, RED, false, 1.5)
+			elif weak & bit != 0:
+				draw_rect(at, Color(AMBER, 0.9))
+				draw_polyline(PackedVector2Array([at.position + Vector2(at.size.x * 0.7, 0), at.position + at.size * Vector2(0.35, 0.45), at.position + at.size * Vector2(0.65, 0.6), at.position + at.size * Vector2(0.3, 1.0)]), Color(0.1, 0.05, 0.02, 0.95), 1.6, true)
+			else:
+				draw_rect(at, Color(BONE, 0.55))
+
+
+## Name and doneness over a teammate close enough to care about.
+func _draw_nameplate(at: Vector2, mate: PetrelHero) -> void:
+	var peer: int = mate.get_peer_id()
+	var net: NetManager = get_tree().get_first_node_in_group("net_manager") as NetManager
+	var who: String = net.get_display_name(peer) if net != null else mate.get_kit().display_name
+	var half: float = maxf(36.0, font.get_string_size(who, HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x * 0.5 + 8.0)
+	draw_rect(Rect2(at + Vector2(-half, -48), Vector2(half * 2.0, 38)), VOID)
+	_text(at + Vector2(0, -31), who, 15, BONE, HORIZONTAL_ALIGNMENT_CENTER)
+	if CookedLedger.me() != null:
+		var tier_now: int = tier_of(peer)
+		var word: String = CookedBadge.word(tier_now)
+		var wide: float = font.get_string_size(word, HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x
+		CookedBadge.icon(self, at + Vector2(-wide * 0.5 - 5.0, -18), 5.0, tier_now)
+		_text(at + Vector2(7, -13), word, 13, CookedBadge.COLORS[tier_now].lightened(0.25), HORIZONTAL_ALIGNMENT_CENTER)
 
 
 # --- Drawing helpers -----------------------------------------------------------------------------
@@ -153,11 +276,15 @@ func _draw() -> void:
 	if font == null:
 		return
 	_draw_edges()
+	if is_glitching():
+		_draw_glitch()
 	_draw_compass()
 	_draw_world_state()
 	_draw_markers()
 	if is_instance_valid(hero):
 		_draw_vitals()
+		if not hero.is_eliminated():
+			_draw_plates()
 		if not hero.is_eliminated():
 			_draw_reticle()
 	if boss_phase > GameTypes.BossPhase.SKY_TEAR_INTRO and boss_phase < GameTypes.BossPhase.COLLAPSE_MONUMENT:
@@ -266,6 +393,8 @@ func _draw_markers() -> void:
 			var spot: Array = _project(mate.global_position + Vector3.UP * 2.4)
 			if not spot.is_empty():
 				draw_colored_polygon(PackedVector2Array([spot[0], (spot[0] as Vector2) + Vector2(-6, -9), (spot[0] as Vector2) + Vector2(6, -9)]), TEAL)
+				if bool(spot[1]) and from.distance_to(mate.global_position) <= GameConfig.num("cooked_ui.nameplate_range_m", 60.0):
+					_draw_nameplate(spot[0], mate as PetrelHero)
 	var core: Node3D = hero.get_power_core_node()
 	if core != null:
 		var spot: Array = _project(core.global_position)
@@ -347,6 +476,9 @@ func _draw_arsenal(right: float, y: float) -> void:
 
 func _draw_reticle() -> void:
 	var c: Vector2 = size * 0.5
+	if is_glitching():
+		var px: float = GameConfig.num("cooked_ui.wobble_px", 3.0)
+		c += Vector2(sin(_time * 6.1), cos(_time * 4.7)) * px * (0.5 + _pulse())
 	var combat: HeroCombat = hero.get_combat()
 	var heat: float = hero.get_heat() * 0.01
 	var hot: Color = AMBER.lerp(RED, smoothstep(0.55, 1.0, heat))

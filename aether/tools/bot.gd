@@ -312,3 +312,57 @@ func _job_look() -> void:
 	await _until(_in_run, 60.0)
 	await _wait(2.0)
 	await _watch_plane(2.0)
+
+
+func _friend() -> PetrelHero:
+	for node: Node in get_tree().get_nodes_in_group("heroes"):
+		if node != _hero():
+			return node as PetrelHero
+	return null
+
+
+## Lies down next to the boot, gets kicked, then falls into the arms of a friend in the air.
+func _job_ball() -> void:
+	await _until(func() -> bool: return _in_run() and _friend() != null, 60.0)
+	await _wait(3.0)
+	_hero().recall_to(Vector3(20, 1, 0))
+	await _wait(0.5)
+	_hero().set("_hit_immunity_until_ms", 0)
+	_hero().tumble(Vector3(0, 9, 24))
+	var from: Vector3 = Vector3.ZERO
+	await _until(func() -> bool: return _hero().is_kickable(), 5.0)
+	from = _hero().global_position
+	var told: bool = await _until(func() -> bool: return _hero().global_position.distance_to(from) > 8.0, 8.0)
+	_say("PUNTED %s" % told)
+	await _until(func() -> bool: return _hero().get_movement_state() != GameTypes.MovementState.RAGDOLL, 9.0)
+	await _until(func() -> bool: return _friend().is_flying() and _friend().global_position.y > 12.0, 12.0)
+	_hero().recall_to(_friend().global_position + Vector3(-13, 0, 0))
+	_hero().set("_hit_immunity_until_ms", 0)
+	_hero().tumble(Vector3(24, 9, 0))
+	_say("CAUGHT %s" % await _until(func() -> bool: return _hero().get_movement_state() != GameTypes.MovementState.RAGDOLL and _hero().global_position.y > 6.0, 3.0))
+	await _wait(1.0)
+	CookedLedger.note(_hero().get_peer_id(), "airtime", 15.0)
+	await _wait(0.5)
+
+
+func _job_boot() -> void:
+	await _until(func() -> bool: return _in_run() and _friend() != null, 60.0)
+	_hero().set("_invulnerable_until_ms", Time.get_ticks_msec() + 120000)
+	await _until(func() -> bool: return _friend().is_kickable(), 30.0)
+	_hero().recall_to(_friend().global_position + Vector3(1.5, 0.3, 0))
+	await _wait(0.3)
+	_say("HINT " + _hero().get_interact_hint())
+	_hero().interact()
+	await _wait(3.0)
+	_hero().recall_to(Vector3(20, 16, 0))
+	_hero().set_state(GameTypes.MovementState.HOVER)
+	for i: int in 60:
+		if not _hero().is_flying():
+			_hero().set_state(GameTypes.MovementState.HOVER)
+		await _wait(0.2)
+
+
+func _job_tally() -> void:
+	await _until(_in_run, 60.0)
+	await _wait(1.0)
+	_say("TALLY %s" % JSON.stringify(CookedLedger.tally(_hero().get_peer_id())))

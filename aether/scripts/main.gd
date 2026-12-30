@@ -37,6 +37,10 @@ func _ready() -> void:
 	collapse_fx.name = "CollapseFx"
 	$Systems.add_child(collapse_fx)
 	$Systems.add_child(MotionFx.new())
+	var cooked: CookedLedger = CookedLedger.new()
+	cooked.name = "Cooked"
+	$Systems.add_child(cooked)
+	cooked.word_shouted.connect(func(word: String, at: Vector3, size: float) -> void: ComicWords.pop(word, at, Color(1.0, 0.86, 0.25), size))
 	var pings: PingBoard = PingBoard.new()
 	pings.name = "PingBoard"
 	add_child(pings)

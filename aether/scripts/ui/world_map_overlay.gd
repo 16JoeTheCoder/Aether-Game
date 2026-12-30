@@ -563,6 +563,10 @@ func _draw_crew() -> void:
 		_marks.draw_polyline(arrow, Color.WHITE, 1.6, true)
 		if not own:
 			_label(edge + Vector2(0, -20), net.get_display_name(hero.get_peer_id()), 13, color.lightened(0.3))
+			if CookedLedger.me() != null:
+				var tier: int = CookedLedger.tier(hero.get_peer_id())
+				CookedBadge.icon(_marks, edge + Vector2(-26, 22), 4.5, tier)
+				_label(edge + Vector2(6, 26), CookedBadge.word(tier), 12, color.lightened(0.3))
 
 
 func _draw_pings() -> void:

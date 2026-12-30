@@ -1,4 +1,14 @@
 {
+  "hero_plates": {
+    "wear_floor": [0.0, 0.15, 0.45, 0.65, 0.85],
+    "soot": [0.0, 0.3, 0.45, 0.75, 0.95],
+    "dents": [0.0, 0.0, 0.8, 0.8, 1.0],
+    "ember": [0.0, 0.0, 0.0, 1.0, 0.5],
+    "crooked_rad": [0.0, 0.0, 0.0, 0.42, 0.55],
+    "cooked_glow": 0.45,
+    "debris_speed": 0.22,
+    "sputter_s": [0.08, 0.45]
+  },
   "schema_version": 2,
   "engine": "Godot 4.8-stable",
   "renderer": "Forward Plus",
@@ -772,6 +782,7 @@
     "small_prop_max_hp": 160.0
   },
   "hit_tags": {
+    "bounce": "chip",
     "tectonic_sweep": "launch",
     "magma_barrage": "launch",
     "fissure": "launch",
@@ -1000,5 +1011,54 @@
     "sky_drop_min_m": 9.0,
     "landing_radius_m": 9.0,
     "landing_damage": 160.0
+  },
+  "cooked": {
+    "tiers": [14.0, 34.0, 64.0, 105.0],
+    "worth": {"plates": 3.0, "launched": 2.0, "downed": 3.0, "deaths": 4.0, "ragdolls": 1.0, "splats": 1.5, "supers": 5.0, "faceplants": 1.0, "airtime": 0.2, "caught": 0.5, "punted": 1.5, "missile": 1.0, "damage": 0.006},
+    "heavy_damage": 38.0,
+    "heavy_impulse": 26.0,
+    "break_pause_s": 3.0,
+    "no_chest_damage": 1.35,
+    "no_pauldron_push": 1.3,
+    "no_pauldron_damage": 0.85,
+    "bare_feet_grip": 0.16,
+    "bare_hand_recoil": 7.5,
+    "half_jet_s": 1.5,
+    "slip_fall": 17.0,
+    "flail_pull": 11.0,
+    "stick_window_s": 0.4,
+    "mash_s": 0.22,
+    "super_splat_speed": 15.0,
+    "pin_damage_per_mps": 3.0,
+    "missile_damage_per_mps": 9.0,
+    "punt_speed": 25.0,
+    "punt_lift": 12.0
+  },
+  "cooked_ui": {
+    "strip_s": 9,
+    "stamp_gap_s": 0.3,
+    "summary_cards_wait_s": 0.3,
+    "nameplate_range_m": 60,
+    "word_s": 0.9,
+    "burst_s": 0.7,
+    "burst_gap_s": 4,
+    "wobble_px": 3,
+    "lost_letters": 0.12
+  },
+  "slapstick": {
+    "max_props": 60,
+    "bounce_m_s": {"slap_bounce_pad": 16.0, "giant_mushroom": 14.0, "giant_luminous_mushroom": 15.0, "giant_sunflower": 13.0, "awning_stall": 12.5, "trade_tent": 12.5},
+    "glove_reach_m": 2.6,
+    "glove_windup_s": 0.45,
+    "glove_reset_s": 6.0,
+    "glove_hero_speed": 11.0,
+    "glove_hero_lift": 7.0,
+    "glove_enemy_impulse": 24.0,
+    "glove_damage": 12.0,
+    "break_hp": 40.0,
+    "coop_hp": 60.0,
+    "crash_speed_m_s": 7.0,
+    "aether_min": 2,
+    "aether_max": 5
   }
 }

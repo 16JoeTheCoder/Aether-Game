@@ -181,8 +181,8 @@ func _bowl(body: Tumble) -> void:
 		if other != body.victim and not body.bowled_ids.has(other.get_instance_id()):
 			body.bowled_ids[other.get_instance_id()] = true
 			other.call("apply_knockback", body.linear_velocity * 0.6)
-			if body.bowled_ids.size() == 3 and NetProtocol.is_server_authority():
-				VoicePlayer.hero(int(body.victim.get_meta("hurled_by", 0)), "bowling_strike")
+			if CookedLedger.me() != null and int(body.victim.get_meta("hurled_by", 0)) > 0:
+				CookedLedger.me().host_pin(int(body.victim.get_meta("hurled_by", 0)), body.bowled_ids.size(), other.global_position + Vector3.UP * 2.0)
 
 
 func _on_contact(other: Node, body: Tumble) -> void:

@@ -18,6 +18,8 @@ var _left: PackedFloat32Array = PackedFloat32Array()
 var _rang: Array[bool] = []
 var _stock: Array[Mesh] = []
 var _next: int = 0
+## chunk -> who threw it; only on the thrower's own machine, which decides what it bonks.
+var _thrown: Dictionary = {}
 
 
 func _enter_tree() -> void:
@@ -78,6 +80,54 @@ static func drop(model: Node3D, at: Transform3D, velocity: Vector3, spin: Vector
 		_instance._drop(model, at, velocity, spin, size)
 
 
+## A chunk lying within reach, or INF.
+static func lying_near(at: Vector3, reach: float) -> Vector3:
+	var i: int = _instance._nearest(at, reach) if is_instance_valid(_instance) else -1
+	return _instance._bodies[i].global_position if i >= 0 else Vector3.INF
+
+
+## Every machine throws the chunk it sees nearest to `at`. `bonks` on the thrower's machine only.
+static func toss(at: Vector3, velocity: Vector3, thrower: int, bonks: bool) -> void:
+	if not is_instance_valid(_instance):
+		return
+	var i: int = _instance._nearest(at, 6.0)
+	if i < 0:
+		return
+	var body: RigidBody3D = _instance._bodies[i]
+	body.global_position += Vector3.UP * 1.2
+	body.linear_velocity = velocity
+	body.angular_velocity = Vector3(14, 3, 0)
+	_instance._left[i] = maxf(_instance._left[i], 5.0)
+	_instance._rang[i] = false
+	if bonks:
+		_instance._thrown[i] = thrower
+
+
+func _nearest(at: Vector3, reach: float) -> int:
+	var best: int = -1
+	for i: int in _bodies.size():
+		var away: float = _bodies[i].global_position.distance_to(at)
+		if _left[i] > 0.0 and away < reach:
+			reach = away
+			best = i
+	return best
+
+
+## One point of damage. It is the thought that counts.
+func _bonk(i: int) -> void:
+	var at: Vector3 = _bodies[i].global_position
+	for group: StringName in [&"enemies", &"boss"]:
+		for foe: Node3D in Fx.near(get_tree(), group, at, 14.0 if group == &"boss" else 1.8):
+			if foe is BossBase and not (foe as BossBase).touches(at, 0.6):
+				continue
+			PhysicsImpactBus.impact(foe, int(_thrown[i]), 1.0, "plate_bonk", Vector3.ZERO, at)
+			CookedLedger.shout("BONK", at + Vector3.UP, 0.9)
+			VfxManager.sound("hit_metal", at)
+			_bodies[i].linear_velocity = -_bodies[i].linear_velocity * 0.3 + Vector3.UP * 4.0
+			_thrown.erase(i)
+			return
+
+
 static func active_count() -> int:
 	var n: int = 0
 	if is_instance_valid(_instance):
@@ -112,6 +162,7 @@ func _drop(model: Node3D, at: Transform3D, velocity: Vector3, spin: Vector3, siz
 	body.linear_velocity = velocity + Vector3(rng.randf_range(-2, 2), rng.randf_range(0, 2), rng.randf_range(-2, 2))
 	body.angular_velocity = spin + Vector3(rng.randf_range(-3, 3), rng.randf_range(-3, 3), rng.randf_range(-3, 3))
 	_left[i] = GameConfig.num("feel.plates.life_s", 14.0)
+	_thrown.erase(i)
 	_rang[i] = false
 
 
@@ -129,8 +180,11 @@ func _physics_process(delta: float) -> void:
 		if _left[i] <= 0.0:
 			continue
 		_left[i] -= delta
+		if _thrown.has(i):
+			_bonk(i)
 		if _left[i] <= 0.0 or _bodies[i].global_position.y < -30.0:
 			_left[i] = 0.0
+			_thrown.erase(i)
 			_bodies[i].freeze = true
 			_bodies[i].visible = false
 			_bodies[i].global_position = Vector3(0, -200, 0)

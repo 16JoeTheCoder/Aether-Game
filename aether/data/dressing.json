@@ -108,5 +108,23 @@
   "Whetstone": {"path": "res://assets/packs/props/Whetstone.gltf", "size": [1.48, 1.52, 1.17], "scale": 1.3, "solid": true},
   "Workbench": {"path": "res://assets/packs/props/Workbench.gltf", "size": [2.63, 1.16, 1.33], "scale": 1.3, "solid": true},
   "Workbench_Drawers": {"path": "res://assets/packs/props/Workbench_Drawers.gltf", "size": [0.55, 0.31, 0.39], "scale": 1.3, "solid": false}
+ },
+ "slapstick": {
+  "kinds": {"slap_bounce_pad": "bounce", "giant_mushroom": "bounce", "giant_luminous_mushroom": "bounce", "giant_sunflower": "bounce", "awning_stall": "bounce", "trade_tent": "bounce", "slap_spring_glove": "glove", "break_barrel_intact": "break", "break_crate_intact": "break", "break_pot_intact": "break", "break_sign_intact": "break", "chicken_coop": "coop", "hay_stack": "hay", "heather_bale": "hay", "dwarf_rune_anvil": "anvil", "orc_forge_anvil": "anvil", "Anvil": "anvil"},
+  "sites": {
+   "home_village": ["slap_bounce_pad", "break_crate_intact", "slap_spring_glove", "break_pot_intact", "chicken_coop", "break_barrel_intact", "hay_stack", "dwarf_rune_anvil", "break_sign_intact", "giant_mushroom"],
+   "village": ["slap_spring_glove", "break_pot_intact", "awning_stall", "break_crate_intact", "slap_bounce_pad", "break_sign_intact", "chicken_coop", "break_barrel_intact"],
+   "market_town": ["slap_spring_glove", "break_pot_intact", "awning_stall", "break_crate_intact", "slap_bounce_pad", "break_sign_intact", "chicken_coop", "break_barrel_intact"],
+   "human_haven": ["slap_spring_glove", "break_pot_intact", "awning_stall", "break_crate_intact", "slap_bounce_pad", "break_sign_intact", "chicken_coop", "break_barrel_intact"],
+   "farmstead": ["hay_stack", "chicken_coop", "slap_bounce_pad", "break_crate_intact", "heather_bale", "break_sign_intact", "break_pot_intact"],
+   "elf_grove": ["giant_mushroom", "break_pot_intact", "giant_luminous_mushroom", "heather_bale"],
+   "orc_hold": ["orc_forge_anvil", "break_barrel_intact", "slap_bounce_pad", "break_crate_intact", "slap_spring_glove"],
+   "mining_camp": ["dwarf_rune_anvil", "break_barrel_intact", "break_crate_intact", "slap_spring_glove"],
+   "border_fort": ["break_barrel_intact", "break_crate_intact", "break_sign_intact", "slap_spring_glove", "hay_stack"],
+   "sanctuary": ["giant_mushroom", "break_pot_intact", "giant_luminous_mushroom"],
+   "outpost": ["break_crate_intact", "break_barrel_intact", "break_pot_intact", "slap_bounce_pad"],
+   "lair": ["slap_bounce_pad", "giant_mushroom", "break_pot_intact", "break_crate_intact"]
+  },
+  "count": {"home_village": 5, "village": 3, "market_town": 3, "human_haven": 3, "farmstead": 3, "elf_grove": 3, "orc_hold": 3, "mining_camp": 2, "border_fort": 2, "sanctuary": 2, "outpost": 1, "lair": 1}
  }
 }

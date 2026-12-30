@@ -385,6 +385,7 @@ func report_hero_death(_peer_id: int) -> void:
 	if not NetProtocol.is_server_authority():
 		_rpc_report_death.rpc_id(1, _peer_id)
 		return
+	CookedLedger.count(_peer_id, "deaths")
 	var net: NetManager = _net()
 	var players: int = net.get_peer_count() if net != null else 1
 	var share: Array[float] = [0.0]

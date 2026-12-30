@@ -18,7 +18,7 @@ is instant.
 
 The public repo intentionally excludes **177 MB** of third-party / unlicensed files (`:!` rules in
 `.gitignore`): `aether/assets/packs/mobs` (120 MB), `aether/assets/packs/bosses` (46 MB),
-400 WAV SFX `aether/assets/packs/audio/*.wav` (the project-owned `structure_*` synth bank is tracked), `aether/assets/Particle_FX`,
+95 WAV SFX in `aether/assets/packs/audio/` (106 files there, 11 of them the tracked, project-owned `structure_*` bank; picked from the 400 in the source packs), `aether/assets/Particle_FX`,
 `aether/assets/BinbunVFX`, `aether/fire_rain`. Without them Godot still opens, but mobs/bosses,
 audio and several VFX are missing.
 

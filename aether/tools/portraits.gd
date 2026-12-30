@@ -2,6 +2,7 @@ extends Node
 
 ## Renders the round boss pictures of the map into assets/ui/boss_portraits. Run again when a boss changes its look:
 ## godot --path aether --disable-vsync --resolution 512x512 res://tools/portraits.tscn
+## With `-- --heroes` it renders the six heroes for the report cards instead, into assets/ui/hero_portraits.
 
 const SIDE: int = 256
 ## Camera distance in body heights, where the usual one does not fit.
@@ -44,6 +45,10 @@ func _run() -> void:
 	var camera: Camera3D = Camera3D.new()
 	camera.fov = 28.0
 	room.add_child(camera)
+	if OS.get_cmdline_user_args().has("--heroes"):
+		await _heroes(room, camera)
+		get_tree().quit()
+		return
 	for kit: BossKitResource in Roster.boss_kits():
 		var boss: BossBase = director.summon_boss(kit.boss_id, Vector3(0, 0, 30))
 		await get_tree().create_timer(0.4).timeout
@@ -85,3 +90,31 @@ func _run() -> void:
 		director.clear_bosses()
 		await get_tree().process_frame
 	get_tree().quit()
+
+
+## Head and shoulders of every hero as they stand on the deck.
+func _heroes(room: SubViewport, camera: Camera3D) -> void:
+	var out: String = "res://assets/ui/hero_portraits"
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(out))
+	var net: NetManager = get_tree().get_first_node_in_group("net_manager") as NetManager
+	net.get_profile_store().reset_for_tests()
+	for i: int in Roster.hero_count():
+		net.choose_hero(i)
+		await get_tree().create_timer(1.0).timeout
+		var hero: PetrelHero = net.get_local_hero() as PetrelHero
+		var source: Node3D = hero.get_animator().get("_model") as Node3D
+		var model: Node3D = source.duplicate() as Node3D
+		room.add_child(model)
+		model.global_transform = Transform3D.IDENTITY
+		await get_tree().create_timer(0.3).timeout
+		var skeleton: Skeleton3D = model.find_child("Skeleton3D", true, false) as Skeleton3D
+		var head: Vector3 = skeleton.global_transform * skeleton.get_bone_global_pose(skeleton.find_bone("Head")).origin
+		camera.look_at_from_position(head + Vector3(0.45, 0.08, 1.7), head + Vector3(0, -0.08, 0))
+		await get_tree().create_timer(0.3).timeout
+		await RenderingServer.frame_post_draw
+		var image: Image = room.get_texture().get_image()
+		image.resize(SIDE, SIDE, Image.INTERPOLATE_LANCZOS)
+		image.save_png(ProjectSettings.globalize_path("%s/%s.png" % [out, Roster.hero_kit(i).hero_id]))
+		print("PORTRAIT ", Roster.hero_kit(i).hero_id)
+		model.queue_free()
+		await get_tree().process_frame

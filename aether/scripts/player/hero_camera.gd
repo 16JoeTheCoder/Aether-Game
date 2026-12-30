@@ -16,6 +16,9 @@ var _roll: float = 0.0
 var _length: float = 3.8
 ## Behind the yoke the whole plane has to fit in the picture.
 var extra_length: float = 0.0
+## 1 without a helmet: the view swims a little.
+var wobble: float = 0.0
+var _splat_left: float = 0.0
 var _fov: float = 75.0
 var _fov_goal: float = 75.0
 var _bank_goal: float = 0.0
@@ -73,6 +76,12 @@ func kick(way: Vector3, strength: float) -> void:
 	add_shake(0.22 * strength)
 
 
+## A step back and a closer look at the mess. Only this player's picture; no clock is touched.
+func splat(seconds: float) -> void:
+	_splat_left = seconds
+	add_shake(0.6)
+
+
 func get_yaw() -> float:
 	return _yaw
 
@@ -113,7 +122,11 @@ func follow(state: int, bank: float, delta: float, hero_velocity: Vector3 = Vect
 	var target_len: float = GameConfig.num("hero_iron_man.camera." + length_key, 4.0) + speed_t * 0.45 + extra_length
 	_length = lerpf(_length, target_len, ease_in)
 	_fov_goal = lerpf(base_fov, boost_fov, speed_t)
-	_bank_goal = bank * GameConfig.num("hero_iron_man.camera.banking_lag_weight", 0.14)
+	_splat_left = maxf(0.0, _splat_left - delta)
+	if _splat_left > 0.0:
+		_length = lerpf(_length, target_len + 2.4, ease_in * 2.0)
+		_fov_goal = base_fov - 20.0
+	_bank_goal = 0.16 if _splat_left > 0.0 else bank * GameConfig.num("hero_iron_man.camera.banking_lag_weight", 0.14)
 	# Subtle velocity/acceleration camera lag so boost surges and swing whips feel weighty without drifting crosshair.
 	var max_lag: float = 0.85
 	_lag_goal = (-accel * 0.012 - hero_velocity * 0.009).limit_length(max_lag)
@@ -143,4 +156,4 @@ func _process(delta: float) -> void:
 	_camera.fov = _fov
 	var shake: float = _trauma * _trauma
 	var t: float = Time.get_ticks_msec() * 0.001
-	_camera.rotation = Vector3(sin(t * 47.0) * 0.03 * shake, sin(t * 39.0 + 1.7) * 0.03 * shake, _roll + sin(t * 53.0 + 0.6) * 0.04 * shake)
+	_camera.rotation = Vector3(sin(t * 47.0) * 0.03 * shake + sin(t * 1.9) * 0.012 * wobble, sin(t * 39.0 + 1.7) * 0.03 * shake + sin(t * 1.3 + 1.0) * 0.014 * wobble, _roll + sin(t * 53.0 + 0.6) * 0.04 * shake)

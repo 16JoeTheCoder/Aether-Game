@@ -87,3 +87,23 @@
 - `ArtStyle` puts one shared shader on every borrowed model. Judged on `tools/shot.tscn -- --shots style --hour 12` and `--hour 0`.
 ## Stage 4 — Sky: done
 - Day and night from the run clock (`DayClock`), so nothing to sync or save. Big moon, stars, aurora, weather by region, lit windows.
+## Stage 3 — World content and settlements: done
+- Airfield island, growing home village, dressed settlements and lairs, villagers with a day, new beasts. 504 seeds pass every island rule. Island models are fetched on worker threads: 4.5 s became about 3.3 s.
+## Stage 5 — Cutscenes: built, timing not judged
+- Seven scenes from `data/cutscenes.json`. The camera sweeps its whole path and looks for another angle when a wall, hill or house is in the way.
+## Stage 6 — Screens and motion: done
+- Title, parchment map, recap card, menus in motion, sonic boom and other motion effects, finisher close-up.
+- **Found on the way:** since commit 4bee543 the normal camera sat inside the hero's head, because the spring arm's length was overwritten. Third person is back.
+## Stage 6b — Voices: wired, not recorded
+- 6 heroes, Halyard and the dwarves have cues, subtitles and a babble stand-in. `import-voices.mjs` and the voice booth (`voice-booth/index.html`) take real recordings.
+## Stage 6c — The plane: done
+- Own model. Board, fly, jump out, hold, send home, crash, rebuild. Also tested with a pilot and a passenger over a line with 100 ms and packet loss, and with somebody joining in flight.
+- The server clock now waits until the first player has built the island.
+## Stage 6d — Cooked armour: built, not judged
+- `CookedLedger` (host): six plates for each life, a tally for the whole session. The tally only paints the armour and writes the report cards; it changes no number.
+- Lost plates: helmet = static and swaying view, chest = more damage and no shield, shoulder = thrown further and weaker blows, gauntlet = recoil, back = the jets give out, boots = slippery. All gone = one hard impact ends it, and the next life brings a new suit.
+- In the air: steer a little, jump just before the ground to land on your feet, bowl over enemies, be caught by a flying friend. `F` kicks a friend who lies there (`SHIFT + F` when they are down, `F` alone revives), and throws a broken plate for one point of damage.
+- Props answer back: bounce pads, awnings and caps, a spring glove, barrels, crates, pots, signs, coops, hay, anvils.
+- Fixed while testing: a slip was as violent as a titan's blow; the punt first asked for a clip that does not exist.
+- **Left out:** mud and shallow water (no asset fits), a helmet on the trophy wall.
+

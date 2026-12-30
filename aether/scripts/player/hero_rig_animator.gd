@@ -48,6 +48,12 @@ var _trails: Array[Trail3D] = []
 var _visor_trail: Trail3D
 var _sparks: GPUParticles3D
 var _tier: int = GameTypes.OriginTier.MK1_SCRAP
+# This life's wear and glow, under the floor the suit's doneness sets (HeroPlates).
+var _wear_damage: float = 0.0
+var _wear_splatter: float = 0.0
+var _wear_floor: float = 0.0
+var _glow: float = 1.0
+var _glow_scale: float = 1.0
 
 # AnimationTree state
 var _clip_slots: Dictionary = {}
@@ -141,6 +147,15 @@ func _ready() -> void:
 	set_origin_tier(_tier)
 	for body: Node in [_model, _mortal_body]:
 		body.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	# It builds a frame later, after the subclasses have put their own gear on.
+	if not NetManager.is_dedicated():
+		var plates: HeroPlates = HeroPlates.new()
+		plates.name = "HeroPlates"
+		add_child(plates)
+
+
+func get_kit() -> HeroKitResource:
+	return _kit
 
 
 func _build_animation_tree(skeleton: Skeleton3D) -> void:
@@ -419,14 +434,28 @@ func apply_palette(preset: int) -> void:
 
 
 func set_wear(damage: float, splatter: float) -> void:
+	_wear_damage = damage
+	_wear_splatter = splatter
 	for mat: ShaderMaterial in _materials:
-		mat.set_shader_parameter("damage_wear", damage)
+		mat.set_shader_parameter("damage_wear", maxf(damage, _wear_floor))
 		mat.set_shader_parameter("blood_splatter", splatter)
 
 
+func set_wear_floor(damage: float) -> void:
+	_wear_floor = damage
+	set_wear(_wear_damage, _wear_splatter)
+
+
 func set_glow(boost: float) -> void:
+	_glow = boost
 	for mat: ShaderMaterial in _materials:
-		mat.set_shader_parameter("glow_boost", boost)
+		mat.set_shader_parameter("glow_boost", boost * _glow_scale)
+
+
+## Below one for a suit with nothing left on it.
+func set_glow_scale(scale_by: float) -> void:
+	_glow_scale = scale_by
+	set_glow(_glow)
 
 
 func set_critical(critical: bool) -> void:

@@ -183,6 +183,38 @@ const scenarios = {
     await r.close();
     return r.end();
   },
+  // One kicks, one is the ball. The tally waits for whoever comes back.
+  async comedy() {
+    const r = new Room('comedy', 7808);
+    await r.open();
+    const anna = r.bot('tok_anna', 0, 'launch,boot', 58);
+    await anna.until('run started', 30);
+    const ben = r.bot('tok_ben', 1, 'ball', 20);
+    await ben.done;
+    const back = r.bot('tok_ben', 1, 'tally', 3);
+    await Promise.all([back.done, anna.done]);
+    r.want(anna.out.includes('punt'), `no hint to punt: ${anna.out.match(/HINT.*/)?.[0]}`);
+    r.want(ben.out.includes('PUNTED true'), 'the kick did not move him');
+    r.want(ben.out.includes('CAUGHT true'), 'nobody caught him');
+    const tally = JSON.parse(back.out.match(/TALLY (.*)/)?.[1] ?? '{}');
+    console.log('  ' + JSON.stringify(tally));
+    r.want(tally.punted === 1 && tally.caught === 1 && tally.ragdolls >= 2, 'the tally was lost on the way');
+    await r.close();
+    return r.end();
+  },
+  // The whole compressed run, ten minutes: only by name.
+  async quick() {
+    const r = new Room('quick', 7809);
+    await r.open('--quick-test');
+    const anna = r.bot('tok_anna', 0, 'launch,roam', 5, { more: ['--fight=570'] });
+    await anna.until('run started', 30);
+    const ben = r.bot('tok_ben', 1, 'fight', 5, { more: ['--fight=560'] });
+    await Promise.all([anna.done, ben.done]);
+    for (const b of [anna, ben]) r.want(/RUN OVER/.test(b.out) || Number(field(last(b), 't')) > 540, `stopped early: ${last(b)}`);
+    console.log('  ' + last(anna));
+    await r.close();
+    return r.end();
+  },
   async load() {
     const r = new Room('load', 7804);
     await r.open();
@@ -205,7 +237,7 @@ const scenarios = {
     return r.end();
   },
 };
-const names = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(scenarios);
+const names = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(scenarios).filter((n) => n !== 'quick');
 const ok = (await Promise.all(names.map((n) => scenarios[n]()))).every(Boolean);
 console.log(`${ok ? 'SERVER TEST PASSED' : 'SERVER TEST FAILED'}  logs: ${path.join(TMP, 'logs')}`);
 process.exit(ok ? 0 : 1);

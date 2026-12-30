@@ -1143,6 +1143,12 @@ func toggle_tractor() -> void:
 			if score > best:
 				best = score
 				_held = candidate
+	if not is_instance_valid(_held):
+		var plate: Vector3 = PlateDebris.lying_near(_hero.global_position, 3.5)
+		if plate.is_finite():
+			CookedLedger.toss_plate(_hero.get_peer_id(), plate, (aim + Vector3.UP * 0.12).normalized() * 38.0)
+			_hero.broadcast_anim("throw", 0.5, false)
+			return
 	if is_instance_valid(_held) and (_held.is_in_group("heroes") or not NetProtocol.is_server_authority()):
 		_hurl()
 
@@ -1159,7 +1165,7 @@ func get_held() -> Node3D:
 
 
 func has_tractor_target() -> bool:
-	if is_instance_valid(_held):
+	if is_instance_valid(_held) or PlateDebris.lying_near(_hero.global_position, 3.5).is_finite():
 		return true
 	var from: Vector3 = _hero.global_position + Vector3.UP
 	var aim: Vector3 = _hero.get_aim_direction()
@@ -1283,6 +1289,7 @@ func finish() -> void:
 	energy = energy_cap()
 	_hero.heal(_hero.get_max_hp() * _cfg("execution_heal_pct", 0.25))
 	_hero.begin_execution(_cfg("execution_duration_s", 0.8))
+	_hero.get_camera_rig().splat(_cfg("execution_duration_s", 0.8))
 	_tag_team(at)
 
 

@@ -234,13 +234,13 @@ func _part_lobby() -> void:
 	await _steps([_check_config, _check_keys, _check_kits_and_bus, _check_building, _check_clean_hud, _check_companion, _check_profile_and_lobby, _check_worldgen])
 	await _start_run()
 	await _build_deck()
-	await _steps([_check_flight, _check_anim_spine, _check_structure_controller, _check_passes_2_3, _check_pass_4_and_dismember, _check_pass_7_beasts, _check_living_beasts, _check_motion_fx, _check_voice, _check_presentation])
+	await _steps([_check_flight, _check_anim_spine, _check_structure_controller, _check_passes_2_3, _check_pass_4_and_dismember, _check_pass_7_beasts, _check_living_beasts, _check_motion_fx, _check_voice, _check_presentation, _check_cooked_ui, _check_hero_plates])
 	await _close_game()
 
 
 func _part_world() -> void:
 	await _open_run()
-	await _steps([_check_pass_8_world, _check_pass_9_combat_and_boss, _check_pass_9_optional_bosses, _check_run_rules, _check_siege, _check_pass_10_combo_and_speed, _check_pass_10_heroes_4_5_6, _check_pass_11_coop, _check_run_save, _check_power_core, _check_dressing, _check_villagers])
+	await _steps([_check_pass_8_world, _check_pass_9_combat_and_boss, _check_pass_9_optional_bosses, _check_run_rules, _check_siege, _check_pass_10_combo_and_speed, _check_pass_10_heroes_4_5_6, _check_pass_11_coop, _check_run_save, _check_power_core, _check_dressing, _check_slapstick, _check_villagers])
 	await _close_game()
 
 
@@ -264,7 +264,7 @@ func _part_saves() -> void:
 
 func _part_plane() -> void:
 	await _open_run()
-	await _steps([_check_plane])
+	await _steps([_check_plane, _check_cooked])
 	await _close_game()
 
 
@@ -275,6 +275,125 @@ func _part_ends() -> void:
 	await _open_game()
 	await _steps([_check_test_world])
 	await _close_game()
+
+
+## Report cards, doneness badge, comic words and their switch.
+# --- 46 -------------------------------------------------------------------------------------------
+
+func _check_hero_plates() -> void:
+	var ledger: CookedLedger = CookedLedger.me()
+	if not _want(ledger != null, "no cooked ledger"):
+		_verdict("46", "Six plates on six heroes")
+		return
+	const ANIMATORS: Array[String] = ["hero_rig_animator", "tempest_animator", "skein_animator", "ringwright_animator", "rootcaller_animator", "hexhand_animator"]
+	var hero: PetrelHero = _net.get_local_hero() as PetrelHero
+	var kit: HeroKitResource = hero.get_kit()
+	var before: Array = [hero.get_max_hp(), hero.get_hp(), kit.boost_speed, kit.max_roll_bank_deg]
+	var stage: Node3D = Node3D.new()
+	stage.position = Vector3(0, 60, 0)
+	add_child(stage)
+	var painted: int = 0
+	for i: int in ANIMATORS.size():
+		var animator: HeroRigAnimator = (load("res://scripts/player/%s.gd" % ANIMATORS[i]) as Script).new() as HeroRigAnimator
+		animator.configure(Roster.hero_kit(i))
+		stage.add_child(animator)
+		var plates: HeroPlates = animator.get_node("HeroPlates") as HeroPlates
+		var peer: int = 9100 + i
+		plates.preview_peer = peer
+		await _wait(0.15)
+		var who: String = String(Roster.hero_kit(i).hero_id)
+		for plate: int in CookedLedger.PLATES:
+			_want(plates.piece_count(plate) > 0, "%s has no piece for plate %d" % [who, plate])
+			_want(plates.shown_count(plate) == plates.piece_count(plate), "%s plate %d is not whole at the start" % [who, plate])
+			ledger.plate_lost.emit(peer, plate, Vector3(8, 4, 0))
+			_want(plates.shown_count(plate) == 0, "%s plate %d stayed on" % [who, plate])
+			CookedLedger.restore(peer, {"missing": 1 << plate, "cracked": 1 << plate})
+			_want(plates.shown_count(plate) == 0, "%s plate %d came back by itself" % [who, plate])
+		CookedLedger.restore(peer, {"missing": CookedLedger.ALL, "tally": {"plates": 1000.0, "launched": 1000.0, "damage": 100000.0}})
+		_want(CookedLedger.tier(peer) > 0, "%s did not get any more done" % who)
+		# A new Mark swaps Tempest's weapon under the plates' feet.
+		animator.set_origin_tier(GameTypes.OriginTier.OMEGA_SUIT)
+		await _wait(0.1)
+		CookedLedger.restore(peer, {})
+		await _wait(0.05)
+		for plate: int in CookedLedger.PLATES:
+			_want(plates.shown_count(plate) == plates.piece_count(plate), "%s plate %d did not come back" % [who, plate])
+		painted += plates.painted_count()
+		animator.queue_free()
+	stage.queue_free()
+	_want([hero.get_max_hp(), hero.get_hp(), kit.boost_speed, kit.max_roll_bank_deg] == before, "doneness changed a gameplay number")
+	_verdict("46", "Six plates on six heroes: lost, restored, no number changed", "%d meshes painted" % painted)
+
+
+func _check_cooked_ui() -> void:
+	var hud: HudRoot = _main.find_children("*", "HudRoot", true, false)[0] as HudRoot
+	var cards_ui: ReportCards = hud.get("_reports") as ReportCards
+	var summary: Control = hud.get("_summary") as Control
+	var ledger: CookedLedger = CookedLedger.me()
+	var own_ledger: bool = ledger == null
+	if own_ledger:
+		ledger = CookedLedger.new()
+		ledger.name = "CookedLedger"
+		_main.add_child(ledger)
+	await _wait(0.2)
+	var canvas: Vector2 = Vector2(1152, 648)
+	for count: int in [1, 5]:
+		var cards: Array[Dictionary] = fake_cards(count)
+		cards_ui.show_strip(cards, 1)
+		_want(cards_ui.is_strip_showing(), "no strip for %d" % count)
+		var strip: Control = cards_ui.get("_strip") as Control
+		_want(strip.get_combined_minimum_size().x <= canvas.x, "strip of %d is %d wide" % [count, int(strip.get_combined_minimum_size().x)])
+		cards_ui.drop_strip()
+		hud.call("_open_modal", summary, true)
+		hud.set("_last_cards", cards)
+		hud.call("_show_summary_cards")
+		await _wait(0.3)
+		var panel: Control = summary.get_child(0).get_child(0) as Control
+		var need: Vector2 = panel.get_combined_minimum_size()
+		_want(cards_ui.full_cards().size() == count, "%d full cards, expected %d" % [cards_ui.full_cards().size(), count])
+		_want(need.x <= canvas.x and need.y <= canvas.y, "summary with %d cards needs %s" % [count, need])
+		_want(cards_ui.full_cards().filter(func(c: ReportCards.Card) -> bool: return bool(c.data["most_cooked"])).size() == 1, "not exactly one Most Cooked of %d" % count)
+		hud.call("_open_modal", summary, false)
+		cards_ui.clear_full()
+		hud.call("_fit_summary", false)
+	var visor: VisorOverlay = hud.get("_visor") as VisorOverlay
+	ledger.tier_changed.emit(99, 3)
+	_want(visor.badge_word(99) == "Charred", "badge says %s" % visor.badge_word(99))
+	visor.forget_tiers()
+	var words: ComicWords = hud.find_child("ComicWords", false, false) as ComicWords
+	var was: bool = ComicWords.is_enabled()
+	ComicWords.set_enabled(true)
+	var pool: int = words.get_child_count()
+	for i: int in 40:
+		ComicWords.pop("BONK", Vector3(0, 5, 0))
+	_want(words.get_child_count() == pool and pool == ComicWords.POOL, "comic pool is %d" % words.get_child_count())
+	var toggle: Button = hud.find_child("ComicToggle", true, false) as Button
+	toggle.pressed.emit()
+	_want(not ComicWords.is_enabled() and toggle.text == "Comic words: Off", "toggle did not turn words off")
+	ComicWords.pop("SPLAT", Vector3.ZERO)
+	_want(words.get_children().filter(func(n: Node) -> bool: return (n as Label3D).visible).is_empty(), "a word showed while off")
+	ComicWords.set_enabled(was)
+	if own_ledger:
+		ledger.queue_free()
+	_verdict("47", "Cooked screens: cards for 1 and 5, badge, comic words", "pool=%d" % pool)
+
+
+## Made-up report cards, also used by tools/ui_reel.gd.
+static func fake_cards(count: int) -> Array[Dictionary]:
+	var cards: Array[Dictionary] = []
+	var tallies: Array[Dictionary] = [{"plates": 9.0, "splats": 7.0, "airtime": 41.0, "launched": 5.0, "hits": 88.0, "damage": 2310.0, "top_speed": 93.0},
+		{"catches": 3.0, "landings": 9.0}, {"launches": 6.0, "punts": 3.0, "hits": 40.0}, {"downed": 5.0, "deaths": 3.0, "faceplants": 6.0}, {}]
+	for i: int in count:
+		var kit: HeroKitResource = Roster.hero_kit(i)
+		var tally: Dictionary = tallies[i]
+		var ranked: Array = tally.keys()
+		var lines: Array[String] = []
+		for stat: String in ranked.slice(0, 6):
+			lines.append(str(CookedCards.NOTES[stat][3]) % float(tally[stat]))
+		cards.append({"peer": i + 1, "hero": kit.hero_id, "name": kit.display_name, "tier": [4, 1, 2, 3, 0][i], "score": [90.0, 12.0, 30.0, 55.0, 0.0][i],
+			"tally": tally, "ranked": ranked, "lines": lines, "title": CookedCards.SPOTLESS[0], "roast": CookedCards.SPOTLESS[1], "most_cooked": false})
+	CookedCards.tell_apart(cards)
+	return cards
 
 
 # --- 01, keys, 11 --------------------------------------------------------------------------------
@@ -1430,6 +1549,47 @@ func _check_dressing() -> void:
 	_verdict("44", "Settlements and lairs are dressed the same on every machine")
 
 
+func _check_slapstick() -> void:
+	var props: Array[Node] = get_tree().get_nodes_in_group(SlapstickProp.GROUP).filter(func(n: Node) -> bool: return str(n.get_path()).begins_with(str(_world.get_path())))
+	_want(props.size() >= 20 and props.size() <= int(SlapstickProp.num("max_props", 60.0)), "%d reacting props" % props.size())
+	var first: Callable = func(wanted: String) -> SlapstickProp:
+		for node: Node in props:
+			if (node as SlapstickProp).kind == wanted and not (node as SlapstickProp).broken:
+				return node as SlapstickProp
+		return null
+	var pad: SlapstickProp = first.call("bounce")
+	var crate: SlapstickProp = first.call("break")
+	if not _want(pad != null and crate != null, "nothing to bounce on or to break"):
+		_verdict("48", "Slapstick props")
+		return
+	var hero: PetrelHero = _net.get_local_hero() as PetrelHero
+	var home: Vector3 = hero.global_position
+	hero.set_state(GameTypes.MovementState.GROUNDED)
+	hero.global_position = pad.global_position + Vector3.UP * (pad.top() + 0.8)
+	hero.velocity = Vector3.ZERO
+	_want(await _until(func() -> bool: return hero.velocity.y > 8.0, 2.0), "%s did not throw the hero up" % pad.prop_id)
+	hero.global_position = home
+	hero.velocity = Vector3.ZERO
+	_want(crate.get_save().is_empty() and crate.is_in_group("late_sync"), "an untouched breakable has something to save")
+	PhysicsImpactBus.impact(crate, 0, 80.0, "test", Vector3.FORWARD * 5.0, crate.global_position)
+	await _wait(0.2)
+	_want(crate.broken and crate.collision_layer == 0 and not crate.is_in_group("destructible_props") and bool(crate.get_save().get("broken", false)), "%s did not break" % crate.prop_id)
+	var second: SlapstickProp = first.call("break")
+	if second != null:
+		second.load_save(crate.get_save())
+		_want(second.broken and second.collision_layer == 0, "a broken prop came back whole from the save")
+	var glove: SlapstickProp = first.call("glove")
+	if glove != null:
+		hero.set("_hit_immunity_until_ms", 0)
+		hero.global_position = glove.global_position + Vector3(1.6, 0.2, 0)
+		hero.velocity = Vector3.ZERO
+		var fast: Callable = func() -> bool: return Vector2(hero.velocity.x, hero.velocity.z).length() > 4.0
+		_want(await _until(fast, 3.0) and hero.get_movement_state() != GameTypes.MovementState.RAGDOLL, "the glove missed")
+		hero.global_position = home
+		hero.velocity = Vector3.ZERO
+	_verdict("48", "Slapstick props bounce and break", "%d props, bounced on %s, broke %s" % [props.size(), pad.prop_id, crate.prop_id])
+
+
 # --- Heroes --------------------------------------------------------------------------------------
 
 func _check_petrel_kit() -> void:
@@ -1801,6 +1961,100 @@ func _check_overlord() -> void:
 # --- 10 ------------------------------------------------------------------------------------------
 
 ## Every scene plays its length, shields only while somebody watches, waits its turn, and ends early for whoever skips.
+func _check_cooked() -> void:
+	var hero: PetrelHero = await _use_hero(0)
+	var ledger: CookedLedger = CookedLedger.me()
+	hero.set("_hit_immunity_until_ms", 0)
+	ledger.call("_rpc_plates", 1, 0, 0)
+	# The first heavy hit cracks, the second one takes the plate, light ones do nothing.
+	var heavy: Dictionary = {"amount": 60.0, "impulse": Vector3.ZERO, "hit_position": hero.global_position + Vector3.UP * 1.8, "source_peer_id": 0}
+	ledger.host_hit(hero, {"amount": 8.0, "impulse": Vector3.ZERO})
+	_want(CookedLedger.cracked(1) == 0, "a scratch cracked a plate")
+	ledger.host_hit(hero, heavy)
+	_want(CookedLedger.cracked(1) == 1 and CookedLedger.missing(1) == 0, "the helmet did not crack")
+	ledger.host_hit(hero, heavy)
+	_want(CookedLedger.missing(1) == 0, "two plates' worth in one blow")
+	(ledger.get("_next_break_ms") as Dictionary).clear()
+	ledger.host_hit(hero, heavy)
+	_want(CookedLedger.lacks(1, CookedLedger.Plate.HELMET) and hero.is_armored(), "the helmet is still on")
+	# Without a chest plate shields do not help.
+	ledger.call("_rpc_plates", 1, 1 << CookedLedger.Plate.CHEST, 0)
+	hero.repair_full()
+	hero.set("_invulnerable_until_ms", 0)
+	var hp: float = hero.get_hp()
+	_hit(hero, 20.0, "test", 0)
+	_want(hp - hero.get_hp() > 20.0, "a bare chest took %.0f" % (hp - hero.get_hp()))
+	# Half a jet gives up.
+	ledger.call("_rpc_plates", 1, 1 << CookedLedger.Plate.THRUSTER, 0)
+	hero.recall_to(DECK + Vector3.UP * 25.0)
+	hero.set_state(GameTypes.MovementState.HOVER)
+	await _until(func() -> bool: return not hero.is_flying(), 3.0)
+	_want(not hero.is_flying(), "half a jet flies on")
+	# Bowling, and a landing on the feet.
+	ledger.call("_rpc_plates", 1, 0, 0)
+	hero.recall_to(DECK + Vector3.UP * 0.3)
+	hero.repair_full()
+	var pins: float = float(CookedLedger.tally(1).get("pins", 0.0))
+	for i: int in 3:
+		_dummy(DECK + Vector3(0, 0.2, -6.0 - i * 3.0))
+	await _wait(0.2)
+	hero.tumble(Vector3(0, 6, -26))
+	await _wait(0.6)
+	_want(float(CookedLedger.tally(1).get("pins", 0.0)) >= pins + 2.0, "%.0f pins" % (float(CookedLedger.tally(1).get("pins", 0.0)) - pins))
+	hero.set("_hit_phase", GameTypes.HitPhase.NONE)
+	hero.recall_to(DECK + Vector3(30, 9, 30))
+	hero.set("_hit_immunity_until_ms", 0)
+	hero.tumble(Vector3(20, 2, 0))
+	var feet: Callable = func() -> bool:
+		(hero.get("_slapstick") as HeroSlapstick).set("_tucked_ms", Time.get_ticks_msec())
+		return hero.get_movement_state() != GameTypes.MovementState.RAGDOLL
+	_want(await _until(feet, 3.0) and float(CookedLedger.tally(1).get("landings", 0.0)) >= 1.0, "no landing on the feet")
+	# Bare, the same wall is the last one. A new life brings a new suit, the tally stays.
+	ledger.call("_rpc_plates", 1, CookedLedger.ALL, 0)
+	hero.set("_hit_immunity_until_ms", 0)
+	hero.recall_to(DECK + Vector3(0, 1.0, -8.0))
+	hero.tumble(Vector3(0, 4, -34))
+	await _until(func() -> bool: return hero.get_mortal_respawn().is_respawning(), 3.0)
+	_want(hero.get_mortal_respawn().is_respawning() and float(CookedLedger.tally(1).get("supers", 0.0)) == 1.0, "a bare hero shrugged it off")
+	await _until(func() -> bool: return not hero.get_mortal_respawn().is_respawning(), 8.0)
+	await _wait(0.2)
+	_want(CookedLedger.missing(1) == 0 and float(CookedLedger.tally(1).get("supers", 0.0)) == 1.0, "no clean suit after the respawn")
+	# A broken plate off the ground is good for one point of damage.
+	var foe: EnemyBase = _dummy(hero.global_position + Vector3(0, 0.2, -9.0))
+	await _wait(0.2)
+	var foe_hp: float = foe.get_hp()
+	PlateDebris.drop(null, Transform3D(Basis.IDENTITY, hero.global_position + Vector3(0, 0.6, -1.0)), Vector3.ZERO, Vector3.ZERO, Vector3.ONE * 0.4)
+	await _wait(0.3)
+	# Halyard shoots at the same dummy, so the bonk is read off the wire.
+	var bonks: Array[float] = []
+	var listen: Callable = func(path: NodePath, payload: Dictionary) -> void:
+		if str(payload.get("source_tag", "")) == "plate_bonk" and get_node_or_null(path) == foe:
+			bonks.append(float(payload["amount"]))
+	NetProtocol.rpc_damage_received.connect(listen)
+	CookedLedger.toss_plate(1, PlateDebris.lying_near(hero.global_position, 5.0), Vector3(0, 2, -38))
+	await _until(func() -> bool: return not bonks.is_empty(), 1.5)
+	NetProtocol.rpc_damage_received.disconnect(listen)
+	_want(bonks.size() == 1 and is_equal_approx(bonks[0], 1.0) and foe.get_hp() < foe_hp, "a thrown plate did %s" % str(bonks))
+	# The tally says how burnt it looks, and travels with the character.
+	(ledger.get("_tally") as Dictionary)[1]["plates"] = 40.0
+	_want(CookedLedger.tier(1) == 4 and is_equal_approx(hero.get_max_hp(), hero.get_hp()), "forty plates are not crispy")
+	var kept: Dictionary = CookedLedger.describe(1)
+	CookedLedger.restore(1, {})
+	_want(CookedLedger.tier(1) == 0, "an old save brings a burnt suit")
+	CookedLedger.restore(1, bytes_to_var(var_to_bytes(kept)))
+	_want(CookedLedger.tier(1) == 4, "the tally did not survive the save")
+	var cards: Array[Dictionary] = []
+	for i: int in 5:
+		cards.append(CookedCards.make(hero, {"plates": 5.0 + i, "splats": 3.0}, 10.0 + i))
+	CookedCards.tell_apart(cards)
+	var titles: Dictionary = {}
+	for card: Dictionary in cards:
+		titles[card["title"]] = card["roast"]
+	_want(titles.size() == 5 and cards.filter(func(c: Dictionary) -> bool: return c["most_cooked"]).size() == 1, "%d different cards of 5" % titles.size())
+	CookedLedger.restore(1, {})
+	_verdict("49", "Cooked armour: plates, half a jet, bowling, landing, last splat, cards", "score %.0f" % CookedLedger.score(1))
+
+
 func _check_plane() -> void:
 	await _start_run()
 	CutsceneDirector.auto_skip = true

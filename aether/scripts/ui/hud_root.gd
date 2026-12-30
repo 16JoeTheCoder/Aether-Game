@@ -72,6 +72,12 @@ var _boss_active: bool = false
 var _map: WorldMapOverlay
 var _recap: RecapCard
 var _title_screen: TitleScreen
+var _reports: ReportCards
+var _ledger: CookedLedger
+var _last_cards: Array = []
+## Seconds until the cards go up on the summary: long enough for the final ones to arrive.
+var _cards_in: float = -1.0
+var _static: RandomNumberGenerator = RandomNumberGenerator.new()
 
 
 func _ready() -> void:
@@ -98,6 +104,9 @@ func _ready() -> void:
 	_recap = RecapCard.new()
 	_recap.name = "RecapCard"
 	add_child(_recap)
+	var words: ComicWords = ComicWords.new()
+	words.name = "ComicWords"
+	add_child(words)
 	_connect_events()
 	UiMotion.buttons(self)
 	if TitleScreen.wanted(get_tree()):
@@ -345,6 +354,12 @@ func _build_menu() -> void:
 		Quality.set_level((Quality.get_level() + 1) % 3, get_tree())
 		graphics.text = "Graphics: %s" % Quality.NAMES[Quality.get_level()])
 	foot.add_child(graphics)
+	var comics: Button = _button("Comic words: %s" % ("On" if ComicWords.is_enabled() else "Off"), func() -> void: pass)
+	comics.name = "ComicToggle"
+	comics.pressed.connect(func() -> void:
+		ComicWords.set_enabled(not ComicWords.is_enabled())
+		comics.text = "Comic words: %s" % ("On" if ComicWords.is_enabled() else "Off"))
+	foot.add_child(comics)
 	var again: Button = _button("New run", func() -> void: pass)
 	again.set_meta("captain", true)
 	again.pressed.connect(func() -> void:
@@ -393,12 +408,19 @@ func _build_summary() -> void:
 	var made: Array = _modal(820)
 	_summary = made[0]
 	var root: VBoxContainer = made[1]
+	_reports = ReportCards.new()
+	_reports.name = "ReportCards"
+	_reports.setup(_font)
 	_summary_text = RichTextLabel.new()
 	_summary_text.bbcode_enabled = true
 	_summary_text.fit_content = true
 	_summary_text.custom_minimum_size = Vector2(760, 200)
 	root.add_child(_summary_text)
+	root.add_child(_reports.full_row)
 	root.add_child(_button("Return to the compound", _restart))
+	# Above the game, below the menus.
+	add_child(_reports)
+	move_child(_reports, _summary.get_index())
 
 
 ## A saved run is waiting: go on, or start a new one. Only the captain sees this.
@@ -451,7 +473,11 @@ func _connect_events() -> void:
 		_boss_active = false
 		_ticker.visible = _visor.in_run)
 	GameEvents.squad_ping_received.connect(func(_peer: int, kind: int, at: Vector3) -> void: _visor.add_ping(kind, at))
-	GameEvents.jarvis_toast_emitted.connect(func(line: String, _c: String) -> void: _feed(_toasts, "%s:  %s" % [Identity.COMPANION_NAME, line], 13, TEAL, 4.5, 2))
+	GameEvents.jarvis_toast_emitted.connect(func(line: String, _c: String) -> void:
+		var said: String = "%s:  %s" % [Identity.COMPANION_NAME, line]
+		if _visor.is_glitching() and _static.randf() < 0.65:
+			said = VisorOverlay.garble(said, _static)
+		_feed(_toasts, said, 13, TEAL, 4.5, 2))
 	GameEvents.chaos_ticker_logged.connect(func(line: String) -> void: if not _boss_active: _feed(_ticker, line, 12, Color(BONE, 0.8), 5.5, 2))
 	GameEvents.black_box_highlight_triggered.connect(_on_highlight)
 	GameEvents.herald_spawned.connect(func(_b: int, at: Vector3) -> void:
@@ -498,6 +524,15 @@ func _on_phase(phase: int) -> void:
 	_title.visible = phase == GameTypes.GamePhase.LOBBY_DANGER_ROOM
 	_ticker.visible = run and not _boss_active
 	_open_modal(_summary, over)
+	if over:
+		_reports.drop_strip()
+		_cards_in = GameConfig.num("cooked_ui.summary_cards_wait_s", 0.3)
+	else:
+		_cards_in = -1.0
+		_reports.clear_full()
+		_fit_summary(false)
+	if phase == GameTypes.GamePhase.VICTORY_CUTSCENE:
+		_reports.drop_strip()
 	if over or phase == GameTypes.GamePhase.VICTORY_CUTSCENE:
 		_recap.close()
 		_open_modal(_menu, false)
@@ -775,7 +810,8 @@ func _physics_process(_delta: float) -> void:
 
 # --- Frame ---------------------------------------------------------------------------------------
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	_tick_cards(delta)
 	var hero: PetrelHero = _hero()
 	if hero != _visor.hero:
 		_visor.hero = hero
@@ -817,6 +853,50 @@ func _update_prompt(hero: PetrelHero) -> void:
 	elif hero != null:
 		text = hero.get_interact_hint()
 	_prompt.text = text
+
+
+# --- Report cards --------------------------------------------------------------------------------
+
+func _tick_cards(delta: float) -> void:
+	var ledger: CookedLedger = CookedLedger.me()
+	if ledger != _ledger:
+		_ledger = ledger
+		_visor.forget_tiers()
+		if ledger != null:
+			ledger.tier_changed.connect(_visor.set_tier)
+			ledger.cards_ready.connect(_on_cards)
+	if _cards_in >= 0.0:
+		_cards_in -= delta
+		if _cards_in < 0.0:
+			_show_summary_cards()
+
+
+func _on_cards(cards: Array) -> void:
+	_last_cards = cards.duplicate()
+	var over: bool = _phase == GameTypes.GamePhase.POST_RUN_SUMMARY or _phase == GameTypes.GamePhase.SQUAD_WIPE
+	if over:
+		_reports.drop_strip()
+		if _cards_in < 0.0:
+			_cards_in = 0.05
+	elif _phase != GameTypes.GamePhase.VICTORY_CUTSCENE:
+		_reports.queue_strip(cards)
+
+
+func _show_summary_cards() -> void:
+	if _last_cards.is_empty() or not UiMotion.is_open(_summary):
+		return
+	_fit_summary(true)
+	_reports.show_full(_last_cards)
+
+
+## With cards under it the text gives up height and scrolls, so cards and button stay on screen.
+func _fit_summary(with_cards: bool) -> void:
+	_summary_text.fit_content = not with_cards
+	var tall: float = clampf(_summary_text.get_content_height(), 90.0, 180.0)
+	_summary_text.custom_minimum_size = Vector2(1090, tall) if with_cards else Vector2(760, 200)
+	var panel: PanelContainer = _summary_text.get_parent().get_parent() as PanelContainer
+	panel.add_theme_stylebox_override("panel", _flat(Color(0.025, 0.045, 0.07, 0.94), Color(BONE, 0.14), 16.0 if with_cards else 26.0))
+	panel.reset_size()
 
 
 # --- Summary -------------------------------------------------------------------------------------

@@ -180,6 +180,7 @@ func apply_damage(payload: Dictionary) -> void:
 		_rpc_down.rpc(for_s)
 	else:
 		_rpc_down(for_s)
+	VoicePlayer.dwarf(self, "help")
 
 
 @rpc("authority", "call_local", "reliable")
@@ -214,6 +215,8 @@ func _on_boss_collapsed(_at: Vector3, _ascended: bool) -> void:
 func _physics_process(delta: float) -> void:
 	if _role.is_empty():
 		return
+	if _down_left > 0.0 and _down_left <= delta:
+		VoicePlayer.dwarf(self, "thanks")
 	_down_left = maxf(0.0, _down_left - delta)
 	_cheer_left = maxf(0.0, _cheer_left - delta)
 	_strike_left -= delta
@@ -289,6 +292,8 @@ func _threatened(foe: Node3D, stands: bool) -> void:
 			_yaw = atan2(away.x, away.z)
 		_play("Sword_Idle", 1.0)
 	elif Vector2(home_pos.x - global_position.x, home_pos.z - global_position.z).length() > 1.2:
+		if _activity != "flee":
+			VoicePlayer.dwarf(self, "flee")
 		_activity = "flee"
 		_go(home_pos, GameConfig.num("villagers.run_m_s", 3.6), "Sprint")
 	else:

@@ -4,6 +4,7 @@ extends RefCounted
 ## Ambient dressing from the generated Open World props and the CC0 pack pieces; pools live in data/dressing.json.
 ## Deterministic from the island seed: every peer builds the same props, with no save or network state of its own.
 ## A dedicated server builds only the solid bodies, so collision is the same everywhere.
+## The ids listed under "slapstick" in data/dressing.json answer back (SlapstickProp); those keep their own state.
 
 const DATA_PATH: String = "res://data/generated_assets.json"
 const POOLS_PATH: String = "res://data/dressing.json"
@@ -62,6 +63,15 @@ static func _eligible(id: String) -> bool:
 	return str(entry.get("place", "floor")) == "floor"
 
 
+static func _kind(id: String) -> String:
+	return str(((_pools.get("slapstick", {}) as Dictionary).get("kinds", {}) as Dictionary).get(id, ""))
+
+
+## Whether there is room for one more reacting prop on this island.
+static func _may_react(root: Node3D) -> bool:
+	return root.is_inside_tree() and root.get_tree().get_nodes_in_group(SlapstickProp.GROUP).size() < int(SlapstickProp.num("max_props", 60.0))
+
+
 static func _entry(id: String) -> Dictionary:
 	return (_pools["pack"] as Dictionary)[id] as Dictionary if _is_pack(id) else _by_id[id] as Dictionary
 
@@ -80,7 +90,7 @@ static func _radius_of(id: String) -> float:
 
 ## Build one prop with an optional simple collision box. Null when there is nothing to build here
 ## (unknown id, missing file, or a purely visual prop on a dedicated server).
-static func make_prop(id: String, with_collision: bool = true) -> Node3D:
+static func make_prop(id: String, with_collision: bool = true, react: bool = false) -> Node3D:
 	_load()
 	if not _eligible(id):
 		return null
@@ -97,7 +107,12 @@ static func make_prop(id: String, with_collision: bool = true) -> Node3D:
 		root.free()
 		return null
 	if solid:
-		var body: StaticBody3D = StaticBody3D.new()
+		var body: StaticBody3D
+		if react and not _kind(id).is_empty():
+			body = SlapstickProp.new()
+			(body as SlapstickProp).setup(_kind(id), id, size)
+		else:
+			body = StaticBody3D.new()
 		body.name = "Body"
 		body.collision_layer = 2
 		body.collision_mask = 0
@@ -169,7 +184,7 @@ static func _blocked_for_layout(layout: Array) -> Array[Vector3]:
 static func _stand(root: Node3D, id: String, at: Vector2, yaw: float, node_name: String, ground: Callable, with_collision: bool = true) -> void:
 	var world_at: Vector3 = root.to_global(Vector3(at.x, 0.0, at.y))
 	var gy: float = float(ground.call(world_at))
-	var prop: Node3D = make_prop(id, with_collision)
+	var prop: Node3D = make_prop(id, with_collision, with_collision and _may_react(root))
 	if prop == null:
 		return
 	prop.position = Vector3(at.x, gy - root.global_position.y, at.y)
@@ -239,6 +254,7 @@ static func dress_site(root: Node3D, theme_or_kind: String, layout: Array, radiu
 		_stand(root, id, at, rng.randf() * TAU, "dress_%s_%d" % [id, placed.size()], ground)
 		taken.append(Vector3(at.x, at.y, pr))
 		placed.append(at)
+	var reacting: int = _place_slapstick(root, key, radius, seed, taken, ground)
 	var count: int = placed.size()
 	# A little life: a couple of tiny critters near the placed props.
 	var critters: Array = _pool("site_critters", key)
@@ -251,7 +267,49 @@ static func dress_site(root: Node3D, theme_or_kind: String, layout: Array, radiu
 				continue
 			_stand(root, id, at, yaw, "critter_%s_%d" % [id, count], ground, false)
 			count += 1
-	return count
+	return count + reacting
+
+
+## A few more things that answer back, on their own dice so that the rest of a site stays where it was. Never on a road
+## and well clear of the buildings' doors.
+static func _place_slapstick(root: Node3D, key: String, radius: float, seed: int, taken: Array[Vector3], ground: Callable) -> int:
+	var spec: Dictionary = (_pools.get("slapstick", {}) as Dictionary)
+	var pool: Array = (spec.get("sites", {}) as Dictionary).get(key, []) as Array
+	if pool.is_empty():
+		return 0
+	var target: int = int((spec.get("count", {}) as Dictionary).get(key, 3))
+	var world: Object = ground.get_object()
+	var plan: IslandPlan = world.call("get_plan") as IslandPlan if world != null and world.has_method("get_plan") else null
+	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
+	rng.seed = hash([seed, key, "slapstick"])
+	var first: int = rng.randi() % pool.size()
+	var placed: int = 0
+	var attempts: int = 0
+	while placed < target and attempts < target * 24:
+		attempts += 1
+		var id: String = str(pool[(first + placed) % pool.size()])
+		if not _eligible(id):
+			first += 1
+			continue
+		var dist: float = rng.randf_range(radius * 0.3, maxf(radius * 0.3 + 1.0, radius - 1.5))
+		if key == "lair":
+			dist = lerpf(radius * 0.55, radius - 1.5, rng.randf())
+		var at: Vector2 = Vector2.from_angle(rng.randf() * TAU) * dist
+		var pr: float = _radius_of(id) + 1.0
+		var yaw: float = rng.randf() * TAU
+		if not _clear(at, pr, taken) or (plan != null and _on_road(plan, root.to_global(Vector3(at.x, 0.0, at.y)), pr)):
+			continue
+		_stand(root, id, at, yaw, "slap_%s_%d" % [id, placed], ground)
+		taken.append(Vector3(at.x, at.y, pr))
+		placed += 1
+	return placed
+
+
+static func _on_road(plan: IslandPlan, at: Vector3, radius: float) -> bool:
+	for offset: Vector2 in [Vector2.ZERO, Vector2.LEFT, Vector2.RIGHT, Vector2.UP, Vector2.DOWN]:
+		if plan.road_at(at.x + offset.x * radius, at.z + offset.y * radius) > 0.35:
+			return true
+	return false
 
 
 ## A boss's own things around its lair: one big piece at the front (+z), a ring of others and its trophy.
@@ -317,7 +375,9 @@ static func dress_region(parent: Node3D, biome: int, seed: int, spot: Callable) 
 			var at: Vector3 = spot.call(biome, int(spec[2]) + biome * 100 + i, float(spec[3]))
 			if at == Vector3.INF:
 				continue
-			var prop: Node3D = make_prop(id, false)
+			# The oversized plants are solid only where they bounce.
+			var bouncy: bool = str(spec[4]) == "region_giant" and _kind(id) == "bounce" and _may_react(parent as Node3D)
+			var prop: Node3D = make_prop(id, bouncy, bouncy)
 			if prop == null:
 				continue
 			prop.position = at

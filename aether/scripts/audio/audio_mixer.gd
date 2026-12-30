@@ -31,6 +31,7 @@ static var _sfx_mix_guide: Dictionary = {}
 static var _sfx_manifest_loaded: bool = false
 static var _suggested_bursts: Dictionary = {}
 
+static var _hush_left: float = 0.0
 var _voices: Array[AudioStreamPlayer3D] = []
 var _next_voice: int = 0
 var _structure_voices: Array[AudioStreamPlayer3D] = []
@@ -413,7 +414,13 @@ func _read_scene() -> void:
 		_file_player.play()
 
 
+## The band stops for one bar. Heard only by the one who just got launched or splatted.
+static func hush(seconds: float) -> void:
+	_hush_left = maxf(_hush_left, seconds)
+
+
 func _process(delta: float) -> void:
+	_hush_left = maxf(0.0, _hush_left - delta)
 	_collect_loops()
 	_scene_left -= delta
 	if _scene_left <= 0.0:
@@ -421,10 +428,10 @@ func _process(delta: float) -> void:
 		_read_scene()
 	var fade: float = delta / maxf(0.2, GameConfig.num("sound.crossfade_s", 3.5))
 	var file_db: float = GameConfig.num("sound.music_file_volume_db", -9.0)
-	_fade_file(_file_player, file_db if not _file_slot.is_empty() else -60.0, fade)
+	_fade_file(_file_player, (file_db if _hush_left <= 0.0 else -34.0) if not _file_slot.is_empty() else -60.0, fade if _hush_left <= 0.0 else fade * 20.0)
 	_fade_file(_file_old, -60.0, fade)
 	var mix: Dictionary = MIX[get_music_state()] if _file_slot.is_empty() else {}
-	var music: float = GameConfig.num("sound.music_volume", 0.5)
+	var music: float = GameConfig.num("sound.music_volume", 0.5) if _hush_left <= 0.0 else 0.0
 	var around: float = GameConfig.num("sound.ambience_volume", 0.4)
 	var day: float = 1.0 - night
 	var dry: float = 1.0 - rain
@@ -440,7 +447,7 @@ func _process(delta: float) -> void:
 		var player: AudioStreamPlayer = _layers[layer]
 		var goal: float = float(ambience[layer]) if ambience.has(layer) else float(mix.get(layer, 0.0)) * music * (0.6 if _boosting else 1.0)
 		# Steady ramps on the gain, heard as equal power: no stem ever jumps in or out.
-		_gain[layer] = move_toward(_gain[layer], goal, delta * 1.2 if layer == "wind" else fade * 0.5)
+		_gain[layer] = move_toward(_gain[layer], goal, delta * 1.2 if layer == "wind" else fade * (0.5 if _hush_left <= 0.0 or not mix.has(layer) else 12.0))
 		player.volume_db = linear_to_db(maxf(0.0005, float(_gain[layer])))
 
 

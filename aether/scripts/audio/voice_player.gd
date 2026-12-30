@@ -393,8 +393,17 @@ func _watch_island(delta: float) -> void:
 		var near: Node3D = Fx.nearest(get_tree(), &"heroes", d.global_position, GameConfig.num("voice.dwarf_earshot_m", 14.0))
 		if near == null:
 			continue
+		var ally: DwarfAlly = d as DwarfAlly
 		if fell:
 			dwarf(d, "moon")
+		elif ally != null and bool(ally.get("_raid_active")):
+			dwarf(d, "raid" if ally.role_id == "dwarf_guard" else "flee")
+		elif Fx.nearest(get_tree(), &"boss", d.global_position, GameConfig.num("voice.dwarf_sees_boss_m", 120.0)) != null:
+			dwarf(d, "boss")
+		elif ally != null and float(ally.get("_stability_pct")) < GameConfig.num("voice.dwarf_sad_below_pct", 35.0):
+			dwarf(d, "sad")
+		elif ally != null and ally.role_id == "dwarf_elder":
+			dwarf(d, "elder")
 		elif near.global_position.distance_to(d.global_position) < 6.0:
 			dwarf(d, "greet")
 		elif str(d.get("_current_clip")).contains("repair"):

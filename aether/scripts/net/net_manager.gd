@@ -417,6 +417,7 @@ func _rpc_enter(peer_id: int, who: Dictionary) -> void:
 		hero.debug_set_hp(float(who["hp"]))
 	if who["position"] != Vector3.INF:
 		hero.recall_to(who["position"])
+	CookedLedger.restore(peer_id, who.get("cooked", {}))
 	if who["dead"]:
 		hero.get_mortal_respawn().eliminate()
 
@@ -428,7 +429,7 @@ func _describe(peer_id: int) -> Dictionary:
 	return {
 		"hero": get_hero_pick(peer_id), "tier": hero.get_origin_tier(), "augments": hero.get_augments().duplicate(),
 		"hp": -1.0 if down else hero.get_hp(), "position": hero.global_position, "cosmetic": int(_cosmetics.get(peer_id, 0)),
-		"dead": _is_fallen() and down,
+		"dead": _is_fallen() and down, "cooked": CookedLedger.describe(peer_id),
 	}
 
 
@@ -761,6 +762,10 @@ func _on_damage_received(target_path: NodePath, raw: Dictionary) -> void:
 		payload["amount"] = float(payload["amount"]) * GameConfig.num("mutators.GLASS_CANNON.damage_dealt_mult", 1.4)
 	if is_hero and _mutators.has(GameTypes.MutatorId.GLASS_CANNON):
 		payload["amount"] = float(payload["amount"]) * GameConfig.num("mutators.GLASS_CANNON.damage_taken_mult", 1.4)
+	if source > 0 and not is_hero and CookedLedger.lacks(source, CookedLedger.Plate.PAULDRON):
+		payload["amount"] = float(payload["amount"]) * GameConfig.num("cooked.no_pauldron_damage", 0.85)
+	if is_hero and CookedLedger.me() != null:
+		CookedLedger.me().host_hit(target as PetrelHero, payload)
 	if is_hero and int(target.call("get_peer_id")) != get_local_peer_id():
 		_rpc_hero_damage.rpc_id(int(target.call("get_peer_id")), payload)
 		return
@@ -874,6 +879,8 @@ func _on_tractor_requested(peer_id: int, target_path: NodePath, is_hurl: bool, v
 	elif target.is_in_group("heroes"):
 		var payload: GameTypes.DamagePayload = PhysicsImpactBus.make_payload(_peer(peer_id), 5.0, "fastball_toss", velocity / PhysicsImpactBus.friendly_fire_impulse_multiplier, target.global_position, Vector3.UP, true)
 		PhysicsImpactBus.apply_impact(target, payload)
+		CookedLedger.count(_peer(peer_id), "fastballs")
+		CookedLedger.count((target as PetrelHero).get_peer_id(), "missile")
 		VoicePlayer.hero(_peer(peer_id), "fastball_throw")
 		VoicePlayer.hero((target as PetrelHero).get_peer_id(), "fastball_ride")
 	else:

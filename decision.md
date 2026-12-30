@@ -102,3 +102,14 @@
 - **Lit windows are found by paint colour** (`lamps` in `world_body.gdshaderinc`): the builders used one glass blue and one lantern amber, so no model had to be rebuilt.
 - **Kits can name a `gear` set**: Ringwright, Rootcaller and the Siege Chieftain were bare pack bodies; they now wear the raider outfits, dyed. The armour shader skips textured skin, which it used to turn white.
 - **Moon models retired** (`rift_moon`, `moon_eclipse`): the sky shader draws the moon.
+
+## Next pass: plane and cooked armour
+- **The plane is simulated by the host, riders by themselves** in the plane's own space, so a bad line shakes nobody off.
+- **Plates break only on heavy hits**, one at most every three seconds, first cracked, then gone. Swarms alone never undress anybody.
+- **The tally is never a handicap.** Losing plates is for one life, looking burnt is for the session.
+- **A player reports their own tumbles, the host counts everything else.** Reports are limited to a list and a maximum each, so a broken client can only make its own card silly.
+- **`F` on a downed friend still revives**; the punt needs `SHIFT` there. A rescue must not turn into a joke by accident.
+- **A punt is never deadly**, not even without armour.
+- **A friend's small splash no longer throws a hero in a suit** (below 20 m/s it only nudges).
+- **No kick in the animation packs:** the punt uses the start of the slide until there is one.
+

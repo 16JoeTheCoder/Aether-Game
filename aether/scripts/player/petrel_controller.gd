@@ -62,6 +62,7 @@ var _place: Vector3 = Vector3.ZERO
 var _cabin_fall: float = 0.0
 var _off_ride_until_ms: int = 0
 var _sky_drop: bool = false
+var _slapstick: HeroSlapstick
 var _camera: HeroCamera
 var _animator: HeroRigAnimator
 var _combat: HeroCombat
@@ -129,6 +130,10 @@ func _ready() -> void:
 	_respawn.name = "MortalRespawn"
 	add_child(_respawn)
 	_respawn.setup(self)
+	_slapstick = HeroSlapstick.new()
+	_slapstick.name = "HeroSlapstick"
+	add_child(_slapstick)
+	_slapstick.setup(self)
 	_combat = _make_combat()
 	_combat.name = "HeroCombat"
 	add_child(_combat)
@@ -371,6 +376,7 @@ func _physics_process(delta: float) -> void:
 			_combat.refresh()
 	if can_act and not is_building() and Input.is_action_just_pressed("interact_f"):
 		interact()
+	_slapstick.tick(delta, can_act)
 	if get_ride() != null:
 		_ride_along(delta, can_act)
 	else:
@@ -600,6 +606,9 @@ func _move(delta: float, can_act: bool) -> void:
 			velocity += (Vector3.DOWN * GRAVITY * 1.3 + wish * 6.0) * delta
 		GameTypes.MovementState.RAGDOLL:
 			velocity.y -= GRAVITY * _gravity_mult() * delta
+			if _hit_phase == GameTypes.HitPhase.LAUNCH and _input_enabled and not CutsceneDirector.is_playing():
+				var arms: Vector2 = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
+				velocity += _slapstick.flail(delta, yaw_basis * Vector3(arms.x, 0, arms.y))
 			if _hit_phase == GameTypes.HitPhase.DOWN or _hit_phase == GameTypes.HitPhase.GET_UP or _hit_phase == GameTypes.HitPhase.IMPACT:
 				var flat_drag: float = 28.0 if is_on_floor() else 6.0
 				velocity.x = move_toward(velocity.x, 0.0, flat_drag * delta)
@@ -609,8 +618,9 @@ func _move(delta: float, can_act: bool) -> void:
 			var crawl: Vector2 = Input.get_vector("move_left", "move_right", "move_forward", "move_back") if (_input_enabled and not is_eliminated()) else Vector2.ZERO
 			var crawl_wish: Vector3 = yaw_basis * Vector3(crawl.x, 0, crawl.y)
 			var crawl_spd: float = GameConfig.num("survival.crawl_speed", 2.4)
-			velocity.x = move_toward(velocity.x, crawl_wish.x * crawl_spd, 18.0 * delta)
-			velocity.z = move_toward(velocity.z, crawl_wish.z * crawl_spd, 18.0 * delta)
+			var drag: float = 18.0 if is_on_floor() else 1.0
+			velocity.x = move_toward(velocity.x, crawl_wish.x * crawl_spd, drag * delta)
+			velocity.z = move_toward(velocity.z, crawl_wish.z * crawl_spd, drag * delta)
 			velocity.y -= GRAVITY * _gravity_mult() * delta
 			if crawl_wish.length() > 0.1:
 				_facing = atan2(crawl_wish.x, crawl_wish.z)
@@ -626,11 +636,12 @@ func _move(delta: float, can_act: bool) -> void:
 		_facing = _camera.get_yaw() + MODEL_YAW_TO_AIM
 	var before: Vector3 = global_position
 	var fall: float = -velocity.y
+	var crash: float = velocity.length()
 	move_and_slide()
 	if _sky_drop:
 		_check_sky_drop(fall)
 	if _state == GameTypes.MovementState.RAGDOLL and _hit_phase == GameTypes.HitPhase.LAUNCH:
-		_check_launch_impact()
+		_check_launch_impact(crash)
 	if is_on_wall() and is_on_floor() and wish.length() > 0.1 and before.distance_to(global_position) < 0.02:
 		_step_up(wish.normalized())
 
@@ -656,7 +667,7 @@ func _walk(wish: Vector3, can_act: bool, delta: float) -> void:
 		top = GameConfig.num("hero_iron_man.mortal_sprint_speed", 11.5) * (1.2 if _respawn.is_smoked() else 1.0)
 	elif can_act and Input.is_action_pressed("jet_boost"):
 		top = GameConfig.num("hero_iron_man.ground_sprint_speed", 14.5)
-	var grip: float = 90.0 if is_on_floor() else 22.0
+	var grip: float = 90.0 * _slapstick.grip() if is_on_floor() else 22.0
 	var flat: Vector3 = Vector3(velocity.x, 0, velocity.z).move_toward(wish * _speed(top), grip * delta)
 	velocity.x = flat.x
 	velocity.z = flat.z
@@ -822,6 +833,11 @@ func interact() -> void:
 				(core as PrismCore).take(self)
 			else:
 				NetProtocol.pickup_super_charge_core.rpc_id(1, int(core.get_meta("plate_id", -1)))
+		"punt":
+			var flat: Vector3 = (get_aim_direction() * Vector3(1, 0, 1)).normalized()
+			face_aim(0.5)
+			broadcast_anim("punt", 0.5, false)
+			_nearest_kickable().punted.rpc(flat * GameConfig.num("cooked.punt_speed", 25.0) + Vector3.UP * GameConfig.num("cooked.punt_lift", 12.0))
 		"revive":
 			(_nearest_downed()).field_revive.rpc()
 		"finish":
@@ -857,8 +873,11 @@ func _interaction() -> Array[String]:
 	if _mortal:
 		var mine: PowerCore = _respawn.get_core()
 		return ["reclaim", "F: take back the suit"] if mine != null and mine.global_position.distance_to(global_position) < 4.0 else ["", ""]
+	var friend: PetrelHero = _nearest_kickable()
+	if friend != null and (friend.get_movement_state() != GameTypes.MovementState.DOWNED or Input.is_action_pressed("jet_boost")):
+		return ["punt", "F: punt"]
 	if _nearest_downed() != null:
-		return ["revive", "F: revive teammate"]
+		return ["revive", "F: revive teammate   SHIFT + F: punt"]
 	if get_ride() != null and _ride.near_seat(_place):
 		return ["plane_fly", "F: fly the plane"]
 	if get_ride() != null and _ride.near_lever(_place):
@@ -941,6 +960,14 @@ func _nearest_core() -> Node3D:
 	return null
 
 
+func _nearest_kickable() -> PetrelHero:
+	for node: Node in get_tree().get_nodes_in_group("heroes"):
+		var friend: PetrelHero = node as PetrelHero
+		if friend != self and not friend.is_eliminated() and friend.is_kickable() and friend.global_position.distance_to(global_position) < 3.2:
+			return friend
+	return null
+
+
 func _nearest_downed() -> PetrelHero:
 	for mate: Node3D in Fx.near(get_tree(), &"heroes", global_position, 3.5):
 		if mate != self and (mate as PetrelHero).get_movement_state() == GameTypes.MovementState.DOWNED and not (mate as PetrelHero).is_eliminated():
@@ -988,7 +1015,8 @@ func _resolve_hit_tag(source_tag: String, impulse: Vector3) -> String:
 	return "chip"
 
 
-func _begin_superhero_launch(impulse: Vector3) -> void:
+## `own_speed`: a slip goes as fast as it goes, a hit always throws properly.
+func _begin_superhero_launch(impulse: Vector3, own_speed: bool = false) -> void:
 	if is_hit_immune() or _hit_phase == GameTypes.HitPhase.DOWN or _hit_phase == GameTypes.HitPhase.GET_UP:
 		velocity += impulse * 0.35
 		return
@@ -1001,18 +1029,19 @@ func _begin_superhero_launch(impulse: Vector3) -> void:
 	_hit_dir = flat_dir
 	# Face opposite to travel direction so the tumble is authentically back-first.
 	_facing = atan2(-flat_dir.x, -flat_dir.z)
-	var min_spd: float = GameConfig.num("hero_hit_rules.launch_min_speed", 24.0)
-	var lift: float = GameConfig.num("hero_hit_rules.launch_lift", 9.0)
+	var min_spd: float = 0.0 if own_speed else GameConfig.num("hero_hit_rules.launch_min_speed", 24.0)
+	var lift: float = 0.0 if own_speed else GameConfig.num("hero_hit_rules.launch_lift", 9.0)
 	var launch_spd: float = maxf(min_spd, Vector2(impulse.x, impulse.z).length())
 	velocity = flat_dir * launch_spd + Vector3.UP * maxf(lift, impulse.y)
 	_hit_air_age = 0.0
+	_slapstick.launched(_launch_culprit)
 	_set_hit_phase(GameTypes.HitPhase.LAUNCH, GameConfig.num("hero_hit_rules.max_launch_air_s", 2.6))
 	set_state(GameTypes.MovementState.RAGDOLL, GameConfig.num("hero_hit_rules.max_launch_air_s", 2.6))
 	_camera.add_shake(0.55)
 	VfxManager.sound("wall_splat", global_position)
 
 
-func _check_launch_impact() -> void:
+func _check_launch_impact(speed: float) -> void:
 	# Small destructible props smash straight through on contact; large solids stop the hero.
 	var small_hp: float = GameConfig.num("hero_hit_rules.small_prop_max_hp", 160.0)
 	for prop: Node3D in Fx.near(get_tree(), &"destructible_props", global_position + Vector3.UP, 2.0):
@@ -1024,6 +1053,8 @@ func _check_launch_impact() -> void:
 	var hit_wall: bool = is_on_wall()
 	var hit_floor: bool = is_on_floor() and velocity.y <= 2.0
 	if not hit_wall and not hit_floor:
+		return
+	if _slapstick.touched(hit_wall, speed):
 		return
 	if hit_wall:
 		var n: Vector3 = get_wall_normal()
@@ -1052,6 +1083,8 @@ func _tick_hit_phases(delta: float) -> void:
 			var down_min: float = GameConfig.num("hero_hit_rules.down_min_s", 1.5)
 			if _hit_phase_left <= down_min - 0.8 and _input_enabled and Input.is_action_just_pressed("air_brake_roll"):
 				_hit_phase_left = 0.0
+			if _input_enabled:
+				_hit_phase_left -= _slapstick.mash()
 			if _hit_phase_left <= 0.0:
 				_set_hit_phase(GameTypes.HitPhase.GET_UP, GameConfig.num("hero_hit_rules.get_up_s", 0.65))
 		GameTypes.HitPhase.GET_UP:
@@ -1068,6 +1101,49 @@ func _set_hit_phase(phase: int, duration_s: float) -> void:
 	_animator.set_hit_phase(phase, _hit_dir)
 	if is_local() and multiplayer.has_multiplayer_peer() and not (multiplayer.multiplayer_peer is OfflineMultiplayerPeer):
 		_rpc_hit_phase.rpc(phase, _hit_dir)
+
+
+## Out of a tumble at once, with this much speed left.
+func get_up_now(speed: Vector3) -> void:
+	velocity = speed
+	_finish_hit_recovery()
+
+
+func tumble(impulse: Vector3) -> void:
+	if is_local() and not is_eliminated() and not _mortal and _state != GameTypes.MovementState.DOWNED:
+		_begin_superhero_launch(impulse, true)
+
+
+## Nothing left on the body to take the wall.
+func super_splat() -> void:
+	velocity = Vector3.ZERO
+	_hit_phase = GameTypes.HitPhase.NONE
+	_animator.set_hit_phase(GameTypes.HitPhase.NONE, _hit_dir)
+	_hp = 0.0
+	_respawn.on_hp_depleted()
+
+
+## A friend's boot: out of trouble, and never deadly.
+@rpc("any_peer", "call_local", "reliable")
+func punted(way: Vector3) -> void:
+	var from: int = multiplayer.get_remote_sender_id()
+	if not is_local() or is_eliminated() or not way.is_finite() or not is_kickable():
+		return
+	way = way.limit_length(34.0)
+	_slapstick.harmless()
+	CookedLedger.punted_by(_peer_id, from if from != 0 else _peer_id)
+	if _state == GameTypes.MovementState.DOWNED:
+		velocity = way
+		global_position += Vector3.UP * 0.2
+		return
+	_hit_phase = GameTypes.HitPhase.NONE
+	_hit_immunity_until_ms = 0
+	_launch_culprit = 0
+	_begin_superhero_launch(way)
+
+
+func is_kickable() -> bool:
+	return _state == GameTypes.MovementState.DOWNED or (_state == GameTypes.MovementState.RAGDOLL and _hit_phase in [GameTypes.HitPhase.DOWN, GameTypes.HitPhase.IMPACT])
 
 
 func _finish_hit_recovery() -> void:
@@ -1149,10 +1225,18 @@ func apply_damage(payload: Dictionary) -> void:
 	var companion: Node = get_tree().get_first_node_in_group("jarvis_wingman")
 	if companion != null:
 		amount -= float(companion.call("absorb_with_aegis", amount, self))
-	if is_armored():
+	if is_armored() and CookedLedger.lacks(_peer_id, CookedLedger.Plate.CHEST):
+		amount *= GameConfig.num("cooked.no_chest_damage", 1.35)
+	elif is_armored():
 		amount = _combat.absorb(amount)
+	if impulse.length() > 14.0:
+		impulse *= _slapstick.push_mult()
 	var hit_tag: String = _resolve_hit_tag(source_tag, impulse)
 	if impulse.length() > 0.5 or hit_tag == "launch":
+		if source > 0 and source != _peer_id and is_armored() and not CookedLedger.is_cooked(_peer_id) and source_tag != "fastball_toss" and impulse.length() < GameConfig.num("cooked.friend_launch_min", 20.0):
+			# A friend's splash nudges a suited hero, it takes a real blow to throw one.
+			impulse *= 0.4
+			source_tag = "bounce"
 		if source > 0 and impulse.length() > 14.0:
 			_begin_launch(source)
 		apply_external_impulse(impulse, source_tag)
@@ -1226,6 +1310,8 @@ func reappear(at: Vector3, protection_s: float = 5.0) -> void:
 	_mortal = false
 	_max_hp = _suit_hp()
 	_animator.set_mortal(false)
+	if is_local():
+		CookedLedger.clean(_peer_id)
 	_hit_phase = GameTypes.HitPhase.NONE
 	_hit_phase_left = 0.0
 	_invulnerable_until_ms = Time.get_ticks_msec() + int(protection_s * 1000.0)

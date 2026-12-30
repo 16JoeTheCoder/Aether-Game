@@ -15,6 +15,8 @@
   "landing_roll": {"clip": "Roll", "from": 0.05, "hit": 0.7, "to": 1.3, "hit_s": 0.28, "end_s": 0.62, "in": 0.05, "out": 0.16},
   "air_brake_flip": {"clip": "Roll", "from": 0.05, "hit": 0.6, "to": 1.2, "hit_s": 0.22, "end_s": 0.5, "in": 0.06, "out": 0.18},
 
+  "punt": {"clip": "Slide_Start", "from": 0.0, "hit": 0.3, "to": 0.6, "hit_s": 0.09, "end_s": 0.45, "body": "full", "in": 0.04, "out": 0.22},
+  "throw": {"clip": "OverhandThrow", "from": 0.1, "hit": 0.5, "to": 1.0, "hit_s": 0.12, "end_s": 0.5, "body": "upper", "in": 0.05, "out": 0.2},
   "tumble_back": {"clip": "Hit_Knockback", "from": 0.02, "hit": 0.37, "to": 0.5, "hit_s": 0.3, "end_s": 0.7, "in": 0.05},
   "down_ground": {"clip": "LayToIdle", "from": 0.0, "to": 0.06, "end_s": 1.4, "loop": true, "in": 0.14},
   "get_up": {"clip": "LayToIdle", "from": 0.1, "hit": 0.6, "to": 1.45, "hit_s": 0.22, "end_s": 0.65, "in": 0.1, "out": 0.2},

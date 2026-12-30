@@ -71,6 +71,7 @@ func on_hp_depleted() -> void:
 		_downed_left = GameConfig.num("survival.bleedout_s", 20.0)
 		_revive = 0.0
 		_hero.set_state(GameTypes.MovementState.DOWNED)
+		CookedLedger.note(_hero.get_peer_id(), "downed")
 		GameEvents.chaos_ticker_logged.emit("%s is downed! Revive within %d s." % [_hero.get_kit().display_name, int(_downed_left)])
 	else:
 		_commit_death()

@@ -13,6 +13,8 @@ uniform float roughness_base : hint_range(0.0, 1.0) = 0.72;
 uniform float glow_boost = 1.0;
 uniform bool recolor = true;
 uniform bool use_rest = false;
+// A lost helmet takes the modelled head with it; HeroPlates shows a bare one instead.
+uniform float hide_above = 0.0;
 
 varying vec3 rest;
 
@@ -21,6 +23,9 @@ void vertex() {
 }
 
 void fragment() {
+	if (hide_above > 0.0 && rest.y > hide_above) {
+		discard;
+	}
 	vec3 c = COLOR.rgb;
 	float red = max(c.r, 0.001);
 	float ratio = c.b / red;

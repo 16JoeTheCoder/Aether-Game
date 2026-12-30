@@ -60,6 +60,17 @@ func _run() -> void:
 		h.position = at + Vector3(-14, 0, 0)
 		world.add_child(h)
 		h.apply_damage({"amount": 200.0, "source_peer_id": 1, "hit_position": h.global_position, "source_tag": "test"}))
+	var ledger: CookedLedger = CookedLedger.me()
+	await _event("plate lost", func() -> void:
+		ledger.call("_rpc_plates", 1, 1, 1)
+		ledger.call("_rpc_lost", 1, 0, Vector3(6, 4, 0)))
+	await _event("all plates lost", func() -> void:
+		ledger.call("_rpc_plates", 1, CookedLedger.ALL, CookedLedger.ALL)
+		for plate: int in CookedLedger.PLATES:
+			ledger.call("_rpc_lost", 1, plate, Vector3(6, 4, 0)))
+	await _event("comic word", func() -> void: CookedLedger.shout("BONK", at + Vector3.UP * 2.0))
+	await _event("new suit", func() -> void: ledger.call("_rpc_plates", 1, 0, 0))
+	await _event("report cards", func() -> void: ledger.show_cards())
 	await _event("mass death", func() -> void: Fx.blast(get_tree(), [&"enemies"] as Array[StringName], at, 40.0, 9999.0, 30.0, 1, "test", false, true))
 	for id: StringName in [&"ASHEN_COLOSSUS", &"HIVE_LORD", &"RIFT_ARCHON"]:
 		await _event(String(id), func() -> void: director.summon_boss(id, at + Vector3(0, 0, -50)), 6.0)
