@@ -1,6 +1,7 @@
 # CLONE_SETUP — dev on a second machine (laptop)
 
-`main` is staged: HEAD `b2fc7c3`, pushed to `origin/main`, clean tree. No uncommitted work.
+Dev on a second machine; work on `main` (playable) or `nextpass` (active pass) — see
+`CONTINUE_NEXT_PASS.md` for the current HEAD and state.
 
 ## 1. Clone (shallow recommended)
 
@@ -17,7 +18,7 @@ is instant.
 
 The public repo intentionally excludes **177 MB** of third-party / unlicensed files (`:!` rules in
 `.gitignore`): `aether/assets/packs/mobs` (120 MB), `aether/assets/packs/bosses` (46 MB),
-55 base `aether/assets/packs/audio/*.wav` (12 MB), `aether/assets/Particle_FX`,
+400 WAV SFX `aether/assets/packs/audio/*.wav` (the project-owned `structure_*` synth bank is tracked), `aether/assets/Particle_FX`,
 `aether/assets/BinbunVFX`, `aether/fire_rain`. Without them Godot still opens, but mobs/bosses,
 audio and several VFX are missing.
 
@@ -68,5 +69,6 @@ state `asset-viewer-state.json` is git-ignored, so copy it from this rig if you 
 
 ## 4. Read next
 
-`WIRINGPASS.md` (state + file maps), `CODE_PASSES.md` (Pass 0–12 roadmap), `AGENTS.md` (rules),
-`PICKUP.md` (index), `docs/asset_bible/00_INDEX.md`.
+`README.md` (doc map), `AGENTS.md` (rules), `CONTINUE_NEXT_PASS.md` (current state), `SERVER.md`
+(dedicated server). Older `WIRINGPASS.md`, `CODE_PASSES.md`, `PICKUP.md` and `docs/asset_bible/`
+are kept in `docs/archive/` as history only.

@@ -1,9 +1,19 @@
 # AGENTS.md — Iron Aether Swarm
 
 Two machines: Linux (`~/Documents/Aether-Game`, everything on PATH, current work) and Windows (`C:\Users\Josef\Documents\Aether-Game`).
-Paths below are written the Windows way; on Linux read `/` for `\`. State of play: `log.md`; choices: `decision.md`; server: `SERVER.md`.
+Paths below are written the Windows way; on Linux read `/` for `\`.
 
-Godot **4.8-stable** (Forward+, Jolt Physics 5.6.0, strictly typed GDScript) stylized superhero open-world survival game — Iron Man archetype hero + JARVIS companion, 1–5P co-op, 4 biomes, Ashen Colossus boss. GitHub `16JoeTheCoder/Aether-Game`, branch `main`. Built from the pack in `iron_aether_swarm_pack\`.
+Godot **4.8-stable** (Forward+, Jolt Physics 5.6.0, strictly typed GDScript) stylized superhero open-world survival game — Iron Man archetype hero + JARVIS companion, 1–5P co-op, 4 biomes, Ashen Colossus boss. GitHub `16JoeTheCoder/Aether-Game`. Built from the pack in `iron_aether_swarm_pack\`.
+
+## Start here — current docs
+
+`README.md` is the doc map. For the active pass read `CONTINUE_NEXT_PASS.md`, `NEXT_PASS_PROMPT.md` +
+`NEXT_PASS_REVISION.md` (revision wins), `COOKED_ARMOR_DESIGN.md` (Stage 6d), and
+`assets/tools/generated-pipeline/waves/ASSET_BIBLE_AND_HANDOFF.md` + `waves/wave*/WIRING_MAP.md`.
+`PLAN.md` / `HANDOFF.md` / `log.md` / `decision.md` / `SERVER.md` carry evidence, summary, history,
+choices and deployment. **`docs/archive/` is history only — do not follow its instructions**;
+per-pair build logs under `assets/tools/asset-pipeline/pairs/` and `.../gate/` are historical evidence.
+State of play: `log.md`; choices: `decision.md`; server: `SERVER.md`.
 
 ## Layout
 
