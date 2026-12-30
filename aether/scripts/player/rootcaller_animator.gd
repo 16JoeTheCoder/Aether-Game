@@ -7,6 +7,8 @@ extends HeroRigAnimator
 var _palm_l: MeshInstance3D
 var _palm_r: MeshInstance3D
 var _pulse: float = 0.0
+const GEAR: String = "generated.hero_rootcaller.rootcaller_"
+var _glows: Array[Node3D] = []
 
 
 func _has_jets() -> bool:
@@ -37,6 +39,22 @@ func _ready() -> void:
 		else:
 			add_child(pauldron)
 			pauldron.position = Vector3(0.28 if side_key == "shoulder_l" else -0.28, 1.45, 0.0)
+		# Only the right shoulder has a generated piece; the moss stays on the left.
+		if side_key == "shoulder_l":
+			# The clavicle's axes put the block across her chest: sit it on the upper arm instead.
+			var skeleton: Skeleton3D = find_child("Skeleton3D", true, false) as Skeleton3D
+			if skeleton != null:
+				var arm: BoneAttachment3D = BoneAttachment3D.new()
+				arm.bone_name = "upperarm_l"
+				skeleton.add_child(arm)
+				pauldron.reparent(arm, false)
+				pauldron.position = Vector3(-0.02, 0.04, 0.0)
+				pauldron.scale = Vector3(0.55, 0.8, 0.6)
+			HeroGear.register(self, "pauldron_l", pauldron)
+		elif HeroGear.wear(self, GEAR + "root_pauldron", "upperarm_r", Vector3(-0.03, 0.03, 0.0), Vector3(0, 180, 0), "pauldron_r", false, 0.6) != null:
+			pauldron.visible = false
+		else:
+			HeroGear.register(self, "pauldron_r", pauldron)
 
 	# Emerald arcane palm cores
 	_palm_l = Fx.mesh(Fx.ball(0.065), emerald_mat)
@@ -75,6 +93,23 @@ func _ready() -> void:
 	else:
 		add_child(crest)
 		crest.position = Vector3(0.0, 1.72, 0.04)
+	_wear_gear(crest)
+
+
+func _wear_gear(crest: Node3D) -> void:
+	var left: Node3D = HeroGear.wear(self, GEAR + "gauntlet_l", "hand_l", Vector3(0.0, 0.06, 0.0), Vector3.ZERO, "gauntlet_l", true, 0.55)
+	var right: Node3D = HeroGear.wear(self, GEAR + "gauntlet_r", "hand_r", Vector3(0.0, 0.06, 0.0), Vector3.ZERO, "gauntlet_r", true, 0.55)
+	_palm_l.visible = left == null
+	_palm_r.visible = right == null
+	var belt: Node3D = HeroGear.wear(self, GEAR + "seed_pod_belt", "pelvis", Vector3.ZERO, Vector3.ZERO, "belt", false, 0.68)
+	for piece: Node3D in [left, right, belt]:
+		var glow: Node3D = HeroGear.part(piece, "emissive_slot")
+		if glow != null:
+			_glows.append(glow)
+	if HeroGear.wear(self, GEAR + "thorn_crown", "Head", Vector3(0.0, 0.17, 0.0), Vector3.ZERO, "helmet", false, 0.75) != null:
+		crest.visible = false
+	HeroGear.wear(self, GEAR + "stone_bracer", "lowerarm_l", Vector3(0.0, 0.16, 0.0), Vector3(0, 180, 0), "", true, 0.65)
+	HeroGear.wear(self, GEAR + "back_roots", "spine_03", Vector3(0.0, 0.05, -0.14), Vector3.ZERO, "back", false, 0.6)
 
 
 func update_pose(state: int, velocity: Vector3, yaw: float, on_floor: bool, max_bank: float, delta: float) -> void:
@@ -85,3 +120,5 @@ func update_pose(state: int, velocity: Vector3, yaw: float, on_floor: bool, max_
 		_palm_l.scale = Vector3.ONE * s
 	if _palm_r != null:
 		_palm_r.scale = Vector3.ONE * s
+	for glow: Node3D in _glows:
+		glow.scale = Vector3.ONE * s

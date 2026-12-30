@@ -1,0 +1,34 @@
+{
+ "_note": "Villagers. build_villagers.mjs reads rig/parts/hat/tool (rebuild after a change); the game reads body/work/day.",
+ "bodies": {
+  "elf_male": "res://assets/packs/mobs/elf_male.glb",
+  "elf_female": "res://assets/packs/mobs/elf_female.glb",
+  "orc_male": "res://assets/packs/mobs/orc_male.glb",
+  "orc_female": "res://assets/packs/mobs/orc_female.glb",
+  "human_male": "res://assets/packs/hero_base/Superhero_Male_FullBody.gltf",
+  "human_female": "res://assets/packs/folk/Superhero_Female_FullBody.gltf"
+ },
+ "days": {
+  "worker": [[0, "sleep"], [6, "wake"], [7, "work"], [12, "eat"], [13, "work"], [16, "carry"], [18, "sit"], [19.5, "talk"], [21, "sleep"]],
+  "early": [[0, "sleep"], [5, "wake"], [6, "work"], [11, "carry"], [12, "eat"], [13, "work"], [17, "wander"], [19, "sit"], [21, "sleep"]],
+  "watch": [[0, "sleep"], [5, "wake"], [6, "work"], [12, "eat"], [13, "wander"], [15, "work"], [20, "sit"], [21, "talk"], [23, "sleep"]],
+  "light": [[0, "sleep"], [7, "wake"], [8, "wander"], [9, "work"], [12, "eat"], [13, "talk"], [15, "work"], [18, "sit"], [19, "work"], [22, "sleep"]]
+ },
+ "roles": {
+  "elf_warden":    {"body": "elf_male",     "day": "watch",  "work": "Idle_Shield", "stands": true,  "parts": [["Ranger_Body", "#7fa68a"], ["Ranger_Legs", "#d8cfae"], ["Ranger_Feet_Boots", "#7a5a38"], ["Ranger_Arms", "#c9d8c0"], ["Ranger_Acc_Pauldron", "#d9b454"]], "hat": ["circlet", "#e8c860"], "tool": "glaive"},
+  "elf_weaver":    {"body": "elf_female",   "day": "worker", "work": "Interact",    "parts": [["Peasant_Body", "#8fc4d8"], ["Peasant_Legs", "#efe6cf"], ["Peasant_Feet", "#8a6844"], ["Peasant_Arms", "#efe6cf"]], "hat": ["band", "#d16f9c"], "apron": "#e9d9a8", "tool": "cloth"},
+  "elf_gardener":  {"body": "elf_female",   "day": "early",  "work": "Farm_Watering", "parts": [["Peasant_Body", "#a9cf6a"], ["Peasant_Legs", "#8b6b46"], ["Peasant_Feet", "#6b4c30"], ["Peasant_Arms", "#f0e8c8"]], "hat": ["straw", "#e3c77a"], "apron": "#5f8a3e", "tool": "can"},
+  "elf_singer":    {"body": "elf_female",   "day": "light",  "work": "Dance",       "parts": [["Peasant_Body", "#c58ad6"], ["Peasant_Legs", "#f2e7f0"], ["Peasant_Feet", "#8a6844"], ["Peasant_Arms", "#f2e7f0"]], "hat": ["flowers", "#ff8fb0"], "tool": "lute"},
+  "elf_hunter":    {"body": "elf_male",     "day": "early",  "work": "Sword_Idle",  "stands": true,  "parts": [["Ranger_Body", "#a88d52"], ["Ranger_Legs", "#6f8a58"], ["Ranger_Feet_Boots", "#5c432c"], ["Ranger_Head_Hood", "#d0803c"], ["Ranger_Body_Belts", "#efe0b8"]], "tool": "bow"},
+  "orc_smith":     {"body": "orc_male",     "day": "worker", "work": "TreeChopping", "parts": [["Peasant_Legs", "#7c6a50"], ["Peasant_Feet", "#4a3624"], ["Ranger_Arms_Bracer", "#b07a3c"]], "hat": ["band", "#d84a30"], "apron": "#9a5a2c", "tool": "hammer"},
+  "orc_hunter":    {"body": "orc_female",   "day": "early",  "work": "Sword_Idle",  "stands": true,  "parts": [["Ranger_Body", "#c08a4a"], ["Ranger_Legs", "#8a4c34"], ["Ranger_Feet_Boots", "#5a3c28"], ["Ranger_Acc_Pauldrons", "#e8dcc0"]], "hat": ["feathers", "#e8dcc0"], "tool": "spear"},
+  "orc_drummer":   {"body": "orc_male",     "day": "light",  "work": "Punch_Jab",   "parts": [["Peasant_Body", "#d8573a"], ["Peasant_Legs", "#e0b45a"], ["Peasant_Feet", "#5a3c28"]], "hat": ["feathers", "#f2c040"], "tool": "drum"},
+  "orc_cook":      {"body": "orc_female",   "day": "early",  "work": "Interact",    "parts": [["Peasant_Body", "#e0a33e"], ["Peasant_Legs", "#9a3c30"], ["Peasant_Feet", "#5a3c28"], ["Peasant_Arms", "#e0a33e"]], "hat": ["scarf", "#f4ead2"], "apron": "#f4ead2", "tool": "ladle"},
+  "orc_guard":     {"body": "orc_male",     "day": "watch",  "work": "Idle_Shield", "stands": true,  "parts": [["Ranger_Body", "#b8452f"], ["Ranger_Legs", "#d0a44c"], ["Ranger_Feet_Boots", "#4a3624"], ["Ranger_Arms_Bracer", "#c9c2b0"], ["Ranger_Acc_Pauldron", "#e8dcc0"]], "hat": ["horns", "#e8dcc0"], "tool": "axe_shield"},
+  "human_farmer":  {"body": "human_male",   "day": "early",  "work": "Farm_Harvest", "parts": [["Peasant_Body", "#d9c58e"], ["Peasant_Legs", "#6d7f9e"], ["Peasant_Feet", "#5a4028"], ["Peasant_Arms", "#d9c58e"]], "hair": ["Hair_SimpleParted", "#8a5a2c"], "hat": ["straw", "#e6c45c"], "tool": "hoe"},
+  "human_smith":   {"body": "human_male",   "day": "worker", "work": "Fixing_Kneeling", "parts": [["Peasant_Body", "#7f8794"], ["Peasant_Legs", "#54433a"], ["Peasant_Feet", "#3c2c20"], ["Peasant_Arms", "#7f8794"]], "hair": ["Hair_Beard", "#3a2a20"], "apron": "#6e4526", "tool": "hammer"},
+  "human_merchant":{"body": "human_female", "day": "worker", "work": "Idle_Talking", "parts": [["Peasant_Body", "#3f6fb8"], ["Peasant_Legs", "#b8862c"], ["Peasant_Feet", "#5a3c28"], ["Peasant_Arms", "#e8e0cc"]], "hair": ["Hair_Buns", "#b0542a"], "hat": ["brim", "#8a2f4a"], "tool": "satchel"},
+  "human_guard":   {"body": "human_male",   "day": "watch",  "work": "Idle_Shield", "stands": true,  "parts": [["Ranger_Body", "#4868a8"], ["Ranger_Legs", "#77746c"], ["Ranger_Feet_Boots", "#3c2c20"], ["Ranger_Arms", "#8a909c"], ["Ranger_Acc_Pauldron", "#b8bcc4"]], "hat": ["helm", "#aeb2ba"], "tool": "spear_shield"},
+  "human_baker":   {"body": "human_female", "day": "early",  "work": "Interact",    "parts": [["Peasant_Body", "#d9775a"], ["Peasant_Legs", "#e8dcc0"], ["Peasant_Feet", "#5a3c28"], ["Peasant_Arms", "#e8dcc0"]], "hair": ["Hair_Buns", "#d8a850"], "hat": ["toque", "#f8f4ea"], "apron": "#f8f4ea", "tool": "loaf"}
+ }
+}

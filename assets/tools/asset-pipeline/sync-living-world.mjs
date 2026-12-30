@@ -19,10 +19,14 @@ const sections = [
   [`${bestiary}/Textures`, "mobs/variants", ["Imp", "Puglin"].flatMap((n) => [2, 3].map((i) => `T_${n}_BaseColor_${i}.png`))],
   [`${races}/Textures/Variations`, "mobs/variants", ["Elf_Female", "Elf_Male", "Orc_Female", "Orc_Male"].flatMap((n) => [2, 3].map((i) => `T_${n}_BaseColor_${i}.png`))],
   [bestiary, "mobs/variants", ["License_Standard.txt"]],
+  // The human women of the villages (QAL).
+  ["3D Models/Universal Base Characters/Base Characters/Godot - UE", "folk", ["gltf", "bin"].map((e) => `Superhero_Female_FullBody.${e}`).concat(["T_Hair_2_Normal", "T_Hair_2_BaseColor", ["T_Eye_Normal", "T_Eye_Normal_png"], "T_Eye_Brown", "T_Superhero_Female_Normal", "T_Superhero_Female_Dark_BaseColor", "T_Superhero_Female_Roughness"].map((n) => (Array.isArray(n) ? n.map((x) => `${x}.png`) : `${n}.png`)))],
+  ["3D Models/Universal Base Characters", "folk", ["License_Standard.txt"]],
 ];
 
 for (const [from, to, files] of sections) {
   mkdirSync(join(packs, to), { recursive: true });
-  for (const file of files) copyFileSync(join(source, from, file), join(packs, to, file));
+  // An entry is a file name, or [name in the download, name the model file asks for].
+  for (const file of files) copyFileSync(join(source, from, [file].flat()[0]), join(packs, to, [file].flat().at(-1)));
   console.log(`${files.length} -> packs/${to}`);
 }

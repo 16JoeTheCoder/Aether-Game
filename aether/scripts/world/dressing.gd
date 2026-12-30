@@ -1,65 +1,22 @@
 class_name Dressing
 extends RefCounted
 
-## Ambient dressing from the generated Open World prop library (aether/data/generated_assets.json).
+## Ambient dressing from the generated Open World props and the CC0 pack pieces; pools live in data/dressing.json.
 ## Deterministic from the island seed: every peer builds the same props, with no save or network state of its own.
+## A dedicated server builds only the solid bodies, so collision is the same everywhere.
 
 const DATA_PATH: String = "res://data/generated_assets.json"
+const POOLS_PATH: String = "res://data/dressing.json"
 const SITE_ASSETS_PATH: String = "res://data/site_assets.json"
 const LOD_REACH_M: float = 44.0
 const FAR_REACH_M: float = 290.0
-const OUTDOOR_FOLDERS: Array[String] = ["world_slots", "yard_street", "small_creatures", "village_life", "nursery", "story_props"]
-## Analog-world or water-only pieces: skipped as land dressing.
-const NOT_LAND: Array[String] = ["tram_car", "wind_turbine_relic", "rowboat", "raft_moored", "jetty_ladder", "fish_trap", "water_lily_lantern", "sluice_gate"]
-
-const COMMON: Array[String] = ["bench", "campfire_ring", "milestone", "signpost", "woodpile", "water_trough", "hay_stack", "heather_bale", "street_lamp", "ribbon_pole", "prayer_flag_line", "flower_arch", "giant_mushroom", "crystal_spire", "wind_chime", "moon_bench", "scarecrow", "beehive"]
-const FARM_PROPS: Array[String] = ["crop_beans", "crop_cabbage", "crop_squash", "crop_wheat", "sheaf_row", "plough", "wheelbarrow", "hay_cart", "hay_stack", "scarecrow", "beehive", "chicken_coop", "water_trough", "rain_barrel", "compost_heap", "chopping_block", "orchard_ladder", "fruit_crates", "flower_cart", "cold_frame", "rabbit_hutch", "dog_kennel", "washing_stones", "picnic_blanket", "pumpkin_patch"]
-const MARKET_PROPS: Array[String] = ["awning_stall", "trade_tent", "bench", "street_lamp", "string_lanterns", "signpost", "fruit_crates", "flower_cart", "wheelbarrow", "loom", "dye_vat", "wool_rack", "herb_rack", "woodpile", "water_trough", "street_game_table", "bottle_tree", "moss_lamp", "census_noticeboard", "kite_string"]
-
-const THEME_POOLS: Dictionary = {
-	"home_village": ["awning_stall", "trade_tent", "bench", "campfire_ring", "street_lamp", "string_lanterns", "signpost", "woodpile", "water_trough", "hay_stack", "hay_cart", "heather_bale", "tool_rack", "pumpkin_patch", "chicken_coop", "beehive", "herb_rack", "picnic_blanket", "ribbon_pole", "moon_bench", "scarecrow", "flower_arch", "census_noticeboard", "midwife_satchel", "rocking_bassinet", "triplet_basket", "wooden_crib", "moss_lamp", "crop_beans", "crop_wheat", "wheelbarrow", "chopping_block", "rain_barrel", "fruit_crates", "crystal_spire", "giant_mushroom"],
-	"village": ["awning_stall", "trade_tent", "bench", "campfire_ring", "street_lamp", "string_lanterns", "signpost", "woodpile", "water_trough", "tool_rack", "pumpkin_patch", "beehive", "moon_bench", "scarecrow", "moss_lamp", "chopping_block", "wheelbarrow"],
-	"farmstead": FARM_PROPS + ["street_lamp", "signpost", "woodpile", "tool_rack", "bench"],
-	"mining_camp": ["campfire_ring", "bench", "woodpile", "tool_rack", "stone_crane", "stone_sled", "cargo_crane", "signpost", "milestone", "water_trough", "street_lamp", "crystal_spire", "bottle_tree", "loom", "hazard"],
-	"sanctuary": ["flower_arch", "moon_bench", "prayer_flag_line", "string_lanterns", "wind_chime", "chime_arch", "temple_altar", "hearth_shrine_marker", "crystal_spire", "giant_mushroom", "heather_bale", "herb_rack", "milestone", "campfire_ring", "painted_stones", "beehive", "bottle_tree"],
-	"market_town": MARKET_PROPS + ["awning_stall", "trade_tent", "bench", "signpost", "woodpile", "moss_lamp"],
-	"border_fort": ["campfire_ring", "bench", "woodpile", "tool_rack", "water_trough", "signpost", "milestone", "street_lamp", "ribbon_pole", "stone_sled", "scarecrow", "heather_bale", "hay_stack", "wind_chime"],
-	"outpost": ["campfire_ring", "bench", "woodpile", "tool_rack", "water_trough", "signpost", "milestone", "street_lamp", "ribbon_pole", "stone_sled"],
-	"lair": ["crystal_spire", "giant_mushroom", "milestone", "signpost", "campfire_ring", "ribbon_pole", "prayer_flag_line", "wind_chime", "painted_stones", "crystal_spire", "campfire_ring"],
-	"elf_grove": ["flower_arch", "moon_bench", "wind_chime", "chime_arch", "prayer_flag_line", "giant_mushroom", "crystal_spire", "heather_bale", "herb_rack", "beehive", "bird_table", "bottle_tree", "campfire_ring", "milestone"],
-	"orc_hold": ["campfire_ring", "bench", "woodpile", "tool_rack", "stone_crane", "stone_sled", "cargo_crane", "water_trough", "hay_stack", "scarecrow", "signpost", "bottle_tree", "street_lamp", "ribbon_pole"],
-	"human_haven": ["awning_stall", "trade_tent", "bench", "campfire_ring", "street_lamp", "string_lanterns", "signpost", "woodpile", "water_trough", "hay_stack", "tool_rack", "pumpkin_patch", "chicken_coop", "beehive", "herb_rack", "picnic_blanket", "ribbon_pole", "moon_bench", "flower_arch", "moss_lamp", "wheelbarrow", "chopping_block", "census_noticeboard", "midwife_satchel", "rocking_bassinet", "triplet_basket", "wooden_crib"],
-}
-
-const SITE_CRITTERS: Dictionary = {
-	"home_village": ["hen", "rooster", "cat_sitting", "cat_asleep", "songbird", "ducklings", "butterfly", "bee"],
-	"farmstead": ["hen", "rooster", "cat_asleep", "ducklings", "frog", "bee"],
-	"market_town": ["cat_sitting", "songbird", "butterfly", "hen"],
-	"sanctuary": ["songbird", "butterfly", "frog", "cat_sitting"],
-	"outpost": ["cat_sitting", "songbird", "butterfly"],
-	"lair": ["cat_asleep", "frog", "bee"],
-	"elf_grove": ["songbird", "butterfly", "frog", "cat_asleep", "ducklings"],
-	"orc_hold": ["rooster", "hen", "cat_sitting"],
-	"human_haven": ["hen", "rooster", "cat_sitting", "songbird", "ducklings"],
-}
-
-## Scenic props for wilderness cells, by biome (1 sunlit, 2 basalt, 3 crystal, 4 ash).
-const REGION_POOLS: Array[Array] = [
-	["campfire_ring", "picnic_blanket", "flower_arch", "beehive", "pumpkin_patch", "scarecrow", "milestone", "signpost", "giant_mushroom", "moon_bench", "crystal_spire", "heather_bale", "herb_rack", "kite_string", "painted_stones", "hay_stack", "chicken_coop", "rain_barrel", "beehive", "small_fire"],
-	["campfire_ring", "milestone", "signpost", "stone_sled", "giant_mushroom", "crystal_spire", "painted_stones", "kite_string", "stone_crane", "cargo_crane", "bottle_tree", "wind_chime", "flower_arch", "heather_bale", "rabbit_hutch", "frog"],
-	["crystal_spire", "giant_mushroom", "moon_bench", "wind_chime", "prayer_flag_line", "flower_arch", "milestone", "campfire_ring", "heather_bale", "chime_arch", "flywheel_breaker_intact", "harmonic_cable_anchor", "bottle_tree", "temple_altar"],
-	["crystal_spire", "milestone", "signpost", "prayer_flag_line", "campfire_ring", "hearth_shrine_marker", "harmonic_cable_anchor", "temple_altar", "chime_arch", "giant_mushroom", "stone_crane", "stone_sled", "wind_chime"],
-]
-const REGION_CRITTERS: Array[Array] = [
-	["bee", "butterfly", "songbird", "hen", "rooster", "frog", "cat_asleep"],
-	["frog", "butterfly", "bee", "songbird", "cat_sitting"],
-	["butterfly", "bee", "songbird", "frog", "cat_asleep"],
-	["bee", "frog", "butterfly"],
-]
+const SMALL_REACH_M: float = 120.0
+const LAIR_CLEAR_M: float = 8.0
 
 static var _loaded: bool = false
 static var _by_id: Dictionary = {}
 static var _site_assets: Dictionary = {}
+static var _pools: Dictionary = {}
 
 
 static func _load() -> void:
@@ -67,16 +24,22 @@ static func _load() -> void:
 		return
 	_loaded = true
 	_by_id.clear()
-	if FileAccess.file_exists(DATA_PATH):
-		var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(DATA_PATH))
-		if parsed is Dictionary:
-			for entry: Variant in (parsed as Dictionary).get("assets", []):
-				if entry is Dictionary:
-					_by_id[str((entry as Dictionary).get("id", ""))] = entry
-	if FileAccess.file_exists(SITE_ASSETS_PATH):
-		var parsed_assets: Variant = JSON.parse_string(FileAccess.get_file_as_string(SITE_ASSETS_PATH))
-		if parsed_assets is Dictionary:
-			_site_assets = (parsed_assets as Dictionary).get("assets", {}) as Dictionary
+	for entry: Variant in _read(DATA_PATH).get("assets", []):
+		if entry is Dictionary:
+			_by_id[str((entry as Dictionary).get("id", ""))] = entry
+	_site_assets = _read(SITE_ASSETS_PATH).get("assets", {}) as Dictionary
+	_pools = _read(POOLS_PATH)
+
+
+static func _read(path: String) -> Dictionary:
+	if not FileAccess.file_exists(path):
+		return {}
+	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
+	return parsed as Dictionary if parsed is Dictionary else {}
+
+
+static func _pool(group: String, key: String) -> Array:
+	return (_pools.get(group, {}) as Dictionary).get(key, []) as Array
 
 
 static func has(id: String) -> bool:
@@ -84,31 +47,81 @@ static func has(id: String) -> bool:
 	return _eligible(id)
 
 
+static func _is_pack(id: String) -> bool:
+	return (_pools.get("pack", {}) as Dictionary).has(id)
+
+
 static func _eligible(id: String) -> bool:
-	if id == "small_fire" or id == "hazard" or NOT_LAND.has(id):
-		return false
-	if not _by_id.has(id):
+	if _is_pack(id):
+		return true
+	if (_pools.get("not_land", []) as Array).has(id) or not _by_id.has(id):
 		return false
 	var entry: Dictionary = _by_id[id] as Dictionary
-	if not OUTDOOR_FOLDERS.has(str(entry.get("folder", ""))):
+	if not (_pools.get("folders", []) as Array).has(str(entry.get("folder", ""))):
 		return false
 	return str(entry.get("place", "floor")) == "floor"
 
 
-## Build one prop: LOD0 near, LOD1 far, shared Aether look, and an optional simple collision box.
+static func _entry(id: String) -> Dictionary:
+	return (_pools["pack"] as Dictionary)[id] as Dictionary if _is_pack(id) else _by_id[id] as Dictionary
+
+
+static func _size(id: String) -> Vector3:
+	var entry: Dictionary = _entry(id)
+	var s: Array = entry.get("size" if _is_pack(id) else "size_m", [1.0, 1.0, 1.0])
+	return Vector3(float(s[0]), float(s[1]), float(s[2]))
+
+
+## Footprint radius used for spacing.
+static func _radius_of(id: String) -> float:
+	var s: Vector3 = _size(id)
+	return maxf(s.x, s.z) * 0.5
+
+
+## Build one prop with an optional simple collision box. Null when there is nothing to build here
+## (unknown id, missing file, or a purely visual prop on a dedicated server).
 static func make_prop(id: String, with_collision: bool = true) -> Node3D:
 	_load()
 	if not _eligible(id):
 		return null
-	var entry: Dictionary = _by_id[id] as Dictionary
-	var lod0: String = str(entry.get("lod0", ""))
-	if lod0.is_empty() or not ResourceLoader.exists(lod0):
+	var entry: Dictionary = _entry(id)
+	var size: Vector3 = _size(id)
+	var solid: bool = with_collision and bool(entry.get("solid", false)) and maxf(size.x, maxf(size.y, size.z)) > 0.55
+	var dedicated: bool = NetManager.is_dedicated()
+	if dedicated and not solid:
 		return null
-	var size_m: Array = entry.get("size_m", [1.0, 1.0, 1.0])
-	var size: Vector3 = Vector3(float(size_m[0]), float(size_m[1]), float(size_m[2]))
 	var root: Node3D = Node3D.new()
 	root.name = id
 	root.set_meta("generated_prop", id)
+	if not dedicated and not _add_art(root, id, entry, size):
+		root.free()
+		return null
+	if solid:
+		var body: StaticBody3D = StaticBody3D.new()
+		body.name = "Body"
+		body.collision_layer = 2
+		body.collision_mask = 0
+		body.add_child(Fx.box_collider(Vector3(maxf(size.x, 0.35) * 0.82, maxf(size.y, 0.35) * 0.88, maxf(size.z, 0.35) * 0.82), Vector3(0.0, size.y * 0.44, 0.0)))
+		root.add_child(body)
+	return root
+
+
+static func _add_art(root: Node3D, id: String, entry: Dictionary, size: Vector3) -> bool:
+	if _is_pack(id):
+		var path: String = str(entry.get("path", ""))
+		if not ResourceLoader.exists(path):
+			return false
+		var piece: Node3D = Identity.model(path, size, Color.WHITE)
+		piece.scale = Vector3.ONE * float(entry.get("scale", 1.0))
+		root.add_child(piece)
+		var big: float = maxf(size.x, maxf(size.y, size.z))
+		_set_lod_range(piece, 0.0, FAR_REACH_M if big > 2.5 else SMALL_REACH_M)
+		if big < 0.8:
+			_set_shadows(piece, GeometryInstance3D.SHADOW_CASTING_SETTING_OFF)
+		return true
+	var lod0: String = str(entry.get("lod0", ""))
+	if lod0.is_empty() or not ResourceLoader.exists(lod0):
+		return false
 	var near: Node3D = Identity.model(lod0, size, Color.WHITE)
 	near.name = "LOD0"
 	root.add_child(near)
@@ -120,15 +133,7 @@ static func make_prop(id: String, with_collision: bool = true) -> Node3D:
 		root.add_child(far)
 		_set_lod_range(far, LOD_REACH_M, FAR_REACH_M)
 		_set_shadows(far, GeometryInstance3D.SHADOW_CASTING_SETTING_OFF)
-	if with_collision and bool(entry.get("solid", false)) and maxf(size.x, maxf(size.y, size.z)) > 0.55:
-		var body: StaticBody3D = StaticBody3D.new()
-		body.name = "Body"
-		body.collision_layer = 2
-		body.collision_mask = 0
-		body.add_child(Fx.box_collider(Vector3(maxf(size.x, 0.35) * 0.82, maxf(size.y, 0.35) * 0.88, maxf(size.z, 0.35) * 0.82), Vector3(0.0, size.y * 0.44, 0.0)))
-		root.add_child(body)
-	return root
-
+	return true
 
 static func _set_lod_range(root: Node3D, begin: float, end: float) -> void:
 	for found: Node in root.find_children("*", "GeometryInstance3D", true, false) + ([root] if root is GeometryInstance3D else []):
@@ -142,11 +147,6 @@ static func _set_lod_range(root: Node3D, begin: float, end: float) -> void:
 static func _set_shadows(root: Node3D, mode: GeometryInstance3D.ShadowCastingSetting) -> void:
 	for found: Node in root.find_children("*", "GeometryInstance3D", true, false):
 		(found as GeometryInstance3D).cast_shadow = mode
-
-
-static func _size_of(id: String, entry: Dictionary) -> float:
-	var s: Array = entry.get("size_m", [1.0, 1.0, 1.0])
-	return maxf(float(s[0]), float(s[2])) * 0.5
 
 
 static func _blocked_for_layout(layout: Array) -> Array[Vector3]:
@@ -165,22 +165,59 @@ static func _blocked_for_layout(layout: Array) -> Array[Vector3]:
 	return out
 
 
-## Places ambient props around one village, settlement, outpost or lair. Returns how many were added.
-## `layout` is the layout's pieces array; `ground(x, z)` returns the terrain height in local root space.
+## Puts `id` on the ground at local (x, z) under `root`. The node may be absent on a server; the slot is still taken.
+static func _stand(root: Node3D, id: String, at: Vector2, yaw: float, node_name: String, ground: Callable, with_collision: bool = true) -> void:
+	var world_at: Vector3 = root.to_global(Vector3(at.x, 0.0, at.y))
+	var gy: float = float(ground.call(world_at))
+	var prop: Node3D = make_prop(id, with_collision)
+	if prop == null:
+		return
+	prop.position = Vector3(at.x, gy - root.global_position.y, at.y)
+	prop.rotation.y = yaw
+	prop.name = node_name
+	root.add_child(prop)
+
+
+static func _clear(at: Vector2, radius: float, taken: Array[Vector3]) -> bool:
+	for other: Vector3 in taken:
+		if at.distance_to(Vector2(other.x, other.y)) < radius + other.z:
+			return false
+	return true
+
+
+## Places ambient props around one village, settlement, outpost, lair or airfield. Returns how many were placed.
+## `layout` is the layout's pieces array; `ground(world)` returns the terrain height at a world point.
 static func dress_site(root: Node3D, theme_or_kind: String, layout: Array, radius: float, seed: int, ground: Callable) -> int:
 	_load()
 	if root == null or radius <= 0.0:
 		return 0
-	var key: String = theme_or_kind
-	if not THEME_POOLS.has(key):
-		key = "market_town"
-	var pool: Array = THEME_POOLS[key] as Array
-	var blocked: Array[Vector3] = _blocked_for_layout(layout)
+	var key: String = theme_or_kind if not _pool("site", theme_or_kind).is_empty() else "market_town"
+	var pool: Array = _pool("site", key)
+	if pool.is_empty():
+		return 0
+	var taken: Array[Vector3] = _blocked_for_layout(layout)   # x, z, radius
 	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 	rng.seed = hash([seed, key, "dressing"])
-	var target: int = int(clampf(radius * 0.48, 7.0, 20.0)) if not key in ["lair", "outpost"] else 5
-	var placed: Array[Vector3] = []   # x, z, radius
-	var count: int = 0
+	var target: int = int(clampf(radius * 0.48, 7.0, 20.0))
+	if key == "lair" or key == "outpost":
+		target = 5
+	elif key == "airfield":
+		target = 6
+	# One rare accent (toy, breakable, big arch) comes first, on some sites only.
+	var queue: Array[String] = []
+	var accents: Array = _pool("accents", key)
+	if not accents.is_empty() and rng.randf() < float(_pools.get("accent_chance", 0.0)):
+		queue.append(str(accents[rng.randi() % accents.size()]))
+	# A people's own things are never left to chance.
+	var own: Array = _pool("people", key)
+	if not own.is_empty():
+		var first: int = rng.randi() % own.size()
+		for i: int in 3:
+			queue.append(str(own[(first + i) % own.size()]))
+	if key == "airfield":
+		for id: Variant in pool:
+			queue.append(str(id))
+	var placed: Array[Vector2] = []
 	var attempts: int = 0
 	while placed.size() < target and attempts < target * 18:
 		attempts += 1
@@ -190,95 +227,102 @@ static func dress_site(root: Node3D, theme_or_kind: String, layout: Array, radiu
 			dist = lerpf(radius * 0.5, radius - 1.5, rng.randf())
 		if dist < 3.0:
 			continue
-		var lx: float = cos(angle) * dist
-		var lz: float = sin(angle) * dist
-		var id: String = str(pool[rng.randi() % pool.size()])
+		var id: String = queue[0] if not queue.is_empty() else str(pool[rng.randi() % pool.size()])
 		if not _eligible(id):
+			queue.erase(id)
 			continue
-		var entry: Dictionary = _by_id[id] as Dictionary
-		var pr: float = _size_of(id, entry) + 0.45
-		var ok: bool = true
-		for other: Vector3 in blocked:
-			if Vector2(lx - other.x, lz - other.y).length() < pr + other.z:
-				ok = false
-				break
-		if not ok:
+		var at: Vector2 = Vector2.from_angle(angle) * dist
+		var pr: float = _radius_of(id) + 0.45
+		if not _clear(at, pr, taken):
 			continue
-		for other: Vector3 in placed:
-			if Vector2(lx - other.x, lz - other.y).length() < pr + other.z:
-				ok = false
-				break
-		if not ok:
-			continue
-		var prop: Node3D = make_prop(id, true)
-		if prop == null:
-			continue
-		var world_at: Vector3 = root.to_global(Vector3(lx, 0.0, lz))
-		var gy: float = float(ground.call(world_at))
-		prop.position = Vector3(lx, gy - root.global_position.y, lz)
-		prop.rotation.y = rng.randf() * TAU
-		prop.name = "dress_%s_%d" % [id, count]
-		root.add_child(prop)
-		placed.append(Vector3(lx, lz, pr))
-		count += 1
+		queue.erase(id)
+		_stand(root, id, at, rng.randf() * TAU, "dress_%s_%d" % [id, placed.size()], ground)
+		taken.append(Vector3(at.x, at.y, pr))
+		placed.append(at)
+	var count: int = placed.size()
 	# A little life: a couple of tiny critters near the placed props.
-	var critter_pool: Array = SITE_CRITTERS.get(key, []) as Array
-	if not critter_pool.is_empty() and not placed.is_empty():
+	var critters: Array = _pool("site_critters", key)
+	if not critters.is_empty() and not placed.is_empty():
 		for i: int in 2:
-			var id: String = str(critter_pool[rng.randi() % critter_pool.size()])
-			var anchor: Vector3 = placed[rng.randi() % placed.size()]
-			var at: Vector3 = Vector3(anchor.x + rng.randf_range(-1.6, 1.6), 0.0, anchor.y + rng.randf_range(-1.6, 1.6))
-			var critter: Node3D = make_prop(id, false)
-			if critter == null:
+			var id: String = str(critters[rng.randi() % critters.size()])
+			var at: Vector2 = placed[rng.randi() % placed.size()] + Vector2(rng.randf_range(-1.6, 1.6), rng.randf_range(-1.6, 1.6))
+			var yaw: float = rng.randf() * TAU
+			if not _eligible(id):
 				continue
-			var world_at: Vector3 = root.to_global(at)
-			var gy: float = float(ground.call(world_at))
-			critter.position = Vector3(at.x, gy - root.global_position.y, at.z)
-			critter.rotation.y = rng.randf() * TAU
-			critter.name = "critter_%s_%d" % [id, count]
-			root.add_child(critter)
+			_stand(root, id, at, yaw, "critter_%s_%d" % [id, count], ground, false)
 			count += 1
 	return count
 
 
-## Scatters a handful of scenic props per biome through `spot(biome, index, clearance)`.
+## A boss's own things around its lair: one big piece at the front (+z), a ring of others and its trophy.
+static func dress_lair(boss_id: StringName, root: Node3D, radius: float, seed: int, ground: Callable) -> int:
+	_load()
+	var spec: Dictionary = (_pools.get("lairs", {}) as Dictionary).get(String(boss_id), {}) as Dictionary
+	if root == null or radius <= 0.0 or spec.is_empty():
+		return 0
+	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
+	rng.seed = hash([seed, String(boss_id), "lair"])
+	var taken: Array[Vector3] = []
+	var count: int = 0
+	var front: String = str(spec.get("front", ""))
+	if _eligible(front):
+		var at: Vector2 = Vector2(0.0, maxf(radius * 0.92, LAIR_CLEAR_M))
+		_stand(root, front, at, 0.0, "lair_dress_%s_%d" % [boss_id, count], ground)
+		taken.append(Vector3(at.x, at.y, _radius_of(front)))
+		count += 1
+	var ring: Array = (spec.get("ring", []) as Array).duplicate()
+	ring.append(spec.get("trophy", ""))
+	for i: int in ring.size():
+		var id: String = str(ring[i])
+		if not _eligible(id):
+			continue
+		# Even slots round the circle so the pieces never bunch up; a few tries to find room.
+		for attempt: int in 12:
+			var angle: float = PI * 0.5 + TAU * (float(i) + 1.0) / (float(ring.size()) + 1.0) + rng.randf_range(-0.2, 0.2)
+			var dist: float = rng.randf_range(maxf(LAIR_CLEAR_M, radius * 0.45), maxf(LAIR_CLEAR_M, radius * 0.85))
+			var at: Vector2 = Vector2.from_angle(angle) * dist
+			if attempt < 11 and not _clear(at, _radius_of(id), taken):
+				continue
+			# Face the middle.
+			_stand(root, id, at, atan2(-at.x, -at.y), "lair_dress_%s_%d" % [boss_id, count], ground)
+			taken.append(Vector3(at.x, at.y, _radius_of(id)))
+			count += 1
+			break
+	return count
+
+
+## Scatters scenic props, a few oversized plants and small critters per biome through `spot(biome, index, clearance)`.
 static func dress_region(parent: Node3D, biome: int, seed: int, spot: Callable) -> int:
 	_load()
 	if parent == null or biome < 1 or biome > 4:
 		return 0
 	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 	rng.seed = hash([seed, biome, "region_dressing"])
-	var pool: Array = REGION_POOLS[biome - 1] as Array
-	var critters: Array = REGION_CRITTERS[biome - 1] as Array
 	var count: int = 0
-	for i: int in 8:
-		var id: String = str(pool[rng.randi() % pool.size()])
-		if not _eligible(id):
-			continue
-		var at: Vector3 = spot.call(biome, 7000 + biome * 100 + i, 2.5)
-		if at == Vector3.INF:
-			continue
-		var prop: Node3D = make_prop(id, false)
-		if prop == null:
-			continue
-		prop.position = at
-		prop.rotation.y = rng.randf() * TAU
-		prop.name = "region_%s_%d" % [id, i]
-		parent.add_child(prop)
-		count += 1
-	for i: int in 3:
-		var id: String = str(critters[rng.randi() % critters.size()])
-		if not _eligible(id):
-			continue
-		var at: Vector3 = spot.call(biome, 7500 + biome * 100 + i, 1.0)
-		if at == Vector3.INF:
-			continue
-		var critter: Node3D = make_prop(id, false)
-		if critter == null:
-			continue
-		critter.position = at
-		critter.rotation.y = rng.randf() * TAU
-		critter.name = "region_critter_%s_%d" % [id, i]
-		parent.add_child(critter)
-		count += 1
+	# [pool, picks, salt, clearance, name prefix]
+	var passes: Array[Array] = [
+		["region", 12, 7000, 2.5, "region"],
+		["region_giants", int(_pools.get("giants_per_biome", 2)), 7200, 4.0, "region_giant"],
+		["region_critters", 3, 7500, 1.0, "region_critter"],
+	]
+	for spec: Array in passes:
+		var pool: Array = (_pools.get(spec[0], [[], [], [], []]) as Array)[biome - 1] as Array
+		for i: int in int(spec[1]):
+			if pool.is_empty():
+				break
+			var id: String = str(pool[rng.randi() % pool.size()])
+			var yaw: float = rng.randf() * TAU
+			if not _eligible(id):
+				continue
+			var at: Vector3 = spot.call(biome, int(spec[2]) + biome * 100 + i, float(spec[3]))
+			if at == Vector3.INF:
+				continue
+			var prop: Node3D = make_prop(id, false)
+			if prop == null:
+				continue
+			prop.position = at
+			prop.rotation.y = yaw
+			prop.name = "%s_%s_%d" % [spec[4], id, i]
+			parent.add_child(prop)
+			count += 1
 	return count

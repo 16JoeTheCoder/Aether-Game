@@ -14,9 +14,11 @@ const PLANTED: Array[String] = ["idle_grounded", "idle_var_a", "idle_var_b"]
 
 var _staff: Node3D
 var _card_root: Node3D
-var _cards: Array[MeshInstance3D] = []
+var _cards: Array[Node3D] = []
 var _orbit: float = 0.0
 var _plant: float = 0.0
+const GEAR: String = "generated.hero_hexhand.hexhand_"
+var _glows: Array[Node3D] = []
 
 
 func _has_jets() -> bool:
@@ -34,7 +36,12 @@ func _ready() -> void:
 	_staff.name = "ArcaneBoStaff"
 	var shaft: MeshInstance3D = Fx.mesh(Fx.tube(0.035, 1.85), shaft_mat)
 	_staff.add_child(shaft)
-	for end_y: float in [-0.94, 0.94]:
+	var head: Node3D = HeroGear.load_piece(GEAR + "staff_head")
+	if head != null:
+		head.position = Vector3(0.0, 0.86, 0.0)
+		_staff.add_child(head)
+		_add_glow(head)
+	for end_y: float in ([-0.94] if head != null else [-0.94, 0.94]):
 		var tip: MeshInstance3D = Fx.mesh(Fx.ball(0.068), tip_mat)
 		tip.position = Vector3(0.0, end_y, 0.0)
 		tip.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -60,11 +67,26 @@ func _ready() -> void:
 		add_child(_card_root)
 		_card_root.position = Vector3(0.0, 1.25, 0.0)
 	for i: int in 4:
-		var card: MeshInstance3D = Fx.mesh(Fx.box(Vector3(0.08, 0.13, 0.01)), tip_mat if i % 2 == 0 else card_gold)
+		var card: Node3D = HeroGear.load_piece(GEAR + "card")
+		if card == null:
+			var box: MeshInstance3D = Fx.mesh(Fx.box(Vector3(0.08, 0.13, 0.01)), tip_mat if i % 2 == 0 else card_gold)
+			box.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			card = box
 		card.name = "Card_%d" % i
-		card.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		_card_root.add_child(card)
 		_cards.append(card)
+
+	HeroGear.wear(self, GEAR + "card_fan", "hand_l", Vector3(0.0, 0.07, 0.0), Vector3.ZERO, "", true, 0.55)
+	_add_glow(HeroGear.wear(self, GEAR + "arcane_orb", "hand_l", Vector3(0.02, 0.12, 0.2), Vector3.ZERO, "", true, 0.8))
+	HeroGear.wear(self, GEAR + "half_cape", "spine_03", Vector3(0.0, 0.14, -0.14), Vector3.ZERO, "back", false, 0.82)
+	HeroGear.wear(self, GEAR + "collar", "neck_01", Vector3(0.0, 0.0, 0.0), Vector3.ZERO, "chest", false, 0.65)
+	HeroGear.wear(self, GEAR + "card_holster", "pelvis", Vector3.ZERO, Vector3.ZERO, "belt", false, 0.8)
+
+
+func _add_glow(piece: Node3D) -> void:
+	var glow: Node3D = HeroGear.part(piece, "emissive_slot")
+	if glow != null:
+		_glows.append(glow)
 
 
 func update_pose(state: int, velocity: Vector3, yaw: float, on_floor: bool, max_bank: float, delta: float) -> void:
@@ -73,9 +95,11 @@ func update_pose(state: int, velocity: Vector3, yaw: float, on_floor: bool, max_
 	_orbit += delta * (3.2 if PetrelHero.AIR_STATES.has(state) else 1.5)
 	for i: int in _cards.size():
 		var ang: float = _orbit + float(i) * (TAU / 4.0)
-		var card: MeshInstance3D = _cards[i]
+		var card: Node3D = _cards[i]
 		card.position = Vector3(cos(ang) * 0.42, sin(_orbit * 1.4 + float(i)) * 0.08, sin(ang) * 0.42)
 		card.rotation = Vector3(0.0, -ang + PI * 0.5, sin(_orbit * 2.0 + float(i)) * 0.18)
+	for glow: Node3D in _glows:
+		glow.scale = Vector3.ONE * (1.0 + 0.08 * sin(_orbit * 2.0))
 
 
 ## Between upright at rest and across the fist in a fight or on the move.
