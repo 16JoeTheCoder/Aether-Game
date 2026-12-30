@@ -56,6 +56,12 @@ var _hit_air_age: float = 0.0
 var _hit_immunity_until_ms: int = 0
 var _stagger_left: float = 0.0
 
+## Aboard a plane the place in the cabin counts, not the one in the world.
+var _ride: DwarfPlane
+var _place: Vector3 = Vector3.ZERO
+var _cabin_fall: float = 0.0
+var _off_ride_until_ms: int = 0
+var _sky_drop: bool = false
 var _camera: HeroCamera
 var _animator: HeroRigAnimator
 var _combat: HeroCombat
@@ -357,7 +363,7 @@ func _physics_process(delta: float) -> void:
 	if _frame % 6 == 0:
 		_scan_zones()
 	var can_act: bool = _can_act()
-	_combat.tick(delta, can_act and is_armored() and _state != GameTypes.MovementState.ICING_STALL)
+	_combat.tick(delta, can_act and is_armored() and not is_piloting() and _state != GameTypes.MovementState.ICING_STALL)
 	if can_act and _state == GameTypes.MovementState.ICING_STALL:
 		if Input.is_action_just_pressed("ability_e"):
 			_combat.start_slam()
@@ -365,15 +371,20 @@ func _physics_process(delta: float) -> void:
 			_combat.refresh()
 	if can_act and not is_building() and Input.is_action_just_pressed("interact_f"):
 		interact()
-	_update_state(delta, can_act)
-	_move(delta, can_act)
+	if get_ride() != null:
+		_ride_along(delta, can_act)
+	else:
+		_update_state(delta, can_act)
+		_move(delta, can_act)
+		_look_for_ride()
 	_track_launch(delta)
 	_update_wear(delta)
 	_tick_flight_dust(delta)
 	_update_debug_hitbox()
 	_animator.set_hit_phase(_hit_phase, _hit_dir)
 	_animator.update_pose(_state, velocity, _facing, is_on_floor(), deg_to_rad(_kit.max_roll_bank_deg), delta)
-	_camera.follow(_state, _animator.get_bank(), delta, velocity)
+	_camera.extra_length = 13.0 if is_piloting() else 0.0
+	_camera.follow(_state, _animator.get_bank(), delta, _ride.get_plane_velocity() if is_piloting() else velocity)
 	if _frame % 3 == 0:
 		GameEvents.hero_telemetry_updated.emit(_peer_id, _hp, _max_hp, _combat.energy, _combat.heat, velocity.length(), maxf(0.0, global_position.y - ground_point(global_position).y), _combat.suit_mode, _state)
 
@@ -614,7 +625,10 @@ func _move(delta: float, can_act: bool) -> void:
 	elif is_flying() or _face_aim_left > 0.0:
 		_facing = _camera.get_yaw() + MODEL_YAW_TO_AIM
 	var before: Vector3 = global_position
+	var fall: float = -velocity.y
 	move_and_slide()
+	if _sky_drop:
+		_check_sky_drop(fall)
 	if _state == GameTypes.MovementState.RAGDOLL and _hit_phase == GameTypes.HitPhase.LAUNCH:
 		_check_launch_impact()
 	if is_on_wall() and is_on_floor() and wish.length() > 0.1 and before.distance_to(global_position) < 0.02:
@@ -657,6 +671,122 @@ func _step_up(direction: Vector3) -> void:
 		global_position += Vector3.UP * step + direction * 0.1
 
 
+# --- The plane -----------------------------------------------------------------------------------
+
+## Yaw of the body, not of the camera.
+func get_facing() -> float:
+	return _facing
+
+
+func get_ride() -> DwarfPlane:
+	return _ride if is_instance_valid(_ride) else null
+
+
+func is_piloting() -> bool:
+	return get_ride() != null and _ride.get_pilot() == _peer_id
+
+
+func _look_for_ride() -> void:
+	if Time.get_ticks_msec() < _off_ride_until_ms or _combat.is_slamming() or _state in [GameTypes.MovementState.RAGDOLL, GameTypes.MovementState.FLIGHT_BOOST, GameTypes.MovementState.AERIAL_EXECUTION]:
+		return
+	for node: Node in get_tree().get_nodes_in_group("planes"):
+		var plane: DwarfPlane = node as DwarfPlane
+		if plane.takes_aboard(global_position, is_flying()):
+			_ride = plane
+			_place = plane.to_local(global_position)
+			_cabin_fall = 0.0
+			_sky_drop = false
+			velocity = Vector3.ZERO
+			_camera.get_spring_arm().add_excluded_object(plane.get_rid())
+			if _state != GameTypes.MovementState.DOWNED and not _mortal:
+				set_state(GameTypes.MovementState.GROUNDED)
+			return
+
+
+func _ride_along(delta: float, can_act: bool) -> void:
+	if _state == GameTypes.MovementState.RAGDOLL or _combat.is_slamming() or not _ride.is_flyable():
+		leave_ride()
+		return
+	var turn: float = _ride.get_turn()
+	_facing = wrapf(_facing + turn, -PI, PI)
+	if is_piloting():
+		_place = DwarfPlane.SEAT
+		_facing = _ride.global_rotation.y
+		velocity = Vector3.ZERO
+		_steer(can_act)
+	else:
+		_camera.set_yaw(wrapf(_camera.get_yaw() + turn, -PI, PI))
+		var stick: Vector2 = Input.get_vector("move_left", "move_right", "move_forward", "move_back") if can_act or _state == GameTypes.MovementState.DOWNED and _input_enabled else Vector2.ZERO
+		var pace: float = GameConfig.num("survival.crawl_speed", 2.4) if _state == GameTypes.MovementState.DOWNED else 5.2
+		var step: Vector3 = _camera.get_yaw_basis() * Vector3(stick.x, 0, stick.y) * pace
+		if can_act and Input.is_action_just_pressed("jump_ascend") and _cabin_fall == 0.0:
+			_cabin_fall = 7.0
+		var moved: Array = _ride.walk(_place, Basis(Vector3.UP, _ride.global_rotation.y).inverse() * step, _cabin_fall, delta)
+		_place = moved[0]
+		_cabin_fall = moved[1]
+		velocity = step
+		if step.length() > 0.1 and _face_aim_left <= 0.0:
+			_facing = atan2(step.x, step.z)
+		elif _face_aim_left > 0.0:
+			_facing = _camera.get_yaw() + MODEL_YAW_TO_AIM
+		if not moved[3]:
+			global_position = _ride.to_global(_place)
+			leave_ride()
+			return
+	global_position = _ride.to_global(_place)
+
+
+## Hands on the yoke. The host decides what the plane makes of it.
+func _steer(can_act: bool) -> void:
+	if _frame % 3 != 0:
+		return
+	var stick: Vector2 = Input.get_vector("move_left", "move_right", "move_forward", "move_back") if can_act else Vector2.ZERO
+	var look: Vector3 = get_aim_direction()
+	_ride.hands.rpc_id(1, -stick.y, stick.x, Input.get_axis("descend_crouch", "jump_ascend") if can_act else 0.0, atan2(look.x, look.z), asin(clampf(look.y, -1.0, 1.0)))
+
+
+func leave_ride() -> void:
+	var plane: DwarfPlane = get_ride()
+	_ride = null
+	if plane == null:
+		return
+	_off_ride_until_ms = Time.get_ticks_msec() + 1200
+	if not is_local():
+		return
+	_camera.get_spring_arm().remove_excluded_object(plane.get_rid())
+	if plane.get_pilot() == _peer_id:
+		plane.ask_seat.rpc_id(1, false)
+	velocity += plane.get_plane_velocity()
+	_sky_drop = global_position.y - ground_point(global_position).y > GameConfig.num("plane.sky_drop_min_m", 9.0)
+	if _sky_drop:
+		VoicePlayer.hero(_peer_id, "jump")
+
+
+## Everybody walks away from a crash, barely.
+func survive_crash(at: Vector3) -> void:
+	leave_ride()
+	if not is_local() or is_eliminated():
+		return
+	_sky_drop = false
+	global_position = Vector3(global_position.x, maxf(global_position.y, ground_point(global_position).y + 1.5), global_position.z)
+	reset_physics_interpolation()
+	_hp = clampf(_hp, 1.0, maxf(1.0, _max_hp * GameConfig.num("plane.crash_hp_share", 0.15)))
+	_invulnerable_until_ms = Time.get_ticks_msec() + 3000
+	var away: Vector3 = (global_position - at) * Vector3(1, 0, 1)
+	velocity = Vector3.ZERO
+	if not _mortal and _state != GameTypes.MovementState.DOWNED:
+		_begin_superhero_launch((away.normalized() if away.length() > 0.3 else Vector3.RIGHT.rotated(Vector3.UP, _peer_id)) * 20.0 + Vector3.UP * 14.0)
+
+
+## Out of a plane nobody breaks a leg: the ground does.
+func _check_sky_drop(fall: float) -> void:
+	if is_flying() or is_tethered() or is_eliminated() or _state in [GameTypes.MovementState.RAGDOLL, GameTypes.MovementState.DOWNED] or _combat.is_slamming():
+		_sky_drop = false
+	elif is_on_floor():
+		_sky_drop = false
+		_combat.land_from_sky(fall)
+
+
 func _scan_zones() -> void:
 	_zones.clear()
 	for area: Area3D in _sensor.get_overlapping_areas():
@@ -678,6 +808,10 @@ func interact() -> void:
 	var kind: String = _interaction()[0]
 	var net: NetManager = get_tree().get_first_node_in_group("net_manager") as NetManager
 	match kind:
+		"plane_fly", "plane_leave":
+			_ride.ask_seat.rpc_id(1, kind == "plane_fly")
+		"plane_door":
+			_ride.ask_door.rpc_id(1)
 		"drop":
 			for other: Node in get_tree().get_nodes_in_group("heroes"):
 				if other != self and (other as PetrelHero).global_position.distance_to(global_position) < 3.5:
@@ -716,6 +850,8 @@ func interact() -> void:
 func _interaction() -> Array[String]:
 	if is_eliminated() or _state == GameTypes.MovementState.DOWNED:
 		return ["", ""]
+	if is_piloting():
+		return ["plane_leave", "F: leave the seat"]
 	if is_carrying_ally():
 		return ["drop", "F: let go"]
 	if _mortal:
@@ -723,6 +859,10 @@ func _interaction() -> Array[String]:
 		return ["reclaim", "F: take back the suit"] if mine != null and mine.global_position.distance_to(global_position) < 4.0 else ["", ""]
 	if _nearest_downed() != null:
 		return ["revive", "F: revive teammate"]
+	if get_ride() != null and _ride.near_seat(_place):
+		return ["plane_fly", "F: fly the plane"]
+	if get_ride() != null and _ride.near_lever(_place):
+		return ["plane_door", "F: close the ramp" if _ride.is_door_open() else "F: open the ramp"]
 	if _combat.get_held() != null:
 		return ["hurl", "F: throw"]
 	if _combat.has_finishable():
@@ -1051,6 +1191,7 @@ func revive(fraction: float) -> void:
 
 
 func become_mortal(at: Vector3) -> void:
+	leave_ride()
 	_mortal = true
 	_max_hp = GameConfig.num("hero_iron_man.mortal_max_hp", 60.0)
 	_hp = _max_hp
@@ -1072,6 +1213,7 @@ func rearm() -> void:
 
 
 func vanish() -> void:
+	leave_ride()
 	visible = false
 	_shape.set_deferred("disabled", true)
 	velocity = Vector3.ZERO
@@ -1095,6 +1237,8 @@ func reappear(at: Vector3, protection_s: float = 5.0) -> void:
 
 
 func recall_to(at: Vector3) -> void:
+	leave_ride()
+	_sky_drop = false
 	global_position = at
 	reset_physics_interpolation()
 	velocity = Vector3.ZERO
@@ -1173,19 +1317,34 @@ func get_motion_snapshot() -> Array:
 	var pitch_q: int = clampi(int(round((get_aim_direction().y + 1.0) * 127.0)), 0, 255)
 	flags |= (pitch_q << 8)
 	flags |= ((_hit_phase & 7) << 16)
-	return [global_position, velocity, _facing, _state + (100 if is_eliminated() else 0), _hp, get_origin_tier() + (10 if _mortal else 0), _combat.get_beam_end(), flags]
+	return [global_position, velocity, _facing, _state + (100 if is_eliminated() else 0), _hp, get_origin_tier() + (10 if _mortal else 0), _combat.get_beam_end(), flags, _place if get_ride() != null else Vector3.INF]
 
 
 func apply_motion_snapshot(snapshot: Array) -> void:
 	_remote = snapshot
 
 
+func _follow_ride(delta: float) -> void:
+	var place: Vector3 = _remote[8] if _remote.size() >= 9 else Vector3.INF
+	if not place.is_finite():
+		_ride = null
+		return
+	if get_ride() == null:
+		_ride = get_tree().get_first_node_in_group("planes") as DwarfPlane
+		_place = place
+	_place = _place.lerp(place, 1.0 - exp(-14.0 * delta))
+
+
 func _follow_snapshot(delta: float) -> void:
 	if _remote.is_empty():
 		return
 	velocity = _remote[1]
+	_follow_ride(delta)
 	var target: Vector3 = (_remote[0] as Vector3) + velocity * 0.05
-	global_position = target if global_position.distance_to(target) > 25.0 else global_position.lerp(target, 1.0 - exp(-14.0 * delta))
+	if get_ride() != null:
+		global_position = _ride.to_global(_place)
+	else:
+		global_position = target if global_position.distance_to(target) > 25.0 else global_position.lerp(target, 1.0 - exp(-14.0 * delta))
 	_facing = _remote[2]
 	_state = int(_remote[3]) % 100
 	_remote_eliminated = int(_remote[3]) >= 100

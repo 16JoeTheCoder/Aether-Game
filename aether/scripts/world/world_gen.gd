@@ -807,6 +807,16 @@ func _build_airfield(site: Dictionary) -> Node3D:
 		prop.position = Vector3(pieces[i][1], 0.0, pieces[i][2])
 		prop.rotation.y = deg_to_rad(pieces[i][3])
 		root.add_child(prop)
+	var plane: DwarfPlane = DwarfPlane.new()
+	plane.name = "Plane"
+	root.add_child(plane)
+	plane.setup(root.global_transform)
+	# The crew that keeps it in the air.
+	for i: int in 2:
+		var hand: DwarfAlly = DwarfAlly.new()
+		hand.name = "Ground_Crew_%d" % i
+		root.add_child(hand)
+		hand.setup(["dwarf_smith", "dwarf_miner"][i], root.to_global(Vector3(-9.5, 0.2, 14.0 + i * 5.0)))
 	return root
 
 

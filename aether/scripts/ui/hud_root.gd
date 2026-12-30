@@ -70,6 +70,8 @@ var _menu_aether: Label
 var _contract_mult_label: Label
 var _boss_active: bool = false
 var _map: WorldMapOverlay
+var _recap: RecapCard
+var _title_screen: TitleScreen
 
 
 func _ready() -> void:
@@ -93,8 +95,33 @@ func _ready() -> void:
 	_map.name = "WorldMapOverlay"
 	_map.add_to_group("world_map")
 	add_child(_map)
+	_recap = RecapCard.new()
+	_recap.name = "RecapCard"
+	add_child(_recap)
 	_connect_events()
+	UiMotion.buttons(self)
+	if TitleScreen.wanted(get_tree()):
+		show_title()
 	_refresh_mouse()
+
+
+## The title over the compound; the rest of the HUD waits until it is gone.
+func show_title() -> TitleScreen:
+	var hidden: Array[CanvasItem] = []
+	for child: Node in get_children():
+		if child is CanvasItem and child != _map:
+			hidden.append(child as CanvasItem)
+			(child as CanvasItem).modulate.a = 0.0
+	_title_screen = TitleScreen.new()
+	_title_screen.finished.connect(func() -> void:
+		_title_screen = null
+		for item: CanvasItem in hidden:
+			if is_instance_valid(item) and item != _banner:
+				create_tween().tween_property(item, "modulate:a", 1.0, 0.3)
+		_refresh_mouse())
+	add_child(_title_screen)
+	_refresh_mouse()
+	return _title_screen
 
 
 # --- Widgets -------------------------------------------------------------------------------------
@@ -392,12 +419,12 @@ func _build_save_box() -> void:
 func _on_save_found(loads: bool, about: String) -> void:
 	_save_about.text = about
 	_save_resume.visible = loads
-	_save_box.visible = true
+	_open_modal(_save_box, true)
 	_refresh_mouse()
 
 
 func _answer_save(what: String) -> void:
-	_save_box.visible = false
+	_open_modal(_save_box, false)
 	_refresh_mouse()
 	if not what.is_empty():
 		_net().order(what)
@@ -432,6 +459,8 @@ func _connect_events() -> void:
 		show_banner("HERALD", "Bring it down for a suit upgrade"))
 	GameEvents.boss_awakened.connect(_on_boss_awakened)
 	_net().saved_run_found.connect(_on_save_found)
+	if _director() != null:
+		_director().run_restored.connect(_recap.queue)
 	GameEvents.terminal_requested.connect(func() -> void: _show_menu(true))
 	GameEvents.desperate_last_stand_triggered.connect(func() -> void: show_banner("LAST STAND", "The beacon is gone. No more respawns"))
 	GameEvents.mission_completed.connect(func(_t: int, stability: float, aether: int) -> void: _feed(_ticker, "Mission done. +%d aether, +%d%% stability" % [aether, int(stability)], 15, TEAL, 7.0, 5))
@@ -468,10 +497,11 @@ func _on_phase(phase: int) -> void:
 	_visor.visible = run or phase == GameTypes.GamePhase.LOBBY_DANGER_ROOM
 	_title.visible = phase == GameTypes.GamePhase.LOBBY_DANGER_ROOM
 	_ticker.visible = run and not _boss_active
-	_summary.visible = over
+	_open_modal(_summary, over)
 	if over or phase == GameTypes.GamePhase.VICTORY_CUTSCENE:
-		_menu.visible = false
-		_augments.visible = false
+		_recap.close()
+		_open_modal(_menu, false)
+		_open_modal(_augments, false)
 		_set_uplink(false)
 	if phase == GameTypes.GamePhase.ACTIVE_RUN:
 		show_banner("DOORS OPEN", "Reclaim outposts, hunt alphas, beat seven bosses, then the last")
@@ -575,8 +605,13 @@ func _exit_tree() -> void:
 
 # --- Menus and mouse -----------------------------------------------------------------------------
 
+## A dimmed layer from _modal: the shade fades, the middle rises into place.
+func _open_modal(shade: Control, open: bool) -> void:
+	UiMotion.set_open(shade, open, shade.get_child(0) as Control, true)
+
+
 func _wants_cursor() -> bool:
-	return _menu.visible or _augments.visible or _summary.visible or _save_box.visible or is_overlord_overlay_visible() or (_map != null and _map.is_open())
+	return _title_screen != null or UiMotion.is_open(_menu) or UiMotion.is_open(_augments) or UiMotion.is_open(_summary) or UiMotion.is_open(_save_box) or is_overlord_overlay_visible() or (_map != null and _map.is_open())
 
 
 func get_map_overlay() -> WorldMapOverlay:
@@ -593,7 +628,7 @@ func _refresh_mouse() -> void:
 
 
 func _show_menu(open: bool) -> void:
-	_menu.visible = open
+	_open_modal(_menu, open)
 	if open:
 		var host: bool = _net().is_captain()
 		var lobby: bool = _phase == GameTypes.GamePhase.LOBBY_DANGER_ROOM
@@ -613,21 +648,21 @@ func _show_menu(open: bool) -> void:
 
 
 func is_menu_open() -> bool:
-	return _menu.visible
+	return UiMotion.is_open(_menu)
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
 	var key: InputEventKey = event as InputEventKey
-	if key == null or not key.pressed or key.echo or _summary.visible or _phase == GameTypes.GamePhase.VICTORY_CUTSCENE:
+	if key == null or not key.pressed or key.echo or _title_screen != null or UiMotion.is_open(_summary) or _phase == GameTypes.GamePhase.VICTORY_CUTSCENE:
 		return
 	if key.physical_keycode == KEY_TAB or key.physical_keycode == KEY_ESCAPE:
 		if _map != null and _map.is_open():
 			_map.toggle()
 			_refresh_mouse()
 		else:
-			_show_menu(not _menu.visible)
+			_show_menu(not is_menu_open())
 		get_viewport().set_input_as_handled()
-	elif event.is_action_pressed("map_toggle") and not _menu.visible:
+	elif event.is_action_pressed("map_toggle") and not is_menu_open():
 		if _map != null:
 			_map.toggle()
 			_refresh_mouse()
@@ -678,23 +713,24 @@ func _on_augment_offer(peer: int, choices: Array[int]) -> void:
 			face.add_child(line)
 		card.pressed.connect(func() -> void:
 			NetProtocol.select_suit_augment.rpc_id(1, id)
-			_augments.visible = false
+			_open_modal(_augments, false)
 			_refresh_mouse())
+		UiMotion.button(card)
 		_augment_row.add_child(card)
-	_augments.visible = true
+	_open_modal(_augments, true)
 	_refresh_mouse()
 
 
 # --- Command uplink ------------------------------------------------------------------------------
 
 func is_overlord_overlay_visible() -> bool:
-	return _uplink != null and _uplink.visible
+	return UiMotion.is_open(_uplink)
 
 
 func _set_uplink(open: bool) -> void:
-	if _uplink.visible == open:
+	if UiMotion.is_open(_uplink) == open:
 		return
-	_uplink.visible = open
+	UiMotion.set_open(_uplink, open)
 	_order = -1
 	_piloting = false
 	_refresh_mouse()

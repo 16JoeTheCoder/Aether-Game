@@ -1071,6 +1071,20 @@ func _land_slam() -> void:
 	_shockwave(radius, _cfg("slam_base_damage", 85.0) * (1.0 + _slam_speed / 90.0), push)
 
 
+## The landing after a jump out of the plane. It never harms a friend.
+func land_from_sky(fall: float) -> void:
+	_slam_cd = 0.8
+	_hero.on_slam_landed()
+	_hero.broadcast_anim("slam_impact_pose", 0.7, false)
+	var radius: float = GameConfig.num("plane.landing_radius_m", 9.0) + minf(fall, 60.0) * 0.08
+	var at: Vector3 = _hero.global_position
+	_rpc_slam_fx.rpc(at, radius)
+	_hero.get_camera_rig().kick(Vector3.DOWN, 1.0)
+	_hero.get_camera_rig().add_shake(0.6)
+	Fx.blast(get_tree(), _foes(), at, radius, GameConfig.num("plane.landing_damage", 160.0) * (1.0 + minf(fall, 60.0) / 60.0), 30.0, _hero.get_peer_id(), "superhero_slam")
+	VoicePlayer.hero(_hero.get_peer_id(), "landing")
+
+
 func _synced_with_ally() -> bool:
 	var now: int = Time.get_ticks_msec()
 	var window: int = int(_cfg("sync_orbit_slam_window_s", 1.5) * 1000.0)

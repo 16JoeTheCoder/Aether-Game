@@ -42,7 +42,7 @@ if (args[0] === 'check') {
   const ok = (await Promise.all([
     check('parse check', 'parse_check'),
     check('rules', 'survival_sim'),
-    ...['lobby', 'world', 'fight', 'saves', 'ends'].map((part) => check(`smoke ${part}`, 'smoke_test', `--part=${part}`)),
+    ...['lobby', 'world', 'fight', 'saves', 'plane', 'ends'].map((part) => check(`smoke ${part}`, 'smoke_test', `--part=${part}`)),
   ])).every(Boolean);
   console.log(ok ? 'CHECK PASSED' : 'CHECK FAILED');
   process.exit(ok ? 0 : 1);

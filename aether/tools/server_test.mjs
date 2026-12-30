@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import dgram from 'node:dgram';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
@@ -37,7 +38,7 @@ class Room {
     this.want(await this.server.until('SERVER ready', 20), 'server did not start');
   }
   bot(token, hero, job, seconds, { password = 'pw', more = [] } = {}) {
-    const b = start(GODOT, ['--headless', '--path', GAME, 'res://tools/bot.tscn', '--', `--join=127.0.0.1:${this.port}`, `--password=${password}`, `--token=${token}`, `--hero=${hero}`, `--job=${job}`, `--seconds=${seconds}`, ...more], path.join(this.home, token));
+    const b = start(GODOT, ['--headless', '--path', GAME, 'res://tools/bot.tscn', '--', ...more, `--join=127.0.0.1:${this.port}`, `--password=${password}`, `--token=${token}`, `--hero=${hero}`, `--job=${job}`, `--seconds=${seconds}`], path.join(this.home, token));
     this.logs.push([token, b]);
     return b;
   }
@@ -52,6 +53,22 @@ class Room {
     console.log(`SERVER TEST ${this.name}: ${this.bad.length ? 'FAILED\n  ' + this.bad.join('\n  ') : 'ok'}`);
     return this.bad.length === 0;
   }
+}
+/** A bad line: every packet waits 60 to 110 ms each way and one in fifty is lost. */
+function badLine(from, to) {
+  const front = dgram.createSocket('udp4'), backs = new Map();
+  const late = (send) => { if (Math.random() > 0.02) setTimeout(send, 60 + Math.random() * 50); };
+  front.on('message', (msg, who) => {
+    const key = `${who.address}:${who.port}`;
+    if (!backs.has(key)) {
+      const back = dgram.createSocket('udp4');
+      back.on('message', (m) => late(() => front.send(m, who.port, who.address)));
+      backs.set(key, back);
+    }
+    late(() => backs.get(key).send(msg, to, '127.0.0.1'));
+  });
+  front.bind(from, '127.0.0.1');
+  return () => { for (const s of [front, ...backs.values()]) try { s.close(); } catch { /* already shut */ } };
 }
 const last = (b) => b.out.match(/LEAVING (.*)/)?.[1] ?? '';
 const first = (b) => b.out.match(/\| (hero=.*)/)?.[1] ?? '';
@@ -142,6 +159,28 @@ const scenarios = {
     await wait(2);
     ben.p.kill('SIGKILL');
     await ben.done;
+    return r.end();
+  },
+  // Two aboard one plane over a bad line, a third joins while it is in the air.
+  async plane() {
+    const r = new Room('plane', 7806);
+    await r.open();
+    badLine(7807, 7806);
+    const more = ['--join=127.0.0.1:7807'];
+    const anna = r.bot('tok_anna', 1, 'launch,pilot', 62, { more });
+    await anna.until('run started', 30);
+    const ben = r.bot('tok_ben', 2, 'ride', 55, { more });
+    await anna.until('PLANE', 60);
+    const cleo = r.bot('tok_cleo', 3, 'look', 8, { more });
+    await Promise.all([anna.done, ben.done, cleo.done]);
+    const seen = [anna, ben, cleo].map((b) => [...b.out.matchAll(/PLANE (.*)/g)].map((m) => m[1]));
+    console.log(seen.flat().map((x) => '  ' + x).join('\n'));
+    r.want(anna.out.includes('at the yoke: true'), 'nobody at the yoke');
+    r.want(seen[0].length === 2 && seen[1].length === 1 && seen[2].length === 1, 'somebody saw no plane');
+    r.want(Number(field(seen[0][0] ?? '', 'top')) > 25 && field(seen[0][1] ?? '', 'mode') === '2', 'it did not fly on by itself');
+    for (const x of [...seen[0], ...seen[1]]) r.want(field(x, 'lost') === '0' && Number(field(x, 'jolt')) < 1.2, `a rider fell out or the flight stuttered: ${x}`);
+    r.want(field(seen[2][0] ?? '', 'crew') === '2' && Number(field(seen[2][0] ?? '', 'top')) > 25, 'the late one does not see the plane in the air');
+    await r.close();
     return r.end();
   },
   async load() {

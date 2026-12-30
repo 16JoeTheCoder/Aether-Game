@@ -20,6 +20,8 @@ const REFUSALS: Dictionary = {
 ## These four outlive the scene, so a new run starts with everyone still connected.
 ## peer -> {token, hero, cosmetic} of everyone let in, in the order they came.
 static var _claims: Dictionary = {}
+## Dedicated server: who has the island in front of them.
+var _arrived: Dictionary = {}
 static var _captain: int = 1
 static var _password: String = ""
 ## Shown once the lobby stands again.
@@ -295,6 +297,7 @@ func _on_peer_disconnected(peer_id: int) -> void:
 	if not is_host():
 		return
 	_claims.erase(peer_id)
+	_arrived.erase(peer_id)
 	if _captain == peer_id:
 		_rpc_captain.rpc(1 if not is_dedicated() else (_claims.keys()[0] if not _claims.is_empty() else 0))
 	_log("player %d left, %d here" % [peer_id, _claims.size()])
@@ -307,10 +310,11 @@ func _on_peer_disconnected(peer_id: int) -> void:
 			_sleep_if_empty()
 
 
-## The clock stands still while nobody is connected. Joining still works: the network runs in a paused tree.
+## The clock stands still while nobody is connected, and until the first one has built the island on their side. Joining
+## still works: the network runs in a paused tree.
 func _sleep_if_empty() -> void:
 	if is_dedicated() and is_inside_tree():
-		get_tree().paused = _claims.is_empty()
+		get_tree().paused = _arrived.is_empty()
 		Engine.max_fps = 10 if get_tree().paused else 60
 
 
@@ -480,6 +484,15 @@ func _rpc_catch_up(aether: int, tier: int, quick: bool, launched_seed: int, muta
 		_rpc_companion_tier(tier)
 	if launched_seed != 0:
 		_rpc_world(launched_seed, mutators, plan)
+	_rpc_arrived.rpc_id(1)
+
+
+@rpc("any_peer", "call_remote", "reliable")
+func _rpc_arrived() -> void:
+	var peer_id: int = multiplayer.get_remote_sender_id()
+	if is_host() and _claims.has(peer_id):
+		_arrived[peer_id] = true
+		_sleep_if_empty()
 
 
 # --- Captain -------------------------------------------------------------------------------------

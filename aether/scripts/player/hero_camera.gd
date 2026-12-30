@@ -14,6 +14,8 @@ var _pitch: float = -0.12
 var _trauma: float = 0.0
 var _roll: float = 0.0
 var _length: float = 3.8
+## Behind the yoke the whole plane has to fit in the picture.
+var extra_length: float = 0.0
 var _fov: float = 75.0
 var _fov_goal: float = 75.0
 var _bank_goal: float = 0.0
@@ -22,6 +24,7 @@ var _lag_offset: Vector3 = Vector3.ZERO
 var _lag_goal: Vector3 = Vector3.ZERO
 var _last_vel: Vector3 = Vector3.ZERO
 var _kick: Vector3 = Vector3.ZERO
+var _reach: float = 3.8
 var _kick_speed: Vector3 = Vector3.ZERO
 
 
@@ -107,7 +110,7 @@ func follow(state: int, bank: float, delta: float, hero_velocity: Vector3 = Vect
 	if state == GameTypes.MovementState.FLIGHT_BOOST:
 		speed_t = maxf(speed_t, 0.72)
 	var ease_in: float = 1.0 - exp(-5.0 * delta)
-	var target_len: float = GameConfig.num("hero_iron_man.camera." + length_key, 4.0) + speed_t * 0.45
+	var target_len: float = GameConfig.num("hero_iron_man.camera." + length_key, 4.0) + speed_t * 0.45 + extra_length
 	_length = lerpf(_length, target_len, ease_in)
 	_fov_goal = lerpf(base_fov, boost_fov, speed_t)
 	_bank_goal = bank * GameConfig.num("hero_iron_man.camera.banking_lag_weight", 0.14)
@@ -133,7 +136,10 @@ func _process(delta: float) -> void:
 	var step: float = minf(delta, 0.033)
 	_kick_speed += (-_kick * 420.0 - _kick_speed * 26.0) * step
 	_kick += _kick_speed * step
-	_camera.position = _kick.limit_length(0.35)
+	# Pulled in at once when something is in the way, let out again gently.
+	var room: float = _arm.get_hit_length()
+	_reach = minf(room, lerpf(_reach, room, 1.0 - exp(-7.0 * delta)))
+	_camera.position = Vector3(0, 0, _reach) + _kick.limit_length(0.35)
 	_camera.fov = _fov
 	var shake: float = _trauma * _trauma
 	var t: float = Time.get_ticks_msec() * 0.001

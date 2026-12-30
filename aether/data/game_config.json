@@ -967,5 +967,38 @@
     "weather_slot_s": 260,
     "night_ambient": 1.7,
     "moon_radius_rad": 0.12
+  },
+  "ui_motion": {
+    "open_s": 0.2,
+    "close_s": 0.14,
+    "button_s": 0.12,
+    "scale_from": 0.95,
+    "slide_px": 18,
+    "hover_scale": 1.025,
+    "press_scale": 0.97,
+    "title_radius_m": 10.5,
+    "title_height_m": 4.6,
+    "title_start_rad": 0.5,
+    "title_drift_rad": 0.7,
+    "title_drift_speed": 0.07,
+    "title_fov": 62,
+    "title_handover_s": 1.1,
+    "recap_s": 8,
+    "recap_min_played_s": 120
+  },
+  "plane": {
+    "max_hp": 1400.0,
+    "top_speed": 46.0,
+    "cruise_speed": 30.0,
+    "lift_off_speed": 19.0,
+    "acceleration": 11.0,
+    "turn_rate": 0.85,
+    "hard_landing": 9.5,
+    "rebuild_s": 480.0,
+    "fetch_after_s": 45.0,
+    "crash_hp_share": 0.15,
+    "sky_drop_min_m": 9.0,
+    "landing_radius_m": 9.0,
+    "landing_damage": 160.0
   }
 }

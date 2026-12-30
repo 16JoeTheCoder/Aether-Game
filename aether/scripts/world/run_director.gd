@@ -4,6 +4,9 @@ extends Node3D
 ## Paces a run: the clock, world stability, mobs, heralds, missions, weather, raids and the Colossus.
 ## The host decides; spawns, clock and mission markers are mirrored to every peer.
 
+## A saved (or joined) run's ledger has arrived.
+signal run_restored
+
 const SPAWN_INTERVAL_S: float = 3.0
 const MOB_CAP: int = 34
 const DESPAWN_M: float = 170.0
@@ -831,6 +834,7 @@ func _rpc_rules(data: Dictionary) -> void:
 	_rpc_stability(rules.stability, _tier_for(rules.stability))
 	_rpc_beast_stage(rules.beast_stage)
 	_grow_island(true)
+	run_restored.emit()
 
 
 func on_enemy_died(enemy: EnemyBase, _source: int, tag: String) -> void:

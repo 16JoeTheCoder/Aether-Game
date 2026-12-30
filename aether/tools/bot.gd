@@ -47,6 +47,8 @@ func _go() -> void:
 		_job = job
 		await call("_job_" + job)
 	_job = "stay"
+	# Whoever got in late still stays long enough to hear how things stand.
+	end = maxi(end, Time.get_ticks_msec() + 1500)
 	while Time.get_ticks_msec() < end:
 		await _wait(0.5)
 	_say("LEAVING " + _state())
@@ -249,3 +251,64 @@ func _job_pictures() -> void:
 func _picture(what: String) -> void:
 	await RenderingServer.frame_post_draw
 	get_viewport().get_texture().get_image().save_png("%s/%s.png" % [NetManager.option("--out", "user:/"), what])
+
+
+func _plane() -> DwarfPlane:
+	return get_tree().get_first_node_in_group("planes") as DwarfPlane
+
+
+## Watches the plane for a while: how high it got and the worst step between two ticks beyond what its speed explains.
+func _watch_plane(seconds: float) -> void:
+	var end: int = Time.get_ticks_msec() + int(seconds * 1000.0)
+	var was: Vector3 = _plane().global_position
+	var top: float = 0.0
+	var jolt: float = 0.0
+	var lost: int = 0
+	while Time.get_ticks_msec() < end:
+		await get_tree().physics_frame
+		var plane: DwarfPlane = _plane()
+		jolt = maxf(jolt, was.distance_to(plane.global_position) - plane.get_speed() / 60.0)
+		was = plane.global_position
+		top = maxf(top, was.y)
+		if _hero().get_ride() != plane:
+			lost += 1
+	_say("PLANE mode=%d top=%.0f jolt=%.2f lost=%d crew=%d pilot=%d aboard=%s" % [_plane().get_mode(), top, jolt, lost, _plane().get_crew().size(), _plane().get_pilot(), _hero().get_ride() != null])
+
+
+func _job_board() -> void:
+	await _until(_in_run, 60.0)
+	# Raiders are not what this is about.
+	_hero().set("_invulnerable_until_ms", Time.get_ticks_msec() + 120000)
+	_hero().recall_to(_plane().to_global(Vector3(0, 0.3, -6.6)))
+	_say("aboard: %s" % await _until(func() -> bool: return _hero().get_ride() != null, 5.0))
+	Input.action_press("move_forward")
+	await _wait(0.4)
+	Input.action_release("move_forward")
+	await _until(func() -> bool: return _plane().get_crew().size() >= 2, 30.0)
+
+
+## Takes off with real keys, lets go of the yoke in the air and stays aboard.
+func _job_pilot() -> void:
+	await _job_board()
+	_plane().ask_seat.rpc_id(1, true)
+	_say("at the yoke: %s" % await _until(func() -> bool: return _hero().is_piloting(), 5.0))
+	Input.action_press("move_forward")
+	Input.action_press("jump_ascend")
+	await _watch_plane(9.0)
+	Input.action_release("move_forward")
+	Input.action_release("jump_ascend")
+	_plane().ask_seat.rpc_id(1, false)
+	await _watch_plane(12.0)
+
+
+func _job_ride() -> void:
+	await _job_board()
+	await _until(func() -> bool: return _plane().is_airborne(), 30.0)
+	await _watch_plane(12.0)
+
+
+## Joins late and only looks.
+func _job_look() -> void:
+	await _until(_in_run, 60.0)
+	await _wait(2.0)
+	await _watch_plane(2.0)

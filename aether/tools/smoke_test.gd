@@ -10,7 +10,7 @@ const NO_PROFILE: String = "user://smoke_kept_nothing"
 const TELEMETRY: String = "user://telemetry"
 const SEED: int = 1337
 ## `-- --part=<name>` plays one of these alone, so `npm run check` can run them side by side.
-const PARTS: Array[String] = ["lobby", "world", "fight", "saves", "ends"]
+const PARTS: Array[String] = ["lobby", "world", "fight", "saves", "plane", "ends"]
 const DECK: Vector3 = Vector3(0, 160, 0)
 const KEYS: Dictionary = {
 	"weapon_slot_1": KEY_1, "weapon_slot_2": KEY_2, "weapon_slot_3": KEY_3, "ability_q": KEY_Q, "ability_e": KEY_E,
@@ -234,7 +234,7 @@ func _part_lobby() -> void:
 	await _steps([_check_config, _check_keys, _check_kits_and_bus, _check_building, _check_clean_hud, _check_companion, _check_profile_and_lobby, _check_worldgen])
 	await _start_run()
 	await _build_deck()
-	await _steps([_check_flight, _check_anim_spine, _check_structure_controller, _check_passes_2_3, _check_pass_4_and_dismember, _check_pass_7_beasts, _check_living_beasts, _check_motion_fx, _check_voice])
+	await _steps([_check_flight, _check_anim_spine, _check_structure_controller, _check_passes_2_3, _check_pass_4_and_dismember, _check_pass_7_beasts, _check_living_beasts, _check_motion_fx, _check_voice, _check_presentation])
 	await _close_game()
 
 
@@ -259,6 +259,12 @@ func _part_saves() -> void:
 	await _close_game()
 	await _open_game()
 	await _steps([_check_cutscenes])
+	await _close_game()
+
+
+func _part_plane() -> void:
+	await _open_run()
+	await _steps([_check_plane])
 	await _close_game()
 
 
@@ -325,6 +331,50 @@ func _check_keys() -> void:
 				_want(kc != KEY_C, "KEY_C still bound to descend_crouch")
 	_want(InputMap.has_action("map_toggle"), "map_toggle missing")
 	_verdict("13", "Shared key contract", "1 2 3 Q E X F R Z M; removed legacy keys; only R shared with build mode")
+
+
+## Title, menu motion, inked map and recap card.
+func _check_presentation() -> void:
+	var huds: Array[Node] = _main.find_children("*", "HudRoot", true, false)
+	if not _want(not huds.is_empty(), "HudRoot missing"):
+		_verdict("43", "Title, menus, chart and recap")
+		return
+	var hud: HudRoot = huds[0] as HudRoot
+	var none: PackedStringArray = PackedStringArray()
+	_want(TitleScreen.should_show(none, false, true), "no title on a normal start")
+	for arg: String in ["--quick-test", "--join=x", "--host", "--server"]:
+		_want(not TitleScreen.should_show(PackedStringArray([arg]), false, true), "title with %s" % arg)
+	_want(not TitleScreen.should_show(none, true, true) and not TitleScreen.should_show(none, false, false), "title headless or in a tool")
+	var title: TitleScreen = hud.show_title()
+	await _wait(0.5)
+	title.proceed()
+	_want(await _until(func() -> bool: return hud.get("_title_screen") == null, 4.0), "title did not go away")
+	hud.call("_show_menu", true)
+	var menu: Control = hud.get("_menu") as Control
+	_want(hud.is_menu_open() and menu.visible, "menu not open at once")
+	hud.call("_show_menu", false)
+	_want(not hud.is_menu_open(), "menu still counts as open while closing")
+	hud.call("_show_menu", true)
+	await _wait(0.5)
+	_want(menu.visible and is_equal_approx(menu.modulate.a, 1.0), "reopened menu stuck half open")
+	hud.call("_show_menu", false)
+	await _wait(0.4)
+	_want(not menu.visible, "menu did not close")
+	var map: WorldMapOverlay = hud.get_map_overlay()
+	var before: int = Time.get_ticks_usec()
+	map.toggle()
+	var open_ms: float = (Time.get_ticks_usec() - before) / 1000.0
+	_want(open_ms < 40.0, "opening the map took %.1f ms" % open_ms)
+	_want(await _until(func() -> bool: return map.is_inked(), 30.0), "chart was never inked")
+	map.toggle()
+	var recap: RecapCard = hud.find_child("RecapCard", false, false) as RecapCard
+	var rows: Array[Array] = RecapCard.facts(_director)
+	_want(rows.size() == 5 and str(rows[0][1]).begins_with("Day "), "recap facts %d" % rows.size())
+	recap.show_now()
+	_want(recap.is_showing(), "recap did not show")
+	recap.close()
+	_want(not recap.is_showing(), "recap did not close")
+	_verdict("43", "Title, menus, chart and recap", "map opened in %.1f ms" % open_ms)
 
 
 func _check_clean_hud() -> void:
@@ -1377,7 +1427,7 @@ func _check_dressing() -> void:
 		_main.add_child(root)
 		_want(Dressing.dress_lair(kit.boss_id, root, 24.0, SEED, flat) >= 4 and root.get_child_count() >= 4, "%s lair is bare" % kit.boss_id)
 		root.free()
-	_verdict("41", "Settlements and lairs are dressed the same on every machine")
+	_verdict("44", "Settlements and lairs are dressed the same on every machine")
 
 
 # --- Heroes --------------------------------------------------------------------------------------
@@ -1751,6 +1801,91 @@ func _check_overlord() -> void:
 # --- 10 ------------------------------------------------------------------------------------------
 
 ## Every scene plays its length, shields only while somebody watches, waits its turn, and ends early for whoever skips.
+func _check_plane() -> void:
+	await _start_run()
+	CutsceneDirector.auto_skip = true
+	var plane: DwarfPlane = get_tree().get_first_node_in_group("planes") as DwarfPlane
+	if not _want(plane != null, "there is no plane"):
+		_verdict("45", "The plane")
+		return
+	var hero: PetrelHero = await _use_hero(0)
+	var home: Vector3 = plane.global_position
+	_want(home.distance_to(Vector3.ZERO) > 60.0 and plane.get_save().is_empty(), "a fresh plane is not at rest on its field")
+	# Up the ramp and to the yoke.
+	hero.recall_to(plane.to_global(Vector3(0, 0.3, -6.6)))
+	await _until(func() -> bool: return hero.get_ride() == plane, 2.0)
+	_want(hero.get_ride() == plane, "the ramp takes nobody aboard")
+	hero.set("_place", Vector3(0.4, DwarfPlane.FLOOR_Y, 2.4))
+	await _wait(0.1)
+	_want(hero.get_interact_hint().contains("fly"), "no hint at the yoke: %s" % hero.get_interact_hint())
+	hero.interact()
+	await _wait(0.1)
+	var eye: Camera3D = hero.get_camera_rig().get_camera()
+	await _wait(0.6)
+	_want(eye.global_position.distance_to(hero.global_position + Vector3.UP * 1.7) > 5.0, "the pilot sees %.1f m of plane" % eye.global_position.distance_to(hero.global_position + Vector3.UP * 1.7))
+	_want(hero.is_piloting() and plane.get_mode() == DwarfPlane.Mode.PILOTED, "nobody took the yoke")
+	# Off the ground, steered as if the hands were a pilot's.
+	hero.set_process_mode(Node.PROCESS_MODE_DISABLED)
+	for i: int in 400:
+		plane.set("_hands", [1.0, 0.0, 0.0, float(plane.get("_yaw")), 0.35])
+		plane.call("_physics_process", 1.0 / 60.0)
+	_want(plane.is_airborne() and plane.global_position.y > home.y + 20.0, "it did not take off (%.0f m, %.0f m/s)" % [plane.global_position.y - home.y, plane.get_speed()])
+	hero.set_process_mode(Node.PROCESS_MODE_INHERIT)
+	await _wait(0.1)
+	_want(hero.global_position.distance_to(plane.to_global(DwarfPlane.SEAT)) < 0.1, "the pilot slid out of the seat")
+	_want(not plane.is_door_open(), "it flew with the ramp down")
+	hero.interact()
+	await _wait(0.1)
+	_want(plane.get_mode() == DwarfPlane.Mode.HOLD and hero.get_ride() == plane, "leaving the seat did not leave it on hold")
+	var height: float = plane.global_position.y
+	for i: int in 600:
+		plane.call("_physics_process", 1.0 / 60.0)
+	_want(absf(float(plane.get("_roll"))) < 0.5 and plane.global_position.y > height - 12.0, "it does not hold its height")
+	# Out of the back door.
+	hero.set("_place", Vector3(0, DwarfPlane.FLOOR_Y, -4.0))
+	hero.interact()
+	await _wait(0.1)
+	_want(plane.is_door_open(), "the ramp stays shut")
+	hero.leave_ride()
+	_want(hero.get_ride() == null and bool(hero.get("_sky_drop")), "the jump is no jump")
+	await _wait(0.1)
+	var foe: Node3D = null
+	hero.recall_to(DECK + Vector3.UP * 14.0)
+	hero.set("_sky_drop", true)
+	foe = _dummy(DECK + Vector3(4, 0.2, 0))
+	hero.velocity = Vector3.DOWN * 30.0
+	var foe_hp: float = float(foe.call("get_hp")) if foe != null else 0.0
+	var own_hp: float = hero.get_hp()
+	await _until(func() -> bool: return not bool(hero.get("_sky_drop")), 3.0)
+	await _wait(0.1)
+	_want(is_equal_approx(hero.get_hp(), own_hp), "the landing hurt the hero")
+	_want(foe == null or not is_instance_valid(foe) or float(foe.call("get_hp")) < foe_hp, "the landing did not hurt the enemy")
+	# Empty, it finds its own way back.
+	var ticks: int = 0
+	while plane.get_mode() != DwarfPlane.Mode.PARKED and ticks < 24000:
+		plane.call("_physics_process", 1.0 / 30.0)
+		ticks += 1
+	_want(plane.get_mode() == DwarfPlane.Mode.PARKED and plane.global_position.distance_to(home) < 1.0, "it did not come home (mode %d, %.0f m off)" % [plane.get_mode(), plane.global_position.distance_to(home)])
+	# A crash hurts, but nobody dies of it, and the dwarves put it together again.
+	hero.repair_full()
+	hero.recall_to(plane.to_global(Vector3(0, 1.2, 0)))
+	await _until(func() -> bool: return hero.get_ride() == plane, 2.0)
+	_hit(plane, 99999.0, "test", 0)
+	await _wait(0.1)
+	_want(plane.get_mode() == DwarfPlane.Mode.WRECKED and hero.get_ride() == null, "it did not crash")
+	_want(hero.get_hp() > 0.0 and hero.get_hp() < hero.get_max_hp() * 0.2 and not hero.is_eliminated(), "the crash left %.0f hp" % hero.get_hp())
+	for i: int in 60:
+		plane.call("_physics_process", 2.0)
+	var saved: Dictionary = plane.get_save()
+	_want(float(saved.get("progress", 0.0)) > 0.2 and not plane.is_flyable(), "no work was done on it")
+	plane.load_save({"progress": 0.99, "hp": 0.0})
+	for i: int in 10:
+		plane.call("_physics_process", 1.0)
+	_want(plane.is_flyable() and plane.get_mode() == DwarfPlane.Mode.PARKED and plane.get_save().is_empty(), "it was never finished")
+	CutsceneDirector.auto_skip = false
+	_verdict("45", "The plane: board, fly, hold, jump, home, crash, rebuild", "home in %.0f s" % (ticks / 30.0))
+
+
 func _check_cutscenes() -> void:
 	await _start_run()
 	var scenes: CutsceneDirector = get_tree().get_first_node_in_group("cutscenes") as CutsceneDirector
