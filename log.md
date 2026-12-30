@@ -97,7 +97,7 @@
 ## Stage 6b — Voices: wired, not recorded
 - 6 heroes, Halyard and the dwarves have cues, subtitles and a babble stand-in. `import-voices.mjs` and the voice booth (`voice-booth/index.html`) take real recordings.
 ## Stage 6c — The plane: done
-- Own model. Board, fly, jump out, hold, send home, crash, rebuild. Also tested with a pilot and a passenger over a line with 100 ms and packet loss, and with somebody joining in flight.
+- Own model. Board, fly, jump out, hold, send home, crash, rebuild. Also tested with a pilot and a passenger over a line with 60 to 110 ms delay each way and 2 % loss, and with somebody joining in flight.
 - The server clock now waits until the first player has built the island.
 ## Stage 6d — Cooked armour: built, not judged
 - `CookedLedger` (host): six plates for each life, a tally for the whole session. The tally only paints the armour and writes the report cards; it changes no number.
@@ -106,4 +106,6 @@
 - Props answer back: bounce pads, awnings and caps, a spring glove, barrels, crates, pots, signs, coops, hay, anvils.
 - Fixed while testing: a slip was as violent as a titan's blow; the punt first asked for a clip that does not exist.
 - **Left out:** mud and shallow water (no asset fits), a helmet on the trophy wall.
-
+## Finish
+- Review of all reels (stills): notes in `build/review/NOTES.md`. The Aegis Titan held a crystal larger than itself; it now has a round shield on its arm.
+- Main open point: hit reactions are nearly invisible in stills, and the punt looks more like a sliding tackle than a kick.

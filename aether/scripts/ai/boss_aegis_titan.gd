@@ -1,7 +1,7 @@
 class_name BossAegisTitan
 extends BossBase
 
-## Aegis Titan (Pass 9 optional boss, orc_male reskinned to dark bronze/teal + prism_obelisk_shield):
+## Aegis Titan (Pass 9 optional boss, orc_male reskinned to dark bronze/teal + mirror_shield_disc):
 ## Shield-brace reduces incoming damage to 45% (broken by stagger/kneel), shield-bash dash,
 ## concussive ground shockwave, anti-air seeker missiles, and timed melee swat.
 
@@ -51,7 +51,8 @@ func _build_extras() -> void:
 		socket.name = "Socket_Plate%d" % i
 		seal.get_parent().add_child(socket)
 		socket.transform = seal.transform
-	_mount(["lowerarm_l", Vector3(0.14, 0.06, 0.14), Vector3(0, 90, 0), 0.75], "prism_obelisk_shield")
+	# Strapped to the back of the forearm: in the shield poses that side faces the enemy.
+	_mount(["lowerarm_l", Vector3(0.12, 0.11, 0.0), Vector3(90, 0, 0), 0.85], "res://assets/models/custom/mirror_shield_disc_lod0.glb")
 
 
 func _damage_mult() -> float:

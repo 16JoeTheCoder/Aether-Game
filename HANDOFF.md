@@ -1,17 +1,22 @@
-# HANDOFF: Iron Aether Swarm — Super pass
+# HANDOFF: Iron Aether Swarm — Next pass
 
 **Start:** `npm run dev` (test world, F1–F12) | `npm run game` | `npm run quick` (10-minute compressed run) | `npm run check` (parse + smoke)
 
-| Gate (2026-12-29, super pass) | Result |
+| Gate (2026-12-30, next pass) | Result |
 | :--- | :--- |
-| `npm run check` | PASS: 137 scripts parse, pacing simulation, 39 smoke verdicts |
-| `node run.mjs islands` | PASS: 504 seeds |
-| `npm run server:test` (exported Linux server with bot players) | PASS: crew, victory, fall, listen, load |
-| `tools/boss_motion.tscn` | PASS: 65 checks |
-| `tools/hitch.tscn`, empty shader cache, RTX 3060 | worst event 26 ms (Archon arrival was 1289 ms) |
+| Parse check, catalog, pacing simulation | PASS: 175 scripts, 833 roles, 3 of 3 |
+| Smoke test, six parts (`lobby world fight saves plane ends`) | PASS: 52 checks, old save included |
+| `node run.mjs islands` | PASS: 504 seeds; building one island takes 3.3 to 3.7 s |
+| Exported Linux server with bot players | PASS: crew, victory, fall, listen, load, comedy; plane and scenes over a line with 60 to 110 ms delay each way and 2 % loss |
+| `server_test.mjs quick`: a whole compressed run, two bots, ten minutes | PASS, no script error |
+| Boot and `--quick-test` boot, headless | no error line |
+| `tools/hitch.tscn`, low quality, 1600x900 | worst event 42 ms (first plate lost); titans arrive in 22 to 32 ms |
 
-**Super pass** (details in `log.md`): new island every run, minimal map with crew and pings, eight-boss ledger with a sealed finale, bosses that travel,
-saved run, dedicated server (`SERVER.md`). Where the list below differs (three core bosses, two hours, stage counts), `log.md` is right.
+**Not verified:** feel, animation and timing by eye, sound by ear, a human co-op session, the real internet, the real server machine, a four-hour run.
+
+**Next pass** (details in `log.md`, reasons in `decision.md`): library animation, impact and music layers, one art style, day and night, an airfield island
+with growing settlements and villagers, seven cutscenes, title, map and recap screens, voices with subtitles, a flyable plane, cooked armour with report
+cards. Where the list below differs, `log.md` is right.
 
 ## What Is Built (Passes 1–12 + Asset Wiring)
 - **6 Original Playable Heroes (`Roster.HERO_KITS`, 6 lobby bays):**
@@ -29,8 +34,31 @@ saved run, dedicated server (`SERVER.md`). Where the list below differs (three c
 - **Living World & Survival Loop:** 34 four-state destructible/repairable structures (`StructureController` + `CollapseFx` + 6-voice structure SFX), dwarf home village + 6 allied dwarves + host passive mining, 3 broken->rebuilt outposts (respawn & fast travel), `M` World Map Overlay + Dwarf Elder's Guide Board + click-to-drop waypoint pillar, 2-hour run cap, anti-spiral death rules, additive `2.5x` contract multiplier.
 - **Co-op & Performance:** Per-PC `player_token`, leaver restore on rejoin, downed-leave death penalty, sub-in unused hero at team average Mark level, post-village-fall dead-stay-dead & new-join block, clean host-disconnect run end, zero-alloc `RagdollPool` (16) & `DismemberPool` (32), `Quality` preset scaling for ragdolls/limbs/VFX/AI-LOD/scatter distance.
 
-## Recommended Hands-On Playtest Checklist for Josef
-1. **Flight, Swing & Hits:** Fly Petrel (check upper-body shooting mid-flight, takeoff/landing/idle variety, speed FOV/dust/whoosh); swing & wall-run Skein (check line alignment, alternating hands, release tricks, high-speed kick damage); take a Colossus sweep in `npm run dev` to judge the back-first tumble -> down -> get-up cadence.
-2. **Beasts & Dismemberment:** Fight mutated wolves/stags/bulls at Stage 1 vs Stage 3; target limbs/heads to verify clean stump caps, limp -> crawl transitions, and FPS stability with `Quality` Low/Med/High.
-3. **Boss Fight (Flyer + Melee) & New Heroes:** Press `M` to inspect the Elder's Board & drop a waypoint; challenge a lair with `F`; test flying dodging/shooting `BossMissile`s and melee anchor lunges (`Tempest`/`Skein`/`Hexhand`); try `Ringwright`, `Rootcaller`, and `Hexhand` in the 6 lobby bays; toggle `F7` to verify boss/hero hitboxes.
-4. **Two-PC Co-op & GPU Hitch Check:** Run a two-PC ENet session (test leave, rejoin restore, downed leave, sub-in) and run `godot --path aether --resolution 1600x900 res://tools/hitch.tscn -- --quality 0` on the RTX 3060 to verify all events stay under 80 ms.
+## Play checklist for Josef
+
+Only you can judge feel, timing, sound and looks. The tests cover rules, not taste.
+
+1. **Camera first.** Normal play is in third person again; it had been stuck inside the head since an earlier pass. Check distance and shoulder on every hero.
+2. **Moves.** Every hero: run, stop, jump, both attacks, being thrown and getting up. Notes per move are in `build/review/NOTES.md`.
+3. **The plane.** Airfield: walk up the ramp, `F` at the yoke, fly, `F` to leave the yoke (it holds its course), `F` at the door, jump. Then crash it and watch the rebuild.
+4. **Cooked armour.** Take heavy hits from a titan until plates crack and fall. Does each missing plate feel funny, not unfair? The numbers are in `game_config.json` under `cooked`.
+5. **In the air.** Get thrown: steer, press jump just before the ground, fly into a group. With a friend: catch them in the air, kick them with `F` (`SHIFT + F` when they are down).
+6. **Props.** Jump on an awning, a mushroom cap and a bounce pad, walk past a spring glove, smash crates and a coop.
+7. **A titan with a friend.** Entrance scene, fight, last blow, fall scene, report cards. Hold `F` to skip one.
+8. **Night in the village**, then a raid.
+9. **Save and resume.** Leave a run, come back: recap card, plane, plates, tally and buildings as before.
+10. **Voices.** They are babble until recordings go in through the voice booth (`voice-booth/index.html`).
+
+## Missing animation clips
+
+No pack we own has these, so the nearest clip stands in. Free sources that fit the licence: Quaternius (CC0) and Mixamo (free to use in a game, the raw files may not be published, so they stay out of the public repository).
+
+- a kick (the punt uses the start of the slide)
+- being carried and carrying a friend
+- arms and legs flailing in a long fall
+- hopping on one foot, slipping on the back
+- stronger flinches when hit (today they are close to standing still)
+- a hover and a flight pose for Rootcaller, and more distinct casting poses
+- deaths for the long-necked and horned dinosaurs
+
+Review sheets with keep/redo notes for every hero, creature, titan and villager: `build/review/` (not in git).

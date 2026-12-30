@@ -202,6 +202,24 @@ const scenarios = {
     await r.close();
     return r.end();
   },
+  // Everybody sees the same scenes and the same cards, on a line that loses packets.
+  async scenes() {
+    const r = new Room('scenes', 7810);
+    await r.open();
+    badLine(7811, 7810);
+    const more = ['--join=127.0.0.1:7811', '--scenes=watch'];
+    const anna = r.bot('tok_anna', 1, 'launch,scenes', 3, { more: [...more, '--lead=yes'] });
+    await anna.until('run started', 30);
+    const ben = r.bot('tok_ben', 2, 'scenes', 3, { more });
+    await Promise.all([anna.done, ben.done]);
+    const saw = [anna, ben].map((b) => [...b.out.matchAll(/SCENE (.*)/g)].map((m) => m[1]));
+    const cards = [anna, ben].map((b) => [...b.out.matchAll(/CARDS (.*)/g)].map((m) => m[1]));
+    console.log('  ' + saw.map((x) => x.join(' ; ')).join('\n  ') + '\n  ' + cards.map((x) => x.join(' ; ')).join('\n  '));
+    r.want(saw[0].length >= 3 && Math.abs(saw[0].length - saw[1].length) <= 1, `scenes ${saw[0].length} and ${saw[1].length}`);
+    r.want(saw.flat().every((x) => Number(field(x, 's')) < 15 && Number(field(x, 'lost')) === 0), 'a scene hung, or somebody was hurt in one');
+    r.want(cards[0].length === 2 && cards[0].join() === cards[1].join() && cards[0].every((c) => c.startsWith('2 ')), 'the cards differ');
+    return (await r.close(), r.end());
+  },
   // The whole compressed run, ten minutes: only by name.
   async quick() {
     const r = new Room('quick', 7809);

@@ -13,7 +13,7 @@ var _beaten: int = 0
 func _ready() -> void:
 	name = "Bot"
 	# Nobody is there to watch, and the fight would wait for the scene.
-	CutsceneDirector.auto_skip = true
+	CutsceneDirector.auto_skip = not NetManager.option("--scenes", "").contains("watch")
 	_go.call_deferred()
 
 
@@ -366,3 +366,37 @@ func _job_tally() -> void:
 	await _until(_in_run, 60.0)
 	await _wait(1.0)
 	_say("TALLY %s" % JSON.stringify(CookedLedger.tally(_hero().get_peer_id())))
+
+
+## Two titans, watching every scene to its end, while Halyard's people keep the hero alive only as much as the game does.
+func _job_scenes() -> void:
+	await _until(_in_run, 60.0)
+	if NetManager.option("--lead", "no") == "yes":
+		await _until(func() -> bool: return _friend() != null, 60.0)
+		await _wait(4.0)
+		for id: StringName in [&"HIVE_LORD", &"RIFT_ARCHON"]:
+			await _slay(id)
+			await _wait(12.0)
+	else:
+		await _wait(75.0)
+
+
+var _in_scene: bool = false
+var _scene_ms: int = 0
+var _scene_hp: float = 0.0
+var _listening: bool = false
+
+
+func _process(_delta: float) -> void:
+	if not _listening and CookedLedger.me() != null:
+		_listening = true
+		CookedLedger.me().cards_ready.connect(func(cards: Array) -> void:
+			_say("CARDS %d %s" % [cards.size(), "|".join(cards.map(func(c: Dictionary) -> String: return str(c["title"])))]))
+	if _hero() == null or CutsceneDirector.is_playing() == _in_scene:
+		return
+	_in_scene = not _in_scene
+	if _in_scene:
+		_scene_ms = Time.get_ticks_msec()
+		_scene_hp = _hero().get_hp()
+	else:
+		_say("SCENE s=%.1f lost=%.0f" % [(Time.get_ticks_msec() - _scene_ms) / 1000.0, maxf(0.0, _scene_hp - _hero().get_hp())])

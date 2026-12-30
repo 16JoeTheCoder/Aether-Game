@@ -117,3 +117,9 @@ Completed all 12 passes of `CODE_PASSES.md` plus `WIRINGPASS.md` asset wiring au
 
 Stages 1 to 6 done on branch `superpass`: run rules, island generator and map, boss movement, saved run, dedicated server, verification.
 Evidence and open points: `log.md`. Next: `NEXT_PASS_PROMPT.md` with `NEXT_PASS_REVISION.md`.
+
+## Next pass (2026-12-30)
+
+Stages 1 to 6d done on branch `nextpass`: animation, impact, content, style, sky, cutscenes, screens, voices, plane, cooked armour.
+Gate results: table in `HANDOFF.md`. What was found and left out: `log.md`. Reasons: `decision.md`.
+Repeat: `npm run check`, `node run.mjs islands`, `npm run server:build`, then `node aether/tools/server_test.mjs [name]` (`quick` only by name, ten minutes).

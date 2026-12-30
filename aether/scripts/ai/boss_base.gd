@@ -359,7 +359,7 @@ func _build_extras() -> void:
 
 ## Hangs a shared attachment on a real bone. Offsets and tilts are written in the upright model's own axes.
 func _mount(spec: Array, part: String) -> Node3D:
-	var model: Node3D = Identity.model("%s%s_lod0.glb" % [SHARED, part], Vector3.ONE, kit.glow_color)
+	var model: Node3D = Identity.model(part if part.begins_with("res://") else "%s%s_lod0.glb" % [SHARED, part], Vector3.ONE, kit.glow_color)
 	var tilt: Vector3 = spec[2]
 	var wanted: Transform3D = Transform3D(Basis.from_euler(tilt * (PI / 180.0)).scaled(Vector3.ONE * float(spec[3])), spec[1])
 	var bone: int = _skeleton.find_bone(spec[0]) if _skeleton != null else -1
