@@ -5,6 +5,8 @@ extends Node3D
 
 const GIB_LIFE_S: float = 4.0
 const MISTS: int = 10
+const MAX_GORE_BURSTS_PER_FRAME: int = 4
+const MAX_GIBS_PER_FRAME: int = 10
 const BLOOD: Color = Color(0.36, 0.012, 0.01)
 const ICHOR: Color = Color(0.3, 0.08, 0.62)
 const MAGMA: Color = Color(1.0, 0.36, 0.06)
@@ -22,6 +24,9 @@ var _next_mist: int = 0
 var _splats: Array[ImageTexture] = []
 var _shapes: Array[Mesh] = []
 var _materials: Dictionary = {}
+var _frame_id: int = -1
+var _frame_bursts: int = 0
+var _frame_gibs: int = 0
 
 
 func _ready() -> void:
@@ -36,8 +41,32 @@ func _ready() -> void:
 		var mat: StandardMaterial3D = Fx.glow(color, 3.0) if color == MAGMA else Fx.matte(color, 0.25)
 		mat.metallic_specular = 0.6
 		_materials[color] = mat
+	if not NetManager.is_dedicated():
+		_prewarm_pools()
 	GameEvents.explosive_gore_requested.connect(_on_gore)
 	GameEvents.wall_splat_occurred.connect(func(_who: String, at: Vector3, normal: Vector3, speed: float) -> void: _splat(at, normal, clampf(speed * 0.09, 1.5, 4.0), BLOOD))
+
+
+func _prewarm_pools() -> void:
+	var pre_gibs: int = mini(_max_gibs, 16)
+	for i: int in pre_gibs:
+		var gib: RigidBody3D = RigidBody3D.new()
+		gib.collision_layer = 32
+		gib.collision_mask = 1 | 2
+		gib.mass = 0.6
+		gib.freeze = true
+		gib.visible = false
+		gib.add_child(Fx.mesh(_shapes[i % _shapes.size()], _materials[BLOOD]))
+		gib.add_child(Fx.sphere_collider(0.13))
+		Fx.smooth(gib)
+		add_child(gib)
+		_gibs.append(gib)
+		_gib_left.append(0.0)
+	for i: int in MISTS:
+		var p: GPUParticles3D = Fx.burst(BLOOD, 26, 8.0, 0.7, 0.16)
+		p.emitting = false
+		add_child(p)
+		_mists.append(p)
 
 
 func set_gore_level(level: int) -> void:
@@ -110,6 +139,14 @@ func _chunk_mesh(chunk_seed: int) -> Mesh:
 func _on_gore(payload: Dictionary) -> void:
 	if _level <= 0:
 		return
+	var cur_frame: int = Engine.get_process_frames()
+	if cur_frame != _frame_id:
+		_frame_id = cur_frame
+		_frame_bursts = 0
+		_frame_gibs = 0
+	if _frame_bursts >= MAX_GORE_BURSTS_PER_FRAME:
+		return
+	_frame_bursts += 1
 	var color: Color = MAGMA if bool(payload.get("is_boss_magma", false)) else (ICHOR if bool(payload.get("is_arcane_ichor", false)) else BLOOD)
 	var at: Vector3 = payload.get("position", Vector3.ZERO)
 	var direction: Vector3 = payload.get("direction", Vector3.UP)
@@ -118,7 +155,9 @@ func _on_gore(payload: Dictionary) -> void:
 	_splat(at, Vector3.UP, 1.6 + power, color)
 	if bool(payload.get("spawn_gibs", false)):
 		var count: int = int(payload.get("gib_count", 6))
-		for i: int in (count if _level == 2 else count / 2):
+		var wanted: int = mini(count if _level == 2 else count / 2, MAX_GIBS_PER_FRAME - _frame_gibs)
+		for i: int in wanted:
+			_frame_gibs += 1
 			_throw_gib(at, direction, power, color)
 	AudioMixer.play_at("gore_splat", at)
 

@@ -58,8 +58,15 @@ func _ready() -> void:
 		var st: AudioStream = AssetResolver.load_audio(sfx_key)
 		if st != null:
 			_kept.append(st)
-	# Warm up unified feel spec and hero card metadata.
+	# Warm up unified feel spec, hero card metadata, and active-boss beacon shader.
 	HitFeel.tier_for("repulsor", 20.0)
+	if ResourceLoader.exists("res://assets/shaders/ping_beam.gdshader"):
+		var bmat: ShaderMaterial = ShaderMaterial.new()
+		bmat.shader = load("res://assets/shaders/ping_beam.gdshader") as Shader
+		bmat.set_shader_parameter("tint", Color(1.0, 0.14, 0.1))
+		var bmesh: MeshInstance3D = Fx.mesh(Fx.tube(0.2, 1.0), bmat)
+		bmesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(bmesh)
 	if ResourceLoader.exists("res://scripts/ui/icon_kit.gd"):
 		var ik: Script = load("res://scripts/ui/icon_kit.gd") as Script
 		if ik != null:

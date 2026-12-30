@@ -1,9 +1,9 @@
 extends Node
 
 ## Dev tool: boots the real game, stages a view and saves PNGs.
-## godot --path aether res://tools/shot.tscn -- --shots lobby,run,boss --out <folder>
+## godot --path aether res://tools/shot.tscn -- --shots lobby,run,boss --out <folder>   (or --out=<folder>)
 
-const PLACES: Array[String] = ["lobby", "wilds", "canyons", "highlands", "rift", "fight", "colossus", "hive", "hive_lattice", "hive_crash", "archon", "archon_tide", "archon_sky", "tempest", "tempest_fight", "skein", "skein_swing", "storm", "raiders", "hud", "coast", "moon", "style", "map", "ping", "titan", "village", "farmstead", "mining_camp", "sanctuary", "market_town", "border_fort", "bridge_stone_arch", "bridge_timber_rope", "lair_1", "lair_2", "lair_3"]
+const PLACES: Array[String] = ["lobby", "wilds", "canyons", "highlands", "rift", "fight", "colossus", "hive", "hive_lattice", "hive_crash", "archon", "archon_tide", "archon_sky", "tempest", "tempest_fight", "skein", "skein_swing", "storm", "raiders", "hud", "coast", "moon", "style", "map", "ping", "titan", "village", "square", "airfield", "farmstead", "mining_camp", "sanctuary", "market_town", "border_fort", "elf_grove", "orc_hold", "human_haven", "bridge_stone_arch", "bridge_timber_rope", "lair_1", "lair_2", "lair_3"]
 
 var _main: Node
 var _out: String = "user://"
@@ -17,19 +17,45 @@ func _ready() -> void:
 
 func _arg(key: String, fallback: String) -> String:
 	var args: PackedStringArray = OS.get_cmdline_user_args()
-	var at: int = args.find(key)
-	return args[at + 1] if at >= 0 and at + 1 < args.size() else fallback
+	for i: int in args.size():
+		if args[i].begins_with(key + "="):
+			return args[i].trim_prefix(key + "=")
+		if args[i] == key and i + 1 < args.size() and not args[i + 1].begins_with("--"):
+			return args[i + 1]
+	return fallback
 
 
 func _wait(seconds: float) -> void:
 	await get_tree().create_timer(seconds).timeout
 
 
+func _await_world(world: WorldGenerator, director: RunDirector) -> void:
+	var deadline: int = Time.get_ticks_msec() + 30000
+	while Time.get_ticks_msec() < deadline:
+		if world != null and world.is_generated() and director != null and director.is_running():
+			return
+		await _wait(0.1)
+	push_warning("shot: world generation timed out")
+
+
+func _apply_hour(hour: float) -> void:
+	if hour < 0.0:
+		return
+	var sky: EnvironmentController = get_tree().get_first_node_in_group("environment_controller") as EnvironmentController
+	if sky != null:
+		sky.hold_hour(hour)
+		await _wait(0.7)
+
+
 func _run() -> void:
 	_out = _arg("--out", ProjectSettings.globalize_path("user://"))
+	var made: int = DirAccess.make_dir_recursive_absolute(_out)
+	if made != OK and made != ERR_ALREADY_EXISTS:
+		push_warning("shot: could not make output folder %s (%s)" % [_out, error_string(made)])
 	var shots: PackedStringArray = _arg("--shots", "lobby").split(",")
 	if not _arg("--quality", "").is_empty():
 		Quality.override_level(int(_arg("--quality", "2")))
+	var wanted_hour: float = float(_arg("--hour", "-1"))
 	_main = (load("res://scenes/main.tscn") as PackedScene).instantiate()
 	add_child(_main)
 	await _wait(1.5)
@@ -43,25 +69,27 @@ func _run() -> void:
 		(get_tree().get_first_node_in_group("net_manager") as NetManager).rpc("_rpc_hero_pick", 1)
 		await _wait(0.5)
 	if shots.has("lobby"):
+		await _apply_hour(wanted_hour)
 		await _save("lobby")
 	if shots.size() > 1 or shots[0] != "lobby":
 		var started: int = Time.get_ticks_msec()
+		var director: RunDirector = get_tree().get_first_node_in_group("run_director") as RunDirector
+		var world: WorldGenerator = _world()
+		director.set_sandbox(true)
 		GameEvents.world_seed_ready.emit(int(_arg("--seed", "1337")), [] as Array[int])
+		await _await_world(world, director)
 		print("SHOT generate_ms=%d" % (Time.get_ticks_msec() - started))
 		_camera = Camera3D.new()
 		_camera.far = 2600.0
 		_camera.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 		_camera.fov = 65.0
 		add_child(_camera)
-		await _wait(2.5)
+		await _wait(2.0)
 	for shot: String in shots:
 		_view = []
 		if shot != "lobby":
 			await _stage(shot)
-			var hour: float = float(_arg("--hour", "-1"))
-			if hour >= 0.0:
-				(get_tree().get_first_node_in_group("environment_controller") as EnvironmentController).hold_hour(hour)
-				await _wait(0.7)
+			await _apply_hour(wanted_hour)
 			await _save(shot)
 	get_tree().quit()
 
@@ -100,7 +128,9 @@ func _stage(shot: String) -> void:
 			# A crew of three, a ping, a boss on the march, a held outpost and a beaten boss, so every sign shows.
 			director.rules.mark_beaten(&"HIVE_LORD")
 			director.rules.found = [&"HIVE_LORD", &"SIEGE_CHIEFTAIN", &"RIFT_ARCHON"] as Array[StringName]
-			(get_tree().get_first_node_in_group("outposts") as OutpostController).reclaim()
+			var map_post: OutpostController = get_tree().get_first_node_in_group("outposts") as OutpostController
+			if map_post != null:
+				map_post.call("_apply_visual_state", true)
 			director.challenge_lair(&"DINO_TYRANT").begin_settlement_march(Vector3.ZERO)
 			hero.global_position = _on_ground(Vector3(190, 0, 60))
 			map.drop_waypoint(Vector3(-140, 0, -230))
@@ -118,17 +148,40 @@ func _stage(shot: String) -> void:
 			(get_tree().get_first_node_in_group("ping_board") as PingBoard).ping(Vector3(-140, 0, -230))
 			_look(_on_ground(Vector3(120, 0, 160)) + Vector3.UP * 6.0, Vector3(-140, 60, -230))
 			await _wait(1.0)
-		"village", "farmstead", "mining_camp", "sanctuary", "market_town", "border_fort", "bridge_stone_arch", "bridge_timber_rope", "lair_1", "lair_2", "lair_3":
+		"square":
+			# Close view of the open-air Living Village Square: hero showcases, launch bell, smithy and hearth.
 			sky.snap_to("golden")
+			_look(Vector3(3.5, 11.5, 27.5), Vector3(-0.5, 1.4, -2.5))
+			await _wait(1.2)
+		"airfield":
+			# The paved front runway at z = 114: strip, hangar apron, control tower and parked plane.
+			sky.snap_to("golden")
+			var field_pos: Vector3 = Vector3(0.0, 0.0, 114.0)
 			for site: Dictionary in world.get_plan().sites:
-				if site["type"] == shot or site["kind"] == shot or "lair_%d" % int(site.get("skulls", 0)) == shot:
+				if str(site["kind"]) == "airfield":
+					field_pos = site["pos"]
+					break
+			_look(field_pos + Vector3(26.0, 10.0, -22.0), field_pos + Vector3(-10.0, 2.0, 14.0))
+			await _wait(1.2)
+		"village", "farmstead", "mining_camp", "sanctuary", "market_town", "border_fort", "elf_grove", "orc_hold", "human_haven", "bridge_stone_arch", "bridge_timber_rope", "lair_1", "lair_2", "lair_3":
+			sky.snap_to("golden")
+			var matched: bool = false
+			for site: Dictionary in world.get_plan().sites:
+				if str(site["type"]) == shot or str(site["kind"]) == shot or "lair_%d" % int(site.get("skulls", 0)) == shot:
 					var at: Vector3 = site["pos"]
 					var far: float = float(site["r"]) * 1.35 + 8.0
-					_look(at + Vector3(0.45, 0.0, 1.0).rotated(Vector3.UP, site["yaw"]) * far + Vector3.UP * far * 0.55, at + Vector3.UP * 2.0)
+					_look(at + Vector3(0.45, 0.0, 1.0).rotated(Vector3.UP, float(site["yaw"])) * far + Vector3.UP * far * 0.55, at + Vector3.UP * 2.0)
+					matched = true
+					break
+			if not matched:
+				push_warning("shot: no site matched '%s'" % shot)
 			await _wait(1.2)
 		"moon":
 			sky.snap_to("golden")
-			var up: Vector3 = DayClock.moon_way(float(_arg("--hour", "23")))
+			var moon_hour: float = float(_arg("--hour", "23"))
+			if moon_hour < 0.0:
+				moon_hour = 23.0
+			var up: Vector3 = DayClock.moon_way(moon_hour)
 			var from: Vector3 = _on_ground(-Vector3(up.x, 0, up.z).normalized() * 120.0) + Vector3.UP * 9.0
 			_look(from, from + (up - Vector3.UP * 0.22) * 100.0)
 			await _wait(1.0)

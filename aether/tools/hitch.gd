@@ -35,10 +35,12 @@ func _run() -> void:
 	await get_tree().create_timer(1.0).timeout
 	var director: RunDirector = get_tree().get_first_node_in_group("run_director") as RunDirector
 	director.set_sandbox(true)
+	var world: WorldGenerator = get_tree().get_first_node_in_group("world_generator") as WorldGenerator
 	var started: int = Time.get_ticks_msec()
 	GameEvents.world_seed_ready.emit(1337, [] as Array[int])
+	while world != null and not world.is_generated():
+		await get_tree().process_frame
 	print("HITCH loading %d ms" % (Time.get_ticks_msec() - started))
-	var world: WorldGenerator = get_tree().get_first_node_in_group("world_generator") as WorldGenerator
 	var hero: PetrelHero = get_tree().get_first_node_in_group("heroes") as PetrelHero
 	var at: Vector3 = world.get_spawn_points(1, 6)[2]
 	hero.recall_to(at + Vector3.UP)
@@ -60,6 +62,10 @@ func _run() -> void:
 		h.position = at + Vector3(-14, 0, 0)
 		world.add_child(h)
 		h.apply_damage({"amount": 200.0, "source_peer_id": 1, "hit_position": h.global_position, "source_tag": "test"}))
+	await _event("outpost reclaim", func() -> void:
+		var op: OutpostController = get_tree().get_first_node_in_group("outposts") as OutpostController
+		if op != null:
+			op.reclaim())
 	var ledger: CookedLedger = CookedLedger.me()
 	await _event("plate lost", func() -> void:
 		ledger.call("_rpc_plates", 1, 1, 1)
