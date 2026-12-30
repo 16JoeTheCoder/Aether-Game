@@ -106,7 +106,7 @@ func _wear_gear(crest: Node3D) -> void:
 		var glow: Node3D = HeroGear.part(piece, "emissive_slot")
 		if glow != null:
 			_glows.append(glow)
-	if HeroGear.wear(self, GEAR + "thorn_crown", "Head", Vector3(0.0, 0.17, 0.0), Vector3.ZERO, "helmet", false, 0.75) != null:
+	if HeroGear.wear(self, "generated.hero_alt_gear.rootcaller_alt_crown", "Head", Vector3(0.0, 0.10, 0.0), Vector3.ZERO, "helmet", false, 0.75) != null:
 		crest.visible = false
 	HeroGear.wear(self, GEAR + "stone_bracer", "lowerarm_l", Vector3(0.0, 0.16, 0.0), Vector3(0, 180, 0), "", true, 0.65)
 	HeroGear.wear(self, GEAR + "back_roots", "spine_03", Vector3(0.0, 0.05, -0.14), Vector3.ZERO, "back", false, 0.6)

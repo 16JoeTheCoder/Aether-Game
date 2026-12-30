@@ -142,6 +142,7 @@ func _ready() -> void:
 			_feet.body = get_parent() as CharacterBody3D
 			skeleton.add_child(_feet)
 	_bind_shader()
+	_wear_alt_gear()
 	_build_mortal_body()
 	_build_effects()
 	set_origin_tier(_tier)
@@ -152,6 +153,21 @@ func _ready() -> void:
 		var plates: HeroPlates = HeroPlates.new()
 		plates.name = "HeroPlates"
 		add_child(plates)
+
+
+func _wear_alt_gear() -> void:
+	var alt: String = "generated.hero_alt_gear."
+	match String(_kit.hero_id):
+		"PETREL":
+			HeroGear.wear(self, alt + "petrel_alt_bracer", "lowerarm_r", Vector3(-0.06, 0.18, 0.0), Vector3.ZERO, "bracer", false)
+		"STORM_BREAKER":
+			HeroGear.wear(self, alt + "tempest_alt_axe_head", "hand_r", Vector3(0.0, 0.08, -0.02), Vector3.ZERO, "alt_weapon", false)
+		"WEB_SLINGER":
+			HeroGear.wear(self, alt + "skein_alt_web_shooter", "lowerarm_r", Vector3(-0.06, 0.18, 0.0), Vector3.ZERO, "web_shooter", false)
+	if not ["PETREL", "STORM_BREAKER", "WEB_SLINGER", "RINGWRIGHT", "ROOTCALLER", "HEXHAND"].has(String(_kit.hero_id)):
+		return
+	HeroGear.wear(self, alt + "hero_alt_jetpack", "spine_03", Vector3(0.0, 0.10, -0.20), Vector3.ZERO, "jetpack_alt", false)
+	HeroGear.wear(self, alt + "hero_alt_battle_skirt", "pelvis", Vector3.ZERO, Vector3.ZERO, "skirt_alt", false)
 
 
 func get_kit() -> HeroKitResource:

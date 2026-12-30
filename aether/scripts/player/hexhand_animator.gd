@@ -32,20 +32,25 @@ func _ready() -> void:
 	var card_gold: StandardMaterial3D = Fx.glow(Color(0.92, 0.72, 0.25), 2.4)
 
 	# Arcane bo-staff in hand_r (or palm_r fallback)
-	_staff = Node3D.new()
-	_staff.name = "ArcaneBoStaff"
-	var shaft: MeshInstance3D = Fx.mesh(Fx.tube(0.035, 1.85), shaft_mat)
-	_staff.add_child(shaft)
-	var head: Node3D = HeroGear.load_piece(GEAR + "staff_head")
-	if head != null:
-		head.position = Vector3(0.0, 0.86, 0.0)
-		_staff.add_child(head)
-		_add_glow(head)
-	for end_y: float in ([-0.94] if head != null else [-0.94, 0.94]):
-		var tip: MeshInstance3D = Fx.mesh(Fx.ball(0.068), tip_mat)
-		tip.position = Vector3(0.0, end_y, 0.0)
-		tip.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		_staff.add_child(tip)
+	var alt_staff: Node3D = HeroGear.load_piece("generated.hero_alt_gear.hexhand_alt_staff")
+	if alt_staff != null:
+		_staff = alt_staff
+		_staff.name = "ArcaneBoStaff"
+	else:
+		_staff = Node3D.new()
+		_staff.name = "ArcaneBoStaff"
+		var shaft: MeshInstance3D = Fx.mesh(Fx.tube(0.035, 1.85), shaft_mat)
+		_staff.add_child(shaft)
+		var head: Node3D = HeroGear.load_piece(GEAR + "staff_head")
+		if head != null:
+			head.position = Vector3(0.0, 0.86, 0.0)
+			_staff.add_child(head)
+			_add_glow(head)
+		for end_y: float in ([-0.94] if head != null else [-0.94, 0.94]):
+			var tip: MeshInstance3D = Fx.mesh(Fx.ball(0.068), tip_mat)
+			tip.position = Vector3(0.0, end_y, 0.0)
+			tip.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			_staff.add_child(tip)
 	var hand_sock: Node3D = get_socket("hand_r")
 	if hand_sock == null:
 		hand_sock = get_socket("palm_r")

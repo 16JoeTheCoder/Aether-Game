@@ -784,6 +784,8 @@ func _tend_lamps(delta: float) -> void:
 const AIRFIELD_PIECES: Array[Array] = [
 	["airfield_hangar_frame", -21.0, 14.0, 90.0], ["airfield_control_tower", -24.0, -12.0, 90.0], ["airfield_windsock", 14.0, 27.0, 0.0],
 	["airfield_repair_crane", -14.0, 24.0, 40.0], ["airfield_tool_cart", -13.0, 6.0, 20.0], ["airfield_fuel_drums", -20.0, 1.0, 0.0],
+	["plane_prop_engine", -18.0, 22.0, 0.0], ["plane_ramp", -9.0, 20.0, 0.0], ["plane_seat", -17.0, 26.0, 0.0],
+	["plane_wing_brace", -15.0, 28.0, 0.0], ["plane_cockpit_frame", -21.0, 26.0, 0.0], ["plane_cargo_straps", -12.0, 26.0, 0.0],
 ]
 
 

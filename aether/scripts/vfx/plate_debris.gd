@@ -4,7 +4,11 @@ extends Node3D
 ## Armour that comes off: a fixed pool of physical chunks, and the cracks a plate shows before it goes.
 ## Picture only. Every peer sees its own chunks; the scatter is seeded by the place, so they look alike.
 
-const ROLES: Array[String] = ["generated.hero_cores_plates.boss_break_plate_a", "generated.hero_cores_plates.boss_break_plate_b",
+const ROLES: Array[String] = ["generated.gore_dismember.ragdoll_armor_chunk", "generated.gore_dismember.ragdoll_helmet_cracked",
+	"generated.gore_dismember.ragdoll_boot_chunk", "generated.gore_dismember.ragdoll_trophy_hand",
+	"generated.gore_dismember.ragdoll_stump_cap", "generated.gore_dismember.ragdoll_limb_arm",
+	"generated.gore_dismember.ragdoll_limb_leg", "generated.gore_dismember.ragdoll_limb_head",
+	"generated.hero_cores_plates.boss_break_plate_a", "generated.hero_cores_plates.boss_break_plate_b",
 	"generated.hero_cores_plates.boss_break_plate_c", "generated.colossus_plates.boss_armor_plate_a",
 	"generated.colossus_plates.boss_armor_plate_b", "generated.colossus_plates.boss_armor_plate_c"]
 const CRACK_SHADER: String = "res://assets/shaders/plate_crack.gdshader"

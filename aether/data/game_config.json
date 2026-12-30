@@ -1047,7 +1047,7 @@
   },
   "slapstick": {
     "max_props": 60,
-    "bounce_m_s": {"slap_bounce_pad": 16.0, "giant_mushroom": 14.0, "giant_luminous_mushroom": 15.0, "giant_sunflower": 13.0, "awning_stall": 12.5, "trade_tent": 12.5},
+    "bounce_m_s": {"slap_bounce_pad": 16.0, "giant_mushroom": 14.0, "giant_luminous_mushroom": 15.0, "giant_sunflower": 13.0, "awning_stall": 12.5, "trade_tent": 12.5, "slap_trampoline": 17.0, "slap_launch_spring": 15.0, "slap_padded_post": 13.0, "slap_comedy_button": 14.0, "giant_moss_mound": 14.0},
     "glove_reach_m": 2.6,
     "glove_windup_s": 0.45,
     "glove_reset_s": 6.0,

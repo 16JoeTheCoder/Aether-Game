@@ -48,7 +48,7 @@ func _ready() -> void:
 		_orbit_root.add_child(r_mesh)
 		_orbit_rings.append(r_mesh)
 
-	var halo: Node3D = HeroGear.wear(self, GEAR + "halo", "spine_03", Vector3(0.0, 0.08, -0.24), Vector3.ZERO, "back")
+	var halo: Node3D = HeroGear.wear(self, "generated.hero_alt_gear.ringwright_alt_halo", "spine_03", Vector3(0.0, 0.12, -0.20), Vector3.ZERO, "back")
 	if halo != null:
 		_orbit_root.visible = false
 		_halo_pivot = HeroGear.part(halo, "spin_pivot")
