@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aether voice booth</title>
+<style>
+:root{--bg:#111521;--card:#1a2030;--ink:#eef0f6;--dim:#98a0b5;--line:#2b3348;--hi:#ffb257;--rec:#ff5a5a;--ok:#6fdc9a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,sans-serif}
+header{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}
+h1{font-size:17px;margin:0 auto 0 0}
+button,select,input{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 12px}
+button{cursor:pointer}button:disabled{opacity:.4;cursor:default}
+main{display:grid;grid-template-columns:minmax(230px,320px) 1fr;gap:16px;padding:16px}
+@media(max-width:700px){main{grid-template-columns:1fr}}
+#list{max-height:calc(100vh - 110px);overflow:auto;border:1px solid var(--line);border-radius:10px}
+.row{display:flex;gap:8px;padding:8px 10px;border-bottom:1px solid var(--line);cursor:pointer}
+.row.on{background:var(--card);box-shadow:inset 3px 0 var(--hi)}
+.row span:first-child{color:var(--ok);width:14px;flex:none}
+.row small{color:var(--dim);display:block}
+#card{background:var(--card);border-radius:12px;padding:20px}
+#when{color:var(--dim)}
+#text{font-size:28px;width:100%;margin:10px 0;background:transparent;resize:vertical;color:inherit;border:1px dashed var(--line);border-radius:8px;padding:8px;font-family:inherit}
+#sub{color:var(--hi)}
+#bar{height:12px;background:var(--bg);border-radius:6px;overflow:hidden;margin:14px 0 4px}
+#fill{height:100%;width:0;background:var(--rec)}
+#rec{border-color:var(--rec);font-weight:600}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.sliders{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+.sliders input{padding:0}
+#note{color:var(--dim)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Aether voice booth</h1>
+  <select id="who" aria-label="Character"></select>
+  <span id="count"></span>
+  <button id="export">Export zip</button>
+  <button id="importBtn">Import a friend's zip</button>
+  <input id="import" type="file" accept=".zip" hidden>
+</header>
+<main>
+  <div id="list"></div>
+  <section id="card">
+    <div id="when"></div>
+    <textarea id="text" rows="2" aria-label="Line text"></textarea>
+    <div id="sub"></div>
+    <div id="bar"><div id="fill"></div></div>
+    <div id="time"></div>
+    <div class="btns">
+      <button id="prev">← Previous</button>
+      <button id="rec">● Record (Space)</button>
+      <button id="play">▶ With filter (Enter)</button>
+      <button id="raw">▶ Raw</button>
+      <button id="del">Delete take</button>
+      <button id="next">Next →</button>
+    </div>
+    <div id="note">Wear headphones, keep a hand's width from the mic, and act it bigger than feels natural. Takes save by themselves.</div>
+    <div class="sliders">
+      <label for="f_pitch">Pitch</label><input id="f_pitch" type="range" min="-6" max="6" step="0.5"><output></output>
+      <label for="f_tone">Dark ↔ bright</label><input id="f_tone" type="range" min="-8" max="8" step="1"><output></output>
+      <label for="f_room">Echo</label><input id="f_room" type="range" min="0" max="0.5" step="0.02"><output></output>
+      <label for="f_fx">Character effect</label><input id="f_fx" type="range" min="0" max="1" step="0.05"><output></output>
+    </div>
+  </section>
+</main>
+<script>
+"use strict";
+// [id, when it plays, max seconds]
+const CUES = [
+ ["pick","Chosen in the lobby",3],["start","Run begins",4],["move","Setting off / taking off",2.5],
+ ["ability_q","Q ability",1.5],["ability_e","E ability",1.5],["ultimate","Ultimate",2.5],
+ ["kill","Beast down",2],["kill_big","Big beast down",3],["attack","Effort grunt, attacking",0.8],
+ ["hit","Took a hit",0.8],["hit_big","Launched by a boss",1.8],["low","Low health",2.5],
+ ["downed","Downed, calling for help",3],["revived","Got revived",2.5],["revive","Reviving a friend",2.5],
+ ["respawn","Back after dying",2.5],["boss_wake","A boss wakes",3],["boss_down","A boss falls",3.5],
+ ["village","Village under attack",3],["moon","Night falls, moon rises",4],["plane","Boarding the plane",3],
+ ["jump","Jumping from the rear door",2.5],["landing","Superhero landing",2],["crash","Plane going down",2.5],
+ ["finale","The Colossus unlocks",4],["idle","Standing around",5],
+ // Appended for the chaos pass. Order matters: hero lines follow it.
+ ["cooked_medium","Singed by fire",2],["cooked_welldone","Well and truly on fire",2.5],["cooked_charred","Burnt black",2.5],
+ ["cooked_crispy","Burnt to a crisp",3],["plate_lost","A piece of your gear breaks off",2.5],["super_splat","You smear a beast on a wall",2.5],
+ ["bowling_strike","One body knocks over a crowd",2.5],["fastball_throw","Throwing a friend",2],["fastball_ride","Being thrown by a friend",2],
+ ["punt","You launch a friend",2],["punted","A friend launches you",2],["air_catch","Catching a friend in the air",2],
+ ["faceplant","Landing on your face",2],["report_roast","Reading the run report",4]
+];
+// Lines follow CUES order. These are drafts: edit any line in the app.
+const HEROES = {
+ petrel:["Petrel","Genius showman. Fast, smug, quick wit, throws lines away like they cost nothing",{pitch:0,tone:2,room:.04,fx:.6,kind:"helmet"},
+  "Suit's warm. Try to keep up.|Good sky for it. Let's work.|Wheels up.|Hold still.|Catch.|Everything. All of it. Now.|One less.|That was a big one. You're welcome.|Hah!|Ngh!|WHOA, not the suit!|Suit's complaining. So am I.|I'm down. Bit embarrassing. Help.|Back online. Owe you one.|Up you get. Sky's waiting.|Right. That never happened.|Something big just woke up.|Told you it'd fall. Eventually.|They're at the village. Moving.|Look at that moon. Unreal.|I can fly, you know. Fine. I'll sit.|See you at the bottom.|Delivery.|That's not supposed to be on fire.|So that's the big one. Good.|If anyone needs me, I'll be polishing.|Bit warm in here.|I am on fire. Not the compliment kind.|That was a custom paint job!|Stick a fork in me. Actually, don't.|There goes a very expensive bit.|And stay on that wall.|Strike. Put it on my scoreboard.|Fetch!|I object to being luggage!|Personal space delivery.|Who authorised that?|Got you. Don't drool on the suit.|The floor came up very fast.|I see my numbers. I call them perfect."],
+ tempest:["Tempest","Warrior royalty. Big chest voice, grand and formal, delighted by a fight",{pitch:-3,tone:-2,room:.14,fx:.3,kind:"thunder"},
+  "Ha! Point me at something large!|I smell a storm. It's me.|Here I come!|Boom!|Break!|FEEL THE SKY FALL!|Next!|Now THAT was a fight!|Hraah!|Oof!|WHOOOAAA!|I have had better days.|Someone... lend me a hand.|Ha! Again!|On your feet, friend!|Death was boring. I'm back.|A challenger! Finally!|Sing about this one!|Not the village! Not while I breathe!|Big moon. Good night for trouble.|This little tin bird holds me?|GERONIMO!|THUNDER, DELIVERED!|I am not the pilot type!|The mountain walks. So do I.|I could eat a whole bull. Mutated or not.|A little warmth!|Now I am truly aflame!|My armour smokes! Glorious!|I have been roasted like a feast!|My armour! You will answer for that!|Flattened! As art!|They fall like harvest wheat!|Fly, my friend! Strike true!|HURL ME HIGHER!|Forgive me! I do not know my strength!|You DARE? Do it again!|I have you! Ha!|The ground and I have quarrelled.|Read it loudly! Let them all hear!"],
+ skein:["Skein","Nervous, excitable rookie. Talks fast, jokes when scared, voice cracks allowed",{pitch:2,tone:3,room:.06,fx:.3,kind:"bright"},
+  "Skein. Don't blink.|Lots of things to swing from. Nice.|Zip!|Gotcha.|Yoink!|Watch this, watch this!|Tagged.|Did everyone see that? Please say yes.|Hyah!|Ow!|Not the face!|Okay, that one really hurt.|Little help? I'm very stuck.|You're my favourite today.|Hold on, I've got you.|I meant to do that.|Uh. That's new. And huge.|Down! It's actually down!|Hey! Leave the little guys alone!|Okay, that moon is showing off.|Do I get a window seat?|Byeee!|Ten out of ten.|I want to get off now!|No pressure. Just the end of the world.|I spy... another mutant cow.|Ooh, toasty. Too toasty!|Fire! I'm the fire!|I can smell my own eyebrows.|I'm a chicken nugget. I'm a whole nugget.|My stuff! That was my stuff!|Ew. Cool. But ew.|STRIKE! Did you see that?|Sorry in advaaance!|This is not how I wanted to travel!|Oh no, was that you?|HEY! Rude!|Got you! I actually got you!|Nobody saw that. Nobody.|Can we skip the part about me?"],
+ ringwright:["Ringwright","Arrogant scholar of the arcane. Measured, clipped, dry disdain",{pitch:.5,tone:1,room:.22,fx:.4,kind:"chime"},
+  "The circle is ready.|Let us begin, carefully.|Onward.|Return to me.|Step.|All rings, now!|Closed.|A worthy circle, completed.|Sha!|Ah!|I am thrown!|My guard is thinning.|I cannot stand. Please hurry.|You have my thanks.|Rise. We are not finished.|The wheel turns. I return.|Something old stirs.|The circle holds.|The village. We must go back.|The moon is whole tonight.|I shall remain seated. For now.|I leave you here.|Measured, and precise.|This craft will not survive.|Every ring has led here.|Patience is also a weapon.|Unpleasantly warm.|I am burning. How vulgar.|My robes are ruined.|I have been reduced to cinders. Nearly.|That was an heirloom.|Pinned. Like a specimen.|Geometry, applied.|Go. Do not waste the arc.|This is beneath me. Far beneath me!|You were standing in my circle.|You will regret that, at length.|I have you. Hold still.|Say nothing.|The figures are not flattering to you."],
+ rootcaller:["Rootcaller","Ancient gentle giant of the forest. Slow, low, few words, long pauses",{pitch:-2,tone:-3,room:.2,fx:.4,kind:"deep"},
+  "The ground remembers my name.|Walk gently. The land is hurt.|Moving.|Rise.|Up you go.|EARTH, ANSWER ME!|Rest now.|Poor thing. The sickness had it.|Hmph!|Hgh!|Too far from the soil!|My roots are tired.|I am sinking. Reach for me.|The soil gave me back.|Grow again, little one.|Seeds come back. So do I.|The hills are screaming.|Let the land heal.|They tread on our home. No.|Even the flowers wake for this moon.|I do not trust a thing without roots.|Down to the earth, where I belong.|Feel that? That was the ground saying hello.|Trees would never do this to me.|The mountain has forgotten itself.|Listen. Something small is growing.|Warm. Too warm.|Fire. The old enemy.|My bark is black.|I am... kindling.|A branch has fallen.|Back to the soil.|Many fall. Like leaves.|Fly, little seed.|Seeds... are not meant to fly this fast.|Forgive me, small one.|Hrm. Rude wind.|I have you, little one.|The earth kissed me.|We lived. Count that first."],
+ hexhand:["Hexhand","Smooth card shark. Lazy drawl, flirty, always sounds like winning",{pitch:-.5,tone:2,room:.18,fx:.55,kind:"arcane"},
+  "Care to make a wager?|The cards say... violence.|Shall we?|Pick a card.|Up and over!|WILD CARD!|Folded.|House always wins.|Hup!|Tch!|My sleeves!|Running low on luck.|Bad hand. Deal me back in?|Now we're playing again.|On your feet, I've money on you.|Had one up my sleeve.|The stakes just went up.|Cash it in!|Someone's cheating. In MY village.|The Moon card. How fitting.|First class, I assume?|All in!|Jackpot.|I did NOT bet on this!|One last hand. Winner takes all.|Deuces. Again. Who shuffled this?|Somebody turn the heat down.|I'm cooking, and not in a good way.|There goes the manicure. And the sleeves.|Extra crispy. Put it on my tab.|Hey, I won that fair and square!|Painted you onto the wall, sugar.|Full house goes down.|I'm dealing you in. Go!|Ooh, you do know how to show a girl the sky!|Oops. My hand slipped. Honest.|That's going on your debt.|Caught you. You owe me.|I meant to kiss the floor.|Let's see who really lost this game."],
+};
+const LIST = {};
+for (const [k,[name,who,fx,lines]] of Object.entries(HEROES)) {
+ const t = lines.split("|");
+ LIST[k] = {name,who,fx,cues:CUES.map(([id,when,max],i)=>({id,when,max,text:t[i]}))};
+}
+const mk = (s)=>s.map(([id,when,max,text,sub])=>({id,when,max,text,sub}));
+LIST.halyard = {name:"Halyard",who:"Dry old bosun (companion)",fx:{pitch:-1,tone:0,room:.03,fx:.9,kind:"radio"},cues:mk([
+ ["friendly_launch","A friend gets launched",4,"Crewmate overboard, Captain. Upward, mostly."],
+ ["icing_stall","Icing stall",4,"We're icing up. Point us at the ground and mean it."],
+ ["plate_drop","Boss armour drops",4.5,"Plate's come loose off the big fellow. Finders keepers."],
+ ["last_stand","Last stand",4.5,"Beacon's dark. No more second chances, so spend this one well."],
+ ["prism_ready","Prism ready",4,"Prism's trimmed and holding. Shoot through me, not at me."],
+ ["tow_rescue","Towing you",3.5,"Line's on you, Captain. Do stop wriggling."],
+ ["supercharged_boss","Bigger boss",4.5,"That one's bigger than the chart said. I never liked the chart."],
+ ["aerial_execution","Air finisher",4,"Clean catch. I'll be scrubbing the hull till spring."],
+ ["upgrade","Upgrade",4.5,"New rigging fitted. Feels a decade younger. Sounds a decade older."],
+ ["cooked_medium","A crewmate gets singed",3,"Bit of colour on you, Captain."],
+ ["cooked_welldone","A crewmate catches fire",3,"You are alight, Captain. I mention it in case you're busy."],
+ ["cooked_charred","A crewmate burns black",3.5,"That's past galley standard. Charred clean through."],
+ ["cooked_crispy","A crewmate is burnt to a crisp",3.5,"I've served crisper biscuits. Not many."],
+ ["plate_lost","Gear breaks off a crewmate",3,"You've dropped a piece of yourself. Mind the deck."],
+ ["super_splat","A beast smeared on a wall",3,"That one's part of the wall now. I'll not be scraping it."],
+ ["bowling_strike","A crowd knocked over",3,"Whole row down. The bosun approves."],
+ ["fastball_throw","A crewmate throws another",3,"Throwing the crew. Regulations are silent on it."],
+ ["fastball_ride","A crewmate is thrown",3,"Fair winds, Captain. Try to land on something soft."],
+ ["punt","One crewmate launches another",3,"That was your own side, in case the chart's unclear."],
+ ["punted","Launched by a friend",3,"Mutiny, that was. Small one."],
+ ["air_catch","A crewmate caught in the air",3,"Caught. Tidy work. Don't let it go to your head."],
+ ["faceplant","A crewmate lands face first",3,"A landing of sorts. The ground survived."],
+ ["report_roast","Reading the run report",5,"I've read the log, Captain. I wish I hadn't."]])};
+// Deeptongue: the invented dwarf language. Say it as written; the game shows the English.
+LIST.dwarves = {name:"Dwarves (Deeptongue)",who:"Say the big words; English shows as a subtitle",fx:{pitch:-3,tone:-1,room:.12,fx:.3,kind:"deep"},cues:mk([
+ ["greet","Hero walks up",3,"Gromma dun, tall one!","Well met, tall one!"],
+ ["work","Working",3,"Hak, hak. Orrum vel dakka.","Dig, dig. The stone won't move itself."],
+ ["happy","Good news",3,"Brakha! Brakha mordun!","Hurrah! A fine day!"],
+ ["cheer","Boss beaten",3,"Kazz ulgrim! Ha-ha!","The beast is down! Ha-ha!"],
+ ["raid","Raid starts",3,"Ungor! Ungor na vokh!","Beasts! Beasts at the wall!"],
+ ["boss","Boss marching",4,"Mor grundul tak... hesh ka durrin.","The big one walks... bar the doors."],
+ ["help","Needs help",3,"Ai! Varru, varru!","Help! Quickly, quickly!"],
+ ["flee","Running away",2.5,"Nakh nakh nakh!","No no no!"],
+ ["thanks","Saved",3,"Dorum gelt, ukhra.","You have my debt, friend."],
+ ["plane","Rebuilding the plane",4,"Skorra bokk... grimm essa tul.","You broke it... again."],
+ ["moon","Moonrise",4,"Ama Luun, ovvar dhun.","Mother Moon, watch over us."],
+ ["rest","Resting by fire",4,"Hmm. Gorrum ale, tuk.","Hm. Good ale, this."],
+ ["sad","Village damaged",4,"Ach... vorr hama, vorr.","Oh... our home, our home."],
+ ["elder","Elder's advice",6,"Ukhra, grundul tresh. Kel varr, kel drom.","Friend, the great one waits. Fell the others first."]])};
+
+const $ = (id)=>document.getElementById(id);
+const FX = ["pitch","tone","room","fx"];
+let db, who = "petrel", at = 0, takes = {}, edits = {}, tweaks = {};
+try { edits = JSON.parse(localStorage.abEdits||"{}"); tweaks = JSON.parse(localStorage.abFx||"{}"); } catch(e) {}
+let ctx, stream, recorder, busy = false, player;
+
+const cue = ()=>LIST[who].cues[at];
+const key = (w,c)=>w+"/"+c;
+const textOf = (w,c)=>edits[key(w,c.id)] ?? c.text;
+const fxOf = (w)=>({...LIST[w].fx, ...(tweaks[w]||{})});
+
+// ---- storage (autosave)
+const req = (r)=>new Promise((ok,no)=>{r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);});
+async function openDb(){
+ const o = indexedDB.open("aether-voice",1);
+ o.onupgradeneeded = ()=>o.result.createObjectStore("takes");
+ db = await req(o);
+ const s = db.transaction("takes").objectStore("takes");
+ const [ks,vs] = await Promise.all([req(s.getAllKeys()), req(s.getAll())]);
+ ks.forEach((k,i)=>takes[k]=vs[i]);
+ navigator.storage?.persist?.();
+}
+function store(k,v){
+ return new Promise((ok,no)=>{
+  const t = db.transaction("takes","readwrite");
+  v ? t.objectStore("takes").put(v,k) : t.objectStore("takes").delete(k);
+  t.oncomplete=()=>{v?takes[k]=v:delete takes[k];ok();};
+  t.onerror=t.onabort=()=>no(t.error);
+ });
+}
+
+// ---- audio processing
+function trim(d,rate){
+ let a=0,b=d.length-1; const th=.012, pad=Math.round(rate*.06);
+ while(a<d.length && Math.abs(d[a])<th) a++;
+ while(b>a && Math.abs(d[b])<th) b--;
+ return a>=d.length ? d : d.slice(Math.max(0,a-pad), Math.min(d.length,b+pad));
+}
+// Pitch shift keeping length: stretch in time (WSOLA), then resample.
+function shift(x,rate,semi){
+ if(!semi) return x;
+ const r=2**(semi/12), N=Math.round(rate*.04)&~1, H=N/2, S=Math.round(rate*.012);
+ const out=new Float32Array(Math.ceil(x.length*r)+N);
+ let prev=0;
+ for(let o=0;o+N<out.length;o+=H){
+  const want=Math.round(o/r); if(want>=x.length) break;
+  let best=want;
+  if(o){ let score=-Infinity; const ref=prev+H;
+   for(let d=-S;d<=S;d+=4){ const p=want+d; if(p<0) continue; let c=0;
+    for(let i=0;i<H;i+=4) c+=(x[p+i]||0)*(x[ref+i]||0);
+    if(c>score){score=c;best=p;} } }
+  for(let i=0;i<N;i++) out[o+i]+=(x[best+i]||0)*(o||i>=H ? .5-.5*Math.cos(2*Math.PI*i/N) : 1);
+  prev=best;
+ }
+ const y=new Float32Array(x.length);
+ for(let i=0;i<y.length;i++){const p=i*r,j=p|0; y[i]=out[j]+((out[j+1]||0)-out[j])*(p-j);}
+ return y;
+}
+function impulse(c,sec){
+ const b=c.createBuffer(1,Math.round(c.sampleRate*sec),c.sampleRate), d=b.getChannelData(0);
+ let seed=7; const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647*2-1;
+ for(let i=0;i<d.length;i++) d[i]=rnd()*(1-i/d.length)**3;
+ return b;
+}
+async function render(take,f){
+ const rate=take.rate, x=shift(take.data,rate,f.pitch);
+ const c=new OfflineAudioContext(1,x.length+Math.round(rate*(f.room?.8:.1)),rate);
+ const buf=c.createBuffer(1,x.length,rate); buf.copyToChannel(x,0);
+ const src=c.createBufferSource(); src.buffer=buf;
+ let n=src;
+ const filt=(type,freq,gain=0,q=.8)=>{const b=c.createBiquadFilter();b.type=type;b.frequency.value=freq;b.gain.value=gain;b.Q.value=q;n.connect(b);n=b;};
+ const k=f.fx;
+ filt("highpass",75);
+ filt("lowshelf",220,-f.tone*.7); filt("highshelf",3500,f.tone);
+ if(f.kind==="helmet"){filt("peaking",2400,7*k,1.4);filt("peaking",500,-4*k);}
+ if(f.kind==="thunder"||f.kind==="deep") filt("peaking",160,6*k,1);
+ if(f.kind==="bright") filt("peaking",3000,5*k,1);
+ if(f.kind==="radio"){filt("highpass",150+350*k);filt("lowpass",9000-5600*k);
+  const s=c.createWaveShaper(), curve=new Float32Array(1024), a=1+5*k;
+  for(let i=0;i<1024;i++) curve[i]=Math.tanh(a*(i/511.5-1))/Math.tanh(a);
+  s.curve=curve;n.connect(s);n=s;}
+ const comp=c.createDynamicsCompressor();
+ comp.threshold.value=-22; comp.ratio.value=3.5; comp.attack.value=.005; comp.release.value=.15;
+ n.connect(comp);
+ comp.connect(c.destination);
+ const side=(time,gain,wobble)=>{const d=c.createDelay(.1),g=c.createGain();d.delayTime.value=time;g.gain.value=gain;
+  if(wobble){const l=c.createOscillator(),lg=c.createGain();l.frequency.value=.8;lg.gain.value=wobble;l.connect(lg).connect(d.delayTime);l.start();}
+  comp.connect(d).connect(g).connect(c.destination);};
+ if(f.kind==="helmet") side(.012,.45*k);
+ if(f.kind==="chime") side(.007,.5*k);
+ if(f.kind==="arcane"){side(.018,.55*k,.003);side(.031,.3*k,.004);}
+ if(f.room){const v=c.createConvolver(),g=c.createGain();v.buffer=impulse(c,.7);g.gain.value=f.room;comp.connect(v).connect(g).connect(c.destination);}
+ src.start();
+ const y=(await c.startRendering()).getChannelData(0);
+ let peak=0; for(const s of y) peak=Math.max(peak,Math.abs(s));
+ const gain=peak>.001 ? .89/peak : 1;
+ return {data:y.map(s=>s*gain),rate};
+}
+
+// ---- wav + zip (stored, no compression)
+function wav({data,rate}){
+ const v=new DataView(new ArrayBuffer(44+data.length*2));
+ const s=(o,t)=>[...t].forEach((ch,i)=>v.setUint8(o+i,ch.charCodeAt(0)));
+ s(0,"RIFF");v.setUint32(4,36+data.length*2,true);s(8,"WAVEfmt ");v.setUint32(16,16,true);
+ v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,rate,true);v.setUint32(28,rate*2,true);
+ v.setUint16(32,2,true);v.setUint16(34,16,true);s(36,"data");v.setUint32(40,data.length*2,true);
+ data.forEach((x,i)=>v.setInt16(44+i*2,Math.max(-1,Math.min(1,x))*32767,true));
+ return new Uint8Array(v.buffer);
+}
+function unwav(u){
+ const v=new DataView(u.buffer,u.byteOffset,u.byteLength), data=new Float32Array((u.length-44)/2);
+ for(let i=0;i<data.length;i++) data[i]=v.getInt16(44+i*2,true)/32767;
+ return {data,rate:v.getUint32(24,true)};
+}
+const CRC=Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xedb88320^(n>>>1):n>>>1;return n>>>0;});
+const crc=(u)=>{let c=~0;for(const b of u)c=CRC[(c^b)&255]^(c>>>8);return (~c)>>>0;};
+function zip(files){
+ const enc=new TextEncoder(), parts=[], dir=[]; let off=0;
+ for(const [name,data] of files){
+  const n=enc.encode(name), sum=crc(data);
+  const h=new DataView(new ArrayBuffer(30));
+  h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(12,33,true);h.setUint32(14,sum,true);
+  h.setUint32(18,data.length,true);h.setUint32(22,data.length,true);h.setUint16(26,n.length,true);
+  const c=new DataView(new ArrayBuffer(46));
+  c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(14,33,true);c.setUint32(16,sum,true);
+  c.setUint32(20,data.length,true);c.setUint32(24,data.length,true);c.setUint16(28,n.length,true);c.setUint32(42,off,true);
+  parts.push(h.buffer,n,data);dir.push(c.buffer,n);off+=30+n.length+data.length;
+ }
+ const size=dir.reduce((a,p)=>a+p.byteLength,0), e=new DataView(new ArrayBuffer(22));
+ e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);
+ e.setUint32(12,size,true);e.setUint32(16,off,true);
+ return new Blob([...parts,...dir,e.buffer],{type:"application/zip"});
+}
+function unzip(u){
+ const v=new DataView(u.buffer), dec=new TextDecoder(), out={}; let o=0;
+ while(o+30<=u.length && v.getUint32(o,true)===0x04034b50){
+  if(v.getUint16(o+8,true)!==0) throw new Error("This zip was re-compressed. Send the file exactly as the booth exported it.");
+  const size=v.getUint32(o+18,true), n=v.getUint16(o+26,true), x=v.getUint16(o+28,true), s=o+30+n+x;
+  out[dec.decode(u.subarray(o+30,o+30+n))]=u.subarray(s,s+size); o=s+size;
+ }
+ if(!Object.keys(out).length) throw new Error("Not a booth zip.");
+ return out;
+}
+async function buildExport(){
+ const files=[], manifest=[];
+ for(const [w,ch] of Object.entries(LIST)) for(const c of ch.cues){
+  const t=takes[key(w,c.id)]; if(!t) continue;
+  const done=await render(t,fxOf(w));
+  files.push([`voice/${w}/${c.id}.wav`,wav(done)],[`raw/${w}/${c.id}.wav`,wav(t)]);
+  manifest.push({character:w,id:c.id,when:c.when,text:textOf(w,c),subtitle:c.sub||textOf(w,c),seconds:+(done.data.length/done.rate).toFixed(2),recorded:t.time});
+ }
+ files.push(["voice/manifest.json",new TextEncoder().encode(JSON.stringify(manifest,null,1))]);
+ return {blob:zip(files),count:manifest.length};
+}
+async function importZip(bytes){
+ const files=unzip(bytes), m=JSON.parse(new TextDecoder().decode(files["voice/manifest.json"]));
+ let added=0;
+ for(const e of m){
+  const c=LIST[e.character]?.cues.find(c=>c.id===e.id), raw=files[`raw/${e.character}/${e.id}.wav`];
+  if(!c||!raw) continue;
+  const k=key(e.character,e.id);
+  if(takes[k] && takes[k].time>=e.recorded) continue;
+  await store(k,{...unwav(raw),time:e.recorded}); added++;
+  if(e.text!==c.text) edits[k]=e.text;
+ }
+ localStorage.abEdits=JSON.stringify(edits);
+ return added;
+}
+
+// ---- recording
+const sleep=(ms)=>new Promise(r=>setTimeout(r,ms));
+async function record(){
+ if(recorder){recorder.stop();return;}
+ if(busy) return;
+ busy=true; player?.stop();
+ const w=who, c=cue(), k=key(w,c.id);
+ try{
+  stream ||= await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,autoGainControl:false,noiseSuppression:true,channelCount:1}});
+  ctx ||= new AudioContext(); await ctx.resume();
+  for(const n of [3,2,1]){$("time").textContent=`Get ready… ${n}`;await sleep(500);}
+  const chunks=[], r=new MediaRecorder(stream);
+  r.ondataavailable=(e)=>chunks.push(e.data);
+  const stopped=new Promise(ok=>r.onstop=ok);
+  r.start(); recorder=r; $("rec").textContent="■ Stop (Space)";
+  const t0=performance.now(), limit=c.max+.4;
+  const tick=setInterval(()=>{const s=(performance.now()-t0)/1000;
+   $("fill").style.width=Math.min(100,s/c.max*100)+"%";
+   $("time").textContent=`RECORDING ${s.toFixed(1)}s of ${c.max}s`;
+   if(s>=limit && r.state==="recording") r.stop();},50);
+  await stopped; clearInterval(tick); recorder=null;
+  const audio=await ctx.decodeAudioData(await new Blob(chunks).arrayBuffer());
+  const data=trim(audio.getChannelData(0),audio.sampleRate);
+  if(Math.max(0,...data.filter((_,i)=>i%16===0).map(Math.abs))<.012) throw new Error("I heard nothing. Check the mic and try again. Your old take is kept.");
+  await store(k,{data,rate:audio.sampleRate,time:Date.now()});
+  draw();
+ }catch(e){recorder=null;draw();$("time").textContent="Problem: "+e.message;}
+ busy=false;
+}
+async function play(filtered){
+ const t=takes[key(who,cue().id)]; if(!t||busy) return;
+ ctx ||= new AudioContext(); await ctx.resume(); player?.stop();
+ const d=filtered?await render(t,fxOf(who)):t;
+ const b=ctx.createBuffer(1,d.data.length,d.rate); b.copyToChannel(d.data,0);
+ player=ctx.createBufferSource(); player.buffer=b; player.connect(ctx.destination); player.start();
+}
+
+// ---- screen
+function draw(){
+ const ch=LIST[who], c=cue(), t=takes[key(who,c.id)];
+ $("list").innerHTML="";
+ ch.cues.forEach((q,i)=>{
+  const row=document.createElement("div"); row.className="row"+(i===at?" on":"");
+  const tick=document.createElement("span"); tick.textContent=takes[key(who,q.id)]?"✓":"";
+  const body=document.createElement("span"), small=document.createElement("small");
+  body.textContent=textOf(who,q); small.textContent=q.when; body.append(small);
+  row.append(tick,body); row.onclick=()=>go(i); $("list").append(row);
+ });
+ $("list").children[at].scrollIntoView({block:"nearest"});
+ $("count").textContent=`${ch.cues.filter(q=>takes[key(who,q.id)]).length}/${ch.cues.length} recorded`;
+ $("when").textContent=`${ch.name}: ${ch.who}. Plays when: ${c.when}.`;
+ $("text").value=textOf(who,c);
+ $("sub").textContent=c.sub?"Subtitle: "+c.sub:"";
+ $("fill").style.width="0";
+ $("time").textContent=t?`Saved take: ${(t.data.length/t.rate).toFixed(1)}s (limit ${c.max}s)`:`Aim to finish within ${c.max}s`;
+ $("rec").textContent="● Record (Space)";
+ $("play").disabled=$("raw").disabled=$("del").disabled=!t;
+ const f=fxOf(who);
+ for(const n of FX){const s=$("f_"+n); s.value=f[n]; s.nextElementSibling.textContent=f[n];}
+}
+function go(i){ if(busy) return; at=(i+LIST[who].cues.length)%LIST[who].cues.length; draw(); }
+
+for(const [k,v] of Object.entries(LIST)) $("who").add(new Option(v.name,k));
+$("who").onchange=(e)=>{ if(busy){e.target.value=who;return;} who=e.target.value; at=0; draw(); };
+$("rec").onclick=record; $("play").onclick=()=>play(true); $("raw").onclick=()=>play(false);
+$("prev").onclick=()=>go(at-1); $("next").onclick=()=>go(at+1);
+$("del").onclick=async()=>{ if(!busy && confirm("Delete this take?")){await store(key(who,cue().id),null);draw();} };
+$("text").oninput=(e)=>{edits[key(who,cue().id)]=e.target.value;localStorage.abEdits=JSON.stringify(edits);};
+$("text").onchange=draw;
+for(const n of FX) $("f_"+n).oninput=(e)=>{(tweaks[who]||={})[n]=+e.target.value;localStorage.abFx=JSON.stringify(tweaks);e.target.nextElementSibling.textContent=e.target.value;};
+$("export").onclick=async()=>{
+ $("export").disabled=true; $("export").textContent="Working…";
+ const {blob,count}=await buildExport();
+ const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="aether-voices.zip"; a.click();
+ $("export").disabled=false; $("export").textContent="Export zip"; $("time").textContent=`Exported ${count} lines.`;
+};
+$("importBtn").onclick=()=>$("import").click();
+$("import").onchange=async(e)=>{
+ try{const n=await importZip(new Uint8Array(await e.target.files[0].arrayBuffer()));draw();$("time").textContent=`Imported ${n} takes.`;}
+ catch(err){$("time").textContent="Problem: "+err.message;}
+ e.target.value="";
+};
+addEventListener("keydown",(e)=>{
+ if(e.target.tagName==="TEXTAREA"||e.repeat) return;
+ const map={Space:record,Enter:()=>play(true),ArrowRight:()=>go(at+1),ArrowLeft:()=>go(at-1)};
+ if(map[e.code]){e.preventDefault();map[e.code]();}
+});
+openDb().then(draw).catch(e=>{$("time").textContent="This browser blocked saving: "+e.message+". Use Chrome or Edge.";});
+</script>
+</body>
+</html>
