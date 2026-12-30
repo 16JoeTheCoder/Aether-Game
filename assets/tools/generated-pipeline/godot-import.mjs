@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // godot-import.mjs — Aether: run `godot --headless --path aether --import` under a machine-wide lock
 // (/tmp/aether_import.lock) so parallel builders never import at the same time, and report only
-// the lines that matter. Only the LEAD runs this, after all QC render slots are idle.
+// the lines that matter. Only the LEAD runs this; imports are serialized, renders may keep running (gdq).
 //
 // Usage (from repo root): node assets/tools/generated-pipeline/godot-import.mjs [--parse]
 //   --parse also runs res://tools/parse_check.tscn (the all-scripts sweep).

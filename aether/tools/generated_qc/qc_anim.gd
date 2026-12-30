@@ -3,13 +3,10 @@ extends Node3D
 ## Plays ONE clip of a GLB and renders a 2x4 contact strip (8 evenly spaced frames, 480x360 each -> 1920x720)
 ## on a mid-grey studio backdrop with a ground plane. Does NOT import the GLB (uses GLTFDocument directly).
 ##
-## Usage (from repo root, needs a display; NOT --headless; respect the GPU lock):
-##   LOCK=/tmp/open_world_godot_qc.lock
-##   while ! mkdir "$LOCK" 2>/dev/null; do sleep 2; done
+## Usage (from repo root, needs a display; NOT --headless; launch through the shared gdq queue, no manual lock):
 ##   QC_GLB=assets/models/custom/animals_v2/lion/lion_lod0.glb \
 ##   QC_CLIP=Walk QC_OUT=_work/custom_assets/animals_v2/lion/anim_Walk.png QC_LABEL=lion \
-##     godot --path . --rendering-driver vulkan --resolution 960x540 res://tools/asset-pipeline/qc_anim.tscn
-##   rmdir "$LOCK"
+##     gdq --path . --rendering-driver vulkan --resolution 960x540 res://tools/asset-pipeline/qc_anim.tscn
 ##
 ## Env: QC_GLB (path), QC_CLIP (clip name), QC_OUT (PNG path), QC_LABEL (optional), QC_LOOP (optional "1" to wrap t on length).
 

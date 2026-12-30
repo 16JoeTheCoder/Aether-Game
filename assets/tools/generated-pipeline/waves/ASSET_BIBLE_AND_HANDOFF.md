@@ -78,7 +78,7 @@ Stage 3/6d commits on `nextpass` (`381c678` … `49fa5b2`), and **Wave 3 was wir
   node assets/tools/generated-pipeline/build-waves-index.mjs      # regenerates index + inserts new folders in catalog
   node assets/tools/asset-pipeline/check-catalog.mjs
   node assets/tools/generated-pipeline/godot-import.mjs --parse   # locked import + parse sweep (lead only)
-  # Batched QC (one Godot launch per job list, one queue slot):
+  # Batched QC (one Godot launch per job list, through the machine-wide gdq queue; start batches together):
   assets/tools/generated-pipeline/qc_batch.sh --preview jobs.tsv   # OpenGL 960x720 iteration
   assets/tools/generated-pipeline/qc_batch.sh --final   jobs.tsv   # Vulkan 1280x960 final sheets
   ```

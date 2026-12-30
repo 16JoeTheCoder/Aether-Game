@@ -46,5 +46,8 @@ The asset-generation session and the gameplay lead session share this working tr
   `asset_catalog.json`, `GENERATED_ASSETS.md`, QC and `waves/wave*/` handoff files.
 - Gameplay owns `aether/scripts/**`, `aether/scenes/**`, `aether/data/*.json`, `aether/tools/**`.
 - Commit by file name only (never `git add -A`); never stage/commit/revert the other session's files.
-- Only one `godot --headless --path aether --import` at a time; visual QC uses the shared 3-slot
-  `/tmp/aether_qc_*.lock` queue.
+- Imports are serialized (one `--import` per project at a time — correctness, not a concurrency cap).
+  Renders, QC, reels and captures go through the machine-wide `gdq` queue (`gdq --path aether ...`,
+  `gdq exec gpu|cpu -- ...`, or the `qc_run.sh`/`qc_batch.sh` wrappers): start every independent job
+  together and let `gdq` fill the RTX 3060 by real GPU/VRAM/RAM/CPU room. No project slot locks and no
+  fixed subagent/render cap; `VIP=1` only for a timing run that must be alone; `gdq status` shows the queue.

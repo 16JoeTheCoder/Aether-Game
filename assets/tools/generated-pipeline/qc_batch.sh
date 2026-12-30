@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# qc_batch.sh — batched QC renderer: ONE Godot launch renders a whole job list (3-slot queue, lock held once).
+# qc_batch.sh — batched QC renderer: ONE Godot launch renders a whole job list through the machine-wide gdq queue.
 #
 # Usage (from repo root):
 #   assets/tools/generated-pipeline/qc_batch.sh --final   <jobs.tsv>   # Vulkan 1280x960 (cell 640x480)
@@ -8,8 +8,9 @@
 # jobs.tsv: one job per line, TAB separated:  <glb_path>\t<out_png_path>\t<label>
 #   glb_path accepts res://assets/... or an absolute filesystem path; out_png absolute or res://.
 #   Lines starting with # and blank lines are skipped.
-# Slots: /tmp/aether_qc_{1..3}.lock (QC_SLOTS=2 to drop to two). Polls every 0.25 s, holds the slot only
-# for this batch, releases on exit, and cleans only stale locks whose recorded pid is gone.
+# Render concurrency is decided by the system-wide gdq queue from real GPU/VRAM/RAM/CPU room (no fixed
+# slots): launch every batch together and let gdq run as many as fit. GDT sets the timeout (default 1800).
+# If gdq is not installed (e.g. Windows), falls back to running godot directly with --disable-vsync.
 set -u
 MODE="${1:-}"
 JOBS="${2:-}"
@@ -20,30 +21,6 @@ if [ -z "$JOBS" ] || [ ! -f "$JOBS" ]; then echo "qc_batch: job list not found: 
 if [ ! -s "$JOBS" ]; then echo "qc_batch: empty job list: $JOBS" >&2; exit 2; fi
 
 REPO="$(cd "$(dirname "$0")/../../.." && pwd)"
-SLOTS="${QC_SLOTS:-3}"
-LOCK_PREFIX="${QC_LOCK_PREFIX:-/tmp/aether_qc_}"
-MY_LOCK=""
-cleanup() { if [ -n "$MY_LOCK" ]; then rm -rf "$MY_LOCK" 2>/dev/null || true; fi; }
-trap cleanup EXIT INT TERM
-
-while [ -z "$MY_LOCK" ]; do
-  for i in $(seq 1 "$SLOTS"); do
-    d="${LOCK_PREFIX}${i}.lock"
-    if mkdir "$d" 2>/dev/null; then
-      echo "$$" > "$d/pid" 2>/dev/null || true
-      MY_LOCK="$d"
-      break
-    fi
-    owner="$(cat "$d/pid" 2>/dev/null || true)"
-    if [ -n "$owner" ] && ! kill -0 "$owner" 2>/dev/null; then
-      age=$(( $(date +%s) - $(stat -c %Y "$d" 2>/dev/null || date +%s) ))
-      if [ "$age" -gt 15 ]; then rm -rf "$d" 2>/dev/null || true; fi
-    fi
-  done
-  [ -n "$MY_LOCK" ] || sleep 0.25
-done
-echo "QC batch slot ${MY_LOCK##*_}" >&2
-
 ABS_JOBS="$JOBS"
 case "$ABS_JOBS" in /*) ;; *) ABS_JOBS="$REPO/$JOBS" ;; esac
 
@@ -52,11 +29,17 @@ if [ "$MODE" = "--preview" ]; then
 else
   DRIVER="vulkan"; RES="1280x960"; export QC_CELL_W="${QC_CELL_W:-640}"; export QC_CELL_H="${QC_CELL_H:-480}"
 fi
-
 export QC_JOBS="$ABS_JOBS"
+export GDT="${GDT:-1800}"
+
+if command -v gdq >/dev/null 2>&1; then
+  exec gdq --path "$REPO/aether" --rendering-driver "$DRIVER" --resolution "$RES" res://tools/generated_qc/qc_batch.tscn
+fi
+
+FALLBACK_ARGS=(--path "$REPO/aether" --disable-vsync --rendering-driver "$DRIVER" --resolution "$RES" res://tools/generated_qc/qc_batch.tscn)
 if [ -z "${DISPLAY:-}" ] && [ -z "${WAYLAND_DISPLAY:-}" ] && command -v xvfb-run >/dev/null 2>&1; then
-  timeout 1800 xvfb-run -a godot --path "$REPO/aether" --rendering-driver "$DRIVER" --resolution "$RES" res://tools/generated_qc/qc_batch.tscn
+  timeout "${GDT}" xvfb-run -a godot "${FALLBACK_ARGS[@]}"
 else
-  timeout 1800 godot --path "$REPO/aether" --rendering-driver "$DRIVER" --resolution "$RES" res://tools/generated_qc/qc_batch.tscn
+  timeout "${GDT}" godot "${FALLBACK_ARGS[@]}"
 fi
 exit $?

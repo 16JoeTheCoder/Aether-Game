@@ -141,3 +141,6 @@
 - **Zero-alloc `GorePool` pre-warm + burst cap:** pre-allocating gib/mist pools on client `_ready()` and capping per-frame bursts (`4` bursts / `10` gibs per frame) keeps worst-case `mass death` frames well under 40 ms on `hitch.tscn` (31.4 ms vs 97.8 ms before).
 - **Single red boss marker & unobstructed cutscenes:** `WorldMapOverlay` mirrors `RunDirector.get_active_boss_beacon_pos()` as the sole red active-boss marker, `_boss_beacon` hides while `CutsceneDirector.is_playing()`, and cutscene title/subtitle sit strictly inside `BAR = 0.12` letterbox bands.
 
+## Host Concurrency & Render Queue (2026-12-30)
+- **No fixed worker/render caps; use the machine-wide `gdq` queue.** Host: RTX 3060 12 GB, i5-10400F 6c/12t, 32 GB RAM. Worker teams may be as large as independent owned-file slices justify (DeepSeek V4.1 Flash 1214 High on `opencode-go/deepseek-v4.1-flash` or `vercel/deepseek/deepseek-v4.1-flash-1214`, `variant: high`), each self-verifying; renders/reels/QC go through `gdq` (`qc_run.sh`/`qc_batch.sh`, `gdq --path aether ...`) with no project slot locks. `gdq` is tuned to 24 GPU/24 CPU jobs, 95% thresholds, 8-start burst, shared busy sample, CPU gating only for CPU jobs, and 1500 MB cold estimates; `VIP=1` is only for timing runs. Imports stay serialized (correctness, not a cap).
+

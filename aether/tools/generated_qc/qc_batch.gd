@@ -2,7 +2,7 @@ extends Node3D
 ## Batched turntable renderer: ONE Godot process renders a list of GLBs (saves ~4-6 s startup per PNG).
 ## Same 2x2 sheet layout + QC_TURNTABLE stdout line as qc_turntable.gd.
 ##
-## Usage via assets/tools/generated-pipeline/qc_batch.sh (recommended; holds one QC slot for the batch).
+## Usage via assets/tools/generated-pipeline/qc_batch.sh (recommended; routes through the system-wide gdq queue).
 ## Env:
 ##   QC_JOBS    path to a TSV file: <glb>\t<out_png>\t<label>  (blank lines / # comments skipped)
 ##   QC_CELL_W  optional cell width  (default 640; preview 480)

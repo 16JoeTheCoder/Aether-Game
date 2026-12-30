@@ -67,12 +67,12 @@ node assets/tools/generated-pipeline/generators/<folder>/build_<batch>.mjs
 node assets/tools/generated-pipeline/check_asset.mjs aether/assets/models/generated/<folder>
 node assets/tools/generated-pipeline/verify-glb.mjs aether/assets/models/generated/<folder> --profile vcol
 
-# QC sheet — BATCHED (recommended): one Godot launch renders a whole TSV list, one slot held once
+# QC sheet — BATCHED (recommended): one Godot launch renders a whole TSV list through the shared gdq queue
 #   jobs.tsv lines: <glb_res_or_abs>\t<out_png_abs>\t<label>
 assets/tools/generated-pipeline/qc_batch.sh --final   jobs.tsv   # Vulkan 1280x960 (640x480 cells, final proof)
 assets/tools/generated-pipeline/qc_batch.sh --preview jobs.tsv   # OpenGL 960x720 (480x360 cells, fast iteration)
 
-# QC sheet — single asset through the 3-slot queue (never more than 3 Vulkan windows)
+# QC sheet — single asset (routed through the machine-wide gdq queue; start many renders together — no slot cap)
 QC_GLB=res://assets/models/generated/<folder>/<name>/<name>_lod0.glb \
 QC_OUT=/home/main/Documents/Aether-Game/_work/generated_assets/<folder>/<name>_qc.png \
 QC_LABEL=<name> \
@@ -81,7 +81,8 @@ assets/tools/generated-pipeline/qc_run.sh --path aether --rendering-driver vulka
 # preview driver for quick iteration: --rendering-driver opengl3 --resolution 960x720 (or qc_batch --preview).
 # Animated assets: qc_anim.tscn (one frame_post_draw per frame; QC_LAYOUT=8x1 renders a cheap 8x1 preview strip).
 # Re-render only what changed after tiny edits: inspect 2 static assets + 1 strip first, render the full set
-# once final — never loop all 72 sheets for a tiny tweak. qc_run.sh polls its slot every 0.25 s.
+# once final. gdq starts each job as soon as there is real GPU/VRAM/RAM/CPU room (it adds --disable-vsync and
+# --max-fps 60); launch independent renders at once and check `gdq status` — no project slot locks.
 
 # pipeline self-test (run once by the lead)
 node assets/tools/generated-pipeline/smoke-test.mjs
@@ -90,7 +91,7 @@ node assets/tools/generated-pipeline/smoke-test.mjs
 node assets/tools/generated-pipeline/build-waves-index.mjs
 node assets/tools/asset-pipeline/check-catalog.mjs
 
-# locked import + parse check (LEAD ONLY, after QC slots are idle)
+# locked import + parse check (LEAD ONLY; imports are serialized, renders may keep running via gdq)
 node assets/tools/generated-pipeline/godot-import.mjs --parse
 ```
 
@@ -107,4 +108,4 @@ node assets/tools/generated-pipeline/godot-import.mjs --parse
   `_work/generated_assets/<folder>/`, `aether/assets/models/generated/<folder>/`.
 - Never touch the existing 241 asset folders or `assets/fresh untouched assets/`.
 - No downloads, no third-party assets, no textures — original procedural meshes only.
-- QC renders only through `qc_run.sh`; if `QC_SLOTS` drops to 2, respect it.
+- QC renders only through `qc_run.sh`/`qc_batch.sh` (or `gdq --path aether ...` directly); start independent renders together — there is no fixed slot cap, gdq admits them by real room. `VIP=1` only for timing runs.

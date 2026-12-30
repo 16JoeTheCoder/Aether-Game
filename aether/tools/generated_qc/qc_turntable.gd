@@ -5,7 +5,7 @@ extends Node3D
 ## Usage (from repo root, needs a display; NOT --headless):
 ##   QC_GLB=assets/models/custom/world_slots/bench/bench_lod0.glb \
 ##   QC_OUT=_work/custom_assets/world_slots/bench.png \
-##   godot --path . --rendering-driver vulkan --resolution 1280x960 res://tools/asset-pipeline/qc_turntable.tscn
+##   gdq --path . --rendering-driver vulkan --resolution 1280x960 res://tools/asset-pipeline/qc_turntable.tscn
 ##
 ## Optional: QC_LABEL=bench prints in the console (no text overlay in the sheet).
 ## Cell order: top-left = front (-Z side), top-right = 3/4 hero, bottom-left = side (+X), bottom-right = back (+Z).

@@ -2,7 +2,7 @@
 
 `C:\Users\Josef\Documents\Aether-Game\assets` is the **asset-pipeline layer (ASSETS)** inside the git repo `C:\Users\Josef\Documents\Aether-Game` (**ROOT**, GitHub `16JoeTheCoder/Aether-Game`, branch `main`). The **Godot 4.8 project lives at `ROOT\aether`** (`res://`, GAME) — not here. The old viewer studio still sits in `ASSETS\game\` (legacy reference; Stage 0/1 copy + refactor `viewer.gd|tscn` into `aether\tools\`). The build pack lives in `..\iron_aether_swarm_pack\` (see `..\AGENTS.md` for root rules and the v3 execution model).
 
-**How work is done now (v3):** unified two-pass — **Pass 1 Full Plan Scaffolder** (OpenCode · Claude Opus 5.6) builds the entire vertical slice top-to-bottom (Stage 0 → 6) from `..\iron_aether_swarm_pack\MASTER_BUILD_SPEC.md`; **Pass 2+ Executioner & Feel Grinder** (Antigravity · Gemini 4 Neon High / Helium High) polishes the verified scaffold; a separate **Testing Agent** (Claude Haiku 5.5 / Gemini 4 Helium Medium) runs the 12-invariant gates and never edits product code. No isolated worker specs. Start at `..\iron_aether_swarm_pack\00_START_HERE.md`.
+**How work is done now (v3):** unified two-pass — **Pass 1 Full Plan Scaffolder** (OpenCode · Claude Opus 5.6) builds the entire vertical slice top-to-bottom (Stage 0 → 6) from `..\iron_aether_swarm_pack\MASTER_BUILD_SPEC.md`; **Pass 2+ Executioner & Feel Grinder** (Antigravity · Gemini 4 Neon High / Helium High) polishes the verified scaffold; a separate **Testing Agent** (Claude Haiku 5.5 / Gemini 4 Helium Medium) runs the 12-invariant gates and never edits product code. Parallel workers (DeepSeek V4.1 Flash 1214 High via T3 Code) are allowed with **no fixed cap** — each owns disjoint files and self-verifies before hand-back. Start at `..\iron_aether_swarm_pack\00_START_HERE.md`.
 
 Everything below is the asset-pipeline contract (Node tools, custom GLBs, intake facts) and still holds — the build extends it with `--profile pack`, `sync-packs.mjs` (writes curated copies into `..\aether\assets\packs\`), and `style_normalizer.gd` (Quaternius-Midpoint PBR, 3-tier). Audited assets are pre-catalogued: `..\iron_aether_swarm_pack\reference\asset_catalog\README.md`.
 
@@ -49,6 +49,7 @@ ROOT (assets\)                           # working root == asset root (CWD for a
 
 ## 2. Non-negotiable rules
 
+0. **Renders go through the shared `gdq` queue (no fixed slot cap).** Every Godot/Blender/ffmpeg render, QC sheet, capture or headless job runs through `gdq` (e.g. `qc_run.sh` / `qc_batch.sh`, `gdq --path aether ...`, `gdq exec gpu|cpu -- cmd`). Start independent jobs together; gdq admits them by real GPU/VRAM/RAM/CPU room and adds `--disable-vsync`/`--max-fps 60`. No project slot locks, no "max N concurrent" worker/render caps; `VIP=1` only for timing runs; imports stay serialized.
 1. **`fresh untouched assets/` is read-only.** No agent writes, moves, renames or deletes anything there. Curated copies go only to `aether/assets/packs/...` (slice A) or intermediate work dirs (`rig-ref/`, `models/`).
 2. **Never edit, delete or regenerate `rig-ref/humanoid_base.glb` or `rig-ref/jarvis-manifest.json` after intake**; `rig-ref/rig-manifest.json` is written only by `extract-rig.mjs`. Never regenerate source GLBs.
 3. **Never use Blender MCP** or any Blender export/round-trip.

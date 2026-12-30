@@ -147,12 +147,12 @@ node assets/tools/generated-pipeline/generators/<folder>/build_<batch>.mjs
 node assets/tools/generated-pipeline/check_asset.mjs aether/assets/models/generated/<folder>
 node assets/tools/generated-pipeline/verify-glb.mjs aether/assets/models/generated/<folder> --profile vcol
 
-# 3. QC sheets — BATCHED (recommended): one Godot launch for the whole list, one slot held once
+# 3. QC sheets — BATCHED (recommended): one Godot launch for the whole list, through the machine-wide gdq queue
 #   jobs.tsv: one line per job, TAB separated: <glb>\t<out_png>\t<label>
 assets/tools/generated-pipeline/qc_batch.sh --preview jobs.tsv   # fast OpenGL 960x720 iteration pass
 assets/tools/generated-pipeline/qc_batch.sh --final   jobs.tsv   # Vulkan 1280x960 final proof sheets
 
-# QC sheet — ONE asset through the 3-slot queue (never call godot directly for QC)
+# QC sheet — ONE asset through gdq (never call godot directly for QC; start many renders together — no slot cap)
 QC_GLB=res://assets/models/generated/<folder>/<name>/<name>_lod0.glb \
 QC_OUT=/home/main/Documents/Aether-Game/_work/generated_assets/<folder>/<name>_qc.png \
 QC_LABEL=<name> \
@@ -167,9 +167,10 @@ Animated previews: `qc_anim.tscn` with `QC_LAYOUT=8x1` (cheap 8×1 strip, one fr
 
 The QC sheet is 2×2: front (-Z), 3/4 hero, side (+X), back (+Z). Inspect each PNG with the `read` tool
 (image), check silhouette/floating parts/palette/proportions, fix and rebuild. Iterate up to 6 times per
-asset. Never run `godot --headless --path aether --import`; never run more than 3 dot-visible Godot
-windows (the slot script enforces this). If a lock looks stale (owner pid dead), leave it — the script
-cleans stale locks itself.
+asset. Never run `godot --headless --path aether --import`; renders/QC go only through
+`qc_run.sh`/`qc_batch.sh` (gdq), which adds `--disable-vsync`/`--max-fps 60` and starts as many jobs as
+the card/RAM/CPU can take — no manual window cap. If gdq queues a job, that is normal: leave it running
+(`gdq status` shows the queue).
 
 ## Acceptance checks before reporting
 
