@@ -330,6 +330,34 @@ func hold_kneel(at_s: float) -> void:
 		_player.speed_scale = 0.0
 
 
+## True for titans on the shared humanoid rig, whose raw Hit_Knockback / Death clips lay them flat on the floor.
+func _is_humanoid_titan() -> bool:
+	return kit != null and not kit.clip_species.is_empty()
+
+
+static func _is_flat_clip(clip: String) -> bool:
+	var lower: String = clip.to_lower()
+	return lower.contains("death") or lower.contains("knockback") or lower.contains("topple")
+
+
+## Picks an upright knee-drop or braced idle whenever the requested clip would drop a humanoid titan flat.
+func _upright_clip(preferred: String) -> String:
+	if _is_humanoid_titan() and _is_flat_clip(str(kit.clip_map.get(preferred, preferred))):
+		if _has_clip("kneel") and not _is_flat_clip(str(kit.clip_map.get("kneel", "kneel"))):
+			return "kneel"
+		if _has_clip("idle"):
+			return "idle"
+	return preferred
+
+
+## Keeps a staggered humanoid titan braced forward in its knee-drop instead of looking like it is lying down.
+func _update_stagger_lean(delta: float) -> void:
+	if _model == null:
+		return
+	var lean: float = deg_to_rad(10.0) if _is_humanoid_titan() and is_staggered() and not is_down() else 0.0
+	_model.rotation.x = lerp_angle(_model.rotation.x, lean, 1.0 - exp(-6.0 * delta))
+
+
 ## What a charge breaks where it ends. Heroes were already hit once by the sweep on the way.
 func trample(radius: float, damage: float, push: float, tag: String) -> void:
 	VfxManager.explosion(global_position, radius * 0.7)
@@ -442,6 +470,15 @@ func get_hp() -> float:
 
 func get_max_hp() -> float:
 	return _max_hp
+
+
+## Sandbox difficulty knob: scales the titan's health pool after it spawns.
+func scale_sandbox_hp(mult: float) -> void:
+	if mult <= 0.0:
+		return
+	_max_hp = maxf(1.0, _max_hp * mult)
+	_hp = _max_hp
+	_emit_hp()
 
 
 func is_down() -> bool:
@@ -653,7 +690,7 @@ func _rpc_stagger_kneel(duration_s: float) -> void:
 	_busy = maxf(_busy, duration_s)
 	_action = ""
 	_cancel_attacks()
-	_play("kneel", 0.65, true)
+	_play(_upright_clip("kneel"), 0.65, true)
 	Fx.pulse(get_parent(), Fx.center(self), 16.0, Color(1.0, 0.85, 0.35), 0.7, true)
 	VfxManager.sound("boss_roar", Fx.center(self))
 	if NetProtocol.is_server_authority():
@@ -1005,7 +1042,7 @@ func _rpc_vitals(hp: float, plate_hp: Array[float]) -> void:
 func _rpc_phase(phase: int) -> void:
 	_phase = phase
 	_set_heat(1.5 if phase == GameTypes.BossPhase.PHASE_2_SKY_BREAKER else 2.4)
-	_play("stagger", 0.35, true)
+	_play(_upright_clip("stagger"), 0.35, true)
 	_busy = 1.2
 	Fx.pulse(get_parent(), Fx.center(self), 30.0, kit.glow_color, 0.9, true)
 	VfxManager.sound("boss_roar", Fx.center(self))
@@ -1038,7 +1075,7 @@ func _rpc_break_plate(index: int) -> void:
 	get_parent().add_child(core)
 	core.global_position = at + (at - Fx.center(self)).normalized() * 2.0
 	core.linear_velocity = (at - Fx.center(self)).normalized() * 9.0 + Vector3.UP * 6.0
-	_play("stagger", 0.5, true)
+	_play(_upright_clip("stagger"), 0.5, true)
 	_emit_hp()
 
 
@@ -1076,7 +1113,7 @@ func _rpc_interrupt() -> void:
 	_action = ""
 	_busy = 2.0
 	_cancel_attacks()
-	_play("stagger", 0.3, true)
+	_play(_upright_clip("stagger"), 0.3, true)
 	Fx.pulse(get_parent(), Fx.center(self), 14.0, Color(1.0, 0.85, 0.4), 0.6, true)
 	_on_interrupted()
 	GameEvents.boss_roar_interrupted.emit(global_position)
@@ -1090,6 +1127,7 @@ func _process(delta: float) -> void:
 		mat.set_shader_parameter("hit_flash", _flash)
 	_aim_contrast()
 	_update_debug_wireframe()
+	_update_stagger_lean(delta)
 	_light.light_energy = 4.0 + sin(Time.get_ticks_msec() * 0.003) * 1.5
 
 

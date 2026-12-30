@@ -55,6 +55,7 @@ var _hit_dir: Vector3 = Vector3.BACK
 var _hit_air_age: float = 0.0
 var _hit_immunity_until_ms: int = 0
 var _stagger_left: float = 0.0
+var _spawn_settle_ticks: int = 0
 
 ## Aboard a plane the place in the cabin counts, not the one in the world.
 var _ride: DwarfPlane
@@ -342,10 +343,58 @@ func face_aim(seconds: float) -> void:
 	_face_aim_left = maxf(_face_aim_left, seconds)
 
 
-## Nearest solid ground below a point (terrain, structures), or the point itself.
+## Nearest solid ground below a point (terrain, structures — excluding moving planes), or the point itself.
 func ground_point(at: Vector3) -> Vector3:
-	var query: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(at + Vector3.UP * 60.0, at + Vector3.DOWN * 400.0, 1)
-	return get_world_3d().direct_space_state.intersect_ray(query).get("position", at)
+	if not is_inside_tree():
+		return at
+	var world: WorldGenerator = get_tree().get_first_node_in_group("world_generator") as WorldGenerator
+	var terrain_y: float = world.get_terrain_height_at(at) if (world != null and world.is_generated()) else 0.0
+	var top_y: float = maxf(at.y, terrain_y) + 3.0
+	var space: PhysicsDirectSpaceState3D = get_world_3d().direct_space_state
+	var exclude: Array[RID] = [get_rid()]
+	for p: Node in get_tree().get_nodes_in_group("planes"):
+		if p is CollisionObject3D:
+			exclude.append((p as CollisionObject3D).get_rid())
+	var near_query: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(Vector3(at.x, top_y, at.z), Vector3(at.x, minf(at.y, terrain_y) - 60.0, at.z), 1 | 2, exclude)
+	var hit: Dictionary = space.intersect_ray(near_query)
+	if not hit.is_empty() and (hit["normal"] as Vector3).y >= 0.45:
+		var pos: Vector3 = hit["position"] as Vector3
+		if world != null and world.is_generated():
+			pos.y = maxf(pos.y, terrain_y)
+		return pos
+	var terrain_query: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(at + Vector3.UP * 60.0, at + Vector3.DOWN * 400.0, 1, exclude)
+	var thit: Dictionary = space.intersect_ray(terrain_query)
+	if not thit.is_empty():
+		return thit["position"] as Vector3
+	return Vector3(at.x, terrain_y, at.z) if (world != null and world.is_generated()) else at
+
+
+## Guaranteed walkable floor Y at (x, z), accounting for island terrain, flat sandbox floor, and compound slabs.
+func safe_ground_y(at: Vector3) -> float:
+	if not is_inside_tree():
+		return maxf(0.05, at.y)
+	var world: WorldGenerator = get_tree().get_first_node_in_group("world_generator") as WorldGenerator
+	var has_terrain: bool = world != null and world.is_generated()
+	var base_y: float = world.get_terrain_height_at(at) if has_terrain else (0.05 if absf(at.x) < 12.8 and absf(at.z) < 12.8 else 0.0)
+	var space: PhysicsDirectSpaceState3D = get_world_3d().direct_space_state
+	var from_y: float = maxf(at.y, base_y) + 3.0
+	var query: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(Vector3(at.x, from_y, at.z), Vector3(at.x, base_y - 4.0, at.z), 1 | 2)
+	var hit: Dictionary = space.intersect_ray(query)
+	if not hit.is_empty() and (hit["normal"] as Vector3).y >= 0.5:
+		base_y = maxf(base_y, (hit["position"] as Vector3).y)
+	return base_y
+
+
+## Ensures collision is active and lets physics/interpolation settle on valid ground before gravity acts.
+func settle_on_ground(ticks: int = 2, force_snap: bool = false) -> void:
+	if _shape != null:
+		_shape.disabled = false
+	var floor_y: float = safe_ground_y(global_position)
+	if force_snap or global_position.y < floor_y + 0.12:
+		global_position.y = floor_y + 0.15
+	velocity = Vector3.ZERO
+	_spawn_settle_ticks = maxi(_spawn_settle_ticks, ticks)
+	reset_physics_interpolation()
 
 
 # --- Main loop -----------------------------------------------------------------------------------
@@ -361,8 +410,18 @@ func _physics_process(delta: float) -> void:
 		return
 	_frame += 1
 	_respawn.tick(delta)
-	if is_eliminated():
+	if is_eliminated() or _respawn.is_respawning():
+		velocity = Vector3.ZERO
 		return
+	if _spawn_settle_ticks > 0:
+		_spawn_settle_ticks -= 1
+		if _shape != null:
+			_shape.disabled = false
+		var settle_y: float = safe_ground_y(global_position)
+		if global_position.y < settle_y + 0.08:
+			global_position.y = settle_y + 0.14
+			velocity.y = maxf(velocity.y, 0.0)
+			reset_physics_interpolation()
 	_brake_cd -= delta
 	_face_aim_left -= delta
 	if _frame % 6 == 0:
@@ -370,10 +429,13 @@ func _physics_process(delta: float) -> void:
 	var can_act: bool = _can_act()
 	_combat.tick(delta, can_act and is_armored() and not is_piloting() and _state != GameTypes.MovementState.ICING_STALL)
 	if can_act and _state == GameTypes.MovementState.ICING_STALL:
-		if Input.is_action_just_pressed("ability_e"):
-			_combat.start_slam()
-		elif Input.is_action_just_pressed("refresh_r"):
-			_combat.refresh()
+		if Input.is_action_just_pressed("jump_ascend"):
+			_combat.start_superhero_landing()
+		elif not _combat.uses_simplified_contract():
+			if Input.is_action_just_pressed("ability_e"):
+				_combat.start_slam()
+			elif Input.is_action_just_pressed("refresh_r"):
+				_combat.refresh()
 	if can_act and not is_building() and Input.is_action_just_pressed("interact_f"):
 		interact()
 	_slapstick.tick(delta, can_act)
@@ -514,19 +576,20 @@ func _handle_jump(_delta: float) -> void:
 		broadcast_anim("takeoff", 0.36, false)
 
 
-## Double tap: ground -> hover -> cruise -> hover. Holding descend while double-tapping cuts the jets.
+## Double tap Space:
+## - On ground / falling: takeoff into smooth flight.
+## - While flying: cut thrusters and dive straight into a three-point superhero landing!
 func _toggle_flight() -> void:
-	if Input.is_action_pressed("descend_crouch") and is_flying():
+	if is_flying():
 		set_state(GameTypes.MovementState.GROUNDED)
-	elif _state == GameTypes.MovementState.HOVER:
-		set_state(GameTypes.MovementState.FLIGHT_CRUISE)
+		_combat.start_superhero_landing()
 	else:
 		if _state == GameTypes.MovementState.GROUNDED:
-			velocity.y = maxf(velocity.y, 7.0)
+			velocity.y = maxf(velocity.y, 9.0)
 			broadcast_anim("takeoff_b", 0.38, false)
 			VfxManager.dust(global_position, 2.4)
 			VfxManager.sound("air_brake", global_position)
-		set_state(GameTypes.MovementState.HOVER)
+		set_state(GameTypes.MovementState.FLIGHT_CRUISE)
 
 
 func _clear_stall(next_state: int) -> void:
@@ -638,6 +701,7 @@ func _move(delta: float, can_act: bool) -> void:
 	var fall: float = -velocity.y
 	var crash: float = velocity.length()
 	move_and_slide()
+	_enforce_ground_floor()
 	if _sky_drop:
 		_check_sky_drop(fall)
 	if _state == GameTypes.MovementState.RAGDOLL and _hit_phase == GameTypes.HitPhase.LAUNCH:
@@ -673,6 +737,22 @@ func _walk(wish: Vector3, can_act: bool, delta: float) -> void:
 	velocity.z = flat.z
 	if not is_on_floor():
 		velocity.y -= GRAVITY * _gravity_mult() * delta
+
+
+func _enforce_ground_floor() -> void:
+	if get_ride() != null or is_eliminated() or _respawn.is_respawning():
+		return
+	var world: WorldGenerator = get_tree().get_first_node_in_group("world_generator") as WorldGenerator
+	if world != null and world.is_generated():
+		var ty: float = world.get_terrain_height_at(global_position)
+		if global_position.y < ty - 0.75:
+			global_position.y = ty + 0.2
+			velocity.y = maxf(velocity.y, 0.0)
+			reset_physics_interpolation()
+	elif is_in_lobby() and global_position.y < -1.0:
+		global_position.y = 0.25
+		velocity.y = maxf(velocity.y, 0.0)
+		reset_physics_interpolation()
 
 
 func _step_up(direction: Vector3) -> void:
@@ -836,7 +916,7 @@ func interact() -> void:
 		"punt":
 			var flat: Vector3 = (get_aim_direction() * Vector3(1, 0, 1)).normalized()
 			face_aim(0.5)
-			broadcast_anim("punt", 0.5, false)
+			broadcast_anim("punt_kick", 0.44, false)
 			_nearest_kickable().punted.rpc(flat * GameConfig.num("cooked.punt_speed", 25.0) + Vector3.UP * GameConfig.num("cooked.punt_lift", 12.0))
 		"revive":
 			(_nearest_downed()).field_revive.rpc()
@@ -1306,7 +1386,8 @@ func vanish() -> void:
 
 func reappear(at: Vector3, protection_s: float = 5.0) -> void:
 	visible = true
-	_shape.set_deferred("disabled", false)
+	if _shape != null:
+		_shape.disabled = false
 	_mortal = false
 	_max_hp = _suit_hp()
 	_animator.set_mortal(false)
@@ -1317,7 +1398,9 @@ func reappear(at: Vector3, protection_s: float = 5.0) -> void:
 	_invulnerable_until_ms = Time.get_ticks_msec() + int(protection_s * 1000.0)
 	_hit_immunity_until_ms = _invulnerable_until_ms
 	set_state(GameTypes.MovementState.GROUNDED)
-	recall_to(at)
+	var floor_y: float = safe_ground_y(at)
+	recall_to(Vector3(at.x, maxf(at.y, floor_y + 0.15), at.z))
+	_spawn_settle_ticks = maxi(_spawn_settle_ticks, 3)
 	repair_full()
 	_publish_visuals()
 
@@ -1325,9 +1408,17 @@ func reappear(at: Vector3, protection_s: float = 5.0) -> void:
 func recall_to(at: Vector3) -> void:
 	leave_ride()
 	_sky_drop = false
-	global_position = at
-	reset_physics_interpolation()
+	if _shape != null and not is_eliminated() and not _respawn.is_respawning():
+		_shape.disabled = false
+	var target: Vector3 = at
+	var floor_y: float = safe_ground_y(target)
+	if target.y < floor_y + 0.12:
+		target.y = floor_y + 0.15
+	global_position = target
 	velocity = Vector3.ZERO
+	if target.y <= floor_y + 1.5:
+		_spawn_settle_ticks = maxi(_spawn_settle_ticks, 2)
+	reset_physics_interpolation()
 	if is_flying() or _state == GameTypes.MovementState.ICING_STALL or _state == GameTypes.MovementState.RAGDOLL:
 		set_state(GameTypes.MovementState.GROUNDED)
 
@@ -1336,7 +1427,9 @@ func _update_wear(delta: float) -> void:
 	if is_in_lobby() and Time.get_ticks_msec() - _last_hit_ms > LOBBY_HEAL_DELAY_MS:
 		heal(60.0 * delta)
 	if global_position.y < -40.0:
-		recall_to(Vector3(5, 1, 3))
+		var director: RunDirector = get_tree().get_first_node_in_group("run_director") as RunDirector
+		var safe: Vector3 = director.get_nearest_respawn_point(global_position) if (director != null and director.has_method("get_nearest_respawn_point")) else Vector3(5.0, 0.35, 3.0)
+		recall_to(safe)
 	var ratio: float = _hp / maxf(1.0, _max_hp)
 	var critical: bool = is_armored() and ratio < GameConfig.num("hero_iron_man.combat.battle_damage_hp_threshold", 0.35)
 	if critical != _critical:

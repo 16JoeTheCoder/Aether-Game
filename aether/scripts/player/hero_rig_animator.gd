@@ -9,13 +9,17 @@ const SHADER: String = "res://assets/shaders/hero_armor.gdshader"
 const LOOPING: Array[String] = [
 	"idle_grounded", "idle_var_a", "idle_var_b", "run_sprint", "mortal_sprint",
 	"hover_idle", "hover_hero", "flight_cruise", "flight_cruise_hero", "flight_boost", "flight_boost_hero",
-	"freefall", "stall_tumble", "tumble_back", "down_ground", "keelbeam_brace", "slam_dive",
+	"tempest_hover", "tempest_flight_cruise", "tempest_flight_boost",
+	"rootcaller_hover", "rootcaller_flight_cruise", "rootcaller_flight_boost",
+	"freefall", "long_fall_flail", "carry_ally", "stall_tumble", "tumble_back", "down_ground", "keelbeam_brace", "slam_dive",
 	"leap_charge", "wall_run_l", "wall_run_r", "swing_back", "swing_bottom",
 ]
 ## Clips that route to the upper-body blend layer so legs stay in flight/run/swing posture.
 const UPPER_ATTACK_CLIPS: Array[String] = [
 	"repulsor_aim_r", "repulsor_dual_fire", "keelbeam_brace",
-	"swing_a", "swing_b", "swing_heavy", "hammer_throw", "call_storm", "block",
+	"swing_a", "swing_b", "swing_heavy", "tempest_drive_a", "tempest_drive_b", "tempest_drive_heavy",
+	"hex_staff_a", "hex_staff_b", "hex_staff_heavy", "card_flick_a", "card_flick_b", "ring_cage",
+	"hammer_throw", "call_storm", "block",
 	"web_shot", "web_throw", "web_yank", "jab", "cross", "sense", "body_check",
 	"attack_combo_a", "attack_combo_b", "attack_combo_c",
 	"hit_react_l", "hit_react_r", "hit_react_back",
@@ -615,9 +619,36 @@ func _has_jets() -> bool:
 	return true
 
 
-## Heroes with jet/superhero flight use the authored superhero flight poses.
+## Heroes with jet/superhero flight use the authored superhero flight poses. Override per hero as needed.
 func _uses_authored_flight() -> bool:
-	return true
+	return _kit == null or _kit.hero_id != &"STORM_BREAKER"
+
+
+## Hero-aware flight clip selector so each flying hero can own its own silhouette and posture.
+func _flight_clip_for(state: int, velocity: Vector3) -> String:
+	if _kit != null and _kit.hero_id == &"ROOTCALLER":
+		match state:
+			GameTypes.MovementState.FLIGHT_BOOST:
+				return _prefer("rootcaller_flight_boost", "rootcaller_flight_cruise")
+			GameTypes.MovementState.FLIGHT_CRUISE:
+				return _prefer("rootcaller_flight_cruise", "rootcaller_hover") if velocity.length() > 5.0 else _prefer("rootcaller_hover", "hover_idle")
+			_:
+				return _prefer("rootcaller_hover", "hover_idle")
+	match state:
+		GameTypes.MovementState.HOVER:
+			return _prefer("hover_hero", "hover_idle") if _uses_authored_flight() else "hover_idle"
+		GameTypes.MovementState.FLIGHT_CRUISE:
+			if velocity.length() > 6.0:
+				return _prefer("flight_cruise_hero", "flight_cruise") if _uses_authored_flight() else "flight_cruise"
+			return _prefer("hover_hero", "hover_idle") if _uses_authored_flight() else "hover_idle"
+		GameTypes.MovementState.FLIGHT_BOOST:
+			return _prefer("flight_boost_hero", "flight_boost") if _uses_authored_flight() else "flight_boost"
+	return "hover_idle"
+
+
+## How strongly velocity climb pitches the whole hero pivot during flight.
+func _flight_pitch_scale(state: int) -> float:
+	return 0.65 if state == GameTypes.MovementState.FLIGHT_BOOST else (0.75 if state == GameTypes.MovementState.FLIGHT_CRUISE else 0.22)
 
 
 ## Called every physics frame by the controller with the facing yaw, velocity and movement state.
@@ -674,7 +705,7 @@ func update_pose(state: int, velocity: Vector3, yaw: float, on_floor: bool, max_
 		roll_goal = 0.0
 	elif flying and speed > 4.0:
 		var climb: float = -asin(clampf(velocity.y / speed, -1.0, 1.0))
-		var base_scale: float = 0.65 if state == GameTypes.MovementState.FLIGHT_BOOST else (0.75 if state == GameTypes.MovementState.FLIGHT_CRUISE else 0.22)
+		var base_scale: float = _flight_pitch_scale(state)
 		var accel_tilt: float = clampf(fwd_accel / 65.0, -0.22, 0.26)
 		pitch = climb * base_scale + accel_tilt
 	rotation.y = lerp_angle(rotation.y, yaw, 1.0 - exp(-14.0 * delta))
@@ -731,18 +762,12 @@ func _clip_for(state: int, velocity: Vector3, on_floor: bool) -> String:
 	if now < _override_until_ms and not _override.is_empty() and not (_override_standing and (_moving or not on_floor)):
 		return _override
 	match state:
-		GameTypes.MovementState.HOVER:
+		GameTypes.MovementState.HOVER, GameTypes.MovementState.FLIGHT_CRUISE:
 			if now < _loco_until_ms and _loco_clip.begins_with("takeoff"):
 				return _loco_clip
-			return _prefer("hover_hero", "hover_idle") if _uses_authored_flight() else "hover_idle"
-		GameTypes.MovementState.FLIGHT_CRUISE:
-			if now < _loco_until_ms and _loco_clip.begins_with("takeoff"):
-				return _loco_clip
-			if velocity.length() > 6.0:
-				return _prefer("flight_cruise_hero", "flight_cruise") if _uses_authored_flight() else "flight_cruise"
-			return _prefer("hover_hero", "hover_idle") if _uses_authored_flight() else "hover_idle"
+			return _flight_clip_for(state, velocity)
 		GameTypes.MovementState.FLIGHT_BOOST:
-			return _prefer("flight_boost_hero", "flight_boost") if _uses_authored_flight() else "flight_boost"
+			return _flight_clip_for(state, velocity)
 		GameTypes.MovementState.ICING_STALL:
 			return "stall_tumble"
 		GameTypes.MovementState.RAGDOLL:

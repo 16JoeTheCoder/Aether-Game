@@ -74,11 +74,30 @@ func get_halo() -> Node3D:
 	return _halo
 
 
+func _has_jets() -> bool:
+	return false
+
+
+func _flight_clip_for(state: int, velocity: Vector3) -> String:
+	match state:
+		GameTypes.MovementState.FLIGHT_BOOST:
+			return _prefer("tempest_flight_boost", "tempest_flight_cruise")
+		GameTypes.MovementState.FLIGHT_CRUISE:
+			return _prefer("tempest_flight_cruise", "tempest_hover") if velocity.length() > 5.0 else _prefer("tempest_hover", "hover_idle")
+		_:
+			return _prefer("tempest_hover", "hover_idle")
+
+
+func _flight_pitch_scale(state: int) -> float:
+	return 0.24 if state == GameTypes.MovementState.FLIGHT_BOOST else 0.14
+
+
 func update_pose(state: int, velocity: Vector3, yaw: float, on_floor: bool, max_bank: float, delta: float) -> void:
 	super(state, velocity, yaw, on_floor, max_bank, delta)
 	var gliding: bool = PetrelHero.AIR_STATES.has(state)
-	_spin = _spin + delta * 26.0 if gliding else 0.0
-	_hammer.rotation = Vector3(0, 0, _spin)
+	# Hold the hammer pointed cleanly forward in flight (no helicopter spinning or awkward flourish).
+	var target_rot: Vector3 = Vector3(-0.34, 0.0, 0.0) if gliding else Vector3.ZERO
+	_hammer.rotation = _hammer.rotation.lerp(target_rot, 1.0 - exp(-12.0 * delta))
 	var wanted: float = [0.0, 0.6, 0.85][get_origin_tier()] + (0.3 if _storm else 0.0)
 	_halo_size = move_toward(_halo_size, wanted, delta * 1.6)
 	_halo.visible = _halo_size > 0.02

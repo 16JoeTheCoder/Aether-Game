@@ -6,8 +6,43 @@ extends RefCounted
 ## Every number is in game_config.json under hit_feel.
 
 const SURFACE_COLORS: Dictionary = {"flesh": Color(0.45, 0.05, 0.05), "stone": Color(0.5, 0.46, 0.42), "metal": Color(1.0, 0.72, 0.35), "wood": Color(0.45, 0.3, 0.17), "crystal": Color(0.6, 0.85, 1.0)}
+const FEEL_PATH: String = "res://data/feel.json"
 
 static var _last_ms: Dictionary = {}
+static var _feel_data: Dictionary = {}
+
+
+static func _feel() -> Dictionary:
+	if _feel_data.is_empty() and FileAccess.file_exists(FEEL_PATH):
+		var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(FEEL_PATH))
+		if parsed is Dictionary:
+			_feel_data = parsed as Dictionary
+	return _feel_data
+
+
+## Returns one of the 5 unified feel tiers ("light", "medium", "heavy", "titan", "finisher") for any hit.
+static func tier_for(tag: String, amount: float = 0.0, impulse: Vector3 = Vector3.ZERO, is_overkill: bool = false) -> String:
+	var data: Dictionary = _feel()
+	var tag_map: Dictionary = data.get("tag_tiers", {}) as Dictionary
+	if tag_map.has(tag):
+		var mapped: String = str(tag_map[tag])
+		if is_overkill and mapped == "light":
+			return "heavy"
+		return mapped
+	if is_overkill or amount >= 130.0:
+		return "finisher"
+	if amount >= 85.0 or impulse.length() >= 30.0:
+		return "titan"
+	if amount >= 50.0 or impulse.length() >= 20.0:
+		return "heavy"
+	if amount >= 25.0 or impulse.length() >= 10.0:
+		return "medium"
+	return "light"
+
+
+static func tier_spec(tier: String) -> Dictionary:
+	var tiers: Dictionary = _feel().get("tiers", {}) as Dictionary
+	return tiers.get(tier, tiers.get("light", {})) as Dictionary
 
 
 ## PhysicsImpactBus calls this for every impact this machine sends out.
@@ -16,7 +51,7 @@ static func strike(target: Node, payload: Dictionary) -> void:
 	if body == null or float(payload.get("amount", 0.0)) <= 0.0 or DisplayServer.get_name() == "headless" or not body.is_inside_tree():
 		return
 	var tag: String = str(payload.get("source_tag", ""))
-	var kind: String = str(GameConfig.value("hit_feel.tags." + tag, GameConfig.value("hit_feel.default_class", "shot")))
+	var kind: String = str(GameConfig.value("hit_feel.tags." + tag, ""))
 	if kind == "none":
 		return
 	var attacker: PetrelHero = _local_hero(body.get_tree())
@@ -29,7 +64,9 @@ static func strike(target: Node, payload: Dictionary) -> void:
 	if _last_ms.size() > 200:
 		_last_ms.clear()
 	_last_ms[gap] = now
-	var spec: Dictionary = GameConfig.value("hit_feel.classes." + kind, {}) as Dictionary
+	var impulse: Vector3 = payload.get("impulse", Vector3.ZERO) as Vector3
+	var tier: String = tier_for(tag, float(payload.get("amount", 0.0)), impulse, bool(payload.get("is_overkill_gore", false)))
+	var spec: Dictionary = tier_spec(tier)
 	var at: Vector3 = payload.get("hit_position", Vector3.ZERO)
 	if at == Vector3.ZERO:
 		at = Fx.center(body)
@@ -37,19 +74,25 @@ static func strike(target: Node, payload: Dictionary) -> void:
 	var surface: String = surface_of(target)
 	var first: bool = now != int(_last_ms.get("kick", 0))
 	_last_ms["kick"] = now
-	var stop: float = float(spec.get("stop_ms", 0)) * 0.001
+	var stop: float = float(spec.get("hit_stop_s", 0.0))
 	if stop > 0.0:
 		freeze(target, stop)
 		if first:
 			freeze(attacker.get_animator(), stop)
-			attacker.get_camera_rig().kick(way, float(spec.get("kick", 0.0)))
-	VfxManager.debris(at, -way, surface, int(spec.get("sparks", 0)), int(spec.get("chips", 0)))
+	if first:
+		var kick_mag: float = float(spec.get("camera_kick", 0.0))
+		if kick_mag > 0.0:
+			attacker.get_camera_rig().kick(way, kick_mag)
+		var shake_mag: float = float(spec.get("camera_shake", 0.0))
+		if shake_mag > 0.0:
+			attacker.get_camera_rig().add_shake(shake_mag)
+	VfxManager.debris(at, -way, surface, int(spec.get("spark_count", 4)), int(spec.get("debris_count", 0)))
 	AudioMixer.play_at("hit_" + surface, at)
-	if surface == "flesh" and kind in ["medium", "heavy"]:
-		AudioMixer.play_at_tuned("hit_flesh_wet", at, -7.0, randf_range(0.8, 1.0))
-	var thump: float = float(spec.get("thump_db", -60.0))
-	if first and thump > -40.0:
-		AudioMixer.play_at_tuned("thump", at, thump, randf_range(0.9, 1.1), 0.0, 24.0)
+	if surface == "flesh" and tier in ["medium", "heavy", "titan", "finisher"]:
+		AudioMixer.play_at_tuned("hit_flesh_wet", at, -7.0, randf_range(0.82, 1.05))
+	var thump_db: float = float(spec.get("sfx_db", -6.0))
+	if first and tier in ["heavy", "titan", "finisher"]:
+		AudioMixer.play_at_tuned("thump", at, thump_db, randf_range(0.88, 1.08), 0.0, 28.0)
 
 
 static func _local_hero(tree: SceneTree) -> PetrelHero:

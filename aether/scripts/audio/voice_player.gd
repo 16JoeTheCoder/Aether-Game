@@ -349,16 +349,16 @@ func _watch_hero(delta: float) -> void:
 		_mine("move")
 	elif old["flying"] and now_is["state"] == GameTypes.MovementState.GROUNDED and float(old["fall"]) > GameConfig.num("voice.landing_fall_m_s", 18.0):
 		_mine("landing")
-	if float(old["q"]) <= 0.0 and float(now_is["q"]) > 0.0:
+	if (float(old["q"]) <= 0.0 and float(now_is["q"]) > 0.0) or _attack1_just_pressed():
 		_mine("ability_q")
-	if (float(old["e"]) <= 0.0 and float(now_is["e"]) > 0.0) or Input.is_action_just_pressed("ability_e") and _hero.get_kit().display_name == Identity.HERO_NAME:
+	if (float(old["e"]) <= 0.0 and float(now_is["e"]) > 0.0) or _attack2_just_pressed():
 		_mine("ability_e")
 	# Ultimates are the only thing that takes this much energy at once.
 	if float(old["energy"]) - float(now_is["energy"]) >= 40.0:
 		_mine("ultimate")
 	if now_is["carry"] and not old["carry"]:
 		_mine("air_catch")
-	if Input.is_action_just_pressed("fire_repulsor") and now_is["state"] != down:
+	if _attack1_just_pressed() and now_is["state"] != down:
 		_mine("attack")
 	if Input.is_action_just_pressed("interact_f") and _hero.call("_nearest_downed") != null:
 		_mine("revive")
@@ -366,6 +366,16 @@ func _watch_hero(delta: float) -> void:
 	if _idle_s > GameConfig.num("voice.idle_after_s", 25.0):
 		_idle_s = 0.0
 		_mine("idle")
+
+
+## Unified contract Attack 1: 1 or LMB.
+func _attack1_just_pressed() -> bool:
+	return Input.is_action_just_pressed("weapon_slot_1") or Input.is_action_just_pressed("fire_repulsor")
+
+
+## Unified contract Attack 2: 2 or RMB.
+func _attack2_just_pressed() -> bool:
+	return Input.is_action_just_pressed("weapon_slot_2") or Input.is_action_just_pressed("fire_missiles")
 
 
 func _mine(cue: String) -> void:

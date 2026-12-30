@@ -35,12 +35,12 @@ void fragment() {
 		NORMAL_MAP = texture(bumps, UV).rgb;
 		NORMAL_MAP_DEPTH = bump_strength;
 	}
-	EMISSION = glow.rgb * texture(glow_map, UV).rgb * glow_energy * mix(0.7, 1.3, night_share);
+	EMISSION = glow.rgb * texture(glow_map, UV).rgb * glow_energy * mix(0.7, 1.15, night_share);
 	if (lamps > 0.0) {
 		float pane = step(raw.r * 1.9, raw.b) * step(raw.g * 1.35, raw.b) * step(0.045, raw.b) * step(raw.b, 0.17);
 		float flame = step(0.55, raw.r) * step(raw.g, raw.r * 0.62) * step(raw.r * 0.44, raw.g) * step(raw.b, raw.r * 0.25);
-		// One room in four sleeps.
+		// One room in four sleeps. Warm amber window glow (capped so bloom never blows windows out to harsh white).
 		float awake = step(0.25, hash31(floor(world / 2.4)));
-		EMISSION += lamps * night_share * (vec3(1.0, 0.46, 0.13) * pane * awake * 0.8 + vec3(1.0, 0.5, 0.16) * flame * 2.0);
+		EMISSION += lamps * night_share * (vec3(0.92, 0.42, 0.10) * pane * awake * 0.45 + vec3(0.95, 0.44, 0.12) * flame * 1.15);
 	}
 }

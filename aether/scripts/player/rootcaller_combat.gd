@@ -28,21 +28,35 @@ func _exit_tree() -> void:
 	_live_walls.clear()
 
 
+func get_ultimate_name() -> String:
+	return "TITAN ROOTQUAKE"
+
+
+func is_ultimate_ready() -> bool:
+	if _ult_cd > 0.0:
+		return false
+	if _supercharged:
+		return true
+	return energy >= (45.0 if _hero.get_origin_tier() == GameTypes.OriginTier.OMEGA_SUIT else 90.0)
+
+
+## Unified 1 / 2 + X contract (Addendum 1B):
+## Attack 1 (LMB / 1): Rock Lift & Hurl (raises rock straight from ground; close crowd triggers Stone Sweep scatter).
+## Attack 2 (RMB / 2): Root Snare AOE ring + Thorn Burst piercing fan (auto-adapts on cooldown).
+## X: Titan Rootquake.
 func _use_weapon(_delta: float) -> void:
-	var primary: bool = Input.is_action_pressed("fire_repulsor") and _fire_cd <= 0.0
-	var secondary: bool = Input.is_action_just_pressed("fire_missiles")
-	match weapon:
-		0:
-			if primary:
-				lift_and_throw_rock()
-			if secondary:
-				scatter_stones()
-		1:
-			if primary or secondary:
-				cast_root_snare()
-		2:
-			if primary or secondary:
-				fire_thorn_burst()
+	var primary: bool = _attack1_pressed() and _fire_cd <= 0.0
+	var secondary: bool = _attack2_just_pressed()
+	if primary:
+		if Fx.near(get_tree(), &"enemies", _hero.global_position, 9.0).size() >= 2 and float(cooldowns["alt"]) <= 0.0:
+			scatter_stones()
+		else:
+			lift_and_throw_rock()
+	if secondary:
+		if float(cooldowns["alt"]) <= 0.0:
+			cast_root_snare()
+		else:
+			fire_thorn_burst()
 
 
 ## Slot 1 LMB: raises a boulder directly from bare ground and hurls it (capped & host-synced).
@@ -193,11 +207,16 @@ func ability_e() -> void:
 
 ## X: Titan Rootquake — seismic eruption pulsing 4 times around aim point.
 func start_beam() -> void:
-	if not (_hero.get_origin_tier() == GameTypes.OriginTier.OMEGA_SUIT or _supercharged):
+	if _ult_cd > 0.0:
 		return
-	if not _supercharged and not _spend(45.0):
+	var unlocked: bool = _hero.get_origin_tier() == GameTypes.OriginTier.OMEGA_SUIT or _supercharged or energy >= 90.0
+	if not unlocked:
+		return
+	var cost: float = 45.0 if (_hero.get_origin_tier() == GameTypes.OriginTier.OMEGA_SUIT or _supercharged) else 70.0
+	if not _supercharged and not _spend(cost):
 		return
 	_supercharged = false
+	_ult_cd = 10.0
 	_hero.broadcast_anim("rootquake", 0.9, true)
 	var center: Vector3 = _hero.ground_point(_hero.get_aim_point(60.0))
 	for beat: int in 4:

@@ -16,6 +16,18 @@ var friendly_fire_impulse_multiplier: float = 1.8
 var pinball_chaos_impulse_mult: float = 2.0
 var _pinball_chaos_active: bool = false
 var _config_loaded: bool = false
+## Stage 4 effect variety gating: per-target cooldowns so routine small hits stay crisp/restrained
+## while launches, boss slams, finishers, executions and huge hits unleash full ragdoll/gore/dismemberment.
+var _gore_cooldown_ms: int = 380
+var _ragdoll_cooldown_ms: int = 450
+var _last_gore_ms: Dictionary = {}
+var _last_ragdoll_ms: Dictionary = {}
+var _spectacle_tags: Array[String] = [
+	"superhero_slam", "orbital_strike", "lightning_cage", "keel_beam", "web_blitz", "loom_flurry",
+	"double_tether", "zip_kick", "aerial_execution", "wall_splat", "tractor_hurl", "gravity_well",
+	"thunderclap", "ground_breaker", "boss_slam", "colossus_slam", "meteor_anvil", "storm_crescent",
+	"concussive_punt", "web_mine", "tag_team", "titan_rootquake",
+]
 
 
 func _ready() -> void:
@@ -42,6 +54,21 @@ func _load_config() -> void:
 		var pc: Variant = (mut as Dictionary).get("PINBALL_CHAOS", {})
 		if pc is Dictionary:
 			pinball_chaos_impulse_mult = float((pc as Dictionary).get("impulse_mult", pinball_chaos_impulse_mult))
+	var gore_cfg: Variant = d.get("physics_and_gore", {})
+	if gore_cfg is Dictionary:
+		_gore_cooldown_ms = int((gore_cfg as Dictionary).get("gore_cooldown_ms", _gore_cooldown_ms))
+		_ragdoll_cooldown_ms = int((gore_cfg as Dictionary).get("ragdoll_cooldown_ms", _ragdoll_cooldown_ms))
+
+
+## True when a hit qualifies for full spectacle (ragdoll/dismember/heavy gore) per the unified feel spec (feel.json).
+func is_spectacle_hit(source_tag: String, amount: float, impulse: Vector3, is_overkill: bool) -> bool:
+	var tier: String = HitFeel.tier_for(source_tag, amount, impulse, is_overkill)
+	var spec: Dictionary = HitFeel.tier_spec(tier)
+	if not spec.is_empty():
+		return bool(spec.get("allow_ragdoll", false)) or bool(spec.get("allow_gore", false))
+	if is_overkill or _spectacle_tags.has(source_tag):
+		return true
+	return amount >= 75.0 or impulse.length() >= 24.0
 
 
 ## Called by NetManager/RunDirector whenever the lobby mutators are applied.
@@ -90,13 +117,14 @@ func apply_impact(target: Node, payload: GameTypes.DamagePayload) -> bool:
 	var impulse: Vector3 = payload.impulse
 	if _pinball_chaos_active and impulse.length_squared() > 0.0:
 		impulse = impulse * pinball_chaos_impulse_mult
+	var allow_gore: bool = payload.is_overkill_gore and is_spectacle_hit(payload.source_tag, payload.amount, impulse, payload.is_overkill_gore)
 	var payload_dict: Dictionary = {
 		"source_peer_id": payload.source_peer_id,
 		"amount": payload.amount,
 		"impulse": impulse,
 		"hit_position": payload.hit_position,
 		"hit_normal": payload.hit_normal,
-		"is_overkill_gore": payload.is_overkill_gore,
+		"is_overkill_gore": allow_gore,
 		"is_friendly_allowed": payload.is_friendly_allowed,
 		"source_tag": payload.source_tag,
 	}
@@ -142,18 +170,34 @@ func apply_impact_dict(target: Node, payload_dict: Dictionary) -> bool:
 
 
 ## Activates a pooled ragdoll for `target` (RagdollPool in group "ragdoll_pool").
-## Returns true when a pool accepted the request (single-player and host paths).
+## Enforces a per-target cooldown so routine hits stay readable while big launches always fire full ragdoll.
 func request_ragdoll(target: Node3D, impulse: Vector3, hit_pos: Vector3) -> bool:
 	if target == null or not is_instance_valid(target):
 		return false
+	var scaled: Vector3 = impulse * get_impulse_multiplier()
+	var now: int = Time.get_ticks_msec()
+	var key: int = target.get_instance_id()
+	if scaled.length() < 32.0 and now - int(_last_ragdoll_ms.get(key, -10000)) < _ragdoll_cooldown_ms:
+		return false
+	_last_ragdoll_ms[key] = now
+	if _last_ragdoll_ms.size() > 128:
+		_last_ragdoll_ms.clear()
 	var pool: Node = get_tree().get_first_node_in_group("ragdoll_pool")
 	if pool != null and pool.has_method("request_ragdoll"):
-		return bool(pool.call("request_ragdoll", target, impulse * get_impulse_multiplier(), hit_pos))
+		return bool(pool.call("request_ragdoll", target, scaled, hit_pos))
 	return false
 
 
 ## Emits explosive gore (GorePool listens to GameEvents.explosive_gore_requested).
+## Routine low-intensity splashes are rate-limited; high-intensity executions/overkills always pop at full spectacle.
 func request_gore(gore: GameTypes.GorePayload) -> void:
+	var now: int = Time.get_ticks_msec()
+	var cell: Vector3i = Vector3i(roundi(gore.position.x * 0.25), roundi(gore.position.y * 0.25), roundi(gore.position.z * 0.25))
+	if gore.intensity < 0.75 and not gore.spawn_gibs and now - int(_last_gore_ms.get(cell, -10000)) < _gore_cooldown_ms:
+		return
+	_last_gore_ms[cell] = now
+	if _last_gore_ms.size() > 128:
+		_last_gore_ms.clear()
 	var payload: Dictionary = {
 		"position": gore.position,
 		"direction": gore.direction,

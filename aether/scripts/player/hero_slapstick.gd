@@ -15,6 +15,11 @@ var _harmless: bool = false
 var _jet_s: float = 0.0
 var _recoil_s: float = 0.0
 var _fall: float = 0.0
+var _flail_left: float = 0.0
+var _flail_on: bool = false
+
+## Ground speed past which an unpowered fall switches from the tucked freefall pose to the arms-out flail.
+const LONG_FALL_SPEED: float = 22.0
 
 
 func setup(hero: PetrelHero) -> void:
@@ -47,6 +52,35 @@ func tick(delta: float, can_act: bool) -> void:
 		_tick_recoil(delta)
 		_tick_landing()
 	_fall = -_hero.velocity.y if not _hero.is_on_floor() else 0.0
+	_tick_long_fall(delta)
+
+
+## Fast unpowered falls throw the arms and legs wide, then drop the flail the instant they land or power up.
+func _tick_long_fall(delta: float) -> void:
+	_flail_left = maxf(0.0, _flail_left - delta)
+	var state: int = _hero.get_movement_state()
+	var fast: bool = _fall > LONG_FALL_SPEED and state == GameTypes.MovementState.GROUNDED \
+		and _hero.get_ride() == null and not _hero.is_eliminated()
+	if not fast:
+		if _hero.is_on_floor() or state != GameTypes.MovementState.GROUNDED or _fall <= LONG_FALL_SPEED * 0.6:
+			_clear_long_fall()
+		return
+	if _flail_left > 0.0:
+		return
+	_flail_left = 2.4
+	_flail_on = true
+	_hero.broadcast_anim("long_fall_flail", 2.5, false)
+
+
+func _clear_long_fall() -> void:
+	_flail_left = 0.0
+	if not _flail_on:
+		return
+	_flail_on = false
+	var animator: HeroRigAnimator = _hero.get_animator()
+	var current: String = str(animator.get("_override")) if animator != null else ""
+	if current.is_empty() or current == "long_fall_flail":
+		_hero.broadcast_anim("", 0.0, false)
 
 
 ## Half a jet: it carries for a moment and then flips its owner over.

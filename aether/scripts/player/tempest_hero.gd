@@ -78,22 +78,25 @@ func sky_leap(charge: float) -> void:
 func _toggle_flight() -> void:
 	if is_flying():
 		set_state(GameTypes.MovementState.GROUNDED)
+		_combat.start_superhero_landing()
 		return
 	if not (_combat as TempestCombat).has_hammer():
 		(_combat as TempestCombat).recall_hammer()
 		return
-	velocity.y = maxf(velocity.y, 7.0)
+	velocity.y = maxf(velocity.y, 11.0)
+	broadcast_anim("leap_launch", 0.45, false)
+	VfxManager.lightning(global_position + Vector3.UP * 40.0, global_position)
 	set_state(GameTypes.MovementState.FLIGHT_CRUISE)
 
 
-## The maul only slows the fall. Boosting pulls along the aim, at the price of heat.
+## Storm-god directional flight: hammer leads the way, upright and commanding, with full vertical lift.
 func _fly(stick: Vector2, lift: float, delta: float) -> void:
 	var aim: Vector3 = get_aim_direction()
 	var fast: bool = _state == GameTypes.MovementState.FLIGHT_BOOST
-	var heading: Vector3 = Vector3(aim.x, 0, aim.z).normalized() * (1.0 if fast else -stick.y) + _camera.get_yaw_basis().x * stick.x
-	var wanted: Vector3 = heading.limit_length(1.0) * _speed(_kit.boost_speed if fast else _kit.hover_speed)
-	wanted.y = aim.y * _kit.boost_speed * 0.7 if fast else -_num("glide_sink_speed", 3.5) * (4.0 if lift < 0.0 else 1.0)
-	velocity = velocity.move_toward(wanted, 48.0 * delta)
+	var yaw_basis: Basis = _camera.get_yaw_basis()
+	var heading: Vector3 = (aim * (1.0 if fast else -stick.y) + yaw_basis.x * stick.x + Vector3.UP * lift).limit_length(1.0)
+	var top: float = _speed(_kit.boost_speed if fast else _kit.hover_speed * 1.25)
+	velocity = velocity.move_toward(heading * top, 62.0 * delta)
 
 
 # --- Body check ----------------------------------------------------------------------------------

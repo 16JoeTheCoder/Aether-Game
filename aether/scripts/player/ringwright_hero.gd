@@ -20,3 +20,11 @@ func _make_combat() -> HeroCombat:
 
 func _suit_hp() -> float:
 	return GameConfig.num("hero_ringwright.max_hp", 190.0)
+
+
+## Signature move (Addendum 1B): Alt / air-brake performs Ring Step portal blink on ground or in flight.
+func _update_state(delta: float, can_act: bool) -> void:
+	if can_act and Input.is_action_just_pressed("air_brake_roll") and _combat != null and _combat.has_method("ability_e"):
+		_combat.call("ability_e")
+		return
+	super(delta, can_act)

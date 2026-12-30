@@ -24,3 +24,11 @@ func _suit_hp() -> float:
 
 func _air_state() -> int:
 	return GameTypes.MovementState.GROUNDED
+
+
+## Signature move (Addendum 1B): Double-Space launches into Stone Hover (erupting nearby foes if grounded)
+## and double-Space in flight drops into a seismic superhero landing.
+func _toggle_flight() -> void:
+	if not is_flying() and is_on_floor() and _combat != null and _combat.has_method("ability_e"):
+		_combat.call("ability_e")
+	super()

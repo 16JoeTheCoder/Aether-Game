@@ -1,7 +1,7 @@
 extends Node
 
 ## Pictures of every shot of the cutscenes, two per shot, in one numbered sheet per scene.
-## godot --path aether --resolution 960x540 res://tools/cutscene_reel.tscn -- --out <dir> [--scene=boss_entrance,victory] [--boss=HIVE_LORD] [--hour=12]
+## godot --path aether --resolution 960x540 res://tools/cutscene_reel.tscn -- --out=<dir> [--out <dir>] [--scene=boss_entrance,victory] [--boss=HIVE_LORD] [--hour=12]
 
 var _out: String = "user://cutscenes"
 var _only: String = ""
@@ -10,16 +10,24 @@ var _hour: float = 12.0
 
 
 func _ready() -> void:
-	var args: PackedStringArray = OS.get_cmdline_user_args()
-	for i: int in args.size():
-		if args[i] == "--out":
+	var args: PackedStringArray = OS.get_cmdline_user_args() + OS.get_cmdline_args()
+	var i: int = 0
+	while i < args.size():
+		var arg: String = args[i]
+		if arg.begins_with("--out="):
+			_out = arg.trim_prefix("--out=")
+		elif arg == "--out" and i + 1 < args.size() and not args[i + 1].begins_with("--"):
 			_out = args[i + 1]
-		elif args[i].begins_with("--scene="):
-			_only = args[i].trim_prefix("--scene=")
-		elif args[i].begins_with("--boss="):
-			_boss = StringName(args[i].trim_prefix("--boss="))
-		elif args[i].begins_with("--hour="):
-			_hour = float(args[i].trim_prefix("--hour="))
+			i += 1
+		elif arg.begins_with("--scene="):
+			_only = arg.trim_prefix("--scene=")
+		elif arg.begins_with("--boss="):
+			_boss = StringName(arg.trim_prefix("--boss="))
+		elif arg.begins_with("--hour="):
+			_hour = float(arg.trim_prefix("--hour="))
+		i += 1
+	if _out.strip_edges().is_empty():
+		_out = "user://cutscenes"
 	RunSave.stem = "user://reel_run_save"
 	DirAccess.make_dir_recursive_absolute(_out)
 	_run.call_deferred()

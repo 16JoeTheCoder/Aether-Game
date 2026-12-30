@@ -76,30 +76,74 @@ func tick(delta: float, can_act: bool) -> void:
 			aerial_yank()
 
 
+func get_ultimate_name() -> String:
+	return "WEB BLITZ"
+
+
+func is_ultimate_ready() -> bool:
+	if _blitzing or _ult_cd > 0.0:
+		return false
+	if _supercharged:
+		return true
+	if _hero.get_origin_tier() == GameTypes.OriginTier.OMEGA_SUIT:
+		return energy >= 45.0
+	return energy >= 90.0
+
+
 func _exit_tree() -> void:
-	if is_sensing():
-		Engine.time_scale = 1.0
+	pass
 
 
+## Balanced 2-button web kit:
+## Attack 1 (LMB / 1) = Web Line (traversal & control): swing / web-zip when airborne or looking away from close foes;
+##   rapid impact web snare / yank when aiming at enemies.
+## Attack 2 (RMB / 2) = Web Strike (speed-scaled damage & AOE): kinetic zip-kick / slingshot slam while moving fast or
+##   swinging (scales up to 2.6x with speed!); explosive web-ball + taser net AOE when grounded against a group.
 func _use_weapon(_delta: float) -> void:
-	var primary: bool = Input.is_action_pressed("fire_repulsor") and _fire_cd <= 0.0 and _dash == Dash.NONE
-	var secondary: bool = Input.is_action_just_pressed("fire_missiles") and float(cooldowns["alt"]) <= 0.0
-	match weapon:
-		0:
-			if primary:
+	var skein: SkeinHero = _hero as SkeinHero
+	var primary_tap: bool = _attack1_just_pressed() and _dash == Dash.NONE
+	var primary_hold: bool = _attack1_pressed() and _fire_cd <= 0.0 and _dash == Dash.NONE
+	var secondary_tap: bool = _attack2_just_pressed() and _dash == Dash.NONE
+
+	if primary_tap or primary_hold:
+		var target_foe: Node3D = aimed_foe(_num("web_range_m", 48.0), 0.92)
+		if target_foe != null:
+			# Aiming at an enemy: snare/control shots (and yank if already snared on fresh tap).
+			if primary_tap and target_foe.has_method("is_snared") and bool(target_foe.call("is_snared")) and float(cooldowns["q"]) <= 0.0:
+				aerial_yank()
+				_fire_cd = 0.28
+			elif primary_hold:
 				shoot_web()
-			if secondary:
+		elif primary_tap and skein != null:
+			# Not aiming at an enemy: Web Line drives traversal (swing in air, or web-zip toward aimed perch).
+			if skein.is_swinging():
+				skein.release_line()
+			elif not _hero.is_on_floor() or _hero.get_aim_direction().y > 0.15:
+				skein.start_swing(false)
+			else:
+				shoot_web()
+		elif primary_hold:
+			shoot_web()
+
+	if secondary_tap:
+		var fast_or_air: bool = not _hero.is_on_floor() or (skein != null and skein.is_swinging()) or _hero.velocity.length() > 14.0
+		var foe: Node3D = aimed_foe(_num("zip_range_m", 42.0), 0.88)
+		if fast_or_air:
+			if skein != null and skein.is_swinging():
+				skein.release_line()
+			if foe != null and float(cooldowns["q"]) <= 0.0:
+				zip_kick()
+			elif float(cooldowns["e"]) <= 0.0:
+				ability_e()
+			else:
 				throw_web_ball()
-		1:
-			if primary:
+		else:
+			if float(cooldowns["alt"]) <= 0.0:
+				throw_web_ball()
+				if Fx.near(get_tree(), &"enemies", _hero.global_position, 14.0).size() >= 2:
+					cast_net()
+			else:
 				fire_taser()
-			if secondary:
-				wire_up()
-		2:
-			if primary:
-				set_mine()
-			if secondary:
-				cast_net()
 
 
 func _shoot_pose(clip: String, seconds: float) -> Vector3:
@@ -281,10 +325,10 @@ func ability_q() -> void:
 		_q_hold = 0.0
 
 
-## Skein kinetic speed multiplier (1.0x at rest up to 2.4x at >= 42 m/s swing/zip speed).
+## Skein kinetic speed multiplier (1.0x at rest up to 2.6x at high swing/zip speed).
 func speed_damage_mult() -> float:
 	var spd: float = _hero.velocity.length()
-	return clampf(1.0 + (spd / 30.0), 1.0, 2.4)
+	return clampf(1.0 + (spd / 28.0), 1.0, 2.6)
 
 
 func zip_kick() -> void:
@@ -444,15 +488,10 @@ func _rpc_sense(active: bool) -> void:
 func _run_sense(delta: float) -> void:
 	if not is_sensing():
 		return
-	var alone: bool = multiplayer.multiplayer_peer is OfflineMultiplayerPeer
-	_sense_left -= delta / maxf(0.1, Engine.time_scale)
+	_sense_left -= delta
 	if _sense_left <= 0.0:
 		_sense_left = 0.0
 		_rpc_sense.rpc(false)
-		if alone:
-			Engine.time_scale = 1.0
-	elif alone and is_equal_approx(Engine.time_scale, 1.0):
-		Engine.time_scale = _num("sense_time_scale", 0.55)
 
 
 func _finisher_title() -> String:
@@ -466,12 +505,17 @@ func _finisher_line() -> String:
 # --- X: Kinetic Web-Blitz ------------------------------------------------------------------------
 
 func start_beam() -> void:
-	if _blitzing or not (_hero.get_origin_tier() == GameTypes.OriginTier.OMEGA_SUIT or _supercharged):
+	if _blitzing or _ult_cd > 0.0:
+		return
+	var unlocked: bool = _hero.get_origin_tier() == GameTypes.OriginTier.OMEGA_SUIT or _supercharged or energy >= 90.0
+	if not unlocked:
 		return
 	var marks: Array[Node3D] = pick_blitz_targets()
-	if marks.is_empty() or (not _supercharged and not _spend(45.0)):
+	var cost: float = 45.0 if (_hero.get_origin_tier() == GameTypes.OriginTier.OMEGA_SUIT or _supercharged) else 70.0
+	if marks.is_empty() or (not _supercharged and not _spend(cost)):
 		return
 	_supercharged = false
+	_ult_cd = 10.0
 	_blitzing = true
 	Fx.spike(get_tree(), "web_blitz")
 	_hero.velocity = Vector3.UP * 16.0

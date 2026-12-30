@@ -17,24 +17,39 @@ var _saw_left: float = 0.0
 var _saw_struck: Array[Node3D] = []
 
 
+func get_ultimate_name() -> String:
+	return "GRAND RING BARRAGE"
+
+
+func is_ultimate_ready() -> bool:
+	if _ult_cd > 0.0:
+		return false
+	if _supercharged:
+		return true
+	return energy >= (45.0 if _hero.get_origin_tier() == GameTypes.OriginTier.OMEGA_SUIT else 90.0)
+
+
+## Unified 1 / 2 + X contract (Addendum 1B):
+## Attack 1 (LMB / 1): Ring Volley precision ranged fire (every 4th shot sends heavy twin rings).
+## Attack 2 (RMB / 2): Returning Ring Saw (recall if out; throw curving saw at open foes; Ring Cage snare/parry vs close crowd).
+## X: Grand Ring Barrage.
 func _use_weapon(_delta: float) -> void:
-	var primary: bool = Input.is_action_pressed("fire_repulsor") and _fire_cd <= 0.0
-	var secondary: bool = Input.is_action_just_pressed("fire_missiles")
-	match weapon:
-		0:
-			if primary:
-				fire_ring_volley()
-			if secondary:
-				fire_twin_rings()
-		1:
-			if primary or secondary:
-				if is_instance_valid(_ring_saw):
-					recall_ring_saw()
-				else:
-					throw_ring_saw()
-		2:
-			if primary or secondary:
-				cast_ring_cage()
+	var primary: bool = _attack1_pressed() and _fire_cd <= 0.0
+	var secondary: bool = _attack2_just_pressed()
+	if primary:
+		if _volley_idx % 4 == 3 and float(cooldowns["alt"]) <= 0.0:
+			fire_twin_rings()
+		else:
+			fire_ring_volley()
+	if secondary:
+		if is_instance_valid(_ring_saw):
+			recall_ring_saw()
+			_fire_cd = 0.25
+		elif Fx.near(get_tree(), &"enemies", _hero.global_position, 12.0).size() >= 2 and float(cooldowns["alt"]) <= 0.0:
+			cast_ring_cage()
+			parry()
+		else:
+			throw_ring_saw()
 
 
 func tick(delta: float, can_act: bool) -> void:
@@ -232,11 +247,16 @@ func refresh() -> void:
 
 ## X: Grand Ring Barrage — launches 10 homing rings at nearby foes & bosses.
 func start_beam() -> void:
-	if not (_hero.get_origin_tier() == GameTypes.OriginTier.OMEGA_SUIT or _supercharged):
+	if _ult_cd > 0.0:
 		return
-	if not _supercharged and not _spend(45.0):
+	var unlocked: bool = _hero.get_origin_tier() == GameTypes.OriginTier.OMEGA_SUIT or _supercharged or energy >= 90.0
+	if not unlocked:
+		return
+	var cost: float = 45.0 if (_hero.get_origin_tier() == GameTypes.OriginTier.OMEGA_SUIT or _supercharged) else 70.0
+	if not _supercharged and not _spend(cost):
 		return
 	_supercharged = false
+	_ult_cd = 10.0
 	_hero.broadcast_anim("call_storm", 0.7, true)
 	var targets: Array[Node3D] = Fx.near(get_tree(), &"enemies", _hero.global_position, 85.0)
 	var boss: Node3D = Fx.nearest(get_tree(), &"boss", _hero.global_position, 95.0)

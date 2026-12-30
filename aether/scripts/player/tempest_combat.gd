@@ -6,8 +6,8 @@ extends HeroCombat
 ## lightning, slot 3 the ground. X calls the orbital strike, which splits into a cage through Halyard's prism.
 
 const STORM: Color = Color(0.45, 0.85, 1.0)
-const SWING_GAP_S: Array[float] = [0.38, 0.42, 0.7]
-const SWING_CLIPS: Array[String] = ["swing_a", "swing_b", "swing_heavy"]
+const SWING_GAP_S: Array[float] = [0.36, 0.38, 0.58]
+const SWING_CLIPS: Array[String] = ["tempest_drive_a", "tempest_drive_b", "tempest_drive_heavy"]
 const COMBO_WINDOW_MS: int = 1100
 const CAGE_BOLTS: int = 12
 const AURA_TICK_S: float = 0.5
@@ -61,28 +61,48 @@ func is_raging() -> bool:
 	return suit_mode == GameTypes.SuitMode.WEAPONS
 
 
+func get_ultimate_name() -> String:
+	return "STORM STRIKE"
+
+
+func is_ultimate_ready() -> bool:
+	if _strike_cd > 0.0:
+		return false
+	if _supercharged:
+		return true
+	if _hero.get_origin_tier() == GameTypes.OriginTier.OMEGA_SUIT:
+		return energy >= 45.0
+	return energy >= 90.0
+
+
 func _use_weapon(_delta: float) -> void:
-	var primary: bool = Input.is_action_pressed("fire_repulsor") and _fire_cd <= 0.0
-	var secondary: bool = Input.is_action_just_pressed("fire_missiles")
-	match weapon:
-		0:
-			if (primary or secondary) and not has_hammer():
-				recall_hammer()
-				_fire_cd = 0.25
-			elif secondary:
-				throw_hammer()
-			elif primary:
-				swing()
-		1:
-			if primary:
-				arc_lightning()
-			if secondary:
-				call_bolt()
-		2:
-			if primary:
-				break_ground()
-			if secondary:
-				hurl_boulder()
+	var primary: bool = _attack1_pressed() and _fire_cd <= 0.0
+	var secondary: bool = _attack2_just_pressed()
+	if not has_hammer() and (primary or secondary):
+		_hammer.clap_on_catch = true
+		recall_hammer()
+		_fire_cd = 0.25
+		return
+	# Attack 1 (LMB / 1): Clean forward heavy hammer drive (or contextual hammer throw when aiming at a distant target).
+	if primary:
+		var close_foe: Node3D = Fx.nearest(get_tree(), &"enemies", _hero.global_position, 6.2)
+		var distant_foe: Node3D = aimed_foe(68.0, 0.94)
+		var distant_ok: bool = close_foe == null and distant_foe != null and distant_foe.global_position.distance_to(_hero.global_position) > 11.5
+		if distant_ok and _attack1_just_pressed():
+			throw_hammer()
+			_fire_cd = 0.35
+		else:
+			swing()
+	# Attack 2 (RMB / 2): Lightning / Ground-Breaker AOE (dive thunder-slam when airborne, ground fissure + chain lightning on ground).
+	if secondary:
+		if not _hero.is_on_floor() and _hero.global_position.y - _hero.ground_point(_hero.global_position).y > 3.5:
+			start_slam()
+		elif float(cooldowns["alt"]) <= 0.0:
+			cooldowns["alt"] = 2.0
+			break_ground()
+			arc_lightning()
+		else:
+			arc_lightning()
 
 
 ## The thunder stance: an aura that shocks whatever comes close and drains energy for it.
@@ -502,9 +522,13 @@ func _spin_vortex(delta: float) -> void:
 # --- Orbital strike ------------------------------------------------------------------------------
 
 func start_beam() -> void:
-	if _strike_cd > 0.0 or not (_hero.get_origin_tier() == GameTypes.OriginTier.OMEGA_SUIT or _supercharged):
+	if _strike_cd > 0.0:
 		return
-	if not _supercharged and not _spend(45.0):
+	var unlocked: bool = _hero.get_origin_tier() == GameTypes.OriginTier.OMEGA_SUIT or _supercharged or energy >= 90.0
+	if not unlocked:
+		return
+	var cost: float = 45.0 if (_hero.get_origin_tier() == GameTypes.OriginTier.OMEGA_SUIT or _supercharged) else 70.0
+	if not _supercharged and not _spend(cost):
 		return
 	_supercharged = false
 	_strike_cd = _num("strike_cooldown_s", 6.0)

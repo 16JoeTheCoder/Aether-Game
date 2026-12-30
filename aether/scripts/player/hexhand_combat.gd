@@ -7,8 +7,8 @@ extends HeroCombat
 ## Slot 3: Card Mines (reuses SkeinMine trap pattern, capped at 5)
 ## Q: Arcane Vault (acrobatic staff leap)  |  E: Scatter Burst  |  X: Wild-Card Storm
 
-const STAFF_CLIPS: Array[String] = ["swing_a", "swing_b", "swing_heavy"]
-const CARD_CLIPS: Array[String] = ["web_shot", "jab", "cross", "web_throw"]
+const STAFF_CLIPS: Array[String] = ["hex_staff_a", "hex_staff_b", "hex_staff_heavy"]
+const CARD_CLIPS: Array[String] = ["card_flick_a", "card_flick_b", "jab", "cross"]
 const MAX_CARD_MINES: int = 5
 
 var _staff_beat: int = 0
@@ -24,22 +24,43 @@ func _exit_tree() -> void:
 	_mines.clear()
 
 
+func get_ultimate_name() -> String:
+	return "WILD-CARD STORM"
+
+
+func is_ultimate_ready() -> bool:
+	if _ult_cd > 0.0:
+		return false
+	if _supercharged:
+		return true
+	return energy >= (45.0 if _hero.get_origin_tier() == GameTypes.OriginTier.OMEGA_SUIT else 90.0)
+
+
+## Unified 1 / 2 + X contract (Addendum 1B):
+## Attack 1 (LMB / 1): Charged Talisman Cards (rapid homing-assisted throw; every 4th throw fires a 5-card fan).
+## Attack 2 (RMB / 2): Explosive Staff Melee / Slam (close melee combo + boss anchor lunge; airborne or distant crowd -> Staff Slam / Card Mine).
+## X: Wild-Card Storm.
 func _use_weapon(_delta: float) -> void:
-	var primary: bool = Input.is_action_pressed("fire_repulsor") and _fire_cd <= 0.0
-	var secondary: bool = Input.is_action_just_pressed("fire_missiles")
-	match weapon:
-		0:
-			if primary:
-				throw_talisman_card()
-			if secondary:
-				throw_card_fan()
-		1:
-			if primary:
+	var primary: bool = _attack1_pressed() and _fire_cd <= 0.0
+	var secondary_tap: bool = _attack2_just_pressed()
+	var secondary_hold: bool = _attack2_pressed() and _fire_cd <= 0.0
+	if primary:
+		if _card_idx % 4 == 3 and float(cooldowns["alt"]) <= 0.0:
+			throw_card_fan()
+		else:
+			throw_talisman_card()
+	if secondary_tap or secondary_hold:
+		var close_foe: Node3D = Fx.nearest(get_tree(), &"enemies", _hero.global_position, 6.0)
+		var near_boss: Node3D = Fx.nearest(get_tree(), &"boss", _hero.global_position, 24.0)
+		if close_foe != null or near_boss != null:
+			if secondary_hold:
 				staff_combo()
-			if secondary:
+		elif secondary_tap:
+			if not _hero.is_on_floor():
+				start_slam()
+			elif float(cooldowns["alt"]) <= 0.0:
 				staff_slam()
-		2:
-			if primary or secondary:
+			else:
 				place_card_mine()
 
 
@@ -174,11 +195,16 @@ func ability_e() -> void:
 
 ## X: Wild-Card Storm — 12 homing explosive cards.
 func start_beam() -> void:
-	if not (_hero.get_origin_tier() == GameTypes.OriginTier.OMEGA_SUIT or _supercharged):
+	if _ult_cd > 0.0:
 		return
-	if not _supercharged and not _spend(45.0):
+	var unlocked: bool = _hero.get_origin_tier() == GameTypes.OriginTier.OMEGA_SUIT or _supercharged or energy >= 90.0
+	if not unlocked:
+		return
+	var cost: float = 45.0 if (_hero.get_origin_tier() == GameTypes.OriginTier.OMEGA_SUIT or _supercharged) else 70.0
+	if not _supercharged and not _spend(cost):
 		return
 	_supercharged = false
+	_ult_cd = 10.0
 	_hero.broadcast_anim("call_storm", 0.8, true)
 	var targets: Array[Node3D] = Fx.near(get_tree(), &"enemies", _hero.global_position, 85.0)
 	var boss: Node3D = Fx.nearest(get_tree(), &"boss", _hero.global_position, 95.0)

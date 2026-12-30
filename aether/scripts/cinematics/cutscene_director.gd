@@ -425,7 +425,7 @@ func _build() -> void:
 		bar.set(edge, 0.0 if top else 1.0)
 		bar.create_tween().tween_property(bar, edge, BAR if top else 1.0 - BAR, 0.35).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
 	_title = _words(52, 0.70, 0.79, HORIZONTAL_ALIGNMENT_LEFT, Color(1.0, 0.95, 0.85))
-	_subtitle = _words(22, 0.79, 0.86, HORIZONTAL_ALIGNMENT_LEFT, Color(1.0, 0.78, 0.42))
+	_subtitle = _words(22, 0.85, 0.92, HORIZONTAL_ALIGNMENT_LEFT, Color(1.0, 0.78, 0.42))
 	_caption = _words(24, 0.80, 0.87, HORIZONTAL_ALIGNMENT_CENTER, Color(1.0, 0.97, 0.9))
 	_hint = _words(16, 0.93, 0.98, HORIZONTAL_ALIGNMENT_RIGHT, Color(1, 1, 1))
 	_hint.text = "hold F to skip"

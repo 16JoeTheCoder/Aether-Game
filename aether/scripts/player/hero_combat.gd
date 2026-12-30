@@ -60,9 +60,12 @@ var _beam_tick: float = 0.0
 var _beam_end: Vector3 = Vector3.INF
 var _beam_mesh: MeshInstance3D
 var _slamming: bool = false
+var _superhero_landing: bool = false
 var _slam_age: float = 0.0
 var _slam_speed: float = 0.0
 var _slam_cd: float = 0.0
+var _ult_cd: float = 0.0
+var _ult_was_ready: bool = false
 var _shove_cd: float = 0.0
 var _laser_tick: float = 0.0
 var _held: Node3D
@@ -139,6 +142,7 @@ func tick(delta: float, can_act: bool) -> void:
 	_fire_cd -= delta
 	_missile_cd -= delta
 	_slam_cd -= delta
+	_ult_cd = maxf(0.0, _ult_cd - delta)
 	_overdrive_left = maxf(0.0, _overdrive_left - delta)
 	_storm_left = maxf(0.0, _storm_left - delta)
 	_assemble_left = maxf(0.0, _assemble_left - delta)
@@ -150,8 +154,10 @@ func tick(delta: float, can_act: bool) -> void:
 	_shove_cd -= delta
 	for key: String in cooldowns:
 		cooldowns[key] = maxf(0.0, float(cooldowns[key]) - delta)
+	_poll_ultimate_ready()
 	if can_act:
-		_read_stance(delta)
+		if not uses_simplified_contract():
+			_read_stance(delta)
 		if _hero.is_building() or _slamming:
 			_drop_locks()
 			_holster()
@@ -169,6 +175,53 @@ func tick(delta: float, can_act: bool) -> void:
 	_update_beam(delta)
 	_update_held(delta)
 	_update_wake(delta)
+
+
+## Unified Feel Pass contract for ALL SIX heroes: 1/LMB, 2/RMB, X ultimate tap, F interact, M map, Esc pause.
+## No legacy Q/E/R/Z/3 input path survives.
+func uses_simplified_contract() -> bool:
+	return true
+
+
+func _attack1_pressed() -> bool:
+	return Input.is_action_pressed("fire_repulsor") or Input.is_action_pressed("weapon_slot_1")
+
+
+func _attack1_just_pressed() -> bool:
+	return Input.is_action_just_pressed("fire_repulsor") or Input.is_action_just_pressed("weapon_slot_1")
+
+
+func _attack2_pressed() -> bool:
+	return Input.is_action_pressed("fire_missiles") or Input.is_action_pressed("weapon_slot_2")
+
+
+func _attack2_just_pressed() -> bool:
+	return Input.is_action_just_pressed("fire_missiles") or Input.is_action_just_pressed("weapon_slot_2")
+
+
+func get_ultimate_name() -> String:
+	return "UNIBEAM"
+
+
+func is_ultimate_ready() -> bool:
+	if is_channelling() or _ult_cd > 0.0:
+		return false
+	if _supercharged:
+		return true
+	if _hero.get_origin_tier() == GameTypes.OriginTier.OMEGA_SUIT:
+		return energy >= 45.0
+	return uses_simplified_contract() and energy >= 90.0
+
+
+func _poll_ultimate_ready() -> void:
+	if _hero == null or not _hero.is_local():
+		return
+	var ready: bool = is_ultimate_ready() and _hero.is_armored()
+	if ready != _ult_was_ready:
+		_ult_was_ready = ready
+		GameEvents.hero_ultimate_ready_changed.emit(_hero.get_peer_id(), ready, get_ultimate_name())
+		if ready and not _hero.is_in_lobby():
+			VfxManager.sound("shield_parry", _hero.global_position)
 
 
 func _update_reactor(delta: float) -> void:
@@ -386,17 +439,25 @@ func _call_sky_drop() -> void:
 
 
 func _read_abilities(delta: float) -> void:
-	if Input.is_action_just_pressed("ability_q"):
-		ability_q()
-	if Input.is_action_just_pressed("ability_e"):
-		ability_e()
-	if Input.is_action_just_pressed("refresh_r"):
-		refresh()
+	if not uses_simplified_contract():
+		if Input.is_action_just_pressed("ability_q"):
+			ability_q()
+		if Input.is_action_just_pressed("ability_e"):
+			ability_e()
+		if Input.is_action_just_pressed("refresh_r"):
+			refresh()
 	_read_ultimate(delta)
 
 
-## X: a tap is the hero's own ultimate, holding it with a crew or Halyard around calls the whole team in.
+## X: tap fires the hero's ultimate immediately (no hold-assemble for simplified heroes).
 func _read_ultimate(delta: float) -> void:
+	if uses_simplified_contract():
+		if Input.is_action_just_pressed("ultimate_x"):
+			if is_channelling():
+				_beam_left = 0.0
+			else:
+				start_beam()
+		return
 	if Input.is_action_just_pressed("ultimate_x"):
 		_x_hold = 0.0
 	elif _x_hold < 0.0:
@@ -445,13 +506,31 @@ func _ready_for(key: String, seconds: float) -> bool:
 	return true
 
 
-# --- Petrel's slots ------------------------------------------------------------------------------
+# --- Petrel's simplified context 1 & 2 -----------------------------------------------------------
 
 func _use_weapon(delta: float) -> void:
-	var primary: bool = Input.is_action_pressed("fire_repulsor")
-	var secondary: bool = Input.is_action_just_pressed("fire_missiles")
 	if is_channelling():
 		return
+	if uses_simplified_contract():
+		# Attack 1 (LMB or 1): Repulsor precision fire (auto-intensifies on boss armor plates).
+		if _attack1_pressed() and _fire_cd <= 0.0:
+			fire_repulsor()
+		# Attack 2 (RMB or 2): Context AOE — close crowd/ground cluster -> Gravity Well; mid/long range -> Micro-Missile Salvo.
+		if _attack2_just_pressed():
+			var close_crowd: int = Fx.near(get_tree(), &"enemies", _hero.global_position, 12.0).size()
+			if close_crowd >= 2 and float(cooldowns["alt"]) <= 0.0:
+				cast_gravity_well()
+			elif _missile_cd <= 0.0:
+				_fire_contextual_salvo()
+			elif float(cooldowns["alt"]) <= 0.0:
+				cast_gravity_well()
+		elif _attack2_pressed() and _missile_cd <= 0.0:
+			_acquire_locks(delta)
+		elif not _locks.is_empty():
+			fire_missiles()
+		return
+	var primary: bool = Input.is_action_pressed("fire_repulsor")
+	var secondary: bool = Input.is_action_just_pressed("fire_missiles")
 	match weapon:
 		0:
 			if primary and _fire_cd <= 0.0:
@@ -472,6 +551,27 @@ func _use_weapon(delta: float) -> void:
 				cone_punt()
 
 
+## Instant tracking missile salvo for Attack 2: locks nearby foes in front and launches right away,
+## or fires a tight dumbfire volley toward the crosshair if no foes are locked.
+func _fire_contextual_salvo() -> void:
+	var from: Vector3 = _hero.global_position
+	var aim: Vector3 = _hero.get_aim_direction()
+	var targets: Array[Node3D] = []
+	var cap: int = mini(_lock_cap(), 6)
+	for group: StringName in [&"enemies", &"boss", &"painted_lock_target"]:
+		for cand: Node3D in Fx.near(get_tree(), group, from, LOCK_RANGE_M):
+			if targets.size() >= cap:
+				break
+			if aim.dot((Fx.center(cand) - from).normalized()) > 0.65:
+				targets.append(cand)
+	if not targets.is_empty():
+		_locks = targets
+		fire_missiles()
+	else:
+		fire_dumb_missile()
+		_missile_cd = 0.65
+
+
 ## Whatever a weapon left hanging in the air goes away: called on a swap, a stagger and in build mode.
 func _holster() -> void:
 	pass
@@ -484,6 +584,7 @@ func ability_q() -> void:
 	cooldowns["q"] = _cfg("flare_cooldown_s", 5.0)
 	parry()
 	_hero.release_harpoon()
+	_hero.broadcast_anim("block", 0.45, true)
 	var chest: Vector3 = _chest()
 	for i: int in 8:
 		var way: Vector3 = Vector3(1, 0.35, 0).rotated(Vector3.UP, i * TAU / 8.0)
@@ -896,6 +997,7 @@ func fire_missiles() -> void:
 		return
 	_missile_cd = MISSILE_COOLDOWN_S
 	add_heat(_locks.size() * 1.2)
+	_hero.broadcast_anim("repulsor_dual_fire", 0.35, true)
 	var animator: HeroRigAnimator = _hero.get_animator()
 	var damage: float = _cfg("micro_missile_damage", 42.0) * _bonus("weapon_mult", 1.0)
 	for i: int in _locks.size():
@@ -950,11 +1052,16 @@ func absorb(amount: float) -> float:
 # --- Keel Beam -----------------------------------------------------------------------------------
 
 func start_beam() -> void:
-	if is_channelling() or not (_hero.get_origin_tier() == GameTypes.OriginTier.OMEGA_SUIT or _supercharged):
+	if is_channelling() or _ult_cd > 0.0:
 		return
-	if not _supercharged and not _spend(45.0):
+	var unlocked: bool = _hero.get_origin_tier() == GameTypes.OriginTier.OMEGA_SUIT or _supercharged or (uses_simplified_contract() and energy >= 90.0)
+	if not unlocked:
+		return
+	var cost: float = 45.0 if (_hero.get_origin_tier() == GameTypes.OriginTier.OMEGA_SUIT or _supercharged) else 70.0
+	if not _supercharged and not _spend(cost):
 		return
 	_supercharged = false
+	_ult_cd = 10.0
 	_beam_left = _cfg("unibeam_duration_s", 3.2)
 	_beam_tick = 0.0
 	Fx.spike(get_tree(), "unibeam")
@@ -1022,11 +1129,31 @@ func _draw_beam() -> void:
 		Fx.stretch(_beam_mesh, _chest(), _beam_end, _beam_width() * (1.0 + 0.12 * sin(Time.get_ticks_msec() * 0.05)))
 
 
-# --- Ground slam ---------------------------------------------------------------------------------
+# --- Ground slam & Superhero Landing -------------------------------------------------------------
+
+## Double-tap Space while flying: cuts thrusters, dives sharply, and snaps into a three-point superhero landing.
+## Works from both low and high altitude over flat ground or terrain, with zero fall damage.
+func start_superhero_landing() -> void:
+	if _slamming:
+		return
+	_superhero_landing = true
+	_slam_cd = 0.0
+	VfxManager.sound("air_brake", _hero.global_position)
+	if _hero.is_on_floor():
+		_land_superhero()
+		return
+	_slamming = true
+	_slam_age = 0.0
+	var alt: float = maxf(0.0, _hero.global_position.y - _hero.ground_point(_hero.global_position).y)
+	_slam_speed = clampf(34.0 + alt * 0.9, 34.0, 68.0)
+	_hero.velocity = Vector3(_hero.velocity.x * 0.35, -_slam_speed, _hero.velocity.z * 0.35)
+	_hero.broadcast_anim("slam_dive", 4.0, false)
+
 
 func start_slam() -> void:
 	if _slamming or _slam_cd > 0.0:
 		return
+	_superhero_landing = false
 	if _hero.is_on_floor():
 		_slam_cd = 0.8
 		_hero.broadcast_anim("slam_impact_pose", 0.45, false)
@@ -1041,16 +1168,39 @@ func start_slam() -> void:
 func _update_slam(delta: float) -> void:
 	_slam_age += delta
 	_slam_speed = maxf(_slam_speed, absf(_hero.velocity.y))
-	_hero.velocity = Vector3(_hero.velocity.x * 0.9, -maxf(SLAM_DIVE_SPEED, _slam_speed), _hero.velocity.z * 0.9)
-	if _hero.is_on_floor() and _slam_age > 0.05:
-		_land_slam()
+	var target_down: float = _slam_speed if _superhero_landing else maxf(SLAM_DIVE_SPEED, _slam_speed)
+	_hero.velocity = Vector3(_hero.velocity.x * 0.85, -target_down, _hero.velocity.z * 0.85)
+	if _hero.is_on_floor() and (_slam_age > 0.03 or _superhero_landing):
+		if _superhero_landing:
+			_land_superhero()
+		else:
+			_land_slam()
 	elif _slam_age > 6.0:
 		cancel_slam()
 
 
 func cancel_slam() -> void:
 	_slamming = false
+	_superhero_landing = false
 	_hero.get_animator().play_once("hover_idle", 0.0)
+
+
+func _land_superhero() -> void:
+	_slamming = false
+	_superhero_landing = false
+	_slam_cd = 0.55
+	heat = maxf(0.0, heat - 35.0)
+	_hero.velocity = Vector3.ZERO
+	_hero.set_state(GameTypes.MovementState.GROUNDED)
+	_hero.on_slam_landed()
+	_hero.broadcast_anim("superhero_landing", 0.72, false)
+	var at: Vector3 = _hero.global_position
+	var radius: float = clampf(7.5 + _slam_speed * 0.14, 7.5, 16.0)
+	VfxManager.dust(at, clampf(radius * 0.45, 3.0, 7.5))
+	_hero.get_camera_rig().kick(Vector3.DOWN, 0.85)
+	_hero.get_camera_rig().add_shake(0.55)
+	_shockwave(radius, _cfg("slam_base_damage", 85.0) * (0.9 + _slam_speed / 100.0), 28.0)
+	VoicePlayer.hero(_hero.get_peer_id(), "landing")
 
 
 func _land_slam() -> void:
@@ -1155,6 +1305,7 @@ func toggle_tractor() -> void:
 
 func _hurl() -> void:
 	var velocity: Vector3 = (_hero.get_aim_direction() + Vector3.UP * 0.12).normalized() * _cfg("tractor_hurl_impulse", 55.0)
+	_hero.broadcast_anim("throw", 0.45, true)
 	NetProtocol.request_tractor_grab.rpc_id(1, _held.get_path(), true, velocity)
 	_held = null
 	VfxManager.sound("harpoon_fire", _hero.global_position)
