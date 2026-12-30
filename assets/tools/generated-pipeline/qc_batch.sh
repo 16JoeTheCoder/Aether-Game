@@ -31,12 +31,14 @@ else
 fi
 export QC_JOBS="$ABS_JOBS"
 export GDT="${GDT:-1800}"
+# Frame-stepped batch render: no fps cap (a 12-job final Vulkan batch is 4.0 s vs 5.3 s at 60 fps).
+export GDQ_FPS="${GDQ_FPS:-0}"
 
 if command -v gdq >/dev/null 2>&1; then
   exec gdq --path "$REPO/aether" --rendering-driver "$DRIVER" --resolution "$RES" res://tools/generated_qc/qc_batch.tscn
 fi
 
-FALLBACK_ARGS=(--path "$REPO/aether" --disable-vsync --rendering-driver "$DRIVER" --resolution "$RES" res://tools/generated_qc/qc_batch.tscn)
+FALLBACK_ARGS=(--path "$REPO/aether" --disable-vsync --max-fps 0 --rendering-driver "$DRIVER" --resolution "$RES" res://tools/generated_qc/qc_batch.tscn)
 if [ -z "${DISPLAY:-}" ] && [ -z "${WAYLAND_DISPLAY:-}" ] && command -v xvfb-run >/dev/null 2>&1; then
   timeout "${GDT}" xvfb-run -a godot "${FALLBACK_ARGS[@]}"
 else

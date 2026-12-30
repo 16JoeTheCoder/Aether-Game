@@ -15,6 +15,8 @@
 # If gdq is not installed (e.g. Windows), falls back to running godot directly with --disable-vsync.
 set -u
 export GDT="${GDT:-180}"
+# Frame-stepped single-shot render: no fps cap, no v-sync (gdq adds --disable-vsync; GDQ_FPS=0 drops --max-fps).
+export GDQ_FPS="${GDQ_FPS:-0}"
 if command -v gdq >/dev/null 2>&1; then
   exec gdq "$@"
 fi

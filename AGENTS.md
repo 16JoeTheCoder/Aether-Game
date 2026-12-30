@@ -44,11 +44,13 @@ or `{ providerInstanceId: "opencode", model: "vercel/deepseek/deepseek-v4.1-flas
 throwaway `XDG_DATA_HOME`/`APPDATA`, inspect own captures + diff) and require evidence before hand-back. Host:
 **RTX 3060 12 GB, i5-10400F (6 cores/12 threads), 32 GB RAM** on Linux. Launch every render, reel, QC sheet,
 capture, headless test or other heavy job through the machine-wide `gdq` queue (`gdq --path aether ...`,
-`gdq exec gpu|cpu -- cmd`, or `qc_run.sh`/`qc_batch.sh`); it always adds `--disable-vsync` + `--max-fps 60` for
-GPU windows and admits jobs by real GPU/VRAM/RAM/CPU room. Start independent jobs together and let `gdq` fill the
-card — **no project slot locks, no fixed "max N concurrent"**. `VIP=1 gdq ...` is only for a timing run that must
-be alone. Imports stay serialized (gdq/project import lock — correctness, not a cap). Interactive
-`npm run game` / `npm run sandbox` stay direct.
+`gdq exec gpu|cpu -- cmd`, or `qc_run.sh`/`qc_batch.sh`); it adds `--disable-vsync` + `--max-fps 60` for GPU
+windows (QC wrappers set `GDQ_FPS=0` for frame-stepped batches) and admits jobs by real GPU/VRAM/RAM/CPU room.
+Start independent jobs together and let `gdq` fill the card — **no project slot locks, no fixed "max N
+concurrent"**: no job-count/burst caps, GPU ceiling **90 %** (no new GPU job at/above 90 %), only small VRAM/RAM
+safety reserves and CPU % gating for CPU jobs. `VIP=1 gdq ...` is only for a timing run that must be alone.
+Imports stay serialized (gdq/project import lock — correctness, not a cap). Interactive `npm run game` /
+`npm run sandbox` stay direct.
 
 ## Non-negotiables
 
