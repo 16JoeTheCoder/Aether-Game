@@ -12,7 +12,6 @@ const VOID: Color = Color(0.02, 0.035, 0.055, 0.55)
 const TIER_NAMES: Array[String] = ["CALM SKIES", "FRACTURED SKY", "RIFT STORM", "CATACLYSM"]
 const TIER_COLORS: Array[Color] = [Color(1.0, 0.85, 0.5), Color(1.0, 0.6, 0.35), Color(0.6, 0.72, 1.0), Color(1.0, 0.27, 0.2)]
 const WEATHER_NAMES: Array[String] = ["", "BLOOD MOON", "LOW GRAVITY", "LIGHTNING STORM", "ASH FOG"]
-const ABILITY_KEYS: Array[String] = ["Q", "E", "R"]
 const PING_NAMES: Array[String] = ["WEAKPOINT", "RESCUE", "DROP ZONE", "BREACH", "RALLY", "ASSEMBLE"]
 const COMPASS: Array[String] = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"]
 
@@ -347,6 +346,17 @@ func _draw_compass() -> void:
 		var to: Vector3 = board.get_pings()[peer] - camera.global_position
 		var bearing: float = clampf(wrapf(rad_to_deg(atan2(to.x, -to.z)) - heading, -180.0, 180.0), -64.0, 64.0)
 		_diamond(Vector2(size.x * 0.5 + bearing * 5.2, y + 13.0), 6.0, PingBoard.color_of(peer, get_tree()))
+	# Addendum 2D: mirror the single active red boss beacon on the compass.
+	var director: RunDirector = get_tree().get_first_node_in_group("run_director") as RunDirector
+	if director != null and director.has_method("get_active_boss_beacon_pos"):
+		var boss_pos: Vector3 = director.call("get_active_boss_beacon_pos") as Vector3
+		if boss_pos != Vector3.INF:
+			var to_b: Vector3 = boss_pos - camera.global_position
+			var b_deg: float = clampf(wrapf(rad_to_deg(atan2(to_b.x, -to_b.z)) - heading, -180.0, 180.0), -64.0, 64.0)
+			var bx: float = size.x * 0.5 + b_deg * 5.2
+			var pulse_r: float = 8.0 + 1.8 * sin(_time * 7.0)
+			_diamond(Vector2(bx, y + 13.0), pulse_r, RED, 3.0)
+			draw_circle(Vector2(bx, y + 13.0), 3.0, RED)
 
 
 func _draw_world_state() -> void:
@@ -356,7 +366,6 @@ func _draw_world_state() -> void:
 		_bar(Vector2(middle - 170, 44), Vector2(340, 9), stability * 0.01, color, 0.0, 4)
 		_text(Vector2(middle - 176, 72), TIER_NAMES[tier], 14, color)
 		_text(Vector2(middle + 178, 72), "%d%%" % ceili(stability), 14, color, HORIZONTAL_ALIGNMENT_RIGHT)
-		_text(Vector2(middle, 74), "%02d:%02d" % [int(remaining) / 60, int(remaining) % 60], 18, BONE, HORIZONTAL_ALIGNMENT_CENTER)
 		if weather > 0:
 			_text(Vector2(middle, 94), WEATHER_NAMES[weather], 13, RED if weather == 1 else TEAL, HORIZONTAL_ALIGNMENT_CENTER)
 	var right: float = size.x - 40.0
@@ -367,11 +376,20 @@ func _draw_world_state() -> void:
 	_text(Vector2(right, 100), "VILLAGE" if core_hp > 0.0 else "VILLAGE FALLEN", 11, DIM if core_hp > 0.35 else RED, HORIZONTAL_ALIGNMENT_RIGHT)
 	if int(mission.get("type", -1)) >= 0:
 		_text(Vector2(right, 134), str(mission["title"]), 15, AMBER, HORIZONTAL_ALIGNMENT_RIGHT)
-		_text(Vector2(right, 152), "%d s left" % ceili(float(mission["left_s"])), 13, DIM, HORIZONTAL_ALIGNMENT_RIGHT)
 
 
 func _draw_markers() -> void:
 	var from: Vector3 = hero.global_position if is_instance_valid(hero) else Vector3.ZERO
+	# Addendum 2D: red active-boss edge/world marker matching the single red sky beacon.
+	var director: RunDirector = get_tree().get_first_node_in_group("run_director") as RunDirector
+	if director != null and director.has_method("get_active_boss_beacon_pos"):
+		var boss_pos: Vector3 = director.call("get_active_boss_beacon_pos") as Vector3
+		if boss_pos != Vector3.INF:
+			var bspot: Array = _project(boss_pos + Vector3.UP * 8.0)
+			if not bspot.is_empty():
+				var br: float = 11.0 + 2.5 * sin(_time * 6.5)
+				_diamond(bspot[0], br, RED, 3.0)
+				_text((bspot[0] as Vector2) + Vector2(0, 28), "BOSS %d m" % int(from.distance_to(boss_pos)), 13, RED, HORIZONTAL_ALIGNMENT_CENTER)
 	if int(mission.get("type", -1)) >= 0:
 		var spot: Array = _project((mission["at"] as Vector3) + Vector3.UP * 5.0)
 		if not spot.is_empty():
@@ -436,42 +454,16 @@ func _draw_vitals() -> void:
 	_bar(Vector2(40, y), Vector2(260, 11), hp, hull, _hp_lag, 6)
 	_bar(Vector2(36, y + 16), Vector2(260, 5), hero.get_shield() / HeroCombat.SHIELD_MAX, Color(TEAL, a))
 	_bar(Vector2(32, y + 25), Vector2(260, 5), hero.get_energy() * 0.01, Color(AMBER, a))
+	_text(Vector2(38, y + 46), "ENERGY %d%%" % int(hero.get_energy()), 11, Color(AMBER, a))
 	var right: float = size.x - 40.0
-	if hero.is_armored():
-		_draw_arsenal(right, y)
 	if hero.is_flying():
 		_text(Vector2(right, y - 80), "%d" % int(speed), 30, BONE, HORIZONTAL_ALIGNMENT_RIGHT)
 		_text(Vector2(right - 74, y - 80), "M/S   ALT %d" % int(altitude), 13, DIM, HORIZONTAL_ALIGNMENT_RIGHT)
 
 
-## Weapon slots, what the mouse does with the chosen one, the stance, and the clocks of Q, E and R.
-func _draw_arsenal(right: float, y: float) -> void:
-	var kit: HeroKitResource = hero.get_kit()
-	var combat: HeroCombat = hero.get_combat()
-	if combat.is_command_open():
-		var lines: Array[String] = combat.get_command_lines()
-		_text(Vector2(right, y - 62), combat.get_command_title(), 13, TEAL, HORIZONTAL_ALIGNMENT_RIGHT)
-		for i: int in lines.size():
-			_text(Vector2(right, y - 40 + i * 20), "%s   %d" % [lines[i], i + 1], 15, BONE, HORIZONTAL_ALIGNMENT_RIGHT)
-		return
-	var a: float = _hud_alpha
-	for i: int in 3:
-		var on: bool = combat.weapon == i
-		var x: float = right - 334.0 + i * 114.0
-		_bar(Vector2(x, y + 4), Vector2(102, 4), 1.0, Color(AMBER, a) if on else Color(BONE, 0.2 * a))
-		_text(Vector2(x, y - 3), "%d  %s" % [i + 1, kit.weapon_names[i]], 13, Color(AMBER, a) if on else Color(DIM, a))
-	_text(Vector2(right, y - 24), kit.weapon_modes[combat.weapon], 13, Color(BONE, a), HORIZONTAL_ALIGNMENT_RIGHT)
-	var stance: String = kit.stance_names[combat.suit_mode]
-	if combat.get_cooldown("z") > 0.0:
-		stance += "  %d" % ceili(combat.get_cooldown("z"))
-	_text(Vector2(right, y - 44), "Z  %s" % stance, 13, Color(TEAL, a), HORIZONTAL_ALIGNMENT_RIGHT)
-	for i: int in 3:
-		var left: float = combat.get_cooldown(ABILITY_KEYS[i].to_lower())
-		var x: float = right - 334.0 + i * 114.0
-		var label: String = "%s  %s" % [ABILITY_KEYS[i], kit.ability_names[i]] if left <= 0.0 else "%s  %.1f" % [ABILITY_KEYS[i], left]
-		_text(Vector2(x, y + 28), label, 12, Color(BONE if left <= 0.0 else DIM, a))
-	if combat.prism_left > 0.0:
-		_text(Vector2(right, y - 64), "PRISM SPLIT %d" % ceili(combat.prism_left), 13, TEAL, HORIZONTAL_ALIGNMENT_RIGHT)
+## Weapon, stance and command overlays are stripped from normal play for the simplified contract.
+func _draw_arsenal(_right: float, _y: float) -> void:
+	pass
 
 
 func _draw_reticle() -> void:
@@ -494,7 +486,7 @@ func _draw_reticle() -> void:
 	var note: String = ""
 	match hero.get_movement_state():
 		GameTypes.MovementState.ICING_STALL:
-			note = "ICED UP: SLAM [E] OR VENT [R]"
+			note = "ICED UP: PRESS SPACE TO LAND"
 		GameTypes.MovementState.DOWNED:
 			var resp: MortalRespawn = hero.get_mortal_respawn()
 			if resp != null and resp.is_respawning():

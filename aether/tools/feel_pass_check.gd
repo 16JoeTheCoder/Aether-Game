@@ -1,0 +1,393 @@
+extends Node
+
+## Feel Pass headless verification. Boots the real main scene in solo play and checks:
+## Stage 2 (simplified contract + Petrel/Tempest/Skein/Ringwright mechanics), Stage 3 (crowd cap + co-op scaling),
+## Stage 4 (spectacle gating + gore budgets) and Stage 7 (singleplayer pause, 10 local slots, old save fixture).
+## Run: godot --headless --path aether res://tools/feel_pass_check.tscn
+
+const SEED: int = 1337
+const TEMP_SLOT_STEM: String = "user://test_sp_slot_"
+const TEMP_RUN_STEM: String = "user://test_feel_run_"
+const FIXTURE_SAVE: String = "res://tools/fixtures/run_save_v1.dat"
+
+var _passed: int = 0
+var _failed: int = 0
+var _temp_slots_set: bool = false
+var _temp_run_set: bool = false
+var _orig_slot_stem: String = "user://sp_slot_"
+var _orig_run_stem: String = "user://run_save"
+
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	_run.call_deferred()
+
+
+func _check(ok: bool, number: String, label: String, detail: String = "") -> void:
+	var suffix: String = ("  [" + detail + "]") if not detail.is_empty() else ""
+	if ok:
+		_passed += 1
+		print("FEEL PASS %s PASS %s%s" % [number, label, suffix])
+	else:
+		_failed += 1
+		print("FEEL PASS %s FAIL %s%s" % [number, label, suffix])
+
+
+func _wait(seconds: float) -> void:
+	await get_tree().create_timer(seconds).timeout
+
+
+func _until(done: Callable, seconds: float) -> bool:
+	var end: int = Time.get_ticks_msec() + int(seconds * 1000.0)
+	while Time.get_ticks_msec() < end:
+		if bool(done.call()):
+			return true
+		await get_tree().physics_frame
+	return bool(done.call())
+
+
+func _frames(count: int) -> void:
+	for i: int in count:
+		await get_tree().physics_frame
+
+
+## Presses at the start of a physics tick so that tick sees it as just pressed.
+func _tap(action: String) -> void:
+	await get_tree().physics_frame
+	Input.action_press(action)
+	await get_tree().physics_frame
+	Input.action_release(action)
+	for tick: int in 3:
+		await get_tree().physics_frame
+
+
+func _pick_hero(net: NetManager, index: int) -> PetrelHero:
+	var before: Node3D = net.get_local_hero()
+	var before_id: int = before.get_instance_id() if before != null else 0
+	if net.get_hero_pick(1) != index:
+		net.rpc("_rpc_hero_pick", index)
+		await _until(func() -> bool:
+			var current: Node3D = net.get_local_hero()
+			return net.get_hero_pick(1) == index and current != null and is_instance_valid(current) and current.get_instance_id() != before_id
+		, 3.0)
+	await _frames(6)
+	return net.get_local_hero() as PetrelHero
+
+
+func _safe_spot(world: WorldGenerator) -> Vector3:
+	var spots: Array[Vector3] = world.get_spawn_points(GameTypes.BiomeType.SUNLIT_WILDS, 1)
+	var spot: Vector3 = spots[0] if not spots.is_empty() else Vector3(120.0, 0.0, 120.0)
+	spot.y = world.get_terrain_height_at(spot)
+	return spot
+
+
+func _slot_entry(slots: Array[Dictionary], slot: int) -> Dictionary:
+	for entry: Dictionary in slots:
+		if int(entry.get("slot", -1)) == slot:
+			return entry
+	return {}
+
+
+func _remove_stem_files(base: String) -> void:
+	for ext: String in [".dat", ".bak", ".tmp"]:
+		var path: String = base + ext
+		if FileAccess.file_exists(path):
+			DirAccess.remove_absolute(path)
+
+
+func _cleanup() -> void:
+	get_tree().paused = false
+	Engine.time_scale = 1.0
+	Input.action_release("jump_ascend")
+	if _temp_slots_set:
+		for slot: int in range(1, RunSave.MAX_LOCAL_SLOTS + 1):
+			RunSave.delete_local_slot(slot)
+		RunSave.local_slot_stem = _orig_slot_stem
+		_temp_slots_set = false
+	if _temp_run_set:
+		_remove_stem_files(TEMP_RUN_STEM)
+		RunSave.stem = _orig_run_stem
+		_temp_run_set = false
+
+
+func _finish(code: int) -> void:
+	_cleanup()
+	if _failed == 0:
+		print("FEEL PASS SUMMARY passed=%d failed=0" % _passed)
+	else:
+		print("FEEL PASS SUMMARY passed=%d failed=%d" % [_passed, _failed])
+	get_tree().quit(code)
+
+
+func _run() -> void:
+	var packed: PackedScene = load("res://scenes/main.tscn") as PackedScene
+	if packed == null:
+		_check(false, "01", "boot main scene", "could not load res://scenes/main.tscn")
+		_finish(1)
+		return
+	var main: Node = packed.instantiate()
+	# Keep the real game pausable while this test node stays awake to drive Stage 7.
+	main.process_mode = Node.PROCESS_MODE_PAUSABLE
+	add_child(main)
+	await _wait(0.6)
+	var net: NetManager = get_tree().get_first_node_in_group("net_manager") as NetManager
+	var director: RunDirector = get_tree().get_first_node_in_group("run_director") as RunDirector
+	var world: WorldGenerator = get_tree().get_first_node_in_group("world_generator") as WorldGenerator
+	if net == null or director == null or world == null:
+		_check(false, "01", "boot main scene", "net=%s director=%s world=%s" % [str(net != null), str(director != null), str(world != null)])
+		_finish(1)
+		return
+	_check(true, "01", "boot main scene")
+
+	net.get_profile_store().reset_for_tests()
+	GameEvents.world_seed_ready.emit(SEED, [] as Array[int])
+	net._launched_seed = SEED
+	net._run_closed = false
+	await _wait(0.3)
+	director.clear_enemies()
+	await _frames(4)
+
+	# --- Stage 2: simplified contract & hero mechanics -------------------------------------------
+	var petrel: PetrelHero = await _pick_hero(net, 0)
+	var petrel_combat: HeroCombat = petrel.get_combat() if petrel != null else null
+	_check(petrel != null and petrel_combat != null and petrel_combat.uses_simplified_contract(),
+		"02", "Petrel uses_simplified_contract()",
+		"hero=%s" % (str(petrel.get_kit().hero_id) if petrel != null and petrel.get_kit() != null else "none"))
+
+	var omega_ready: bool = false
+	var omega_detail: String = "no hero"
+	if petrel != null and petrel_combat != null:
+		petrel.set_origin_tier(GameTypes.OriginTier.OMEGA_SUIT)
+		petrel.repair_full()
+		petrel_combat.energy = petrel_combat.energy_cap()
+		await _frames(2)
+		omega_ready = petrel_combat.is_ultimate_ready()
+		omega_detail = "tier=%d energy=%.1f ready=%s" % [petrel.get_origin_tier(), petrel_combat.energy, str(omega_ready)]
+	_check(omega_ready, "03", "Petrel is_ultimate_ready() at Omega/full energy", omega_detail)
+
+	var landing_triggered: bool = false
+	var landed_ok: bool = false
+	var safe_ok: bool = false
+	var landing_detail: String = "no hero"
+	if petrel != null and petrel_combat != null:
+		director.clear_enemies()
+		var spot: Vector3 = _safe_spot(world)
+		petrel.set_state(GameTypes.MovementState.GROUNDED)
+		petrel.recall_to(spot + Vector3.UP * 0.5)
+		await _frames(4)
+		petrel.global_position = spot + Vector3.UP * 25.0
+		petrel.velocity = Vector3.ZERO
+		petrel.set_state(GameTypes.MovementState.FLIGHT_CRUISE)
+		petrel.reset_physics_interpolation()
+		await _frames(2)
+		var flying_before: bool = petrel.is_flying()
+		var hp_before: float = petrel.get_hp()
+		await _tap("jump_ascend")
+		await _tap("jump_ascend")
+		landing_triggered = flying_before and petrel_combat.is_slamming() and not petrel.is_flying() and petrel.velocity.y < -5.0
+		var landed: bool = await _until(func() -> bool:
+			return is_instance_valid(petrel) and not petrel_combat.is_slamming() and not petrel.is_flying() and petrel.is_on_floor()
+		, 6.0)
+		await _frames(10)
+		var terrain_y: float = world.get_terrain_height_at(petrel.global_position)
+		var y: float = petrel.global_position.y
+		landed_ok = landed and not petrel.is_flying() and not petrel_combat.is_slamming() and petrel.is_on_floor() and y >= terrain_y - 0.2
+		safe_ok = is_equal_approx(petrel.get_hp(), hp_before) and not petrel.is_eliminated() and petrel.is_armored()
+		landing_detail = "flying_before=%s triggered=%s y=%.2f terrain=%.2f hp=%.1f->%.1f" % [str(flying_before), str(landing_triggered), y, terrain_y, hp_before, petrel.get_hp()]
+	_check(landing_triggered, "04", "Petrel double-Space while flying triggers start_superhero_landing()", landing_detail)
+	_check(landed_ok, "05", "Petrel lands grounded on terrain", landing_detail)
+	_check(safe_ok, "06", "Petrel superhero landing: no damage or death", landing_detail)
+
+	var tempest: PetrelHero = await _pick_hero(net, 1)
+	var tempest_combat: HeroCombat = tempest.get_combat() if tempest != null else null
+	_check(tempest is TempestHero and tempest_combat != null and tempest_combat.uses_simplified_contract(),
+		"07", "Tempest uses_simplified_contract()",
+		"hero=%s" % (str(tempest.get_kit().hero_id) if tempest != null and tempest.get_kit() != null else "none"))
+	var cruise_clip: String = ""
+	if tempest != null:
+		var tempest_anim: TempestAnimator = tempest.get_animator() as TempestAnimator
+		if tempest_anim != null:
+			cruise_clip = tempest_anim._flight_clip_for(GameTypes.MovementState.FLIGHT_CRUISE, Vector3(0.0, 0.0, -20.0))
+	_check(cruise_clip == "tempest_flight_cruise",
+		"08", "TempestAnimator._flight_clip_for(FLIGHT_CRUISE, -20 z) == tempest_flight_cruise",
+		"clip=%s" % cruise_clip)
+	var drive_clips_ok: bool = TempestCombat.SWING_CLIPS.size() > 0 and TempestCombat.SWING_CLIPS[0] == "tempest_drive_a" and not TempestCombat.SWING_CLIPS.has("swing_a")
+	_check(drive_clips_ok,
+		"09", "TempestCombat.SWING_CLIPS uses tempest_drive_a (not sword flourish)",
+		"clips=%s" % str(TempestCombat.SWING_CLIPS))
+
+	var skein: PetrelHero = await _pick_hero(net, 2)
+	var skein_combat_base: HeroCombat = skein.get_combat() if skein != null else null
+	_check(skein is SkeinHero and skein_combat_base != null and skein_combat_base.uses_simplified_contract(),
+		"10", "Skein uses_simplified_contract()",
+		"hero=%s" % (str(skein.get_kit().hero_id) if skein != null and skein.get_kit() != null else "none"))
+	var swing_engaged: bool = false
+	var speed_ok: bool = false
+	var release_ok: bool = false
+	var stance_scale_ok: bool = false
+	var swing_detail: String = "no hero"
+	if skein != null and skein is SkeinHero and skein_combat_base != null:
+		var sk: SkeinHero = skein as SkeinHero
+		var sk_combat: SkeinCombat = skein_combat_base as SkeinCombat
+		director.clear_enemies()
+		sk.repair_full()
+		var spot: Vector3 = _safe_spot(world)
+		sk.recall_to(spot + Vector3.UP * 18.0)
+		await _frames(2)
+		sk.start_swing(false)
+		await _frames(1)
+		swing_engaged = sk.is_swinging()
+		var top_speed: float = 0.0
+		var still_swinging: bool = sk.is_swinging()
+		for i: int in 10:
+			await get_tree().physics_frame
+			if not sk.is_swinging():
+				still_swinging = false
+				break
+			top_speed = maxf(top_speed, sk.velocity.length())
+		var current_speed: float = sk.velocity.length()
+		speed_ok = still_swinging and sk.is_swinging() and top_speed > 18.0 and current_speed > 18.0
+		sk.release_line()
+		await _frames(2)
+		release_ok = not sk.is_swinging() and sk.get_movement_state() != GameTypes.MovementState.FLIGHT_CRUISE
+		Engine.time_scale = 1.0
+		sk_combat.cycle_stance()
+		await _frames(4)
+		stance_scale_ok = is_equal_approx(Engine.time_scale, 1.0)
+		swing_detail = "engaged=%s top=%.1f cur=%.1f release=%s time_scale=%.2f" % [str(swing_engaged), top_speed, current_speed, str(release_ok), Engine.time_scale]
+		Engine.time_scale = 1.0
+	_check(swing_engaged, "11", "Skein mid-air start_swing(false) engages pendulum swing", swing_detail)
+	_check(speed_ok, "12", "Skein swing builds speed > 18 m/s", swing_detail)
+	_check(release_ok, "13", "Skein release_line() releases cleanly", swing_detail)
+	_check(stance_scale_ok, "14", "SkeinCombat.cycle_stance() leaves Engine.time_scale at 1.0", swing_detail)
+
+	var ring: PetrelHero = await _pick_hero(net, 3)
+	var ring_combat: HeroCombat = ring.get_combat() if ring != null else null
+	# Note: FEEL_PASS_PROMPT Addendum 1B converted all six heroes to the unified 1/2+X contract
+	# (HeroCombat.uses_simplified_contract() is true for Ringwright too).
+	var ring_simplified: bool = ring_combat.uses_simplified_contract() if ring_combat != null else false
+	_check(ring is RingwrightHero and ring_combat != null and ring_simplified,
+		"15", "Ringwright uses unified simplified contract (Addendum 1B 1/2+X)",
+		"hero=%s is_ring=%s combat=%s uses_simplified=%s" % [str(ring.get_kit().hero_id) if ring != null and ring.get_kit() != null else "none", str(ring is RingwrightHero), str(ring_combat != null), str(ring_simplified)])
+	if ring != null:
+		ring.repair_full()
+		var ring_spot: Vector3 = _safe_spot(world)
+		ring.recall_to(ring_spot + Vector3.UP * 0.4)
+		await _frames(8)
+
+	# --- Stage 3: enemy crowd reduction & co-op "helplessness that scales" -----------------------
+	var mob_cap: int = RunDirector.MOB_CAP
+	_check(mob_cap <= 15, "16", "RunDirector.MOB_CAP <= 15", "MOB_CAP=%d" % mob_cap)
+	var density_1: float = GameConfig.num("match.player_scaling.1.mob_density", 1.0)
+	var density_5: float = GameConfig.num("match.player_scaling.5.mob_density", 1.0)
+	_check(density_1 >= density_5, "17", "mob_density 1P >= 5P (no growth with party size)", "1P=%.2f 5P=%.2f" % [density_1, density_5])
+	var dmg_1: float = GameConfig.num("match.player_scaling.1.hero_damage_mult", 1.0)
+	var dmg_3: float = GameConfig.num("match.player_scaling.3.hero_damage_mult", 1.0)
+	var dmg_5: float = GameConfig.num("match.player_scaling.5.hero_damage_mult", 1.0)
+	_check(dmg_1 > dmg_3 and dmg_3 > dmg_5, "18", "hero_damage_mult 1P > 3P > 5P", "1P=%.2f 3P=%.2f 5P=%.2f" % [dmg_1, dmg_3, dmg_5])
+	var boss_1: float = GameConfig.num("match.player_scaling.1.boss_hp", 1.0)
+	var boss_5: float = GameConfig.num("match.player_scaling.5.boss_hp", 1.0)
+	_check(boss_5 > boss_1, "19", "boss_hp 5P > 1P", "1P=%.2f 5P=%.2f" % [boss_1, boss_5])
+	var stats0: Array = EnemyBase.STATS[0]
+	var small_hp: float = float(stats0[0])
+	var small_damage: float = float(stats0[2])
+	_check(small_damage <= 10.0, "20", "EnemyBase.STATS[0][2] <= 10.0", "damage=%.2f" % small_damage)
+	_check(small_hp >= 160.0, "21", "EnemyBase.STATS[0][0] >= 160.0", "hp=%.1f" % small_hp)
+
+	# --- Stage 4: varied ragdoll/gore/effects gating ---------------------------------------------
+	var slam_spectacle: bool = PhysicsImpactBus.is_spectacle_hit("superhero_slam", 90.0, Vector3(0.0, 30.0, 0.0), false)
+	_check(slam_spectacle, "22", "is_spectacle_hit(superhero_slam, 90, 30 knock) == true")
+	var repulsor_spectacle: bool = PhysicsImpactBus.is_spectacle_hit("repulsor", 25.0, Vector3(0.0, 5.0, 0.0), false)
+	_check(not repulsor_spectacle, "23", "is_spectacle_hit(repulsor, 25, 5 knock) == false")
+	var ragdoll_cap: float = GameConfig.num("physics_and_gore.max_active_ragdolls", 0.0)
+	_check(is_equal_approx(ragdoll_cap, 16.0), "24", "physics_and_gore.max_active_ragdolls == 16", "value=%.0f" % ragdoll_cap)
+	var gib_cap: float = GameConfig.num("physics_and_gore.max_active_gibs", 0.0)
+	_check(is_equal_approx(gib_cap, 32.0), "25", "physics_and_gore.max_active_gibs == 32", "value=%.0f" % gib_cap)
+
+	# --- Stage 7: singleplayer pause, 10 local slots & old save fixture --------------------------
+	var single_ok: bool = net.is_singleplayer_session()
+	_check(single_ok, "26", "net.is_singleplayer_session()", "networked=%s dedicated=%s" % [str(net.is_networked()), str(NetManager.is_dedicated())])
+
+	var pause_set: bool = net.set_singleplayer_paused(true)
+	await get_tree().process_frame
+	_check(pause_set and get_tree().paused and net.is_singleplayer_paused(),
+		"27", "net.set_singleplayer_paused(true) sets tree paused",
+		"returned=%s paused=%s" % [str(pause_set), str(get_tree().paused)])
+	var unpause_set: bool = net.set_singleplayer_paused(false)
+	await get_tree().process_frame
+	_check(unpause_set and not get_tree().paused and not net.is_singleplayer_paused(),
+		"28", "net.set_singleplayer_paused(false) unpauses",
+		"returned=%s paused=%s" % [str(unpause_set), str(get_tree().paused)])
+	if get_tree().paused:
+		get_tree().paused = false
+
+	_orig_slot_stem = RunSave.local_slot_stem
+	_orig_run_stem = RunSave.stem
+	RunSave.local_slot_stem = TEMP_SLOT_STEM
+	_temp_slots_set = true
+	for slot: int in range(1, RunSave.MAX_LOCAL_SLOTS + 1):
+		RunSave.delete_local_slot(slot)
+	RunSave.stem = TEMP_RUN_STEM
+	_temp_run_set = true
+	_remove_stem_files(TEMP_RUN_STEM)
+	net._launched_seed = SEED
+	net._run_closed = false
+	director.clear_enemies()
+	if ring != null and is_instance_valid(ring):
+		ring.repair_full()
+
+	var expected_hero: String = net.get_display_name(net.get_local_peer_id())
+	var t_before: int = int(Time.get_unix_time_from_system())
+	var saved_1: bool = net.save_local_slot(1, "Alpha Run")
+	var saved_10: bool = net.save_local_slot(10, "Tenth Run")
+	_check(saved_1, "29", "net.save_local_slot(1, \"Alpha Run\")", "hero=%s" % expected_hero)
+	_check(saved_10, "30", "net.save_local_slot(10, \"Tenth Run\")", "hero=%s" % expected_hero)
+
+	var slots: Array[Dictionary] = RunSave.list_local_slots()
+	_check(slots.size() == 10, "31", "RunSave.list_local_slots() returns 10 slots", "size=%d" % slots.size())
+	var entry_1: Dictionary = _slot_entry(slots, 1)
+	var entry_10: Dictionary = _slot_entry(slots, 10)
+	var slot1_saved: Dictionary = RunSave.read_local_slot(1)
+	var slot10_saved: Dictionary = RunSave.read_local_slot(10)
+	var slot1_data: Dictionary = slot1_saved.get("data", {}) as Dictionary
+	var slot10_data: Dictionary = slot10_saved.get("data", {}) as Dictionary
+	var t_after: int = int(Time.get_unix_time_from_system())
+	var slot1_time: int = int(entry_1.get("saved_at", 0))
+	var slot10_time: int = int(entry_10.get("saved_at", 0))
+	var slot1_ok: bool = not entry_1.is_empty() and bool(entry_1.get("exists", false)) and str(entry_1.get("status", "")) == "ok" and str(entry_1.get("label", "")) == "Alpha Run" and str(entry_1.get("hero", "")) == expected_hero and not expected_hero.is_empty() and slot1_time >= t_before - 1 and slot1_time <= t_after + 1 and slot1_time > 0 and int(slot1_data.get("saved_at", 0)) == slot1_time and str(slot1_data.get("hero_name", "")) == expected_hero
+	_check(slot1_ok, "32", "slot 1 hero name and timestamp persisted", "label=%s hero=%s saved_at=%d" % [str(entry_1.get("label", "")), str(entry_1.get("hero", "")), slot1_time])
+	var slot10_ok: bool = not entry_10.is_empty() and bool(entry_10.get("exists", false)) and str(entry_10.get("status", "")) == "ok" and str(entry_10.get("label", "")) == "Tenth Run" and str(entry_10.get("hero", "")) == expected_hero and not expected_hero.is_empty() and slot10_time >= t_before - 1 and slot10_time <= t_after + 1 and slot10_time > 0 and int(slot10_data.get("saved_at", 0)) == slot10_time and str(slot10_data.get("hero_name", "")) == expected_hero
+	_check(slot10_ok, "33", "slot 10 hero name and timestamp persisted", "label=%s hero=%s saved_at=%d" % [str(entry_10.get("label", "")), str(entry_10.get("hero", "")), slot10_time])
+
+	var saved_aether: int = int(slot1_data.get("aether", -1))
+	var pick_before: int = net.get_hero_pick(net.get_local_peer_id())
+	net.add_aether(77)
+	var loaded: bool = net.load_local_slot(1)
+	await _wait(0.35)
+	await _frames(8)
+	var hero_after: PetrelHero = net.get_local_hero() as PetrelHero
+	var restored_ok: bool = loaded and not get_tree().paused and net.is_singleplayer_session() and world.is_generated() and director.is_running() and hero_after != null and is_instance_valid(hero_after) and net.get_shared_aether() == saved_aether and net.get_hero_pick(net.get_local_peer_id()) == pick_before
+	_check(restored_ok, "34", "net.load_local_slot(1) restores cleanly",
+		"loaded=%s hero=%s aether=%d/%d pick=%d/%d" % [str(loaded), str(hero_after != null), net.get_shared_aether(), saved_aether, net.get_hero_pick(net.get_local_peer_id()), pick_before])
+
+	net.delete_local_slot(10)
+	var status_10: String = str(RunSave.read_local_slot(10).get("status", "?"))
+	var slots_after: Array[Dictionary] = RunSave.list_local_slots()
+	var entry_10_after: Dictionary = _slot_entry(slots_after, 10)
+	var delete_ok: bool = status_10 == "none" and not bool(entry_10_after.get("exists", true)) and str(entry_10_after.get("status", "")) == "none" and slots_after.size() == 10
+	_check(delete_ok, "35", "net.delete_local_slot(10) clears slot 10",
+		"status=%s exists=%s" % [status_10, str(entry_10_after.get("exists", true))])
+
+	_remove_stem_files(TEMP_RUN_STEM)
+	var fixture_exists: bool = FileAccess.file_exists(FIXTURE_SAVE)
+	var fixture_status: String = "missing"
+	if fixture_exists:
+		var copy_err: int = int(DirAccess.copy_absolute(FIXTURE_SAVE, TEMP_RUN_STEM + ".dat"))
+		if copy_err == OK:
+			fixture_status = RunSave.status()
+		else:
+			fixture_status = "copy_error_%d" % copy_err
+	_check(fixture_status == "ok", "36", "old fixture run_save_v1.dat reads with status == ok",
+		"status=%s exists=%s" % [fixture_status, str(fixture_exists)])
+
+	_finish(0 if _failed == 0 else 1)

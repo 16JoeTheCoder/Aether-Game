@@ -55,6 +55,12 @@ func _ready() -> void:
 		var st: AudioStream = AssetResolver.load_audio(sfx_key)
 		if st != null:
 			_kept.append(st)
+	# Warm up unified feel spec and hero card metadata.
+	HitFeel.tier_for("repulsor", 20.0)
+	if ResourceLoader.exists("res://scripts/ui/icon_kit.gd"):
+		var ik: Script = load("res://scripts/ui/icon_kit.gd") as Script
+		if ik != null:
+			ik.call("load_hero_cards")
 
 
 ## The whole titan, dressed and lit as in the fight: the bare model would leave its overlay, halo and light uncompiled.

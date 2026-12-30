@@ -1,0 +1,220 @@
+{
+  "heroes": [
+    {
+      "index": 0,
+      "hero_id": "PETREL",
+      "name": "Petrel",
+      "subtitle": "Storm-Runner Flight Suit",
+      "role": "Aerial Striker",
+      "difficulty": 2,
+      "accent_hex": "#ff8024",
+      "stats": {
+        "damage": 4,
+        "aoe": 3,
+        "mobility": 5,
+        "toughness": 3
+      },
+      "signature": "Double-Space in flight: Superhero Landing",
+      "abilities": [
+        {
+          "key": "1 / LMB",
+          "name": "Repulsor Bolts",
+          "desc": "Rapid precision palm-blast volley",
+          "icon": "petrel_repulsor"
+        },
+        {
+          "key": "2 / RMB",
+          "name": "Micro-Missiles",
+          "desc": "Dumbfire or lock-on homing salvo",
+          "icon": "petrel_missiles"
+        },
+        {
+          "key": "X",
+          "name": "Keel Beam",
+          "desc": "Sweeping plasma arc that cuts armor",
+          "icon": "petrel_keel_beam"
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "hero_id": "STORM_BREAKER",
+      "name": "Tempest",
+      "subtitle": "Thunderhead Brawler",
+      "role": "Storm Brawler",
+      "difficulty": 2,
+      "accent_hex": "#59d9ff",
+      "stats": {
+        "damage": 5,
+        "aoe": 3,
+        "mobility": 3,
+        "toughness": 5
+      },
+      "signature": "Double-Space: Storm-God Flight",
+      "abilities": [
+        {
+          "key": "1 / LMB",
+          "name": "Stormcrown Drive",
+          "desc": "Heavy hammer combo or long throw",
+          "icon": "tempest_hammer"
+        },
+        {
+          "key": "2 / RMB",
+          "name": "Ground-Breaker",
+          "desc": "Thunder slam fissure with chain arcs",
+          "icon": "tempest_fissure"
+        },
+        {
+          "key": "X",
+          "name": "Orbital Storm Strike",
+          "desc": "Call down a crushing lightning pillar",
+          "icon": "tempest_storm_strike"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "hero_id": "WEB_SLINGER",
+      "name": "Skein",
+      "subtitle": "Loom-Line Slinger",
+      "role": "Pendulum Duelist",
+      "difficulty": 4,
+      "accent_hex": "#ff5c3d",
+      "stats": {
+        "damage": 3,
+        "aoe": 2,
+        "mobility": 5,
+        "toughness": 2
+      },
+      "signature": "Mid-air Space: Real Pendulum Swing",
+      "abilities": [
+        {
+          "key": "1 / LMB",
+          "name": "Web Line",
+          "desc": "Swing, zip, or snare with taut web",
+          "icon": "skein_web_line"
+        },
+        {
+          "key": "2 / RMB",
+          "name": "Web Strike",
+          "desc": "Speed-scaled kinetic zip-kick impact",
+          "icon": "skein_web_strike"
+        },
+        {
+          "key": "X",
+          "name": "Kinetic Web-Blitz",
+          "desc": "Blurring chain strikes across the field",
+          "icon": "skein_web_blitz"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "hero_id": "RINGWRIGHT",
+      "name": "Ringwright",
+      "subtitle": "Chakram Warden",
+      "role": "Arc Controller",
+      "difficulty": 3,
+      "accent_hex": "#47ebd9",
+      "stats": {
+        "damage": 4,
+        "aoe": 4,
+        "mobility": 4,
+        "toughness": 2
+      },
+      "signature": "Air-brake Alt: Ring Step Blink",
+      "abilities": [
+        {
+          "key": "1 / LMB",
+          "name": "Ring Volley",
+          "desc": "Rapid chakram fan or twin heavy rings",
+          "icon": "ringwright_volley"
+        },
+        {
+          "key": "2 / RMB",
+          "name": "Ring Saw",
+          "desc": "Returning saw blade that pinches and snares",
+          "icon": "ringwright_saw"
+        },
+        {
+          "key": "X",
+          "name": "Grand Ring Barrage",
+          "desc": "Unleash a storm of spinning chakrams",
+          "icon": "ringwright_barrage"
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "hero_id": "ROOTCALLER",
+      "name": "Rootcaller",
+      "subtitle": "Stone & Thorn Warden",
+      "role": "Earth Shaper",
+      "difficulty": 3,
+      "accent_hex": "#73f561",
+      "stats": {
+        "damage": 4,
+        "aoe": 5,
+        "mobility": 2,
+        "toughness": 4
+      },
+      "signature": "Double-Space: Stone Hover & Launch",
+      "abilities": [
+        {
+          "key": "1 / LMB",
+          "name": "Lift & Throw",
+          "desc": "Tear up boulders and hurl them hard",
+          "icon": "rootcaller_boulder"
+        },
+        {
+          "key": "2 / RMB",
+          "name": "Root Snare",
+          "desc": "Thorny vines entangle and slow foes",
+          "icon": "rootcaller_snare"
+        },
+        {
+          "key": "X",
+          "name": "Titan Rootquake",
+          "desc": "Seismic eruptions pound the earth",
+          "icon": "rootcaller_rootquake"
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "hero_id": "HEXHAND",
+      "name": "Hexhand",
+      "subtitle": "Arcane Card Duelist",
+      "role": "Arcane Trickster",
+      "difficulty": 4,
+      "accent_hex": "#fa42c7",
+      "stats": {
+        "damage": 4,
+        "aoe": 4,
+        "mobility": 4,
+        "toughness": 2
+      },
+      "signature": "Air-brake Alt: Arcane Vault",
+      "abilities": [
+        {
+          "key": "1 / LMB",
+          "name": "Talisman Cards",
+          "desc": "Rapid homing card volley or 5-card fan",
+          "icon": "hexhand_cards"
+        },
+        {
+          "key": "2 / RMB",
+          "name": "Arcane Staff",
+          "desc": "Explosive 3-hit combo and vault slam",
+          "icon": "hexhand_staff"
+        },
+        {
+          "key": "X",
+          "name": "Wild-Card Storm",
+          "desc": "Twelve homing explosive cards erupt",
+          "icon": "hexhand_wild_storm"
+        }
+      ]
+    }
+  ]
+}

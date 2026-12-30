@@ -6,9 +6,55 @@ extends RefCounted
 
 const FORMAT: int = 1
 const HASH_BYTES: int = 32
+const MAX_LOCAL_SLOTS: int = 10
 
 ## The smoke test points this elsewhere, so it never touches a real run.
 static var stem: String = "user://run_save"
+## Base stem for the 10 singleplayer local save slots (independent of host/server `run_save`).
+static var local_slot_stem: String = "user://sp_slot_"
+
+
+static func slot_stem(slot: int) -> String:
+	return "%s%02d" % [local_slot_stem, clampi(slot, 1, MAX_LOCAL_SLOTS)]
+
+
+## Lists metadata for all 10 singleplayer local slots: [{slot, exists, status, label, hero, saved_at, summary}].
+static func list_local_slots() -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	for slot: int in range(1, MAX_LOCAL_SLOTS + 1):
+		var saved: Dictionary = read_local_slot(slot)
+		var st: String = str(saved["status"])
+		var data: Dictionary = saved.get("data", {}) as Dictionary
+		var entry: Dictionary = {
+			"slot": slot,
+			"exists": st != "none",
+			"status": st,
+			"label": str(data.get("slot_name", "Slot %d" % slot)) if st == "ok" else ("Slot %d (Empty)" % slot),
+			"hero": str(data.get("hero_name", "")),
+			"saved_at": int(data.get("saved_at", 0)),
+			"summary": describe(data) if st == "ok" else str(saved.get("message", "")),
+		}
+		out.append(entry)
+	return out
+
+
+static func read_local_slot(slot: int) -> Dictionary:
+	return _read_from(slot_stem(slot))
+
+
+static func write_local_slot(slot: int, data: Dictionary, slot_name: String = "", hero_name: String = "") -> bool:
+	var copy: Dictionary = data.duplicate(true)
+	copy["slot_name"] = slot_name if not slot_name.is_empty() else "Slot %d" % clampi(slot, 1, MAX_LOCAL_SLOTS)
+	if not hero_name.is_empty():
+		copy["hero_name"] = hero_name
+	return _write_to(slot_stem(slot), copy)
+
+
+static func delete_local_slot(slot: int) -> void:
+	var base: String = slot_stem(slot)
+	for ext: String in [".dat", ".bak", ".tmp"]:
+		if FileAccess.file_exists(base + ext):
+			DirAccess.remove_absolute(base + ext)
 
 
 ## "none", "ok", "broken" or "other_version".
@@ -18,8 +64,12 @@ static func status() -> String:
 
 ## {status, data, message}
 static func read() -> Dictionary:
+	return _read_from(stem)
+
+
+static func _read_from(base: String) -> Dictionary:
 	var broken: bool = false
-	for path: String in [stem + ".dat", stem + ".bak"]:
+	for path: String in [base + ".dat", base + ".bak"]:
 		if not FileAccess.file_exists(path):
 			continue
 		var data: Dictionary = _read_file(path)
@@ -55,11 +105,15 @@ static func _hash(body: PackedByteArray) -> PackedByteArray:
 
 
 static func write(data: Dictionary) -> bool:
+	return _write_to(stem, data)
+
+
+static func _write_to(base: String, data: Dictionary) -> bool:
 	data["format"] = FORMAT
 	data["generator"] = int((data.get("plan", {}) as Dictionary).get("version", IslandPlan.VERSION))
 	data["saved_at"] = int(Time.get_unix_time_from_system())
 	var body: PackedByteArray = var_to_bytes(data)
-	var file: FileAccess = FileAccess.open(stem + ".tmp", FileAccess.WRITE)
+	var file: FileAccess = FileAccess.open(base + ".tmp", FileAccess.WRITE)
 	if file == null:
 		push_warning("Could not save the run: %s" % error_string(FileAccess.get_open_error()))
 		return false
@@ -70,9 +124,9 @@ static func write(data: Dictionary) -> bool:
 	if not stored:
 		push_warning("Could not save the run: the disk may be full.")
 		return false
-	if FileAccess.file_exists(stem + ".dat"):
-		DirAccess.rename_absolute(stem + ".dat", stem + ".bak")
-	return DirAccess.rename_absolute(stem + ".tmp", stem + ".dat") == OK
+	if FileAccess.file_exists(base + ".dat"):
+		DirAccess.rename_absolute(base + ".dat", base + ".bak")
+	return DirAccess.rename_absolute(base + ".tmp", base + ".dat") == OK
 
 
 ## The run is over. A save this game cannot read is never deleted, only moved aside.

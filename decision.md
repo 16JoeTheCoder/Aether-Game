@@ -113,3 +113,24 @@
 - **A friend's small splash no longer throws a hero in a suit** (below 20 m/s it only nudges).
 - **No kick in the animation packs:** the punt uses the start of the slide until there is one.
 
+# Feel Pass + Addenda 1–3 (2026-12-30, branch `feelpass`)
+
+## Unified Feel Spec (`aether/data/feel.json`)
+- **One weight grammar across all 6 heroes, enemies, bosses, and props:** five data-driven tiers (`light`, `medium`, `heavy`, `titan`, `finisher`) in `aether/data/feel.json`, read by `HitFeel` and `PhysicsImpactBus`. Each tier defines attacker+target hit-stop (never global `Engine.time_scale`), camera kick, camera shake, flash, hit-react length, spark/debris counts, ragdoll/gore eligibility, and layered SFX gain. Telegraph minimum stays `>= 0.8 s`.
+- **Effects variety (Stage 4):** routine small hits stay crisp/restrained; launches, boss slams, finishers, executions and `heavy`/`titan`/`finisher` hits fire full ragdoll/dismemberment/gore with per-target cooldowns (`gore_cooldown_ms = 380`, `ragdoll_cooldown_ms = 450`) keeping `RagdollPool` (16) and `DismemberPool` (32) zero-alloc.
+
+## Unified Six-Hero Contract (`1 / 2 + X`) & Mechanics
+- **No legacy `Q/E/R/Z/3` holdout:** all six heroes (Petrel, Tempest, Skein, Ringwright, Rootcaller, Hexhand) share one simplified contract: `1 / LMB` (precision/primary or Web Line), `2 / RMB` (AOE/control or Web Strike), `X` (ultimate tap only + visual/audio ready alert via `GameEvents.hero_ultimate_ready_changed`), `F` (interact/revive/grab/finisher), `M` (map), `Esc` (pause in singleplayer + Field Commands for build/support/orders).
+- **Hero identity:** Petrel double-Space in flight cuts thrusters into a three-point `superhero_landing` dive; Tempest uses clean forward hammer drives (`tempest_drive_a/b/heavy`, zero flourish) and upright storm-god flight (`tempest_hover/cruise/boost`, steady forward hammer); Skein single-tap mid-air `Space` swings on a 72 m pendulum with balanced Web Line / speed-scaled Web Strike (`1.0x–2.6x`) and no global `Engine.time_scale`; Ringwright (`Alt` Ring Step Blink), Rootcaller (Double-Space Stone Hover + Earth Launch), Hexhand (`Alt` Arcane Vault + non-clipping `hex_staff_*` / `card_flick_*`). Real `punt_kick` replaces the slide stand-in; stronger `hit_react_*` clips; upright humanoid titan stagger.
+
+## Sandbox Arena, Scaling, World, Airfield & Plane
+- **Respawn / load-in fix (Stage 0):** synchronous collider re-enable, `safe_ground_y()` terrain+floor resolution, respawning early-return in `_physics_process`, real-time terrain floor clamp, and plane exclusion in `ground_point()`.
+- **Sandbox (`npm run sandbox` / `--sandbox`):** flat 520 m layer-1 arena (`WorldGenerator.generate_sandbox_flat`) so terrain attacks work natively, perimeter swing pylons, instant 6-hero switch, Mark/auto-level, targets/Colossus, tuning-lab training dummy with live DPS & damage numbers, cooldown reset, sky cycle; never writes saves.
+- **Enemies & "helplessness that scales" (Stage 3):** `MOB_CAP` 34 → 12, packs 1–3 with wider spacing, higher individual HP, small-enemy damage roughly halved; `match.player_scaling` keeps `mob_density` flat/down (`1.0 → 0.8`) while scaling `hero_damage_mult` down (`1.0 → 0.45`), `boss_hp` up (`1.0 → 4.2x`), and `hero_damage_taken_mult` up (`1.0 → 1.52x`).
+- **World, Home Village, Airfield & Plane (Addendum 2):** cleared stray 420 m monolith columns and 700 m ping sky beams; added exactly one red active-boss sky beacon (`RunDirector.get_active_boss_beacon_pos()`) mirrored on HUD compass, edge markers, and cohesive parchment `WorldMapOverlay`; replaced walled sci-fi compound with open-air Living Village Square + Dwarf Smithy repair bench; bumped `IslandPlan.VERSION` to `3` (v1/v2 loaders preserved) with wider village flat radius (62 m), +12 village dwarves, and level paved runway airfield + 4 ground crew directly in front of home (`z = 114`); upgraded `DwarfPlane` with persistent throttle, energy coupling, bank-to-turn, stall warning, and pilot instruments.
+
+## Front-End Lobby, Loading, HUD, Pause & 10 Local Saves (Stages 5–7 & Addendum 3)
+- **HUD:** run timer removed; keeps health, shield/energy, map, stability, aether, compass + red boss marker, and pulsing `ULTIMATE READY [X]` alert. Smooth damped `HeroCamera`.
+- **Lobby & Loading:** Fortnite/CoD-style 3D hero-stage lobby (`title_screen.gd`) reading `hero_cards.json` + 42 procedural `IconKit` icons, party occupancy strip, Continue / New Run / Load Game / Sandbox / Walk Village / Stats / Settings / Quit (no forced continue modal), plus designed `LoadingScreen` with progress & tips.
+- **Singleplayer Pause & 10 Local Saves:** `Esc` pauses solo (`NetManager.set_singleplayer_paused`, never pauses co-op/server) with Field Commands and 10 local `user://sp_slot_NN` cards (`RunSave` + `SaveSlotPanel`), independent of host `run_save` and preserving `run_save_v1.dat` compatibility.
+

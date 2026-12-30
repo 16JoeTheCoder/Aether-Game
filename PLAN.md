@@ -123,3 +123,12 @@ Evidence and open points: `log.md`. Next: `NEXT_PASS_PROMPT.md` with `NEXT_PASS_
 Stages 1 to 6d done on branch `nextpass`: animation, impact, content, style, sky, cutscenes, screens, voices, plane, cooked armour.
 Gate results: table in `HANDOFF.md`. What was found and left out: `log.md`. Reasons: `decision.md`.
 Repeat: `npm run check`, `node run.mjs islands`, `npm run server:build`, then `node aether/tools/server_test.mjs [name]` (`quick` only by name, ten minutes).
+
+## Feel Pass + Addenda 1–3 (2026-12-30, branch `feelpass`)
+
+Stages 0–7 plus Addenda 1, 2 and 3 complete on branch `feelpass`:
+- Stage 0 respawn/load-in fix (`respawn_check.tscn` 4/4 PASS)
+- Stage 1 flat-plane Sandbox Arena & Tuning Lab (`sandbox_check.tscn` 27/27 PASS, `npm run sandbox`)
+- Stage 2 + Addendum 1A–C unified 5-tier Feel Spec (`feel.json`), all 6 heroes converted to `1/2/X`, Petrel superhero landing, Tempest forward drive & storm-god flight, Skein pendulum swing, Ringwright/Rootcaller/Hexhand signature moves & pose fixes, `punt_kick`, stronger hit reactions, upright titan stagger, night windows, cutscene subtitles, `cutscene_reel --out=`
+- Stages 3–4 enemy crowd reduction (`MOB_CAP` 12), "helplessness that scales" co-op curve, varied ragdoll/gore/effects gating (`feel_pass_check.tscn` 36/36 PASS)
+- Stages 5–7 + Addenda 2–3 stripped HUD + smooth camera + single red active-boss sky beacon + clear sky + cohesive parchment World Map + Living Village Home + wider `IslandPlan` v3 (504/504 seeds PASS) + front paved airfield + real plane flight physics + `hero_cards.json` & 42-icon `IconKit` + Fortnite/CoD 3D animated Lobby + real `LoadingScreen` + singleplayer `Esc` pause & 10 local save slots (`npm run check` PASS, `server:test` 6/6 PASS).

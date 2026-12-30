@@ -5,16 +5,16 @@
 folders), Super-Wave 2 (Living World & Airfield, 69 assets in 14 folders) and Super-Wave 3 (Alternate
 Gear, Upgrades, Slapstick, Flora, Landmarks & Festivals, 72 assets in 14 folders) — **213 new original
 procedural assets** (426 GLB files with LOD1), 213 sidecars, generators, index/catalog entries and
-Godot import. **No game code was modified by the asset waves.** Waves 1–2 were wired later in the
-Stage 3/6d commits on `nextpass` (`381c678` … `49fa5b2`); **Wave 3 is delivered unwired** — its wiring
-is the next pass, specified in §7.4 + `waves/wave3/WIRING_MAP.md`.
+Godot import. **No game code was modified by the asset waves.** Waves 1–2 were wired in the
+Stage 3/6d commits on `nextpass` (`381c678` … `49fa5b2`), and **Wave 3 was wired in commit `1fbdf60`**
+(all 14 families integrated into dressing, hero alt gear, breakables, slapstick and debris).
 
 ---
 
 ## 1. Quick start for the wiring session
 
-1. Read this file, then the detailed wiring briefs:
-   - `assets/tools/generated-pipeline/waves/wave3/WIRING_MAP.md` (**active next pass** — Wave 3)
+1. Reference wiring briefs (all three waves now wired):
+   - `assets/tools/generated-pipeline/waves/wave3/WIRING_MAP.md` (Wave 3, wired in `1fbdf60` — reference)
    - `assets/tools/generated-pipeline/waves/wave1/WIRING_MAP.md` (Wave 1, wired in Stage 3/6d — reference)
    - `assets/tools/generated-pipeline/waves/wave2/WIRING_MAP.md` (Wave 2, wired in Stage 3/6d — reference)
    - gate evidence: `waves/wave1/gate_report.md`, `waves/wave2/gate_report.md`, `waves/wave3/gate_report.md`.

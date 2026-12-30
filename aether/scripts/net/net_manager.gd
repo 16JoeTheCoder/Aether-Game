@@ -570,9 +570,7 @@ func _can_save() -> bool:
 	return is_host() and _launched_seed != 0 and not _run_closed and not _is_fallen() and not _quick_test and _director() != null and _director().is_running() and not _director().is_sandbox()
 
 
-func save_run() -> bool:
-	if not _can_save():
-		return false
+func _build_save_payload() -> Dictionary:
 	for id: int in _heroes:
 		if _claims.has(id):
 			_characters[_claims[id]["token"]] = _describe(id)
@@ -584,7 +582,53 @@ func save_run() -> bool:
 				nodes[str(get_parent().get_path_to(node))] = state
 	var data: Dictionary = _director().get_save()
 	data.merge({"seed": _launched_seed, "plan": _world().get_plan().to_dict(), "mutators": _mutators, "aether": _aether, "companion_tier": _companion_tier, "characters": _characters, "nodes": nodes})
-	return RunSave.write(data)
+	return data
+
+
+func save_run() -> bool:
+	if not _can_save():
+		return false
+	return RunSave.write(_build_save_payload())
+
+
+## True only in solo offline play (never co-op, never dedicated server).
+func is_singleplayer_session() -> bool:
+	return not is_networked() and not is_dedicated() and _heroes.size() <= 1
+
+
+## Esc pause in singleplayer only: freezes clock, world sim, enemies, bosses and stability. Never pauses co-op.
+func set_singleplayer_paused(paused: bool) -> bool:
+	if not is_singleplayer_session():
+		return false
+	get_tree().paused = paused
+	return true
+
+
+func is_singleplayer_paused() -> bool:
+	return is_singleplayer_session() and get_tree().paused
+
+
+## Saves current singleplayer run to one of 10 local slots (independent of host/server `run_save`).
+func save_local_slot(slot: int, slot_name: String = "") -> bool:
+	if not is_singleplayer_session() or not _can_save():
+		return false
+	var hero_label: String = get_display_name(get_local_peer_id())
+	return RunSave.write_local_slot(slot, _build_save_payload(), slot_name, hero_label)
+
+
+## Loads one of the 10 singleplayer local slots (works from lobby or mid-run in singleplayer).
+func load_local_slot(slot: int) -> bool:
+	if not is_singleplayer_session():
+		return false
+	var saved: Dictionary = RunSave.read_local_slot(slot)
+	if saved["status"] != "ok":
+		return false
+	get_tree().paused = false
+	return _apply_save_payload(saved["data"] as Dictionary)
+
+
+func delete_local_slot(slot: int) -> void:
+	RunSave.delete_local_slot(slot)
 
 
 ## Host: the saved run, for everyone in the lobby.
@@ -592,13 +636,21 @@ func resume_run() -> bool:
 	var saved: Dictionary = RunSave.read()
 	if _launched_seed != 0 or saved["status"] != "ok":
 		return false
-	var data: Dictionary = saved["data"]
+	return _apply_save_payload(saved["data"] as Dictionary)
+
+
+func _apply_save_payload(data: Dictionary) -> bool:
+	_characters.clear()
 	_characters.assign(data["characters"])
 	var picked: Array[int] = []
 	picked.assign(data["mutators"])
 	var crew: Array = _heroes.keys()
 	for id: int in crew:
 		_drop_hero(id)
+	_launched_seed = 0
+	var main: Node = get_parent()
+	if main != null and "_run_started" in main:
+		main.set("_run_started", false)
 	# An older island is brought up to date here, once, so every peer gets the same numbers.
 	_rpc_world.rpc(int(data["seed"]), picked, IslandPlan.from_dict(data["plan"]).to_dict())
 	_sync_aether.rpc(int(data["aether"]), 0)
@@ -653,11 +705,19 @@ func _spawn_hero(peer_id: int) -> void:
 	var hero: Node3D = Roster.hero_scene(get_hero_pick(peer_id)).instantiate() as Node3D
 	hero.name = "Hero_%d" % peer_id
 	hero.call("setup", peer_id)
-	hero.position = Vector3(fmod(_heroes.size() * 1.6, 8.0) - 3.2, 0.2, 7.0)
+	var spawn_pos: Vector3 = Vector3(fmod(_heroes.size() * 1.6, 8.0) - 3.2, 0.35, 7.0)
+	var world: WorldGenerator = _world()
+	if world != null and world.is_generated():
+		spawn_pos.y = maxf(spawn_pos.y, world.get_terrain_height_at(spawn_pos) + 0.35)
+	hero.position = spawn_pos
 	players.add_child(hero)
 	_heroes[peer_id] = hero
 	if hero.has_method("set_phase"):
 		hero.call("set_phase", _phase)
+	if hero.has_method("settle_on_ground"):
+		hero.call("settle_on_ground", 2, false)
+	else:
+		hero.reset_physics_interpolation()
 	hero.call("apply_cosmetic", int(_cosmetics.get(peer_id, _profile.active_cosmetic if peer_id == get_local_peer_id() else 0)))
 
 
@@ -674,6 +734,20 @@ func choose_hero(index: int) -> bool:
 	_profile.active_hero = index
 	_profile.save()
 	_ask_hero.rpc_id(1, index)
+	return true
+
+
+## Instant hero switch for Sandbox mode: works during ACTIVE_RUN, keeps position and Mark tier, never saves profile.
+func sandbox_switch_hero(index: int) -> bool:
+	if _director() == null or not _director().is_sandbox():
+		return false
+	if not Roster.is_hero_ready(index):
+		return false
+	var peer_id: int = get_local_peer_id()
+	if index == get_hero_pick(peer_id):
+		return true
+	_hero_picks[peer_id] = index
+	_swap_hero(peer_id)
 	return true
 
 
@@ -699,13 +773,19 @@ func _swap_hero(peer_id: int) -> void:
 	if old == null or not old.is_inside_tree():
 		return
 	var at: Vector3 = old.global_position
+	var old_tier: int = int(old.call("get_origin_tier")) if old.has_method("get_origin_tier") else 0
 	_drop_hero(peer_id)
 	_spawn_hero(peer_id)
 	var hero: Node3D = get_hero(peer_id)
 	if hero != null:
-		hero.global_position = at
-		hero.reset_physics_interpolation()
-		Fx.pulse(hero.get_parent(), at + Vector3.UP, 2.4, Roster.hero_kit(get_hero_pick(peer_id)).emissive_color, 0.5, true)
+		if hero.has_method("recall_to"):
+			hero.call("recall_to", at)
+		else:
+			hero.global_position = at
+			hero.reset_physics_interpolation()
+		if _director() != null and _director().is_sandbox() and hero.has_method("set_origin_tier"):
+			hero.call("set_origin_tier", old_tier)
+		Fx.pulse(hero.get_parent(), hero.global_position + Vector3.UP, 2.4, Roster.hero_kit(get_hero_pick(peer_id)).emissive_color, 0.5, true)
 
 
 func _physics_process(delta: float) -> void:
@@ -758,8 +838,13 @@ func _on_damage_received(target_path: NodePath, raw: Dictionary) -> void:
 		if is_hero:
 			_friendly_incidents += 1
 			_profile.record_stat("friendly_fire_incidents")
-	elif source > 0 and _mutators.has(GameTypes.MutatorId.GLASS_CANNON):
-		payload["amount"] = float(payload["amount"]) * GameConfig.num("mutators.GLASS_CANNON.damage_dealt_mult", 1.4)
+	elif source > 0:
+		# Stage 3 "helplessness that scales": larger squads deal progressively less damage per hero.
+		payload["amount"] = float(payload["amount"]) * EnemyBase._player_scaling("hero_damage_mult")
+		if _mutators.has(GameTypes.MutatorId.GLASS_CANNON):
+			payload["amount"] = float(payload["amount"]) * GameConfig.num("mutators.GLASS_CANNON.damage_dealt_mult", 1.4)
+	if is_hero and source <= 0:
+		payload["amount"] = float(payload["amount"]) * EnemyBase._player_scaling("hero_damage_taken_mult")
 	if is_hero and _mutators.has(GameTypes.MutatorId.GLASS_CANNON):
 		payload["amount"] = float(payload["amount"]) * GameConfig.num("mutators.GLASS_CANNON.damage_taken_mult", 1.4)
 	if source > 0 and not is_hero and CookedLedger.lacks(source, CookedLedger.Plate.PAULDRON):

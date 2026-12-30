@@ -1,22 +1,23 @@
-# HANDOFF: Iron Aether Swarm — Next pass
+# HANDOFF: Iron Aether Swarm — Feel Pass + Addenda 1–3 (`feelpass`)
 
-**Start:** `npm run dev` (test world, F1–F12) | `npm run game` | `npm run quick` (10-minute compressed run) | `npm run check` (parse + smoke)
+**Start:** `npm run sandbox` (flat-plane Sandbox Arena & Tuning Lab) | `npm run dev` (test world, F1–F12) | `npm run game` | `npm run quick` (10-minute compressed run) | `npm run check` (parse + sim + 6 smoke parts)
 
-| Gate (2026-12-30, next pass) | Result |
+| Gate (2026-12-30, branch `feelpass`) | Result |
 | :--- | :--- |
-| Parse check, catalog, pacing simulation | PASS: 175 scripts, 833 roles, 3 of 3 |
-| Smoke test, six parts (`lobby world fight saves plane ends`) | PASS: 52 checks, old save included |
-| `node run.mjs islands` | PASS: 504 seeds; building one island takes 3.3 to 3.7 s |
-| Exported Linux server with bot players | PASS: crew, victory, fall, listen, load, comedy; plane and scenes over a line with 60 to 110 ms delay each way and 2 % loss |
-| `server_test.mjs quick`: a whole compressed run, two bots, ten minutes | PASS, no script error |
-| Boot and `--quick-test` boot, headless | no error line |
-| `tools/hitch.tscn`, low quality, 1600x900 | worst event 42 ms (first plate lost); titans arrive in 22 to 32 ms |
+| Parse check (`parse_check.tscn`) | PASS: 183 scripts, 0 failed |
+| Catalog check (`check-catalog.mjs`) | PASS: 905 roles (1039 paths) |
+| Pacing simulation (`survival_sim.tscn`) | PASS: 5/5 profiles, 0 failed |
+| Smoke test, six parts (`lobby world fight saves plane ends`) | PASS: 52/52 checks (`CHECK PASSED`), old fixture `run_save_v1.dat` loads |
+| `respawn_check.tscn` (Stage 0) | PASS: 4/4 (load-in, fatal respawn, underground recall, hero swap) |
+| `sandbox_check.tscn` (Stage 1) | PASS: 27/27 (flat arena, instant 6-hero switch, Mark/auto-level, targets, terrain ground_point, no save) |
+| `feel_pass_check.tscn` (Stages 2–7 + Addendum 1B) | PASS: 36/36 (all 6 heroes `1/2/X`, superhero landing, Tempest drive/flight, Skein swing, co-op scaling, effect gating, Esc solo pause, 10 local slots + v1 fixture) |
+| `boss_motion.tscn --part=0` | PASS: 0 failed (upright humanoid titan stagger) |
+| `node run.mjs islands` (`IslandPlan` v3) | PASS: 504/504 seeds (`failed=0`, `tries_per_island=1.00`, avg 434–572 ms) |
+| Exported Linux server + bot suite (`crew victory fall listen load comedy`) | PASS: all 6 suites (`load`: 29% CPU, 314 MB peak, 60 ticks/s) |
 
-**Not verified:** feel, animation and timing by eye, sound by ear, a human co-op session, the real internet, the real server machine, a four-hour run.
+**Not verified (only Josef can judge):** hands-on flight/swing/camera feel, animation timing by eye, sound balance by ear, visual polish of the new 3D Lobby / Save Browser / Loading Screen / Front Airfield in a live window, and real human co-op.
 
-**Next pass** (details in `log.md`, reasons in `decision.md`): library animation, impact and music layers, one art style, day and night, an airfield island
-with growing settlements and villagers, seven cutscenes, title, map and recap screens, voices with subtitles, a flyable plane, cooked armour with report
-cards. Where the list below differs, `log.md` is right.
+**Feel Pass + Addenda 1–3** (full details in `log.md`, rationale in `decision.md`): Stage 0 respawn/load-in fall-through fix; flat-plane Sandbox Arena & Tuning Lab; data-driven 5-tier Unified Feel Spec (`feel.json`); all 6 heroes unified on `1/LMB`, `2/RMB`, `X` ultimate tap (+ visual/audio ready alert), `F`, `M`, `Esc` (no Q/E/R/Z/3); Petrel double-Space three-point superhero landing; Tempest forward hammer drive & upright storm-god flight; Skein 1-tap mid-air pendulum swinging (zero global `Engine.time_scale`); Ringwright `Alt` Ring Step, Rootcaller Stone Hover + Earth Launch, Hexhand `Alt` Arcane Vault + non-clipping staff/card poses; real `punt_kick`, stronger `hit_react_*`, upright titan stagger, warm night windows, lower cutscene subtitles; fewer tougher enemies (`MOB_CAP` 12) + "helplessness that scales" co-op curve; varied ragdoll/gore/effects gating; stripped timer-free HUD + smooth damped camera + single red active-boss sky beacon + cohesive parchment World Map; open-air Living Village Home + Dwarf Smithy repair bench + wider `IslandPlan` v3 village (+12 dwarves) + paved front airfield (`z=114`) + real plane flight model (throttle, bank-to-turn, stall, instruments); Fortnite/CoD-style 3D animated Lobby with `hero_cards.json` + 42 procedural `IconKit` icons + real `LoadingScreen` + singleplayer `Esc` pause & 10 local save slots (`user://sp_slot_NN`).
 
 ## What Is Built (Passes 1–12 + Asset Wiring)
 - **6 Original Playable Heroes (`Roster.HERO_KITS`, 6 lobby bays):**

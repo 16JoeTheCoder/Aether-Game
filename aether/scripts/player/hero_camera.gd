@@ -26,6 +26,9 @@ var _shoulder: Vector3 = Vector3(0.85, 1.75, 0)
 var _lag_offset: Vector3 = Vector3.ZERO
 var _lag_goal: Vector3 = Vector3.ZERO
 var _last_vel: Vector3 = Vector3.ZERO
+var _smooth_vel: Vector3 = Vector3.ZERO
+var _smooth_origin: Vector3 = Vector3.ZERO
+var _origin_ready: bool = false
 var _kick: Vector3 = Vector3.ZERO
 var _reach: float = 3.8
 var _kick_speed: Vector3 = Vector3.ZERO
@@ -41,8 +44,9 @@ func _ready() -> void:
 	var probe: SphereShape3D = SphereShape3D.new()
 	probe.radius = 0.25
 	_arm.shape = probe
-	_length = GameConfig.num("hero_iron_man.camera.spring_arm_length_ground", 3.8)
+	_length = GameConfig.num("hero_iron_man.camera.spring_arm_length_ground", 4.1)
 	_arm.spring_length = _length
+	_reach = _length
 	var parent_body: CollisionObject3D = get_parent() as CollisionObject3D
 	if parent_body != null:
 		_arm.add_excluded_object(parent_body.get_rid())
@@ -66,20 +70,20 @@ func activate() -> void:
 
 
 func add_shake(strength: float) -> void:
-	_trauma = minf(1.0, _trauma + strength)
+	_trauma = minf(1.0, _trauma + strength * 0.85)
 
 
 ## A short, sprung knock along the blow. `strength` 1 is the heaviest hit.
 func kick(way: Vector3, strength: float) -> void:
-	_kick_speed += (get_yaw_basis().inverse() * way * 2.6 + Vector3(0, 0, -1.2)) * strength
-	_fov -= 3.5 * strength
-	add_shake(0.22 * strength)
+	_kick_speed += (get_yaw_basis().inverse() * way * 2.2 + Vector3(0, 0, -1.0)) * strength
+	_fov -= 2.8 * strength
+	add_shake(0.18 * strength)
 
 
 ## A step back and a closer look at the mess. Only this player's picture; no clock is touched.
 func splat(seconds: float) -> void:
 	_splat_left = seconds
-	add_shake(0.6)
+	add_shake(0.5)
 
 
 func get_yaw() -> float:
@@ -104,9 +108,13 @@ func rotate_look(relative: Vector2) -> void:
 
 
 ## The controller reports the movement state each physics tick.
+## Uses damped velocity/acceleration smoothing so takeoff, landing, boosts and swings never snap or jitter.
 func follow(state: int, bank: float, delta: float, hero_velocity: Vector3 = Vector3.ZERO) -> void:
-	var speed: float = hero_velocity.length()
-	var accel: Vector3 = (hero_velocity - _last_vel) / maxf(delta, 0.001)
+	var vel_alpha: float = 1.0 - exp(-9.0 * delta)
+	var prev_smooth: Vector3 = _smooth_vel
+	_smooth_vel = _smooth_vel.lerp(hero_velocity, vel_alpha)
+	var speed: float = _smooth_vel.length()
+	var accel: Vector3 = ((_smooth_vel - prev_smooth) / maxf(delta, 0.001)).limit_length(45.0)
 	_last_vel = hero_velocity
 	var length_key: String = "spring_arm_length_ground"
 	if state == GameTypes.MovementState.FLIGHT_BOOST:
@@ -114,46 +122,58 @@ func follow(state: int, bank: float, delta: float, hero_velocity: Vector3 = Vect
 	elif state == GameTypes.MovementState.HOVER or state == GameTypes.MovementState.FLIGHT_CRUISE:
 		length_key = "spring_arm_length_flight"
 	var base_fov: float = GameConfig.num("hero_iron_man.camera.fov_base", 75.0)
-	var boost_fov: float = GameConfig.num("hero_iron_man.camera.fov_boost", 95.0)
-	var speed_t: float = smoothstep(14.0, 62.0, speed)
+	var boost_fov: float = GameConfig.num("hero_iron_man.camera.fov_boost", 92.0)
+	var speed_t: float = smoothstep(10.0, 58.0, speed)
 	if state == GameTypes.MovementState.FLIGHT_BOOST:
-		speed_t = maxf(speed_t, 0.72)
-	var ease_in: float = 1.0 - exp(-5.0 * delta)
-	var target_len: float = GameConfig.num("hero_iron_man.camera." + length_key, 4.0) + speed_t * 0.45 + extra_length
+		speed_t = maxf(speed_t, 0.7)
+	var ease_in: float = 1.0 - exp(-4.2 * delta)
+	var target_len: float = GameConfig.num("hero_iron_man.camera." + length_key, 4.2) + speed_t * 0.85 + extra_length
 	_length = lerpf(_length, target_len, ease_in)
 	_fov_goal = lerpf(base_fov, boost_fov, speed_t)
 	_splat_left = maxf(0.0, _splat_left - delta)
 	if _splat_left > 0.0:
-		_length = lerpf(_length, target_len + 2.4, ease_in * 2.0)
-		_fov_goal = base_fov - 20.0
-	_bank_goal = 0.16 if _splat_left > 0.0 else bank * GameConfig.num("hero_iron_man.camera.banking_lag_weight", 0.14)
-	# Subtle velocity/acceleration camera lag so boost surges and swing whips feel weighty without drifting crosshair.
-	var max_lag: float = 0.85
-	_lag_goal = (-accel * 0.012 - hero_velocity * 0.009).limit_length(max_lag)
+		_length = lerpf(_length, target_len + 2.2, ease_in * 1.6)
+		_fov_goal = base_fov - 16.0
+	_bank_goal = 0.14 if _splat_left > 0.0 else clampf(bank * GameConfig.num("hero_iron_man.camera.banking_lag_weight", 0.12), -0.14, 0.14)
+	# Gentle velocity-based lag that pulls back cleanly without shifting the aim reticle sideways.
+	var max_lag: float = 0.65
+	_lag_goal = (-accel * 0.008 - _smooth_vel * 0.007).limit_length(max_lag)
 	_arm.spring_length = _length
 
 
-## Placed once per drawn frame on the hero's smoothed position, so looking and moving never step with the physics tick.
-## `bank` leans the horizon slightly; hero pitch and roll never reach the camera.
+## Placed once per drawn frame with smooth damped pivot tracking so ground, flight, takeoff, landing and hits stay silky.
 func _process(delta: float) -> void:
 	var hero: Node3D = get_parent() as Node3D
 	if hero == null or not _camera.current:
 		return
-	var ease_in: float = 1.0 - exp(-6.0 * delta)
-	_fov = lerpf(_fov, _fov_goal, ease_in)
-	_roll = lerpf(_roll, _bank_goal, ease_in)
-	_lag_offset = _lag_offset.lerp(_lag_goal, 1.0 - exp(-8.5 * delta))
-	_trauma = maxf(0.0, _trauma - delta * 1.4)
-	var yaw_basis: Basis = get_yaw_basis()
-	global_transform = Transform3D(yaw_basis * Basis(Vector3.RIGHT, _pitch), hero.get_global_transform_interpolated().origin + yaw_basis * _shoulder + _lag_offset)
 	var step: float = minf(delta, 0.033)
-	_kick_speed += (-_kick * 420.0 - _kick_speed * 26.0) * step
+	_fov = lerpf(_fov, _fov_goal, 1.0 - exp(-5.5 * step))
+	_roll = lerpf(_roll, _bank_goal, 1.0 - exp(-5.0 * step))
+	_lag_offset = _lag_offset.lerp(_lag_goal, 1.0 - exp(-6.5 * step))
+	_trauma = maxf(0.0, _trauma - step * 1.65)
+	var raw_origin: Vector3 = hero.get_global_transform_interpolated().origin
+	if not _origin_ready or _smooth_origin.distance_to(raw_origin) > 12.0:
+		_smooth_origin = raw_origin
+		_origin_ready = true
+	else:
+		# Crisp horizontal tracking with gentle vertical damping so small terrain bumps and takeoff/landing transitions never jerk.
+		var horiz_t: float = 1.0 - exp(-22.0 * step)
+		var vert_t: float = 1.0 - exp(-13.5 * step)
+		_smooth_origin = Vector3(
+			lerpf(_smooth_origin.x, raw_origin.x, horiz_t),
+			lerpf(_smooth_origin.y, raw_origin.y, vert_t),
+			lerpf(_smooth_origin.z, raw_origin.z, horiz_t)
+		)
+	var yaw_basis: Basis = get_yaw_basis()
+	global_transform = Transform3D(yaw_basis * Basis(Vector3.RIGHT, _pitch), _smooth_origin + yaw_basis * _shoulder + _lag_offset)
+	_kick_speed += (-_kick * 360.0 - _kick_speed * 28.0) * step
 	_kick += _kick_speed * step
-	# Pulled in at once when something is in the way, let out again gently.
+	# Smooth pull-in when geometry is close, smooth ease-out when clear (no abrupt spring snapping).
 	var room: float = _arm.get_hit_length()
-	_reach = minf(room, lerpf(_reach, room, 1.0 - exp(-7.0 * delta)))
-	_camera.position = Vector3(0, 0, _reach) + _kick.limit_length(0.35)
+	var pull_rate: float = 18.0 if room < _reach else 5.5
+	_reach = lerpf(_reach, room, 1.0 - exp(-pull_rate * step))
+	_camera.position = Vector3(0, 0, _reach) + _kick.limit_length(0.32)
 	_camera.fov = _fov
 	var shake: float = _trauma * _trauma
 	var t: float = Time.get_ticks_msec() * 0.001
-	_camera.rotation = Vector3(sin(t * 47.0) * 0.03 * shake + sin(t * 1.9) * 0.012 * wobble, sin(t * 39.0 + 1.7) * 0.03 * shake + sin(t * 1.3 + 1.0) * 0.014 * wobble, _roll + sin(t * 53.0 + 0.6) * 0.04 * shake)
+	_camera.rotation = Vector3(sin(t * 43.0) * 0.025 * shake + sin(t * 1.9) * 0.01 * wobble, sin(t * 37.0 + 1.7) * 0.025 * shake + sin(t * 1.3 + 1.0) * 0.012 * wobble, _roll + sin(t * 49.0 + 0.6) * 0.032 * shake)

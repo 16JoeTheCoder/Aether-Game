@@ -8,14 +8,10 @@ world generation, host-authoritative networking. Built from `iron_aether_swarm_p
 
 | Read | Why |
 | :--- | :--- |
-| `AGENTS.md` | Non-negotiables, layout, character rules, commands |
-| `CONTINUE_NEXT_PASS.md` | Current branch state and next move |
-| `NEXT_PASS_PROMPT.md` + `NEXT_PASS_REVISION.md` | Next-pass work order (**revision wins**) |
-| `DEPLOY_NEXT_PASS_PROMPT.md` | Paste-ready lead-session kickoff (Opus lead + Sonnet builders + Haiku playtesters) |
+| `AGENTS.md` | Non-negotiables, layout, character rules, unified 6-hero `1/2/X` contract, commands |
 | `COOKED_ARMOR_DESIGN.md` | Stage 6d design: per-life armor, cosmetic doneness, report cards, ragdoll comedy |
-| `assets/tools/generated-pipeline/waves/ASSET_BIBLE_AND_HANDOFF.md` | Current asset bible + handoff (Waves 1–2, 141 assets) |
-| `assets/tools/generated-pipeline/waves/wave1/WIRING_MAP.md`, `wave2/WIRING_MAP.md` | Asset wiring tables for the gameplay pass |
-| `assets/tools/generated-pipeline/waves/WAVE3_QUEUE.md`, `waves/wave3/W3_PLAN.md` | Wave 3 status (prepped, queued) and 8-subagent plan |
+| `assets/tools/generated-pipeline/waves/ASSET_BIBLE_AND_HANDOFF.md` | Combined asset bible + handoff (Waves 1–3, 213 generated assets — all 3 waves wired in `1fbdf60`) |
+| `assets/tools/generated-pipeline/waves/wave1/WIRING_MAP.md`, `wave2/WIRING_MAP.md`, `wave3/WIRING_MAP.md` | Asset wiring tables across Waves 1–3 |
 | `PLAN.md` / `HANDOFF.md` / `log.md` / `decision.md` | Evidence, summary, changelog, choices |
 | `SERVER.md`, `CLONE_SETUP.md` | Dedicated-server deployment; second-machine setup |
 
@@ -26,12 +22,14 @@ per-pair build logs and evidence live under `assets/tools/asset-pipeline/pairs/`
 ## Quick gates (from repo root)
 
 ```bash
-godot --headless --path aether --import
-godot --headless --path aether res://tools/parse_check.tscn        # PARSE CHECK total=N failed=0
+npm run sandbox                                                   # flat-plane sandbox arena & tuning lab
+npm run dev                                                       # single-player test world (F1-F12)
+npm run check                                                     # parse + pacing + all 6 smoke parts
+node run.mjs islands                                              # 504 seeds (IslandPlan v3)
+godot --headless --path aether res://tools/respawn_check.tscn     # Stage 0 respawn/load-in safety
+godot --headless --path aether res://tools/sandbox_check.tscn     # Stage 1 sandbox verification
+godot --headless --path aether res://tools/feel_pass_check.tscn   # Feel Pass stages 2-7 verification
 (cd assets && node tools/asset-pipeline/check-catalog.mjs)        # CATALOG OK
-godot --headless --path aether res://tools/smoke_test.tscn        # --part=lobby|world|fight|ends
-node run.mjs islands                                              # 504 seeds
-npm run check                                                     # parse + pacing + smoke
 ```
 
 ## Concurrent asset / gameplay sessions

@@ -31,7 +31,8 @@ const CONTRACTS: Array[String] = [
 ]
 const BADGES: Array[String] = ["Ascended Slayer", "Last Stand Clutch", "Untouched Compound", "Fastball Special", "Friendly Fire Menace", "Iced Out", "Sky Carrier", "Last Hero Standing", "Overclock Master"]
 const ORDERS: Array[String] = ["Fire turret", "Paint target", "Orbital barrage", "Pilot Halyard"]
-const KEYS: String = "%s\n1 2 3 weapons   Q E R X abilities   F use/revive/grab/finish\nZ stance (hold + 1 2 3: build, drop pod, barrage, recall, orders)   M map   TAB locker"
+const CONTROLS: String = "WASD move  ·  Space jump / fly  ·  Shift boost  ·  Ctrl descend  ·  Alt roll\n1 / LMB Primary  ·  2 / RMB AOE / Strike  ·  X Ultimate  ·  F Interact / Finisher  ·  M Map  ·  Esc Pause"
+const KEYS: String = CONTROLS
 
 var _visor: VisorOverlay
 var _font: SystemFont
@@ -74,6 +75,17 @@ var _recap: RecapCard
 var _title_screen: TitleScreen
 var _reports: ReportCards
 var _ledger: CookedLedger
+var _pause_menu: Control
+var _pause_title: Label
+var _pause_sub: Label
+var _pause_slots_btn: Button
+var _pause_quit_btn: Button
+var _slots_box: Control
+var _slots_panel: PanelContainer
+var _ult_alert: PanelContainer
+var _ult_alert_label: Label
+var _ult_ready: bool = false
+var _hud_time: float = 0.0
 var _last_cards: Array = []
 ## Seconds until the cards go up on the summary: long enough for the final ones to arrive.
 var _cards_in: float = -1.0
@@ -81,6 +93,7 @@ var _static: RandomNumberGenerator = RandomNumberGenerator.new()
 
 
 func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_font = SystemFont.new()
@@ -97,6 +110,9 @@ func _ready() -> void:
 	_build_save_box()
 	_build_uplink()
 	_build_summary()
+	_build_ultimate_alert()
+	_build_pause()
+	_build_slots()
 	_map = WorldMapOverlay.new()
 	_map.name = "WorldMapOverlay"
 	_map.add_to_group("world_map")
@@ -228,6 +244,7 @@ func _build_feed() -> void:
 	_keys = _label("", 12, Color(BONE, 0.6))
 	_keys.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_keys.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_keys.visible = false
 	_place(_keys, Control.PRESET_CENTER_BOTTOM, Vector2(-325, -104), Vector2(560, 84))
 
 
@@ -255,7 +272,7 @@ func _build_menu() -> void:
 	_menu = made[0]
 	var root: VBoxContainer = made[1]
 	var head: HBoxContainer = HBoxContainer.new()
-	var name_label: Label = _label("Ship's locker", 30)
+	var name_label: Label = _label("Village Wardrobe & Armory", 30)
 	name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(name_label)
 	_menu_aether = _label("", 20, TEAL)
@@ -347,8 +364,13 @@ func _build_menu() -> void:
 	var join: Button = _button("Join", func() -> void: if _net() != null and not _address.text.strip_edges().is_empty(): _net().join_game(_address.text.strip_edges(), NetManager.PORT, _password.text))
 	join.set_meta("lobby_only", true)
 	crew.add_child(join)
+	var help: Label = _label(CONTROLS, 13, Color(BONE, 0.72))
+	help.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	help.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(help)
 	var foot: HBoxContainer = HBoxContainer.new()
-	foot.add_child(_button("Back to the deck", func() -> void: _show_menu(false)))
+	foot.add_child(_button("Back to Village", func() -> void: _show_menu(false)))
+	foot.add_child(_button("Save / Load slots", _open_slots_from_lobby))
 	var graphics: Button = _button("Graphics: %s" % Quality.NAMES[Quality.get_level()], func() -> void: pass)
 	graphics.pressed.connect(func() -> void:
 		Quality.set_level((Quality.get_level() + 1) % 3, get_tree())
@@ -417,13 +439,107 @@ func _build_summary() -> void:
 	_summary_text.custom_minimum_size = Vector2(760, 200)
 	root.add_child(_summary_text)
 	root.add_child(_reports.full_row)
-	root.add_child(_button("Return to the compound", _restart))
+	root.add_child(_button("Return to Village", _restart))
 	# Above the game, below the menus.
 	add_child(_reports)
 	move_child(_reports, _summary.get_index())
 
 
 ## A saved run is waiting: go on, or start a new one. Only the captain sees this.
+func _build_pause() -> void:
+	var made: Array = _modal(560)
+	_pause_menu = made[0]
+	_pause_menu.name = "PauseMenu"
+	var root: VBoxContainer = made[1]
+	_pause_title = _label("PAUSED", 32, AMBER)
+	root.add_child(_pause_title)
+	_pause_sub = _label("", 14, Color(BONE, 0.72))
+	_pause_sub.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	root.add_child(_pause_sub)
+	root.add_child(_button("RESUME", _close_pause))
+	_pause_slots_btn = _button("SAVE / LOAD SLOTS (10 LOCAL)", _open_slots_from_pause)
+	root.add_child(_pause_slots_btn)
+	root.add_child(_button("VILLAGE ARMORY & WARDROBE", _open_locker_from_pause))
+	root.add_child(_label("FIELD COMMANDS (BUILD / SUPPORT)", 13, Color(BONE, 0.7)))
+	var cmd_grid: GridContainer = GridContainer.new()
+	cmd_grid.columns = 3
+	cmd_grid.add_theme_constant_override("h_separation", 8)
+	cmd_grid.add_theme_constant_override("v_separation", 6)
+	cmd_grid.add_child(_button("Build Mode", func() -> void: _run_field_cmd("build")))
+	cmd_grid.add_child(_button("Sky-Drop Pod", func() -> void: _run_field_cmd("drop")))
+	cmd_grid.add_child(_button("Orbital Barrage", func() -> void: _run_field_cmd("barrage")))
+	cmd_grid.add_child(_button("Recall Village", func() -> void: _run_field_cmd("recall")))
+	cmd_grid.add_child(_button("Shock Fence", func() -> void: _run_field_cmd("fence")))
+	cmd_grid.add_child(_button("Halyard Prism", func() -> void: _run_field_cmd("prism")))
+	root.add_child(cmd_grid)
+	_pause_quit_btn = _button("QUIT TO LOBBY", _quit_to_lobby)
+	root.add_child(_pause_quit_btn)
+
+
+func _run_field_cmd(cmd: String) -> void:
+	_close_pause()
+	var hero: PetrelHero = _hero()
+	if hero == null:
+		return
+	var combat: HeroCombat = hero.get_combat()
+	match cmd:
+		"build":
+			var builder: BuildManager = get_tree().get_first_node_in_group("build_manager") as BuildManager
+			if builder != null:
+				builder.toggle_build_mode()
+		"drop":
+			if combat != null:
+				combat.call("_call_sky_drop")
+		"barrage":
+			NetProtocol.throw_orbital_barrage.rpc_id(1, hero.get_aim_point(220.0))
+		"recall":
+			var lobby: LobbyController = get_tree().get_first_node_in_group("lobby_controller") as LobbyController
+			if lobby != null:
+				lobby.start_recall()
+		"fence":
+			NetProtocol.trigger_compound_protocol.rpc_id(1, GameTypes.ProtocolType.SHOCK_FENCE_PULSE, hero.global_position)
+		"prism":
+			if combat != null:
+				combat.rpc_id(1, "_rpc_call_prism")
+
+
+func _build_slots() -> void:
+	var shade: ColorRect = ColorRect.new()
+	shade.color = Color(0.01, 0.02, 0.035, 0.72)
+	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	shade.visible = false
+	add_child(shade)
+	var middle: CenterContainer = CenterContainer.new()
+	middle.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	shade.add_child(middle)
+	var script: Script = load("res://scripts/ui/save_slot_panel.gd") as Script
+	if script == null:
+		_slots_box = shade
+		return
+	var panel: PanelContainer = script.new() as PanelContainer
+	panel.name = "SaveSlotPanel"
+	panel.custom_minimum_size = Vector2(980, 620)
+	middle.add_child(panel)
+	_slots_panel = panel
+	panel.connect("closed", _close_slots)
+	panel.connect("slot_loaded", _on_local_slot_loaded)
+	panel.connect("slot_saved", _on_local_slot_saved)
+	_slots_box = shade
+
+
+func _build_ultimate_alert() -> void:
+	_ult_alert = PanelContainer.new()
+	_ult_alert.visible = false
+	_ult_alert.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var style: StyleBoxFlat = _flat(Color(0.24, 0.1, 0.02, 0.9), AMBER, 10.0)
+	style.set_corner_radius_all(6)
+	_ult_alert.add_theme_stylebox_override("panel", style)
+	_ult_alert_label = _label("", 22, AMBER)
+	_ult_alert_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_ult_alert.add_child(_ult_alert_label)
+	_place(_ult_alert, Control.PRESET_CENTER_BOTTOM, Vector2(-360, -300), Vector2(720, 52))
+
+
 func _build_save_box() -> void:
 	var made: Array = _modal(620)
 	_save_box = made[0]
@@ -467,6 +583,7 @@ func _connect_events() -> void:
 	GameEvents.compound_core_hp_changed.connect(func(hp: float, max_hp: float) -> void: _visor.core_hp = hp / maxf(1.0, max_hp))
 	GameEvents.hero_telemetry_updated.connect(_on_telemetry)
 	GameEvents.hero_battle_damage_state.connect(func(peer: int, critical: bool) -> void: if _is_local(peer): _visor.critical = critical)
+	GameEvents.hero_ultimate_ready_changed.connect(_on_ultimate_ready)
 	GameEvents.boss_hp_changed.connect(_on_boss_hp)
 	GameEvents.boss_collapsed.connect(func(_at: Vector3, _a: bool) -> void:
 		_visor.boss_phase = 0
@@ -519,8 +636,15 @@ func _on_phase(phase: int) -> void:
 	_phase = phase
 	var run: bool = phase == GameTypes.GamePhase.ACTIVE_RUN or phase == GameTypes.GamePhase.DESPERATE_LAST_STAND
 	var over: bool = phase == GameTypes.GamePhase.POST_RUN_SUMMARY or phase == GameTypes.GamePhase.SQUAD_WIPE
+	if UiMotion.is_open(_slots_box) or UiMotion.is_open(_pause_menu):
+		_close_slots()
+		_close_pause()
 	_visor.in_run = run
 	_visor.visible = run or phase == GameTypes.GamePhase.LOBBY_DANGER_ROOM
+	if not run:
+		_ult_ready = false
+		if _ult_alert != null:
+			_ult_alert.visible = false
 	_title.visible = phase == GameTypes.GamePhase.LOBBY_DANGER_ROOM
 	_ticker.visible = run and not _boss_active
 	_open_modal(_summary, over)
@@ -540,8 +664,21 @@ func _on_phase(phase: int) -> void:
 		_set_uplink(false)
 	if phase == GameTypes.GamePhase.ACTIVE_RUN:
 		show_banner("DOORS OPEN", "Reclaim outposts, hunt alphas, beat seven bosses, then the last")
-		get_tree().create_timer(45.0).timeout.connect(func() -> void: _keys.visible = false)
+	_keys.visible = false
 	_refresh_mouse()
+
+
+func _on_ultimate_ready(peer: int, ready: bool, ult_name: String) -> void:
+	if not _is_local(peer):
+		return
+	_ult_ready = ready
+	if not ready:
+		_ult_alert.visible = false
+		return
+	_ult_alert_label.text = "ULTIMATE READY [X] — %s" % ult_name.to_upper()
+	_ult_alert.modulate.a = 1.0
+	_ult_alert.scale = Vector2.ONE
+	_ult_alert.visible = true
 
 
 func _on_stability(pct: float, tier: int) -> void:
@@ -636,6 +773,9 @@ func _on_highlight(title: String, subtitle: String, hit_stop_ms: int) -> void:
 
 func _exit_tree() -> void:
 	Engine.time_scale = 1.0
+	var tree: SceneTree = get_tree()
+	if tree != null and tree.paused:
+		tree.paused = false
 
 
 # --- Menus and mouse -----------------------------------------------------------------------------
@@ -646,7 +786,7 @@ func _open_modal(shade: Control, open: bool) -> void:
 
 
 func _wants_cursor() -> bool:
-	return _title_screen != null or UiMotion.is_open(_menu) or UiMotion.is_open(_augments) or UiMotion.is_open(_summary) or UiMotion.is_open(_save_box) or is_overlord_overlay_visible() or (_map != null and _map.is_open())
+	return _title_screen != null or UiMotion.is_open(_menu) or UiMotion.is_open(_augments) or UiMotion.is_open(_summary) or UiMotion.is_open(_save_box) or UiMotion.is_open(_pause_menu) or UiMotion.is_open(_slots_box) or is_overlord_overlay_visible() or (_map != null and _map.is_open())
 
 
 func get_map_overlay() -> WorldMapOverlay:
@@ -686,18 +826,121 @@ func is_menu_open() -> bool:
 	return UiMotion.is_open(_menu)
 
 
+func is_pause_menu_open() -> bool:
+	return UiMotion.is_open(_pause_menu)
+
+
+func _in_run_phase() -> bool:
+	return _phase == GameTypes.GamePhase.ACTIVE_RUN or _phase == GameTypes.GamePhase.DESPERATE_LAST_STAND
+
+
+func _open_pause() -> void:
+	if _map != null and _map.is_open():
+		_map.toggle()
+	var net: NetManager = _net()
+	var single: bool = net != null and net.is_singleplayer_session()
+	if single:
+		net.set_singleplayer_paused(true)
+	if DisplayServer.get_name() != "headless":
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	_pause_title.text = "PAUSED" if single else "MENU"
+	_pause_sub.text = "The world is frozen." if single else "Co-op: the world keeps running."
+	_pause_slots_btn.disabled = not single
+	var host: bool = single or (net != null and net.is_host())
+	_pause_quit_btn.disabled = not host
+	_pause_quit_btn.text = "QUIT TO LOBBY" if host else "QUIT TO LOBBY (HOST ONLY)"
+	_open_modal(_pause_menu, true)
+	_refresh_mouse()
+
+
+func _close_pause() -> void:
+	if UiMotion.is_open(_slots_box):
+		_open_modal(_slots_box, false)
+	if UiMotion.is_open(_pause_menu):
+		_open_modal(_pause_menu, false)
+	var net: NetManager = _net()
+	if net != null:
+		net.set_singleplayer_paused(false)
+	_refresh_mouse()
+
+
+func _open_slots_from_pause() -> void:
+	if _slots_panel == null:
+		return
+	_slots_panel.call("open_for_pause")
+	_open_modal(_slots_box, true)
+	_refresh_mouse()
+
+
+func _open_slots_from_lobby() -> void:
+	if _slots_panel == null:
+		return
+	_slots_panel.call("open_for_lobby")
+	_open_modal(_slots_box, true)
+	_refresh_mouse()
+
+
+func _close_slots() -> void:
+	if UiMotion.is_open(_slots_box):
+		_open_modal(_slots_box, false)
+	_refresh_mouse()
+
+
+func _on_local_slot_loaded(_slot: int) -> void:
+	_close_slots()
+	_close_pause()
+	_refresh_mouse()
+
+
+func _on_local_slot_saved(_slot: int) -> void:
+	_refresh_mouse()
+
+
+func _open_locker_from_pause() -> void:
+	_close_pause()
+	_show_menu(true)
+
+
+func _quit_to_lobby() -> void:
+	_close_pause()
+	var net: NetManager = _net()
+	if net != null and net.is_host():
+		net.start_over()
+	else:
+		get_tree().reload_current_scene()
+
+
 func _unhandled_key_input(event: InputEvent) -> void:
 	var key: InputEventKey = event as InputEventKey
 	if key == null or not key.pressed or key.echo or _title_screen != null or UiMotion.is_open(_summary) or _phase == GameTypes.GamePhase.VICTORY_CUTSCENE:
 		return
-	if key.physical_keycode == KEY_TAB or key.physical_keycode == KEY_ESCAPE:
+	var esc: bool = key.physical_keycode == KEY_ESCAPE
+	var tab: bool = key.physical_keycode == KEY_TAB
+	if esc or tab:
+		if UiMotion.is_open(_slots_box):
+			_close_slots()
+			get_viewport().set_input_as_handled()
+			return
 		if _map != null and _map.is_open():
 			_map.toggle()
 			_refresh_mouse()
-		else:
-			_show_menu(not is_menu_open())
+			get_viewport().set_input_as_handled()
+			return
+		if esc and _in_run_phase() and not is_menu_open():
+			if UiMotion.is_open(_pause_menu):
+				_close_pause()
+			else:
+				_open_pause()
+			get_viewport().set_input_as_handled()
+			return
+		if UiMotion.is_open(_pause_menu):
+			if esc:
+				_close_pause()
+			get_viewport().set_input_as_handled()
+			return
+		_show_menu(not is_menu_open())
 		get_viewport().set_input_as_handled()
-	elif event.is_action_pressed("map_toggle") and not is_menu_open():
+	elif event.is_action_pressed("map_toggle") and not is_menu_open() and not UiMotion.is_open(_pause_menu) and not UiMotion.is_open(_slots_box):
 		if _map != null:
 			_map.toggle()
 			_refresh_mouse()
@@ -805,17 +1048,25 @@ func _physics_process(_delta: float) -> void:
 	var lift: float = Input.get_axis("descend_crouch", "jump_ascend")
 	var camera: Camera3D = get_viewport().get_camera_3d()
 	var yaw: Basis = Basis(Vector3.UP, camera.global_rotation.y) if camera != null else Basis.IDENTITY
-	NetProtocol.request_jarvis_manual_input.rpc_id(1, yaw * Vector3(stick.x, 0, stick.y) + Vector3.UP * lift, Input.is_action_pressed("fire_repulsor"), Input.is_action_pressed("fire_missiles"), Input.is_action_just_pressed("ability_q"))
+	NetProtocol.request_jarvis_manual_input.rpc_id(1, yaw * Vector3(stick.x, 0, stick.y) + Vector3.UP * lift, Input.is_action_pressed("fire_repulsor") or Input.is_action_pressed("weapon_slot_1"), Input.is_action_pressed("fire_missiles") or Input.is_action_pressed("weapon_slot_2"), Input.is_action_just_pressed("interact_f"))
 
 
 # --- Frame ---------------------------------------------------------------------------------------
 
 func _process(delta: float) -> void:
 	_tick_cards(delta)
+	_hud_time += delta
+	if _ult_alert != null and _ult_alert.visible:
+		var wave: float = sin(_hud_time * 4.5)
+		_ult_alert.modulate.a = 0.86 + 0.14 * wave
+		_ult_alert.pivot_offset = _ult_alert.size * 0.5
+		_ult_alert.scale = Vector2.ONE * (1.0 + 0.012 * wave)
 	var hero: PetrelHero = _hero()
 	if hero != _visor.hero:
 		_visor.hero = hero
-		_keys.text = KEYS % (hero.get_kit().controls_hint if hero != null else "")
+		_ult_ready = false
+		_ult_alert.visible = false
+		_keys.text = KEYS
 		_refresh_mouse()
 	var director: RunDirector = get_tree().get_first_node_in_group("run_director") as RunDirector
 	if director != null:
@@ -837,7 +1088,7 @@ func _process(delta: float) -> void:
 		_uplink_buttons[GameTypes.OverlordAction.CALL_ORBITAL_BARRAGE].disabled = _visor.aether < cost
 		_uplink_buttons[GameTypes.OverlordAction.CALL_ORBITAL_BARRAGE].text = "Orbital barrage (%d)" % cost
 		_uplink_buttons[GameTypes.OverlordAction.PILOT_JARVIS].text = "Release Halyard" if _piloting else ORDERS[3]
-		_uplink_info.text = "WASD, Space and C to fly. LMB blaster, RMB net, Q prism" if _piloting else ("Pick an order" if _order < 0 else "Click the battlefield to target: %s" % ORDERS[_order])
+		_uplink_info.text = "WASD, Space and Ctrl to fly. 1/LMB blaster, 2/RMB net, F prism" if _piloting else ("Pick an order" if _order < 0 else "Click the battlefield to target: %s" % ORDERS[_order])
 
 
 func _update_prompt(hero: PetrelHero) -> void:
@@ -903,7 +1154,7 @@ func _fit_summary(with_cards: bool) -> void:
 
 func _write_summary() -> void:
 	var out: String = "[font_size=40]%s[/font_size]\n" % ("The island is saved" if _victory else "The island is lost")
-	out += "[color=#ffffff80]Ran %02d:%02d, stability %d%%, %d aether earned[/color]\n\n" % [int(_visor.elapsed) / 60, int(_visor.elapsed) % 60, int(_visor.stability), _aether_earned]
+	out += "[color=#ffffff80]Stability %d%%, %d aether earned[/color]\n\n" % [int(_visor.stability), _aether_earned]
 	if not _highlights.is_empty():
 		out += "[color=#ff9e3d]Black box[/color]\n%s\n\n" % ", ".join(_highlights.slice(-6))
 	if not _run_badges.is_empty():

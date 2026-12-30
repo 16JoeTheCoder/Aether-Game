@@ -51,9 +51,12 @@ func _ready() -> void:
 	_companions.add_child(companion)
 	_set_phase(GameTypes.GamePhase.LOBBY_DANGER_ROOM)
 	_net.ensure_solo_host()
-	if OS.get_cmdline_user_args().has("--test-world"):
+	var user_args: PackedStringArray = OS.get_cmdline_user_args()
+	if user_args.has("--sandbox"):
+		enter_sandbox()
+	elif user_args.has("--test-world"):
 		add_child(TestWorld.new())
-	if OS.get_cmdline_user_args().has("--quick-test"):
+	if user_args.has("--quick-test"):
 		_net.set_quick_test(true)
 
 
@@ -67,6 +70,20 @@ func _exit_tree() -> void:
 	DismemberPool.clear_mesh_cache()
 
 
+func enter_sandbox() -> void:
+	if get_tree().get_first_node_in_group("sandbox_mode") != null:
+		return
+	_run_started = true
+	var script: Script = load("res://scripts/dev/sandbox_mode.gd") as Script
+	if script != null:
+		add_child(script.new() as Node)
+
+
+func set_sandbox_active() -> void:
+	_run_started = true
+	_set_phase(GameTypes.GamePhase.ACTIVE_RUN)
+
+
 func _set_phase(phase: int) -> void:
 	if phase != current_phase:
 		current_phase = phase
@@ -77,13 +94,43 @@ func _on_world_seed_ready(world_seed: int, mutators: Array[int]) -> void:
 	if _run_started:
 		return
 	_run_started = true
+	var loader: Node = _show_loading_screen("GENERATING ISLAND...")
+	if loader != null and DisplayServer.get_name() != "headless":
+		await get_tree().process_frame
 	if not NetManager.is_dedicated():
 		add_child(Warmup.new())
+	if loader != null and loader.has_method("set_progress"):
+		loader.call("set_progress", 0.35, "SHAPING TERRAIN & BIOMES...")
 	_world.generate(world_seed, mutators)
+	if loader != null and loader.has_method("set_progress"):
+		loader.call("set_progress", 0.78, "AWAKENING TITANS & OUTPOSTS...")
 	_director.apply_mutators(mutators)
 	_director.start_run()
 	_compound.open_blast_doors()
 	_set_phase(GameTypes.GamePhase.ACTIVE_RUN)
+	for node: Node in get_tree().get_nodes_in_group("heroes"):
+		if node.has_method("settle_on_ground"):
+			node.call("settle_on_ground", 3, false)
+	if loader != null and loader.has_method("finish_loading"):
+		loader.call("finish_loading")
+
+
+func _show_loading_screen(status_text: String) -> Node:
+	if NetManager.is_dedicated() or DisplayServer.get_name() == "headless":
+		return null
+	var path: String = "res://scripts/ui/loading_screen.gd"
+	if not ResourceLoader.exists(path):
+		return null
+	var script: Script = load(path) as Script
+	if script == null:
+		return null
+	var loader: Node = script.new() as Node
+	if loader != null:
+		loader.name = "LoadingScreen"
+		add_child(loader)
+		if loader.has_method("set_progress"):
+			loader.call("set_progress", 0.1, status_text)
+	return loader
 
 
 func _on_last_stand() -> void:
