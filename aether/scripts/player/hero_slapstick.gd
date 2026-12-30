@@ -112,6 +112,7 @@ func _tick_landing() -> void:
 	if _lacks(CookedLedger.Plate.GREAVES) and _hero.is_on_floor() and _fall > _num("slip_fall", 17.0) and not _hero.is_hit_immune():
 		var ahead: Vector3 = Vector3(_hero.velocity.x, 0, _hero.velocity.z)
 		_harmless = true
+		_hero.broadcast_anim("slip_back", 0.78, false)
 		_hero.tumble((ahead.normalized() if ahead.length() > 1.0 else Vector3(sin(_hero.get_facing()), 0, cos(_hero.get_facing()))) * 14.0 + Vector3.UP * 4.0)
 		CookedLedger.shout("SLIP", _hero.global_position + Vector3.UP * 2.0, 0.8)
 
@@ -179,6 +180,7 @@ func _look_for_hands() -> void:
 			_tell_flight()
 			CookedLedger.caught_by(_hero.get_peer_id(), friend.get_peer_id())
 			CookedLedger.shout("GOTCHA", _hero.global_position + Vector3.UP * 2.0, 1.0)
+			friend.broadcast_anim("catch_ally", 0.44, true)
 			_hero.get_up_now(friend.velocity * 0.7 + Vector3.UP * 4.0)
 			return
 

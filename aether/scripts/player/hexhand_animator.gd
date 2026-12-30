@@ -83,7 +83,7 @@ func _ready() -> void:
 
 	HeroGear.wear(self, GEAR + "card_fan", "hand_l", Vector3(0.0, 0.07, 0.0), Vector3.ZERO, "", true, 0.55)
 	_add_glow(HeroGear.wear(self, GEAR + "arcane_orb", "hand_l", Vector3(0.02, 0.12, 0.2), Vector3.ZERO, "", true, 0.8))
-	HeroGear.wear(self, GEAR + "half_cape", "spine_03", Vector3(0.0, 0.14, -0.14), Vector3.ZERO, "back", false, 0.82)
+	HeroGear.wear(self, GEAR + "half_cape", "spine_03", Vector3(0.0, 0.14, -0.22), Vector3(14.0, 0.0, 0.0), "back", false, 0.78)
 	HeroGear.wear(self, GEAR + "collar", "neck_01", Vector3(0.0, 0.0, 0.0), Vector3.ZERO, "chest", false, 0.65)
 	HeroGear.wear(self, GEAR + "card_holster", "pelvis", Vector3.ZERO, Vector3.ZERO, "belt", false, 0.8)
 
@@ -107,10 +107,16 @@ func update_pose(state: int, velocity: Vector3, yaw: float, on_floor: bool, max_
 		glow.scale = Vector3.ONE * (1.0 + 0.08 * sin(_orbit * 2.0))
 
 
-## Between upright at rest and across the fist in a fight or on the move.
+## Between upright at rest, flat-cleared when knocked down, and across the fist in a fight or on the move.
 func _hold_staff(on_floor: bool, delta: float) -> void:
 	var socket: Node3D = _staff.get_parent() as Node3D
 	if socket == null or socket == self or not socket.is_inside_tree():
+		return
+	var downed: bool = get_hit_phase() != GameTypes.HitPhase.NONE or get_base_clip() in ["down_ground", "get_up", "tumble_back", "slip_back"]
+	if downed:
+		# Keep the 1.85 m bo-staff angled strictly outward away from the torso during knockdown/get-up.
+		var clear_basis: Basis = GRIP_BASIS * Basis.from_euler(Vector3(deg_to_rad(-18.0), 0.0, deg_to_rad(-58.0)))
+		_staff.transform = Transform3D(clear_basis, GRIP_AT + Vector3(-0.14, 0.08, 0.10) + clear_basis.y * 0.34)
 		return
 	var resting: bool = on_floor and not _moving and PLANTED.has(get_base_clip()) and get_upper_blend() < 0.05
 	_plant = move_toward(_plant, 1.0 if resting else 0.0, delta * (4.0 if resting else 16.0))

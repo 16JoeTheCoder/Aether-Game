@@ -348,28 +348,10 @@ func get_command_title() -> String:
 	return "COMMANDS (HOLD Z, PRESS 1 2 3)"
 
 
-## Z: a tap changes stance, holding it opens the 1-2-3 command menu.
-func _read_stance(delta: float) -> void:
-	if Input.is_action_just_pressed("stance_z"):
-		_z_hold = 0.0
-		_z_page = 0
-	elif _z_hold >= 0.0 and Input.is_action_pressed("stance_z"):
-		_z_hold += delta
-	elif _z_hold >= 0.0:
-		if _z_hold < HOLD_S:
-			cycle_stance()
-		_z_hold = -1.0
-		_z_page = 0
-	if _hero.is_building():
-		if is_command_open() and Input.is_action_just_pressed("weapon_slot_1"):
-			give_order(0)
-		return
-	for i: int in 3:
-		if Input.is_action_just_pressed("weapon_slot_%d" % (i + 1)):
-			if is_command_open():
-				give_order(i)
-			else:
-				select_weapon(i)
+## Unified contract: Z command menu and 3rd weapon slot are removed from normal play.
+func _read_stance(_delta: float) -> void:
+	_z_hold = -1.0
+	_z_page = 0
 
 
 func select_weapon(slot: int) -> void:
@@ -439,13 +421,6 @@ func _call_sky_drop() -> void:
 
 
 func _read_abilities(delta: float) -> void:
-	if not uses_simplified_contract():
-		if Input.is_action_just_pressed("ability_q"):
-			ability_q()
-		if Input.is_action_just_pressed("ability_e"):
-			ability_e()
-		if Input.is_action_just_pressed("refresh_r"):
-			refresh()
 	_read_ultimate(delta)
 
 
@@ -975,6 +950,7 @@ func fire_dumb_missile() -> void:
 	add_heat(2.4)
 	_right_hand = not _right_hand
 	_hero.face_aim(0.6)
+	_hero.broadcast_anim("repulsor_aim_r", 0.24, true)
 	var from: Vector3 = _hero.get_animator().get_socket("shoulder_r" if _right_hand else "shoulder_l").global_position
 	var raw_dir: Vector3 = (_hero.get_aim_point(120.0) - from).normalized()
 	var assisted: Vector3 = assist_aim(from, raw_dir, 110.0)
@@ -1021,6 +997,7 @@ func is_parrying() -> bool:
 
 func parry() -> void:
 	_parry_until_ms = Time.get_ticks_msec() + int(PARRY_WINDOW_S * 1000.0)
+	_hero.broadcast_anim("block", 0.35, true)
 	Fx.pulse(_hero, _hero.global_position + Vector3.UP, PARRY_RADIUS_M * 0.5, Color(0.5, 0.9, 1.0), PARRY_WINDOW_S, true)
 	for beat: int in 4:
 		get_tree().create_timer(beat * PARRY_WINDOW_S * 0.25).timeout.connect(reflect_projectiles.bind(PARRY_RADIUS_M))
@@ -1299,8 +1276,11 @@ func toggle_tractor() -> void:
 			CookedLedger.toss_plate(_hero.get_peer_id(), plate, (aim + Vector3.UP * 0.12).normalized() * 38.0)
 			_hero.broadcast_anim("throw", 0.5, false)
 			return
-	if is_instance_valid(_held) and (_held.is_in_group("heroes") or not NetProtocol.is_server_authority()):
-		_hurl()
+	if is_instance_valid(_held):
+		if _held.is_in_group("heroes") or not NetProtocol.is_server_authority():
+			_hurl()
+		else:
+			_hero.broadcast_anim("two_palm_blast", 0.35, true)
 
 
 func _hurl() -> void:

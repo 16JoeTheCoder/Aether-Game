@@ -431,11 +431,6 @@ func _physics_process(delta: float) -> void:
 	if can_act and _state == GameTypes.MovementState.ICING_STALL:
 		if Input.is_action_just_pressed("jump_ascend"):
 			_combat.start_superhero_landing()
-		elif not _combat.uses_simplified_contract():
-			if Input.is_action_just_pressed("ability_e"):
-				_combat.start_slam()
-			elif Input.is_action_just_pressed("refresh_r"):
-				_combat.refresh()
 	if can_act and not is_building() and Input.is_action_just_pressed("interact_f"):
 		interact()
 	_slapstick.tick(delta, can_act)
@@ -975,7 +970,7 @@ func _interaction() -> Array[String]:
 	if is_in_lobby() and is_in_zone("launch_ring") and (get_tree().get_first_node_in_group("net_manager") as NetManager).is_captain():
 		return ["launch", "F: launch now"]
 	if is_in_zone("armory_pad"):
-		return ["terminal", "F: ship's locker"]
+		return ["terminal", "F: armory bench"]
 	var lair: Node3D = _nearest_lair()
 	if lair != null:
 		var locked: bool = (get_tree().get_first_node_in_group("run_director") as RunDirector).is_boss_locked(StringName(str(lair.get_meta("boss_id"))))

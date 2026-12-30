@@ -235,7 +235,7 @@ func ability_e() -> void:
 	_hero.reset_physics_interpolation()
 	_hero.velocity = aim * 18.0 + Vector3.UP * 4.0
 	_show("ring", dest + Vector3.UP, Vector3.ZERO, 2.8)
-	_hero.broadcast_anim("air_brake_flip", 0.35, false)
+	_hero.broadcast_anim("air_flip", 0.42, false)
 	VfxManager.sound("sonic_boom", dest)
 
 

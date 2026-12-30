@@ -7,7 +7,7 @@ extends Node3D
 
 const SHADER: String = "res://assets/shaders/hero_armor.gdshader"
 const LOOPING: Array[String] = [
-	"idle_grounded", "idle_var_a", "idle_var_b", "run_sprint", "mortal_sprint",
+	"idle_grounded", "idle_var_a", "idle_var_b", "slope_stance", "one_foot_hop", "heavy_titan_walk", "run_sprint", "mortal_sprint",
 	"hover_idle", "hover_hero", "flight_cruise", "flight_cruise_hero", "flight_boost", "flight_boost_hero",
 	"tempest_hover", "tempest_flight_cruise", "tempest_flight_boost",
 	"rootcaller_hover", "rootcaller_flight_cruise", "rootcaller_flight_boost",
@@ -16,13 +16,13 @@ const LOOPING: Array[String] = [
 ]
 ## Clips that route to the upper-body blend layer so legs stay in flight/run/swing posture.
 const UPPER_ATTACK_CLIPS: Array[String] = [
-	"repulsor_aim_r", "repulsor_dual_fire", "keelbeam_brace",
+	"repulsor_aim_r", "repulsor_dual_fire", "keelbeam_brace", "two_palm_blast", "overhead_raise",
 	"swing_a", "swing_b", "swing_heavy", "tempest_drive_a", "tempest_drive_b", "tempest_drive_heavy",
 	"hex_staff_a", "hex_staff_b", "hex_staff_heavy", "card_flick_a", "card_flick_b", "ring_cage",
-	"hammer_throw", "call_storm", "block",
-	"web_shot", "web_throw", "web_yank", "jab", "cross", "sense", "body_check",
+	"hammer_throw", "call_storm", "call_strike", "call_bolt", "block", "catch_ally", "rope_pull", "wing_attack",
+	"web_shot", "web_throw", "web_yank", "jab", "cross", "sense", "body_check", "shoulder_charge",
 	"attack_combo_a", "attack_combo_b", "attack_combo_c",
-	"hit_react_l", "hit_react_r", "hit_react_back",
+	"hit_react_l", "hit_react_r", "hit_react_back", "standing_stagger",
 ]
 const PACK_SOCKET_BONES: Dictionary = {
 	"palm_l": "hand_l", "palm_r": "hand_r", "hand_r": "hand_r",
@@ -126,6 +126,7 @@ func _ready() -> void:
 		HeroPoseBank.author_clips(_player, skeleton, _kit.hero_id)
 		_moves = HeroMotion.table(_kit.hero_id)
 		HeroMotion.fill(_player, skeleton, _kit.hero_id)
+		HeroPoseBank.author_overrides(_player, skeleton, _kit.hero_id)
 	if _player != null:
 		_player.playback_default_blend_time = 0.15
 		for clip: String in LOOPING:
@@ -786,6 +787,8 @@ func _clip_for(state: int, velocity: Vector3, on_floor: bool) -> String:
 		return _prefer("freefall", "hover_idle")
 	if Vector2(velocity.x, velocity.z).length() > 1.0:
 		return "run_sprint"
+	if _feet != null and _feet.get_slope_angle_deg() >= 10.0 and _has_clip("slope_stance"):
+		return "slope_stance"
 	if _idle_variant == 1 and _has_clip("idle_var_a"):
 		return "idle_var_a"
 	if _idle_variant == 2 and _has_clip("idle_var_b"):

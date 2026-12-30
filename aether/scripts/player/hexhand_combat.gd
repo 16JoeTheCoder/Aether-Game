@@ -175,7 +175,7 @@ func ability_q() -> void:
 	cooldowns["q"] = 3.2
 	var aim: Vector3 = (_hero.get_aim_direction() * Vector3(1, 0, 1)).normalized()
 	_hero.velocity = aim * 20.0 + Vector3.UP * 18.0
-	_hero.broadcast_anim("air_brake_flip", 0.45, false)
+	_hero.broadcast_anim("staff_vault", 0.52, false)
 	_show("ring", _hero.global_position + Vector3.UP * 0.3, Vector3.ZERO, 3.6)
 	VfxManager.sound("sonic_boom", _hero.global_position)
 
@@ -185,7 +185,7 @@ func ability_e() -> void:
 	if float(cooldowns["e"]) > 0.0 or not _spend(18.0):
 		return
 	cooldowns["e"] = 4.5
-	_hero.broadcast_anim("repulsor_dual_fire", 0.4, true)
+	_hero.broadcast_anim("two_palm_blast", 0.45, true)
 	var at: Vector3 = _hero.global_position + Vector3.UP
 	_show("dome", at, Vector3.ZERO, 8.0)
 	_show("ring", at, Vector3.ZERO, 9.5)

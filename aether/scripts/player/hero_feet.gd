@@ -20,6 +20,16 @@ var _tilt: Array[Vector3] = [Vector3.UP, Vector3.UP]
 var _dip: float = 0.0
 var _down: Array[bool] = [true, true]
 var _dip_speed: float = 0.0
+var _slope_normal: Vector3 = Vector3.UP
+var _slope_deg: float = 0.0
+
+
+func get_slope_normal() -> Vector3:
+	return _slope_normal
+
+
+func get_slope_angle_deg() -> float:
+	return _slope_deg
 
 
 func _ready() -> void:
@@ -50,6 +60,7 @@ func _process_modification_with_delta(delta: float) -> void:
 	var to_bones: Transform3D = to_world.affine_inverse()
 	var floor_y: float = body.global_position.y
 	var feet: Array[Transform3D] = []
+	var avg_normal: Vector3 = Vector3.ZERO
 	for i: int in 2:
 		var foot: Transform3D = skeleton.get_bone_global_pose(_bones[i][2])
 		feet.append(foot)
@@ -62,8 +73,11 @@ func _process_modification_with_delta(delta: float) -> void:
 			if not hit.is_empty() and (hit["normal"] as Vector3).y > 0.6:
 				goal = (hit["position"] as Vector3).y - floor_y
 				normal = hit["normal"]
+		avg_normal += normal
 		_lift[i] = lerpf(_lift[i], goal * weight, 1.0 - exp(-14.0 * delta))
 		_tilt[i] = _tilt[i].lerp(normal, 1.0 - exp(-14.0 * delta)).normalized()
+	_slope_normal = (avg_normal * 0.5).normalized() if avg_normal.length_squared() > 0.01 else Vector3.UP
+	_slope_deg = rad_to_deg(_slope_normal.angle_to(Vector3.UP)) if weight > 0.05 else 0.0
 	var drop: float = minf(0.0, minf(_lift[0], _lift[1])) + _dip
 	var hips: Transform3D = skeleton.get_bone_global_pose(_pelvis)
 	hips.origin += to_bones.basis * Vector3(0.0, drop, 0.0)

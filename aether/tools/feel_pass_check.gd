@@ -390,4 +390,45 @@ func _run() -> void:
 	_check(fixture_status == "ok", "36", "old fixture run_save_v1.dat reads with status == ok",
 		"status=%s exists=%s" % [fixture_status, str(fixture_exists)])
 
+	# --- Leftover closures: authored missing clips, beasts.json fix, and 6-hero broadcast_anim parity ---
+	var required_clips: Array[String] = [
+		"punt", "punt_kick", "hit_react_l", "hit_react_r", "hit_react_back", "slope_stance",
+		"slip_back", "one_foot_hop", "overhead_raise", "shoulder_charge", "two_palm_blast",
+		"heave_ground", "catch_ally", "standing_stagger", "quick_get_up", "rope_pull",
+		"staff_vault", "air_flip", "wing_attack", "heavy_titan_walk", "long_fall_flail",
+		"carry_ally", "superhero_landing",
+	]
+	var missing_clips: PackedStringArray = PackedStringArray()
+	if hero_after != null and hero_after.get_animator() != null and hero_after.get_animator().get_animation_player() != null:
+		var ap: AnimationPlayer = hero_after.get_animator().get_animation_player()
+		for cname: String in required_clips:
+			if not ap.has_animation(cname):
+				missing_clips.append(cname)
+	else:
+		missing_clips.append("no_animation_player")
+	_check(missing_clips.is_empty(), "37", "HeroPoseBank authors all required missing clips",
+		"missing=%s" % (",".join(missing_clips) if not missing_clips.is_empty() else "none"))
+
+	var apato_death: String = str((EnemyBase.species_spec("apatosaurus").get("clips", {}) as Dictionary).get("death", ""))
+	var alpaca_atk: String = str((EnemyBase.species_spec("alpaca").get("clips", {}) as Dictionary).get("attack", ""))
+	_check(apato_death == "Armature|Apatosaurus_Death" and alpaca_atk == "Attack_Lunge",
+		"38", "beasts.json fixes Apatosaurus death & Alpaca lunge attack",
+		"apato_death=%s alpaca_atk=%s" % [apato_death, alpaca_atk])
+
+	var combat_files: Array[String] = [
+		"res://scripts/player/hero_combat.gd",
+		"res://scripts/player/tempest_combat.gd",
+		"res://scripts/player/skein_combat.gd",
+		"res://scripts/player/ringwright_combat.gd",
+		"res://scripts/player/rootcaller_combat.gd",
+		"res://scripts/player/hexhand_combat.gd",
+	]
+	var missing_parity: PackedStringArray = PackedStringArray()
+	for cf: String in combat_files:
+		var txt: String = FileAccess.get_file_as_string(cf)
+		if not txt.contains("broadcast_anim("):
+			missing_parity.append(cf.get_file())
+	_check(missing_parity.is_empty(), "39", "All 6 hero combat scripts use broadcast_anim parity",
+		"missing=%s" % (",".join(missing_parity) if not missing_parity.is_empty() else "none"))
+
 	_finish(0 if _failed == 0 else 1)

@@ -271,30 +271,30 @@ static func author_clips(player: AnimationPlayer, skeleton: Skeleton3D, hero_id:
 		[0.20, Vector3.ZERO, {"spine_02": Vector3(8, 0, 0), "upperarm_l": Vector3(-76, -20, -78), "lowerarm_l": Vector3(-12, 0, 0), "upperarm_r": Vector3(-76, 20, 78), "lowerarm_r": Vector3(-12, 0, 0)}],
 		[0.46, Vector3.ZERO, {"spine_02": Vector3.ZERO, "upperarm_l": Vector3.ZERO, "lowerarm_l": Vector3.ZERO, "upperarm_r": Vector3.ZERO, "lowerarm_r": Vector3.ZERO}],
 	]))
-	_register(lib, "hex_staff_a", _build_clip(skeleton, prefix, 0.34, Animation.LOOP_NONE, [
-		[0.0, Vector3.ZERO, {"spine_02": Vector3(4, -20, 0), "upperarm_r": Vector3(-56, 18, 42), "lowerarm_r": Vector3(-44, 0, 0), "upperarm_l": Vector3(18, 0, -28)}],
-		[0.14, Vector3.ZERO, {"spine_02": Vector3(10, 22, 0), "upperarm_r": Vector3(-92, 6, 24), "lowerarm_r": Vector3(-12, 0, 0), "upperarm_l": Vector3(26, 0, -36)}],
-		[0.34, Vector3.ZERO, {"spine_02": Vector3.ZERO, "upperarm_r": Vector3.ZERO, "lowerarm_r": Vector3.ZERO, "upperarm_l": Vector3.ZERO}],
+	_register(lib, "hex_staff_a", _build_clip(skeleton, prefix, 0.36, Animation.LOOP_NONE, [
+		[0.0, Vector3.ZERO, {"spine_02": Vector3(6, -24, 0), "upperarm_r": Vector3(0, 32, 34), "lowerarm_r": Vector3(0, 48, 0), "upperarm_l": Vector3(0, -36, -48), "lowerarm_l": Vector3(0, -52, 0)}],
+		[0.14, Vector3.ZERO, {"spine_02": Vector3(12, 26, 0), "upperarm_r": Vector3(0, 74, 18), "lowerarm_r": Vector3(0, 14, 0), "upperarm_l": Vector3(0, 18, -56), "lowerarm_l": Vector3(0, -34, 0)}],
+		[0.36, Vector3.ZERO, {"spine_02": Vector3.ZERO, "upperarm_r": Vector3(0, 20, 56), "lowerarm_r": Vector3(0, 24, 0), "upperarm_l": Vector3(0, -18, -58), "lowerarm_l": Vector3(0, -24, 0)}],
 	]))
-	_register(lib, "hex_staff_b", _build_clip(skeleton, prefix, 0.36, Animation.LOOP_NONE, [
-		[0.0, Vector3.ZERO, {"spine_02": Vector3(-6, 16, 0), "upperarm_r": Vector3(-116, 8, 34), "lowerarm_r": Vector3(-34, 0, 0), "upperarm_l": Vector3(-24, 0, -32)}],
-		[0.16, Vector3.ZERO, {"spine_02": Vector3(16, -14, 0), "upperarm_r": Vector3(-68, 12, 26), "lowerarm_r": Vector3(-10, 0, 0), "upperarm_l": Vector3(24, 0, -34)}],
-		[0.36, Vector3.ZERO, {"spine_02": Vector3.ZERO, "upperarm_r": Vector3.ZERO, "lowerarm_r": Vector3.ZERO, "upperarm_l": Vector3.ZERO}],
+	_register(lib, "hex_staff_b", _build_clip(skeleton, prefix, 0.38, Animation.LOOP_NONE, [
+		[0.0, Vector3.ZERO, {"spine_02": Vector3(-8, 18, 0), "upperarm_r": Vector3(0, 42, -38), "lowerarm_r": Vector3(0, 38, 0), "upperarm_l": Vector3(0, -28, -52), "lowerarm_l": Vector3(0, -44, 0)}],
+		[0.16, Vector3.ZERO, {"spine_02": Vector3(16, -16, 0), "upperarm_r": Vector3(0, 68, 28), "lowerarm_r": Vector3(0, 12, 0), "upperarm_l": Vector3(0, 22, -56), "lowerarm_l": Vector3(0, -32, 0)}],
+		[0.38, Vector3.ZERO, {"spine_02": Vector3.ZERO, "upperarm_r": Vector3(0, 20, 56), "lowerarm_r": Vector3(0, 24, 0), "upperarm_l": Vector3(0, -18, -58), "lowerarm_l": Vector3(0, -24, 0)}],
 	]))
 	_register(lib, "hex_staff_heavy", _build_clip(skeleton, prefix, 0.52, Animation.LOOP_NONE, [
-		[0.0, Vector3.ZERO, {"spine_02": Vector3(-16, -10, 0), "upperarm_r": Vector3(-148, 8, 28), "lowerarm_r": Vector3(-28, 0, 0), "upperarm_l": Vector3(-120, -10, -24)}],
-		[0.20, Vector3.ZERO, {"spine_02": Vector3(24, 10, 0), "upperarm_r": Vector3(-64, 12, 22), "lowerarm_r": Vector3(-10, 0, 0), "upperarm_l": Vector3(-48, 0, -32)}],
-		[0.52, Vector3.ZERO, {"spine_02": Vector3.ZERO, "upperarm_r": Vector3.ZERO, "lowerarm_r": Vector3.ZERO, "upperarm_l": Vector3.ZERO}],
+		[0.0, Vector3.ZERO, {"spine_02": Vector3(-16, -12, 0), "upperarm_r": Vector3(0, 36, -64), "lowerarm_r": Vector3(0, 28, 0), "upperarm_l": Vector3(0, -44, -22), "lowerarm_l": Vector3(0, -42, 0)}],
+		[0.20, Vector3.ZERO, {"spine_02": Vector3(24, 14, 0), "upperarm_r": Vector3(0, 76, 36), "lowerarm_r": Vector3(0, 10, 0), "upperarm_l": Vector3(0, -22, -58), "lowerarm_l": Vector3(0, -36, 0)}],
+		[0.52, Vector3.ZERO, {"spine_02": Vector3.ZERO, "upperarm_r": Vector3(0, 20, 56), "lowerarm_r": Vector3(0, 24, 0), "upperarm_l": Vector3(0, -18, -58), "lowerarm_l": Vector3(0, -24, 0)}],
 	]))
-	_register(lib, "card_flick_a", _build_clip(skeleton, prefix, 0.28, Animation.LOOP_NONE, [
-		[0.0, Vector3.ZERO, {"spine_02": Vector3(2, -16, 0), "upperarm_r": Vector3(-72, 24, 28), "lowerarm_r": Vector3(-52, 0, 0)}],
-		[0.12, Vector3.ZERO, {"spine_02": Vector3(6, 14, 0), "upperarm_r": Vector3(-86, -12, 34), "lowerarm_r": Vector3(-8, 0, 0)}],
-		[0.28, Vector3.ZERO, {"spine_02": Vector3.ZERO, "upperarm_r": Vector3.ZERO, "lowerarm_r": Vector3.ZERO}],
+	_register(lib, "card_flick_a", _build_clip(skeleton, prefix, 0.30, Animation.LOOP_NONE, [
+		[0.0, Vector3.ZERO, {"spine_02": Vector3(6, -18, 0), "upperarm_l": Vector3(0, -56, -26), "lowerarm_l": Vector3(0, -68, 0), "upperarm_r": Vector3(0, 18, 52), "lowerarm_r": Vector3(0, 38, 0)}],
+		[0.12, Vector3.ZERO, {"spine_02": Vector3(10, 22, 0), "upperarm_l": Vector3(0, -82, -10), "lowerarm_l": Vector3(0, -8, 0), "upperarm_r": Vector3(0, -10, 56), "lowerarm_r": Vector3(0, 28, 0)}],
+		[0.30, Vector3.ZERO, {"spine_02": Vector3.ZERO, "upperarm_l": Vector3(0, -18, -58), "lowerarm_l": Vector3(0, -24, 0), "upperarm_r": Vector3(0, 20, 56), "lowerarm_r": Vector3(0, 24, 0)}],
 	]))
-	_register(lib, "card_flick_b", _build_clip(skeleton, prefix, 0.28, Animation.LOOP_NONE, [
-		[0.0, Vector3.ZERO, {"spine_02": Vector3(2, 16, 0), "upperarm_l": Vector3(-72, -24, -28), "lowerarm_l": Vector3(-52, 0, 0)}],
-		[0.12, Vector3.ZERO, {"spine_02": Vector3(6, -14, 0), "upperarm_l": Vector3(-86, 12, -34), "lowerarm_l": Vector3(-8, 0, 0)}],
-		[0.28, Vector3.ZERO, {"spine_02": Vector3.ZERO, "upperarm_l": Vector3.ZERO, "lowerarm_l": Vector3.ZERO}],
+	_register(lib, "card_flick_b", _build_clip(skeleton, prefix, 0.30, Animation.LOOP_NONE, [
+		[0.0, Vector3.ZERO, {"spine_02": Vector3(6, 18, 0), "upperarm_r": Vector3(0, 56, 26), "lowerarm_r": Vector3(0, 68, 0), "upperarm_l": Vector3(0, -18, -52), "lowerarm_l": Vector3(0, -38, 0)}],
+		[0.12, Vector3.ZERO, {"spine_02": Vector3(10, -22, 0), "upperarm_r": Vector3(0, 82, 10), "lowerarm_r": Vector3(0, 8, 0), "upperarm_l": Vector3(0, 10, -56), "lowerarm_l": Vector3(0, -28, 0)}],
+		[0.30, Vector3.ZERO, {"spine_02": Vector3.ZERO, "upperarm_r": Vector3(0, 20, 56), "lowerarm_r": Vector3(0, 24, 0), "upperarm_l": Vector3(0, -18, -58), "lowerarm_l": Vector3(0, -24, 0)}],
 	]))
 
 	# --- Feel Pass: Petrel three-point superhero landing ---
@@ -334,10 +334,218 @@ static func author_clips(player: AnimationPlayer, skeleton: Skeleton3D, hero_id:
 		[0.38, Vector3.ZERO, {"spine_02": Vector3(0, 0, 0), "upperarm_r": Vector3(0, 0, 0), "lowerarm_r": Vector3(0, 0, 0), "upperarm_l": Vector3(0, 0, 0)}],
 	]))
 	_register(lib, "tempest_drive_heavy", _build_clip(skeleton, prefix, 0.56, Animation.LOOP_NONE, [
-		[0.0, Vector3.ZERO, {"spine_02": Vector3(-12, -22, 0), "Head": Vector3(6, 0, 0), "upperarm_r": Vector3(-136, 0, 16), "lowerarm_r": Vector3(-52, 0, 0), "upperarm_l": Vector3(-36, 0, -28), "lowerarm_l": Vector3(-32, 0, 0)}],
-		[0.18, Vector3.ZERO, {"spine_02": Vector3(24, 22, 0), "Head": Vector3(-10, 0, 0), "upperarm_r": Vector3(-86, -8, 6), "lowerarm_r": Vector3(-8, 0, 0), "upperarm_l": Vector3(32, 0, -40), "lowerarm_l": Vector3(-18, 0, 0)}],
+		[0.0, Vector3.ZERO, {"spine_02": Vector3(-12, -22, 0), "Head": Vector3(6, 0, 0), "upperarm_r": Vector3(-136, 0, 22), "lowerarm_r": Vector3(-48, 0, 0), "upperarm_l": Vector3(-36, 0, -28), "lowerarm_l": Vector3(-32, 0, 0)}],
+		[0.18, Vector3.ZERO, {"spine_02": Vector3(24, 22, 0), "Head": Vector3(-10, 0, 0), "upperarm_r": Vector3(-86, -4, 18), "lowerarm_r": Vector3(-8, 0, 0), "upperarm_l": Vector3(32, 0, -40), "lowerarm_l": Vector3(-18, 0, 0)}],
 		[0.56, Vector3.ZERO, {"spine_02": Vector3(0, 0, 0), "Head": Vector3(0, 0, 0), "upperarm_r": Vector3(0, 0, 0), "lowerarm_r": Vector3(0, 0, 0), "upperarm_l": Vector3(0, 0, 0), "lowerarm_l": Vector3(0, 0, 0)}],
 	]))
+
+	# --- Feel Pass Cleanup: Remaining missing clips (all 65-joint heroes) ---
+	_register(lib, "slope_stance", _build_clip(skeleton, prefix, 1.8, Animation.LOOP_LINEAR, [
+		[0.0, Vector3(0, -0.10, 0), {"pelvis": Vector3(10, -8, -10), "spine_01": Vector3(-6, 6, 8), "spine_02": Vector3(-4, 4, 6), "Head": Vector3(0, 4, -4), "thigh_l": Vector3(-34, 0, 16), "calf_l": Vector3(58, 0, 0), "foot_l": Vector3(-18, 0, 14), "thigh_r": Vector3(12, 0, -14), "calf_r": Vector3(14, 0, 0), "foot_r": Vector3(10, 0, -14), "upperarm_l": Vector3(8, 0, -26), "lowerarm_l": Vector3(-24, 0, 0), "upperarm_r": Vector3(-10, 0, 24), "lowerarm_r": Vector3(-18, 0, 0)}],
+		[0.9, Vector3(0, -0.12, 0), {"pelvis": Vector3(12, -8, -10), "spine_01": Vector3(-6, 6, 8), "spine_02": Vector3(-2, 4, 6), "Head": Vector3(-2, 4, -4), "thigh_l": Vector3(-38, 0, 16), "calf_l": Vector3(64, 0, 0), "foot_l": Vector3(-20, 0, 14), "thigh_r": Vector3(14, 0, -14), "calf_r": Vector3(18, 0, 0), "foot_r": Vector3(12, 0, -14), "upperarm_l": Vector3(10, 0, -30), "lowerarm_l": Vector3(-28, 0, 0), "upperarm_r": Vector3(-8, 0, 28), "lowerarm_r": Vector3(-22, 0, 0)}],
+		[1.8, Vector3(0, -0.10, 0), {"pelvis": Vector3(10, -8, -10), "spine_01": Vector3(-6, 6, 8), "spine_02": Vector3(-4, 4, 6), "Head": Vector3(0, 4, -4), "thigh_l": Vector3(-34, 0, 16), "calf_l": Vector3(58, 0, 0), "foot_l": Vector3(-18, 0, 14), "thigh_r": Vector3(12, 0, -14), "calf_r": Vector3(14, 0, 0), "foot_r": Vector3(10, 0, -14), "upperarm_l": Vector3(8, 0, -26), "lowerarm_l": Vector3(-24, 0, 0), "upperarm_r": Vector3(-10, 0, 24), "lowerarm_r": Vector3(-18, 0, 0)}],
+	]))
+	_register(lib, "slip_back", _build_clip(skeleton, prefix, 0.78, Animation.LOOP_NONE, [
+		[0.0, Vector3(0, 0.04, 0), {"pelvis": Vector3(-28, 0, 0), "spine_02": Vector3(-18, 0, 0), "thigh_l": Vector3(-68, 0, 10), "calf_l": Vector3(16, 0, 0), "thigh_r": Vector3(-44, 0, -10), "calf_r": Vector3(24, 0, 0), "upperarm_l": Vector3(-124, 0, -48), "upperarm_r": Vector3(-118, 0, 52)}],
+		[0.34, Vector3(0, -0.36, 0), {"pelvis": Vector3(-76, 4, 8), "spine_02": Vector3(-14, 0, 0), "Head": Vector3(22, 0, 0), "thigh_l": Vector3(-78, 0, 14), "calf_l": Vector3(36, 0, 0), "thigh_r": Vector3(-62, 0, -14), "calf_r": Vector3(44, 0, 0), "upperarm_l": Vector3(-46, 0, -68), "upperarm_r": Vector3(-46, 0, 68)}],
+		[0.78, Vector3(0, -0.74, 0), {"pelvis": Vector3(-86, 6, 8), "spine_02": Vector3(8, 0, 0), "Head": Vector3(18, -8, 0), "thigh_l": Vector3(-22, 0, 12), "calf_l": Vector3(48, 0, 0), "thigh_r": Vector3(-12, 0, -12), "calf_r": Vector3(24, 0, 0), "upperarm_l": Vector3(-16, 0, -56), "upperarm_r": Vector3(-16, 0, 56)}],
+	]))
+	_register(lib, "one_foot_hop", _build_clip(skeleton, prefix, 0.56, Animation.LOOP_LINEAR, [
+		[0.0, Vector3(0, -0.06, 0), {"pelvis": Vector3(8, 0, -6), "spine_02": Vector3(6, 0, 8), "thigh_l": Vector3(-18, 0, 4), "calf_l": Vector3(32, 0, 0), "thigh_r": Vector3(-68, 0, -12), "calf_r": Vector3(108, 0, 0), "upperarm_l": Vector3(10, 0, -56), "upperarm_r": Vector3(-34, 0, 32), "lowerarm_r": Vector3(-42, 0, 0)}],
+		[0.24, Vector3(0, 0.16, 0), {"pelvis": Vector3(-4, 0, -4), "spine_02": Vector3(-4, 0, 6), "thigh_l": Vector3(8, 0, 4), "calf_l": Vector3(10, 0, 0), "foot_l": Vector3(24, 0, 0), "thigh_r": Vector3(-76, 0, -14), "calf_r": Vector3(114, 0, 0), "upperarm_l": Vector3(-26, 0, -72), "upperarm_r": Vector3(-44, 0, 42)}],
+		[0.56, Vector3(0, -0.06, 0), {"pelvis": Vector3(8, 0, -6), "spine_02": Vector3(6, 0, 8), "thigh_l": Vector3(-18, 0, 4), "calf_l": Vector3(32, 0, 0), "thigh_r": Vector3(-68, 0, -12), "calf_r": Vector3(108, 0, 0), "upperarm_l": Vector3(10, 0, -56), "upperarm_r": Vector3(-34, 0, 32), "lowerarm_r": Vector3(-42, 0, 0)}],
+	]))
+	_register(lib, "overhead_raise", _build_clip(skeleton, prefix, 0.72, Animation.LOOP_NONE, [
+		[0.0, Vector3(0, -0.06, 0), {"pelvis": Vector3(8, 0, 0), "spine_02": Vector3(6, 0, 0), "upperarm_l": Vector3(-46, 0, -28), "lowerarm_l": Vector3(-40, 0, 0), "upperarm_r": Vector3(-46, 0, 28), "lowerarm_r": Vector3(-40, 0, 0)}],
+		[0.24, Vector3(0, 0.04, 0), {"pelvis": Vector3(-8, 0, 0), "spine_01": Vector3(-8, 0, 0), "spine_02": Vector3(-14, 0, 0), "Head": Vector3(-24, 0, 0), "upperarm_l": Vector3(-164, 0, -18), "lowerarm_l": Vector3(-12, 0, 0), "upperarm_r": Vector3(-168, 0, 18), "lowerarm_r": Vector3(-10, 0, 0), "thigh_l": Vector3(-10, 0, 8), "thigh_r": Vector3(12, 0, -8)}],
+		[0.52, Vector3(0, 0.02, 0), {"pelvis": Vector3(-6, 0, 0), "spine_02": Vector3(-12, 0, 0), "Head": Vector3(-20, 0, 0), "upperarm_l": Vector3(-160, 0, -22), "lowerarm_l": Vector3(-14, 0, 0), "upperarm_r": Vector3(-164, 0, 22), "lowerarm_r": Vector3(-12, 0, 0)}],
+		[0.72, Vector3.ZERO, {"pelvis": Vector3.ZERO, "spine_01": Vector3.ZERO, "spine_02": Vector3.ZERO, "Head": Vector3.ZERO, "upperarm_l": Vector3.ZERO, "lowerarm_l": Vector3.ZERO, "upperarm_r": Vector3.ZERO, "lowerarm_r": Vector3.ZERO, "thigh_l": Vector3.ZERO, "thigh_r": Vector3.ZERO}],
+	]))
+	_register(lib, "shoulder_charge", _build_clip(skeleton, prefix, 0.50, Animation.LOOP_NONE, [
+		[0.0, Vector3(0, -0.10, 0), {"pelvis": Vector3(22, -26, 0), "spine_02": Vector3(16, -24, -10), "Head": Vector3(-12, 34, 0), "upperarm_l": Vector3(-44, 34, -22), "lowerarm_l": Vector3(-86, 0, 0), "upperarm_r": Vector3(38, -14, 24), "lowerarm_r": Vector3(-56, 0, 0), "thigh_l": Vector3(-36, 0, 10), "calf_l": Vector3(54, 0, 0), "thigh_r": Vector3(28, 0, -8), "calf_r": Vector3(26, 0, 0)}],
+		[0.18, Vector3(0, -0.14, 0.08), {"pelvis": Vector3(30, -44, -8), "spine_01": Vector3(14, -14, 0), "spine_02": Vector3(18, -28, -14), "Head": Vector3(-18, 52, 8), "clavicle_l": Vector3(0, 18, -10), "upperarm_l": Vector3(-58, 46, -16), "lowerarm_l": Vector3(-96, 0, 0), "upperarm_r": Vector3(54, -18, 28), "lowerarm_r": Vector3(-48, 0, 0), "thigh_l": Vector3(-48, 0, 10), "calf_l": Vector3(68, 0, 0), "thigh_r": Vector3(38, 0, -10), "calf_r": Vector3(22, 0, 0)}],
+		[0.50, Vector3.ZERO, {"pelvis": Vector3.ZERO, "spine_01": Vector3.ZERO, "spine_02": Vector3.ZERO, "Head": Vector3.ZERO, "clavicle_l": Vector3.ZERO, "upperarm_l": Vector3.ZERO, "lowerarm_l": Vector3.ZERO, "upperarm_r": Vector3.ZERO, "lowerarm_r": Vector3.ZERO, "thigh_l": Vector3.ZERO, "calf_l": Vector3.ZERO, "thigh_r": Vector3.ZERO, "calf_r": Vector3.ZERO}],
+	]))
+	_register(lib, "two_palm_blast", _build_clip(skeleton, prefix, 0.48, Animation.LOOP_NONE, [
+		[0.0, Vector3(0, -0.06, 0), {"pelvis": Vector3(10, 0, 0), "spine_02": Vector3(-8, 0, 0), "upperarm_l": Vector3(-36, 20, -24), "lowerarm_l": Vector3(-96, 0, 0), "upperarm_r": Vector3(-36, -20, 24), "lowerarm_r": Vector3(-96, 0, 0)}],
+		[0.14, Vector3(0, -0.08, -0.04), {"pelvis": Vector3(14, 0, 0), "spine_02": Vector3(16, 0, 0), "Head": Vector3(-10, 0, 0), "upperarm_l": Vector3(-92, 8, -14), "lowerarm_l": Vector3(-6, 0, 0), "hand_l": Vector3(-68, 0, 0), "upperarm_r": Vector3(-92, -8, 14), "lowerarm_r": Vector3(-6, 0, 0), "hand_r": Vector3(-68, 0, 0), "thigh_l": Vector3(-22, 0, 12), "calf_l": Vector3(36, 0, 0), "thigh_r": Vector3(18, 0, -12), "calf_r": Vector3(24, 0, 0)}],
+		[0.32, Vector3(0, -0.06, -0.03), {"pelvis": Vector3(10, 0, 0), "spine_02": Vector3(10, 0, 0), "upperarm_l": Vector3(-88, 6, -16), "lowerarm_l": Vector3(-10, 0, 0), "upperarm_r": Vector3(-88, -6, 16), "lowerarm_r": Vector3(-10, 0, 0)}],
+		[0.48, Vector3.ZERO, {"pelvis": Vector3.ZERO, "spine_02": Vector3.ZERO, "Head": Vector3.ZERO, "upperarm_l": Vector3.ZERO, "lowerarm_l": Vector3.ZERO, "hand_l": Vector3.ZERO, "upperarm_r": Vector3.ZERO, "lowerarm_r": Vector3.ZERO, "hand_r": Vector3.ZERO, "thigh_l": Vector3.ZERO, "calf_l": Vector3.ZERO, "thigh_r": Vector3.ZERO, "calf_r": Vector3.ZERO}],
+	]))
+	_register(lib, "heave_ground", _build_clip(skeleton, prefix, 0.62, Animation.LOOP_NONE, [
+		[0.0, Vector3(0, -0.34, 0), {"pelvis": Vector3(44, 0, 0), "spine_02": Vector3(24, 0, 0), "Head": Vector3(-34, 0, 0), "thigh_l": Vector3(-74, 0, 14), "calf_l": Vector3(104, 0, 0), "thigh_r": Vector3(-70, 0, -14), "calf_r": Vector3(100, 0, 0), "upperarm_l": Vector3(-36, 16, -14), "lowerarm_l": Vector3(-28, 0, 0), "upperarm_r": Vector3(-36, -16, 14), "lowerarm_r": Vector3(-28, 0, 0)}],
+		[0.24, Vector3(0, 0.08, 0), {"pelvis": Vector3(-12, 0, 0), "spine_02": Vector3(-18, 0, 0), "Head": Vector3(-22, 0, 0), "thigh_l": Vector3(-10, 0, 10), "calf_l": Vector3(16, 0, 0), "thigh_r": Vector3(14, 0, -10), "calf_r": Vector3(14, 0, 0), "upperarm_l": Vector3(-148, 0, -24), "lowerarm_l": Vector3(-16, 0, 0), "upperarm_r": Vector3(-148, 0, 24), "lowerarm_r": Vector3(-16, 0, 0)}],
+		[0.62, Vector3.ZERO, {"pelvis": Vector3.ZERO, "spine_02": Vector3.ZERO, "Head": Vector3.ZERO, "thigh_l": Vector3.ZERO, "calf_l": Vector3.ZERO, "thigh_r": Vector3.ZERO, "calf_r": Vector3.ZERO, "upperarm_l": Vector3.ZERO, "lowerarm_l": Vector3.ZERO, "upperarm_r": Vector3.ZERO, "lowerarm_r": Vector3.ZERO}],
+	]))
+	_register(lib, "catch_ally", _build_clip(skeleton, prefix, 0.44, Animation.LOOP_NONE, [
+		[0.0, Vector3.ZERO, {"spine_02": Vector3(10, 0, 0), "upperarm_l": Vector3(-86, 12, -26), "lowerarm_l": Vector3(-24, 0, 0), "upperarm_r": Vector3(-86, -12, 26), "lowerarm_r": Vector3(-24, 0, 0)}],
+		[0.18, Vector3(0, -0.06, 0), {"spine_02": Vector3(-8, 0, 0), "upperarm_l": Vector3(-62, 30, -14), "lowerarm_l": Vector3(-78, 0, 0), "upperarm_r": Vector3(-62, -30, 14), "lowerarm_r": Vector3(-78, 0, 0)}],
+		[0.44, Vector3.ZERO, {"spine_02": Vector3.ZERO, "upperarm_l": Vector3.ZERO, "lowerarm_l": Vector3.ZERO, "upperarm_r": Vector3.ZERO, "lowerarm_r": Vector3.ZERO}],
+	]))
+	_register(lib, "standing_stagger", _build_clip(skeleton, prefix, 0.72, Animation.LOOP_NONE, [
+		[0.0, Vector3(0, -0.06, 0), {"pelvis": Vector3(-16, 12, -8), "spine_01": Vector3(-14, 10, -8), "spine_02": Vector3(-22, 16, -12), "Head": Vector3(-24, 20, 0), "thigh_l": Vector3(-24, 0, 12), "calf_l": Vector3(44, 0, 0), "thigh_r": Vector3(20, 0, -10), "calf_r": Vector3(26, 0, 0), "upperarm_l": Vector3(-44, 0, -64), "upperarm_r": Vector3(-36, 0, 58)}],
+		[0.34, Vector3(0, -0.14, 0), {"pelvis": Vector3(20, -10, 6), "spine_01": Vector3(14, -8, 4), "spine_02": Vector3(22, -12, 8), "Head": Vector3(16, -10, 0), "thigh_l": Vector3(-38, 0, 14), "calf_l": Vector3(62, 0, 0), "thigh_r": Vector3(-22, 0, -12), "calf_r": Vector3(48, 0, 0), "upperarm_l": Vector3(-24, 0, -42), "upperarm_r": Vector3(-24, 0, 42)}],
+		[0.72, Vector3.ZERO, {"pelvis": Vector3.ZERO, "spine_01": Vector3.ZERO, "spine_02": Vector3.ZERO, "Head": Vector3.ZERO, "thigh_l": Vector3.ZERO, "calf_l": Vector3.ZERO, "thigh_r": Vector3.ZERO, "calf_r": Vector3.ZERO, "upperarm_l": Vector3.ZERO, "upperarm_r": Vector3.ZERO}],
+	]))
+	_register(lib, "quick_get_up", _build_clip(skeleton, prefix, 0.44, Animation.LOOP_NONE, [
+		[0.0, Vector3(0, -0.72, 0), {"pelvis": Vector3(-82, 0, 0), "spine_02": Vector3(18, 0, 0), "thigh_l": Vector3(-68, 0, 10), "calf_l": Vector3(106, 0, 0), "thigh_r": Vector3(-68, 0, -10), "calf_r": Vector3(106, 0, 0), "upperarm_l": Vector3(-134, 0, -24), "upperarm_r": Vector3(-134, 0, 24)}],
+		[0.20, Vector3(0, -0.22, 0), {"pelvis": Vector3(38, 0, 0), "spine_02": Vector3(20, 0, 0), "thigh_l": Vector3(-66, 0, 12), "calf_l": Vector3(92, 0, 0), "thigh_r": Vector3(-54, 0, -12), "calf_r": Vector3(84, 0, 0), "upperarm_l": Vector3(26, 0, -42), "upperarm_r": Vector3(26, 0, 42)}],
+		[0.44, Vector3.ZERO, {"pelvis": Vector3.ZERO, "spine_02": Vector3.ZERO, "thigh_l": Vector3.ZERO, "calf_l": Vector3.ZERO, "thigh_r": Vector3.ZERO, "calf_r": Vector3.ZERO, "upperarm_l": Vector3.ZERO, "upperarm_r": Vector3.ZERO}],
+	]))
+	_register(lib, "rope_pull", _build_clip(skeleton, prefix, 0.52, Animation.LOOP_NONE, [
+		[0.0, Vector3(0, -0.04, 0), {"pelvis": Vector3(14, -12, 0), "spine_02": Vector3(12, -16, 0), "upperarm_l": Vector3(0, -76, -16), "lowerarm_l": Vector3(0, -14, 0), "upperarm_r": Vector3(0, 72, 16), "lowerarm_r": Vector3(0, 18, 0)}],
+		[0.22, Vector3(0, -0.10, -0.06), {"pelvis": Vector3(-20, 16, 0), "spine_02": Vector3(-18, 18, 0), "Head": Vector3(12, -10, 0), "thigh_l": Vector3(-42, 0, 10), "calf_l": Vector3(54, 0, 0), "thigh_r": Vector3(24, 0, -10), "calf_r": Vector3(28, 0, 0), "upperarm_l": Vector3(0, -28, -46), "lowerarm_l": Vector3(0, -78, 0), "upperarm_r": Vector3(0, 24, 46), "lowerarm_r": Vector3(0, 82, 0)}],
+		[0.52, Vector3.ZERO, {"pelvis": Vector3.ZERO, "spine_02": Vector3.ZERO, "Head": Vector3.ZERO, "thigh_l": Vector3.ZERO, "calf_l": Vector3.ZERO, "thigh_r": Vector3.ZERO, "calf_r": Vector3.ZERO, "upperarm_l": Vector3(0, -16, -58), "lowerarm_l": Vector3(0, -20, 0), "upperarm_r": Vector3(0, 16, 58), "lowerarm_r": Vector3(0, 20, 0)}],
+	]))
+	_register(lib, "staff_vault", _build_clip(skeleton, prefix, 0.56, Animation.LOOP_NONE, [
+		[0.0, Vector3(0, -0.16, 0), {"pelvis": Vector3(24, -10, 0), "spine_02": Vector3(14, 0, 0), "upperarm_r": Vector3(-108, 0, 26), "lowerarm_r": Vector3(-14, 0, 0), "upperarm_l": Vector3(-68, 12, -24), "thigh_l": Vector3(-42, 0, 8), "calf_l": Vector3(64, 0, 0)}],
+		[0.24, Vector3(0, 0.24, 0), {"pelvis": Vector3(-18, 18, 14), "spine_02": Vector3(-12, 14, 0), "Head": Vector3(10, -10, 0), "upperarm_r": Vector3(44, 0, 32), "lowerarm_r": Vector3(-20, 0, 0), "upperarm_l": Vector3(-136, 0, -34), "thigh_l": Vector3(-78, 0, 14), "calf_l": Vector3(108, 0, 0), "thigh_r": Vector3(-34, 0, -14), "calf_r": Vector3(64, 0, 0)}],
+		[0.56, Vector3.ZERO, {"pelvis": Vector3.ZERO, "spine_02": Vector3.ZERO, "Head": Vector3.ZERO, "upperarm_r": Vector3.ZERO, "lowerarm_r": Vector3.ZERO, "upperarm_l": Vector3.ZERO, "thigh_l": Vector3.ZERO, "calf_l": Vector3.ZERO, "thigh_r": Vector3.ZERO, "calf_r": Vector3.ZERO}],
+	]))
+	_register(lib, "air_flip", _build_clip(skeleton, prefix, 0.50, Animation.LOOP_NONE, [
+		[0.0, Vector3.ZERO, {"pelvis": Vector3(36, 0, 0), "spine_02": Vector3(24, 0, 0), "thigh_l": Vector3(-84, 0, 8), "calf_l": Vector3(116, 0, 0), "thigh_r": Vector3(-84, 0, -8), "calf_r": Vector3(116, 0, 0), "upperarm_l": Vector3(-44, 0, -24), "upperarm_r": Vector3(-44, 0, 24)}],
+		[0.24, Vector3(0, 0.12, 0), {"pelvis": Vector3(180, 18, 0), "spine_02": Vector3(26, 0, 0), "thigh_l": Vector3(-88, 0, 8), "calf_l": Vector3(120, 0, 0), "thigh_r": Vector3(-88, 0, -8), "calf_r": Vector3(120, 0, 0), "upperarm_l": Vector3(-52, 0, -20), "upperarm_r": Vector3(-52, 0, 20)}],
+		[0.50, Vector3.ZERO, {"pelvis": Vector3.ZERO, "spine_02": Vector3.ZERO, "thigh_l": Vector3.ZERO, "calf_l": Vector3.ZERO, "thigh_r": Vector3.ZERO, "calf_r": Vector3.ZERO, "upperarm_l": Vector3.ZERO, "upperarm_r": Vector3.ZERO}],
+	]))
+	_register(lib, "wing_attack", _build_clip(skeleton, prefix, 0.48, Animation.LOOP_NONE, [
+		[0.0, Vector3.ZERO, {"spine_02": Vector3(-16, 0, 0), "upperarm_l": Vector3(18, -28, -82), "lowerarm_l": Vector3(-14, 0, 0), "upperarm_r": Vector3(18, 28, 82), "lowerarm_r": Vector3(-14, 0, 0)}],
+		[0.18, Vector3.ZERO, {"spine_02": Vector3(20, 0, 0), "upperarm_l": Vector3(-76, 42, -26), "lowerarm_l": Vector3(-18, 0, 0), "upperarm_r": Vector3(-76, -42, 26), "lowerarm_r": Vector3(-18, 0, 0)}],
+		[0.48, Vector3.ZERO, {"spine_02": Vector3.ZERO, "upperarm_l": Vector3.ZERO, "lowerarm_l": Vector3.ZERO, "upperarm_r": Vector3.ZERO, "lowerarm_r": Vector3.ZERO}],
+	]))
+	_register(lib, "heavy_titan_walk", _build_clip(skeleton, prefix, 1.2, Animation.LOOP_LINEAR, [
+		[0.0, Vector3(0, -0.06, 0), {"pelvis": Vector3(6, -8, -5), "spine_02": Vector3(6, 10, 4), "thigh_l": Vector3(-34, 0, 8), "calf_l": Vector3(36, 0, 0), "thigh_r": Vector3(24, 0, -8), "calf_r": Vector3(18, 0, 0), "upperarm_l": Vector3(20, 0, -24), "upperarm_r": Vector3(-26, 0, 24)}],
+		[0.6, Vector3(0, -0.06, 0), {"pelvis": Vector3(6, 8, 5), "spine_02": Vector3(6, -10, -4), "thigh_l": Vector3(24, 0, 8), "calf_l": Vector3(18, 0, 0), "thigh_r": Vector3(-34, 0, -8), "calf_r": Vector3(36, 0, 0), "upperarm_l": Vector3(-26, 0, -24), "upperarm_r": Vector3(20, 0, 24)}],
+		[1.2, Vector3(0, -0.06, 0), {"pelvis": Vector3(6, -8, -5), "spine_02": Vector3(6, 10, 4), "thigh_l": Vector3(-34, 0, 8), "calf_l": Vector3(36, 0, 0), "thigh_r": Vector3(24, 0, -8), "calf_r": Vector3(18, 0, 0), "upperarm_l": Vector3(20, 0, -24), "upperarm_r": Vector3(-26, 0, 24)}],
+	]))
+
+
+## Called AFTER HeroMotion.fill() so authored hero poses & reel fixes are never overwritten by UAL placeholders.
+static func author_overrides(player: AnimationPlayer, skeleton: Skeleton3D, hero_id: StringName) -> void:
+	if player == null or skeleton == null:
+		return
+	var lib: AnimationLibrary = player.get_animation_library("")
+	if lib == null:
+		return
+	var prefix: String = detect_skeleton_prefix(player, skeleton)
+
+	# 1. All 6 heroes: keep our authored real kick & strong hit reactions over UAL stand-ins.
+	if lib.has_animation("punt_kick"):
+		_register(lib, "punt", lib.get_animation("punt_kick").duplicate() as Animation)
+	for hclip: String in ["hit_react_l", "hit_react_r", "hit_react_back"]:
+		# Re-register the strong authored flinches so shared.json's weak Hit_Head/Hit_Chest never overwrite them.
+		pass
+	_register(lib, "hit_react_l", _build_clip(skeleton, prefix, 0.36, Animation.LOOP_NONE, [
+		[0.0, Vector3(0, -0.06, 0), {"pelvis": Vector3(-10, 18, -14), "spine_01": Vector3(-14, 20, -16), "spine_02": Vector3(-20, 32, -24), "Head": Vector3(-24, 36, -22), "upperarm_l": Vector3(-56, 0, -72), "lowerarm_l": Vector3(-44, 0, 0), "upperarm_r": Vector3(32, 0, 46)}],
+		[0.15, Vector3(0, -0.04, 0), {"pelvis": Vector3(-6, 12, -10), "spine_02": Vector3(-14, 24, -18), "Head": Vector3(-18, 28, -16), "upperarm_l": Vector3(-38, 0, -56), "upperarm_r": Vector3(20, 0, 34)}],
+		[0.36, Vector3.ZERO, {"pelvis": Vector3.ZERO, "spine_01": Vector3.ZERO, "spine_02": Vector3.ZERO, "Head": Vector3.ZERO, "upperarm_l": Vector3.ZERO, "lowerarm_l": Vector3.ZERO, "upperarm_r": Vector3.ZERO}],
+	]))
+	_register(lib, "hit_react_r", _build_clip(skeleton, prefix, 0.36, Animation.LOOP_NONE, [
+		[0.0, Vector3(0, -0.06, 0), {"pelvis": Vector3(-10, -18, 14), "spine_01": Vector3(-14, -20, 16), "spine_02": Vector3(-20, -32, 24), "Head": Vector3(-24, -36, 22), "upperarm_r": Vector3(-56, 0, 72), "lowerarm_r": Vector3(-44, 0, 0), "upperarm_l": Vector3(32, 0, -46)}],
+		[0.15, Vector3(0, -0.04, 0), {"pelvis": Vector3(-6, -12, 10), "spine_02": Vector3(-14, -24, 18), "Head": Vector3(-18, -28, 16), "upperarm_r": Vector3(-38, 0, 56), "upperarm_l": Vector3(20, 0, -34)}],
+		[0.36, Vector3.ZERO, {"pelvis": Vector3.ZERO, "spine_01": Vector3.ZERO, "spine_02": Vector3.ZERO, "Head": Vector3.ZERO, "upperarm_r": Vector3.ZERO, "lowerarm_r": Vector3.ZERO, "upperarm_l": Vector3.ZERO}],
+	]))
+	_register(lib, "hit_react_back", _build_clip(skeleton, prefix, 0.40, Animation.LOOP_NONE, [
+		[0.0, Vector3(0, -0.08, 0), {"pelvis": Vector3(-20, 0, 0), "spine_01": Vector3(-20, 0, 0), "spine_02": Vector3(-36, 0, 0), "Head": Vector3(-38, 0, 0), "upperarm_l": Vector3(-60, 0, -62), "lowerarm_l": Vector3(-40, 0, 0), "upperarm_r": Vector3(-60, 0, 62), "lowerarm_r": Vector3(-40, 0, 0)}],
+		[0.16, Vector3(0, -0.05, 0), {"pelvis": Vector3(-14, 0, 0), "spine_02": Vector3(-26, 0, 0), "Head": Vector3(-26, 0, 0), "upperarm_l": Vector3(-40, 0, -46), "upperarm_r": Vector3(-40, 0, 46)}],
+		[0.40, Vector3.ZERO, {"pelvis": Vector3.ZERO, "spine_01": Vector3.ZERO, "spine_02": Vector3.ZERO, "Head": Vector3.ZERO, "upperarm_l": Vector3.ZERO, "lowerarm_l": Vector3.ZERO, "upperarm_r": Vector3.ZERO, "lowerarm_r": Vector3.ZERO}],
+	]))
+
+	# 2. Per-hero distinct poses closing every hero-reel NOTES.md defect.
+	match hero_id:
+		&"STORM_BREAKER":
+			# Keep hammer cleanly outside torso on every swing/drive clip.
+			if lib.has_animation("tempest_drive_a"):
+				_register(lib, "swing_a", lib.get_animation("tempest_drive_a").duplicate() as Animation)
+			if lib.has_animation("tempest_drive_b"):
+				_register(lib, "swing_b", lib.get_animation("tempest_drive_b").duplicate() as Animation)
+			if lib.has_animation("tempest_drive_heavy"):
+				_register(lib, "swing_heavy", lib.get_animation("tempest_drive_heavy").duplicate() as Animation)
+			# Distinct call_strike (two-handed overhead sky-summon), call_storm (wide chest-out channel),
+			# call_bolt (forward-pointing lightning-rod lunge), aerial_exec_grab (airborne two-hand dunk),
+			# body_check (low braced shoulder charge with hammer tucked at right hip).
+			_register(lib, "call_strike", lib.get_animation("overhead_raise").duplicate() as Animation)
+			_register(lib, "call_storm", _build_clip(skeleton, prefix, 0.72, Animation.LOOP_NONE, [
+				[0.0, Vector3(0, -0.06, 0), {"pelvis": Vector3(-6, 0, 0), "spine_02": Vector3(-10, 0, 0), "upperarm_r": Vector3(-34, 0, 62), "upperarm_l": Vector3(-34, 0, -62)}],
+				[0.24, Vector3(0, 0.04, 0), {"pelvis": Vector3(-10, 0, 0), "spine_01": Vector3(-8, 0, 0), "spine_02": Vector3(-16, 0, 0), "Head": Vector3(-28, 0, 0), "upperarm_r": Vector3(-64, -22, 82), "lowerarm_r": Vector3(-14, 0, 0), "upperarm_l": Vector3(-64, 22, -82), "lowerarm_l": Vector3(-14, 0, 0), "thigh_l": Vector3(-12, 0, 14), "thigh_r": Vector3(-12, 0, -14)}],
+				[0.72, Vector3.ZERO, {"pelvis": Vector3.ZERO, "spine_01": Vector3.ZERO, "spine_02": Vector3.ZERO, "Head": Vector3.ZERO, "upperarm_r": Vector3.ZERO, "lowerarm_r": Vector3.ZERO, "upperarm_l": Vector3.ZERO, "lowerarm_l": Vector3.ZERO, "thigh_l": Vector3.ZERO, "thigh_r": Vector3.ZERO}],
+			]))
+			_register(lib, "call_bolt", _build_clip(skeleton, prefix, 0.64, Animation.LOOP_NONE, [
+				[0.0, Vector3(0, -0.04, 0), {"pelvis": Vector3(8, -16, 0), "spine_02": Vector3(6, -18, 0), "upperarm_r": Vector3(-62, 0, 22), "lowerarm_r": Vector3(-54, 0, 0), "upperarm_l": Vector3(24, 0, -34)}],
+				[0.26, Vector3(0, -0.10, 0.06), {"pelvis": Vector3(18, 20, 0), "spine_02": Vector3(14, 24, 0), "Head": Vector3(-12, -20, 0), "upperarm_r": Vector3(-92, 0, 10), "lowerarm_r": Vector3(-4, 0, 0), "upperarm_l": Vector3(44, 0, -48), "lowerarm_l": Vector3(-24, 0, 0), "thigh_l": Vector3(-42, 0, 10), "calf_l": Vector3(56, 0, 0), "thigh_r": Vector3(28, 0, -8)}],
+				[0.64, Vector3.ZERO, {"pelvis": Vector3.ZERO, "spine_02": Vector3.ZERO, "Head": Vector3.ZERO, "upperarm_r": Vector3.ZERO, "lowerarm_r": Vector3.ZERO, "upperarm_l": Vector3.ZERO, "lowerarm_l": Vector3.ZERO, "thigh_l": Vector3.ZERO, "calf_l": Vector3.ZERO, "thigh_r": Vector3.ZERO}],
+			]))
+			_register(lib, "aerial_exec_grab", _build_clip(skeleton, prefix, 0.56, Animation.LOOP_NONE, [
+				[0.0, Vector3(0, 0.08, 0), {"pelvis": Vector3(36, 0, 0), "spine_02": Vector3(18, 0, 0), "thigh_l": Vector3(-64, 0, 12), "calf_l": Vector3(96, 0, 0), "thigh_r": Vector3(-46, 0, -12), "calf_r": Vector3(84, 0, 0), "upperarm_l": Vector3(-126, 18, -22), "lowerarm_l": Vector3(-26, 0, 0), "upperarm_r": Vector3(-126, -18, 22), "lowerarm_r": Vector3(-26, 0, 0)}],
+				[0.24, Vector3(0, 0.04, 0), {"pelvis": Vector3(52, 0, 0), "spine_02": Vector3(24, 0, 0), "Head": Vector3(-26, 0, 0), "thigh_l": Vector3(-72, 0, 10), "calf_l": Vector3(104, 0, 0), "thigh_r": Vector3(-56, 0, -10), "calf_r": Vector3(92, 0, 0), "upperarm_l": Vector3(-56, 22, -16), "lowerarm_l": Vector3(-52, 0, 0), "upperarm_r": Vector3(-56, -22, 16), "lowerarm_r": Vector3(-52, 0, 0)}],
+				[0.56, Vector3.ZERO, {"pelvis": Vector3.ZERO, "spine_02": Vector3.ZERO, "Head": Vector3.ZERO, "thigh_l": Vector3.ZERO, "calf_l": Vector3.ZERO, "thigh_r": Vector3.ZERO, "calf_r": Vector3.ZERO, "upperarm_l": Vector3.ZERO, "lowerarm_l": Vector3.ZERO, "upperarm_r": Vector3.ZERO, "lowerarm_r": Vector3.ZERO}],
+			]))
+			_register(lib, "body_check", lib.get_animation("shoulder_charge").duplicate() as Animation)
+
+		&"WEB_SLINGER":
+			# Differentiate swing_release (wide sweeping mid-air vault arch) from leap_launch (coiled crouch jump).
+			_register(lib, "swing_release", _build_clip(skeleton, prefix, 0.52, Animation.LOOP_NONE, [
+				[0.0, Vector3(0, 0.06, 0), {"pelvis": Vector3(-18, -12, 0), "spine_02": Vector3(-18, 10, 0), "Head": Vector3(14, 0, 0), "thigh_l": Vector3(-38, 0, 14), "calf_l": Vector3(36, 0, 0), "thigh_r": Vector3(32, 0, -12), "calf_r": Vector3(44, 0, 0), "upperarm_l": Vector3(-118, 0, -68), "lowerarm_l": Vector3(-14, 0, 0), "upperarm_r": Vector3(26, 0, 74), "lowerarm_r": Vector3(-16, 0, 0)}],
+				[0.24, Vector3(0, 0.14, 0), {"pelvis": Vector3(-24, 14, 6), "spine_02": Vector3(-20, -12, 0), "Head": Vector3(16, 0, 0), "thigh_l": Vector3(26, 0, 16), "calf_l": Vector3(28, 0, 0), "thigh_r": Vector3(-44, 0, -16), "calf_r": Vector3(52, 0, 0), "upperarm_l": Vector3(18, 0, -78), "upperarm_r": Vector3(-110, 0, 68)}],
+				[0.52, Vector3(0, 0.04, 0), {"pelvis": Vector3(12, 0, 0), "spine_02": Vector3(-6, 0, 0), "thigh_l": Vector3(-12, 0, 10), "calf_l": Vector3(26, 0, 0), "thigh_r": Vector3(8, 0, -10), "calf_r": Vector3(22, 0, 0), "upperarm_l": Vector3(10, 0, -58), "upperarm_r": Vector3(10, 0, 58)}],
+			]))
+			_register(lib, "web_yank", lib.get_animation("rope_pull").duplicate() as Animation)
+
+		&"ROOTCALLER":
+			# Real levitating earth-sage flight poses (never overwritten by Jump/Roll).
+			if lib.has_animation("rootcaller_hover"):
+				_register(lib, "hover_idle", lib.get_animation("rootcaller_hover").duplicate() as Animation)
+			if lib.has_animation("rootcaller_flight_cruise"):
+				_register(lib, "flight_cruise", lib.get_animation("rootcaller_flight_cruise").duplicate() as Animation)
+			if lib.has_animation("rootcaller_flight_boost"):
+				_register(lib, "flight_boost", lib.get_animation("rootcaller_flight_boost").duplicate() as Animation)
+			# 4 completely distinct poses for rootquake, earth_launch, aerial_exec_grab, slam_dive.
+			_register(lib, "rootquake", _build_clip(skeleton, prefix, 0.90, Animation.LOOP_NONE, [
+				[0.0, Vector3(0, 0.02, 0), {"pelvis": Vector3(-12, 0, 0), "spine_02": Vector3(-16, 0, 0), "Head": Vector3(-20, 0, 0), "upperarm_l": Vector3(-156, 10, -24), "lowerarm_l": Vector3(-22, 0, 0), "upperarm_r": Vector3(-156, -10, 24), "lowerarm_r": Vector3(-22, 0, 0)}],
+				[0.28, Vector3(0, -0.34, 0), {"pelvis": Vector3(42, 0, 0), "spine_01": Vector3(18, 0, 0), "spine_02": Vector3(24, 0, 0), "Head": Vector3(-34, 0, 0), "thigh_l": Vector3(-72, 0, 18), "calf_l": Vector3(98, 0, 0), "thigh_r": Vector3(-72, 0, -18), "calf_r": Vector3(98, 0, 0), "upperarm_l": Vector3(-68, 12, -14), "lowerarm_l": Vector3(-8, 0, 0), "upperarm_r": Vector3(-68, -12, 14), "lowerarm_r": Vector3(-8, 0, 0)}],
+				[0.62, Vector3(0, -0.26, 0), {"pelvis": Vector3(30, 0, 0), "spine_02": Vector3(16, 0, 0), "thigh_l": Vector3(-54, 0, 16), "calf_l": Vector3(74, 0, 0), "thigh_r": Vector3(-54, 0, -16), "calf_r": Vector3(74, 0, 0), "upperarm_l": Vector3(-56, 0, -34), "upperarm_r": Vector3(-56, 0, 34)}],
+				[0.90, Vector3.ZERO, {"pelvis": Vector3.ZERO, "spine_01": Vector3.ZERO, "spine_02": Vector3.ZERO, "Head": Vector3.ZERO, "thigh_l": Vector3.ZERO, "calf_l": Vector3.ZERO, "thigh_r": Vector3.ZERO, "calf_r": Vector3.ZERO, "upperarm_l": Vector3.ZERO, "lowerarm_l": Vector3.ZERO, "upperarm_r": Vector3.ZERO, "lowerarm_r": Vector3.ZERO}],
+			]))
+			_register(lib, "earth_launch", lib.get_animation("heave_ground").duplicate() as Animation)
+			_register(lib, "aerial_exec_grab", _build_clip(skeleton, prefix, 0.52, Animation.LOOP_NONE, [
+				[0.0, Vector3(0, 0.06, 0), {"pelvis": Vector3(54, 0, 0), "spine_02": Vector3(-16, 0, 0), "Head": Vector3(-32, 0, 0), "upperarm_l": Vector3(-108, -14, -26), "lowerarm_l": Vector3(-14, 0, 0), "upperarm_r": Vector3(-108, 14, 26), "lowerarm_r": Vector3(-14, 0, 0), "thigh_l": Vector3(22, 0, 12), "calf_l": Vector3(34, 0, 0), "thigh_r": Vector3(-18, 0, -12), "calf_r": Vector3(44, 0, 0)}],
+				[0.24, Vector3(0, 0.04, 0), {"pelvis": Vector3(46, 0, 0), "spine_02": Vector3(-10, 0, 0), "Head": Vector3(-24, 0, 0), "upperarm_l": Vector3(-86, 22, -12), "lowerarm_l": Vector3(-48, 0, 0), "upperarm_r": Vector3(-86, -22, 12), "lowerarm_r": Vector3(-48, 0, 0), "thigh_l": Vector3(16, 0, 10), "thigh_r": Vector3(-12, 0, -10)}],
+				[0.52, Vector3.ZERO, {"pelvis": Vector3.ZERO, "spine_02": Vector3.ZERO, "Head": Vector3.ZERO, "upperarm_l": Vector3.ZERO, "lowerarm_l": Vector3.ZERO, "upperarm_r": Vector3.ZERO, "lowerarm_r": Vector3.ZERO, "thigh_l": Vector3.ZERO, "calf_l": Vector3.ZERO, "thigh_r": Vector3.ZERO, "calf_r": Vector3.ZERO}],
+			]))
+			_register(lib, "slam_dive", _build_clip(skeleton, prefix, 0.80, Animation.LOOP_LINEAR, [
+				[0.0, Vector3(0, 0.0, 0), {"pelvis": Vector3(76, 0, 0), "spine_02": Vector3(-18, 0, 0), "Head": Vector3(-40, 0, 0), "upperarm_l": Vector3(-156, 12, -14), "lowerarm_l": Vector3(-12, 0, 0), "upperarm_r": Vector3(-156, -12, 14), "lowerarm_r": Vector3(-12, 0, 0), "thigh_l": Vector3(-28, 0, 10), "calf_l": Vector3(72, 0, 0), "thigh_r": Vector3(18, 0, -10), "calf_r": Vector3(44, 0, 0)}],
+				[0.80, Vector3(0, 0.0, 0), {"pelvis": Vector3(76, 0, 0), "spine_02": Vector3(-18, 0, 0), "Head": Vector3(-40, 0, 0), "upperarm_l": Vector3(-156, 12, -14), "lowerarm_l": Vector3(-12, 0, 0), "upperarm_r": Vector3(-156, -12, 14), "lowerarm_r": Vector3(-12, 0, 0), "thigh_l": Vector3(-28, 0, 10), "calf_l": Vector3(72, 0, 0), "thigh_r": Vector3(18, 0, -10), "calf_r": Vector3(44, 0, 0)}],
+			]))
+
+		&"RINGWRIGHT":
+			# Unmistakable ring_cage overhead-to-wide dome cast + distinct slam_dive vs aerial_exec_grab vs call_storm.
+			_register(lib, "ring_cage", _build_clip(skeleton, prefix, 0.56, Animation.LOOP_NONE, [
+				[0.0, Vector3(0, -0.04, 0), {"pelvis": Vector3(-6, 0, 0), "spine_02": Vector3(-12, 0, 0), "upperarm_l": Vector3(-144, 18, -20), "lowerarm_l": Vector3(-24, 0, 0), "upperarm_r": Vector3(-144, -18, 20), "lowerarm_r": Vector3(-24, 0, 0)}],
+				[0.24, Vector3(0, 0.04, 0), {"pelvis": Vector3(6, 0, 0), "spine_02": Vector3(10, 0, 0), "Head": Vector3(-8, 0, 0), "upperarm_l": Vector3(-82, -26, -84), "lowerarm_l": Vector3(-10, 0, 0), "upperarm_r": Vector3(-82, 26, 84), "lowerarm_r": Vector3(-10, 0, 0), "thigh_l": Vector3(-18, 0, 12), "calf_l": Vector3(26, 0, 0), "thigh_r": Vector3(12, 0, -12)}],
+				[0.56, Vector3.ZERO, {"pelvis": Vector3.ZERO, "spine_02": Vector3.ZERO, "Head": Vector3.ZERO, "upperarm_l": Vector3.ZERO, "lowerarm_l": Vector3.ZERO, "upperarm_r": Vector3.ZERO, "lowerarm_r": Vector3.ZERO, "thigh_l": Vector3.ZERO, "calf_l": Vector3.ZERO, "thigh_r": Vector3.ZERO}],
+			]))
+			_register(lib, "slam_dive", _build_clip(skeleton, prefix, 0.80, Animation.LOOP_LINEAR, [
+				[0.0, Vector3.ZERO, {"pelvis": Vector3(72, 0, 0), "spine_02": Vector3(-18, 0, 0), "Head": Vector3(-38, 0, 0), "upperarm_l": Vector3(44, 0, -56), "lowerarm_l": Vector3(-14, 0, 0), "upperarm_r": Vector3(44, 0, 56), "lowerarm_r": Vector3(-14, 0, 0), "thigh_l": Vector3(16, 0, 6), "calf_l": Vector3(24, 0, 0), "thigh_r": Vector3(-22, 0, -6), "calf_r": Vector3(58, 0, 0)}],
+				[0.80, Vector3.ZERO, {"pelvis": Vector3(72, 0, 0), "spine_02": Vector3(-18, 0, 0), "Head": Vector3(-38, 0, 0), "upperarm_l": Vector3(44, 0, -56), "lowerarm_l": Vector3(-14, 0, 0), "upperarm_r": Vector3(44, 0, 56), "lowerarm_r": Vector3(-14, 0, 0), "thigh_l": Vector3(16, 0, 6), "calf_l": Vector3(24, 0, 0), "thigh_r": Vector3(-22, 0, -6), "calf_r": Vector3(58, 0, 0)}],
+			]))
+			_register(lib, "aerial_exec_grab", _build_clip(skeleton, prefix, 0.50, Animation.LOOP_NONE, [
+				[0.0, Vector3(0, 0.06, 0), {"pelvis": Vector3(44, 0, 0), "spine_02": Vector3(-10, 0, 0), "Head": Vector3(-22, 0, 0), "upperarm_l": Vector3(-102, -22, -32), "lowerarm_l": Vector3(-16, 0, 0), "upperarm_r": Vector3(-102, 22, 32), "lowerarm_r": Vector3(-16, 0, 0), "thigh_l": Vector3(-34, 0, 12), "calf_l": Vector3(68, 0, 0), "thigh_r": Vector3(18, 0, -10)}],
+				[0.24, Vector3(0, 0.04, 0), {"pelvis": Vector3(36, 0, 0), "spine_02": Vector3(6, 0, 0), "upperarm_l": Vector3(-84, 34, -12), "lowerarm_l": Vector3(-56, 0, 0), "upperarm_r": Vector3(-84, -34, 12), "lowerarm_r": Vector3(-56, 0, 0)}],
+				[0.50, Vector3.ZERO, {"pelvis": Vector3.ZERO, "spine_02": Vector3.ZERO, "Head": Vector3.ZERO, "upperarm_l": Vector3.ZERO, "lowerarm_l": Vector3.ZERO, "upperarm_r": Vector3.ZERO, "lowerarm_r": Vector3.ZERO, "thigh_l": Vector3.ZERO, "calf_l": Vector3.ZERO, "thigh_r": Vector3.ZERO}],
+			]))
+			_register(lib, "call_storm", lib.get_animation("overhead_raise").duplicate() as Animation)
+
+		&"HEXHAND":
+			# Keep bo-staff strictly outside right shoulder/torso line and card flick crisp without cloth clipping.
+			if lib.has_animation("hex_staff_a"):
+				_register(lib, "swing_a", lib.get_animation("hex_staff_a").duplicate() as Animation)
+			if lib.has_animation("hex_staff_b"):
+				_register(lib, "swing_b", lib.get_animation("hex_staff_b").duplicate() as Animation)
+			if lib.has_animation("hex_staff_heavy"):
+				_register(lib, "swing_heavy", lib.get_animation("hex_staff_heavy").duplicate() as Animation)
+			if lib.has_animation("card_flick_a"):
+				_register(lib, "web_shot", lib.get_animation("card_flick_a").duplicate() as Animation)
+			if lib.has_animation("staff_vault"):
+				_register(lib, "air_brake_flip", lib.get_animation("staff_vault").duplicate() as Animation)
 
 
 static func _register(lib: AnimationLibrary, anim_name: String, anim: Animation) -> void:

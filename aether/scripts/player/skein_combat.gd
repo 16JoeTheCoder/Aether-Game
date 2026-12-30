@@ -66,14 +66,9 @@ func tick(delta: float, can_act: bool) -> void:
 		return
 	if not can_act:
 		_q_hold = -1.0
-	elif not Input.is_action_pressed("ability_q"):
+	else:
 		_q_hold = -1.0
 		zip_kick()
-	else:
-		_q_hold += delta
-		if _q_hold >= Q_HOLD_S:
-			_q_hold = -1.0
-			aerial_yank()
 
 
 func get_ultimate_name() -> String:
@@ -149,7 +144,7 @@ func _use_weapon(_delta: float) -> void:
 func _shoot_pose(clip: String, seconds: float) -> Vector3:
 	_shots += 1
 	_hero.face_aim(0.5)
-	_rpc_pose.rpc(clip, seconds)
+	_hero.broadcast_anim(clip, seconds, true)
 	return _rig().get_socket("palm_r" if _shots % 2 == 0 else "palm_l").global_position
 
 
@@ -336,7 +331,7 @@ func zip_kick() -> void:
 		return
 	# Pass 9: if aiming at a boss melee anchor, lunge directly to the anchor, strike with speed bonus & eject clear.
 	if try_boss_melee_lunge(_num("zip_damage", 70.0) * speed_damage_mult(), "zip_kick"):
-		_rpc_pose.rpc("slam_dive", 0.5)
+		_hero.broadcast_anim("slam_dive", 0.5, false)
 		return
 	var reach: float = _num("zip_range_m", 42.0)
 	_dash_foe = aimed_foe(reach, 0.93)
@@ -346,7 +341,7 @@ func zip_kick() -> void:
 	_struck.clear()
 	_hero.release_harpoon()
 	_show("web", _rig().get_socket("palm_r").global_position, _dash_point, 1.5)
-	_rpc_pose.rpc("slam_dive", 0.6)
+	_hero.broadcast_anim("slam_dive", 0.6, false)
 	VfxManager.sound("harpoon_fire", _hero.global_position)
 
 
@@ -397,7 +392,7 @@ func ability_e() -> void:
 		_show("web", _rig().get_socket("palm_r" if s > 0.0 else "palm_l").global_position, _hero.global_position + _dash_way * 13.0 + side * s * 6.0 + Vector3.UP * 4.0, 2.0)
 	if _augments.has(GameTypes.AugmentType.TRIPLE_TETHER_WRECKING_BALL):
 		_show("web", _chest(), _hero.global_position + _dash_way * 13.0 + Vector3.UP * 9.0, 2.0)
-	_rpc_pose.rpc("wall_cling", 0.26)
+	_hero.broadcast_anim("wall_cling", 0.26, false)
 	VfxManager.sound("harpoon_fire", _hero.global_position)
 
 
@@ -412,7 +407,7 @@ func _run_dash(delta: float) -> void:
 			if _dash_left <= 0.0:
 				_dash = Dash.SLING
 				_dash_left = 1.0
-				_rpc_pose.rpc("slam_dive", 1.0)
+				_hero.broadcast_anim("slam_dive", 1.0, false)
 				VfxManager.sound("sonic_boom", _hero.global_position)
 		Dash.SLING:
 			_hero.velocity = _dash_way * _num("sling_speed", 54.0)
@@ -451,7 +446,7 @@ func refresh() -> void:
 		return
 	energy = minf(energy_cap(), energy + 60.0)
 	_hero.break_stall()
-	_rpc_pose.rpc("web_yank", 0.3)
+	_hero.broadcast_anim("rope_pull", 0.35, true)
 	VfxManager.sound("build_snap", _hero.global_position)
 	snap_lines()
 
@@ -476,7 +471,7 @@ func cycle_stance() -> void:
 		return
 	_sense_left = _num("sense_s", 6.0)
 	_rpc_sense.rpc(true)
-	_rpc_pose.rpc("sense", 0.4)
+	_hero.broadcast_anim("sense", 0.4, true)
 	_show("ring", _hero.global_position + Vector3.UP, Vector3.ZERO, 14.0)
 
 
@@ -519,7 +514,7 @@ func start_beam() -> void:
 	_blitzing = true
 	Fx.spike(get_tree(), "web_blitz")
 	_hero.velocity = Vector3.UP * 16.0
-	_rpc_pose.rpc("blitz_dash", 0.5)
+	_hero.broadcast_anim("blitz_dash", 0.5, false)
 	for i: int in marks.size():
 		get_tree().create_timer(0.12 + i * 0.09).timeout.connect(_ricochet.bind(marks, i))
 	get_tree().create_timer(0.3 + marks.size() * 0.09).timeout.connect(_loom_flurry)
@@ -556,7 +551,7 @@ func _loom_flurry() -> void:
 	if not is_inside_tree():
 		return
 	_rig().flurry(0.8)
-	_rpc_pose.rpc("loom_flurry", 0.8)
+	_hero.broadcast_anim("loom_flurry", 0.8, false)
 	for beat: int in 5:
 		get_tree().create_timer(beat * 0.14).timeout.connect(func() -> void:
 			if is_inside_tree():

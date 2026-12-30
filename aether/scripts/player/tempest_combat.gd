@@ -132,7 +132,7 @@ func ability_q() -> void:
 	_dome_left = 1.6
 	_dome_tick = 0.0
 	_hero.release_harpoon()
-	_rpc_pose.rpc("call_storm", 0.8)
+	_hero.broadcast_anim("call_storm", 0.8, true)
 
 
 func _pull_dome(delta: float) -> void:
@@ -171,8 +171,8 @@ func _fly_leap(delta: float, can_act: bool) -> void:
 		_leap = -1.0
 		return
 	_leap = minf(1.0, _leap + delta / 0.8)
-	_hero.get_animator().play_once("leap_charge", 0.12)
-	if Input.is_action_pressed("ability_e"):
+	_hero.broadcast_anim("leap_charge", 0.12, false)
+	if Input.is_action_pressed("jump_ascend"):
 		return
 	leap_slam(_leap)
 
@@ -182,7 +182,7 @@ func leap_slam(charge: float) -> void:
 	_leaping = true
 	var aim: Vector3 = (_hero.get_aim_direction() * Vector3(1, 0, 1)).normalized()
 	_hero.velocity = aim * lerpf(10.0, 26.0, charge) + Vector3.UP * lerpf(17.0, 34.0, charge)
-	_hero.get_animator().play_once("leap_launch", 0.5)
+	_hero.broadcast_anim("leap_launch", 0.5, false)
 	_show("steam", _hero.global_position, Vector3.ZERO, 3.0 + 4.0 * charge)
 
 
@@ -200,6 +200,7 @@ func refresh() -> void:
 
 func thunderclap(radius: float, damage: float) -> void:
 	var at: Vector3 = _hero.global_position
+	_hero.broadcast_anim("two_palm_blast", 0.45, true)
 	_show("ring", at + Vector3.UP, Vector3.ZERO, radius)
 	_show("lightning", at + Vector3.UP * 40.0, at)
 	VfxManager.sound("orbital_impact", at)
@@ -230,7 +231,7 @@ func swing() -> void:
 	_beat_ms = now
 	_fire_cd = SWING_GAP_S[_beat]
 	add_heat(1.0)
-	_rpc_pose.rpc(SWING_CLIPS[_beat], SWING_GAP_S[_beat])
+	_hero.broadcast_anim(SWING_CLIPS[_beat], SWING_GAP_S[_beat], true)
 	_hero.face_aim(0.6)
 	if _hero.is_on_floor():
 		var aim: Vector3 = _hero.get_aim_direction()
@@ -320,7 +321,7 @@ func arc_lightning() -> void:
 	_fire_cd = 0.3
 	add_heat(2.0)
 	_hero.face_aim(0.5)
-	_rpc_pose.rpc("arc_cast", 0.3)
+	_hero.broadcast_anim("arc_cast", 0.3, true)
 	var hand: Vector3 = _rig().get_socket("palm_l").global_position
 	VfxManager.sound("repulsor", hand)
 	var reach: float = _num("arc_range_m", 32.0)
@@ -375,7 +376,7 @@ func call_bolt() -> void:
 		return
 	cooldowns["alt"] = _num("bolt_cooldown_s", 3.0)
 	add_heat(6.0)
-	_rpc_pose.rpc("call_bolt", 0.6)
+	_hero.broadcast_anim("call_bolt", 0.6, true)
 	var at: Vector3 = _hero.get_aim_point(70.0)
 	_show("ring", at + Vector3.UP * 0.4, Vector3.ZERO, 5.0)
 	get_tree().create_timer(0.35).timeout.connect(func() -> void:
@@ -398,7 +399,7 @@ func break_ground() -> void:
 	_fire_cd = 1.0
 	add_heat(6.0)
 	_hero.face_aim(0.8)
-	_rpc_pose.rpc("ground_break", 0.7)
+	_hero.broadcast_anim("ground_break", 0.7, true)
 	var from: Vector3 = _hero.global_position
 	var way: Vector3 = (_hero.get_aim_direction() * Vector3(1, 0, 1)).normalized()
 	for i: int in 7:
@@ -423,7 +424,7 @@ func hurl_boulder() -> void:
 	cooldowns["alt"] = _num("boulder_cooldown_s", 2.6)
 	add_heat(8.0)
 	_hero.face_aim(0.8)
-	_rpc_pose.rpc("boulder_heave", 0.5)
+	_hero.broadcast_anim("boulder_heave", 0.5, true)
 	var from: Vector3 = _hero.global_position + Vector3.UP * 2.6
 	_show("steam", _hero.global_position, Vector3.ZERO, 3.0)
 	_rpc_boulder.rpc(from, (_hero.get_aim_point(90.0) - from).normalized())
@@ -471,6 +472,7 @@ func _rpc_throw(from: Vector3, course: Vector3, pins: bool, hops: int) -> void:
 
 func recall_hammer() -> void:
 	if is_instance_valid(_hammer):
+		_hero.broadcast_anim("catch_ally", 0.35, true)
 		_rpc_recall.rpc()
 
 
@@ -484,6 +486,8 @@ func catch_hammer(hammer: StormHammer) -> void:
 	if hammer == _hammer:
 		_hammer = null
 		_rig().set_hammer_in_hand(true)
+		if _hero.is_local():
+			_hero.broadcast_anim("catch_ally", 0.3, true)
 		VfxManager.sound("build_snap", _hero.global_position)
 		if hammer.clap_on_catch and _hero.is_local():
 			thunderclap(_num("clap_radius_m", 10.0), _num("clap_damage", 70.0))
@@ -532,7 +536,7 @@ func start_beam() -> void:
 		return
 	_supercharged = false
 	_strike_cd = _num("strike_cooldown_s", 6.0)
-	_rpc_pose.rpc("call_strike", 0.8)
+	_hero.broadcast_anim("call_strike", 0.8, true)
 	call_strike(_hero.get_aim_point(BEAM_RANGE_M), _hero.get_aim_direction())
 
 

@@ -28,7 +28,11 @@ var _rows: Array[Image] = []
 func _ready() -> void:
 	_hero = int(NetManager.option("--hero", "0"))
 	_out = NetManager.option("--out", _out)
-	_video = not OS.get_cmdline_user_args().has("--no-video")
+	var uargs: PackedStringArray = OS.get_cmdline_user_args()
+	var out_idx: int = uargs.find("--out")
+	if out_idx >= 0 and out_idx + 1 < uargs.size() and not uargs[out_idx + 1].begins_with("--"):
+		_out = uargs[out_idx + 1]
+	_video = not uargs.has("--no-video")
 	DirAccess.make_dir_recursive_absolute(_out + "/frames")
 	_stage()
 	_run.call_deferred()
@@ -134,6 +138,8 @@ func _run() -> void:
 		for i: int in _rows.size():
 			sheet.blit_rect(_rows[i], Rect2i(Vector2i.ZERO, _rows[i].get_size()), Vector2i(0, CELL.y * i))
 		sheet.save_jpg("%s/%s.jpg" % [_out, String(Roster.hero_kit(_hero).display_name).to_lower()], 0.88)
+	CreatureAnims.release()
+	HeroMotion.release()
 	get_tree().quit()
 
 
@@ -164,6 +170,7 @@ func _act(name: String) -> void:
 			await _record([0.0, 0.06, 0.12, 0.2, 0.3, 0.5])
 		"slope":
 			_body.global_position = Vector3(-30, 0.5 / cos(deg_to_rad(20.0)), 0)
+			await _wait(0.35)
 			await _record(even)
 		"takeoff":
 			_velocity.y = 7.0
@@ -201,7 +208,7 @@ func _act(name: String) -> void:
 				_animator.set_hit_phase(GameTypes.HitPhase.NONE))
 			await _record([0.0, 0.15, 0.3, 0.45, 0.65, 1.0])
 		_:
-			var spec: Dictionary = HeroMotion.table(Roster.hero_kit(_hero).hero_id)[name]
+			var spec: Dictionary = HeroMotion.table(Roster.hero_kit(_hero).hero_id).get(name, {}) as Dictionary
 			var player: AnimationPlayer = _animator.get_animation_player()
 			var length: float = player.get_animation(name).length if player.has_animation(name) else 0.6
 			var hit: float = float(spec.get("hit_s", length * 0.4))
