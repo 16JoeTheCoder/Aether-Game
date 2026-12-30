@@ -1,0 +1,21 @@
+{
+  "id": "giant_bracket_fungus",
+  "size_m": [
+    2.15,
+    3.03,
+    1.91
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 2734,
+  "tris_lod1": 1196,
+  "aether_use": "A three-metre bracket fungus cluster of banded half-moon shelves stepped up a dead stump.",
+  "wave": 3,
+  "lane": "W3-H",
+  "theme": "wild",
+  "tags": [
+    "super_nature",
+    "wild",
+    "flora"
+  ]
+}

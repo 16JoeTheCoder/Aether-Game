@@ -1,0 +1,20 @@
+{
+  "id": "upgrade_tavern_garden",
+  "size_m": [
+    3.11,
+    1.71,
+    2.21
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 2852,
+  "tris_lod1": 1624,
+  "wave": 3,
+  "lane": "W3-N",
+  "theme": "village",
+  "tags": [
+    "upgrade",
+    "village"
+  ],
+  "aether_use": "Village tavern upgrade: raised vegetable planter with barrels, trellis, ale sign, bench and watering can."
+}

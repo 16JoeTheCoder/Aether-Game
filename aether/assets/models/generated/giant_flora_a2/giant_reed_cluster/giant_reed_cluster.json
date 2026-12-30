@@ -1,0 +1,21 @@
+{
+  "id": "giant_reed_cluster",
+  "size_m": [
+    2,
+    3.2,
+    2
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 2992,
+  "tris_lod1": 1360,
+  "wave": 3,
+  "lane": "W3-F",
+  "theme": "wild",
+  "tags": [
+    "super_nature",
+    "wild",
+    "flora"
+  ],
+  "aether_use": "Tall cluster of jointed reeds with five sausage-shaped seed heads, linen tuft tips and thick strap leaves."
+}

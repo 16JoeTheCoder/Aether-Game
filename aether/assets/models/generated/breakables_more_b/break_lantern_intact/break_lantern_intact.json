@@ -1,0 +1,23 @@
+{
+  "id": "break_lantern_intact",
+  "size_m": [
+    0.8,
+    2.82,
+    0.87
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 1536,
+  "tris_lod1": 860,
+  "wave": 3,
+  "lane": "W3-B",
+  "theme": "village",
+  "aether_use": "Intact village lamp post: timber post on a stone wedge base, rope wrap, curved brass bracket and hanging cage lantern with a glowing core.",
+  "tags": [
+    "breakable",
+    "break_pair",
+    "lantern"
+  ],
+  "break_pair": "break_lantern_broken",
+  "emissive_slot": true
+}

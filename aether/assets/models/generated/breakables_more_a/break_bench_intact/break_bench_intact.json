@@ -1,0 +1,22 @@
+{
+  "id": "break_bench_intact",
+  "size_m": [
+    1.81,
+    0.97,
+    0.67
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 1452,
+  "tris_lod1": 560,
+  "wave": 3,
+  "lane": "W3-A",
+  "theme": "village",
+  "aether_use": "Intact chunky timber village bench with brass strap bands, a painted chevron back rail and a rope-lashed arm.",
+  "tags": [
+    "breakable",
+    "break_pair",
+    "bench"
+  ],
+  "break_pair": "break_bench_broken"
+}

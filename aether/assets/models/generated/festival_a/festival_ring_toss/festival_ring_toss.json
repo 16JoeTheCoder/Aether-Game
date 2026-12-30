@@ -1,0 +1,20 @@
+{
+  "id": "festival_ring_toss",
+  "size_m": [
+    1.32,
+    2.04,
+    1.3
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 1732,
+  "tris_lod1": 684,
+  "aether_use": "Festival ring-toss post with staggered peg arms, painted target boards and rope/brass rings for village fairgrounds.",
+  "wave": 3,
+  "lane": "W3-K",
+  "theme": "village",
+  "tags": [
+    "festival",
+    "village"
+  ]
+}

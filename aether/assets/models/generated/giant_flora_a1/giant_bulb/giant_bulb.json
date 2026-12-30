@@ -1,0 +1,21 @@
+{
+  "id": "giant_bulb",
+  "size_m": [
+    2.2,
+    2.2,
+    2.2
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 1934,
+  "tris_lod1": 936,
+  "wave": 3,
+  "lane": "W3-E",
+  "theme": "wild",
+  "tags": [
+    "super_nature",
+    "wild",
+    "flora"
+  ],
+  "aether_use": "Half-buried layered giant bulb with curling root-green shoot leaves and chunky root toes."
+}

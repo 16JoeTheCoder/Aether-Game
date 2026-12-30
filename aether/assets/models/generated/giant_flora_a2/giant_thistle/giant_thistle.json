@@ -1,0 +1,21 @@
+{
+  "id": "giant_thistle",
+  "size_m": [
+    1.8,
+    2.5,
+    1.8
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 2844,
+  "tris_lod1": 1300,
+  "wave": 3,
+  "lane": "W3-F",
+  "theme": "wild",
+  "tags": [
+    "super_nature",
+    "wild",
+    "flora"
+  ],
+  "aether_use": "Giant spiny thistle with winged stem ridges and three round muted hex-magenta spiky flower heads."
+}

@@ -1,0 +1,20 @@
+{
+  "id": "festival_scoreboard",
+  "size_m": [
+    1.77,
+    2.38,
+    0.65
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 1620,
+  "tris_lod1": 628,
+  "aether_use": "Blank fairground scoreboard with sliding wooden bead markers and star/flag/hand pictograms for village festivals.",
+  "wave": 3,
+  "lane": "W3-K",
+  "theme": "village",
+  "tags": [
+    "festival",
+    "village"
+  ]
+}

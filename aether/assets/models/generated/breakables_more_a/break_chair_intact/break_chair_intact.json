@@ -1,0 +1,22 @@
+{
+  "id": "break_chair_intact",
+  "size_m": [
+    0.88,
+    1.08,
+    0.81
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 1436,
+  "tris_lod1": 528,
+  "wave": 3,
+  "lane": "W3-A",
+  "theme": "village",
+  "aether_use": "Intact oversized timber village chair with a chunky woven linen seat, ladder back, brass brackets and painted circle rail mark.",
+  "tags": [
+    "breakable",
+    "break_pair",
+    "chair"
+  ],
+  "break_pair": "break_chair_broken"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "ragdoll_helmet_cracked",
+  "size_m": [
+    0.54,
+    0.57,
+    0.59
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 1492,
+  "tris_lod1": 708,
+  "wave": 3,
+  "lane": "W3-J",
+  "aether_use": "Cracked hero-style teal helmet with a big jagged wedge broken out, brass crest and dark visor.",
+  "tags": [
+    "debris",
+    "ragdoll",
+    "gore"
+  ]
+}

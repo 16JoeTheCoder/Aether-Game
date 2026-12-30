@@ -1,0 +1,21 @@
+{
+  "id": "upgrade_watchtower_brazier",
+  "size_m": [
+    1.52,
+    2.44,
+    1.63
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 2366,
+  "tris_lod1": 1088,
+  "wave": 3,
+  "lane": "W3-N",
+  "theme": "village",
+  "tags": [
+    "upgrade",
+    "village"
+  ],
+  "aether_use": "Village watchtower upgrade: tripod brazier with an ember core, log stack and tattered pennant pole.",
+  "emissive_slot": true
+}

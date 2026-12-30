@@ -1,0 +1,28 @@
+{
+  "id": "hero_alt_jetpack",
+  "size_m": [
+    0.56,
+    0.58,
+    0.32
+  ],
+  "place": "wearable",
+  "solid": false,
+  "tris_lod0": 1316,
+  "tris_lod1": 652,
+  "wave": 3,
+  "lane": "W3-I",
+  "aether_use": "Shared alternate compact twin-thruster jetpack with linen heat wraps and cyan glowing nozzle cores.",
+  "tags": [
+    "hero_gear",
+    "alt_gear",
+    "shared"
+  ],
+  "attach_bone": "spine_03",
+  "attach_offset_m": [
+    0,
+    0.1,
+    0.2
+  ],
+  "socket_role": "jetpack",
+  "emissive_slot": true
+}

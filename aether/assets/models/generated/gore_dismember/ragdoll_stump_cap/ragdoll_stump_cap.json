@@ -1,0 +1,20 @@
+{
+  "id": "ragdoll_stump_cap",
+  "size_m": [
+    0.49,
+    0.25,
+    0.49
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 708,
+  "tris_lod1": 376,
+  "wave": 3,
+  "lane": "W3-J",
+  "aether_use": "Loose round padded armoured cap ring with brass rim, crossed linen straps and four rivets.",
+  "tags": [
+    "debris",
+    "ragdoll",
+    "gore"
+  ]
+}

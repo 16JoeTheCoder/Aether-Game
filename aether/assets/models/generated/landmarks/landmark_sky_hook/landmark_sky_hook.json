@@ -1,0 +1,20 @@
+{
+  "id": "landmark_sky_hook",
+  "size_m": [
+    2.34,
+    6.98,
+    2.63
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 3572,
+  "tris_lod1": 1386,
+  "wave": 3,
+  "lane": "W3-M",
+  "theme": "wild",
+  "tags": [
+    "landmark",
+    "wild"
+  ],
+  "aether_use": "Crooked 7 m ruined cable-anchor pylon with a big aged-brass hook-ring, pulleys and a snapped cable."
+}

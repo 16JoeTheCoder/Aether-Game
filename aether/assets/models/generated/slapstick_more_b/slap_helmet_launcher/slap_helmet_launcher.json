@@ -1,0 +1,20 @@
+{
+  "id": "slap_helmet_launcher",
+  "size_m": [
+    1.16,
+    1.59,
+    1.24
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 2332,
+  "tris_lod1": 1364,
+  "aether_use": "Spring-loaded helmet launcher with angled rail, cradle helmet, gauge dial and rope trip-line pedal.",
+  "wave": 3,
+  "lane": "W3-D",
+  "theme": "village",
+  "tags": [
+    "slapstick",
+    "village"
+  ]
+}

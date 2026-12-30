@@ -1,0 +1,20 @@
+{
+  "id": "festival_podium",
+  "size_m": [
+    3.12,
+    1.5,
+    2.23
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 1668,
+  "tris_lod1": 688,
+  "aether_use": "Three-step festival podium plinth with brass corner strips, pictogram fronts, linen runner and corner flags.",
+  "wave": 3,
+  "lane": "W3-L",
+  "theme": "village",
+  "tags": [
+    "festival",
+    "village"
+  ]
+}

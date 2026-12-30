@@ -1,0 +1,22 @@
+{
+  "id": "giant_glow_cap",
+  "size_m": [
+    3.24,
+    4.09,
+    3.22
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 2554,
+  "tris_lod1": 1204,
+  "aether_use": "A four-metre super-nature glow mushroom landmark with a storm-cyan gill ring.",
+  "wave": 3,
+  "lane": "W3-G",
+  "theme": "wild",
+  "tags": [
+    "super_nature",
+    "wild",
+    "flora"
+  ],
+  "emissive_slot": true
+}

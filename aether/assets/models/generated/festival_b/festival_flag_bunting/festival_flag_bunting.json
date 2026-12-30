@@ -1,0 +1,20 @@
+{
+  "id": "festival_flag_bunting",
+  "size_m": [
+    6.32,
+    3.47,
+    0.48
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 1732,
+  "tris_lod1": 718,
+  "aether_use": "Six-metre fairground bunting span between two timber poles with sagging rope, eleven flags and star medallion.",
+  "wave": 3,
+  "lane": "W3-L",
+  "theme": "village",
+  "tags": [
+    "festival",
+    "village"
+  ]
+}

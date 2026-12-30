@@ -1,0 +1,21 @@
+{
+  "id": "upgrade_forge_bellows",
+  "size_m": [
+    2.26,
+    1.55,
+    1.23
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 1800,
+  "tris_lod1": 772,
+  "wave": 3,
+  "lane": "W3-N",
+  "theme": "village",
+  "tags": [
+    "upgrade",
+    "village"
+  ],
+  "aether_use": "Village forge upgrade: twin-chamber bellows feeding a stone hearth with a glowing ember bed.",
+  "emissive_slot": true
+}

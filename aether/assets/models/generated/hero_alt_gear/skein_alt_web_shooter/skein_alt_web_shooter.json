@@ -1,0 +1,28 @@
+{
+  "id": "skein_alt_web_shooter",
+  "size_m": [
+    0.28,
+    0.33,
+    0.3
+  ],
+  "place": "wearable",
+  "solid": false,
+  "tris_lod0": 1152,
+  "tris_lod1": 550,
+  "wave": 3,
+  "lane": "W3-I",
+  "aether_use": "Skein alternate wrist web-shooter with brass thread spool, spare cartridges and a red glow dot.",
+  "tags": [
+    "hero_gear",
+    "alt_gear",
+    "skein"
+  ],
+  "attach_bone": "lowerarm_r",
+  "attach_offset_m": [
+    -0.06,
+    0.18,
+    0
+  ],
+  "socket_role": "web_shooter",
+  "emissive_slot": true
+}

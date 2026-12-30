@@ -1,0 +1,20 @@
+{
+  "id": "festival_prize_shelf",
+  "size_m": [
+    1.86,
+    2.02,
+    0.58
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 2454,
+  "tris_lod1": 1292,
+  "aether_use": "Timber prize display shelf with three shelves, pictogram back board, linen runner and chunky trophy prizes.",
+  "wave": 3,
+  "lane": "W3-L",
+  "theme": "village",
+  "tags": [
+    "festival",
+    "village"
+  ]
+}

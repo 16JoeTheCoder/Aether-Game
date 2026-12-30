@@ -1,0 +1,29 @@
+{
+  "id": "ringwright_alt_halo",
+  "size_m": [
+    0.94,
+    0.94,
+    0.19
+  ],
+  "place": "wearable",
+  "solid": false,
+  "tris_lod0": 1124,
+  "tris_lod1": 628,
+  "wave": 3,
+  "lane": "W3-I",
+  "aether_use": "Ringwright alternate armillary back halo with interlocked brass rings and a teal glowing inner band.",
+  "tags": [
+    "hero_gear",
+    "alt_gear",
+    "ringwright"
+  ],
+  "attach_bone": "spine_03",
+  "attach_offset_m": [
+    0,
+    0.12,
+    0.2
+  ],
+  "socket_role": "halo",
+  "emissive_slot": true,
+  "spin_pivot": true
+}

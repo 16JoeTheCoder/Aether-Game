@@ -1,0 +1,21 @@
+{
+  "id": "giant_seed_head",
+  "size_m": [
+    1.6,
+    3,
+    1.6
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 2976,
+  "tris_lod1": 1382,
+  "wave": 3,
+  "lane": "W3-F",
+  "theme": "wild",
+  "tags": [
+    "super_nature",
+    "wild",
+    "flora"
+  ],
+  "aether_use": "Three-metre seed-head plant with a crown-ridged pod cap, open pores with chunky seed balls and curling side pods."
+}

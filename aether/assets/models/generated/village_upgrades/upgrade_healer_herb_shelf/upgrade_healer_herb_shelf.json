@@ -1,0 +1,20 @@
+{
+  "id": "upgrade_healer_herb_shelf",
+  "size_m": [
+    2.28,
+    2.07,
+    0.68
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 2512,
+  "tris_lod1": 1204,
+  "wave": 3,
+  "lane": "W3-N",
+  "theme": "village",
+  "tags": [
+    "upgrade",
+    "village"
+  ],
+  "aether_use": "Village healer upgrade: timber A-frame herb drying shelf with bundles, labelled jars and mortar."
+}

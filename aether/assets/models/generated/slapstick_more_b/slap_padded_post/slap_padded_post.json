@@ -1,0 +1,20 @@
+{
+  "id": "slap_padded_post",
+  "size_m": [
+    0.94,
+    2.45,
+    0.96
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 1884,
+  "tris_lod1": 1092,
+  "aether_use": "Striped padded bouncy post on a stone base, an oversized slapstick obstacle you bounce off.",
+  "wave": 3,
+  "lane": "W3-D",
+  "theme": "village",
+  "tags": [
+    "slapstick",
+    "village"
+  ]
+}

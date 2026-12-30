@@ -1,0 +1,28 @@
+{
+  "id": "petrel_alt_bracer",
+  "size_m": [
+    0.23,
+    0.3,
+    0.28
+  ],
+  "place": "wearable",
+  "solid": false,
+  "tris_lod0": 904,
+  "tris_lod1": 408,
+  "wave": 3,
+  "lane": "W3-I",
+  "aether_use": "Petrel alternate teal-gray forearm bracer with swept fin, brass latch and an orange inlay band.",
+  "tags": [
+    "hero_gear",
+    "alt_gear",
+    "petrel"
+  ],
+  "attach_bone": "lowerarm_r",
+  "attach_offset_m": [
+    -0.06,
+    0.18,
+    0
+  ],
+  "socket_role": "bracer",
+  "emissive_slot": true
+}

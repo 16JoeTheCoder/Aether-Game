@@ -1,0 +1,28 @@
+{
+  "id": "tempest_alt_axe_head",
+  "size_m": [
+    0.55,
+    0.51,
+    0.16
+  ],
+  "place": "wearable",
+  "solid": false,
+  "tris_lod0": 852,
+  "tris_lod1": 472,
+  "wave": 3,
+  "lane": "W3-I",
+  "aether_use": "Tempest alternate double-bit storm-axe head with brass spine bands and a cyan rune inlay strip.",
+  "tags": [
+    "hero_gear",
+    "alt_gear",
+    "tempest"
+  ],
+  "attach_bone": "hand_r",
+  "attach_offset_m": [
+    0,
+    0.08,
+    -0.02
+  ],
+  "socket_role": "axe_head",
+  "emissive_slot": true
+}

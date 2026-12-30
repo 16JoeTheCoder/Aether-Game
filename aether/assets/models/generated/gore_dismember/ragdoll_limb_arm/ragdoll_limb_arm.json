@@ -1,0 +1,20 @@
+{
+  "id": "ragdoll_limb_arm",
+  "size_m": [
+    0.76,
+    0.25,
+    0.26
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 916,
+  "tris_lod1": 508,
+  "wave": 3,
+  "lane": "W3-J",
+  "aether_use": "Stylized toy-like arm debris piece with linen sleeve, vambrace plate and capped shoulder ring.",
+  "tags": [
+    "debris",
+    "ragdoll",
+    "gore"
+  ]
+}

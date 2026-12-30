@@ -1,0 +1,20 @@
+{
+  "id": "slap_water_spray",
+  "size_m": [
+    0.9,
+    1.77,
+    1.34
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 2064,
+  "tris_lod1": 1070,
+  "aether_use": "Hand-pump water-spray stand with riveted tank, crank handle, red hose and wide nozzle with valve wheel.",
+  "wave": 3,
+  "lane": "W3-D",
+  "theme": "village",
+  "tags": [
+    "slapstick",
+    "village"
+  ]
+}

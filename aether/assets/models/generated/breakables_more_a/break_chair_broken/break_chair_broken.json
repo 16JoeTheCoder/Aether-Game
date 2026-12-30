@@ -1,0 +1,22 @@
+{
+  "id": "break_chair_broken",
+  "size_m": [
+    1.05,
+    0.63,
+    1.08
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 1400,
+  "tris_lod1": 652,
+  "wave": 3,
+  "lane": "W3-A",
+  "theme": "village",
+  "aether_use": "Collapsed village chair on its side: split woven seat halves, snapped legs, cracked back slats, bent brass bracket and loose strands.",
+  "tags": [
+    "breakable",
+    "break_pair",
+    "chair"
+  ],
+  "break_pair": "break_chair_intact"
+}

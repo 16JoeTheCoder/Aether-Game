@@ -1,0 +1,20 @@
+{
+  "id": "ragdoll_limb_head",
+  "size_m": [
+    0.47,
+    0.5,
+    0.5
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 876,
+  "tris_lod1": 414,
+  "wave": 3,
+  "lane": "W3-J",
+  "aether_use": "Stylized dummy-style head debris piece with teal dome, brass crest and closed banded neck cap.",
+  "tags": [
+    "debris",
+    "ragdoll",
+    "gore"
+  ]
+}

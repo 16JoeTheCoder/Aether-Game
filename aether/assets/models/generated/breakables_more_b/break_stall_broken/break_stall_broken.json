@@ -1,0 +1,22 @@
+{
+  "id": "break_stall_broken",
+  "size_m": [
+    2.39,
+    1.14,
+    1.52
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 2000,
+  "tris_lod1": 922,
+  "wave": 3,
+  "lane": "W3-B",
+  "theme": "village",
+  "aether_use": "Collapsed village market stall remains: snapped posts, fallen folded awning, split counter halves, tipped baskets, broken sign board and scattered splinters.",
+  "tags": [
+    "breakable",
+    "break_pair",
+    "stall"
+  ],
+  "break_pair": "break_stall_intact"
+}

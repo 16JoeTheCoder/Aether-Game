@@ -2,7 +2,7 @@
  "schema": 1,
  "source": "open-world analog valley waves 1-3 + Aether super-waves procedural",
  "license": "own procedural meshes, no third-party geometry",
- "count": 382,
+ "count": 454,
  "assets": [
   {
    "id": "awning_stall",
@@ -8883,6 +8883,1836 @@
    "lod1": "res://assets/models/generated/village_life_b/village_bell/village_bell_lod1.glb",
    "wave": 2,
    "lane": "W2-F"
+  },
+  {
+   "id": "break_bench_broken",
+   "size_m": [
+    1.8,
+    0.57,
+    1.02
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 1028,
+   "tris_lod1": 392,
+   "break_pair": "break_bench_intact",
+   "tags": [
+    "breakable",
+    "break_pair",
+    "bench"
+   ],
+   "theme": "village",
+   "folder": "breakables_more_a",
+   "aether_use": "Smashed remains of the timber village bench: heaped split planks, cracked leg, snapped back rail and popped brass strap.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/breakables_more_a/break_bench_broken/break_bench_broken_lod0.glb",
+   "lod1": "res://assets/models/generated/breakables_more_a/break_bench_broken/break_bench_broken_lod1.glb",
+   "wave": 3,
+   "lane": "W3-A"
+  },
+  {
+   "id": "break_bench_intact",
+   "size_m": [
+    1.81,
+    0.97,
+    0.67
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 1452,
+   "tris_lod1": 560,
+   "break_pair": "break_bench_broken",
+   "tags": [
+    "breakable",
+    "break_pair",
+    "bench"
+   ],
+   "theme": "village",
+   "folder": "breakables_more_a",
+   "aether_use": "Intact chunky timber village bench with brass strap bands, a painted chevron back rail and a rope-lashed arm.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/breakables_more_a/break_bench_intact/break_bench_intact_lod0.glb",
+   "lod1": "res://assets/models/generated/breakables_more_a/break_bench_intact/break_bench_intact_lod1.glb",
+   "wave": 3,
+   "lane": "W3-A"
+  },
+  {
+   "id": "break_chair_broken",
+   "size_m": [
+    1.05,
+    0.63,
+    1.08
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 1400,
+   "tris_lod1": 652,
+   "break_pair": "break_chair_intact",
+   "tags": [
+    "breakable",
+    "break_pair",
+    "chair"
+   ],
+   "theme": "village",
+   "folder": "breakables_more_a",
+   "aether_use": "Collapsed village chair on its side: split woven seat halves, snapped legs, cracked back slats, bent brass bracket and loose strands.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/breakables_more_a/break_chair_broken/break_chair_broken_lod0.glb",
+   "lod1": "res://assets/models/generated/breakables_more_a/break_chair_broken/break_chair_broken_lod1.glb",
+   "wave": 3,
+   "lane": "W3-A"
+  },
+  {
+   "id": "break_chair_intact",
+   "size_m": [
+    0.88,
+    1.08,
+    0.81
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 1436,
+   "tris_lod1": 528,
+   "break_pair": "break_chair_broken",
+   "tags": [
+    "breakable",
+    "break_pair",
+    "chair"
+   ],
+   "theme": "village",
+   "folder": "breakables_more_a",
+   "aether_use": "Intact oversized timber village chair with a chunky woven linen seat, ladder back, brass brackets and painted circle rail mark.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/breakables_more_a/break_chair_intact/break_chair_intact_lod0.glb",
+   "lod1": "res://assets/models/generated/breakables_more_a/break_chair_intact/break_chair_intact_lod1.glb",
+   "wave": 3,
+   "lane": "W3-A"
+  },
+  {
+   "id": "break_lantern_broken",
+   "size_m": [
+    1.22,
+    0.77,
+    1.13
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 1244,
+   "tris_lod1": 692,
+   "break_pair": "break_lantern_intact",
+   "tags": [
+    "breakable",
+    "break_pair",
+    "lantern"
+   ],
+   "theme": "village",
+   "folder": "breakables_more_b",
+   "aether_use": "Fallen village lamp post remains: snapped post stub on a cracked stone base, lantern cage on its side with dark empty core, bent brass bracket, splinters and shards.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/breakables_more_b/break_lantern_broken/break_lantern_broken_lod0.glb",
+   "lod1": "res://assets/models/generated/breakables_more_b/break_lantern_broken/break_lantern_broken_lod1.glb",
+   "wave": 3,
+   "lane": "W3-B"
+  },
+  {
+   "id": "break_lantern_intact",
+   "size_m": [
+    0.8,
+    2.82,
+    0.87
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 1536,
+   "tris_lod1": 860,
+   "emissive_slot": true,
+   "break_pair": "break_lantern_broken",
+   "tags": [
+    "breakable",
+    "break_pair",
+    "lantern"
+   ],
+   "theme": "village",
+   "folder": "breakables_more_b",
+   "aether_use": "Intact village lamp post: timber post on a stone wedge base, rope wrap, curved brass bracket and hanging cage lantern with a glowing core.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/breakables_more_b/break_lantern_intact/break_lantern_intact_lod0.glb",
+   "lod1": "res://assets/models/generated/breakables_more_b/break_lantern_intact/break_lantern_intact_lod1.glb",
+   "wave": 3,
+   "lane": "W3-B"
+  },
+  {
+   "id": "break_stall_broken",
+   "size_m": [
+    2.39,
+    1.14,
+    1.52
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 2000,
+   "tris_lod1": 922,
+   "break_pair": "break_stall_intact",
+   "tags": [
+    "breakable",
+    "break_pair",
+    "stall"
+   ],
+   "theme": "village",
+   "folder": "breakables_more_b",
+   "aether_use": "Collapsed village market stall remains: snapped posts, fallen folded awning, split counter halves, tipped baskets, broken sign board and scattered splinters.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/breakables_more_b/break_stall_broken/break_stall_broken_lod0.glb",
+   "lod1": "res://assets/models/generated/breakables_more_b/break_stall_broken/break_stall_broken_lod1.glb",
+   "wave": 3,
+   "lane": "W3-B"
+  },
+  {
+   "id": "break_stall_intact",
+   "size_m": [
+    2.34,
+    2.34,
+    1.38
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2464,
+   "tris_lod1": 1228,
+   "break_pair": "break_stall_broken",
+   "tags": [
+    "breakable",
+    "break_pair",
+    "stall"
+   ],
+   "theme": "village",
+   "folder": "breakables_more_b",
+   "aether_use": "Intact village market stall with four timber posts, sloped patched linen awning, plank counter, brass hanging scale, pictogram sign and two baskets of produce.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/breakables_more_b/break_stall_intact/break_stall_intact_lod0.glb",
+   "lod1": "res://assets/models/generated/breakables_more_b/break_stall_intact/break_stall_intact_lod1.glb",
+   "wave": 3,
+   "lane": "W3-B"
+  },
+  {
+   "id": "festival_cheer_stand",
+   "size_m": [
+    4.3,
+    2.17,
+    2.04
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2194,
+   "tris_lod1": 844,
+   "tags": [
+    "festival",
+    "village"
+   ],
+   "theme": "village",
+   "folder": "festival_a",
+   "aether_use": "Two-tier timber cheer stand with railing, side steps, bunting swag and flower planter for village victory ceremonies.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/festival_a/festival_cheer_stand/festival_cheer_stand_lod0.glb",
+   "lod1": "res://assets/models/generated/festival_a/festival_cheer_stand/festival_cheer_stand_lod1.glb",
+   "wave": 3,
+   "lane": "W3-K"
+  },
+  {
+   "id": "festival_ring_toss",
+   "size_m": [
+    1.32,
+    2.04,
+    1.3
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 1732,
+   "tris_lod1": 684,
+   "tags": [
+    "festival",
+    "village"
+   ],
+   "theme": "village",
+   "folder": "festival_a",
+   "aether_use": "Festival ring-toss post with staggered peg arms, painted target boards and rope/brass rings for village fairgrounds.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/festival_a/festival_ring_toss/festival_ring_toss_lod0.glb",
+   "lod1": "res://assets/models/generated/festival_a/festival_ring_toss/festival_ring_toss_lod1.glb",
+   "wave": 3,
+   "lane": "W3-K"
+  },
+  {
+   "id": "festival_scoreboard",
+   "size_m": [
+    1.77,
+    2.38,
+    0.65
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 1620,
+   "tris_lod1": 628,
+   "tags": [
+    "festival",
+    "village"
+   ],
+   "theme": "village",
+   "folder": "festival_a",
+   "aether_use": "Blank fairground scoreboard with sliding wooden bead markers and star/flag/hand pictograms for village festivals.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/festival_a/festival_scoreboard/festival_scoreboard_lod0.glb",
+   "lod1": "res://assets/models/generated/festival_a/festival_scoreboard/festival_scoreboard_lod1.glb",
+   "wave": 3,
+   "lane": "W3-K"
+  },
+  {
+   "id": "festival_strength_bell",
+   "size_m": [
+    2.25,
+    4.5,
+    1.82
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2498,
+   "tris_lod1": 1032,
+   "tags": [
+    "festival",
+    "village"
+   ],
+   "theme": "village",
+   "folder": "festival_a",
+   "aether_use": "Tall fairground strength-bell tower with hanging brass bell, guide rail, sliding weight and painted orange strike plate.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/festival_a/festival_strength_bell/festival_strength_bell_lod0.glb",
+   "lod1": "res://assets/models/generated/festival_a/festival_strength_bell/festival_strength_bell_lod1.glb",
+   "wave": 3,
+   "lane": "W3-K"
+  },
+  {
+   "id": "festival_confetti_cannon",
+   "size_m": [
+    0.93,
+    1.69,
+    1.25
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2164,
+   "tris_lod1": 1064,
+   "tags": [
+    "festival",
+    "village"
+   ],
+   "theme": "village",
+   "folder": "festival_b",
+   "aether_use": "Fairground confetti cannon on a two-wheel timber carriage with brass/teal barrel and packed paper burst.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/festival_b/festival_confetti_cannon/festival_confetti_cannon_lod0.glb",
+   "lod1": "res://assets/models/generated/festival_b/festival_confetti_cannon/festival_confetti_cannon_lod1.glb",
+   "wave": 3,
+   "lane": "W3-L"
+  },
+  {
+   "id": "festival_flag_bunting",
+   "size_m": [
+    6.32,
+    3.47,
+    0.48
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 1732,
+   "tris_lod1": 718,
+   "tags": [
+    "festival",
+    "village"
+   ],
+   "theme": "village",
+   "folder": "festival_b",
+   "aether_use": "Six-metre fairground bunting span between two timber poles with sagging rope, eleven flags and star medallion.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/festival_b/festival_flag_bunting/festival_flag_bunting_lod0.glb",
+   "lod1": "res://assets/models/generated/festival_b/festival_flag_bunting/festival_flag_bunting_lod1.glb",
+   "wave": 3,
+   "lane": "W3-L"
+  },
+  {
+   "id": "festival_podium",
+   "size_m": [
+    3.12,
+    1.5,
+    2.23
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 1668,
+   "tris_lod1": 688,
+   "tags": [
+    "festival",
+    "village"
+   ],
+   "theme": "village",
+   "folder": "festival_b",
+   "aether_use": "Three-step festival podium plinth with brass corner strips, pictogram fronts, linen runner and corner flags.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/festival_b/festival_podium/festival_podium_lod0.glb",
+   "lod1": "res://assets/models/generated/festival_b/festival_podium/festival_podium_lod1.glb",
+   "wave": 3,
+   "lane": "W3-L"
+  },
+  {
+   "id": "festival_prize_shelf",
+   "size_m": [
+    1.86,
+    2.02,
+    0.58
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2454,
+   "tris_lod1": 1292,
+   "tags": [
+    "festival",
+    "village"
+   ],
+   "theme": "village",
+   "folder": "festival_b",
+   "aether_use": "Timber prize display shelf with three shelves, pictogram back board, linen runner and chunky trophy prizes.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/festival_b/festival_prize_shelf/festival_prize_shelf_lod0.glb",
+   "lod1": "res://assets/models/generated/festival_b/festival_prize_shelf/festival_prize_shelf_lod1.glb",
+   "wave": 3,
+   "lane": "W3-L"
+  },
+  {
+   "id": "giant_bulb",
+   "size_m": [
+    2.2,
+    2.2,
+    2.2
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 1934,
+   "tris_lod1": 936,
+   "tags": [
+    "super_nature",
+    "wild",
+    "flora"
+   ],
+   "theme": "wild",
+   "folder": "giant_flora_a1",
+   "aether_use": "Half-buried layered giant bulb with curling root-green shoot leaves and chunky root toes.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/giant_flora_a1/giant_bulb/giant_bulb_lod0.glb",
+   "lod1": "res://assets/models/generated/giant_flora_a1/giant_bulb/giant_bulb_lod1.glb",
+   "wave": 3,
+   "lane": "W3-E"
+  },
+  {
+   "id": "giant_dandelion",
+   "size_m": [
+    2,
+    2.4,
+    2
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 3262,
+   "tris_lod1": 1360,
+   "tags": [
+    "super_nature",
+    "wild",
+    "flora"
+   ],
+   "theme": "wild",
+   "folder": "giant_flora_a1",
+   "aether_use": "Giant dandelion with a chunky linen seed-head ball, drifting tuft tips and jagged basal leaves.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/giant_flora_a1/giant_dandelion/giant_dandelion_lod0.glb",
+   "lod1": "res://assets/models/generated/giant_flora_a1/giant_dandelion/giant_dandelion_lod1.glb",
+   "wave": 3,
+   "lane": "W3-E"
+  },
+  {
+   "id": "giant_orchid",
+   "size_m": [
+    2.4,
+    2.99,
+    2.2
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 3100,
+   "tris_lod1": 1416,
+   "tags": [
+    "super_nature",
+    "wild",
+    "flora"
+   ],
+   "theme": "wild",
+   "folder": "giant_flora_a1",
+   "aether_use": "Three-metre arching orchid with chunky muted hex-magenta blooms, orange throats and a closed bud.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/giant_flora_a1/giant_orchid/giant_orchid_lod0.glb",
+   "lod1": "res://assets/models/generated/giant_flora_a1/giant_orchid/giant_orchid_lod1.glb",
+   "wave": 3,
+   "lane": "W3-E"
+  },
+  {
+   "id": "giant_pitcher_plant",
+   "size_m": [
+    2.2,
+    3,
+    2.2
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2262,
+   "tris_lod1": 988,
+   "tags": [
+    "super_nature",
+    "wild",
+    "flora"
+   ],
+   "theme": "wild",
+   "folder": "giant_flora_a1",
+   "aether_use": "Oversized super-nature pitcher plant cluster with a tall veined pitcher, side pitcher and overhanging hoods.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/giant_flora_a1/giant_pitcher_plant/giant_pitcher_plant_lod0.glb",
+   "lod1": "res://assets/models/generated/giant_flora_a1/giant_pitcher_plant/giant_pitcher_plant_lod1.glb",
+   "wave": 3,
+   "lane": "W3-E"
+  },
+  {
+   "id": "giant_moss_mound",
+   "size_m": [
+    2.5,
+    1.4,
+    2.5
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2308,
+   "tris_lod1": 912,
+   "tags": [
+    "super_nature",
+    "wild",
+    "flora"
+   ],
+   "theme": "wild",
+   "folder": "giant_flora_a2",
+   "aether_use": "Wide layered moss mound with chunky mushrooms, bracket caps, fern fronds, stones and a little root arch.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/giant_flora_a2/giant_moss_mound/giant_moss_mound_lod0.glb",
+   "lod1": "res://assets/models/generated/giant_flora_a2/giant_moss_mound/giant_moss_mound_lod1.glb",
+   "wave": 3,
+   "lane": "W3-F"
+  },
+  {
+   "id": "giant_reed_cluster",
+   "size_m": [
+    2,
+    3.2,
+    2
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2992,
+   "tris_lod1": 1360,
+   "tags": [
+    "super_nature",
+    "wild",
+    "flora"
+   ],
+   "theme": "wild",
+   "folder": "giant_flora_a2",
+   "aether_use": "Tall cluster of jointed reeds with five sausage-shaped seed heads, linen tuft tips and thick strap leaves.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/giant_flora_a2/giant_reed_cluster/giant_reed_cluster_lod0.glb",
+   "lod1": "res://assets/models/generated/giant_flora_a2/giant_reed_cluster/giant_reed_cluster_lod1.glb",
+   "wave": 3,
+   "lane": "W3-F"
+  },
+  {
+   "id": "giant_seed_head",
+   "size_m": [
+    1.6,
+    3,
+    1.6
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2976,
+   "tris_lod1": 1382,
+   "tags": [
+    "super_nature",
+    "wild",
+    "flora"
+   ],
+   "theme": "wild",
+   "folder": "giant_flora_a2",
+   "aether_use": "Three-metre seed-head plant with a crown-ridged pod cap, open pores with chunky seed balls and curling side pods.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/giant_flora_a2/giant_seed_head/giant_seed_head_lod0.glb",
+   "lod1": "res://assets/models/generated/giant_flora_a2/giant_seed_head/giant_seed_head_lod1.glb",
+   "wave": 3,
+   "lane": "W3-F"
+  },
+  {
+   "id": "giant_thistle",
+   "size_m": [
+    1.8,
+    2.5,
+    1.8
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2844,
+   "tris_lod1": 1300,
+   "tags": [
+    "super_nature",
+    "wild",
+    "flora"
+   ],
+   "theme": "wild",
+   "folder": "giant_flora_a2",
+   "aether_use": "Giant spiny thistle with winged stem ridges and three round muted hex-magenta spiky flower heads.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/giant_flora_a2/giant_thistle/giant_thistle_lod0.glb",
+   "lod1": "res://assets/models/generated/giant_flora_a2/giant_thistle/giant_thistle_lod1.glb",
+   "wave": 3,
+   "lane": "W3-F"
+  },
+  {
+   "id": "giant_glow_cap",
+   "size_m": [
+    3.24,
+    4.09,
+    3.22
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2554,
+   "tris_lod1": 1204,
+   "emissive_slot": true,
+   "tags": [
+    "super_nature",
+    "wild",
+    "flora"
+   ],
+   "theme": "wild",
+   "folder": "giant_flora_b1",
+   "aether_use": "A four-metre super-nature glow mushroom landmark with a storm-cyan gill ring.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/giant_flora_b1/giant_glow_cap/giant_glow_cap_lod0.glb",
+   "lod1": "res://assets/models/generated/giant_flora_b1/giant_glow_cap/giant_glow_cap_lod1.glb",
+   "wave": 3,
+   "lane": "W3-G"
+  },
+  {
+   "id": "giant_root_arch",
+   "size_m": [
+    5.19,
+    3.71,
+    2.07
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2798,
+   "tris_lod1": 1150,
+   "tags": [
+    "super_nature",
+    "wild",
+    "flora"
+   ],
+   "theme": "wild",
+   "folder": "giant_flora_b1",
+   "aether_use": "A five-metre woven root arch with a clear 2.4 x 2.6 m passable opening.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/giant_flora_b1/giant_root_arch/giant_root_arch_lod0.glb",
+   "lod1": "res://assets/models/generated/giant_flora_b1/giant_root_arch/giant_root_arch_lod1.glb",
+   "wave": 3,
+   "lane": "W3-G"
+  },
+  {
+   "id": "giant_spore_pod",
+   "size_m": [
+    2.39,
+    2.76,
+    2.33
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2452,
+   "tris_lod1": 1302,
+   "emissive_slot": true,
+   "tags": [
+    "super_nature",
+    "wild",
+    "flora"
+   ],
+   "theme": "wild",
+   "folder": "giant_flora_b1",
+   "aether_use": "A ribbed spore pod plant split along four seams to show its glowing cyan core.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/giant_flora_b1/giant_spore_pod/giant_spore_pod_lod0.glb",
+   "lod1": "res://assets/models/generated/giant_flora_b1/giant_spore_pod/giant_spore_pod_lod1.glb",
+   "wave": 3,
+   "lane": "W3-G"
+  },
+  {
+   "id": "giant_tendril",
+   "size_m": [
+    2.25,
+    4,
+    2.2
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2018,
+   "tris_lod1": 1112,
+   "tags": [
+    "super_nature",
+    "wild",
+    "flora"
+   ],
+   "theme": "wild",
+   "folder": "giant_flora_b1",
+   "aether_use": "A four-metre curling giant vine column with hook-coiled tendrils and a closed top bud.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/giant_flora_b1/giant_tendril/giant_tendril_lod0.glb",
+   "lod1": "res://assets/models/generated/giant_flora_b1/giant_tendril/giant_tendril_lod1.glb",
+   "wave": 3,
+   "lane": "W3-G"
+  },
+  {
+   "id": "giant_bracket_fungus",
+   "size_m": [
+    2.15,
+    3.03,
+    1.91
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2734,
+   "tris_lod1": 1196,
+   "tags": [
+    "super_nature",
+    "wild",
+    "flora"
+   ],
+   "theme": "wild",
+   "folder": "giant_flora_b2",
+   "aether_use": "A three-metre bracket fungus cluster of banded half-moon shelves stepped up a dead stump.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/giant_flora_b2/giant_bracket_fungus/giant_bracket_fungus_lod0.glb",
+   "lod1": "res://assets/models/generated/giant_flora_b2/giant_bracket_fungus/giant_bracket_fungus_lod1.glb",
+   "wave": 3,
+   "lane": "W3-H"
+  },
+  {
+   "id": "giant_cattail",
+   "size_m": [
+    1.37,
+    3.22,
+    1.31
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 1974,
+   "tris_lod1": 830,
+   "tags": [
+    "super_nature",
+    "wild",
+    "flora"
+   ],
+   "theme": "wild",
+   "folder": "giant_flora_b2",
+   "aether_use": "A three-metre super-nature cattail group with thick sausage seed heads and strap leaves.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/giant_flora_b2/giant_cattail/giant_cattail_lod0.glb",
+   "lod1": "res://assets/models/generated/giant_flora_b2/giant_cattail/giant_cattail_lod1.glb",
+   "wave": 3,
+   "lane": "W3-H"
+  },
+  {
+   "id": "giant_crystal_lotus",
+   "size_m": [
+    2.52,
+    2.18,
+    2.51
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2296,
+   "tris_lod1": 1042,
+   "emissive_slot": true,
+   "tags": [
+    "super_nature",
+    "wild",
+    "flora"
+   ],
+   "theme": "wild",
+   "folder": "giant_flora_b2",
+   "aether_use": "A crystal lotus on a wide pad leaf with layered petals and a glowing ring-teal crystal core.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/giant_flora_b2/giant_crystal_lotus/giant_crystal_lotus_lod0.glb",
+   "lod1": "res://assets/models/generated/giant_flora_b2/giant_crystal_lotus/giant_crystal_lotus_lod1.glb",
+   "wave": 3,
+   "lane": "W3-H"
+  },
+  {
+   "id": "giant_vine_curtain",
+   "size_m": [
+    2.32,
+    5.4,
+    1.54
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 3016,
+   "tris_lod1": 1396,
+   "tags": [
+    "super_nature",
+    "wild",
+    "flora"
+   ],
+   "theme": "wild",
+   "folder": "giant_flora_b2",
+   "aether_use": "A five-metre hanging vine curtain between two rooted pillars with a clear pass-through gap.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/giant_flora_b2/giant_vine_curtain/giant_vine_curtain_lod0.glb",
+   "lod1": "res://assets/models/generated/giant_flora_b2/giant_vine_curtain/giant_vine_curtain_lod1.glb",
+   "wave": 3,
+   "lane": "W3-H"
+  },
+  {
+   "id": "ragdoll_armor_chunk",
+   "size_m": [
+    0.67,
+    0.57,
+    0.39
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 872,
+   "tris_lod1": 472,
+   "tags": [
+    "debris",
+    "ragdoll",
+    "gore"
+   ],
+   "folder": "gore_dismember",
+   "aether_use": "Broken teal armour plate shard with jagged edge, bent brass rim, orange stripe and torn strap stub.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/gore_dismember/ragdoll_armor_chunk/ragdoll_armor_chunk_lod0.glb",
+   "lod1": "res://assets/models/generated/gore_dismember/ragdoll_armor_chunk/ragdoll_armor_chunk_lod1.glb",
+   "wave": 3,
+   "lane": "W3-J"
+  },
+  {
+   "id": "ragdoll_boot_chunk",
+   "size_m": [
+    0.33,
+    0.35,
+    0.5
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 864,
+   "tris_lod1": 354,
+   "tags": [
+    "debris",
+    "ragdoll",
+    "gore"
+   ],
+   "folder": "gore_dismember",
+   "aether_use": "Loose armoured boot chunk with brass toe cap, cracked thick sole, two buckled straps and closed shin cuff.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/gore_dismember/ragdoll_boot_chunk/ragdoll_boot_chunk_lod0.glb",
+   "lod1": "res://assets/models/generated/gore_dismember/ragdoll_boot_chunk/ragdoll_boot_chunk_lod1.glb",
+   "wave": 3,
+   "lane": "W3-J"
+  },
+  {
+   "id": "ragdoll_helmet_cracked",
+   "size_m": [
+    0.54,
+    0.57,
+    0.59
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 1492,
+   "tris_lod1": 708,
+   "tags": [
+    "debris",
+    "ragdoll",
+    "gore"
+   ],
+   "folder": "gore_dismember",
+   "aether_use": "Cracked hero-style teal helmet with a big jagged wedge broken out, brass crest and dark visor.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/gore_dismember/ragdoll_helmet_cracked/ragdoll_helmet_cracked_lod0.glb",
+   "lod1": "res://assets/models/generated/gore_dismember/ragdoll_helmet_cracked/ragdoll_helmet_cracked_lod1.glb",
+   "wave": 3,
+   "lane": "W3-J"
+  },
+  {
+   "id": "ragdoll_limb_arm",
+   "size_m": [
+    0.76,
+    0.25,
+    0.26
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 916,
+   "tris_lod1": 508,
+   "tags": [
+    "debris",
+    "ragdoll",
+    "gore"
+   ],
+   "folder": "gore_dismember",
+   "aether_use": "Stylized toy-like arm debris piece with linen sleeve, vambrace plate and capped shoulder ring.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/gore_dismember/ragdoll_limb_arm/ragdoll_limb_arm_lod0.glb",
+   "lod1": "res://assets/models/generated/gore_dismember/ragdoll_limb_arm/ragdoll_limb_arm_lod1.glb",
+   "wave": 3,
+   "lane": "W3-J"
+  },
+  {
+   "id": "ragdoll_limb_head",
+   "size_m": [
+    0.47,
+    0.5,
+    0.5
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 876,
+   "tris_lod1": 414,
+   "tags": [
+    "debris",
+    "ragdoll",
+    "gore"
+   ],
+   "folder": "gore_dismember",
+   "aether_use": "Stylized dummy-style head debris piece with teal dome, brass crest and closed banded neck cap.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/gore_dismember/ragdoll_limb_head/ragdoll_limb_head_lod0.glb",
+   "lod1": "res://assets/models/generated/gore_dismember/ragdoll_limb_head/ragdoll_limb_head_lod1.glb",
+   "wave": 3,
+   "lane": "W3-J"
+  },
+  {
+   "id": "ragdoll_limb_leg",
+   "size_m": [
+    0.89,
+    0.3,
+    0.39
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 1408,
+   "tris_lod1": 816,
+   "tags": [
+    "debris",
+    "ragdoll",
+    "gore"
+   ],
+   "folder": "gore_dismember",
+   "aether_use": "Stylized toy-like leg debris piece with linen wraps, teal greave plate and chunky boot.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/gore_dismember/ragdoll_limb_leg/ragdoll_limb_leg_lod0.glb",
+   "lod1": "res://assets/models/generated/gore_dismember/ragdoll_limb_leg/ragdoll_limb_leg_lod1.glb",
+   "wave": 3,
+   "lane": "W3-J"
+  },
+  {
+   "id": "ragdoll_stump_cap",
+   "size_m": [
+    0.49,
+    0.25,
+    0.49
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 708,
+   "tris_lod1": 376,
+   "tags": [
+    "debris",
+    "ragdoll",
+    "gore"
+   ],
+   "folder": "gore_dismember",
+   "aether_use": "Loose round padded armoured cap ring with brass rim, crossed linen straps and four rivets.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/gore_dismember/ragdoll_stump_cap/ragdoll_stump_cap_lod0.glb",
+   "lod1": "res://assets/models/generated/gore_dismember/ragdoll_stump_cap/ragdoll_stump_cap_lod1.glb",
+   "wave": 3,
+   "lane": "W3-J"
+  },
+  {
+   "id": "ragdoll_trophy_hand",
+   "size_m": [
+    0.38,
+    0.33,
+    0.48
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 1244,
+   "tris_lod1": 586,
+   "tags": [
+    "debris",
+    "ragdoll",
+    "gore"
+   ],
+   "folder": "gore_dismember",
+   "aether_use": "Loose armoured gauntlet hand with teal finger plates, brass knuckle studs and banded cuff.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/gore_dismember/ragdoll_trophy_hand/ragdoll_trophy_hand_lod0.glb",
+   "lod1": "res://assets/models/generated/gore_dismember/ragdoll_trophy_hand/ragdoll_trophy_hand_lod1.glb",
+   "wave": 3,
+   "lane": "W3-J"
+  },
+  {
+   "id": "hero_alt_battle_skirt",
+   "size_m": [
+    0.56,
+    0.44,
+    0.47
+   ],
+   "place": "wearable",
+   "solid": false,
+   "tris_lod0": 1132,
+   "tris_lod1": 508,
+   "attach_bone": "pelvis",
+   "attach_offset_m": [
+    0,
+    0,
+    0
+   ],
+   "socket_role": "battle_skirt",
+   "tags": [
+    "hero_gear",
+    "alt_gear",
+    "shared"
+   ],
+   "folder": "hero_alt_gear",
+   "aether_use": "Shared alternate brass-studded belt with layered plate and cloth tassets and a split front panel.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/hero_alt_gear/hero_alt_battle_skirt/hero_alt_battle_skirt_lod0.glb",
+   "lod1": "res://assets/models/generated/hero_alt_gear/hero_alt_battle_skirt/hero_alt_battle_skirt_lod1.glb",
+   "wave": 3,
+   "lane": "W3-I"
+  },
+  {
+   "id": "hero_alt_jetpack",
+   "size_m": [
+    0.56,
+    0.58,
+    0.32
+   ],
+   "place": "wearable",
+   "solid": false,
+   "tris_lod0": 1316,
+   "tris_lod1": 652,
+   "emissive_slot": true,
+   "attach_bone": "spine_03",
+   "attach_offset_m": [
+    0,
+    0.1,
+    0.2
+   ],
+   "socket_role": "jetpack",
+   "tags": [
+    "hero_gear",
+    "alt_gear",
+    "shared"
+   ],
+   "folder": "hero_alt_gear",
+   "aether_use": "Shared alternate compact twin-thruster jetpack with linen heat wraps and cyan glowing nozzle cores.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/hero_alt_gear/hero_alt_jetpack/hero_alt_jetpack_lod0.glb",
+   "lod1": "res://assets/models/generated/hero_alt_gear/hero_alt_jetpack/hero_alt_jetpack_lod1.glb",
+   "wave": 3,
+   "lane": "W3-I"
+  },
+  {
+   "id": "hexhand_alt_staff",
+   "size_m": [
+    0.34,
+    1.91,
+    0.34
+   ],
+   "place": "wearable",
+   "solid": false,
+   "tris_lod0": 1440,
+   "tris_lod1": 734,
+   "emissive_slot": true,
+   "attach_bone": "hand_r",
+   "attach_offset_m": [
+    0,
+    0.08,
+    -0.02
+   ],
+   "socket_role": "staff",
+   "tags": [
+    "hero_gear",
+    "alt_gear",
+    "hexhand"
+   ],
+   "folder": "hero_alt_gear",
+   "aether_use": "Hexhand alternate twisted timber and brass staff cradling a caged magenta orb in four card-blades.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/hero_alt_gear/hexhand_alt_staff/hexhand_alt_staff_lod0.glb",
+   "lod1": "res://assets/models/generated/hero_alt_gear/hexhand_alt_staff/hexhand_alt_staff_lod1.glb",
+   "wave": 3,
+   "lane": "W3-I"
+  },
+  {
+   "id": "petrel_alt_bracer",
+   "size_m": [
+    0.23,
+    0.3,
+    0.28
+   ],
+   "place": "wearable",
+   "solid": false,
+   "tris_lod0": 904,
+   "tris_lod1": 408,
+   "emissive_slot": true,
+   "attach_bone": "lowerarm_r",
+   "attach_offset_m": [
+    -0.06,
+    0.18,
+    0
+   ],
+   "socket_role": "bracer",
+   "tags": [
+    "hero_gear",
+    "alt_gear",
+    "petrel"
+   ],
+   "folder": "hero_alt_gear",
+   "aether_use": "Petrel alternate teal-gray forearm bracer with swept fin, brass latch and an orange inlay band.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/hero_alt_gear/petrel_alt_bracer/petrel_alt_bracer_lod0.glb",
+   "lod1": "res://assets/models/generated/hero_alt_gear/petrel_alt_bracer/petrel_alt_bracer_lod1.glb",
+   "wave": 3,
+   "lane": "W3-I"
+  },
+  {
+   "id": "ringwright_alt_halo",
+   "size_m": [
+    0.94,
+    0.94,
+    0.19
+   ],
+   "place": "wearable",
+   "solid": false,
+   "tris_lod0": 1124,
+   "tris_lod1": 628,
+   "emissive_slot": true,
+   "spin_pivot": true,
+   "attach_bone": "spine_03",
+   "attach_offset_m": [
+    0,
+    0.12,
+    0.2
+   ],
+   "socket_role": "halo",
+   "tags": [
+    "hero_gear",
+    "alt_gear",
+    "ringwright"
+   ],
+   "folder": "hero_alt_gear",
+   "aether_use": "Ringwright alternate armillary back halo with interlocked brass rings and a teal glowing inner band.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/hero_alt_gear/ringwright_alt_halo/ringwright_alt_halo_lod0.glb",
+   "lod1": "res://assets/models/generated/hero_alt_gear/ringwright_alt_halo/ringwright_alt_halo_lod1.glb",
+   "wave": 3,
+   "lane": "W3-I"
+  },
+  {
+   "id": "rootcaller_alt_crown",
+   "size_m": [
+    0.36,
+    0.3,
+    0.38
+   ],
+   "place": "wearable",
+   "solid": false,
+   "tris_lod0": 1048,
+   "tris_lod1": 424,
+   "emissive_slot": true,
+   "attach_bone": "Head",
+   "attach_offset_m": [
+    0,
+    0.1,
+    0
+   ],
+   "socket_role": "crown",
+   "tags": [
+    "hero_gear",
+    "alt_gear",
+    "rootcaller"
+   ],
+   "folder": "hero_alt_gear",
+   "aether_use": "Rootcaller alternate twisted-root crown with asymmetric antler tines and a green glowing seed pearl.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/hero_alt_gear/rootcaller_alt_crown/rootcaller_alt_crown_lod0.glb",
+   "lod1": "res://assets/models/generated/hero_alt_gear/rootcaller_alt_crown/rootcaller_alt_crown_lod1.glb",
+   "wave": 3,
+   "lane": "W3-I"
+  },
+  {
+   "id": "skein_alt_web_shooter",
+   "size_m": [
+    0.28,
+    0.33,
+    0.3
+   ],
+   "place": "wearable",
+   "solid": false,
+   "tris_lod0": 1152,
+   "tris_lod1": 550,
+   "emissive_slot": true,
+   "attach_bone": "lowerarm_r",
+   "attach_offset_m": [
+    -0.06,
+    0.18,
+    0
+   ],
+   "socket_role": "web_shooter",
+   "tags": [
+    "hero_gear",
+    "alt_gear",
+    "skein"
+   ],
+   "folder": "hero_alt_gear",
+   "aether_use": "Skein alternate wrist web-shooter with brass thread spool, spare cartridges and a red glow dot.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/hero_alt_gear/skein_alt_web_shooter/skein_alt_web_shooter_lod0.glb",
+   "lod1": "res://assets/models/generated/hero_alt_gear/skein_alt_web_shooter/skein_alt_web_shooter_lod1.glb",
+   "wave": 3,
+   "lane": "W3-I"
+  },
+  {
+   "id": "tempest_alt_axe_head",
+   "size_m": [
+    0.55,
+    0.51,
+    0.16
+   ],
+   "place": "wearable",
+   "solid": false,
+   "tris_lod0": 852,
+   "tris_lod1": 472,
+   "emissive_slot": true,
+   "attach_bone": "hand_r",
+   "attach_offset_m": [
+    0,
+    0.08,
+    -0.02
+   ],
+   "socket_role": "axe_head",
+   "tags": [
+    "hero_gear",
+    "alt_gear",
+    "tempest"
+   ],
+   "folder": "hero_alt_gear",
+   "aether_use": "Tempest alternate double-bit storm-axe head with brass spine bands and a cyan rune inlay strip.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/hero_alt_gear/tempest_alt_axe_head/tempest_alt_axe_head_lod0.glb",
+   "lod1": "res://assets/models/generated/hero_alt_gear/tempest_alt_axe_head/tempest_alt_axe_head_lod1.glb",
+   "wave": 3,
+   "lane": "W3-I"
+  },
+  {
+   "id": "landmark_aether_crash_pod",
+   "size_m": [
+    3.4,
+    2.79,
+    3.16
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2314,
+   "tris_lod1": 1040,
+   "tags": [
+    "landmark",
+    "wild"
+   ],
+   "theme": "wild",
+   "folder": "landmarks",
+   "aether_use": "Weathered half-buried Aether crash pod landmark half reclaimed by a crater mound.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/landmarks/landmark_aether_crash_pod/landmark_aether_crash_pod_lod0.glb",
+   "lod1": "res://assets/models/generated/landmarks/landmark_aether_crash_pod/landmark_aether_crash_pod_lod1.glb",
+   "wave": 3,
+   "lane": "W3-M"
+  },
+  {
+   "id": "landmark_broken_gate",
+   "size_m": [
+    5.33,
+    4.26,
+    1.72
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2918,
+   "tris_lod1": 1524,
+   "tags": [
+    "landmark",
+    "wild"
+   ],
+   "theme": "wild",
+   "folder": "landmarks",
+   "aether_use": "Ruined stone gateway landmark with one pier collapsed and a heavy gate leaf hanging askew.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/landmarks/landmark_broken_gate/landmark_broken_gate_lod0.glb",
+   "lod1": "res://assets/models/generated/landmarks/landmark_broken_gate/landmark_broken_gate_lod1.glb",
+   "wave": 3,
+   "lane": "W3-M"
+  },
+  {
+   "id": "landmark_hero_statue",
+   "size_m": [
+    2.25,
+    4.36,
+    2.14
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2618,
+   "tris_lod1": 1440,
+   "tags": [
+    "landmark",
+    "wild"
+   ],
+   "theme": "wild",
+   "folder": "landmarks",
+   "aether_use": "Original generic visored hero statue on a stepped stone plinth with a star plaque.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/landmarks/landmark_hero_statue/landmark_hero_statue_lod0.glb",
+   "lod1": "res://assets/models/generated/landmarks/landmark_hero_statue/landmark_hero_statue_lod1.glb",
+   "wave": 3,
+   "lane": "W3-M"
+  },
+  {
+   "id": "landmark_meteor_shard",
+   "size_m": [
+    2.45,
+    2.21,
+    2.84
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2148,
+   "tris_lod1": 968,
+   "tags": [
+    "landmark",
+    "wild"
+   ],
+   "theme": "wild",
+   "folder": "landmarks",
+   "aether_use": "Half-buried faceted meteor shard with a storm-cyan vein in a scorched crater rim.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/landmarks/landmark_meteor_shard/landmark_meteor_shard_lod0.glb",
+   "lod1": "res://assets/models/generated/landmarks/landmark_meteor_shard/landmark_meteor_shard_lod1.glb",
+   "wave": 3,
+   "lane": "W3-M"
+  },
+  {
+   "id": "landmark_offering_bowl",
+   "size_m": [
+    1.58,
+    1.16,
+    1.57
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2292,
+   "tris_lod1": 958,
+   "tags": [
+    "landmark",
+    "wild"
+   ],
+   "theme": "wild",
+   "folder": "landmarks",
+   "aether_use": "Carved stone offering bowl on a runed pedestal filled with offerings and moss.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/landmarks/landmark_offering_bowl/landmark_offering_bowl_lod0.glb",
+   "lod1": "res://assets/models/generated/landmarks/landmark_offering_bowl/landmark_offering_bowl_lod1.glb",
+   "wave": 3,
+   "lane": "W3-M"
+  },
+  {
+   "id": "landmark_old_banner",
+   "size_m": [
+    1.64,
+    5.18,
+    1.19
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2740,
+   "tris_lod1": 1224,
+   "tags": [
+    "landmark",
+    "wild"
+   ],
+   "theme": "wild",
+   "folder": "landmarks",
+   "aether_use": "Leaning 5 m war banner with a tattered sun-emblem cloth on a rocky cairn base.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/landmarks/landmark_old_banner/landmark_old_banner_lod0.glb",
+   "lod1": "res://assets/models/generated/landmarks/landmark_old_banner/landmark_old_banner_lod1.glb",
+   "wave": 3,
+   "lane": "W3-M"
+  },
+  {
+   "id": "landmark_sky_hook",
+   "size_m": [
+    2.34,
+    6.98,
+    2.63
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 3572,
+   "tris_lod1": 1386,
+   "tags": [
+    "landmark",
+    "wild"
+   ],
+   "theme": "wild",
+   "folder": "landmarks",
+   "aether_use": "Crooked 7 m ruined cable-anchor pylon with a big aged-brass hook-ring, pulleys and a snapped cable.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/landmarks/landmark_sky_hook/landmark_sky_hook_lod0.glb",
+   "lod1": "res://assets/models/generated/landmarks/landmark_sky_hook/landmark_sky_hook_lod1.glb",
+   "wave": 3,
+   "lane": "W3-M"
+  },
+  {
+   "id": "landmark_world_tree_stump",
+   "size_m": [
+    4.84,
+    5.94,
+    4.82
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 3684,
+   "tris_lod1": 1568,
+   "tags": [
+    "landmark",
+    "wild"
+   ],
+   "theme": "wild",
+   "folder": "landmarks",
+   "aether_use": "Giant 6 m world-tree stump with flaring buttress roots, splintered crown, runes and mushrooms.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/landmarks/landmark_world_tree_stump/landmark_world_tree_stump_lod0.glb",
+   "lod1": "res://assets/models/generated/landmarks/landmark_world_tree_stump/landmark_world_tree_stump_lod1.glb",
+   "wave": 3,
+   "lane": "W3-M"
+  },
+  {
+   "id": "slap_banana_peel",
+   "size_m": [
+    0.92,
+    0.49,
+    0.93
+   ],
+   "place": "floor",
+   "solid": false,
+   "tris_lod0": 928,
+   "tris_lod1": 360,
+   "tags": [
+    "slapstick",
+    "village"
+   ],
+   "theme": "village",
+   "folder": "slapstick_more_a",
+   "aether_use": "Oversized comic banana peel splayed on the ground as a trip-hazard slapstick prop.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/slapstick_more_a/slap_banana_peel/slap_banana_peel_lod0.glb",
+   "lod1": "res://assets/models/generated/slapstick_more_a/slap_banana_peel/slap_banana_peel_lod1.glb",
+   "wave": 3,
+   "lane": "W3-C"
+  },
+  {
+   "id": "slap_giant_mallet",
+   "size_m": [
+    1.5,
+    2.41,
+    1.17
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 1890,
+   "tris_lod1": 916,
+   "tags": [
+    "slapstick",
+    "village"
+   ],
+   "theme": "village",
+   "folder": "slapstick_more_a",
+   "aether_use": "Giant comedic mallet standing head-up on a stone base, used as a bonk-ready slapstick village hazard.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/slapstick_more_a/slap_giant_mallet/slap_giant_mallet_lod0.glb",
+   "lod1": "res://assets/models/generated/slapstick_more_a/slap_giant_mallet/slap_giant_mallet_lod1.glb",
+   "wave": 3,
+   "lane": "W3-C"
+  },
+  {
+   "id": "slap_launch_spring",
+   "size_m": [
+    1.28,
+    1.16,
+    1.16
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 1720,
+   "tris_lod1": 706,
+   "tags": [
+    "slapstick",
+    "village"
+   ],
+   "theme": "village",
+   "folder": "slapstick_more_a",
+   "aether_use": "Vertical coil launcher with padded plunger pad, up-chevron pictogram and side pull-lever.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/slapstick_more_a/slap_launch_spring/slap_launch_spring_lod0.glb",
+   "lod1": "res://assets/models/generated/slapstick_more_a/slap_launch_spring/slap_launch_spring_lod1.glb",
+   "wave": 3,
+   "lane": "W3-C"
+  },
+  {
+   "id": "slap_trampoline",
+   "size_m": [
+    2.91,
+    1.02,
+    2.91
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2676,
+   "tris_lod1": 1286,
+   "tags": [
+    "slapstick",
+    "village"
+   ],
+   "theme": "village",
+   "folder": "slapstick_more_a",
+   "aether_use": "Crate-lid spring pad trampoline with rope lacing and sandbag weights for bouncing slapstick stunts.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/slapstick_more_a/slap_trampoline/slap_trampoline_lod0.glb",
+   "lod1": "res://assets/models/generated/slapstick_more_a/slap_trampoline/slap_trampoline_lod1.glb",
+   "wave": 3,
+   "lane": "W3-C"
+  },
+  {
+   "id": "slap_comedy_button",
+   "size_m": [
+    1.34,
+    1.19,
+    1.25
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 1444,
+   "tris_lod1": 712,
+   "tags": [
+    "slapstick",
+    "village"
+   ],
+   "theme": "village",
+   "folder": "slapstick_more_b",
+   "aether_use": "Giant do-not-press floor button with domed web-red cap, orange down-arrow and two brass side bells.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/slapstick_more_b/slap_comedy_button/slap_comedy_button_lod0.glb",
+   "lod1": "res://assets/models/generated/slapstick_more_b/slap_comedy_button/slap_comedy_button_lod1.glb",
+   "wave": 3,
+   "lane": "W3-D"
+  },
+  {
+   "id": "slap_helmet_launcher",
+   "size_m": [
+    1.16,
+    1.59,
+    1.24
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2332,
+   "tris_lod1": 1364,
+   "tags": [
+    "slapstick",
+    "village"
+   ],
+   "theme": "village",
+   "folder": "slapstick_more_b",
+   "aether_use": "Spring-loaded helmet launcher with angled rail, cradle helmet, gauge dial and rope trip-line pedal.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/slapstick_more_b/slap_helmet_launcher/slap_helmet_launcher_lod0.glb",
+   "lod1": "res://assets/models/generated/slapstick_more_b/slap_helmet_launcher/slap_helmet_launcher_lod1.glb",
+   "wave": 3,
+   "lane": "W3-D"
+  },
+  {
+   "id": "slap_padded_post",
+   "size_m": [
+    0.94,
+    2.45,
+    0.96
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 1884,
+   "tris_lod1": 1092,
+   "tags": [
+    "slapstick",
+    "village"
+   ],
+   "theme": "village",
+   "folder": "slapstick_more_b",
+   "aether_use": "Striped padded bouncy post on a stone base, an oversized slapstick obstacle you bounce off.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/slapstick_more_b/slap_padded_post/slap_padded_post_lod0.glb",
+   "lod1": "res://assets/models/generated/slapstick_more_b/slap_padded_post/slap_padded_post_lod1.glb",
+   "wave": 3,
+   "lane": "W3-D"
+  },
+  {
+   "id": "slap_water_spray",
+   "size_m": [
+    0.9,
+    1.77,
+    1.34
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2064,
+   "tris_lod1": 1070,
+   "tags": [
+    "slapstick",
+    "village"
+   ],
+   "theme": "village",
+   "folder": "slapstick_more_b",
+   "aether_use": "Hand-pump water-spray stand with riveted tank, crank handle, red hose and wide nozzle with valve wheel.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/slapstick_more_b/slap_water_spray/slap_water_spray_lod0.glb",
+   "lod1": "res://assets/models/generated/slapstick_more_b/slap_water_spray/slap_water_spray_lod1.glb",
+   "wave": 3,
+   "lane": "W3-D"
+  },
+  {
+   "id": "upgrade_barracks_rack",
+   "size_m": [
+    2.96,
+    2.28,
+    0.99
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2640,
+   "tris_lod1": 1426,
+   "tags": [
+    "upgrade",
+    "village"
+   ],
+   "theme": "village",
+   "folder": "village_upgrades",
+   "aether_use": "Village barracks upgrade: long weapon rack with spears, swords, axes, shields and a chevron mark.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/village_upgrades/upgrade_barracks_rack/upgrade_barracks_rack_lod0.glb",
+   "lod1": "res://assets/models/generated/village_upgrades/upgrade_barracks_rack/upgrade_barracks_rack_lod1.glb",
+   "wave": 3,
+   "lane": "W3-N"
+  },
+  {
+   "id": "upgrade_forge_bellows",
+   "size_m": [
+    2.26,
+    1.55,
+    1.23
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 1800,
+   "tris_lod1": 772,
+   "emissive_slot": true,
+   "tags": [
+    "upgrade",
+    "village"
+   ],
+   "theme": "village",
+   "folder": "village_upgrades",
+   "aether_use": "Village forge upgrade: twin-chamber bellows feeding a stone hearth with a glowing ember bed.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/village_upgrades/upgrade_forge_bellows/upgrade_forge_bellows_lod0.glb",
+   "lod1": "res://assets/models/generated/village_upgrades/upgrade_forge_bellows/upgrade_forge_bellows_lod1.glb",
+   "wave": 3,
+   "lane": "W3-N"
+  },
+  {
+   "id": "upgrade_granary_sacks",
+   "size_m": [
+    2.13,
+    1.73,
+    1.57
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2300,
+   "tris_lod1": 1180,
+   "tags": [
+    "upgrade",
+    "village"
+   ],
+   "theme": "village",
+   "folder": "village_upgrades",
+   "aether_use": "Village granary upgrade: stack of tied grain sacks on a timber pallet with brass grain tags and scoop.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/village_upgrades/upgrade_granary_sacks/upgrade_granary_sacks_lod0.glb",
+   "lod1": "res://assets/models/generated/village_upgrades/upgrade_granary_sacks/upgrade_granary_sacks_lod1.glb",
+   "wave": 3,
+   "lane": "W3-N"
+  },
+  {
+   "id": "upgrade_healer_herb_shelf",
+   "size_m": [
+    2.28,
+    2.07,
+    0.68
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2512,
+   "tris_lod1": 1204,
+   "tags": [
+    "upgrade",
+    "village"
+   ],
+   "theme": "village",
+   "folder": "village_upgrades",
+   "aether_use": "Village healer upgrade: timber A-frame herb drying shelf with bundles, labelled jars and mortar.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/village_upgrades/upgrade_healer_herb_shelf/upgrade_healer_herb_shelf_lod0.glb",
+   "lod1": "res://assets/models/generated/village_upgrades/upgrade_healer_herb_shelf/upgrade_healer_herb_shelf_lod1.glb",
+   "wave": 3,
+   "lane": "W3-N"
+  },
+  {
+   "id": "upgrade_shrine_offerings",
+   "size_m": [
+    1.95,
+    1.9,
+    1.26
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2566,
+   "tris_lod1": 1240,
+   "tags": [
+    "upgrade",
+    "village"
+   ],
+   "theme": "village",
+   "folder": "village_upgrades",
+   "aether_use": "Village shrine upgrade: small bell-arch shrine on a stepped plinth crowded with offerings and garlands.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/village_upgrades/upgrade_shrine_offerings/upgrade_shrine_offerings_lod0.glb",
+   "lod1": "res://assets/models/generated/village_upgrades/upgrade_shrine_offerings/upgrade_shrine_offerings_lod1.glb",
+   "wave": 3,
+   "lane": "W3-N"
+  },
+  {
+   "id": "upgrade_tavern_garden",
+   "size_m": [
+    3.11,
+    1.71,
+    2.21
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2852,
+   "tris_lod1": 1624,
+   "tags": [
+    "upgrade",
+    "village"
+   ],
+   "theme": "village",
+   "folder": "village_upgrades",
+   "aether_use": "Village tavern upgrade: raised vegetable planter with barrels, trellis, ale sign, bench and watering can.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/village_upgrades/upgrade_tavern_garden/upgrade_tavern_garden_lod0.glb",
+   "lod1": "res://assets/models/generated/village_upgrades/upgrade_tavern_garden/upgrade_tavern_garden_lod1.glb",
+   "wave": 3,
+   "lane": "W3-N"
+  },
+  {
+   "id": "upgrade_watchtower_brazier",
+   "size_m": [
+    1.52,
+    2.44,
+    1.63
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2366,
+   "tris_lod1": 1088,
+   "emissive_slot": true,
+   "tags": [
+    "upgrade",
+    "village"
+   ],
+   "theme": "village",
+   "folder": "village_upgrades",
+   "aether_use": "Village watchtower upgrade: tripod brazier with an ember core, log stack and tattered pennant pole.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/village_upgrades/upgrade_watchtower_brazier/upgrade_watchtower_brazier_lod0.glb",
+   "lod1": "res://assets/models/generated/village_upgrades/upgrade_watchtower_brazier/upgrade_watchtower_brazier_lod1.glb",
+   "wave": 3,
+   "lane": "W3-N"
+  },
+  {
+   "id": "upgrade_workshop_bench",
+   "size_m": [
+    2.45,
+    1.62,
+    1.29
+   ],
+   "place": "floor",
+   "solid": true,
+   "tris_lod0": 2552,
+   "tris_lod1": 1090,
+   "tags": [
+    "upgrade",
+    "village"
+   ],
+   "theme": "village",
+   "folder": "village_upgrades",
+   "aether_use": "Village workshop upgrade: heavy workbench with tool board, brass vise, anvil block and half-built crate.",
+   "source": "aether/assets/models/generated",
+   "lod0": "res://assets/models/generated/village_upgrades/upgrade_workshop_bench/upgrade_workshop_bench_lod0.glb",
+   "lod1": "res://assets/models/generated/village_upgrades/upgrade_workshop_bench/upgrade_workshop_bench_lod1.glb",
+   "wave": 3,
+   "lane": "W3-N"
   }
  ]
 }

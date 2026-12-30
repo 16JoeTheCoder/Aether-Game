@@ -1,0 +1,20 @@
+{
+  "id": "landmark_aether_crash_pod",
+  "size_m": [
+    3.4,
+    2.79,
+    3.16
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 2314,
+  "tris_lod1": 1040,
+  "wave": 3,
+  "lane": "W3-M",
+  "theme": "wild",
+  "tags": [
+    "landmark",
+    "wild"
+  ],
+  "aether_use": "Weathered half-buried Aether crash pod landmark half reclaimed by a crater mound."
+}

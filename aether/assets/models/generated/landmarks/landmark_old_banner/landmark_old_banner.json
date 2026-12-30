@@ -1,0 +1,20 @@
+{
+  "id": "landmark_old_banner",
+  "size_m": [
+    1.64,
+    5.18,
+    1.19
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 2740,
+  "tris_lod1": 1224,
+  "wave": 3,
+  "lane": "W3-M",
+  "theme": "wild",
+  "tags": [
+    "landmark",
+    "wild"
+  ],
+  "aether_use": "Leaning 5 m war banner with a tattered sun-emblem cloth on a rocky cairn base."
+}

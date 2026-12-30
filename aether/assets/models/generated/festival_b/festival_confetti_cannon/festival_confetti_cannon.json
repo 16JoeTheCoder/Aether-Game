@@ -1,0 +1,20 @@
+{
+  "id": "festival_confetti_cannon",
+  "size_m": [
+    0.93,
+    1.69,
+    1.25
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 2164,
+  "tris_lod1": 1064,
+  "aether_use": "Fairground confetti cannon on a two-wheel timber carriage with brass/teal barrel and packed paper burst.",
+  "wave": 3,
+  "lane": "W3-L",
+  "theme": "village",
+  "tags": [
+    "festival",
+    "village"
+  ]
+}

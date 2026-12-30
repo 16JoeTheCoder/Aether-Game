@@ -1,0 +1,20 @@
+{
+  "id": "festival_strength_bell",
+  "size_m": [
+    2.25,
+    4.5,
+    1.82
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 2498,
+  "tris_lod1": 1032,
+  "aether_use": "Tall fairground strength-bell tower with hanging brass bell, guide rail, sliding weight and painted orange strike plate.",
+  "wave": 3,
+  "lane": "W3-K",
+  "theme": "village",
+  "tags": [
+    "festival",
+    "village"
+  ]
+}

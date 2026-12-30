@@ -1,0 +1,27 @@
+{
+  "id": "hero_alt_battle_skirt",
+  "size_m": [
+    0.56,
+    0.44,
+    0.47
+  ],
+  "place": "wearable",
+  "solid": false,
+  "tris_lod0": 1132,
+  "tris_lod1": 508,
+  "wave": 3,
+  "lane": "W3-I",
+  "aether_use": "Shared alternate brass-studded belt with layered plate and cloth tassets and a split front panel.",
+  "tags": [
+    "hero_gear",
+    "alt_gear",
+    "shared"
+  ],
+  "attach_bone": "pelvis",
+  "attach_offset_m": [
+    0,
+    0,
+    0
+  ],
+  "socket_role": "battle_skirt"
+}

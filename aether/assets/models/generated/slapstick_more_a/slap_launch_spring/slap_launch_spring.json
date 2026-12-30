@@ -1,0 +1,20 @@
+{
+  "id": "slap_launch_spring",
+  "size_m": [
+    1.28,
+    1.16,
+    1.16
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 1720,
+  "tris_lod1": 706,
+  "aether_use": "Vertical coil launcher with padded plunger pad, up-chevron pictogram and side pull-lever.",
+  "wave": 3,
+  "lane": "W3-C",
+  "theme": "village",
+  "tags": [
+    "slapstick",
+    "village"
+  ]
+}

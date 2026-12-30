@@ -1,0 +1,21 @@
+{
+  "id": "giant_dandelion",
+  "size_m": [
+    2,
+    2.4,
+    2
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 3262,
+  "tris_lod1": 1360,
+  "wave": 3,
+  "lane": "W3-E",
+  "theme": "wild",
+  "tags": [
+    "super_nature",
+    "wild",
+    "flora"
+  ],
+  "aether_use": "Giant dandelion with a chunky linen seed-head ball, drifting tuft tips and jagged basal leaves."
+}

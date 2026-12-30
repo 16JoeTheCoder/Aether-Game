@@ -1,0 +1,22 @@
+{
+  "id": "giant_crystal_lotus",
+  "size_m": [
+    2.52,
+    2.18,
+    2.51
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 2296,
+  "tris_lod1": 1042,
+  "aether_use": "A crystal lotus on a wide pad leaf with layered petals and a glowing ring-teal crystal core.",
+  "wave": 3,
+  "lane": "W3-H",
+  "theme": "wild",
+  "tags": [
+    "super_nature",
+    "wild",
+    "flora"
+  ],
+  "emissive_slot": true
+}

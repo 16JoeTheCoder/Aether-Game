@@ -1,0 +1,22 @@
+{
+  "id": "break_bench_broken",
+  "size_m": [
+    1.8,
+    0.57,
+    1.02
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 1028,
+  "tris_lod1": 392,
+  "wave": 3,
+  "lane": "W3-A",
+  "theme": "village",
+  "aether_use": "Smashed remains of the timber village bench: heaped split planks, cracked leg, snapped back rail and popped brass strap.",
+  "tags": [
+    "breakable",
+    "break_pair",
+    "bench"
+  ],
+  "break_pair": "break_bench_intact"
+}

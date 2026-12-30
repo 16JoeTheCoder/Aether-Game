@@ -1,0 +1,20 @@
+{
+  "id": "ragdoll_limb_leg",
+  "size_m": [
+    0.89,
+    0.3,
+    0.39
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 1408,
+  "tris_lod1": 816,
+  "wave": 3,
+  "lane": "W3-J",
+  "aether_use": "Stylized toy-like leg debris piece with linen wraps, teal greave plate and chunky boot.",
+  "tags": [
+    "debris",
+    "ragdoll",
+    "gore"
+  ]
+}

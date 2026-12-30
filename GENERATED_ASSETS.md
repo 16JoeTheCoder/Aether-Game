@@ -76,8 +76,9 @@ same layout and are indexed in `aether/data/generated_assets.json` (total **382 
 as `generated.<folder>.<id>` in `aether/data/asset_catalog.json`. They are our own vertex-colour-only
 Node ESM meshes (zero textures, zero third-party geometry, deterministic generators under
 `assets/tools/generated-pipeline/generators/<folder>/`). **The 241 imported assets above are
-untouched.** None of the new folders are wired into game code yet — Stage 3 wiring (hero animators,
-lair dressing, Dressing pools, airfield, breakables) is the next Opus 5.6 pass and is specified in
+untouched.** The Wave 1–2 asset session delivered them unwired; the Stage 3/6d passes on `nextpass`
+have since wired Waves 1–2 (hero gear, lair dressing, Dressing pools, airfield, breakables,
+slapstick props). Full asset catalogue and wiring notes are in
 `assets/tools/generated-pipeline/waves/ASSET_BIBLE_AND_HANDOFF.md` + the two WIRING_MAP files.
 
 ### Wave 1 — Hero & Boss Identity (72 assets, 14 folders)
@@ -122,3 +123,42 @@ Sidecars carry the new fields (`wave`, `lane`, `aether_use`, `tags`, optional `t
 `socket_role`/`attach_bone`/`attach_offset_m`/`break_pair`) and every asset has authored LOD1
 (35–60%). QC evidence: `assets/tools/generated-pipeline/waves/wave1/gate_report.md`,
 `waves/wave2/gate_report.md`; full catalogue in `waves/ASSET_BIBLE_AND_HANDOFF.md`.
+
+---
+
+## Super-wave 3 — Alternate Gear, Upgrades, Slapstick, Flora, Landmarks & Festivals (Dec 2026, branch `nextpass`)
+
+**72 new original procedural assets** (144 GLBs with LOD1) in 14 new folders, indexed in
+`aether/data/generated_assets.json` (total **454 assets** across 63 folders) and exposed as
+`generated.<folder>.<id>` in `aether/data/asset_catalog.json` (905 roles). Same contract as Waves 1–2:
+vertex-colour-only Node ESM meshes, zero textures/third-party geometry, deterministic generators,
+authored LOD1 (35–60%), no letters/text. **Wave 3 is not yet wired** into game code — see
+`assets/tools/generated-pipeline/waves/wave3/WIRING_MAP.md`. Gate: 72/72 PASS, 0 REJECT
+(`waves/wave3/gate_report.md`); totals 144,302 LOD0 tris / 67,518 LOD1 tris.
+
+### Wave 3 — 14 folders, 72 assets
+
+| Folder | Count | Lane | Use in Aether |
+| :--- | ---: | :--- | :--- |
+| `breakables_more_a` | 4 | W3-A | Village breakable pairs: timber bench + woven chair (intact/broken, `break_pair`) |
+| `breakables_more_b` | 4 | W3-B | Village breakable pairs: market stall + lamp post (intact/broken, lantern `emissive_slot`) |
+| `slapstick_more_a` | 4 | W3-C | Comedy hazards: giant mallet, comic banana peel, crate-lid trampoline, coil launcher |
+| `slapstick_more_b` | 4 | W3-D | Comedy hazards: padded post, water-spray pump, helmet launcher, giant floor button |
+| `giant_flora_a1` | 4 | W3-E | Oversized super-flora: pitcher plant, dandelion, orchid, sprouting bulb |
+| `giant_flora_a2` | 4 | W3-F | Oversized super-flora: thistle, seed-head plant, moss mound, reed cluster |
+| `giant_flora_b1` | 4 | W3-G | Oversized luminous flora: glow cap (`emissive_slot`), spore pod (`emissive_slot`), tendril, passable root arch |
+| `giant_flora_b2` | 4 | W3-H | Oversized flora: bracket fungus, vine curtain (passable gap), crystal lotus (`emissive_slot`), cattail |
+| `hero_alt_gear` | 8 | W3-I | Alt hero wearables (`place: wearable`): Petrel bracer + jetpack + battle skirt, Tempest axe head, Skein web shooter, Ringwright alt halo (`spin_pivot`), Rootcaller alt crown, Hexhand alt staff |
+| `gore_dismember` | 8 | W3-J | Stylized painted-toy ragdoll debris: arm, leg, head, stump cap, armor chunk, cracked helmet, gauntlet hand, boot chunk |
+| `festival_a` | 4 | W3-K | Fairground: ring toss, blank pictogram scoreboard, strength bell tower, two-tier cheer stand |
+| `festival_b` | 4 | W3-L | Fairground: confetti cannon, three-step podium, flag bunting span, prize shelf |
+| `landmarks` | 8 | W3-M | Big scenic pieces: crash pod, original hero statue, broken gate, offering bowl, world-tree stump, sky hook, old banner, meteor shard |
+| `village_upgrades` | 8 | W3-N | Village service upgrades: forge bellows (`emissive_slot`), granary sacks, herb shelf, tavern garden, barracks rack, workshop bench, shrine offerings, watchtower brazier (`emissive_slot`) |
+
+Sidecars carry `wave: 3`, `lane: W3-A..W3-N`, `aether_use`, `tags`, `theme` (`village` for
+breakables/slapstick/festival/village_upgrades, `wild` for flora/landmarks; `hero_alt_gear` and
+`gore_dismember` omit theme), `break_pair` (both ways), `attach_bone`/`attach_offset_m`/`socket_role`
+(wearables), `emissive_slot`/`spin_pivot` only when the nodes exist in LOD0+LOD1. QC evidence:
+`assets/tools/generated-pipeline/waves/wave3/gate_report.md`; full catalogue in
+`waves/ASSET_BIBLE_AND_HANDOFF.md`; wiring hints in `waves/wave3/WIRING_MAP.md`.
+

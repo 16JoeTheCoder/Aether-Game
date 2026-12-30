@@ -1,0 +1,21 @@
+{
+  "id": "giant_vine_curtain",
+  "size_m": [
+    2.32,
+    5.4,
+    1.54
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 3016,
+  "tris_lod1": 1396,
+  "aether_use": "A five-metre hanging vine curtain between two rooted pillars with a clear pass-through gap.",
+  "wave": 3,
+  "lane": "W3-H",
+  "theme": "wild",
+  "tags": [
+    "super_nature",
+    "wild",
+    "flora"
+  ]
+}

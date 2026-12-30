@@ -1,0 +1,28 @@
+{
+  "id": "hexhand_alt_staff",
+  "size_m": [
+    0.34,
+    1.91,
+    0.34
+  ],
+  "place": "wearable",
+  "solid": false,
+  "tris_lod0": 1440,
+  "tris_lod1": 734,
+  "wave": 3,
+  "lane": "W3-I",
+  "aether_use": "Hexhand alternate twisted timber and brass staff cradling a caged magenta orb in four card-blades.",
+  "tags": [
+    "hero_gear",
+    "alt_gear",
+    "hexhand"
+  ],
+  "attach_bone": "hand_r",
+  "attach_offset_m": [
+    0,
+    0.08,
+    -0.02
+  ],
+  "socket_role": "staff",
+  "emissive_slot": true
+}

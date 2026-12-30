@@ -1,0 +1,20 @@
+{
+  "id": "landmark_hero_statue",
+  "size_m": [
+    2.25,
+    4.36,
+    2.14
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 2618,
+  "tris_lod1": 1440,
+  "wave": 3,
+  "lane": "W3-M",
+  "theme": "wild",
+  "tags": [
+    "landmark",
+    "wild"
+  ],
+  "aether_use": "Original generic visored hero statue on a stepped stone plinth with a star plaque."
+}

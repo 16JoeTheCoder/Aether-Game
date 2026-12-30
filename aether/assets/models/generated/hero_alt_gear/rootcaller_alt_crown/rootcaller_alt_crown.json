@@ -1,0 +1,28 @@
+{
+  "id": "rootcaller_alt_crown",
+  "size_m": [
+    0.36,
+    0.3,
+    0.38
+  ],
+  "place": "wearable",
+  "solid": false,
+  "tris_lod0": 1048,
+  "tris_lod1": 424,
+  "wave": 3,
+  "lane": "W3-I",
+  "aether_use": "Rootcaller alternate twisted-root crown with asymmetric antler tines and a green glowing seed pearl.",
+  "tags": [
+    "hero_gear",
+    "alt_gear",
+    "rootcaller"
+  ],
+  "attach_bone": "Head",
+  "attach_offset_m": [
+    0,
+    0.1,
+    0
+  ],
+  "socket_role": "crown",
+  "emissive_slot": true
+}

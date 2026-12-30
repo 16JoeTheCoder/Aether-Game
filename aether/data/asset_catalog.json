@@ -1184,6 +1184,106 @@
       "clothesline": "res://assets/models/generated/village_life_b/clothesline/clothesline_lod0.glb",
       "festival_long_table": "res://assets/models/generated/village_life_b/festival_long_table/festival_long_table_lod0.glb",
       "village_bell": "res://assets/models/generated/village_life_b/village_bell/village_bell_lod0.glb"
+    },
+    "breakables_more_a": {
+      "break_bench_broken": "res://assets/models/generated/breakables_more_a/break_bench_broken/break_bench_broken_lod0.glb",
+      "break_bench_intact": "res://assets/models/generated/breakables_more_a/break_bench_intact/break_bench_intact_lod0.glb",
+      "break_chair_broken": "res://assets/models/generated/breakables_more_a/break_chair_broken/break_chair_broken_lod0.glb",
+      "break_chair_intact": "res://assets/models/generated/breakables_more_a/break_chair_intact/break_chair_intact_lod0.glb"
+    },
+    "breakables_more_b": {
+      "break_lantern_broken": "res://assets/models/generated/breakables_more_b/break_lantern_broken/break_lantern_broken_lod0.glb",
+      "break_lantern_intact": "res://assets/models/generated/breakables_more_b/break_lantern_intact/break_lantern_intact_lod0.glb",
+      "break_stall_broken": "res://assets/models/generated/breakables_more_b/break_stall_broken/break_stall_broken_lod0.glb",
+      "break_stall_intact": "res://assets/models/generated/breakables_more_b/break_stall_intact/break_stall_intact_lod0.glb"
+    },
+    "festival_a": {
+      "festival_cheer_stand": "res://assets/models/generated/festival_a/festival_cheer_stand/festival_cheer_stand_lod0.glb",
+      "festival_ring_toss": "res://assets/models/generated/festival_a/festival_ring_toss/festival_ring_toss_lod0.glb",
+      "festival_scoreboard": "res://assets/models/generated/festival_a/festival_scoreboard/festival_scoreboard_lod0.glb",
+      "festival_strength_bell": "res://assets/models/generated/festival_a/festival_strength_bell/festival_strength_bell_lod0.glb"
+    },
+    "festival_b": {
+      "festival_confetti_cannon": "res://assets/models/generated/festival_b/festival_confetti_cannon/festival_confetti_cannon_lod0.glb",
+      "festival_flag_bunting": "res://assets/models/generated/festival_b/festival_flag_bunting/festival_flag_bunting_lod0.glb",
+      "festival_podium": "res://assets/models/generated/festival_b/festival_podium/festival_podium_lod0.glb",
+      "festival_prize_shelf": "res://assets/models/generated/festival_b/festival_prize_shelf/festival_prize_shelf_lod0.glb"
+    },
+    "giant_flora_a1": {
+      "giant_bulb": "res://assets/models/generated/giant_flora_a1/giant_bulb/giant_bulb_lod0.glb",
+      "giant_dandelion": "res://assets/models/generated/giant_flora_a1/giant_dandelion/giant_dandelion_lod0.glb",
+      "giant_orchid": "res://assets/models/generated/giant_flora_a1/giant_orchid/giant_orchid_lod0.glb",
+      "giant_pitcher_plant": "res://assets/models/generated/giant_flora_a1/giant_pitcher_plant/giant_pitcher_plant_lod0.glb"
+    },
+    "giant_flora_a2": {
+      "giant_moss_mound": "res://assets/models/generated/giant_flora_a2/giant_moss_mound/giant_moss_mound_lod0.glb",
+      "giant_reed_cluster": "res://assets/models/generated/giant_flora_a2/giant_reed_cluster/giant_reed_cluster_lod0.glb",
+      "giant_seed_head": "res://assets/models/generated/giant_flora_a2/giant_seed_head/giant_seed_head_lod0.glb",
+      "giant_thistle": "res://assets/models/generated/giant_flora_a2/giant_thistle/giant_thistle_lod0.glb"
+    },
+    "giant_flora_b1": {
+      "giant_glow_cap": "res://assets/models/generated/giant_flora_b1/giant_glow_cap/giant_glow_cap_lod0.glb",
+      "giant_root_arch": "res://assets/models/generated/giant_flora_b1/giant_root_arch/giant_root_arch_lod0.glb",
+      "giant_spore_pod": "res://assets/models/generated/giant_flora_b1/giant_spore_pod/giant_spore_pod_lod0.glb",
+      "giant_tendril": "res://assets/models/generated/giant_flora_b1/giant_tendril/giant_tendril_lod0.glb"
+    },
+    "giant_flora_b2": {
+      "giant_bracket_fungus": "res://assets/models/generated/giant_flora_b2/giant_bracket_fungus/giant_bracket_fungus_lod0.glb",
+      "giant_cattail": "res://assets/models/generated/giant_flora_b2/giant_cattail/giant_cattail_lod0.glb",
+      "giant_crystal_lotus": "res://assets/models/generated/giant_flora_b2/giant_crystal_lotus/giant_crystal_lotus_lod0.glb",
+      "giant_vine_curtain": "res://assets/models/generated/giant_flora_b2/giant_vine_curtain/giant_vine_curtain_lod0.glb"
+    },
+    "gore_dismember": {
+      "ragdoll_armor_chunk": "res://assets/models/generated/gore_dismember/ragdoll_armor_chunk/ragdoll_armor_chunk_lod0.glb",
+      "ragdoll_boot_chunk": "res://assets/models/generated/gore_dismember/ragdoll_boot_chunk/ragdoll_boot_chunk_lod0.glb",
+      "ragdoll_helmet_cracked": "res://assets/models/generated/gore_dismember/ragdoll_helmet_cracked/ragdoll_helmet_cracked_lod0.glb",
+      "ragdoll_limb_arm": "res://assets/models/generated/gore_dismember/ragdoll_limb_arm/ragdoll_limb_arm_lod0.glb",
+      "ragdoll_limb_head": "res://assets/models/generated/gore_dismember/ragdoll_limb_head/ragdoll_limb_head_lod0.glb",
+      "ragdoll_limb_leg": "res://assets/models/generated/gore_dismember/ragdoll_limb_leg/ragdoll_limb_leg_lod0.glb",
+      "ragdoll_stump_cap": "res://assets/models/generated/gore_dismember/ragdoll_stump_cap/ragdoll_stump_cap_lod0.glb",
+      "ragdoll_trophy_hand": "res://assets/models/generated/gore_dismember/ragdoll_trophy_hand/ragdoll_trophy_hand_lod0.glb"
+    },
+    "hero_alt_gear": {
+      "hero_alt_battle_skirt": "res://assets/models/generated/hero_alt_gear/hero_alt_battle_skirt/hero_alt_battle_skirt_lod0.glb",
+      "hero_alt_jetpack": "res://assets/models/generated/hero_alt_gear/hero_alt_jetpack/hero_alt_jetpack_lod0.glb",
+      "hexhand_alt_staff": "res://assets/models/generated/hero_alt_gear/hexhand_alt_staff/hexhand_alt_staff_lod0.glb",
+      "petrel_alt_bracer": "res://assets/models/generated/hero_alt_gear/petrel_alt_bracer/petrel_alt_bracer_lod0.glb",
+      "ringwright_alt_halo": "res://assets/models/generated/hero_alt_gear/ringwright_alt_halo/ringwright_alt_halo_lod0.glb",
+      "rootcaller_alt_crown": "res://assets/models/generated/hero_alt_gear/rootcaller_alt_crown/rootcaller_alt_crown_lod0.glb",
+      "skein_alt_web_shooter": "res://assets/models/generated/hero_alt_gear/skein_alt_web_shooter/skein_alt_web_shooter_lod0.glb",
+      "tempest_alt_axe_head": "res://assets/models/generated/hero_alt_gear/tempest_alt_axe_head/tempest_alt_axe_head_lod0.glb"
+    },
+    "landmarks": {
+      "landmark_aether_crash_pod": "res://assets/models/generated/landmarks/landmark_aether_crash_pod/landmark_aether_crash_pod_lod0.glb",
+      "landmark_broken_gate": "res://assets/models/generated/landmarks/landmark_broken_gate/landmark_broken_gate_lod0.glb",
+      "landmark_hero_statue": "res://assets/models/generated/landmarks/landmark_hero_statue/landmark_hero_statue_lod0.glb",
+      "landmark_meteor_shard": "res://assets/models/generated/landmarks/landmark_meteor_shard/landmark_meteor_shard_lod0.glb",
+      "landmark_offering_bowl": "res://assets/models/generated/landmarks/landmark_offering_bowl/landmark_offering_bowl_lod0.glb",
+      "landmark_old_banner": "res://assets/models/generated/landmarks/landmark_old_banner/landmark_old_banner_lod0.glb",
+      "landmark_sky_hook": "res://assets/models/generated/landmarks/landmark_sky_hook/landmark_sky_hook_lod0.glb",
+      "landmark_world_tree_stump": "res://assets/models/generated/landmarks/landmark_world_tree_stump/landmark_world_tree_stump_lod0.glb"
+    },
+    "slapstick_more_a": {
+      "slap_banana_peel": "res://assets/models/generated/slapstick_more_a/slap_banana_peel/slap_banana_peel_lod0.glb",
+      "slap_giant_mallet": "res://assets/models/generated/slapstick_more_a/slap_giant_mallet/slap_giant_mallet_lod0.glb",
+      "slap_launch_spring": "res://assets/models/generated/slapstick_more_a/slap_launch_spring/slap_launch_spring_lod0.glb",
+      "slap_trampoline": "res://assets/models/generated/slapstick_more_a/slap_trampoline/slap_trampoline_lod0.glb"
+    },
+    "slapstick_more_b": {
+      "slap_comedy_button": "res://assets/models/generated/slapstick_more_b/slap_comedy_button/slap_comedy_button_lod0.glb",
+      "slap_helmet_launcher": "res://assets/models/generated/slapstick_more_b/slap_helmet_launcher/slap_helmet_launcher_lod0.glb",
+      "slap_padded_post": "res://assets/models/generated/slapstick_more_b/slap_padded_post/slap_padded_post_lod0.glb",
+      "slap_water_spray": "res://assets/models/generated/slapstick_more_b/slap_water_spray/slap_water_spray_lod0.glb"
+    },
+    "village_upgrades": {
+      "upgrade_barracks_rack": "res://assets/models/generated/village_upgrades/upgrade_barracks_rack/upgrade_barracks_rack_lod0.glb",
+      "upgrade_forge_bellows": "res://assets/models/generated/village_upgrades/upgrade_forge_bellows/upgrade_forge_bellows_lod0.glb",
+      "upgrade_granary_sacks": "res://assets/models/generated/village_upgrades/upgrade_granary_sacks/upgrade_granary_sacks_lod0.glb",
+      "upgrade_healer_herb_shelf": "res://assets/models/generated/village_upgrades/upgrade_healer_herb_shelf/upgrade_healer_herb_shelf_lod0.glb",
+      "upgrade_shrine_offerings": "res://assets/models/generated/village_upgrades/upgrade_shrine_offerings/upgrade_shrine_offerings_lod0.glb",
+      "upgrade_tavern_garden": "res://assets/models/generated/village_upgrades/upgrade_tavern_garden/upgrade_tavern_garden_lod0.glb",
+      "upgrade_watchtower_brazier": "res://assets/models/generated/village_upgrades/upgrade_watchtower_brazier/upgrade_watchtower_brazier_lod0.glb",
+      "upgrade_workshop_bench": "res://assets/models/generated/village_upgrades/upgrade_workshop_bench/upgrade_workshop_bench_lod0.glb"
     }
   }
 }

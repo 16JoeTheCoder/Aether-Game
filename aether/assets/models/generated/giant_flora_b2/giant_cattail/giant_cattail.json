@@ -1,0 +1,21 @@
+{
+  "id": "giant_cattail",
+  "size_m": [
+    1.37,
+    3.22,
+    1.31
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 1974,
+  "tris_lod1": 830,
+  "aether_use": "A three-metre super-nature cattail group with thick sausage seed heads and strap leaves.",
+  "wave": 3,
+  "lane": "W3-H",
+  "theme": "wild",
+  "tags": [
+    "super_nature",
+    "wild",
+    "flora"
+  ]
+}

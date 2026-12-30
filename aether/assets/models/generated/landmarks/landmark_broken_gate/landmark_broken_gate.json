@@ -1,0 +1,20 @@
+{
+  "id": "landmark_broken_gate",
+  "size_m": [
+    5.33,
+    4.26,
+    1.72
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 2918,
+  "tris_lod1": 1524,
+  "wave": 3,
+  "lane": "W3-M",
+  "theme": "wild",
+  "tags": [
+    "landmark",
+    "wild"
+  ],
+  "aether_use": "Ruined stone gateway landmark with one pier collapsed and a heavy gate leaf hanging askew."
+}

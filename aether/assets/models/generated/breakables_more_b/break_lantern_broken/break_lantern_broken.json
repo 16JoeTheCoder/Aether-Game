@@ -1,0 +1,22 @@
+{
+  "id": "break_lantern_broken",
+  "size_m": [
+    1.22,
+    0.77,
+    1.13
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 1244,
+  "tris_lod1": 692,
+  "wave": 3,
+  "lane": "W3-B",
+  "theme": "village",
+  "aether_use": "Fallen village lamp post remains: snapped post stub on a cracked stone base, lantern cage on its side with dark empty core, bent brass bracket, splinters and shards.",
+  "tags": [
+    "breakable",
+    "break_pair",
+    "lantern"
+  ],
+  "break_pair": "break_lantern_intact"
+}

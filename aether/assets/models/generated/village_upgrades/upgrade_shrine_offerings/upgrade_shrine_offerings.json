@@ -1,0 +1,20 @@
+{
+  "id": "upgrade_shrine_offerings",
+  "size_m": [
+    1.95,
+    1.9,
+    1.26
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 2566,
+  "tris_lod1": 1240,
+  "wave": 3,
+  "lane": "W3-N",
+  "theme": "village",
+  "tags": [
+    "upgrade",
+    "village"
+  ],
+  "aether_use": "Village shrine upgrade: small bell-arch shrine on a stepped plinth crowded with offerings and garlands."
+}

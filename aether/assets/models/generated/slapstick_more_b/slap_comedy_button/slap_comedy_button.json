@@ -1,0 +1,20 @@
+{
+  "id": "slap_comedy_button",
+  "size_m": [
+    1.34,
+    1.19,
+    1.25
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 1444,
+  "tris_lod1": 712,
+  "aether_use": "Giant do-not-press floor button with domed web-red cap, orange down-arrow and two brass side bells.",
+  "wave": 3,
+  "lane": "W3-D",
+  "theme": "village",
+  "tags": [
+    "slapstick",
+    "village"
+  ]
+}

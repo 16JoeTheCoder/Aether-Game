@@ -1,0 +1,20 @@
+{
+  "id": "ragdoll_armor_chunk",
+  "size_m": [
+    0.67,
+    0.57,
+    0.39
+  ],
+  "place": "floor",
+  "solid": false,
+  "tris_lod0": 872,
+  "tris_lod1": 472,
+  "wave": 3,
+  "lane": "W3-J",
+  "aether_use": "Broken teal armour plate shard with jagged edge, bent brass rim, orange stripe and torn strap stub.",
+  "tags": [
+    "debris",
+    "ragdoll",
+    "gore"
+  ]
+}

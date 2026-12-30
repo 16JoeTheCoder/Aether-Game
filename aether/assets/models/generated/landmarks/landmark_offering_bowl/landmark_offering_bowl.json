@@ -1,0 +1,20 @@
+{
+  "id": "landmark_offering_bowl",
+  "size_m": [
+    1.58,
+    1.16,
+    1.57
+  ],
+  "place": "floor",
+  "solid": true,
+  "tris_lod0": 2292,
+  "tris_lod1": 958,
+  "wave": 3,
+  "lane": "W3-M",
+  "theme": "wild",
+  "tags": [
+    "landmark",
+    "wild"
+  ],
+  "aether_use": "Carved stone offering bowl on a runed pedestal filled with offerings and moss."
+}
