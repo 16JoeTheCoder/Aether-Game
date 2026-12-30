@@ -28,6 +28,7 @@ func _ready() -> void:
 		i += 1
 	if _out.strip_edges().is_empty():
 		_out = "user://cutscenes"
+	_out = ProjectSettings.globalize_path(_out)
 	RunSave.stem = "user://reel_run_save"
 	DirAccess.make_dir_recursive_absolute(_out)
 	_run.call_deferred()
@@ -85,4 +86,8 @@ func _run() -> void:
 			sheet.blit_rect(frames[i], Rect2i(0, 0, 640, 360), Vector2i(640 * (i % 2), 360 * (i / 2)))
 		sheet.save_png("%s/%s_%s.png" % [_out, id, boss_id])
 		print("REEL ", id)
+	CutsceneDirector.auto_skip = false
+	main.queue_free()
+	await get_tree().process_frame
+	await get_tree().process_frame
 	get_tree().quit()

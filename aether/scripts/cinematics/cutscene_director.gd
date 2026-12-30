@@ -8,7 +8,7 @@ extends Node3D
 ## All timing comes from the data, so the dedicated server keeps time without a camera or a model.
 
 const DATA_PATH: String = "res://data/cutscenes.json"
-const BAR: float = 0.11
+const BAR: float = 0.12
 const SKIP_HOLD_S: float = 0.45
 ## A camera path is checked in this many pieces.
 const VIEW_STEPS: int = 8
@@ -424,10 +424,11 @@ func _build() -> void:
 		var edge: String = "anchor_bottom" if top else "anchor_top"
 		bar.set(edge, 0.0 if top else 1.0)
 		bar.create_tween().tween_property(bar, edge, BAR if top else 1.0 - BAR, 0.35).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
-	_title = _words(52, 0.70, 0.79, HORIZONTAL_ALIGNMENT_LEFT, Color(1.0, 0.95, 0.85))
-	_subtitle = _words(22, 0.85, 0.92, HORIZONTAL_ALIGNMENT_LEFT, Color(1.0, 0.78, 0.42))
-	_caption = _words(24, 0.80, 0.87, HORIZONTAL_ALIGNMENT_CENTER, Color(1.0, 0.97, 0.9))
-	_hint = _words(16, 0.93, 0.98, HORIZONTAL_ALIGNMENT_RIGHT, Color(1, 1, 1))
+	# Words live in the letterbox bands so they never cover the subject in the picture.
+	_title = _words(46, 0.004, BAR - 0.004, HORIZONTAL_ALIGNMENT_LEFT, Color(1.0, 0.95, 0.85))
+	_subtitle = _words(22, 1.0 - BAR + 0.004, 0.996, HORIZONTAL_ALIGNMENT_LEFT, Color(1.0, 0.78, 0.42))
+	_caption = _words(24, 1.0 - BAR + 0.004, 0.996, HORIZONTAL_ALIGNMENT_CENTER, Color(1.0, 0.97, 0.9))
+	_hint = _words(16, 0.935, 0.995, HORIZONTAL_ALIGNMENT_RIGHT, Color(1, 1, 1))
 	_hint.text = "hold F to skip"
 
 

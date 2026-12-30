@@ -555,10 +555,14 @@ func _draw_names(zoom: float) -> void:
 	for post: Dictionary in _outpost_marks():
 		var held: bool = bool(post["held"])
 		_label_placed(_to_map(post["pos"]), Vector2(0, 22.0 * zoom), str(post["name"]), 11, GOLD if held else Color(0.58, 0.56, 0.53))
+	var marker: Dictionary = _active_boss_marker()
+	var marker_id: StringName = _marker_boss_id(marker)
 	for lair: Dictionary in _lairs():
+		if lair["id"] == marker_id:
+			continue
 		var state: String = get_boss_state(lair["id"])
 		if state in ["Awake", "Marching"]:
-			continue
+			state = ""
 		var p_lair: Vector2 = _to_map(lair["pos"])
 		if state == "Unknown":
 			if level >= 1:
@@ -572,9 +576,9 @@ func _draw_names(zoom: float) -> void:
 		else:
 			if level >= 1:
 				_label_placed(p_lair, Vector2(0, 31.0 * zoom), "%s - %d SKULLS" % [str(lair["name"]), int(lair.get("skulls", 1))], 11, INK)
-	for entry: Dictionary in _active_bosses():
-		var boss: BossBase = entry["boss"] as BossBase
-		var p_boss: Vector2 = _to_map(entry["pos"])
+	if not marker.is_empty():
+		var boss: BossBase = marker["boss"] as BossBase
+		var p_boss: Vector2 = _to_map(marker["pos"])
 		var text: String = "ACTIVE BOSS"
 		if boss != null:
 			text = "%s - %s" % [boss.get_display_name(), "MARCHING" if boss.is_marching_on_settlement() else "AWAKE"]
@@ -788,46 +792,61 @@ func _coin(at: Vector2, r: float, id: StringName, state: String, skulls: int = 0
 		_skull_badge(at + Vector2(0, r + 10.0 * pk), skulls, pk, dull)
 
 
-## Awake or marching bosses, mirroring RunDirector.get_active_boss_beacon_pos() for the red sky beacon.
-func _active_bosses() -> Array[Dictionary]:
-	var out: Array[Dictionary] = []
-	var bosses: Array[BossBase] = []
-	for node: Node in get_tree().get_nodes_in_group("boss"):
-		var boss: BossBase = node as BossBase
-		if boss != null and not boss.is_down():
-			bosses.append(boss)
+## The single red active-boss marker, mirroring RunDirector.get_active_boss_beacon_pos() for the red sky beacon.
+func _active_boss_marker() -> Dictionary:
 	var director: RunDirector = _director()
 	var beacon: Vector3 = director.get_active_boss_beacon_pos() if director != null else Vector3.INF
-	var used: Array[BossBase] = []
+	var awake: Array[BossBase] = []
+	for node: Node in get_tree().get_nodes_in_group("boss"):
+		var boss: BossBase = node as BossBase
+		if boss != null and not boss.is_down() and boss.is_fighting():
+			awake.append(boss)
 	if beacon.is_finite():
 		var nearest: BossBase = null
 		var best_d: float = 18.0
-		for boss: BossBase in bosses:
+		for boss: BossBase in awake:
 			var d: float = boss.global_position.distance_to(beacon)
 			if d < best_d:
 				best_d = d
 				nearest = boss
-		out.append({"pos": beacon, "boss": nearest})
-		if nearest != null:
-			used.append(nearest)
-	for boss: BossBase in bosses:
-		if used.has(boss):
-			continue
-		out.append({"pos": boss.global_position, "boss": boss})
-	return out
+		return {"pos": beacon, "boss": nearest}
+	if awake.is_empty():
+		return {}
+	# The beacon updates on the director's next frame; before that, pick the nearest titan like it does.
+	var net: NetManager = get_tree().get_first_node_in_group("net_manager") as NetManager
+	var hero: Node3D = net.get_local_hero() if net != null else null
+	var ref_pos: Vector3 = hero.global_position if hero != null else Vector3.ZERO
+	var best: BossBase = awake[0]
+	var best_d2: float = best.global_position.distance_squared_to(ref_pos)
+	for boss: BossBase in awake:
+		var d2: float = boss.global_position.distance_squared_to(ref_pos)
+		if d2 < best_d2:
+			best_d2 = d2
+			best = boss
+	return {"pos": best.global_position, "boss": best}
+
+
+func _marker_boss_id(marker: Dictionary) -> StringName:
+	var boss: BossBase = marker.get("boss") as BossBase
+	return boss.get_kit().boss_id if boss != null else &""
 
 
 func _draw_lairs(zoom: float) -> void:
+	var marker: Dictionary = _active_boss_marker()
+	var marker_id: StringName = _marker_boss_id(marker)
 	for lair: Dictionary in _lairs():
-		var state: String = get_boss_state(lair["id"])
-		if state in ["Awake", "Marching"]:
+		if lair["id"] == marker_id:
 			continue
+		var state: String = get_boss_state(lair["id"])
+		# A second titan up at once keeps its neutral lair coin; only the beacon boss is red.
+		if state in ["Awake", "Marching"]:
+			state = ""
 		var p: Vector2 = _to_map(lair["pos"])
 		_sign_den(p, zoom)
 		_coin(p, 14.0 * zoom, lair["id"], state, int(lair.get("skulls", 1)))
-	for entry: Dictionary in _active_bosses():
-		var boss: BossBase = entry["boss"] as BossBase
-		var p_boss: Vector2 = _to_map(entry["pos"])
+	if not marker.is_empty():
+		var boss: BossBase = marker["boss"] as BossBase
+		var p_boss: Vector2 = _to_map(marker["pos"])
 		var r: float = 15.0 * zoom
 		if boss != null and boss.is_marching_on_settlement():
 			_marks.draw_dashed_line(p_boss, _to_map(boss.get_march_target()), RED, 2.6, 10.0, true, true)
@@ -1032,10 +1051,11 @@ func _draw_hover() -> void:
 					text = "%s: %s" % [str(lair["name"]), state.to_lower()]
 			_label(at + Vector2(0, -20), text, 16, INK)
 			return
-	for entry: Dictionary in _active_bosses():
-		var p_boss: Vector2 = _to_map(entry["pos"])
+	var marker: Dictionary = _active_boss_marker()
+	if not marker.is_empty():
+		var p_boss: Vector2 = _to_map(marker["pos"])
 		if at.distance_to(p_boss) < 26.0:
-			var boss: BossBase = entry["boss"] as BossBase
+			var boss: BossBase = marker["boss"] as BossBase
 			if boss != null:
 				_label(at + Vector2(0, -20), "%s: %d skulls, %s" % [boss.get_display_name(), _skulls_of(boss.get_kit().boss_id), "marching on the village" if boss.is_marching_on_settlement() else "awake"], 16, RED)
 			else:

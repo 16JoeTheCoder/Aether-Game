@@ -149,11 +149,10 @@ func _build_backdrop() -> void:
 	_root.add_child(base)
 	var grad: Gradient = Gradient.new()
 	grad.set_color(0, Color(0.075, 0.115, 0.175, 1.0))
-	grad.set_color(1, Color(0.03, 0.05, 0.085, 1.0))
-	grad.set_color(2, Color(0.012, 0.022, 0.04, 1.0))
+	grad.set_color(1, Color(0.012, 0.022, 0.04, 1.0))
 	grad.set_offset(0, 0.0)
-	grad.set_offset(1, 0.55)
-	grad.set_offset(2, 1.0)
+	grad.set_offset(1, 1.0)
+	grad.add_point(0.55, Color(0.03, 0.05, 0.085, 1.0))
 	var sky: GradientTexture2D = GradientTexture2D.new()
 	sky.gradient = grad
 	sky.width = 256

@@ -5,6 +5,7 @@ extends Area3D
 
 var _owner_peer: int = 1
 var _model: Node3D
+var _spire_mat: StandardMaterial3D
 
 
 func setup(owner_peer: int) -> void:
@@ -23,15 +24,25 @@ func _ready() -> void:
 	_model.scale = Vector3.ONE * 1.6
 	_model.position.y = 1.0
 	add_child(_model)
-	var beam: MeshInstance3D = Fx.mesh(Fx.tube(0.25, 70.0), Fx.glow(Color(1.0, 0.6, 0.25), 3.0, 0.4))
-	beam.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	beam.position.y = 35.0
-	add_child(beam)
+	# Ground-level beacon only: the sky stays clear (only the active boss beacon rises).
+	var ring: MeshInstance3D = Fx.mesh(Fx.ring(1.6, 0.14), Fx.glow(Color(1.0, 0.6, 0.25), 3.0, 0.4))
+	ring.name = "GroundRing"
+	ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	ring.position.y = 0.2
+	add_child(ring)
+	_spire_mat = Fx.glow(Color(1.0, 0.6, 0.25), 2.2, 0.32)
+	var spire: MeshInstance3D = Fx.mesh(Fx.tube(0.18, 2.2, 0.05), _spire_mat)
+	spire.name = "PulseSpire"
+	spire.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	spire.position.y = 1.1
+	add_child(spire)
 	body_entered.connect(_on_body_entered)
 
 
 func _process(delta: float) -> void:
 	_model.rotate_y(delta * 1.8)
+	if _spire_mat != null:
+		_spire_mat.emission_energy_multiplier = 2.2 + 0.7 * (0.5 + 0.5 * sin(Time.get_ticks_msec() * 0.004))
 
 
 func _on_body_entered(body: Node3D) -> void:

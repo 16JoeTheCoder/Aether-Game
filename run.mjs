@@ -39,11 +39,31 @@ if (args[0] === 'islands') {
   process.exit(ok ? 0 : 1);
 }
 if (args[0] === 'check') {
-  const ok = (await Promise.all([
-    check('parse check', 'parse_check'),
-    check('rules', 'survival_sim'),
-    ...['lobby', 'world', 'fight', 'saves', 'plane', 'ends'].map((part) => check(`smoke ${part}`, 'smoke_test', `--part=${part}`)),
-  ])).every(Boolean);
+  // Run in bounded waves: parse check fails fast, lobby gets the machine to itself because it times
+  // world generation, then the rest run two at a time so timing budgets are never starved.
+  const pool = async (jobs, limit) => {
+    const results = [];
+    let next = 0;
+    const worker = async () => {
+      while (next < jobs.length) {
+        const index = next++;
+        results[index] = await jobs[index]();
+      }
+    };
+    await Promise.all(Array.from({ length: Math.min(limit, jobs.length) }, worker));
+    return results;
+  };
+  let ok = await check('parse check', 'parse_check');
+  if (ok) {
+    ok = await check('smoke lobby', 'smoke_test', '--part=lobby');
+  }
+  if (ok) {
+    const rest = [
+      () => check('rules', 'survival_sim'),
+      ...['world', 'fight', 'saves', 'plane', 'ends'].map((part) => () => check(`smoke ${part}`, 'smoke_test', `--part=${part}`)),
+    ];
+    ok = (await pool(rest, 2)).every(Boolean);
+  }
   console.log(ok ? 'CHECK PASSED' : 'CHECK FAILED');
   process.exit(ok ? 0 : 1);
 }

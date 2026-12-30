@@ -13,9 +13,10 @@ const SEED: int = 1337
 const PARTS: Array[String] = ["lobby", "world", "fight", "saves", "plane", "ends"]
 const DECK: Vector3 = Vector3(0, 160, 0)
 const KEYS: Dictionary = {
-	"weapon_slot_1": KEY_1, "weapon_slot_2": KEY_2, "weapon_slot_3": KEY_3, "ability_q": KEY_Q, "ability_e": KEY_E,
-	"ultimate_x": KEY_X, "interact_f": KEY_F, "refresh_r": KEY_R, "stance_z": KEY_Z, "map_toggle": KEY_M,
+	"weapon_slot_1": KEY_1, "weapon_slot_2": KEY_2,
+	"ultimate_x": KEY_X, "interact_f": KEY_F, "map_toggle": KEY_M,
 }
+const REMOVED_LEGACY_ACTIONS: Array[String] = ["weapon_slot_3", "ability_q", "ability_e", "refresh_r", "stance_z"]
 
 var _faults: PackedStringArray = PackedStringArray()
 var _failed: int = 0
@@ -749,7 +750,11 @@ func _check_villagers() -> void:
 		_main.add_child(v)
 		v.setup(str(Villager.ids()[i]), DECK + Vector3(i * 4.0, 0.0, 60.0))
 		made.append(v)
-	await _wait(0.6)
+	await _until(func() -> bool:
+		return made.all(func(person: Villager) -> bool:
+			var player: AnimationPlayer = person.find_child("VillagerPlayer", true, false) as AnimationPlayer
+			var work: String = str(Villager.people()["roles"][person.role_id]["work"])
+			return person.get_activity() == "work" and player != null and player.current_animation == work), 2.5)
 	_want(made.size() == 15, "%d villagers instead of 15" % made.size())
 	for v: Villager in made:
 		var id: String = v.role_id
@@ -763,12 +768,12 @@ func _check_villagers() -> void:
 		PhysicsImpactBus.apply_impact(v, PhysicsImpactBus.make_payload(0, 100000.0, "beast"))
 		_want(v.is_down() and not v.is_targetable() and not v.get_save().is_empty(), "%s was not knocked down" % id)
 		v.load_save({"down": 0.2})
-	await _wait(0.8)
+	await _until(func() -> bool: return made.all(func(person: Villager) -> bool: return is_instance_valid(person) and not person.is_down() and person.is_targetable()), 2.5)
 	for v: Villager in made:
 		if _want(is_instance_valid(v), "a villager died"):
 			_want(not v.is_down() and v.is_targetable(), "%s did not get up" % v.role_id)
 			v.hour_override = 2.0
-	await _wait(0.6)
+	await _until(func() -> bool: return made.all(func(person: Villager) -> bool: return is_instance_valid(person) and person.get_activity() == "sleep" and not person.is_targetable()), 2.5)
 	for v: Villager in made:
 		_want(v.get_activity() == "sleep" and not v.is_targetable(), "%s does not sleep (%s)" % [v.role_id, v.get_activity()])
 		v.queue_free()
@@ -1661,12 +1666,10 @@ func _check_petrel_kit() -> void:
 	var hero: PetrelHero = await _use_hero(0)
 	var combat: HeroCombat = hero.get_combat()
 	_want(combat.uses_simplified_contract(), "Petrel is not on the simplified contract")
-	# No Z stance and no 3rd weapon slot on the unified 1/2/X contract.
-	var stance: int = combat.suit_mode
-	await _tap("stance_z")
-	_want(combat.suit_mode == stance, "Z changed the stance")
-	await _tap("weapon_slot_3")
-	_want(combat.weapon == 0, "3 selected a weapon slot")
+	# No Z stance, Q/E/R, or 3rd weapon slot on the unified 1/2/X contract.
+	for dead_action: String in REMOVED_LEGACY_ACTIONS:
+		_want(not InputMap.has_action(dead_action), "legacy action %s still declared" % dead_action)
+	_want(combat.weapon == 0, "Petrel weapon slot drifted from 0")
 	# Attack 1 (LMB / 1): repulsor bolts.
 	var foe: EnemyBase = _dummy(DECK + Vector3(0, 0, -14))
 	await _aim(hero, Fx.center(foe))
@@ -1896,8 +1899,7 @@ func _check_skein_kit() -> void:
 	hero.recall_to(DECK + Vector3(0, 0.2, 10))
 	hero.repair_full()
 	await _wait(0.3)
-	await _tap("stance_z")
-	_want(not combat.is_sensing(), "Z still triggers reflexes under the unified contract")
+	_want(not InputMap.has_action("stance_z") and not combat.is_sensing(), "Z still active under the unified contract")
 	time_ok = time_ok and is_equal_approx(Engine.time_scale, 1.0)
 	combat.cycle_stance()
 	var hp: float = hero.get_hp()

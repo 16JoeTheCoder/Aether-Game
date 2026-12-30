@@ -7,7 +7,7 @@ extends Resource
 @export var boss_id: StringName = &"ASHEN_COLOSSUS"
 @export var display_name: String = "The Ashen Colossus"
 @export var ascended_name: String = "Ascended Colossus"
-@export var arrival_line: String = "It is walking to the compound"
+@export var arrival_line: String = "It is marching on the village"
 @export var salvage_name: String = "core"
 @export var boss_scene_path: String = "res://scenes/boss/ashen_colossus.tscn"
 @export var model_path: String = "res://assets/models/colossus_lod0.glb"

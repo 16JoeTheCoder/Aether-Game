@@ -272,7 +272,7 @@ func _update_boss_beacon() -> void:
 	_ensure_boss_beacon()
 	if _boss_beacon == null:
 		return
-	_boss_beacon.visible = true
+	_boss_beacon.visible = not CutsceneDirector.is_playing()
 	_boss_beacon.global_position = _boss_beacon_pos
 	var cam: Camera3D = get_viewport().get_camera_3d()
 	if cam != null:

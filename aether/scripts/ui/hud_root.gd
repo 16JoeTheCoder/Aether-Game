@@ -1,7 +1,7 @@
 class_name HudRoot
 extends Control
 
-## Everything on screen except the hand-drawn visor: prompts, companion lines, ticker, banner, the ship's-locker
+## Everything on screen except the hand-drawn visor: prompts, companion lines, ticker, banner, the village locker
 ## menu, augment cards, the command uplink and the summary. Also owns the mouse mode.
 
 const BONE: Color = VisorOverlay.BONE
@@ -29,7 +29,7 @@ const CONTRACTS: Array[String] = [
 	"Brutality (+40%): half village HP, double death cost",
 	"Double Feature (+40%): two titans"
 ]
-const BADGES: Array[String] = ["Ascended Slayer", "Last Stand Clutch", "Untouched Compound", "Fastball Special", "Friendly Fire Menace", "Iced Out", "Sky Carrier", "Last Hero Standing", "Overclock Master"]
+const BADGES: Array[String] = ["Ascended Slayer", "Last Stand Clutch", "Untouched Village", "Fastball Special", "Friendly Fire Menace", "Iced Out", "Sky Carrier", "Last Hero Standing", "Overclock Master"]
 const ORDERS: Array[String] = ["Fire turret", "Paint target", "Orbital barrage", "Pilot Halyard"]
 const CONTROLS: String = "WASD move  ·  Space jump / fly  ·  Shift boost  ·  Ctrl descend  ·  Alt roll\n1 / LMB Primary  ·  2 / RMB AOE / Strike  ·  X Ultimate  ·  F Interact / Finisher  ·  M Map  ·  Esc Pause"
 const KEYS: String = CONTROLS
@@ -130,7 +130,7 @@ func _ready() -> void:
 	_refresh_mouse()
 
 
-## The title over the compound; the rest of the HUD waits until it is gone.
+## The title over the village; the rest of the HUD waits until it is gone.
 func show_title() -> TitleScreen:
 	var hidden: Array[CanvasItem] = []
 	for child: Node in get_children():
@@ -264,7 +264,7 @@ func _build_title() -> void:
 	_title = _column(0)
 	_place(_title, Control.PRESET_TOP_LEFT, Vector2(40, 34), Vector2(700, 120))
 	_title.add_child(_label("IRON AETHER SWARM", 46))
-	_title.add_child(_label("Step on the launch ring to deploy", 18, AMBER))
+	_title.add_child(_label("Step to the village bell / war board to deploy", 18, AMBER))
 
 
 func _build_menu() -> void:
@@ -1098,7 +1098,7 @@ func _update_prompt(hero: PetrelHero) -> void:
 		var id: int = builder.get_selected_module()
 		text = "%s   %d aether      wheel: change   R: turn   LMB: place   RMB: done" % [BuildModule.NAMES[id].capitalize(), builder.get_cost(id)]
 	elif _phase == GameTypes.GamePhase.LOBBY_DANGER_ROOM and hero != null and hero.is_in_zone("armory_pad"):
-		text = "F: open the ship's locker"
+		text = "F: open the smithy locker"
 	elif _phase == GameTypes.GamePhase.LOBBY_DANGER_ROOM and hero != null and hero.is_in_zone("armory_bay"):
 		text = "F: suit up"
 	elif hero != null:

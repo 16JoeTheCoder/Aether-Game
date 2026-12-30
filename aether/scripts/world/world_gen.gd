@@ -157,6 +157,7 @@ func generate(world_seed: int, _active_mutators: Array[int] = []) -> void:
 	for biome: int in range(1, 5):
 		Dressing.dress_region(_content, biome, _seed, Callable(self, "_dress_spot"))
 	_build_scatter()
+	_build_ground_patches()
 	_build_hazards()
 	for path: String in coming:
 		ResourceLoader.load_threaded_get(path)
@@ -696,6 +697,7 @@ func _build_site(site: Dictionary) -> void:
 			Dressing.dress_site(node, type, layout["pieces"] as Array, float(site["r"]), dress_seed, dress_ground)
 			if str(site["kind"]) == "village":
 				_populate_extra_village_dwarves(node)
+				_mount_helmet_trophy(node, layout["pieces"] as Array)
 		"outpost":
 			Dressing.dress_site(node, "outpost", [], 13.0, dress_seed, dress_ground)
 		"lair":
@@ -826,6 +828,216 @@ func raise_trophies(beaten: Array[StringName]) -> void:
 		_content.add_child(stand)
 		stand.position = get_trophy_spot(id)
 		stand.rotation.y = atan2(stand.position.x, stand.position.z)
+
+
+## A mounted heroic helm beside the village trophy ring, facing the square. Client-only art.
+func _mount_helmet_trophy(root: Node3D, pieces: Array) -> void:
+	if NetManager.is_dedicated():
+		return
+	var local: Vector3 = _village_helmet_spot(pieces)
+	var world: Vector3 = root.to_global(local)
+	local.y = get_terrain_height_at(world) - root.global_position.y
+	var stand: Node3D = Node3D.new()
+	stand.name = "HelmetTrophy"
+	stand.position = local
+	stand.rotation.y = atan2(-local.x, -local.z)
+	root.add_child(stand)
+	var stone: StandardMaterial3D = Fx.matte(Color(0.44, 0.42, 0.4), 0.78)
+	var wood: StandardMaterial3D = Fx.matte(Color(0.3, 0.2, 0.12), 0.8)
+	var steel: StandardMaterial3D = Fx.matte(Color(0.58, 0.62, 0.68), 0.68)
+	var trim: StandardMaterial3D = Fx.matte(Color(0.62, 0.46, 0.2), 0.7)
+	var dark: StandardMaterial3D = Fx.matte(Color(0.07, 0.07, 0.08), 0.85)
+	var light: StandardMaterial3D = Fx.glow(Color(0.45, 0.85, 1.0), 1.2, 0.9)
+	var base: MeshInstance3D = Fx.mesh(Fx.tube(0.85, 0.55, 0.72), stone)
+	base.position.y = 0.275
+	stand.add_child(base)
+	var plaque: MeshInstance3D = Fx.mesh(Fx.box(Vector3(1.5, 1.75, 0.14)), wood)
+	plaque.position = Vector3(0.0, 1.45, 0.0)
+	stand.add_child(plaque)
+	for bar: Array in [[Vector3(1.58, 0.1, 0.18), Vector3(0.0, 2.36, 0.0)], [Vector3(1.58, 0.1, 0.18), Vector3(0.0, 0.54, 0.0)], [Vector3(0.1, 1.75, 0.18), Vector3(-0.74, 1.45, 0.0)], [Vector3(0.1, 1.75, 0.18), Vector3(0.74, 1.45, 0.0)]]:
+		var trim_bar: MeshInstance3D = Fx.mesh(Fx.box(bar[0]), trim)
+		trim_bar.position = bar[1]
+		stand.add_child(trim_bar)
+	var dome: MeshInstance3D = Fx.mesh(Fx.ball(0.42), steel)
+	dome.position = Vector3(0.0, 1.85, 0.26)
+	dome.scale = Vector3(1.0, 1.05, 0.9)
+	stand.add_child(dome)
+	var face: MeshInstance3D = Fx.mesh(Fx.box(Vector3(0.72, 0.5, 0.26)), steel)
+	face.position = Vector3(0.0, 1.58, 0.3)
+	stand.add_child(face)
+	for side: float in [-1.0, 1.0]:
+		var cheek: MeshInstance3D = Fx.mesh(Fx.box(Vector3(0.14, 0.46, 0.34)), steel)
+		cheek.position = Vector3(side * 0.4, 1.52, 0.26)
+		stand.add_child(cheek)
+	var brow: MeshInstance3D = Fx.mesh(Fx.box(Vector3(0.66, 0.22, 0.08)), dark)
+	brow.position = Vector3(0.0, 1.64, 0.4)
+	stand.add_child(brow)
+	var visor: MeshInstance3D = Fx.mesh(Fx.box(Vector3(0.54, 0.1, 0.06)), light)
+	visor.position = Vector3(0.0, 1.64, 0.44)
+	visor.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	stand.add_child(visor)
+	var jaw: MeshInstance3D = Fx.mesh(Fx.box(Vector3(0.5, 0.18, 0.3)), steel)
+	jaw.position = Vector3(0.0, 1.32, 0.28)
+	stand.add_child(jaw)
+	var crest: MeshInstance3D = Fx.mesh(Fx.box(Vector3(0.1, 0.24, 0.78)), trim)
+	crest.position = Vector3(0.0, 2.28, 0.14)
+	stand.add_child(crest)
+
+
+func _village_helmet_spot(pieces: Array) -> Vector3:
+	for ring: int in 5:
+		for step_no: int in 9:
+			var angle: float = (step_no - 4) * 0.09
+			var at: Vector3 = Vector3(sin(angle), 0.0, cos(angle)) * (18.0 - ring * 2.0)
+			if pieces.all(func(p: Dictionary) -> bool: return Vector2(float(p["x"]) - at.x, float(p["z"]) - at.z).length() > maxf(float(IslandPlan.assets()[p["asset"]]["size"][0]), float(IslandPlan.assets()[p["asset"]]["size"][2])) * 0.55 + 2.0):
+				return at
+	return Vector3(0.0, 0.0, 16.0)
+
+
+## Client-only damp mud beside the village edge and roads, plus shallow flats along the shoreline.
+func _build_ground_patches() -> void:
+	if NetManager.is_dedicated() or _plan == null:
+		return
+	var disc: ArrayMesh = _patch_disc_mesh(18)
+	var mud_mat: StandardMaterial3D = StandardMaterial3D.new()
+	mud_mat.albedo_color = Color(0.19, 0.14, 0.09)
+	mud_mat.roughness = 0.72
+	mud_mat.metallic_specular = 0.18
+	mud_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	mud_mat.vertex_color_use_as_albedo = true
+	var water_mat: StandardMaterial3D = StandardMaterial3D.new()
+	water_mat.albedo_color = Color(0.24, 0.6, 0.64, 0.36)
+	water_mat.roughness = 0.16
+	water_mat.metallic_specular = 0.2
+	water_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	water_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	water_mat.vertex_color_use_as_albedo = true
+	_add_patch_holder("MudPatches", disc, mud_mat, _mud_patch_spots())
+	_add_patch_holder("ShallowWaterPatches", disc, water_mat, _shallow_patch_spots())
+
+
+func _patch_disc_mesh(segments: int) -> ArrayMesh:
+	var st: SurfaceTool = SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for i: int in segments:
+		var a0: float = TAU * float(i) / float(segments)
+		var a1: float = TAU * float(i + 1) / float(segments)
+		var p0: Vector3 = Vector3(cos(a0), 0.0, sin(a0))
+		var p1: Vector3 = Vector3(cos(a1), 0.0, sin(a1))
+		st.set_normal(Vector3.UP)
+		st.set_color(Color(1.0, 1.0, 1.0, 1.0))
+		st.add_vertex(Vector3.ZERO)
+		st.set_normal(Vector3.UP)
+		st.set_color(Color(0.6, 0.6, 0.6, 0.0))
+		st.add_vertex(p1)
+		st.set_color(Color(0.6, 0.6, 0.6, 0.0))
+		st.add_vertex(p0)
+	return st.commit()
+
+
+func _add_patch_holder(node_name: String, shape: Mesh, material: Material, spots: Array[Transform3D]) -> void:
+	if spots.is_empty():
+		return
+	var mm: MultiMesh = MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.mesh = shape
+	mm.instance_count = spots.size()
+	for i: int in spots.size():
+		mm.set_instance_transform(i, spots[i])
+	var holder: MultiMeshInstance3D = MultiMeshInstance3D.new()
+	holder.name = node_name
+	holder.multimesh = mm
+	holder.material_override = material
+	holder.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_content.add_child(holder)
+
+
+func _mud_patch_spots() -> Array[Transform3D]:
+	var out: Array[Transform3D] = []
+	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
+	rng.seed = hash([_seed, "mud_patches"])
+	var angle_offset: float = rng.randf() * TAU
+	for attempt: int in 40:
+		if out.size() >= 6:
+			break
+		var angle: float = angle_offset + float(attempt) * TAU / 9.0 + rng.randf_range(-0.16, 0.16)
+		var r: float = rng.randf_range(64.0, 84.0)
+		_try_add_patch(out, Vector3(cos(angle) * r, 0.0, sin(angle) * r), rng, Vector2(1.4, 2.8), false)
+	if _plan != null and not _plan.roads.is_empty():
+		for attempt: int in 40:
+			if out.size() >= 10:
+				break
+			var road: PackedVector3Array = _plan.roads[rng.randi_range(0, _plan.roads.size() - 1)]
+			if road.size() < 2:
+				continue
+			var seg: int = rng.randi_range(0, road.size() - 2)
+			var a: Vector3 = road[seg]
+			var b: Vector3 = road[seg + 1]
+			var at: Vector3 = a.lerp(b, rng.randf())
+			var along: Vector2 = Vector2(b.x - a.x, b.z - a.z)
+			if along.length() > 0.01:
+				var side: Vector2 = Vector2(-along.y, along.x).normalized() * (rng.randf_range(6.5, 12.0) * (1.0 if attempt % 2 == 0 else -1.0))
+				at.x += side.x
+				at.z += side.y
+			_try_add_patch(out, at, rng, Vector2(1.2, 2.4), false)
+	return out
+
+
+func _shallow_patch_spots() -> Array[Transform3D]:
+	var out: Array[Transform3D] = []
+	if _plan == null:
+		return out
+	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
+	rng.seed = hash([_seed, "shallow_patches"])
+	var base_angle: float = rng.randf() * TAU
+	for i: int in 8:
+		var angle: float = base_angle + float(i) * TAU / 8.0 + rng.randf_range(-0.18, 0.18)
+		var dir: Vector3 = Vector3(cos(angle), 0.0, sin(angle))
+		var near: float = _plan.radius * 0.55
+		var far: float = _plan.radius * 1.08
+		var prev_h: float = _plan.height_at(dir.x * near, dir.z * near)
+		var dist: float = near
+		while dist < far and prev_h <= WATER_Y + 0.5:
+			dist += 5.0
+			prev_h = _plan.height_at(dir.x * dist, dir.z * dist)
+		var placed: bool = false
+		while dist < far and not placed:
+			var next: float = dist + 5.0
+			var h: float = _plan.height_at(dir.x * next, dir.z * next)
+			if h <= WATER_Y + 0.5:
+				var blend: float = clampf((prev_h - (WATER_Y + 0.15)) / maxf(prev_h - h, 0.001), 0.0, 1.0)
+				var seat: float = dist + (next - dist) * blend
+				placed = _try_add_patch(out, Vector3(dir.x * seat, 0.0, dir.z * seat), rng, Vector2(2.2, 4.8), true)
+			dist = next
+			prev_h = h
+	return out
+
+
+func _try_add_patch(out: Array[Transform3D], at: Vector3, rng: RandomNumberGenerator, radius_range: Vector2, water: bool) -> bool:
+	var h: float = _plan.height_at(at.x, at.z)
+	if water:
+		if h < WATER_Y - 0.4 or h > WATER_Y + 0.4:
+			return false
+	elif h < WATER_Y + 0.6:
+		return false
+	var rx: float = rng.randf_range(radius_range.x, radius_range.y)
+	var rz: float = rng.randf_range(radius_range.x, radius_range.y)
+	var reach: float = maxf(rx, rz)
+	var yaw: float = rng.randf() * TAU
+	var h1: float = _plan.height_at(at.x + reach, at.z)
+	var h2: float = _plan.height_at(at.x - reach, at.z)
+	var h3: float = _plan.height_at(at.x, at.z + reach)
+	var h4: float = _plan.height_at(at.x, at.z - reach)
+	var hi: float = maxf(maxf(h1, h2), maxf(h3, h4))
+	var lo: float = minf(minf(h1, h2), minf(h3, h4))
+	if water:
+		if hi > WATER_Y + 1.4 or lo < WATER_Y - 1.8:
+			return false
+	elif hi - h > 0.45 or h - lo > 0.45:
+		return false
+	var y: float = (WATER_Y + 0.035) if water else (h + 0.035)
+	out.append(Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3(rx, 1.0, rz)), Vector3(at.x, y, at.z)))
+	return true
 
 
 ## Host: after a boss falls the crews also clear up what was knocked down.

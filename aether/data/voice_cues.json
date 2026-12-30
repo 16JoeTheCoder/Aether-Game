@@ -252,7 +252,7 @@
 {"id":"cooked_welldone","character":"halyard","text":"You are alight, Captain. I mention it in case you're busy.","subtitle":"You are alight, Captain. I mention it in case you're busy.","priority":50,"cooldown":12,"chance":0.8},
 {"id":"cooked_charred","character":"halyard","text":"That's past galley standard. Charred clean through.","subtitle":"That's past galley standard. Charred clean through.","priority":52,"cooldown":12,"chance":0.9},
 {"id":"cooked_crispy","character":"halyard","text":"I've served crisper biscuits. Not many.","subtitle":"I've served crisper biscuits. Not many.","priority":55,"cooldown":12,"chance":1},
-{"id":"plate_lost","character":"halyard","text":"You've dropped a piece of yourself. Mind the deck.","subtitle":"You've dropped a piece of yourself. Mind the deck.","priority":45,"cooldown":8,"chance":1},
+{"id":"plate_lost","character":"halyard","text":"You've dropped a piece of yourself. Mind the ground.","subtitle":"You've dropped a piece of yourself. Mind the ground.","priority":45,"cooldown":8,"chance":1},
 {"id":"super_splat","character":"halyard","text":"That one's part of the wall now. I'll not be scraping it.","subtitle":"That one's part of the wall now. I'll not be scraping it.","priority":40,"cooldown":12,"chance":0.7},
 {"id":"bowling_strike","character":"halyard","text":"Whole row down. The bosun approves.","subtitle":"Whole row down. The bosun approves.","priority":40,"cooldown":15,"chance":1},
 {"id":"fastball_throw","character":"halyard","text":"Throwing the crew. Regulations are silent on it.","subtitle":"Throwing the crew. Regulations are silent on it.","priority":40,"cooldown":8,"chance":0.8},

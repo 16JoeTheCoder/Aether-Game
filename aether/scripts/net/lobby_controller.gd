@@ -1,7 +1,7 @@
 class_name LobbyController
 extends Node3D
 
-## Starter compound: Danger Room before launch, home base during the run. Everything is built from code.
+## Home village: lobby before launch, home base during the run. Everything is built from code.
 
 const HALF: float = 13.0
 const WALL_H: float = 5.0
@@ -57,7 +57,7 @@ func _ready() -> void:
 	refresh_wall_of_shame.call_deferred({})
 
 
-## Hides the compound hull, dome and walls cleanly during flat-plane Sandbox mode.
+## Hides the village hull, dome and walls cleanly during flat-plane Sandbox mode.
 func set_sandbox_hidden(hidden: bool) -> void:
 	visible = not hidden
 	process_mode = Node.PROCESS_MODE_DISABLED if hidden else Node.PROCESS_MODE_INHERIT
@@ -86,7 +86,7 @@ func _strip(size: Vector3, at: Vector3, color: Color = TRIM) -> void:
 	add_child(mi)
 
 
-## Addendum 2E: Living Village Home Square (replaces the sci-fi walled compound).
+## Addendum 2E: Living Village Home Square (replaces the old walled base).
 ## Open cobblestone square with a timber/stone Hero Showcase, Village Launch Bell, Dwarf Smithy Repair Bench,
 ## and wooden Trophy Board. No sci-fi walls, blast doors, or invisible ceiling dome.
 func _build_hull() -> void:

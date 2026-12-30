@@ -1,10 +1,9 @@
 class_name PingBoard
 extends Node3D
 
-## One waypoint per player, in the colour of their hero, seen by everyone: on the map, on the compass and as a pillar of
-## light in the world. A ping goes away when its owner removes it, arrives, or leaves.
+## One waypoint per player, in the colour of their hero, seen by everyone: on the map, on the compass and as a
+## ground-level ring in the world. A ping goes away when its owner removes it, arrives, or leaves.
 
-const BEAM_M: float = 700.0
 const ARRIVE_M: float = 9.0
 
 ## peer -> Vector3
