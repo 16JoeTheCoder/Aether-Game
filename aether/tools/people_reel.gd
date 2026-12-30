@@ -10,6 +10,10 @@ var _out: String = "user://people"
 
 func _ready() -> void:
 	_out = NetManager.option("--out", _out)
+	var uargs: PackedStringArray = OS.get_cmdline_user_args()
+	var out_idx: int = uargs.find("--out")
+	if out_idx >= 0 and out_idx + 1 < uargs.size() and not uargs[out_idx + 1].begins_with("--"):
+		_out = uargs[out_idx + 1]
 	DirAccess.make_dir_recursive_absolute(_out)
 	_stage()
 	_run.call_deferred()
@@ -55,6 +59,7 @@ func _run() -> void:
 		for v: Villager in five:
 			v.queue_free()
 	await _dwarf()
+	CreatureAnims.release()
 	get_tree().quit()
 
 
@@ -73,6 +78,7 @@ func _dwarf() -> void:
 	await get_tree().create_timer(0.3).timeout
 	await RenderingServer.frame_post_draw
 	get_viewport().get_texture().get_image().save_jpg(_out + "/07_dwarf_asleep.jpg", 0.88)
+	dwarf.free()
 
 
 ## One row per activity, one cell per role.

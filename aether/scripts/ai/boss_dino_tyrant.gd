@@ -42,6 +42,7 @@ func _set_heat(value: float) -> void:
 
 
 func _build_extras() -> void:
+	BeastPoseBank.patch_boss_tyrant(_player)
 	_cooldowns = {"bite": 4.5, "sweep": 6.0, "missiles": 7.0, "charge": 9.0, "swat": 4.0}
 	for i: int in PLATE_OFFSETS.size():
 		var plate: Node3D = Identity.model(SHARED + "glowing_armor_plate_lod0.glb", Vector3(0.55, 0.55, 0.16), AMBER)
@@ -112,7 +113,10 @@ func _perform(kind: String, at: Vector3) -> void:
 				_strike(hit_at, 9.0, 125.0, 32.0, "tyrant_bite"))
 		"sweep":
 			_busy = 2.5
-			swing("roar", 0.95, 1.0)
+			if _has_clip("tail_swipe"):
+				swing("tail_swipe", 0.82, 1.0, 0.6)
+			else:
+				swing("roar", 0.95, 1.0)
 			_spin_s = 0.0
 			_spin_from = _model.rotation.y
 			warn_ground(global_position, 17.0, 1.0)

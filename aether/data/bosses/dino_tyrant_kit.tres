@@ -28,11 +28,12 @@ clip_map = {
 "idle": "Armature|TRex_Idle",
 "march": "Armature|TRex_Walk",
 "roar": "Armature|TRex_Jump",
-"stagger": "Armature|TRex_Death",
+"stagger": "tyrant_stagger",
+"tail_swipe": "tyrant_tail_swipe",
 "topple": "Armature|TRex_Death",
 "bite": "Armature|TRex_Attack",
 "charge": "Armature|TRex_Run",
-"kneel": "Armature|TRex_Death"
+"kneel": "tyrant_stagger"
 }
 surface_bones = Array[String]([])
 surface_offsets = Array[Vector3]([])

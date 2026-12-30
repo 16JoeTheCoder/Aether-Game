@@ -69,6 +69,8 @@ func _run() -> void:
 	var only: PackedStringArray = NetManager.option("--only").split(",", false)
 	if "--lineup" in OS.get_cmdline_user_args():
 		await _lineup()
+		CreatureAnims.release()
+		BeastPoseBank.release()
 		get_tree().quit()
 		return
 	var cast: Array = CAST.duplicate()
@@ -79,6 +81,8 @@ func _run() -> void:
 			await _sheet(spec)
 	if only.is_empty() or only.has("dwarf"):
 		await _dwarves()
+	CreatureAnims.release()
+	BeastPoseBank.release()
 	get_tree().quit()
 
 
@@ -169,6 +173,9 @@ func _dwarves() -> void:
 		await get_tree().create_timer(0.5).timeout
 		rows.append(await _row([0.0, 0.1, 0.2, 0.3, 0.4, 0.5]))
 	_save(rows, "dwarf")
+	for dwarf: DwarfAlly in dwarves:
+		dwarf.free()
+	dwarves.clear()
 
 
 func _row(times: Array) -> Image:

@@ -13,15 +13,18 @@ const FAR_DIST_M: float = 80.0
 const PAUSE_ANIM_DIST_M: float = 110.0
 const PATROL_RADIUS_M: float = 6.5
 const PATROL_SPEED: float = 2.4
+const GUARD_PATROL_MULT: float = 0.72
 const REPAIR_RANGE_M: float = 14.0
 const REPAIR_HP_PER_S: float = 12.0
 const COWER_STABILITY_PCT: float = 40.0
 const CHEER_DURATION_S: float = 4.0
 const COLLISION_MASK_WORLD: int = 1 | 2
 ## Ground speed of the dwarf clips themselves; above RUN_FROM_M_S a walk would be a blur, so they trot.
-const WALK_STRIDE: float = 1.4
+const WALK_STRIDE: float = 1.65
 const RUN_STRIDE: float = 2.6
 const RUN_FROM_M_S: float = 2.25
+## Lift applied to pelvis in LayToIdle sleep pose so dwarves rest on top of the floor instead of sinking in.
+const SLEEP_FLOOR_LIFT_M: float = 0.16
 ## Standing about, borrowed from the animation library and added to the dwarf's own clips.
 const IDLES: Array[String] = ["Idle_FoldArms", "Idle_Talking", "Idle_No", "Yes"]
 ## Its first frame is lying down: held all night.
@@ -56,7 +59,10 @@ func setup(p_role_id: String, p_home_pos: Vector3) -> void:
 	home_pos = p_home_pos
 	_patrol_target = p_home_pos
 	_rng.seed = hash(p_role_id) ^ int(p_home_pos.x * 13.0 + p_home_pos.z * 31.0)
-	global_position = p_home_pos
+	if is_inside_tree():
+		global_position = p_home_pos
+	else:
+		position = p_home_pos
 
 
 func _ready() -> void:
@@ -97,14 +103,26 @@ func _build_visual() -> void:
 			_anim.seek(mix * _anim.current_animation_length, false)
 
 
-func _add_idles() -> void:
-	var skeleton: Skeleton3D = _anim.get_parent().find_child("Skeleton3D", true, false) as Skeleton3D
-	if skeleton == null or _anim.has_animation_library("ual"):
+static func warmup_library(model: Node3D) -> void:
+	if model == null:
 		return
-	var key: String = str(_anim.get_parent().get_path_to(skeleton))
+	var anim_node: AnimationPlayer = model.find_child("AnimationPlayer", true, false) as AnimationPlayer
+	if anim_node == null:
+		return
+	_ensure_ual_library(anim_node)
+
+
+static func _ensure_ual_library(anim: AnimationPlayer) -> void:
+	if anim == null or anim.has_animation_library("ual"):
+		return
+	var skeleton: Skeleton3D = anim.get_parent().find_child("Skeleton3D", true, false) as Skeleton3D
+	if skeleton == null:
+		return
+	var key: String = str(anim.get_parent().get_path_to(skeleton))
 	if not _library.has(key):
 		var library: AnimationLibrary = AnimationLibrary.new()
-		var root: Node = _anim.get_node(_anim.root_node)
+		var root: Node = anim.get_node(anim.root_node)
+		var skel_path: String = str(root.get_path_to(skeleton))
 		for clip: String in IDLES + [SLEEP_CLIP]:
 			var source: Animation = CreatureAnims.source_clip(clip)
 			if source == null:
@@ -114,9 +132,29 @@ func _add_idles() -> void:
 			for f: int in count:
 				var at: float = minf(source.length, f * source.length / (count - 1))
 				frames.append([source, at, at])
-			library.add_animation(clip, CreatureAnims.bake(frames, skeleton, str(root.get_path_to(skeleton)), true))
+			var baked: Animation = CreatureAnims.bake(frames, skeleton, skel_path, true)
+			if clip == SLEEP_CLIP and baked != null:
+				_lift_sleep_pose(baked, skeleton)
+			library.add_animation(clip, baked)
 		_library[key] = library
-	_anim.add_animation_library("ual", _library[key] as AnimationLibrary)
+	anim.add_animation_library("ual", _library[key] as AnimationLibrary)
+
+
+static func _lift_sleep_pose(anim: Animation, skeleton: Skeleton3D) -> void:
+	var pelvis_idx: int = skeleton.find_bone("pelvis")
+	if pelvis_idx < 0:
+		return
+	var parent_idx: int = skeleton.get_bone_parent(pelvis_idx)
+	var parent_inv: Basis = skeleton.get_bone_global_rest(parent_idx).basis.inverse() if parent_idx >= 0 else Basis.IDENTITY
+	var lift_local: Vector3 = (parent_inv * Vector3(0.0, SLEEP_FLOOR_LIFT_M, 0.0)) / maxf(0.001, skeleton.motion_scale)
+	for t: int in anim.get_track_count():
+		if anim.track_get_type(t) == Animation.TYPE_POSITION_3D and String(anim.track_get_path(t)).ends_with(":pelvis"):
+			for k: int in anim.track_get_key_count(t):
+				anim.track_set_key_value(t, k, (anim.track_get_key_value(t, k) as Vector3) + lift_local)
+
+
+func _add_idles() -> void:
+	_ensure_ual_library(_anim)
 
 
 ## Now and then a dwarf with nothing to do shifts to another way of standing.
@@ -305,8 +343,8 @@ func _run_behavior(dt: float) -> void:
 				_patrol_target = home_pos + Vector3(cos(ang) * rad, 0.0, sin(ang) * rad)
 		else:
 			var pdir: Vector3 = to_p.normalized()
-			velocity.x = pdir.x * (PATROL_SPEED * 0.85)
-			velocity.z = pdir.z * (PATROL_SPEED * 0.85)
+			velocity.x = pdir.x * (PATROL_SPEED * GUARD_PATROL_MULT)
+			velocity.z = pdir.z * (PATROL_SPEED * GUARD_PATROL_MULT)
 			_yaw = atan2(pdir.x, pdir.z)
 			_play_clip("walk")
 		return

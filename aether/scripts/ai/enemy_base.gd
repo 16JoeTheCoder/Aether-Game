@@ -249,6 +249,8 @@ func _ready() -> void:
 	_init_dismember_parts()
 	Fx.smooth(self, [_visual.get_child(0), _tether_mesh])
 	_clip(_idle_clip(), 0.0, true)
+	if _player != null:
+		_player.advance(0.0)
 	if _gimmick == GameTypes.EnemyGimmickType.BILE_TICK:
 		add_to_group("tractorable")
 	Fx.pulse(get_parent(), global_position + Vector3.UP * 0.2, 1.6 * _size, RIM[_biome], 0.6)
@@ -301,9 +303,12 @@ func _build_visual() -> void:
 			_shield.rotation.y = PI
 			_shield.scale = Vector3.ONE * 1.35
 			_visual.add_child(_shield)
-		GameTypes.EnemyGimmickType.RIFT_LEECH_JUGGERNAUT, GameTypes.EnemyGimmickType.SIEGE_BREACHER:
+		GameTypes.EnemyGimmickType.RIFT_LEECH_JUGGERNAUT:
+			# Mount a compact fitted dorsal carapace flat against spine_03 so it sits flush on the back without clipping.
+			_strap(model, "spine_03", Vector3(0.0, 0.02, -0.18), 0.14, true)
+		GameTypes.EnemyGimmickType.SIEGE_BREACHER:
 			for side: float in [-1.0, 1.0]:
-				_strap(model, "clavicle_l" if side > 0.0 else "clavicle_r", Vector3(side * 0.12, 0.08, 0), 0.32)
+				_strap(model, "spine_03", Vector3(side * 0.14, 0.04, -0.16), 0.16, true)
 
 
 ## Alpha imps and puglins come in the pack's spare colours.
@@ -340,6 +345,7 @@ func _build_beast_visual() -> void:
 	_visual.add_child(model)
 	_player = model.find_child("AnimationPlayer", true, false) as AnimationPlayer
 	if _player != null:
+		BeastPoseBank.patch_creature(_player, _beast_species)
 		_player.playback_default_blend_time = 0.2
 		for role: String in ["idle", "stalk", "run", "graze"]:
 			var loop_clip: String = _beast_clip(role)
@@ -382,7 +388,7 @@ func _beast_clip(role: String) -> String:
 
 
 ## Hangs a scaled armour plate on a bone, so the big brutes read as armoured from far away.
-func _strap(model: Node3D, bone: String, offset: Vector3, plate_scale: float) -> void:
+func _strap(model: Node3D, bone: String, offset: Vector3, plate_scale: float, flat_back: bool = false) -> void:
 	var skeleton: Skeleton3D = model.find_child("Skeleton3D", true, false) as Skeleton3D
 	if skeleton == null:
 		return
@@ -393,7 +399,8 @@ func _strap(model: Node3D, bone: String, offset: Vector3, plate_scale: float) ->
 	plate.scale = Vector3.ONE * plate_scale
 	mount.add_child(plate)
 	var rest: Transform3D = skeleton.get_bone_global_rest(skeleton.find_bone(bone))
-	var wanted: Transform3D = Transform3D(Basis(Vector3.RIGHT, -PI * 0.5).scaled(Vector3.ONE * plate_scale), rest.origin + offset)
+	var orient: Basis = Basis.IDENTITY if flat_back else Basis(Vector3.RIGHT, -PI * 0.5)
+	var wanted: Transform3D = Transform3D(orient.scaled(Vector3.ONE * plate_scale), rest.origin + offset)
 	plate.transform = rest.affine_inverse() * wanted
 
 

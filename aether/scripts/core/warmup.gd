@@ -38,7 +38,7 @@ func _ready() -> void:
 		_stand_in(load(kit.boss_scene_path) as PackedScene)
 	for part: String in ["storm_hammer", "storm_axe", "prism_obelisk_shield", "rift_crystal_cluster", "glowing_armor_plate"]:
 		_place(BossBase.SHARED + part + "_lod0.glb")
-	# Pass 7-8 warmup: mutated beasts, dwarf ally, structure collapse, and audio streams.
+	# Pass 7-8 warmup: mutated beasts, dwarf ally (plus UAL idle/sleep clip bake to avoid outpost reclaim hitch), structure collapse, and audio streams.
 	for role: String in [
 		"creatures.wolf_mutated.model",
 		"creatures.bull_mutated_s1.model",
@@ -46,11 +46,14 @@ func _ready() -> void:
 		"creatures.husky_mutated_s1.model",
 		"creatures.stag_mutated_s1.model",
 		"dwarves.dwarf_miner",
+		"dwarves.dwarf_guard",
 		"structures.house_01.intact",
 		"structures.house_01.damaged",
 		"structures.house_01.destroyed",
 	]:
-		_place(AssetResolver.get_path_for_role(role))
+		var placed: Node3D = _place(AssetResolver.get_path_for_role(role))
+		if placed != null and role.begins_with("dwarves."):
+			DwarfAlly.warmup_library(placed)
 	for sfx_key: String in ["structure_collapse_burst_01", "structure_collapse_rumble_01", "structure_debris_01", "structure_damage_01", "structure_build_complete", "structure_repair"]:
 		var st: AudioStream = AssetResolver.load_audio(sfx_key)
 		if st != null:

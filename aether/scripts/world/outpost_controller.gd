@@ -265,9 +265,9 @@ func _spawn_allies() -> void:
 		if dwarf == null:
 			continue
 		dwarf.name = "Outpost_%s_%s" % [outpost_id, roles[i]]
-		get_parent().add_child(dwarf)
 		if dwarf.has_method("setup"):
 			dwarf.call("setup", roles[i], global_position + offsets[i])
+		get_parent().add_child(dwarf)
 		_allies.append(dwarf)
 
 

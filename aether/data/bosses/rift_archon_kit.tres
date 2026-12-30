@@ -25,8 +25,8 @@ clip_species = "rift_archon"
 clip_map = {
 "sweep": "Sword_Regular_C",
 "fly": "Swim_Fwd",
-"idle": "Idle",
-"march": "Idle",
+"idle": "Spell_Simple_Idle",
+"march": "Swim_Fwd",
 "roar": "Spell_Simple_Enter",
 "stagger": "Hit_Knockback",
 "topple": "Death01",
