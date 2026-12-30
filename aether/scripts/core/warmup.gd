@@ -28,6 +28,12 @@ func _ready() -> void:
 		if body != null:
 			CreatureAnims.attach(body, path.get_file(), EnemyBase.CLIPS)
 		_place("res://assets/models/raider_gear/%s_gear_lod0.glb" % path.get_file().get_basename())
+	for id: String in EnemyBase.roamer_ids():
+		_place(str(EnemyBase.species_spec(id)["model"]))
+	for skin: String in ["Imp_BaseColor_2", "Imp_BaseColor_3", "Puglin_BaseColor_2", "Puglin_BaseColor_3"]:
+		var path: String = EnemyBase.SKIN_DIR + "T_%s.png" % skin
+		if ResourceLoader.exists(path):
+			_kept.append(load(path))
 	for kit: BossKitResource in Roster.boss_kits():
 		_stand_in(load(kit.boss_scene_path) as PackedScene)
 	for part: String in ["storm_hammer", "storm_axe", "prism_obelisk_shield", "rift_crystal_cluster", "glowing_armor_plate"]:

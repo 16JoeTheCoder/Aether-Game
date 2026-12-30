@@ -31,6 +31,11 @@ const BEAST_KNOCKDOWN_HIT_S: float = 0.25
 const STRIDES: Dictionary = {"Walk": 1.0, "Jog_Fwd": 5.3, "Sprint": 8.1, "Zombie_Walk_Fwd": 0.9}
 const UAL_HIP_M: float = 0.92
 const BEAST_DB_PATH: String = "res://data/beast_dismember.json"
+## Roaming species on their own rigs; merged into the same species table, without parts.
+const ROAMERS_PATH: String = "res://data/beasts.json"
+## A beast's `_size` of 1 stands for a body this tall, so reach, push and gore scale alike for every species.
+const BEAST_BODY_M: float = 1.35
+const SKIN_DIR: String = "res://assets/packs/mobs/variants/"
 const BIOME_BEASTS: Array[Array] = [
 	["wolf_mutated", "fox_mutated", "stag_mutated", "husky_mutated"],
 	["wolf_mutated", "fox_mutated", "stag_mutated", "husky_mutated"],
@@ -41,6 +46,8 @@ const BIOME_BEASTS: Array[Array] = [
 
 static var _beast_db: Dictionary = {}
 static var _beast_db_loaded: bool = false
+static var _beast_picks: Dictionary = {}
+static var _elite_skins: Dictionary = {}
 
 ## Part of a raid: goes for buildings before heroes. Host only.
 var raiding: bool = false
@@ -58,6 +65,11 @@ var _severed: Dictionary = {}
 var _cripple_state: int = 0  # 0 normal, 1 limp, 2 crawl
 var _bleed_dps: float = 0.0
 var _howled: bool = false
+## Temper of a grazer: left alone it wanders; hit or crowded, it fights until this moment.
+var _grazer: bool = false
+var _angry_until_ms: int = 0
+var _roam: Vector3 = Vector3.ZERO
+var _roam_left: float = 0.0
 var _pounce_cd: float = 2.5
 var _far_lod: bool = false
 var _lod_clock: float = 0.0
@@ -124,10 +136,13 @@ func setup(biome: int, gimmick: int, elite: bool, scale_mult: float, beast_speci
 static func _load_beast_db() -> Dictionary:
 	if not _beast_db_loaded:
 		_beast_db_loaded = true
-		if FileAccess.file_exists(BEAST_DB_PATH):
-			var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(BEAST_DB_PATH))
-			if parsed is Dictionary:
-				_beast_db = parsed as Dictionary
+		var species: Dictionary = {}
+		for path: String in [BEAST_DB_PATH, ROAMERS_PATH]:
+			if FileAccess.file_exists(path):
+				var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
+				if parsed is Dictionary:
+					species.merge((parsed as Dictionary).get("species", {}) as Dictionary)
+		_beast_db = {"species": species}
 	return _beast_db
 
 
@@ -135,9 +150,39 @@ static func uses_model(asset_id: String) -> bool:
 	return JSON.stringify(_load_beast_db()["species"]).contains("/%s/" % asset_id)
 
 
-static func pick_beast_species(biome: int, seed_id: int) -> String:
-	var list: Array = BIOME_BEASTS[clampi(biome, 0, BIOME_BEASTS.size() - 1)]
-	return str(list[absi(seed_id) % list.size()])
+static func roamer_ids() -> Array[String]:
+	var out: Array[String] = []
+	var species: Dictionary = _load_beast_db()["species"]
+	for id: String in species:
+		if (species[id] as Dictionary).has("native_m"):
+			out.append(id)
+	return out
+
+
+static func species_spec(id: String) -> Dictionary:
+	return (_load_beast_db()["species"] as Dictionary).get(id, {}) as Dictionary
+
+
+static func is_grazer_species(id: String) -> bool:
+	return str(species_spec(id).get("temper", "")) == "grazer"
+
+
+## Weighted by biome: the five mutated beasts and every roamer that lives there.
+static func pick_beast_species(biome: int, seed_id: int, hunters_only: bool = false) -> String:
+	biome = clampi(biome, 0, BIOME_BEASTS.size() - 1)
+	var key: int = biome * 2 + int(hunters_only)
+	if not _beast_picks.has(key):
+		var list: Array[String] = []
+		for id: Variant in BIOME_BEASTS[biome]:
+			for n: int in int(GameConfig.num("beasts.mutated_weight", 2)):
+				list.append(str(id))
+		for id: String in roamer_ids():
+			if not (hunters_only and is_grazer_species(id)):
+				for n: int in int((species_spec(id).get("biomes", {}) as Dictionary).get(str(biome), 0)):
+					list.append(id)
+		_beast_picks[key] = list
+	var picks: Array[String] = _beast_picks[key]
+	return picks[rand_from_seed(seed_id)[0] % picks.size()]
 
 
 func _beast_spec() -> Dictionary:
@@ -150,7 +195,12 @@ func _beast_spec() -> Dictionary:
 func _stage_scale_factor() -> float:
 	if _beast_species.is_empty():
 		return 1.0
-	return [1.0, 1.0, 1.25, 1.5][clampi(_beast_stage, 1, 3)]
+	var usual: float = [1.0, 1.0, 1.25, 1.5][clampi(_beast_stage, 1, 3)]
+	# Small species grow further at the last stage, so that it still towers.
+	var spec: Dictionary = _beast_spec()
+	if spec.has("native_m"):
+		return float((spec.get("stage_scale", {}) as Dictionary).get(str(_beast_stage), usual))
+	return usual
 
 
 ## Monsters grow with the distance from the village. The place travels with the spawn message, so every peer agrees.
@@ -168,21 +218,30 @@ func _ready() -> void:
 	collision_layer = 8
 	collision_mask = 1 | 2
 	var stats: Array = STATS[_gimmick]
+	var spec: Dictionary = _beast_spec()
+	var roamer: bool = spec.has("native_m")
+	_grazer = str(spec.get("temper", "")) == "grazer"
 	if not _beast_species.is_empty():
-		_size = _stage_scale_factor() * _scale_mult
+		_size = _stage_scale_factor() * _scale_mult * (float(spec["height_m"]) / BEAST_BODY_M if roamer else 1.0)
 	else:
 		_size = _native_scale() * float(stats[3]) * _scale_mult
 		if _scale_mult >= 2.0:
 			_size = _scale_mult * float(stats[3])
 	var stage_hp: float = [1.0, 1.0, 1.45, 2.0][clampi(_beast_stage, 1, 3)] if not _beast_species.is_empty() else 1.0
-	_max_hp = float(stats[0]) * stage_hp * (3.0 if _elite else 1.0) * _player_scaling("mob_hp")
+	_max_hp = float(spec.get("hp", stats[0])) * stage_hp * (3.0 if _elite else 1.0) * _player_scaling("mob_hp")
 	_hp = _max_hp
 	_strafe = 1.0 if net_id % 2 == 0 else -1.0
 	set_meta("aim_height", (0.78 if not _beast_species.is_empty() else 0.95) * _size)
 	set_meta("reach", (0.65 if not _beast_species.is_empty() else 0.45) * _size)
 	var capsule: CapsuleShape3D = CapsuleShape3D.new()
 	capsule.radius = (0.45 if not _beast_species.is_empty() else 0.34) * _size
-	capsule.height = (1.35 if not _beast_species.is_empty() else 1.75) * _size
+	capsule.height = (BEAST_BODY_M if not _beast_species.is_empty() else 1.75) * _size
+	if roamer:
+		var tall: float = BEAST_BODY_M * _size
+		capsule.radius = minf(0.28 * tall, 2.2)
+		capsule.height = maxf(0.9 * tall, 2.0 * capsule.radius)
+		set_meta("aim_height", 0.55 * tall)
+		set_meta("reach", capsule.radius + 0.1 * tall)
 	_shape = Fx.collider(capsule, Vector3(0, capsule.height * 0.5, 0))
 	add_child(_shape)
 	_build_visual()
@@ -224,6 +283,8 @@ func _build_visual() -> void:
 		for found: Node in model.find_children("*", "MeshInstance3D", true, false):
 			(found as MeshInstance3D).material_overlay = _rim
 	SurfaceKit.wear(model, path.get_file().get_basename(), Color.WHITE.lerp(RIM[_biome], 0.35))
+	if _elite:
+		_wear_elite_skin(model, path.get_file().get_basename())
 	match _gimmick:
 		GameTypes.EnemyGimmickType.HOOK_HARPY:
 			_add_wings(model)
@@ -244,23 +305,48 @@ func _build_visual() -> void:
 				_strap(model, "clavicle_l" if side > 0.0 else "clavicle_r", Vector3(side * 0.12, 0.08, 0), 0.32)
 
 
+## Alpha imps and puglins come in the pack's spare colours.
+func _wear_elite_skin(model: Node3D, id: String) -> void:
+	if id != "imp" and id != "puglin":
+		return
+	var path: String = SKIN_DIR + "T_%s_BaseColor_%d.png" % [id.capitalize(), 2 + net_id % 2]
+	if not ResourceLoader.exists(path):
+		return
+	for found: Node in model.find_children("*", "MeshInstance3D", true, false):
+		var mesh: MeshInstance3D = found as MeshInstance3D
+		for i: int in mesh.mesh.get_surface_count():
+			var worn: ShaderMaterial = mesh.get_active_material(i) as ShaderMaterial
+			var paint: Texture2D = worn.get_shader_parameter("paint") as Texture2D if worn != null else null
+			if paint == null or not paint.resource_path.contains("BaseColor"):
+				continue
+			var key: String = "%d/%s" % [worn.get_instance_id(), path]
+			if not _elite_skins.has(key):
+				var skin: ShaderMaterial = worn.duplicate() as ShaderMaterial
+				skin.set_shader_parameter("paint", load(path))
+				_elite_skins[key] = skin
+			mesh.set_surface_override_material(i, _elite_skins[key])
+
+
 func _build_beast_visual() -> void:
 	for child: Node in _visual.get_children():
 		child.queue_free()
 	var spec: Dictionary = _beast_spec()
 	var stages: Dictionary = spec.get("stages", {}) as Dictionary
-	var path: String = str(stages.get(str(_beast_stage), stages.get("1", "")))
+	var path: String = str(spec.get("model", stages.get(str(_beast_stage), stages.get("1", ""))))
 	var model: Node3D = Identity.model(path, Vector3(0.9, 1.1, 1.6), RIM[_biome].darkened(0.4))
+	if spec.has("native_m") and not model.has_meta("asset_resolver_placeholder"):
+		model.scale *= BEAST_BODY_M / float(spec["native_m"])
 	_visual.add_child(model)
 	_player = model.find_child("AnimationPlayer", true, false) as AnimationPlayer
 	if _player != null:
 		_player.playback_default_blend_time = 0.2
-		for loop_clip: String in ["idle", "stalk", "run"]:
+		for role: String in ["idle", "stalk", "run", "graze"]:
+			var loop_clip: String = _beast_clip(role)
 			if _player.has_animation(loop_clip):
 				_player.get_animation(loop_clip).loop_mode = Animation.LOOP_LINEAR
 	var skel: Skeleton3D = model.find_child("Skeleton3D", true, false) as Skeleton3D
 	_dismember_mod = null
-	if skel != null:
+	if skel != null and spec.has("parts"):
 		_dismember_mod = DismemberModifier.new()
 		_dismember_mod.set_shrink_scale(float(spec.get("shrink_scale", 0.001)))
 		skel.add_child(_dismember_mod)
@@ -356,7 +442,7 @@ func get_display_name() -> String:
 	if _undead:
 		return "Void-Zombie"
 	if not _beast_species.is_empty():
-		var nice: String = _beast_species.replace("_mutated", "").capitalize()
+		var nice: String = str(_beast_spec().get("name", _beast_species.replace("_mutated", "").capitalize()))
 		return ("Alpha " if _elite else "") + "Stage-%d %s" % [_beast_stage, nice]
 	return ("Alpha " if _elite and _scale_mult >= 3.0 else "") + String(STATS[_gimmick][5])
 
@@ -410,6 +496,7 @@ func is_finishable() -> bool:
 func afflict(kind: String, seconds: float) -> void:
 	if _mode == Mode.DEAD:
 		return
+	_provoke()
 	var until: int = Time.get_ticks_msec() + int(seconds * 1000.0)
 	match kind:
 		"stun":
@@ -627,6 +714,17 @@ func _settlement_target() -> Node3D:
 func _pick_target() -> void:
 	var reach: float = float(STATS[_gimmick][4]) * _aggro_mult
 	_target = null
+	if _grazer and not raiding:
+		var close: float = GameConfig.num("beasts.provoke_m", 6.0) + (_shape.shape as CapsuleShape3D).radius
+		if Fx.nearest(get_tree(), &"heroes", global_position, close) != null:
+			_provoke()
+		if not is_angry():
+			_howled = false
+			if Fx.nearest(get_tree(), &"heroes", global_position, GameConfig.num("beasts.sleep_m", 80.0)) == null:
+				_think = Quality.ai_far_tick_s()
+				_roam = Vector3.ZERO
+				_roam_left = _think
+			return
 	if _gimmick == GameTypes.EnemyGimmickType.SIEGE_BREACHER or (raiding and Fx.nearest(get_tree(), &"heroes", global_position, 9.0) == null):
 		_target = _settlement_target()
 		if _target != null:
@@ -641,6 +739,51 @@ func _pick_target() -> void:
 			_target = hero as Node3D
 
 
+func _provoke() -> void:
+	if _grazer:
+		_angry_until_ms = Time.get_ticks_msec() + int(GameConfig.num("beasts.calm_s", 20.0) * 1000.0)
+
+
+func is_angry() -> bool:
+	return Time.get_ticks_msec() < _angry_until_ms
+
+
+## A grazer minding its own business: nothing that picks targets by itself may choose it.
+## Anger is not replicated, so a client goes by the wounds it has seen.
+func is_calm() -> bool:
+	if not _grazer or raiding or _mode == Mode.DEAD:
+		return false
+	return not is_angry() if NetProtocol.is_server_authority() else _hp >= _max_hp
+
+
+## The nearest monster worth attacking unprompted.
+static func nearest_foe(tree: SceneTree, at: Vector3, reach: float) -> Node3D:
+	var best: Node3D = null
+	var best_d: float = INF
+	for foe: Node3D in Fx.near(tree, &"enemies", at, reach):
+		var d: float = foe.global_position.distance_squared_to(at)
+		if d < best_d and not (foe is EnemyBase and (foe as EnemyBase).is_calm()):
+			best = foe
+			best_d = d
+	return best
+
+
+## An undisturbed grazer strolls a little, stops to feed, and turns back from water and walls.
+func _wander(delta: float) -> void:
+	_roam_left -= delta
+	if _roam_left <= 0.0:
+		_roam_left = randf_range(3.0, 7.0)
+		_roam = Vector3.FORWARD.rotated(Vector3.UP, randf() * TAU) if randf() < 0.45 else Vector3.ZERO
+	var world: WorldGenerator = get_tree().get_first_node_in_group("world_generator") as WorldGenerator
+	if is_on_wall() or (_roam != Vector3.ZERO and world != null and world.get_terrain_height_at(global_position + _roam * 4.0) < 0.0):
+		_roam = -_roam
+	var pace: float = float(_beast_spec().get("speed", 6.0)) * _speed_mult * GameConfig.num("beasts.wander_speed", 0.28)
+	velocity.x = move_toward(velocity.x, _roam.x * pace, 20.0 * delta)
+	velocity.z = move_toward(velocity.z, _roam.z * pace, 20.0 * delta)
+	if _roam != Vector3.ZERO:
+		_visual.rotation.y = lerp_angle(_visual.rotation.y, atan2(_roam.x, _roam.z), 1.0 - exp(-4.0 * delta))
+
+
 func _face(at: Node3D, delta: float) -> void:
 	if is_instance_valid(at):
 		var to: Vector3 = at.global_position - global_position
@@ -651,9 +794,12 @@ func _face(at: Node3D, delta: float) -> void:
 func _chase(delta: float) -> void:
 	var cripple_mult: float = 0.24 if _cripple_state >= 2 else (0.55 if _cripple_state == 1 else 1.0)
 	var stage_spd: float = [1.0, 1.0, 1.18, 1.32][clampi(_beast_stage, 1, 3)] if not _beast_species.is_empty() else 1.0
-	var speed: float = float(STATS[_gimmick][1]) * stage_spd * _speed_mult * cripple_mult * (0.3 if is_snared() else 1.0)
+	var speed: float = float(_beast_spec().get("speed", STATS[_gimmick][1])) * stage_spd * _speed_mult * cripple_mult * (0.3 if is_snared() else 1.0)
 	if not is_instance_valid(_target):
-		_brake(delta)
+		if _grazer:
+			_wander(delta)
+		else:
+			_brake(delta)
 		return
 	_face(_target, delta)
 	_run_special()
@@ -746,7 +892,7 @@ func _strike() -> void:
 	if to.length() > 2.6 * _size + float(_target.get_meta("reach", 0.8)):
 		return
 	var stage_dmg: float = [1.0, 1.0, 1.35, 1.75][clampi(_beast_stage, 1, 3)] if not _beast_species.is_empty() else 1.0
-	var damage: float = float(STATS[_gimmick][2]) * stage_dmg * _damage_mult * (1.6 if _elite else 1.0)
+	var damage: float = float(_beast_spec().get("damage", STATS[_gimmick][2])) * stage_dmg * _damage_mult * (1.6 if _elite else 1.0)
 	var structure: bool = _target is BuildModule or _target is CompoundCore or _target is StructureController or _target.is_in_group("outposts")
 	if structure and _gimmick == GameTypes.EnemyGimmickType.SIEGE_BREACHER:
 		damage *= 4.0
@@ -841,6 +987,7 @@ func apply_damage(payload: Dictionary) -> void:
 	var hit_pos: Vector3 = payload.get("hit_position", Fx.center(self))
 	_last_source = int(payload.get("source_peer_id", 0))
 	_last_tag = str(payload.get("source_tag", ""))
+	_provoke()
 	_hp -= amount
 	_rpc_hurt.rpc(_hp, amount >= 1.0)
 	if not _beast_species.is_empty() and NetProtocol.is_server_authority():
@@ -1036,6 +1183,7 @@ func _rpc_perish(gore: bool, impulse: Vector3, source: int, tag: String) -> void
 		var director: RunDirector = get_tree().get_first_node_in_group("run_director") as RunDirector
 		if director != null:
 			director.on_enemy_died(self, source, tag)
+			VoicePlayer.hero(source, "kill_big" if _elite else "kill")
 		if not _undead:
 			get_tree().call_group("necromancers", "on_raider_fell", global_position, _biome)
 	if gore:
@@ -1128,6 +1276,8 @@ func _act(clip: String, lock: float, rate: float, windup: float = 0.0, from: flo
 
 
 func _contact_s(clip: String) -> float:
+	if _beast_spec().has("contact_s"):
+		return float(_beast_spec()["contact_s"])
 	if not _beast_species.is_empty():
 		return BEAST_KNOCKDOWN_HIT_S if clip == "knockdown" else float((BEASTS.get(_beast_species, [0.3]) as Array)[0])
 	return float(SWINGS.get(clip, BIG_SWINGS.get(clip, 0.35)))
@@ -1167,9 +1317,15 @@ func _animate(delta: float) -> void:
 	elif _ground_speed < 0.4:
 		_gait = ""
 		_player.speed_scale = jitter
-		_clip(_idle_clip(), 0.25)
+		# Picture only, so each peer may pick its own moment to feed.
+		var feeding: bool = _grazer and (Time.get_ticks_msec() / 6000 + net_id) % 3 == 0
+		_clip(_beast_clip("graze") if feeding else _idle_clip(), 0.25)
 	elif not _beast_species.is_empty():
 		var feet: Array = BEASTS.get(_beast_species, [0.3, 1.2, 4.0])
+		var spec: Dictionary = _beast_spec()
+		if spec.has("native_m"):
+			var shrink: float = BEAST_BODY_M / float(spec["native_m"])
+			feet = [0.0, float(spec["walk_mps"]) * shrink, float(spec["run_mps"]) * shrink]
 		var walk: float = float(feet[1]) * _size
 		var run: float = float(feet[2]) * _size
 		var slow: bool = _cripple_state > 0 or _ground_speed < sqrt(walk * run) * (1.1 if _gait == "stalk" else 0.9)

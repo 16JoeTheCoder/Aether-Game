@@ -26,10 +26,14 @@ static func read() -> Dictionary:
 		if data.is_empty():
 			broken = true
 			continue
-		if int(data.get("format", 0)) != FORMAT or int(data.get("generator", 0)) != IslandPlan.VERSION:
+		if int(data.get("format", 0)) != FORMAT or not _is_known(int(data.get("generator", 0))):
 			return {"status": "other_version", "data": {}, "message": "The saved run was made by another version of the game (island %d, this game builds %d). It was not touched. Use the version that made it, or start a new run." % [int(data.get("generator", 0)), IslandPlan.VERSION]}
 		return {"status": "ok", "data": data, "message": "Loaded the backup: the newest save was damaged." if broken else ""}
 	return {"status": "broken" if broken else "none", "data": {}, "message": "The saved run is damaged and cannot be loaded." if broken else ""}
+
+
+static func _is_known(generator: int) -> bool:
+	return generator >= IslandPlan.OLDEST and generator <= IslandPlan.VERSION
 
 
 static func _read_file(path: String) -> Dictionary:
@@ -52,7 +56,7 @@ static func _hash(body: PackedByteArray) -> PackedByteArray:
 
 static func write(data: Dictionary) -> bool:
 	data["format"] = FORMAT
-	data["generator"] = IslandPlan.VERSION
+	data["generator"] = int((data.get("plan", {}) as Dictionary).get("version", IslandPlan.VERSION))
 	data["saved_at"] = int(Time.get_unix_time_from_system())
 	var body: PackedByteArray = var_to_bytes(data)
 	var file: FileAccess = FileAccess.open(stem + ".tmp", FileAccess.WRITE)

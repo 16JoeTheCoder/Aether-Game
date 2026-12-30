@@ -1,0 +1,46 @@
+{
+ "max_hold_s": 14.0,
+ "boss_fall_s": 4.2,
+ "cards": {
+  "HIVE_LORD": "Ten thousand mouths, one temper",
+  "RIFT_ARCHON": "It read the sky and tore out the page",
+  "ASHEN_COLOSSUS": "The last fire of the old world",
+  "SIEGE_CHIEFTAIN": "He has never met a wall he respected",
+  "IMP_SWARM_CAPTAIN": "Small crown, large opinions",
+  "AEGIS_TITAN": "Nothing has passed the shield. Nothing yet",
+  "DINO_TYRANT": "The canyon was his before it was a canyon",
+  "MECH_OVERLORD": "Still following its last order"
+ },
+ "scenes": {
+  "opening": {"shots": [
+   {"s": 3.2, "focus": "lair:ASHEN_COLOSSUS", "from": [35, 170, 95], "to": [10, 105, 48], "look": 6, "fov": [58, 52], "caption": "Eight titans sleep on this island."},
+   {"s": 3.0, "focus": "settlement", "from": [-50, 105, 46], "to": [-15, 62, 24], "look": 5, "fov": [55, 50], "caption": "The people here have nobody else."},
+   {"s": 3.4, "focus": "village", "from": [150, 135, 62], "to": [185, 46, 16], "look": 4, "fov": [56, 58], "title": "{island}", "subtitle": "{about}", "sound": "ui_confirm"}
+  ]},
+  "boss_entrance": {"shots": [
+   {"s": 1.7, "focus": "boss", "scaled": true, "from": [24, 1.6, 0.35], "to": [12, 1.3, 0.3], "look": 0.55, "fov": [62, 58], "effect": "dust", "shake": 0.5},
+   {"s": 2.3, "focus": "boss", "scaled": true, "from": [-32, 1.55, 0.72], "to": [-22, 1.35, 0.78], "look": 0.74, "fov": [48, 44], "title": "{name}", "subtitle": "{card}", "sound": "boss_roar", "clip": "roar", "shake": 0.8}
+  ]},
+  "boss_death": {"shots": [
+   {"s": 2.3, "focus": "boss", "scaled": true, "from": [68, 2.5, 1.3], "to": [50, 2.2, 1.0], "look": 0.45, "fov": [50, 44]},
+   {"s": 2.1, "focus": "boss", "scaled": true, "from": [-40, 2.4, 1.7], "to": [-52, 2.1, 1.4], "look": 0.25, "fov": [52, 50], "title": "{name}", "subtitle": "has fallen"},
+   {"s": 2.2, "focus": "trophy", "from": [30, 5.6, 2.8], "to": [-10, 4.4, 2.2], "look": 1.0, "fov": [48, 42], "caption": "The village keeps a piece of it.", "sound": "ui_confirm", "effect": "spark"}
+  ]},
+  "boss_death_final": {"shots": [
+   {"s": 2.1, "focus": "boss", "scaled": true, "from": [68, 2.5, 1.3], "to": [50, 2.2, 1.0], "look": 0.45, "fov": [50, 44]},
+   {"s": 2.1, "focus": "boss", "scaled": true, "from": [-40, 2.4, 1.7], "to": [-52, 2.1, 1.4], "look": 0.25, "fov": [52, 50]}
+  ]},
+  "final_lair": {"shots": [
+   {"s": 2.0, "focus": "lair:ASHEN_COLOSSUS", "from": [20, 60, 26], "to": [8, 38, 13], "look": 4, "fov": [52, 48], "sound": "boss_roar", "shake": 0.7, "effect": "explosion"},
+   {"s": 2.4, "focus": "lair:ASHEN_COLOSSUS", "from": [-24, 52, 22], "to": [-12, 44, 20], "look": 6, "fov": [50, 46], "title": "The last lair is open", "subtitle": "Seven are down. {name} is awake"}
+  ]},
+  "village_falls": {"shots": [
+   {"s": 2.4, "focus": "village", "from": [40, 58, 26], "to": [62, 48, 19], "look": 3, "fov": [54, 50], "effect": "explosion", "shake": 1.0},
+   {"s": 2.4, "focus": "village", "from": [160, 50, 20], "to": [182, 58, 26], "look": 4, "fov": [50, 56], "title": "The village has fallen", "subtitle": "No more second chances"}
+  ]},
+  "victory": {"shots": [
+   {"s": 5.0, "focus": "at", "from": [23, 46, 17], "to": [120, 30, 5], "look": 3, "fov": [50, 50]},
+   {"s": 3.0, "focus": "hero", "from": [24, 7.0, 1.0], "to": [14, 3.8, 1.2], "look": 1.3, "fov": [50, 46], "title": "The island is yours", "subtitle": "{about}"}
+  ]}
+ }
+}

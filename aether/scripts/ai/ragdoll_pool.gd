@@ -181,6 +181,8 @@ func _bowl(body: Tumble) -> void:
 		if other != body.victim and not body.bowled_ids.has(other.get_instance_id()):
 			body.bowled_ids[other.get_instance_id()] = true
 			other.call("apply_knockback", body.linear_velocity * 0.6)
+			if body.bowled_ids.size() == 3 and NetProtocol.is_server_authority():
+				VoicePlayer.hero(int(body.victim.get_meta("hurled_by", 0)), "bowling_strike")
 
 
 func _on_contact(other: Node, body: Tumble) -> void:
@@ -198,6 +200,7 @@ func _on_contact(other: Node, body: Tumble) -> void:
 		body.victim.call("on_hard_impact")
 	if body.victim.has_method("apply_damage") and not body.victim.is_queued_for_deletion():
 		var source: int = int(body.victim.get_meta("hurled_by", 0))
+		VoicePlayer.hero(source, "super_splat")
 		PhysicsImpactBus.impact(body.victim, source, GameConfig.num("physics_and_gore.wall_splat_bonus_damage", 95.0), "wall_splat", Vector3.ZERO, body.global_position, normal, false, true)
 
 

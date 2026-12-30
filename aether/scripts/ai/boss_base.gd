@@ -132,6 +132,7 @@ func _ready() -> void:
 	for i: int in kit.plate_count:
 		_plates.append(_model.find_child("Plate_%d" % i, true, false) as Node3D)
 		_plate_hp.append(kit.plate_hp)
+		PlateDebris.prepare_cracks(_plates[i])
 	_shape = Fx.collider(CapsuleShape3D.new())
 	add_child(_shape)
 	for bone: String in kit.surface_bones:
@@ -458,8 +459,32 @@ func touches(at: Vector3, margin: float) -> bool:
 	return Vector2(at.x - base.x, at.z - base.z).length() < capsule.radius + margin and absf(at.y - base.y) < capsule.height * 0.5 + margin
 
 
+## Where the model looks, for a camera.
+func get_facing() -> float:
+	return _model.global_rotation.y
+
+
+## A clip for a scene. Picture only, and never over an attack or a fall.
+func act(clip: String) -> void:
+	if _phase == GameTypes.BossPhase.SKY_TEAR_INTRO:
+		_play(clip, 0.6, true)
+
+
 func get_visual_scale() -> float:
 	return _scale
+
+
+## How much room the body takes in a picture: its height, or most of its length for one on four legs.
+func get_body_size() -> float:
+	var tall: float = 1.75 * _scale * kit.model_factor
+	if _skeleton == null:
+		return tall
+	var span: AABB = AABB()
+	for bone: int in _skeleton.get_bone_count():
+		var at: Vector3 = _model.global_transform.affine_inverse() * (_skeleton.global_transform * _skeleton.get_bone_global_rest(bone).origin)
+		span = AABB(at, Vector3.ZERO) if bone == 0 else span.expand(at)
+	span.size *= _model.global_basis.get_scale()
+	return maxf(tall, maxf(span.size.y * 1.1, maxf(span.size.x, span.size.z) * 0.6))
 
 
 ## Seconds until the finale takes the island with it. Only the last boss carries that clock.
@@ -970,6 +995,8 @@ func _plate_near(at: Vector3) -> int:
 func _rpc_vitals(hp: float, plate_hp: Array[float]) -> void:
 	_hp = hp
 	_plate_hp = plate_hp.duplicate()
+	for i: int in mini(_plates.size(), _plate_hp.size()):
+		PlateDebris.show_damage(_plates[i], 1.0 - _plate_hp[i] / kit.plate_hp)
 	_flash = 1.0
 	_emit_hp()
 
@@ -991,6 +1018,10 @@ func _rpc_phase(phase: int) -> void:
 func _rpc_break_plate(index: int) -> void:
 	_plate_hp[index] = 0.0
 	var at: Vector3 = get_socket_position("Socket_Plate%d" % index)
+	var out: Vector3 = (at - Fx.center(self)).normalized()
+	var wide: float = kit.plate_reach_m * 0.6
+	PlateDebris.drop(null, Transform3D(Basis.looking_at(out if absf(out.y) < 0.99 else Vector3.FORWARD), at + out * 0.6),
+		out * 9.0 + Vector3.UP * 5.0, out.cross(Vector3.UP) * 2.0, Vector3(wide, wide * 0.3, wide * 0.8))
 	if _plates[index] != null:
 		_plates[index].visible = false
 	var gore: GameTypes.GorePayload = GameTypes.GorePayload.new()
@@ -1078,7 +1109,7 @@ func _physics_process(delta: float) -> void:
 		_settle(delta)
 		return
 	if _phase == GameTypes.BossPhase.PHASE_3_CORE_MELTDOWN:
-		_meltdown_left -= delta
+		_meltdown_left -= 0.0 if CutsceneDirector.is_holding() else delta
 	if _travel_left > 0.0:
 		_run_travel(delta)
 	if not NetProtocol.is_server_authority():
@@ -1088,12 +1119,16 @@ func _physics_process(delta: float) -> void:
 	_siege_cd -= delta
 	for key: String in _cooldowns:
 		_cooldowns[key] = float(_cooldowns[key]) - delta
-	if _has_meltdown() and _meltdown_left <= 0.0 and not (_director() != null and _director().is_sandbox()):
+	var held: bool = CutsceneDirector.is_holding()
+	if _has_meltdown() and not held and _meltdown_left <= 0.0 and not (_director() != null and _director().is_sandbox()):
 		_halted = true
 		NetProtocol.end_run.rpc("cataclysm_countdown")
 		return
 	if _ascended and get_plates_remaining() > 0 and _hp < _max_hp:
 		_hp = minf(_max_hp, _hp + _max_hp * GameConfig.num("boss_colossus.ascended_regen_plates_pct_per_s", 0.8) * 0.01 * delta)
+	if held:
+		_walk_speed = 0.0
+		return
 	if _busy <= 0.0 and not _try_siege():
 		_choose_attack()
 	if _travel_left <= 0.0:
@@ -1386,16 +1421,21 @@ func _rpc_collapse(direction: Vector3) -> void:
 	if direction.length() < 0.5:
 		direction = Vector3.BACK
 	_model.rotation.y = atan2(direction.x, direction.z)
-	_play("topple", 0.75, true)
+	# Slow motion is the fall itself: no clock is touched, so the fight around it runs on.
+	var fall_s: float = 2.5 if _director() != null and _director().is_sandbox() else CutsceneDirector.boss_fall_s()
+	_play("topple", 0.75 * 2.5 / fall_s, true)
 	VfxManager.sound("boss_roar", Fx.center(self))
 	Fx.spike(get_tree(), "colossus_collapse")
+	for plate: Node3D in _plates:
+		if plate != null and (_skeleton == null or not _skeleton.is_ancestor_of(plate)):
+			plate.visible = false
 	_on_fallen(direction)
 	_emit_hp()
 	var tw: Tween = create_tween()
 	tw.tween_method(func(v: float) -> void:
 		for mat: ShaderMaterial in _materials:
 			mat.set_shader_parameter("cooled", v), 0.0, 0.8, 6.0)
-	get_tree().create_timer(2.5).timeout.connect(_land.bind(direction))
+	get_tree().create_timer(fall_s).timeout.connect(_land.bind(direction))
 
 
 func _land(direction: Vector3) -> void:

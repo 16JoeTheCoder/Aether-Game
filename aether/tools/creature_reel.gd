@@ -2,6 +2,7 @@ extends Node3D
 
 ## Dev tool: enemies, beasts and dwarves on an empty stage, driven the way the game drives their pictures.
 ## godot --path aether --disable-vsync --resolution 960x540 res://tools/creature_reel.tscn -- --out=<dir>
+## `--lineup` instead draws every roaming species side by side behind a hero-sized post.
 ## One sheet per creature: a row each for walking pace, running pace, an attack (contact in column 4), a hit, death.
 
 const CELL: Vector2i = Vector2i(320, 270)
@@ -56,6 +57,8 @@ func _process(_delta: float) -> void:
 	if _body == null:
 		return
 	var tall: float = 1.9 * _body._size * (1.25 if _body._beast_species != "" else 1.0)
+	if _body._beast_spec().has("native_m"):
+		tall = 2.0 * _body._size
 	var at: Vector3 = _body.global_position + Vector3.UP * tall * 0.5
 	_camera.global_position = at + Vector3(1.0, 0.12, 0.45).normalized() * tall * 2.4
 	_camera.look_at(at)
@@ -64,7 +67,14 @@ func _process(_delta: float) -> void:
 func _run() -> void:
 	await get_tree().create_timer(0.3).timeout
 	var only: PackedStringArray = NetManager.option("--only").split(",", false)
-	for spec: Array in CAST:
+	if "--lineup" in OS.get_cmdline_user_args():
+		await _lineup()
+		get_tree().quit()
+		return
+	var cast: Array = CAST.duplicate()
+	for id: String in EnemyBase.roamer_ids():
+		cast.append([id, 0, id, cast.size()])
+	for spec: Array in cast:
 		if only.is_empty() or only.has(spec[0]):
 			await _sheet(spec)
 	if only.is_empty() or only.has("dwarf"):
@@ -101,6 +111,38 @@ func _sheet(spec: Array) -> void:
 	print("REEL %s size %.2f player %s" % [spec[0], _body._size, _body._player != null])
 	_body.queue_free()
 	_body = null
+
+
+func _lineup() -> void:
+	var ids: Array[String] = EnemyBase.roamer_ids()
+	ids.sort_custom(func(a: String, b: String) -> bool: return float(EnemyBase.species_spec(a)["height_m"]) < float(EnemyBase.species_spec(b)["height_m"]))
+	for half: int in 2:
+		var shown: Array[EnemyBase] = []
+		var x: float = 0.0
+		var post: MeshInstance3D = Fx.mesh(Fx.box(Vector3(0.5, 1.8, 0.5)), Fx.matte(Color(0.9, 0.2, 0.2)))
+		add_child(post)
+		post.position = Vector3(0, 0.9, 0)
+		x += 2.0
+		for id: String in ids.slice(half * 9, half * 9 + 9):
+			var beast: EnemyBase = EnemyBase.new()
+			beast.setup(GameTypes.BiomeType.SUNLIT_WILDS, 0, false, 1.0, id, 1)
+			add_child(beast)
+			beast.set_physics_process(false)
+			var wide: float = 0.6 * EnemyBase.BEAST_BODY_M * beast._size + 0.6
+			x += wide * 0.5
+			beast.position.x = x
+			x += wide * 0.5
+			beast.get_visual().rotation.y = 0.6
+			shown.append(beast)
+		_camera.global_position = Vector3(x * 0.5, x * 0.12, x * 1.15)
+		_camera.look_at(Vector3(x * 0.5, x * 0.07, 0))
+		await get_tree().create_timer(1.0).timeout
+		await RenderingServer.frame_post_draw
+		get_viewport().get_texture().get_image().save_png("%s/lineup%d.png" % [_out, half])
+		print("LINEUP %d %s" % [half, ids.slice(half * 9, half * 9 + 9)])
+		for beast: EnemyBase in shown:
+			beast.free()
+		post.free()
 
 
 func _dwarves() -> void:

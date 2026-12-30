@@ -192,7 +192,7 @@ func _physics_process(delta: float) -> void:
 
 
 func _auto_fire() -> void:
-	var target: Node3D = Fx.nearest(get_tree(), &"enemies", global_position, float(_stats.get("range_m", 45.0)))
+	var target: Node3D = EnemyBase.nearest_foe(get_tree(), global_position, float(_stats.get("range_m", 45.0)))
 	if target == null:
 		target = Fx.nearest(get_tree(), &"boss", global_position, float(_stats.get("range_m", 45.0)))
 	if target != null and Time.get_ticks_msec() >= _manual_ready_ms:

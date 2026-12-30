@@ -12,6 +12,8 @@ var _beaten: int = 0
 
 func _ready() -> void:
 	name = "Bot"
+	# Nobody is there to watch, and the fight would wait for the scene.
+	CutsceneDirector.auto_skip = true
 	_go.call_deferred()
 
 

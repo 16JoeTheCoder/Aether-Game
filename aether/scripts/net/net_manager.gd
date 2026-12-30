@@ -585,7 +585,8 @@ func resume_run() -> bool:
 	var crew: Array = _heroes.keys()
 	for id: int in crew:
 		_drop_hero(id)
-	_rpc_world.rpc(int(data["seed"]), picked, data["plan"])
+	# An older island is brought up to date here, once, so every peer gets the same numbers.
+	_rpc_world.rpc(int(data["seed"]), picked, IslandPlan.from_dict(data["plan"]).to_dict())
 	_sync_aether.rpc(int(data["aether"]), 0)
 	_rpc_companion_tier.rpc(int(data["companion_tier"]))
 	_director().load_save(data)
@@ -729,6 +730,9 @@ func _on_damage_received(target_path: NodePath, raw: Dictionary) -> void:
 	var payload: Dictionary = GameTypes.DamagePayload.dict_from_damage(raw)
 	var source: int = int(payload["source_peer_id"])
 	var is_hero: bool = target.is_in_group("heroes")
+	# During a scene its watchers cannot be hurt, and nothing but the crew itself does damage to what they defend.
+	if CutsceneDirector.is_shielded(int(target.call("get_peer_id"))) if is_hero else (source <= 0 and CutsceneDirector.is_holding() and not target.is_in_group("enemies") and not target.is_in_group("boss")):
+		return
 	if source > 0 and (is_hero or target.has_meta("player_built")):
 		if not bool(payload["is_friendly_allowed"]):
 			return
@@ -857,6 +861,8 @@ func _on_tractor_requested(peer_id: int, target_path: NodePath, is_hurl: bool, v
 	elif target.is_in_group("heroes"):
 		var payload: GameTypes.DamagePayload = PhysicsImpactBus.make_payload(_peer(peer_id), 5.0, "fastball_toss", velocity / PhysicsImpactBus.friendly_fire_impulse_multiplier, target.global_position, Vector3.UP, true)
 		PhysicsImpactBus.apply_impact(target, payload)
+		VoicePlayer.hero(_peer(peer_id), "fastball_throw")
+		VoicePlayer.hero((target as PetrelHero).get_peer_id(), "fastball_ride")
 	else:
 		PhysicsImpactBus.request_ragdoll(target, velocity, target.global_position)
 
@@ -946,7 +952,10 @@ func launch_run() -> void:
 	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 	rng.randomize()
 	var world_seed: int = (rng.randi() << 31) | rng.randi() | 1
-	_rpc_world.rpc(world_seed, _mutators, IslandPlan.make(world_seed).to_dict())
+	var plan: IslandPlan = IslandPlan.make(world_seed)
+	_rpc_world.rpc(world_seed, _mutators, plan.to_dict())
+	if not _quick_test:
+		_director().show_scene("opening", {"island": "Island %s" % String.num_uint64(world_seed, 36).right(5).to_upper(), "about": plan.describe()})
 
 
 @rpc("authority", "call_local", "reliable")

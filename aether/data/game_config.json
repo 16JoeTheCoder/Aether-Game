@@ -42,8 +42,24 @@
       }
     }
   },
+  "feel": {
+    "sonic": {"min_mps": 36.0, "of_boost": 0.95, "rearm": 0.7, "kick": 0.9, "sound_mps": 340.0},
+    "spray": {"skim_m": 5.0, "min_mps": 12.0, "full_mps": 45.0},
+    "landing": {"min_fall_mps": 16.0, "max_fall_mps": 45.0, "radius_m": [1.6, 5.5], "fade_s": 16.0, "decals": [8, 16, 24]},
+    "web": {"local_db": -2.0, "other_db": -12.0},
+    "plates": {"pool": [6, 10, 16], "life_s": 14.0}
+  },
+  "beasts": {
+    "mutated_weight": 2,
+    "grazer_cap": 8,
+    "provoke_m": 6.0,
+    "calm_s": 20.0,
+    "wander_speed": 0.28,
+    "sleep_m": 80.0
+  },
   "world": {
     "lair_discover_m": 110.0,
+    "build_time_s": 150.0,
     "island_radius_m": 750,
     "compound_plateau_radius_m": 45,
     "terrain_resolution": 257,
@@ -851,6 +867,20 @@
     "siege_damage": 120.0,
     "boss_corpse_s": 60.0
   },
+  "villagers": {
+    "threat_radius_m": 14.0,
+    "strike_reach_m": 2.6,
+    "strike_every_s": 5.0,
+    "knockdown_s": 8.0,
+    "get_up_s": 1.5,
+    "walk_m_s": 1.4,
+    "run_m_s": 3.6,
+    "cheer_s": 6.0,
+    "far_m": 60.0,
+    "anim_m": 90.0,
+    "tick_near_s": 0.2,
+    "tick_far_s": 0.8
+  },
   "dwarves": {
     "mine_interval_s": 5.0,
     "base_aether_per_tick": 6.0,
@@ -918,6 +948,17 @@
     "ambience_volume": 0.4,
     "footstep_db": -13.0,
     "call_interval_s": [9.0, 24.0]
+  },
+  "voice": {
+    "volume_db": 0.0,
+    "unit_size": 8.0,
+    "max_distance_m": 70.0,
+    "subtitle_size": 18,
+    "subtitle_range_m": 35.0,
+    "low_hp": 0.25,
+    "landing_fall_m_s": 18.0,
+    "idle_after_s": 25.0,
+    "dwarf_earshot_m": 14.0
   },
   "sky": {
     "day_length_s": 1800,

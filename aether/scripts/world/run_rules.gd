@@ -85,8 +85,11 @@ func neglect_count() -> int:
 
 # --- Clock and stability -------------------------------------------------------------------------
 
-func tick(delta: float, boss_alive: bool) -> void:
+## `held`: a scene plays. Time passes, nothing is lost by it.
+func tick(delta: float, boss_alive: bool, held: bool = false) -> void:
 	elapsed_s += delta
+	if held:
+		return
 	quiet_s = 0.0 if boss_alive else quiet_s + delta
 	if not is_won():
 		drain(drain_rate_per_min() / 60.0 * delta)

@@ -142,7 +142,7 @@ func _ready() -> void:
 # --- Accessors -----------------------------------------------------------------------------------
 
 func is_local() -> bool:
-	return _peer_id == multiplayer.get_unique_id()
+	return is_inside_tree() and _peer_id == multiplayer.get_unique_id()
 
 
 func get_peer_id() -> int:
@@ -399,7 +399,7 @@ func _rpc_anim_event(clip: String, seconds: float, upper_only: bool) -> void:
 
 
 func _can_act() -> bool:
-	if not _input_enabled or _overlord or _phase == GameTypes.GamePhase.VICTORY_CUTSCENE or _phase == GameTypes.GamePhase.POST_RUN_SUMMARY:
+	if not _input_enabled or CutsceneDirector.is_playing() or _overlord or _phase == GameTypes.GamePhase.VICTORY_CUTSCENE or _phase == GameTypes.GamePhase.POST_RUN_SUMMARY:
 		return false
 	if _stagger_left > 0.0:
 		return false
@@ -1000,7 +1000,7 @@ func is_carrying_ally() -> bool:
 func apply_damage(payload: Dictionary) -> void:
 	if not is_local() or is_eliminated() or _state == GameTypes.MovementState.DOWNED:
 		return
-	if Time.get_ticks_msec() < _invulnerable_until_ms or _respawn.is_smoked():
+	if Time.get_ticks_msec() < _invulnerable_until_ms or _respawn.is_smoked() or CutsceneDirector.is_playing():
 		return
 	var source: int = int(payload.get("source_peer_id", 0))
 	var impulse: Vector3 = payload.get("impulse", Vector3.ZERO)

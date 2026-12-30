@@ -17,6 +17,8 @@ const STATE_INDEX: Dictionary = {
 	"damaged": 2,
 	"destroyed": 3,
 }
+## Only a place on the map: no model, no groups, nothing to save, until the settlement grows this far.
+const PLANNED: String = "planned"
 const COLLAPSE_PATH: String = "res://data/structure_collapse.json"
 const COLLISION_LAYER_BUILT: int = 2
 const SWAP_DELAY_S: Dictionary = {
@@ -48,6 +50,7 @@ var _pending_state: String = ""
 var _pending_kind: String = ""
 var _transition_seed: int = 0
 var _swapped: bool = true
+var _build_timer: Timer
 
 
 static func preload_collapse_data() -> void:
@@ -70,17 +73,59 @@ func setup(p_asset_id: String, initial_state: String = "intact", p_max_hp: float
 	max_hp = p_max_hp
 	hp = p_max_hp
 	instance_seed = p_seed if p_seed != 0 else int(Time.get_ticks_msec() ^ hash(p_asset_id))
-	if STATES.has(initial_state):
+	if STATES.has(initial_state) or initial_state == PLANNED:
 		current_state = initial_state
 
 
 func _ready() -> void:
-	add_to_group("damageable")
-	add_to_group("built_structure")
 	add_to_group("late_sync")
 	set_process(false)
 	_load_collapse_story()
-	_apply_state(current_state)
+	if current_state != PLANNED:
+		_stand()
+		_apply_state(current_state)
+
+
+func _stand() -> void:
+	add_to_group("damageable")
+	add_to_group("built_structure")
+
+
+func is_planned() -> bool:
+	return current_state == PLANNED and _swapped
+
+
+## Every peer: a planned building gets its scaffolding, and the host finishes it later. `instant` is for a peer that
+## joins or a run that loads: the building has long been there.
+func begin_growth(instant: bool) -> void:
+	if not is_planned():
+		return
+	_stand()
+	if instant or not has_state("under_construction"):
+		_apply_state("intact")
+		return
+	begin_transition("under_construction", 0, instance_seed, "under_construction")
+	_finish_later()
+
+
+## Host: a ruin goes back to scaffolding and from there to a whole building.
+func rebuild() -> void:
+	if NetProtocol.is_server_authority() and get_state_index() == int(STATE_INDEX["destroyed"]) and _swapped and has_state("under_construction"):
+		_host_transition("under_construction")
+		_finish_later()
+
+
+## Host only: the workers need this long.
+func _finish_later() -> void:
+	if not NetProtocol.is_server_authority():
+		return
+	if _build_timer == null:
+		_build_timer = Timer.new()
+		_build_timer.one_shot = true
+		_build_timer.timeout.connect(set_construction.bind(1.0))
+		add_child(_build_timer)
+	var spread: float = 0.8 + 0.4 * fposmod(instance_seed * 0.618, 1.0)
+	_build_timer.start(maxf(1.0, GameConfig.num("world.build_time_s", 150.0) * spread))
 
 
 func has_state(st: String) -> bool:
@@ -157,7 +202,7 @@ func get_state_index() -> int:
 ## Brings a peer that joins late up to date.
 func sync_peer(peer_id: int) -> void:
 	var state: String = current_state if _swapped else _pending_state
-	if state != "intact":
+	if state != "intact" and state != PLANNED:
 		_rpc_join_state.rpc_id(peer_id, int(STATE_INDEX[state]))
 
 
@@ -168,16 +213,18 @@ func _rpc_join_state(state_index: int) -> void:
 
 func get_save() -> Dictionary:
 	var state: String = current_state if _swapped else _pending_state
-	return {} if state == "intact" and hp >= max_hp else {"state": state, "hp": hp}
+	return {} if state == PLANNED or (state == "intact" and hp >= max_hp) else {"state": state, "hp": hp}
 
 
 func load_save(data: Dictionary) -> void:
 	_apply_state(str(data["state"]))
 	hp = float(data["hp"])
+	if current_state == "under_construction":
+		_finish_later()
 
 
 func apply_damage(payload: Dictionary) -> void:
-	if not NetProtocol.is_server_authority() or current_state == "destroyed" or current_state == "under_construction":
+	if not NetProtocol.is_server_authority() or current_state in ["destroyed", "under_construction", PLANNED]:
 		return
 	var amount: float = float(payload.get("amount", 0.0))
 	if amount <= 0.0:

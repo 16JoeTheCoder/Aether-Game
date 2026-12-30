@@ -50,9 +50,14 @@ func _check_assets() -> void:
 	for id: String in folders:
 		if not _assets.has(id):
 			_fail("folder not in site_assets: " + id)
+	var roles: Dictionary = _read("res://data/people.json").get("roles", {})
 	for id: String in _assets:
 		var a: Dictionary = _assets[id]
-		if not folders.has(id) or folders[id] != a["family"]:
+		if a["kind"] == "villager":
+			# Put together from pack bodies, so a role takes the place of a folder.
+			if not roles.has(id):
+				_fail("villager without a role in people.json: " + id)
+		elif not folders.has(id) or folders[id] != a["family"]:
 			_fail("site_assets entry without folder: " + id)
 		var path: String = a["scene"]
 		if not ResourceLoader.exists(path) or load(path) == null:

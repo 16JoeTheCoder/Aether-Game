@@ -22,6 +22,7 @@ GameEvents="*res://scripts/shared/game_events.gd"
 NetProtocol="*res://scripts/shared/net_protocol.gd"
 AssetResolver="*res://scripts/shared/asset_resolver.gd"
 PhysicsImpactBus="*res://scripts/shared/physics_impact_bus.gd"
+Voice="*res://scripts/audio/voice_player.gd"
 
 [display]
 

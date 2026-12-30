@@ -24,6 +24,8 @@ const RUN_STRIDE: float = 2.6
 const RUN_FROM_M_S: float = 1.2
 ## Standing about, borrowed from the animation library and added to the dwarf's own clips.
 const IDLES: Array[String] = ["Idle_FoldArms", "Idle_Talking", "Idle_No", "Yes"]
+## Its first frame is lying down: held all night.
+const SLEEP_CLIP: String = "LayToIdle"
 
 var role_id: String = "dwarf_miner"
 var home_pos: Vector3 = Vector3.ZERO
@@ -103,7 +105,7 @@ func _add_idles() -> void:
 	if not _library.has(key):
 		var library: AnimationLibrary = AnimationLibrary.new()
 		var root: Node = _anim.get_node(_anim.root_node)
-		for clip: String in IDLES:
+		for clip: String in IDLES + [SLEEP_CLIP]:
 			var source: Animation = CreatureAnims.source_clip(clip)
 			if source == null:
 				continue
@@ -133,6 +135,9 @@ func _idle_variant(dt: float) -> String:
 
 func set_raid_alert(active: bool) -> void:
 	_raid_active = active
+	if active:
+		VoicePlayer.dwarf(self, "raid")
+		VoicePlayer.any_hero("village")
 
 
 func _on_stability_changed(current_pct: float, _tier: int) -> void:
@@ -141,6 +146,15 @@ func _on_stability_changed(current_pct: float, _tier: int) -> void:
 
 func _on_boss_collapsed(_world_pos: Vector3, _is_ascended: bool) -> void:
 	_cheer_left = CHEER_DURATION_S
+	VoicePlayer.dwarf(self, "cheer")
+
+
+func _is_night() -> bool:
+	var director: Node = get_tree().get_first_node_in_group("run_director")
+	if director == null:
+		return false
+	var at_hour: float = DayClock.hour(float(director.call("get_elapsed_s")))
+	return at_hour >= 21.5 or at_hour < 6.0
 
 
 func _default_clip() -> String:
@@ -179,7 +193,9 @@ func _play_clip(clip_name: String) -> void:
 	if not _anim.has_animation(clip_name):
 		return
 	var still: bool = clip_name == "idle" or clip_name.begins_with("ual/")
-	_anim.play(clip_name, 0.3 if still else 0.15)
+	# Sleep is a held frame: a blend would never finish at speed 0.
+	var blend: float = 0.0 if clip_name.ends_with(SLEEP_CLIP) else (0.3 if still else 0.15)
+	_anim.play(clip_name, blend)
 	_current_clip = clip_name
 
 
@@ -235,6 +251,23 @@ func _run_behavior(dt: float) -> void:
 			_play_clip("attack" if _raid_active else "idle")
 		else:
 			_play_clip("cower")
+		return
+
+	# Bed at night, at home; the guard keeps watch.
+	if role_id != "dwarf_guard" and _is_night():
+		var to_bed: Vector3 = home_pos - global_position
+		to_bed.y = 0.0
+		if to_bed.length() > 1.0:
+			var way: Vector3 = to_bed.normalized()
+			velocity.x = way.x * PATROL_SPEED * 0.6
+			velocity.z = way.z * PATROL_SPEED * 0.6
+			_yaw = atan2(way.x, way.z)
+			_play_clip("walk")
+		else:
+			_play_clip("ual/" + SLEEP_CLIP)
+			if _anim != null and _current_clip == "ual/" + SLEEP_CLIP:
+				_anim.speed_scale = 0.0
+				_anim.seek(0.0, true)
 		return
 
 	# 3. Miners and smiths repair nearby damaged StructureControllers (host-authoritative)

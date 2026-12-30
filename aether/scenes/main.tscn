@@ -11,7 +11,7 @@
 [ext_resource type="Script" path="res://scripts/vfx/gore_pool.gd" id="9"]
 [ext_resource type="Script" path="res://scripts/vfx/vfx_manager.gd" id="10"]
 [ext_resource type="Script" path="res://scripts/audio/audio_mixer.gd" id="11"]
-[ext_resource type="Script" path="res://scripts/cinematics/victory_cutscene_controller.gd" id="12"]
+[ext_resource type="Script" path="res://scripts/cinematics/cutscene_director.gd" id="12"]
 [ext_resource type="Script" path="res://scripts/building/emergency_protocols.gd" id="13"]
 
 [node name="Main" type="Node3D"]
@@ -59,7 +59,7 @@ script = ExtResource("10")
 [node name="AudioMixer" type="Node" parent="Systems"]
 script = ExtResource("11")
 
-[node name="VictoryCutsceneController" type="Node3D" parent="Systems"]
+[node name="CutsceneDirector" type="Node3D" parent="Systems"]
 script = ExtResource("12")
 
 [node name="EmergencyProtocols" type="Node3D" parent="Systems"]

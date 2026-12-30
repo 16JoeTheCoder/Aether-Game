@@ -156,7 +156,7 @@ func _area_clear_of_enemies() -> bool:
 	var r2: float = RECLAIM_ENEMY_CLEAR_M * RECLAIM_ENEMY_CLEAR_M
 	for node: Node in get_tree().get_nodes_in_group("enemies"):
 		var enemy: Node3D = node as Node3D
-		if enemy != null and global_position.distance_squared_to(enemy.global_position) <= r2:
+		if enemy != null and not (enemy is EnemyBase and (enemy as EnemyBase).is_calm()) and global_position.distance_squared_to(enemy.global_position) <= r2:
 			return false
 	return true
 

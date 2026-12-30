@@ -31,6 +31,10 @@ var _poi_kinds: Array[String] = []
 var _lairs: Array[Dictionary] = []
 var _decor_holders: Array[MultiMeshInstance3D] = []
 var _content: Node3D
+## Pieces of the settlements that wait for a number of beaten bosses: {after, root, piece, index, house}.
+var _growth: Array[Dictionary] = []
+var _lamps: Array[OmniLight3D] = []
+var _lamp_clock: float = 0.0
 var _tint: FastNoiseLite = FastNoiseLite.new()
 var _grass: ShaderMaterial
 var _carpet: MultiMesh
@@ -88,7 +92,7 @@ func get_danger_at(at: Vector3) -> float:
 ## Inside the village or an outlying settlement: no beast is born there.
 func is_settled(at: Vector3) -> bool:
 	for site: Dictionary in _plan.sites if _plan != null else [] as Array[Dictionary]:
-		if site["kind"] in ["village", "settlement"] and Vector2(at.x - site["pos"].x, at.z - site["pos"].z).length() < float(site["r"]) + 12.0:
+		if site["kind"] in ["village", "settlement", "airfield"] and Vector2(at.x - site["pos"].x, at.z - site["pos"].z).length() < float(site["r"]) + 12.0:
 			return true
 	return false
 
@@ -122,6 +126,8 @@ func clear_world() -> void:
 	_poi_biomes.clear()
 	_poi_kinds.clear()
 	_lairs.clear()
+	_growth.clear()
+	_lamps.clear()
 	_decor_holders.clear()
 	if _content != null:
 		remove_child(_content)
@@ -141,6 +147,7 @@ func generate(world_seed: int, _active_mutators: Array[int] = []) -> void:
 	_content.name = "Island"
 	add_child(_content)
 	_generated = true
+	var coming: Array[String] = _fetch_models()
 	_build_terrain()
 	_build_water()
 	for site: Dictionary in _plan.sites:
@@ -149,7 +156,34 @@ func generate(world_seed: int, _active_mutators: Array[int] = []) -> void:
 		Dressing.dress_region(_content, biome, _seed, Callable(self, "_dress_spot"))
 	_build_scatter()
 	_build_hazards()
+	for path: String in coming:
+		ResourceLoader.load_threaded_get(path)
 	apply_quality()
+
+
+## Other threads read the models this island needs while this one shapes the ground.
+func _fetch_models() -> Array[String]:
+	var wanted: Dictionary = {}
+	for biome: String in BIOMES:
+		for path: String in AssetResolver.get_paths_for_role("world_props." + biome):
+			wanted[path] = true
+	for site: Dictionary in _plan.sites if not NetManager.is_dedicated() else [] as Array[Dictionary]:
+		var ids: Array[String] = [str(site["type"])]
+		if site["kind"] in ["village", "settlement"]:
+			ids.clear()
+			for piece: Dictionary in IslandPlan.theme(site["type"])["layouts"][int(site["layout"])]["pieces"]:
+				if not piece.has("after"):
+					ids.append(str(piece["asset"]))
+		for id: String in ids:
+			if not IslandPlan.assets().has(id):
+				continue
+			var entry: Dictionary = IslandPlan.assets()[id]
+			wanted[AssetResolver.get_path_for_role("structures.%s.intact" % id) if entry["kind"] == "structure" else str(entry["scene"])] = true
+	var coming: Array[String] = []
+	for path: String in wanted:
+		if not path.is_empty() and ResourceLoader.exists(path) and not ResourceLoader.has_cached(path) and ResourceLoader.load_threaded_request(path) == OK:
+			coming.append(path)
+	return coming
 
 
 func get_biome_at(world_pos: Vector3) -> int:
@@ -191,9 +225,24 @@ func _spot_in(ring: int, salt: int, clear: float) -> Vector3:
 		p.y = _plan.height_at(p.x, p.z)
 		if p.y < WATER_Y + 1.4:
 			continue
-		if _plan.sites.all(func(s: Dictionary) -> bool: return Vector2(p.x - s["pos"].x, p.z - s["pos"].z).length() > float(s["r"]) + clear):
+		if _plan.sites.all(func(s: Dictionary) -> bool: return (_plan.version < 2 and s["kind"] == "airfield") or Vector2(p.x - s["pos"].x, p.z - s["pos"].z).length() > float(s["r"]) + clear):
 			return p
 	return Vector3.INF
+
+
+## An island from before the airfield keeps every seat where it was, so its saved props still fit. What stood on the new
+## field moves to the edge of it.
+func _off_field(p: Vector3) -> Vector3:
+	if _plan.version >= 2 or p == Vector3.INF:
+		return p
+	for site: Dictionary in _plan.sites:
+		if site["kind"] == "airfield":
+			var off: Vector3 = (p - site["pos"]) * Vector3(1, 0, 1)
+			var clear: float = float(site["r"]) + 8.0
+			if off.length() < clear:
+				p = site["pos"] + (off.normalized() if off.length() > 0.1 else Vector3.RIGHT) * clear
+				p.y = _plan.height_at(p.x, p.z)
+	return p
 
 
 # --- Meshes --------------------------------------------------------------------------------------
@@ -397,7 +446,8 @@ func _tuft_mesh() -> ArrayMesh:
 	return st.commit()
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	_tend_lamps(delta)
 	if _grass == null:
 		return
 	var camera: Camera3D = get_viewport().get_camera_3d()
@@ -489,7 +539,7 @@ func _cells(ring: int, salt: int, count: int, scale_range: Vector2, cell: float)
 			continue
 		var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 		rng.seed = hash([_seed, salt, i, "turn"])
-		var spot: Transform3D = Transform3D(Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3.ONE * rng.randf_range(scale_range.x, scale_range.y)), p)
+		var spot: Transform3D = Transform3D(Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3.ONE * rng.randf_range(scale_range.x, scale_range.y)), _off_field(p))
 		var key: Vector2i = Vector2i((Vector2(p.x, p.z) / cell).floor())
 		if not cells.has(key):
 			cells[key] = {}
@@ -542,6 +592,8 @@ func _build_site(site: Dictionary) -> void:
 			post.setup(type, type, pos)
 			post.set_meta("asset", type)
 			node = post
+		"airfield":
+			node = _build_airfield(site)
 		"poi":
 			_pois.append(pos)
 			_poi_biomes.append(int(site["biome"]))
@@ -567,6 +619,7 @@ func _build_site(site: Dictionary) -> void:
 			Dressing.dress_site(node, "outpost", [], 13.0, dress_seed, dress_ground)
 		"lair":
 			Dressing.dress_site(node, "lair", [], float(site["r"]), dress_seed, dress_ground)
+			Dressing.dress_lair(StringName(type), node, float(site["r"]), dress_seed, dress_ground)
 	node.add_to_group("island_site")
 
 
@@ -576,7 +629,7 @@ func _ground_at(at: Vector3) -> float:
 
 ## A dry place away from sites and roads, for Dressing.dress_region.
 func _dress_spot(biome: int, salt: int, clearance: float) -> Vector3:
-	return _spot_in(clampi(biome - 1, 0, 3), salt, clearance)
+	return _off_field(_spot_in(clampi(biome - 1, 0, 3), salt, clearance))
 
 
 func _prop(id: String) -> Node3D:
@@ -598,30 +651,162 @@ func _build_settlement(site: Dictionary) -> Node3D:
 	var pieces: Array = IslandPlan.theme(site["type"])["layouts"][int(site["layout"])]["pieces"]
 	for i: int in pieces.size():
 		var piece: Dictionary = pieces[i]
-		var id: String = piece["asset"]
-		var entry: Dictionary = IslandPlan.assets()[id]
-		var at: Vector3 = Vector3(float(piece["x"]), 0.0, float(piece["z"]))
-		var node: Node3D
-		match str(entry["kind"]):
-			"structure":
-				var size: Array = entry["size"]
-				var house: StructureController = StructureController.new()
-				house.setup(id, "intact", clampf(260.0 + float(size[0]) * float(size[2]) * 9.0, STRUCTURE_HP.x, STRUCTURE_HP.y), hash([_seed, site["name"], i]) & 0x7fffffff)
-				house.set_meta("reach", clampf(minf(size[0], size[2]) * 0.5, 0.5, 5.0))
-				node = house
-			"dwarf":
-				node = DwarfAlly.new()
-			_:
-				node = _prop(id)
-		node.name = "%s_%d" % [id, i]
-		node.set_meta("asset", id)
-		node.position = at
-		node.rotation.y = deg_to_rad(float(piece["yaw"]))
-		root.add_child(node)
-		if node is DwarfAlly:
-			(node as DwarfAlly).setup(id, root.to_global(at + Vector3.UP * 0.2))
+		if piece.has("after"):
+			# A building is there from the start as a mere plan, so saves and messages always find it under its name.
+			var house: StructureController = _place_piece(site, root, piece, i, true) as StructureController if IslandPlan.assets()[piece["asset"]]["kind"] == "structure" else null
+			_growth.append({"after": int(piece["after"]), "site": site, "root": root, "piece": piece, "index": i, "house": house})
 		else:
-			node.add_to_group("island_site")
+			_place_piece(site, root, piece, i, false)
+	return root
+
+
+func _place_piece(site: Dictionary, root: Node3D, piece: Dictionary, i: int, planned: bool) -> Node3D:
+	var id: String = piece["asset"]
+	var entry: Dictionary = IslandPlan.assets()[id]
+	var at: Vector3 = Vector3(float(piece["x"]), 0.0, float(piece["z"]))
+	var node: Node3D
+	match str(entry["kind"]):
+		"structure":
+			var size: Array = entry["size"]
+			var house: StructureController = StructureController.new()
+			house.setup(id, StructureController.PLANNED if planned else "intact", clampf(260.0 + float(size[0]) * float(size[2]) * 9.0, STRUCTURE_HP.x, STRUCTURE_HP.y), hash([_seed, site["name"], i]) & 0x7fffffff)
+			house.set_meta("reach", clampf(minf(size[0], size[2]) * 0.5, 0.5, 5.0))
+			node = house
+		"dwarf":
+			node = DwarfAlly.new()
+		"villager":
+			node = Villager.new()
+		_:
+			node = _prop(id)
+	node.name = "%s_%d" % [id, i]
+	node.set_meta("asset", id)
+	node.position = at
+	node.rotation.y = deg_to_rad(float(piece["yaw"]))
+	root.add_child(node)
+	if str(entry["kind"]) in ["dwarf", "villager"]:
+		node.call("setup", id, root.to_global(at + Vector3.UP * 0.2))
+	else:
+		node.add_to_group("island_site")
+	if id == "prop_lantern_post" and not NetManager.is_dedicated():
+		_light_post(node, float(entry["size"][1]))
+	return node
+
+
+## Every peer, at every change of the ledger: what waited for this many beaten bosses goes up.
+func grow(count: int, instant: bool) -> void:
+	for entry: Dictionary in _growth.filter(func(e: Dictionary) -> bool: return int(e["after"]) <= count):
+		_growth.erase(entry)
+		var house: StructureController = entry["house"]
+		if house != null:
+			house.begin_growth(instant)
+		else:
+			_place_piece(entry["site"], entry["root"], entry["piece"], entry["index"], false)
+
+
+const TROPHIES: Dictionary[StringName, String] = {
+	&"HIVE_LORD": "lair_hive.trophy_hive_heart", &"RIFT_ARCHON": "lair_archon.trophy_archon_halo", &"ASHEN_COLOSSUS": "lair_colossus.trophy_colossus_core",
+	&"SIEGE_CHIEFTAIN": "lair_chieftain.trophy_chieftain_horn", &"IMP_SWARM_CAPTAIN": "lair_imp.trophy_imp_crown", &"AEGIS_TITAN": "lair_aegis.trophy_aegis_shield",
+	&"DINO_TYRANT": "lair_dino.trophy_dino_tooth", &"MECH_OVERLORD": "lair_mech.trophy_mech_core",
+}
+
+
+## The same free spot in the village on every peer, one for each titan.
+func get_trophy_spot(id: StringName) -> Vector3:
+	if _plan == null:
+		return Vector3.ZERO
+	var home: Dictionary = _plan.sites[0]
+	var pieces: Array = IslandPlan.theme(home["type"])["layouts"][int(home["layout"])]["pieces"]
+	var slot: int = TROPHIES.keys().find(id)
+	for ring: int in 5:
+		for step_no: int in 9:
+			var angle: float = (slot + 0.5) * TAU / 8.0 + (step_no - 4) * 0.08
+			var at: Vector3 = Vector3(sin(angle), 0, cos(angle)) * (18.0 - ring * 2.0)
+			if pieces.all(func(p: Dictionary) -> bool: return Vector2(float(p["x"]) - at.x, float(p["z"]) - at.z).length() > maxf(float(IslandPlan.assets()[p["asset"]]["size"][0]), float(IslandPlan.assets()[p["asset"]]["size"][2])) * 0.55 + 1.2):
+				return at
+	var last: float = (slot + 0.5) * TAU / 8.0
+	return Vector3(sin(last), 0, cos(last)) * 18.0
+
+
+## A piece of every beaten titan on a plinth. Follows from the ledger, so it needs no save of its own.
+func raise_trophies(beaten: Array[StringName]) -> void:
+	if NetManager.is_dedicated():
+		return
+	for id: StringName in beaten:
+		if _content.has_node("Trophy_%s" % id) or not TROPHIES.has(id):
+			continue
+		var stand: Node3D = Node3D.new()
+		stand.name = "Trophy_%s" % id
+		var plinth: MeshInstance3D = Fx.mesh(Fx.tube(0.75, 0.7, 0.6), Fx.stone(Color(0.46, 0.44, 0.42)))
+		plinth.position.y = 0.35
+		stand.add_child(plinth)
+		var trophy: Node3D = Identity.model(AssetResolver.get_path_for_role("generated." + TROPHIES[id]), Vector3.ONE, Color(0.7, 0.6, 0.4))
+		trophy.position.y = 0.7
+		stand.add_child(trophy)
+		_content.add_child(stand)
+		stand.position = get_trophy_spot(id)
+		stand.rotation.y = atan2(stand.position.x, stand.position.z)
+
+
+## Host: after a boss falls the crews also clear up what was knocked down.
+func rebuild_ruins() -> void:
+	for node: Node in get_tree().get_nodes_in_group("built_structure"):
+		if node is StructureController and _content != null and _content.is_ancestor_of(node):
+			(node as StructureController).rebuild()
+
+
+func _light_post(post: Node3D, height: float) -> void:
+	var lamp: OmniLight3D = OmniLight3D.new()
+	lamp.position.y = height * 0.86
+	lamp.light_color = Color(1.0, 0.72, 0.4)
+	lamp.omni_range = 11.0
+	lamp.light_energy = 0.0
+	lamp.visible = false
+	lamp.distance_fade_enabled = true
+	lamp.distance_fade_begin = 70.0
+	lamp.distance_fade_length = 20.0
+	post.add_child(lamp)
+	_lamps.append(lamp)
+
+
+func _tend_lamps(delta: float) -> void:
+	_lamp_clock -= delta
+	if _lamp_clock > 0.0 or _lamps.is_empty():
+		return
+	_lamp_clock = 1.0
+	var director: RunDirector = get_tree().get_first_node_in_group("run_director") as RunDirector
+	var dark: float = DayClock.night(DayClock.hour(director.get_elapsed_s())) if director != null else 0.0
+	for lamp: OmniLight3D in _lamps:
+		lamp.visible = dark > 0.03
+		lamp.light_energy = dark * GameConfig.num("sky.lantern_energy", 2.2)
+
+
+## The runway lies along the field's own z axis; hangar, tower and stores stand beside it.
+const AIRFIELD_PIECES: Array[Array] = [
+	["airfield_hangar_frame", -21.0, 14.0, 90.0], ["airfield_control_tower", -24.0, -12.0, 90.0], ["airfield_windsock", 14.0, 27.0, 0.0],
+	["airfield_repair_crane", -14.0, 24.0, 40.0], ["airfield_tool_cart", -13.0, 6.0, 20.0], ["airfield_fuel_drums", -20.0, 1.0, 0.0],
+]
+
+
+func _build_airfield(site: Dictionary) -> Node3D:
+	var root: Node3D = Node3D.new()
+	root.name = site["name"]
+	_content.add_child(root)
+	root.position = site["pos"]
+	root.rotation.y = float(site["yaw"])
+	var pieces: Array[Array] = AIRFIELD_PIECES.duplicate()
+	for i: int in 9:
+		pieces.append(["runway_strip_marker", 0.0, -32.0 + i * 8.0, 0.0])
+	for i: int in 8:
+		for side: float in [-7.0, 7.0]:
+			pieces.append(["runway_edge_light", side, -31.5 + i * 9.0, 0.0])
+	for i: int in pieces.size():
+		var prop: Node3D = Dressing.make_prop(pieces[i][0], i < AIRFIELD_PIECES.size())
+		if prop == null:
+			continue
+		prop.name = "%s_%d" % [pieces[i][0], i]
+		prop.position = Vector3(pieces[i][1], 0.0, pieces[i][2])
+		prop.rotation.y = deg_to_rad(pieces[i][3])
+		root.add_child(prop)
 	return root
 
 
@@ -643,7 +828,7 @@ func _build_lair(site: Dictionary) -> Node3D:
 
 func _build_hazards() -> void:
 	for b: int in 4:
-		var spot: Vector3 = _spot_in(b, 9000 + b, 12.0)
+		var spot: Vector3 = _off_field(_spot_in(b, 9000 + b, 12.0))
 		if spot == Vector3.INF:
 			continue
 		var beacon: Node3D = Identity.model("res://assets/models/custom/skyline_beacon_monolith_lod0.glb", Vector3(3, 13, 3), BEACON[b])
@@ -661,7 +846,7 @@ func _build_hazards() -> void:
 	for i: int in 10:
 		_zone(1 if i % 2 == 0 else 3, 9300 + i, "magma_vent", 6.0, 6.0, Color(1.0, 0.4, 0.1))
 	for cluster: int in 10:
-		var center: Vector3 = _spot_in(2, 9400 + cluster, 16.0)
+		var center: Vector3 = _off_field(_spot_in(2, 9400 + cluster, 16.0))
 		if center == Vector3.INF:
 			continue
 		var rng: RandomNumberGenerator = RandomNumberGenerator.new()
@@ -676,7 +861,7 @@ func _build_hazards() -> void:
 
 
 func _zone(ring: int, salt: int, kind: String, radius: float, height: float, color: Color) -> void:
-	var at: Vector3 = _spot_in(ring, salt, radius + 6.0)
+	var at: Vector3 = _off_field(_spot_in(ring, salt, radius + 6.0))
 	if at == Vector3.INF:
 		return
 	var zone: WorldZone = WorldZone.new()

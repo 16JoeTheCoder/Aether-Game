@@ -10,7 +10,7 @@ const NO_PROFILE: String = "user://smoke_kept_nothing"
 const TELEMETRY: String = "user://telemetry"
 const SEED: int = 1337
 ## `-- --part=<name>` plays one of these alone, so `npm run check` can run them side by side.
-const PARTS: Array[String] = ["lobby", "world", "fight", "ends"]
+const PARTS: Array[String] = ["lobby", "world", "fight", "saves", "ends"]
 const DECK: Vector3 = Vector3(0, 160, 0)
 const KEYS: Dictionary = {
 	"weapon_slot_1": KEY_1, "weapon_slot_2": KEY_2, "weapon_slot_3": KEY_3, "ability_q": KEY_Q, "ability_e": KEY_E,
@@ -234,13 +234,13 @@ func _part_lobby() -> void:
 	await _steps([_check_config, _check_keys, _check_kits_and_bus, _check_building, _check_clean_hud, _check_companion, _check_profile_and_lobby, _check_worldgen])
 	await _start_run()
 	await _build_deck()
-	await _steps([_check_flight, _check_anim_spine, _check_structure_controller, _check_passes_2_3, _check_pass_4_and_dismember, _check_pass_7_beasts])
+	await _steps([_check_flight, _check_anim_spine, _check_structure_controller, _check_passes_2_3, _check_pass_4_and_dismember, _check_pass_7_beasts, _check_living_beasts, _check_motion_fx, _check_voice])
 	await _close_game()
 
 
 func _part_world() -> void:
 	await _open_run()
-	await _steps([_check_pass_8_world, _check_pass_9_combat_and_boss, _check_pass_9_optional_bosses, _check_run_rules, _check_siege, _check_pass_10_combo_and_speed, _check_pass_10_heroes_4_5_6, _check_pass_11_coop, _check_run_save, _check_power_core])
+	await _steps([_check_pass_8_world, _check_pass_9_combat_and_boss, _check_pass_9_optional_bosses, _check_run_rules, _check_siege, _check_pass_10_combo_and_speed, _check_pass_10_heroes_4_5_6, _check_pass_11_coop, _check_run_save, _check_power_core, _check_dressing, _check_villagers])
 	await _close_game()
 
 
@@ -250,6 +250,15 @@ func _part_fight() -> void:
 	await _steps([_check_petrel_kit, _check_tempest_kit, _check_skein_kit, _check_pools, _check_boss_trigger, _check_hive_lord, _check_rift_archon])
 	_companion.process_mode = Node.PROCESS_MODE_INHERIT
 	await _steps([_check_last_stand, _check_overlord])
+	await _close_game()
+
+
+func _part_saves() -> void:
+	await _open_game()
+	await _steps([_check_old_save])
+	await _close_game()
+	await _open_game()
+	await _steps([_check_cutscenes])
 	await _close_game()
 
 
@@ -509,6 +518,40 @@ func _check_assets_placed() -> String:
 	return "%d folders, %d unplaced on purpose" % [folders, IslandPlan.NOT_PLACED.size()]
 
 
+func _check_villagers() -> void:
+	var made: Array[Villager] = []
+	for i: int in Villager.ids().size():
+		var v: Villager = Villager.new()
+		v.hour_override = 9.5
+		_main.add_child(v)
+		v.setup(str(Villager.ids()[i]), DECK + Vector3(i * 4.0, 0.0, 60.0))
+		made.append(v)
+	await _wait(0.6)
+	_want(made.size() == 15, "%d villagers instead of 15" % made.size())
+	for v: Villager in made:
+		var id: String = v.role_id
+		_want(IslandPlan.assets().has(id), "%s is not in site_assets.json" % id)
+		_want(v.find_child("Skeleton3D", true, false) != null, "%s has no skeleton" % id)
+		var player: AnimationPlayer = v.find_child("VillagerPlayer", true, false) as AnimationPlayer
+		var work: String = str(Villager.people()["roles"][id]["work"])
+		_want(v.get_activity() == "work" and player != null and player.current_animation == work, "%s does not work (%s)" % [id, v.get_activity()])
+		_want(v.planned(2.0) == "sleep", "%s is up at night" % id)
+		_want(v.get_save().is_empty(), "%s saves although untouched" % id)
+		PhysicsImpactBus.apply_impact(v, PhysicsImpactBus.make_payload(0, 100000.0, "beast"))
+		_want(v.is_down() and not v.is_targetable() and not v.get_save().is_empty(), "%s was not knocked down" % id)
+		v.load_save({"down": 0.2})
+	await _wait(0.8)
+	for v: Villager in made:
+		if _want(is_instance_valid(v), "a villager died"):
+			_want(not v.is_down() and v.is_targetable(), "%s did not get up" % v.role_id)
+			v.hour_override = 2.0
+	await _wait(0.6)
+	for v: Villager in made:
+		_want(v.get_activity() == "sleep" and not v.is_targetable(), "%s does not sleep (%s)" % [v.role_id, v.get_activity()])
+		v.queue_free()
+	_verdict("V1", "Villagers work, sleep, fall and get up", "%d people" % made.size())
+
+
 # --- 03, 04, 08 ----------------------------------------------------------------------------------
 
 func _check_flight() -> void:
@@ -687,6 +730,71 @@ func _check_pass_7_beasts() -> void:
 	var limb_count: int = pool.get_active_count() if pool != null else 0
 	await _clear_foes()
 	_verdict("25", "Pass 7: 3-stage wolf beast & animal dismemberment", "scale=%.2f cripple=2 decap=true limbs=%d" % [visual.scale.x if visual != null else 0.0, limb_count])
+
+
+func _check_living_beasts() -> void:
+	var hero: PetrelHero = await _use_hero(0)
+	var ids: Array[String] = EnemyBase.roamer_ids()
+	_want(ids.size() >= 18, "only %d roaming species" % ids.size())
+	var shortest: float = INF
+	for id: String in ids:
+		var beast: EnemyBase = _director.spawn_beast(DECK + Vector3(0, 0, -30), GameTypes.BiomeType.BASALT_CANYONS, id, 1)
+		beast.set_physics_process(false)
+		var height: float = EnemyBase.BEAST_BODY_M * beast.get_visual().scale.y
+		shortest = minf(shortest, height)
+		_want(height >= 1.1, "%s stands %.2f m" % [id, height])
+		var player: AnimationPlayer = beast.get_visual().find_child("AnimationPlayer", true, false) as AnimationPlayer
+		for role: String in ["idle", "stalk", "run", "attack", "hurt", "death", "graze", "howl", "pounce", "knockdown"]:
+			var clip: String = str((EnemyBase.species_spec(id)["clips"] as Dictionary).get(role, ""))
+			_want(player != null and player.has_animation(clip), "%s lacks clip %s '%s'" % [id, role, clip])
+		beast.free()
+	await _clear_foes()
+	hero.global_position = DECK + Vector3.UP
+	var grazer: EnemyBase = _director.spawn_beast(DECK + Vector3(0, 0, -20), GameTypes.BiomeType.SUNLIT_WILDS, "cow", 1)
+	var hunter: EnemyBase = _director.spawn_beast(DECK + Vector3(8, 0, -20), GameTypes.BiomeType.SUNLIT_WILDS, "wolf", 1)
+	await _wait(1.2)
+	_want(not grazer.is_angry() and grazer.get("_target") == null, "an untouched grazer is hostile")
+	_want(hunter.get("_target") == hero, "a hunter ignores a hero 20 m away")
+	_hit(grazer, 5.0)
+	# Asked at once: the companion may net it a moment later, which freezes its thinking.
+	grazer.call("_pick_target")
+	_want(grazer.is_angry() and grazer.get("_target") == hero, "a hit grazer does not fight back")
+	var idle: EnemyBase = _director.spawn_beast(DECK + Vector3(0, 0, -60), GameTypes.BiomeType.SUNLIT_WILDS, "shiba_inu", 3)
+	_want(EnemyBase.BEAST_BODY_M * idle.get_visual().scale.y >= 2.6, "a small hunter does not tower at stage 3")
+	var cow: EnemyBase = _director.spawn_beast(DECK + Vector3(0, 0, -70), GameTypes.BiomeType.SUNLIT_WILDS, "cow", 1)
+	cow.set_physics_process(false)
+	_want(cow.is_calm() and EnemyBase.nearest_foe(get_tree(), cow.global_position, 3.0) == null, "an untouched grazer can be auto-targeted")
+	await _clear_foes()
+	_verdict("26", "Living world: roaming animals and dinosaurs", "species=%d shortest=%.2fm" % [ids.size(), shortest])
+
+
+func _check_motion_fx() -> void:
+	var fx: MotionFx = get_tree().get_first_node_in_group("motion_fx") as MotionFx
+	if fx == null:
+		fx = MotionFx.new()
+		get_tree().get_first_node_in_group("run_director").get_parent().add_child(fx)
+	await _wait(0.2)
+	var hero: PetrelHero = await _use_hero(0)
+	hero.set_physics_process(false)
+	hero.global_position = DECK + Vector3.UP * 40.0
+	var booms: int = MotionFx.boom_count()
+	hero.set("_state", GameTypes.MovementState.FLIGHT_BOOST)
+	hero.velocity = Vector3(0, 0, -80)
+	await _wait(0.3)
+	_want(MotionFx.boom_count() == booms + 1, "no single boom for one run-up (%d)" % (MotionFx.boom_count() - booms))
+	hero.velocity = Vector3.ZERO
+	hero.set("_state", GameTypes.MovementState.GROUNDED)
+	hero.set_physics_process(true)
+	var pool: int = MotionFx.crack_pool_size()
+	for i: int in pool + 4:
+		MotionFx.crack(DECK + Vector3(i, 0, 0), Vector3.UP, 2.0)
+	_want(pool > 0 and MotionFx.crack_count() == pool, "crack ring %d of %d" % [MotionFx.crack_count(), pool])
+	var nodes: int = fx.find_children("*", "", true, false).size()
+	for i: int in PlateDebris.pool_size() + 3:
+		PlateDebris.drop(null, Transform3D(Basis.IDENTITY, DECK + Vector3(0, 3, i)), Vector3.UP, Vector3.ONE, Vector3(1, 0.3, 0.8))
+	_want(PlateDebris.pool_size() > 0 and PlateDebris.active_count() == PlateDebris.pool_size(), "plate pool %d of %d" % [PlateDebris.active_count(), PlateDebris.pool_size()])
+	_want(fx.find_children("*", "", true, false).size() == nodes, "dropping plates made new nodes")
+	_verdict("27", "Motion feel: boom, cracked ground and falling armour", "decals=%d plates=%d" % [pool, PlateDebris.pool_size()])
 
 
 func _check_pass_8_world() -> void:
@@ -1081,6 +1189,48 @@ func _check_run_save() -> void:
 	_verdict("39", "Saved run: round trip, torn file, other version, end of the run", "building %.0f hp" % hurt)
 
 
+## A run saved before islands had an airfield (tools/fixtures) still loads: same ground elsewhere, everything it names is
+## there, and the field is the only new site. Then the settlements grow with the ledger.
+func _check_old_save() -> void:
+	# The first fixture is a plain early save; the second has broken buildings and props all over the island.
+	DirAccess.copy_absolute("res://tools/fixtures/run_save_v1.dat", RunSave.stem + ".dat")
+	_want(RunSave.status() == "ok" and IslandPlan.from_dict(RunSave.read()["data"]["plan"]).count("airfield") == 1, "the first old save does not load")
+	DirAccess.copy_absolute("res://tools/fixtures/run_save_v1_world.dat", RunSave.stem + ".dat")
+	var saved: Dictionary = RunSave.read()
+	if not _want(saved["status"] == "ok", "the old save reads as '%s'" % saved["status"]):
+		_verdict("40", "Old saves and growing settlements")
+		return
+	var data: Dictionary = (saved["data"] as Dictionary).duplicate(true)
+	_want(int(data["generator"]) == 1, "the fixture is generator %d" % int(data["generator"]))
+	var old_sites: Array = (data["plan"]["sites"] as Array).duplicate(true)
+	_want(_net.resume_run(), "the old run did not resume")
+	await _wait(0.5)
+	var plan: IslandPlan = _world.get_plan()
+	_want(plan.version == 1 and plan.sites.slice(0, old_sites.size()) == old_sites, "the old sites moved")
+	_want(plan.sites.size() == old_sites.size() + 1 and plan.count("airfield") == 1, "the old island got no airfield")
+	_want(IslandPlan.from_dict(plan.to_dict()).heights == plan.heights, "a second trip changes the ground")
+	var lost: int = 0
+	for path: String in data["nodes"]:
+		if _main.get_node_or_null(path) == null:
+			lost += 1
+	_want(lost == 0, "%d of %d saved things are not on the island" % [lost, (data["nodes"] as Dictionary).size()])
+	_want(_director.rules.beaten.size() == (data["rules"]["beaten"] as Array).size(), "the ledger was lost")
+	_want(_net.save_run() and int(RunSave.read()["data"]["generator"]) == 1, "saved again, the run lost its version")
+	# Growth: planned buildings exist by name, hold no model and no save, and rise with the ledger.
+	var planned: Array[Node] = get_tree().get_nodes_in_group("late_sync").filter(func(n: Node) -> bool: return n is StructureController and (n as StructureController).is_planned())
+	var waiting: int = planned.size()
+	_want(waiting > 0 and planned.all(func(n: Node) -> bool: return (n as StructureController).get_save().is_empty() and not n.is_in_group("built_structure")), "%d planned buildings, or one that is already there" % waiting)
+	_world.grow(8, false)
+	_want(planned.all(func(n: Node) -> bool: return not (n as StructureController).is_planned()), "a planned building did not start")
+	await _until(func() -> bool: return planned.all(func(n: Node) -> bool: return (n as StructureController).get_state_index() < 2), 3.0)
+	for node: Node in planned:
+		(node as StructureController).set_construction(1.0)
+	await _until(func() -> bool: return planned.all(func(n: Node) -> bool: return (n as StructureController).get_state_index() == 1), 4.0)
+	_want(planned.all(func(n: Node) -> bool: return (n as StructureController).get_state_index() == 1), "a new building was never finished")
+	RunSave.clear()
+	_verdict("40", "Old saves and growing settlements", "%d saved things, %d buildings grown" % [(data["nodes"] as Dictionary).size(), waiting])
+
+
 func _check_pass_11_coop() -> void:
 	var tok: String = _net.get_profile_store().ensure_player_token()
 	_want(not tok.is_empty(), "ensure_player_token returned empty string")
@@ -1203,6 +1353,31 @@ func _check_power_core() -> void:
 	_same(float(_net.get_shared_aether()), float(aether_after_first), "anti-spiral blocked second aether loss", 0.01)
 	_director.set_sandbox(true)
 	_verdict("08", "Survival respawn, smoke & death penalty cooldown", "OMEGA kept, smoke active, -6 stab / 60s cd")
+
+
+func _check_dressing() -> void:
+	var flat: Callable = func(_at: Vector3) -> float: return 0.0
+	for theme: String in ["elf_grove", "orc_hold", "human_haven"]:
+		var layout: Array = IslandPlan.theme(theme)["layouts"][0]["pieces"]
+		var runs: Array[PackedStringArray] = []
+		for pass_no: int in 2:
+			var root: Node3D = Node3D.new()
+			_main.add_child(root)
+			Dressing.dress_site(root, theme, layout, float(IslandPlan.theme(theme)["radius"]), SEED, flat)
+			var lines: PackedStringArray = PackedStringArray()
+			for child: Node in root.get_children():
+				lines.append("%s %s" % [child.name, (child as Node3D).position])
+			runs.append(lines)
+			root.free()
+		_want(runs[0] == runs[1], theme + " dresses differently the second time")
+		var people: String = "dress_%s_" % theme.get_slice("_", 0)
+		_want(Array(runs[0]).any(func(l: String) -> bool: return l.begins_with(people)), theme + " has none of its people's props")
+	for kit: BossKitResource in Roster.boss_kits():
+		var root: Node3D = Node3D.new()
+		_main.add_child(root)
+		_want(Dressing.dress_lair(kit.boss_id, root, 24.0, SEED, flat) >= 4 and root.get_child_count() >= 4, "%s lair is bare" % kit.boss_id)
+		root.free()
+	_verdict("41", "Settlements and lairs are dressed the same on every machine")
 
 
 # --- Heroes --------------------------------------------------------------------------------------
@@ -1531,6 +1706,8 @@ func _check_last_stand() -> void:
 	await _wait(0.1)
 	_want(core.is_destroyed() and _count("last_stand") == 1, "last stand fired %d times" % _count("last_stand"))
 	_want(not hero.is_mortal_respawn_enabled(), "mortal run still allowed")
+	_want(CutsceneDirector.is_playing(), "the fall of the village had no scene")
+	(get_tree().get_first_node_in_group("cutscenes") as CutsceneDirector).skip()
 	_same(hero.get_combat().get_heat_dissipation_mult(), 1.15, "last stand cooling")
 	_want(int(_main.get("current_phase")) == GameTypes.GamePhase.DESPERATE_LAST_STAND, "run left the last stand")
 	_verdict("07", "Desperate last stand", "+15% cooling")
@@ -1572,6 +1749,43 @@ func _check_overlord() -> void:
 
 
 # --- 10 ------------------------------------------------------------------------------------------
+
+## Every scene plays its length, shields only while somebody watches, waits its turn, and ends early for whoever skips.
+func _check_cutscenes() -> void:
+	await _start_run()
+	var scenes: CutsceneDirector = get_tree().get_first_node_in_group("cutscenes") as CutsceneDirector
+	for id: String in CutsceneDirector.data()["scenes"]:
+		_want(CutsceneDirector.length_of(id) <= float(CutsceneDirector.data()["max_hold_s"]), "%s is longer than its hold" % id)
+	_same(CutsceneDirector.length_of("victory"), GameConfig.num("boss_colossus.victory_cutscene_duration_s", 8.0), "victory scene")
+	for kit: BossKitResource in Roster.boss_kits():
+		_want(not CutsceneDirector.card_of(kit.boss_id).is_empty(), "%s has no card" % kit.boss_id)
+	var hero: PetrelHero = _hero()
+	hero.repair_full()
+	var before: Camera3D = get_viewport().get_camera_3d()
+	var hp: float = hero.get_hp()
+	var clock: float = Engine.time_scale
+	scenes.play("final_lair", {"name": "X"})
+	scenes.play("village_falls", {})
+	_want(CutsceneDirector.is_playing() and CutsceneDirector.is_shielded(1), "the scene did not start")
+	_want(get_viewport().get_camera_3d() != before, "the scene has no camera of its own")
+	_hit(hero, 50.0, "test", 0)
+	PhysicsImpactBus.impact(hero, 0, 50.0, "test", Vector3.ZERO, hero.global_position)
+	await _wait(0.2)
+	_want(is_equal_approx(hero.get_hp(), hp), "a watcher was hurt")
+	_want(is_equal_approx(Engine.time_scale, clock) and not get_tree().paused, "a scene touched the clock")
+	scenes.skip()
+	_want(not CutsceneDirector.is_holding() and get_viewport().get_camera_3d() == before, "skipping left the hold or the camera behind")
+	await _wait(0.2)
+	_want(CutsceneDirector.is_playing(), "the scene that waited did not come")
+	var started: int = Time.get_ticks_msec()
+	await _until(func() -> bool: return not CutsceneDirector.is_playing(), 8.0)
+	_same((Time.get_ticks_msec() - started) / 1000.0 + 0.2, CutsceneDirector.length_of("village_falls"), "scene length", 0.35)
+	PhysicsImpactBus.impact(hero, 0, 50.0, "test", Vector3.ZERO, hero.global_position)
+	await _wait(0.2)
+	_want(hero.get_hp() < hp, "the shield outlived the scene")
+	hero.repair_full()
+	_verdict("41", "Cutscenes: shield, queue, skip, length", "%d scenes" % (CutsceneDirector.data()["scenes"] as Dictionary).size())
+
 
 func _check_victory() -> void:
 	await _start_run()
@@ -1671,3 +1885,30 @@ func _return_user_files() -> void:
 	if FileAccess.file_exists("user://smoke_kept_latest.json"):
 		DirAccess.copy_absolute("user://smoke_kept_latest.json", TELEMETRY + "/latest.json")
 		DirAccess.remove_absolute("user://smoke_kept_latest.json")
+
+
+func _check_voice() -> void:
+	var voice: VoicePlayer = get_node("/root/Voice") as VoicePlayer
+	var cues: Dictionary = voice._cues
+	for who: String in ["petrel", "tempest", "skein", "ringwright", "rootcaller", "hexhand", "halyard"]:
+		for cue: String in ["cooked_crispy", "report_roast", "bowling_strike"]:
+			_want(cues.has("%s/%s" % [who, cue]), "no line for %s/%s" % [who, cue])
+	_want(cues.has("petrel/downed") and cues.has("dwarves/elder"), "the old ids are gone")
+	var nobody: NodePath = NodePath()
+	voice._lines.clear()
+	_want(voice._play(nobody, "petrel", "idle"), "an unrecorded line did not show")
+	_want(voice._play(nobody, "petrel", "downed"), "downed did not cut idle off")
+	_want(not voice._play(nobody, "petrel", "idle"), "idle cut downed off")
+	voice._heard.erase("tempest/downed")
+	VoicePlayer.say(null, "tempest", "downed")
+	voice._lines.clear()
+	VoicePlayer.say(null, "tempest", "downed")
+	_want(voice._lines.is_empty(), "the cooldown let a line repeat")
+	voice._play(nobody, "dwarves", "raid")
+	var english: bool = false
+	for label: Label in voice._subs:
+		english = english or label.text.contains("Beasts at the wall")
+	_want(english, "the dwarf has no English subtitle")
+	var babbling: bool = voice._flat.any(func(p: AudioStreamPlayer) -> bool: return voice._babble.has(p.stream))
+	_want(babbling or FileAccess.file_exists("res://assets/voice/dwarves/raid.wav"), "the dwarf did not babble")
+	_verdict("42", "Voices: every cue listed, one line per speaker, subtitles and babble", "cues=%d" % cues.size())

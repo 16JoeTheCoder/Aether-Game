@@ -36,6 +36,7 @@ func _ready() -> void:
 	var collapse_fx: CollapseFx = CollapseFx.new()
 	collapse_fx.name = "CollapseFx"
 	$Systems.add_child(collapse_fx)
+	$Systems.add_child(MotionFx.new())
 	var pings: PingBoard = PingBoard.new()
 	pings.name = "PingBoard"
 	add_child(pings)
@@ -96,7 +97,7 @@ func _process(delta: float) -> void:
 	_poll += delta
 	if _poll < 0.25 or not NetProtocol.is_server_authority():
 		return
-	_wipe_clock = _wipe_clock + _poll if _everyone_out() else 0.0
+	_wipe_clock = _wipe_clock + _poll if _everyone_out() and not CutsceneDirector.is_holding() else 0.0
 	_poll = 0.0
 	if _wipe_clock > (UPLINK_GRACE_S if _halyard_up() else WIPE_GRACE_S):
 		_wipe_clock = 0.0

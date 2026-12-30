@@ -5,8 +5,11 @@ extends RefCounted
 ## everyone else, so clients build exactly the host's island and never work out a position themselves.
 ## Order: regions -> ground -> sites -> flat ground under sites -> roads. Same plan, same height field.
 
-## Raise this when the same seed would give a different island. Saved runs from another version are refused.
-const VERSION: int = 1
+## Raise this when the same seed would give a different island. A saved run keeps the version it was made with; from_dict
+## still builds every version since OLDEST exactly as it was.
+const VERSION: int = 2
+const OLDEST: int = 1
+const AIRFIELD_R: float = 36.0
 
 const HALF_EXTENT_M: float = 800.0
 const WATER_Y: float = -2.0
@@ -36,6 +39,7 @@ const POI_PER_BIOME: int = 4
 
 static var _data: Dictionary = {}
 
+var version: int = VERSION
 var seed: int = 0
 ## Which try gave a sound island. Part of the noise, so it travels with the plan.
 var salt: int = 0
@@ -82,11 +86,12 @@ static func make(world_seed: int) -> IslandPlan:
 
 
 func to_dict() -> Dictionary:
-	return {"version": VERSION, "seed": seed, "salt": salt, "shape": shape, "regions": regions, "sites": sites, "roads": roads, "cuts": cuts}
+	return {"version": version, "seed": seed, "salt": salt, "shape": shape, "regions": regions, "sites": sites, "roads": roads, "cuts": cuts}
 
 
 static func from_dict(d: Dictionary) -> IslandPlan:
 	var plan: IslandPlan = IslandPlan.new()
+	plan.version = int(d.get("version", OLDEST))
 	plan.seed = int(d["seed"])
 	plan.salt = int(d["salt"])
 	plan.shape = d["shape"]
@@ -96,6 +101,8 @@ static func from_dict(d: Dictionary) -> IslandPlan:
 	plan.cuts.assign(d["cuts"])
 	plan._prepare()
 	plan._raise_ground()
+	if plan.count("airfield") == 0:
+		plan._add_airfield()
 	plan._level_sites()
 	for road: PackedVector3Array in plan.roads:
 		plan._pave(road)
@@ -404,6 +411,8 @@ func _level_sites() -> void:
 func _place_sites(rng: RandomNumberGenerator) -> bool:
 	var home: Dictionary = theme("home_village")
 	sites = [{"name": "Village", "kind": "village", "type": "home_village", "pos": Vector3.ZERO, "yaw": 0.0, "r": VILLAGE_FLAT_M - APRON_M, "biome": GameTypes.BiomeType.SUNLIT_WILDS, "layout": rng.randi() % (home["layouts"] as Array).size()}]
+	if not _find_spot(rng, _airfield(), [], 100.0, 210.0):
+		return false
 	var used: Dictionary = {}
 	for entry: Dictionary in templates():
 		for layout: Dictionary in entry["layouts"]:
@@ -441,6 +450,48 @@ func _place_sites(rng: RandomNumberGenerator) -> bool:
 			if not _find_spot(rng, spot, entry.get("biomes", []), 100.0, 690.0):
 				return false
 	return true
+
+
+static func _airfield() -> Dictionary:
+	return {"name": "Airfield", "kind": "airfield", "type": "airfield", "r": AIRFIELD_R}
+
+
+## An island from before the airfield gets one near the village, on the most level free ground. Off the roads, which stay
+## as they were; if the island is too crowded for that, it goes without.
+func _add_airfield() -> void:
+	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
+	rng.seed = hash([seed, salt, "airfield"])
+	var reach: float = AIRFIELD_R + APRON_M
+	var best: float = INF
+	var site: Dictionary = _airfield()
+	for i: int in 900:
+		var p: Vector2 = _in_disc(rng, 100.0, 210.0 if i < 600 else 330.0)
+		var y: float = height_at(p.x, p.y)
+		if y < 2.0 or (i >= 600 and best < INF):
+			continue
+		var free: bool = sites.all(func(s: Dictionary) -> bool: return Vector2(p.x - s["pos"].x, p.y - s["pos"].z).length() > reach + float(s["r"]) + APRON_M)
+		for road: PackedVector3Array in roads:
+			if not free:
+				break
+			for q: Vector3 in road:
+				if Vector2(q.x - p.x, q.z - p.y).length() < reach + ROAD_HALF_M:
+					free = false
+					break
+		if not free:
+			continue
+		var low: float = y
+		var high: float = y
+		for k: int in 16:
+			var h: float = height_at(p.x + cos(k * TAU / 16.0) * reach, p.y + sin(k * TAU / 16.0) * reach)
+			low = minf(low, h)
+			high = maxf(high, h)
+		if low > 0.5 and high - low < best:
+			best = high - low
+			site["pos"] = Vector3(p.x, clampf((low + high) * 0.5, 3.0, 46.0), p.y)
+			site["biome"] = biome_at(p.x, p.y)
+	if best < INF:
+		site["yaw"] = rng.randf() * TAU
+		sites.append(site)
 
 
 ## The flattest of a dozen allowed places. Gives up the biome first, then the distance.
@@ -691,6 +742,8 @@ func problems() -> PackedStringArray:
 		out.append("%d lairs" % count("lair"))
 	if count("settlement") != templates().size() - 1 or count("outpost") != 3 or count("poi") != POI_PER_BIOME * 4:
 		out.append("missing settlements, outposts or places")
+	if version >= 2 and count("airfield") != 1:
+		out.append("no airfield")
 	var names: Dictionary = {}
 	var seen: PackedByteArray = _walkable()
 	for i: int in sites.size():

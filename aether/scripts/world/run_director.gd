@@ -52,6 +52,7 @@ var _meteor_clock: float = 0.0
 var _meteor_due: float = 540.0
 var _converge_ready_ms: int = 0
 var _low_pockets: bool = false
+var _introduced: Dictionary[StringName, bool] = {}
 
 var _spikes: Array[Dictionary] = []
 var _gaps: Array[float] = []
@@ -230,13 +231,17 @@ func on_boss_beaten(boss: BossBase) -> void:
 	if not tool_id.is_empty():
 		_rpc_boss_tool.rpc(tool_id, boss.get_display_name())
 	restore_stability(GameConfig.num("survival.boss_kill_stability", 20.0), "boss")
+	if _world() != null:
+		_world().rebuild_ruins()
 	var net: NetManager = _net()
 	if net != null:
 		net.add_aether(int(round(GameConfig.num("survival.boss_kill_aether", 350.0) * get_contract_multiplier())))
 	_last_threat_kill_s = rules.elapsed_s
+	show_scene("boss_death_final" if is_won() else "boss_death", {"boss": id, "at": boss.global_position, "name": boss.get_display_name()})
 	if is_won():
 		_running = _sandbox
 	elif rules.unbeaten().is_empty():
+		show_scene("final_lair", {"name": _boss_name(RunRules.FINAL_BOSS)})
 		Fx.ticker("Seven down. The %s stirs in its lair: challenge it to end this." % _boss_name(RunRules.FINAL_BOSS))
 	else:
 		Fx.ticker("%s is beaten. %d more before the last lair opens." % [boss.get_display_name(), rules.unbeaten().size()])
@@ -246,6 +251,15 @@ func on_boss_beaten(boss: BossBase) -> void:
 func _rpc_ledger(ids: Array[StringName], met: Array[StringName]) -> void:
 	rules.beaten = ids.duplicate()
 	rules.found = met.duplicate()
+	_grow_island(false)
+
+
+## The settlements get bigger with every boss that falls.
+func _grow_island(instant: bool) -> void:
+	var world: WorldGenerator = _world()
+	if world != null and world.is_generated():
+		world.grow(rules.beaten.size(), instant)
+		world.raise_trophies(rules.beaten)
 
 
 func is_boss_found(id: StringName) -> bool:
@@ -318,6 +332,7 @@ func _watch_neglect() -> void:
 	rules.quiet_s = 0.0
 	for id: StringName in pool.slice(0, count):
 		var boss: BossBase = _wake(id, get_lair_position(id), is_maxed_run(), GameConfig.num("mutators.DOUBLE_FEATURE.boss_hp_mult", 0.7) if count > 1 else 1.0)
+		_introduce(boss)
 		boss.begin_settlement_march(Vector3.ZERO)
 		Fx.ticker("%s grew tired of waiting. It is walking to the village: cut it off!" % boss.get_display_name())
 
@@ -520,7 +535,23 @@ func challenge_lair(boss_id: StringName) -> BossBase:
 	# The finale always comes ascended: by then the team has seven bosses' worth of upgrades.
 	var boss: BossBase = _wake(boss_id, get_lair_position(boss_id), boss_id == RunRules.FINAL_BOSS or is_maxed_run(), 1.0)
 	Fx.ticker("Lair challenged: %s awakens!" % boss.get_display_name())
+	_introduce(boss)
 	return boss
+
+
+## Host: a scene for everybody, unless this is the test world.
+func show_scene(id: String, facts: Dictionary) -> void:
+	var scenes: CutsceneDirector = get_tree().get_first_node_in_group("cutscenes") as CutsceneDirector
+	if scenes != null and not _sandbox:
+		scenes.play(id, facts)
+
+
+## The first time a boss comes, everyone sees it come. After that the crew knows it.
+func _introduce(boss: BossBase) -> void:
+	var id: StringName = boss.get_kit().boss_id
+	if not _introduced.has(id):
+		_introduced[id] = true
+		show_scene("boss_entrance", {"boss": id, "at": boss.global_position, "name": boss.get_display_name(), "card": CutsceneDirector.card_of(id)})
 
 
 ## Test world and smoke test: clears any titan and brings this one in at `at`, whatever the ledger says.
@@ -600,8 +631,9 @@ func _physics_process(delta: float) -> void:
 		rules.elapsed_s += delta
 		_check_beams()
 		return
-	_change_stability(func() -> void: rules.tick(delta, is_boss_alive()))
-	if rules.is_time_up():
+	var held: bool = CutsceneDirector.is_holding()
+	_change_stability(func() -> void: rules.tick(delta, is_boss_alive(), held))
+	if rules.is_time_up() and not held:
 		_running = false
 		NetProtocol.end_run.rpc("time_cap_expired")
 		return
@@ -612,7 +644,8 @@ func _physics_process(delta: float) -> void:
 		_populate()
 	_run_weather(delta)
 	_run_missions(delta)
-	_run_raids(delta)
+	if not held:
+		_run_raids(delta)
 	_run_dwarf_mining(delta)
 	_check_beams()
 	_sync_clock += delta
@@ -658,19 +691,29 @@ func _populate() -> void:
 			continue
 		var signature: int = GameTypes.EnemyGimmickType[String(GameConfig.list("world.biomes")[biome - 1]["signature_gimmick"])]
 		var pack: int = randi_range(3, 5)
+		var grazers: int = 0
+		for other: Variant in _enemies.values():
+			if is_instance_valid(other) and EnemyBase.is_grazer_species((other as EnemyBase).get_beast_species()):
+				grazers += 1
 		for i: int in pack:
 			var spot: Vector3 = at + Vector3(randf_range(-6, 6), 0, randf_range(-6, 6))
 			var special: bool = i == 0 or (signature == GameTypes.EnemyGimmickType.BILE_TICK and i == 1)
 			if signature == GameTypes.EnemyGimmickType.RIFT_LEECH_JUGGERNAUT and randf() < 0.6:
 				special = false
 			if not special and randf() < 0.7:
-				spawn_beast(spot, biome, EnemyBase.pick_beast_species(biome, _next_id + i), rules.beast_stage)
+				var species: String = EnemyBase.pick_beast_species(biome, _next_id + i)
+				if EnemyBase.is_grazer_species(species):
+					if grazers >= int(GameConfig.num("beasts.grazer_cap", 8)):
+						species = EnemyBase.pick_beast_species(biome, _next_id + i, true)
+					else:
+						grazers += 1
+				spawn_beast(spot, biome, species, rules.beast_stage)
 			else:
 				spawn_enemy(spot, biome, signature if special else STANDARD)
 		return
 
 
-## Host only. Spawns a mutated quadruped beast with 3-stage evolution & animal dismemberment.
+## Host only. Spawns a beast or dinosaur at the run's stage; only the mutated five can lose limbs.
 func spawn_beast(at: Vector3, biome: int, species: String = "", stage: int = -1, elite: bool = false) -> EnemyBase:
 	var use_species: String = species if not species.is_empty() else EnemyBase.pick_beast_species(biome, _next_id)
 	var use_stage: int = rules.beast_stage if stage < 1 else clampi(stage, 1, 3)
@@ -787,6 +830,7 @@ func _rpc_rules(data: Dictionary) -> void:
 	_quick = rules.quick
 	_rpc_stability(rules.stability, _tier_for(rules.stability))
 	_rpc_beast_stage(rules.beast_stage)
+	_grow_island(true)
 
 
 func on_enemy_died(enemy: EnemyBase, _source: int, tag: String) -> void:

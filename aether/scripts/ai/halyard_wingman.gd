@@ -326,7 +326,7 @@ func _tow(hero: Node3D, _delta: float) -> Vector3:
 
 func _fight(delta: float) -> void:
 	var piloted: bool = _pilot != 0
-	var target: Node3D = Fx.nearest(get_tree(), &"enemies", global_position, BLASTER_RANGE_M)
+	var target: Node3D = EnemyBase.nearest_foe(get_tree(), global_position, BLASTER_RANGE_M)
 	if target == null and _phase != GameTypes.GamePhase.LOBBY_DANGER_ROOM:
 		target = _boss_target(BLASTER_RANGE_M * 1.5)
 	if target != null and _fire_cd <= 0.0 and (not piloted or _pilot_fire):
