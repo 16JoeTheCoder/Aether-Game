@@ -10,14 +10,15 @@ const CLIPS: Array[String] = ["Idle", "Walk", "Sprint", "Zombie_Walk_Fwd", "Zomb
 const BIOME_KEYS: Array[String] = ["SUNLIT_WILDS", "SUNLIT_WILDS", "BASALT_CANYONS", "CRYSTAL_HIGHLANDS", "ASH_RIFT"]
 const RIM: Array[Color] = [Color(1, 0.8, 0.4), Color(1.0, 0.8, 0.35), Color(1.0, 0.45, 0.15), Color(0.45, 0.7, 1.0), Color(1.0, 0.2, 0.1)]
 ## gimmick -> [hp, speed, melee damage, model scale, aggro, display name]
+## Feel Pass Stage 3: fewer concurrent mobs, each tougher with more presence, small enemies deal far less damage.
 const STATS: Array[Array] = [
-	[110.0, 7.0, 16.0, 1.0, 55.0, "Riftling"],
-	[25.0, 9.5, 45.0, 0.62, 60.0, "Bile Tick"],
-	[140.0, 12.0, 14.0, 0.9, 70.0, "Hook Harpy"],
-	[260.0, 5.5, 22.0, 1.0, 60.0, "Mirror Sentinel"],
-	[900.0, 4.5, 48.0, 1.7, 50.0, "Rift Leech"],
-	[1200.0, 5.0, 40.0, 1.35, 300.0, "Siege Breacher"],
-	[300.0, 17.0, 26.0, 0.8, 140.0, "Void Hunter"],
+	[185.0, 6.8, 8.5, 1.05, 52.0, "Riftling"],
+	[45.0, 9.2, 16.0, 0.65, 55.0, "Bile Tick"],
+	[220.0, 11.5, 8.0, 0.95, 65.0, "Hook Harpy"],
+	[400.0, 5.4, 14.0, 1.05, 58.0, "Mirror Sentinel"],
+	[1150.0, 4.5, 34.0, 1.75, 50.0, "Rift Leech"],
+	[1450.0, 5.0, 30.0, 1.38, 300.0, "Siege Breacher"],
+	[420.0, 16.0, 16.0, 0.85, 130.0, "Void Hunter"],
 ]
 ## Attack clips and the seconds into each at which the blow lands (tools/clip_probe.gd). Picture only: the host's
 ## wind-up timer says when the blow is dealt, and the clip is retimed to meet it.

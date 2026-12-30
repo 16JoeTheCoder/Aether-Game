@@ -21,33 +21,43 @@
     "starting_shared_aether": 250,
     "player_scaling": {
       "1": {
-        "mob_hp": 1,
-        "mob_density": 0.85,
-        "boss_hp": 1,
+        "mob_hp": 1.0,
+        "mob_density": 1.0,
+        "boss_hp": 1.0,
+        "hero_damage_mult": 1.0,
+        "hero_damage_taken_mult": 1.0,
         "aether_gain": 1.25
       },
       "2": {
-        "mob_hp": 1.25,
-        "mob_density": 1.15,
-        "boss_hp": 1.45,
+        "mob_hp": 1.35,
+        "mob_density": 0.95,
+        "boss_hp": 1.75,
+        "hero_damage_mult": 0.8,
+        "hero_damage_taken_mult": 1.15,
         "aether_gain": 1.15
       },
       "3": {
-        "mob_hp": 1.55,
-        "mob_density": 1.45,
-        "boss_hp": 1.95,
+        "mob_hp": 1.7,
+        "mob_density": 0.9,
+        "boss_hp": 2.55,
+        "hero_damage_mult": 0.65,
+        "hero_damage_taken_mult": 1.28,
         "aether_gain": 1.05
       },
       "4": {
-        "mob_hp": 1.85,
-        "mob_density": 1.75,
-        "boss_hp": 2.45,
-        "aether_gain": 1
+        "mob_hp": 2.05,
+        "mob_density": 0.85,
+        "boss_hp": 3.35,
+        "hero_damage_mult": 0.54,
+        "hero_damage_taken_mult": 1.4,
+        "aether_gain": 1.0
       },
       "5": {
-        "mob_hp": 2.2,
-        "mob_density": 2.1,
-        "boss_hp": 3,
+        "mob_hp": 2.4,
+        "mob_density": 0.8,
+        "boss_hp": 4.2,
+        "hero_damage_mult": 0.45,
+        "hero_damage_taken_mult": 1.52,
         "aether_gain": 0.95
       }
     }
@@ -470,7 +480,11 @@
     "wall_splat_bonus_damage": 95,
     "max_active_gibs": 32,
     "max_splatter_decals": 64,
-    "default_gore_level": 2
+    "default_gore_level": 2,
+    "gore_cooldown_ms": 380,
+    "ragdoll_cooldown_ms": 450,
+    "routine_hit_ragdoll_threshold": 28.0,
+    "spectacle_damage_threshold": 75.0
   },
   "mutators": {
     "PINBALL_CHAOS": {

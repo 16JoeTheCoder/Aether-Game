@@ -11,7 +11,9 @@ const GRAVITY: float = 22.0
 ## Ground speed the Walk and Sprint clips look right at.
 const WALK_STRIDE: float = 1.3
 const RUN_STRIDE: float = 3.6
-const ONCE: Array[String] = ["Death01", "LayToIdle"]
+const ONCE: Array[String] = ["Death01", "LayToIdle", "Hit_Chest", "Hit_Head", "Hit_Knockback"]
+const FLINCH_S: float = 0.35
+const KNOCKBACK_S: float = 0.75
 
 ## Set in the role's .tscn, or by setup().
 @export var role_id: String = ""
@@ -40,6 +42,8 @@ var _speed: float = 0.0
 var _yaw: float = INF
 var _tick_left: float = 0.0
 var _down_left: float = 0.0
+var _flinch_left: float = 0.0
+var _threat_seen: bool = false
 var _cheer_left: float = 0.0
 var _strike_left: float = 0.0
 var _raid_alert: bool = false
@@ -186,7 +190,9 @@ func apply_damage(payload: Dictionary) -> void:
 @rpc("authority", "call_local", "reliable")
 func _rpc_down(left: float) -> void:
 	_down_left = left
+	_flinch_left = minf(KNOCKBACK_S, left)
 	_tick_left = 0.0
+	_play("Hit_Knockback", 1.0)
 
 
 func sync_peer(peer: int) -> void:
@@ -200,10 +206,13 @@ func get_save() -> Dictionary:
 
 func load_save(data: Dictionary) -> void:
 	_down_left = float(data.get("down", 0.0))
+	_flinch_left = 0.0
 	_tick_left = 0.0
 
 
 func set_raid_alert(active: bool) -> void:
+	if active and not _raid_alert:
+		_tick_left = 0.0
 	_raid_alert = active
 
 
@@ -221,6 +230,10 @@ func _physics_process(delta: float) -> void:
 	_cheer_left = maxf(0.0, _cheer_left - delta)
 	_strike_left -= delta
 	_tick_left -= delta
+	var was_flinching: bool = _flinch_left > 0.0
+	_flinch_left = maxf(0.0, _flinch_left - delta)
+	if was_flinching and _flinch_left <= 0.0:
+		_tick_left = 0.0
 	if _tick_left <= 0.0:
 		_think()
 	var to: Vector3 = _target - global_position
@@ -266,11 +279,27 @@ func _think() -> void:
 	var elapsed: float = float(director.call("get_elapsed_s")) if director != null else 0.0
 	var at_hour: float = hour_override if hour_override >= 0.0 else (DayClock.hour(elapsed) if director != null else 10.0)
 	var foe: Node3D = EnemyBase.nearest_foe(get_tree(), global_position, GameConfig.num("villagers.threat_radius_m", 14.0))
+	var threatened: bool = foe != null or _raid_alert
+	if not threatened:
+		_threat_seen = false
+	elif not _threat_seen:
+		_threat_seen = true
+		_startle()
 	var stands: bool = bool(_role.get("stands", false))
 	if _down_left > 0.0:
 		_still("down")
-		_play("LayToIdle" if _down_left < GameConfig.num("villagers.get_up_s", 1.5) else "Death01", 1.0)
-	elif foe != null or _raid_alert:
+		if _flinch_left > 0.0:
+			_play("Hit_Knockback", 1.0)
+		elif _down_left < GameConfig.num("villagers.get_up_s", 1.5):
+			_play("LayToIdle", 1.0)
+		else:
+			_play("LayToIdle", 0.0)
+	elif _flinch_left > 0.0:
+		_still("ready" if stands else "cower")
+		if stands and foe != null:
+			var to_foe: Vector3 = foe.global_position - global_position
+			_yaw = atan2(to_foe.x, to_foe.z)
+	elif threatened:
 		_threatened(foe, stands)
 	elif _cheer_left > 0.0:
 		_still("cheer")
@@ -278,6 +307,15 @@ func _think() -> void:
 	else:
 		_routine(planned(at_hour), elapsed)
 	_show_props()
+
+
+## A sudden threat snaps the villager into a visible flinch before they cower, brace or flee.
+func _startle() -> void:
+	if _down_left > 0.0:
+		return
+	_flinch_left = FLINCH_S
+	_speed = 0.0
+	_play("Hit_Chest", 1.0)
 
 
 func _threatened(foe: Node3D, stands: bool) -> void:
@@ -360,8 +398,13 @@ func _routine(plan: String, elapsed: float) -> void:
 func _go(spot: Vector3, speed: float, clip: String) -> void:
 	_target = spot
 	_speed = speed
-	var run: bool = clip == "Sprint"
-	_play(clip, speed / (RUN_STRIDE if run else WALK_STRIDE))
+	var gait: String = clip
+	var stride: float = RUN_STRIDE if gait == "Sprint" else WALK_STRIDE
+	# A collapsed jog is a walk: stay on the walk cycle when the ground speed is below a run stride.
+	if gait == "Sprint" and speed < RUN_STRIDE * 0.65:
+		gait = "Walk"
+		stride = WALK_STRIDE
+	_play(gait, clampf(speed / stride, 0.6, 1.6))
 
 
 ## Rate 0 holds the clip's first frame (LayToIdle's is lying asleep).

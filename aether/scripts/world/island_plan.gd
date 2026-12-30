@@ -7,9 +7,9 @@ extends RefCounted
 
 ## Raise this when the same seed would give a different island. A saved run keeps the version it was made with; from_dict
 ## still builds every version since OLDEST exactly as it was.
-const VERSION: int = 2
+const VERSION: int = 3
 const OLDEST: int = 1
-const AIRFIELD_R: float = 36.0
+const AIRFIELD_R: float = 40.0
 
 const HALF_EXTENT_M: float = 800.0
 const WATER_Y: float = -2.0
@@ -314,9 +314,18 @@ func _raise_ground() -> void:
 			at += 1
 
 
+func _village_flat_m() -> float:
+	return 62.0 if version >= 3 else VILLAGE_FLAT_M
+
+
+func _village_blend_m() -> float:
+	return 96.0 if version >= 3 else VILLAGE_BLEND_M
+
+
 func _raw_height(x: float, z: float, share: Color) -> float:
 	var r: float = sqrt(x * x + z * z)
-	if r <= VILLAGE_FLAT_M:
+	var vflat: float = _village_flat_m()
+	if r <= vflat:
 		return 0.0
 	var shore: float = _shore(x, z)
 	if shore > radius + 25.0:
@@ -333,7 +342,7 @@ func _raw_height(x: float, z: float, share: Color) -> float:
 		h += share.b * (38.0 + roll * 16.0 + fine * 2.0 + smoothstep(0.1, 0.24, cut) * 26.0)
 	if share.a > 0.0:
 		h += share.a * (20.0 + absf(roll) * 60.0 + fine * 6.0 - smoothstep(0.2, 0.35, cut) * 20.0)
-	h = (4.0 + (h - 4.0) * float(shape["relief"])) * smoothstep(VILLAGE_FLAT_M, VILLAGE_BLEND_M, r)
+	h = (4.0 + (h - 4.0) * float(shape["relief"])) * smoothstep(vflat, _village_blend_m(), r)
 	if h > 90.0:
 		h = 90.0 + (h - 90.0) * 0.2
 	return lerpf(h, -16.0, smoothstep(radius - 45.0, radius + 20.0, shore))
@@ -394,7 +403,7 @@ func _around(x: float, z: float, reach: float, visit: Callable) -> void:
 func _level_sites() -> void:
 	_held.resize(res * res)
 	_held.fill(0)
-	_around(0.0, 0.0, VILLAGE_FLAT_M, func(at: int, _d: float) -> void: _held[at] = 1)
+	_around(0.0, 0.0, _village_flat_m(), func(at: int, _d: float) -> void: _held[at] = 1)
 	for site: Dictionary in sites:
 		if site["kind"] in ["village", "water", "bridge"]:
 			continue
@@ -410,9 +419,14 @@ func _level_sites() -> void:
 
 func _place_sites(rng: RandomNumberGenerator) -> bool:
 	var home: Dictionary = theme("home_village")
-	sites = [{"name": "Village", "kind": "village", "type": "home_village", "pos": Vector3.ZERO, "yaw": 0.0, "r": VILLAGE_FLAT_M - APRON_M, "biome": GameTypes.BiomeType.SUNLIT_WILDS, "layout": rng.randi() % (home["layouts"] as Array).size()}]
-	if not _find_spot(rng, _airfield(), [], 100.0, 210.0):
-		return false
+	var vflat: float = _village_flat_m()
+	sites = [{"name": "Village", "kind": "village", "type": "home_village", "pos": Vector3.ZERO, "yaw": 0.0, "r": vflat - APRON_M, "biome": GameTypes.BiomeType.SUNLIT_WILDS, "layout": rng.randi() % (home["layouts"] as Array).size()}]
+	# Addendum 2G: place the airfield right in front of the home village on a level front runway axis!
+	var field_site: Dictionary = _airfield()
+	field_site["pos"] = Vector3(0.0, 0.0, 114.0)
+	field_site["yaw"] = 0.0
+	field_site["biome"] = GameTypes.BiomeType.SUNLIT_WILDS
+	sites.append(field_site)
 	var used: Dictionary = {}
 	for entry: Dictionary in templates():
 		for layout: Dictionary in entry["layouts"]:

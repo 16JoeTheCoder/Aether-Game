@@ -19,9 +19,9 @@ const COWER_STABILITY_PCT: float = 40.0
 const CHEER_DURATION_S: float = 4.0
 const COLLISION_MASK_WORLD: int = 1 | 2
 ## Ground speed of the dwarf clips themselves; above RUN_FROM_M_S a walk would be a blur, so they trot.
-const WALK_STRIDE: float = 0.75
+const WALK_STRIDE: float = 1.4
 const RUN_STRIDE: float = 2.6
-const RUN_FROM_M_S: float = 1.2
+const RUN_FROM_M_S: float = 2.25
 ## Standing about, borrowed from the animation library and added to the dwarf's own clips.
 const IDLES: Array[String] = ["Idle_FoldArms", "Idle_Talking", "Idle_No", "Yes"]
 ## Its first frame is lying down: held all night.

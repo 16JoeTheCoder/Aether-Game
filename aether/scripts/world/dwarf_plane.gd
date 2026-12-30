@@ -33,8 +33,12 @@ var _yaw: float = 0.0
 var _pitch: float = 0.0
 var _roll: float = 0.0
 var _speed: float = 0.0
+var _throttle: float = 0.0
+var _stalling: bool = false
 var _sink: float = 0.0
 var _on_ground: bool = true
+var _hud_layer: CanvasLayer
+var _hud_label: Label
 var _hp: float = 1.0
 var _progress: float = 1.0
 var _field: Transform3D
@@ -127,6 +131,27 @@ func get_pilot() -> int:
 
 func get_speed() -> float:
 	return _speed
+
+
+func get_throttle() -> float:
+	return _throttle
+
+
+func is_stalling() -> bool:
+	return _stalling
+
+
+## Simple pilot instrument readout (speed, altitude AGL, throttle %, stall state, pitch/roll).
+func get_instruments() -> Dictionary:
+	return {
+		"speed": _speed,
+		"altitude": maxf(0.0, global_position.y - _ground_at(global_position)),
+		"throttle": _throttle,
+		"stalling": _stalling,
+		"pitch_deg": rad_to_deg(_pitch),
+		"roll_deg": rad_to_deg(_roll),
+		"on_ground": _on_ground,
+	}
 
 
 func get_hp() -> float:
@@ -342,33 +367,53 @@ func _cruise(yaw: float, delta: float) -> void:
 	_fly(signf(_num("cruise_speed", 30.0) - _speed) * minf(1.0, absf(_num("cruise_speed", 30.0) - _speed)), 0.0, 0.0, yaw, climb, delta, false)
 
 
-func _fly(throttle: float, turn: float, lift: float, look_yaw: float, look_pitch: float, delta: float, can_crash: bool) -> void:
-	var top: float = _num("top_speed", 46.0)
+func _fly(throttle_input: float, turn: float, lift: float, look_yaw: float, look_pitch: float, delta: float, can_crash: bool) -> void:
+	var top: float = _num("top_speed", 52.0)
 	var lift_off: float = _num("lift_off_speed", 19.0)
-	_speed = clampf(_speed + throttle * _num("acceleration", 11.0) * delta, 0.0 if _on_ground else 11.0, top)
-	if _on_ground and throttle <= 0.0:
-		_speed = move_toward(_speed, 0.0, 5.0 * delta)
+	var stall_speed: float = _num("stall_speed", 15.0)
+	# Persistent throttle lever when piloted: W increases, S decreases/brakes, release holds cruise throttle.
+	if can_crash:
+		if absf(throttle_input) > 0.05:
+			var ramp: float = (1.35 if _on_ground else 0.85) if throttle_input > 0.0 else 0.9
+			_throttle = clampf(_throttle + throttle_input * ramp * delta, 0.0, 1.0)
+		var target_spd: float = top * _throttle
+		var thrust_accel: float = _num("acceleration", 14.0)
+		if _on_ground:
+			if _throttle <= 0.04 and throttle_input < -0.1:
+				_speed = move_toward(_speed, 0.0, 18.0 * delta)
+			else:
+				_speed = move_toward(_speed, target_spd, (thrust_accel if target_spd > _speed else 6.0) * delta)
+		else:
+			# Real energy coupling: nose-up bleeds airspeed, nose-down builds speed, aerodynamic drag pulls toward throttle speed.
+			var drag: float = (_speed - target_spd) * 0.45
+			var gravity_energy: float = -sin(_pitch) * 14.0
+			_speed = clampf(_speed + (gravity_energy - drag) * delta, 6.0, top * 1.18)
+	else:
+		_throttle = clampf(0.55 + throttle_input * 0.45, 0.0, 1.0)
+		_speed = clampf(_speed + throttle_input * _num("acceleration", 11.0) * delta, 0.0 if _on_ground else 14.0, top)
+		if _on_ground and throttle_input <= 0.0:
+			_speed = move_toward(_speed, 0.0, 5.0 * delta)
 	var grip: float = clampf(_speed / lift_off, 0.0, 1.0)
-	var limit: float = _num("turn_rate", 0.85)
+	var limit: float = _num("turn_rate", 0.92)
 	if can_crash and not _inside(260.0):
 		look_yaw = _toward(Vector3.ZERO)
 		turn = 0.0
-	# On the ground the stick steers, so looking around never swings the plane about.
-	var rate: float = turn * -limit if _on_ground or absf(turn) > 0.1 else clampf(angle_difference(_yaw, look_yaw) * 1.5, -limit, limit)
-	_yaw = wrapf(_yaw + rate * grip * delta, -PI, PI)
-	_roll = lerp_angle(_roll, 0.0 if _on_ground else rate * 0.62, 1.0 - exp(-3.0 * delta))
 	var at: Vector3 = global_position
 	if _on_ground:
+		_stalling = false
 		_sink = 0.0
+		var steer_rate: float = turn * -limit * 1.15 if absf(turn) > 0.05 else 0.0
+		_yaw = wrapf(_yaw + steer_rate * clampf(_speed / 8.0, 0.25, 1.0) * delta, -PI, PI)
+		_roll = lerp_angle(_roll, 0.0, 1.0 - exp(-6.0 * delta))
 		at += Vector3(sin(_yaw), 0, cos(_yaw)) * _speed * delta
 		var nose: float = _ground_at(at + Vector3(sin(_yaw), 0, cos(_yaw)) * 4.0)
 		var tail: float = _ground_at(at - Vector3(sin(_yaw), 0, cos(_yaw)) * 4.0)
-		_pitch = lerp_angle(_pitch, clampf(atan2(nose - tail, 8.0), -0.45, 0.45), 1.0 - exp(-8.0 * delta))
+		_pitch = lerp_angle(_pitch, clampf(atan2(nose - tail, 8.0), -0.42, 0.42), 1.0 - exp(-8.0 * delta))
 		at.y = _ground_at(at)
-		if _speed > lift_off and (lift >= 0.0 or not can_crash):
+		if _speed >= lift_off and (lift >= 0.0 or not can_crash):
 			_on_ground = false
-			_pitch = maxf(_pitch, 0.14)
-			at.y += 0.3
+			_pitch = maxf(_pitch, 0.16)
+			at.y += 0.35
 			_door_open = false
 			_tell()
 		elif _blocked(at, delta):
@@ -379,11 +424,28 @@ func _fly(throttle: float, turn: float, lift: float, look_yaw: float, look_pitch
 			at = global_position
 		_apply(at)
 		return
-	var nose_up: float = clampf(look_pitch + lift * 0.45, -0.62, 0.55)
+	# Airborne: coordinated bank-to-turn with A/D (roll drives yaw smoothly, gentle auto-level when stick centered).
+	var max_bank: float = 0.72
+	if can_crash:
+		var bank_goal: float = clampf(-turn * max_bank, -max_bank, max_bank) if absf(turn) > 0.05 else clampf(angle_difference(_yaw, look_yaw) * 0.65, -0.42, 0.42)
+		_roll = lerp_angle(_roll, bank_goal, 1.0 - exp(-4.2 * delta))
+		var bank_turn_rate: float = clampf(sin(_roll) * limit * 1.45, -limit * 1.25, limit * 1.25)
+		_yaw = wrapf(_yaw + bank_turn_rate * clampf(_speed / lift_off, 0.35, 1.15) * delta, -PI, PI)
+	else:
+		var auto_rate: float = clampf(angle_difference(_yaw, look_yaw) * 1.5, -limit, limit)
+		_yaw = wrapf(_yaw + auto_rate * grip * delta, -PI, PI)
+		_roll = lerp_angle(_roll, auto_rate * 0.58, 1.0 - exp(-3.5 * delta))
+	# Pitch & stall physics: below stall speed, nose drops naturally and sink increases until airspeed recovers.
+	_stalling = can_crash and _speed < stall_speed
+	var nose_up: float = clampf(look_pitch + lift * 0.48, -0.62, 0.52)
+	if _stalling:
+		nose_up = minf(nose_up, -0.32)
 	if at.y > CEILING_M:
-		nose_up = minf(nose_up, -0.05)
-	_pitch = lerpf(_pitch, nose_up, 1.0 - exp(-2.2 * delta))
-	_sink = move_toward(_sink, maxf(0.0, lift_off + 2.0 - _speed) * 0.75, 6.0 * delta)
+		nose_up = minf(nose_up, -0.06)
+	_pitch = lerpf(_pitch, nose_up, 1.0 - exp((-3.2 if _stalling else -2.5) * delta))
+	var lift_ratio: float = clampf((_speed / lift_off) * (_speed / lift_off), 0.0, 1.0)
+	var target_sink: float = (1.0 - lift_ratio) * (14.5 if _stalling else 8.5)
+	_sink = move_toward(_sink, target_sink, 8.0 * delta)
 	var way: Vector3 = _forward() * _speed + Vector3.DOWN * _sink
 	if can_crash and _blocked(at, delta):
 		_crash()
@@ -394,12 +456,15 @@ func _fly(throttle: float, turn: float, lift: float, look_yaw: float, look_pitch
 		at.y = maxf(at.y, ground + 3.0)
 	elif at.y <= ground:
 		var slope: float = _ground_at(at + way.normalized() * 6.0) - ground
-		if ground < 0.4 or way.y < -_num("hard_landing", 9.5) or slope > 3.2:
+		var bad_bank: bool = absf(_roll) > 0.52
+		if ground < 0.4 or way.y < -_num("hard_landing", 9.5) or slope > 3.2 or bad_bank:
 			_crash()
 			return
 		at.y = ground
 		_on_ground = true
+		_stalling = false
 		_sink = 0.0
+		_throttle = minf(_throttle, 0.25)
 		_door_open = false
 		_touch_fx.rpc(at)
 		_tell()
@@ -703,13 +768,48 @@ func _dress(delta: float) -> void:
 	_smoke.emitting = is_flyable() and _hp < _num("max_hp", 1400.0) * 0.45
 	if runs != _voice.playing:
 		_voice.playing = runs
-	_voice.pitch_scale = 0.75 + _speed / 46.0 * 0.7
+	_voice.pitch_scale = 0.72 + clampf(_throttle * 0.35 + _speed / 52.0 * 0.55, 0.0, 1.0)
+	_update_pilot_instruments(pilot)
 	if _mode == Mode.WRECKED:
 		_spark_clock -= delta
 		if _spark_clock <= 0.0:
 			_spark_clock = randf_range(0.7, 1.6)
 			var at: Vector3 = to_global(Vector3(randf_range(-2.5, 2.5), randf_range(0.8, 2.4), randf_range(-3.5, 5.0)))
 			VfxManager.spark(at, Vector3.UP, Color(1.0, 0.72, 0.35), 8)
+
+
+func _update_pilot_instruments(pilot: PetrelHero) -> void:
+	var show_hud: bool = pilot != null and pilot.is_local() and DisplayServer.get_name() != "headless"
+	if not show_hud:
+		if _hud_layer != null:
+			_hud_layer.visible = false
+		return
+	if _hud_layer == null:
+		_hud_layer = CanvasLayer.new()
+		_hud_layer.layer = 12
+		var panel: PanelContainer = PanelContainer.new()
+		panel.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+		panel.offset_left = -210.0
+		panel.offset_right = 210.0
+		panel.offset_top = -96.0
+		panel.offset_bottom = -58.0
+		var style: StyleBoxFlat = StyleBoxFlat.new()
+		style.bg_color = Color(0.06, 0.08, 0.11, 0.76)
+		style.border_color = Color(0.95, 0.72, 0.32, 0.8)
+		style.set_border_width_all(1)
+		style.set_corner_radius_all(6)
+		panel.add_theme_stylebox_override("panel", style)
+		_hud_label = Label.new()
+		_hud_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		_hud_label.add_theme_font_size_override("font_size", 15)
+		panel.add_child(_hud_label)
+		_hud_layer.add_child(panel)
+		add_child(_hud_layer)
+	_hud_layer.visible = true
+	var inst: Dictionary = get_instruments()
+	var warn: String = "  !! STALL !!" if bool(inst["stalling"]) else ("  [GEAR]" if bool(inst["on_ground"]) else "")
+	_hud_label.text = "THR %d%%   SPD %d m/s   ALT %d m%s" % [roundi(float(inst["throttle"]) * 100.0), roundi(float(inst["speed"])), roundi(float(inst["altitude"])), warn]
+	_hud_label.add_theme_color_override("font_color", Color(1.0, 0.3, 0.22) if bool(inst["stalling"]) else Color(0.96, 0.9, 0.76))
 
 
 func _pose_pilot(hero: PetrelHero) -> void:

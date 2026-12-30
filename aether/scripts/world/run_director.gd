@@ -7,8 +7,8 @@ extends Node3D
 ## A saved (or joined) run's ledger has arrived.
 signal run_restored
 
-const SPAWN_INTERVAL_S: float = 3.0
-const MOB_CAP: int = 34
+const SPAWN_INTERVAL_S: float = 4.8
+const MOB_CAP: int = 12
 const DESPAWN_M: float = 170.0
 const SYNC_S: float = 0.1
 const MISSION_SECONDS: Array[float] = [90.0, 150.0, 120.0, 90.0, 120.0]
@@ -74,6 +74,9 @@ var _mine_clock: float = 0.0
 var _active_raid: bool = false
 var _raid_warning_left: float = 0.0
 var _raid_target_pos: Vector3 = Vector3.ZERO
+## Addendum 2D: exactly one red vertical beacon in the sky for the single active/marching boss.
+var _boss_beacon: Node3D
+var _boss_beacon_pos: Vector3 = Vector3.INF
 
 
 func _ready() -> void:
@@ -121,22 +124,31 @@ func get_beast_stage() -> int:
 	return rules.beast_stage
 
 
+func _safe_respawn_pos(at: Vector3) -> Vector3:
+	var world: WorldGenerator = get_tree().get_first_node_in_group("world_generator") as WorldGenerator
+	var min_y: float = 0.35
+	if world != null and world.is_generated():
+		min_y = world.get_terrain_height_at(at) + 0.35
+	return Vector3(at.x, maxf(at.y, min_y), at.z)
+
+
 func get_nearest_respawn_point(from_pos: Vector3) -> Vector3:
-	var best: Vector3 = Vector3(5.0, 0.3, 3.0)
+	var best: Vector3 = Vector3(5.0, 0.35, 3.0)
 	var best_d: float = from_pos.distance_squared_to(best)
 	for p: Vector3 in _respawn_points:
 		var d: float = from_pos.distance_squared_to(p)
 		if d < best_d:
 			best_d = d
 			best = p
-	return best
+	return _safe_respawn_pos(best)
 
 
 func register_respawn_point(at: Vector3) -> void:
+	var safe: Vector3 = _safe_respawn_pos(at)
 	for p: Vector3 in _respawn_points:
-		if p.distance_to(at) < 4.0:
+		if p.distance_to(safe) < 4.0:
 			return
-	_respawn_points.append(at)
+	_respawn_points.append(safe)
 
 
 func unregister_respawn_point(at: Vector3) -> void:
@@ -195,6 +207,84 @@ func get_boss() -> BossBase:
 
 func get_newest_boss() -> BossBase:
 	return _bosses[-1] if not _bosses.is_empty() and is_instance_valid(_bosses[-1]) else null
+
+
+## World position of the single active/marching boss red beacon, or Vector3.INF when no boss is awake.
+func get_active_boss_beacon_pos() -> Vector3:
+	return _boss_beacon_pos
+
+
+func _pick_beacon_boss() -> BossBase:
+	var best: BossBase = null
+	var best_d2: float = INF
+	var net: NetManager = get_tree().get_first_node_in_group("net_manager") as NetManager
+	var ref_pos: Vector3 = net.get_local_hero().global_position if (net != null and net.get_local_hero() != null) else Vector3.ZERO
+	for boss: BossBase in _standing():
+		if boss.is_down() or not boss.is_fighting():
+			continue
+		var d2: float = boss.global_position.distance_squared_to(ref_pos)
+		if d2 < best_d2:
+			best_d2 = d2
+			best = boss
+	return best
+
+
+func _ensure_boss_beacon() -> void:
+	if _boss_beacon != null or NetManager.is_dedicated() or DisplayServer.get_name() == "headless":
+		return
+	var root: Node3D = Node3D.new()
+	root.name = "ActiveBossRedBeacon"
+	var beam_mat: ShaderMaterial = ShaderMaterial.new()
+	var sh: Shader = load("res://assets/shaders/ping_beam.gdshader") as Shader
+	if sh != null:
+		beam_mat.shader = sh
+		beam_mat.set_shader_parameter("tint", Color(1.0, 0.14, 0.1))
+		beam_mat.set_shader_parameter("strength", 0.92)
+	var tube: CylinderMesh = CylinderMesh.new()
+	tube.top_radius = 1.6
+	tube.bottom_radius = 2.4
+	tube.height = 680.0
+	tube.cap_top = false
+	tube.cap_bottom = false
+	var beam: MeshInstance3D = Fx.mesh(tube, beam_mat if sh != null else Fx.glow(Color(1.0, 0.14, 0.1), 3.0, 0.5))
+	beam.name = "Beam"
+	beam.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	beam.position.y = 340.0
+	root.add_child(beam)
+	var ring: MeshInstance3D = Fx.mesh(Fx.ring(14.0, 0.65), Fx.glow(Color(1.0, 0.14, 0.1), 3.5, 0.7))
+	ring.name = "Ring"
+	ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	ring.position.y = 0.6
+	root.add_child(ring)
+	root.visible = false
+	add_child(root)
+	_boss_beacon = root
+
+
+func _update_boss_beacon() -> void:
+	var active: BossBase = _pick_beacon_boss()
+	if active == null:
+		_boss_beacon_pos = Vector3.INF
+		if _boss_beacon != null:
+			_boss_beacon.visible = false
+		return
+	_boss_beacon_pos = active.global_position
+	_ensure_boss_beacon()
+	if _boss_beacon == null:
+		return
+	_boss_beacon.visible = true
+	_boss_beacon.global_position = _boss_beacon_pos
+	var cam: Camera3D = get_viewport().get_camera_3d()
+	if cam != null:
+		var far: float = Vector2(cam.global_position.x - _boss_beacon_pos.x, cam.global_position.z - _boss_beacon_pos.z).length()
+		var pillar: MeshInstance3D = _boss_beacon.get_node_or_null("Beam") as MeshInstance3D
+		if pillar != null:
+			var wide: float = clampf(far / 75.0, 1.0, 6.0)
+			pillar.scale = Vector3(wide, 1.0, wide)
+
+
+func _process(_delta: float) -> void:
+	_update_boss_beacon()
 
 
 ## [name, health ratio] of a second titan that is up at the same time, or empty.
@@ -694,13 +784,13 @@ func _populate() -> void:
 		if biome == GameTypes.BiomeType.COMPOUND_PLATEAU or Vector2(at.x, at.z).length() < 72.0 or world.is_settled(at) or world.get_terrain_height_at(at) < 0.0:
 			continue
 		var signature: int = GameTypes.EnemyGimmickType[String(GameConfig.list("world.biomes")[biome - 1]["signature_gimmick"])]
-		var pack: int = randi_range(3, 5)
+		var pack: int = randi_range(1, 3)
 		var grazers: int = 0
 		for other: Variant in _enemies.values():
 			if is_instance_valid(other) and EnemyBase.is_grazer_species((other as EnemyBase).get_beast_species()):
 				grazers += 1
 		for i: int in pack:
-			var spot: Vector3 = at + Vector3(randf_range(-6, 6), 0, randf_range(-6, 6))
+			var spot: Vector3 = at + Vector3(randf_range(-9, 9), 0, randf_range(-9, 9))
 			var special: bool = i == 0 or (signature == GameTypes.EnemyGimmickType.BILE_TICK and i == 1)
 			if signature == GameTypes.EnemyGimmickType.RIFT_LEECH_JUGGERNAUT and randf() < 0.6:
 				special = false

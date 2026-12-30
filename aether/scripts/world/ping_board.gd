@@ -69,27 +69,19 @@ func _show(peer: int, at: Vector3, active: bool) -> void:
 		Fx.ticker("%s marked a place on the map" % net.get_display_name(peer))
 
 
+## Ground-level waypoint ring only (Addendum 2D: sky stays clear; only the single active boss gets a sky beacon).
 func _make_beam(peer: int, at: Vector3) -> Node3D:
 	var tint: Color = color_of(peer, get_tree())
 	var root: Node3D = Node3D.new()
 	add_child(root)
 	root.global_position = at
-	var mat: ShaderMaterial = ShaderMaterial.new()
-	mat.shader = load("res://assets/shaders/ping_beam.gdshader") as Shader
-	mat.set_shader_parameter("tint", tint)
-	var tube: CylinderMesh = CylinderMesh.new()
-	tube.top_radius = 0.7
-	tube.bottom_radius = 0.7
-	tube.height = BEAM_M
-	tube.cap_top = false
-	tube.cap_bottom = false
-	var beam: MeshInstance3D = Fx.mesh(tube, mat)
-	beam.name = "Beam"
-	beam.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	beam.position.y = BEAM_M * 0.5 - 4.0
-	root.add_child(beam)
+	var ring: MeshInstance3D = Fx.mesh(Fx.ring(2.4, 0.2), Fx.glow(tint, 2.2, 0.8))
+	ring.name = "GroundRing"
+	ring.position.y = 0.25
+	ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	root.add_child(ring)
 	var foot: Node3D = Identity.model(AssetResolver.get_path_for_role("world_objects.waypoint_light_pillar"), Vector3(1, 1, 1), tint)
-	foot.scale = Vector3.ONE * 0.35
+	foot.scale = Vector3.ONE * 0.32
 	root.add_child(foot)
 	var label: Label3D = Label3D.new()
 	label.name = "Label"
@@ -97,10 +89,10 @@ func _make_beam(peer: int, at: Vector3) -> Node3D:
 	label.fixed_size = true
 	label.no_depth_test = true
 	label.pixel_size = 0.0011
-	label.font_size = 26
-	label.outline_size = 9
+	label.font_size = 24
+	label.outline_size = 8
 	label.modulate = tint
-	label.position.y = 9.0
+	label.position.y = 4.2
 	root.add_child(label)
 	return root
 
@@ -121,13 +113,8 @@ func _process(_delta: float) -> void:
 				_arrived = true
 				remove_own()
 			continue
-		var beam: Node3D = _beams.get(peer)
-		if camera == null or not is_instance_valid(beam):
+		var marker: Node3D = _beams.get(peer)
+		if camera == null or not is_instance_valid(marker):
 			continue
-		# Wider with distance, so it reads from the far shore and never blinds up close.
 		var far: float = Vector2(camera.global_position.x - at.x, camera.global_position.z - at.z).length()
-		var pillar: MeshInstance3D = beam.get_node("Beam") as MeshInstance3D
-		var wide: float = clampf(far / 55.0, 1.0, 9.0)
-		pillar.scale = Vector3(wide, 1.0, wide)
-		pillar.material_override.set("shader_parameter/strength", clampf(far / 30.0, 0.15, 0.8))
-		(beam.get_node("Label") as Label3D).text = "%s\n%d m" % [net.get_display_name(peer), int(far)]
+		(marker.get_node("Label") as Label3D).text = "%s\n%d m" % [net.get_display_name(peer), int(far)]

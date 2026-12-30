@@ -19,6 +19,7 @@ const CLIFF: Array[Color] = [Color(0.42, 0.37, 0.28), Color(0.24, 0.2, 0.21), Co
 const BEACON: Array[Color] = [Color(1.0, 0.85, 0.4), Color(1.0, 0.5, 0.2), Color(0.55, 0.75, 1.0), Color(1.0, 0.25, 0.15)]
 
 var _generated: bool = false
+var _sandbox_flat: bool = false
 var _seed: int = 0
 var _res: int = 257
 var _step: float = 6.25
@@ -118,6 +119,7 @@ func get_pois_in(biome: int) -> Array[Vector3]:
 
 func clear_world() -> void:
 	_generated = false
+	_sandbox_flat = false
 	_grass = null
 	_carpet = null
 	_ground = null
@@ -186,6 +188,83 @@ func _fetch_models() -> Array[String]:
 	return coming
 
 
+## Flat-plane sandbox arena: solid ground at y = 0 with subtle grid markings and perimeter swing pylons.
+## Terrain attacks (ground slams, rock lift, shockwaves, craters) work natively because collision is on layer 1
+## and get_terrain_height_at() returns 0.0.
+func generate_sandbox_flat() -> void:
+	clear_world()
+	_seed = 0
+	_plan = null
+	_sandbox_flat = true
+	_content = Node3D.new()
+	_content.name = "SandboxArena"
+	add_child(_content)
+	_generated = true
+
+	var floor_body: StaticBody3D = StaticBody3D.new()
+	floor_body.name = "SandboxFloor"
+	floor_body.collision_layer = 1
+	floor_body.collision_mask = 0
+	var floor_shape: BoxShape3D = BoxShape3D.new()
+	floor_shape.size = Vector3(520.0, 4.0, 520.0)
+	floor_body.add_child(Fx.collider(floor_shape, Vector3(0.0, -2.0, 0.0)))
+
+	var plane_mesh: PlaneMesh = PlaneMesh.new()
+	plane_mesh.size = Vector2(520.0, 520.0)
+	plane_mesh.subdivide_width = 16
+	plane_mesh.subdivide_depth = 16
+	var mat: StandardMaterial3D = StandardMaterial3D.new()
+	mat.albedo_color = Color(0.24, 0.27, 0.3)
+	mat.roughness = 0.82
+	mat.metallic = 0.0
+	var floor_vis: MeshInstance3D = Fx.mesh(plane_mesh, mat)
+	floor_vis.name = "SandboxFloorMesh"
+	floor_body.add_child(floor_vis)
+	_content.add_child(floor_body)
+
+	# Clean distance rings and center cross for visual speed & range readability.
+	for radius_m: float in [18.0, 45.0, 90.0, 160.0]:
+		var ring_mat: StandardMaterial3D = Fx.glow(Color(0.45, 0.72, 0.88, 0.55), 0.7, 0.55)
+		var ring_mesh: MeshInstance3D = Fx.mesh(Fx.ring(radius_m, 0.22), ring_mat)
+		ring_mesh.position = Vector3(0.0, 0.04, 0.0)
+		ring_mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		_content.add_child(ring_mesh)
+
+	var cross_mat: StandardMaterial3D = Fx.glow(Color(0.95, 0.72, 0.35, 0.65), 0.8, 0.65)
+	for axis: Vector3 in [Vector3(16.0, 0.04, 0.25), Vector3(0.25, 0.04, 16.0)]:
+		var bar: MeshInstance3D = Fx.mesh(Fx.box(axis), cross_mat)
+		bar.position = Vector3(0.0, 0.03, 0.0)
+		bar.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		_content.add_child(bar)
+
+	# Perimeter swing towers (layer 2) so Skein can practice real pendulum swinging without cluttering the center.
+	var pylon_mat: StandardMaterial3D = Fx.matte(Color(0.32, 0.36, 0.42), 0.78)
+	var cap_mat: StandardMaterial3D = Fx.glow(Color(0.95, 0.62, 0.22), 1.6)
+	for ring_r: float in [48.0, 96.0]:
+		var count: int = 8
+		for i: int in count:
+			var ang: float = (float(i) / float(count)) * TAU + (0.2 if ring_r > 60.0 else 0.0)
+			var h: float = 28.0 if ring_r < 60.0 else 40.0
+			var pos: Vector3 = Vector3(cos(ang) * ring_r, 0.0, sin(ang) * ring_r)
+			var tower: StaticBody3D = StaticBody3D.new()
+			tower.name = "SwingPylon_%d_%d" % [int(ring_r), i]
+			tower.collision_layer = 2
+			tower.collision_mask = 0
+			tower.position = pos
+			var col_size: Vector3 = Vector3(2.4, h, 2.4)
+			tower.add_child(Fx.mesh(Fx.box(col_size), pylon_mat))
+			tower.add_child(Fx.box_collider(col_size, Vector3(0.0, h * 0.5, 0.0)))
+			(tower.get_child(0) as Node3D).position = Vector3(0.0, h * 0.5, 0.0)
+			var cap: MeshInstance3D = Fx.mesh(Fx.box(Vector3(3.0, 0.5, 3.0)), cap_mat)
+			cap.position = Vector3(0.0, h + 0.25, 0.0)
+			tower.add_child(cap)
+			_content.add_child(tower)
+
+
+func is_sandbox_flat() -> bool:
+	return _sandbox_flat
+
+
 func get_biome_at(world_pos: Vector3) -> int:
 	if Vector2(world_pos.x, world_pos.z).length() < GameConfig.num("world.compound_plateau_radius_m", 45.0) or _plan == null:
 		return GameTypes.BiomeType.COMPOUND_PLATEAU
@@ -198,7 +277,7 @@ func get_terrain_height_at(world_pos: Vector3) -> float:
 
 
 func is_in_water(world_pos: Vector3) -> bool:
-	return _generated and world_pos.y < WATER_Y
+	return _generated and not _sandbox_flat and world_pos.y < WATER_Y
 
 
 ## Deterministic dry positions inside a biome.
@@ -615,6 +694,8 @@ func _build_site(site: Dictionary) -> void:
 		"village", "settlement":
 			var layout: Dictionary = IslandPlan.theme(type)["layouts"][int(site["layout"])] as Dictionary
 			Dressing.dress_site(node, type, layout["pieces"] as Array, float(site["r"]), dress_seed, dress_ground)
+			if str(site["kind"]) == "village":
+				_populate_extra_village_dwarves(node)
 		"outpost":
 			Dressing.dress_site(node, "outpost", [], 13.0, dress_seed, dress_ground)
 		"lair":
@@ -789,18 +870,63 @@ const AIRFIELD_PIECES: Array[Array] = [
 ]
 
 
+## Addendum 2F: multiplies home-village dwarf life around square, smithy, market & airfield road.
+func _populate_extra_village_dwarves(root: Node3D) -> void:
+	var roles: Array[String] = ["dwarf_smith", "dwarf_miner", "dwarf_guard", "dwarf_merchant", "dwarf_alchemist", "dwarf_elder"]
+	var spots: Array[Vector3] = [
+		Vector3(-18.0, 0.2, 16.0), Vector3(18.0, 0.2, 16.0), Vector3(-26.0, 0.2, -10.0), Vector3(26.0, 0.2, -10.0),
+		Vector3(-12.0, 0.2, 28.0), Vector3(12.0, 0.2, 28.0), Vector3(0.0, 0.2, 34.0), Vector3(-32.0, 0.2, 8.0),
+		Vector3(32.0, 0.2, 8.0), Vector3(-20.0, 0.2, -24.0), Vector3(20.0, 0.2, -24.0), Vector3(0.0, 0.2, -30.0),
+	]
+	for i: int in spots.size():
+		var d: DwarfAlly = DwarfAlly.new()
+		d.name = "VillageDwarfExtra_%d" % i
+		root.add_child(d)
+		var world_spot: Vector3 = root.to_global(spots[i])
+		world_spot.y = get_terrain_height_at(world_spot) + 0.15
+		d.setup(roles[i % roles.size()], world_spot)
+
+
 func _build_airfield(site: Dictionary) -> Node3D:
 	var root: Node3D = Node3D.new()
 	root.name = site["name"]
 	_content.add_child(root)
 	root.position = site["pos"]
 	root.rotation.y = float(site["yaw"])
+	# Addendum 2G: real paved runway strip, threshold bars, center dashes, hangar apron, and tower cab light.
+	var runway_mat: StandardMaterial3D = Fx.matte(Color(0.22, 0.23, 0.25), 0.86)
+	var strip: MeshInstance3D = Fx.mesh(Fx.box(Vector3(16.0, 0.12, 88.0)), runway_mat)
+	strip.position = Vector3(0.0, 0.02, 0.0)
+	root.add_child(strip)
+	var apron: MeshInstance3D = Fx.mesh(Fx.box(Vector3(22.0, 0.12, 28.0)), Fx.matte(Color(0.28, 0.28, 0.29), 0.84))
+	apron.position = Vector3(-18.0, 0.02, 14.0)
+	root.add_child(apron)
+	var paint_mat: StandardMaterial3D = Fx.matte(Color(0.88, 0.86, 0.78), 0.8)
+	for end_z: float in [-40.0, 40.0]:
+		for bar_i: int in 4:
+			var bx: float = -5.4 + bar_i * 3.6
+			var tbar: MeshInstance3D = Fx.mesh(Fx.box(Vector3(1.5, 0.04, 5.2)), paint_mat)
+			tbar.position = Vector3(bx, 0.09, end_z)
+			tbar.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			root.add_child(tbar)
+	for dash_i: int in 10:
+		var dash: MeshInstance3D = Fx.mesh(Fx.box(Vector3(0.65, 0.04, 4.4)), paint_mat)
+		dash.position = Vector3(0.0, 0.09, -31.5 + dash_i * 7.0)
+		dash.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		root.add_child(dash)
+	if not NetManager.is_dedicated():
+		var tower_lamp: OmniLight3D = OmniLight3D.new()
+		tower_lamp.light_color = Color(1.0, 0.74, 0.34)
+		tower_lamp.light_energy = 4.0
+		tower_lamp.omni_range = 24.0
+		tower_lamp.position = Vector3(-24.0, 9.5, -12.0)
+		root.add_child(tower_lamp)
 	var pieces: Array[Array] = AIRFIELD_PIECES.duplicate()
 	for i: int in 9:
 		pieces.append(["runway_strip_marker", 0.0, -32.0 + i * 8.0, 0.0])
-	for i: int in 8:
-		for side: float in [-7.0, 7.0]:
-			pieces.append(["runway_edge_light", side, -31.5 + i * 9.0, 0.0])
+	for i: int in 10:
+		for side: float in [-8.4, 8.4]:
+			pieces.append(["runway_edge_light", side, -38.0 + i * 8.4, 0.0])
 	for i: int in pieces.size():
 		var prop: Node3D = Dressing.make_prop(pieces[i][0], i < AIRFIELD_PIECES.size())
 		if prop == null:
@@ -813,12 +939,14 @@ func _build_airfield(site: Dictionary) -> Node3D:
 	plane.name = "Plane"
 	root.add_child(plane)
 	plane.setup(root.global_transform)
-	# The crew that keeps it in the air.
-	for i: int in 2:
+	# Expanded dwarf ground crew tending the runway, apron and plane.
+	var crew_roles: Array[String] = ["dwarf_smith", "dwarf_miner", "dwarf_guard", "dwarf_merchant"]
+	var crew_spots: Array[Vector3] = [Vector3(-9.5, 0.2, 14.0), Vector3(-9.5, 0.2, 19.0), Vector3(-16.0, 0.2, 6.0), Vector3(-18.0, 0.2, -10.0)]
+	for i: int in crew_roles.size():
 		var hand: DwarfAlly = DwarfAlly.new()
 		hand.name = "Ground_Crew_%d" % i
 		root.add_child(hand)
-		hand.setup(["dwarf_smith", "dwarf_miner"][i], root.to_global(Vector3(-9.5, 0.2, 14.0 + i * 5.0)))
+		hand.setup(crew_roles[i], root.to_global(crew_spots[i]))
 	return root
 
 
@@ -843,14 +971,11 @@ func _build_hazards() -> void:
 		var spot: Vector3 = _off_field(_spot_in(b, 9000 + b, 12.0))
 		if spot == Vector3.INF:
 			continue
+		# Ground-level landmark ruin only (Addendum 2D: clear sky — no 420 m stray sky columns).
 		var beacon: Node3D = Identity.model("res://assets/models/custom/skyline_beacon_monolith_lod0.glb", Vector3(3, 13, 3), BEACON[b])
-		beacon.scale = Vector3.ONE * 2.6
+		beacon.scale = Vector3.ONE * 2.2
 		beacon.position = spot - Vector3.UP
 		_content.add_child(beacon)
-		var column: MeshInstance3D = Fx.mesh(Fx.tube(1.2, 420.0), Fx.glow(BEACON[b], 2.0, 0.22))
-		column.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		column.position = spot + Vector3.UP * 236.0
-		_content.add_child(column)
 	for i: int in 7:
 		_zone(1, 9100 + i, "steam", 7.0, 70.0, Color(0.95, 0.95, 1.0))
 	for i: int in 7:

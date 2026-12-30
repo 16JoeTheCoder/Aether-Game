@@ -57,6 +57,16 @@ func _ready() -> void:
 	refresh_wall_of_shame.call_deferred({})
 
 
+## Hides the compound hull, dome and walls cleanly during flat-plane Sandbox mode.
+func set_sandbox_hidden(hidden: bool) -> void:
+	visible = not hidden
+	process_mode = Node.PROCESS_MODE_DISABLED if hidden else Node.PROCESS_MODE_INHERIT
+	for shape_node: Node in find_children("*", "CollisionShape3D", true, false):
+		var shape: CollisionShape3D = shape_node as CollisionShape3D
+		if shape != null:
+			shape.disabled = hidden
+
+
 # --- Construction --------------------------------------------------------------------------------
 
 func _block(size: Vector3, at: Vector3, color: Color, layer: int = 2) -> StaticBody3D:
@@ -76,57 +86,40 @@ func _strip(size: Vector3, at: Vector3, color: Color = TRIM) -> void:
 	add_child(mi)
 
 
+## Addendum 2E: Living Village Home Square (replaces the sci-fi walled compound).
+## Open cobblestone square with a timber/stone Hero Showcase, Village Launch Bell, Dwarf Smithy Repair Bench,
+## and wooden Trophy Board. No sci-fi walls, blast doors, or invisible ceiling dome.
 func _build_hull() -> void:
-	# Plaza under everything, a little below the generated plateau so the two never z-fight.
-	_block(Vector3(96, 1, 96), Vector3(0, -0.56, 0), Color(0.3, 0.32, 0.3), 1)
+	# Open village square cobblestone base (layer 1 solid ground so heroes never fall through).
+	_block(Vector3(96, 1, 96), Vector3(0, -0.56, 0), Color(0.32, 0.3, 0.26), 1)
 	var span: float = HALF * 2.0
-	_block(Vector3(span, 0.4, span), Vector3(0, -0.15, 0), Color(0.27, 0.3, 0.35))
-	_block(Vector3(span, WALL_H, 0.6), Vector3(0, WALL_H * 0.5, -HALF), HULL)
-	_strip(Vector3(span, 0.12, 0.1), Vector3(0, 3.9, -HALF + 0.35))
+	_block(Vector3(span, 0.32, span), Vector3(0, -0.14, 0), Color(0.36, 0.33, 0.28), 1)
+	# Low decorative timber curb posts framing the village square (open on all sides, no walls or dome).
+	var timber: Color = Color(0.34, 0.23, 0.14)
 	for side: float in [-1.0, 1.0]:
-		_block(Vector3(0.6, WALL_H, span), Vector3(side * HALF, WALL_H * 0.5, 0), HULL)
-		_strip(Vector3(0.1, 0.12, span), Vector3(side * (HALF - 0.35), 3.9, 0))
-		var wing: float = HALF - DOOR_W
-		_block(Vector3(wing, WALL_H, 0.6), Vector3(side * (DOOR_W + wing * 0.5), WALL_H * 0.5, HALF), HULL)
-		var door: StaticBody3D = _block(Vector3(DOOR_W, WALL_H - 0.4, 0.4), Vector3(side * DOOR_W * 0.5, WALL_H * 0.5 - 0.1, HALF), Color(0.42, 0.3, 0.2))
-		door.name = "BlastDoor%s" % ("R" if side > 0.0 else "L")
-		door.set_meta("closed_x", door.position.x)
-		_doors.append(door)
-	# Invisible lid while the doors are shut, so nobody flies out before there is an island.
+		for z: float in [-HALF + 2.0, 0.0, HALF - 2.0]:
+			_block(Vector3(0.55, 2.2, 0.55), Vector3(side * HALF, 1.1, z), timber)
+			var lantern: OmniLight3D = OmniLight3D.new()
+			lantern.light_color = Color(1.0, 0.72, 0.34)
+			lantern.light_energy = 2.4
+			lantern.omni_range = 14.0
+			lantern.position = Vector3(side * HALF, 2.5, z)
+			add_child(lantern)
+	# Empty lightweight dome node kept only for open_blast_doors/close_blast_doors API compatibility.
 	_dome = StaticBody3D.new()
-	_dome.collision_layer = 2
+	_dome.collision_layer = 0
 	_dome.collision_mask = 0
-	_dome.add_child(Fx.box_collider(Vector3(span, 0.5, span), Vector3(0, DOME_H, 0)))
-	for side: float in [-1.0, 1.0]:
-		_dome.add_child(Fx.box_collider(Vector3(0.5, DOME_H, span), Vector3(side * HALF, DOME_H * 0.5 + WALL_H * 0.5, 0)))
-		_dome.add_child(Fx.box_collider(Vector3(span, DOME_H, 0.5), Vector3(0, DOME_H * 0.5 + WALL_H * 0.5, side * HALF)))
 	add_child(_dome)
 
 
-## Everything that makes the compound look lived in: buttresses, cornice, lamps, stores and banners.
+## Warm village-square dressing: smithy crates, barrels, workbenches, anvil, lanterns and banners (open air).
 func _build_yard() -> void:
-	for side: float in [-1.0, 1.0]:
-		for i: int in 4:
-			var z: float = -HALF + 3.2 + i * 6.6
-			_block(Vector3(1.0, WALL_H + 0.7, 1.3), Vector3(side * (HALF - 0.3), (WALL_H + 0.7) * 0.5, z), HULL.lightened(0.08))
-			_strip(Vector3(0.12, 2.2, 0.18), Vector3(side * (HALF - 0.84), 2.6, z))
-		_block(Vector3(1.2, 0.4, HALF * 2.0 + 0.8), Vector3(side * HALF, WALL_H + 0.1, 0), HULL.darkened(0.25))
-		_block(Vector3(1.8, WALL_H + 3.0, 1.8), Vector3(side * HALF, (WALL_H + 3.0) * 0.5, HALF), HULL.lightened(0.05))
-		_block(Vector3(1.6, WALL_H + 1.6, 1.6), Vector3(side * HALF, (WALL_H + 1.6) * 0.5, -HALF), HULL.lightened(0.05))
-		var lamp: OmniLight3D = OmniLight3D.new()
-		lamp.light_color = TRIM
-		lamp.light_energy = 3.0
-		lamp.omni_range = 13.0
-		lamp.position = Vector3(side * (HALF - 2.0), 3.8, -HALF + 3.0)
-		add_child(lamp)
-	_block(Vector3(HALF * 2.0 + 0.8, 0.4, 1.2), Vector3(0, WALL_H + 0.1, -HALF), HULL.darkened(0.25))
-	for i: int in 6:
-		_block(Vector3(0.35, WALL_H - 0.6, 0.5), Vector3((i - 2.5) * 4.6, (WALL_H - 0.6) * 0.5, -HALF + 0.5), HULL.darkened(0.2))
 	var stores: Array[Array] = [
-		["Crate_Metal", Vector3(10.6, 0, 8.6), 0.3, 1.5], ["Crate_Wooden", Vector3(11.0, 0, 6.9), 1.1, 1.4], ["Crate_Metal", Vector3(10.7, 0.95, 8.4), 0.8, 1.1],
-		["Barrel", Vector3(9.4, 0, 9.4), 0.0, 1.4], ["Barrel", Vector3(-10.9, 0, 9.4), 0.4, 1.4], ["Workbench_Drawers", Vector3(10.9, 0, -1.6), -1.57, 1.3],
-		["WeaponStand", Vector3(10.8, 0, -4.8), -1.57, 1.3], ["Anvil", Vector3(9.4, 0, -3.0), 0.5, 1.4], ["Dummy", Vector3(-10.4, 0, 6.6), 1.3, 1.3],
-		["Crate_Wooden", Vector3(-10.9, 0, 0.2), 0.2, 1.5], ["Cage_Small", Vector3(-10.6, 0, -1.8), 0.7, 1.5], ["Whetstone", Vector3(10.7, 0, 1.6), -1.2, 1.4],
+		["Crate_Wooden", Vector3(10.6, 0, 8.6), 0.3, 1.5], ["Crate_Wooden", Vector3(11.0, 0, 6.9), 1.1, 1.4],
+		["Barrel", Vector3(9.4, 0, 9.4), 0.0, 1.4], ["Barrel", Vector3(-10.9, 0, 9.4), 0.4, 1.4],
+		["Workbench_Drawers", Vector3(8.8, 0, 1.6), -1.57, 1.35], ["WeaponStand", Vector3(10.8, 0, -4.8), -1.57, 1.3],
+		["Anvil", Vector3(7.6, 0, 2.2), 0.5, 1.45], ["Dummy", Vector3(-10.4, 0, 6.6), 1.3, 1.3],
+		["Crate_Wooden", Vector3(-10.9, 0, 0.2), 0.2, 1.5], ["Whetstone", Vector3(9.8, 0, 3.6), -1.2, 1.4],
 	]
 	for item: Array in stores:
 		_dress_with("res://assets/packs/props/%s.gltf" % item[0], item[1], item[2], item[3])
@@ -171,24 +164,24 @@ func _build_ring() -> void:
 	var ring: Area3D = _zone("launch_ring", RING_CENTER, 2.5)
 	_disc(ring, 2.5, TRIM)
 	_disc(ring, 1.7, Color(1.0, 0.85, 0.5))
-	var sign_label: Label3D = Fx.sign3d("LAUNCH RING", TRIM, 40)
+	var sign_label: Label3D = Fx.sign3d("VILLAGE DEPLOY BELL", TRIM, 36)
 	sign_label.position.y = 3.2
 	ring.add_child(sign_label)
 
 
 func _build_pad_and_beacon() -> void:
-	var pad: Area3D = _zone("armory_pad", PAD_CENTER, 1.8)
-	_pad_glow = _disc(pad, 1.8, Color(0.4, 1.0, 0.75))
+	var pad: Area3D = _zone("armory_pad", PAD_CENTER, 2.2)
+	_pad_glow = _disc(pad, 2.0, Color(0.4, 1.0, 0.75))
 	pad.body_entered.connect(_on_pad_entered)
-	var pad_sign: Label3D = Fx.sign3d("ARMORY PAD", Color(0.4, 1.0, 0.75), 36)
+	var pad_sign: Label3D = Fx.sign3d("SMITHY REPAIR & WARDROBE [F]", Color(0.4, 1.0, 0.75), 32)
 	pad_sign.position.y = 2.6
 	pad.add_child(pad_sign)
-	_block(Vector3(0.7, 3.6, 0.7), BEACON_CENTER + Vector3(0, 1.8, 0), HULL)
-	_beacon_glow = Fx.glow(Color(0.45, 0.8, 1.0), 3.0)
+	_block(Vector3(0.7, 3.6, 0.7), BEACON_CENTER + Vector3(0, 1.8, 0), Color(0.36, 0.25, 0.16))
+	_beacon_glow = Fx.glow(Color(0.95, 0.72, 0.32), 2.8)
 	var lamp: MeshInstance3D = Fx.mesh(Fx.ball(0.45), _beacon_glow)
 	lamp.position = BEACON_CENTER + Vector3(0, 4.0, 0)
 	add_child(lamp)
-	var beacon_sign: Label3D = Fx.sign3d("RECALL BEACON [H]", Color(0.45, 0.8, 1.0), 36)
+	var beacon_sign: Label3D = Fx.sign3d("VILLAGE HEARTH", Color(0.95, 0.78, 0.4), 32)
 	beacon_sign.position = BEACON_CENTER + Vector3(0, 4.9, 0)
 	add_child(beacon_sign)
 
@@ -316,6 +309,9 @@ func _on_pad_entered(body: Node3D) -> void:
 	if _offline or not body.is_in_group("heroes"):
 		return
 	body.call("repair_full")
+	if body.has_method("get_peer_id"):
+		CookedLedger.clean(int(body.call("get_peer_id")))
+		VfxManager.sound("build_snap", body.global_position)
 	if _phase == GameTypes.GamePhase.LOBBY_DANGER_ROOM:
 		body.call("set_origin_tier", (int(body.call("get_origin_tier")) + 1) % 3)
 
