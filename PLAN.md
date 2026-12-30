@@ -132,3 +132,13 @@ Stages 0–7 plus Addenda 1, 2 and 3 complete on branch `feelpass`:
 - Stage 2 + Addendum 1A–C unified 5-tier Feel Spec (`feel.json`), all 6 heroes converted to `1/2/X`, Petrel superhero landing, Tempest forward drive & storm-god flight, Skein pendulum swing, Ringwright/Rootcaller/Hexhand signature moves & pose fixes, `punt_kick`, stronger hit reactions, upright titan stagger, night windows, cutscene subtitles, `cutscene_reel --out=`
 - Stages 3–4 enemy crowd reduction (`MOB_CAP` 12), "helplessness that scales" co-op curve, varied ragdoll/gore/effects gating (`feel_pass_check.tscn` 36/36 PASS)
 - Stages 5–7 + Addenda 2–3 stripped HUD + smooth camera + single red active-boss sky beacon + clear sky + cohesive parchment World Map + Living Village Home + wider `IslandPlan` v3 (504/504 seeds PASS) + front paved airfield + real plane flight physics + `hero_cards.json` & 42-icon `IconKit` + Fortnite/CoD 3D animated Lobby + real `LoadingScreen` + singleplayer `Esc` pause & 10 local save slots (`npm run check` PASS, `server:test` 6/6 PASS).
+
+## Feel Pass Cleanup / Leftovers (2026-12-30, branch `feelpass`)
+
+| Slice | Commit | Scope | Evidence |
+| :--- | :--- | :--- | :--- |
+| Slice 1 | `f9928b5` | `BeastPoseBank` (grounded dino/grazer deaths, Apatosaurus death, Stegosaurus attack, Alpaca IK lunge, Dino Tyrant stagger/tail), Leech carapace, Rift Archon glide march, imp T-pose fix, dwarf sleep lift & idle-clip warmup | Creature/boss/people reels visually verified; `parse_check` 184/0 |
+| Slice 2 | `dee2f1f` | `HeroPoseBank.author_overrides()` post-`HeroMotion.fill()`, all remaining missing clips authored, distinct 6-hero reel poses, Hexhand cape/staff fix, Petrel slope pose, 6-hero `broadcast_anim` parity | All 6 hero reels visually verified; `feel_pass_check` 39/39 |
+| Slice 3 | `96e249d` | Deterministic `run.mjs check` + V1 `_until` polling, dead legacy action removal, PowerCore/PingBoard beam cleanup, cutscene letterbox & beacon hide, single red map marker, LoadingScreen gradient fix, helmet trophy + mud/water patches, copy sweep | Two consecutive `npm run check` PASS; all 7 cutscenes verified |
+| Slice 4 | `8160b1a` | `GorePool` pre-warm + burst caps, `ping_beam` warmup, `hitch.gd` async-world wait + `outpost reclaim`, refreshed `ui_reel`/`shot`/`plane_reel` tools & full `build/review/` capture refresh | Solo `hitch.tscn` worst frame **32.9 ms** (<80 ms); `build/review/` refreshed & inspected |
+| Slice 5 | HEAD | Final solo gate suite, `build/review/NOTES.md`, `HANDOFF.md`, `README.md`, `log.md`, `decision.md`, `PLAN.md`, untracked `DEPLOY_SERVER_PROMPT.md` | Full final gate table in `HANDOFF.md` |

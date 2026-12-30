@@ -1,8 +1,9 @@
 # Iron Aether Swarm
 
-Godot 4.8-stable stylized superhero open-world survival game — Iron Man archetype hero + JARVIS companion,
-1–5P co-op, 4 biomes, Ashen Colossus boss. Strictly typed GDScript, Jolt Physics, deterministic seeded
-world generation, host-authoritative networking. Built from `iron_aether_swarm_pack/`.
+Godot 4.8-stable stylized superhero open-world survival game — 6 original heroes (Petrel, Tempest, Skein,
+Ringwright, Rootcaller, Hexhand) + JARVIS companion, 1–5P co-op, 4 biomes, 8 bosses (Ashen Colossus finale).
+Strictly typed GDScript, Jolt Physics, deterministic seeded world generation, host-authoritative networking.
+Built from `iron_aether_swarm_pack/`.
 
 ## Start here (current docs)
 
@@ -18,6 +19,11 @@ world generation, host-authoritative networking. Built from `iron_aether_swarm_p
 **`docs/archive/`** holds superseded snapshots and old prompts — history only, do not follow. Historical
 per-pair build logs and evidence live under `assets/tools/asset-pipeline/pairs/` and `.../gate/`.
 `iron_aether_swarm_pack/` is the original build pack and pre-catalogued third-party asset reference.
+
+Local prompt and working-note files in the repo root (`FEEL_PASS_PROMPT.md`, `FEEL_PASS_LEFTOVERS.md`,
+`DEPLOY_SERVER_PROMPT.md`, `CONTINUE_NEXT_PASS.md`, `JOSEF-PLAYTEST-NOTE.md`, `NEXT_PASS_PROMPT.md`,
+`NEXT_PASS_REVISION.md` and the other `*_PROMPT.md` / `STAGE3_BRIEF_COMMON.md` notes) exist only in the
+working tree and are untracked — never stage or commit them.
 
 ## Quick gates (from repo root)
 
