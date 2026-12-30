@@ -4,6 +4,7 @@
   "description": "Runs the Godot 4.8 game in aether/. No dependencies: `npm install` is not needed.",
   "scripts": {
     "dev": "node run.mjs --test-world",
+    "sandbox": "node run.mjs --sandbox",
     "game": "node run.mjs",
     "quick": "node run.mjs --quick-test",
     "check": "node run.mjs check",
