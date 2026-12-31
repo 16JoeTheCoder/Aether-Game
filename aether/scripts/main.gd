@@ -1,9 +1,12 @@
+class_name Main
 extends Node3D
 
 ## Boots the lobby and moves the game through its phases.
 
 const WIPE_GRACE_S: float = 3.0
 const UPLINK_GRACE_S: float = 30.0
+
+static var skip_direct_sandbox_once: bool = false
 
 var current_phase: int = -1
 var _run_started: bool = false
@@ -52,12 +55,25 @@ func _ready() -> void:
 	_set_phase(GameTypes.GamePhase.LOBBY_DANGER_ROOM)
 	_net.ensure_solo_host()
 	var user_args: PackedStringArray = OS.get_cmdline_user_args()
-	if user_args.has("--sandbox"):
+	var enter_direct_sandbox: bool = user_args.has("--sandbox") and not skip_direct_sandbox_once
+	skip_direct_sandbox_once = false
+	if enter_direct_sandbox:
 		enter_sandbox()
 	elif user_args.has("--test-world"):
 		add_child(TestWorld.new())
 	if user_args.has("--quick-test"):
 		_net.set_quick_test(true)
+
+
+static func return_to_home(tree: SceneTree) -> void:
+	if tree == null:
+		return
+	skip_direct_sandbox_once = true
+	TitleScreen.reset_for_home()
+	if DisplayServer.get_name() != "headless":
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	tree.paused = false
+	tree.reload_current_scene()
 
 
 func _exit_tree() -> void:

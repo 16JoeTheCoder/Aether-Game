@@ -214,27 +214,50 @@ func generate_sandbox_flat() -> void:
 	plane_mesh.size = Vector2(520.0, 520.0)
 	plane_mesh.subdivide_width = 16
 	plane_mesh.subdivide_depth = 16
-	var mat: StandardMaterial3D = StandardMaterial3D.new()
-	mat.albedo_color = Color(0.24, 0.27, 0.3)
-	mat.roughness = 0.82
-	mat.metallic = 0.0
+	var floor_shader: Shader = Shader.new()
+	floor_shader.code = """shader_type spatial;
+render_mode specular_schlick_ggx;
+varying vec3 world_pos;
+void vertex() {
+	world_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+}
+void fragment() {
+	vec2 p = world_pos.xz;
+	vec2 g10 = abs(fract(p / 10.0 - 0.5) - 0.5) / max(fwidth(p / 10.0), vec2(0.001));
+	float line10 = 1.0 - min(min(g10.x, g10.y), 1.0);
+	vec2 g50 = abs(fract(p / 50.0 - 0.5) - 0.5) / max(fwidth(p / 50.0), vec2(0.001));
+	float line50 = 1.0 - min(min(g50.x, g50.y), 1.0);
+	float dist = length(p);
+	float ring = 0.0;
+	for (int i = 1; i <= 4; i++) {
+		float target = (i == 1) ? 20.0 : ((i == 2) ? 50.0 : ((i == 3) ? 100.0 : 160.0));
+		float d = abs(dist - target);
+		ring = max(ring, 1.0 - smoothstep(0.06, 0.24, d));
+	}
+	vec3 base = vec3(0.15, 0.17, 0.195);
+	float checker = mod(floor(p.x / 50.0) + floor(p.y / 50.0), 2.0);
+	base += vec3(0.014) * checker;
+	vec3 col = mix(base, vec3(0.24, 0.28, 0.32), line10 * 0.45);
+	col = mix(col, vec3(0.46, 0.54, 0.60), line50 * 0.55);
+	col = mix(col, vec3(0.76, 0.52, 0.24), ring * 0.65);
+	ALBEDO = col;
+	ROUGHNESS = 0.80;
+	SPECULAR = 0.20;
+	METALLIC = 0.0;
+}
+"""
+	var mat: ShaderMaterial = ShaderMaterial.new()
+	mat.shader = floor_shader
 	var floor_vis: MeshInstance3D = Fx.mesh(plane_mesh, mat)
 	floor_vis.name = "SandboxFloorMesh"
 	floor_body.add_child(floor_vis)
 	_content.add_child(floor_body)
 
-	# Clean distance rings and center cross for visual speed & range readability.
-	for radius_m: float in [18.0, 45.0, 90.0, 160.0]:
-		var ring_mat: StandardMaterial3D = Fx.glow(Color(0.45, 0.72, 0.88, 0.55), 0.7, 0.55)
-		var ring_mesh: MeshInstance3D = Fx.mesh(Fx.ring(radius_m, 0.22), ring_mat)
-		ring_mesh.position = Vector3(0.0, 0.04, 0.0)
-		ring_mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		_content.add_child(ring_mesh)
-
-	var cross_mat: StandardMaterial3D = Fx.glow(Color(0.95, 0.72, 0.35, 0.65), 0.8, 0.65)
-	for axis: Vector3 in [Vector3(16.0, 0.04, 0.25), Vector3(0.25, 0.04, 16.0)]:
+	# Crisp center cross for origin reference (no glowing ring spam).
+	var cross_mat: StandardMaterial3D = Fx.matte(Color(0.78, 0.54, 0.24), 0.72)
+	for axis: Vector3 in [Vector3(12.0, 0.03, 0.22), Vector3(0.22, 0.03, 12.0)]:
 		var bar: MeshInstance3D = Fx.mesh(Fx.box(axis), cross_mat)
-		bar.position = Vector3(0.0, 0.03, 0.0)
+		bar.position = Vector3(0.0, 0.02, 0.0)
 		bar.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		_content.add_child(bar)
 

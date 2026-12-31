@@ -91,13 +91,24 @@ static func should_show(args: PackedStringArray, headless: bool, game_is_scene: 
 	return true
 
 
+static func reset_for_home() -> void:
+	_shown = false
+
+
 ## True the first time only, so a new run does not bring the title back.
 static func wanted(tree: SceneTree) -> bool:
 	if _shown or NetManager.is_dedicated():
 		return false
 	var scene: Node = tree.current_scene
 	var game: bool = scene != null and scene.scene_file_path == "res://scenes/main.tscn"
-	if not should_show(OS.get_cmdline_user_args() + OS.get_cmdline_args(), DisplayServer.get_name() == "headless", game):
+	var args: PackedStringArray = OS.get_cmdline_user_args() + OS.get_cmdline_args()
+	if Main.skip_direct_sandbox_once:
+		var filtered: PackedStringArray = PackedStringArray()
+		for a: String in args:
+			if a != "--sandbox":
+				filtered.append(a)
+		args = filtered
+	if not should_show(args, DisplayServer.get_name() == "headless", game):
 		return false
 	_shown = true
 	return true
@@ -751,7 +762,7 @@ func _build_actions() -> void:
 	gap.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	col.add_child(gap)
 	col.add_child(_secondary_button("LOAD GAME", "LoadGameButton", _open_load_game))
-	col.add_child(_secondary_button("SANDBOX ARENA", "SandboxButton", _enter_sandbox))
+	col.add_child(_secondary_button("TWEAK WORLD", "SandboxButton", _enter_sandbox))
 	col.add_child(_secondary_button("WALK VILLAGE / CO-OP", "WalkVillageButton", _on_walk_village))
 	col.add_child(_secondary_button("STATS", "StatsButton", _toggle_stats))
 	col.add_child(_secondary_button("SETTINGS", "SettingsButton", _toggle_settings))

@@ -22,22 +22,22 @@ static func set_path_override(path: String) -> void:
 	_path_override = path
 	_loaded = false
 	_last_mtime = 0
-	reload()
+	reload_data()
 
 
 static func clear_path_override() -> void:
 	_path_override = ""
 	_loaded = false
 	_last_mtime = 0
-	reload()
+	reload_data()
 
 
 static func _ensure_loaded() -> void:
 	if not _loaded:
-		reload()
+		reload_data()
 
 
-static func reload() -> bool:
+static func reload_data() -> bool:
 	var path: String = active_path()
 	if not FileAccess.file_exists(path):
 		_loaded = true
@@ -68,7 +68,7 @@ static func poll_hot_reload() -> bool:
 		return false
 	var mtime: int = FileAccess.get_modified_time(path)
 	if mtime > 0 and mtime != _last_mtime:
-		return reload()
+		return reload_data()
 	return false
 
 

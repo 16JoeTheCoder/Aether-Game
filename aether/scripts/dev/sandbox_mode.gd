@@ -1,18 +1,31 @@
 class_name SandboxMode
 extends Node
 
-## Flat-plane sandbox testing mode (`npm run sandbox` / `--sandbox` or from start screen).
-## Clean flat arena with solid terrain collision (layer 1, y = 0) so ground slams, shockwaves and rock lifts work,
-## instant hero switching without losing position, Mark level control + auto-level toggle, on-demand targets
-## (small enemy, pack, boss/Colossus), clear all, reset position, and difficulty/HP knob. No saves, no clock, no drain.
+## Tweak World (flat-plane testing & tuning arena, `npm run sandbox` / `--sandbox` or from Home hub).
+## Clean grid floor with solid terrain collision (layer 1, y = 0) so ground slams, shockwaves and rock lifts work,
+## instant hero switching without losing position, visual spawn cards for every enemy type and all 8 bosses,
+## Mark / auto-level / augments, training dummy DPS, live grit.json hot-reload, sky cycle, and Return to Home.
+## No saves, no clock, no stability drain.
 
 signal sandbox_state_changed
 
 const AUTO_LEVEL_INTERVAL_S: float = 10.0
+const HOT_RELOAD_POLL_S: float = 0.5
 const ARENA_HOME: Vector3 = Vector3(0.0, 0.25, 0.0)
+
+const ENEMY_CATALOG: Array[Dictionary] = [
+	{"gimmick": GameTypes.EnemyGimmickType.STANDARD, "name": "Riftling", "tag": "Melee", "icon": "stat_damage", "biome": GameTypes.BiomeType.SUNLIT_WILDS, "color": "#c88636"},
+	{"gimmick": GameTypes.EnemyGimmickType.BILE_TICK, "name": "Bile Tick", "tag": "Exploder", "icon": "stat_aoe", "biome": GameTypes.BiomeType.BASALT_CANYONS, "color": "#8cb84a"},
+	{"gimmick": GameTypes.EnemyGimmickType.HOOK_HARPY, "name": "Hook Harpy", "tag": "Harpoon", "icon": "stat_mobility", "biome": GameTypes.BiomeType.CRYSTAL_HIGHLANDS, "color": "#58a6c8"},
+	{"gimmick": GameTypes.EnemyGimmickType.MIRROR_SENTINEL, "name": "Sentinel", "tag": "Shield", "icon": "ui_shield", "biome": GameTypes.BiomeType.CRYSTAL_HIGHLANDS, "color": "#7b9eb8"},
+	{"gimmick": GameTypes.EnemyGimmickType.RIFT_LEECH_JUGGERNAUT, "name": "Rift Leech", "tag": "Heavy", "icon": "stat_toughness", "biome": GameTypes.BiomeType.ASH_RIFT, "color": "#b8503c"},
+	{"gimmick": GameTypes.EnemyGimmickType.SIEGE_BREACHER, "name": "Breacher", "tag": "Siege", "icon": "ui_skull", "biome": GameTypes.BiomeType.BASALT_CANYONS, "color": "#c86832"},
+	{"gimmick": GameTypes.EnemyGimmickType.VOID_HUNTER, "name": "Void Hunter", "tag": "Stalker", "icon": "map_poi", "biome": GameTypes.BiomeType.ASH_RIFT, "color": "#a85ec8"},
+]
 
 var _auto_level: bool = false
 var _auto_level_clock: float = 0.0
+var _hot_reload_clock: float = 0.0
 var _difficulty_mult: float = 1.0
 var _god_mode: bool = false
 var _damage_numbers: bool = true
@@ -29,6 +42,7 @@ var _dummy_last_hp: float = 0.0
 func _ready() -> void:
 	name = "SandboxMode"
 	add_to_group("sandbox_mode")
+	_difficulty_mult = GritConfig.num("tweak_world.default_difficulty", 1.0)
 	_boot.call_deferred()
 
 
@@ -91,7 +105,16 @@ func _attach_panel() -> void:
 				_panel.call("bind", self)
 
 
+func get_panel() -> Node:
+	return _panel
+
+
 func _process(delta: float) -> void:
+	_hot_reload_clock += delta
+	if _hot_reload_clock >= HOT_RELOAD_POLL_S:
+		_hot_reload_clock = 0.0
+		if GritConfig.poll_hot_reload():
+			sandbox_state_changed.emit()
 	var hero: PetrelHero = _hero()
 	if hero == null:
 		return
@@ -111,7 +134,7 @@ func _process(delta: float) -> void:
 			_dummy_hit_count += 1
 			_dummy_window_s = maxf(_dummy_window_s, 0.1)
 			if _damage_numbers and DisplayServer.get_name() != "headless":
-				ComicWords.pop("%d" % roundi(dealt), _dummy.global_position + Vector3(randf_range(-0.6, 0.6), 2.3, randf_range(-0.6, 0.6)), Color(1.0, 0.88, 0.35), 1.0)
+				ComicWords.pop("%d" % roundi(dealt), _dummy.global_position + Vector3(randf_range(-0.6, 0.6), 2.3, randf_range(-0.6, 0.6)), Color(0.95, 0.82, 0.42), 1.0)
 			# Auto-refill dummy so it never dies during DPS feel testing.
 			if cur_hp < _dummy.get_max_hp() * 0.25:
 				_dummy.set_max_hp(_dummy.get_max_hp())
@@ -119,6 +142,27 @@ func _process(delta: float) -> void:
 		if _dummy_hit_count > 0:
 			_dummy_window_s += delta
 		_dummy_last_hp = cur_hp
+
+
+# --- Catalogs ------------------------------------------------------------------------------------
+
+func get_enemy_catalog() -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	for entry: Dictionary in ENEMY_CATALOG:
+		out.append(entry.duplicate(true))
+	return out
+
+
+func get_boss_catalog() -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	for kit: BossKitResource in Roster.boss_kits():
+		out.append({
+			"boss_id": kit.boss_id,
+			"name": kit.display_name,
+			"color": kit.glow_color,
+			"is_finale": kit.boss_id == &"ASHEN_COLOSSUS",
+		})
+	return out
 
 
 # --- Public API (used by SandboxPanel and tests) -------------------------------------------------
@@ -145,7 +189,6 @@ func set_mark_level(tier: int) -> void:
 	var clamped: int = clampi(tier, 0, GameTypes.OriginTier.size() - 1)
 	hero.set_origin_tier(clamped)
 	hero.repair_full()
-	Fx.ticker("Sandbox: Mark %d active" % (clamped + 1))
 	sandbox_state_changed.emit()
 
 
@@ -206,25 +249,48 @@ func _apply_enemy_difficulty(enemy: EnemyBase) -> void:
 		enemy.set_modifiers(_difficulty_mult, 1.0, 1.0)
 
 
-func spawn_small_enemy() -> EnemyBase:
-	var director: RunDirector = _director()
-	if director == null:
-		return null
-	var enemy: EnemyBase = director.spawn_enemy(_ahead(16.0), GameTypes.BiomeType.SUNLIT_WILDS, GameTypes.EnemyGimmickType.STANDARD)
-	_apply_enemy_difficulty(enemy)
-	sandbox_state_changed.emit()
-	return enemy
-
-
-func spawn_enemy_pack(count: int = 4) -> Array[EnemyBase]:
+func spawn_enemy_type(gimmick: int, count: int = 1) -> Array[EnemyBase]:
 	var director: RunDirector = _director()
 	var spawned: Array[EnemyBase] = []
 	if director == null:
 		return spawned
+	var clamped: int = clampi(gimmick, 0, EnemyBase.STATS.size() - 1)
+	var biome: int = GameTypes.BiomeType.SUNLIT_WILDS
+	for entry: Dictionary in ENEMY_CATALOG:
+		if int(entry["gimmick"]) == clamped:
+			biome = int(entry["biome"])
+			break
+	var dist: float = GritConfig.num("tweak_world.spawn_distance_m", 16.0)
+	var center: Vector3 = _ahead(dist)
+	var total: int = maxi(1, count)
+	for i: int in total:
+		var offset: Vector3 = Vector3.ZERO
+		if total > 1:
+			var ang: float = (float(i) / float(total)) * TAU
+			offset = Vector3(cos(ang) * 3.8, 0.0, sin(ang) * 3.8)
+		var enemy: EnemyBase = director.spawn_enemy(center + offset, biome, clamped)
+		if enemy != null:
+			_apply_enemy_difficulty(enemy)
+			spawned.append(enemy)
+	sandbox_state_changed.emit()
+	return spawned
+
+
+func spawn_small_enemy() -> EnemyBase:
+	var list: Array[EnemyBase] = spawn_enemy_type(GameTypes.EnemyGimmickType.STANDARD, 1)
+	return list[0] if not list.is_empty() else null
+
+
+func spawn_enemy_pack(count: int = 0) -> Array[EnemyBase]:
+	var director: RunDirector = _director()
+	var spawned: Array[EnemyBase] = []
+	if director == null:
+		return spawned
+	var total: int = count if count > 0 else int(GritConfig.num("tweak_world.pack_size", 4.0))
 	_pack_counter += 1
-	var center: Vector3 = _ahead(20.0)
-	for i: int in count:
-		var ang: float = (float(i) / maxf(1.0, float(count))) * TAU
+	var center: Vector3 = _ahead(GritConfig.num("tweak_world.spawn_distance_m", 16.0) + 4.0)
+	for i: int in total:
+		var ang: float = (float(i) / maxf(1.0, float(total))) * TAU
 		var offset: Vector3 = Vector3(cos(ang) * 4.5, 0.0, sin(ang) * 4.5)
 		var kind: int = GameTypes.EnemyGimmickType.STANDARD if i > 0 else GameTypes.EnemyGimmickType.values()[_pack_counter % GameTypes.EnemyGimmickType.size()]
 		var foe: EnemyBase = director.spawn_enemy(center + offset, 1 + (_pack_counter % 4), kind)
@@ -276,7 +342,6 @@ func grant_all_augments() -> void:
 	sandbox_state_changed.emit()
 
 
-## Addendum 2I: Sandbox tuning lab helpers (respawning training dummy with DPS, damage numbers, cooldown reset, sky cycle).
 func spawn_training_dummy() -> EnemyBase:
 	var director: RunDirector = _director()
 	if director == null:
@@ -285,7 +350,7 @@ func spawn_training_dummy() -> EnemyBase:
 		_dummy.queue_free()
 	_dummy = director.spawn_enemy(_ahead(14.0), GameTypes.BiomeType.SUNLIT_WILDS, GameTypes.EnemyGimmickType.STANDARD)
 	if _dummy != null:
-		_dummy.set_max_hp(50000.0)
+		_dummy.set_max_hp(maxf(1000.0, GritConfig.num("tweak_world.dummy_hp", 50000.0)))
 		_dummy.set_modifiers(0.0, 0.0, 0.0)
 		_dummy_last_hp = _dummy.get_hp()
 		_dummy_damage_total = 0.0
@@ -331,6 +396,16 @@ func cycle_sky() -> void:
 	if env != null:
 		env.snap_to(skies[_sky_idx])
 	sandbox_state_changed.emit()
+
+
+func reload_tunables() -> bool:
+	var ok: bool = GritConfig.reload_data()
+	sandbox_state_changed.emit()
+	return ok
+
+
+func return_to_home() -> void:
+	Main.return_to_home(get_tree())
 
 
 func get_live_counts() -> Dictionary:

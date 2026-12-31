@@ -161,6 +161,59 @@ func _run() -> void:
 	_check(InputMap.has_action("special_q") and InputMap.has_action("special_e") and not InputMap.has_action("weapon_slot_1") and not InputMap.has_action("weapon_slot_2"),
 		"8 unified LMB/RMB/Q/E/X input contract")
 
+	# 9. Stage 1 Tweak World: all 7 enemy types, all 8 bosses, training dummy, visual card panel (collapsed, no dropdowns, no F-keys)
+	var enemy_cat: Array = sandbox.call("get_enemy_catalog") as Array
+	var boss_cat: Array = sandbox.call("get_boss_catalog") as Array
+	_check(enemy_cat.size() == 7, "9 enemy catalog has all 7 types", "count=%d" % enemy_cat.size())
+	_check(boss_cat.size() == 8, "9 boss catalog has all 8 bosses", "count=%d" % boss_cat.size())
+	sandbox.call("clear_all_enemies")
+	await _frames(2)
+	var types_ok: int = 0
+	for entry: Variant in enemy_cat:
+		var g: int = int((entry as Dictionary).get("gimmick", 0))
+		var spawned: Array = sandbox.call("spawn_enemy_type", g, 1) as Array
+		if spawned.size() == 1:
+			types_ok += 1
+	_check(types_ok == 7, "9 spawn_enemy_type spawns all 7 enemy types", "ok=%d/7" % types_ok)
+	var dummy: EnemyBase = sandbox.call("spawn_training_dummy") as EnemyBase
+	_check(dummy != null and dummy.get_max_hp() >= 1000.0, "9 spawn_training_dummy spawns durable target")
+	sandbox.call("clear_all_enemies")
+	await _frames(2)
+
+	# Verify SandboxPanel UI structure directly (collapsed default, edge button, 6 hero cards, 9 spawn cards, 8 boss cards, zero OptionButtons, F1 ignored)
+	var panel: SandboxPanel = SandboxPanel.new()
+	add_child(panel)
+	panel.bind(sandbox)
+	await get_tree().process_frame
+	var card_counts: Dictionary = panel.get_card_counts()
+	var dropdowns: Array[Node] = panel.find_children("*", "OptionButton", true, false)
+	var edge_btn: Node = panel.find_child("EdgeToggleButton", true, false)
+	var old_hint: Node = panel.find_child("CollapsedHint", true, false)
+	_check(not panel.is_open() and edge_btn != null and old_hint == null, "9 panel starts collapsed with edge button (no TAB text clutter)")
+	_check(dropdowns.is_empty(), "9 panel has zero dropdown OptionButtons", "dropdowns=%d" % dropdowns.size())
+	_check(int(card_counts.get("heroes", 0)) == 6 and int(card_counts.get("enemies", 0)) == 9 and int(card_counts.get("bosses", 0)) == 8,
+		"9 visual cards cover 6 heroes, 7 enemies+pack+dummy, 8 bosses", "counts=%s" % str(card_counts))
+	var f1_ev: InputEventKey = InputEventKey.new()
+	f1_ev.keycode = KEY_F1
+	f1_ev.physical_keycode = KEY_F1
+	f1_ev.pressed = true
+	panel._input(f1_ev)
+	_check(not panel.is_open(), "9 F1 key does not open Tweak World panel (no F-keys)")
+	panel.set_open(true)
+	_check(panel.is_open(), "9 panel opens cleanly")
+	panel.set_open(false)
+	panel.queue_free()
+
+	# Hot-reload tunables & extras
+	var reloaded: Variant = sandbox.call("reload_tunables")
+	_check(bool(reloaded), "9 sandbox.reload_tunables() reloads grit.json", "ret=%s path=%s exists=%s count=%d" % [str(reloaded), GritConfig.active_path(), str(FileAccess.file_exists(GritConfig.active_path())), GritConfig.get_reload_count()])
+	sandbox.call("set_god_mode", true)
+	sandbox.call("set_difficulty_mult", 1.5)
+	sandbox.call("set_damage_numbers", false)
+	sandbox.call("cycle_sky")
+	_check(bool(sandbox.call("is_god_mode")) and is_equal_approx(float(sandbox.call("get_difficulty_mult")), 1.5) and not bool(sandbox.call("is_damage_numbers")),
+		"9 extras (god mode, difficulty, damage numbers, sky cycle) work")
+
 	_summary()
 	get_tree().quit(0 if _failed == 0 else 1)
 
