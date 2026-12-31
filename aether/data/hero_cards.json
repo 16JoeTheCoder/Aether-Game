@@ -19,7 +19,7 @@
         {
           "key": "LMB",
           "name": "Repulsor Blast",
-          "desc": "Precision palm repulsor discharge",
+          "desc": "Heavy continuous palm blast with heat recharge",
           "icon": "petrel_repulsor"
         },
         {
@@ -30,20 +30,20 @@
         },
         {
           "key": "Q",
-          "name": "Flare Guard",
-          "desc": "Countermeasure parry dome and tether break",
+          "name": "Repulsor Guard",
+          "desc": "Brace shield that absorbs damage, deflects fire, and shoves foes",
           "icon": "ui_shield"
         },
         {
           "key": "E",
-          "name": "Dive Slam",
-          "desc": "Kinetic shockwave drop from air or ground",
+          "name": "Thruster Dash",
+          "desc": "Directional burst dash in air or on ground with heat trail",
           "icon": "stat_mobility"
         },
         {
           "key": "X",
           "name": "Unibeam",
-          "desc": "Heavy chest-core plasma beam that shreds armor",
+          "desc": "Charged chest-core beam that pierces foes and shreds armor",
           "icon": "petrel_keel_beam"
         }
       ]

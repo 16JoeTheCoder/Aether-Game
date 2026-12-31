@@ -94,6 +94,8 @@ var _speed_mult: float = 1.0
 var _aggro_mult: float = 1.0
 var _tether_victim: Node3D
 var _tether_damage: float = 0.0
+var _shred_mult: float = 0.0
+var _shred_left: float = 0.0
 var _last_source: int = 0
 var _last_tag: String = ""
 var _hit_react_idx: int = 0
@@ -666,6 +668,10 @@ func _physics_process(delta: float) -> void:
 	_special_cd -= delta
 	_pounce_cd -= delta
 	_think -= delta
+	if _shred_left > 0.0:
+		_shred_left = maxf(0.0, _shred_left - delta)
+		if _shred_left <= 0.0:
+			_shred_mult = 0.0
 	if _bleed_dps > 0.0:
 		_hp -= _bleed_dps * delta
 		if _hp <= 0.0:
@@ -991,6 +997,8 @@ func apply_damage(payload: Dictionary) -> void:
 	if _mode == Mode.DEAD:
 		return
 	var amount: float = float(payload.get("amount", 0.0))
+	if _shred_left > 0.0 and _shred_mult > 0.0:
+		amount *= (1.0 + _shred_mult)
 	var impulse: Vector3 = payload.get("impulse", Vector3.ZERO)
 	var hit_pos: Vector3 = payload.get("hit_position", Fx.center(self))
 	_last_source = int(payload.get("source_peer_id", 0))
@@ -1164,6 +1172,31 @@ func _play_varied_hit_react() -> void:
 
 func apply_stasis(duration_s: float) -> void:
 	_stasis_until_ms = Time.get_ticks_msec() + int(duration_s * 1000.0)
+
+
+func apply_armor_shred(pct: float, duration_s: float) -> void:
+	if _mode == Mode.DEAD or pct <= 0.0 or duration_s <= 0.0:
+		return
+	if NetProtocol.is_server_authority():
+		_rpc_set_shred.rpc(clampf(pct, 0.0, 0.75), clampf(duration_s, 0.5, 20.0))
+	elif is_inside_tree():
+		_rpc_request_shred.rpc_id(1, clampf(pct, 0.0, 0.75), clampf(duration_s, 0.5, 20.0))
+
+
+@rpc("any_peer", "call_local", "reliable")
+func _rpc_request_shred(pct: float, duration_s: float) -> void:
+	if NetProtocol.is_server_authority() and _mode != Mode.DEAD:
+		_rpc_set_shred.rpc(clampf(pct, 0.0, 0.75), clampf(duration_s, 0.5, 20.0))
+
+
+@rpc("authority", "call_local", "reliable")
+func _rpc_set_shred(pct: float, duration_s: float) -> void:
+	_shred_mult = maxf(_shred_mult, pct)
+	_shred_left = maxf(_shred_left, duration_s)
+
+
+func get_armor_shred() -> float:
+	return _shred_mult if _shred_left > 0.0 else 0.0
 
 
 func _perish(gore: bool, impulse: Vector3 = Vector3.ZERO) -> void:

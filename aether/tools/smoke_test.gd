@@ -861,6 +861,7 @@ func _check_anim_spine() -> void:
 	var base_before: String = animator.get_base_clip()
 	_want(base_before == "flight_boost_hero" or base_before == "flight_boost", "base clip before fire is '%s'" % base_before)
 	combat.set("_fire_cd", 0.0)
+	combat.set("_repulsor_state", HeroCombat.REPULSOR_READY)
 	combat.fire_repulsor()
 	for i: int in 2:
 		await get_tree().physics_frame
@@ -1689,34 +1690,56 @@ func _check_slapstick() -> void:
 func _check_petrel_kit() -> void:
 	var hero: PetrelHero = await _use_hero(0)
 	var combat: HeroCombat = hero.get_combat()
+	var anim: HeroRigAnimator = hero.get_animator()
 	_want(combat.uses_simplified_contract(), "Petrel is not on the unified LMB/RMB/Q/E/X contract")
+	# No jetpack anywhere; thruster cones on boots, palms, and small back ports + guard shield.
+	_want(not anim.has_jetpack_attachment(), "Petrel still has a jetpack attachment")
+	var thr: Dictionary = anim.get_thruster_nodes()
+	_want(int(thr.get("boots", 0)) == 2 and int(thr.get("palms", 0)) == 2 and int(thr.get("back_ports", 0)) == 2 and bool(thr.get("guard_shield", false)),
+		"Petrel thruster/guard nodes incomplete: %s" % str(thr))
 	# No 1/2/3 weapon slots, Z stance, R refresh, or legacy ability_q/ability_e actions.
 	for dead_action: String in REMOVED_LEGACY_ACTIONS:
 		_want(not InputMap.has_action(dead_action), "legacy action %s still declared" % dead_action)
 	_want(InputMap.has_action("special_q") and InputMap.has_action("special_e"), "special_q / special_e missing")
-	# Primary (LMB): repulsor bolts.
-	var foe: EnemyBase = _dummy(DECK + Vector3(0, 0, -14))
+	# Primary (LMB): continuous heavy palm Repulsor blast followed by recharge lockout.
+	combat.set("_repulsor_state", HeroCombat.REPULSOR_READY)
+	combat.set("_repulsor_channel_left", 0.0)
+	combat.set("_repulsor_recharge_left", 0.0)
+	combat.energy = 100.0
+	var foe: EnemyBase = _dummy(DECK + Vector3(0, 0, -14), 400.0)
 	await _aim(hero, Fx.center(foe))
 	var before: float = foe.get_hp()
 	Input.action_press("fire_repulsor")
-	await _until(func() -> bool: return foe.get_hp() < before, 2.0)
+	await _until(func() -> bool: return foe.get_hp() < before and combat.is_repulsor_channelling(), 1.5)
 	Input.action_release("fire_repulsor")
 	_want(foe.get_hp() < before, "Primary (LMB) did no repulsor damage")
+	await _until(func() -> bool: return combat.is_repulsor_recharging(), 1.8)
+	_want(combat.is_repulsor_recharging(), "Primary (LMB) did not enter recharge lockout after blast")
+	# Attempting to fire during recharge lockout must be rejected.
+	combat.fire_repulsor()
+	_want(combat.is_repulsor_recharging() and not combat.is_repulsor_channelling(), "Repulsor fired during recharge lockout")
 	# Heavy / contextual (RMB): missile salvo on a lone distant foe.
 	await _wait(0.15)
 	before = foe.get_hp()
 	await _tap("fire_missiles")
 	_want(await _until(func() -> bool: return foe.get_hp() < before, 2.5), "Heavy (RMB) missiles did no damage")
-	# Q (special_q): countermeasure flare parry dome.
+	# Q (special_q): Repulsor Guard brace clip, shield absorb, and cooldown.
 	combat.cooldowns["q"] = 0.0
 	combat.energy = 100.0
+	combat.shield = 0.0
 	await _tap("special_q")
-	_want(combat.get_cooldown("q") > 0.0, "Q (special_q) did not trigger Petrel flare parry")
-	# E (special_e): dive / ground slam shockwave.
+	await get_tree().physics_frame
+	_want(combat.get_cooldown("q") > 0.0 and combat.is_guarding() and combat.shield >= 50.0,
+		"Q (special_q) did not trigger Petrel Repulsor Guard (cd=%.2f guard=%s shield=%.1f)" % [combat.get_cooldown("q"), str(combat.is_guarding()), combat.shield])
+	_want(anim.get_upper_clip() == "repulsor_guard", "Repulsor Guard upper clip is '%s'" % anim.get_upper_clip())
+	# E (special_e): Thruster Dash burst movement + cooldown.
 	combat.cooldowns["e"] = 0.0
-	combat.set("_slam_cd", 0.0)
+	combat.energy = 100.0
+	var dash_from: Vector3 = hero.global_position
 	await _tap("special_e")
-	_want(combat.get_cooldown("e") > 0.0, "E (special_e) did not trigger Petrel slam")
+	await _until(func() -> bool: return not combat.is_dashing(), 1.2)
+	_want(combat.get_cooldown("e") > 0.0 and hero.global_position.distance_to(dash_from) > 4.0,
+		"E (special_e) did not execute Petrel Thruster Dash (cd=%.2f dist=%.1f)" % [combat.get_cooldown("e"), hero.global_position.distance_to(dash_from)])
 	# Heavy / contextual (RMB) on a close crowd casts the Gravity Well AOE.
 	await _clear_foes()
 	hero.recall_to(DECK + Vector3(0, 0.2, 0))
@@ -1761,12 +1784,19 @@ func _check_petrel_kit() -> void:
 	hero.recall_to(DECK + Vector3.UP * 0.2)
 	hero.repair_full()
 	await _wait(0.2)
-	# X tap fires the Unibeam and toggles readiness; holding X never calls the old assemble.
+	# X tap fires the Unibeam (charge-up -> heavy shred beam) and toggles readiness; Engine.time_scale stays 1.0.
+	var beam_target: EnemyBase = _dummy(DECK + Vector3(0, 0, -18), 1600.0)
+	await _aim(hero, Fx.center(beam_target))
 	var assembled: int = _count("assemble")
 	_want(combat.is_ultimate_ready(), "ultimate not ready at full energy")
+	var target_hp_before: float = beam_target.get_hp()
 	await _tap("ultimate_x")
 	_want(combat.is_channelling(), "X tap did not fire the Unibeam")
 	_want(not combat.is_ultimate_ready(), "ultimate still ready while channelling")
+	await _until(func() -> bool: return beam_target.get_hp() < target_hp_before - 60.0 and beam_target.get_armor_shred() > 0.0, 1.8)
+	_want(beam_target.get_hp() < target_hp_before - 60.0 and beam_target.get_armor_shred() > 0.0,
+		"Unibeam did not deal heavy shred damage (hp %.0f->%.0f shred=%.2f)" % [target_hp_before, beam_target.get_hp(), beam_target.get_armor_shred()])
+	_want(is_equal_approx(Engine.time_scale, 1.0), "Unibeam mutated Engine.time_scale to %.2f" % Engine.time_scale)
 	await _tap("ultimate_x")
 	_want(not combat.is_channelling(), "second X tap did not stop the beam")
 	combat.set("_ult_cd", 0.0)
@@ -1778,7 +1808,8 @@ func _check_petrel_kit() -> void:
 	_want(combat.is_channelling(), "holding X did not fire the Unibeam")
 	_want(_count("assemble") == assembled, "holding X still called the old assemble")
 	await _tap("ultimate_x")
-	_verdict("14", "Petrel: unified LMB/RMB/Q/E/X, gravity well, stall recovery, finisher, unibeam")
+	await _clear_foes()
+	_verdict("14", "Petrel: no jetpack, palm/boot/back thrusters, continuous repulsor+recharge, Q Guard, E Dash, Unibeam shred")
 
 
 func _check_tempest_kit() -> void:

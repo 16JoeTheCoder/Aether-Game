@@ -21,6 +21,7 @@ var wobble: float = 0.0
 var _splat_left: float = 0.0
 var _fov: float = 75.0
 var _fov_goal: float = 75.0
+var _fov_kick: float = 0.0
 var _bank_goal: float = 0.0
 var _shoulder: Vector3 = Vector3(0.85, 1.75, 0)
 var _lag_offset: Vector3 = Vector3.ZERO
@@ -86,6 +87,11 @@ func splat(seconds: float) -> void:
 	add_shake(0.5)
 
 
+## Local-only FOV punch (e.g. Unibeam surge / Thruster Dash); never touches Engine.time_scale.
+func set_fov_kick(extra_fov: float) -> void:
+	_fov_kick = clampf(extra_fov, -12.0, 16.0)
+
+
 func get_yaw() -> float:
 	return _yaw
 
@@ -129,7 +135,7 @@ func follow(state: int, bank: float, delta: float, hero_velocity: Vector3 = Vect
 	var ease_in: float = 1.0 - exp(-4.2 * delta)
 	var target_len: float = GameConfig.num("hero_iron_man.camera." + length_key, 4.2) + speed_t * 0.85 + extra_length
 	_length = lerpf(_length, target_len, ease_in)
-	_fov_goal = lerpf(base_fov, boost_fov, speed_t)
+	_fov_goal = lerpf(base_fov, boost_fov, speed_t) + _fov_kick
 	_splat_left = maxf(0.0, _splat_left - delta)
 	if _splat_left > 0.0:
 		_length = lerpf(_length, target_len + 2.2, ease_in * 1.6)

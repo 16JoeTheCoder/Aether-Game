@@ -58,8 +58,9 @@ func _ready() -> void:
 		var st: AudioStream = AssetResolver.load_audio(sfx_key)
 		if st != null:
 			_kept.append(st)
-	# Warm up unified feel spec, hero card metadata, and active-boss beacon shader.
+	# Warm up unified feel spec, grit tunables, hero card metadata, Petrel FX meshes, and active-boss beacon shader.
 	HitFeel.tier_for("repulsor", 20.0)
+	GritConfig.reload_data()
 	if ResourceLoader.exists("res://assets/shaders/ping_beam.gdshader"):
 		var bmat: ShaderMaterial = ShaderMaterial.new()
 		bmat.shader = load("res://assets/shaders/ping_beam.gdshader") as Shader
@@ -67,6 +68,13 @@ func _ready() -> void:
 		var bmesh: MeshInstance3D = Fx.mesh(Fx.tube(0.2, 1.0), bmat)
 		bmesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(bmesh)
+	# Pre-warm Petrel layered Unibeam / Repulsor Guard / thruster cone materials to keep combat frame times < 80 ms.
+	var unibeam_warm: MeshInstance3D = Fx.mesh(Fx.tube(0.26, 1.0), Fx.glow(Color(1.0, 0.96, 0.84), 8.0, 0.92))
+	unibeam_warm.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(unibeam_warm)
+	var guard_warm: MeshInstance3D = Fx.mesh(Fx.ring(0.76, 0.045), Fx.glow(Color(0.36, 0.82, 1.0), 4.0, 0.82))
+	guard_warm.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(guard_warm)
 	if ResourceLoader.exists("res://scripts/ui/icon_kit.gd"):
 		var ik: Script = load("res://scripts/ui/icon_kit.gd") as Script
 		if ik != null:

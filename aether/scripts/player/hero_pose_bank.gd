@@ -305,6 +305,14 @@ static func author_clips(player: AnimationPlayer, skeleton: Skeleton3D, hero_id:
 		[0.72, Vector3(0, 0.0, 0), {"pelvis": Vector3(0, 0, 0), "spine_01": Vector3(0, 0, 0), "spine_02": Vector3(0, 0, 0), "Head": Vector3(0, 0, 0), "thigh_l": Vector3(0, 0, 0), "calf_l": Vector3(0, 0, 0), "thigh_r": Vector3(0, 0, 0), "calf_r": Vector3(0, 0, 0), "upperarm_r": Vector3(0, 0, 0), "lowerarm_r": Vector3(0, 0, 0), "upperarm_l": Vector3(0, 0, 0), "lowerarm_l": Vector3(0, 0, 0)}],
 	]))
 
+	# --- Grit Pass Stage 4: Petrel Repulsor Guard / brace (staggered defensive brace stance behind front energy shield) ---
+	_register(lib, "repulsor_guard", _build_clip(skeleton, prefix, 0.90, Animation.LOOP_NONE, [
+		[0.0, Vector3(0, -0.10, 0), {"pelvis": Vector3(12, 14, 0), "spine_01": Vector3(8, 8, -3), "spine_02": Vector3(8, 8, -3), "Head": Vector3(-8, -16, 0), "thigh_l": Vector3(-28, 6, 8), "calf_l": Vector3(44, 0, 0), "thigh_r": Vector3(16, -6, -10), "calf_r": Vector3(24, 0, 0), "upperarm_l": Vector3(0, 56, -32), "lowerarm_l": Vector3(0, 66, 0), "upperarm_r": Vector3(0, -56, 32), "lowerarm_r": Vector3(0, -66, 0)}],
+		[0.18, Vector3(0, -0.14, 0), {"pelvis": Vector3(16, 18, 0), "spine_01": Vector3(10, 10, -4), "spine_02": Vector3(10, 10, -4), "Head": Vector3(-10, -20, 0), "thigh_l": Vector3(-34, 8, 10), "calf_l": Vector3(52, 0, 0), "thigh_r": Vector3(20, -8, -12), "calf_r": Vector3(30, 0, 0), "upperarm_l": Vector3(0, 64, -36), "lowerarm_l": Vector3(0, 74, 0), "upperarm_r": Vector3(0, -64, 36), "lowerarm_r": Vector3(0, -74, 0)}],
+		[0.72, Vector3(0, -0.14, 0), {"pelvis": Vector3(16, 18, 0), "spine_01": Vector3(10, 10, -4), "spine_02": Vector3(10, 10, -4), "Head": Vector3(-10, -20, 0), "thigh_l": Vector3(-34, 8, 10), "calf_l": Vector3(52, 0, 0), "thigh_r": Vector3(20, -8, -12), "calf_r": Vector3(30, 0, 0), "upperarm_l": Vector3(0, 64, -36), "lowerarm_l": Vector3(0, 74, 0), "upperarm_r": Vector3(0, -64, 36), "lowerarm_r": Vector3(0, -74, 0)}],
+		[0.90, Vector3(0, 0.0, 0), {"pelvis": Vector3(6, -8, 0), "spine_01": Vector3(4, -4, 0), "spine_02": Vector3(6, -8, 0), "Head": Vector3(0, 8, 0), "upperarm_l": Vector3(0, 20, -28), "lowerarm_l": Vector3(0, 16, 0), "upperarm_r": Vector3(0, -20, 28), "lowerarm_r": Vector3(0, -16, 0)}],
+	]))
+
 	# --- Feel Pass: Tempest upright commanding storm-god flight (distinct from Iron Man) ---
 	_register(lib, "tempest_hover", _build_clip(skeleton, prefix, 1.8, Animation.LOOP_LINEAR, [
 		[0.0, Vector3(0, 0.0, 0), {"pelvis": Vector3(-6, -8, 0), "spine_01": Vector3(-4, 4, 0), "spine_02": Vector3(-6, 6, 0), "Head": Vector3(8, 0, 0), "upperarm_r": Vector3(-78, 0, 14), "lowerarm_r": Vector3(-22, 0, 0), "upperarm_l": Vector3(14, 0, -28), "lowerarm_l": Vector3(-28, 0, 0), "thigh_l": Vector3(-22, 0, 8), "calf_l": Vector3(38, 0, 0), "thigh_r": Vector3(8, 0, -6), "calf_r": Vector3(14, 0, 0)}],

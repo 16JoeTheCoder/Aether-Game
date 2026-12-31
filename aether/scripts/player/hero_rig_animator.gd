@@ -16,7 +16,7 @@ const LOOPING: Array[String] = [
 ]
 ## Clips that route to the upper-body blend layer so legs stay in flight/run/swing posture.
 const UPPER_ATTACK_CLIPS: Array[String] = [
-	"repulsor_aim_r", "repulsor_dual_fire", "keelbeam_brace", "two_palm_blast", "overhead_raise",
+	"repulsor_aim_r", "repulsor_dual_fire", "repulsor_guard", "keelbeam_brace", "two_palm_blast", "overhead_raise",
 	"swing_a", "swing_b", "swing_heavy", "tempest_drive_a", "tempest_drive_b", "tempest_drive_heavy",
 	"hex_staff_a", "hex_staff_b", "hex_staff_heavy", "card_flick_a", "card_flick_b", "ring_cage",
 	"hammer_throw", "call_storm", "call_strike", "call_bolt", "block", "catch_ally", "rope_pull", "wing_attack",
@@ -51,6 +51,14 @@ var _materials: Array[ShaderMaterial] = []
 var _trails: Array[Trail3D] = []
 var _visor_trail: Trail3D
 var _sparks: GPUParticles3D
+var _boot_flames: Array[Node3D] = []
+var _palm_flames: Array[Node3D] = []
+var _back_port_flames: Array[Node3D] = []
+var _palm_glows: Array[MeshInstance3D] = []
+var _guard_shield: Node3D
+var _dash_fx_active: bool = false
+var _repulsor_fx_hand: int = 0
+var _repulsor_fx_state: String = "off"
 var _tier: int = GameTypes.OriginTier.MK1_SCRAP
 # This life's wear and glow, under the floor the suit's doneness sets (HeroPlates).
 var _wear_damage: float = 0.0
@@ -163,15 +171,15 @@ func _ready() -> void:
 func _wear_alt_gear() -> void:
 	var alt: String = "generated.hero_alt_gear."
 	match String(_kit.hero_id):
-		"PETREL":
+		"PETREL", "IRON_MAN":
+			# Iron Man powered suit: NO jetpack anywhere; sleek forearm bracer only.
 			HeroGear.wear(self, alt + "petrel_alt_bracer", "lowerarm_r", Vector3(-0.06, 0.18, 0.0), Vector3.ZERO, "bracer", false)
 		"STORM_BREAKER":
 			HeroGear.wear(self, alt + "tempest_alt_axe_head", "hand_r", Vector3(0.0, 0.08, -0.02), Vector3.ZERO, "alt_weapon", false)
 		"WEB_SLINGER":
 			HeroGear.wear(self, alt + "skein_alt_web_shooter", "lowerarm_r", Vector3(-0.06, 0.18, 0.0), Vector3.ZERO, "web_shooter", false)
-	if not ["PETREL", "STORM_BREAKER", "WEB_SLINGER", "RINGWRIGHT", "ROOTCALLER", "HEXHAND"].has(String(_kit.hero_id)):
+	if not ["STORM_BREAKER", "WEB_SLINGER", "RINGWRIGHT", "ROOTCALLER", "HEXHAND"].has(String(_kit.hero_id)):
 		return
-	HeroGear.wear(self, alt + "hero_alt_jetpack", "spine_03", Vector3(0.0, 0.10, -0.20), Vector3.ZERO, "jetpack_alt", false)
 	HeroGear.wear(self, alt + "hero_alt_battle_skirt", "pelvis", Vector3.ZERO, Vector3.ZERO, "skirt_alt", false)
 
 
@@ -376,6 +384,35 @@ func _build_mortal_body() -> void:
 	_mortal_player = CreatureAnims.attach(_mortal_body, "pilot", ["Idle", "Sprint", "Jump", "Hit_Knockback"])
 
 
+func _is_petrel_suit() -> bool:
+	return _kit != null and (_kit.hero_id == &"PETREL" or _kit.hero_id == &"IRON_MAN")
+
+
+func _make_thruster_cone(node_name: String, inner_col: Color, outer_col: Color, radius: float, length: float) -> Node3D:
+	var holder: Node3D = Node3D.new()
+	holder.name = node_name
+	var outer_mesh: CylinderMesh = CylinderMesh.new()
+	outer_mesh.top_radius = radius
+	outer_mesh.bottom_radius = 0.008
+	outer_mesh.height = length
+	outer_mesh.radial_segments = 10
+	var outer: MeshInstance3D = Fx.mesh(outer_mesh, Fx.glow(outer_col, 3.2, 0.68))
+	outer.position.y = -length * 0.5
+	outer.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	holder.add_child(outer)
+	var inner_mesh: CylinderMesh = CylinderMesh.new()
+	inner_mesh.top_radius = radius * 0.52
+	inner_mesh.bottom_radius = 0.004
+	inner_mesh.height = length * 0.68
+	inner_mesh.radial_segments = 8
+	var inner: MeshInstance3D = Fx.mesh(inner_mesh, Fx.glow(inner_col, 5.2, 0.9))
+	inner.position.y = -length * 0.34
+	inner.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	holder.add_child(inner)
+	holder.visible = false
+	return holder
+
+
 func _build_effects() -> void:
 	for key: String in ["boot_l", "boot_r"]:
 		var trail: Trail3D = Fx.trail(Color(_kit.emissive_color, 0.75), 0.16, 0.45)
@@ -389,6 +426,84 @@ func _build_effects() -> void:
 	_sparks.one_shot = false
 	_sparks.explosiveness = 0.3
 	get_socket("chest_core").add_child(_sparks)
+	if _is_petrel_suit():
+		# Boot main lift thrusters
+		for key: String in ["boot_l", "boot_r"]:
+			var boot_cone: Node3D = _make_thruster_cone("Thruster_" + key, Color(0.85, 0.96, 1.0), Color(0.32, 0.74, 1.0), 0.085, 0.78)
+			boot_cone.position = Vector3(0.0, -0.06, 0.0)
+			get_socket(key).add_child(boot_cone)
+			_boot_flames.append(boot_cone)
+		# Palm repulsor stabilizer jets + muzzle charge bloom
+		for key: String in ["palm_l", "palm_r"]:
+			var palm_cone: Node3D = _make_thruster_cone("Thruster_" + key, Color(0.95, 0.98, 1.0), Color(0.38, 0.82, 1.0), 0.048, 0.42)
+			palm_cone.position = Vector3(0.0, -0.03, 0.0)
+			get_socket(key).add_child(palm_cone)
+			_palm_flames.append(palm_cone)
+			var muzzle: MeshInstance3D = Fx.mesh(Fx.ball(0.095), Fx.glow(Color(0.85, 0.95, 1.0), 5.0, 0.85))
+			muzzle.name = "RepulsorMuzzle_" + key
+			muzzle.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			muzzle.visible = false
+			get_socket(key).add_child(muzzle)
+			_palm_glows.append(muzzle)
+		# Two compact blue/red thruster cones from suit back ports (no backpack mesh!)
+		var back_sock: Node3D = get_socket("back_flaps")
+		for side: float in [-1.0, 1.0]:
+			var port_cone: Node3D = _make_thruster_cone("BackPortThruster_%s" % ("L" if side < 0.0 else "R"), Color(0.45, 0.84, 1.0), Color(0.95, 0.34, 0.16), 0.055, 0.56)
+			port_cone.position = Vector3(side * 0.14, 0.08, -0.15)
+			port_cone.rotation_degrees = Vector3(-62.0, 0.0, side * -12.0)
+			back_sock.add_child(port_cone)
+			_back_port_flames.append(port_cone)
+		# Compact upright Repulsor Guard energy shield positioned in front of the braced chest/forearms
+		_guard_shield = Node3D.new()
+		_guard_shield.name = "RepulsorGuardShield"
+		var arc_outer: MeshInstance3D = Fx.mesh(Fx.ring(0.78, 0.045), Fx.glow(Color(0.36, 0.82, 1.0), 4.0, 0.82))
+		arc_outer.rotation_degrees.x = 90.0
+		arc_outer.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		_guard_shield.add_child(arc_outer)
+		var arc_inner: MeshInstance3D = Fx.mesh(Fx.ring(0.46, 0.03), Fx.glow(Color(1.0, 0.72, 0.34), 3.6, 0.72))
+		arc_inner.rotation_degrees.x = 90.0
+		arc_inner.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		_guard_shield.add_child(arc_inner)
+		var disk_mesh: CylinderMesh = CylinderMesh.new()
+		disk_mesh.top_radius = 0.76
+		disk_mesh.bottom_radius = 0.76
+		disk_mesh.height = 0.03
+		disk_mesh.radial_segments = 24
+		var disk: MeshInstance3D = Fx.mesh(disk_mesh, Fx.glow(Color(0.28, 0.72, 0.96), 2.2, 0.28))
+		disk.rotation_degrees.x = 90.0
+		disk.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		_guard_shield.add_child(disk)
+		_guard_shield.position = Vector3(0.0, 0.25, 0.72)
+		_guard_shield.rotation_degrees = Vector3(-8.0, 0.0, 0.0)
+		_guard_shield.visible = false
+		_pivot.add_child(_guard_shield)
+
+
+func has_jetpack_attachment() -> bool:
+	return find_child("jetpack_alt", true, false) != null
+
+
+func get_thruster_nodes() -> Dictionary:
+	return {
+		"boots": _boot_flames.size(),
+		"palms": _palm_flames.size(),
+		"back_ports": _back_port_flames.size(),
+		"guard_shield": _guard_shield != null,
+	}
+
+
+func set_guard_shield(active: bool) -> void:
+	if _guard_shield != null:
+		_guard_shield.visible = active
+
+
+func set_repulsor_muzzle(hand: int, state: String) -> void:
+	_repulsor_fx_hand = hand
+	_repulsor_fx_state = state
+
+
+func set_dash_thrusters(active: bool) -> void:
+	_dash_fx_active = active
 
 
 func get_socket(key: String) -> Node3D:
@@ -727,7 +842,9 @@ func update_pose(state: int, velocity: Vector3, yaw: float, on_floor: bool, max_
 			_modifier.aim_hand = _aim_hand
 
 	for trail: Trail3D in _trails:
-		trail.emitting = flying and speed > 8.0 and _has_jets()
+		trail.emitting = (flying and speed > 8.0 and _has_jets()) or _dash_fx_active
+	if _is_petrel_suit():
+		_update_petrel_thrusters(state, flying, speed)
 
 	var ground_speed: float = Vector2(velocity.x, velocity.z).length()
 	_moving = ground_speed > 1.5
@@ -810,6 +927,39 @@ func _play_mortal(velocity: Vector3, on_floor: bool) -> void:
 	var clip: String = "Jump" if not on_floor else ("Sprint" if Vector2(velocity.x, velocity.z).length() > 1.0 else "Idle")
 	if _mortal_player.has_animation(clip) and _mortal_player.current_animation != clip:
 		_mortal_player.play(clip)
+
+
+func _update_petrel_thrusters(state: int, flying: bool, speed: float) -> void:
+	var flicker: float = 0.88 + 0.24 * sin(Time.get_ticks_msec() * 0.06)
+	var boost: bool = state == GameTypes.MovementState.FLIGHT_BOOST or _dash_fx_active
+	var cruise: bool = state == GameTypes.MovementState.FLIGHT_CRUISE
+	var boots_on: bool = (flying or _dash_fx_active) and not _mortal_body.visible
+	var boot_scale: float = (1.65 if boost else (1.15 if cruise else 0.72)) * flicker
+	for cone: Node3D in _boot_flames:
+		cone.visible = boots_on
+		if boots_on:
+			cone.scale = Vector3(1.0 + (0.2 if boost else 0.0), boot_scale, 1.0 + (0.2 if boost else 0.0))
+	var palms_on: bool = (flying or _dash_fx_active) and not _mortal_body.visible and _repulsor_fx_state != "blast"
+	var palm_scale: float = (1.25 if boost else (0.95 if cruise else 0.65)) * flicker
+	for i: int in _palm_flames.size():
+		var cone: Node3D = _palm_flames[i]
+		cone.visible = palms_on
+		if palms_on:
+			cone.scale = Vector3(1.0, palm_scale, 1.0)
+	var back_on: bool = (boost or (cruise and speed > 10.0)) and not _mortal_body.visible
+	var back_scale: float = (1.45 if boost else 0.85) * flicker
+	for cone: Node3D in _back_port_flames:
+		cone.visible = back_on
+		if back_on:
+			cone.scale = Vector3(1.0, back_scale, 1.0)
+	for i: int in _palm_glows.size():
+		var active_hand: bool = (i == 0 and _repulsor_fx_hand < 0) or (i == 1 and _repulsor_fx_hand > 0) or _repulsor_fx_hand == 0
+		var show_muzzle: bool = _repulsor_fx_state == "blast" and active_hand and not _mortal_body.visible
+		_palm_glows[i].visible = show_muzzle
+		if show_muzzle:
+			_palm_glows[i].scale = Vector3.ONE * (1.25 * flicker)
+	if _guard_shield != null and _guard_shield.visible:
+		_guard_shield.scale = Vector3.ONE * (0.96 + 0.06 * sin(Time.get_ticks_msec() * 0.025))
 
 
 func _set_base_clip(clip: String) -> void:

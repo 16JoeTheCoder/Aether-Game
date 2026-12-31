@@ -488,6 +488,17 @@ func is_hit_immune() -> bool:
 	return Time.get_ticks_msec() < _hit_immunity_until_ms
 
 
+func is_invulnerable() -> bool:
+	return Time.get_ticks_msec() < _invulnerable_until_ms
+
+
+func grant_iframes(seconds: float) -> void:
+	if seconds <= 0.0:
+		return
+	var until: int = Time.get_ticks_msec() + int(seconds * 1000.0)
+	_invulnerable_until_ms = maxi(_invulnerable_until_ms, until)
+
+
 func _tick_flight_dust(delta: float) -> void:
 	_flight_dust_cd = maxf(0.0, _flight_dust_cd - delta)
 	if not is_flying() or velocity.length() < 12.0 or _flight_dust_cd > 0.0:
@@ -652,6 +663,10 @@ func _speed(base: float) -> float:
 func _move(delta: float, can_act: bool) -> void:
 	if _combat.is_slamming():
 		move_and_slide()
+		return
+	if _combat.is_dashing():
+		move_and_slide()
+		_enforce_ground_floor()
 		return
 	var stick: Vector2 = Input.get_vector("move_left", "move_right", "move_forward", "move_back") if can_act else Vector2.ZERO
 	var lift: float = Input.get_axis("descend_crouch", "jump_ascend") if can_act else 0.0

@@ -214,6 +214,15 @@ func _run() -> void:
 	_check(bool(sandbox.call("is_god_mode")) and is_equal_approx(float(sandbox.call("get_difficulty_mult")), 1.5) and not bool(sandbox.call("is_damage_numbers")),
 		"9 extras (god mode, difficulty, damage numbers, sky cycle) work")
 
+	# 10. Stage 4 Petrel suit checks (no jetpack, palm/boot/back-port thrusters + guard shield)
+	sandbox.call("switch_hero", 0)
+	await _frames(6)
+	var petrel: PetrelHero = _hero(net)
+	var p_anim: HeroRigAnimator = petrel.get_animator() if petrel != null else null
+	var p_thr: Dictionary = p_anim.get_thruster_nodes() if p_anim != null else {}
+	_check(p_anim != null and not p_anim.has_jetpack_attachment() and int(p_thr.get("boots", 0)) == 2 and int(p_thr.get("palms", 0)) == 2 and int(p_thr.get("back_ports", 0)) == 2,
+		"10 Petrel has no jetpack and has boot/palm/back-port thrusters", "thr=%s" % str(p_thr))
+
 	_summary()
 	get_tree().quit(0 if _failed == 0 else 1)
 

@@ -75,6 +75,8 @@ var _light: OmniLight3D
 var _flash: float = 0.0
 var _stagger: float = 0.0
 var _kneel_left: float = 0.0
+var _shred_mult: float = 0.0
+var _shred_left: float = 0.0
 var _home_lair: Vector3 = Vector3.INF
 var _marching_to_settlement: bool = false
 var _retreating_to_lair: bool = false
@@ -104,6 +106,7 @@ func setup(ascended: bool = false, _world: WorldGenerator = null) -> void:
 func _ready() -> void:
 	add_to_group("boss")
 	add_to_group("damageable")
+	add_to_group("late_sync")
 	collision_layer = 8
 	collision_mask = 1
 	floor_max_angle = deg_to_rad(70.0)
@@ -984,11 +987,15 @@ func apply_damage(payload: Dictionary) -> void:
 	var amount: float = float(payload.get("amount", 0.0))
 	if amount <= 0.0 or int(payload.get("source_peer_id", 0)) == 0:
 		return
+	var source_tag: String = str(payload.get("source_tag", ""))
+	if _shred_left > 0.0 and _shred_mult > 0.0:
+		amount *= (1.0 + _shred_mult)
 	var at: Vector3 = payload.get("hit_position", global_position)
 	var plate: int = _plate_near(at)
 	if plate >= 0:
-		_plate_hp[plate] -= amount
-		_feel_march_damage(amount)
+		var plate_dmg: float = amount * (1.45 if source_tag == "keel_beam" else 1.0)
+		_plate_hp[plate] -= plate_dmg
+		_feel_march_damage(plate_dmg)
 		if _plate_hp[plate] <= 0.0:
 			_rpc_break_plate.rpc(plate)
 	else:
@@ -999,8 +1006,7 @@ func apply_damage(payload: Dictionary) -> void:
 			amount *= GameConfig.num("combat_pass9.stagger_kneel_damage_mult", 1.6)
 		_hp = maxf(0.0, _hp - amount)
 		_feel_march_damage(amount)
-		var stag_tag: String = str(payload.get("source_tag", ""))
-		var stag_mult: float = 0.45 if stag_tag in ["storm_hammer", "hammer_recall", "impact_web", "taser_web", "web_ball", "zip_kick", "double_tether", "melee_anchor_strike", "ring_saw"] else 0.22
+		var stag_mult: float = 0.45 if source_tag in ["storm_hammer", "hammer_recall", "impact_web", "taser_web", "web_ball", "zip_kick", "double_tether", "melee_anchor_strike", "ring_saw", "keel_beam"] else 0.22
 		add_stagger(amount * stag_mult)
 	_rpc_vitals.rpc(_hp, _plate_hp)
 	if _hp <= 0.0:
@@ -1013,6 +1019,49 @@ func apply_damage(payload: Dictionary) -> void:
 
 func apply_knockback(_impulse: Vector3) -> void:
 	pass
+
+
+## Host-authoritative armor shred (Unibeam); synced to late joiners and persisted in saves.
+func apply_armor_shred(pct: float, duration_s: float) -> void:
+	if pct <= 0.0 or duration_s <= 0.0 or not is_inside_tree():
+		return
+	if NetProtocol.is_server_authority():
+		_rpc_set_shred.rpc(clampf(pct, 0.0, 0.75), clampf(duration_s, 0.5, 20.0))
+	else:
+		_rpc_request_shred.rpc_id(1, pct, duration_s)
+
+
+@rpc("any_peer", "call_local", "reliable")
+func _rpc_request_shred(pct: float, duration_s: float) -> void:
+	if NetProtocol.is_server_authority():
+		_rpc_set_shred.rpc(clampf(pct, 0.0, 0.75), clampf(duration_s, 0.5, 20.0))
+
+
+@rpc("authority", "call_local", "reliable")
+func _rpc_set_shred(pct: float, duration_s: float) -> void:
+	_shred_mult = maxf(_shred_mult, pct)
+	_shred_left = maxf(_shred_left, duration_s)
+
+
+func get_armor_shred() -> float:
+	return _shred_mult if _shred_left > 0.0 else 0.0
+
+
+func sync_peer(peer_id: int) -> void:
+	if NetProtocol.is_server_authority() and _shred_left > 0.0:
+		_rpc_set_shred.rpc_id(peer_id, _shred_mult, _shred_left)
+
+
+func get_save() -> Dictionary:
+	if _shred_left <= 0.0:
+		return {}
+	return {"shred_mult": _shred_mult, "shred_left": _shred_left}
+
+
+func load_save(data: Dictionary) -> void:
+	if data.has("shred_mult") and data.has("shred_left"):
+		_shred_mult = clampf(float(data["shred_mult"]), 0.0, 0.75)
+		_shred_left = clampf(float(data["shred_left"]), 0.0, 20.0)
 
 
 func _plate_near(at: Vector3) -> int:
@@ -1137,6 +1186,10 @@ func _physics_process(delta: float) -> void:
 		return
 	_clock += delta
 	_busy = maxf(0.0, _busy - delta)
+	if _shred_left > 0.0:
+		_shred_left = maxf(0.0, _shred_left - delta)
+		if _shred_left <= 0.0:
+			_shred_mult = 0.0
 	if _kneel_left > 0.0:
 		_kneel_left = maxf(0.0, _kneel_left - delta)
 		_busy = maxf(_busy, 0.05)
