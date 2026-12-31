@@ -22,9 +22,9 @@ func _suit_hp() -> float:
 	return GameConfig.num("hero_hexhand.max_hp", 185.0)
 
 
-## Signature move (Addendum 1B): Alt / air-brake performs acrobatic Arcane Staff Vault on ground or in air.
+## Signature move: Alt / air-brake performs acrobatic Arcane Staff Vault on ground or in air (also on E).
 func _update_state(delta: float, can_act: bool) -> void:
-	if can_act and Input.is_action_just_pressed("air_brake_roll") and _combat != null and _combat.has_method("ability_q"):
-		_combat.call("ability_q")
+	if can_act and Input.is_action_just_pressed("air_brake_roll") and _combat != null and _combat.has_method("ability_e"):
+		_combat.call("ability_e")
 		return
 	super(delta, can_act)

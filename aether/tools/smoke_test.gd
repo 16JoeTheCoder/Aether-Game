@@ -13,10 +13,10 @@ const SEED: int = 1337
 const PARTS: Array[String] = ["lobby", "world", "fight", "saves", "plane", "ends"]
 const DECK: Vector3 = Vector3(0, 160, 0)
 const KEYS: Dictionary = {
-	"weapon_slot_1": KEY_1, "weapon_slot_2": KEY_2,
+	"special_q": KEY_Q, "special_e": KEY_E,
 	"ultimate_x": KEY_X, "interact_f": KEY_F, "map_toggle": KEY_M,
 }
-const REMOVED_LEGACY_ACTIONS: Array[String] = ["weapon_slot_3", "ability_q", "ability_e", "refresh_r", "stance_z"]
+const REMOVED_LEGACY_ACTIONS: Array[String] = ["weapon_slot_1", "weapon_slot_2", "weapon_slot_3", "ability_q", "ability_e", "refresh_r", "stance_z"]
 
 var _faults: PackedStringArray = PackedStringArray()
 var _failed: int = 0
@@ -461,13 +461,13 @@ func _check_config() -> void:
 	for card: Dictionary in cards:
 		var abilities: Array = card.get("abilities", []) as Array
 		var who: String = str(card.get("hero_id", "?"))
-		_want(abilities.size() == 3, "%s card has %d abilities, expected 3" % [who, abilities.size()])
-		if abilities.size() == 3:
+		_want(abilities.size() == 5, "%s card has %d abilities, expected 5" % [who, abilities.size()])
+		if abilities.size() == 5:
 			var keys: Array[String] = []
 			for ability: Variant in abilities:
 				keys.append(str((ability as Dictionary).get("key", "")))
-			_want(keys[0].contains("1") and keys[1].contains("2") and keys[2].contains("X"), "%s ability keys are %s" % [who, str(keys)])
-	_verdict("01", "Config and catalog", "%d roles, %d files, 3 heroes, %d bosses, %d cards" % [roles.size(), files.size(), Roster.boss_kits().size(), cards.size()])
+			_want(keys == ["LMB", "RMB", "Q", "E", "X"], "%s ability keys are %s" % [who, str(keys)])
+	_verdict("01", "Config and catalog", "%d roles, %d files, 6 heroes, %d bosses, %d cards" % [roles.size(), files.size(), Roster.boss_kits().size(), cards.size()])
 
 
 func _check_keys() -> void:
@@ -490,6 +490,8 @@ func _check_keys() -> void:
 				if owners.has(code) and action != &"build_rotate":
 					_want(false, "%s and %s share a key" % [owners[code], action])
 				owners[code] = action
+	for removed: String in REMOVED_LEGACY_ACTIONS:
+		_want(not InputMap.has_action(removed), "legacy action '%s' still in InputMap" % removed)
 	for removed: String in ["finisher_v", "tractor_grab", "build_mode_toggle", "protocol_orbital_barrage", "call_sky_drop", "recall_beacon"]:
 		_want(not InputMap.has_action(removed), "removed action '%s' still in InputMap" % removed)
 	if InputMap.has_action("descend_crouch"):
@@ -498,7 +500,7 @@ func _check_keys() -> void:
 				var kc: int = (event as InputEventKey).physical_keycode if (event as InputEventKey).physical_keycode != 0 else (event as InputEventKey).keycode
 				_want(kc != KEY_C, "KEY_C still bound to descend_crouch")
 	_want(InputMap.has_action("map_toggle"), "map_toggle missing")
-	_verdict("13", "Shared key contract", "1 2 3 Q E X F R Z M; removed legacy keys; only R shared with build mode")
+	_verdict("13", "Shared key contract", "LMB RMB Q E X F M; removed 1/2/3/R/Z legacy actions")
 
 
 ## Title, menu motion, inked map and recap card.
@@ -1343,14 +1345,18 @@ func _check_pass_10_heroes_4_5_6() -> void:
 	# Hexhand (slot 5)
 	var hex: HexhandHero = await _use_hero(5) as HexhandHero
 	var hex_vy: float = 0.0
+	var hex_q_cd: float = 0.0
 	if _want(hex != null, "Hexhand (slot 5) failed to spawn"):
 		var hc: HexhandCombat = hex.get_combat() as HexhandCombat
 		hc.throw_talisman_card()
 		for i: int in 3:
 			hc.staff_combo()
 		hc.ability_q()
+		hex_q_cd = hc.get_cooldown("q")
+		_want(hex_q_cd > 0.0, "Hexhand Q scatter burst did not trigger cooldown")
+		hc.ability_e()
 		hex_vy = hex.velocity.y
-		_want(hex_vy > 10.0, "Hexhand Q vault velocity.y %.2f <= 10.0" % hex_vy)
+		_want(hex_vy > 10.0, "Hexhand E vault velocity.y %.2f <= 10.0" % hex_vy)
 		hc.place_card_mine()
 
 	await _use_hero(0)
@@ -1665,29 +1671,35 @@ func _check_slapstick() -> void:
 func _check_petrel_kit() -> void:
 	var hero: PetrelHero = await _use_hero(0)
 	var combat: HeroCombat = hero.get_combat()
-	_want(combat.uses_simplified_contract(), "Petrel is not on the simplified contract")
-	# No Z stance, Q/E/R, or 3rd weapon slot on the unified 1/2/X contract.
+	_want(combat.uses_simplified_contract(), "Petrel is not on the unified LMB/RMB/Q/E/X contract")
+	# No 1/2/3 weapon slots, Z stance, R refresh, or legacy ability_q/ability_e actions.
 	for dead_action: String in REMOVED_LEGACY_ACTIONS:
 		_want(not InputMap.has_action(dead_action), "legacy action %s still declared" % dead_action)
-	_want(combat.weapon == 0, "Petrel weapon slot drifted from 0")
-	# Attack 1 (LMB / 1): repulsor bolts.
+	_want(InputMap.has_action("special_q") and InputMap.has_action("special_e"), "special_q / special_e missing")
+	# Primary (LMB): repulsor bolts.
 	var foe: EnemyBase = _dummy(DECK + Vector3(0, 0, -14))
 	await _aim(hero, Fx.center(foe))
 	var before: float = foe.get_hp()
-	await _tap("weapon_slot_1")
-	_want(await _until(func() -> bool: return foe.get_hp() < before, 2.0), "Attack 1 (1) did no repulsor damage")
-	await _wait(0.1)
-	before = foe.get_hp()
 	Input.action_press("fire_repulsor")
 	await _until(func() -> bool: return foe.get_hp() < before, 2.0)
 	Input.action_release("fire_repulsor")
-	_want(foe.get_hp() < before, "Attack 1 (LMB) did no repulsor damage")
-	# Attack 2 (RMB / 2): contextual missile salvo on a lone distant foe.
+	_want(foe.get_hp() < before, "Primary (LMB) did no repulsor damage")
+	# Heavy / contextual (RMB): missile salvo on a lone distant foe.
 	await _wait(0.15)
 	before = foe.get_hp()
-	await _tap("weapon_slot_2")
-	_want(await _until(func() -> bool: return foe.get_hp() < before, 2.5), "Attack 2 (2) missiles did no damage")
-	# Attack 2 on a close crowd casts the Gravity Well AOE.
+	await _tap("fire_missiles")
+	_want(await _until(func() -> bool: return foe.get_hp() < before, 2.5), "Heavy (RMB) missiles did no damage")
+	# Q (special_q): countermeasure flare parry dome.
+	combat.cooldowns["q"] = 0.0
+	combat.energy = 100.0
+	await _tap("special_q")
+	_want(combat.get_cooldown("q") > 0.0, "Q (special_q) did not trigger Petrel flare parry")
+	# E (special_e): dive / ground slam shockwave.
+	combat.cooldowns["e"] = 0.0
+	combat.set("_slam_cd", 0.0)
+	await _tap("special_e")
+	_want(combat.get_cooldown("e") > 0.0, "E (special_e) did not trigger Petrel slam")
+	# Heavy / contextual (RMB) on a close crowd casts the Gravity Well AOE.
 	await _clear_foes()
 	hero.recall_to(DECK + Vector3(0, 0.2, 0))
 	hero.repair_full()
@@ -1700,8 +1712,8 @@ func _check_petrel_kit() -> void:
 	var hp_b: float = crowd[1].get_hp()
 	await _tap("fire_missiles")
 	await _until(func() -> bool: return crowd[0].get_hp() < hp_a or crowd[1].get_hp() < hp_b, 2.5)
-	_want(crowd[0].get_hp() < hp_a or crowd[1].get_hp() < hp_b, "Attack 2 (RMB) gravity well did no AOE damage")
-	# Icing stall recovers through combat.refresh() (jump_ascend dive is covered by SMOKE 03).
+	_want(crowd[0].get_hp() < hp_a or crowd[1].get_hp() < hp_b, "Heavy (RMB) gravity well did no AOE damage")
+	# Icing stall recovers through air_brake_roll (Alt) or break_stall().
 	await _clear_foes()
 	hero.recall_to(DECK + Vector3(0, 30, 10))
 	await _until(func() -> bool: return not hero.is_on_floor(), 1.0)
@@ -1712,9 +1724,9 @@ func _check_petrel_kit() -> void:
 	await _until(func() -> bool: return hero.get_movement_state() == GameTypes.MovementState.ICING_STALL, 0.5)
 	_want(hero.get_movement_state() == GameTypes.MovementState.ICING_STALL, "no stall to recover (state %d, heat %.0f, overdrive %s, hp %.0f)" % [hero.get_movement_state(), hero.get_heat(), combat.is_overdriven(), hero.get_hp()])
 	Input.action_release("jet_boost")
-	combat.cooldowns["r"] = 0.0
-	combat.refresh()
-	_want(hero.get_movement_state() != GameTypes.MovementState.ICING_STALL and hero.get_heat() <= 55.0, "refresh left the suit iced (heat %.0f)" % hero.get_heat())
+	hero.set("_brake_cd", 0.0)
+	await _tap("air_brake_roll")
+	_want(hero.get_movement_state() != GameTypes.MovementState.ICING_STALL and hero.get_heat() <= 55.0, "air_brake_roll left the suit iced (heat %.0f)" % hero.get_heat())
 	# F finishes a foe at 10% HP.
 	hero.recall_to(DECK + Vector3.UP * 0.2)
 	hero.repair_full()
@@ -1731,11 +1743,11 @@ func _check_petrel_kit() -> void:
 	hero.recall_to(DECK + Vector3.UP * 0.2)
 	hero.repair_full()
 	await _wait(0.2)
-	# X tap fires the Keel Unibeam and toggles readiness; holding X never calls the old assemble.
+	# X tap fires the Unibeam and toggles readiness; holding X never calls the old assemble.
 	var assembled: int = _count("assemble")
 	_want(combat.is_ultimate_ready(), "ultimate not ready at full energy")
 	await _tap("ultimate_x")
-	_want(combat.is_channelling(), "X tap did not fire the Keel Unibeam")
+	_want(combat.is_channelling(), "X tap did not fire the Unibeam")
 	_want(not combat.is_ultimate_ready(), "ultimate still ready while channelling")
 	await _tap("ultimate_x")
 	_want(not combat.is_channelling(), "second X tap did not stop the beam")
@@ -1745,10 +1757,10 @@ func _check_petrel_kit() -> void:
 	await get_tree().physics_frame
 	_want(combat.is_ultimate_ready(), "ultimate did not become ready again")
 	await _tap("ultimate_x", 0.9)
-	_want(combat.is_channelling(), "holding X did not fire the Keel Unibeam")
+	_want(combat.is_channelling(), "holding X did not fire the Unibeam")
 	_want(_count("assemble") == assembled, "holding X still called the old assemble")
 	await _tap("ultimate_x")
-	_verdict("14", "Petrel: simplified 1/2/X, gravity well, vent, finisher, unibeam")
+	_verdict("14", "Petrel: unified LMB/RMB/Q/E/X, gravity well, stall recovery, finisher, unibeam")
 
 
 func _check_tempest_kit() -> void:
@@ -1776,7 +1788,7 @@ func _check_tempest_kit() -> void:
 	_want(group[0].get_hp() < hp_a, "Attack 2 (RMB) Ground-Breaker did no damage")
 	_want(group[1].get_hp() < hp_b, "Attack 2 (RMB) Chain Lightning did not arc to the neighbour")
 	await _clear_foes()
-	# Attack 1 (LMB / 1) on a close foe drives forward with tempest_drive_*.
+	# Primary (LMB) on a close foe drives forward with tempest_drive_*.
 	hero.recall_to(DECK + Vector3(0, 0.2, 0))
 	hero.repair_full()
 	await _wait(0.4)
@@ -1784,12 +1796,12 @@ func _check_tempest_kit() -> void:
 	await _aim(hero, Fx.center(close_foe))
 	var animator: TempestAnimator = hero.get_animator() as TempestAnimator
 	var close_hp: float = close_foe.get_hp()
-	await _tap("weapon_slot_1")
+	await _tap("fire_repulsor")
 	var clip: String = animator.get_upper_clip()
-	_want(clip.begins_with("tempest_drive"), "close Attack 1 clip is '%s'" % clip)
-	_want(await _until(func() -> bool: return close_foe.get_hp() < close_hp, 1.5), "close Attack 1 did no damage")
+	_want(clip.begins_with("tempest_drive"), "close Primary clip is '%s'" % clip)
+	_want(await _until(func() -> bool: return close_foe.get_hp() < close_hp, 1.5), "close Primary did no damage")
 	await _clear_foes()
-	# Attack 1 on a distant foe throws the hammer; it splats the victim on the wall.
+	# Primary (LMB) on a distant foe throws the hammer; it splats the victim on the wall.
 	hero.recall_to(DECK + Vector3(0, 0.2, 0))
 	hero.repair_full()
 	await _wait(0.4)
@@ -1797,16 +1809,30 @@ func _check_tempest_kit() -> void:
 	await _aim(hero, Fx.center(foe))
 	combat.set("_fire_cd", 0.0)
 	var splats: int = _count("splat")
-	await _tap_event("weapon_slot_1")
-	_want(not combat.has_hammer(), "Attack 1 (1) did not throw the hammer at a distant foe")
+	await _tap_event("fire_repulsor")
+	_want(not combat.has_hammer(), "Primary (LMB) did not throw the hammer at a distant foe")
 	await _until(func() -> bool: return _count("splat") > splats, 2.5)
 	_want(_count("splat") > splats, "hammer did not splat its victim on the wall")
-	# Tapping 1/LMB while the hammer is out recalls it.
+	# Tapping LMB while the hammer is out recalls it.
 	if not combat.has_hammer():
 		combat.set("_fire_cd", 0.0)
-		await _tap("weapon_slot_1")
+		await _tap("fire_repulsor")
 		await _until(combat.has_hammer, 3.0)
-	_want(combat.has_hammer(), "1/LMB did not recall the thrown hammer")
+	_want(combat.has_hammer(), "LMB did not recall the thrown hammer")
+	# Q (special_q) static vortex dome and E (special_e) thunder leap.
+	combat.cooldowns["q"] = 0.0
+	combat.cooldowns["e"] = 0.0
+	combat.energy = 100.0
+	await _tap("special_q")
+	_want(combat.get_cooldown("q") > 0.0, "Tempest Q (special_q) did not trigger Static Vortex")
+	await _tap("special_e")
+	_want(combat.get_cooldown("e") > 0.0, "Tempest E (special_e) did not trigger Thunder Leap")
+	await _until(func() -> bool: return not combat.is_slamming() and not bool(combat.get("_leaping")) and hero.is_on_floor(), 4.0)
+	combat.cancel_slam()
+	combat.set("_leaping", false)
+	combat.set("_leap", -1.0)
+	hero.recall_to(DECK + Vector3(0, 0.2, 0))
+	hero.velocity = Vector3.ZERO
 	await _clear_foes()
 	hero.repair_full()
 	await _wait(0.5)
@@ -1895,21 +1921,23 @@ func _check_skein_kit() -> void:
 	time_ok = time_ok and is_equal_approx(Engine.time_scale, 1.0)
 	await _clear_foes()
 	await _wait(0.6)
-	# Z is gone from normal play; the sensing method still dodges without mutating Engine.time_scale.
+	# Z stance is gone from normal play; Q (special_q) zip kick & E (special_e) tether slingshot work with Engine.time_scale == 1.0.
 	hero.recall_to(DECK + Vector3(0, 0.2, 10))
 	hero.repair_full()
 	await _wait(0.3)
 	_want(not InputMap.has_action("stance_z") and not combat.is_sensing(), "Z still active under the unified contract")
-	time_ok = time_ok and is_equal_approx(Engine.time_scale, 1.0)
-	combat.cycle_stance()
-	var hp: float = hero.get_hp()
-	_hit(hero, 40.0, "test", 0)
-	_want(combat.is_sensing() and hero.get_hp() >= hp, "reflexes did not dodge")
-	time_ok = time_ok and is_equal_approx(Engine.time_scale, 1.0)
-	combat.set("_sense_left", 0.001)
-	await _until(func() -> bool: return is_equal_approx(Engine.time_scale, 1.0) and not combat.is_sensing(), 1.0)
+	combat.cooldowns["q"] = 0.0
+	combat.cooldowns["e"] = 0.0
+	combat.energy = 100.0
+	await _tap("special_q")
+	await _until(func() -> bool: return combat.get_cooldown("q") > 0.0, 1.0)
+	_want(combat.get_cooldown("q") > 0.0, "Skein Q (special_q) did not trigger zip kick")
+	await _until(func() -> bool: return not combat.is_dashing(), 1.8)
+	await _tap("special_e")
+	_want(combat.get_cooldown("e") > 0.0, "Skein E (special_e) did not trigger tether slingshot")
+	await _until(func() -> bool: return not combat.is_dashing(), 1.8)
 	_want(time_ok and is_equal_approx(Engine.time_scale, 1.0), "Engine.time_scale was mutated (%.2f)" % Engine.time_scale)
-	_verdict("16", "Skein: pendulum, web strike splat, web blitz, time_scale", "%.0f m/s on a %.0f m line, blitz %d" % [top, longest, hurt])
+	_verdict("16", "Skein: pendulum, web strike splat, Q/E specials, web blitz, time_scale", "%.0f m/s on a %.0f m line, blitz %d" % [top, longest, hurt])
 
 
 # --- 09b, 06, 12c --------------------------------------------------------------------------------

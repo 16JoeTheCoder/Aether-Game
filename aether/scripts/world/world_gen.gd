@@ -284,6 +284,8 @@ func is_in_water(world_pos: Vector3) -> bool:
 ## Deterministic dry positions inside a biome.
 func get_spawn_points(biome: int, count: int) -> Array[Vector3]:
 	var out: Array[Vector3] = []
+	if _plan == null:
+		return out
 	for i: int in count:
 		var spot: Vector3 = _spot_in(biome - 1, hash([biome, i, "spawn"]), 14.0)
 		if spot != Vector3.INF:
@@ -294,6 +296,8 @@ func get_spawn_points(biome: int, count: int) -> Array[Vector3]:
 ## A dry place in the middle of a biome, off the roads and `clear` metres from every site. Each place has its own
 ## dice, so one rounding difference between two machines can never shift all the others.
 func _spot_in(ring: int, salt: int, clear: float) -> Vector3:
+	if _plan == null:
+		return Vector3.INF
 	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 	rng.seed = hash([_seed, salt])
 	for attempt: int in 60:
@@ -313,7 +317,7 @@ func _spot_in(ring: int, salt: int, clear: float) -> Vector3:
 ## An island from before the airfield keeps every seat where it was, so its saved props still fit. What stood on the new
 ## field moves to the edge of it.
 func _off_field(p: Vector3) -> Vector3:
-	if _plan.version >= 2 or p == Vector3.INF:
+	if _plan == null or _plan.version >= 2 or p == Vector3.INF:
 		return p
 	for site: Dictionary in _plan.sites:
 		if site["kind"] == "airfield":

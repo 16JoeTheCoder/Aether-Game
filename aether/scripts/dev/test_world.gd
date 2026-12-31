@@ -56,8 +56,19 @@ func _start() -> void:
 	_director().set_sandbox(true)
 	var none: Array[int] = []
 	GameEvents.world_seed_ready.emit(SEED, none)
+	var world: WorldGenerator = _world()
+	var wait_frames: int = 0
+	while is_inside_tree() and (world == null or not world.is_generated()) and wait_frames < 180:
+		await get_tree().process_frame
+		world = _world()
+		wait_frames += 1
+	if not is_inside_tree():
+		return
 	var hero: PetrelHero = _hero()
-	var at: Vector3 = _world().get_spawn_points(GameTypes.BiomeType.SUNLIT_WILDS, 1)[0]
+	if hero == null:
+		return
+	var spots: Array[Vector3] = world.get_spawn_points(GameTypes.BiomeType.SUNLIT_WILDS, 1) if world != null else [] as Array[Vector3]
+	var at: Vector3 = spots[0] if not spots.is_empty() else Vector3(0.0, world.get_terrain_height_at(Vector3.ZERO) if world != null else 0.0, 20.0)
 	hero.recall_to(at + Vector3.UP)
 	hero.set_origin_tier(GameTypes.OriginTier.OMEGA_SUIT)
 

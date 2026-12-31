@@ -156,8 +156,10 @@ func _run() -> void:
 	var home: Vector3 = hero.global_position if hero != null else Vector3(0.0, -100.0, 0.0)
 	_check(hero != null and absf(home.x) <= 0.5 and absf(home.z) <= 0.5 and home.y >= -0.1 and home.y <= 0.75, "7 reset_position returns home", "pos=%s" % _fmt(home))
 
-	# 8. No saves in sandbox
+	# 8. No saves in sandbox & unified LMB/RMB/Q/E/X input contract
 	_check(not net._can_save(), "8 net._can_save() is false")
+	_check(InputMap.has_action("special_q") and InputMap.has_action("special_e") and not InputMap.has_action("weapon_slot_1") and not InputMap.has_action("weapon_slot_2"),
+		"8 unified LMB/RMB/Q/E/X input contract")
 
 	_summary()
 	get_tree().quit(0 if _failed == 0 else 1)

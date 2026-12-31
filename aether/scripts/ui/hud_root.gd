@@ -31,7 +31,7 @@ const CONTRACTS: Array[String] = [
 ]
 const BADGES: Array[String] = ["Ascended Slayer", "Last Stand Clutch", "Untouched Village", "Fastball Special", "Friendly Fire Menace", "Iced Out", "Sky Carrier", "Last Hero Standing", "Overclock Master"]
 const ORDERS: Array[String] = ["Fire turret", "Paint target", "Orbital barrage", "Pilot Halyard"]
-const CONTROLS: String = "WASD move  ·  Space jump / fly  ·  Shift boost  ·  Ctrl descend  ·  Alt roll\n1 / LMB Primary  ·  2 / RMB AOE / Strike  ·  X Ultimate  ·  F Interact / Finisher  ·  M Map  ·  Esc Pause"
+const CONTROLS: String = "WASD move  ·  Space jump / fly  ·  Shift boost  ·  Ctrl descend  ·  Alt roll\nLMB Primary  ·  RMB Heavy / Control  ·  Q Special  ·  E Utility  ·  X Ultimate  ·  F Interact  ·  M Map  ·  Esc Pause"
 const KEYS: String = CONTROLS
 
 var _visor: VisorOverlay
@@ -1048,7 +1048,7 @@ func _physics_process(_delta: float) -> void:
 	var lift: float = Input.get_axis("descend_crouch", "jump_ascend")
 	var camera: Camera3D = get_viewport().get_camera_3d()
 	var yaw: Basis = Basis(Vector3.UP, camera.global_rotation.y) if camera != null else Basis.IDENTITY
-	NetProtocol.request_jarvis_manual_input.rpc_id(1, yaw * Vector3(stick.x, 0, stick.y) + Vector3.UP * lift, Input.is_action_pressed("fire_repulsor") or Input.is_action_pressed("weapon_slot_1"), Input.is_action_pressed("fire_missiles") or Input.is_action_pressed("weapon_slot_2"), Input.is_action_just_pressed("interact_f"))
+	NetProtocol.request_jarvis_manual_input.rpc_id(1, yaw * Vector3(stick.x, 0, stick.y) + Vector3.UP * lift, Input.is_action_pressed("fire_repulsor"), Input.is_action_pressed("fire_missiles"), Input.is_action_just_pressed("interact_f"))
 
 
 # --- Frame ---------------------------------------------------------------------------------------
@@ -1088,7 +1088,7 @@ func _process(delta: float) -> void:
 		_uplink_buttons[GameTypes.OverlordAction.CALL_ORBITAL_BARRAGE].disabled = _visor.aether < cost
 		_uplink_buttons[GameTypes.OverlordAction.CALL_ORBITAL_BARRAGE].text = "Orbital barrage (%d)" % cost
 		_uplink_buttons[GameTypes.OverlordAction.PILOT_JARVIS].text = "Release Halyard" if _piloting else ORDERS[3]
-		_uplink_info.text = "WASD, Space and Ctrl to fly. 1/LMB blaster, 2/RMB net, F prism" if _piloting else ("Pick an order" if _order < 0 else "Click the battlefield to target: %s" % ORDERS[_order])
+		_uplink_info.text = "WASD, Space and Ctrl to fly. LMB blaster, RMB net, F prism" if _piloting else ("Pick an order" if _order < 0 else "Click the battlefield to target: %s" % ORDERS[_order])
 
 
 func _update_prompt(hero: PetrelHero) -> void:

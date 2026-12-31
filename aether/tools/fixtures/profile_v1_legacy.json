@@ -1,0 +1,44 @@
+{
+	"schema_version": 1,
+	"unlocked_badges": [0, 3],
+	"unlocked_cosmetics": [0, 2],
+	"active_cosmetic": 2,
+	"active_hero": 1,
+	"unlocked_heroes": [0, 1, 2],
+	"player_token": "tok_legacy_fixture_001",
+	"lifetime_stats": {
+		"runs": 7.0,
+		"kills": 142.0,
+		"victories": 2.0
+	},
+	"black_box_reel": [
+		{
+			"title": "LEGACY RUN",
+			"subtitle": "Old profile migration fixture",
+			"timestamp": 1735000000
+		}
+	],
+	"last_wall_of_shame": {
+		"culprit": "Tempest",
+		"victim": "Petrel",
+		"launch_distance_m": 64.5
+	},
+	"last_telemetry_trace": {},
+	"keybinds": {
+		"weapon_slot_1": "KEY_1",
+		"weapon_slot_2": "KEY_2",
+		"weapon_slot_3": "KEY_3",
+		"ability_q": "KEY_Q",
+		"ability_e": "KEY_E",
+		"refresh_r": "KEY_R",
+		"stance_z": "KEY_Z"
+	},
+	"remaps": {
+		"weapon_slot_1": 49,
+		"weapon_slot_2": 50
+	},
+	"settings": {
+		"legacy_controls": true,
+		"old_weapon_bar": true
+	}
+}

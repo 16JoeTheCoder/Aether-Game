@@ -17,7 +17,6 @@ var _dash_foe: Node3D
 var _dash_point: Vector3 = Vector3.ZERO
 var _struck: Array[Node3D] = []
 var _q_hold: float = -1.0
-var _sense_left: float = 0.0
 var _wire_tick: float = 0.0
 var _mines: Array[SkeinMine] = []
 var _blitzing: bool = false
@@ -31,21 +30,14 @@ func _rig() -> SkeinAnimator:
 	return _hero.get_animator() as SkeinAnimator
 
 
-## No reactor triangle: reflexes are her only stance.
 func _bonus(key: String, fallback: float) -> float:
 	if key == "shield_regen":
 		return 0.0
-	if is_sensing():
-		return {"speed_mult": 1.5, "weapon_mult": 1.25}.get(key, fallback)
 	return fallback
 
 
 func is_slamming() -> bool:
 	return super() or _dash != Dash.NONE
-
-
-func is_sensing() -> bool:
-	return _sense_left > 0.0
 
 
 func is_dashing() -> bool:
@@ -61,11 +53,16 @@ func tick(delta: float, can_act: bool) -> void:
 	super(delta, can_act)
 	_run_dash(delta)
 	_run_wires(delta)
-	_run_sense(delta)
 	if _q_hold < 0.0:
 		return
 	if not can_act:
 		_q_hold = -1.0
+	elif Input.is_action_pressed("special_q"):
+		_q_hold += delta
+		if _q_hold >= Q_HOLD_S:
+			_q_hold = -1.0
+			if not aerial_yank():
+				zip_kick()
 	else:
 		_q_hold = -1.0
 		zip_kick()
@@ -440,17 +437,6 @@ func _ram(reach: float) -> void:
 			PhysicsImpactBus.impact(foe, _hero.get_peer_id(), _num("sling_damage", 120.0) * 0.5 * speed_damage_mult(), "double_tether", _dash_way * _num("sling_impulse", 38.0) + Vector3.UP * 4.0, Fx.center(foe))
 
 
-## R: new cartridge, and every line that still holds a foe snaps with a bang.
-func refresh() -> void:
-	if not _ready_for("r", _num("reload_cooldown_s", 4.0)):
-		return
-	energy = minf(energy_cap(), energy + 60.0)
-	_hero.break_stall()
-	_hero.broadcast_anim("rope_pull", 0.35, true)
-	VfxManager.sound("build_snap", _hero.global_position)
-	snap_lines()
-
-
 func snap_lines() -> int:
 	var snapped: int = 0
 	for foe: Node3D in Fx.near(get_tree(), &"enemies", _hero.global_position, 60.0):
@@ -463,30 +449,6 @@ func snap_lines() -> int:
 		afflict(foe, "release", 0.0)
 		PhysicsImpactBus.impact(foe, _hero.get_peer_id(), _num("snap_damage", 45.0) * (2.0 if bool(foe.call("is_held")) else 1.0), "snap_line", Vector3.UP * 11.0, at)
 	return snapped
-
-
-## Z: six seconds in which nothing touches her. Alone, the whole world slows down for it.
-func cycle_stance() -> void:
-	if not _ready_for("z", _num("sense_cooldown_s", 18.0)):
-		return
-	_sense_left = _num("sense_s", 6.0)
-	_rpc_sense.rpc(true)
-	_hero.broadcast_anim("sense", 0.4, true)
-	_show("ring", _hero.global_position + Vector3.UP, Vector3.ZERO, 14.0)
-
-
-@rpc("any_peer", "call_local", "reliable")
-func _rpc_sense(active: bool) -> void:
-	_rig().set_sense(active)
-
-
-func _run_sense(delta: float) -> void:
-	if not is_sensing():
-		return
-	_sense_left -= delta
-	if _sense_left <= 0.0:
-		_sense_left = 0.0
-		_rpc_sense.rpc(false)
 
 
 func _finisher_title() -> String:

@@ -3,8 +3,12 @@ extends RefCounted
 
 ## Persistent player profile (badges, cosmetics, stats, last run) as JSON in user://.
 
-const SCHEMA: int = 2
+const SCHEMA: int = 3
 const REEL_LIMIT: int = 20
+const LEGACY_IGNORED_KEYS: Array[String] = [
+	"keybinds", "remaps", "input_map", "controls", "settings", "legacy_controls",
+	"weapon_slot_1", "weapon_slot_2", "weapon_slot_3", "ability_q", "ability_e", "refresh_r", "stance_z",
+]
 
 var unlocked_badges: Array[int] = []
 var unlocked_cosmetics: Array[int] = [0]
@@ -16,10 +20,13 @@ var lifetime_stats: Dictionary = {}
 var black_box_reel: Array[Dictionary] = []
 var last_wall_of_shame: Dictionary = {}
 var last_telemetry_trace: Dictionary = {}
+var profile_path_override: String = ""
+var last_loaded_schema: int = SCHEMA
+var migrated_legacy_keys: Array[String] = []
 
 
 func get_profile_path() -> String:
-	return "user://iron_aether_profile.json"
+	return profile_path_override if not profile_path_override.is_empty() else "user://iron_aether_profile.json"
 
 
 func reset_for_tests() -> void:
@@ -33,6 +40,8 @@ func reset_for_tests() -> void:
 	black_box_reel = []
 	last_wall_of_shame = {}
 	last_telemetry_trace = {}
+	last_loaded_schema = SCHEMA
+	migrated_legacy_keys = []
 
 
 func load_profile() -> void:
@@ -44,23 +53,43 @@ func load_profile() -> void:
 		push_warning("Profile file is unreadable; starting with defaults.")
 		return
 	var d: Dictionary = parsed as Dictionary
-	for id: Variant in d.get("unlocked_badges", []):
-		unlocked_badges.append(int(id))
-	for id: Variant in d.get("unlocked_cosmetics", []):
-		if not unlocked_cosmetics.has(int(id)):
-			unlocked_cosmetics.append(int(id))
-	active_cosmetic = int(d.get("active_cosmetic", 0))
-	active_hero = int(d.get("active_hero", 0))
-	for id: Variant in d.get("unlocked_heroes", []):
-		if not unlocked_heroes.has(int(id)):
-			unlocked_heroes.append(int(id))
+	last_loaded_schema = int(d.get("schema_version", 1))
+	for legacy_key: String in LEGACY_IGNORED_KEYS:
+		if d.has(legacy_key):
+			migrated_legacy_keys.append(legacy_key)
+	var badges_raw: Variant = d.get("unlocked_badges", [])
+	if badges_raw is Array:
+		for id: Variant in (badges_raw as Array):
+			var bid: int = int(id)
+			if not unlocked_badges.has(bid):
+				unlocked_badges.append(bid)
+	var cos_raw: Variant = d.get("unlocked_cosmetics", [])
+	if cos_raw is Array:
+		for id: Variant in (cos_raw as Array):
+			var cid: int = int(id)
+			if not unlocked_cosmetics.has(cid):
+				unlocked_cosmetics.append(cid)
+	active_cosmetic = maxi(0, int(d.get("active_cosmetic", 0)))
+	var max_hero: int = maxi(0, Roster.hero_count() - 1)
+	active_hero = clampi(int(d.get("active_hero", 0)), 0, max_hero)
+	var heroes_raw: Variant = d.get("unlocked_heroes", [])
+	if heroes_raw is Array:
+		for id: Variant in (heroes_raw as Array):
+			var hid: int = clampi(int(id), 0, max_hero)
+			if not unlocked_heroes.has(hid):
+				unlocked_heroes.append(hid)
 	player_token = str(d.get("player_token", ""))
-	lifetime_stats = d.get("lifetime_stats", {})
-	for item: Variant in d.get("black_box_reel", []):
-		if item is Dictionary:
-			black_box_reel.append(item as Dictionary)
-	last_wall_of_shame = d.get("last_wall_of_shame", {})
-	last_telemetry_trace = d.get("last_telemetry_trace", {})
+	var stats_raw: Variant = d.get("lifetime_stats", {})
+	lifetime_stats = (stats_raw as Dictionary).duplicate(true) if stats_raw is Dictionary else {}
+	var reel_raw: Variant = d.get("black_box_reel", [])
+	if reel_raw is Array:
+		for item: Variant in (reel_raw as Array):
+			if item is Dictionary:
+				black_box_reel.append((item as Dictionary).duplicate(true))
+	var wall_raw: Variant = d.get("last_wall_of_shame", {})
+	last_wall_of_shame = (wall_raw as Dictionary).duplicate(true) if wall_raw is Dictionary else {}
+	var trace_raw: Variant = d.get("last_telemetry_trace", {})
+	last_telemetry_trace = (trace_raw as Dictionary).duplicate(true) if trace_raw is Dictionary else {}
 
 
 ## Written to a temp file first, so a crash mid-write cannot corrupt the profile.

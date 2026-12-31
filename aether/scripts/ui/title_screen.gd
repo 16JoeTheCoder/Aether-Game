@@ -658,7 +658,7 @@ func _make_hero_card(index: int, compact: bool) -> Button:
 	sep.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	col.add_child(sep)
 
-	# Ability rows: 1 / LMB, 2 / RMB, X.
+	# Ability rows: LMB, RMB, Q, E, X.
 	var abilities: Variant = data.get("abilities", [])
 	if abilities is Array:
 		for ability: Variant in (abilities as Array):

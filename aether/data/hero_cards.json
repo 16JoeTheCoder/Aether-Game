@@ -4,7 +4,7 @@
       "index": 0,
       "hero_id": "PETREL",
       "name": "Petrel",
-      "subtitle": "Storm-Runner Flight Suit",
+      "subtitle": "Powered Flight Suit",
       "role": "Aerial Striker",
       "difficulty": 2,
       "accent_hex": "#ff8024",
@@ -17,21 +17,33 @@
       "signature": "Double-Space in flight: Superhero Landing",
       "abilities": [
         {
-          "key": "1 / LMB",
-          "name": "Repulsor Bolts",
-          "desc": "Rapid precision palm-blast volley",
+          "key": "LMB",
+          "name": "Repulsor Blast",
+          "desc": "Precision palm repulsor discharge",
           "icon": "petrel_repulsor"
         },
         {
-          "key": "2 / RMB",
+          "key": "RMB",
           "name": "Micro-Missiles",
-          "desc": "Dumbfire or lock-on homing salvo",
+          "desc": "Homing salvo or close-range Gravity Well",
           "icon": "petrel_missiles"
         },
         {
+          "key": "Q",
+          "name": "Flare Guard",
+          "desc": "Countermeasure parry dome and tether break",
+          "icon": "ui_shield"
+        },
+        {
+          "key": "E",
+          "name": "Dive Slam",
+          "desc": "Kinetic shockwave drop from air or ground",
+          "icon": "stat_mobility"
+        },
+        {
           "key": "X",
-          "name": "Keel Beam",
-          "desc": "Sweeping plasma arc that cuts armor",
+          "name": "Unibeam",
+          "desc": "Heavy chest-core plasma beam that shreds armor",
           "icon": "petrel_keel_beam"
         }
       ]
@@ -53,16 +65,28 @@
       "signature": "Double-Space: Storm-God Flight",
       "abilities": [
         {
-          "key": "1 / LMB",
+          "key": "LMB",
           "name": "Stormcrown Drive",
           "desc": "Heavy hammer combo or long throw",
           "icon": "tempest_hammer"
         },
         {
-          "key": "2 / RMB",
+          "key": "RMB",
           "name": "Ground-Breaker",
           "desc": "Thunder slam fissure with chain arcs",
           "icon": "tempest_fissure"
+        },
+        {
+          "key": "Q",
+          "name": "Static Vortex",
+          "desc": "Crackling storm dome that drags and shocks foes",
+          "icon": "tempest_fissure"
+        },
+        {
+          "key": "E",
+          "name": "Thunder Leap",
+          "desc": "Charge a vaulting crater slam on land or dive in air",
+          "icon": "stat_mobility"
         },
         {
           "key": "X",
@@ -89,16 +113,28 @@
       "signature": "Mid-air Space: Real Pendulum Swing",
       "abilities": [
         {
-          "key": "1 / LMB",
+          "key": "LMB",
           "name": "Web Line",
           "desc": "Swing, zip, or snare with taut web",
           "icon": "skein_web_line"
         },
         {
-          "key": "2 / RMB",
+          "key": "RMB",
           "name": "Web Strike",
           "desc": "Speed-scaled kinetic zip-kick impact",
           "icon": "skein_web_strike"
+        },
+        {
+          "key": "Q",
+          "name": "Zip Kick / Yank",
+          "desc": "Tap to zip-kick a target; hold to yank foes or allies",
+          "icon": "skein_web_strike"
+        },
+        {
+          "key": "E",
+          "name": "Tether Slingshot",
+          "desc": "Twin-line catapult launch through crowds",
+          "icon": "stat_mobility"
         },
         {
           "key": "X",
@@ -122,19 +158,31 @@
         "mobility": 4,
         "toughness": 2
       },
-      "signature": "Air-brake Alt: Ring Step Blink",
+      "signature": "E / Alt: Ring Step Portal Blink",
       "abilities": [
         {
-          "key": "1 / LMB",
+          "key": "LMB",
           "name": "Ring Volley",
           "desc": "Rapid chakram fan or twin heavy rings",
           "icon": "ringwright_volley"
         },
         {
-          "key": "2 / RMB",
+          "key": "RMB",
           "name": "Ring Saw",
           "desc": "Returning saw blade that pinches and snares",
           "icon": "ringwright_saw"
+        },
+        {
+          "key": "Q",
+          "name": "Ring Guard",
+          "desc": "Parry dome and instant shield surge",
+          "icon": "ui_shield"
+        },
+        {
+          "key": "E",
+          "name": "Ring Step",
+          "desc": "Instant forward blink through a golden portal",
+          "icon": "stat_mobility"
         },
         {
           "key": "X",
@@ -161,16 +209,28 @@
       "signature": "Double-Space: Stone Hover & Launch",
       "abilities": [
         {
-          "key": "1 / LMB",
+          "key": "LMB",
           "name": "Lift & Throw",
           "desc": "Tear up boulders and hurl them hard",
           "icon": "rootcaller_boulder"
         },
         {
-          "key": "2 / RMB",
+          "key": "RMB",
           "name": "Root Snare",
           "desc": "Thorny vines entangle and slow foes",
           "icon": "rootcaller_snare"
+        },
+        {
+          "key": "Q",
+          "name": "Rock Wall",
+          "desc": "Raise blocking stone cover at your aim",
+          "icon": "ui_shield"
+        },
+        {
+          "key": "E",
+          "name": "Earth Launch",
+          "desc": "Erupt stone spikes beneath nearby foes",
+          "icon": "stat_aoe"
         },
         {
           "key": "X",
@@ -194,19 +254,31 @@
         "mobility": 4,
         "toughness": 2
       },
-      "signature": "Air-brake Alt: Arcane Vault",
+      "signature": "E / Alt: Arcane Staff Vault",
       "abilities": [
         {
-          "key": "1 / LMB",
+          "key": "LMB",
           "name": "Talisman Cards",
           "desc": "Rapid homing card volley or 5-card fan",
           "icon": "hexhand_cards"
         },
         {
-          "key": "2 / RMB",
+          "key": "RMB",
           "name": "Arcane Staff",
           "desc": "Explosive 3-hit combo and vault slam",
           "icon": "hexhand_staff"
+        },
+        {
+          "key": "Q",
+          "name": "Scatter Burst",
+          "desc": "Radial kinetic card blast that shoves foes back",
+          "icon": "stat_aoe"
+        },
+        {
+          "key": "E",
+          "name": "Arcane Vault",
+          "desc": "Acrobatic upward and forward staff leap",
+          "icon": "stat_mobility"
         },
         {
           "key": "X",

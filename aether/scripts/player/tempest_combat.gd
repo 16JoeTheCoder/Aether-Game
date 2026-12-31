@@ -83,7 +83,7 @@ func _use_weapon(_delta: float) -> void:
 		recall_hammer()
 		_fire_cd = 0.25
 		return
-	# Attack 1 (LMB / 1): Clean forward heavy hammer drive (or contextual hammer throw when aiming at a distant target).
+	# Primary (LMB): Clean forward heavy hammer drive (or contextual hammer throw when aiming at a distant target).
 	if primary:
 		var close_foe: Node3D = Fx.nearest(get_tree(), &"enemies", _hero.global_position, 6.2)
 		var distant_foe: Node3D = aimed_foe(68.0, 0.94)
@@ -93,7 +93,7 @@ func _use_weapon(_delta: float) -> void:
 			_fire_cd = 0.35
 		else:
 			swing()
-	# Attack 2 (RMB / 2): Lightning / Ground-Breaker AOE (dive thunder-slam when airborne, ground fissure + chain lightning on ground).
+	# Heavy / contextual (RMB): Lightning / Ground-Breaker AOE (dive thunder-slam when airborne, ground fissure + chain lightning on ground).
 	if secondary:
 		if not _hero.is_on_floor() and _hero.global_position.y - _hero.ground_point(_hero.global_position).y > 3.5:
 			start_slam()
@@ -153,9 +153,13 @@ func _pull_dome(delta: float) -> void:
 
 ## E: from the ground, hold to charge a leap that comes down as a crater slam. In the air it slams at once.
 func ability_e() -> void:
+	if float(cooldowns["e"]) > 0.0:
+		return
 	if _hero.is_on_floor() and _leap < 0.0:
+		cooldowns["e"] = _num("leap_cooldown_s", 3.5)
 		_leap = 0.0
 	elif not _hero.is_on_floor():
+		cooldowns["e"] = _num("leap_cooldown_s", 3.5)
 		start_slam()
 
 
@@ -172,7 +176,7 @@ func _fly_leap(delta: float, can_act: bool) -> void:
 		return
 	_leap = minf(1.0, _leap + delta / 0.8)
 	_hero.broadcast_anim("leap_charge", 0.12, false)
-	if Input.is_action_pressed("jump_ascend"):
+	if Input.is_action_pressed("special_e"):
 		return
 	leap_slam(_leap)
 
@@ -184,18 +188,6 @@ func leap_slam(charge: float) -> void:
 	_hero.velocity = aim * lerpf(10.0, 26.0, charge) + Vector3.UP * lerpf(17.0, 34.0, charge)
 	_hero.broadcast_anim("leap_launch", 0.5, false)
 	_show("steam", _hero.global_position, Vector3.ZERO, 3.0 + 4.0 * charge)
-
-
-## R: the weapon comes straight back through everything and lands in the fist with a thunderclap. Held already, it
-## grounds the suit's heat instead.
-func refresh() -> void:
-	if not has_hammer():
-		_hammer.clap_on_catch = true
-		recall_hammer()
-	elif _ready_for("r", _num("clap_cooldown_s", 6.0)):
-		heat = maxf(0.0, heat - _cfg("vent_heat", 45.0))
-		_hero.break_stall()
-		thunderclap(5.0, 30.0)
 
 
 func thunderclap(radius: float, damage: float) -> void:

@@ -239,12 +239,6 @@ func ability_e() -> void:
 	VfxManager.sound("sonic_boom", dest)
 
 
-func refresh() -> void:
-	if is_instance_valid(_ring_saw):
-		recall_ring_saw()
-	super()
-
-
 ## X: Grand Ring Barrage — launches 10 homing rings at nearby foes & bosses.
 func start_beam() -> void:
 	if _ult_cd > 0.0:

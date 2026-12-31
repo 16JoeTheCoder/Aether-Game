@@ -1,9 +1,9 @@
 class_name HeroCombat
 extends Node3D
 
-## Energy, heat, stances, weapon slots, abilities, tractor, augments and combos. Only the local hero runs input.
-## Every hero answers to the same keys. A new hero overrides _use_weapon, ability_q, ability_e, refresh, finish,
-## cycle_stance and start_beam, and never reads the keyboard anywhere else.
+## Energy, heat, abilities, tractor, augments and combos. Only the local hero runs input.
+## Every hero answers to the same keys (LMB, RMB, Q, E, X, F, M, Esc). A new hero overrides _use_weapon,
+## ability_q, ability_e, finish, and start_beam, and never reads the keyboard anywhere else.
 
 const FIRE_INTERVAL_S: float = 0.2
 const REPULSOR_RANGE_M: float = 90.0
@@ -16,13 +16,8 @@ const BEAM_RANGE_M: float = 140.0
 const BEAM_TICK_S: float = 0.1
 const SLAM_DIVE_SPEED: float = 58.0
 const SHIELD_MAX: float = 80.0
-const HOLD_S: float = 0.35
-const ASSEMBLE_HOLD_S: float = 0.6
 const LASER_RANGE_M: float = 34.0
 const LASER_TICK_S: float = 0.08
-const COMMANDS: Array[String] = ["Build mode", "Support: Drop / Barrage / Recall", "Orders: Fence / Prism / Ping"]
-const COMMAND_SUPPORT: Array[String] = ["Sky-drop pod", "Orbital barrage", "Recall home"]
-const COMMAND_ORDERS: Array[String] = ["Shock fence", "Halyard prism", "Squad ping"]
 const HOT: Color = Color(1.0, 0.6, 0.25)
 
 static var _recent_slams: Array[Dictionary] = []
@@ -31,12 +26,10 @@ var energy: float = 100.0
 var heat: float = 0.0
 var shield: float = 0.0
 var suit_mode: int = GameTypes.SuitMode.THRUSTERS
-## Selected weapon slot, 0 to 2.
-var weapon: int = 0
 ## Seconds left of the three-way split a Prism Core grants to beams, lightning and tasers.
 var prism_left: float = 0.0
-## Seconds until Q, E and R are ready again.
-var cooldowns: Dictionary = {"q": 0.0, "e": 0.0, "r": 0.0, "z": 0.0, "alt": 0.0}
+## Seconds until Q, E and alt specials are ready again.
+var cooldowns: Dictionary = {"q": 0.0, "e": 0.0, "alt": 0.0}
 
 var _hero: PetrelHero
 var _tint: Color = HOT
@@ -45,9 +38,6 @@ var _augments: Array[int] = []
 var _overdrive_left: float = 0.0
 var _supercharged: bool = false
 var _assemble_left: float = 0.0
-var _x_hold: float = -1.0
-var _z_hold: float = -1.0
-var _z_page: int = 0
 var _assemble_ready_ms: int = 0
 var _fire_cd: float = 0.0
 var _right_hand: bool = true
@@ -156,8 +146,6 @@ func tick(delta: float, can_act: bool) -> void:
 		cooldowns[key] = maxf(0.0, float(cooldowns[key]) - delta)
 	_poll_ultimate_ready()
 	if can_act:
-		if not uses_simplified_contract():
-			_read_stance(delta)
 		if _hero.is_building() or _slamming:
 			_drop_locks()
 			_holster()
@@ -166,9 +154,6 @@ func tick(delta: float, can_act: bool) -> void:
 			_read_abilities(delta)
 		_read_commands()
 	else:
-		_x_hold = -1.0
-		_z_hold = -1.0
-		_z_page = 0
 		_drop_locks()
 		_holster()
 		_beam_left = 0.0
@@ -177,26 +162,26 @@ func tick(delta: float, can_act: bool) -> void:
 	_update_wake(delta)
 
 
-## Unified Feel Pass contract for ALL SIX heroes: 1/LMB, 2/RMB, X ultimate tap, F interact, M map, Esc pause.
-## No legacy Q/E/R/Z/3 input path survives.
+## Unified Grit Pass contract for ALL SIX heroes: LMB, RMB, Q, E, X ultimate tap, F interact, M map, Esc pause.
+## Number slots (1/2/3), R refresh, and Z stance/command menu are removed.
 func uses_simplified_contract() -> bool:
 	return true
 
 
 func _attack1_pressed() -> bool:
-	return Input.is_action_pressed("fire_repulsor") or Input.is_action_pressed("weapon_slot_1")
+	return Input.is_action_pressed("fire_repulsor")
 
 
 func _attack1_just_pressed() -> bool:
-	return Input.is_action_just_pressed("fire_repulsor") or Input.is_action_just_pressed("weapon_slot_1")
+	return Input.is_action_just_pressed("fire_repulsor")
 
 
 func _attack2_pressed() -> bool:
-	return Input.is_action_pressed("fire_missiles") or Input.is_action_pressed("weapon_slot_2")
+	return Input.is_action_pressed("fire_missiles")
 
 
 func _attack2_just_pressed() -> bool:
-	return Input.is_action_just_pressed("fire_missiles") or Input.is_action_just_pressed("weapon_slot_2")
+	return Input.is_action_just_pressed("fire_missiles")
 
 
 func get_ultimate_name() -> String:
@@ -327,87 +312,6 @@ func _spend(cost: float) -> bool:
 
 # --- Keys ----------------------------------------------------------------------------------------
 
-## True while Z is held and 1 2 3 give commands (team orders, build, drop pod, barrage, recall).
-func is_command_open() -> bool:
-	return _z_hold >= HOLD_S
-
-
-func get_command_lines() -> Array[String]:
-	if _z_page == 1:
-		return COMMAND_SUPPORT
-	if _z_page == 2:
-		return COMMAND_ORDERS
-	return COMMANDS
-
-
-func get_command_title() -> String:
-	if _z_page == 1:
-		return "SUPPORT (1 2 3)"
-	if _z_page == 2:
-		return "TEAM ORDERS (1 2 3)"
-	return "COMMANDS (HOLD Z, PRESS 1 2 3)"
-
-
-## Unified contract: Z command menu and 3rd weapon slot are removed from normal play.
-func _read_stance(_delta: float) -> void:
-	_z_hold = -1.0
-	_z_page = 0
-
-
-func select_weapon(slot: int) -> void:
-	if slot == weapon:
-		return
-	_drop_locks()
-	_holster()
-	weapon = clampi(slot, 0, 2)
-	_fire_cd = maxf(_fire_cd, 0.12)
-	VfxManager.sound("build_snap", _hero.global_position)
-
-
-func cycle_stance() -> void:
-	suit_mode = (suit_mode + 1) % 3
-	VfxManager.sound("build_snap", _hero.global_position)
-
-
-func give_order(index: int) -> void:
-	if _z_page == 0:
-		match index:
-			0:
-				var builder: BuildManager = get_tree().get_first_node_in_group("build_manager") as BuildManager
-				if builder != null:
-					builder.toggle_build_mode()
-				_z_hold = -1.0
-				_z_page = 0
-			1:
-				_z_page = 1
-			2:
-				_z_page = 2
-		return
-	var page: int = _z_page
-	_z_page = 0
-	_z_hold = -1.0
-	if page == 1:
-		match index:
-			0:
-				_call_sky_drop()
-			1:
-				NetProtocol.throw_orbital_barrage.rpc_id(1, _hero.get_aim_point(220.0))
-			2:
-				var lobby: LobbyController = get_tree().get_first_node_in_group("lobby_controller") as LobbyController
-				if lobby != null:
-					lobby.start_recall()
-	elif page == 2:
-		match index:
-			0:
-				NetProtocol.trigger_compound_protocol.rpc_id(1, GameTypes.ProtocolType.SHOCK_FENCE_PULSE, _hero.global_position)
-			1:
-				_rpc_call_prism.rpc_id(1)
-			2:
-				var aim: Vector3 = _hero.get_aim_point(220.0)
-				var on_boss: bool = Fx.nearest(get_tree(), &"boss", aim, 8.0) != null
-				NetProtocol.broadcast_squad_ping.rpc(GameTypes.PingType.BOSS_WEAKPOINT if on_boss else GameTypes.PingType.RALLY_HERE, aim)
-
-
 @rpc("any_peer", "call_local", "reliable")
 func _rpc_call_prism() -> void:
 	var companion: Node = get_tree().get_first_node_in_group("jarvis_wingman")
@@ -421,30 +325,16 @@ func _call_sky_drop() -> void:
 
 
 func _read_abilities(delta: float) -> void:
+	if Input.is_action_just_pressed("special_q"):
+		ability_q()
+	if Input.is_action_just_pressed("special_e"):
+		ability_e()
 	_read_ultimate(delta)
 
 
-## X: tap fires the hero's ultimate immediately (no hold-assemble for simplified heroes).
-func _read_ultimate(delta: float) -> void:
-	if uses_simplified_contract():
-		if Input.is_action_just_pressed("ultimate_x"):
-			if is_channelling():
-				_beam_left = 0.0
-			else:
-				start_beam()
-		return
+## X: tap fires the hero's ultimate immediately.
+func _read_ultimate(_delta: float) -> void:
 	if Input.is_action_just_pressed("ultimate_x"):
-		_x_hold = 0.0
-	elif _x_hold < 0.0:
-		return
-	elif Input.is_action_pressed("ultimate_x"):
-		_x_hold += delta
-		if _x_hold >= ASSEMBLE_HOLD_S:
-			_x_hold = -1.0
-			if not call_assemble():
-				start_beam()
-	else:
-		_x_hold = -1.0
 		if is_channelling():
 			_beam_left = 0.0
 		else:
@@ -481,49 +371,27 @@ func _ready_for(key: String, seconds: float) -> bool:
 	return true
 
 
-# --- Petrel's simplified context 1 & 2 -----------------------------------------------------------
+# --- Petrel's LMB / RMB / Q / E -----------------------------------------------------------------
 
 func _use_weapon(delta: float) -> void:
 	if is_channelling():
 		return
-	if uses_simplified_contract():
-		# Attack 1 (LMB or 1): Repulsor precision fire (auto-intensifies on boss armor plates).
-		if _attack1_pressed() and _fire_cd <= 0.0:
-			fire_repulsor()
-		# Attack 2 (RMB or 2): Context AOE — close crowd/ground cluster -> Gravity Well; mid/long range -> Micro-Missile Salvo.
-		if _attack2_just_pressed():
-			var close_crowd: int = Fx.near(get_tree(), &"enemies", _hero.global_position, 12.0).size()
-			if close_crowd >= 2 and float(cooldowns["alt"]) <= 0.0:
-				cast_gravity_well()
-			elif _missile_cd <= 0.0:
-				_fire_contextual_salvo()
-			elif float(cooldowns["alt"]) <= 0.0:
-				cast_gravity_well()
-		elif _attack2_pressed() and _missile_cd <= 0.0:
-			_acquire_locks(delta)
-		elif not _locks.is_empty():
-			fire_missiles()
-		return
-	var primary: bool = Input.is_action_pressed("fire_repulsor")
-	var secondary: bool = Input.is_action_just_pressed("fire_missiles")
-	match weapon:
-		0:
-			if primary and _fire_cd <= 0.0:
-				fire_repulsor()
-			if secondary:
-				cast_gravity_well()
-		1:
-			if primary and _fire_cd <= 0.0:
-				fire_dumb_missile()
-			if Input.is_action_pressed("fire_missiles"):
-				_acquire_locks(delta)
-			elif not _locks.is_empty():
-				fire_missiles()
-		2:
-			if primary:
-				cut_with_laser(delta)
-			if secondary:
-				cone_punt()
+	# Primary (LMB): Repulsor fire.
+	if _attack1_pressed() and _fire_cd <= 0.0:
+		fire_repulsor()
+	# Heavy / contextual (RMB): close crowd -> Gravity Well; mid/long range -> Micro-Missile Salvo.
+	if _attack2_just_pressed():
+		var close_crowd: int = Fx.near(get_tree(), &"enemies", _hero.global_position, 12.0).size()
+		if close_crowd >= 2 and float(cooldowns["alt"]) <= 0.0:
+			cast_gravity_well()
+		elif _missile_cd <= 0.0:
+			_fire_contextual_salvo()
+		elif float(cooldowns["alt"]) <= 0.0:
+			cast_gravity_well()
+	elif _attack2_pressed() and _missile_cd <= 0.0:
+		_acquire_locks(delta)
+	elif not _locks.is_empty():
+		fire_missiles()
 
 
 ## Instant tracking missile salvo for Attack 2: locks nearby foes in front and launches right away,
@@ -570,18 +438,10 @@ func ability_q() -> void:
 
 
 func ability_e() -> void:
-	start_slam()
-
-
-## Dumps 45% heat in a ring of steam. Also thaws an iced-up suit.
-func refresh() -> void:
-	if not _ready_for("r", _cfg("vent_cooldown_s", 6.0)):
+	if float(cooldowns["e"]) > 0.0:
 		return
-	heat = maxf(0.0, heat - _cfg("vent_heat", 45.0))
-	_hero.break_stall()
-	var at: Vector3 = _hero.global_position
-	_show("steam", at, Vector3.ZERO, _cfg("vent_radius_m", 6.0))
-	Fx.blast(get_tree(), _foes(), at, _cfg("vent_radius_m", 6.0), 18.0, 17.0, _hero.get_peer_id(), "heat_vent")
+	cooldowns["e"] = 1.2
+	start_slam()
 
 
 func _foes() -> Array[StringName]:

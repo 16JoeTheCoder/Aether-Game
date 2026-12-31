@@ -83,3 +83,4 @@ signal telemetry_spike_logged(tag: String, elapsed_s: float)     # run-time spec
 signal run_telemetry_ready(trace: Dictionary)                    # full trace at run end (also written to disk by RunDirector)
 
 signal terminal_requested()                                        # F at the armory pad or compound terminal: HudRoot opens the locker
+signal grit_config_reloaded()                                      # GritConfig hot-reloaded res://data/grit.json

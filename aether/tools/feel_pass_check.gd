@@ -251,15 +251,17 @@ func _run() -> void:
 		await _frames(2)
 		release_ok = not sk.is_swinging() and sk.get_movement_state() != GameTypes.MovementState.FLIGHT_CRUISE
 		Engine.time_scale = 1.0
-		sk_combat.cycle_stance()
+		sk_combat.cooldowns["q"] = 0.0
+		sk_combat.energy = 100.0
+		await _tap("special_q")
 		await _frames(4)
-		stance_scale_ok = is_equal_approx(Engine.time_scale, 1.0)
-		swing_detail = "engaged=%s top=%.1f cur=%.1f release=%s time_scale=%.2f" % [str(swing_engaged), top_speed, current_speed, str(release_ok), Engine.time_scale]
+		stance_scale_ok = is_equal_approx(Engine.time_scale, 1.0) and sk_combat.get_cooldown("q") > 0.0
+		swing_detail = "engaged=%s top=%.1f cur=%.1f release=%s q_cd=%.2f time_scale=%.2f" % [str(swing_engaged), top_speed, current_speed, str(release_ok), sk_combat.get_cooldown("q"), Engine.time_scale]
 		Engine.time_scale = 1.0
 	_check(swing_engaged, "11", "Skein mid-air start_swing(false) engages pendulum swing", swing_detail)
 	_check(speed_ok, "12", "Skein swing builds speed > 18 m/s", swing_detail)
 	_check(release_ok, "13", "Skein release_line() releases cleanly", swing_detail)
-	_check(stance_scale_ok, "14", "SkeinCombat.cycle_stance() leaves Engine.time_scale at 1.0", swing_detail)
+	_check(stance_scale_ok, "14", "Skein special_q fires zip kick with Engine.time_scale == 1.0", swing_detail)
 
 	var ring: PetrelHero = await _pick_hero(net, 3)
 	var ring_combat: HeroCombat = ring.get_combat() if ring != null else null
@@ -430,5 +432,105 @@ func _run() -> void:
 			missing_parity.append(cf.get_file())
 	_check(missing_parity.is_empty(), "39", "All 6 hero combat scripts use broadcast_anim parity",
 		"missing=%s" % (",".join(missing_parity) if not missing_parity.is_empty() else "none"))
+
+	# --- Grit Pass Stage 0: LMB/RMB/Q/E/X contract, GritConfig hot-reload, and old profile migration ---
+	var input_ok: bool = InputMap.has_action("special_q") and InputMap.has_action("special_e") \
+		and not InputMap.has_action("weapon_slot_1") and not InputMap.has_action("weapon_slot_2") \
+		and not InputMap.has_action("ability_q") and not InputMap.has_action("ability_e")
+	_check(input_ok, "40", "InputMap has special_q/special_e and removed weapon_slot_1/2")
+
+	var cards: Array[Dictionary] = IconKit.load_hero_cards()
+	var bad_card_keys: PackedStringArray = PackedStringArray()
+	for card: Dictionary in cards:
+		var keys_seen: Array[String] = []
+		for ab: Variant in (card.get("abilities", []) as Array):
+			if ab is Dictionary:
+				var k: String = str((ab as Dictionary).get("key", ""))
+				keys_seen.append(k)
+				if k.contains("1 /") or k.contains("2 /") or k == "1" or k == "2":
+					bad_card_keys.append("%s:%s" % [str(card.get("name", "?")), k])
+		for req: String in ["LMB", "RMB", "Q", "E", "X"]:
+			if not keys_seen.has(req):
+				bad_card_keys.append("%s:missing_%s" % [str(card.get("name", "?")), req])
+	_check(cards.size() == 6 and bad_card_keys.is_empty(), "41", "hero_cards.json uses LMB/RMB/Q/E/X for all 6 heroes",
+		"bad=%s" % (",".join(bad_card_keys) if not bad_card_keys.is_empty() else "none"))
+
+	# Real Q and E input execution across all 6 heroes (non-vacuous).
+	var qe_failed: PackedStringArray = PackedStringArray()
+	var test_spot: Vector3 = _safe_spot(world)
+	for h_idx: int in 6:
+		var h: PetrelHero = await _pick_hero(net, h_idx)
+		if h == null or h.get_combat() == null:
+			qe_failed.append("hero_%d_null" % h_idx)
+			continue
+		var hc: HeroCombat = h.get_combat()
+		h.repair_full()
+		h.recall_to(test_spot + Vector3.UP * 0.4)
+		await _frames(6)
+		hc.cooldowns["q"] = 0.0
+		hc.cooldowns["e"] = 0.0
+		hc.energy = hc.energy_cap()
+		await _tap("special_q")
+		await _frames(4)
+		if hc.get_cooldown("q") <= 0.0:
+			qe_failed.append("hero_%d_q" % h_idx)
+		h.repair_full()
+		h.recall_to(test_spot + Vector3.UP * 0.4)
+		await _frames(4)
+		hc.cooldowns["e"] = 0.0
+		hc.set("_slam_cd", 0.0)
+		hc.energy = hc.energy_cap()
+		await _tap("special_e")
+		await _frames(4)
+		if hc.get_cooldown("e") <= 0.0:
+			qe_failed.append("hero_%d_e" % h_idx)
+	_check(qe_failed.is_empty(), "42", "All 6 heroes respond to special_q and special_e inputs",
+		"failed=%s" % (",".join(qe_failed) if not qe_failed.is_empty() else "none"))
+
+	# GritConfig load + hot-reload override test.
+	var tmp_grit: String = "user://test_grit_hotreload.json"
+	var base_dps: float = GritConfig.petrel_num("petrel_unibeam_dps", 0.0)
+	var f_grit: FileAccess = FileAccess.open(tmp_grit, FileAccess.WRITE)
+	if f_grit != null:
+		f_grit.store_string("{\"schema_version\":1,\"petrel\":{\"petrel_unibeam_dps\":412.0}}")
+		f_grit.close()
+	GritConfig.set_path_override(tmp_grit)
+	var reloaded_dps: float = GritConfig.petrel_num("petrel_unibeam_dps", 0.0)
+	GritConfig.set_override("petrel.petrel_unibeam_dps", 500.0)
+	var override_dps: float = GritConfig.petrel_num("petrel_unibeam_dps", 0.0)
+	GritConfig.clear_overrides()
+	GritConfig.clear_path_override()
+	if FileAccess.file_exists(tmp_grit):
+		DirAccess.remove_absolute(tmp_grit)
+	_check(base_dps >= 360.0 and is_equal_approx(reloaded_dps, 412.0) and is_equal_approx(override_dps, 500.0),
+		"43", "GritConfig loads grit.json, reloads overrides cleanly",
+		"base=%.1f reloaded=%.1f override=%.1f" % [base_dps, reloaded_dps, override_dps])
+
+	# Old profile migration fixture test (res://tools/fixtures/profile_v1_legacy.json).
+	var legacy_fixture: String = "res://tools/fixtures/profile_v1_legacy.json"
+	var tmp_prof: String = "user://test_profile_migration.json"
+	var prof_ok: bool = false
+	var prof_detail: String = "missing fixture"
+	if FileAccess.file_exists(legacy_fixture):
+		DirAccess.copy_absolute(legacy_fixture, tmp_prof)
+		var ps: ProfileStore = ProfileStore.new()
+		ps.profile_path_override = tmp_prof
+		ps.load_profile()
+		var preserved: bool = ps.last_loaded_schema == 1 and ps.active_hero == 1 and ps.active_cosmetic == 2 \
+			and ps.player_token == "tok_legacy_fixture_001" and ps.unlocked_badges.has(3) \
+			and is_equal_approx(float(ps.lifetime_stats.get("kills", 0.0)), 142.0) \
+			and ps.migrated_legacy_keys.has("keybinds") and ps.migrated_legacy_keys.has("remaps")
+		ps.save()
+		var saved_dict: Variant = JSON.parse_string(FileAccess.get_file_as_string(tmp_prof))
+		var clean_saved: bool = saved_dict is Dictionary \
+			and int((saved_dict as Dictionary).get("schema_version", 0)) == ProfileStore.SCHEMA \
+			and not (saved_dict as Dictionary).has("keybinds") \
+			and not (saved_dict as Dictionary).has("remaps") \
+			and not (saved_dict as Dictionary).has("settings")
+		prof_ok = preserved and clean_saved
+		prof_detail = "schema=%d->%d hero=%d migrated=%s clean=%s" % [ps.last_loaded_schema, ProfileStore.SCHEMA, ps.active_hero, str(ps.migrated_legacy_keys.size()), str(clean_saved)]
+		if FileAccess.file_exists(tmp_prof):
+			DirAccess.remove_absolute(tmp_prof)
+	_check(prof_ok, "44", "Old profile fixture migrates cleanly and drops legacy keybinds", prof_detail)
 
 	_finish(0 if _failed == 0 else 1)

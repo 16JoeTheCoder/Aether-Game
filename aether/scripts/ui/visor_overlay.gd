@@ -86,7 +86,7 @@ func _process(delta: float) -> void:
 	if is_instance_valid(hero):
 		var ratio: float = hero.get_hp() / maxf(1.0, hero.get_max_hp())
 		_hp_lag = maxf(ratio, move_toward(_hp_lag, ratio, delta * 0.35))
-		var full_idle: bool = ratio >= 0.99 and hero.get_energy() >= 99.0 and hero.get_heat() < 5.0 and not hero.is_flying() and boss_phase == 0 and hit_flash < 0.05 and kick < 0.05 and not hero.get_combat().is_command_open()
+		var full_idle: bool = ratio >= 0.99 and hero.get_energy() >= 99.0 and hero.get_heat() < 5.0 and not hero.is_flying() and boss_phase == 0 and hit_flash < 0.05 and kick < 0.05
 		_hud_idle_s = _hud_idle_s + delta if full_idle else 0.0
 		var want_alpha: float = 0.34 if _hud_idle_s > 3.5 else 1.0
 		_hud_alpha = move_toward(_hud_alpha, want_alpha, delta * (1.2 if want_alpha < _hud_alpha else 5.0))

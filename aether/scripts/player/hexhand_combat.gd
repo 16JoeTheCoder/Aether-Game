@@ -36,10 +36,10 @@ func is_ultimate_ready() -> bool:
 	return energy >= (45.0 if _hero.get_origin_tier() == GameTypes.OriginTier.OMEGA_SUIT else 90.0)
 
 
-## Unified 1 / 2 + X contract (Addendum 1B):
-## Attack 1 (LMB / 1): Charged Talisman Cards (rapid homing-assisted throw; every 4th throw fires a 5-card fan).
-## Attack 2 (RMB / 2): Explosive Staff Melee / Slam (close melee combo + boss anchor lunge; airborne or distant crowd -> Staff Slam / Card Mine).
-## X: Wild-Card Storm.
+## Unified LMB / RMB / Q / E / X contract:
+## LMB: Charged Talisman Cards (rapid homing-assisted throw; every 4th throw fires a 5-card fan).
+## RMB: Explosive Staff Melee / Slam (close melee combo + boss anchor lunge; airborne or distant crowd -> Staff Slam / Card Mine).
+## Q: Scatter Burst (signature radial card blast) | E: Arcane Vault (mobility staff leap) | X: Wild-Card Storm.
 func _use_weapon(_delta: float) -> void:
 	var primary: bool = _attack1_pressed() and _fire_cd <= 0.0
 	var secondary_tap: bool = _attack2_just_pressed()
@@ -168,29 +168,29 @@ func spring_mine(mine: SkeinMine) -> void:
 	Fx.blast(get_tree(), _foes(), at, 6.0, 115.0 * _bonus("weapon_mult", 1.0), 26.0, _hero.get_peer_id(), "card_mine")
 
 
-## Q: Arcane Vault — acrobatic upward/forward vault off the staff.
+## Q: Scatter Burst — radial kinetic card explosion pushing foes away.
 func ability_q() -> void:
-	if float(cooldowns["q"]) > 0.0 or not _spend(12.0):
+	if float(cooldowns["q"]) > 0.0 or not _spend(18.0):
 		return
-	cooldowns["q"] = 3.2
-	var aim: Vector3 = (_hero.get_aim_direction() * Vector3(1, 0, 1)).normalized()
-	_hero.velocity = aim * 20.0 + Vector3.UP * 18.0
-	_hero.broadcast_anim("staff_vault", 0.52, false)
-	_show("ring", _hero.global_position + Vector3.UP * 0.3, Vector3.ZERO, 3.6)
-	VfxManager.sound("sonic_boom", _hero.global_position)
-
-
-## E: Scatter Burst — radial kinetic card explosion pushing foes away.
-func ability_e() -> void:
-	if float(cooldowns["e"]) > 0.0 or not _spend(18.0):
-		return
-	cooldowns["e"] = 4.5
+	cooldowns["q"] = 4.5
 	_hero.broadcast_anim("two_palm_blast", 0.45, true)
 	var at: Vector3 = _hero.global_position + Vector3.UP
 	_show("dome", at, Vector3.ZERO, 8.0)
 	_show("ring", at, Vector3.ZERO, 9.5)
 	Fx.blast(get_tree(), _foes(), at, 9.5, 86.0 * _bonus("weapon_mult", 1.0), 34.0, _hero.get_peer_id(), "hex_scatter")
 	VfxManager.sound("slam", at)
+
+
+## E: Arcane Vault — acrobatic upward/forward vault off the staff.
+func ability_e() -> void:
+	if float(cooldowns["e"]) > 0.0 or not _spend(12.0):
+		return
+	cooldowns["e"] = 3.2
+	var aim: Vector3 = (_hero.get_aim_direction() * Vector3(1, 0, 1)).normalized()
+	_hero.velocity = aim * 20.0 + Vector3.UP * 18.0
+	_hero.broadcast_anim("staff_vault", 0.52, false)
+	_show("ring", _hero.global_position + Vector3.UP * 0.3, Vector3.ZERO, 3.6)
+	VfxManager.sound("sonic_boom", _hero.global_position)
 
 
 ## X: Wild-Card Storm — 12 homing explosive cards.

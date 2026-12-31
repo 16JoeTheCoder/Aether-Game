@@ -349,9 +349,9 @@ func _watch_hero(delta: float) -> void:
 		_mine("move")
 	elif old["flying"] and now_is["state"] == GameTypes.MovementState.GROUNDED and float(old["fall"]) > GameConfig.num("voice.landing_fall_m_s", 18.0):
 		_mine("landing")
-	if (float(old["q"]) <= 0.0 and float(now_is["q"]) > 0.0) or _attack1_just_pressed():
+	if (float(old["q"]) <= 0.0 and float(now_is["q"]) > 0.0) or Input.is_action_just_pressed("special_q"):
 		_mine("ability_q")
-	if (float(old["e"]) <= 0.0 and float(now_is["e"]) > 0.0) or _attack2_just_pressed():
+	if (float(old["e"]) <= 0.0 and float(now_is["e"]) > 0.0) or Input.is_action_just_pressed("special_e"):
 		_mine("ability_e")
 	# Ultimates are the only thing that takes this much energy at once.
 	if float(old["energy"]) - float(now_is["energy"]) >= 40.0:
@@ -368,14 +368,14 @@ func _watch_hero(delta: float) -> void:
 		_mine("idle")
 
 
-## Unified contract Attack 1: 1 or LMB.
+## Primary attack: LMB.
 func _attack1_just_pressed() -> bool:
-	return Input.is_action_just_pressed("weapon_slot_1") or Input.is_action_just_pressed("fire_repulsor")
+	return Input.is_action_just_pressed("fire_repulsor")
 
 
-## Unified contract Attack 2: 2 or RMB.
+## Heavy / contextual attack: RMB.
 func _attack2_just_pressed() -> bool:
-	return Input.is_action_just_pressed("weapon_slot_2") or Input.is_action_just_pressed("fire_missiles")
+	return Input.is_action_just_pressed("fire_missiles")
 
 
 func _mine(cue: String) -> void:

@@ -20,8 +20,10 @@ func _run() -> void:
 	await get_tree().create_timer(1.0).timeout
 	var director: RunDirector = get_tree().get_first_node_in_group("run_director") as RunDirector
 	director.set_sandbox(true)
-	GameEvents.world_seed_ready.emit(1337, [] as Array[int])
 	var world: WorldGenerator = get_tree().get_first_node_in_group("world_generator") as WorldGenerator
+	GameEvents.world_seed_ready.emit(1337, [] as Array[int])
+	while world != null and not world.is_generated():
+		await get_tree().process_frame
 	var hero: PetrelHero = get_tree().get_first_node_in_group("heroes") as PetrelHero
 	var at: Vector3 = world.get_spawn_points(1, 6)[2]
 	hero.recall_to(at + Vector3.UP)
