@@ -16,6 +16,7 @@ var active_cosmetic: int = 0
 var active_hero: int = 0
 var unlocked_heroes: Array[int] = [0]
 var player_token: String = ""
+var player_name: String = ""
 var lifetime_stats: Dictionary = {}
 var black_box_reel: Array[Dictionary] = []
 var last_wall_of_shame: Dictionary = {}
@@ -36,6 +37,7 @@ func reset_for_tests() -> void:
 	active_hero = 0
 	unlocked_heroes = [0]
 	player_token = ""
+	player_name = ""
 	lifetime_stats = {}
 	black_box_reel = []
 	last_wall_of_shame = {}
@@ -79,6 +81,7 @@ func load_profile() -> void:
 			if not unlocked_heroes.has(hid):
 				unlocked_heroes.append(hid)
 	player_token = str(d.get("player_token", ""))
+	player_name = str(d.get("player_name", "")).strip_edges().left(20)
 	var stats_raw: Variant = d.get("lifetime_stats", {})
 	lifetime_stats = (stats_raw as Dictionary).duplicate(true) if stats_raw is Dictionary else {}
 	var reel_raw: Variant = d.get("black_box_reel", [])
@@ -107,6 +110,7 @@ func save() -> void:
 		"active_hero": active_hero,
 		"unlocked_heroes": unlocked_heroes,
 		"player_token": player_token,
+		"player_name": player_name,
 		"lifetime_stats": lifetime_stats,
 		"black_box_reel": black_box_reel,
 		"last_wall_of_shame": last_wall_of_shame,

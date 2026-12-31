@@ -37,10 +37,41 @@ const BADGE_NAMES: Array[String] = [
 	"Overclock Master",
 ]
 
+enum ViewMode { HOME_HUB, SQUAD_SOLO, SQUAD_COOP }
+
+const CONTRACT_CHOICES: Array[Array] = [
+	[GameTypes.MutatorId.PINBALL_CHAOS, "Pinball Chaos"],
+	[GameTypes.MutatorId.ORBITAL_LOW_G, "Orbital Low-G"],
+	[GameTypes.MutatorId.GLASS_CANNON, "Glass Cannon"],
+	[GameTypes.MutatorId.DOUBLE_FEATURE, "Double Feature"],
+]
+
 static var _shown: bool = false
 
 var _camera: Camera3D
 var _ui: Control
+var _home_view: Control
+var _squad_view: Control
+var _view_mode: int = ViewMode.HOME_HUB
+var _home_hero_label: Label
+var _home_continue_btn: Button
+var _squad_title_label: Label
+var _squad_status_label: Label
+var _slot_panels: Array[PanelContainer] = []
+var _slot_strips: Array[ColorRect] = []
+var _slot_names: Array[Label] = []
+var _slot_heroes: Array[Label] = []
+var _slot_badges: Array[Label] = []
+var _slot_ready_labels: Array[Label] = []
+var _slot_icons: Array[TextureRect] = []
+var _coop_box: Control
+var _callsign_input: LineEdit
+var _addr_input: LineEdit
+var _pass_input: LineEdit
+var _ready_btn: Button
+var _deploy_btn: Button
+var _contract_buttons: Array[Button] = []
+var _preview_abilities: VBoxContainer
 var _preview_panel: PanelContainer
 var _accent_strip: ColorRect
 var _p_name: Label
@@ -136,17 +167,66 @@ func _ready() -> void:
 	_ui.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_ui)
 	_build_backdrop()
-	_build_header()
-	_build_roster_strip()
-	_build_preview()
-	_build_cards()
-	_build_actions()
+	_build_home_hub()
+	_build_squad_screen()
+	var net: NetManager = _net()
+	if net != null and not net.squad_state_changed.is_connected(_on_squad_state_changed):
+		net.squad_state_changed.connect(_on_squad_state_changed)
+	if not GameEvents.world_seed_ready.is_connected(_on_world_seed_ready):
+		GameEvents.world_seed_ready.connect(_on_world_seed_ready)
+	_set_view_mode(ViewMode.HOME_HUB)
 	_refresh_selection()
 	_refresh_menu_buttons()
-	_refresh_occupancy()
+	_refresh_squad_ui()
 	_ensure_cursor()
 	_ui.modulate.a = 0.0
-	_ui.create_tween().tween_property(_ui, "modulate:a", 1.0, 0.65)
+	_ui.create_tween().tween_property(_ui, "modulate:a", 1.0, 0.55)
+
+
+func _exit_tree() -> void:
+	var net: NetManager = _net()
+	if net != null and net.squad_state_changed.is_connected(_on_squad_state_changed):
+		net.squad_state_changed.disconnect(_on_squad_state_changed)
+	if GameEvents.world_seed_ready.is_connected(_on_world_seed_ready):
+		GameEvents.world_seed_ready.disconnect(_on_world_seed_ready)
+
+
+func get_view_mode() -> int:
+	return _view_mode
+
+
+func open_home_hub() -> void:
+	_set_view_mode(ViewMode.HOME_HUB)
+
+
+func open_squad_solo() -> void:
+	_set_view_mode(ViewMode.SQUAD_SOLO)
+
+
+func open_squad_coop() -> void:
+	_set_view_mode(ViewMode.SQUAD_COOP)
+
+
+func _on_world_seed_ready(_seed: int, _mutators: Array[int]) -> void:
+	if not _leaving:
+		proceed()
+
+
+func _set_view_mode(mode: int) -> void:
+	_view_mode = mode
+	if _home_view != null:
+		_home_view.visible = (mode == ViewMode.HOME_HUB)
+	if _squad_view != null:
+		_squad_view.visible = (mode != ViewMode.HOME_HUB)
+	if _coop_box != null:
+		_coop_box.visible = (mode == ViewMode.SQUAD_COOP)
+	if _ready_btn != null:
+		_ready_btn.visible = (mode == ViewMode.SQUAD_COOP)
+	if _squad_title_label != null:
+		_squad_title_label.text = "SOLO DEPLOYMENT" if mode == ViewMode.SQUAD_SOLO else "SQUAD CO-OP"
+	_refresh_menu_buttons()
+	_refresh_selection()
+	_refresh_squad_ui()
 
 
 # --- Data helpers --------------------------------------------------------------------------------
@@ -370,87 +450,178 @@ func _build_backdrop() -> void:
 	_ui.add_child(bottom)
 
 
-func _build_header() -> void:
-	var head: Control = _region(_ui, Vector4(0, 0, 0, 0), Vector4(30, 22, 860, 96))
-	var col: VBoxContainer = VBoxContainer.new()
-	col.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	col.add_theme_constant_override("separation", 3)
-	col.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	head.add_child(col)
+func _build_home_hub() -> void:
+	_home_view = Control.new()
+	_home_view.name = "HomeHubView"
+	_home_view.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_home_view.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_ui.add_child(_home_view)
+
+	# Brand lockup top-left
+	var head: Control = _region(_home_view, Vector4(0, 0, 0, 0), Vector4(48, 42, 760, 140))
+	var hcol: VBoxContainer = VBoxContainer.new()
+	hcol.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	hcol.add_theme_constant_override("separation", 4)
+	hcol.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	head.add_child(hcol)
 	var game_name: String = str(ProjectSettings.get_setting("application/config/name")).to_upper()
 	if game_name.is_empty():
 		game_name = "IRON AETHER SWARM"
-	col.add_child(_label(game_name, 34, BONE))
+	hcol.add_child(_label(game_name, 42, BONE))
 	var tag_row: HBoxContainer = HBoxContainer.new()
 	tag_row.add_theme_constant_override("separation", 10)
 	tag_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	col.add_child(tag_row)
+	hcol.add_child(tag_row)
 	var bar: ColorRect = ColorRect.new()
 	bar.color = AMBER
-	bar.custom_minimum_size = Vector2(34, 4)
+	bar.custom_minimum_size = Vector2(38, 4)
 	bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	tag_row.add_child(bar)
-	tag_row.add_child(_label("VILLAGE FRONT GATE  ·  PICK YOUR HERO", 12, AMBER))
+	tag_row.add_child(_label("OPERATIONS HUB", 13, AMBER))
+
+	# Left vertical menu rail (Home hub main menu)
+	var rail: Control = _region(_home_view, Vector4(0, 0, 0, 1), Vector4(48, 176, 390, -48))
+	var col: VBoxContainer = VBoxContainer.new()
+	col.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	col.alignment = BoxContainer.ALIGNMENT_CENTER
+	col.add_theme_constant_override("separation", 10)
+	col.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	rail.add_child(col)
+	col.add_child(_primary_button("PLAY SOLO", "PlaySoloButton", func() -> void:
+		_click_sound()
+		open_squad_solo()))
+	col.add_child(_secondary_button("SQUAD CO-OP", "SquadCoopButton", func() -> void:
+		_click_sound()
+		open_squad_coop(), 48, 16))
+	col.add_child(_secondary_button("TWEAK WORLD", "SandboxButton", _enter_sandbox, 44, 15))
+	_home_continue_btn = _secondary_button("CONTINUE", "ContinueButton", _on_continue, 56, 13)
+	_home_continue_btn.visible = false
+	col.add_child(_home_continue_btn)
+	_continue_btn = _home_continue_btn
+	col.add_child(_secondary_button("LOAD GAME", "LoadGameButton", _open_load_game, 42, 14))
+	col.add_child(_secondary_button("STATS", "StatsButton", _toggle_stats, 40, 14))
+	col.add_child(_secondary_button("SETTINGS", "SettingsButton", _toggle_settings, 40, 14))
+	col.add_child(_secondary_button("QUIT", "QuitButton", _on_quit, 40, 14))
+
+	# Subtle active unit badge bottom-right
+	var badge_region: Control = _region(_home_view, Vector4(1, 1, 1, 1), Vector4(-360, -96, -40, -34))
+	var badge_panel: PanelContainer = PanelContainer.new()
+	badge_panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	badge_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	badge_panel.add_theme_stylebox_override("panel", _flat(Color(0.03, 0.045, 0.068, 0.84), Color(BONE, 0.16), 1, 8, 10))
+	badge_region.add_child(badge_panel)
+	_home_hero_label = _label("ACTIVE HERO  ·  PETREL", 13, BONE, HORIZONTAL_ALIGNMENT_RIGHT)
+	_home_hero_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	badge_panel.add_child(_home_hero_label)
 
 
-func _build_roster_strip() -> void:
-	var strip_region: Control = _region(_ui, Vector4(0, 0, 1, 0), Vector4(30, 100, -430, 144))
-	var panel: PanelContainer = PanelContainer.new()
-	panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	panel.add_theme_stylebox_override("panel", _flat(Color(0.025, 0.04, 0.06, 0.88), Color(BONE, 0.14), 1, 8, 8))
-	strip_region.add_child(panel)
-	var row: HBoxContainer = HBoxContainer.new()
-	row.add_theme_constant_override("separation", 10)
-	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	panel.add_child(row)
-	row.add_child(_icon_rect("ui_party", TEAL, 22))
-	_strip_party_label = _label("SOLO", 12, AMBER)
-	_strip_party_label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	row.add_child(_strip_party_label)
-	var sep: ColorRect = ColorRect.new()
-	sep.color = Color(BONE, 0.14)
-	sep.custom_minimum_size = Vector2(1, 20)
-	sep.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	sep.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	row.add_child(sep)
-	for i: int in Roster.hero_count():
-		var chip: HBoxContainer = HBoxContainer.new()
-		chip.add_theme_constant_override("separation", 4)
-		chip.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		var dot: ColorRect = ColorRect.new()
-		dot.color = Color(BONE, 0.22)
-		dot.custom_minimum_size = Vector2(8, 8)
-		dot.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		dot.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		chip.add_child(dot)
-		var lbl: Label = _label("%s · AVAILABLE" % _hero_name(i), 10, Color(BONE, 0.55))
-		lbl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		chip.add_child(lbl)
-		_chip_dots.append(dot)
-		_chip_labels.append(lbl)
-		row.add_child(chip)
+func _build_squad_screen() -> void:
+	_squad_view = Control.new()
+	_squad_view.name = "SquadScreenView"
+	_squad_view.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_squad_view.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_squad_view.visible = false
+	_ui.add_child(_squad_view)
+
+	# Top bar: Back to Home + Mode Title + Connection Status
+	var top_bar: Control = _region(_squad_view, Vector4(0, 0, 1, 0), Vector4(28, 18, -28, 62))
+	var top_row: HBoxContainer = HBoxContainer.new()
+	top_row.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	top_row.add_theme_constant_override("separation", 14)
+	top_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	top_bar.add_child(top_row)
+	var back_btn: Button = _secondary_button("← HOME", "BackToHomeButton", func() -> void:
+		_click_sound()
+		open_home_hub(), 36, 13)
+	back_btn.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	back_btn.custom_minimum_size = Vector2(118, 36)
+	top_row.add_child(back_btn)
+	_squad_title_label = _label("SQUAD CO-OP", 26, BONE)
+	_squad_title_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_squad_title_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	top_row.add_child(_squad_title_label)
+	_squad_status_label = _label("SOLO READY", 12, AMBER, HORIZONTAL_ALIGNMENT_RIGHT)
+	_squad_status_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	top_row.add_child(_squad_status_label)
+
+	# 5 COD/Fortnite-style Party Slots Strip
+	var slots_region: Control = _region(_squad_view, Vector4(0, 0, 1, 0), Vector4(28, 70, -28, 152))
+	var slots_row: HBoxContainer = HBoxContainer.new()
+	slots_row.name = "PartySlotsStrip"
+	slots_row.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	slots_row.add_theme_constant_override("separation", 8)
+	slots_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	slots_region.add_child(slots_row)
+	for i: int in NetManager.MAX_PLAYERS:
+		var sp: PanelContainer = PanelContainer.new()
+		sp.name = "SquadSlot%d" % i
+		sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		sp.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		sp.add_theme_stylebox_override("panel", _flat(Color(0.03, 0.045, 0.068, 0.88), Color(BONE, 0.14), 1, 8, 8))
+		slots_row.add_child(sp)
+		var scol: VBoxContainer = VBoxContainer.new()
+		scol.add_theme_constant_override("separation", 3)
+		scol.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		sp.add_child(scol)
+		var sstrip: ColorRect = ColorRect.new()
+		sstrip.color = Color(PEER_COLORS[i % PEER_COLORS.size()], 0.25)
+		sstrip.custom_minimum_size = Vector2(0, 3)
+		sstrip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		scol.add_child(sstrip)
+		var head_row: HBoxContainer = HBoxContainer.new()
+		head_row.add_theme_constant_override("separation", 6)
+		head_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		scol.add_child(head_row)
+		var sicon: TextureRect = _icon_rect("ui_party", Color(BONE, 0.35), 20)
+		head_row.add_child(sicon)
+		var sname: Label = _label("SLOT %d" % (i + 1), 12, Color(BONE, 0.45))
+		sname.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		sname.clip_text = true
+		head_row.add_child(sname)
+		var sbadge: Label = _label("", 9, AMBER, HORIZONTAL_ALIGNMENT_RIGHT)
+		head_row.add_child(sbadge)
+		var foot_row: HBoxContainer = HBoxContainer.new()
+		foot_row.add_theme_constant_override("separation", 6)
+		foot_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		scol.add_child(foot_row)
+		var shero: Label = _label("OPEN SLOT", 11, Color(BONE, 0.4))
+		shero.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		shero.clip_text = true
+		foot_row.add_child(shero)
+		var sready: Label = _label("", 10, TEAL, HORIZONTAL_ALIGNMENT_RIGHT)
+		foot_row.add_child(sready)
+		_slot_panels.append(sp)
+		_slot_strips.append(sstrip)
+		_slot_icons.append(sicon)
+		_slot_names.append(sname)
+		_slot_badges.append(sbadge)
+		_slot_heroes.append(shero)
+		_slot_ready_labels.append(sready)
+
+	_build_preview()
+	_build_cards()
+	_build_actions()
 
 
 func _build_preview() -> void:
-	var anchor: Control = _region(_ui, Vector4(0, 0, 0, 0), Vector4(30, 152, 470, 342))
+	var anchor: Control = _region(_squad_view, Vector4(0, 0, 0, 0), Vector4(28, 162, 412, 412))
 	_preview_panel = PanelContainer.new()
 	_preview_panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_preview_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_preview_panel.add_theme_stylebox_override("panel", _flat(SLATE_DARK, Color(AMBER, 0.7), 2, 10, 14))
+	_preview_panel.add_theme_stylebox_override("panel", _flat(SLATE_DARK, Color(AMBER, 0.7), 2, 10, 12))
 	anchor.add_child(_preview_panel)
 	var col: VBoxContainer = VBoxContainer.new()
-	col.add_theme_constant_override("separation", 6)
+	col.add_theme_constant_override("separation", 5)
 	col.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_preview_panel.add_child(col)
 	var head: HBoxContainer = HBoxContainer.new()
-	head.add_theme_constant_override("separation", 12)
+	head.add_theme_constant_override("separation", 10)
 	head.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	col.add_child(head)
 	_accent_strip = ColorRect.new()
 	_accent_strip.color = AMBER
-	_accent_strip.custom_minimum_size = Vector2(6, 66)
+	_accent_strip.custom_minimum_size = Vector2(5, 56)
 	_accent_strip.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	head.add_child(_accent_strip)
 	var names: VBoxContainer = VBoxContainer.new()
@@ -458,64 +629,45 @@ func _build_preview() -> void:
 	names.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	names.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	head.add_child(names)
-	_p_role = _label("ROLE", 11, AMBER)
+	_p_role = _label("ROLE", 10, AMBER)
 	names.add_child(_p_role)
-	_p_name = _label("HERO", 31, BONE)
+	_p_name = _label("HERO", 26, BONE)
 	names.add_child(_p_name)
-	_p_sub = _label("Subtitle", 12, Color(BONE, 0.72))
+	_p_sub = _label("Subtitle", 11, Color(BONE, 0.72))
 	names.add_child(_p_sub)
-	var sep: ColorRect = ColorRect.new()
-	sep.color = Color(BONE, 0.14)
-	sep.custom_minimum_size = Vector2(0, 1)
-	sep.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	col.add_child(sep)
 	var stars_row: HBoxContainer = HBoxContainer.new()
 	stars_row.add_theme_constant_override("separation", 8)
 	stars_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	col.add_child(stars_row)
-	_p_stars = _label("★★☆☆☆", 15, AMBER)
+	_p_stars = _label("★★☆☆☆", 13, AMBER)
 	stars_row.add_child(_p_stars)
 	_p_hint = _label("DIFFICULTY", 10, Color(BONE, 0.5))
 	_p_hint.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	stars_row.add_child(_p_hint)
-	_p_sig = _label("", 11, Color(BONE, 0.82))
+	_p_sig = _label("", 10, Color(BONE, 0.82))
 	_p_sig.clip_text = true
 	col.add_child(_p_sig)
+	_preview_abilities = VBoxContainer.new()
+	_preview_abilities.add_theme_constant_override("separation", 2)
+	_preview_abilities.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	col.add_child(_preview_abilities)
 
 
 func _build_cards() -> void:
-	var area: Control = _region(_ui, Vector4(0, 1, 1, 1), Vector4(30, -548, -430, -30))
-	var stack: VBoxContainer = VBoxContainer.new()
-	stack.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	stack.add_theme_constant_override("separation", 8)
-	stack.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	area.add_child(stack)
-	var top_row: HBoxContainer = HBoxContainer.new()
-	top_row.add_theme_constant_override("separation", 10)
-	top_row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	top_row.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	top_row.size_flags_stretch_ratio = 1.85
-	top_row.custom_minimum_size = Vector2(0, 316)
-	top_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	stack.add_child(top_row)
-	var bottom_row: HBoxContainer = HBoxContainer.new()
-	bottom_row.add_theme_constant_override("separation", 10)
-	bottom_row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	bottom_row.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	bottom_row.size_flags_stretch_ratio = 1.0
-	bottom_row.custom_minimum_size = Vector2(0, 174)
-	bottom_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	stack.add_child(bottom_row)
+	var area: Control = _region(_squad_view, Vector4(0, 1, 1, 1), Vector4(28, -290, -396, -24))
+	var grid: GridContainer = GridContainer.new()
+	grid.columns = 3
+	grid.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	grid.add_theme_constant_override("h_separation", 8)
+	grid.add_theme_constant_override("v_separation", 8)
+	grid.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	area.add_child(grid)
 	var count: int = Roster.hero_count()
 	for i: int in count:
-		var compact: bool = i >= 3
-		var card: Button = _make_hero_card(i, compact)
+		var card: Button = _make_hero_card(i, true)
 		card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		card.size_flags_vertical = Control.SIZE_EXPAND_FILL
-		if compact:
-			bottom_row.add_child(card)
-		else:
-			top_row.add_child(card)
+		grid.add_child(card)
 		_cards.append(card)
 
 
@@ -669,12 +821,16 @@ func _make_hero_card(index: int, compact: bool) -> Button:
 	sep.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	col.add_child(sep)
 
-	# Ability rows: LMB, RMB, Q, E, X.
+	# Compact ability preview (first 2 keys on card; full 5-ability loadout in selected hero panel)
 	var abilities: Variant = data.get("abilities", [])
 	if abilities is Array:
+		var shown: int = 0
 		for ability: Variant in (abilities as Array):
 			if ability is Dictionary:
+				if compact and shown >= 2:
+					break
 				col.add_child(_ability_row(ability as Dictionary, accent, compact))
+				shown += 1
 
 	# Signature move line.
 	var sig_prefix: String = "SIG" if compact else "SIGNATURE"
@@ -741,32 +897,244 @@ func _ability_row(ability: Dictionary, accent: Color, compact: bool) -> HBoxCont
 
 
 func _build_actions() -> void:
-	var bar: Control = _region(_ui, Vector4(1, 0, 1, 1), Vector4(-410, 140, -30, -30))
+	var bar: Control = _region(_squad_view, Vector4(1, 0, 1, 1), Vector4(-376, 162, -28, -24))
+	var panel: PanelContainer = PanelContainer.new()
+	panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	panel.add_theme_stylebox_override("panel", _flat(SLATE_DARK, Color(BONE, 0.16), 1, 10, 12))
+	bar.add_child(panel)
 	var col: VBoxContainer = VBoxContainer.new()
-	col.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	col.alignment = BoxContainer.ALIGNMENT_CENTER
 	col.add_theme_constant_override("separation", 8)
-	col.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	bar.add_child(col)
-	var menu_head: Label = _label("START MENU", 11, AMBER, HORIZONTAL_ALIGNMENT_CENTER)
-	col.add_child(menu_head)
-	_continue_btn = _secondary_button("CONTINUE", "ContinueButton", _on_continue, 64, 14)
-	_continue_btn.visible = false
-	col.add_child(_continue_btn)
-	var new_run: Button = _primary_button("NEW RUN", "NewRunButton", _on_new_run)
-	col.add_child(new_run)
-	_hint = _label("NEW RUN AS PETREL", 11, AMBER, HORIZONTAL_ALIGNMENT_CENTER)
+	panel.add_child(col)
+
+	# Co-op Host / Join & Callsign section (visible in SQUAD_COOP)
+	_coop_box = VBoxContainer.new()
+	(_coop_box as VBoxContainer).add_theme_constant_override("separation", 6)
+	col.add_child(_coop_box)
+	_coop_box.add_child(_label("SQUAD CONNECTION", 10, AMBER))
+	var name_row: HBoxContainer = HBoxContainer.new()
+	name_row.add_theme_constant_override("separation", 6)
+	_coop_box.add_child(name_row)
+	_callsign_input = LineEdit.new()
+	_callsign_input.placeholder_text = "Callsign"
+	var net: NetManager = _net()
+	_callsign_input.text = net.get_local_player_name() if net != null else "Pilot"
+	_callsign_input.max_length = 20
+	_callsign_input.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_callsign_input.text_submitted.connect(func(txt: String) -> void:
+		if _net() != null:
+			_net().set_player_name(txt))
+	name_row.add_child(_callsign_input)
+	var set_name_btn: Button = _small_button("SET", func() -> void:
+		if _net() != null:
+			_net().set_player_name(_callsign_input.text))
+	set_name_btn.custom_minimum_size = Vector2(54, 30)
+	name_row.add_child(set_name_btn)
+
+	_addr_input = LineEdit.new()
+	_addr_input.placeholder_text = "Address (127.0.0.1:7777)"
+	_addr_input.text = NetManager.last_address if not NetManager.last_address.is_empty() else "127.0.0.1:7777"
+	_coop_box.add_child(_addr_input)
+	_pass_input = LineEdit.new()
+	_pass_input.placeholder_text = "Room Password (optional)"
+	_pass_input.secret = true
+	_coop_box.add_child(_pass_input)
+
+	var hj_row: HBoxContainer = HBoxContainer.new()
+	hj_row.add_theme_constant_override("separation", 6)
+	_coop_box.add_child(hj_row)
+	var host_btn: Button = _secondary_button("HOST SQUAD", "HostSquadButton", _on_host_squad, 36, 12)
+	var join_btn: Button = _secondary_button("JOIN SQUAD", "JoinSquadButton", _on_join_squad, 36, 12)
+	hj_row.add_child(host_btn)
+	hj_row.add_child(join_btn)
+	_coop_box.add_child(_secondary_button("WALK VILLAGE", "WalkVillageButton", _on_walk_village, 32, 12))
+
+	# Mode / Contracts
+	col.add_child(_label("MODE & CONTRACTS", 10, AMBER))
+	var contract_grid: GridContainer = GridContainer.new()
+	contract_grid.columns = 2
+	contract_grid.add_theme_constant_override("h_separation", 6)
+	contract_grid.add_theme_constant_override("v_separation", 6)
+	col.add_child(contract_grid)
+	_contract_buttons.clear()
+	for entry: Array in CONTRACT_CHOICES:
+		var cid: int = int(entry[0])
+		var cname: String = str(entry[1])
+		var cb: Button = _small_button(cname, _on_contract_toggled.bind(cid))
+		cb.custom_minimum_size = Vector2(0, 30)
+		cb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		cb.set_meta("contract_id", cid)
+		contract_grid.add_child(cb)
+		_contract_buttons.append(cb)
+
+	var spacer: Control = Control.new()
+	spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	spacer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	col.add_child(spacer)
+
+	_ready_btn = _secondary_button("READY UP", "ReadyButton", _on_toggle_ready, 40, 14)
+	col.add_child(_ready_btn)
+	_deploy_btn = _primary_button("DEPLOY", "DeployButton", _on_deploy)
+	col.add_child(_deploy_btn)
+	_hint = _label("READY TO DEPLOY AS PETREL", 11, AMBER, HORIZONTAL_ALIGNMENT_CENTER)
 	col.add_child(_hint)
-	var gap: Control = Control.new()
-	gap.custom_minimum_size = Vector2(0, 6)
-	gap.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	col.add_child(gap)
-	col.add_child(_secondary_button("LOAD GAME", "LoadGameButton", _open_load_game))
-	col.add_child(_secondary_button("TWEAK WORLD", "SandboxButton", _enter_sandbox))
-	col.add_child(_secondary_button("WALK VILLAGE / CO-OP", "WalkVillageButton", _on_walk_village))
-	col.add_child(_secondary_button("STATS", "StatsButton", _toggle_stats))
-	col.add_child(_secondary_button("SETTINGS", "SettingsButton", _toggle_settings))
-	col.add_child(_secondary_button("QUIT", "QuitButton", _on_quit))
+
+
+func _on_host_squad() -> void:
+	var net: NetManager = _net()
+	if net == null:
+		return
+	_click_sound()
+	if _callsign_input != null:
+		net.set_player_name(_callsign_input.text)
+	var pw: String = _pass_input.text if _pass_input != null else ""
+	if net.host_game(NetManager.PORT, pw):
+		_set_hint("HOSTING ON PORT %d" % NetManager.PORT, TEAL)
+	else:
+		_set_hint("COULD NOT HOST ON PORT %d" % NetManager.PORT, DANGER)
+	_refresh_squad_ui()
+
+
+func _on_join_squad() -> void:
+	var net: NetManager = _net()
+	if net == null:
+		return
+	_click_sound()
+	if _callsign_input != null:
+		net.set_player_name(_callsign_input.text)
+	var addr: String = _addr_input.text.strip_edges() if _addr_input != null else "127.0.0.1:7777"
+	if addr.is_empty():
+		addr = "127.0.0.1:7777"
+	var pw: String = _pass_input.text if _pass_input != null else ""
+	net.join_game(addr, NetManager.PORT, pw)
+	_set_hint("CONNECTING TO %s ..." % addr, TEAL)
+	_refresh_squad_ui()
+
+
+func _on_toggle_ready() -> void:
+	var net: NetManager = _net()
+	if net == null:
+		return
+	_click_sound()
+	var now_ready: bool = not net.is_peer_ready(net.get_local_peer_id())
+	net.set_squad_ready(now_ready)
+	_refresh_squad_ui()
+
+
+func _on_contract_toggled(contract_id: int) -> void:
+	var net: NetManager = _net()
+	if net == null or not net.is_captain():
+		return
+	_click_sound()
+	var current: Array[int] = net.get_lobby_mutators().duplicate()
+	if current.has(contract_id):
+		current.erase(contract_id)
+	else:
+		current.append(contract_id)
+	net.order("contracts", current)
+	_refresh_squad_ui()
+
+
+func _on_deploy() -> void:
+	if _leaving or _any_overlay_open():
+		return
+	if not _commit_hero():
+		return
+	var net: NetManager = _net()
+	if net != null and net.is_networked() and not net.is_captain():
+		_set_hint("ONLY HOST / CAPTAIN CAN DEPLOY", DANGER)
+		return
+	_click_sound()
+	proceed()
+	if net != null:
+		net.deploy_squad()
+
+
+func _on_squad_state_changed(_slots: Array[Dictionary]) -> void:
+	_refresh_squad_ui()
+
+
+func _refresh_squad_ui() -> void:
+	var net: NetManager = _net()
+	var slots: Array[Dictionary] = net.get_squad_slots() if net != null else []
+	var occupied_count: int = 0
+	var taken_heroes: Dictionary = {}
+	var local_peer: int = net.get_local_peer_id() if net != null else 1
+	for i: int in _slot_panels.size():
+		var slot: Dictionary = slots[i] if i < slots.size() else {"occupied": false}
+		var occ: bool = bool(slot.get("occupied", false))
+		var col: Color = PEER_COLORS[i % PEER_COLORS.size()]
+		if occ:
+			occupied_count += 1
+			var h_idx: int = int(slot.get("hero", 0))
+			taken_heroes[h_idx] = int(slot.get("peer_id", 0))
+			var is_host_slot: bool = bool(slot.get("is_host", false))
+			var is_ready_slot: bool = bool(slot.get("ready", false))
+			var h_accent: Color = _hero_accent(h_idx)
+			_slot_panels[i].add_theme_stylebox_override("panel", _flat(Color(0.045, 0.065, 0.095, 0.94), Color(col, 0.78), 2 if bool(slot.get("is_local", false)) else 1, 8, 8))
+			_slot_strips[i].color = col
+			_slot_names[i].text = str(slot.get("name", "Pilot"))
+			_slot_names[i].add_theme_color_override("font_color", BONE)
+			_slot_badges[i].text = "HOST" if is_host_slot else ""
+			_slot_heroes[i].text = str(slot.get("hero_name", _hero_name(h_idx))).to_upper()
+			_slot_heroes[i].add_theme_color_override("font_color", h_accent)
+			_slot_ready_labels[i].text = "READY" if is_ready_slot else "STANDBY"
+			_slot_ready_labels[i].add_theme_color_override("font_color", TEAL if is_ready_slot else Color(BONE, 0.45))
+			_slot_icons[i].texture = _icon("ui_party", col, 20)
+		else:
+			_slot_panels[i].add_theme_stylebox_override("panel", _flat(Color(0.024, 0.035, 0.052, 0.68), Color(BONE, 0.1), 1, 8, 8))
+			_slot_strips[i].color = Color(BONE, 0.12)
+			_slot_names[i].text = "SLOT %d" % (i + 1)
+			_slot_names[i].add_theme_color_override("font_color", Color(BONE, 0.35))
+			_slot_badges[i].text = ""
+			_slot_heroes[i].text = "SOLO" if _view_mode == ViewMode.SQUAD_SOLO else "OPEN SLOT"
+			_slot_heroes[i].add_theme_color_override("font_color", Color(BONE, 0.28))
+			_slot_ready_labels[i].text = ""
+			_slot_icons[i].texture = _icon("ui_party", Color(BONE, 0.2), 20)
+
+	# Hero picker Taken / Selected / Available states
+	for i: int in _card_occ_labels.size():
+		var owner_peer: int = int(taken_heroes.get(i, -1))
+		var lbl: Label = _card_occ_labels[i]
+		var dot: ColorRect = _card_occ_dots[i]
+		if owner_peer == local_peer:
+			lbl.text = "SELECTED"
+			lbl.add_theme_color_override("font_color", TEAL)
+			dot.color = TEAL
+		elif owner_peer >= 0:
+			lbl.text = "TAKEN"
+			lbl.add_theme_color_override("font_color", DANGER)
+			dot.color = DANGER
+		else:
+			var avail: bool = i < Roster.hero_count() and Roster.is_hero_ready(i)
+			lbl.text = "AVAILABLE" if avail else "LOCKED"
+			lbl.add_theme_color_override("font_color", Color(BONE, 0.55))
+			dot.color = Color(BONE, 0.25)
+
+	# Status, Ready, Contracts & Deploy button
+	if _squad_status_label != null:
+		if net != null and net.is_networked():
+			var role_tag: String = "HOSTING" if net.is_host() else "CONNECTED"
+			_squad_status_label.text = "%s  ·  %d / %d SQUAD" % [role_tag, occupied_count, NetManager.MAX_PLAYERS]
+		else:
+			_squad_status_label.text = "SOLO LOADOUT" if _view_mode == ViewMode.SQUAD_SOLO else "LOCAL SQUAD (HOST OR JOIN)"
+	if _ready_btn != null and net != null:
+		var local_ready: bool = net.is_peer_ready(local_peer)
+		_ready_btn.text = "READY ✓" if local_ready else "READY UP"
+		_paint_choice_button(_ready_btn, local_ready, TEAL)
+	if _deploy_btn != null and net != null:
+		var can_deploy: bool = (not net.is_networked()) or net.is_captain()
+		_deploy_btn.disabled = not can_deploy
+		if not can_deploy:
+			_deploy_btn.text = "WAITING FOR HOST"
+		elif net.is_networked():
+			var rc: Dictionary = net.get_ready_counts()
+			_deploy_btn.text = "DEPLOY (%d/%d READY)" % [int(rc["ready"]), int(rc["total"])]
+		else:
+			_deploy_btn.text = "DEPLOY"
+	var active_muts: Array[int] = net.get_lobby_mutators() if net != null else []
+	for cb: Button in _contract_buttons:
+		var cid: int = int(cb.get_meta("contract_id", -1))
+		_paint_choice_button(cb, active_muts.has(cid), AMBER)
 
 
 func _primary_button(text: String, node_name: String, action: Callable) -> Button:
@@ -876,8 +1244,18 @@ func _refresh_selection() -> void:
 	_p_hint.text = "DIFFICULTY %d / 5" % clampi(int(data.get("difficulty", 2)), 1, 5)
 	_p_sig.text = "SIGNATURE  ·  %s" % str(data.get("signature", ""))
 	_p_sig.tooltip_text = str(data.get("signature", ""))
-	_set_hint("NEW RUN AS %s" % name_text.to_upper(), accent)
-	_refresh_occupancy()
+	if _preview_abilities != null:
+		for child: Node in _preview_abilities.get_children():
+			child.queue_free()
+		var abilities: Variant = data.get("abilities", [])
+		if abilities is Array:
+			for ab: Variant in (abilities as Array):
+				if ab is Dictionary:
+					_preview_abilities.add_child(_ability_row(ab as Dictionary, accent, true))
+	if _home_hero_label != null:
+		_home_hero_label.text = "ACTIVE UNIT  ·  %s  (%s)" % [name_text.to_upper(), str(data.get("role", "HERO")).to_upper()]
+	_set_hint("READY TO DEPLOY AS %s" % name_text.to_upper(), accent)
+	_refresh_squad_ui()
 
 
 ## Bold lead + dim descriptor on one line.
@@ -939,44 +1317,7 @@ func _party_state() -> Dictionary:
 
 
 func _refresh_occupancy() -> void:
-	if _strip_party_label == null:
-		return
-	var state: Dictionary = _party_state()
-	var count: int = int(state.get("count", 1))
-	if count <= 1:
-		_strip_party_label.text = "SOLO"
-	else:
-		_strip_party_label.text = "%d OF %d PLAYERS" % [count, NetManager.MAX_PLAYERS]
-	var occupants: Dictionary = state.get("occupants", {}) as Dictionary
-	var colors: Dictionary = state.get("colors", {}) as Dictionary
-	for i: int in _card_occ_labels.size():
-		var peer_id: int = int(occupants.get(i, -1))
-		var in_use: bool = peer_id >= 0
-		var lbl: Label = _card_occ_labels[i]
-		var dot: ColorRect = _card_occ_dots[i]
-		if in_use:
-			var col: Color = colors.get(peer_id, AMBER) as Color
-			lbl.text = "IN USE"
-			lbl.add_theme_color_override("font_color", col)
-			dot.color = col
-		else:
-			var available: bool = i < Roster.hero_count() and Roster.is_hero_ready(i)
-			lbl.text = "AVAILABLE" if available else "LOCKED"
-			lbl.add_theme_color_override("font_color", Color(BONE, 0.55))
-			dot.color = Color(BONE, 0.25)
-		if i < _chip_dots.size() and i < _chip_labels.size():
-			var chip_dot: ColorRect = _chip_dots[i]
-			var chip_lbl: Label = _chip_labels[i]
-			var hero_name: String = _card_names[i] if i < _card_names.size() else _hero_name(i)
-			if in_use:
-				var chip_col: Color = colors.get(peer_id, AMBER) as Color
-				chip_dot.color = chip_col
-				chip_lbl.text = "%s · %s" % [hero_name, lbl.text]
-				chip_lbl.add_theme_color_override("font_color", chip_col)
-			else:
-				chip_dot.color = Color(BONE, 0.2)
-				chip_lbl.text = "%s · %s" % [hero_name, lbl.text]
-				chip_lbl.add_theme_color_override("font_color", Color(BONE, 0.55))
+	_refresh_squad_ui()
 
 
 # --- Continue / save summary ---------------------------------------------------------------------

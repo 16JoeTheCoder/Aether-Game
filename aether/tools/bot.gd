@@ -116,6 +116,30 @@ func _job_stay() -> void:
 	pass
 
 
+func _job_squad_ready() -> void:
+	var want_hero: int = int(NetManager.option("--pick", "-1"))
+	if want_hero >= 0:
+		_net().choose_hero(want_hero)
+		await _wait(0.6)
+	_net().set_squad_ready(true)
+	var expect: int = int(NetManager.option("--expect", "2"))
+	await _until(func() -> bool:
+		var rc: Dictionary = _net().get_ready_counts()
+		return int(rc["total"]) >= expect and int(rc["ready"]) >= expect
+	, 40.0)
+	var slots: Array[Dictionary] = _net().get_squad_slots()
+	var occ: Array[String] = []
+	for s: Dictionary in slots:
+		if bool(s.get("occupied", false)):
+			occ.append("%s:%d:host=%s:ready=%s:peer=%d" % [str(s["name"]), int(s["hero"]), str(s["is_host"]), str(s["ready"]), int(s["peer_id"])])
+	_say("SQUAD slots=%d occupied=%d [%s]" % [slots.size(), occ.size(), ",".join(occ)])
+
+
+func _job_squad_deploy() -> void:
+	var deployed: bool = _net().deploy_squad()
+	_say("squad deploy=%s run_started=%s" % [str(deployed), str(await _until(_in_run, 60.0))])
+
+
 func _job_launch() -> void:
 	if not _in_run():
 		_net().order("launch")

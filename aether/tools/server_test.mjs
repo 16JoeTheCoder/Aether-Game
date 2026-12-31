@@ -78,7 +78,7 @@ const scenarios = {
   async crew() {
     const r = new Room('crew', 7801);
     await r.open();
-    const anna = r.bot('tok_anna', 1, 'launch,walk', 26);
+    const anna = r.bot('tok_anna', 1, 'launch,walk', 30);
     await anna.until(' IN', 15);
     const wrong = r.bot('tok_eve', 2, 'stay', 3, { password: 'wrong' });
     const ben = r.bot('tok_ben', 1, 'walk,ping', 17, { more: ['--refit'] });
@@ -142,6 +142,31 @@ const scenarios = {
     const next = r.bot('tok_dora', 4, 'launch', 8);
     await next.done;
     r.want(next.out.includes('run started: true') && next.out.includes('captain=true'), 'no new run after the lost one');
+    await r.close();
+    return r.end();
+  },
+  // Squad screen e2e: dedicated server (peer 1 has no hero), wrong password rejected, host/captain + joiner pick, ready, deploy & late join.
+  async squad() {
+    const r = new Room('squad', 7812);
+    await r.open();
+    const bad = r.bot('tok_bad', 0, 'stay', 3, { password: 'wrong', more: ['--name=Intruder'] });
+    const alpha = r.bot('tok_alpha', 0, 'squad_ready,squad_deploy,stay', 26, { more: ['--name=AlphaLead', '--expect=2'] });
+    await alpha.until(' IN', 20);
+    const bravo = r.bot('tok_bravo', 0, 'squad_ready,stay', 26, { more: ['--name=BravoTwo', '--pick=2', '--expect=2'] });
+    await alpha.until('run_started=true', 45);
+    const late = r.bot('tok_charlie', 3, 'stay', 8, { more: ['--name=CharlieLate'] });
+    await Promise.all([bad.done, alpha.done, bravo.done, late.done]);
+    r.want(bad.out.includes('wrong password'), 'wrong password was not rejected');
+    const sqA = alpha.out.match(/SQUAD (.*)/)?.[1] ?? '';
+    const sqB = bravo.out.match(/SQUAD (.*)/)?.[1] ?? '';
+    r.want(sqA.includes('slots=5 occupied=2') && sqB.includes('slots=5 occupied=2'), `5-slot squad sync failed: A=[${sqA}] B=[${sqB}]`);
+    r.want(sqA.includes('AlphaLead:') && sqA.includes('BravoTwo:2:host=false:ready=true'), `squad names/picks/ready mismatch: ${sqA}`);
+    r.want(!/peer=1(?:[,\]]|$)/.test(sqA), `dedicated server peer 1 leaked into squad slots: ${sqA}`);
+    r.want(alpha.out.includes('squad deploy=true run_started=true'), 'captain squad_deploy did not start run');
+    const hashA = field(last(alpha), 'hash');
+    const hashB = field(last(bravo), 'hash');
+    const hashL = field(last(late), 'hash');
+    r.want(hashA && hashA === hashB && hashA === hashL, `island hashes differ: A=${hashA} B=${hashB} late=${hashL}`);
     await r.close();
     return r.end();
   },

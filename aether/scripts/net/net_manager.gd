@@ -6,6 +6,7 @@ extends Node
 ## host without a hero.
 
 signal saved_run_found(loads: bool, about: String)
+signal squad_state_changed(slots: Array[Dictionary])
 
 const PORT: int = 7777
 const MAX_PLAYERS: int = 5
@@ -38,6 +39,9 @@ var _companion_tier: int = 1
 var _heroes: Dictionary = {}
 var _cosmetics: Dictionary = {}
 var _hero_picks: Dictionary = {}
+var _player_names: Dictionary = {}
+var _ready_peers: Dictionary = {}
+var _squad_snapshot: Array[Dictionary] = []
 ## token -> what is kept of a player: hero, Mark, refits, health, place.
 var _characters: Dictionary[String, Dictionary] = {}
 var _keep_line: bool = false
@@ -155,8 +159,12 @@ func ensure_solo_host() -> void:
 		return
 	_captain = 1
 	if _heroes.is_empty():
-		_claims = {1: {"token": _token(), "hero": _profile.active_hero, "cosmetic": _profile.active_cosmetic}}
+		var local_name: String = get_local_player_name()
+		_claims = {1: {"token": _token(), "hero": _profile.active_hero, "cosmetic": _profile.active_cosmetic, "name": local_name}}
+		_player_names[1] = local_name
+		_ready_peers[1] = true
 		_enter(1)
+		_broadcast_squad_state()
 
 
 func _token() -> String:
@@ -189,6 +197,13 @@ func host_game(port: int = PORT, password: String = "") -> bool:
 		return false
 	_password = password
 	_use_peer(peer)
+	if not is_dedicated():
+		var local_name: String = get_local_player_name()
+		_player_names[1] = local_name
+		_ready_peers[1] = false
+		if _claims.has(1):
+			_claims[1]["name"] = local_name
+		_broadcast_squad_state()
 	GameEvents.chaos_ticker_logged.emit("Hosting on port %d. Crew can join from their lobby." % port)
 	return true
 
@@ -245,7 +260,15 @@ func get_profile_store() -> ProfileStore:
 func _on_peer_authenticating(peer_id: int) -> void:
 	if peer_id == 1:
 		var api: SceneMultiplayer = multiplayer as SceneMultiplayer
-		var claim: Dictionary = {"version": NET_VERSION, "password": _password.sha256_text(), "token": _token(), "hero": int(option("--hero", str(_profile.active_hero))), "cosmetic": _profile.active_cosmetic}
+		var claim: Dictionary = {
+			"version": NET_VERSION,
+			"password": _password.sha256_text(),
+			"token": _token(),
+			"hero": int(option("--hero", str(_profile.active_hero))),
+			"cosmetic": _profile.active_cosmetic,
+			"name": get_local_player_name(),
+			"squad_proto": 1,
+		}
 		api.send_auth(1, var_to_bytes(claim))
 		api.complete_auth(1)
 
@@ -259,7 +282,10 @@ func _on_auth(peer_id: int, bytes: PackedByteArray) -> void:
 		return
 	var reason: String = judge_claim(claim)
 	if reason.is_empty():
-		_claims[peer_id] = {"token": str(claim["token"]), "hero": int(claim.get("hero", 0)), "cosmetic": int(claim.get("cosmetic", 0))}
+		var cname: String = _sanitize_name(str(claim.get("name", "")), peer_id)
+		_claims[peer_id] = {"token": str(claim["token"]), "hero": int(claim.get("hero", 0)), "cosmetic": int(claim.get("cosmetic", 0)), "name": cname}
+		_player_names[peer_id] = cname
+		_ready_peers[peer_id] = false
 		(multiplayer as SceneMultiplayer).complete_auth(peer_id)
 		return
 	_log("refused a player: %s" % reason)
@@ -298,8 +324,11 @@ func _on_peer_disconnected(peer_id: int) -> void:
 		return
 	_claims.erase(peer_id)
 	_arrived.erase(peer_id)
+	_player_names.erase(peer_id)
+	_ready_peers.erase(peer_id)
 	if _captain == peer_id:
 		_rpc_captain.rpc(1 if not is_dedicated() else (_claims.keys()[0] if not _claims.is_empty() else 0))
+	_broadcast_squad_state()
 	_log("player %d left, %d here" % [peer_id, _claims.size()])
 	if is_dedicated() and _heroes.is_empty():
 		save_run()
@@ -325,6 +354,9 @@ func _on_connected_to_server() -> void:
 	_heroes.clear()
 	_claims = {}
 	_characters.clear()
+	_player_names.clear()
+	_ready_peers.clear()
+	_squad_snapshot.clear()
 	_set_timeouts()
 	_rpc_ready.rpc_id(1)
 
@@ -372,6 +404,7 @@ func _rpc_ready() -> void:
 	for id: int in _heroes:
 		_rpc_enter.rpc_id(peer_id, id, _describe(id))
 	_enter(peer_id)
+	_broadcast_squad_state()
 	# After the seed: the joining peer has built its island by the time these arrive.
 	if _launched_seed != 0:
 		_director().sync_peer(peer_id)
@@ -758,6 +791,7 @@ func _ask_hero(index: int) -> void:
 		if _claims.has(peer_id):
 			_claims[peer_id]["hero"] = index
 		_rpc_hero_pick.rpc(index, peer_id)
+		_broadcast_squad_state()
 
 
 @rpc("authority", "call_local", "reliable")
@@ -1025,6 +1059,194 @@ func _rpc_augment(augment_id: int) -> void:
 func _on_mutators_updated(mutators: Array[int]) -> void:
 	_mutators = mutators.duplicate()
 	PhysicsImpactBus.set_active_mutators(_mutators)
+	if is_host():
+		_broadcast_squad_state()
+
+
+# --- Squad Lobby State (Stage 2) -----------------------------------------------------------------
+
+static func _sanitize_name(raw: String, peer_id: int) -> String:
+	var cleaned: String = raw.strip_edges().left(20)
+	return cleaned if not cleaned.is_empty() else "Pilot %d" % peer_id
+
+
+func get_local_player_name() -> String:
+	var cli: String = option("--name", "").strip_edges().left(20)
+	if not cli.is_empty():
+		return cli
+	if not _profile.player_name.is_empty():
+		return _profile.player_name
+	return "Pilot"
+
+
+func set_player_name(raw_name: String) -> void:
+	var cleaned: String = _sanitize_name(raw_name, get_local_peer_id())
+	_profile.player_name = cleaned
+	_profile.save()
+	if is_networked():
+		_ask_squad_name.rpc_id(1, cleaned)
+	else:
+		_player_names[1] = cleaned
+		if _claims.has(1):
+			_claims[1]["name"] = cleaned
+		_broadcast_squad_state()
+
+
+func set_squad_ready(ready: bool) -> void:
+	if is_networked():
+		_ask_squad_ready.rpc_id(1, ready)
+	else:
+		_ready_peers[1] = ready
+		_broadcast_squad_state()
+
+
+func is_peer_ready(peer_id: int) -> bool:
+	for slot: Dictionary in get_squad_slots():
+		if bool(slot.get("occupied", false)) and int(slot.get("peer_id", 0)) == peer_id:
+			return bool(slot.get("ready", false))
+	return bool(_ready_peers.get(peer_id, false))
+
+
+func get_ready_counts() -> Dictionary:
+	var total: int = 0
+	var ready_n: int = 0
+	for slot: Dictionary in get_squad_slots():
+		if bool(slot.get("occupied", false)):
+			total += 1
+			if bool(slot.get("ready", false)):
+				ready_n += 1
+	return {"ready": ready_n, "total": total}
+
+
+func are_all_ready() -> bool:
+	var counts: Dictionary = get_ready_counts()
+	return int(counts["total"]) > 0 and int(counts["ready"]) == int(counts["total"])
+
+
+func deploy_squad() -> bool:
+	if _phase != GameTypes.GamePhase.LOBBY_DANGER_ROOM or _launched_seed != 0:
+		return false
+	if is_networked():
+		if not is_captain():
+			return false
+		order("launch")
+		return true
+	launch_run()
+	return true
+
+
+## Always returns 5 ordered slots. Dedicated server peer 1 is never placed in a slot.
+## Falls back cleanly to _heroes/_hero_picks/_captain when connected to an older server build.
+func get_squad_slots() -> Array[Dictionary]:
+	if not _squad_snapshot.is_empty():
+		var local_id: int = get_local_peer_id()
+		var out: Array[Dictionary] = []
+		for item: Dictionary in _squad_snapshot:
+			var copy: Dictionary = item.duplicate(true)
+			copy["is_local"] = bool(copy.get("occupied", false)) and int(copy.get("peer_id", 0)) == local_id
+			out.append(copy)
+		return out
+	return _build_squad_slots()
+
+
+func _build_squad_slots() -> Array[Dictionary]:
+	var peer_ids: Array[int] = []
+	for raw_id: Variant in _claims.keys():
+		var pid: int = int(raw_id)
+		if is_dedicated() and pid == 1:
+			continue
+		if not peer_ids.has(pid):
+			peer_ids.append(pid)
+	for raw_id: Variant in _heroes.keys():
+		var pid: int = int(raw_id)
+		if is_dedicated() and pid == 1:
+			continue
+		if not peer_ids.has(pid):
+			peer_ids.append(pid)
+	if peer_ids.is_empty() and not is_dedicated() and not is_networked():
+		peer_ids.append(1)
+	var local_id: int = get_local_peer_id()
+	var slots: Array[Dictionary] = []
+	for i: int in MAX_PLAYERS:
+		if i < peer_ids.size():
+			var pid: int = peer_ids[i]
+			var hero_idx: int = clampi(get_hero_pick(pid), 0, maxi(0, Roster.hero_count() - 1))
+			var default_name: String = Roster.hero_kit(hero_idx).display_name
+			var pname: String = str(_player_names.get(pid, ""))
+			if pname.is_empty() and _claims.has(pid):
+				pname = str((_claims[pid] as Dictionary).get("name", ""))
+			if pname.is_empty():
+				pname = get_local_player_name() if pid == local_id else default_name
+			var is_ready_val: bool = bool(_ready_peers.get(pid, not is_networked()))
+			slots.append({
+				"slot_index": i,
+				"occupied": true,
+				"peer_id": pid,
+				"name": pname,
+				"hero": hero_idx,
+				"hero_name": default_name,
+				"color_idx": i,
+				"is_host": pid == _captain,
+				"ready": is_ready_val,
+				"is_local": pid == local_id,
+			})
+		else:
+			slots.append({
+				"slot_index": i,
+				"occupied": false,
+				"peer_id": 0,
+				"name": "",
+				"hero": -1,
+				"hero_name": "",
+				"color_idx": i,
+				"is_host": false,
+				"ready": false,
+				"is_local": false,
+			})
+	return slots
+
+
+func _broadcast_squad_state() -> void:
+	var slots: Array[Dictionary] = _build_squad_slots()
+	if is_networked() and is_host():
+		_rpc_squad_state.rpc(slots)
+	else:
+		_squad_snapshot = slots
+		squad_state_changed.emit(get_squad_slots())
+
+
+@rpc("any_peer", "call_local", "reliable")
+func _ask_squad_ready(ready: bool) -> void:
+	if not is_host():
+		return
+	var peer_id: int = _peer(multiplayer.get_remote_sender_id())
+	if is_dedicated() and peer_id == 1:
+		return
+	_ready_peers[peer_id] = ready
+	_broadcast_squad_state()
+
+
+@rpc("any_peer", "call_local", "reliable")
+func _ask_squad_name(raw_name: String) -> void:
+	if not is_host():
+		return
+	var peer_id: int = _peer(multiplayer.get_remote_sender_id())
+	if is_dedicated() and peer_id == 1:
+		return
+	var cleaned: String = _sanitize_name(raw_name, peer_id)
+	_player_names[peer_id] = cleaned
+	if _claims.has(peer_id):
+		_claims[peer_id]["name"] = cleaned
+	_broadcast_squad_state()
+
+
+@rpc("authority", "call_local", "reliable")
+func _rpc_squad_state(slots: Array) -> void:
+	_squad_snapshot.clear()
+	for entry: Variant in slots:
+		if entry is Dictionary:
+			_squad_snapshot.append((entry as Dictionary).duplicate(true))
+	squad_state_changed.emit(get_squad_slots())
 
 
 func get_lobby_mutators() -> Array[int]:
