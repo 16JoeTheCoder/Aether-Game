@@ -583,7 +583,13 @@ func _check_clean_hud() -> void:
 		if delta_aether > 0:
 			_net.spend_aether(delta_aether)
 		visor.in_run = was_in_run
-	_verdict("24", "Pass 5: clean screen & boss focus", "banner=%dpt ticker hides on boss & returns" % font_sz)
+	# Stage 3 HUD & world-signage declutter checks: zero village Label3D signs, no controls paragraph, hidden idle prompt.
+	var lobby_signs: Array[Node] = _lobby.find_children("*", "Label3D", true, false)
+	_want(lobby_signs.is_empty(), "lobby still has %d world Label3D signs" % lobby_signs.size())
+	_want(not ("_keys" in hud) and not ("_title" in hud), "HudRoot still has legacy _keys or _title clutter")
+	var prompt: Label = hud.get("_prompt") as Label
+	_want(prompt != null and (prompt.text.is_empty() == (not prompt.visible)), "idle interact prompt stayed visible")
+	_verdict("24", "Pass 5 + Stage 3: clean minimal HUD & zero world signs", "banner=%dpt signs=0 ticker hides on boss & returns" % font_sz)
 
 
 func _check_kits_and_bus() -> void:

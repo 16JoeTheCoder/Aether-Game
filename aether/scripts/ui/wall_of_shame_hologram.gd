@@ -1,35 +1,21 @@
 class_name WallOfShameHologram
 extends Node3D
 
-## Slowly rotating replay of last match's worst friendly launch.
+## Compact rotating trajectory hologram of last match's worst friendly launch (no floating world-space signage).
 
-const LINE_COLOR: Color = Color(1.0, 0.62, 0.25)
-const TEXT_COLOR: Color = Color(0.6, 1.0, 0.85)
-const SPAN_M: float = 5.0
+const LINE_COLOR: Color = Color(0.85, 0.56, 0.24)
+const TEXT_COLOR: Color = Color(0.55, 0.78, 0.8)
+const SPAN_M: float = 4.2
 
 var _record: Dictionary = {}
 var _spinner: Node3D
-var _title: Label3D
-var _stats: Label3D
-var _roast: Label3D
 
 
 func _ready() -> void:
 	add_to_group("wall_of_shame")
 	_spinner = Node3D.new()
 	add_child(_spinner)
-	_title = _label(3.4, 64, LINE_COLOR)
-	_title.text = "WALL OF SHAME"
-	_stats = _label(2.95, 36, TEXT_COLOR)
-	_roast = _label(-0.4, 28, TEXT_COLOR)
 	set_record(_record)
-
-
-func _label(height: float, size: int, color: Color) -> Label3D:
-	var l: Label3D = Fx.sign3d("", color, size)
-	l.position.y = height
-	add_child(l)
-	return l
 
 
 func get_record() -> Dictionary:
@@ -53,12 +39,8 @@ func set_record(record: Dictionary) -> void:
 	for child: Node in _spinner.get_children():
 		child.queue_free()
 	if record.is_empty():
-		_stats.text = "AWAITING FIRST INCIDENT, CAPTAIN."
-		_roast.text = ""
 		return
 	var rec: GameTypes.WallOfShameRecord = GameTypes.WallOfShameRecord.from_dict(record)
-	_stats.text = "%s > %s\nLAUNCH %.1f m   IMPACT %.1f m/s" % [rec.culprit_name, rec.victim_name, rec.launch_distance_m, rec.impact_speed_mps]
-	_roast.text = rec.jarvis_roast
 	_build_path(rec.trajectory_points, rec.launch_distance_m)
 
 
@@ -78,10 +60,10 @@ func _build_path(points: PackedVector3Array, distance_m: float) -> void:
 	for p: Vector3 in points:
 		lines.surface_add_vertex((p - center) * fit)
 	lines.surface_end()
-	var path: MeshInstance3D = Fx.mesh(lines, Fx.glow(LINE_COLOR, 3.0))
+	var path: MeshInstance3D = Fx.mesh(lines, Fx.glow(LINE_COLOR, 1.8))
 	path.name = "Trajectory"
 	_spinner.add_child(path)
-	var victim: MeshInstance3D = Fx.mesh(Fx.ball(0.14), Fx.glow(TEXT_COLOR, 3.0))
+	var victim: MeshInstance3D = Fx.mesh(Fx.ball(0.12), Fx.glow(TEXT_COLOR, 1.8))
 	victim.position = (points[points.size() - 1] - center) * fit
 	_spinner.add_child(victim)
 

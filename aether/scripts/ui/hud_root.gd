@@ -31,8 +31,7 @@ const CONTRACTS: Array[String] = [
 ]
 const BADGES: Array[String] = ["Ascended Slayer", "Last Stand Clutch", "Untouched Village", "Fastball Special", "Friendly Fire Menace", "Iced Out", "Sky Carrier", "Last Hero Standing", "Overclock Master"]
 const ORDERS: Array[String] = ["Fire turret", "Paint target", "Orbital barrage", "Pilot Halyard"]
-const CONTROLS: String = "WASD move  ·  Space jump / fly  ·  Shift boost  ·  Ctrl descend  ·  Alt roll\nLMB Primary  ·  RMB Heavy / Control  ·  Q Special  ·  E Utility  ·  X Ultimate  ·  F Interact  ·  M Map  ·  Esc Pause"
-const KEYS: String = CONTROLS
+const IMPORTANT_TOAST_CATS: Array[String] = ["alert", "boss", "critical", "downed"]
 
 var _visor: VisorOverlay
 var _font: SystemFont
@@ -40,7 +39,6 @@ var _phase: int = GameTypes.GamePhase.LOBBY_DANGER_ROOM
 var _toasts: VBoxContainer
 var _ticker: VBoxContainer
 var _prompt: Label
-var _keys: Label
 var _banner: Control
 var _banner_title: Label
 var _banner_sub: Label
@@ -52,7 +50,6 @@ var _uplink_info: Label
 var _uplink_buttons: Array[Button] = []
 var _summary: Control
 var _summary_text: RichTextLabel
-var _title: Control
 var _order: int = -1
 var _piloting: bool = false
 var _stop_id: int = 0
@@ -104,7 +101,6 @@ func _ready() -> void:
 	add_child(_visor)
 	_build_feed()
 	_build_banner()
-	_build_title()
 	_build_menu()
 	_build_augments()
 	_build_save_box()
@@ -234,18 +230,14 @@ func _place(node: Control, preset: Control.LayoutPreset, offset: Vector2, node_s
 
 func _build_feed() -> void:
 	_ticker = _column(3)
-	_place(_ticker, Control.PRESET_TOP_LEFT, Vector2(40, 30), Vector2(520, 140))
+	_place(_ticker, Control.PRESET_TOP_LEFT, Vector2(40, 30), Vector2(520, 120))
 	_toasts = _column(6)
 	_toasts.alignment = BoxContainer.ALIGNMENT_END
-	_place(_toasts, Control.PRESET_BOTTOM_LEFT, Vector2(40, -330), Vector2(520, 190))
-	_prompt = _label("", 18, AMBER)
+	_place(_toasts, Control.PRESET_BOTTOM_LEFT, Vector2(40, -330), Vector2(520, 160))
+	_prompt = _label("", 17, AMBER)
 	_prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_place(_prompt, Control.PRESET_CENTER_BOTTOM, Vector2(-400, -190), Vector2(800, 30))
-	_keys = _label("", 12, Color(BONE, 0.6))
-	_keys.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_keys.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_keys.visible = false
-	_place(_keys, Control.PRESET_CENTER_BOTTOM, Vector2(-325, -104), Vector2(560, 84))
+	_prompt.visible = false
+	_place(_prompt, Control.PRESET_CENTER_BOTTOM, Vector2(-360, -140), Vector2(720, 30))
 
 
 func _build_banner() -> void:
@@ -258,13 +250,6 @@ func _build_banner() -> void:
 	_banner.add_child(_banner_title)
 	_banner.add_child(_banner_sub)
 	_banner.modulate.a = 0.0
-
-
-func _build_title() -> void:
-	_title = _column(0)
-	_place(_title, Control.PRESET_TOP_LEFT, Vector2(40, 34), Vector2(700, 120))
-	_title.add_child(_label("IRON AETHER SWARM", 46))
-	_title.add_child(_label("Step to the village bell / war board to deploy", 18, AMBER))
 
 
 func _build_menu() -> void:
@@ -364,10 +349,6 @@ func _build_menu() -> void:
 	var join: Button = _button("Join", func() -> void: if _net() != null and not _address.text.strip_edges().is_empty(): _net().join_game(_address.text.strip_edges(), NetManager.PORT, _password.text))
 	join.set_meta("lobby_only", true)
 	crew.add_child(join)
-	var help: Label = _label(CONTROLS, 13, Color(BONE, 0.72))
-	help.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	help.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	root.add_child(help)
 	var foot: HBoxContainer = HBoxContainer.new()
 	foot.add_child(_button("Back to Village", func() -> void: _show_menu(false)))
 	foot.add_child(_button("Save / Load slots", _open_slots_from_lobby))
@@ -590,12 +571,16 @@ func _connect_events() -> void:
 		_boss_active = false
 		_ticker.visible = _visor.in_run)
 	GameEvents.squad_ping_received.connect(func(_peer: int, kind: int, at: Vector3) -> void: _visor.add_ping(kind, at))
-	GameEvents.jarvis_toast_emitted.connect(func(line: String, _c: String) -> void:
+	GameEvents.jarvis_toast_emitted.connect(func(line: String, cat: String) -> void:
+		if not IMPORTANT_TOAST_CATS.has(cat):
+			return
 		var said: String = "%s:  %s" % [Identity.COMPANION_NAME, line]
 		if _visor.is_glitching() and _static.randf() < 0.65:
 			said = VisorOverlay.garble(said, _static)
-		_feed(_toasts, said, 13, TEAL, 4.5, 2))
-	GameEvents.chaos_ticker_logged.connect(func(line: String) -> void: if not _boss_active: _feed(_ticker, line, 12, Color(BONE, 0.8), 5.5, 2))
+		_feed(_toasts, said, 13, TEAL, 4.0, 1))
+	GameEvents.chaos_ticker_logged.connect(func(line: String) -> void:
+		if not _boss_active and _is_important_ticker(line):
+			_feed(_ticker, line, 12, Color(BONE, 0.8), 4.5, 2))
 	GameEvents.black_box_highlight_triggered.connect(_on_highlight)
 	GameEvents.herald_spawned.connect(func(_b: int, at: Vector3) -> void:
 		_visor.add_ping(GameTypes.PingType.BOSS_WEAKPOINT, at)
@@ -618,6 +603,11 @@ func _connect_events() -> void:
 	GameEvents.run_completed.connect(func(victory: bool, _s: Dictionary) -> void:
 		_victory = victory
 		_write_summary())
+
+
+func _is_important_ticker(line: String) -> bool:
+	var low: String = line.to_lower()
+	return low.contains("downed") or low.contains("revive") or low.contains("recall") or low.contains("boss") or low.contains("village") or low.contains("host") or low.contains("join") or low.contains("captain") or low.contains("connection") or low.contains("refused") or low.contains("left")
 
 
 func _is_local(peer: int) -> bool:
@@ -645,7 +635,6 @@ func _on_phase(phase: int) -> void:
 		_ult_ready = false
 		if _ult_alert != null:
 			_ult_alert.visible = false
-	_title.visible = phase == GameTypes.GamePhase.LOBBY_DANGER_ROOM
 	_ticker.visible = run and not _boss_active
 	_open_modal(_summary, over)
 	if over:
@@ -664,7 +653,6 @@ func _on_phase(phase: int) -> void:
 		_set_uplink(false)
 	if phase == GameTypes.GamePhase.ACTIVE_RUN:
 		show_banner("DOORS OPEN", "Reclaim outposts, hunt alphas, beat seven bosses, then the last")
-	_keys.visible = false
 	_refresh_mouse()
 
 
@@ -1066,7 +1054,6 @@ func _process(delta: float) -> void:
 		_visor.hero = hero
 		_ult_ready = false
 		_ult_alert.visible = false
-		_keys.text = KEYS
 		_refresh_mouse()
 	var director: RunDirector = get_tree().get_first_node_in_group("run_director") as RunDirector
 	if director != null:
@@ -1096,14 +1083,15 @@ func _update_prompt(hero: PetrelHero) -> void:
 	var builder: BuildManager = get_tree().get_first_node_in_group("build_manager") as BuildManager
 	if builder != null and builder.is_build_mode():
 		var id: int = builder.get_selected_module()
-		text = "%s   %d aether      wheel: change   R: turn   LMB: place   RMB: done" % [BuildModule.NAMES[id].capitalize(), builder.get_cost(id)]
+		text = "%s (%d) · LMB Place · R Rotate · RMB Exit" % [BuildModule.NAMES[id].capitalize(), builder.get_cost(id)]
 	elif _phase == GameTypes.GamePhase.LOBBY_DANGER_ROOM and hero != null and hero.is_in_zone("armory_pad"):
-		text = "F: open the smithy locker"
+		text = "[F] Smithy"
 	elif _phase == GameTypes.GamePhase.LOBBY_DANGER_ROOM and hero != null and hero.is_in_zone("armory_bay"):
-		text = "F: suit up"
+		text = "[F] Suit Up"
 	elif hero != null:
 		text = hero.get_interact_hint()
 	_prompt.text = text
+	_prompt.visible = not text.is_empty()
 
 
 # --- Report cards --------------------------------------------------------------------------------

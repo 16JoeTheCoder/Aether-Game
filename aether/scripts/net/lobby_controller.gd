@@ -24,6 +24,7 @@ var _doors: Array[StaticBody3D] = []
 var _dome: StaticBody3D
 var _pad_glow: StandardMaterial3D
 var _beacon_glow: StandardMaterial3D
+var _zone_rings: Array[Dictionary] = []
 var _bay_positions: Array[Vector3] = []
 var _stands: Array[HeroRigAnimator] = []
 var _bay_dwell: float = 0.0
@@ -153,10 +154,12 @@ func _zone(kind: String, at: Vector3, radius: float) -> Area3D:
 
 
 func _disc(parent: Node3D, radius: float, color: Color) -> StandardMaterial3D:
-	var mat: StandardMaterial3D = Fx.glow(color, 2.5)
+	var mat: StandardMaterial3D = Fx.glow(color, 1.8)
 	var mi: MeshInstance3D = Fx.mesh(Fx.ring(radius, 0.14), mat)
 	mi.position.y = 0.1
+	mi.visible = false
 	parent.add_child(mi)
+	_zone_rings.append({"mesh": mi, "parent": parent, "radius": radius})
 	return mat
 
 
@@ -164,26 +167,17 @@ func _build_ring() -> void:
 	var ring: Area3D = _zone("launch_ring", RING_CENTER, 2.5)
 	_disc(ring, 2.5, TRIM)
 	_disc(ring, 1.7, Color(1.0, 0.85, 0.5))
-	var sign_label: Label3D = Fx.sign3d("VILLAGE DEPLOY BELL", TRIM, 36)
-	sign_label.position.y = 3.2
-	ring.add_child(sign_label)
 
 
 func _build_pad_and_beacon() -> void:
 	var pad: Area3D = _zone("armory_pad", PAD_CENTER, 2.2)
 	_pad_glow = _disc(pad, 2.0, Color(0.4, 1.0, 0.75))
 	pad.body_entered.connect(_on_pad_entered)
-	var pad_sign: Label3D = Fx.sign3d("SMITHY REPAIR & WARDROBE [F]", Color(0.4, 1.0, 0.75), 32)
-	pad_sign.position.y = 2.6
-	pad.add_child(pad_sign)
 	_block(Vector3(0.7, 3.6, 0.7), BEACON_CENTER + Vector3(0, 1.8, 0), Color(0.36, 0.25, 0.16))
-	_beacon_glow = Fx.glow(Color(0.95, 0.72, 0.32), 2.8)
+	_beacon_glow = Fx.glow(Color(0.95, 0.72, 0.32), 2.0)
 	var lamp: MeshInstance3D = Fx.mesh(Fx.ball(0.45), _beacon_glow)
 	lamp.position = BEACON_CENTER + Vector3(0, 4.0, 0)
 	add_child(lamp)
-	var beacon_sign: Label3D = Fx.sign3d("VILLAGE HEARTH", Color(0.95, 0.78, 0.4), 32)
-	beacon_sign.position = BEACON_CENTER + Vector3(0, 4.9, 0)
-	add_child(beacon_sign)
 
 
 func _build_bays() -> void:
@@ -200,9 +194,6 @@ func _build_bays() -> void:
 			_hero_stand(i, at)
 		else:
 			_silhouette(at + Vector3(0, 0.3, 0), color, 0.85 + 0.12 * i)
-		var plaque: Label3D = Fx.sign3d("%s\n%s%s" % [info[0], info[1], "\nSTAND HERE OR PRESS F" if Roster.is_hero_ready(i) else "\nCOMING SOON"], color, 30)
-		plaque.position = at + Vector3(0, 3.1, 0)
-		add_child(plaque)
 
 
 ## A finished hero stands in the bay in full kit; standing in front of it swaps the player over.
@@ -338,8 +329,25 @@ func _update_bays(delta: float) -> void:
 		net.choose_hero(bay)
 
 
+func _update_zone_rings() -> void:
+	var net: NetManager = get_tree().get_first_node_in_group("net_manager") as NetManager
+	var hero: Node3D = net.get_local_hero() if net != null else null
+	for entry: Dictionary in _zone_rings:
+		var mi: MeshInstance3D = entry["mesh"] as MeshInstance3D
+		var parent: Node3D = entry["parent"] as Node3D
+		if not is_instance_valid(mi) or not is_instance_valid(parent):
+			continue
+		if hero == null or not visible:
+			mi.visible = false
+			continue
+		var reach: float = float(entry["radius"]) + 4.5
+		var d: float = Vector2(hero.global_position.x - parent.global_position.x, hero.global_position.z - parent.global_position.z).length()
+		mi.visible = d <= reach
+
+
 func _process(delta: float) -> void:
 	_update_recall(delta)
+	_update_zone_rings()
 	if _phase == GameTypes.GamePhase.LOBBY_DANGER_ROOM:
 		_update_bays(delta)
 	if _phase != GameTypes.GamePhase.LOBBY_DANGER_ROOM:

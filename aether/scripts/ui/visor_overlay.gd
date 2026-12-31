@@ -360,27 +360,22 @@ func _draw_compass() -> void:
 
 
 func _draw_world_state() -> void:
+	if not in_run:
+		return
 	var middle: float = size.x * 0.5
-	if in_run:
-		var color: Color = TIER_COLORS[tier]
-		_bar(Vector2(middle - 170, 44), Vector2(340, 9), stability * 0.01, color, 0.0, 4)
-		_text(Vector2(middle - 176, 72), TIER_NAMES[tier], 14, color)
-		_text(Vector2(middle + 178, 72), "%d%%" % ceili(stability), 14, color, HORIZONTAL_ALIGNMENT_RIGHT)
-		if weather > 0:
-			_text(Vector2(middle, 94), WEATHER_NAMES[weather], 13, RED if weather == 1 else TEAL, HORIZONTAL_ALIGNMENT_CENTER)
-	var right: float = size.x - 40.0
-	_diamond(Vector2(right - 6, 40), 8.0, TEAL)
-	_text(Vector2(right - 24, 48), str(aether), 26, BONE, HORIZONTAL_ALIGNMENT_RIGHT)
-	_text(Vector2(right, 66), "AETHER", 11, DIM, HORIZONTAL_ALIGNMENT_RIGHT)
-	_bar(Vector2(right - 150, 78), Vector2(146, 6), core_hp, TEAL if core_hp > 0.35 else RED)
-	_text(Vector2(right, 100), "VILLAGE" if core_hp > 0.0 else "VILLAGE FALLEN", 11, DIM if core_hp > 0.35 else RED, HORIZONTAL_ALIGNMENT_RIGHT)
-	if int(mission.get("type", -1)) >= 0:
-		_text(Vector2(right, 134), str(mission["title"]), 15, AMBER, HORIZONTAL_ALIGNMENT_RIGHT)
+	var color: Color = TIER_COLORS[tier]
+	_bar(Vector2(middle - 140, 44), Vector2(280, 6), stability * 0.01, color, 0.0, 4)
+	if weather > 0:
+		_text(Vector2(middle, 68), WEATHER_NAMES[weather], 12, RED if weather == 1 else TEAL, HORIZONTAL_ALIGNMENT_CENTER)
+	if core_hp < 0.99:
+		var right: float = size.x - 40.0
+		_bar(Vector2(right - 130, 42), Vector2(126, 5), core_hp, TEAL if core_hp > 0.35 else RED)
+		_text(Vector2(right, 62), "VILLAGE" if core_hp > 0.0 else "VILLAGE FALLEN", 10, DIM if core_hp > 0.35 else RED, HORIZONTAL_ALIGNMENT_RIGHT)
 
 
 func _draw_markers() -> void:
 	var from: Vector3 = hero.global_position if is_instance_valid(hero) else Vector3.ZERO
-	# Addendum 2D: red active-boss edge/world marker matching the single red sky beacon.
+	# World markers ONLY for the active boss (single red beacon), squad pings, teammates, own power core & active locks.
 	var director: RunDirector = get_tree().get_first_node_in_group("run_director") as RunDirector
 	if director != null and director.has_method("get_active_boss_beacon_pos"):
 		var boss_pos: Vector3 = director.call("get_active_boss_beacon_pos") as Vector3
@@ -390,11 +385,6 @@ func _draw_markers() -> void:
 				var br: float = 11.0 + 2.5 * sin(_time * 6.5)
 				_diamond(bspot[0], br, RED, 3.0)
 				_text((bspot[0] as Vector2) + Vector2(0, 28), "BOSS %d m" % int(from.distance_to(boss_pos)), 13, RED, HORIZONTAL_ALIGNMENT_CENTER)
-	if int(mission.get("type", -1)) >= 0:
-		var spot: Array = _project((mission["at"] as Vector3) + Vector3.UP * 5.0)
-		if not spot.is_empty():
-			_diamond(spot[0], 9.0, AMBER)
-			_text((spot[0] as Vector2) + Vector2(0, 28), "%d m" % int(from.distance_to(mission["at"])), 13, AMBER, HORIZONTAL_ALIGNMENT_CENTER)
 	for ping: Dictionary in _pings:
 		var spot: Array = _project(ping["at"])
 		if spot.is_empty():
@@ -454,7 +444,6 @@ func _draw_vitals() -> void:
 	_bar(Vector2(40, y), Vector2(260, 11), hp, hull, _hp_lag, 6)
 	_bar(Vector2(36, y + 16), Vector2(260, 5), hero.get_shield() / HeroCombat.SHIELD_MAX, Color(TEAL, a))
 	_bar(Vector2(32, y + 25), Vector2(260, 5), hero.get_energy() * 0.01, Color(AMBER, a))
-	_text(Vector2(38, y + 46), "ENERGY %d%%" % int(hero.get_energy()), 11, Color(AMBER, a))
 	var right: float = size.x - 40.0
 	if hero.is_flying():
 		_text(Vector2(right, y - 80), "%d" % int(speed), 30, BONE, HORIZONTAL_ALIGNMENT_RIGHT)
