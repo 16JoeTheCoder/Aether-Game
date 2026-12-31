@@ -21,8 +21,16 @@ var _next: int = 0
 static func is_enabled() -> bool:
 	if _enabled < 0:
 		var file: ConfigFile = ConfigFile.new()
-		_enabled = 1 if file.load(PATH) != OK or bool(file.get_value("ui", "comic_words", true)) else 0
+		var default_on: bool = GritConfig.flag("grit_palette.comic_words_default", false)
+		if file.load(PATH) == OK:
+			_enabled = 1 if bool(file.get_value("ui", "comic_words", default_on)) else 0
+		else:
+			_enabled = 1 if default_on else 0
 	return _enabled == 1
+
+
+static func reset_cache() -> void:
+	_enabled = -1
 
 
 static func set_enabled(on: bool) -> void:

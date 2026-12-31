@@ -50,6 +50,7 @@ static func dress_prop(root: Node3D) -> void:
 		_prop_material.shader = load(HERO) as Shader
 		_prop_material.set_shader_parameter("recolor", false)
 		_prop_material.set_shader_parameter("damage_wear", 0.22)
+	_prop_material.set_shader_parameter("grit_amount", 1.0 if GritConfig.flag("grit_palette.enabled", false) else 0.0)
 	for found: Node in root.find_children("*", "MeshInstance3D", true, false):
 		var mi: MeshInstance3D = found as MeshInstance3D
 		if has_vertex_color(mi.mesh) and mi.skin == null:

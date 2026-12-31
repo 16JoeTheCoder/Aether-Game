@@ -158,6 +158,8 @@ func _ready() -> void:
 	_wear_alt_gear()
 	_build_mortal_body()
 	_build_effects()
+	_apply_grit_look()
+	GameEvents.grit_config_reloaded.connect(_apply_grit_look)
 	set_origin_tier(_tier)
 	for body: Node in [_model, _mortal_body]:
 		body.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
@@ -580,6 +582,18 @@ func set_wear(damage: float, splatter: float) -> void:
 func set_wear_floor(damage: float) -> void:
 	_wear_floor = damage
 	set_wear(_wear_damage, _wear_splatter)
+
+
+func _apply_grit_look() -> void:
+	var grit: bool = GritConfig.flag("grit_palette.enabled", false)
+	var grit_val: float = 1.0 if grit else 0.0
+	var rough: float = clampf(GritConfig.num("grit_palette.armor_roughness", 0.76), 0.68, 0.85)
+	var emit_scale: float = GritConfig.num("grit_palette.emissive_scale", 0.65) if grit else 1.0
+	for mat: ShaderMaterial in _materials:
+		mat.set_shader_parameter("grit_amount", grit_val)
+		mat.set_shader_parameter("roughness_base", rough if grit else 0.72)
+	set_wear_floor(0.22 if grit else 0.0)
+	set_glow_scale(emit_scale)
 
 
 func set_glow(boost: float) -> void:

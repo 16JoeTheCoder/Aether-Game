@@ -1603,7 +1603,7 @@ func _finisher_title() -> String:
 
 
 func _finisher_line() -> String:
-	return "Returned to sender, in pieces"
+	return "Target eliminated."
 
 
 func _finishable() -> Node3D:
@@ -1635,7 +1635,7 @@ func _tag_team(at: Vector3) -> void:
 		return
 	_show("bolt", Fx.center(partner), at, 3.0)
 	Fx.blast(get_tree(), _foes(), at - Vector3.UP, 8.0, 90.0, 26.0, _hero.get_peer_id(), "tag_team")
-	Fx.ticker("Tag team: nobody else was invited.")
+	Fx.ticker("Coordinated strike confirmed.")
 
 
 func shove() -> void:

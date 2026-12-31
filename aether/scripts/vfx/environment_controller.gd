@@ -91,6 +91,7 @@ func _ready() -> void:
 		_boss_fight_active = true)
 	GameEvents.boss_collapsed.connect(func(_at: Vector3, _a: bool) -> void:
 		_boss_fight_active = false)
+	GameEvents.grit_config_reloaded.connect(_apply)
 
 
 func _build() -> void:
@@ -434,10 +435,28 @@ func _apply() -> void:
 	_environment.ambient_light_color = Color(0.36, 0.45, 0.66)
 	_environment.ambient_light_sky_contribution = lerpf(1.0, 0.3, night)
 	_environment.ambient_light_energy = (maxf(float(_current[11]), GameConfig.num("sky.night_ambient", 1.0) * night) + _flash * 0.8) * lerpf(1.0, 0.78, focus)
-	_environment.tonemap_exposure = float(_current[12]) * float(_region[3]) * lerpf(1.0, 0.84, focus)
-	_environment.adjustment_saturation = float(_current[13]) * float(_region[2]) * lerpf(1.0, 0.72, focus)
-	_environment.glow_intensity = 0.7 * lerpf(1.0, 0.48, focus)
-	_environment.glow_bloom = 0.04 * lerpf(1.0, 0.35, focus)
+	var grit: bool = GritConfig.flag("grit_palette.enabled", false)
+	var grit_exp: float = GritConfig.num("grit_palette.exposure", 0.92) if grit else 1.0
+	var grit_sat: float = GritConfig.num("grit_palette.saturation", 0.80) if grit else 1.0
+	var grit_con: float = GritConfig.num("grit_palette.contrast", 1.10) if grit else 1.06
+	if grit:
+		_sun.light_color = _sun.light_color.lerp(Color(0.95, 0.88, 0.78), 0.18)
+		_fill.light_color = Color(0.50, 0.58, 0.70)
+		_environment.tonemap_white = 4.6
+		_environment.glow_strength = GritConfig.num("grit_palette.bloom_strength", 0.52)
+		_environment.glow_hdr_threshold = 1.38
+		_environment.glow_intensity = GritConfig.num("grit_palette.bloom_intensity", 0.16) * lerpf(1.0, 0.65, focus)
+		_environment.glow_bloom = 0.014 * lerpf(1.0, 0.5, focus)
+	else:
+		_fill.light_color = Color(0.55, 0.7, 1.0)
+		_environment.tonemap_white = 6.0
+		_environment.glow_strength = 1.05
+		_environment.glow_hdr_threshold = 1.1
+		_environment.glow_intensity = 0.7 * lerpf(1.0, 0.48, focus)
+		_environment.glow_bloom = 0.04 * lerpf(1.0, 0.35, focus)
+	_environment.tonemap_exposure = float(_current[12]) * float(_region[3]) * lerpf(1.0, 0.84, focus) * grit_exp
+	_environment.adjustment_saturation = float(_current[13]) * float(_region[2]) * lerpf(1.0, 0.72, focus) * grit_sat
+	_environment.adjustment_contrast = grit_con
 	if is_inside_tree():
 		var world: WorldGenerator = get_tree().get_first_node_in_group("world_generator") as WorldGenerator
 		if world != null:

@@ -227,6 +227,13 @@ func _text(at: Vector2, text: String, points: int, color: Color, align: Horizont
 
 ## A slanted bar; `lag` shows recent losses in a paler tone.
 func _bar(at: Vector2, bar_size: Vector2, ratio: float, color: Color, lag: float = 0.0, ticks: int = 0) -> void:
+	var draw_col: Color = color
+	if GritConfig.flag("grit_palette.enabled", false):
+		# Keep danger reds vivid; ground bright arcade teal/amber bars into muted steel-amber tones.
+		var is_danger_red: bool = color.r > 0.85 and color.g < 0.35 and color.b < 0.3
+		if not is_danger_red:
+			var luma: float = color.r * 0.299 + color.g * 0.587 + color.b * 0.114
+			draw_col = color.lerp(Color(luma * 0.92, luma * 0.90, luma * 0.86, color.a), 0.32)
 	var lean: float = bar_size.y * 0.55
 	var quad: Callable = func(from: float, to: float) -> PackedVector2Array:
 		var a: float = at.x + bar_size.x * from
@@ -237,7 +244,7 @@ func _bar(at: Vector2, bar_size: Vector2, ratio: float, color: Color, lag: float
 	if lag > ratio + 0.005:
 		draw_colored_polygon(quad.call(ratio, minf(lag, 1.0)), Color(1, 1, 1, 0.55))
 	if ratio > 0.004:
-		draw_colored_polygon(quad.call(0.0, ratio), color)
+		draw_colored_polygon(quad.call(0.0, ratio), draw_col)
 	for i: int in range(1, ticks):
 		var x: float = at.x + bar_size.x * i / ticks
 		draw_line(Vector2(x + lean, at.y), Vector2(x, at.y + bar_size.y), Color(0, 0, 0, 0.6), 1.5)

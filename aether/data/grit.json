@@ -46,14 +46,14 @@
   },
   "grit_palette": {
     "enabled": false,
-    "comic_words_default": true,
-    "bloom_intensity": 0.12,
-    "bloom_strength": 0.42,
-    "saturation": 0.84,
-    "contrast": 1.08,
-    "exposure": 0.94,
+    "comic_words_default": false,
+    "bloom_intensity": 0.16,
+    "bloom_strength": 0.52,
+    "saturation": 0.80,
+    "contrast": 1.10,
+    "exposure": 0.92,
     "emissive_scale": 0.65,
-    "armor_roughness": 0.74,
+    "armor_roughness": 0.76,
     "armor_metallic": 0.22
   },
   "tweak_world": {

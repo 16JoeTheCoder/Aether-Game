@@ -234,11 +234,15 @@ func _chips(at: Vector3, normal: Vector3, color: Color, amount: int) -> void:
 
 
 func _explode(at: Vector3, radius: float) -> void:
-	_pack("explosion_ground", at, radius * 0.32, 2.5)
-	_flash(at + Vector3.UP * radius * 0.4, FIRE, 9.0, radius * 4.0, 0.45)
-	Fx.pulse(self, at + Vector3.UP * 0.4, radius * 1.3, FIRE, 0.35)
-	_drop(_puffs(Color(0.2, 0.18, 0.17), 16, radius * 0.9, 2.4), at + Vector3.UP * 0.4, 2.6)
-	_sparks(at + Vector3.UP * 0.5, Vector3.UP, GOLD, 26)
+	var grit: bool = GritConfig.flag("grit_palette.enabled", false)
+	var flash_col: Color = Color(0.95, 0.52, 0.22) if grit else FIRE
+	var spark_col: Color = Color(0.95, 0.72, 0.34) if grit else GOLD
+	var smoke_col: Color = Color(0.14, 0.14, 0.15) if grit else Color(0.2, 0.18, 0.17)
+	_pack("explosion_ground", at, radius * (0.26 if grit else 0.32), 2.5)
+	_flash(at + Vector3.UP * radius * 0.4, flash_col, 6.2 if grit else 9.0, radius * 4.0, 0.40)
+	Fx.pulse(self, at + Vector3.UP * 0.4, radius * (1.1 if grit else 1.3), flash_col, 0.32)
+	_drop(_puffs(smoke_col, 20 if grit else 16, radius * 0.95, 2.6), at + Vector3.UP * 0.4, 2.8)
+	_sparks(at + Vector3.UP * 0.5, Vector3.UP, spark_col, 26)
 	AudioMixer.play_at("slam" if radius < 8.0 else "sonic_boom", at)
 
 

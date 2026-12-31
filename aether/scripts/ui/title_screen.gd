@@ -375,10 +375,23 @@ func _follow_camera(delta: float) -> void:
 
 func _flat(bg: Color, border: Color, border_w: int = 1, radius: int = 8, pad: int = 12) -> StyleBoxFlat:
 	var box: StyleBoxFlat = StyleBoxFlat.new()
-	box.bg_color = bg
-	box.border_color = border
+	if GritConfig.flag("grit_palette.enabled", false):
+		var steel_bg: Color = GritConfig.color("ui_theme.panel_bg", Color(0.09, 0.11, 0.13, 0.92))
+		var steel_border: Color = GritConfig.color("ui_theme.panel_border", Color(0.29, 0.34, 0.39, 0.55))
+		var grit_amber: Color = GritConfig.color("ui_theme.accent_amber", Color(0.78, 0.53, 0.21, 1.0))
+		if bg.get_luminance() < 0.14:
+			box.bg_color = bg.lerp(Color(steel_bg.r, steel_bg.g, steel_bg.b, bg.a), 0.72)
+		else:
+			box.bg_color = bg
+		var is_warm: bool = border.r > border.b + 0.15
+		var target_border: Color = Color(grit_amber.r, grit_amber.g, grit_amber.b, border.a) if is_warm else Color(steel_border.r, steel_border.g, steel_border.b, maxf(border.a, 0.45))
+		box.border_color = border.lerp(target_border, 0.68)
+		box.set_corner_radius_all(mini(radius, 4))
+	else:
+		box.bg_color = bg
+		box.border_color = border
+		box.set_corner_radius_all(radius)
 	box.set_border_width_all(border_w)
-	box.set_corner_radius_all(radius)
 	box.set_content_margin_all(float(pad))
 	return box
 
@@ -605,23 +618,23 @@ func _build_squad_screen() -> void:
 
 
 func _build_preview() -> void:
-	var anchor: Control = _region(_squad_view, Vector4(0, 0, 0, 0), Vector4(28, 162, 412, 412))
+	var anchor: Control = _region(_squad_view, Vector4(0, 0, 0, 0), Vector4(28, 158, 412, 422))
 	_preview_panel = PanelContainer.new()
 	_preview_panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_preview_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_preview_panel.add_theme_stylebox_override("panel", _flat(SLATE_DARK, Color(AMBER, 0.7), 2, 10, 12))
+	_preview_panel.add_theme_stylebox_override("panel", _flat(SLATE_DARK, Color(AMBER, 0.7), 2, 10, 10))
 	anchor.add_child(_preview_panel)
 	var col: VBoxContainer = VBoxContainer.new()
-	col.add_theme_constant_override("separation", 5)
+	col.add_theme_constant_override("separation", 2)
 	col.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_preview_panel.add_child(col)
 	var head: HBoxContainer = HBoxContainer.new()
-	head.add_theme_constant_override("separation", 10)
+	head.add_theme_constant_override("separation", 8)
 	head.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	col.add_child(head)
 	_accent_strip = ColorRect.new()
 	_accent_strip.color = AMBER
-	_accent_strip.custom_minimum_size = Vector2(5, 56)
+	_accent_strip.custom_minimum_size = Vector2(4, 42)
 	_accent_strip.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	head.add_child(_accent_strip)
 	var names: VBoxContainer = VBoxContainer.new()
@@ -629,26 +642,26 @@ func _build_preview() -> void:
 	names.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	names.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	head.add_child(names)
-	_p_role = _label("ROLE", 10, AMBER)
+	_p_role = _label("ROLE", 9, AMBER)
 	names.add_child(_p_role)
-	_p_name = _label("HERO", 26, BONE)
+	_p_name = _label("HERO", 21, BONE)
 	names.add_child(_p_name)
-	_p_sub = _label("Subtitle", 11, Color(BONE, 0.72))
+	_p_sub = _label("Subtitle", 10, Color(BONE, 0.72))
 	names.add_child(_p_sub)
 	var stars_row: HBoxContainer = HBoxContainer.new()
 	stars_row.add_theme_constant_override("separation", 8)
 	stars_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	col.add_child(stars_row)
-	_p_stars = _label("★★☆☆☆", 13, AMBER)
+	_p_stars = _label("★★☆☆☆", 11, AMBER)
 	stars_row.add_child(_p_stars)
-	_p_hint = _label("DIFFICULTY", 10, Color(BONE, 0.5))
+	_p_hint = _label("DIFFICULTY", 9, Color(BONE, 0.5))
 	_p_hint.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	stars_row.add_child(_p_hint)
 	_p_sig = _label("", 10, Color(BONE, 0.82))
 	_p_sig.clip_text = true
 	col.add_child(_p_sig)
 	_preview_abilities = VBoxContainer.new()
-	_preview_abilities.add_theme_constant_override("separation", 2)
+	_preview_abilities.add_theme_constant_override("separation", 1)
 	_preview_abilities.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	col.add_child(_preview_abilities)
 
@@ -1146,12 +1159,22 @@ func _primary_button(text: String, node_name: String, action: Callable) -> Butto
 	b.custom_minimum_size = Vector2(0, 58)
 	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	b.add_theme_font_size_override("font_size", 25)
-	b.add_theme_color_override("font_color", Color(0.04, 0.05, 0.07))
-	b.add_theme_color_override("font_hover_color", Color(0.02, 0.03, 0.04))
-	b.add_theme_color_override("font_pressed_color", Color(0.02, 0.03, 0.04))
-	b.add_theme_stylebox_override("normal", _flat(AMBER, Color(1.0, 0.8, 0.55), 2, 10, 10))
-	b.add_theme_stylebox_override("hover", _flat(Color(1.0, 0.74, 0.4), Color(1.0, 0.9, 0.72), 2, 10, 10))
-	b.add_theme_stylebox_override("pressed", _flat(Color(0.88, 0.52, 0.18), Color(1.0, 0.8, 0.55), 2, 10, 10))
+	if GritConfig.flag("grit_palette.enabled", false):
+		var accent_a: Color = GritConfig.color("ui_theme.accent_amber", Color(0.78, 0.53, 0.21))
+		var txt_col: Color = GritConfig.color("ui_theme.text_primary", Color(0.92, 0.90, 0.84))
+		b.add_theme_color_override("font_color", txt_col)
+		b.add_theme_color_override("font_hover_color", Color.WHITE)
+		b.add_theme_color_override("font_pressed_color", Color(0.95, 0.93, 0.88))
+		b.add_theme_stylebox_override("normal", _flat(accent_a.darkened(0.28), accent_a.lightened(0.18), 2, 4, 10))
+		b.add_theme_stylebox_override("hover", _flat(accent_a.darkened(0.14), accent_a.lightened(0.32), 2, 4, 10))
+		b.add_theme_stylebox_override("pressed", _flat(accent_a.darkened(0.38), accent_a, 2, 4, 10))
+	else:
+		b.add_theme_color_override("font_color", Color(0.04, 0.05, 0.07))
+		b.add_theme_color_override("font_hover_color", Color(0.02, 0.03, 0.04))
+		b.add_theme_color_override("font_pressed_color", Color(0.02, 0.03, 0.04))
+		b.add_theme_stylebox_override("normal", _flat(AMBER, Color(1.0, 0.8, 0.55), 2, 10, 10))
+		b.add_theme_stylebox_override("hover", _flat(Color(1.0, 0.74, 0.4), Color(1.0, 0.9, 0.72), 2, 10, 10))
+		b.add_theme_stylebox_override("pressed", _flat(Color(0.88, 0.52, 0.18), Color(1.0, 0.8, 0.55), 2, 10, 10))
 	b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 	b.pressed.connect(action)
 	return b
@@ -1232,7 +1255,7 @@ func _refresh_selection() -> void:
 			_card_strips[i].color = card_accent if selected else Color(card_accent, 0.38)
 		card.modulate = Color(1, 1, 1, 1.0 if selected else 0.88)
 	# Preview card
-	_preview_panel.add_theme_stylebox_override("panel", _flat(SLATE_DARK, Color(accent, 0.85), 2, 10, 14))
+	_preview_panel.add_theme_stylebox_override("panel", _flat(SLATE_DARK, Color(accent, 0.85), 2, 10, 10))
 	_accent_strip.color = accent
 	var name_text: String = str(data.get("name", _hero_name(_selected)))
 	_p_name.text = name_text
