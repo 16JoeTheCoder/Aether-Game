@@ -128,3 +128,7 @@ static func section(path: String) -> Dictionary:
 
 static func petrel_num(key: String, fallback: float) -> float:
 	return num("petrel." + key, fallback)
+
+
+static func tempest_num(key: String, fallback: float) -> float:
+	return num("tempest." + key, fallback)
