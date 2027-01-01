@@ -14,6 +14,7 @@ Built from `iron_aether_swarm_pack/`.
 | `assets/tools/generated-pipeline/waves/ASSET_BIBLE_AND_HANDOFF.md` | Combined asset bible + handoff (Waves 1–3, 213 generated assets — all 3 waves wired in `1fbdf60`) |
 | `assets/tools/generated-pipeline/waves/wave1/WIRING_MAP.md`, `wave2/WIRING_MAP.md`, `wave3/WIRING_MAP.md` | Asset wiring tables across Waves 1–3 |
 | `PLAN.md` / `HANDOFF.md` / `log.md` / `decision.md` | Evidence, summary, changelog, choices |
+| `docs/CREDITS.md` | Attribution for third-party sounds and models |
 | `SERVER.md`, `CLONE_SETUP.md` | Dedicated-server deployment; second-machine setup |
 
 **`docs/archive/`** holds superseded snapshots and old prompts — history only, do not follow. Historical
@@ -31,6 +32,7 @@ working tree and are untracked — never stage or commit them.
 npm run sandbox                                                   # flat-plane sandbox arena & tuning lab
 npm run dev                                                       # single-player test world (F1-F12)
 npm run check                                                     # parse + pacing + all 6 smoke parts
+node run.mjs server-test odin                                     # Tempest's Odinforce over a real server (after server:build)
 node run.mjs islands                                              # 504 seeds (IslandPlan v3)
 godot --headless --path aether res://tools/respawn_check.tscn     # Stage 0 respawn/load-in safety
 godot --headless --path aether res://tools/sandbox_check.tscn     # Stage 1 sandbox verification

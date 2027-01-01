@@ -1,4 +1,25 @@
-# HANDOFF: Iron Aether Swarm — Feel Pass + Cleanup (`feelpass`)
+# HANDOFF: Iron Aether Swarm — Tempest Deep Pass (`tempestpass`)
+
+Tempest is rebuilt: hammer combo (LMB), hunting throw and haul (RMB), Stormcall (Q), Sky-Leap (E), Odinforce (X), cape, helm, lightning, storm sounds. Try it with `npm run sandbox`. Tune it in `aether/data/grit.json` → `tempest` (reloads while the sandbox runs). Captures: `build/review/tempest/final/`.
+
+| Gate (2027-01-01, branch `tempestpass`) | Result |
+| :--- | :--- |
+| Parse check | 192 scripts, 0 failed |
+| `npm run check`, two runs in a row on the final code | PASS x2 |
+| `feel_pass_check` (headless and in a window) | 53/53 |
+| `sandbox_check`, `respawn_check` | 40, 4/4 |
+| Catalog | 918 roles OK |
+| `node run.mjs islands` | 504/504 (before the cape and crater edits; island code untouched since) |
+| Server build and suites `odin crew victory fall squad listen plane comedy scenes load` | all ok. Run at most two at a time: ten at once overload this PC and every one fails |
+| `hitch.tscn`, 20 events | last full run worst 34.7 ms. One earlier run showed a single 86 ms frame at the report cards (80 ms limit); not seen in the two runs after it |
+| `hitch.tscn -- --tempest` | worst 30.2 ms; cape 0.32 ms per frame |
+| Windowed `--test-world` | exit 0, no script errors |
+
+Open: nobody has listened to the storm sounds (candidates in `build/review/tempest/audio/`, notes in `candidates.md`); the thick white boost ring shared by all six heroes was left alone; the dust front is faint in daylight; the runes are procedural strokes.
+
+---
+
+# Earlier: Feel Pass + Cleanup (`feelpass`)
 
 **Start:** `npm run sandbox` (flat-plane Sandbox Arena & Tuning Lab) | `npm run dev` (test world, F1–F12) | `npm run game` | `npm run quick` (10-minute compressed run) | `npm run check` (parse + pacing + 6 smoke parts)
 

@@ -144,3 +144,11 @@
 ## Host Concurrency & Render Queue (2026-12-30)
 - **No fixed worker/render caps; use the machine-wide `gdq` queue.** Host: RTX 3060 12 GB, i5-10400F 6c/12t, 32 GB RAM. Worker teams may be as large as independent owned-file slices justify (DeepSeek V4.1 Flash 1214 High on `opencode-go/deepseek-v4.1-flash` or `vercel/deepseek/deepseek-v4.1-flash-1214`, `variant: high`), each self-verifying; renders/reels/QC go through `gdq` (`qc_run.sh`/`qc_batch.sh`, `gdq --path aether ...`) with no project slot locks. `gdq`: no fixed job-count/burst caps (0 = unlimited), **GPU ceiling 90 %**, 800 MB VRAM / 3 GB RAM safety reserves, shared busy sample, CPU % gating for CPU jobs only, 1500 MB cold estimates; `VIP=1` only for timing runs; imports stay serialized. QC wrappers set `GDQ_FPS=0` for frame-stepped batches (12 final sheets: 3.7 s one-process batch vs 5.3 s at 60 fps vs ~41 s serial).
 
+
+## Tempest Deep Pass (2027-01-01, branch `tempestpass`)
+- **The host owns the Odinforce.** A client only asks (`_rpc_request_odinforce`); the host starts it, deals the shockwave, counts kills and damage towards more time (hard cap) and ends it. `late_sync` shows it to whoever joins in the middle. Camera and hit-stop stay local; `Engine.time_scale` is never touched.
+- **One effects library, `StormFx`.** All of Tempest's lightning goes through it, and `VfxManager.lightning()` now uses it too, so other lightning in the game looks the same. Nothing is drawn on a dedicated server or headless.
+- **The helm is an event.** He goes bareheaded with a circlet; HeroPlates' generic cap and rocket pack are replaced for him only, and both still count as plates that can be lost.
+- **Sounds are committed only when their sources allow it.** The old audio pack has no licence file, so the storm bank uses none of it.
+- **`storm_boulder.gd` stays:** Rootcaller throws it.
+- **Left alone:** the thick white boost ring is shared by all six heroes.

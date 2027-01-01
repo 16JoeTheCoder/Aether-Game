@@ -143,3 +143,7 @@ Stages 0–7 plus Addenda 1, 2 and 3 complete on branch `feelpass`:
 | Slice 4 | `8160b1a` | `GorePool` pre-warm + burst caps, `ping_beam` warmup, `hitch.gd` async-world wait + `outpost reclaim`, refreshed `ui_reel`/`shot`/`plane_reel` tools & full `build/review/` capture refresh | Solo `hitch.tscn` worst frame **32.9 ms** (<80 ms); `build/review/` refreshed & inspected |
 | Slice 5 | HEAD | Final solo gate suite, `build/review/NOTES.md`, `HANDOFF.md`, `README.md`, `log.md`, `decision.md`, `PLAN.md`, untracked `DEPLOY_SERVER_PROMPT.md` | Full final gate table in `HANDOFF.md` |
 | Tooling | `ce63b89` + follow-up | Host concurrency policy (no fixed worker/render caps), `qc_run.sh`/`qc_batch.sh` → system-wide `gdq` queue with `GDQ_FPS=0` default, 90 % GPU ceiling / no fixed job caps in shared config, AGENTS/README/`.agents`/pipeline docs updated | `bash -n`, `node --check`, `parse_check` 184/0, `qc_run.sh` + `qc_batch.sh` PASS via gdq; 12-job final Vulkan batch in one process **3.7 s** (12/12 PNGs); 12 parallel renders PASS |
+
+## Tempest Deep Pass (2027-01-01, branch `tempestpass`)
+
+Stages 0-5 of the Tempest rebuild: new kit (LMB combo, RMB throw and haul, Q Stormcall, E Sky-Leap, X Odinforce), cape, helm, forged weapon, lightning, storm sounds, server suite `odin`. What happened: `log.md`; choices: `decision.md`; gates: `HANDOFF.md`. Waiting for Josef's playtest.
