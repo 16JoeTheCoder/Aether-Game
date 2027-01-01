@@ -12,6 +12,7 @@ static var _loaded: bool = false
 static var _last_mtime: int = 0
 static var _reload_count: int = 0
 static var _path_override: String = ""
+static var _skein: Dictionary = {}
 
 
 static func active_path() -> String:
@@ -49,6 +50,7 @@ static func reload_data() -> bool:
 		_loaded = true
 		return false
 	_data = parsed as Dictionary
+	_skein.clear()
 	_loaded = true
 	_last_mtime = FileAccess.get_modified_time(path)
 	_reload_count += 1
@@ -78,14 +80,17 @@ static func get_reload_count() -> int:
 
 static func set_override(path: String, val: Variant) -> void:
 	_overrides[path] = val
+	_skein.clear()
 
 
 static func clear_override(path: String) -> void:
 	_overrides.erase(path)
+	_skein.clear()
 
 
 static func clear_overrides() -> void:
 	_overrides.clear()
+	_skein.clear()
 
 
 static func value(path: String, fallback: Variant = null) -> Variant:
@@ -132,3 +137,11 @@ static func petrel_num(key: String, fallback: float) -> float:
 
 static func tempest_num(key: String, fallback: float) -> float:
 	return num("tempest." + key, fallback)
+
+
+## Skein's defaults live in game_config.json (`hero_skein`); grit.json (`skein`) only overrides them while tuning.
+## Remembered until the next reload: the motor asks for dozens of numbers every tick.
+static func skein_num(key: String) -> float:
+	if not _skein.has(key):
+		_skein[key] = num("skein." + key, GameConfig.num("hero_skein." + key, 0.0))
+	return _skein[key]
