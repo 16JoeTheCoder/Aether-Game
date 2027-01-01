@@ -596,8 +596,14 @@ func _shockwave(radius: float, damage: float, push: float) -> void:
 func _rpc_slam_fx(at: Vector3, radius: float) -> void:
 	# Two slams at once still count as a synced one.
 	_recent_slams.append({"peer": _hero.get_peer_id(), "at": at, "ms": Time.get_ticks_msec()})
-	VfxManager.dust(at, radius * 0.6)
+	_dust_ring(at, radius * 0.35)
 	VfxManager.shake_at(at, 0.5, 60.0)
+
+
+## Dust thrown up around him, never over him: he stays readable in the middle of it.
+func _dust_ring(at: Vector3, radius: float) -> void:
+	for i: int in 5:
+		VfxManager.dust(_hero.ground_point(at + Vector3.FORWARD.rotated(Vector3.UP, i * TAU / 5.0) * radius), 1.8)
 
 
 func _aftershock(at: Vector3, radius: float) -> void:
@@ -734,7 +740,7 @@ func _rpc_odin_slam(at: Vector3, radius: float) -> void:
 	for i: int in 7:
 		var out: Vector3 = Vector3.FORWARD.rotated(Vector3.UP, i * TAU / 7.0 + randf_range(-0.3, 0.3))
 		StormFx.bolt(world, at + Vector3.UP * 1.6, _hero.ground_point(at + out * randf_range(7.0, 15.0)), 1.8, 0.4, 5)
-	VfxManager.dust(at, 9.0)
+	_dust_ring(at, 6.0)
 	VfxManager.debris(at, Vector3.UP, "stone", 20, 40)
 	VfxManager.shake_at(at, 0.9, 140.0)
 	StormAudio.odin_boom(at)

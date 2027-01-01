@@ -193,11 +193,12 @@ func _cap() -> Node3D:
 
 ## Tempest goes bareheaded: a narrow iron circlet with a bronze brow plate, so the horned helm is an event.
 func _circlet(cap: Node3D) -> Node3D:
-	var band: MeshInstance3D = Fx.mesh(Fx.ring(0.104, 0.007), Fx.matte(Color(0.13, 0.14, 0.16), 0.7))
-	band.scale = Vector3(0.88, 1.5, 1.06)
+	var band: MeshInstance3D = Fx.mesh(Fx.ring(0.104, 0.005), Fx.matte(Color(0.13, 0.14, 0.16), 0.7))
+	band.scale = Vector3(0.84, 1.9, 1.04)
+	band.position.z = 0.011
 	cap.add_child(band)
-	var brow: MeshInstance3D = Fx.mesh(Fx.box(Vector3(0.03, 0.026, 0.012)), Fx.matte(Color(0.34, 0.24, 0.13), 0.72))
-	brow.position = Vector3(0.0, 0.0, 0.112)
+	var brow: MeshInstance3D = Fx.mesh(Fx.box(Vector3(0.017, 0.017, 0.007)), Fx.matte(Color(0.34, 0.24, 0.13), 0.72))
+	brow.position = Vector3(0.0, 0.0, 0.122)
 	brow.rotation.z = PI * 0.25
 	cap.add_child(brow)
 	_mount(cap, "Head", Vector3(0.0, 0.135, -0.004), Basis(Vector3.RIGHT, -0.16))
