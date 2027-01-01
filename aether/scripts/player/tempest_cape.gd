@@ -2,11 +2,11 @@ class_name TempestCape
 extends Node3D
 
 ## Tempest's heavy dark-crimson wool war cloak.
-## A 9x12 particle grid simulated with fixed substeps (PBD distance constraints, heavy-wool damping,
-## air drag from the body's real world velocity, gusting wind, fall-lift cap, capsule collisions
-## against torso, head, arms and legs, behind-body barrier, ground plane). The cloth mesh is
-## Catmull-Rom smoothed (3x per cell) and written straight into the vertex regions of an ArrayMesh.
-## A fur mantle roll and two dark-bronze shoulder clasps attach it at the top.
+## 9x12 particle grid simulated on the CPU (fixed substeps, PBD constraint sweeps, heavy-wool damping, air drag
+## from the body's real world velocity, capped fall lift, gusting wind, travelling waves, capsule
+## collision against torso/head/arms/legs, behind-body barrier, ground plane). The 108 points are uploaded
+## to a 9x12 RGBAF texture; a static 25x34 mesh does Catmull-Rom interpolation and normals in its vertex
+## shader. The fur mantle roll is a static tube driven by a 15-point spline texture the same way.
 
 const SHADER_PATH: String = "res://assets/shaders/tempest_cape.gdshader"
 
@@ -18,8 +18,9 @@ const OUT_ROWS: int = (ROWS - 1) * SUB + 1
 const N_PART: int = COLS * ROWS
 const N_VERT: int = OUT_COLS * OUT_ROWS
 
-const ROLL_SEG_SUB: int = 2
+const ROLL_RINGS: int = 29
 const ROLL_RADIAL: int = 10
+const ROLL_CTRL: int = 15
 
 const BONE_NAMES: Array[String] = [
 	"spine_02", "spine_03", "neck_01", "Head", "pelvis",
@@ -46,7 +47,7 @@ const BONE_HAND_L: int = 15
 const BONE_HAND_R: int = 16
 const BONE_COUNT: int = 19
 
-const SUBSTEP: float = 1.0 / 55.0
+const SUBSTEP: float = 1.0 / 50.0
 const MAX_SUBSTEPS: int = 2
 const MAX_STEP_M: float = 1.0
 const TELEPORT_M: float = 4.0
@@ -54,12 +55,12 @@ const FAR_M: float = 90.0
 const FAR_INTERVAL: float = 0.05
 const GUST_LIFE: float = 0.45
 const MAX_REL_SPEED: float = 16.0
+const WAVE_TURN: float = 1.5707963 * 2.0  # 1.5 waves along the length
 
 var _animator: Node3D
 var _skeleton: Skeleton3D
 var _active: bool = false
 var _ready_done: bool = false
-var _rig_dirty: bool = true
 var _rig_ok: bool = false
 
 # Tunables (GritConfig.tempest.*)
@@ -70,26 +71,34 @@ var _drag_lin: float = 2.2
 var _drag_quad: float = 0.010
 var _wind_strength: float = 0.70
 var _wind_turb: float = 0.55
-var _flutter: float = 4.0
-var _flutter_freq: float = 8.5
+var _flutter: float = 8.0
+var _flutter_freq: float = 11.0
+var _spread: float = 10.0
 var _wool_damp: float = 3.5
 var _stiffness: float = 1.0
-var _iterations: int = 2
 var _margin: float = 0.018
 var _gust_radius: float = 3.6
 var _shape_memory: float = 1.0
 
-# Cloth state (positions are in the body-translating simulation frame: world = _sim_o + _pos)
+# Cloth state (positions are in the root-translating simulation frame: world = _sim_o + _pos)
 var _pos: PackedVector3Array = PackedVector3Array()
 var _prev: PackedVector3Array = PackedVector3Array()
 var _vel: PackedVector3Array = PackedVector3Array()
 var _far_pos: PackedVector3Array = PackedVector3Array()
 var _rest_local: PackedVector3Array = PackedVector3Array()
 var _row_frac: PackedFloat32Array = PackedFloat32Array()
+var _lat_t: PackedFloat32Array = PackedFloat32Array()
+var _wave_env: PackedFloat32Array = PackedFloat32Array()
+var _hem_env: PackedFloat32Array = PackedFloat32Array()
+var _lat_env: PackedFloat32Array = PackedFloat32Array()
+var _cph: PackedFloat32Array = PackedFloat32Array()
 var _phase: PackedFloat32Array = PackedFloat32Array()
 var _col_phase: PackedFloat32Array = PackedFloat32Array()
 var _shape_k: PackedFloat32Array = PackedFloat32Array()
 var _pin_local: PackedVector3Array = PackedVector3Array()
+## Bones in skeleton space as they were last drawn.
+var _pose_at: PackedVector3Array = PackedVector3Array()
+var _pose_chest: Transform3D = Transform3D.IDENTITY
 
 # Constraints
 var _con_a: PackedInt32Array = PackedInt32Array()
@@ -99,6 +108,13 @@ var _con_ka: PackedFloat32Array = PackedFloat32Array()
 var _con_kb: PackedFloat32Array = PackedFloat32Array()
 var _con_stiff: PackedFloat32Array = PackedFloat32Array()
 var _con_count: int = 0
+var _con_vert_start: int = 0
+var _con_horiz_start: int = 0
+var _solver_order: PackedInt32Array = PackedInt32Array()
+var _set_ground: Dictionary = {}
+var _set_air: Dictionary = {}
+var _cur_air: bool = false
+var _air_mode_set: bool = false
 
 # Rig cache
 var _bone_idx: PackedInt32Array = PackedInt32Array()
@@ -120,8 +136,8 @@ var _cap_inv: PackedFloat32Array = PackedFloat32Array()
 var _cap_r: PackedFloat32Array = PackedFloat32Array()
 var _cap_c: PackedVector3Array = PackedVector3Array()
 var _cap_rr2: PackedFloat32Array = PackedFloat32Array()
-var _cap_type: PackedInt32Array = PackedInt32Array()
 var _cap_n: int = 0
+var _cap_parts: Array[PackedInt32Array] = []
 var _ground_y: float = -1.0e9
 
 # Simulation clock, translating frame and gusts
@@ -130,9 +146,13 @@ var _time: float = 0.0
 var _sim_o: Vector3 = Vector3.ZERO
 var _last_anchor: Vector3 = Vector3.ZERO
 var _frame_vel: Vector3 = Vector3.ZERO
+var _phys_prev_o: Vector3 = Vector3.ZERO
 var _frame_vel_prev: Vector3 = Vector3.ZERO
 var _frame_accel: Vector3 = Vector3.ZERO
 var _anchor_vy: float = 0.0
+var _anchor_hspeed: float = 0.0
+var _height_cap_y: float = 1.0e9
+var _settle: float = 0.0
 var _wind_now: Vector3 = Vector3.ZERO
 var _turb_now: float = 0.55
 var _need_reset: bool = true
@@ -145,62 +165,19 @@ var _gusts_age: Array[float] = []
 var _mi: MeshInstance3D
 var _mesh: ArrayMesh
 var _mat: ShaderMaterial
-var _fur_mat: StandardMaterial3D
+var _fur_mat: ShaderMaterial
 var _bronze_mat: StandardMaterial3D
 var _clasp_l: MeshInstance3D
 var _clasp_r: MeshInstance3D
 var _clasp_mesh: ArrayMesh
+var _sim_tex: ImageTexture
+var _sim_img: Image
+var _roll_tex: ImageTexture
+var _roll_img: Image
+var _tex_floats: PackedFloat32Array = PackedFloat32Array()
+var _roll_floats: PackedFloat32Array = PackedFloat32Array()
 var _storm: float = 0.0
 var _grit: float = 0.0
-
-# Cloth render precompute
-var _cx0: PackedInt32Array = PackedInt32Array()
-var _cx1: PackedInt32Array = PackedInt32Array()
-var _cx2: PackedInt32Array = PackedInt32Array()
-var _cx3: PackedInt32Array = PackedInt32Array()
-var _cw0: PackedFloat32Array = PackedFloat32Array()
-var _cw1: PackedFloat32Array = PackedFloat32Array()
-var _cw2: PackedFloat32Array = PackedFloat32Array()
-var _cw3: PackedFloat32Array = PackedFloat32Array()
-var _ry0: PackedInt32Array = PackedInt32Array()
-var _ry1: PackedInt32Array = PackedInt32Array()
-var _ry2: PackedInt32Array = PackedInt32Array()
-var _ry3: PackedInt32Array = PackedInt32Array()
-var _rw0: PackedFloat32Array = PackedFloat32Array()
-var _rw1: PackedFloat32Array = PackedFloat32Array()
-var _rw2: PackedFloat32Array = PackedFloat32Array()
-var _rw3: PackedFloat32Array = PackedFloat32Array()
-var _nl: PackedInt32Array = PackedInt32Array()
-var _nr: PackedInt32Array = PackedInt32Array()
-var _nu: PackedInt32Array = PackedInt32Array()
-var _nd: PackedInt32Array = PackedInt32Array()
-var _row_buf: PackedVector3Array = PackedVector3Array()
-var _verts: PackedVector3Array = PackedVector3Array()
-var _norm_words: PackedInt32Array = PackedInt32Array()
-var _norm_off: int = 0
-var _cloth_vertices: PackedVector3Array = PackedVector3Array()
-var _cloth_normals: PackedVector3Array = PackedVector3Array()
-
-# Mantle roll mesh
-var _roll_norm_off: int = 0
-var _roll_rings: int = 0
-var _roll_rings_n: int = 0
-var _roll_verts: PackedVector3Array = PackedVector3Array()
-var _roll_words: PackedInt32Array = PackedInt32Array()
-var _roll_ctrl: PackedVector3Array = PackedVector3Array()
-var _roll_i0: PackedInt32Array = PackedInt32Array()
-var _roll_i1: PackedInt32Array = PackedInt32Array()
-var _roll_i2: PackedInt32Array = PackedInt32Array()
-var _roll_i3: PackedInt32Array = PackedInt32Array()
-var _roll_w0: PackedFloat32Array = PackedFloat32Array()
-var _roll_w1: PackedFloat32Array = PackedFloat32Array()
-var _roll_w2: PackedFloat32Array = PackedFloat32Array()
-var _roll_w3: PackedFloat32Array = PackedFloat32Array()
-var _roll_cos: PackedFloat32Array = PackedFloat32Array()
-var _roll_sin: PackedFloat32Array = PackedFloat32Array()
-var _roll_mod: PackedFloat32Array = PackedFloat32Array()
-var _roll_rad: PackedFloat32Array = PackedFloat32Array()
-var _roll_centers: PackedVector3Array = PackedVector3Array()
 
 # Measurement
 var _perf_ms: float = 0.0
@@ -232,8 +209,8 @@ func setup(animator: Node3D, skeleton: Skeleton3D) -> void:
 		_active = false
 		return
 	_load_tunables()
-	_build_tables()
 	_build_cloth_arrays()
+	_build_cap_parts()
 	_build_mesh()
 	_build_roll_mesh()
 	_build_clasps()
@@ -246,8 +223,9 @@ func setup(animator: Node3D, skeleton: Skeleton3D) -> void:
 	_active = true
 	_capture_rig()
 	_sim_o = _chest_o
+	_phys_prev_o = _animator.global_position
 	_need_reset = true
-	_rig_dirty = true
+	_settle = 0.18
 	_place_rest()
 
 
@@ -273,12 +251,12 @@ func reset() -> void:
 	if not _active:
 		return
 	_need_reset = true
-	_rig_dirty = true
+	_settle = 0.18
 	_capture_rig()
 	_place_rest()
 
 
-## Average cost of the last frames in milliseconds (simulation + mesh update).
+## Average cost of the last frames in milliseconds (simulation + texture upload + clasps).
 func get_cost_ms() -> float:
 	return _perf_ms
 
@@ -293,11 +271,11 @@ func _load_tunables() -> void:
 	_drag_quad = clampf(GritConfig.tempest_num("tempest_cape_drag_quad", 0.010), 0.0, 0.12)
 	_wind_strength = clampf(GritConfig.tempest_num("tempest_cape_wind", 0.70), 0.0, 3.0)
 	_wind_turb = clampf(GritConfig.tempest_num("tempest_cape_wind_turbulence", 0.55), 0.0, 3.0)
-	_flutter = clampf(GritConfig.tempest_num("tempest_cape_flutter", 4.0), 0.0, 12.0)
-	_flutter_freq = clampf(GritConfig.tempest_num("tempest_cape_flutter_freq", 8.5), 2.0, 16.0)
+	_flutter = clampf(GritConfig.tempest_num("tempest_cape_flutter", 8.0), 0.0, 40.0)
+	_flutter_freq = clampf(GritConfig.tempest_num("tempest_cape_flutter_freq", 11.0), 2.0, 20.0)
+	_spread = clampf(GritConfig.tempest_num("tempest_cape_spread", 10.0), 0.0, 24.0)
 	_wool_damp = clampf(GritConfig.tempest_num("tempest_cape_wool_damping", 3.5), 0.0, 14.0)
 	_stiffness = clampf(GritConfig.tempest_num("tempest_cape_stiffness", 1.0), 0.3, 1.5)
-	_iterations = clampi(int(round(GritConfig.tempest_num("tempest_cape_iterations", 2.0))), 2, 4)
 	_margin = clampf(GritConfig.tempest_num("tempest_cape_collision_margin", 0.018), 0.004, 0.06)
 	_gust_radius = clampf(GritConfig.tempest_num("tempest_cape_gust_radius_m", 3.6), 1.0, 12.0)
 	_shape_memory = clampf(GritConfig.tempest_num("tempest_cape_shape_memory", 1.0), 0.0, 2.0)
@@ -308,6 +286,8 @@ func _apply_look() -> void:
 	if _mat != null:
 		_mat.set_shader_parameter("grit_amount", _grit)
 		_mat.set_shader_parameter("storm", _storm)
+	if _fur_mat != null:
+		_fur_mat.set_shader_parameter("grit_amount", _grit)
 	if _ready_done:
 		_load_tunables()
 
@@ -321,56 +301,6 @@ func _resolve_bones() -> void:
 		_bp[i] = Vector3.ZERO
 
 
-func _catmull(t: float, out: PackedFloat32Array, at: int) -> void:
-	var t2: float = t * t
-	var t3: float = t2 * t
-	out[at] = -0.5 * t + t2 - 0.5 * t3
-	out[at + 1] = 1.0 - 2.5 * t2 + 1.5 * t3
-	out[at + 2] = 0.5 * t + 2.0 * t2 - 1.5 * t3
-	out[at + 3] = -0.5 * t2 + 0.5 * t3
-
-
-func _build_axis(n_ctrl: int, sub: int, out_n: int, i0: PackedInt32Array, i1: PackedInt32Array, i2: PackedInt32Array, i3: PackedInt32Array, w0: PackedFloat32Array, w1: PackedFloat32Array, w2: PackedFloat32Array, w3: PackedFloat32Array) -> void:
-	var tmp: PackedFloat32Array = PackedFloat32Array()
-	tmp.resize(4)
-	for o: int in out_n:
-		var cell: int = mini(o / sub, n_ctrl - 2)
-		var s: int = o - cell * sub
-		_catmull(float(s) / float(sub), tmp, 0)
-		i0[o] = maxi(cell - 1, 0)
-		i1[o] = cell
-		i2[o] = cell + 1
-		i3[o] = mini(cell + 2, n_ctrl - 1)
-		w0[o] = tmp[0]
-		w1[o] = tmp[1]
-		w2[o] = tmp[2]
-		w3[o] = tmp[3]
-
-
-func _build_tables() -> void:
-	# Cloth render axes (9 columns -> 25, 12 rows -> 34).
-	_cx0.resize(OUT_COLS); _cx1.resize(OUT_COLS); _cx2.resize(OUT_COLS); _cx3.resize(OUT_COLS)
-	_cw0.resize(OUT_COLS); _cw1.resize(OUT_COLS); _cw2.resize(OUT_COLS); _cw3.resize(OUT_COLS)
-	_build_axis(COLS, SUB, OUT_COLS, _cx0, _cx1, _cx2, _cx3, _cw0, _cw1, _cw2, _cw3)
-	_ry0.resize(OUT_ROWS); _ry1.resize(OUT_ROWS); _ry2.resize(OUT_ROWS); _ry3.resize(OUT_ROWS)
-	_rw0.resize(OUT_ROWS); _rw1.resize(OUT_ROWS); _rw2.resize(OUT_ROWS); _rw3.resize(OUT_ROWS)
-	_build_axis(ROWS, SUB, OUT_ROWS, _ry0, _ry1, _ry2, _ry3, _rw0, _rw1, _rw2, _rw3)
-	# Neighbour tables for smooth normals.
-	_nl.resize(N_VERT); _nr.resize(N_VERT); _nu.resize(N_VERT); _nd.resize(N_VERT)
-	for orow: int in OUT_ROWS:
-		for oc: int in OUT_COLS:
-			var idx: int = orow * OUT_COLS + oc
-			_nl[idx] = orow * OUT_COLS + maxi(oc - 1, 0)
-			_nr[idx] = orow * OUT_COLS + mini(oc + 1, OUT_COLS - 1)
-			_nu[idx] = maxi(orow - 1, 0) * OUT_COLS + oc
-			_nd[idx] = mini(orow + 1, OUT_ROWS - 1) * OUT_COLS + oc
-	_row_buf.resize(ROWS * OUT_COLS)
-	_verts.resize(N_VERT)
-	_norm_words.resize(N_VERT * 2)
-	_cloth_vertices.resize(N_VERT)
-	_cloth_normals.resize(N_VERT)
-
-
 func _build_cloth_arrays() -> void:
 	_pos.resize(N_PART)
 	_prev.resize(N_PART)
@@ -378,6 +308,11 @@ func _build_cloth_arrays() -> void:
 	_far_pos.resize(N_PART)
 	_rest_local.resize(N_PART)
 	_row_frac.resize(N_PART)
+	_lat_t.resize(N_PART)
+	_wave_env.resize(N_PART)
+	_hem_env.resize(N_PART)
+	_lat_env.resize(N_PART)
+	_cph.resize(N_PART)
 	_phase.resize(N_PART)
 	_shape_k.resize(N_PART)
 	_pin_local.resize(COLS)
@@ -395,13 +330,17 @@ func _build_cloth_arrays() -> void:
 			var i0: int = r * COLS + c
 			_row_frac[i0] = u
 			var t: float = (float(c) / float(COLS - 1)) * 2.0 - 1.0
+			_lat_t[i0] = t
+			_wave_env[i0] = u * u * (0.25 + 0.75 * u)
+			_hem_env[i0] = u * u * u
+			_lat_env[i0] = t * pow(u, 1.25)
+			_cph[i0] = _col_phase[c]
 			var x: float = t * halfw
 			var y: float = top_up - u * _length - 0.022 * t * t * (1.0 - u)
 			var z_back: float = 0.135 - 0.048 * t * t * (1.0 - u) + 0.055 * u + 0.035 * sin(u * PI)
 			var fold: float = (0.022 + 0.014 * u) * fold_env * cos(t * PI * 4.0 + 0.6 + 1.6 * u)
 			fold += 0.009 * sin(t * PI * 7.0 + 2.1 * u) * fold_env
-			var z: float = -z_back + fold
-			_rest_local[i0] = Vector3(x, y, z)
+			_rest_local[i0] = Vector3(x, y, -z_back + fold)
 			_phase[i0] = float(i0) * 1.618 + sin(float(i0) * 0.77) * 2.0
 			var sk: float = 0.0
 			if r == 1:
@@ -409,53 +348,155 @@ func _build_cloth_arrays() -> void:
 			elif r == 2:
 				sk = 1.5
 			_shape_k[i0] = sk * _shape_memory
-	# Constraints from rest distances. Order: soft shear/bend, then horizontal, then vertical structural
-	# last so the top-down sweep ends with exact row-to-row lengths.
-	_con_a = PackedInt32Array(); _con_b = PackedInt32Array()
-	_con_rest = PackedFloat32Array(); _con_ka = PackedFloat32Array()
-	_con_kb = PackedFloat32Array(); _con_stiff = PackedFloat32Array()
-	for r: int in ROWS - 2:
-		for c: int in range(0, COLS, 2):
-			_add_constraint(r * COLS + c, (r + 2) * COLS + c, 0.15)
-	for r: int in ROWS - 1:
-		for c: int in COLS - 1:
-			var i: int = r * COLS + c
-			_add_constraint(i, i + COLS + 1, 0.32)
-			_add_constraint(i + 1, i + COLS, 0.32)
-	for r: int in ROWS:
-		for c: int in COLS - 1:
-			_add_constraint(r * COLS + c, r * COLS + c + 1, 0.9)
-	for r: int in ROWS - 1:
-		for c: int in COLS:
-			_add_constraint(r * COLS + c, (r + 1) * COLS + c, 1.0)
-	_con_count = _con_a.size()
+	# Two solver sets: grounded/run keeps shear threads (stops the sheet rolling up behind the shoulders);
+	# flight drops shear and uses rooted vertical sweeps (exact lengths, no stretch at boost).
+	_set_ground = _build_set(0.32, false, 1)
+	_set_air = _set_ground
+	_apply_solver_set(false)
 
-
-## Pinned particles (row 0) carry no inverse mass; free pairs share the correction evenly.
-func _add_constraint(a: int, b: int, stiff: float) -> void:
-	var a_free: bool = a >= COLS
-	var b_free: bool = b >= COLS
+func _set_add(a: Array[int], b: Array[int], rest: Array[float], ka: Array[float], kb: Array[float], st: Array[float], ia: int, ib: int, stiff: float, rooted: bool) -> void:
+	var a_free: bool = ia >= COLS
+	var b_free: bool = ib >= COLS
 	if not a_free and not b_free:
 		return
-	var d: Vector3 = _rest_local[b] - _rest_local[a]
-	_con_a.append(a)
-	_con_b.append(b)
-	_con_rest.append(d.length())
-	if a_free and b_free:
-		_con_ka.append(0.5)
-		_con_kb.append(0.5)
+	var d: Vector3 = _rest_local[ib] - _rest_local[ia]
+	a.append(ia)
+	b.append(ib)
+	rest.append(d.length())
+	st.append(stiff)
+	if rooted:
+		ka.append(0.0)
+		kb.append(1.0)
+	elif a_free and b_free:
+		ka.append(0.5)
+		kb.append(0.5)
 	elif a_free:
-		_con_ka.append(1.0)
-		_con_kb.append(0.0)
+		ka.append(1.0)
+		kb.append(0.0)
 	else:
-		_con_ka.append(0.0)
-		_con_kb.append(1.0)
-	_con_stiff.append(stiff)
+		ka.append(0.0)
+		kb.append(1.0)
+
+
+func _build_set(shear_stiff: float, rooted_vertical: bool, iterations: int) -> Dictionary:
+	var a: Array[int] = []
+	var b: Array[int] = []
+	var rest: Array[float] = []
+	var ka: Array[float] = []
+	var kb: Array[float] = []
+	var st: Array[float] = []
+	if shear_stiff > 0.0:
+		for r: int in ROWS - 1:
+			for c: int in COLS - 1:
+				var i: int = r * COLS + c
+				_set_add(a, b, rest, ka, kb, st, i, i + COLS + 1, shear_stiff, false)
+				_set_add(a, b, rest, ka, kb, st, i + 1, i + COLS, shear_stiff, false)
+	var h_start: int = a.size()
+	for r: int in ROWS:
+		for c: int in COLS - 1:
+			_set_add(a, b, rest, ka, kb, st, r * COLS + c, r * COLS + c + 1, 1.0, false)
+	var v_start: int = a.size()
+	for r: int in ROWS - 1:
+		for c: int in COLS:
+			_set_add(a, b, rest, ka, kb, st, r * COLS + c, (r + 1) * COLS + c, 1.0, rooted_vertical)
+	var n: int = a.size()
+	var order: Array[int] = []
+	if rooted_vertical:
+		for it: int in iterations:
+			if it % 2 == 0:
+				for k: int in range(h_start, v_start):
+					order.append(k)
+			else:
+				for k: int in range(v_start - 1, h_start - 1, -1):
+					order.append(k)
+			for k: int in range(v_start, n):
+				order.append(k)
+		for k: int in range(v_start, n):
+			order.append(k)
+	else:
+		for it: int in iterations:
+			for k: int in range(0, h_start):
+				order.append(k)
+			for k: int in range(h_start, v_start):
+				order.append(k)
+			for k: int in range(v_start, n):
+				order.append(k)
+		for k: int in range(v_start, n):
+			order.append(k)
+	return {
+		"a": PackedInt32Array(a), "b": PackedInt32Array(b), "rest": PackedFloat32Array(rest),
+		"ka": PackedFloat32Array(ka), "kb": PackedFloat32Array(kb), "stiff": PackedFloat32Array(st),
+		"order": PackedInt32Array(order), "h_start": h_start, "v_start": v_start, "count": n,
+	}
+
+
+func _apply_solver_set(air: bool) -> void:
+	if _cur_air == air and _con_count > 0:
+		return
+	_cur_air = air
+	var d: Dictionary = _set_air if air else _set_ground
+	_con_a = d["a"] as PackedInt32Array
+	_con_b = d["b"] as PackedInt32Array
+	_con_rest = d["rest"] as PackedFloat32Array
+	_con_ka = d["ka"] as PackedFloat32Array
+	_con_kb = d["kb"] as PackedFloat32Array
+	_con_stiff = d["stiff"] as PackedFloat32Array
+	_solver_order = d["order"] as PackedInt32Array
+	_con_horiz_start = int(d["h_start"])
+	_con_vert_start = int(d["v_start"])
+	_con_count = int(d["count"])
+
+## Which particles each collision capsule is allowed to test (anatomy coarse phase, built once).
+func _build_cap_parts() -> void:
+	_cap_parts = []
+	for ci: int in 12:
+		var list: PackedInt32Array = PackedInt32Array()
+		var rlo: int = 1
+		var rhi: int = 11
+		match ci:
+			0: rlo = 1; rhi = 8
+			1, 11: rlo = 1; rhi = 6
+			2: rlo = 1; rhi = 3
+			3, 4: rlo = 4; rhi = 11
+			5, 6: rlo = 6; rhi = 11
+			_: rlo = 1; rhi = 9
+		for r: int in range(rlo, rhi + 1):
+			for c: int in COLS:
+				if ci >= 7 and ci <= 10 and r >= 4 and c > 1 and c < COLS - 2:
+					continue
+				list.append(r * COLS + c)
+		_cap_parts.append(list)
 
 
 # ---------------------------------------------------------------- mesh build
 
+func _make_sim_texture() -> void:
+	_tex_floats.resize(N_PART * 4)
+	for i: int in N_PART:
+		var r: int = i / COLS
+		var c: int = i % COLS
+		var v: Vector3 = Vector3(float(c) * 0.05, -float(r) * 0.1, -0.1)
+		_tex_floats[i * 4] = v.x
+		_tex_floats[i * 4 + 1] = v.y
+		_tex_floats[i * 4 + 2] = v.z
+		_tex_floats[i * 4 + 3] = 1.0
+	_sim_img = Image.create_from_data(COLS, ROWS, false, Image.FORMAT_RGBAF, _tex_floats.to_byte_array())
+	_sim_tex = ImageTexture.create_from_image(_sim_img)
+
+
+func _make_roll_texture() -> void:
+	_roll_floats.resize(16 * 4)
+	for i: int in 16:
+		_roll_floats[i * 4] = 0.0
+		_roll_floats[i * 4 + 1] = 0.1
+		_roll_floats[i * 4 + 2] = 0.0
+		_roll_floats[i * 4 + 3] = 1.0
+	_roll_img = Image.create_from_data(16, 1, false, Image.FORMAT_RGBAF, _roll_floats.to_byte_array())
+	_roll_tex = ImageTexture.create_from_image(_roll_img)
+
+
 func _build_mesh() -> void:
+	_make_sim_texture()
 	_mesh = ArrayMesh.new()
 	var verts: PackedVector3Array = PackedVector3Array()
 	verts.resize(N_VERT)
@@ -476,7 +517,6 @@ func _build_mesh() -> void:
 			var b: int = a + 1
 			var c: int = a + OUT_COLS
 			var d: int = c + 1
-			# Clockwise from behind the hero: the outer wool face is the front face.
 			indices[k] = a; indices[k + 1] = c; indices[k + 2] = b
 			k += 3
 			indices[k] = b; indices[k + 1] = c; indices[k + 2] = d
@@ -488,11 +528,12 @@ func _build_mesh() -> void:
 	arr[Mesh.ARRAY_TEX_UV] = uvs
 	arr[Mesh.ARRAY_INDEX] = indices
 	_mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
-	var fmt: int = _mesh.surface_get_format(0)
-	_norm_off = RenderingServer.mesh_surface_get_format_offset(fmt, N_VERT, Mesh.ARRAY_NORMAL)
 	_mat = ShaderMaterial.new()
 	if ResourceLoader.exists(SHADER_PATH):
 		_mat.shader = load(SHADER_PATH) as Shader
+	_mat.set_shader_parameter("mode", 0.0)
+	_mat.set_shader_parameter("sim_tex", _sim_tex)
+	_mat.set_shader_parameter("sim_size", Vector2(float(COLS), float(ROWS)))
 	_mat.set_shader_parameter("storm", _storm)
 	_mat.set_shader_parameter("grit_amount", _grit)
 	_mesh.surface_set_material(0, _mat)
@@ -507,52 +548,30 @@ func _build_mesh() -> void:
 	add_child(_mi)
 	_mi.global_transform = Transform3D.IDENTITY
 	_mi.visible = false
-	_cloth_vertices = verts
-	_cloth_normals = norms
 
 
 func _build_roll_mesh() -> void:
-	# 15 control points (right clasp -> over right shoulder -> 9 pinned top points -> left shoulder -> left clasp).
-	var ctrl_n: int = 15
-	_roll_rings = (ctrl_n - 1) * ROLL_SEG_SUB + 1
-	_roll_rings_n = _roll_rings - 1
-	_roll_ctrl.resize(ctrl_n)
-	_roll_centers.resize(_roll_rings)
-	_roll_i0.resize(_roll_rings); _roll_i1.resize(_roll_rings)
-	_roll_i2.resize(_roll_rings); _roll_i3.resize(_roll_rings)
-	_roll_w0.resize(_roll_rings); _roll_w1.resize(_roll_rings)
-	_roll_w2.resize(_roll_rings); _roll_w3.resize(_roll_rings)
-	_build_axis(ctrl_n, ROLL_SEG_SUB, _roll_rings, _roll_i0, _roll_i1, _roll_i2, _roll_i3, _roll_w0, _roll_w1, _roll_w2, _roll_w3)
-	_roll_cos.resize(ROLL_RADIAL); _roll_sin.resize(ROLL_RADIAL)
-	for j: int in ROLL_RADIAL:
-		var a: float = float(j) / float(ROLL_RADIAL) * TAU
-		_roll_cos[j] = cos(a)
-		_roll_sin[j] = sin(a)
-	var rv: int = _roll_rings * ROLL_RADIAL
-	_roll_verts.resize(rv)
-	_roll_words.resize(rv * 2)
-	_roll_mod.resize(rv)
-	_roll_rad.resize(_roll_rings)
-	for i: int in _roll_rings:
-		var s: float = float(i) / float(_roll_rings - 1)
-		_roll_rad[i] = 0.022 + 0.016 * pow(sin(s * PI), 0.6) + 0.003 * sin(s * PI * 6.0 + 1.0) * sin(s * PI * 6.0 + 1.0)
-		for j: int in ROLL_RADIAL:
-			var a: float = float(j) / float(ROLL_RADIAL) * TAU
-			_roll_mod[i * ROLL_RADIAL + j] = 1.0 + 0.10 * sin(a * 3.0 + float(i) * 1.31) * sin(a * 5.0 - float(i) * 0.77 + 1.0) + 0.05 * sin(a * 2.0 + 2.0)
+	_make_roll_texture()
+	var rv: int = ROLL_RINGS * ROLL_RADIAL
+	var verts: PackedVector3Array = PackedVector3Array()
+	verts.resize(rv)
+	var norms: PackedVector3Array = PackedVector3Array()
+	norms.resize(rv)
+	norms.fill(Vector3.UP)
 	var uvs: PackedVector2Array = PackedVector2Array()
 	uvs.resize(rv)
 	var cols: PackedColorArray = PackedColorArray()
 	cols.resize(rv)
-	for i: int in _roll_rings:
+	for i: int in ROLL_RINGS:
 		for j: int in ROLL_RADIAL:
 			var k: int = i * ROLL_RADIAL + j
-			uvs[k] = Vector2(float(i) / float(_roll_rings - 1), float(j) / float(ROLL_RADIAL))
+			uvs[k] = Vector2(float(i) / float(ROLL_RINGS - 1), float(j) / float(ROLL_RADIAL))
 			var n: float = 0.5 + 0.5 * sin(float(i) * 2.17 + float(j) * 1.9) * sin(float(i) * 0.73 - float(j) * 0.61 + 1.0)
 			cols[k] = Color(0.72 + 0.42 * n, 0.66 + 0.38 * n, 0.60 + 0.34 * n)
 	var indices: PackedInt32Array = PackedInt32Array()
-	indices.resize(_roll_rings_n * ROLL_RADIAL * 6)
+	indices.resize((ROLL_RINGS - 1) * ROLL_RADIAL * 6)
 	var k2: int = 0
-	for i: int in _roll_rings_n:
+	for i: int in ROLL_RINGS - 1:
 		for j: int in ROLL_RADIAL:
 			var a: int = i * ROLL_RADIAL + j
 			var b: int = i * ROLL_RADIAL + (j + 1) % ROLL_RADIAL
@@ -562,25 +581,22 @@ func _build_roll_mesh() -> void:
 			k2 += 3
 			indices[k2] = b; indices[k2 + 1] = c; indices[k2 + 2] = d
 			k2 += 3
-	var norms: PackedVector3Array = PackedVector3Array()
-	norms.resize(rv)
 	var arr: Array = []
 	arr.resize(Mesh.ARRAY_MAX)
-	arr[Mesh.ARRAY_VERTEX] = _roll_verts.duplicate()
+	arr[Mesh.ARRAY_VERTEX] = verts
 	arr[Mesh.ARRAY_NORMAL] = norms
 	arr[Mesh.ARRAY_TEX_UV] = uvs
 	arr[Mesh.ARRAY_COLOR] = cols
 	arr[Mesh.ARRAY_INDEX] = indices
 	_mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
-	var fmt1: int = _mesh.surface_get_format(1)
-	_roll_norm_off = RenderingServer.mesh_surface_get_format_offset(fmt1, rv, Mesh.ARRAY_NORMAL)
-	_fur_mat = StandardMaterial3D.new()
-	_fur_mat.albedo_color = Color(0.115, 0.088, 0.075)
-	_fur_mat.vertex_color_use_as_albedo = true
-	_fur_mat.roughness = 0.85
-	_fur_mat.metallic = 0.0
-	_fur_mat.metallic_specular = 0.12
-	_fur_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	_fur_mat = ShaderMaterial.new()
+	if ResourceLoader.exists(SHADER_PATH):
+		_fur_mat.shader = load(SHADER_PATH) as Shader
+	_fur_mat.set_shader_parameter("mode", 1.0)
+	_fur_mat.set_shader_parameter("roll_tex", _roll_tex)
+	_fur_mat.set_shader_parameter("grit_amount", _grit)
+	_fur_mat.set_shader_parameter("roll_up", Vector3.UP)
+	_fur_mat.set_shader_parameter("roll_alt", Vector3.BACK)
 	_mesh.surface_set_material(1, _fur_mat)
 
 
@@ -665,31 +681,35 @@ func _make_clasp_mesh() -> ArrayMesh:
 
 # ---------------------------------------------------------------- rig
 
+## The final pose, with the lean of flight and leap in it, can only be read here: the skeleton takes its modifiers'
+## work back right after this signal, so a later read shows a body that is not where it is drawn.
 func _on_skeleton_updated() -> void:
-	_rig_dirty = true
+	_read_pose()
 
 
-func _world_bone(idx: int) -> Vector3:
-	if idx < 0:
-		return Vector3.ZERO
-	return _skeleton.global_transform * _skeleton.get_bone_global_pose(idx).origin
+func _read_pose() -> void:
+	_pose_at.resize(BONE_COUNT)
+	for i: int in BONE_COUNT:
+		if _bone_idx[i] >= 0:
+			_pose_at[i] = _skeleton.get_bone_global_pose(_bone_idx[i]).origin
+	_pose_chest = _skeleton.get_bone_global_pose(_bone_idx[BONE_SPINE3])
 
 
 func _capture_rig() -> void:
 	if _skeleton == null or _skeleton.find_bone("spine_03") < 0:
 		_rig_ok = false
 		return
-	var sk: Skeleton3D = _skeleton
+	# Where the body is DRAWN: between two physics ticks that is up to half a metre behind the raw position in a boost.
+	var at: Transform3D = _skeleton.get_global_transform_interpolated()
+	if _pose_at.is_empty():
+		_read_pose()
 	for i: int in BONE_COUNT:
-		var bi: int = _bone_idx[i]
-		if bi >= 0:
-			_bp[i] = sk.global_transform * sk.get_bone_global_pose(bi).origin
-	# Chest frame: spine_03 rest orientation rotated into the animated pose.
-	var sp3: int = _bone_idx[BONE_SPINE3]
-	var pose: Transform3D = sk.get_bone_global_pose(sp3)
-	_chest_o = sk.global_transform * pose.origin
+		if _bone_idx[i] >= 0:
+			_bp[i] = at * _pose_at[i]
+	var pose: Transform3D = _pose_chest
+	_chest_o = at * pose.origin
 	var delta: Basis = pose.basis * _rest_chest_basis.inverse()
-	_chest_b = sk.global_basis * delta
+	_chest_b = at.basis * delta
 	_ax_l = _chest_b.x.normalized()
 	_ax_u = _chest_b.y.normalized()
 	_ax_f = _chest_b.z.normalized()
@@ -697,35 +717,33 @@ func _capture_rig() -> void:
 	_update_capsules()
 	_update_ground()
 	_captured = true
-	_rig_dirty = false
 
 
 func _update_capsules() -> void:
 	# 0 lower torso, 1 chest, 2 head, 3/4 thighs, 5/6 calves, 7/8 upper arms, 9/10 forearms, 11 shoulder blades.
 	_cap_n = 0
 	_cap_a.resize(12); _cap_b.resize(12); _cap_ab.resize(12); _cap_inv.resize(12)
-	_cap_r.resize(12); _cap_c.resize(12); _cap_rr2.resize(12); _cap_type.resize(12)
+	_cap_r.resize(12); _cap_c.resize(12); _cap_rr2.resize(12)
 	var pv: Vector3 = _bp[BONE_PELVIS]
 	var s2: Vector3 = _bp[BONE_SPINE2]
 	var s3: Vector3 = _bp[BONE_SPINE3]
 	var nk: Vector3 = _bp[BONE_NECK]
 	var hd: Vector3 = _bp[BONE_HEAD]
-	_add_capsule(pv, s2, 0.178, 0)
-	_add_capsule(s2, s3 + _ax_u * 0.10, 0.198, 0)
-	_add_capsule(nk, hd + _ax_u * 0.08, 0.132, 1)
-	_add_capsule(_bp[BONE_THIGH_L], _bp[BONE_CALF_L], 0.092, 2)
-	_add_capsule(_bp[BONE_THIGH_R], _bp[BONE_CALF_R], 0.092, 2)
-	_add_capsule(_bp[BONE_CALF_L], _bp[BONE_FOOT_L], 0.072, 2)
-	_add_capsule(_bp[BONE_CALF_R], _bp[BONE_FOOT_R], 0.072, 2)
-	_add_capsule(_bp[BONE_UARM_L], _bp[BONE_LARM_L], 0.078, 2)
-	_add_capsule(_bp[BONE_UARM_R], _bp[BONE_LARM_R], 0.078, 2)
-	_add_capsule(_bp[BONE_LARM_L], _bp[BONE_HAND_L], 0.062, 2)
-	_add_capsule(_bp[BONE_LARM_R], _bp[BONE_HAND_R], 0.062, 2)
-	# Across the upper back / shoulder blades so the sheet cannot dip between the rods.
-	_add_capsule(_bp[BONE_UARM_R] + _ax_u * 0.06, _bp[BONE_UARM_L] + _ax_u * 0.06, 0.150, 0)
+	_add_capsule(pv, s2, 0.178)
+	_add_capsule(s2, s3 + _ax_u * 0.10, 0.198)
+	_add_capsule(nk, hd + _ax_u * 0.08, 0.132)
+	_add_capsule(_bp[BONE_THIGH_L], _bp[BONE_CALF_L], 0.092)
+	_add_capsule(_bp[BONE_THIGH_R], _bp[BONE_CALF_R], 0.092)
+	_add_capsule(_bp[BONE_CALF_L], _bp[BONE_FOOT_L], 0.072)
+	_add_capsule(_bp[BONE_CALF_R], _bp[BONE_FOOT_R], 0.072)
+	_add_capsule(_bp[BONE_UARM_L], _bp[BONE_LARM_L], 0.078)
+	_add_capsule(_bp[BONE_UARM_R], _bp[BONE_LARM_R], 0.078)
+	_add_capsule(_bp[BONE_LARM_L], _bp[BONE_HAND_L], 0.062)
+	_add_capsule(_bp[BONE_LARM_R], _bp[BONE_HAND_R], 0.062)
+	_add_capsule(_bp[BONE_UARM_R] + _ax_u * 0.06, _bp[BONE_UARM_L] + _ax_u * 0.06, 0.150)
 
 
-func _add_capsule(a: Vector3, b: Vector3, r: float, kind: int) -> void:
+func _add_capsule(a: Vector3, b: Vector3, r: float) -> void:
 	var i: int = _cap_n
 	_cap_n += 1
 	var ab: Vector3 = b - a
@@ -739,7 +757,6 @@ func _add_capsule(a: Vector3, b: Vector3, r: float, kind: int) -> void:
 	_cap_c[i] = (a + b) * 0.5
 	var half: float = ab.length() * 0.5 + rr
 	_cap_rr2[i] = half * half
-	_cap_type[i] = kind
 
 
 func _update_ground() -> void:
@@ -758,7 +775,6 @@ func _update_ground() -> void:
 			if not hit.is_empty():
 				_ground_y = (hit["position"] as Vector3).y + 0.005
 				return
-	# No floor found under the feet: only clamp when the feet are clearly at ground level.
 	if lowest < 0.30:
 		_ground_y = 0.0
 
@@ -767,19 +783,38 @@ func _update_ground() -> void:
 
 func _place_rest() -> void:
 	if _animator != null and _animator.is_inside_tree():
-		_sim_o = _animator.global_position
+		_sim_o = _animator.get_global_transform_interpolated().origin
+	_phys_prev_o = _animator.global_position
 	_chest_rel = _chest_o - _sim_o
 	_sync_pins()
-	for i: int in N_PART:
-		var q: Vector3 = _chest_rel + _chest_b * _rest_local[i]
-		_pos[i] = q
-		_prev[i] = q
-		_vel[i] = Vector3.ZERO
+	# Hang the rest shape straight down in world gravity from the pinned shoulder row.
+	var lat: Vector3 = _ax_l
+	lat.y = 0.0
+	if lat.length_squared() < 0.01:
+		lat = Vector3(1.0, 0.0, 0.0)
+	lat = lat.normalized()
+	var back: Vector3 = -_ax_f
+	back.y = 0.0
+	if back.length_squared() < 0.01:
+		back = -_ax_u
+		back.y = 0.0
+		if back.length_squared() < 0.01:
+			back = Vector3(0.0, 0.0, -1.0)
+	back = back.normalized()
+	for r: int in ROWS:
+		for c: int in COLS:
+			var i: int = r * COLS + c
+			var pin_c: int = c
+			var rr: Vector3 = _rest_local[i]
+			var rp: Vector3 = _rest_local[pin_c]
+			var q: Vector3 = _pin_local[pin_c] + lat * (rr.x - rp.x) + back * (rr.z - rp.z) + Vector3(0.0, rr.y - rp.y, 0.0)
+			_pos[i] = q
+			_prev[i] = q
+			_vel[i] = Vector3.ZERO
 	for c: int in COLS:
 		_pos[c] = _pin_local[c]
 		_prev[c] = _pin_local[c]
 		_vel[c] = Vector3.ZERO
-	_last_anchor = _chest_o
 	_accum = 0.0
 	_need_reset = false
 	for a: int in _gusts_strength.size():
@@ -794,7 +829,6 @@ func _sync_pins() -> void:
 # ---------------------------------------------------------------- simulation
 
 func _step(h: float) -> void:
-	# Pinned row follows the shoulders/upper back.
 	for c: int in COLS:
 		var pin: Vector3 = _pin_local[c]
 		_pos[c] = pin
@@ -808,7 +842,7 @@ func _step(h: float) -> void:
 	var drag_quad: float = _drag_quad
 	var max_step2: float = MAX_STEP_M * MAX_STEP_M
 	var grav_cap: float = _gravity * 0.92
-	var flutter: float = _flutter * (1.0 + _storm * 0.5)
+	var flutter: float = _flutter * (1.0 + _storm * 0.25)
 	var flutter_w: float = _flutter_freq
 	var wool_rel: float = 1.0 / (1.0 + h * _wool_damp)
 	var fvx: float = _frame_vel.x
@@ -833,7 +867,6 @@ func _step(h: float) -> void:
 	for i: int in range(COLS, N_PART):
 		var p: Vector3 = _pos[i]
 		var pv0: Vector3 = _vel[i]
-		# Heavy wool internal friction: relative motion against the body dies quickly.
 		var vx: float = pv0.x * wool_rel
 		var vy: float = pv0.y * wool_rel
 		var vz: float = pv0.z * wool_rel
@@ -842,34 +875,36 @@ func _step(h: float) -> void:
 		var wx: float = wind.x + sin(t * 2.3 + ph) * turb * (0.4 + 0.6 * row_f)
 		var wy: float = wind.y + sin(t * 1.9 + ph * 1.7) * turb * 0.55 * row_f
 		var wz: float = wind.z + cos(t * 2.1 + ph * 0.7) * turb * (0.4 + 0.6 * row_f)
-		# Air drag on the cloth's true world velocity. Upward drag is capped so a fall billows
-		# instead of rocketing over the head.
 		var rvx: float = vx + fvx - wx
 		var rvy: float = vy + fvy - wy
 		var rvz: float = vz + fvz - wz
 		var sp: float = sqrt(rvx * rvx + rvy * rvy + rvz * rvz)
 		var dk: float = drag_lin + drag_quad * sp
-		# Drag magnitude is capped (linear in airspeed) so the mesh cannot stretch at boost speed.
+		# Drag capped (linear in airspeed) so flight droops and the mesh cannot stretch at boost.
 		if sp > 0.001:
-			var cap_dk: float = (30.0 + 0.7 * sp) / sp
+			var cap_dk: float = (21.0 + 0.32 * sp) / sp
 			if dk > cap_dk:
 				dk = cap_dk
 		var d_ay: float = -rvy * dk
-		# Upward air drag is capped below gravity, so a fall billows and flutters without inverting.
 		if d_ay > grav_cap:
 			d_ay = grav_cap
 		var ax: float = fax - rvx * dk
 		var ay: float = gy + fay + d_ay
 		var az: float = faz - rvz * dk
-		# Travelling waves from shoulder to hem, growing with row and airspeed.
-		var wave: float = flutter * row_f * row_f * clampf(sp * 0.085, 0.0, 2.2)
-		if wave > 0.001:
-			var cph: float = _col_phase[i % COLS]
-			var lat: float = sin(t * flutter_w * 0.73 - row_f * 4.8 + cph * 1.7) * wave * 0.55
-			ay += sin(t * flutter_w - row_f * 6.2 + cph) * wave
-			ax += axx * lat
-			ay += axy * lat
-			az += axz * lat
+		# Flight spread and travelling waves (growing to the hem, ~1.5 waves, 1.75 Hz, hem flicker).
+		var wsf: float = clampf(sp * 0.0556, 0.0, 1.5)
+		var lat: float = _lat_env[i] * _spread * clampf(sp * 0.071, 0.0, 1.6)
+		if wsf > 0.01:
+			var cph: float = _cph[i]
+			var wave: float = flutter * _wave_env[i] * wsf
+			var flick: float = 0.82 + 0.18 * sin(t * 13.0 + cph * 2.1 + row_f * 3.0)
+			var phase: float = t * flutter_w - row_f * WAVE_TURN + cph * 0.6
+			ay += sin(phase) * wave * flick
+			ay += sin(t * 17.0 + cph * 3.0 - row_f * 11.0) * flutter * 0.30 * _hem_env[i] * wsf
+			lat += sin(phase * 0.83 + 1.1) * wave * flick * 0.35
+		ax += axx * lat
+		ay += axy * lat
+		az += axz * lat
 		var sk: float = _shape_k[i]
 		if sk > 0.0:
 			var tgt: Vector3 = _chest_rel + _chest_b * _rest_local[i]
@@ -906,38 +941,37 @@ func _step(h: float) -> void:
 		_prev[i] = p
 		_pos[i] = Vector3(nx, ny, nz)
 
-	# Distance constraints (2-4 iterations).
+	# Collide first, then distance constraints: soft shear passes, then structural horizontal and
+	# vertical sweeps, then a cheap barrier-only pass so the sheet never ends inside the torso/head.
+	_collide(true)
 	var ca: PackedInt32Array = _con_a
 	var cb: PackedInt32Array = _con_b
 	var crest: PackedFloat32Array = _con_rest
 	var cka: PackedFloat32Array = _con_ka
 	var ckb: PackedFloat32Array = _con_kb
-	var cst: PackedFloat32Array = _con_stiff
-	var count: int = _con_count
-	var stiff: float = _stiffness
-	for it: int in _iterations:
-		for k: int in count:
-			var ia: int = ca[k]
-			var ib: int = cb[k]
-			var pa: Vector3 = _pos[ia]
-			var pb: Vector3 = _pos[ib]
-			var dx: float = pb.x - pa.x
-			var dy: float = pb.y - pa.y
-			var dz: float = pb.z - pa.z
-			var l2: float = dx * dx + dy * dy + dz * dz
-			if l2 < 1.0e-9:
-				continue
-			var inv: float = 1.0 / sqrt(l2)
-			var f: float = (l2 * inv - crest[k]) * inv * cst[k] * stiff
-			var fa: float = f * cka[k]
-			var fb: float = f * ckb[k]
-			if fa != 0.0:
-				_pos[ia] = Vector3(pa.x + dx * fa, pa.y + dy * fa, pa.z + dz * fa)
-			if fb != 0.0:
-				_pos[ib] = Vector3(pb.x - dx * fb, pb.y - dy * fb, pb.z - dz * fb)
-
-	_collide()
-	# Velocity from the solved positions, limited relative to the body.
+	var order: PackedInt32Array = _solver_order
+	var round: float = _stiffness
+	for oi: int in order.size():
+		var k: int = order[oi]
+		var ia: int = ca[k]
+		var ib: int = cb[k]
+		var pa: Vector3 = _pos[ia]
+		var pb: Vector3 = _pos[ib]
+		var dx: float = pb.x - pa.x
+		var dy: float = pb.y - pa.y
+		var dz: float = pb.z - pa.z
+		var l2: float = dx * dx + dy * dy + dz * dz
+		if l2 < 1.0e-9:
+			continue
+		var inv: float = 1.0 / sqrt(l2)
+		var f: float = (l2 * inv - crest[k]) * inv * round
+		var fa: float = f * cka[k]
+		var fb: float = f * ckb[k]
+		if fa != 0.0:
+			_pos[ia] = Vector3(pa.x + dx * fa, pa.y + dy * fa, pa.z + dz * fa)
+		if fb != 0.0:
+			_pos[ib] = Vector3(pb.x - dx * fb, pb.y - dy * fb, pb.z - dz * fb)
+	_collide(false, false)
 	var v_max2: float = MAX_REL_SPEED * MAX_REL_SPEED
 	for i: int in range(COLS, N_PART):
 		var vraw: Vector3 = (_pos[i] - _prev[i]) * inv_h
@@ -946,21 +980,25 @@ func _step(h: float) -> void:
 			vraw *= sqrt(v_max2 / l2)
 		_vel[i] = vraw
 
-
-func _collide() -> void:
+func _collide(with_capsules: bool, full: bool = true) -> void:
 	var ox: float = _sim_o.x
 	var oy: float = _sim_o.y
 	var oz: float = _sim_o.z
 	var ground: float = _ground_y + 0.012
-	# Capsules first (capsule outer, particle inner: cheap bounding-sphere early-out).
-	for ci: int in _cap_n:
+	var afx: float = _ax_f.x
+	var afy: float = _ax_f.y
+	var afz: float = _ax_f.z
+	# Capsules first; each capsule only visits the particle rows/columns that can reach it.
+	for ci: int in (_cap_n if with_capsules else 0):
 		var cc: Vector3 = _cap_c[ci]
 		var rr2: float = _cap_rr2[ci]
 		var rr: float = _cap_r[ci]
 		var aa: Vector3 = _cap_a[ci]
 		var ab: Vector3 = _cap_ab[ci]
 		var inv_l2: float = _cap_inv[ci]
-		for i: int in range(COLS, N_PART):
+		var parts: PackedInt32Array = _cap_parts[ci]
+		for pi: int in parts.size():
+			var i: int = parts[pi]
 			var qp: Vector3 = _pos[i]
 			var px: float = ox + qp.x
 			var py: float = oy + qp.y
@@ -982,9 +1020,9 @@ func _collide() -> void:
 			if d2 < rr * rr:
 				var dl: float = sqrt(d2)
 				if dl < 1.0e-5:
-					dx = _ax_f.x
-					dy = _ax_f.y
-					dz = _ax_f.z
+					dx = afx
+					dy = afy
+					dz = afz
 					dl = 1.0
 				var sc: float = rr / dl
 				_pos[i] = Vector3(qx + dx * sc - ox, qy + dy * sc - oy, qz + dz * sc - oz)
@@ -1009,34 +1047,46 @@ func _collide() -> void:
 		var rx: float = px - cox
 		var ry: float = py - coy
 		var rz: float = pz - coz
-		var sl: float = rx * lx + ry * ly + rz * lz
-		var su: float = rx * ux + ry * uy + rz * uz
-		var sf: float = rx * fx + ry * fy + rz * fz
-		# The cloak never crosses the torso or the head.
-		if su > -0.78 and su < 0.44:
-			var lim: float = 0.305 if su < 0.12 else 0.215
-			if absf(sl) < lim and sf > -0.078:
-				var push: float = -0.078 - sf
-				px += fx * push
-				py += fy * push
-				pz += fz * push
-				su += uy * push * 0.0
-		# Lift cap outside falls: the cloth can trail back but not rise above the shoulders.
-		if _lift_cap and su > 0.17:
-			var drop: float = su - 0.17
-			px -= ux * drop
-			py -= uy * drop
-			pz -= uz * drop
-		# Floor with a little friction.
-		if py < ground:
-			py = ground
-			var pv: Vector3 = _prev[i]
-			px = lerpf(px, ox + pv.x, 0.30)
-			pz = lerpf(pz, oz + pv.z, 0.30)
+		if full:
+			if py > _height_cap_y:
+				py = _height_cap_y
+			if py < ground:
+				py = ground
+				var pv: Vector3 = _prev[i]
+				px = lerpf(px, ox + pv.x, 0.30)
+				pz = lerpf(pz, oz + pv.z, 0.30)
 		_pos[i] = Vector3(px - ox, py - oy, pz - oz)
 
 
 # ---------------------------------------------------------------- frame
+
+## World velocity/acceleration of the hero root, sampled at the fixed physics tick so high render
+## frame rates never see phantom velocity spikes from stepped root motion.
+func _physics_process(delta: float) -> void:
+	if not _active or _animator == null or delta <= 0.0:
+		return
+	var root: Vector3 = _animator.global_position
+	var step_v: Vector3 = (root - _phys_prev_o) / delta
+	_phys_prev_o = root
+	if step_v.length_squared() > 6400.0:
+		_frame_vel = Vector3.ZERO
+		_frame_vel_prev = Vector3.ZERO
+		_frame_accel = Vector3.ZERO
+		_anchor_vy = 0.0
+		return
+	_frame_vel = _frame_vel.lerp(step_v, 0.5)
+	_anchor_vy = _frame_vel.y
+	var acc: Vector3 = (_frame_vel - _frame_vel_prev) / delta
+	# Teleport landings and idle settling must not shake the cloth: tiny speeds only get a gentle sway.
+	if step_v.length_squared() < 36.0:
+		acc = acc.limit_length(6.0)
+	else:
+		acc = acc.limit_length(40.0)
+	if _animator.get_parent() is CharacterBody3D and (_animator.get_parent() as CharacterBody3D).is_on_floor():
+		acc = Vector3.ZERO
+	_frame_accel = _frame_accel.lerp(acc, 0.5)
+	_frame_vel_prev = _frame_vel
+
 
 func _process(delta: float) -> void:
 	if not _active or _skeleton == null or not is_instance_valid(_skeleton):
@@ -1047,37 +1097,41 @@ func _process(delta: float) -> void:
 		return
 	if _mi != null and not _mi.visible:
 		_mi.visible = true
-	if _rig_dirty or not _captured:
-		_capture_rig()
+	_capture_rig()
 	if not _captured:
 		return
-	# Translating simulation frame follows the hero root (smooth world velocity, no animation bob).
-	var root: Vector3 = _animator.global_position
+	# Translating simulation frame follows the hero root; velocity comes from the physics tick.
+	var root: Vector3 = _animator.get_global_transform_interpolated().origin
 	if root.distance_squared_to(_sim_o) > TELEPORT_M * TELEPORT_M:
 		_frame_vel = Vector3.ZERO
 		_frame_vel_prev = Vector3.ZERO
 		_frame_accel = Vector3.ZERO
 		_anchor_vy = 0.0
+		_phys_prev_o = _animator.global_position
 		_sim_o = root
+		_settle = 0.18
 		_place_rest()
-	if delta > 0.0001:
-		var step_v: Vector3 = (root - _sim_o) / delta
-		_frame_vel = _frame_vel.lerp(step_v, 0.35)
-		_anchor_vy = _frame_vel.y
-		var acc: Vector3 = (_frame_vel - _frame_vel_prev) / delta
-		acc = acc.limit_length(90.0)
-		_frame_accel = _frame_accel.lerp(acc, 0.35)
-		_frame_vel_prev = _frame_vel
 	_lift_cap = _anchor_vy > -6.0
+	_anchor_hspeed = Vector2(_frame_vel.x, _frame_vel.z).length()
+	_height_cap_y = (root.y + _chest_rel.y + 0.17) if (_anchor_vy > -6.0 and _anchor_hspeed < 14.0) else 1.0e9
 	_last_anchor = _chest_o
 	_sim_o = root
 	_chest_rel = _chest_o - _sim_o
 	_sync_pins()
+	if _settle > 0.0:
+		_settle = maxf(0.0, _settle - delta)
+		_frame_vel = Vector3.ZERO
+		_frame_accel = Vector3.ZERO
+		_phys_prev_o = _animator.global_position
+		_place_rest()
+		_upload_cloth(_pos)
+		_upload_roll()
+		_update_clasps()
+		return
 
 	var cam: Camera3D = get_viewport().get_camera_3d() if is_inside_tree() else null
 	var far: bool = cam != null and cam.global_position.distance_squared_to(_chest_o) > FAR_M * FAR_M
 	if far:
-		# Far away: skip the cloth solver and just sway the rest shape, throttled.
 		_was_far = true
 		_far_timer += delta
 		if _far_timer >= FAR_INTERVAL:
@@ -1088,7 +1142,6 @@ func _process(delta: float) -> void:
 		_was_far = false
 		_place_rest()
 
-	# Wind slowly gusts (stronger when storm-charged).
 	_sim_t += delta
 	var ws: float = _wind_strength + _storm * 0.6
 	_turb_now = _wind_turb + _storm * 0.35
@@ -1107,8 +1160,8 @@ func _process(delta: float) -> void:
 		_step(SUBSTEP)
 		_accum -= SUBSTEP
 		steps += 1
-	_render_mesh(_pos)
-	_update_roll()
+	_upload_cloth(_pos)
+	_upload_roll()
 	_update_clasps()
 	var total_us: int = Time.get_ticks_usec() - t0
 	_perf_ms = _perf_ms + (float(total_us) * 0.001 - _perf_ms) * 0.05
@@ -1127,131 +1180,50 @@ func _render_far() -> void:
 		var u: float = _row_frac[i]
 		var a: float = u * u * (0.5 + 0.5 * sin(_sim_t * 1.9 + _phase[i] * 0.3)) * 0.55
 		_far_pos[i] = Vector3(q.x + bx * a, q.y, q.z + bz * a)
-	_render_mesh(_far_pos)
-	_update_roll()
+	_upload_cloth(_far_pos)
+	_upload_roll()
 	_update_clasps()
 
 
-func _render_mesh(src: PackedVector3Array) -> void:
-	# Pass 1: Catmull-Rom across each particle row.
-	var rb: PackedVector3Array = _row_buf
-	for r: int in ROWS:
-		var base: int = r * COLS
-		var ob: int = r * OUT_COLS
-		for oc: int in OUT_COLS:
-			var w0: float = _cw0[oc]
-			var w1: float = _cw1[oc]
-			var w2: float = _cw2[oc]
-			var w3: float = _cw3[oc]
-			var p0: Vector3 = src[base + _cx0[oc]]
-			var p1: Vector3 = src[base + _cx1[oc]]
-			var p2: Vector3 = src[base + _cx2[oc]]
-			var p3: Vector3 = src[base + _cx3[oc]]
-			rb[ob + oc] = p0 * w0 + p1 * w1 + p2 * w2 + p3 * w3
-	# Pass 2: Catmull-Rom down the interpolated rows, then smooth normals.
-	var verts: PackedVector3Array = _verts
-	for orow: int in OUT_ROWS:
-		var b0: int = _ry0[orow] * OUT_COLS
-		var b1: int = _ry1[orow] * OUT_COLS
-		var b2: int = _ry2[orow] * OUT_COLS
-		var b3: int = _ry3[orow] * OUT_COLS
-		var w0: float = _rw0[orow]
-		var w1: float = _rw1[orow]
-		var w2: float = _rw2[orow]
-		var w3: float = _rw3[orow]
-		var ob: int = orow * OUT_COLS
-		for oc: int in OUT_COLS:
-			verts[ob + oc] = rb[b0 + oc] * w0 + rb[b1 + oc] * w1 + rb[b2 + oc] * w2 + rb[b3 + oc] * w3
-	var words: PackedInt32Array = _norm_words
-	for i: int in N_VERT:
-		var pl: Vector3 = verts[_nl[i]]
-		var pr: Vector3 = verts[_nr[i]]
-		var pu: Vector3 = verts[_nu[i]]
-		var pd: Vector3 = verts[_nd[i]]
-		var tx: float = pr.x - pl.x
-		var ty: float = pr.y - pl.y
-		var tz: float = pr.z - pl.z
-		var bx: float = pd.x - pu.x
-		var by: float = pd.y - pu.y
-		var bz: float = pd.z - pu.z
-		var nx: float = ty * bz - tz * by
-		var ny: float = tz * bx - tx * bz
-		var nz: float = tx * by - ty * bx
-		var nl: float = sqrt(nx * nx + ny * ny + nz * nz)
-		if nl > 1.0e-8:
-			nx /= nl; ny /= nl; nz /= nl
-		else:
-			nx = _ax_f.x; ny = _ax_f.y; nz = _ax_f.z
-		var oct: Vector2 = Vector3(nx, ny, nz).octahedron_encode()
-		var ux: int = int(clampf(oct.x, 0.0, 1.0) * 65535.0 + 0.5)
-		var uy: int = int(clampf(oct.y, 0.0, 1.0) * 65535.0 + 0.5)
-		var w: int = i * 2
-		words[w] = ux | (uy << 16)
-		words[w + 1] = -2147418113
-	_cloth_vertices = verts
+func _upload_cloth(src: PackedVector3Array) -> void:
+	var tf: PackedFloat32Array = _tex_floats
+	for i: int in N_PART:
+		var p: Vector3 = src[i]
+		var k: int = i * 4
+		tf[k] = p.x
+		tf[k + 1] = p.y
+		tf[k + 2] = p.z
+		tf[k + 3] = 1.0
+	_sim_img.set_data(COLS, ROWS, false, Image.FORMAT_RGBAF, tf.to_byte_array())
+	_sim_tex.update(_sim_img)
 	_mi.global_transform = Transform3D(Basis.IDENTITY, _sim_o)
-	_mesh.surface_update_vertex_region(0, 0, verts.to_byte_array())
-	_mesh.surface_update_vertex_region(0, _norm_off, words.to_byte_array())
 
 
-func _update_roll() -> void:
-	# Control path in local chest coordinates: right clasp -> over shoulder -> pinned top row -> left clasp.
-	var ctrl: PackedVector3Array = _roll_ctrl
+func _upload_roll() -> void:
+	# 15 control points in local chest coordinates: right clasp -> shoulder -> 9 pinned top points -> left.
+	var rf: PackedFloat32Array = _roll_floats
 	var co: Vector3 = _chest_rel
-	ctrl[0] = co + _chest_b * Vector3(-0.172, 0.092, 0.104)
-	ctrl[1] = co + _chest_b * Vector3(-0.214, 0.128, 0.060)
-	ctrl[2] = co + _chest_b * Vector3(-0.212, 0.150, -0.010)
+	var cb: Basis = _chest_b
+	_set_ctrl(rf, 0, co + cb * Vector3(-0.172, 0.092, 0.104))
+	_set_ctrl(rf, 1, co + cb * Vector3(-0.214, 0.128, 0.060))
+	_set_ctrl(rf, 2, co + cb * Vector3(-0.212, 0.150, -0.010))
 	for c: int in COLS:
-		ctrl[3 + c] = _pin_local[c]
-	ctrl[12] = co + _chest_b * Vector3(0.212, 0.150, -0.010)
-	ctrl[13] = co + _chest_b * Vector3(0.214, 0.128, 0.060)
-	ctrl[14] = co + _chest_b * Vector3(0.172, 0.092, 0.104)
-	var centers: PackedVector3Array = _roll_centers
-	for i: int in _roll_rings:
-		var i0: int = _roll_i0[i]
-		var i1: int = _roll_i1[i]
-		var i2: int = _roll_i2[i]
-		var i3: int = _roll_i3[i]
-		var w0: float = _roll_w0[i]
-		var w1: float = _roll_w1[i]
-		var w2: float = _roll_w2[i]
-		var w3: float = _roll_w3[i]
-		centers[i] = ctrl[i0] * w0 + ctrl[i1] * w1 + ctrl[i2] * w2 + ctrl[i3] * w3
-	var up: Vector3 = _ax_u
-	var rv: int = _roll_rings * ROLL_RADIAL
-	var verts: PackedVector3Array = _roll_verts
-	var words: PackedInt32Array = _roll_words
-	for i: int in _roll_rings:
-		var cen: Vector3 = centers[i]
-		var prev_c: Vector3 = centers[maxi(i - 1, 0)]
-		var next_c: Vector3 = centers[mini(i + 1, _roll_rings - 1)]
-		var tng: Vector3 = next_c - prev_c
-		if tng.length_squared() < 1.0e-10:
-			tng = Vector3.RIGHT
-		tng = tng.normalized()
-		var e1: Vector3 = up - tng * up.dot(tng)
-		if e1.length_squared() < 1.0e-6:
-			e1 = _ax_f - tng * _ax_f.dot(tng)
-		e1 = e1.normalized()
-		var e2: Vector3 = tng.cross(e1)
-		var rad: float = _roll_rad[i]
-		var ob: int = i * ROLL_RADIAL
-		for j: int in ROLL_RADIAL:
-			var k: int = ob + j
-			var cr: float = _roll_cos[j]
-			var sr: float = _roll_sin[j]
-			var rx: float = e1.x * cr + e2.x * sr
-			var ry: float = e1.y * cr + e2.y * sr
-			var rz: float = e1.z * cr + e2.z * sr
-			var r: float = rad * _roll_mod[k]
-			verts[k] = Vector3(cen.x + rx * r, cen.y + ry * r, cen.z + rz * r)
-			var oct: Vector2 = Vector3(rx, ry, rz).octahedron_encode()
-			var ux: int = int(clampf(oct.x, 0.0, 1.0) * 65535.0 + 0.5)
-			var uy: int = int(clampf(oct.y, 0.0, 1.0) * 65535.0 + 0.5)
-			words[k * 2] = ux | (uy << 16)
-			words[k * 2 + 1] = -2147418113
-	_mesh.surface_update_vertex_region(1, 0, verts.to_byte_array())
-	_mesh.surface_update_vertex_region(1, _roll_norm_off, words.to_byte_array())
+		_set_ctrl(rf, 3 + c, _pin_local[c])
+	_set_ctrl(rf, 12, co + cb * Vector3(0.212, 0.150, -0.010))
+	_set_ctrl(rf, 13, co + cb * Vector3(0.214, 0.128, 0.060))
+	_set_ctrl(rf, 14, co + cb * Vector3(0.172, 0.092, 0.104))
+	_roll_img.set_data(16, 1, false, Image.FORMAT_RGBAF, rf.to_byte_array())
+	_roll_tex.update(_roll_img)
+	_fur_mat.set_shader_parameter("roll_up", _ax_u)
+	_fur_mat.set_shader_parameter("roll_alt", _ax_f)
+
+
+func _set_ctrl(rf: PackedFloat32Array, idx: int, p: Vector3) -> void:
+	var k: int = idx * 4
+	rf[k] = p.x
+	rf[k + 1] = p.y
+	rf[k + 2] = p.z
+	rf[k + 3] = 1.0
 
 
 func _update_clasps() -> void:
@@ -1268,3 +1240,4 @@ func _update_clasps() -> void:
 			_clasp_l.transform = xf
 		else:
 			_clasp_r.transform = xf
+
