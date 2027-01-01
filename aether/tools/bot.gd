@@ -332,6 +332,53 @@ func _job_ride() -> void:
 
 
 ## Joins late and only looks.
+## Tempest away from the host: throw and haul, then the Odinforce. The server must start it, time it and end it.
+func _job_odin() -> void:
+	await _until(func() -> bool: return _in_run() and _friend() != null, 60.0)
+	# The server lists a friend some seconds before that friend has loaded the island and can see anything.
+	await _wait(11.0)
+	var combat: TempestCombat = _hero().get_combat() as TempestCombat
+	combat.throw_hammer()
+	var flew: bool = not combat.has_hammer()
+	await _wait(0.3)
+	combat.recall_hammer(true)
+	_say("HAMMER out=%s home=%s" % [flew, await _until(combat.has_hammer, 4.0)])
+	_hero().apply_super_charge()
+	combat.start_beam()
+	_say("ODIN on=%s mult=%.2f" % [await _until(combat.is_odinforce, 4.0), combat.damage_dealt_mult()])
+	_say("ODIN over=%s" % await _until(func() -> bool: return not combat.is_odinforce(), 32.0))
+
+
+## What a friend's Odinforce looks like from here.
+func _job_odin_watch() -> void:
+	await _until(func() -> bool: return _in_run() and _friend() != null, 60.0)
+	var id: int = _friend().get_instance_id()
+	var away: Callable = func() -> bool:
+		var hero: TempestHero = instance_from_id(id) as TempestHero
+		return hero != null and not (hero.get_combat() as TempestCombat).has_hammer()
+	var raging: Callable = func() -> bool:
+		var hero: TempestHero = instance_from_id(id) as TempestHero
+		return hero != null and (hero.get_combat() as TempestCombat).is_odinforce()
+	var helmet: Callable = func() -> bool:
+		var hero: TempestHero = instance_from_id(id) as TempestHero
+		return hero != null and (hero.get_animator() as TempestAnimator).get_regalia().is_helmet_shown()
+	_say("WATCH hammer=%s" % await _until(away, 20.0))
+	_say("WATCH on=%s helmet=%s" % [await _until(raging, 12.0), helmet.call()])
+	# It has to end while he is still here: leaving would end it too.
+	var over: bool = await _until(func() -> bool: return not bool(raging.call()), 32.0)
+	_say("WATCH over=%s helmet=%s" % [over and is_instance_id_valid(id), helmet.call()])
+
+
+## Comes in while it lasts.
+func _job_odin_late() -> void:
+	var seen: Callable = func() -> bool:
+		for node: Node in get_tree().get_nodes_in_group("heroes"):
+			if node is TempestHero and ((node as TempestHero).get_combat() as TempestCombat).is_odinforce():
+				return true
+		return false
+	_say("LATE sees=%s" % await _until(seen, 6.0))
+
+
 func _job_look() -> void:
 	await _until(_in_run, 60.0)
 	await _wait(2.0)

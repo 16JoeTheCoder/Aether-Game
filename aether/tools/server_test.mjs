@@ -109,6 +109,25 @@ const scenarios = {
     await r.close();
     return r.end();
   },
+  // Tempest on a client, a friend beside him, a third who comes in late; the server owns the Odinforce.
+  async odin() {
+    const r = new Room('odin', 7813);
+    await r.open();
+    const thor = r.bot('tok_thor', 1, 'launch,odin', 20);
+    await thor.until('run started', 30);
+    const ben = r.bot('tok_ben', 2, 'odin_watch', 20);
+    await thor.until('ODIN on', 40);
+    const late = r.bot('tok_cleo', 3, 'odin_late', 4);
+    await Promise.all([thor.done, ben.done, late.done]);
+    r.want(thor.out.includes('HAMMER out=true home=true'), 'the hammer did not fly and return');
+    r.want(/ODIN on=true mult=1\.[1-9]/.test(thor.out), 'the server never granted the Odinforce');
+    r.want(thor.out.includes('ODIN over=true'), 'the Odinforce never ended for its owner');
+    r.want(ben.out.includes('WATCH hammer=true'), 'the friend never saw the hammer fly');
+    r.want(ben.out.includes('WATCH on=true helmet=true') && ben.out.includes('WATCH over=true helmet=false'), 'the friend did not see it start and end');
+    r.want(late.out.includes('LATE sees=true'), 'the late joiner does not see the Odinforce');
+    await r.close();
+    return r.end();
+  },
   async victory() {
     const r = new Room('victory', 7802);
     await r.open();
