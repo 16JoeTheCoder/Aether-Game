@@ -275,6 +275,10 @@ func _rpc_storm(kind: String, at: Vector3, to: Vector3, size: float) -> void:
 			StormAudio.hammer_hit(at, true)
 			StormAudio.stone(to, 0.7)
 		"crater":
+			# He may have come down on a giant's back; the ground below is what breaks.
+			var floor_at: Vector3 = _hero.ground_point(at)
+			if absf(floor_at.y - at.y) < 7.0:
+				at = floor_at
 			StormFx.sky_strike(world, at, 1.1)
 			StormFx.scorch(world, at, size * 0.45, 7.0)
 			StormFx.thunder_wave(world, at, size, 0.45)

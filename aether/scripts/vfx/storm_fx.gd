@@ -263,6 +263,14 @@ static func thunder_wave(parent: Node, at: Vector3, radius: float, seconds: floa
 static func scorch(parent: Node, at: Vector3, radius: float, seconds: float = 6.0) -> void:
 	if not _can_draw(parent) or not at.is_finite() or radius <= 0.02 or seconds <= 0.0:
 		return
+	# Struck on a giant's back or in the air: the mark belongs on the ground below, or nowhere.
+	if parent.is_inside_tree():
+		var down: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(at + Vector3.UP * 1.5, at + Vector3.DOWN * 7.0, 1)
+		var below: Dictionary = parent.get_viewport().find_world_3d().direct_space_state.intersect_ray(down)
+		if not below.is_empty():
+			at = below["position"]
+		elif not _warm_mode:
+			return
 	var secs: float = _life(seconds)
 	var r: float = clampf(radius, 0.2, 18.0)
 	_prune_live(_live_scorches)
