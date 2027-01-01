@@ -13,13 +13,16 @@ var _velocity: Vector3 = Vector3.ZERO
 var _damage: float = 0.0
 var _source: int = 1
 var _age: float = 0.0
+## What the shooter's own speed adds, so that no suit outruns its missiles.
+var _carried: float = 0.0
 
 
-func setup(target: Node3D, launch: Vector3, damage: float, source: int) -> void:
+func setup(target: Node3D, launch: Vector3, damage: float, source: int, carried: float = 0.0) -> void:
 	_target = target
 	_velocity = launch
 	_damage = damage
 	_source = source
+	_carried = carried
 
 
 func _ready() -> void:
@@ -36,7 +39,7 @@ func _physics_process(delta: float) -> void:
 	_age += delta
 	var from: Vector3 = global_position
 	if is_instance_valid(_target) and _target.is_inside_tree():
-		var aim: Vector3 = (Fx.center(_target) - from).normalized() * SPEED
+		var aim: Vector3 = (Fx.center(_target) - from).normalized() * (SPEED + _carried)
 		_velocity = _velocity.lerp(aim, minf(1.0, TURN * delta * (0.4 + _age * 2.0)))
 	var to: Vector3 = from + _velocity * delta
 	var hit: Dictionary = get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(from, to, 1 | 2 | 8))

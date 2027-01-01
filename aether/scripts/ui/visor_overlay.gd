@@ -482,7 +482,7 @@ func _draw_reticle() -> void:
 	var note: String = ""
 	match hero.get_movement_state():
 		GameTypes.MovementState.ICING_STALL:
-			note = "ICED UP: PRESS SPACE TO LAND"
+			note = "ICED UP: SPACE TO RESTART, CTRL TO SMASH" if hero.is_petrel() else "ICED UP: PRESS SPACE TO LAND"
 		GameTypes.MovementState.DOWNED:
 			var resp: MortalRespawn = hero.get_mortal_respawn()
 			if resp != null and resp.is_respawning():
@@ -490,7 +490,7 @@ func _draw_reticle() -> void:
 			elif resp != null and resp.get_downed_left() > 0.0:
 				note = "DOWNED: CRAWL TO COVER (%d S)" % ceili(resp.get_downed_left())
 	if hero.is_tethered():
-		note = "HARPOONED: ROLL [ALT]"
+		note = "HARPOONED: DASH [E] OR GUARD [Q]" if hero.is_petrel() else "HARPOONED: ROLL [ALT]"
 	elif combat.is_overdriven():
 		note = "STORM-CHARGED 150%" if combat.is_storm_charged() else "OVERDRIVE"
 	if not note.is_empty():

@@ -822,11 +822,11 @@ func _check_flight() -> void:
 	await _until(func() -> bool: return hero.get_movement_state() == GameTypes.MovementState.ICING_STALL, 0.5)
 	Input.action_release("jet_boost")
 	_want(hero.get_movement_state() == GameTypes.MovementState.ICING_STALL, "full heat did not stall")
-	# Jump in an icing stall dives into a superhero landing and clears the heat.
-	await _tap("jump_ascend")
+	# Ctrl in an icing stall rides it down into a superhero landing and clears the heat.
+	await _tap("descend_crouch")
 	await _until(func() -> bool: return hero.get_movement_state() == GameTypes.MovementState.GROUNDED and not hero.get_combat().is_slamming() and hero.is_on_floor(), 5.0)
-	_want(hero.get_movement_state() == GameTypes.MovementState.GROUNDED and hero.get_heat() < 100.0 and not hero.is_flying(), "stall jump did not land cleanly (state %d, heat %.0f)" % [hero.get_movement_state(), hero.get_heat()])
-	# Take off again, climb, then double-tap in flight for the three-point Superhero Landing.
+	_want(hero.get_movement_state() == GameTypes.MovementState.GROUNDED and hero.get_heat() < 100.0 and not hero.is_flying(), "stall smash did not land cleanly (state %d, heat %.0f)" % [hero.get_movement_state(), hero.get_heat()])
+	# Take off again, climb, then double-tap in flight for the guided fall: no slam, no shockwave.
 	await _double_tap("jump_ascend")
 	_want(hero.is_flying() and hero.get_movement_state() == GameTypes.MovementState.FLIGHT_CRUISE, "takeoff after stall is not flight cruise")
 	Input.action_press("jump_ascend")
@@ -834,10 +834,10 @@ func _check_flight() -> void:
 	Input.action_release("jump_ascend")
 	await _wait(0.1)
 	await _double_tap("jump_ascend")
-	_want(not hero.is_flying(), "second double tap did not cut the thrusters")
+	_want(not hero.is_flying() and hero.is_guided_fall() and not hero.get_combat().is_slamming(), "second double tap did not go into a guided fall")
 	await _until(func() -> bool: return not hero.get_combat().is_slamming() and not hero.is_flying() and hero.get_movement_state() == GameTypes.MovementState.GROUNDED and hero.is_on_floor(), 5.0)
-	_want(not hero.is_flying() and hero.get_movement_state() == GameTypes.MovementState.GROUNDED and not hero.get_combat().is_slamming(), "superhero landing did not land cleanly (state %d)" % hero.get_movement_state())
-	_verdict("03", "Flight and heat", "ground, cruise, boost, stall, dive, superhero landing")
+	_want(not hero.is_flying() and hero.get_movement_state() == GameTypes.MovementState.GROUNDED and not hero.get_combat().is_slamming(), "guided fall did not land cleanly (state %d)" % hero.get_movement_state())
+	_verdict("03", "Flight and heat", "ground, cruise, boost, stall, smash, guided fall")
 	_want(masks == [3, 3], "spring arm mask %s" % str(masks))
 	_verdict("04", "Camera mask", "3 on the ground and in the air")
 
@@ -1693,10 +1693,10 @@ func _check_petrel_kit() -> void:
 	var combat: HeroCombat = hero.get_combat()
 	var anim: HeroRigAnimator = hero.get_animator()
 	_want(combat.uses_simplified_contract(), "Petrel is not on the unified LMB/RMB/Q/E/X contract")
-	# No jetpack anywhere; thruster cones on boots, palms, and small back ports + guard shield.
+	# No jetpack anywhere; thruster cones on boots and palms + guard shield.
 	_want(not anim.has_jetpack_attachment(), "Petrel still has a jetpack attachment")
 	var thr: Dictionary = anim.get_thruster_nodes()
-	_want(int(thr.get("boots", 0)) == 2 and int(thr.get("palms", 0)) == 2 and int(thr.get("back_ports", 0)) == 2 and bool(thr.get("guard_shield", false)),
+	_want(int(thr.get("boots", 0)) == 2 and int(thr.get("palms", 0)) == 2 and int(thr.get("back_ports", 0)) == 0 and bool(thr.get("guard_shield", false)),
 		"Petrel thruster/guard nodes incomplete: %s" % str(thr))
 	# No 1/2/3 weapon slots, Z stance, R refresh, or legacy ability_q/ability_e actions.
 	for dead_action: String in REMOVED_LEGACY_ACTIONS:
@@ -1755,7 +1755,7 @@ func _check_petrel_kit() -> void:
 	await _tap("fire_missiles")
 	await _until(func() -> bool: return crowd[0].get_hp() < hp_a or crowd[1].get_hp() < hp_b, 2.5)
 	_want(crowd[0].get_hp() < hp_a or crowd[1].get_hp() < hp_b, "Heavy (RMB) gravity well did no AOE damage")
-	# Icing stall recovers through air_brake_roll (Alt) or break_stall().
+	# Icing stall recovers through Space (jets again, guided fall) or break_stall(); Alt is not Petrel's any more.
 	await _clear_foes()
 	hero.recall_to(DECK + Vector3(0, 30, 10))
 	await _until(func() -> bool: return not hero.is_on_floor(), 1.0)
@@ -1768,7 +1768,10 @@ func _check_petrel_kit() -> void:
 	Input.action_release("jet_boost")
 	hero.set("_brake_cd", 0.0)
 	await _tap("air_brake_roll")
-	_want(hero.get_movement_state() != GameTypes.MovementState.ICING_STALL and hero.get_heat() <= 55.0, "air_brake_roll left the suit iced (heat %.0f)" % hero.get_heat())
+	_want(hero.get_movement_state() == GameTypes.MovementState.ICING_STALL, "Alt still works on Petrel")
+	await _wait(0.45)
+	await _tap("jump_ascend")
+	_want(hero.get_movement_state() != GameTypes.MovementState.ICING_STALL and hero.is_guided_fall() and hero.get_heat() <= 55.0, "Space left the suit iced (heat %.0f)" % hero.get_heat())
 	# F finishes a foe at 10% HP.
 	hero.recall_to(DECK + Vector3.UP * 0.2)
 	hero.repair_full()

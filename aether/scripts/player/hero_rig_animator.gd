@@ -6,6 +6,8 @@ extends Node3D
 ## locomotion transitions, armor shader, jet trails and the unarmoured stand-in.
 
 const SHADER: String = "res://assets/shaders/hero_armor.gdshader"
+## Ground speed a guided fall has to end with for the landing to become a roll, in m/s.
+const ROLL_OUT_SPEED: float = 4.0
 const LOOPING: Array[String] = [
 	"idle_grounded", "idle_var_a", "idle_var_b", "slope_stance", "one_foot_hop", "heavy_titan_walk", "run_sprint", "mortal_sprint",
 	"hover_idle", "hover_hero", "flight_cruise", "flight_cruise_hero", "flight_boost", "flight_boost_hero",
@@ -53,7 +55,6 @@ var _visor_trail: Trail3D
 var _sparks: GPUParticles3D
 var _boot_flames: Array[Node3D] = []
 var _palm_flames: Array[Node3D] = []
-var _back_port_flames: Array[Node3D] = []
 var _palm_glows: Array[MeshInstance3D] = []
 var _guard_shield: Node3D
 var _dash_fx_active: bool = false
@@ -79,6 +80,9 @@ var _upper_filter_count: int = 0
 var _override: String = ""
 ## An override that lets go as soon as the hero starts to move: the legs run on under the same swing.
 var _override_standing: bool = false
+var _guided_fall: bool = false
+## The landing that comes next ends a guided fall.
+var _rolls_out: bool = false
 var _restart: bool = false
 var _moves: Dictionary = {}
 var _feet: HeroFeet
@@ -173,9 +177,6 @@ func _ready() -> void:
 func _wear_alt_gear() -> void:
 	var alt: String = "generated.hero_alt_gear."
 	match String(_kit.hero_id):
-		"PETREL", "IRON_MAN":
-			# Iron Man powered suit: NO jetpack anywhere; sleek forearm bracer only.
-			HeroGear.wear(self, alt + "petrel_alt_bracer", "lowerarm_r", Vector3(-0.06, 0.18, 0.0), Vector3.ZERO, "bracer", false)
 		"WEB_SLINGER":
 			HeroGear.wear(self, alt + "skein_alt_web_shooter", "lowerarm_r", Vector3(-0.06, 0.18, 0.0), Vector3.ZERO, "web_shooter", false)
 	if not ["WEB_SLINGER", "RINGWRIGHT", "ROOTCALLER", "HEXHAND"].has(String(_kit.hero_id)):
@@ -430,8 +431,7 @@ func _build_effects() -> void:
 		# Boot main lift thrusters
 		for key: String in ["boot_l", "boot_r"]:
 			var boot_cone: Node3D = _make_thruster_cone("Thruster_" + key, Color(0.85, 0.96, 1.0), Color(0.32, 0.74, 1.0), 0.085, 0.78)
-			boot_cone.position = Vector3(0.0, -0.06, 0.0)
-			get_socket(key).add_child(boot_cone)
+			_mount_boot_jet(boot_cone, key.right(1), get_socket(key))
 			_boot_flames.append(boot_cone)
 		# Palm repulsor stabilizer jets + muzzle charge bloom
 		for key: String in ["palm_l", "palm_r"]:
@@ -445,14 +445,6 @@ func _build_effects() -> void:
 			muzzle.visible = false
 			get_socket(key).add_child(muzzle)
 			_palm_glows.append(muzzle)
-		# Two compact blue/red thruster cones from suit back ports (no backpack mesh!)
-		var back_sock: Node3D = get_socket("back_flaps")
-		for side: float in [-1.0, 1.0]:
-			var port_cone: Node3D = _make_thruster_cone("BackPortThruster_%s" % ("L" if side < 0.0 else "R"), Color(0.45, 0.84, 1.0), Color(0.95, 0.34, 0.16), 0.055, 0.56)
-			port_cone.position = Vector3(side * 0.14, 0.08, -0.15)
-			port_cone.rotation_degrees = Vector3(-62.0, 0.0, side * -12.0)
-			back_sock.add_child(port_cone)
-			_back_port_flames.append(port_cone)
 		# Compact upright Repulsor Guard energy shield positioned in front of the braced chest/forearms
 		_guard_shield = Node3D.new()
 		_guard_shield.name = "RepulsorGuardShield"
@@ -479,15 +471,38 @@ func _build_effects() -> void:
 		_pivot.add_child(_guard_shield)
 
 
+## The jet burns on along the shin. Hung on the foot it followed the sole, which faces the sky once he flies with
+## pointed toes.
+func _mount_boot_jet(cone: Node3D, side: String, socket: Node3D) -> void:
+	var skeleton: Skeleton3D = _model.find_child("Skeleton3D", true, false) as Skeleton3D
+	var calf: int = skeleton.find_bone("calf_" + side) if skeleton != null else -1
+	var foot: int = skeleton.find_bone("foot_" + side) if skeleton != null else -1
+	if calf < 0 or foot < 0:
+		cone.position = Vector3(0.0, -0.06, 0.0)
+		socket.add_child(cone)
+		return
+	var mount: BoneAttachment3D = BoneAttachment3D.new()
+	mount.name = "BootJet_" + side
+	mount.bone_name = "calf_" + side
+	skeleton.add_child(mount)
+	mount.add_child(cone)
+	var ankle: Vector3 = (skeleton.get_bone_global_rest(calf).affine_inverse() * skeleton.get_bone_global_rest(foot)).origin
+	var along: Vector3 = ankle.normalized()
+	cone.transform = Transform3D(Basis(Quaternion(Vector3.DOWN, along)), ankle + along * 0.1)
+
+
 func has_jetpack_attachment() -> bool:
-	return find_child("jetpack_alt", true, false) != null
+	for part: String in ["*jetpack_alt*", "*rocket_pack*"]:
+		if find_child(part, true, false) != null:
+			return true
+	return false
 
 
 func get_thruster_nodes() -> Dictionary:
 	return {
 		"boots": _boot_flames.size(),
 		"palms": _palm_flames.size(),
-		"back_ports": _back_port_flames.size(),
+		"back_ports": find_children("BackPortThruster*", "", true, false).size(),
 		"guard_shield": _guard_shield != null,
 	}
 
@@ -495,6 +510,11 @@ func get_thruster_nodes() -> Dictionary:
 func set_guard_shield(active: bool) -> void:
 	if _guard_shield != null:
 		_guard_shield.visible = active
+
+
+## Petrel's throttled fall: upright on low jets, and a roll at the end of it.
+func set_guided_fall(active: bool) -> void:
+	_guided_fall = active
 
 
 func set_repulsor_muzzle(hand: int, state: String) -> void:
@@ -795,10 +815,16 @@ func update_pose(state: int, velocity: Vector3, yaw: float, on_floor: bool, max_
 	elif not on_floor:
 		_air_time += delta
 		_peak_fall_speed = maxf(_peak_fall_speed, -velocity.y)
+		_rolls_out = _guided_fall
+		if _guided_fall:
+			_peak_fall_speed = -velocity.y
 	elif not _was_on_floor and on_floor:
 		if (_air_time >= 0.22 or _peak_fall_speed >= 5.5) and state != GameTypes.MovementState.RAGDOLL and state != GameTypes.MovementState.DOWNED:
 			var horiz_speed: float = Vector2(velocity.x, velocity.z).length()
-			trigger_landing(_peak_fall_speed >= 15.0, horiz_speed)
+			if _rolls_out and horiz_speed > ROLL_OUT_SPEED:
+				trigger_landing(false, maxf(horiz_speed, 10.5))
+			else:
+				trigger_landing(_peak_fall_speed >= 15.0, horiz_speed)
 			if _feet != null:
 				_feet.land(_peak_fall_speed)
 			if _peak_fall_speed >= 8.0:
@@ -856,7 +882,11 @@ func update_pose(state: int, velocity: Vector3, yaw: float, on_floor: bool, max_
 	for trail: Trail3D in _trails:
 		trail.emitting = (flying and speed > 8.0 and _has_jets()) or _dash_fx_active
 	if _is_petrel_suit():
-		_update_petrel_thrusters(state, flying, speed)
+		_update_petrel_thrusters(state, flying or (_guided_fall and not on_floor))
+		if _modifier != null:
+			var firing: bool = _repulsor_fx_state == "fire" and _repulsor_fx_hand != 0
+			_modifier.point_hand = _repulsor_fx_hand if firing else 0
+			_modifier.point_way = _aim_dir
 
 	var ground_speed: float = Vector2(velocity.x, velocity.z).length()
 	_moving = ground_speed > 1.5
@@ -912,6 +942,8 @@ func _clip_for(state: int, velocity: Vector3, on_floor: bool) -> String:
 			return "aerial_exec_grab"
 	if now < _loco_until_ms and not _loco_clip.is_empty():
 		return _loco_clip
+	if not on_floor and _guided_fall:
+		return _prefer("hover_hero", "hover_idle")
 	if not on_floor:
 		return _prefer("freefall", "hover_idle")
 	if Vector2(velocity.x, velocity.z).length() > 1.0:
@@ -941,7 +973,7 @@ func _play_mortal(velocity: Vector3, on_floor: bool) -> void:
 		_mortal_player.play(clip)
 
 
-func _update_petrel_thrusters(state: int, flying: bool, speed: float) -> void:
+func _update_petrel_thrusters(state: int, flying: bool) -> void:
 	var flicker: float = 0.88 + 0.24 * sin(Time.get_ticks_msec() * 0.06)
 	var boost: bool = state == GameTypes.MovementState.FLIGHT_BOOST or _dash_fx_active
 	var cruise: bool = state == GameTypes.MovementState.FLIGHT_CRUISE
@@ -951,22 +983,17 @@ func _update_petrel_thrusters(state: int, flying: bool, speed: float) -> void:
 		cone.visible = boots_on
 		if boots_on:
 			cone.scale = Vector3(1.0 + (0.2 if boost else 0.0), boot_scale, 1.0 + (0.2 if boost else 0.0))
-	var palms_on: bool = (flying or _dash_fx_active) and not _mortal_body.visible and _repulsor_fx_state != "blast"
+	var palms_on: bool = (flying or _dash_fx_active) and not _mortal_body.visible
 	var palm_scale: float = (1.25 if boost else (0.95 if cruise else 0.65)) * flicker
 	for i: int in _palm_flames.size():
 		var cone: Node3D = _palm_flames[i]
-		cone.visible = palms_on
-		if palms_on:
+		# The palm that shoots is no jet.
+		cone.visible = palms_on and not (_repulsor_fx_state == "fire" and _repulsor_fx_hand == (-1 if i == 0 else 1))
+		if cone.visible:
 			cone.scale = Vector3(1.0, palm_scale, 1.0)
-	var back_on: bool = (boost or (cruise and speed > 10.0)) and not _mortal_body.visible
-	var back_scale: float = (1.45 if boost else 0.85) * flicker
-	for cone: Node3D in _back_port_flames:
-		cone.visible = back_on
-		if back_on:
-			cone.scale = Vector3(1.0, back_scale, 1.0)
 	for i: int in _palm_glows.size():
 		var active_hand: bool = (i == 0 and _repulsor_fx_hand < 0) or (i == 1 and _repulsor_fx_hand > 0) or _repulsor_fx_hand == 0
-		var show_muzzle: bool = _repulsor_fx_state == "blast" and active_hand and not _mortal_body.visible
+		var show_muzzle: bool = _repulsor_fx_state == "fire" and active_hand and not _mortal_body.visible
 		_palm_glows[i].visible = show_muzzle
 		if show_muzzle:
 			_palm_glows[i].scale = Vector3.ONE * (1.25 * flicker)

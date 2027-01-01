@@ -208,6 +208,20 @@
     "floor_max_angle_deg": 48,
     "step_up_height_m": 0.45,
     "max_roll_bank_deg": 40,
+    "flight_rules": {
+      "guided_fall_speed": 10.0,
+      "guided_gravity": 0.45,
+      "guided_brake": 32.0,
+      "guided_steer": 20.0,
+      "guided_drag": 3.0,
+      "roll_s": 0.5,
+      "roll_grip": 12.0,
+      "crash_wall_speed": 20.0,
+      "crash_floor_speed": 25.0,
+      "ragdoll_restart_s": 0.8,
+      "ragdoll_restart_min_m": 2.5,
+      "stall_restart_s": 0.4
+    },
     "camera": {
       "shoulder_offset": [
         0.85,

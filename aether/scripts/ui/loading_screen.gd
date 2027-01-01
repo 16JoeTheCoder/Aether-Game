@@ -13,7 +13,7 @@ const TIP_INTERVAL_S: float = 3.6
 const FADE_OUT_S: float = 0.35
 
 const TIPS: Array[String] = [
-	"PETREL: tap SPACE twice in flight to slam down with a Superhero Landing.",
+	"PETREL: SPACE twice in flight glides down into a roll; CTRL slams down with a Superhero Landing.",
 	"SKEIN: press SPACE mid-air to swing on a real web pendulum.",
 	"TEMPEST: double-tap SPACE for Storm-God Flight; RMB throws the hammer, hold it to haul it home.",
 	"LMB is your primary attack. RMB is your heavy or control move.",

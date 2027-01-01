@@ -20,7 +20,7 @@ const HOTKEY_WAVES: Array[Dictionary] = [
 	{"n": 9, "name": "Rift-Archon", "boss": &"RIFT_ARCHON"},
 ]
 const HELP: String = """TEST WORLD  ·  GREY MOVEMENT GROUND   (0 hides this)
-WASD move · Space jump · Shift sprint/boost · Ctrl/Alt brake
+WASD move · Space jump · Shift sprint/boost · Ctrl down (Petrel: smash) · Alt brake (not Petrel)
 LMB / RMB / Q / E / X / F · Esc pause + cards (switch hero, spawn anything)
 1  Riftling Rush      2  Bile Tick Brood    3  Harpy Flight
 4  Sentinel Wall      5  Siege Crew         6  Raider Horde

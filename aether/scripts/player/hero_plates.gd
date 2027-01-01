@@ -142,6 +142,8 @@ func _refresh() -> void:
 func _fit(slot: String) -> Node3D:
 	if slot == "back" and _animator is TempestAnimator:
 		return _mantle_plate()
+	if _animator._is_petrel_suit() and (slot == "back" or slot.begins_with("gauntlet")):
+		return _flat_plate(slot)
 	var spec: Array = FITTINGS[slot]
 	var piece: Node3D = HeroGear.wear(_animator, spec[0], spec[1], spec[2], spec[3], slot, spec[4], spec[5])
 	if piece == null:
@@ -154,6 +156,52 @@ func _fit(slot: String) -> Node3D:
 		# Liveries, wear and glow reach these with the rest of the suit.
 		_animator._materials.append(mat)
 	return piece
+
+
+## Petrel's back and forearms: plain bevelled plates in the suit's own paint. Nothing on him looks like a jet pack.
+func _flat_plate(slot: String) -> Node3D:
+	var plate: Node3D = Node3D.new()
+	plate.name = "Flat"
+	var side: float = 1.0 if slot.ends_with("_l") else -1.0
+	if slot == "back":
+		plate.add_child(_slab(Vector3(0.2, 0.2, 0.03), false))
+		_mount(plate, "spine_03", Vector3(0.0, 0.03, -0.175), Basis.IDENTITY)
+	else:
+		var bone: String = "lowerarm_" + slot.right(1)
+		var rest: Transform3D = _skeleton.get_bone_global_rest(_skeleton.find_bone(bone))
+		plate.add_child(_slab(Vector3(0.075, 0.15, 0.02), true))
+		# Y runs down the forearm, Z out of its outer side.
+		var down: Vector3 = (_skeleton.get_bone_global_rest(_skeleton.find_bone("hand_" + slot.right(1))).origin - rest.origin).normalized()
+		var out: Vector3 = Vector3(side, 0.0, 0.0)
+		out = (out - down * out.dot(down)).normalized()
+		_mount(plate, bone, down * 0.13 + out * 0.06, Basis(down.cross(out), down, out))
+	var kit: HeroKitResource = _animator.get_kit()
+	for mat: ShaderMaterial in SurfaceKit.dress(plate, HeroRigAnimator.SHADER):
+		mat.set_shader_parameter("paint_primary", kit.primary_color)
+		mat.set_shader_parameter("paint_accent", kit.accent_color)
+		mat.set_shader_parameter("emissive_core", kit.emissive_color.darkened(0.45))
+		_animator._materials.append(mat)
+	HeroGear.register(_animator, slot, plate)
+	return plate
+
+
+## A box whose outer face is drawn in, as a vertex-coloured mesh the armour shader can paint.
+func _slab(size: Vector3, accent: bool) -> MeshInstance3D:
+	var h: Vector3 = size * 0.5
+	var bevel: float = minf(minf(h.x, h.y) * 0.4, size.z)
+	var ring: Array[Vector3] = []
+	for face: Array in [[h.x, h.y, -h.z], [h.x - bevel, h.y - bevel, h.z]]:
+		for corner: Vector2 in [Vector2(-1, -1), Vector2(1, -1), Vector2(1, 1), Vector2(-1, 1)]:
+			ring.append(Vector3(corner.x * float(face[0]), corner.y * float(face[1]), float(face[2])))
+	var tool: SurfaceTool = SurfaceTool.new()
+	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+	tool.set_smooth_group(-1)
+	tool.set_color(Color(0.686, 0.60, 0.45) if accent else Color(0.01, 0.05, 0.156))
+	for quad: Array in [[4, 5, 6, 7], [3, 2, 1, 0], [0, 1, 5, 4], [1, 2, 6, 5], [2, 3, 7, 6], [3, 0, 4, 7]]:
+		for k: int in [0, 2, 1, 0, 3, 2]:
+			tool.add_vertex(ring[int(quad[k])])
+	tool.generate_normals()
+	return Fx.mesh(tool.commit(), null)
 
 
 ## A skull cap with a crest. A hooded hero's sits inside the modelled head: unseen until it flies off.

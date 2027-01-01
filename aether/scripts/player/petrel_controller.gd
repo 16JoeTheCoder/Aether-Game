@@ -56,6 +56,11 @@ var _hit_air_age: float = 0.0
 var _hit_immunity_until_ms: int = 0
 var _stagger_left: float = 0.0
 var _spawn_settle_ticks: int = 0
+## Petrel with the thrusters throttled down: a steered, slow fall. Any change of movement state ends it.
+var _guided: bool = false
+## Seconds left of the roll out of such a fall: the speed along the ground is kept.
+var _roll_left: float = 0.0
+var _ragdoll_s: float = 0.0
 
 ## Aboard a plane the place in the cabin counts, not the one in the world.
 var _ride: DwarfPlane
@@ -93,6 +98,16 @@ func _make_combat() -> HeroCombat:
 
 func _suit_hp() -> float:
 	return GameConfig.num("hero_iron_man.max_hp", 200.0)
+
+
+## Petrel's own flight rules: guided fall, Ctrl smash, crashes, no Alt. The other heroes share this script without them.
+func is_petrel() -> bool:
+	return _kit != null and (_kit.hero_id == &"PETREL" or _kit.hero_id == &"IRON_MAN")
+
+
+## Petrel's flight numbers: grit.json `petrel.petrel_*` wins over game_config.json `hero_iron_man.flight_rules.*`.
+func _rule(key: String, fallback: float) -> float:
+	return GritConfig.petrel_num("petrel_" + key, GameConfig.num("hero_iron_man.flight_rules." + key, fallback))
 
 
 ## State a hero drops into when a tumble or a stall ends in mid-air.
@@ -239,6 +254,10 @@ func is_flying() -> bool:
 	return AIR_STATES.has(_state)
 
 
+func is_guided_fall() -> bool:
+	return _guided
+
+
 func is_in_lobby() -> bool:
 	return _phase == GameTypes.GamePhase.LOBBY_DANGER_ROOM
 
@@ -335,8 +354,10 @@ func aim_ray(reach: float, along: Vector3 = Vector3.ZERO) -> Dictionary:
 	return get_world_3d().direct_space_state.intersect_ray(query)
 
 
-func get_aim_point(reach: float) -> Vector3:
-	return aim_ray(reach).get("position", _camera.get_camera().global_position + get_aim_direction() * reach)
+## What lies under the crosshair, or the far end of the line of sight. `along` is a bent aim (aim assist).
+func get_aim_point(reach: float, along: Vector3 = Vector3.ZERO) -> Vector3:
+	var aim: Vector3 = get_aim_direction() if along == Vector3.ZERO else along
+	return aim_ray(reach, aim).get("position", _camera.get_camera().global_position + aim * reach)
 
 
 func face_aim(seconds: float) -> void:
@@ -428,7 +449,7 @@ func _physics_process(delta: float) -> void:
 		_scan_zones()
 	var can_act: bool = _can_act()
 	_combat.tick(delta, can_act and is_armored() and not is_piloting() and _state != GameTypes.MovementState.ICING_STALL)
-	if can_act and _state == GameTypes.MovementState.ICING_STALL:
+	if can_act and _state == GameTypes.MovementState.ICING_STALL and not is_petrel():
 		if Input.is_action_just_pressed("jump_ascend"):
 			_combat.start_superhero_landing()
 	if can_act and not is_building() and Input.is_action_just_pressed("interact_f"):
@@ -445,6 +466,7 @@ func _physics_process(delta: float) -> void:
 	_tick_flight_dust(delta)
 	_update_debug_hitbox()
 	_animator.set_hit_phase(_hit_phase, _hit_dir)
+	_animator.set_guided_fall(_guided)
 	_animator.update_pose(_state, velocity, _facing, is_on_floor(), deg_to_rad(_kit.max_roll_bank_deg), delta)
 	_camera.extra_length = 13.0 if is_piloting() else 0.0
 	_camera.follow(_state, _animator.get_bank(), delta, _ride.get_plane_velocity() if is_piloting() else velocity)
@@ -520,6 +542,7 @@ func set_state(state: int, seconds: float = 0.0) -> void:
 		GameEvents.sonic_boom_triggered.emit(global_position, velocity if velocity.length() > 1.0 else get_aim_direction() * 60.0)
 	var boosting: bool = state == GameTypes.MovementState.FLIGHT_BOOST and _state != state
 	_state = state
+	_guided = false
 	_state_left = seconds
 	if boosting and is_local():
 		_combat.on_boost_started()
@@ -536,6 +559,8 @@ func _update_state(delta: float, can_act: bool) -> void:
 		GameTypes.MovementState.ICING_STALL:
 			if _state_left <= 0.0 or is_in_zone("water") or is_in_zone("steam"):
 				_clear_stall(GameTypes.MovementState.GROUNDED if is_on_floor() else _air_state())
+			elif can_act and is_petrel():
+				_escape_stall()
 			elif can_act and Input.is_action_just_pressed("air_brake_roll"):
 				_air_brake()
 			return
@@ -555,7 +580,10 @@ func _update_state(delta: float, can_act: bool) -> void:
 	if not can_act:
 		return
 	_handle_jump(delta)
-	if Input.is_action_just_pressed("air_brake_roll") and is_flying():
+	if is_petrel():
+		if Input.is_action_just_pressed("descend_crouch"):
+			_smash()
+	elif Input.is_action_just_pressed("air_brake_roll") and is_flying():
 		_air_brake()
 	if is_flying():
 		_update_throttle()
@@ -589,18 +617,122 @@ func _handle_jump(_delta: float) -> void:
 
 ## Double tap Space:
 ## - On ground / falling: takeoff into smooth flight.
-## - While flying: cut thrusters and dive straight into a three-point superhero landing!
+## - While flying: Petrel throttles down into a guided fall, the others dive into a superhero landing.
+## - In that fall: back into flight, without the kick of a takeoff.
 func _toggle_flight() -> void:
-	if is_flying():
+	if is_flying() and is_petrel():
+		_begin_guided_fall()
+	elif is_flying():
 		set_state(GameTypes.MovementState.GROUNDED)
 		_combat.start_superhero_landing()
 	else:
-		if _state == GameTypes.MovementState.GROUNDED:
+		if _state == GameTypes.MovementState.GROUNDED and not _guided:
 			velocity.y = maxf(velocity.y, 9.0)
 			broadcast_anim("takeoff_b", 0.38, false)
 			VfxManager.dust(global_position, 2.4)
 			VfxManager.sound("air_brake", global_position)
 		set_state(GameTypes.MovementState.FLIGHT_CRUISE)
+
+
+# --- Petrel: guided fall, smash and crash --------------------------------------------------------
+
+## Out of flight without losing any speed: the jets idle, slow the drop and steer a little.
+func _begin_guided_fall() -> void:
+	set_state(GameTypes.MovementState.GROUNDED)
+	_guided = true
+	_sky_drop = false
+	VfxManager.sound("air_brake", global_position)
+
+
+## Ctrl in the air: the superhero landing. On the ground the key does nothing.
+func _smash() -> void:
+	if is_on_floor() or _combat.is_dashing() or not _combat.can_smash():
+		return
+	_sky_drop = false
+	set_state(GameTypes.MovementState.GROUNDED)
+	_combat.start_superhero_landing()
+
+
+## Iced up: Space lights the jets again after a moment, Ctrl rides the fall into the ground.
+func _escape_stall() -> void:
+	if Input.is_action_just_pressed("descend_crouch"):
+		_clear_stall(GameTypes.MovementState.GROUNDED)
+		_smash()
+	elif Input.is_action_just_pressed("jump_ascend") and GameConfig.num("hero_iron_man.reactor.icing_stall_duration_s", 2.4) - _state_left >= _rule("stall_restart_s", 0.4):
+		_clear_stall(GameTypes.MovementState.GROUNDED)
+		_begin_guided_fall()
+
+
+func _glide(wish: Vector3, delta: float) -> void:
+	var flat: Vector3 = Vector3(velocity.x, 0, velocity.z)
+	if wish.length() > 0.1:
+		# Steering turns the speed he has; it only adds some when he is slow.
+		flat = flat.move_toward(wish.limit_length(1.0) * maxf(flat.length(), _speed(_kit.hover_speed)), _rule("guided_steer", 20.0) * delta)
+	else:
+		flat = flat.move_toward(Vector3.ZERO, _rule("guided_drag", 3.0) * delta)
+	var sink: float = -_rule("guided_fall_speed", 10.0)
+	var pull: float = GRAVITY * _gravity_mult()
+	if velocity.y < sink:
+		pull = _rule("guided_brake", 32.0)
+	elif velocity.y < 0.0:
+		pull *= _rule("guided_gravity", 0.45)
+	velocity = Vector3(flat.x, move_toward(velocity.y, sink, pull * delta), flat.z)
+
+
+## After the slide of this tick: a hard knock throws him, a guided fall that ends well rolls on. `before` is the speed
+## he came in with. Nothing here hurts him; the tumble is the price.
+func _check_crash(before: Vector3) -> void:
+	if _state != GameTypes.MovementState.GROUNDED and not is_flying():
+		return
+	if not _sky_drop and not is_invulnerable() and not is_eliminated():
+		for i: int in get_slide_collision_count():
+			var knock: KinematicCollision3D = get_slide_collision(i)
+			var normal: Vector3 = knock.get_normal()
+			var body: Node = knock.get_collider() as Node
+			if body == null or body is RigidBody3D or body.is_in_group("enemies") or body.is_in_group("heroes"):
+				continue
+			if body.is_in_group("destructible_props") and body.has_method("get_hp") and float(body.call("get_hp")) <= GameConfig.num("hero_hit_rules.small_prop_max_hp", 160.0):
+				continue
+			# Flying along with a moving hull is no crash, and neither is a hull that runs into him.
+			var hit: float = minf(-before.dot(normal), -(before - knock.get_collider_velocity()).dot(normal))
+			var ground: bool = normal.y >= 0.7
+			if hit < (_rule("crash_floor_speed", 25.0) if ground else _rule("crash_wall_speed", 20.0)):
+				continue
+			_crash(before, normal, hit, ground)
+			return
+	if _guided and is_on_floor():
+		_guided = false
+		_roll_left = _rule("roll_s", 0.5) if Vector2(velocity.x, velocity.z).length() > HeroRigAnimator.ROLL_OUT_SPEED else 0.0
+
+
+func _crash(before: Vector3, normal: Vector3, hit: float, ground: bool) -> void:
+	var along: Vector3 = before - normal * before.dot(normal)
+	var throw: Vector3 = along * 0.55 + normal * clampf(hit * 0.2, 4.0, 9.0)
+	if not ground:
+		throw = along * 0.3 + normal * clampf(hit * 0.3, 6.0, 14.0) + Vector3.UP * 3.0
+	# His own doing: the grace after a blow does not cover it, and it never finishes off a bare hero.
+	_hit_immunity_until_ms = 0
+	_slapstick.harmless()
+	_launch_culprit = 0
+	_begin_superhero_launch(throw, true)
+	VfxManager.spark(global_position + Vector3.UP, normal, Color(1.0, 0.78, 0.48), 16)
+	VfxManager.dust(global_position, clampf(hit * 0.12, 2.4, 5.0))
+
+
+## Tumbling through the air for a while: Space lights the jets again and the fall is his once more.
+func _try_restart() -> bool:
+	if not is_petrel() or is_on_floor() or _ragdoll_s < _rule("ragdoll_restart_s", 0.8) or not _input_enabled or CutsceneDirector.is_playing():
+		return false
+	if not [GameTypes.HitPhase.LAUNCH, GameTypes.HitPhase.DOWN].has(_hit_phase) or not Input.is_action_just_pressed("jump_ascend"):
+		return false
+	# This close to the ground the same key still sticks the landing.
+	if _hit_phase == GameTypes.HitPhase.LAUNCH and global_position.y - ground_point(global_position).y < _rule("ragdoll_restart_min_m", 2.5):
+		return false
+	_slapstick.saved()
+	_finish_hit_recovery()
+	_begin_guided_fall()
+	_facing = _camera.get_yaw() + MODEL_YAW_TO_AIM
+	return true
 
 
 func _clear_stall(next_state: int) -> void:
@@ -675,6 +807,8 @@ func _move(delta: float, can_act: bool) -> void:
 		return
 	var stick: Vector2 = Input.get_vector("move_left", "move_right", "move_forward", "move_back") if can_act else Vector2.ZERO
 	var lift: float = Input.get_axis("descend_crouch", "jump_ascend") if can_act else 0.0
+	if is_petrel() and can_act:
+		lift = Input.get_action_strength("jump_ascend")
 	var yaw_basis: Basis = _camera.get_yaw_basis()
 	var wish: Vector3 = yaw_basis * Vector3(stick.x, 0, stick.y)
 	match _state:
@@ -708,14 +842,20 @@ func _move(delta: float, can_act: bool) -> void:
 			_walk(wish, can_act, delta)
 	_pull_tether(delta)
 	_carry_by_ally()
-	if wish.length() > 0.1 and is_on_floor() and _face_aim_left <= 0.0:
+	_roll_left -= delta
+	if _roll_left > 0.0 and is_on_floor():
+		_facing = atan2(velocity.x, velocity.z)
+	elif wish.length() > 0.1 and is_on_floor() and _face_aim_left <= 0.0:
 		_facing = atan2(wish.x, wish.z)
-	elif is_flying() or _face_aim_left > 0.0:
+	elif is_flying() or _guided or _face_aim_left > 0.0:
 		_facing = _camera.get_yaw() + MODEL_YAW_TO_AIM
 	var before: Vector3 = global_position
 	var fall: float = -velocity.y
 	var crash: float = velocity.length()
+	var came: Vector3 = velocity
 	move_and_slide()
+	if is_petrel():
+		_check_crash(came)
 	_enforce_ground_floor()
 	if _sky_drop:
 		_check_sky_drop(fall)
@@ -741,12 +881,17 @@ func _fly(stick: Vector2, lift: float, delta: float) -> void:
 
 
 func _walk(wish: Vector3, can_act: bool, delta: float) -> void:
+	if _guided and not is_on_floor():
+		_glide(wish, delta)
+		return
 	var top: float = _kit.ground_speed
 	if _mortal:
 		top = GameConfig.num("hero_iron_man.mortal_sprint_speed", 11.5) * (1.2 if _respawn.is_smoked() else 1.0)
 	elif can_act and Input.is_action_pressed("jet_boost"):
 		top = GameConfig.num("hero_iron_man.ground_sprint_speed", 14.5)
 	var grip: float = 90.0 * _slapstick.grip() if is_on_floor() else 22.0
+	if _roll_left > 0.0 and is_on_floor():
+		grip = minf(grip, _rule("roll_grip", 12.0))
 	var flat: Vector3 = Vector3(velocity.x, 0, velocity.z).move_toward(wish * _speed(top), grip * delta)
 	velocity.x = flat.x
 	velocity.z = flat.z
@@ -1129,6 +1274,7 @@ func _begin_superhero_launch(impulse: Vector3, own_speed: bool = false) -> void:
 	var launch_spd: float = maxf(min_spd, Vector2(impulse.x, impulse.z).length())
 	velocity = flat_dir * launch_spd + Vector3.UP * maxf(lift, impulse.y)
 	_hit_air_age = 0.0
+	_ragdoll_s = 0.0
 	_slapstick.launched(_launch_culprit)
 	_set_hit_phase(GameTypes.HitPhase.LAUNCH, GameConfig.num("hero_hit_rules.max_launch_air_s", 2.6))
 	set_state(GameTypes.MovementState.RAGDOLL, GameConfig.num("hero_hit_rules.max_launch_air_s", 2.6))
@@ -1165,6 +1311,9 @@ func _check_launch_impact(speed: float) -> void:
 
 func _tick_hit_phases(delta: float) -> void:
 	_hit_phase_left -= delta
+	_ragdoll_s += delta
+	if _try_restart():
+		return
 	match _hit_phase:
 		GameTypes.HitPhase.LAUNCH:
 			_hit_air_age += delta
@@ -1174,9 +1323,9 @@ func _tick_hit_phases(delta: float) -> void:
 			if _hit_phase_left <= 0.0:
 				_set_hit_phase(GameTypes.HitPhase.DOWN, randf_range(GameConfig.num("hero_hit_rules.down_min_s", 1.5), GameConfig.num("hero_hit_rules.down_max_s", 2.5)))
 		GameTypes.HitPhase.DOWN:
-			# Allow quick tech get-up via ALT after being down at least 0.8 s.
+			# Allow quick tech get-up via ALT after being down at least 0.8 s. Petrel has no ALT: he mashes Space.
 			var down_min: float = GameConfig.num("hero_hit_rules.down_min_s", 1.5)
-			if _hit_phase_left <= down_min - 0.8 and _input_enabled and Input.is_action_just_pressed("air_brake_roll"):
+			if _hit_phase_left <= down_min - 0.8 and _input_enabled and not is_petrel() and Input.is_action_just_pressed("air_brake_roll"):
 				_hit_phase_left = 0.0
 			if _input_enabled:
 				_hit_phase_left -= _slapstick.mash()
@@ -1423,6 +1572,8 @@ func reappear(at: Vector3, protection_s: float = 5.0) -> void:
 func recall_to(at: Vector3) -> void:
 	leave_ride()
 	_sky_drop = false
+	_guided = false
+	_roll_left = 0.0
 	if _shape != null and not is_eliminated() and not _respawn.is_respawning():
 		_shape.disabled = false
 	var target: Vector3 = at
@@ -1508,6 +1659,8 @@ func get_motion_snapshot() -> Array:
 		flags |= 1
 	if _animator != null and _animator.is_upper_layer_active():
 		flags |= 2
+	if _guided:
+		flags |= 4
 	var pitch_q: int = clampi(int(round((get_aim_direction().y + 1.0) * 127.0)), 0, 255)
 	flags |= (pitch_q << 8)
 	flags |= ((_hit_phase & 7) << 16)
@@ -1560,4 +1713,6 @@ func _follow_snapshot(delta: float) -> void:
 		if remote_hit != _hit_phase:
 			_hit_phase = remote_hit
 			_animator.set_hit_phase(_hit_phase, _hit_dir)
+		_guided = (int(_remote[7]) & 4) != 0
+		_animator.set_guided_fall(_guided)
 	_animator.update_pose(_state, velocity, _facing, on_floor_sync, deg_to_rad(_kit.max_roll_bank_deg), delta)

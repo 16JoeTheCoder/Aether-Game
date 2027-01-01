@@ -182,8 +182,7 @@ func _run() -> void:
 		await _frames(2)
 		var flying_before: bool = petrel.is_flying()
 		var hp_before: float = petrel.get_hp()
-		await _tap("jump_ascend")
-		await _tap("jump_ascend")
+		await _tap("descend_crouch")
 		landing_triggered = flying_before and petrel_combat.is_slamming() and not petrel.is_flying() and petrel.velocity.y < -5.0
 		var landed: bool = await _until(func() -> bool:
 			return is_instance_valid(petrel) and not petrel_combat.is_slamming() and not petrel.is_flying() and petrel.is_on_floor()
@@ -194,7 +193,7 @@ func _run() -> void:
 		landed_ok = landed and not petrel.is_flying() and not petrel_combat.is_slamming() and petrel.is_on_floor() and y >= terrain_y - 0.2
 		safe_ok = is_equal_approx(petrel.get_hp(), hp_before) and not petrel.is_eliminated() and petrel.is_armored()
 		landing_detail = "flying_before=%s triggered=%s y=%.2f terrain=%.2f hp=%.1f->%.1f" % [str(flying_before), str(landing_triggered), y, terrain_y, hp_before, petrel.get_hp()]
-	_check(landing_triggered, "04", "Petrel double-Space while flying triggers start_superhero_landing()", landing_detail)
+	_check(landing_triggered, "04", "Petrel Ctrl while flying triggers start_superhero_landing()", landing_detail)
 	_check(landed_ok, "05", "Petrel lands grounded on terrain", landing_detail)
 	_check(safe_ok, "06", "Petrel superhero landing: no damage or death", landing_detail)
 
@@ -544,8 +543,8 @@ func _run() -> void:
 	var p4_combat: HeroCombat = p4.get_combat() if p4 != null else null
 	var thr: Dictionary = p4_anim.get_thruster_nodes() if p4_anim != null else {}
 	var has_guard_clip: bool = p4_anim != null and p4_anim.get_animation_player() != null and p4_anim.get_animation_player().has_animation("repulsor_guard")
-	_check(p4_anim != null and not p4_anim.has_jetpack_attachment() and int(thr.get("boots", 0)) == 2 and int(thr.get("palms", 0)) == 2 and int(thr.get("back_ports", 0)) == 2 and bool(thr.get("guard_shield", false)) and has_guard_clip,
-		"45", "Petrel has no jetpack, has palm/boot/back-port thrusters, guard shield & repulsor_guard clip",
+	_check(p4_anim != null and not p4_anim.has_jetpack_attachment() and int(thr.get("boots", 0)) == 2 and int(thr.get("palms", 0)) == 2 and int(thr.get("back_ports", 0)) == 0 and bool(thr.get("guard_shield", false)) and has_guard_clip,
+		"45", "Petrel has no jetpack, no back ports, has palm/boot thrusters, guard shield & repulsor_guard clip",
 		"jetpack=%s thr=%s clip=%s" % [str(p4_anim.has_jetpack_attachment() if p4_anim != null else true), str(thr), str(has_guard_clip)])
 
 	var rep_ok: bool = false

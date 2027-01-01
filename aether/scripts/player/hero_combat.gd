@@ -75,6 +75,9 @@ var _superhero_landing: bool = false
 var _slam_age: float = 0.0
 var _slam_speed: float = 0.0
 var _slam_cd: float = 0.0
+var _repulsor_end: Vector3 = Vector3.ZERO
+var _repulsor_side: String = "palm_r"
+var _repulsor_until_ms: int = 0
 var _ult_cd: float = 0.0
 var _ult_was_ready: bool = false
 var _shove_cd: float = 0.0
@@ -832,6 +835,33 @@ func _gimbal(aim: Vector3, reach: float) -> Vector3:
 	return (Fx.center(foe) - _hero.get_camera_rig().get_camera().global_position).normalized()
 
 
+## The one place a shot gets its course: aim assist bends the line of sight, and the shot goes from the barrel to
+## whatever that line meets, so it arrives under the crosshair however far the camera hangs back.
+func crosshair_way(from: Vector3, reach: float) -> Vector3:
+	var sight: Vector3 = assist_aim(from, _gimbal(_hero.get_aim_direction(), reach), reach)
+	var course: Vector3 = _hero.get_aim_point(reach, sight) - from
+	return course.normalized() if course.dot(sight) > 0.5 else sight
+
+
+## Where a point on the body is on the screen right now: between two physics ticks a fast hero is a metre further on.
+func _seen(at: Vector3) -> Vector3:
+	return _hero.get_global_transform_interpolated() * (_hero.global_transform.affine_inverse() * at)
+
+
+## Beams stay on the barrel in every drawn frame, not only in every physics tick.
+func _process(_delta: float) -> void:
+	if _hero == null or NetManager.is_dedicated():
+		return
+	if _repulsor_beam_outer != null and _repulsor_beam_outer.visible:
+		if Time.get_ticks_msec() > _repulsor_until_ms:
+			# The word that it ended got lost on the way.
+			_rpc_repulsor_fx(Vector3.ZERO, Vector3.ZERO, false, _repulsor_side == "palm_r")
+		else:
+			_draw_repulsor()
+	if _beam_end != Vector3.INF:
+		_draw_beam()
+
+
 ## Heavy continuous palm repulsor blast: fires one sustained palm beam then locks out for heat recharge.
 func fire_repulsor() -> void:
 	if _repulsor_state != REPULSOR_READY:
@@ -874,7 +904,7 @@ func _update_repulsor_channel(delta: float, can_continue: bool) -> void:
 		var reach: float = GritConfig.petrel_num("petrel_repulsor_range_m", REPULSOR_RANGE_M)
 		var base_aim: Vector3 = assist_aim(palm, _gimbal(_hero.get_aim_direction(), reach), reach)
 		var hit: Dictionary = _hero.aim_ray(reach, base_aim)
-		var end: Vector3 = hit.get("position", palm + base_aim * reach)
+		var end: Vector3 = hit.get("position", _hero.get_aim_point(reach, base_aim))
 		_rpc_repulsor_fx.rpc(palm, end, true, _repulsor_hand_right)
 		var tick_s: float = maxf(0.05, GritConfig.petrel_num("petrel_repulsor_tick_s", 0.12))
 		if _repulsor_tick >= tick_s:
@@ -908,8 +938,10 @@ func _repulsor_beam_tick() -> void:
 
 
 func _repulse_tick(palm: Vector3, aim: Vector3, reach: float, damage: float, knockback: float, primary: bool) -> void:
+	# The line of sight decides what is hit; the blow itself comes from the palm.
 	var hit: Dictionary = _hero.aim_ray(reach, aim)
-	var end: Vector3 = hit.get("position", palm + aim * reach)
+	var end: Vector3 = hit.get("position", _hero.get_aim_point(reach, aim))
+	aim = (end - palm).normalized()
 	if primary:
 		_rpc_repulsor_fx.rpc(palm, end, true, _repulsor_hand_right)
 	else:
@@ -946,9 +978,19 @@ func _rpc_repulsor_fx(from: Vector3, to: Vector3, active: bool, right_hand: bool
 	if _hero != null and _hero.get_animator() != null:
 		_hero.get_animator().set_repulsor_muzzle((1 if right_hand else -1) if active else 0, "fire" if active else "cool")
 	if active:
-		var pulse: float = 1.0 + 0.14 * sin(Time.get_ticks_msec() * 0.06)
-		Fx.stretch(_repulsor_beam_outer, from, to, pulse)
-		Fx.stretch(_repulsor_beam_inner, from, to, pulse * 0.9)
+		# The arm lies along the beam on every machine, also when the target is close and the camera looks past the palm.
+		_hero.get_animator().set_aim_target(to - from, 0.2, 1 if right_hand else -1)
+		_repulsor_end = to
+		_repulsor_until_ms = Time.get_ticks_msec() + 300
+		_repulsor_side = "palm_r" if right_hand else "palm_l"
+		_draw_repulsor()
+
+
+func _draw_repulsor() -> void:
+	var from: Vector3 = _seen(_hero.get_animator().get_socket(_repulsor_side).global_position)
+	var pulse: float = 1.0 + 0.14 * sin(Time.get_ticks_msec() * 0.06)
+	Fx.stretch(_repulsor_beam_outer, from, _repulsor_end, pulse)
+	Fx.stretch(_repulsor_beam_inner, from, _repulsor_end, pulse * 0.9)
 
 
 ## A knot of gravity at the crosshair: drags foes in three times, then lets go with a bang.
@@ -985,7 +1027,7 @@ func cut_with_laser(delta: float) -> void:
 	var palm: Vector3 = _hero.get_animator().get_socket("palm_r").global_position
 	for aim: Vector3 in fan(palm, _gimbal(_hero.get_aim_direction(), LASER_RANGE_M)):
 		var hit: Dictionary = _hero.aim_ray(LASER_RANGE_M, aim)
-		var end: Vector3 = hit.get("position", palm + aim * LASER_RANGE_M)
+		var end: Vector3 = hit.get("position", _hero.get_aim_point(LASER_RANGE_M, aim))
 		_show("laser", palm, end)
 		var target: Node = hit.get("collider") as Node
 		if target != null and target.has_method("apply_damage"):
@@ -1078,10 +1120,9 @@ func fire_dumb_missile() -> void:
 	_hero.face_aim(0.6)
 	_hero.broadcast_anim("repulsor_aim_r", 0.24, true)
 	var from: Vector3 = _hero.get_animator().get_socket("shoulder_r" if _right_hand else "shoulder_l").global_position
-	var raw_dir: Vector3 = (_hero.get_aim_point(120.0) - from).normalized()
-	var assisted: Vector3 = assist_aim(from, raw_dir, 110.0)
+	var way: Vector3 = crosshair_way(from, 120.0)
 	var missile: HeroMissile = HeroMissile.new()
-	missile.setup(null, assisted * HeroMissile.SPEED * 1.25, _cfg("micro_missile_damage", 42.0) * _bonus("weapon_mult", 1.0), _hero.get_peer_id())
+	missile.setup(null, way * (HeroMissile.SPEED * 1.25 + maxf(0.0, _hero.velocity.dot(way))), _cfg("micro_missile_damage", 42.0) * _bonus("weapon_mult", 1.0), _hero.get_peer_id())
 	_hero.get_parent().add_child(missile)
 	missile.global_position = from
 	VfxManager.sound("missile", from)
@@ -1108,7 +1149,13 @@ func fire_missiles() -> void:
 		var left: bool = i % 2 == 0
 		var missile: HeroMissile = HeroMissile.new()
 		var side: Vector3 = _hero.get_camera_rig().get_yaw_basis().x * (-1.0 if left else 1.0)
-		missile.setup(_locks[i], side * (5.0 + i) + Vector3.UP * (13.0 + i) + _hero.velocity * 0.5, damage, _hero.get_peer_id())
+		# A missile slower than the suit would climb away behind it: it takes his speed along and, the faster he goes,
+		# the less it pops up before it turns in.
+		var ahead: Vector3 = _hero.get_aim_direction()
+		var carried: float = maxf(0.0, _hero.velocity.dot(ahead))
+		var rush: float = smoothstep(15.0, 55.0, carried)
+		var start: Vector3 = (side * (5.0 + i) + Vector3.UP * (13.0 + i)) * (1.0 - 0.75 * rush) + ahead * 30.0 * rush
+		missile.setup(_locks[i], start + _hero.velocity * lerpf(0.5, 1.0, rush), damage, _hero.get_peer_id(), carried)
 		_hero.get_parent().add_child(missile)
 		missile.global_position = animator.get_socket("shoulder_l" if left else "shoulder_r").global_position
 	VfxManager.sound("missile", _hero.global_position)
@@ -1295,14 +1342,20 @@ func _draw_beam() -> void:
 		_beam_core_mesh.visible = active
 	if active:
 		var w: float = _beam_width() * (1.0 + 0.14 * sin(Time.get_ticks_msec() * 0.06))
-		Fx.stretch(_beam_mesh, _chest(), _beam_end, w)
+		var from: Vector3 = _seen(_chest())
+		Fx.stretch(_beam_mesh, from, _beam_end, w)
 		if _beam_core_mesh != null:
-			Fx.stretch(_beam_core_mesh, _chest(), _beam_end, w * 0.85)
+			Fx.stretch(_beam_core_mesh, from, _beam_end, w * 0.85)
 
 
 # --- Ground slam & Superhero Landing -------------------------------------------------------------
 
-## Double-tap Space while flying: cuts thrusters, dives sharply, and snaps into a three-point superhero landing.
+## Off cooldown and not already on the way down.
+func can_smash() -> bool:
+	return not _slamming and _slam_cd <= 0.0
+
+
+## Ctrl in the air (Petrel) or double-tap Space while flying (the others): cuts thrusters, dives sharply, and snaps into a three-point superhero landing.
 ## Works from both low and high altitude over flat ground or terrain, with zero fall damage.
 func start_superhero_landing() -> void:
 	if _slamming:

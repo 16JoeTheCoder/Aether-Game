@@ -59,7 +59,7 @@ func tick(delta: float, can_act: bool) -> void:
 func _tick_long_fall(delta: float) -> void:
 	_flail_left = maxf(0.0, _flail_left - delta)
 	var state: int = _hero.get_movement_state()
-	var fast: bool = _fall > LONG_FALL_SPEED and state == GameTypes.MovementState.GROUNDED and not _hero.is_acrobat() \
+	var fast: bool = _fall > LONG_FALL_SPEED and state == GameTypes.MovementState.GROUNDED and not _hero.is_acrobat() and not _hero.is_guided_fall() \
 		and _hero.get_ride() == null and not _hero.is_eliminated()
 	if not fast:
 		if _hero.is_on_floor() or state != GameTypes.MovementState.GROUNDED or _fall <= LONG_FALL_SPEED * 0.6:
@@ -132,6 +132,12 @@ func launched(culprit: int) -> void:
 ## A kick from a friend is transport, never the end.
 func harmless() -> void:
 	_harmless = true
+
+
+## Caught himself in the air: the flight counts, the splat does not come.
+func saved() -> void:
+	_tell_flight()
+	_harmless = false
 
 
 ## Arms and legs steer a little.

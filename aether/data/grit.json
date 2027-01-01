@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "description": "Grit Pass tunables — hot-reloadable via GritConfig. Used by Petrel, Tweak World, UI theme, and Grit tone pass.",
+  "description": "Grit Pass tunables — hot-reloadable via GritConfig. petrel.petrel_<key> also overrides hero_iron_man.flight_rules.<key> of game_config.json. Used by Petrel, Tweak World, UI theme, and Grit tone pass.",
   "petrel": {
     "petrel_repulsor_damage": 62.0,
     "petrel_repulsor_channel_s": 0.72,
