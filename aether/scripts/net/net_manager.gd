@@ -343,7 +343,10 @@ func _on_peer_disconnected(peer_id: int) -> void:
 ## still works: the network runs in a paused tree.
 func _sleep_if_empty() -> void:
 	if is_dedicated() and is_inside_tree():
-		get_tree().paused = _arrived.is_empty()
+		var asleep: bool = _arrived.is_empty()
+		if asleep != get_tree().paused and _director() != null:
+			print("SERVER %s, run clock %.1f s" % ["asleep" if asleep else "awake", _director().get_elapsed_s()])
+		get_tree().paused = asleep
 		Engine.max_fps = 10 if get_tree().paused else 60
 
 

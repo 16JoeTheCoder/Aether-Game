@@ -95,7 +95,9 @@ const scenarios = {
     // The power goes out; the run comes back.
     await wait(1);
     await r.close();
-    const t = Math.max(...[anna, back].map((b) => Number(field(last(b), 't'))));
+    // The server's own clock: what a leaving player last saw can be many seconds old.
+    const clock = (state) => Number(r.server.out.match(new RegExp(`SERVER ${state}, run clock ([\\d.]+)`, 'g'))?.at(-1).match(/[\d.]+(?= ?$)/)?.[0]);
+    const t = clock('asleep');
     await r.open();
     r.want(r.server.out.includes('SERVER resumed'), 'the server did not resume');
     r.want(r.server.out.includes(`layout hash ${hash}`), 'the resumed island differs');
@@ -103,8 +105,8 @@ const scenarios = {
     const a2 = r.bot('tok_anna', 3, 'stay', 6), c2 = r.bot('tok_cleo', 0, 'stay', 6);
     await Promise.all([a2.done, c2.done]);
     for (const k of ['hero', 'mk', 'hash', 'at']) r.want(field(first(a2), k) === field(last(anna), k), `after the restart anna has ${k} ${field(first(a2), k)}, had ${field(last(anna), k)}`);
-    const t2 = Number(field(last(a2), 't'));
-    r.want(t2 >= t && t2 - t < 9, `the clock ran while nobody was there: ${t} to ${t2}`);
+    const t2 = clock('awake');
+    r.want(t > 0 && Math.abs(t2 - t) < 0.5, `the clock ran while nobody was there: ${t} to ${t2}`);
     r.want(field(first(c2), 'hero') === '0', `cleo wanted the free hero 0, got ${field(first(c2), 'hero')}`);
     await r.close();
     return r.end();
