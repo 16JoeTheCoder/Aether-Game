@@ -212,6 +212,8 @@ func _hero_stand(index: int, at: Vector3) -> void:
 
 func _make_stand_animator(index: int) -> HeroRigAnimator:
 	match index:
+		0:
+			return PetrelAnimator.new()
 		1:
 			return TempestAnimator.new()
 		2:

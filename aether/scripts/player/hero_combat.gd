@@ -5,22 +5,10 @@ extends Node3D
 ## Every hero answers to the same keys (LMB, RMB, Q, E, X, F, M, Esc). A new hero overrides _use_weapon,
 ## ability_q, ability_e, finish, and start_beam, and never reads the keyboard anywhere else.
 
-const REPULSOR_READY: int = 0
-const REPULSOR_CHANNEL: int = 1
-const REPULSOR_RECHARGE: int = 2
-const FIRE_INTERVAL_S: float = 0.2
-const REPULSOR_RANGE_M: float = 95.0
-const LOCK_RANGE_M: float = 95.0
-const LOCK_INTERVAL_S: float = 0.12
-const MISSILE_COOLDOWN_S: float = 2.6
 const PARRY_WINDOW_S: float = 0.6
 const PARRY_RADIUS_M: float = 6.0
-const BEAM_RANGE_M: float = 165.0
-const BEAM_TICK_S: float = 0.1
 const SLAM_DIVE_SPEED: float = 58.0
 const SHIELD_MAX: float = 80.0
-const LASER_RANGE_M: float = 34.0
-const LASER_TICK_S: float = 0.08
 const HOT: Color = Color(1.0, 0.6, 0.25)
 
 static var _recent_slams: Array[Dictionary] = []
@@ -45,43 +33,16 @@ var _assemble_ready_ms: int = 0
 var _fire_cd: float = 0.0
 var _right_hand: bool = true
 var _locks: Array[Node3D] = []
-var _lock_timer: float = 0.0
-var _missile_cd: float = 0.0
 var _parry_until_ms: int = 0
-var _beam_left: float = 0.0
-var _beam_charge_left: float = 0.0
-var _beam_tick: float = 0.0
 var _beam_end: Vector3 = Vector3.INF
-var _beam_mesh: MeshInstance3D
-var _beam_core_mesh: MeshInstance3D
-var _unibeam_charge_mesh: MeshInstance3D
-var _beam_first_hit_frozen: bool = false
-var _repulsor_state: int = REPULSOR_READY
-var _repulsor_channel_left: float = 0.0
-var _repulsor_recharge_left: float = 0.0
-var _repulsor_tick: float = 0.0
-var _repulsor_hand_right: bool = true
-var _repulsor_first_tick: bool = false
-var _repulsor_beam_inner: MeshInstance3D
-var _repulsor_beam_outer: MeshInstance3D
-var _guard_left: float = 0.0
-var _guard_reflect_tick: float = 0.0
-var _thruster_dash_left: float = 0.0
-var _thruster_dash_dir: Vector3 = Vector3.FORWARD
-var _thruster_dash_speed: float = 80.0
-var _thruster_dash_trail_tick: float = 0.0
 var _slamming: bool = false
 var _superhero_landing: bool = false
 var _slam_age: float = 0.0
 var _slam_speed: float = 0.0
 var _slam_cd: float = 0.0
-var _repulsor_end: Vector3 = Vector3.ZERO
-var _repulsor_side: String = "palm_r"
-var _repulsor_until_ms: int = 0
 var _ult_cd: float = 0.0
 var _ult_was_ready: bool = false
 var _shove_cd: float = 0.0
-var _laser_tick: float = 0.0
 var _held: Node3D
 var _tether: MeshInstance3D
 var _wake_timer: float = 0.0
@@ -93,31 +54,6 @@ var _boss_tools: Array[String] = []
 func setup(hero: PetrelHero) -> void:
 	_hero = hero
 	_tint = hero.get_kit().emissive_color
-	_beam_mesh = Fx.mesh(Fx.tube(0.42, 1.0), Fx.glow(_tint, 5.2, 0.72))
-	_beam_mesh.top_level = true
-	_beam_mesh.visible = false
-	_beam_mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	add_child(_beam_mesh)
-	_beam_core_mesh = Fx.mesh(Fx.tube(0.20, 1.0), Fx.glow(Color(1.0, 0.96, 0.84), 9.0, 0.95))
-	_beam_core_mesh.top_level = true
-	_beam_core_mesh.visible = false
-	_beam_core_mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	add_child(_beam_core_mesh)
-	_unibeam_charge_mesh = Fx.mesh(Fx.ball(0.28), Fx.glow(Color(1.0, 0.92, 0.72), 8.5, 0.9))
-	_unibeam_charge_mesh.top_level = true
-	_unibeam_charge_mesh.visible = false
-	_unibeam_charge_mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	add_child(_unibeam_charge_mesh)
-	_repulsor_beam_outer = Fx.mesh(Fx.tube(0.14, 1.0), Fx.glow(Color(0.38, 0.84, 1.0), 4.5, 0.65))
-	_repulsor_beam_outer.top_level = true
-	_repulsor_beam_outer.visible = false
-	_repulsor_beam_outer.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	add_child(_repulsor_beam_outer)
-	_repulsor_beam_inner = Fx.mesh(Fx.tube(0.06, 1.0), Fx.glow(Color(1.0, 0.95, 0.82), 8.0, 0.92))
-	_repulsor_beam_inner.top_level = true
-	_repulsor_beam_inner.visible = false
-	_repulsor_beam_inner.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	add_child(_repulsor_beam_inner)
 	_tether = Fx.mesh(Fx.tube(0.05, 1.0), Fx.glow(Color(0.5, 1.0, 0.8), 4.0, 0.7))
 	_tether.top_level = true
 	_tether.visible = false
@@ -152,31 +88,36 @@ func is_sensing() -> bool:
 
 
 func is_channelling() -> bool:
-	return _beam_left > 0.0 or _beam_charge_left > 0.0
+	return false
 
 
-func get_repulsor_state() -> int:
-	return _repulsor_state
+## Drops whatever he is channelling.
+func cancel_channel() -> void:
+	pass
 
 
-func is_repulsor_channelling() -> bool:
-	return _repulsor_state == REPULSOR_CHANNEL
+## The jets ask before they open up.
+func can_boost() -> bool:
+	return true
 
 
-func is_repulsor_recharging() -> bool:
-	return _repulsor_state == REPULSOR_RECHARGE
+## True while he is a projectile himself: nothing throws him and no wall makes him tumble.
+## Metres the camera stands further off, or nearer, for what he is doing.
+func camera_length() -> float:
+	return 0.0
 
 
-func get_repulsor_recharge_left() -> float:
-	return maxf(0.0, _repulsor_recharge_left)
-
-
-func is_guarding() -> bool:
-	return _guard_left > 0.0
+func is_ramming() -> bool:
+	return false
 
 
 func is_dashing() -> bool:
-	return _thruster_dash_left > 0.0
+	return false
+
+
+## After the slide of a tick in which is_dashing() was true.
+func dash_moved() -> void:
+	pass
 
 
 ## End of the active beam, or Vector3.INF when the beam is off.
@@ -187,7 +128,6 @@ func get_beam_end() -> Vector3:
 ## Remote heroes get their beam from the motion snapshot.
 func show_remote_beam(end: Vector3) -> void:
 	_beam_end = end
-	_draw_beam()
 
 
 func get_locks() -> Array[Node3D]:
@@ -198,7 +138,6 @@ func get_locks() -> Array[Node3D]:
 
 func tick(delta: float, can_act: bool) -> void:
 	_fire_cd -= delta
-	_missile_cd -= delta
 	_slam_cd -= delta
 	_ult_cd = maxf(0.0, _ult_cd - delta)
 	_overdrive_left = maxf(0.0, _overdrive_left - delta)
@@ -224,12 +163,8 @@ func tick(delta: float, can_act: bool) -> void:
 	else:
 		_drop_locks()
 		_holster()
-		_beam_left = 0.0
-		_beam_charge_left = 0.0
-	_update_repulsor_channel(delta, can_act and not _hero.is_building() and not _slamming)
-	_update_guard(delta)
-	_update_dash(delta)
-	_update_beam(delta)
+		cancel_channel()
+	_tick_own(delta, can_act and not _hero.is_building() and not _slamming)
 	_update_held(delta)
 	_update_wake(delta)
 
@@ -257,17 +192,11 @@ func _attack2_just_pressed() -> bool:
 
 
 func get_ultimate_name() -> String:
-	return "UNIBEAM"
+	return ""
 
 
 func is_ultimate_ready() -> bool:
-	if is_channelling() or _ult_cd > 0.0:
-		return false
-	if _supercharged:
-		return true
-	if _hero.get_origin_tier() == GameTypes.OriginTier.OMEGA_SUIT:
-		return energy >= GritConfig.petrel_num("petrel_unibeam_omega_cost", 45.0)
-	return uses_simplified_contract() and energy >= GritConfig.petrel_num("petrel_unibeam_base_cost", 85.0)
+	return false
 
 
 func _poll_ultimate_ready() -> void:
@@ -291,12 +220,7 @@ func _update_reactor(delta: float) -> void:
 	if _hero.is_in_zone("ley_stream"):
 		regen *= 6.0
 	energy = clampf(energy + regen * delta, 0.0, energy_cap())
-	if suit_mode == GameTypes.SuitMode.SHIELDS and energy > 1.0:
-		if shield < SHIELD_MAX:
-			energy -= regen * 0.8 * delta
-		shield = minf(SHIELD_MAX, shield + _bonus("shield_regen", 0.0) * delta)
-	else:
-		shield = maxf(0.0, shield - 6.0 * delta)
+	_update_shield(delta, regen)
 	var cooling: float = 12.0
 	if state == GameTypes.MovementState.HOVER:
 		cooling = 8.0
@@ -312,6 +236,15 @@ func _update_reactor(delta: float) -> void:
 	heat = clampf(heat - cooling * delta, 0.0, 100.0)
 	if is_overdriven():
 		heat = 0.0
+
+
+func _update_shield(delta: float, regen: float) -> void:
+	if suit_mode == GameTypes.SuitMode.SHIELDS and energy > 1.0:
+		if shield < SHIELD_MAX:
+			energy -= regen * 0.8 * delta
+		shield = minf(SHIELD_MAX, shield + _bonus("shield_regen", 0.0) * delta)
+	else:
+		shield = maxf(0.0, shield - 6.0 * delta)
 
 
 ## Cooling multiplier the Last Stand grants (1.0 normally).
@@ -428,8 +361,7 @@ func _read_abilities(delta: float) -> void:
 func _read_ultimate(_delta: float) -> void:
 	if Input.is_action_just_pressed("ultimate_x"):
 		if is_channelling():
-			_beam_left = 0.0
-			_beam_charge_left = 0.0
+			cancel_channel()
 		else:
 			start_beam()
 
@@ -464,168 +396,32 @@ func _ready_for(key: String, seconds: float) -> bool:
 	return true
 
 
-# --- Petrel's LMB / RMB / Q / E -----------------------------------------------------------------
+# --- What every hero brings himself --------------------------------------------------------------
 
-func _use_weapon(delta: float) -> void:
-	if is_channelling():
-		return
-	# Primary (LMB): One heavy continuous palm Repulsor blast followed by recharge lockout.
-	if _attack1_pressed() and _repulsor_state == REPULSOR_READY:
-		fire_repulsor()
-	# Heavy / contextual (RMB): close crowd -> Gravity Well; mid/long range -> Micro-Missile Salvo.
-	if _attack2_just_pressed():
-		var close_crowd: int = Fx.near(get_tree(), &"enemies", _hero.global_position, 12.0).size()
-		if close_crowd >= 2 and float(cooldowns["alt"]) <= 0.0:
-			cast_gravity_well()
-		elif _missile_cd <= 0.0:
-			_fire_contextual_salvo()
-		elif float(cooldowns["alt"]) <= 0.0:
-			cast_gravity_well()
-	elif _attack2_pressed() and _missile_cd <= 0.0:
-		_acquire_locks(delta)
-	elif not _locks.is_empty():
-		fire_missiles()
-
-
-## Instant tracking missile salvo for Attack 2: locks nearby foes in front and launches right away,
-## or fires a tight dumbfire volley toward the crosshair if no foes are locked.
-func _fire_contextual_salvo() -> void:
-	var from: Vector3 = _hero.global_position
-	var aim: Vector3 = _hero.get_aim_direction()
-	var targets: Array[Node3D] = []
-	var cap: int = mini(_lock_cap(), 6)
-	for group: StringName in [&"enemies", &"boss", &"painted_lock_target"]:
-		for cand: Node3D in Fx.near(get_tree(), group, from, LOCK_RANGE_M):
-			if targets.size() >= cap:
-				break
-			if aim.dot((Fx.center(cand) - from).normalized()) > 0.65:
-				targets.append(cand)
-	if not targets.is_empty():
-		_locks = targets
-		fire_missiles()
-	else:
-		fire_dumb_missile()
-		_missile_cd = 0.65
+func _use_weapon(_delta: float) -> void:
+	pass
 
 
 ## Whatever a weapon left hanging in the air goes away: called on a swap, a stagger and in build mode.
 func _holster() -> void:
-	if _repulsor_state == REPULSOR_CHANNEL:
-		_end_repulsor_channel()
+	pass
 
 
-## Q — Repulsor Guard: defensive brace pose + energy shield arc that absorbs damage, reflects projectiles,
-## breaks harpoon tethers, and blasts nearby foes back (host-authoritative).
 func ability_q() -> void:
-	if float(cooldowns["q"]) > 0.0 or _guard_left > 0.0:
-		return
-	if not _spend(GritConfig.petrel_num("petrel_guard_energy_cost", 18.0)):
-		return
-	cooldowns["q"] = GritConfig.petrel_num("petrel_guard_cooldown_s", 5.5)
-	_guard_left = GritConfig.petrel_num("petrel_guard_duration_s", 1.15)
-	_guard_reflect_tick = 0.0
-	var absorb_add: float = GritConfig.petrel_num("petrel_guard_absorb", 85.0)
-	shield = minf(SHIELD_MAX + 40.0, shield + absorb_add)
-	var parry_s: float = GritConfig.petrel_num("petrel_guard_parry_window_s", 0.45)
-	_parry_until_ms = maxi(_parry_until_ms, Time.get_ticks_msec() + int(parry_s * 1000.0))
-	_hero.release_harpoon()
-	_hero.face_aim(_guard_left)
-	_hero.broadcast_anim("repulsor_guard", _guard_left, true)
-	_rpc_guard_fx.rpc(true)
-	VfxManager.sound("shield_parry", _hero.global_position)
-	_show("dome", _hero.global_position + Vector3.UP * 1.1, Vector3.ZERO, 2.2)
-	reflect_projectiles(PARRY_RADIUS_M)
-	for victim: Node3D in Fx.near(get_tree(), &"enemies", _hero.global_position, 32.0):
-		if victim.has_method("cut_tether"):
-			victim.call("cut_tether")
-	var push_r: float = GritConfig.petrel_num("petrel_guard_pushback_radius_m", 8.0)
-	var push_imp: float = GritConfig.petrel_num("petrel_guard_pushback_impulse", 30.0)
-	Fx.blast(get_tree(), _foes(), _hero.global_position, push_r, 28.0 * _bonus("weapon_mult", 1.0), push_imp, _hero.get_peer_id(), "repulsor_guard")
+	pass
 
 
-func _update_guard(delta: float) -> void:
-	if _guard_left <= 0.0:
-		return
-	_guard_left -= delta
-	_guard_reflect_tick -= delta
-	if _guard_reflect_tick <= 0.0:
-		_guard_reflect_tick = 0.12
-		reflect_projectiles(PARRY_RADIUS_M)
-	if _guard_left <= 0.0:
-		_guard_left = 0.0
-		_rpc_guard_fx.rpc(false)
-
-
-@rpc("any_peer", "call_local", "reliable")
-func _rpc_guard_fx(active: bool) -> void:
-	if _hero != null and _hero.get_animator() != null:
-		_hero.get_animator().set_guard_shield(active)
-
-
-## E — Thruster Dash: crisp directional burst in air or on ground with brief i-frames, thruster flare, and heat trail.
 func ability_e() -> void:
-	if float(cooldowns["e"]) > 0.0 or _thruster_dash_left > 0.0:
-		return
-	if not _spend(GritConfig.petrel_num("petrel_dash_energy_cost", 14.0)):
-		return
-	cooldowns["e"] = GritConfig.petrel_num("petrel_dash_cooldown_s", 3.2)
-	_hero.break_stall()
-	_hero.release_harpoon()
-	var dur: float = maxf(0.10, GritConfig.petrel_num("petrel_dash_duration_s", 0.24))
-	var dist: float = maxf(6.0, GritConfig.petrel_num("petrel_dash_distance_m", 20.0))
-	var stick: Vector2 = Input.get_vector("move_left", "move_right", "move_forward", "move_back") if _hero.is_local() else Vector2.ZERO
-	var yaw_basis: Basis = _hero.get_camera_rig().get_yaw_basis()
-	var wish: Vector3 = yaw_basis * Vector3(stick.x, 0.0, stick.y)
-	if wish.length_squared() < 0.04:
-		wish = _hero.get_aim_direction()
-		if not _hero.is_flying():
-			wish.y = 0.0
-	elif _hero.is_flying() and stick.y < -0.2:
-		wish = (_hero.get_aim_direction() * -stick.y + yaw_basis.x * stick.x)
-	if wish.length_squared() < 0.01:
-		wish = -yaw_basis.z
-	_thruster_dash_dir = wish.normalized()
-	_thruster_dash_speed = dist / dur
-	_thruster_dash_left = dur
-	_thruster_dash_trail_tick = 0.0
-	_hero.grant_iframes(dur + 0.14)
-	_hero.velocity = _thruster_dash_dir * _thruster_dash_speed
-	_hero.face_aim(dur + 0.12)
-	_hero.broadcast_anim("air_brake_flip", dur + 0.16, false)
-	_rpc_dash_fx.rpc(true, _hero.global_position, _thruster_dash_dir)
-	if _hero.is_local():
-		_hero.get_camera_rig().set_fov_kick(6.5)
-		_hero.get_camera_rig().kick(-_thruster_dash_dir, 0.35)
-		_hero.get_camera_rig().add_shake(0.22)
-	VfxManager.sound("air_brake", _hero.global_position)
+	pass
 
 
-func _update_dash(delta: float) -> void:
-	if _thruster_dash_left <= 0.0:
-		return
-	_thruster_dash_left -= delta
-	_thruster_dash_trail_tick -= delta
-	_hero.velocity = _thruster_dash_dir * _thruster_dash_speed
-	if _thruster_dash_trail_tick <= 0.0:
-		_thruster_dash_trail_tick = 0.055
-		var trail_pos: Vector3 = _hero.global_position + Vector3.UP * 0.9
-		_show("ring", trail_pos, Vector3.ZERO, 1.35)
-		_show("spark", trail_pos, -_thruster_dash_dir)
-	if _thruster_dash_left <= 0.0:
-		_thruster_dash_left = 0.0
-		_hero.velocity = _thruster_dash_dir * minf(_thruster_dash_speed * 0.35, 22.0)
-		_rpc_dash_fx.rpc(false, _hero.global_position, _thruster_dash_dir)
-		if _hero.is_local() and not is_channelling():
-			_hero.get_camera_rig().set_fov_kick(0.0)
+func start_beam() -> void:
+	pass
 
 
-@rpc("any_peer", "call_local", "unreliable")
-func _rpc_dash_fx(active: bool, at: Vector3, dir: Vector3) -> void:
-	if _hero != null and _hero.get_animator() != null:
-		_hero.get_animator().set_dash_thrusters(active)
-	if active:
-		VfxManager.spark(at + Vector3.UP * 0.9, -dir, Color(0.55, 0.88, 1.0), 12)
-		VfxManager.dust(at, 2.2)
+## Once per tick after the keys: what runs on by itself.
+func _tick_own(_delta: float, _can_act: bool) -> void:
+	pass
 
 
 func _foes() -> Array[StringName]:
@@ -823,234 +619,9 @@ func _rpc_show(kind: String, from: Vector3, to: Vector3, size: float) -> void:
 			Fx.pulse(parent, from, size, _tint, 0.35, true)
 
 
-# --- Repulsor ------------------------------------------------------------------------------------
-
-## While hovering, the palms track whatever is close to the crosshair.
-func _gimbal(aim: Vector3, reach: float) -> Vector3:
-	if _hero.get_movement_state() != GameTypes.MovementState.HOVER:
-		return aim
-	var foe: Node3D = aimed_foe(reach, 0.985)
-	if foe == null or not foe.is_in_group("enemies"):
-		return aim
-	return (Fx.center(foe) - _hero.get_camera_rig().get_camera().global_position).normalized()
-
-
-## The one place a shot gets its course: aim assist bends the line of sight, and the shot goes from the barrel to
-## whatever that line meets, so it arrives under the crosshair however far the camera hangs back.
-func crosshair_way(from: Vector3, reach: float) -> Vector3:
-	var sight: Vector3 = assist_aim(from, _gimbal(_hero.get_aim_direction(), reach), reach)
-	var course: Vector3 = _hero.get_aim_point(reach, sight) - from
-	return course.normalized() if course.dot(sight) > 0.5 else sight
-
-
 ## Where a point on the body is on the screen right now: between two physics ticks a fast hero is a metre further on.
 func _seen(at: Vector3) -> Vector3:
 	return _hero.get_global_transform_interpolated() * (_hero.global_transform.affine_inverse() * at)
-
-
-## Beams stay on the barrel in every drawn frame, not only in every physics tick.
-func _process(_delta: float) -> void:
-	if _hero == null or NetManager.is_dedicated():
-		return
-	if _repulsor_beam_outer != null and _repulsor_beam_outer.visible:
-		if Time.get_ticks_msec() > _repulsor_until_ms:
-			# The word that it ended got lost on the way.
-			_rpc_repulsor_fx(Vector3.ZERO, Vector3.ZERO, false, _repulsor_side == "palm_r")
-		else:
-			_draw_repulsor()
-	if _beam_end != Vector3.INF:
-		_draw_beam()
-
-
-## Heavy continuous palm repulsor blast: fires one sustained palm beam then locks out for heat recharge.
-func fire_repulsor() -> void:
-	if _repulsor_state != REPULSOR_READY:
-		return
-	if not _spend(GritConfig.petrel_num("petrel_repulsor_energy_cost", 16.0)):
-		return
-	_repulsor_state = REPULSOR_CHANNEL
-	_repulsor_channel_left = maxf(0.15, GritConfig.petrel_num("petrel_repulsor_channel_s", 0.72))
-	_repulsor_tick = 0.0
-	_repulsor_first_tick = true
-	_right_hand = not _right_hand
-	_repulsor_hand_right = _right_hand
-	add_heat(GritConfig.petrel_num("petrel_repulsor_heat", 6.5))
-	var animator: HeroRigAnimator = _hero.get_animator()
-	animator.kick(_repulsor_hand_right)
-	animator.set_aim_target(_hero.get_aim_direction(), _repulsor_channel_left + 0.15, 1 if _repulsor_hand_right else -1)
-	animator.set_repulsor_muzzle(1 if _repulsor_hand_right else -1, "fire")
-	_hero.broadcast_anim("repulsor_aim_r" if _repulsor_hand_right else "repulsor_dual_fire", _repulsor_channel_left + 0.15, true)
-	_hero.face_aim(_repulsor_channel_left + 0.25)
-	var palm: Vector3 = animator.get_socket("palm_r" if _repulsor_hand_right else "palm_l").global_position
-	VfxManager.sound("repulsor", palm)
-	AudioMixer.play_at_tuned("thump", palm, -5.0, 0.86)
-	if _hero.is_local():
-		_hero.get_camera_rig().kick(-_hero.get_aim_direction(), 0.28)
-		_hero.get_camera_rig().add_shake(0.18)
-	_repulsor_beam_tick()
-
-
-func _update_repulsor_channel(delta: float, can_continue: bool) -> void:
-	if _repulsor_state == REPULSOR_CHANNEL:
-		if not can_continue or is_channelling():
-			_end_repulsor_channel()
-			return
-		_repulsor_channel_left -= delta
-		_repulsor_tick += delta
-		_hero.face_aim(0.25)
-		var animator: HeroRigAnimator = _hero.get_animator()
-		animator.set_aim_target(_hero.get_aim_direction(), 0.2, 1 if _repulsor_hand_right else -1)
-		var palm: Vector3 = animator.get_socket("palm_r" if _repulsor_hand_right else "palm_l").global_position
-		var reach: float = GritConfig.petrel_num("petrel_repulsor_range_m", REPULSOR_RANGE_M)
-		var base_aim: Vector3 = assist_aim(palm, _gimbal(_hero.get_aim_direction(), reach), reach)
-		var hit: Dictionary = _hero.aim_ray(reach, base_aim)
-		var end: Vector3 = hit.get("position", _hero.get_aim_point(reach, base_aim))
-		_rpc_repulsor_fx.rpc(palm, end, true, _repulsor_hand_right)
-		var tick_s: float = maxf(0.05, GritConfig.petrel_num("petrel_repulsor_tick_s", 0.12))
-		if _repulsor_tick >= tick_s:
-			_repulsor_tick -= tick_s
-			_repulsor_beam_tick()
-		if _repulsor_channel_left <= 0.0:
-			_end_repulsor_channel()
-	elif _repulsor_state == REPULSOR_RECHARGE:
-		_repulsor_recharge_left -= delta
-		if _repulsor_recharge_left <= 0.0:
-			_repulsor_recharge_left = 0.0
-			_repulsor_state = REPULSOR_READY
-			_hero.get_animator().set_repulsor_muzzle(0, "ready")
-
-
-func _repulsor_beam_tick() -> void:
-	var animator: HeroRigAnimator = _hero.get_animator()
-	var palm: Vector3 = animator.get_socket("palm_r" if _repulsor_hand_right else "palm_l").global_position
-	var reach: float = GritConfig.petrel_num("petrel_repulsor_range_m", REPULSOR_RANGE_M)
-	var base_aim: Vector3 = assist_aim(palm, _gimbal(_hero.get_aim_direction(), reach), reach)
-	var channel_s: float = maxf(0.15, GritConfig.petrel_num("petrel_repulsor_channel_s", 0.72))
-	var tick_s: float = maxf(0.05, GritConfig.petrel_num("petrel_repulsor_tick_s", 0.12))
-	var total_dmg: float = GritConfig.petrel_num("petrel_repulsor_damage", 62.0) * _bonus("weapon_mult", 1.0)
-	var num_ticks: float = maxf(1.0, channel_s / tick_s)
-	var tick_dmg: float = total_dmg / num_ticks
-	var kb: float = GritConfig.petrel_num("petrel_repulsor_knockback", 32.0) * (0.75 if _repulsor_first_tick else 0.30)
-	_repulsor_first_tick = false
-	var rays: Array[Vector3] = fan(palm, base_aim)
-	for i: int in rays.size():
-		_repulse_tick(palm, rays[i], reach, tick_dmg, kb, i == 0)
-
-
-func _repulse_tick(palm: Vector3, aim: Vector3, reach: float, damage: float, knockback: float, primary: bool) -> void:
-	# The line of sight decides what is hit; the blow itself comes from the palm.
-	var hit: Dictionary = _hero.aim_ray(reach, aim)
-	var end: Vector3 = hit.get("position", _hero.get_aim_point(reach, aim))
-	aim = (end - palm).normalized()
-	if primary:
-		_rpc_repulsor_fx.rpc(palm, end, true, _repulsor_hand_right)
-	else:
-		_show("bolt", palm, end, 1.4)
-	VfxManager.spark(end, -aim, Color(1.0, 0.78, 0.38), 6)
-	var target: Node = hit.get("collider") as Node
-	if target == null or not target.has_method("apply_damage"):
-		return
-	var overkill: bool = target.has_method("get_hp") and float(target.call("get_hp")) <= damage
-	var payload: GameTypes.DamagePayload = PhysicsImpactBus.make_payload(_hero.get_peer_id(), damage, "repulsor", aim * knockback, end, hit.get("normal", Vector3.UP), false, overkill)
-	if target.has_method("on_repulsor_hit") and bool(target.call("on_repulsor_hit", payload.to_dict())):
-		return
-	PhysicsImpactBus.apply_impact(target, payload)
-
-
-func _end_repulsor_channel() -> void:
-	_repulsor_state = REPULSOR_RECHARGE
-	_repulsor_channel_left = 0.0
-	_repulsor_recharge_left = maxf(0.2, GritConfig.petrel_num("petrel_repulsor_recharge_s", 1.35))
-	var animator: HeroRigAnimator = _hero.get_animator()
-	var palm: Vector3 = animator.get_socket("palm_r" if _repulsor_hand_right else "palm_l").global_position
-	animator.set_repulsor_muzzle(1 if _repulsor_hand_right else -1, "cool")
-	_rpc_repulsor_fx.rpc(palm, palm, false, _repulsor_hand_right)
-	VfxManager.dust(palm, 0.95)
-	VfxManager.sound("air_brake", palm)
-
-
-@rpc("any_peer", "call_local", "unreliable")
-func _rpc_repulsor_fx(from: Vector3, to: Vector3, active: bool, right_hand: bool) -> void:
-	if _repulsor_beam_inner == null or _repulsor_beam_outer == null:
-		return
-	_repulsor_beam_inner.visible = active
-	_repulsor_beam_outer.visible = active
-	if _hero != null and _hero.get_animator() != null:
-		_hero.get_animator().set_repulsor_muzzle((1 if right_hand else -1) if active else 0, "fire" if active else "cool")
-	if active:
-		# The arm lies along the beam on every machine, also when the target is close and the camera looks past the palm.
-		_hero.get_animator().set_aim_target(to - from, 0.2, 1 if right_hand else -1)
-		_repulsor_end = to
-		_repulsor_until_ms = Time.get_ticks_msec() + 300
-		_repulsor_side = "palm_r" if right_hand else "palm_l"
-		_draw_repulsor()
-
-
-func _draw_repulsor() -> void:
-	var from: Vector3 = _seen(_hero.get_animator().get_socket(_repulsor_side).global_position)
-	var pulse: float = 1.0 + 0.14 * sin(Time.get_ticks_msec() * 0.06)
-	Fx.stretch(_repulsor_beam_outer, from, _repulsor_end, pulse)
-	Fx.stretch(_repulsor_beam_inner, from, _repulsor_end, pulse * 0.9)
-
-
-## A knot of gravity at the crosshair: drags foes in three times, then lets go with a bang.
-func cast_gravity_well() -> void:
-	if float(cooldowns["alt"]) > 0.0 or not _spend(22.0):
-		return
-	cooldowns["alt"] = _cfg("well_cooldown_s", 5.0)
-	add_heat(6.0)
-	_hero.face_aim(0.6)
-	var animator: HeroRigAnimator = _hero.get_animator()
-	animator.set_aim_target(_hero.get_aim_direction(), 0.45, 0)
-	_hero.broadcast_anim("well_cast", 0.4, true)
-	var at: Vector3 = _hero.get_aim_point(45.0)
-	var reach: float = _cfg("well_radius_m", 10.0) * (1.5 if _augments.has(GameTypes.AugmentType.REPULSOR_GRAVITY_WELL) else 1.0)
-	_show("bolt", animator.get_socket("palm_r").global_position, at, 2.0)
-	for beat: int in 3:
-		get_tree().create_timer(0.1 + beat * 0.35).timeout.connect(_gravity_well.bind(at, reach))
-	get_tree().create_timer(1.25).timeout.connect(func() -> void:
-		if is_inside_tree():
-			_show("dome", at, Vector3.ZERO, 5.0)
-			Fx.blast(get_tree(), _foes(), at, 6.0, 70.0, 22.0, _hero.get_peer_id(), "gravity_well"))
-
-
-## Thin cutting beam. Three times as hard on titan plates and seals.
-func cut_with_laser(delta: float) -> void:
-	_laser_tick -= delta
-	if _laser_tick > 0.0 or not _spend(1.4):
-		return
-	_laser_tick = LASER_TICK_S
-	add_heat(1.5)
-	_hero.face_aim(0.3)
-	_hero.get_animator().set_aim_target(_hero.get_aim_direction(), 0.25, 1)
-	_hero.broadcast_anim("repulsor_aim_r", 0.2, true)
-	var palm: Vector3 = _hero.get_animator().get_socket("palm_r").global_position
-	for aim: Vector3 in fan(palm, _gimbal(_hero.get_aim_direction(), LASER_RANGE_M)):
-		var hit: Dictionary = _hero.aim_ray(LASER_RANGE_M, aim)
-		var end: Vector3 = hit.get("position", _hero.get_aim_point(LASER_RANGE_M, aim))
-		_show("laser", palm, end)
-		var target: Node = hit.get("collider") as Node
-		if target != null and target.has_method("apply_damage"):
-			var on_plate: bool = target.has_method("has_plate_at") and bool(target.call("has_plate_at", end))
-			PhysicsImpactBus.impact(target, _hero.get_peer_id(), _cfg("laser_dps", 150.0) * LASER_TICK_S * _bonus("weapon_mult", 1.0) * (3.0 if on_plate else 1.0), "arc_laser", aim * 1.5, end)
-
-
-## Shotgun of air: everything in a short cone leaves.
-func cone_punt() -> void:
-	if float(cooldowns["alt"]) > 0.0 or not _spend(16.0):
-		return
-	cooldowns["alt"] = _cfg("punt_cooldown_s", 2.2)
-	add_heat(7.0)
-	_hero.face_aim(0.6)
-	_hero.get_animator().set_aim_target(_hero.get_aim_direction(), 0.4, 0)
-	_hero.broadcast_anim("punt_blast", 0.35, true)
-	_hero.get_camera_rig().add_shake(0.35)
-	var aim: Vector3 = _hero.get_aim_direction()
-	_show("dome", _chest() + aim * 3.0, Vector3.ZERO, 3.0)
-	VfxManager.sound("slam", _hero.global_position)
-	if not _hero.is_on_floor():
-		_hero.velocity -= aim * 9.0
-	punch_cone(_cfg("punt_range_m", 10.0), 0.6, _cfg("punt_damage", 65.0), _cfg("punt_impulse", 44.0), "concussive_punt")
 
 
 ## Hits every foe in a cone in front of the hero. Returns how many.
@@ -1067,99 +638,10 @@ func punch_cone(reach: float, tight: float, damage: float, impulse: float, tag: 
 	return hits
 
 
-# --- Micro-missiles ------------------------------------------------------------------------------
-
-func _lock_cap() -> int:
-	return int(_cfg("micro_missile_twin_locks", 12.0)) if _augments.has(GameTypes.AugmentType.TWIN_LINKED_MISSILES) else int(_cfg("micro_missile_base_locks", 6.0))
-
-
-func _acquire_locks(delta: float) -> void:
-	if _hero.get_origin_tier() < GameTypes.OriginTier.MK2_AERIAL or _missile_cd > 0.0:
-		return
-	var before: int = _locks.size()
-	_locks = _locks.filter(func(t: Variant) -> bool: return is_instance_valid(t) and (t as Node3D).is_inside_tree())
-	var builder: BuildManager = get_tree().get_first_node_in_group("build_manager") as BuildManager
-	_lock_timer += delta * (builder.get_pylon_lock_speed_mult() if builder != null else 1.0)
-	if _lock_timer >= LOCK_INTERVAL_S and _locks.size() < _lock_cap():
-		_lock_timer = 0.0
-		var next: Node3D = _best_lock()
-		if next != null:
-			_locks.append(next)
-	if _locks.size() != before:
-		GameEvents.hero_missile_locks_updated.emit(_locks)
-
-
-## Prefers unlocked targets near the crosshair; the boss can soak up several locks.
-func _best_lock() -> Node3D:
-	var from: Vector3 = _hero.global_position
-	var aim: Vector3 = _hero.get_aim_direction()
-	var reach: float = LOCK_RANGE_M
-	var director: Node = get_tree().get_first_node_in_group("run_director")
-	if director != null:
-		reach *= float(director.call("get_lock_range_mult"))
-	var best: Node3D = null
-	var best_score: float = 0.88
-	for group: StringName in [&"enemies", &"boss", &"painted_lock_target"]:
-		for candidate: Node3D in Fx.near(get_tree(), group, from, reach):
-			var score: float = aim.dot((Fx.center(candidate) - from).normalized())
-			if _locks.has(candidate):
-				score -= 0.08 if group != &"enemies" else 1.0
-			if score > best_score:
-				best = candidate
-				best_score = score
-	return best
-
-
-## Straight-flying rocket, no lock needed.
-func fire_dumb_missile() -> void:
-	if not _spend(4.0):
-		return
-	_fire_cd = _cfg("dumbfire_interval_s", 0.26)
-	add_heat(2.4)
-	_right_hand = not _right_hand
-	_hero.face_aim(0.6)
-	_hero.broadcast_anim("repulsor_aim_r", 0.24, true)
-	var from: Vector3 = _hero.get_animator().get_socket("shoulder_r" if _right_hand else "shoulder_l").global_position
-	var way: Vector3 = crosshair_way(from, 120.0)
-	var missile: HeroMissile = HeroMissile.new()
-	missile.setup(null, way * (HeroMissile.SPEED * 1.25 + maxf(0.0, _hero.velocity.dot(way))), _cfg("micro_missile_damage", 42.0) * _bonus("weapon_mult", 1.0), _hero.get_peer_id())
-	_hero.get_parent().add_child(missile)
-	missile.global_position = from
-	VfxManager.sound("missile", from)
-
-
 func _drop_locks() -> void:
 	if not _locks.is_empty():
 		_locks = []
 		GameEvents.hero_missile_locks_updated.emit(_locks)
-
-
-func fire_missiles() -> void:
-	if not _spend(_locks.size() * 2.5):
-		_drop_locks()
-		return
-	_missile_cd = MISSILE_COOLDOWN_S
-	add_heat(_locks.size() * 1.2)
-	_hero.broadcast_anim("repulsor_dual_fire", 0.35, true)
-	var animator: HeroRigAnimator = _hero.get_animator()
-	var damage: float = _cfg("micro_missile_damage", 42.0) * _bonus("weapon_mult", 1.0)
-	for i: int in _locks.size():
-		if not is_instance_valid(_locks[i]):
-			continue
-		var left: bool = i % 2 == 0
-		var missile: HeroMissile = HeroMissile.new()
-		var side: Vector3 = _hero.get_camera_rig().get_yaw_basis().x * (-1.0 if left else 1.0)
-		# A missile slower than the suit would climb away behind it: it takes his speed along and, the faster he goes,
-		# the less it pops up before it turns in.
-		var ahead: Vector3 = _hero.get_aim_direction()
-		var carried: float = maxf(0.0, _hero.velocity.dot(ahead))
-		var rush: float = smoothstep(15.0, 55.0, carried)
-		var start: Vector3 = (side * (5.0 + i) + Vector3.UP * (13.0 + i)) * (1.0 - 0.75 * rush) + ahead * 30.0 * rush
-		missile.setup(_locks[i], start + _hero.velocity * lerpf(0.5, 1.0, rush), damage, _hero.get_peer_id(), carried)
-		_hero.get_parent().add_child(missile)
-		missile.global_position = animator.get_socket("shoulder_l" if left else "shoulder_r").global_position
-	VfxManager.sound("missile", _hero.global_position)
-	_drop_locks()
 
 
 # --- Shield --------------------------------------------------------------------------------------
@@ -1199,153 +681,8 @@ func absorb(amount: float) -> float:
 	return amount - soaked
 
 
-# --- Unibeam (internal id: keel_beam / keelbeam_brace) -------------------------------------------
-
-func start_beam() -> void:
-	if is_channelling() or _ult_cd > 0.0:
-		return
-	var omega_cost: float = GritConfig.petrel_num("petrel_unibeam_omega_cost", 45.0)
-	var base_cost: float = GritConfig.petrel_num("petrel_unibeam_base_cost", 85.0)
-	var is_omega: bool = _hero.get_origin_tier() == GameTypes.OriginTier.OMEGA_SUIT
-	var unlocked: bool = is_omega or _supercharged or (uses_simplified_contract() and energy >= base_cost)
-	if not unlocked:
-		return
-	var cost: float = omega_cost if (is_omega or _supercharged) else base_cost
-	if not _supercharged and not _spend(cost):
-		return
-	_supercharged = false
-	_ult_cd = GritConfig.petrel_num("petrel_unibeam_cooldown_s", 10.0)
-	_beam_charge_left = maxf(0.0, GritConfig.petrel_num("petrel_unibeam_charge_s", 0.30))
-	_beam_left = maxf(0.5, GritConfig.petrel_num("petrel_unibeam_duration_s", 3.4))
-	_beam_tick = 0.0
-	_beam_first_hit_frozen = false
-	_hero.face_aim(_beam_charge_left + 0.35)
-	_hero.broadcast_anim("keelbeam_brace", _beam_charge_left + 0.35, true)
-	VfxManager.sound("unibeam", _chest())
-	AudioMixer.play_at_tuned("thump", _chest(), -2.0, 0.72)
-	if _beam_charge_left <= 0.0:
-		_on_unibeam_ignite()
-
-
-func _on_unibeam_ignite() -> void:
-	Fx.spike(get_tree(), "unibeam")
-	if _hero.is_local():
-		_hero.get_camera_rig().set_fov_kick(GritConfig.petrel_num("petrel_unibeam_fov_kick", 7.5))
-		_hero.get_camera_rig().kick(-_hero.get_aim_direction(), 0.55)
-		_hero.get_camera_rig().add_shake(0.38)
-	_show("ring", _chest(), Vector3.ZERO, 2.4)
-	_show("spark", _chest(), _hero.get_aim_direction())
-
-
-func _update_beam(delta: float) -> void:
-	if _beam_charge_left > 0.0:
-		_beam_charge_left -= delta
-		_hero.face_aim(0.3)
-		_hero.get_animator().set_aim_target(_hero.get_aim_direction(), 0.25, 0)
-		_hero.broadcast_anim("keelbeam_brace", 0.25, true)
-		if _unibeam_charge_mesh != null:
-			_unibeam_charge_mesh.visible = true
-			_unibeam_charge_mesh.global_position = _chest()
-			var pulse: float = 0.8 + 0.65 * (1.0 - clampf(_beam_charge_left / maxf(0.05, GritConfig.petrel_num("petrel_unibeam_charge_s", 0.30)), 0.0, 1.0))
-			_unibeam_charge_mesh.scale = Vector3.ONE * pulse
-		if _hero.is_local():
-			_hero.get_camera_rig().add_shake(0.09)
-			_hero.get_camera_rig().set_fov_kick(-3.0)
-		if _beam_charge_left <= 0.0:
-			_beam_charge_left = 0.0
-			if _unibeam_charge_mesh != null:
-				_unibeam_charge_mesh.visible = false
-			_on_unibeam_ignite()
-		return
-	if _unibeam_charge_mesh != null and _unibeam_charge_mesh.visible:
-		_unibeam_charge_mesh.visible = false
-	if _beam_left <= 0.0:
-		if _beam_end != Vector3.INF:
-			_beam_end = Vector3.INF
-			_draw_beam()
-			_show("steam", _chest(), Vector3.ZERO, 2.2)
-			if _hero.is_local() and not is_dashing():
-				_hero.get_camera_rig().set_fov_kick(0.0)
-		return
-	_beam_left -= delta
-	_hero.face_aim(0.3)
-	_hero.get_animator().set_aim_target(_hero.get_aim_direction(), 0.25, 0)
-	_hero.broadcast_anim("keelbeam_brace", 0.2, true)
-	add_heat(9.0 * delta)
-	var reach: float = GritConfig.petrel_num("petrel_unibeam_range_m", BEAM_RANGE_M)
-	var hit: Dictionary = _hero.aim_ray(reach)
-	_beam_end = hit.get("position", _hero.get_aim_point(reach))
-	_draw_beam()
-	if _hero.is_local():
-		_hero.get_camera_rig().set_fov_kick(GritConfig.petrel_num("petrel_unibeam_fov_kick", 7.5))
-		_hero.get_camera_rig().add_shake(0.11)
-	var director: Node = get_tree().get_first_node_in_group("run_director")
-	if director != null:
-		director.call("drain_stability", _cfg("unibeam_stability_drain", 4.5) * delta)
-	_beam_tick += delta
-	if _beam_tick < BEAM_TICK_S:
-		return
-	_beam_tick -= BEAM_TICK_S
-	var origin: Vector3 = _chest()
-	var dps: float = GritConfig.petrel_num("petrel_unibeam_dps", 380.0)
-	var damage: float = dps * BEAM_TICK_S * _bonus("weapon_mult", 1.0) * (1.25 if _assemble_left > 0.0 else 1.0)
-	VfxManager.spark(_beam_end, -_hero.get_aim_direction(), Color(1.0, 0.85, 0.45), 8)
-	var direct: Node = hit.get("collider") as Node
-	if direct != null and direct.has_method("apply_damage"):
-		_beam_hit(direct, damage, _beam_end)
-	var rays: Array[Vector3] = fan(origin, _hero.get_aim_direction())
-	for i: int in range(1, rays.size()):
-		var side: Dictionary = _ray(origin, rays[i], reach)
-		var side_end: Vector3 = side.get("position", origin + rays[i] * reach)
-		_show("bolt", origin, side_end, 6.0)
-		_beam_line(origin, side_end, damage, null, reach)
-	_beam_line(origin, _beam_end, damage, direct, reach)
-
-
-func _beam_line(from: Vector3, to: Vector3, damage: float, skip: Node, reach: float) -> void:
-	var width: float = 1.45 * _beam_width()
-	for group: StringName in [&"enemies", &"boss"]:
-		for victim: Node3D in Fx.near(get_tree(), group, _hero.global_position, reach):
-			var at: Vector3 = Fx.center(victim)
-			if victim != skip and Geometry3D.get_closest_point_to_segment(at, from, to).distance_to(at) < width + float(victim.get_meta("reach", 0.0)) * 0.65:
-				_beam_hit(victim, damage, at)
-
-
-func _beam_hit(target: Node, damage: float, at: Vector3) -> void:
-	var shred_pct: float = GritConfig.petrel_num("petrel_unibeam_armor_shred", 0.28)
-	var shred_dur: float = GritConfig.petrel_num("petrel_unibeam_shred_duration_s", 8.0)
-	if target.has_method("apply_armor_shred"):
-		target.call("apply_armor_shred", shred_pct, shred_dur)
-	elif "boss" in target and target.get("boss") != null and (target.get("boss") as Node).has_method("apply_armor_shred"):
-		(target.get("boss") as Node).call("apply_armor_shred", shred_pct, shred_dur)
-	var kb: float = GritConfig.petrel_num("petrel_unibeam_knockback", 18.0)
-	PhysicsImpactBus.impact(target, _hero.get_peer_id(), damage, "keel_beam", _hero.get_aim_direction() * kb, at)
-	if _hero.is_local() and not _beam_first_hit_frozen:
-		_beam_first_hit_frozen = true
-		HitFeel.freeze(target, 0.05)
-		HitFeel.freeze(_hero.get_animator(), 0.05)
-
-
-func _beam_width() -> float:
-	var base: float = GritConfig.petrel_num("petrel_unibeam_width_mult", 2.0)
-	return base * (_cfg("assemble_beam_width_mult", 1.5) if _assemble_left > 0.0 else 1.0)
-
-
 func _chest() -> Vector3:
 	return _hero.get_animator().get_socket("chest_core").global_position
-
-
-func _draw_beam() -> void:
-	var active: bool = _beam_end != Vector3.INF
-	_beam_mesh.visible = active
-	if _beam_core_mesh != null:
-		_beam_core_mesh.visible = active
-	if active:
-		var w: float = _beam_width() * (1.0 + 0.14 * sin(Time.get_ticks_msec() * 0.06))
-		var from: Vector3 = _seen(_chest())
-		Fx.stretch(_beam_mesh, from, _beam_end, w)
-		if _beam_core_mesh != null:
-			Fx.stretch(_beam_core_mesh, from, _beam_end, w * 0.85)
 
 
 # --- Ground slam & Superhero Landing -------------------------------------------------------------
@@ -1482,8 +819,7 @@ func _shockwave(radius: float, damage: float, push: float) -> void:
 	for zone: Node3D in Fx.near(get_tree(), &"pickups", at, radius):
 		if zone.get_meta("zone_kind", "") == "magma_vent":
 			zone.call("erupt")
-	if _augments.has(GameTypes.AugmentType.REPULSOR_GRAVITY_WELL):
-		get_tree().create_timer(0.45).timeout.connect(_gravity_well.bind(at, radius + 8.0))
+	_after_shockwave(at, radius)
 
 
 @rpc("any_peer", "call_local", "unreliable")
@@ -1491,6 +827,11 @@ func _rpc_slam_fx(at: Vector3, radius: float) -> void:
 	_recent_slams.append({"peer": _hero.get_peer_id(), "at": at, "ms": Time.get_ticks_msec()})
 	Fx.pulse(_hero.get_parent(), at + Vector3.UP * 0.3, radius, _tint, 0.45)
 	VfxManager.sound("slam", at)
+
+
+func _after_shockwave(at: Vector3, radius: float) -> void:
+	if _augments.has(GameTypes.AugmentType.REPULSOR_GRAVITY_WELL):
+		get_tree().create_timer(0.45).timeout.connect(_gravity_well.bind(at, radius + 8.0))
 
 
 func _gravity_well(at: Vector3, radius: float) -> void:

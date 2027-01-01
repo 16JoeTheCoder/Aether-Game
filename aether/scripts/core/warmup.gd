@@ -9,6 +9,7 @@ static var _kept: Array[Resource] = []
 var _frames: int = 0
 ## The wake of Tempest's hammer. A trail is only drawn while it moves.
 var _ribbon: Trail3D
+var _petrel: PetrelFx
 
 
 static func release() -> void:
@@ -18,6 +19,7 @@ static func release() -> void:
 func _ready() -> void:
 	name = "Warmup"
 	if not _kept.is_empty():
+		set_process(false)
 		queue_free()
 		return
 	var species: Array[String] = []
@@ -88,13 +90,19 @@ func _ready() -> void:
 		var bmesh: MeshInstance3D = Fx.mesh(Fx.tube(0.2, 1.0), bmat)
 		bmesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(bmesh)
-	# Pre-warm Petrel layered Unibeam / Repulsor Guard / thruster cone materials to keep combat frame times < 80 ms.
-	var unibeam_warm: MeshInstance3D = Fx.mesh(Fx.tube(0.26, 1.0), Fx.glow(Color(1.0, 0.96, 0.84), 8.0, 0.92))
-	unibeam_warm.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	add_child(unibeam_warm)
-	var guard_warm: MeshInstance3D = Fx.mesh(Fx.ring(0.76, 0.045), Fx.glow(Color(0.36, 0.82, 1.0), 4.0, 0.82))
-	guard_warm.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	add_child(guard_warm)
+	# Petrel: his sounds, the ring and the hatches, a missile, and every light he can make.
+	for cue: String in PetrelFx.CUES:
+		for path: String in AssetResolver.get_paths_for_role("audio.petrel_" + cue):
+			if ResourceLoader.exists(path):
+				_kept.append(load(path))
+	for part: String in ["unibooster", "hatch"]:
+		_place("res://assets/models/petrel/petrel_%s_lod0.glb" % part)
+	_petrel = PetrelFx.new()
+	add_child(_petrel)
+	var shell: PetrelMissile = PetrelMissile.new()
+	shell.process_mode = Node.PROCESS_MODE_DISABLED
+	add_child(shell)
+	shell.remove_from_group("hero_projectiles")
 	if ResourceLoader.exists("res://scripts/ui/icon_kit.gd"):
 		var ik: Script = load("res://scripts/ui/icon_kit.gd") as Script
 		if ik != null:
@@ -140,6 +148,7 @@ func _process(_delta: float) -> void:
 		VfxManager.explosion(global_position, 2.0)
 		VfxManager.warm(global_position)
 		StormFx.warm(self)
+		_petrel.show_all(global_position)
 		VfxManager.spark(global_position, Vector3.UP, Color.WHITE, 4)
 		for surface: String in HitFeel.SURFACE_COLORS:
 			VfxManager.debris(global_position, Vector3.UP, surface, 4, 8)

@@ -208,6 +208,7 @@
     "floor_max_angle_deg": 48,
     "step_up_height_m": 0.45,
     "max_roll_bank_deg": 40,
+    "others_flight_speed_mult": 0.94,
     "flight_rules": {
       "guided_fall_speed": 10.0,
       "guided_gravity": 0.45,
@@ -1005,7 +1006,7 @@
       "shot": {"stop_ms": 0, "kick": 0.0, "sparks": 7, "chips": 3, "thump_db": -60}
     },
     "tags": {
-      "storm_hammer": "medium", "storm_maul": "heavy", "hammer_recall": "medium", "stormcall": "light", "storm_edge": "shot", "odinforce": "none", "superhero_slam": "heavy", "thunderclap": "heavy", "body_check": "medium",
+      "storm_hammer": "medium", "storm_maul": "heavy", "hammer_recall": "medium", "stormcall": "light", "storm_edge": "shot", "odinforce": "none", "repulsor_nova": "heavy", "unibooster": "heavy", "unibooster_blast": "heavy", "superhero_slam": "heavy", "thunderclap": "heavy", "body_check": "medium",
       "ground_breaker": "heavy", "storm_crescent": "medium", "meteor_anvil": "heavy", "storm_boulder": "heavy", "aerial_execution": "heavy",
       "zip_kick": "medium", "web_blitz": "light", "loom_flurry": "light", "impact_web": "light", "web_ball": "shot", "kinetic_domino": "medium",
       "hex_staff_burst": "medium", "hex_card": "shot", "ring_saw": "light", "ring_twin": "light", "ring_volley": "shot", "rootquake": "heavy",

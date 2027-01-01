@@ -4,6 +4,9 @@ extends CharacterBody3D
 ## Playable hero: movement states, health, launches and network snapshots. Weapons live in HeroCombat,
 ## looks in HeroRigAnimator, death rules in MortalRespawn.
 
+## The local hero lost health. `way` points towards where it came from.
+signal hurt_from(way: Vector3, amount: float)
+
 const GRAVITY: float = 24.0
 const MODEL_YAW_TO_AIM: float = PI
 const RAGDOLL_THRESHOLD: float = 24.0
@@ -89,11 +92,11 @@ func _kit_path() -> String:
 
 
 func _make_animator() -> HeroRigAnimator:
-	return HeroRigAnimator.new()
+	return PetrelAnimator.new()
 
 
 func _make_combat() -> HeroCombat:
-	return HeroCombat.new()
+	return PetrelCombat.new()
 
 
 func _suit_hp() -> float:
@@ -467,8 +470,10 @@ func _physics_process(delta: float) -> void:
 	_update_debug_hitbox()
 	_animator.set_hit_phase(_hit_phase, _hit_dir)
 	_animator.set_guided_fall(_guided)
+	_animator.set_look(get_aim_direction())
 	_animator.update_pose(_state, velocity, _facing, is_on_floor(), deg_to_rad(_kit.max_roll_bank_deg), delta)
-	_camera.extra_length = 13.0 if is_piloting() else 0.0
+	_camera.chase = 1.2 if is_petrel() else 0.0
+	_camera.extra_length = 13.0 if is_piloting() else _combat.camera_length()
 	_camera.follow(_state, _animator.get_bank(), delta, _ride.get_plane_velocity() if is_piloting() else velocity)
 	if _frame % 3 == 0:
 		GameEvents.hero_telemetry_updated.emit(_peer_id, _hp, _max_hp, _combat.energy, _combat.heat, velocity.length(), maxf(0.0, global_position.y - ground_point(global_position).y), _combat.suit_mode, _state)
@@ -575,9 +580,9 @@ func _update_state(delta: float, can_act: bool) -> void:
 		set_state(GameTypes.MovementState.ICING_STALL, GameConfig.num("hero_iron_man.reactor.icing_stall_duration_s", 2.4))
 		_combat.cancel_slam()
 		return
-	if is_flying() and is_on_floor() and velocity.y <= 0.1 and not (can_act and Input.is_action_pressed("jump_ascend")):
+	if is_flying() and is_on_floor() and velocity.y <= 0.1 and not _combat.is_ramming() and not (can_act and Input.is_action_pressed("jump_ascend")):
 		set_state(GameTypes.MovementState.GROUNDED)
-	if not can_act:
+	if not can_act or _combat.is_ramming():
 		return
 	_handle_jump(delta)
 	if is_petrel():
@@ -591,7 +596,7 @@ func _update_state(delta: float, can_act: bool) -> void:
 
 ## Boost held in the air opens the jets. Heroes without jets override this.
 func _update_throttle() -> void:
-	var wants_boost: bool = Input.is_action_pressed("jet_boost") and not _combat.is_channelling()
+	var wants_boost: bool = Input.is_action_pressed("jet_boost") and not _combat.is_channelling() and _combat.can_boost()
 	if wants_boost and _state != GameTypes.MovementState.FLIGHT_BOOST:
 		set_state(GameTypes.MovementState.FLIGHT_BOOST)
 	elif not wants_boost and _state == GameTypes.MovementState.FLIGHT_BOOST:
@@ -661,6 +666,26 @@ func _escape_stall() -> void:
 	elif Input.is_action_just_pressed("jump_ascend") and GameConfig.num("hero_iron_man.reactor.icing_stall_duration_s", 2.4) - _state_left >= _rule("stall_restart_s", 0.4):
 		_clear_stall(GameTypes.MovementState.GROUNDED)
 		_begin_guided_fall()
+
+
+## The Unibooster takes over: out of any fall, roll or landing and into the air.
+func begin_ram() -> void:
+	_sky_drop = false
+	_roll_left = 0.0
+	set_state(GameTypes.MovementState.FLIGHT_CRUISE)
+
+
+## The ring is shut: from here on it is the fastest flight there is.
+func run_ram() -> void:
+	set_state(GameTypes.MovementState.FLIGHT_BOOST)
+
+
+func end_ram() -> void:
+	set_state(GameTypes.MovementState.FLIGHT_CRUISE)
+
+
+func set_facing(yaw: float) -> void:
+	_facing = yaw
 
 
 func _glide(wish: Vector3, delta: float) -> void:
@@ -792,6 +817,8 @@ func _speed(base: float) -> float:
 	var mult: float = _combat.get_speed_mult()
 	if is_flying():
 		mult *= TIER_SPEED[get_origin_tier()]
+		if not is_petrel():
+			mult *= GameConfig.num("hero_iron_man.others_flight_speed_mult", 0.94)
 	if is_in_zone("ley_stream"):
 		mult *= GameConfig.num("world.hazards.ley_stream_speed_bonus", 1.65)
 	return base * mult
@@ -803,6 +830,7 @@ func _move(delta: float, can_act: bool) -> void:
 		return
 	if _combat.is_dashing():
 		move_and_slide()
+		_combat.dash_moved()
 		_enforce_ground_floor()
 		return
 	var stick: Vector2 = Input.get_vector("move_left", "move_right", "move_forward", "move_back") if can_act else Vector2.ZERO
@@ -1230,7 +1258,7 @@ func let_go() -> void:
 # --- Forces & Superhero Hits (Pass 4) ------------------------------------------------------------
 
 func apply_external_impulse(v: Vector3, tag: String = "") -> void:
-	if not is_local() or is_eliminated():
+	if not is_local() or is_eliminated() or _combat.is_ramming():
 		return
 	var hit_tag: String = _resolve_hit_tag(tag, v)
 	if hit_tag == "launch" and _state != GameTypes.MovementState.DOWNED and not _mortal:
@@ -1488,6 +1516,9 @@ func apply_damage(payload: Dictionary) -> void:
 		return
 	_last_hit_ms = Time.get_ticks_msec()
 	_hp -= amount
+	# Towards whoever did it: against the push, or else where the blow landed.
+	var struck_at: Vector3 = payload.get("hit_position", Vector3.ZERO)
+	hurt_from.emit(-(payload.get("impulse", Vector3.ZERO) as Vector3) if (payload.get("impulse", Vector3.ZERO) as Vector3).length() > 0.5 else struck_at - global_position, amount)
 	if hit_tag != "launch" and _animator != null:
 		_animator.play_hit_reaction()
 	_camera.add_shake(clampf(amount / 90.0, 0.08, 0.6))
@@ -1715,4 +1746,7 @@ func _follow_snapshot(delta: float) -> void:
 			_animator.set_hit_phase(_hit_phase, _hit_dir)
 		_guided = (int(_remote[7]) & 4) != 0
 		_animator.set_guided_fall(_guided)
+		var look_y: float = float((int(_remote[7]) >> 8) & 255) / 127.0 - 1.0
+		var flat: float = sqrt(maxf(0.0, 1.0 - look_y * look_y))
+		_animator.set_look(Vector3(sin(_facing) * flat, look_y, cos(_facing) * flat))
 	_animator.update_pose(_state, velocity, _facing, on_floor_sync, deg_to_rad(_kit.max_roll_bank_deg), delta)

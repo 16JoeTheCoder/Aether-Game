@@ -18,32 +18,32 @@
       "abilities": [
         {
           "key": "LMB",
-          "name": "Repulsor Blast",
-          "desc": "Heavy continuous palm blast with heat recharge",
+          "name": "Repulsor Pulses",
+          "desc": "Crisp pulses from alternating palms; hold to keep firing",
           "icon": "petrel_repulsor"
         },
         {
           "key": "RMB",
-          "name": "Micro-Missiles",
-          "desc": "Homing salvo or close-range Gravity Well",
+          "name": "Shoulder Salvo",
+          "desc": "Tap for four homing missiles, hold to lock up to six",
           "icon": "petrel_missiles"
         },
         {
           "key": "Q",
-          "name": "Repulsor Guard",
-          "desc": "Brace shield that absorbs damage, deflects fire, and shoves foes",
-          "icon": "ui_shield"
+          "name": "Repulsor Nova",
+          "desc": "A short charge, then a shockwave that throws foes and fire back",
+          "icon": "petrel_nova"
         },
         {
           "key": "E",
-          "name": "Thruster Dash",
-          "desc": "Directional burst dash in air or on ground with heat trail",
-          "icon": "stat_mobility"
+          "name": "Unibooster",
+          "desc": "Super flight that burns energy: shoot at top speed, pierce titans",
+          "icon": "petrel_unibooster"
         },
         {
           "key": "X",
           "name": "Unibeam",
-          "desc": "Charged chest-core beam that pierces foes and shreds armor",
+          "desc": "Chest beam that holds on to the strongest foe and shreds armor",
           "icon": "petrel_keel_beam"
         }
       ]

@@ -79,6 +79,9 @@ static func return_to_home(tree: SceneTree) -> void:
 func _exit_tree() -> void:
 	CreatureAnims.release()
 	HeroMotion.release()
+	PetrelPoses.release()
+	PetrelAnimator.release()
+	PetrelMissile.release()
 	SurfaceKit.release()
 	ArtStyle.release()
 	Warmup.release()

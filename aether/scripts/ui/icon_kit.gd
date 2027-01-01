@@ -11,12 +11,14 @@ const PARCHMENT: Color = Color(0.93, 0.9, 0.82, 1.0)
 const TEAL: Color = Color(0.45, 0.93, 0.86, 1.0)
 const CARD_PATH: String = "res://data/hero_cards.json"
 
-## Every icon id this kit can draw: 21 ability icons, 4 stat icons, 10 map/world icons, 10 UI/status icons.
+## Every icon id this kit can draw: 23 ability icons, 4 stat icons, 10 map/world icons, 10 UI/status icons.
 const ALL_ICONS: Array[String] = [
-	# Abilities (21)
+	# Abilities (23)
 	"petrel_repulsor",
 	"petrel_missiles",
 	"petrel_keel_beam",
+	"petrel_nova",
+	"petrel_unibooster",
 	"tempest_hammer",
 	"tempest_fissure",
 	"tempest_storm_strike",
@@ -353,6 +355,17 @@ static func _draw_glyph(icon_id: String, x: float, y: float, tint: Color, px: fl
 			c = _missile(c, x, y, -0.105, -0.105, tint, px)
 			c = _missile(c, x, y, 0.0, 0.0, tint, px)
 			c = _missile(c, x, y, 0.105, 0.105, tint, px)
+		"petrel_nova":
+			c = _put(c, _ring(x, y, 0.5, 0.5, 0.33, 0.045), tint, px)
+			c = _put(c, _ring(x, y, 0.5, 0.5, 0.21, 0.03), dim, px)
+			c = _put(c, _circle(x, y, 0.5, 0.5, 0.10), tint, px)
+			c = _put(c, _circle(x, y, 0.5, 0.5, 0.05), PARCHMENT, px)
+		"petrel_unibooster":
+			c = _put(c, _seg(x, y, 0.16, 0.84, 0.40, 0.60, 0.09), dim, px)
+			c = _put(c, _ring(x, y, 0.42, 0.58, 0.20, 0.05), tint, px)
+			c = _put(c, _seg(x, y, 0.42, 0.58, 0.82, 0.18, 0.06), PARCHMENT, px)
+			c = _put(c, _seg(x, y, 0.82, 0.18, 0.58, 0.20, 0.05), tint, px)
+			c = _put(c, _seg(x, y, 0.82, 0.18, 0.80, 0.42, 0.05), tint, px)
 		"petrel_keel_beam":
 			c = _put(c, _seg(x, y, 0.22, 0.78, 0.70, 0.30, 0.20), dim, px)
 			c = _put(c, _seg(x, y, 0.22, 0.78, 0.70, 0.30, 0.10), tint, px)

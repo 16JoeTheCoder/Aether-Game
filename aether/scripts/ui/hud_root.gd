@@ -9,7 +9,7 @@ const AMBER: Color = VisorOverlay.AMBER
 const TEAL: Color = VisorOverlay.TEAL
 const AUGMENTS: Array[Array] = [
 	["Twin-Linked Missiles", "Twelve locks instead of six."],
-	["Gravity Well", "Bolts drag nearby foes together."],
+	["Deep Magazine", "Petrel's salvo carries two more missiles; slams pull foes in."],
 	["Napalm Wake", "Boosting leaves fire behind you."],
 	["Kinetic Absorber", "Hits you soak come back as charge."],
 	["Meteor Thrusters", "Slams land wider and harder."],

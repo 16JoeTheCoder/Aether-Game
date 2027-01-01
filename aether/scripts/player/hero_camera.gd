@@ -16,6 +16,8 @@ var _roll: float = 0.0
 var _length: float = 3.8
 ## Behind the yoke the whole plane has to fit in the picture.
 var extra_length: float = 0.0
+## Above zero the camera chases harder the faster he is, so that speed alone does not turn him into a dot.
+var chase: float = 0.0
 ## 1 without a helmet: the view swims a little.
 var wobble: float = 0.0
 ## Set by heroes who travel fast without jets (Skein). Untouched, the picture is the same as ever.
@@ -115,6 +117,12 @@ func set_yaw(yaw: float) -> void:
 	_yaw = yaw
 
 
+## Aim help: turns the look by a little, on top of whatever the mouse does.
+func nudge_look(yaw: float, pitch: float) -> void:
+	_yaw = wrapf(_yaw + yaw, -PI, PI)
+	_pitch = clampf(_pitch + pitch, -PITCH_LIMIT, PITCH_LIMIT)
+
+
 func get_yaw_basis() -> Basis:
 	return Basis(Vector3.UP, _yaw)
 
@@ -199,9 +207,10 @@ func _process(delta: float) -> void:
 		_origin_ready = true
 	else:
 		# Crisp horizontal tracking with gentle vertical damping so small terrain bumps and takeoff/landing transitions never jerk.
-		var horiz_t: float = 1.0 - exp(-22.0 * step)
+		var harder: float = maxf(0.0, _smooth_vel.length() - 20.0) * chase
+		var horiz_t: float = 1.0 - exp(-(22.0 + harder) * step)
 		_rise = lerpf(_rise, rise_rate, 1.0 - exp(-4.0 * step))
-		var vert_t: float = 1.0 - exp(-_rise * step)
+		var vert_t: float = 1.0 - exp(-(_rise + harder) * step)
 		_smooth_origin = Vector3(
 			lerpf(_smooth_origin.x, raw_origin.x, horiz_t),
 			lerpf(_smooth_origin.y, raw_origin.y, vert_t),

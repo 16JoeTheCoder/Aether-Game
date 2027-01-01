@@ -14,6 +14,7 @@ const FADE_OUT_S: float = 0.35
 
 const TIPS: Array[String] = [
 	"PETREL: SPACE twice in flight glides down into a roll; CTRL slams down with a Superhero Landing.",
+	"PETREL: E is super flight. You can keep shooting, and near a titan the ring forms a point that drills in.",
 	"SKEIN: press SPACE mid-air to swing on a real web pendulum.",
 	"TEMPEST: double-tap SPACE for Storm-God Flight; RMB throws the hammer, hold it to haul it home.",
 	"LMB is your primary attack. RMB is your heavy or control move.",

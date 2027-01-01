@@ -66,6 +66,11 @@
   },
   "tag_tiers": {
     "repulsor": "light",
+    "micro_missile": "medium",
+    "unibooster_drill": "light",
+    "repulsor_nova": "heavy",
+    "unibooster": "heavy",
+    "unibooster_blast": "titan",
     "impact_web": "light",
     "ring_volley": "light",
     "thorn_burst": "light",

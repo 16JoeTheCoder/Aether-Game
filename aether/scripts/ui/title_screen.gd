@@ -108,6 +108,8 @@ var _settings_overlay: Control
 var _saves_overlay: Control
 var _quality_buttons: Array[Button] = []
 var _comic_btn: Button
+var _hud_btn: Button
+var _still_btn: Button
 var _fullscreen_btn: Button
 var _audio_label: Label
 var _audio_slider: HSlider
@@ -1764,6 +1766,8 @@ func _dismiss_settings() -> void:
 	_settings_overlay = null
 	_quality_buttons.clear()
 	_comic_btn = null
+	_hud_btn = null
+	_still_btn = null
 	_fullscreen_btn = null
 	_audio_label = null
 	_audio_slider = null
@@ -1798,6 +1802,21 @@ func _on_comic_pressed() -> void:
 	if _comic_btn != null:
 		_comic_btn.text = "COMIC WORDS: %s" % ("ON" if ComicWords.is_enabled() else "OFF")
 		_paint_choice_button(_comic_btn, ComicWords.is_enabled(), TEAL)
+
+
+func _on_hud_pressed() -> void:
+	_click_sound()
+	HudPrefs.set_hud_intensity((HudPrefs.hud_intensity() + 1) % HudPrefs.LEVEL_NAMES.size())
+	if _hud_btn != null:
+		_hud_btn.text = "VISOR: %s" % HudPrefs.LEVEL_NAMES[HudPrefs.hud_intensity()]
+
+
+func _on_still_pressed() -> void:
+	_click_sound()
+	HudPrefs.set_reduce_motion(not HudPrefs.reduce_motion())
+	if _still_btn != null:
+		_still_btn.text = "REDUCE MOTION: %s" % ("ON" if HudPrefs.reduce_motion() else "OFF")
+		_paint_choice_button(_still_btn, HudPrefs.reduce_motion(), TEAL)
 
 
 func _is_fullscreen() -> bool:
@@ -1863,6 +1882,14 @@ func _build_settings_overlay() -> void:
 	_comic_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_paint_choice_button(_comic_btn, ComicWords.is_enabled(), TEAL)
 	col.add_child(_comic_btn)
+	_hud_btn = _small_button("VISOR: %s" % HudPrefs.LEVEL_NAMES[HudPrefs.hud_intensity()], _on_hud_pressed)
+	_still_btn = _small_button("REDUCE MOTION: %s" % ("ON" if HudPrefs.reduce_motion() else "OFF"), _on_still_pressed)
+	for button: Button in [_hud_btn, _still_btn]:
+		button.custom_minimum_size = Vector2(0, 38)
+		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		col.add_child(button)
+	_paint_choice_button(_hud_btn, true, TEAL)
+	_paint_choice_button(_still_btn, HudPrefs.reduce_motion(), TEAL)
 	_fullscreen_btn = _small_button("FULLSCREEN: %s" % ("ON" if _is_fullscreen() else "OFF"), _on_fullscreen_pressed)
 	_fullscreen_btn.custom_minimum_size = Vector2(0, 38)
 	_fullscreen_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL

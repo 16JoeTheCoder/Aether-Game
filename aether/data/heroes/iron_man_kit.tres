@@ -33,3 +33,6 @@ ability_tags = Array[StringName]([&"repulsor", &"micro_missiles", &"unibeam", &"
 primary_color = Color(0.76, 0.11, 0.12, 1)
 accent_color = Color(0.92, 0.72, 0.2, 1)
 emissive_color = Color(0.25, 0.85, 1, 1)
+tactical_visor = true
+energy_ring_hud = true
+break_free_hint = "NOVA [Q] OR UNIBOOSTER [E]"

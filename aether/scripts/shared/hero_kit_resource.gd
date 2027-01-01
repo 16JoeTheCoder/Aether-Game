@@ -50,6 +50,12 @@ extends Resource
 @export var ability_names: Array[String] = ["Q", "E", "R", "Finisher", "Ultimate"]
 ## Own liveries by cosmetic preset: [primary, accent, emissive]. Missing presets use the crew-wide ones.
 @export var liveries: Dictionary = {}
+## The display in the helmet: lock brackets, damage arcs and waits at the reticle instead of the plain one.
+@export var tactical_visor: bool = false
+## One bar of energy, shown as a reactor ring. Without it: the energy bar and the heat arc.
+@export var energy_ring_hud: bool = false
+## How this hero gets off a harpoon.
+@export var break_free_hint: String = "ROLL [ALT]"
 
 
 ## Safe loader: returns a default Iron Man kit when the resource is missing (never null).

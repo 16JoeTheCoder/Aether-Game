@@ -52,6 +52,8 @@ var _burst: float = -1.0
 var _until_burst: float = 1.0
 var _hud_idle_s: float = 0.0
 var _hud_alpha: float = 1.0
+## The fighting half, for heroes whose kit asks for it. It draws instead of the plain reticle, lock marks and edges.
+var _tactical: TacticalVisor
 
 
 func _ready() -> void:
@@ -59,6 +61,10 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 	rng.seed = 11
+	_tactical = TacticalVisor.new()
+	_tactical.visor = self
+	_tactical.font = font
+	add_child(_tactical)
 	for corner: Vector2 in [Vector2(0.04, 0.1), Vector2(0.97, 0.74)]:
 		for i: int in 9:
 			var at: Vector2 = corner
@@ -80,6 +86,8 @@ func _process(delta: float) -> void:
 	hit_flash = maxf(0.0, hit_flash - delta * 2.5)
 	kick = maxf(0.0, kick - delta * 4.0)
 	banner = maxf(0.0, banner - delta * 2.0)
+	_tactical.font = font
+	_tactical.set_hero(hero if is_instance_valid(hero) else null)
 	for ping: Dictionary in _pings:
 		ping["left"] = float(ping["left"]) - delta
 	_pings = _pings.filter(func(p: Dictionary) -> bool: return float(p["left"]) > 0.0)
@@ -297,9 +305,14 @@ func _draw() -> void:
 		_draw_boss()
 
 
+func get_tactical() -> TacticalVisor:
+	return _tactical
+
+
 func _draw_edges() -> void:
-	var glow: Color = Color(RED, 0.5 * hit_flash)
-	if critical:
+	var own: bool = _tactical.is_on()
+	var glow: Color = Color(RED, 0.0 if own else 0.5 * hit_flash)
+	if critical and not own:
 		glow = Color(RED, maxf(glow.a, 0.16 + 0.1 * sin(_time * 5.0)))
 	if banner > 0.0:
 		glow = Color(1.0, 0.85, 0.5, banner * 0.5)
@@ -320,7 +333,7 @@ func _draw_edges() -> void:
 				scaled_line[i] += Vector2(1.5, 1.5)
 			draw_polyline(scaled_line, Color(0, 0, 0, 0.35), 1.2, true)
 	# Subtle radial speed lines at high flight / swing velocity.
-	var speed_alpha: float = smoothstep(34.0, 62.0, speed) * 0.24
+	var speed_alpha: float = 0.0 if HudPrefs.reduce_motion() else smoothstep(34.0, 62.0, speed) * 0.24
 	if speed_alpha > 0.01:
 		var center: Vector2 = size * 0.5
 		var outer_r: float = size.length() * 0.54
@@ -418,6 +431,8 @@ func _draw_markers() -> void:
 			_text((spot[0] as Vector2) + Vector2(0, 28), "POWER CORE", 13, RED, HORIZONTAL_ALIGNMENT_CENTER)
 	if hero.get_combat().is_sensing():
 		_draw_weak_points(from)
+	if _tactical.is_on():
+		return
 	for target: Node3D in hero.get_combat().get_locks():
 		if not is_instance_valid(target):
 			continue
@@ -450,7 +465,8 @@ func _draw_vitals() -> void:
 	_text(Vector2(126, y - 14), hero.get_kit().display_name.to_upper() if hero.is_armored() else "DOWNED", 13, Color(DIM if hero.is_armored() else RED, a))
 	_bar(Vector2(40, y), Vector2(260, 11), hp, hull, _hp_lag, 6)
 	_bar(Vector2(36, y + 16), Vector2(260, 5), hero.get_shield() / HeroCombat.SHIELD_MAX, Color(TEAL, a))
-	_bar(Vector2(32, y + 25), Vector2(260, 5), hero.get_energy() * 0.01, Color(AMBER, a))
+	if not hero.get_kit().energy_ring_hud:
+		_bar(Vector2(32, y + 25), Vector2(260, 5), hero.get_energy() * 0.01, Color(AMBER, a))
 	var right: float = size.x - 40.0
 	if hero.is_flying():
 		_text(Vector2(right, y - 80), "%d" % int(speed), 30, BONE, HORIZONTAL_ALIGNMENT_RIGHT)
@@ -472,17 +488,19 @@ func _draw_reticle() -> void:
 	var hot: Color = AMBER.lerp(RED, smoothstep(0.55, 1.0, heat))
 	if combat.is_overdriven():
 		hot = Color(1.0, 0.9, 0.55)
-	_arc(c, 46.0, PI * 1.22, PI * 0.78, hero.get_energy() * 0.01, BONE)
-	_arc(c, 46.0, -PI * 0.22, PI * 0.22, heat, hot)
-	draw_circle(c, 1.8, BONE)
-	var gap: float = 8.0 + 7.0 * kick + (5.0 if hero.get_movement_state() == GameTypes.MovementState.FLIGHT_BOOST else 0.0)
-	for i: int in 3:
-		var dir: Vector2 = Vector2.UP.rotated(i * TAU / 3.0)
-		draw_line(c + dir * gap, c + dir * (gap + 7.0), Color(BONE, 0.9), 2.0, true)
+	if not hero.get_kit().energy_ring_hud:
+		_arc(c, 46.0, PI * 1.22, PI * 0.78, hero.get_energy() * 0.01, BONE)
+		_arc(c, 46.0, -PI * 0.22, PI * 0.22, heat, hot)
+	if not _tactical.is_on():
+		draw_circle(c, 1.8, BONE)
+		var gap: float = 8.0 + 7.0 * kick + (5.0 if hero.get_movement_state() == GameTypes.MovementState.FLIGHT_BOOST else 0.0)
+		for i: int in 3:
+			var dir: Vector2 = Vector2.UP.rotated(i * TAU / 3.0)
+			draw_line(c + dir * gap, c + dir * (gap + 7.0), Color(BONE, 0.9), 2.0, true)
 	var note: String = ""
 	match hero.get_movement_state():
 		GameTypes.MovementState.ICING_STALL:
-			note = "ICED UP: SPACE TO RESTART, CTRL TO SMASH" if hero.is_petrel() else "ICED UP: PRESS SPACE TO LAND"
+			note = "ICED UP: PRESS SPACE TO LAND"
 		GameTypes.MovementState.DOWNED:
 			var resp: MortalRespawn = hero.get_mortal_respawn()
 			if resp != null and resp.is_respawning():
@@ -490,7 +508,7 @@ func _draw_reticle() -> void:
 			elif resp != null and resp.get_downed_left() > 0.0:
 				note = "DOWNED: CRAWL TO COVER (%d S)" % ceili(resp.get_downed_left())
 	if hero.is_tethered():
-		note = "HARPOONED: DASH [E] OR GUARD [Q]" if hero.is_petrel() else "HARPOONED: ROLL [ALT]"
+		note = "HARPOONED: " + hero.get_kit().break_free_hint
 	elif combat.is_overdriven():
 		note = "STORM-CHARGED 150%" if combat.is_storm_charged() else "OVERDRIVE"
 	if not note.is_empty():

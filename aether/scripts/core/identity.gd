@@ -14,7 +14,7 @@ const COMPANION_NAME: String = "Halyard"
 const COMPANION_MODEL: String = "res://assets/models/jarvis_companion_lod0.glb"
 const COMPANION_SCENE: String = "res://scenes/enemies/halyard.tscn"
 const COMPANION_PEER_ID: int = 9001
-const BEAM_NAME: String = "Keel Beam"
+const BEAM_NAME: String = "Unibeam"
 
 ## Halyard is a dry old bosun. Keys match the event categories in HalyardWingman.
 const LINES: Dictionary = {

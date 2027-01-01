@@ -1006,7 +1006,7 @@ func apply_damage(payload: Dictionary) -> void:
 			amount *= GameConfig.num("combat_pass9.stagger_kneel_damage_mult", 1.6)
 		_hp = maxf(0.0, _hp - amount)
 		_feel_march_damage(amount)
-		var stag_mult: float = 0.45 if source_tag in ["storm_hammer", "hammer_recall", "impact_web", "taser_web", "web_ball", "zip_kick", "double_tether", "melee_anchor_strike", "ring_saw", "keel_beam"] else 0.22
+		var stag_mult: float = 0.45 if source_tag in ["storm_hammer", "hammer_recall", "impact_web", "taser_web", "web_ball", "zip_kick", "double_tether", "melee_anchor_strike", "ring_saw", "keel_beam", "unibooster_drill"] else 0.22
 		add_stagger(amount * stag_mult)
 	_rpc_vitals.rpc(_hp, _plate_hp)
 	if _hp <= 0.0:

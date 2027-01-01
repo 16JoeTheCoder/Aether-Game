@@ -18,7 +18,7 @@ const LOOPING: Array[String] = [
 ]
 ## Clips that route to the upper-body blend layer so legs stay in flight/run/swing posture.
 const UPPER_ATTACK_CLIPS: Array[String] = [
-	"repulsor_aim_r", "repulsor_dual_fire", "repulsor_guard", "keelbeam_brace", "two_palm_blast", "overhead_raise",
+	"repulsor_aim_r", "repulsor_dual_fire", "keelbeam_brace", "two_palm_blast", "overhead_raise",
 	"swing_a", "swing_b", "swing_heavy", "tempest_drive_a", "tempest_drive_b", "tempest_drive_heavy",
 	"hex_staff_a", "hex_staff_b", "hex_staff_heavy", "card_flick_a", "card_flick_b", "ring_cage",
 	"hammer_throw", "call_storm", "call_strike", "call_bolt", "block", "catch_ally", "rope_pull", "wing_attack",
@@ -53,13 +53,6 @@ var _materials: Array[ShaderMaterial] = []
 var _trails: Array[Trail3D] = []
 var _visor_trail: Trail3D
 var _sparks: GPUParticles3D
-var _boot_flames: Array[Node3D] = []
-var _palm_flames: Array[Node3D] = []
-var _palm_glows: Array[MeshInstance3D] = []
-var _guard_shield: Node3D
-var _dash_fx_active: bool = false
-var _repulsor_fx_hand: int = 0
-var _repulsor_fx_state: String = "off"
 var _tier: int = GameTypes.OriginTier.MK1_SCRAP
 # This life's wear and glow, under the floor the suit's doneness sets (HeroPlates).
 var _wear_damage: float = 0.0
@@ -139,6 +132,7 @@ func _ready() -> void:
 		_moves = HeroMotion.table(_kit.hero_id)
 		HeroMotion.fill(_player, skeleton, _kit.hero_id)
 		HeroPoseBank.author_overrides(_player, skeleton, _kit.hero_id)
+		_author_own(skeleton)
 	if _player != null:
 		_player.playback_default_blend_time = 0.15
 		for clip: String in LOOPING:
@@ -199,7 +193,7 @@ func _build_animation_tree(skeleton: Skeleton3D) -> void:
 	base_trans.xfade_time = 0.16
 	base_trans.xfade_curve = _ease_curve()
 	base_trans.allow_transition_to_self = true
-	base_trans.input_count = clips.size() + 1
+	base_trans.input_count = clips.size() + 1 + _space_count()
 
 	var upper_trans: AnimationNodeTransition = AnimationNodeTransition.new()
 	upper_trans.xfade_time = 0.08
@@ -232,6 +226,7 @@ func _build_animation_tree(skeleton: Skeleton3D) -> void:
 	_base_trans = base_trans
 	_upper_trans = upper_trans
 	_add_run(blend_tree, base_trans, clips.size())
+	_add_spaces(blend_tree, base_trans, clips.size() + 1)
 
 	var upper_blend: AnimationNodeBlend2 = AnimationNodeBlend2.new()
 	upper_blend.filter_enabled = true
@@ -252,6 +247,20 @@ func _build_animation_tree(skeleton: Skeleton3D) -> void:
 	_tree.active = true
 	_tree.set(&"parameters/upper_blend/blend_amount", 0.0)
 	_set_base_clip("idle_grounded")
+
+
+## Blend spaces a hero brings along: how many, and a way to hang them in from input `first` on.
+func _space_count() -> int:
+	return 0
+
+
+func _add_spaces(_blend_tree: AnimationNodeBlendTree, _into: AnimationNodeTransition, _first: int) -> void:
+	pass
+
+
+## The last word on the clips, before the animation tree is built from them.
+func _author_own(_skeleton: Skeleton3D) -> void:
+	pass
 
 
 ## Walk, jog and sprint in step with each other. update_pose sets the mix and the pace from the speed over the ground.
@@ -389,31 +398,6 @@ func _is_petrel_suit() -> bool:
 	return _kit != null and (_kit.hero_id == &"PETREL" or _kit.hero_id == &"IRON_MAN")
 
 
-func _make_thruster_cone(node_name: String, inner_col: Color, outer_col: Color, radius: float, length: float) -> Node3D:
-	var holder: Node3D = Node3D.new()
-	holder.name = node_name
-	var outer_mesh: CylinderMesh = CylinderMesh.new()
-	outer_mesh.top_radius = radius
-	outer_mesh.bottom_radius = 0.008
-	outer_mesh.height = length
-	outer_mesh.radial_segments = 10
-	var outer: MeshInstance3D = Fx.mesh(outer_mesh, Fx.glow(outer_col, 3.2, 0.68))
-	outer.position.y = -length * 0.5
-	outer.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	holder.add_child(outer)
-	var inner_mesh: CylinderMesh = CylinderMesh.new()
-	inner_mesh.top_radius = radius * 0.52
-	inner_mesh.bottom_radius = 0.004
-	inner_mesh.height = length * 0.68
-	inner_mesh.radial_segments = 8
-	var inner: MeshInstance3D = Fx.mesh(inner_mesh, Fx.glow(inner_col, 5.2, 0.9))
-	inner.position.y = -length * 0.34
-	inner.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	holder.add_child(inner)
-	holder.visible = false
-	return holder
-
-
 func _build_effects() -> void:
 	for key: String in ["boot_l", "boot_r"]:
 		var trail: Trail3D = Fx.trail(Color(_kit.emissive_color, 0.75), 0.16, 0.45)
@@ -427,68 +411,6 @@ func _build_effects() -> void:
 	_sparks.one_shot = false
 	_sparks.explosiveness = 0.3
 	get_socket("chest_core").add_child(_sparks)
-	if _is_petrel_suit():
-		# Boot main lift thrusters
-		for key: String in ["boot_l", "boot_r"]:
-			var boot_cone: Node3D = _make_thruster_cone("Thruster_" + key, Color(0.85, 0.96, 1.0), Color(0.32, 0.74, 1.0), 0.085, 0.78)
-			_mount_boot_jet(boot_cone, key.right(1), get_socket(key))
-			_boot_flames.append(boot_cone)
-		# Palm repulsor stabilizer jets + muzzle charge bloom
-		for key: String in ["palm_l", "palm_r"]:
-			var palm_cone: Node3D = _make_thruster_cone("Thruster_" + key, Color(0.95, 0.98, 1.0), Color(0.38, 0.82, 1.0), 0.048, 0.42)
-			palm_cone.position = Vector3(0.0, -0.03, 0.0)
-			get_socket(key).add_child(palm_cone)
-			_palm_flames.append(palm_cone)
-			var muzzle: MeshInstance3D = Fx.mesh(Fx.ball(0.095), Fx.glow(Color(0.85, 0.95, 1.0), 5.0, 0.85))
-			muzzle.name = "RepulsorMuzzle_" + key
-			muzzle.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-			muzzle.visible = false
-			get_socket(key).add_child(muzzle)
-			_palm_glows.append(muzzle)
-		# Compact upright Repulsor Guard energy shield positioned in front of the braced chest/forearms
-		_guard_shield = Node3D.new()
-		_guard_shield.name = "RepulsorGuardShield"
-		var arc_outer: MeshInstance3D = Fx.mesh(Fx.ring(0.78, 0.045), Fx.glow(Color(0.36, 0.82, 1.0), 4.0, 0.82))
-		arc_outer.rotation_degrees.x = 90.0
-		arc_outer.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		_guard_shield.add_child(arc_outer)
-		var arc_inner: MeshInstance3D = Fx.mesh(Fx.ring(0.46, 0.03), Fx.glow(Color(1.0, 0.72, 0.34), 3.6, 0.72))
-		arc_inner.rotation_degrees.x = 90.0
-		arc_inner.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		_guard_shield.add_child(arc_inner)
-		var disk_mesh: CylinderMesh = CylinderMesh.new()
-		disk_mesh.top_radius = 0.76
-		disk_mesh.bottom_radius = 0.76
-		disk_mesh.height = 0.03
-		disk_mesh.radial_segments = 24
-		var disk: MeshInstance3D = Fx.mesh(disk_mesh, Fx.glow(Color(0.28, 0.72, 0.96), 2.2, 0.28))
-		disk.rotation_degrees.x = 90.0
-		disk.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		_guard_shield.add_child(disk)
-		_guard_shield.position = Vector3(0.0, 0.25, 0.72)
-		_guard_shield.rotation_degrees = Vector3(-8.0, 0.0, 0.0)
-		_guard_shield.visible = false
-		_pivot.add_child(_guard_shield)
-
-
-## The jet burns on along the shin. Hung on the foot it followed the sole, which faces the sky once he flies with
-## pointed toes.
-func _mount_boot_jet(cone: Node3D, side: String, socket: Node3D) -> void:
-	var skeleton: Skeleton3D = _model.find_child("Skeleton3D", true, false) as Skeleton3D
-	var calf: int = skeleton.find_bone("calf_" + side) if skeleton != null else -1
-	var foot: int = skeleton.find_bone("foot_" + side) if skeleton != null else -1
-	if calf < 0 or foot < 0:
-		cone.position = Vector3(0.0, -0.06, 0.0)
-		socket.add_child(cone)
-		return
-	var mount: BoneAttachment3D = BoneAttachment3D.new()
-	mount.name = "BootJet_" + side
-	mount.bone_name = "calf_" + side
-	skeleton.add_child(mount)
-	mount.add_child(cone)
-	var ankle: Vector3 = (skeleton.get_bone_global_rest(calf).affine_inverse() * skeleton.get_bone_global_rest(foot)).origin
-	var along: Vector3 = ankle.normalized()
-	cone.transform = Transform3D(Basis(Quaternion(Vector3.DOWN, along)), ankle + along * 0.1)
 
 
 func has_jetpack_attachment() -> bool:
@@ -499,31 +421,12 @@ func has_jetpack_attachment() -> bool:
 
 
 func get_thruster_nodes() -> Dictionary:
-	return {
-		"boots": _boot_flames.size(),
-		"palms": _palm_flames.size(),
-		"back_ports": find_children("BackPortThruster*", "", true, false).size(),
-		"guard_shield": _guard_shield != null,
-	}
-
-
-func set_guard_shield(active: bool) -> void:
-	if _guard_shield != null:
-		_guard_shield.visible = active
+	return {"boots": 0, "palms": 0, "back_ports": find_children("BackPortThruster*", "", true, false).size()}
 
 
 ## Petrel's throttled fall: upright on low jets, and a roll at the end of it.
 func set_guided_fall(active: bool) -> void:
 	_guided_fall = active
-
-
-func set_repulsor_muzzle(hand: int, state: String) -> void:
-	_repulsor_fx_hand = hand
-	_repulsor_fx_state = state
-
-
-func set_dash_thrusters(active: bool) -> void:
-	_dash_fx_active = active
 
 
 func get_socket(key: String) -> Node3D:
@@ -880,13 +783,7 @@ func update_pose(state: int, velocity: Vector3, yaw: float, on_floor: bool, max_
 			_modifier.aim_hand = _aim_hand
 
 	for trail: Trail3D in _trails:
-		trail.emitting = (flying and speed > 8.0 and _has_jets()) or _dash_fx_active
-	if _is_petrel_suit():
-		_update_petrel_thrusters(state, flying or (_guided_fall and not on_floor))
-		if _modifier != null:
-			var firing: bool = _repulsor_fx_state == "fire" and _repulsor_fx_hand != 0
-			_modifier.point_hand = _repulsor_fx_hand if firing else 0
-			_modifier.point_way = _aim_dir
+		trail.emitting = (flying and speed > 8.0 and _has_jets())
 
 	var ground_speed: float = Vector2(velocity.x, velocity.z).length()
 	_moving = ground_speed > 1.5
@@ -943,7 +840,7 @@ func _clip_for(state: int, velocity: Vector3, on_floor: bool) -> String:
 	if now < _loco_until_ms and not _loco_clip.is_empty():
 		return _loco_clip
 	if not on_floor and _guided_fall:
-		return _prefer("hover_hero", "hover_idle")
+		return _glide_clip()
 	if not on_floor:
 		return _prefer("freefall", "hover_idle")
 	if Vector2(velocity.x, velocity.z).length() > 1.0:
@@ -955,6 +852,15 @@ func _clip_for(state: int, velocity: Vector3, on_floor: bool) -> String:
 	if _idle_variant == 2 and _has_clip("idle_var_b"):
 		return "idle_var_b"
 	return "idle_grounded"
+
+
+## Where he looks when nothing else holds his eye.
+func set_look(_way: Vector3) -> void:
+	pass
+
+
+func _glide_clip() -> String:
+	return _prefer("hover_hero", "hover_idle")
 
 
 func _prefer(primary: String, fallback: String) -> String:
@@ -971,34 +877,6 @@ func _play_mortal(velocity: Vector3, on_floor: bool) -> void:
 	var clip: String = "Jump" if not on_floor else ("Sprint" if Vector2(velocity.x, velocity.z).length() > 1.0 else "Idle")
 	if _mortal_player.has_animation(clip) and _mortal_player.current_animation != clip:
 		_mortal_player.play(clip)
-
-
-func _update_petrel_thrusters(state: int, flying: bool) -> void:
-	var flicker: float = 0.88 + 0.24 * sin(Time.get_ticks_msec() * 0.06)
-	var boost: bool = state == GameTypes.MovementState.FLIGHT_BOOST or _dash_fx_active
-	var cruise: bool = state == GameTypes.MovementState.FLIGHT_CRUISE
-	var boots_on: bool = (flying or _dash_fx_active) and not _mortal_body.visible
-	var boot_scale: float = (1.65 if boost else (1.15 if cruise else 0.72)) * flicker
-	for cone: Node3D in _boot_flames:
-		cone.visible = boots_on
-		if boots_on:
-			cone.scale = Vector3(1.0 + (0.2 if boost else 0.0), boot_scale, 1.0 + (0.2 if boost else 0.0))
-	var palms_on: bool = (flying or _dash_fx_active) and not _mortal_body.visible
-	var palm_scale: float = (1.25 if boost else (0.95 if cruise else 0.65)) * flicker
-	for i: int in _palm_flames.size():
-		var cone: Node3D = _palm_flames[i]
-		# The palm that shoots is no jet.
-		cone.visible = palms_on and not (_repulsor_fx_state == "fire" and _repulsor_fx_hand == (-1 if i == 0 else 1))
-		if cone.visible:
-			cone.scale = Vector3(1.0, palm_scale, 1.0)
-	for i: int in _palm_glows.size():
-		var active_hand: bool = (i == 0 and _repulsor_fx_hand < 0) or (i == 1 and _repulsor_fx_hand > 0) or _repulsor_fx_hand == 0
-		var show_muzzle: bool = _repulsor_fx_state == "fire" and active_hand and not _mortal_body.visible
-		_palm_glows[i].visible = show_muzzle
-		if show_muzzle:
-			_palm_glows[i].scale = Vector3.ONE * (1.25 * flicker)
-	if _guard_shield != null and _guard_shield.visible:
-		_guard_shield.scale = Vector3.ONE * (0.96 + 0.06 * sin(Time.get_ticks_msec() * 0.025))
 
 
 func _set_base_clip(clip: String) -> void:
