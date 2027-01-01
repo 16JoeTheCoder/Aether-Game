@@ -2532,7 +2532,47 @@ func _check_test_world() -> void:
 	_want(_net.get_shared_aether() == aether + 1000 and _hero().get_augments().size() >= 3, "F10 gave nothing")
 	lab.run_command(KEY_F11)
 	lab.run_command(KEY_0)
-	_verdict("19", "Test world keys", "6 heroes, 8 bosses, hitboxes, F7-F12 and 0")
+	# Grey test world cards, pause, 1-9 waves and the quick start hero pick.
+	var panel: Node = lab.find_child("TestWorldPanel", true, false)
+	_want(panel != null, "test world panel missing")
+	if panel != null:
+		var card_counts: Dictionary = panel.call("get_card_counts") as Dictionary
+		_want(int(card_counts.get("start_heroes", 0)) == 6 and int(card_counts.get("heroes", 0)) == 6
+			and int(card_counts.get("enemies", 0)) == 9 and int(card_counts.get("bosses", 0)) == 8
+			and int(card_counts.get("hotkeys", 0)) == 9, "test world card counts %s" % str(card_counts))
+	_want(_world.is_sandbox_flat() and _world.find_child("RampGentle", true, false) != null
+		and _world.find_child("TestPole_Field_0_0", true, false) != null
+		and get_tree().get_nodes_in_group("destructible_props").size() >= 14,
+		"test world is not the grey ground with ramps, poles and breakable props")
+	var esc_on: InputEventKey = InputEventKey.new()
+	esc_on.keycode = KEY_ESCAPE
+	esc_on.physical_keycode = KEY_ESCAPE
+	esc_on.pressed = true
+	lab._input(esc_on)
+	_want(lab.is_cards_menu_open() and get_tree().paused, "Esc cards menu opens and pauses")
+	lab._input(esc_on)
+	_want(not lab.is_cards_menu_open() and not get_tree().paused, "closing cards menu resumes")
+	lab.clear_all_enemies()
+	await _wait(0.1)
+	var one: InputEventKey = InputEventKey.new()
+	one.keycode = KEY_1
+	one.physical_keycode = KEY_1
+	one.pressed = true
+	lab._input(one)
+	_want(_director.get_enemy_count() >= 6, "hotkey 1 did not spawn Riftling Rush (%d)" % _director.get_enemy_count())
+	lab.clear_all_enemies()
+	await _wait(0.1)
+	lab.spawn_hotkey(7)
+	_want(_director.get_boss() != null and _director.get_boss().get_kit().boss_id == &"ASHEN_COLOSSUS", "hotkey 7 did not spawn Ashen Colossus")
+	lab.clear_all_enemies()
+	await _wait(0.1)
+	lab.open_start_menu()
+	_want(lab.is_start_menu_open() and get_tree().paused, "start menu opens and pauses")
+	lab.start_with_hero(2)
+	_want(not lab.is_start_menu_open() and not get_tree().paused and _net.get_hero_pick(1) == 2, "start menu hero pick did not enter as Skein")
+	lab.run_command(KEY_F1)
+	_want(_net.get_hero_pick(1) == 0, "F1 did not return to Petrel")
+	_verdict("19", "Test world keys, cards, pause, hotkeys and start pick", "6 heroes, 8 bosses, hitboxes, F7-F12, 0, cards, 1-9")
 
 
 # --- The player's own files ----------------------------------------------------------------------

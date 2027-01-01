@@ -245,7 +245,7 @@ void fragment() {
 	base += vec3(0.014) * checker;
 	vec3 col = mix(base, vec3(0.24, 0.28, 0.32), line10 * 0.45);
 	col = mix(col, vec3(0.46, 0.54, 0.60), line50 * 0.55);
-	col = mix(col, vec3(0.76, 0.52, 0.24), ring * 0.65);
+	col = mix(col, vec3(0.58, 0.61, 0.65), ring * 0.65);
 	ALBEDO = col;
 	ROUGHNESS = 0.80;
 	SPECULAR = 0.20;
@@ -260,7 +260,7 @@ void fragment() {
 	_content.add_child(floor_body)
 
 	# Crisp center cross for origin reference (no glowing ring spam).
-	var cross_mat: StandardMaterial3D = Fx.matte(Color(0.78, 0.54, 0.24), 0.72)
+	var cross_mat: StandardMaterial3D = Fx.matte(Color(0.58, 0.61, 0.65), 0.75)
 	for axis: Vector3 in [Vector3(12.0, 0.03, 0.22), Vector3(0.22, 0.03, 12.0)]:
 		var bar: MeshInstance3D = Fx.mesh(Fx.box(axis), cross_mat)
 		bar.position = Vector3(0.0, 0.02, 0.0)
@@ -268,8 +268,8 @@ void fragment() {
 		_content.add_child(bar)
 
 	# Perimeter swing towers (layer 2) so Skein can practice real pendulum swinging without cluttering the center.
-	var pylon_mat: StandardMaterial3D = Fx.matte(Color(0.32, 0.36, 0.42), 0.78)
-	var cap_mat: StandardMaterial3D = Fx.glow(Color(0.95, 0.62, 0.22), 1.6)
+	var pylon_mat: StandardMaterial3D = Fx.matte(Color(0.36, 0.39, 0.43), 0.82)
+	var cap_mat: StandardMaterial3D = Fx.matte(Color(0.58, 0.61, 0.65), 0.75)
 	for ring_r: float in [48.0, 96.0]:
 		var count: int = 8
 		for i: int in count:
@@ -302,15 +302,18 @@ void fragment() {
 					anchors.add_point(tower.position + Vector3(sx * 1.55, top + 0.05, sz * 1.55))
 	_anchors = anchors
 	_build_skein_course(anchors, pylon_mat)
+	_build_test_ground(anchors, pylon_mat)
+	_build_test_props(pylon_mat)
 
 
-## Outside the pylon rings: a lane of Loom Spires to the
-## north, a canyon of two walls to the west, hurdles to the south. The east side stays open ground.
+## Outside the pylon rings: a north lane of plain grey poles to swing from, a canyon of two grey walls to the west,
+## grey hurdles to the south, and open ground to the east. No textured props: this is a test ground.
 func _build_skein_course(anchors: SkeinAnchors, stone: Material) -> void:
-	var lane: Array[Dictionary] = []
 	for i: int in 10:
-		lane.append({"id": i, "pos": Vector3(-220.0 + 36.0 * i, 0.0, -160.0 + (11.0 if i % 2 == 0 else -11.0)), "yaw": PI * 0.5, "height": 15.0 + 3.0 * (i % 4), "variant": i % SkeinAnchors.VARIANTS.size()})
-	anchors.build_spires(lane)
+		var x: float = -220.0 + 36.0 * i
+		var z: float = -160.0 + (11.0 if i % 2 == 0 else -11.0)
+		var height: float = 15.0 + 3.0 * (i % 4)
+		_test_pole(anchors, "TestPole_Lane_%d" % i, Vector3(x, 0.0, z), 1.15, height, stone)
 	for wall: Array in [
 		[Vector3(-176.0, 12.0, 10.0), Vector3(3.0, 24.0, 180.0)],
 		[Vector3(-194.0, 12.0, 10.0), Vector3(3.0, 24.0, 180.0)],
@@ -326,6 +329,169 @@ func _build_skein_course(anchors: SkeinAnchors, stone: Material) -> void:
 		block.add_child(Fx.mesh(Fx.box(wall[1]), stone))
 		block.add_child(Fx.box_collider(wall[1], Vector3.ZERO))
 		_content.add_child(block, true)
+
+
+## Grey movement test ground: three ramps (12, 25, 35 degrees) with top landings, a staircase, a wall-run wall,
+## a field of tall swing poles, low slalom poles, and breakable grey crates/barrels to hit.
+func _build_test_ground(anchors: SkeinAnchors, stone: Material) -> void:
+	var ramp_defs: Array[Dictionary] = [
+		{"name": "RampGentle", "x": 32.0, "z": -78.0, "w": 7.0, "run": 26.0, "deg": 12.0},
+		{"name": "RampMedium", "x": 32.0, "z": -66.0, "w": 7.0, "run": 22.0, "deg": 25.0},
+		{"name": "RampSteep", "x": 32.0, "z": -54.0, "w": 7.0, "run": 18.0, "deg": 35.0},
+	]
+	for info: Dictionary in ramp_defs:
+		var x0: float = float(info["x"])
+		var z: float = float(info["z"])
+		var w: float = float(info["w"])
+		var run_m: float = float(info["run"])
+		var rise: float = _test_ramp(str(info["name"]), x0, z, w, run_m, float(info["deg"]), stone)
+		_test_platform_marks(anchors, Vector3(x0 + run_m + 5.0, 0.0, z), rise, w * 0.5 + 0.25)
+	# Staircase: six 0.5 m steps up to a 3 m grey deck.
+	for step: int in 6:
+		var h: float = 0.5 * float(step + 1)
+		_test_static_box("TestStair_%d" % step, Vector3(2.0, h, 8.0), Vector3(112.0 + 2.0 * float(step) + 1.0, h * 0.5, 6.0), stone)
+	_test_static_box("TestStairDeck", Vector3(10.0, 3.0, 8.0), Vector3(129.0, 1.5, 6.0), stone)
+	# A short free-standing wall for wall-run and jump tests.
+	_test_static_box("TestWallRun", Vector3(2.0, 8.0, 24.0), Vector3(120.0, 4.0, -30.0), stone)
+	# Tall swing pole field (three rows of three, heights 10 / 14 / 18 m) in the south-east.
+	for i: int in 3:
+		for j: int in 3:
+			var px: float = 112.0 + 20.0 * float(i)
+			var pz: float = 58.0 + 18.0 * float(j)
+			var ph: float = 10.0 + 4.0 * float((i + j) % 3)
+			_test_pole(anchors, "TestPole_Field_%d_%d" % [i, j], Vector3(px, 0.0, pz), 0.9, ph, stone)
+	# Low slalom poles (no anchor marks) north-east, for collision and vault checks.
+	var slalom: Array[Vector3] = [Vector3(74.0, 0.0, -18.0), Vector3(80.0, 0.0, -24.0), Vector3(86.0, 0.0, -18.0), Vector3(92.0, 0.0, -24.0), Vector3(98.0, 0.0, -18.0)]
+	for k: int in slalom.size():
+		_test_pole(anchors, "TestPole_Slalom_%d" % k, slalom[k], 0.35, 3.0 + float(k % 2) * 1.5, stone, false)
+
+
+func _test_pole(anchors: SkeinAnchors, node_name: String, at: Vector3, radius: float, height: float, mat: Material, add_marks: bool = true) -> StaticBody3D:
+	var body: StaticBody3D = StaticBody3D.new()
+	body.name = node_name
+	body.collision_layer = 2
+	body.collision_mask = 0
+	body.position = at
+	var mesh: CylinderMesh = Fx.tube(radius, height, radius * 0.86)
+	mesh.radial_segments = 12
+	var mi: MeshInstance3D = Fx.mesh(mesh, mat)
+	mi.position = Vector3(0.0, height * 0.5, 0.0)
+	body.add_child(mi)
+	var shape: CylinderShape3D = CylinderShape3D.new()
+	shape.radius = radius
+	shape.height = height
+	body.add_child(Fx.collider(shape, Vector3(0.0, height * 0.5, 0.0)))
+	_content.add_child(body, true)
+	if add_marks and anchors != null:
+		var top: float = height + 0.05
+		anchors.add_point(at + Vector3(0.0, top, 0.0))
+		for sx: float in [-1.0, 1.0]:
+			for sz: float in [-1.0, 1.0]:
+				anchors.add_point(at + Vector3(sx * (radius + 0.22), top, sz * (radius + 0.22)))
+	return body
+
+
+func _test_ramp(node_name: String, x0: float, z: float, width: float, run_m: float, angle_deg: float, mat: Material, platform_len: float = 10.0) -> float:
+	var theta: float = deg_to_rad(angle_deg)
+	var rise: float = run_m * tan(theta)
+	var slope_len: float = run_m / cos(theta)
+	var thickness: float = 0.5
+	var up: Vector3 = Vector3(-sin(theta), cos(theta), 0.0)
+	var top_mid: Vector3 = Vector3(x0 + run_m * 0.5, rise * 0.5, z)
+	var center: Vector3 = top_mid - up * (thickness * 0.5)
+	var body: StaticBody3D = StaticBody3D.new()
+	body.name = node_name
+	body.collision_layer = 2
+	body.collision_mask = 0
+	body.transform = Transform3D(Basis(Vector3(0.0, 0.0, 1.0), theta), center)
+	body.add_child(Fx.mesh(Fx.box(Vector3(slope_len, thickness, width)), mat))
+	body.add_child(Fx.box_collider(Vector3(slope_len, thickness, width)))
+	_content.add_child(body, true)
+	var plat_x0: float = x0 + run_m
+	_test_static_box(node_name + "_Top", Vector3(platform_len, rise, width), Vector3(plat_x0 + platform_len * 0.5, rise * 0.5, z), mat)
+	return rise
+
+
+func _test_static_box(node_name: String, size: Vector3, at: Vector3, mat: Material, basis: Basis = Basis.IDENTITY, layer: int = 2) -> StaticBody3D:
+	var body: StaticBody3D = StaticBody3D.new()
+	body.name = node_name
+	body.collision_layer = layer
+	body.collision_mask = 0
+	body.transform = Transform3D(basis, at)
+	body.add_child(Fx.mesh(Fx.box(size), mat))
+	body.add_child(Fx.box_collider(size))
+	_content.add_child(body, true)
+	return body
+
+
+func _test_platform_marks(anchors: SkeinAnchors, base: Vector3, height: float, half_w: float) -> void:
+	if anchors == null or height < 6.0:
+		return
+	for sx: float in [-1.0, 1.0]:
+		for sz: float in [-1.0, 1.0]:
+			anchors.add_point(base + Vector3(sx * half_w, height + 0.05, sz * half_w))
+
+
+func _test_base_box_mesh(size: Vector3, mat: Material) -> ArrayMesh:
+	var source: BoxMesh = BoxMesh.new()
+	source.size = size
+	var arrays: Array = source.get_mesh_arrays()
+	var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+	for i: int in verts.size():
+		verts[i].y += size.y * 0.5
+	arrays[Mesh.ARRAY_VERTEX] = verts
+	var out: ArrayMesh = ArrayMesh.new()
+	out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	out.surface_set_material(0, mat)
+	return out
+
+
+func _test_base_cyl_mesh(radius: float, height: float, mat: Material) -> ArrayMesh:
+	var source: CylinderMesh = Fx.tube(radius, height, radius)
+	var arrays: Array = source.get_mesh_arrays()
+	var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+	for i: int in verts.size():
+		verts[i].y += height * 0.5
+	arrays[Mesh.ARRAY_VERTEX] = verts
+	var out: ArrayMesh = ArrayMesh.new()
+	out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	out.surface_set_material(0, mat)
+	return out
+
+
+func _test_breakable_chunk(chunk_id: int, mesh: Mesh, spots: Array[Transform3D], collider: Vector3) -> void:
+	if spots.is_empty():
+		return
+	var dict: Dictionary = {}
+	for i: int in spots.size():
+		dict[i] = spots[i]
+	var scatter: DestructibleScatter = DestructibleScatter.new()
+	_content.add_child(scatter)
+	scatter.build(chunk_id, mesh, dict, collider, false)
+
+
+func _build_test_props(mat: Material) -> void:
+	var crate_mat: StandardMaterial3D = Fx.matte(Color(0.45, 0.48, 0.52), 0.85)
+	var crate_mesh: ArrayMesh = _test_base_box_mesh(Vector3(1.1, 1.1, 1.1), crate_mat)
+	var crate_spots: Array[Transform3D] = []
+	for spot: Vector3 in [
+		Vector3(-1.2, 0.0, 32.0), Vector3(0.0, 0.0, 32.0), Vector3(1.2, 0.0, 32.0), Vector3(2.4, 0.0, 32.0),
+		Vector3(-1.2, 0.0, 33.2), Vector3(0.0, 0.0, 33.2), Vector3(0.0, 1.1, 32.0), Vector3(1.2, 1.1, 32.0),
+	]:
+		crate_spots.append(Transform3D(Basis.IDENTITY, spot))
+	_test_breakable_chunk(9101, crate_mesh, crate_spots, Vector3(1.1, 1.1, 1.1))
+	var barrel_mat: StandardMaterial3D = Fx.matte(Color(0.40, 0.43, 0.47), 0.85)
+	var barrel_mesh: ArrayMesh = _test_base_cyl_mesh(0.5, 1.25, barrel_mat)
+	var barrel_spots: Array[Transform3D] = []
+	for spot: Vector3 in [
+		Vector3(-10.0, 0.0, 31.0), Vector3(-8.7, 0.0, 31.0), Vector3(-7.4, 0.0, 31.0),
+		Vector3(-10.0, 0.0, 32.4), Vector3(-8.7, 0.0, 32.4), Vector3(-7.4, 0.0, 32.4),
+	]:
+		barrel_spots.append(Transform3D(Basis.IDENTITY, spot))
+	_test_breakable_chunk(9102, barrel_mesh, barrel_spots, Vector3(1.0, 1.25, 1.0))
+	# A few low grey cover blocks beside the crates, for vault and jump checks.
+	_test_static_box("TestCoverA", Vector3(2.4, 1.0, 2.4), Vector3(8.0, 0.5, 33.0), crate_mat)
+	_test_static_box("TestCoverB", Vector3(2.4, 2.0, 2.4), Vector3(11.5, 1.0, 33.0), crate_mat)
 
 
 func is_sandbox_flat() -> bool:

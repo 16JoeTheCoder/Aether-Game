@@ -545,16 +545,24 @@ func _on_empowered(peer: int, title: String, left: float, full: float) -> void:
 
 
 func _build_ultimate_alert() -> void:
+	# Small, quiet reminder in the top-right corner; never a screen-wide banner.
 	_ult_alert = PanelContainer.new()
+	_ult_alert.name = "UltimateReadyAlert"
 	_ult_alert.visible = false
 	_ult_alert.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var style: StyleBoxFlat = _flat(Color(0.24, 0.1, 0.02, 0.9), AMBER, 10.0)
-	style.set_corner_radius_all(6)
+	var style: StyleBoxFlat = _flat(Color(0.07, 0.085, 0.1, 0.78), Color(AMBER, 0.55), 4.0)
+	style.set_corner_radius_all(4)
+	style.content_margin_left = 7.0
+	style.content_margin_right = 7.0
+	style.content_margin_top = 2.0
+	style.content_margin_bottom = 2.0
 	_ult_alert.add_theme_stylebox_override("panel", style)
-	_ult_alert_label = _label("", 22, AMBER)
-	_ult_alert_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_ult_alert_label = _label("", 10, Color(AMBER, 0.95))
+	_ult_alert_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_ult_alert_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_ult_alert_label.clip_text = true
 	_ult_alert.add_child(_ult_alert_label)
-	_place(_ult_alert, Control.PRESET_CENTER_BOTTOM, Vector2(-360, -300), Vector2(720, 52))
+	_place(_ult_alert, Control.PRESET_TOP_RIGHT, Vector2(-296, 10), Vector2(284, 22))
 
 
 func _build_save_box() -> void:
@@ -700,7 +708,7 @@ func _on_ultimate_ready(peer: int, ready: bool, ult_name: String) -> void:
 	if not ready:
 		_ult_alert.visible = false
 		return
-	_ult_alert_label.text = "ULTIMATE READY [X] — %s" % ult_name.to_upper()
+	_ult_alert_label.text = "ULTIMATE [X] · %s" % ult_name.to_upper()
 	_ult_alert.modulate.a = 1.0
 	_ult_alert.scale = Vector2.ONE
 	_ult_alert.visible = true
