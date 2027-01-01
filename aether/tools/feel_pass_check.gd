@@ -234,6 +234,11 @@ func _run() -> void:
 		var spot: Vector3 = _safe_spot(world)
 		sk.recall_to(spot + Vector3.UP * 18.0)
 		await _frames(2)
+		# She hangs from real things only: put one up ahead of her.
+		var marks: SkeinAnchors = get_tree().get_first_node_in_group("skein_anchors") as SkeinAnchors
+		if marks != null:
+			marks.add_point(sk.global_position + sk.get_camera_rig().get_yaw_basis() * Vector3(3, 20, -24))
+		sk.velocity = sk.get_camera_rig().get_yaw_basis() * Vector3(0, 0, -20)
 		sk.start_swing(false)
 		await _frames(1)
 		swing_engaged = sk.is_swinging()

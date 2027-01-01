@@ -43,6 +43,8 @@ aether/assets/packs/audio/*.wav
 # ...and Tempest's storm bank: synthesis plus two CC-BY-3.0 thunder recordings (docs/CREDITS.md), from
 # assets/tools/asset-pipeline/sfx/build_tempest_sfx.mjs
 !aether/assets/packs/audio/tempest_*.wav
+# ...and Skein's silk bank: pure synthesis from assets/tools/asset-pipeline/sfx/build_skein_sfx.mjs
+!aether/assets/packs/audio/skein_*.wav
 #   Particle_FX / fire_rain / BinbunVFX (beam, loot, projectiles, portal) ship without a license file; recreate
 #   them with: node tools/asset-pipeline/sync-vfx.mjs --apply. (BinbunVFX_Vol2 is CC0 and is tracked.)
 aether/assets/Particle_FX/

@@ -2,7 +2,7 @@ extends Node
 
 ## Dev tool: worst frame after each kind of first-time event.
 ## godot --path aether --resolution 1600x900 res://tools/hitch.tscn -- --quality 0
-## `--tempest` plays Tempest's abilities instead of the general list.
+## `--tempest` plays Tempest's abilities instead of the general list, `--skein` Skein's ways to travel.
 
 var _worst: float = 0.0
 var _last: int = 0
@@ -59,6 +59,10 @@ func _run() -> void:
 	await get_tree().create_timer(2.0).timeout
 	if args.has("--tempest"):
 		await _tempest(director, at)
+		get_tree().quit()
+		return
+	if args.has("--skein"):
+		await _skein(director, at)
 		get_tree().quit()
 		return
 	await _event("walking", func() -> void: pass)
@@ -139,6 +143,54 @@ func _tempest(director: RunDirector, at: Vector3) -> void:
 		await _event("odinforce", combat.start_beam, 4.0)
 		await _until_calm(combat)
 	print("HITCH cape %.2f ms per frame" % (hero.get_animator() as TempestAnimator).get_cape().get_cost_ms())
+
+
+## On real keys. Twice, for the same reason.
+func _skein(director: RunDirector, at: Vector3) -> void:
+	var net: NetManager = get_tree().get_first_node_in_group("net_manager") as NetManager
+	if not net.sandbox_switch_hero(2):
+		print("HITCH FAIL no Skein")
+		return
+	await get_tree().create_timer(1.5).timeout
+	var hero: SkeinHero = net.get_local_hero() as SkeinHero
+	hero.recall_to(at + Vector3.UP)
+	hero.debug_set_hp(99999.0)
+	await get_tree().create_timer(1.5).timeout
+	# The first death of a session has its own cost, whoever deals it (see _tempest).
+	var raider: EnemyBase = director.spawn_enemy(hero.global_position + Vector3(0.0, 1.0, -6.0), 1, 0)
+	await get_tree().create_timer(1.0).timeout
+	await _event("first kill", func() -> void:
+		raider.apply_damage({"amount": 9999.0, "source_peer_id": 1, "hit_position": raider.global_position + Vector3.UP, "source_tag": "zip_kick"}), 2.0)
+	hero.cost_peak_ms = 0.0
+	for pass_no: int in 2:
+		await _event("standing", func() -> void: pass)
+		await _event("skip, swing", func() -> void:
+			Input.action_press("move_forward")
+			Input.action_press("fire_repulsor"), 6.0)
+		await _event("let go, land", func() -> void:
+			Input.action_release("fire_repulsor")
+			Input.action_release("move_forward"), 2.5)
+		await _event("glide", func() -> void:
+			hero.recall_to(hero.global_position + Vector3.UP * 50.0)
+			Input.action_press("move_forward")
+			Input.action_press("fire_missiles"), 3.0)
+		Input.action_release("fire_missiles")
+		Input.action_release("move_forward")
+		hero.recall_to(at + Vector3.UP)
+		await get_tree().create_timer(1.0).timeout
+		var ahead: Vector3 = SkeinMotor.flat(-hero.get_camera_rig().get_camera().global_basis.z).normalized()
+		var foe: EnemyBase = director.spawn_enemy(hero.global_position + ahead * 16.0 + Vector3.UP, 1, 0)
+		await get_tree().create_timer(1.0).timeout
+		await _event("zip kick", func() -> void:
+			if is_instance_valid(foe):
+				var to: Vector3 = Fx.center(foe) - hero.get_camera_rig().get_camera().global_position
+				hero.get_camera_rig().set_yaw(atan2(-to.x, -to.z))
+				hero.get_camera_rig().set("_pitch", atan2(to.y, Vector2(to.x, to.z).length()))
+			await get_tree().create_timer(0.15).timeout
+			Input.action_press("fire_repulsor"), 2.0)
+		Input.action_release("fire_repulsor")
+		print("HITCH her movement %.2f ms per tick, worst %.2f ms" % [hero.cost_ms, hero.cost_peak_ms])
+		hero.cost_peak_ms = 0.0
 
 
 ## Waits the Odinforce out; its end (the helmet shatters) is an event of its own.

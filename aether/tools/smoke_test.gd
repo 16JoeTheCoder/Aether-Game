@@ -918,6 +918,7 @@ func _check_passes_2_3() -> void:
 	skein.recall_to(DECK + Vector3(0, 40, 40))
 	await get_tree().physics_frame
 	await _aim(skein, skein.global_position + Vector3(0, 1.6, -60))
+	_hook(skein.global_position)
 	skein.start_swing(false)
 	var hand_a: bool = skein.is_swinging_right_hand()
 	skein.release_line()
@@ -1957,6 +1958,13 @@ func _check_tempest_kit() -> void:
 	_verdict("15", "Tempest: axe, combo, auto-throw, haul, Stormcall, Odinforce, leap, core batting, prism split")
 
 
+## Something real for Skein to hang from, up ahead: she never swings from empty sky.
+func _hook(from: Vector3) -> void:
+	var marks: SkeinAnchors = get_tree().get_first_node_in_group("skein_anchors") as SkeinAnchors
+	if _want(marks != null, "no anchor registry in the world"):
+		marks.add_point(from + Vector3(3, 20, -24))
+
+
 func _check_skein_kit() -> void:
 	var hero: SkeinHero = await _use_hero(2) as SkeinHero
 	if not _want(hero != null, "hero 3 did not take over"):
@@ -1970,6 +1978,7 @@ func _check_skein_kit() -> void:
 	await _until(func() -> bool: return not hero.is_on_floor(), 1.0)
 	await _aim(hero, hero.global_position + Vector3(0, 1.6, -60))
 	await _wait(0.14)
+	_hook(hero.global_position)
 	await _tap("jump_ascend")
 	_want(hero.is_swinging(), "mid-air Space did not throw a line")
 	var top: float = 0.0
@@ -1985,17 +1994,17 @@ func _check_skein_kit() -> void:
 	if hero.is_swinging():
 		await _tap("jump_ascend")
 	_want(not hero.is_swinging(), "line was not let go")
-	# Attack 2 (RMB / 2) while airborne: Kinetic Web Strike zip-kick splats the victim on the wall.
+	# A fresh press with a foe in the sights flies at it, kicks it and bounces off with the speed kept.
 	hero.recall_to(DECK + Vector3(0, 3.0, -8))
 	await _until(func() -> bool: return not hero.is_on_floor(), 1.0)
-	var foe: EnemyBase = _dummy(DECK + Vector3(0, 0, -18))
+	var foe: EnemyBase = _dummy(DECK + Vector3(0, 0, -24))
 	await _aim(hero, Fx.center(foe))
-	var splats: int = _count("splat")
-	await _tap("fire_missiles")
-	_want(combat.is_dashing(), "Attack 2 in the air did not start the Web Strike dash")
-	await _until(func() -> bool: return _count("splat") > splats, 2.5)
-	_want(_count("splat") > splats, "Web Strike did not splat its victim")
-	await _until(func() -> bool: return not combat.is_dashing(), 1.5)
+	await _wait(0.1)
+	var full: float = foe.get_hp()
+	await _tap("fire_repulsor")
+	await _until(func() -> bool: return not is_instance_valid(foe) or foe.get_hp() < full, 2.0)
+	_want(not is_instance_valid(foe) or foe.get_hp() < full, "the zip kick did not land")
+	_want(hero.velocity.length() > 14.0, "the zip kick killed her speed (%.0f m/s)" % hero.velocity.length())
 	time_ok = time_ok and is_equal_approx(Engine.time_scale, 1.0)
 	await _clear_foes()
 	hero.recall_to(DECK + Vector3(0, 0.2, 10))
@@ -2029,7 +2038,7 @@ func _check_skein_kit() -> void:
 	_want(combat.get_cooldown("e") > 0.0, "Skein E (special_e) did not trigger tether slingshot")
 	await _until(func() -> bool: return not combat.is_dashing(), 1.8)
 	_want(time_ok and is_equal_approx(Engine.time_scale, 1.0), "Engine.time_scale was mutated (%.2f)" % Engine.time_scale)
-	_verdict("16", "Skein: pendulum, web strike splat, Q/E specials, web blitz, time_scale", "%.0f m/s on a %.0f m line, blitz %d" % [top, longest, hurt])
+	_verdict("16", "Skein: pendulum, zip kick, Q/E specials, web blitz, time_scale", "%.0f m/s on a %.0f m line, blitz %d" % [top, longest, hurt])
 
 
 # --- 09b, 06, 12c --------------------------------------------------------------------------------

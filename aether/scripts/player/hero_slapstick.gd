@@ -59,7 +59,7 @@ func tick(delta: float, can_act: bool) -> void:
 func _tick_long_fall(delta: float) -> void:
 	_flail_left = maxf(0.0, _flail_left - delta)
 	var state: int = _hero.get_movement_state()
-	var fast: bool = _fall > LONG_FALL_SPEED and state == GameTypes.MovementState.GROUNDED \
+	var fast: bool = _fall > LONG_FALL_SPEED and state == GameTypes.MovementState.GROUNDED and not _hero.is_acrobat() \
 		and _hero.get_ride() == null and not _hero.is_eliminated()
 	if not fast:
 		if _hero.is_on_floor() or state != GameTypes.MovementState.GROUNDED or _fall <= LONG_FALL_SPEED * 0.6:

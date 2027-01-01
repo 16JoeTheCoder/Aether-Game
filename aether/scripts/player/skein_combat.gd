@@ -92,6 +92,8 @@ func _exit_tree() -> void:
 ## Attack 2 (RMB / 2) = Web Strike (speed-scaled damage & AOE): kinetic zip-kick / slingshot slam while moving fast or
 ##   swinging (scales up to 2.6x with speed!); explosive web-ball + taser net AOE when grounded against a group.
 func _use_weapon(_delta: float) -> void:
+	if (_hero as SkeinHero).has_motor():
+		return
 	var skein: SkeinHero = _hero as SkeinHero
 	var primary_tap: bool = _attack1_just_pressed() and _dash == Dash.NONE
 	var primary_hold: bool = _attack1_pressed() and _fire_cd <= 0.0 and _dash == Dash.NONE
@@ -317,10 +319,85 @@ func ability_q() -> void:
 		_q_hold = 0.0
 
 
-## Skein kinetic speed multiplier (1.0x at rest up to 2.6x at high swing/zip speed).
+## The speed part of her one damage budget: 1 standing, 2.6 flat out.
 func speed_damage_mult() -> float:
-	var spd: float = _hero.velocity.length()
-	return clampf(1.0 + (spd / 28.0), 1.0, 2.6)
+	return _speed_part(_hero.velocity.length())
+
+
+func _speed_part(speed: float) -> float:
+	var most: float = GritConfig.skein_num("kinetic_speed_max")
+	return clampf(1.0 + (most - 1.0) * speed / maxf(1.0, GritConfig.skein_num("kinetic_speed_full")), 1.0, most)
+
+
+## Everything that makes a blow heavier is added up here, once, and cut off at the hard cap.
+func kinetic_mult(speed: float) -> float:
+	return clampf(_speed_part(speed), 1.0, GritConfig.skein_num("kinetic_hard_cap"))
+
+
+# --- Blows: the owner says what it hit, the host decides what that did ----------------------------
+
+const CLAIMS: Dictionary = {"zip_kick": ["zip_damage", 34.0]}
+
+var _struck_ms: Dictionary = {}
+
+
+func claim(foe: Node3D, kind: String, way: Vector3) -> void:
+	if not is_instance_valid(foe) or not foe.is_inside_tree():
+		return
+	_rpc_claim.rpc_id(1, foe.get_path(), kind, _hero.global_position, way)
+	if not NetProtocol.is_server_authority():
+		# The host's answer takes a moment; the blow is felt now.
+		HitFeel.strike(foe, {"source_peer_id": _hero.get_peer_id(), "amount": _base(kind) * kinetic_mult(way.length()), "impulse": way.normalized() * float(CLAIMS[kind][1]), "hit_position": Fx.center(foe), "source_tag": kind, "is_overkill_gore": false})
+
+
+func _base(kind: String) -> float:
+	return GritConfig.skein_num(str(CLAIMS[kind][0]))
+
+
+@rpc("any_peer", "call_local", "reliable")
+func _rpc_claim(path: NodePath, kind: String, at: Vector3, way: Vector3) -> void:
+	if not NetProtocol.is_server_authority() or not multiplayer.get_remote_sender_id() in [0, _hero.get_peer_id()]:
+		return
+	judge(get_node_or_null(path) as Node3D, kind, at, way)
+
+
+## Why the last claim was turned down, for the tests and the developer panel. Empty after one that held.
+var refused: String = ""
+
+
+func _refuse(why: String) -> float:
+	refused = why
+	return 0.0
+
+
+## Host only. Returns the damage dealt, 0 for a claim that does not hold up.
+func judge(foe: Node3D, kind: String, at: Vector3, way: Vector3) -> float:
+	if foe == null or not CLAIMS.has(kind) or not at.is_finite() or not way.is_finite() or not _hero.is_armored():
+		return _refuse("not a claim")
+	if not foe.has_method("apply_damage") or not (foe.is_in_group("enemies") or foe.is_in_group("boss")):
+		return _refuse("not a foe")
+	# Two snapshots may lie between where she was and where she says she is, and as much between two views of the foe.
+	var slack: float = GritConfig.skein_num("claim_reach_m") + _hero.velocity.length() * 0.2
+	if at.distance_to(_hero.global_position) > slack or at.distance_to(Fx.center(foe)) > slack + float(foe.get_meta("reach", 0.0)):
+		return _refuse("too far: %.0f m from where she is, %.0f m from the foe" % [at.distance_to(_hero.global_position), at.distance_to(Fx.center(foe))])
+	# Not through a wall.
+	var eye: Vector3 = at + Vector3.UP * 1.4
+	var wall: Dictionary = _hero.get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(eye, Fx.center(foe), 1 | 2, [_hero.get_rid()]))
+	if not wall.is_empty() and wall["collider"] != foe and (wall["position"] as Vector3).distance_to(Fx.center(foe)) > 2.0 + float(foe.get_meta("reach", 0.0)):
+		return _refuse("behind a wall")
+	var now: int = Time.get_ticks_msec()
+	var key: int = foe.get_instance_id()
+	var wait: float = GritConfig.skein_num("strike_boss_lockout_s" if foe.is_in_group("boss") else "strike_foe_lockout_s")
+	if now - int(_struck_ms.get(key, -100000)) < int(wait * 1000.0):
+		return _refuse("too soon")
+	if _struck_ms.size() > 64:
+		_struck_ms.clear()
+	_struck_ms[key] = now
+	refused = ""
+	var speed: float = minf(way.length(), (_hero as SkeinHero).get_seen_speed() + GritConfig.skein_num("claim_speed_slack"))
+	var amount: float = _base(kind) * kinetic_mult(speed)
+	PhysicsImpactBus.impact(foe, _hero.get_peer_id(), amount, kind, way.normalized() * float(CLAIMS[kind][1]) + Vector3.UP * 5.0, Fx.center(foe))
+	return amount
 
 
 func zip_kick() -> void:

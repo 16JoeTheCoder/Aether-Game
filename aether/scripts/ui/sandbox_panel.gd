@@ -350,6 +350,11 @@ func _build_arena_page(page: VBoxContainer) -> void:
 	_damage_numbers.text = "Damage Numbers"
 	_damage_numbers.toggled.connect(_on_damage_numbers_toggled)
 	toggles.add_child(_damage_numbers)
+	var readout: CheckBox = CheckBox.new()
+	readout.text = "Skein Readout"
+	readout.tooltip_text = "Her motor state, speed, anchor, target and the promised against the flown arc"
+	readout.toggled.connect(_on_readout_toggled)
+	toggles.add_child(readout)
 
 	var diff_head: HBoxContainer = HBoxContainer.new()
 	page.add_child(diff_head)
@@ -674,6 +679,11 @@ func _on_training_dummy_pressed() -> void:
 	if _sandbox != null:
 		_sandbox.call("spawn_training_dummy")
 		_refresh_counts()
+
+
+func _on_readout_toggled(pressed: bool) -> void:
+	if _sandbox != null:
+		_sandbox.call("set_skein_readout", pressed)
 
 
 func _on_damage_numbers_toggled(pressed: bool) -> void:

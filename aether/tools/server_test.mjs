@@ -130,6 +130,27 @@ const scenarios = {
     await r.close();
     return r.end();
   },
+  // Skein on a friend's machine over a bad line: her host sees how she travels, believes a real kick and no lie.
+  async skein() {
+    const r = new Room('skein', 7814);
+    badLine(7815, 7814);
+    const host = r.bot('tok_anna', 0, 'launch,skein_watch', 20, { more: ['--host=7814'] });
+    await host.until('run started', 40);
+    const ann = r.bot('tok_ben', 2, 'skein', 20, { more: ['--join=127.0.0.1:7815'] });
+    await host.until('WATCH modes', 75);
+    await Promise.all([host.done, ann.done]);
+    for (const b of [ann, host]) console.log([...b.out.matchAll(/((?:SKEIN|WATCH) .*)/g)].map((m) => '  ' + m[1]).join('\n'));
+    for (const mode of ['SKIP', 'GLIDE', 'AIRBORNE']) {
+      r.want(new RegExp(`SKEIN modes=\\S*${mode}`).test(ann.out), `she never did ${mode}`);
+      r.want(new RegExp(`WATCH modes=\\S*${mode}`).test(host.out), `her host never saw ${mode}`);
+    }
+    r.want(Number(host.out.match(/line=(\d+)%/)?.[1]) > 80, 'her host does not see the line');
+    const blows = (host.out.match(/blows at=(\S*)/)?.[1] ?? '').split(',').filter(Boolean).map(Number);
+    r.want(blows.every((d) => d < 25), 'the host believed a kick from ninety metres up');
+    r.want(blows.length > 0 && blows.length <= 3, `${blows.length} of her kicks did damage`);
+    r.want(Number(host.out.match(/seen=(\d+)/)?.[1]) < 75, 'her host thinks she is faster than she can be');
+    return r.end();
+  },
   async victory() {
     const r = new Room('victory', 7802);
     await r.open();

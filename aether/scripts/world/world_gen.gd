@@ -36,6 +36,7 @@ var _content: Node3D
 var _growth: Array[Dictionary] = []
 var _lamps: Array[OmniLight3D] = []
 var _lamp_clock: float = 0.0
+var _anchors: SkeinAnchors
 var _tint: FastNoiseLite = FastNoiseLite.new()
 var _grass: ShaderMaterial
 var _carpet: MultiMesh
@@ -131,6 +132,7 @@ func clear_world() -> void:
 	_growth.clear()
 	_lamps.clear()
 	_decor_holders.clear()
+	_anchors = null
 	if _content != null:
 		remove_child(_content)
 		_content.queue_free()
@@ -159,6 +161,10 @@ func generate(world_seed: int, _active_mutators: Array[int] = []) -> void:
 	_build_scatter()
 	_build_ground_patches()
 	_build_hazards()
+	_anchors = SkeinAnchors.new()
+	_anchors.name = "SkeinAnchors"
+	_content.add_child(_anchors)
+	_anchors.build(_plan)
 	for path: String in coming:
 		ResourceLoader.load_threaded_get(path)
 	apply_quality()
@@ -283,6 +289,43 @@ void fragment() {
 			cap.position = Vector3(0.0, h + 0.25, 0.0)
 			tower.add_child(cap)
 			_content.add_child(tower)
+	var anchors: SkeinAnchors = SkeinAnchors.new()
+	anchors.name = "SkeinAnchors"
+	_content.add_child(anchors)
+	for child: Node in _content.get_children():
+		if child is StaticBody3D and str(child.name).begins_with("SwingPylon"):
+			var tower: StaticBody3D = child as StaticBody3D
+			var cap: Node3D = tower.get_child(tower.get_child_count() - 1) as Node3D
+			var top: float = cap.position.y + 0.25
+			for sx: float in [-1.0, 1.0]:
+				for sz: float in [-1.0, 1.0]:
+					anchors.add_point(tower.position + Vector3(sx * 1.55, top + 0.05, sz * 1.55))
+	_anchors = anchors
+	_build_skein_course(anchors, pylon_mat)
+
+
+## Outside the pylon rings: a lane of Loom Spires to the
+## north, a canyon of two walls to the west, hurdles to the south. The east side stays open ground.
+func _build_skein_course(anchors: SkeinAnchors, stone: Material) -> void:
+	var lane: Array[Dictionary] = []
+	for i: int in 10:
+		lane.append({"id": i, "pos": Vector3(-220.0 + 36.0 * i, 0.0, -160.0 + (11.0 if i % 2 == 0 else -11.0)), "yaw": PI * 0.5, "height": 15.0 + 3.0 * (i % 4), "variant": i % SkeinAnchors.VARIANTS.size()})
+	anchors.build_spires(lane)
+	for wall: Array in [
+		[Vector3(-176.0, 12.0, 10.0), Vector3(3.0, 24.0, 180.0)],
+		[Vector3(-194.0, 12.0, 10.0), Vector3(3.0, 24.0, 180.0)],
+		[Vector3(-30.0, 0.6, 205.0), Vector3(40.0, 1.2, 1.2)],
+		[Vector3(-30.0, 0.9, 175.0), Vector3(40.0, 1.8, 1.2)],
+		[Vector3(-30.0, 1.2, 145.0), Vector3(40.0, 2.4, 1.2)],
+	]:
+		var block: StaticBody3D = StaticBody3D.new()
+		block.name = "CourseBlock"
+		block.collision_layer = 2
+		block.collision_mask = 0
+		block.position = wall[0]
+		block.add_child(Fx.mesh(Fx.box(wall[1]), stone))
+		block.add_child(Fx.box_collider(wall[1], Vector3.ZERO))
+		_content.add_child(block, true)
 
 
 func is_sandbox_flat() -> bool:
@@ -519,6 +562,8 @@ func apply_quality() -> void:
 	for holder: MultiMeshInstance3D in _decor_holders:
 		if is_instance_valid(holder):
 			holder.visibility_range_end = DECOR_REACH_M * dist_scale
+	if _anchors != null:
+		_anchors.apply_quality()
 
 
 ## Five curved blades in a fan.

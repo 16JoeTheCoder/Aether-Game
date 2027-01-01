@@ -109,6 +109,14 @@ func get_panel() -> Node:
 	return _panel
 
 
+func set_skein_readout(on: bool) -> void:
+	var old: Node = get_node_or_null("SkeinOverlay")
+	if on and old == null:
+		add_child(SkeinOverlay.new())
+	elif not on and old != null:
+		old.free()
+
+
 func _process(delta: float) -> void:
 	_hot_reload_clock += delta
 	if _hot_reload_clock >= HOT_RELOAD_POLL_S:

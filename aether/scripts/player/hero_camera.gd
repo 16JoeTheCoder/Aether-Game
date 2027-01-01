@@ -18,6 +18,21 @@ var _length: float = 3.8
 var extra_length: float = 0.0
 ## 1 without a helmet: the view swims a little.
 var wobble: float = 0.0
+## Set by heroes who travel fast without jets (Skein). Untouched, the picture is the same as ever.
+var look_ahead: Vector3 = Vector3.ZERO
+## Widest the picture may open at full speed, in degrees over the base. Below 0: the usual boost range.
+var fov_extra: float = -1.0
+## Extra roll in radians, already scaled by the player's motion setting.
+var lean: float = 0.0
+## How closely the picture follows her up and down. Lower rides over a string of bounds instead of bobbing with them.
+var rise_rate: float = 13.5
+## 1 looks over the right shoulder, -1 over the left: away from a wall she runs along.
+var shoulder_side: float = 1.0
+var _side: float = 1.0
+## How much of the way from her head to the eye's pivot is free.
+var _free: float = 1.0
+var _rise: float = 13.5
+var _ahead: Vector3 = Vector3.ZERO
 var _splat_left: float = 0.0
 var _fov: float = 75.0
 var _fov_goal: float = 75.0
@@ -135,16 +150,36 @@ func follow(state: int, bank: float, delta: float, hero_velocity: Vector3 = Vect
 	var ease_in: float = 1.0 - exp(-4.2 * delta)
 	var target_len: float = GameConfig.num("hero_iron_man.camera." + length_key, 4.2) + speed_t * 0.85 + extra_length
 	_length = lerpf(_length, target_len, ease_in)
+	if fov_extra >= 0.0:
+		boost_fov = base_fov + fov_extra
 	_fov_goal = lerpf(base_fov, boost_fov, speed_t) + _fov_kick
 	_splat_left = maxf(0.0, _splat_left - delta)
 	if _splat_left > 0.0:
 		_length = lerpf(_length, target_len + 2.2, ease_in * 1.6)
 		_fov_goal = base_fov - 16.0
 	_bank_goal = 0.14 if _splat_left > 0.0 else clampf(bank * GameConfig.num("hero_iron_man.camera.banking_lag_weight", 0.12), -0.14, 0.14)
+	if _splat_left <= 0.0 and lean != 0.0:
+		_bank_goal = clampf(lean, -0.14, 0.14)
 	# Gentle velocity-based lag that pulls back cleanly without shifting the aim reticle sideways.
 	var max_lag: float = 0.65
 	_lag_goal = (-accel * 0.008 - _smooth_vel * 0.007).limit_length(max_lag)
 	_arm.spring_length = _length
+
+
+## The arm starts beside her, and beside her can be inside a wall, which then vanishes from the picture.
+func _clear_of_walls(offset: Vector3, step: float) -> Vector3:
+	var head: Vector3 = Vector3.UP * _shoulder.y
+	var way: Vector3 = offset - head
+	var far: float = way.length()
+	if far < 0.05:
+		return offset
+	var from: Vector3 = _smooth_origin + head
+	var ray: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(from, from + way / far * (far + 0.35), _arm.collision_mask)
+	ray.hit_from_inside = false
+	var hit: Dictionary = get_world_3d().direct_space_state.intersect_ray(ray)
+	var free: float = 1.0 if hit.is_empty() else clampf((from.distance_to(hit["position"]) - 0.35) / far, 0.0, 1.0)
+	_free = free if free < _free else lerpf(_free, free, 1.0 - exp(-5.0 * step))
+	return head + way * _free
 
 
 ## Placed once per drawn frame with smooth damped pivot tracking so ground, flight, takeoff, landing and hits stay silky.
@@ -156,6 +191,7 @@ func _process(delta: float) -> void:
 	_fov = lerpf(_fov, _fov_goal, 1.0 - exp(-5.5 * step))
 	_roll = lerpf(_roll, _bank_goal, 1.0 - exp(-5.0 * step))
 	_lag_offset = _lag_offset.lerp(_lag_goal, 1.0 - exp(-6.5 * step))
+	_ahead = _ahead.lerp(look_ahead, 1.0 - exp(-3.2 * step))
 	_trauma = maxf(0.0, _trauma - step * 1.65)
 	var raw_origin: Vector3 = hero.get_global_transform_interpolated().origin
 	if not _origin_ready or _smooth_origin.distance_to(raw_origin) > 12.0:
@@ -164,14 +200,19 @@ func _process(delta: float) -> void:
 	else:
 		# Crisp horizontal tracking with gentle vertical damping so small terrain bumps and takeoff/landing transitions never jerk.
 		var horiz_t: float = 1.0 - exp(-22.0 * step)
-		var vert_t: float = 1.0 - exp(-13.5 * step)
+		_rise = lerpf(_rise, rise_rate, 1.0 - exp(-4.0 * step))
+		var vert_t: float = 1.0 - exp(-_rise * step)
 		_smooth_origin = Vector3(
 			lerpf(_smooth_origin.x, raw_origin.x, horiz_t),
 			lerpf(_smooth_origin.y, raw_origin.y, vert_t),
 			lerpf(_smooth_origin.z, raw_origin.z, horiz_t)
 		)
 	var yaw_basis: Basis = get_yaw_basis()
-	global_transform = Transform3D(yaw_basis * Basis(Vector3.RIGHT, _pitch), _smooth_origin + yaw_basis * _shoulder + _lag_offset)
+	_side = lerpf(_side, shoulder_side, 1.0 - exp(-7.0 * step))
+	var offset: Vector3 = yaw_basis * (_shoulder * Vector3(_side, 1.0, 1.0)) + _lag_offset + _ahead
+	if fov_extra >= 0.0:
+		offset = _clear_of_walls(offset, step)
+	global_transform = Transform3D(yaw_basis * Basis(Vector3.RIGHT, _pitch), _smooth_origin + offset)
 	_kick_speed += (-_kick * 360.0 - _kick_speed * 28.0) * step
 	_kick += _kick_speed * step
 	# Smooth pull-in when geometry is close, smooth ease-out when clear (no abrupt spring snapping).

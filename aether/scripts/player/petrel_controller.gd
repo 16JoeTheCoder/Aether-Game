@@ -499,6 +499,11 @@ func grant_iframes(seconds: float) -> void:
 	_invulnerable_until_ms = maxi(_invulnerable_until_ms, until)
 
 
+## At home in the air without jets: a long fall is a dive, not an accident, and speed makes no sonic boom.
+func is_acrobat() -> bool:
+	return false
+
+
 func _tick_flight_dust(delta: float) -> void:
 	_flight_dust_cd = maxf(0.0, _flight_dust_cd - delta)
 	if not is_flying() or velocity.length() < 12.0 or _flight_dust_cd > 0.0:
@@ -1293,7 +1298,7 @@ func _carry_by_ally() -> void:
 
 
 func is_carrying_ally() -> bool:
-	if not is_armored() or not is_flying():
+	if not is_inside_tree() or not is_armored() or not is_flying():
 		return false
 	for other: Node in get_tree().get_nodes_in_group("heroes"):
 		if other != self and not (other as PetrelHero).is_armored() and not (other as PetrelHero).is_eliminated() and (other as PetrelHero).global_position.distance_to(global_position) < 3.0:

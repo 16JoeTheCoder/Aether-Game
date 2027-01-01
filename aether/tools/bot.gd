@@ -379,6 +379,144 @@ func _job_odin_late() -> void:
 	_say("LATE sees=%s" % await _until(seen, 6.0))
 
 
+## Skein travels on real keys: skips, a glide, a zip kick on a foe the host put there, and one lie the host must not believe.
+func _job_skein() -> void:
+	await _until(func() -> bool: return _in_run() and _friend() != null, 60.0)
+	await _wait(9.0)
+	var skein: SkeinHero = _hero() as SkeinHero
+	if skein == null:
+		_say("SKEIN missing")
+		return
+	var modes: Dictionary = {}
+	var top: float = 0.0
+	var start: Vector3 = skein.global_position
+	skein.repair_full()
+	Input.action_press("move_forward")
+	Input.action_press("fire_repulsor")
+	var end: int = Time.get_ticks_msec() + 7000
+	while Time.get_ticks_msec() < end:
+		await get_tree().physics_frame
+		modes[skein.get_mode()] = true
+		top = maxf(top, skein.velocity.length())
+	_all_up()
+	skein.recall_to(skein.global_position + Vector3.UP * 45.0)
+	skein.velocity = skein.get_camera_rig().get_yaw_basis() * Vector3(0, 0, -25)
+	await _wait(0.3)
+	Input.action_press("fire_missiles")
+	end = Time.get_ticks_msec() + 2500
+	while Time.get_ticks_msec() < end:
+		await get_tree().physics_frame
+		modes[skein.get_mode()] = true
+	_all_up()
+	# The fight is where she landed: the run may have ended over water or behind a hill.
+	skein.recall_to(start + Vector3.UP)
+	_say("SKEIN modes=%s top=%.0f" % [_mode_names(modes), top])
+	var foe: Array = [null]
+	# The host clears the old ones away first.
+	await _wait(2.0)
+	await _until(func() -> bool:
+		foe[0] = Fx.nearest(get_tree(), &"enemies", skein.global_position, 400.0)
+		return foe[0] != null
+	, 15.0)
+	if foe[0] == null:
+		_say("SKEIN no foe")
+		return
+	# Nobody is believed who hits from across the island.
+	skein.recall_to((foe[0] as Node3D).global_position + Vector3(0, 90, 0))
+	await _wait(0.6)
+	if not is_instance_valid(foe[0]):
+		_say("SKEIN the foe is gone")
+		return
+	(skein.get_combat() as SkeinCombat).claim(foe[0], "zip_kick", Vector3(0, 0, 60))
+	await _wait(0.5)
+	var blows: Array[int] = [0]
+	for go: int in 3:
+		if not is_instance_valid(foe[0]):
+			break
+		var at: Vector3 = Fx.center(foe[0])
+		skein.recall_to(at + Vector3(0, 5, 20))
+		await _wait(0.35)
+		if not is_instance_valid(foe[0]):
+			break
+		var to: Vector3 = Fx.center(foe[0]) - skein.get_camera_rig().get_camera().global_position
+		skein.get_camera_rig().set_yaw(atan2(-to.x, -to.z))
+		skein.get_camera_rig().set("_pitch", atan2(to.y, Vector2(to.x, to.z).length()))
+		await _wait(0.12)
+		Input.action_press("fire_repulsor")
+		if await _until(func() -> bool: return skein.get_mode() == SkeinMotor.State.ZIP, 0.5):
+			await _until(func() -> bool: return skein.get_mode() != SkeinMotor.State.ZIP, 2.0)
+			blows[0] += 1
+			_say("SKEIN kick from %s foe %s, %.1f m apart, hit at %.0f m/s" % [(at + Vector3(0, 5, 20)).round(), Fx.center(foe[0]).round(), Fx.center(foe[0]).distance_to(skein.global_position), skein.get_motor().hit_velocity.length()])
+		else:
+			_say("SKEIN no zip: %s, lock %s, %.0f m from the foe" % [SkeinMotor.State.keys()[skein.get_mode()], skein.get_motor().probe.lock, Fx.center(foe[0]).distance_to(skein.global_position) if is_instance_valid(foe[0]) else -1.0])
+		_all_up()
+	_say("SKEIN kicks=%d" % blows[0])
+
+
+func _all_up() -> void:
+	for key: String in ["move_forward", "fire_repulsor", "fire_missiles"]:
+		Input.action_release(key)
+
+
+func _mode_names(modes: Dictionary) -> String:
+	var names: Array = modes.keys().map(func(m: int) -> String: return SkeinMotor.State.keys()[m])
+	names.sort()
+	return ",".join(names)
+
+
+## The same Skein as her host sees her; he also provides the foe.
+func _job_skein_watch() -> void:
+	await _until(func() -> bool: return _in_run() and _friend() != null, 60.0)
+	await _until(func() -> bool: return _friend() is SkeinHero, 10.0)
+	var skein: SkeinHero = _friend() as SkeinHero
+	if skein == null:
+		_say("WATCH no Skein")
+		return
+	var modes: Dictionary = {}
+	var lined: int = 0
+	var on_line: int = 0
+	var seen: float = 0.0
+	var step: float = 0.0
+	var last: Vector3 = skein.global_position
+	var foe: EnemyBase = null
+	var down_ms: int = 0
+	var blows: Array[int] = []
+	var said: PackedStringArray = PackedStringArray()
+	var her_id: int = skein.get_peer_id()
+	# A lambda keeps the value a variable has now, so the foe to come goes in a box.
+	var box: Array = [null]
+	GameEvents.hero_damage_dealt.connect(func(peer: int, _amount: float, tag: String) -> void:
+		if peer == her_id and tag == "zip_kick" and is_instance_valid(skein) and is_instance_valid(box[0]):
+			blows.append(int(skein.global_position.distance_to((box[0] as Node3D).global_position))))
+	var end: int = Time.get_ticks_msec() + 42000
+	while Time.get_ticks_msec() < end and is_instance_valid(skein) and blows.size() < 3:
+		await get_tree().physics_frame
+		if not is_instance_valid(skein):
+			break
+		var mode: int = skein.get_mode()
+		var why: String = (skein.get_combat() as SkeinCombat).refused
+		if not why.is_empty() and not said.has(why):
+			said.append(why)
+		modes[mode] = true
+		seen = maxf(seen, skein.get_seen_speed())
+		if mode == SkeinMotor.State.SKIP or mode == SkeinMotor.State.SWING:
+			on_line += 1
+			lined += int(skein.is_on_line())
+			step = maxf(step, skein.global_position.distance_to(last))
+		last = skein.global_position
+		if down_ms == 0 and modes.has(SkeinMotor.State.GLIDE) and mode != SkeinMotor.State.GLIDE:
+			down_ms = Time.get_ticks_msec()
+		if foe == null and down_ms > 0 and Time.get_ticks_msec() > down_ms + 1000:
+			_director().clear_enemies()
+			foe = _director().spawn_enemy(skein.global_position + Vector3(0, 1, -12), 0, 0)
+			box[0] = foe
+			foe.set_max_hp(50000.0)
+			foe.set_modifiers(0.0, 0.0, 0.0)
+	_say("WATCH refusals: %s" % "; ".join(said))
+	_say("WATCH blows at=%s" % ",".join(blows.map(func(d: int) -> String: return str(d))))
+	_say("WATCH modes=%s line=%d%% seen=%.0f step=%.2f" % [_mode_names(modes), 100 * lined / maxi(1, on_line), seen, step])
+
+
 func _job_look() -> void:
 	await _until(_in_run, 60.0)
 	await _wait(2.0)

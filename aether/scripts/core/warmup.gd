@@ -65,6 +65,17 @@ func _ready() -> void:
 		for path: String in AssetResolver.get_paths_for_role("audio.tempest_" + cue):
 			if ResourceLoader.exists(path):
 				_kept.append(load(path))
+	# Skein: all her sounds, the limbs that come out in a fight and the silk of her sail. The spires stand in the world.
+	for cue: String in SkeinAudio.FALLBACK_DB:
+		for path: String in AssetResolver.get_paths_for_role("audio.skein_" + cue):
+			if ResourceLoader.exists(path):
+				_kept.append(load(path))
+	for part: String in ["loom_limb", "back_mount"]:
+		_place("res://assets/models/web_slinger/%s_lod0.glb" % part)
+	var silk: ShaderMaterial = ShaderMaterial.new()
+	silk.shader = load(SkeinSail.SHADER) as Shader
+	_kept.append(silk)
+	add_child(Fx.mesh(Fx.box(Vector3.ONE), silk))
 	_ribbon = StormHammer.wake()
 	add_child(_ribbon)
 	# Warm up unified feel spec, grit tunables, hero card metadata, Petrel FX meshes, and active-boss beacon shader.

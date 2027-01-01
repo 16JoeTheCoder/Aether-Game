@@ -133,7 +133,12 @@ static func freeze(node: Node, seconds: float) -> void:
 
 static func _thaw(id: int) -> void:
 	var node: Node = instance_from_id(id) as Node
-	if node == null or Time.get_ticks_msec() < int(node.get_meta("frozen_until", 0)) - 8:
+	if node == null or not node.is_inside_tree():
+		return
+	# A timer can ring a frame early, and a second blow may have moved the end: look again, never leave it frozen.
+	var left: int = int(node.get_meta("frozen_until", 0)) - Time.get_ticks_msec()
+	if left > 8:
+		node.get_tree().create_timer(left / 1000.0, true, false, true).timeout.connect(_thaw.bind(id))
 		return
 	for player: Node in node.find_children("*", "AnimationMixer", true, false):
 		player.process_mode = Node.PROCESS_MODE_INHERIT

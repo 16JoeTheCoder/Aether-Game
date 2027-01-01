@@ -274,7 +274,7 @@ func _sonic(hero: PetrelHero, memory: Dictionary, slot: int, shown: bool) -> voi
 	var top: float = maxf(GameConfig.num("feel.sonic.min_mps", 36.0), hero.get_kit().boost_speed * GameConfig.num("feel.sonic.of_boost", 0.95))
 	if speed < top * GameConfig.num("feel.sonic.rearm", 0.7):
 		memory["armed"] = true
-	if not shown or not memory["armed"] or speed < top or not hero.is_flying():
+	if not shown or not memory["armed"] or speed < top or not hero.is_flying() or hero.is_acrobat():
 		return
 	memory["armed"] = false
 	_booms += 1
