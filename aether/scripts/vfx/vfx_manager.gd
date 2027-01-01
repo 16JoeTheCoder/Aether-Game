@@ -86,9 +86,11 @@ static func debris(at: Vector3, normal: Vector3, surface: String, sparks: int, c
 
 
 static func lightning(from: Vector3, to: Vector3) -> void:
-	if is_instance_valid(_instance):
-		_instance._bolt(from, to, 0.35)
-		_instance._explode(to, 3.0)
+	if not is_instance_valid(_instance):
+		return
+	_instance._bolt(from, to, 0.35)
+	StormFx.impact(_instance, to, 0.8 if from.distance_to(to) < 24.0 else 1.5)
+	AudioMixer.play_at("zap", to)
 
 
 static func shake_at(at: Vector3, strength: float, reach: float) -> void:
@@ -247,17 +249,12 @@ func _explode(at: Vector3, radius: float) -> void:
 
 
 func _bolt(from: Vector3, to: Vector3, seconds: float) -> void:
-	var last: Vector3 = from
-	var steps: int = maxi(3, int(from.distance_to(to) / 7.0))
-	for i: int in range(1, steps + 1):
-		var next: Vector3 = from.lerp(to, float(i) / steps)
-		if i < steps:
-			next += Vector3(randf_range(-1, 1), randf_range(-0.4, 0.4), randf_range(-1, 1)) * 2.8
-		Fx.beam(self, last, next, 0.14, ZAP, seconds)
-		if randf() < 0.25:
-			Fx.beam(self, next, next + Vector3(randf_range(-9, 9), -7.0, randf_range(-9, 9)), 0.06, ZAP, seconds * 0.7)
-		last = next
-	_flash(to + Vector3.UP * 4.0, ZAP, 14.0, 60.0, seconds)
+	var reach: float = from.distance_to(to)
+	if reach < 0.05:
+		return
+	var sky: bool = reach > 24.0
+	StormFx.bolt(self, from, to, clampf(reach / 32.0, 1.0, 3.0) if sky else 1.0, seconds, 6 if sky else 3)
+	_flash(to + Vector3.UP * 2.5, ZAP, 3.0, 26.0, minf(seconds, 0.3))
 
 
 # --- Events --------------------------------------------------------------------------------------
