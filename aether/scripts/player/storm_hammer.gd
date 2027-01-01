@@ -41,6 +41,20 @@ static func _grit(key: String, fallback: float) -> float:
 	return GritConfig.tempest_num("tempest_" + key, fallback)
 
 
+## A thin charged wake that narrows and dies out behind the hammer.
+static func _wake() -> Trail3D:
+	var wake: Trail3D = Fx.trail(Color(0.62, 0.78, 1.0, 0.5), 0.16, 0.2)
+	var taper: Curve = Curve.new()
+	taper.add_point(Vector2(0.0, 1.0))
+	taper.add_point(Vector2(1.0, 0.0))
+	wake.width_curve = taper
+	var fade: Gradient = Gradient.new()
+	fade.set_color(0, Color(0.8, 0.9, 1.0, 0.55))
+	fade.set_color(1, Color(0.3, 0.45, 1.0, 0.0))
+	wake.color_gradient = fade
+	return wake
+
+
 func _ready() -> void:
 	add_to_group("hero_projectiles")
 	collision_layer = 16
@@ -54,7 +68,7 @@ func _ready() -> void:
 	_model.scale = Vector3.ONE * 1.25
 	add_child(_model)
 	(_thrower.get_animator() as TempestAnimator).dress_weapon(_model)
-	add_child(Fx.trail(Color(0.7, 0.84, 1.0, 0.5), 0.22, 0.28))
+	add_child(_wake())
 	StormFx.crackle(self, 0.6, LIFE_S, 0.6)
 
 
