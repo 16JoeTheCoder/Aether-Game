@@ -60,6 +60,13 @@ static func explosion(at: Vector3, radius: float) -> void:
 		_instance._explode(at, radius)
 
 
+## Loads and draws the pack's impact effects before a fight does. The first body against a wall used to cost 180 ms.
+static func warm(at: Vector3) -> void:
+	if is_instance_valid(_instance):
+		for tag: String in ["impact_01", "big_impact_01", "big_impact_02"]:
+			_instance._pack(tag, at, 1.0, 0.5)
+
+
 static func dust(at: Vector3, radius: float) -> void:
 	if is_instance_valid(_instance):
 		_instance._dust_at(at, radius)

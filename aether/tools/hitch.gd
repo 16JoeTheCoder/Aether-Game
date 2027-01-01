@@ -2,9 +2,13 @@ extends Node
 
 ## Dev tool: worst frame after each kind of first-time event.
 ## godot --path aether --resolution 1600x900 res://tools/hitch.tscn -- --quality 0
+## `--tempest` plays Tempest's abilities instead of the general list.
 
 var _worst: float = 0.0
 var _last: int = 0
+var _began: int = 0
+var _label: String = ""
+var _worst_at: float = 0.0
 
 
 func _ready() -> void:
@@ -13,17 +17,24 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	var now: int = Time.get_ticks_usec()
-	_worst = maxf(_worst, (now - _last) / 1000.0)
+	if (now - _last) / 1000.0 > _worst:
+		_worst = (now - _last) / 1000.0
+		_worst_at = (now - _began) / 1000000.0
+	# Also between the events: a slow frame that belongs to none of them would otherwise be blamed on the next or missed.
+	if _label != "" and (now - _last) / 1000.0 > 80.0:
+		print("HITCH SLOW %.1f ms, %.2f s after '%s' began, %.1f s into the session" % [(now - _last) / 1000.0, (now - _began) / 1000000.0, _label, now / 1000000.0])
 	_last = now
 
 
 func _event(label: String, what: Callable, seconds: float = 1.5) -> void:
 	_worst = 0.0
 	_last = Time.get_ticks_usec()
+	_began = _last
+	_label = label
 	what.call()
 	var script_ms: float = (Time.get_ticks_usec() - _last) / 1000.0
 	await get_tree().create_timer(seconds).timeout
-	print("HITCH %-14s worst frame %.1f ms (its script %.1f ms)" % [label, _worst, script_ms])
+	print("HITCH %-14s worst frame %.1f ms after %.2f s (its script %.1f ms)" % [label, _worst, _worst_at, script_ms])
 
 
 func _run() -> void:
@@ -46,6 +57,10 @@ func _run() -> void:
 	hero.recall_to(at + Vector3.UP)
 	hero.debug_set_hp(99999.0)
 	await get_tree().create_timer(2.0).timeout
+	if args.has("--tempest"):
+		await _tempest(director, at)
+		get_tree().quit()
+		return
 	await _event("walking", func() -> void: pass)
 	for biome: int in [1, 2, 3, 4]:
 		await _event("raiders %d" % biome, func() -> void:
@@ -84,3 +99,53 @@ func _run() -> void:
 	await _event("archon phase 2", func() -> void: boss.skip_phase(), 5.0)
 	await _event("archon phase 3", func() -> void: boss.skip_phase(), 5.0)
 	get_tree().quit()
+
+
+## Each ability twice: the first use shows what the warm-up missed, the second what it costs for real.
+func _tempest(director: RunDirector, at: Vector3) -> void:
+	var net: NetManager = get_tree().get_first_node_in_group("net_manager") as NetManager
+	if not net.sandbox_switch_hero(1):
+		print("HITCH FAIL no Tempest")
+		return
+	await get_tree().create_timer(1.5).timeout
+	var hero: TempestHero = net.get_local_hero() as TempestHero
+	hero.recall_to(at + Vector3.UP)
+	hero.debug_set_hp(99999.0)
+	await get_tree().create_timer(1.5).timeout
+	var combat: TempestCombat = hero.get_combat() as TempestCombat
+	await _event("standing", func() -> void: pass)
+	# The first death of a session has its own cost, whoever deals it: taken here so that it is not blamed on an ability.
+	var raider: EnemyBase = director.spawn_enemy(hero.global_position + Vector3(0.0, 1.0, -6.0), 1, 0)
+	await get_tree().create_timer(1.0).timeout
+	await _event("first kill", func() -> void:
+		raider.apply_damage({"amount": 9999.0, "source_peer_id": 1, "hit_position": raider.global_position + Vector3.UP, "source_tag": "storm_hammer"}), 2.0)
+	await _event("throw at air", combat.throw_hammer, 2.5)
+	for i: int in 4:
+		director.spawn_enemy(hero.global_position + Vector3(5.0, 1.0, i * 2.0), 1, 0)
+	await get_tree().create_timer(1.0).timeout
+	await _event("four die", func() -> void: Fx.blast(get_tree(), [&"enemies"] as Array[StringName], hero.global_position, 40.0, 9999.0, 30.0, 1, "storm_hammer", false, true), 2.0)
+	for pass_no: int in 2:
+		for i: int in 8:
+			director.spawn_enemy(hero.global_position + Vector3(5.0, 1.0, 0.0).rotated(Vector3.UP, i * TAU / 8.0), 1, 0)
+		await get_tree().create_timer(1.5).timeout
+		for beat: int in 3:
+			await _event("swing %d" % (beat + 1), combat.swing, 0.9)
+		await _event("throw", combat.throw_hammer, 2.5)
+		combat.cooldowns["q"] = 0.0
+		combat.energy = 100.0
+		await _event("stormcall", combat.ability_q, 2.5)
+		await _event("leap crater", combat.leap_slam.bind(1.0), 2.5)
+		hero.apply_super_charge()
+		await _event("odinforce", combat.start_beam, 4.0)
+		await _until_calm(combat)
+	print("HITCH cape %.2f ms per frame" % (hero.get_animator() as TempestAnimator).get_cape().get_cost_ms())
+
+
+## Waits the Odinforce out; its end (the helmet shatters) is an event of its own.
+func _until_calm(combat: TempestCombat) -> void:
+	_worst = 0.0
+	var end: int = Time.get_ticks_msec() + 20000
+	while combat.is_odinforce() and Time.get_ticks_msec() < end:
+		await get_tree().process_frame
+	await get_tree().create_timer(1.0).timeout
+	print("HITCH %-14s worst frame %.1f ms" % ["odin runs, ends", _worst])

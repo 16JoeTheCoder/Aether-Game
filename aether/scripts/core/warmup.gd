@@ -7,6 +7,8 @@ extends Node3D
 static var _kept: Array[Resource] = []
 
 var _frames: int = 0
+## The wake of Tempest's hammer. A trail is only drawn while it moves.
+var _ribbon: Trail3D
 
 
 static func release() -> void:
@@ -63,6 +65,8 @@ func _ready() -> void:
 		for path: String in AssetResolver.get_paths_for_role("audio.tempest_" + cue):
 			if ResourceLoader.exists(path):
 				_kept.append(load(path))
+	_ribbon = StormHammer.wake()
+	add_child(_ribbon)
 	# Warm up unified feel spec, grit tunables, hero card metadata, Petrel FX meshes, and active-boss beacon shader.
 	HitFeel.tier_for("repulsor", 20.0)
 	GritConfig.reload_data()
@@ -120,8 +124,10 @@ func _process(_delta: float) -> void:
 	if camera != null:
 		global_position = camera.global_position - camera.global_basis.z * 14.0 + Vector3.DOWN * 9.0
 	_frames += 1
+	_ribbon.position = Vector3(1.5 * _frames, 1.0, 0.0)
 	if _frames == 2:
 		VfxManager.explosion(global_position, 2.0)
+		VfxManager.warm(global_position)
 		StormFx.warm(self)
 		VfxManager.spark(global_position, Vector3.UP, Color.WHITE, 4)
 		for surface: String in HitFeel.SURFACE_COLORS:
