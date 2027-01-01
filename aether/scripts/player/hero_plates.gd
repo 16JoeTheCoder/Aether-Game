@@ -140,6 +140,8 @@ func _refresh() -> void:
 
 
 func _fit(slot: String) -> Node3D:
+	if slot == "back" and _animator is TempestAnimator:
+		return _mantle_plate()
 	var spec: Array = FITTINGS[slot]
 	var piece: Node3D = HeroGear.wear(_animator, spec[0], spec[1], spec[2], spec[3], slot, spec[4], spec[5])
 	if piece == null:
@@ -160,6 +162,8 @@ func _cap() -> Node3D:
 	var hidden: bool = HOODED.has(String(kit.hero_id))
 	var cap: Node3D = Node3D.new()
 	cap.name = "Cap"
+	if _animator is TempestAnimator:
+		return _circlet(cap)
 	var shell: SphereMesh = SphereMesh.new()
 	shell.radius = 0.118
 	shell.height = 0.11
@@ -185,6 +189,31 @@ func _cap() -> Node3D:
 		cap.scale = Vector3.ONE * 0.45
 	HeroGear.register(_animator, "helmet", cap)
 	return cap
+
+
+## Tempest goes bareheaded: a narrow iron circlet with a bronze brow plate, so the horned helm is an event.
+func _circlet(cap: Node3D) -> Node3D:
+	var band: MeshInstance3D = Fx.mesh(Fx.ring(0.104, 0.007), Fx.matte(Color(0.13, 0.14, 0.16), 0.7))
+	band.scale = Vector3(0.88, 1.5, 1.06)
+	cap.add_child(band)
+	var brow: MeshInstance3D = Fx.mesh(Fx.box(Vector3(0.03, 0.026, 0.012)), Fx.matte(Color(0.34, 0.24, 0.13), 0.72))
+	brow.position = Vector3(0.0, 0.0, 0.112)
+	brow.rotation.z = PI * 0.25
+	cap.add_child(brow)
+	_mount(cap, "Head", Vector3(0.0, 0.135, -0.004), Basis(Vector3.RIGHT, -0.16))
+	HeroGear.register(_animator, "helmet", cap)
+	return cap
+
+
+## The iron plate the cape hangs from; no rocket pack under a cape.
+func _mantle_plate() -> Node3D:
+	var plate: Node3D = Node3D.new()
+	plate.name = "Breast"
+	var iron: MeshInstance3D = Fx.mesh(Fx.box(Vector3(0.2, 0.1, 0.022)), Fx.matte(Color(0.13, 0.14, 0.16), 0.72))
+	plate.add_child(iron)
+	_mount(plate, "spine_03", Vector3(0.0, 0.1, -0.125), Basis(Vector3.RIGHT, 0.2))
+	HeroGear.register(_animator, "back", plate)
+	return plate
 
 
 ## A curved front plate with the hero's light in it. A modelled suit has one already, so there it stays inside the body.

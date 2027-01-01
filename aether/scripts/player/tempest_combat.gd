@@ -91,7 +91,6 @@ func tick(delta: float, can_act: bool) -> void:
 		energy = minf(energy_cap(), energy + GameConfig.num("hero_iron_man.reactor.base_regen_per_s", 14.0) * extra * delta)
 		heat = maxf(0.0, heat - 12.0 * extra * delta)
 	super(delta, can_act)
-	_rig().set_storm(is_overdriven() or _odin_on)
 	_spin_vortex(delta)
 	_call_storm(delta)
 	_fly_leap(delta, can_act)
@@ -592,8 +591,17 @@ func _shockwave(radius: float, damage: float, push: float) -> void:
 		get_tree().create_timer(0.7).timeout.connect(_aftershock.bind(at, radius))
 
 
+## The storm's own crater picture stands in for the ring every other hero's slam shows.
+@rpc("any_peer", "call_local", "unreliable")
+func _rpc_slam_fx(at: Vector3, radius: float) -> void:
+	# Two slams at once still count as a synced one.
+	_recent_slams.append({"peer": _hero.get_peer_id(), "at": at, "ms": Time.get_ticks_msec()})
+	VfxManager.dust(at, radius * 0.6)
+	VfxManager.shake_at(at, 0.5, 60.0)
+
+
 func _aftershock(at: Vector3, radius: float) -> void:
-	_rpc_slam_fx.rpc(at, radius)
+	_rpc_storm.rpc("crater", at, Vector3.ZERO, radius)
 	var foes: Array[StringName] = [&"enemies", &"boss"]
 	Fx.blast(get_tree(), foes, at, radius, 60.0, 26.0, _hero.get_peer_id(), "meteor_anvil")
 
@@ -608,7 +616,7 @@ func _spin_vortex(delta: float) -> void:
 	_vortex = 0.0
 	var at: Vector3 = _hero.global_position
 	for victim: Node3D in Fx.near(get_tree(), &"enemies", at, _num("vortex_radius_m", 9.0)):
-		VfxManager.lightning(at + Vector3.UP, Fx.center(victim))
+		StormFx.bolt(_hero.get_parent(), at + Vector3.UP, Fx.center(victim), 0.8, 0.25, 3)
 		PhysicsImpactBus.impact(victim, _hero.get_peer_id(), _num("vortex_damage", 14.0), "static_vortex", (at - victim.global_position).limit_length(9.0), Fx.center(victim))
 
 

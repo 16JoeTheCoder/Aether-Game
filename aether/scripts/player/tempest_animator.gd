@@ -2,17 +2,13 @@ class_name TempestAnimator
 extends HeroRigAnimator
 
 ## Tempest's extras on the shared rig: the weapon in the right fist (salvaged maul, then the Stormcrown axe, which
-## grows its crown in Act 3) and the lightning halo of Acts 2 and 3.
+## grows its crown in Act 3), the cape and the Odinforce regalia.
 
 const HAMMER: String = "res://assets/models/shared_attachments/storm_hammer_lod0.glb"
 const AXE: String = "res://assets/models/shared_attachments/storm_axe_lod0.glb"
-const HALO: String = "res://assets/models/shared_attachments/storm_mantle_halo_lod0.glb"
 
 var _hammer: Node3D
 var _held: bool = true
-var _halo: Node3D
-var _halo_size: float = 0.0
-var _storm: bool = false
 var _cape: TempestCape
 var _regalia: TempestRegalia
 
@@ -27,9 +23,6 @@ func _ready() -> void:
 	add_child(_cape)
 	_cape.setup(self, skeleton)
 	_arm()
-	_halo = Identity.model(HALO, Vector3(1.0, 1.0, 0.1), _kit.emissive_color)
-	_halo.position = Vector3(0, -0.24, -0.08)
-	get_socket("back_flaps").add_child(_halo)
 
 
 func weapon_path() -> String:
@@ -93,22 +86,13 @@ func dress_weapon(weapon: Node3D) -> void:
 	_regalia.dress_weapon(weapon, get_origin_tier())
 
 
-func set_storm(active: bool) -> void:
-	_storm = active
-
-
 ## Odin's helmet, burning eyes and a live weapon, for as long as the Odinforce lasts.
 func set_odinforce(active: bool) -> void:
-	_storm = active
 	_regalia.show_helmet(active)
 	_regalia.set_blaze(1.0 if active else 0.0)
 	_regalia.set_weapon_charge(1.0 if active else 0.0)
 	_cape.set_storm(1.0 if active else 0.0)
 	_cape.gust(global_position + global_basis.z * 2.0, 1.0)
-
-
-func get_halo() -> Node3D:
-	return _halo
 
 
 func _has_jets() -> bool:
@@ -135,8 +119,3 @@ func update_pose(state: int, velocity: Vector3, yaw: float, on_floor: bool, max_
 	# Hold the hammer pointed cleanly forward in flight (no helicopter spinning or awkward flourish).
 	var target_rot: Vector3 = Vector3(-0.34, 0.0, 0.0) if gliding else Vector3.ZERO
 	_hammer.rotation = _hammer.rotation.lerp(target_rot, 1.0 - exp(-12.0 * delta))
-	var wanted: float = [0.0, 0.6, 0.85][get_origin_tier()] + (0.3 if _storm else 0.0)
-	_halo_size = move_toward(_halo_size, wanted, delta * 1.6)
-	_halo.visible = _halo_size > 0.02
-	if _halo.visible:
-		_halo.scale = Vector3.ONE * _halo_size * (1.0 + 0.03 * sin(Time.get_ticks_msec() * 0.006))

@@ -84,7 +84,8 @@ func _toggle_flight() -> void:
 	(_combat as TempestCombat).recall_hammer(true)
 	velocity.y = maxf(velocity.y, 11.0)
 	broadcast_anim("leap_launch", 0.45, false)
-	VfxManager.lightning(global_position + Vector3.UP * 40.0, global_position)
+	StormFx.sky_strike(get_parent(), global_position, 0.8)
+	StormAudio.thunder(global_position, 0.6)
 	set_state(GameTypes.MovementState.FLIGHT_CRUISE)
 
 

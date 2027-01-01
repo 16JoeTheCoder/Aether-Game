@@ -74,13 +74,13 @@
           "key": "RMB",
           "name": "Hammer Throw",
           "desc": "Tap: it hunts, ricochets and returns. Hold: haul it home",
-          "icon": "tempest_fissure"
+          "icon": "tempest_throw"
         },
         {
           "key": "Q",
           "name": "Stormcall",
           "desc": "Chain lightning through up to 8 foes, stunning each",
-          "icon": "tempest_fissure"
+          "icon": "tempest_stormcall"
         },
         {
           "key": "E",
@@ -92,7 +92,7 @@
           "key": "X",
           "name": "Odinforce",
           "desc": "Earth-breaking shockwave, then Odin's helmet and might",
-          "icon": "tempest_storm_strike"
+          "icon": "tempest_odinforce"
         }
       ]
     },

@@ -320,7 +320,20 @@
     "structure_damage_01": "res://assets/packs/audio/structure_damage_01.wav",
     "structure_damage_02": "res://assets/packs/audio/structure_damage_02.wav",
     "structure_build_complete": "res://assets/packs/audio/structure_build_complete.wav",
-    "structure_repair": "res://assets/packs/audio/structure_repair.wav"
+    "structure_repair": "res://assets/packs/audio/structure_repair.wav",
+    "tempest_thunder_crack": ["res://assets/packs/audio/tempest_thunder_crack_01.wav", "res://assets/packs/audio/tempest_thunder_crack_02.wav", "res://assets/packs/audio/tempest_thunder_crack_03.wav"],
+    "tempest_thunder_rumble": ["res://assets/packs/audio/tempest_thunder_rumble_01.wav", "res://assets/packs/audio/tempest_thunder_rumble_02.wav"],
+    "tempest_arc": ["res://assets/packs/audio/tempest_arc_01.wav", "res://assets/packs/audio/tempest_arc_02.wav", "res://assets/packs/audio/tempest_arc_03.wav"],
+    "tempest_hammer_hit": ["res://assets/packs/audio/tempest_hammer_hit_01.wav", "res://assets/packs/audio/tempest_hammer_hit_02.wav", "res://assets/packs/audio/tempest_hammer_hit_03.wav"],
+    "tempest_hammer_whoosh": ["res://assets/packs/audio/tempest_hammer_whoosh_01.wav", "res://assets/packs/audio/tempest_hammer_whoosh_02.wav"],
+    "tempest_hammer_throw": "res://assets/packs/audio/tempest_hammer_throw.wav",
+    "tempest_hammer_catch": "res://assets/packs/audio/tempest_hammer_catch.wav",
+    "tempest_stone_crumble": "res://assets/packs/audio/tempest_stone_crumble.wav",
+    "tempest_odin_charge": "res://assets/packs/audio/tempest_odin_charge.wav",
+    "tempest_odin_boom": "res://assets/packs/audio/tempest_odin_boom.wav",
+    "tempest_helmet_on": "res://assets/packs/audio/tempest_helmet_on.wav",
+    "tempest_helmet_off": "res://assets/packs/audio/tempest_helmet_off.wav",
+    "tempest_odin_loop": "res://assets/packs/audio/tempest_odin_loop.wav"
   },
   "vfx_extra": {
     "fire_rain": "res://fire_rain/fire_rain.tscn",

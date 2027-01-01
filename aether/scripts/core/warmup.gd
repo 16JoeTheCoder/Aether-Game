@@ -58,6 +58,11 @@ func _ready() -> void:
 		var st: AudioStream = AssetResolver.load_audio(sfx_key)
 		if st != null:
 			_kept.append(st)
+	# Tempest: every thunder sound, and his helmet, which first shows in the middle of a fight.
+	for cue: String in ["thunder_crack", "thunder_rumble", "arc", "hammer_hit", "hammer_whoosh", "hammer_throw", "hammer_catch", "stone_crumble", "odin_charge", "odin_boom", "helmet_on", "helmet_off", "odin_loop"]:
+		for path: String in AssetResolver.get_paths_for_role("audio.tempest_" + cue):
+			if ResourceLoader.exists(path):
+				_kept.append(load(path))
 	# Warm up unified feel spec, grit tunables, hero card metadata, Petrel FX meshes, and active-boss beacon shader.
 	HitFeel.tier_for("repulsor", 20.0)
 	GritConfig.reload_data()
@@ -117,6 +122,7 @@ func _process(_delta: float) -> void:
 	_frames += 1
 	if _frames == 2:
 		VfxManager.explosion(global_position, 2.0)
+		StormFx.warm(self)
 		VfxManager.spark(global_position, Vector3.UP, Color.WHITE, 4)
 		for surface: String in HitFeel.SURFACE_COLORS:
 			VfxManager.debris(global_position, Vector3.UP, surface, 4, 8)

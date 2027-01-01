@@ -11,15 +11,18 @@ const PARCHMENT: Color = Color(0.93, 0.9, 0.82, 1.0)
 const TEAL: Color = Color(0.45, 0.93, 0.86, 1.0)
 const CARD_PATH: String = "res://data/hero_cards.json"
 
-## Every icon id this kit can draw: 18 ability icons, 4 stat icons, 10 map/world icons, 10 UI/status icons.
+## Every icon id this kit can draw: 21 ability icons, 4 stat icons, 10 map/world icons, 10 UI/status icons.
 const ALL_ICONS: Array[String] = [
-	# Abilities (18)
+	# Abilities (21)
 	"petrel_repulsor",
 	"petrel_missiles",
 	"petrel_keel_beam",
 	"tempest_hammer",
 	"tempest_fissure",
 	"tempest_storm_strike",
+	"tempest_throw",
+	"tempest_stormcall",
+	"tempest_odinforce",
 	"skein_web_line",
 	"skein_web_strike",
 	"skein_web_blitz",
@@ -382,6 +385,33 @@ static func _draw_glyph(icon_id: String, x: float, y: float, tint: Color, px: fl
 			c = _put(c, _seg(x, y, 0.74, 0.66, 0.84, 0.66, 0.045), tint, px)
 			c = _put(c, _seg(x, y, 0.28, 0.46, 0.18, 0.38, 0.045), tint, px)
 			c = _put(c, _seg(x, y, 0.72, 0.46, 0.82, 0.38, 0.045), tint, px)
+		"tempest_throw":
+			# The hammer on its way, three speed lines behind it.
+			c = _put(c, _seg(x, y, 0.44, 0.58, 0.64, 0.38, 0.06), tint, px)
+			c = _put(c, _rbox(x, y, 0.68, 0.34, 0.16, 0.08, 0.785398, 0.03), tint, px)
+			c = _put(c, _rbox(x, y, 0.68, 0.34, 0.028, 0.085, 0.785398), INK, px)
+			c = _put(c, _seg(x, y, 0.14, 0.72, 0.30, 0.56, 0.045), PARCHMENT, px)
+			c = _put(c, _seg(x, y, 0.22, 0.84, 0.40, 0.66, 0.045), PARCHMENT, px)
+			c = _put(c, _seg(x, y, 0.36, 0.86, 0.50, 0.72, 0.045), PARCHMENT, px)
+		"tempest_stormcall":
+			# A cloud, and a bolt that forks to three foes.
+			c = _put(c, minf(_circle(x, y, 0.36, 0.28, 0.12), minf(_circle(x, y, 0.52, 0.23, 0.14), _circle(x, y, 0.67, 0.29, 0.11))), dim, px)
+			c = _put(c, _seg(x, y, 0.52, 0.36, 0.42, 0.54, 0.06), tint, px)
+			c = _put(c, _seg(x, y, 0.42, 0.54, 0.54, 0.56, 0.06), tint, px)
+			c = _put(c, _seg(x, y, 0.54, 0.56, 0.48, 0.80, 0.055), tint, px)
+			c = _put(c, _seg(x, y, 0.42, 0.54, 0.20, 0.76, 0.04), tint, px)
+			c = _put(c, _seg(x, y, 0.54, 0.56, 0.80, 0.74, 0.04), tint, px)
+			c = _put(c, minf(_circle(x, y, 0.20, 0.79, 0.05), minf(_circle(x, y, 0.48, 0.83, 0.05), _circle(x, y, 0.80, 0.78, 0.05))), PARCHMENT, px)
+		"tempest_odinforce":
+			# The helmet: dome, nose guard and two horns.
+			c = _put(c, minf(_seg(x, y, 0.28, 0.46, 0.14, 0.34, 0.07), _seg(x, y, 0.14, 0.34, 0.16, 0.14, 0.045)), PARCHMENT, px)
+			c = _put(c, minf(_seg(x, y, 0.72, 0.46, 0.86, 0.34, 0.07), _seg(x, y, 0.86, 0.34, 0.84, 0.14, 0.045)), PARCHMENT, px)
+			c = _put(c, _circle(x, y, 0.50, 0.46, 0.23), tint, px)
+			c = _put(c, _box(x, y, 0.50, 0.68, 0.23, 0.14, 0.03), tint, px)
+			c = _put(c, _box(x, y, 0.38, 0.64, 0.075, 0.05, 0.02), INK, px)
+			c = _put(c, _box(x, y, 0.62, 0.64, 0.075, 0.05, 0.02), INK, px)
+			c = _put(c, _box(x, y, 0.50, 0.80, 0.07, 0.10, 0.02), INK, px)
+			c = _put(c, _seg(x, y, 0.50, 0.24, 0.50, 0.70, 0.03), dark, px)
 		"skein_web_line":
 			# Corner spiderweb: three radial strands + two curved cross-threads, with a taut web line to it.
 			c = _put(c, _seg(x, y, 0.84, 0.16, 0.38, 0.16, 0.04), tint, px)

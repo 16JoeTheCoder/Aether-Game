@@ -176,11 +176,9 @@ func _wear_alt_gear() -> void:
 		"PETREL", "IRON_MAN":
 			# Iron Man powered suit: NO jetpack anywhere; sleek forearm bracer only.
 			HeroGear.wear(self, alt + "petrel_alt_bracer", "lowerarm_r", Vector3(-0.06, 0.18, 0.0), Vector3.ZERO, "bracer", false)
-		"STORM_BREAKER":
-			HeroGear.wear(self, alt + "tempest_alt_axe_head", "hand_r", Vector3(0.0, 0.08, -0.02), Vector3.ZERO, "alt_weapon", false)
 		"WEB_SLINGER":
 			HeroGear.wear(self, alt + "skein_alt_web_shooter", "lowerarm_r", Vector3(-0.06, 0.18, 0.0), Vector3.ZERO, "web_shooter", false)
-	if not ["STORM_BREAKER", "WEB_SLINGER", "RINGWRIGHT", "ROOTCALLER", "HEXHAND"].has(String(_kit.hero_id)):
+	if not ["WEB_SLINGER", "RINGWRIGHT", "ROOTCALLER", "HEXHAND"].has(String(_kit.hero_id)):
 		return
 	HeroGear.wear(self, alt + "hero_alt_battle_skirt", "pelvis", Vector3.ZERO, Vector3.ZERO, "skirt_alt", false)
 
