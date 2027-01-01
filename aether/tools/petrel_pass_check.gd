@@ -7,7 +7,7 @@ extends Node
 
 signal settled
 
-const ACTIONS: Array[String] = ["move_forward", "move_back", "move_left", "move_right", "jump_ascend", "jet_boost", "descend_crouch", "air_brake_roll", "fire_repulsor", "fire_missiles"]
+const ACTIONS: Array[String] = ["move_forward", "move_back", "move_left", "move_right", "jump_ascend", "jet_boost", "descend_crouch", "air_brake_roll", "fire_repulsor", "fire_missiles", "special_q", "special_e", "ultimate_x"]
 
 var _passed: int = 0
 var _failed: int = 0
@@ -87,9 +87,7 @@ func _reset(at: Vector3, state: int = GameTypes.MovementState.GROUNDED, speed: V
 	_hero.set("_spawn_settle_ticks", 0)
 	_hero.get_combat().cancel_slam()
 	_hero.get_combat().set("_slam_cd", 0.0)
-	_hero.get_combat().call("_end_repulsor_channel")
-	_hero.get_combat().set("_missile_cd", 0.0)
-	_hero.get_combat().set("_repulsor_state", HeroCombat.REPULSOR_READY)
+	_ready_arms()
 	_hero.repair_full()
 	_hero.get_camera_rig().set("_yaw", 0.0)
 	_hero.get_camera_rig().set("_pitch", 0.0)
@@ -101,6 +99,20 @@ func _reset(at: Vector3, state: int = GameTypes.MovementState.GROUNDED, speed: V
 	_hero.set_state(state, 2.4)
 	_hero.velocity = speed
 	await _frames(1)
+
+
+## Nothing running, nothing cooling down, the bar full.
+func _ready_arms() -> void:
+	var combat: PetrelCombat = _hero.get_combat() as PetrelCombat
+	combat.cancel_ram()
+	combat.cancel_channel()
+	for cooling: String in ["_salvo_cd", "_fire_cd", "_ult_cd", "_nova_left", "_nova_peak", "_rest"]:
+		combat.set(cooling, 0.0)
+	combat.set("_point_cd", 0.0)
+	combat.set("_spent", false)
+	combat.cooldowns["q"] = 0.0
+	combat.cooldowns["e"] = 0.0
+	combat.energy = combat.energy_cap()
 
 
 func _shot(title: String) -> void:
@@ -130,6 +142,14 @@ func _run() -> void:
 		await _check_flight()
 	if _part.is_empty() or _part == "crash":
 		await _check_crash()
+	if _part.is_empty() or _part == "arms":
+		await _check_energy()
+		await _check_pulses()
+		await _check_salvo()
+		await _check_nova()
+		await _check_unibooster()
+		await _check_unibeam()
+		await _check_visor()
 	print("PETREL PASS SUMMARY passed=%d failed=%d" % [_passed, _failed])
 	get_tree().quit(0 if _failed == 0 else 1)
 
@@ -200,7 +220,7 @@ func _check_aim() -> void:
 		_bone(bone)
 	var states: Dictionary = {"hover": GameTypes.MovementState.HOVER, "cruise": GameTypes.MovementState.FLIGHT_CRUISE, "boost": GameTypes.MovementState.FLIGHT_BOOST}
 	for key: String in states:
-		for shot: String in ["beam", "missile"]:
+		for shot: String in ["pulse", "missile"]:
 			_world.clear_all_enemies()
 			await _reset(Vector3(0, 30, 150), states[key])
 			if key == "cruise":
@@ -208,42 +228,33 @@ func _check_aim() -> void:
 			elif key == "boost":
 				Input.action_press("jet_boost")
 			await _frames(45)
-			var combat: HeroCombat = _hero.get_combat()
+			var combat: PetrelCombat = _hero.get_combat() as PetrelCombat
 			var worst: float = 0.0
 			var worst_arm: float = 0.0
-			var worst_gap: float = 0.0
 			var line: String = ""
-			if shot == "beam":
+			if shot == "pulse":
+				var hands: Dictionary = {}
 				Input.action_press("fire_repulsor")
-				for i: int in 30:
+				for i: int in 48:
 					await get_tree().physics_frame
 					await settled
-					if i in [6, 14, 24]:
-						var beam: Node3D = combat.get("_repulsor_beam_outer") as Node3D
-						var half: Vector3 = beam.global_basis.y * 0.5
-						var end: Vector2 = _off_crosshair(beam.global_position + half)
-						var start: Vector3 = beam.global_position - half
-						var right: bool = bool(combat.get("_repulsor_hand_right"))
-						var palm: Vector3 = combat.call("_seen", _hero.get_animator().get_socket("palm_r" if right else "palm_l").global_position) if combat.has_method("_seen") else _hero.get_animator().get_socket("palm_r" if right else "palm_l").global_position
+					# Two frames after a pulse: the arm is out, the recoil has not pulled it back yet.
+					if i > 12 and is_equal_approx(snappedf(float(combat.get("_fire_cd")), 0.0001), snappedf(GritConfig.petrel_num("petrel_pulse_interval_s", 0.2) - 1.0 / 60.0, 0.0001)):
+						var right: bool = combat.is_right_hand()
+						hands[right] = true
 						var side: String = "r" if right else "l"
 						var forearm: Vector3 = _bone("hand_" + side) - _bone("lowerarm_" + side)
 						var arm: float = rad_to_deg(forearm.angle_to(_hero.get_aim_direction()))
-						var arm_up: float = rad_to_deg(asin(forearm.normalized().y))
 						worst_arm = maxf(worst_arm, arm)
-						worst_gap = maxf(worst_gap, start.distance_to(palm))
-						line += " end(%.2f,%.2f) gap=%s arm_off=%.0f arm_up=%.0f" % [end.x, end.y, (start - palm).snappedf(0.01), arm, arm_up]
-						worst = maxf(worst, end.length())
-						if i == 14:
-							await _shot("aim_%s_beam" % key)
+						line += " %s arm_off=%.0f" % [side, arm]
+						await _shot("aim_%s_pulse_%s" % [key, side])
 				Input.action_release("fire_repulsor")
-				_check(worst < 0.35, "%s: the beam ends on the crosshair" % key, line)
+				_check(hands.size() == 2, "%s: both palms take turns" % key, line)
 				if key == "boost":
-					# A cone burns along its own -Y: in boost that has to be away from where he flies.
-					var jet: Node3D = (_hero.get_animator().get("_boot_flames") as Array)[0] as Node3D
+					var jet: Node3D = (_hero.get_animator().get("_boot_jets") as Array)[0] as Node3D
 					var push: float = jet.global_basis.y.normalized().dot(_hero.velocity.normalized())
 					_check(push > 0.75, "boost: the boot jets burn backwards", "%.2f" % push)
-				_check(worst_arm < 8.0, "%s: the arm points where the beam goes" % key, "worst %.1f degrees" % worst_arm)
-				_check(worst_gap < 0.15, "%s: the beam starts at the palm" % key, "worst %.2f m" % worst_gap)
+				_check(worst_arm < 16.0, "%s: the arm points where the pulse goes" % key, "worst %.1f degrees" % worst_arm)
 			else:
 				for old: Node in get_tree().get_nodes_in_group("hero_projectiles"):
 					old.free()
@@ -278,7 +289,7 @@ func _check_level_target(states: Dictionary) -> void:
 				old.free()
 			var foe: EnemyBase = _world.spawn_training_dummy()
 			foe.set_physics_process(false)
-			foe.global_position = Vector3(0, 70, 30 if key == "hover" or action == "fire_missiles" else 55)
+			foe.global_position = Vector3(0, 70, 65 if action == "fire_missiles" else 55)
 			foe.global_position.z = 90.0 if key == "hover" else foe.global_position.z
 			await _frames(3)
 			if key != "hover":
@@ -316,7 +327,6 @@ func _check_level_target(states: Dictionary) -> void:
 
 const CRUISE: int = GameTypes.MovementState.FLIGHT_CRUISE
 const RAGDOLL: int = GameTypes.MovementState.RAGDOLL
-const STALL: int = GameTypes.MovementState.ICING_STALL
 
 
 ## A start with nothing in the way for this far ahead (-Z), down to the floor.
@@ -355,7 +365,7 @@ func _check_flight() -> void:
 	_check((int(_hero.get_motion_snapshot()[7]) & 4) != 0, "the other players are told about the fall", "flags %d" % int(_hero.get_motion_snapshot()[7]))
 	await _frames(20)
 	await _shot("guided_fall")
-	var flames: Array = _hero.get_animator().get("_boot_flames")
+	var flames: Array = _hero.get_animator().get("_boot_jets")
 	_check((flames[0] as Node3D).visible, "the boots burn low in the fall", "scale %.2f" % (flames[0] as Node3D).scale.y)
 	var sink: float = 0.0
 	var rolled: bool = false
@@ -384,8 +394,8 @@ func _check_flight() -> void:
 	await _frames(20)
 	await _tap("descend_crouch")
 	_check(not combat.is_slamming() and _hero.is_on_floor(), "Ctrl on the ground does nothing", _say())
-	for from: String in ["flight", "guided fall", "jump", "stall"]:
-		await _reset(Vector3(0, 30, 0), {"flight": CRUISE, "stall": STALL}.get(from, GameTypes.MovementState.GROUNDED))
+	for from: String in ["flight", "guided fall", "jump"]:
+		await _reset(Vector3(0, 30, 0), CRUISE if from == "flight" else GameTypes.MovementState.GROUNDED)
 		if from == "guided fall":
 			_hero.call("_begin_guided_fall")
 			await _frames(5)
@@ -402,15 +412,10 @@ func _check_flight() -> void:
 	await _reset(Vector3(0, 40, 0), CRUISE, Vector3(0, 0, -25))
 	await _tap("air_brake_roll")
 	_check(float(_hero.get("_brake_cd")) <= 0.0 and _hero.velocity.length() > 5.0, "Alt does nothing in flight", _say())
-	await _reset(Vector3(0, 60, 0), STALL)
-	_hero.set("_state_left", 2.4)
-	await _frames(2)
-	await _tap("air_brake_roll")
-	await _tap("jump_ascend")
-	var early: bool = _hero.get_movement_state() == STALL
-	await _frames(24)
-	await _tap("jump_ascend")
-	_check(early and _hero.is_guided_fall(), "Space relights an iced suit after a moment", _say())
+	# No heat, so nothing ever ices up.
+	_hero.debug_set_heat(100.0)
+	await _frames(3)
+	_check(_hero.get_movement_state() == CRUISE and _hero.get_heat() <= 0.0, "he cannot overheat", _say())
 
 
 # --- Crashes -------------------------------------------------------------------------------------
@@ -476,7 +481,7 @@ func _check_crash() -> void:
 			await _shot("ground_crash")
 			var up: bool = await _until(func() -> bool: return _hero.get_movement_state() == GameTypes.MovementState.GROUNDED, 6.0)
 			_check(up and _hero.is_on_floor(), "he gets up by himself", _say())
-	# What must never crash: the smash, a drop out of the plane, an iced fall.
+	# What must never crash: the smash, a drop out of the plane.
 	await _reset(Vector3(40, 60, 0), CRUISE)
 	await _tap("descend_crouch")
 	var threw: bool = false
@@ -489,10 +494,361 @@ func _check_crash() -> void:
 	await _until(func() -> bool: return _hero.is_on_floor(), 2.0)
 	await _frames(2)
 	_check(_hero.get_movement_state() == GameTypes.MovementState.GROUNDED, "the landing out of the plane is no crash", _say())
-	await _reset(Vector3(40, 30, 0), STALL, Vector3(0, -40, 0))
-	_hero.set("_state_left", 2.4)
-	await _until(func() -> bool: return _hero.is_on_floor(), 2.0)
-	await _frames(2)
-	_check(_hero.get_movement_state() != RAGDOLL, "an iced fall is no crash", _say())
 	_check(is_equal_approx(_hero.get_hp(), hp), "no crash cost any health", "%.0f of %.0f" % [_hero.get_hp(), hp])
 	_wall.queue_free()
+
+
+# --- Arms ----------------------------------------------------------------------------------------
+
+const DECK: Vector3 = Vector3(0, 40, 120)
+
+
+## A foe who only stands there, `ahead` metres in front of a hovering hero.
+func _foe(offset: Vector3, hp: float = 1000.0) -> EnemyBase:
+	var director: RunDirector = get_tree().get_first_node_in_group("run_director") as RunDirector
+	var foe: EnemyBase = director.spawn_enemy(DECK + offset, GameTypes.BiomeType.SUNLIT_WILDS, GameTypes.EnemyGimmickType.STANDARD)
+	foe.set_physics_process(false)
+	foe.global_position = DECK + offset
+	foe.reset_physics_interpolation()
+	foe.set_max_hp(hp)
+	foe.set_modifiers(0.0, 0.0, 0.0)
+	return foe
+
+
+func _arms() -> PetrelCombat:
+	return _hero.get_combat() as PetrelCombat
+
+
+func _hover() -> void:
+	_world.clear_all_enemies()
+	for old: Node in get_tree().get_nodes_in_group("hero_projectiles"):
+		old.queue_free()
+	await _reset(DECK, GameTypes.MovementState.HOVER)
+	await _frames(4)
+
+
+func _check_energy() -> void:
+	var combat: PetrelCombat = _arms()
+	await _hover()
+	Input.action_press("jet_boost")
+	await _frames(20)
+	var full: float = combat.energy
+	await _frames(60)
+	var drain: float = full - combat.energy
+	_check(drain > 7.5 and drain < 10.5, "boost drains 8 to 10 energy a second", "%.1f" % drain)
+	combat.energy = 1.0
+	await _frames(25)
+	_check(_hero.is_flying() and _hero.get_movement_state() != GameTypes.MovementState.FLIGHT_BOOST, "an empty bar drops him to cruise, not out of the sky", _say())
+	await _until(func() -> bool: return combat.energy >= 12.0, 3.0)
+	await _frames(6)
+	_check(_hero.get_movement_state() == GameTypes.MovementState.FLIGHT_BOOST, "and the boost comes back by itself", "energy %.0f %s" % [combat.energy, _say()])
+	Input.action_release("jet_boost")
+	await _until(func() -> bool: return _hero.get_movement_state() != GameTypes.MovementState.FLIGHT_BOOST, 1.0)
+	combat.energy = 20.0
+	combat.set("_rest", 0.0)
+	await _frames(60)
+	_check(combat.energy > 34.0, "the bar refills when nothing is spent", "%.0f after a second" % combat.energy)
+
+
+func _check_pulses() -> void:
+	var combat: PetrelCombat = _arms()
+	await _hover()
+	var foe: EnemyBase = _foe(Vector3(0, 0, -25))
+	await _frames(3)
+	_look(Fx.center(foe))
+	await _frames(2)
+	var before: float = combat.energy
+	Input.action_press("fire_repulsor")
+	for i: int in 60:
+		_look(Fx.center(foe))
+		await get_tree().physics_frame
+	Input.action_release("fire_repulsor")
+	var used: float = before - combat.energy
+	var dealt: float = 1000.0 - foe.get_hp()
+	_check(dealt > 70.0 and dealt < 170.0 and used > 24.0 and used < 36.0, "LMB held: five pulses a second", "%.0f damage for %.0f energy" % [dealt, used])
+	combat.energy = 2.0
+	var hp: float = foe.get_hp()
+	combat.fire_pulse()
+	_check(is_equal_approx(hp, foe.get_hp()) and is_equal_approx(combat.energy, 2.0), "an empty bar only clicks")
+
+
+func _count_rockets() -> int:
+	return get_tree().get_nodes_in_group("hero_projectiles").size()
+
+
+func _check_salvo() -> void:
+	var combat: PetrelCombat = _arms()
+	await _hover()
+	var foes: Array[EnemyBase] = [_foe(Vector3(-6, 0, -45), 4000.0), _foe(Vector3(6, 2, -48), 4000.0)]
+	await _frames(3)
+	_look(DECK + Vector3(0, 1.5, -45))
+	await _frames(2)
+	var before: float = combat.energy
+	await _tap("fire_missiles")
+	var cost: float = before - combat.energy
+	var most: int = 0
+	var open: float = 0.0
+	for i: int in 40:
+		await get_tree().physics_frame
+		most = maxi(most, _count_rockets())
+		open = maxf(open, (_hero.get_animator() as PetrelAnimator).hatch_openness())
+		if i == 9 or i == 16:
+			await _shot("salvo_%d" % i)
+	_check(most == 4 and is_equal_approx(snappedf(cost, 0.1), 16.0) and open > 0.9, "RMB tap: the hatches open, four missiles", "%d missiles, %.0f energy, lids %.2f" % [most, cost, open])
+	await _until(func() -> bool: return _count_rockets() == 0, 4.0)
+	_check(foes[0].get_hp() < 4000.0 and foes[1].get_hp() < 4000.0, "they find both foes", "%.0f and %.0f" % [foes[0].get_hp(), foes[1].get_hp()])
+	before = combat.energy
+	combat.set("_salvo_cd", 1.0)
+	_check(not combat.fire_salvo(false) and combat.energy >= before, "no second salvo while it reloads")
+	_ready_arms()
+	Input.action_press("fire_missiles")
+	await _frames(70)
+	var locks: int = (combat.get("_locks") as Array).size()
+	Input.action_release("fire_missiles")
+	most = 0
+	for i: int in 45:
+		await get_tree().physics_frame
+		most = maxi(most, _count_rockets())
+	_check(locks >= 2 and most == 6, "RMB held: locks first, then six", "%d locks, %d missiles" % [locks, most])
+	# Nobody there: they fly to the crosshair, and end in a bang on their own.
+	await _hover()
+	_look(DECK + Vector3(0, 60, -60))
+	await _tap("fire_missiles")
+	await _frames(30)
+	var flying: int = _count_rockets()
+	var gone: bool = await _until(func() -> bool: return _count_rockets() == 0, 4.5)
+	_check(flying == 4 and gone, "without a foe they still fly, and time out", "%d" % flying)
+	# A rock in between takes the hit.
+	await _hover()
+	var behind: EnemyBase = _foe(Vector3(0, 0, -40))
+	var slab: StaticBody3D = StaticBody3D.new()
+	slab.collision_layer = 1
+	slab.add_child(Fx.box_collider(Vector3(60, 60, 2)))
+	add_child(slab)
+	slab.global_position = DECK + Vector3(0, 0, -20)
+	await _frames(3)
+	combat.call("_rpc_salvo", [behind.get_path(), behind.get_path()] as Array[NodePath], Fx.center(behind), Vector3.FORWARD)
+	await _frames(20)
+	await _until(func() -> bool: return _count_rockets() == 0, 4.0)
+	_check(is_equal_approx(behind.get_hp(), 1000.0), "a wall in the way stops them", "%.0f" % behind.get_hp())
+	slab.queue_free()
+
+
+func _check_nova() -> void:
+	var combat: PetrelCombat = _arms()
+	await _hover()
+	var close: EnemyBase = _foe(Vector3(5, 0, -5))
+	var far: EnemyBase = _foe(Vector3(0, 0, -19))
+	await _frames(3)
+	var before: float = combat.energy
+	combat.shield = 0.0
+	await _tap("special_q")
+	var early: float = close.get_hp()
+	_check(combat.is_charging_nova() and early > 950.0, "Q charges first", "charging %s, hp %.0f, cooldown %.2f" % [combat.is_charging_nova(), early, combat.get_cooldown("q")])
+	await _shot("nova_charge")
+	await _until(func() -> bool: return not combat.is_charging_nova(), 1.0)
+	await _frames(4)
+	await _shot("nova_burst")
+	_check(close.get_hp() < 1000.0 and is_equal_approx(far.get_hp(), 1000.0), "the Nova hits what is close and only that", "%.0f / %.0f" % [close.get_hp(), far.get_hp()])
+	_check(before - combat.energy > 27.0 and before - combat.energy < 29.5 and combat.shield <= 0.0 and combat.get_cooldown("q") > 6.5, "28 energy, 8 s, no shield", "%.1f energy, cooldown %.1f" % [before - combat.energy, combat.get_cooldown("q")])
+
+
+func _check_unibooster() -> void:
+	var combat: PetrelCombat = _arms()
+	var rig: PetrelAnimator = _hero.get_animator() as PetrelAnimator
+	await _hover()
+	var row: Array[EnemyBase] = [_foe(Vector3(0, 0, -60), 900.0), _foe(Vector3(7, 0, -190), 4000.0)]
+	await _frames(3)
+	_look(DECK + Vector3(0, 1.0, -60))
+	await _frames(2)
+	var start: Vector3 = _hero.global_position
+	var full: float = combat.energy
+	await _tap("special_e")
+	_check(full - combat.energy < 1.0, "lighting it costs nothing at once")
+	_check(combat.get_ram_stage() == PetrelCombat.Ram.ARM and is_equal_approx(snappedf(combat.damage_taken_mult(), 0.01), 0.85), "E closes the ring", "x%.2f" % combat.damage_taken_mult())
+	await _frames(10)
+	await _shot("unibooster_arm")
+	await _until(func() -> bool: return combat.get_ram_stage() == PetrelCombat.Ram.RUN, 1.0)
+	_check(rig.get_ring().is_visible_in_tree(), "the ring is on him")
+	# He fights on: pulses and a salvo, out of the same bar.
+	var far: EnemyBase = row[1]
+	var bar: float = combat.energy
+	var sharp: bool = false
+	var top: float = 0.0
+	Input.action_press("fire_repulsor")
+	for i: int in 70:
+		_look(Fx.center(far) if i > 30 else DECK + Vector3(0, 1.0, -60))
+		await get_tree().physics_frame
+		sharp = sharp or rig.is_lance_out()
+		top = maxf(top, _hero.velocity.length())
+		if i == 22:
+			await _shot("unibooster_fight")
+		if i == 40:
+			Input.action_release("fire_repulsor")
+			await _tap("fire_missiles")
+			await _shot("unibooster_salvo")
+	Input.action_release("fire_repulsor")
+	_check(combat.get_ram_stage() == PetrelCombat.Ram.RUN and bar - combat.energy > 25.0, "he shoots while he rides, and pays for both", "%.0f energy in a second" % (bar - combat.energy))
+	_check(row[0].get_hp() < 900.0 and row[0].get_hp() > 0.0 and not sharp, "without a titan: no point, a raider in the way is only knocked aside", "%.0f of 900" % row[0].get_hp())
+	_check(top > 78.0 and _hero.global_position.distance_to(start) > 60.0, "fast and far", "%.0f m/s, %.0f m" % [top, _hero.global_position.distance_to(start)])
+	combat.energy = 1.0
+	await _until(func() -> bool: return combat.get_ram_stage() == PetrelCombat.Ram.OFF, 2.0)
+	await _frames(3)
+	_check(combat.get_cooldown("e") > 1.0 and is_equal_approx(combat.damage_taken_mult(), 1.0) and _hero.collision_mask == 11 and _hero.is_flying() and _hero.velocity.length() > 20.0, "an empty bar ends it softly, and everything is put back", "mask %d %s" % [_hero.collision_mask, _say()])
+	# E again ends it early. Until then it burns about twice what a boost does.
+	await _hover()
+	await _tap("special_e")
+	await _until(func() -> bool: return combat.get_ram_stage() == PetrelCombat.Ram.RUN, 1.0)
+	bar = combat.energy
+	await _frames(60)
+	_check(bar - combat.energy > 16.0 and bar - combat.energy < 22.0, "it burns 19 a second", "%.1f" % (bar - combat.energy))
+	await _tap("special_e")
+	_check(combat.get_ram_stage() == PetrelCombat.Ram.OFF, "E again ends it")
+	# Rock ends it, and it is no crash.
+	await _hover()
+	var slab: StaticBody3D = StaticBody3D.new()
+	slab.collision_layer = 1
+	slab.add_child(Fx.box_collider(Vector3(60, 60, 2)))
+	add_child(slab)
+	slab.global_position = DECK + Vector3(0, 0, -25)
+	await _frames(3)
+	_look(DECK + Vector3(0, 1.0, -60))
+	await _tap("special_e")
+	await _until(func() -> bool: return combat.get_ram_stage() == PetrelCombat.Ram.RUN, 1.0)
+	await _until(func() -> bool: return combat.get_ram_stage() == PetrelCombat.Ram.OFF, 2.0)
+	await _frames(20)
+	_check(_hero.global_position.z > slab.global_position.z and _hero.get_movement_state() != RAGDOLL, "rock ends it, and it is no crash", _say())
+	slab.queue_free()
+	# A titan: a few bites under the cap, then the one blast.
+	await _hover()
+	var director: RunDirector = get_tree().get_first_node_in_group("run_director") as RunDirector
+	director.summon_boss(&"ASHEN_COLOSSUS", Vector3(0, 0, -40))
+	await _frames(240)
+	var boss: BossBase = director.get_boss()
+	# In his intro nothing hurts him.
+	await _until(func() -> bool: return boss == null or int(boss.get("_phase")) == GameTypes.BossPhase.PHASE_1_ARMORED_MARCH, 20.0)
+	if boss == null:
+		_check(false, "a titan to drill")
+		return
+	var health: float = _titan_health(boss)
+	var mid: Vector3 = Fx.center(boss)
+	_hero.global_position = mid + Vector3(0, 0, 75)
+	_hero.reset_physics_interpolation()
+	_ready_arms()
+	await _frames(2)
+	_look(mid)
+	await _tap("special_e")
+	await _until(func() -> bool: return combat.get_ram_stage() == PetrelCombat.Ram.RUN, 1.0)
+	var blunt: bool = not rig.is_lance_out()
+	var struck: bool = await _until(func() -> bool:
+		_look(mid)
+		return combat.get_ram_stage() == PetrelCombat.Ram.STRIKE, 2.5)
+	await _frames(5)
+	await _shot("unibooster_point")
+	_check(blunt and struck and rig.is_lance_out() and is_equal_approx(snappedf(combat.damage_taken_mult(), 0.01), 0.6), "the point forms just before he hits the titan", "x%.2f" % combat.damage_taken_mult())
+	var drilled: bool = await _until(func() -> bool:
+		_look(mid)
+		return combat.get_ram_stage() == PetrelCombat.Ram.DRILL, 2.5)
+	await _frames(8)
+	await _shot("unibooster_drill")
+	await _until(func() -> bool: return combat.get_ram_stage() == PetrelCombat.Ram.OFF, 2.0)
+	await _frames(3)
+	var dealt: float = float(combat.get("_drill_dealt"))
+	_check(drilled and dealt > 200.0 and dealt <= GritConfig.petrel_num("petrel_ram_drill_cap", 290.0) + 0.5 and health - _titan_health(boss) > 200.0, "a titan is drilled, under the cap", "%.0f drilled, titan lost %.0f" % [dealt, health - _titan_health(boss)])
+	await _shot("unibooster_boom")
+	await _frames(40)
+	_check(not rig.is_lance_out() and combat.get_ram_stage() == PetrelCombat.Ram.OFF, "and goes out again after")
+	var shred: float = boss.get_armor_shred() if boss.has_method("get_armor_shred") else -1.0
+	_check(shred > 0.2 and shred <= 0.3, "its armour softens", "%.2f" % shred)
+	boss.queue_free()
+	await _frames(10)
+
+
+## Flesh and plates together.
+func _titan_health(boss: BossBase) -> float:
+	var sum: float = boss.get_hp()
+	for plate: float in boss.get("_plate_hp"):
+		sum += maxf(0.0, plate)
+	return sum
+
+
+func _check_unibeam() -> void:
+	var combat: PetrelCombat = _arms()
+	await _hover()
+	var foe: EnemyBase = _foe(Vector3(0, 0, -30), 5000.0)
+	await _frames(3)
+	_look(Fx.center(foe))
+	await _frames(2)
+	await _tap("ultimate_x")
+	_check(combat.is_channelling() and is_equal_approx(foe.get_hp(), 5000.0), "X opens the chest first")
+	await _frames(20)
+	await _shot("unibeam_charge")
+	await _until(func() -> bool:
+		_look(Fx.center(foe))
+		return foe.get_hp() < 5000.0, 1.5)
+	var before: float = foe.get_hp()
+	for i: int in 60:
+		_look(Fx.center(foe))
+		await get_tree().physics_frame
+		if i == 30:
+			await _shot("unibeam")
+	_check(before - foe.get_hp() >= 355.0, "at least 360 a second", "%.0f" % (before - foe.get_hp()))
+	_check(foe.get_armor_shred() > 0.2 and foe.get_armor_shred() <= 0.3, "shred stays under the shared cap", "%.2f" % foe.get_armor_shred())
+	await _until(func() -> bool: return not combat.is_channelling(), 4.0)
+	await _frames(3)
+	_check(combat.get_beam_foe() == null, "the beam lets go of its foe")
+	_check(int(combat.get("_beam_stage")) == 0 and is_equal_approx(Engine.time_scale, 1.0), "it dies away and the clock never stopped")
+	# Aimed beside a weak one, with a strong one a bit further off: it swings over to the strong one and stays on it.
+	await _hover()
+	var weak: EnemyBase = _foe(Vector3(-4, 0, -40), 300.0)
+	var strong: EnemyBase = _foe(Vector3(6, 2, -45), 4000.0)
+	await _frames(3)
+	_look(DECK + Vector3(-2, 1.0, -42))
+	await _tap("ultimate_x")
+	await _until(func() -> bool: return int(combat.get("_beam_stage")) == 2, 1.5)
+	await _frames(12)
+	before = strong.get_hp()
+	for i: int in 60:
+		# It walks sideways, he does nothing.
+		strong.global_position.x += 3.0 / 60.0
+		await get_tree().physics_frame
+		if i == 20:
+			await _shot("unibeam_hold")
+	_check(combat.get_beam_foe() == strong and before - strong.get_hp() > 355.0, "the beam finds the strongest and does not miss it", "%.0f in a second, weak one %s" % [before - strong.get_hp(), str(weak.get_hp() if is_instance_valid(weak) else 0.0)])
+	combat.cancel_channel()
+	_world.clear_all_enemies()
+
+
+## The helmet display follows the fight: brackets, the way a blow came from, and how much of it all the player wants.
+func _check_visor() -> void:
+	var visor: TacticalVisor = null
+	for node: Node in get_tree().root.find_children("*", "Control", true, false):
+		if node is TacticalVisor:
+			visor = node as TacticalVisor
+	_check(visor != null and visor.is_on(), "the tactical visor is up")
+	if visor == null:
+		return
+	await _hover()
+	for i: int in 5:
+		_foe(Vector3(-12 + 6 * i, 0, -45), 4000.0)
+	await _frames(3)
+	_look(DECK + Vector3(0, 1.5, -45))
+	Input.action_press("fire_missiles")
+	await _frames(70)
+	var seats: int = visor.get_bracket_count()
+	_hero.apply_damage({"amount": 20.0, "source_tag": "enemy", "impulse": Vector3(-3, 0, 0), "hit_position": _hero.global_position})
+	await _frames(3)
+	await _shot("visor_locks_and_hurt")
+	Input.action_release("fire_missiles")
+	_check(seats >= 2 and seats <= 4, "a bracket on each locked foe, four at most", "%d" % seats)
+	_check(visor.get_hurt_count() == 1, "one arc for one blow", "%d" % visor.get_hurt_count())
+	var level: int = HudPrefs.hud_intensity()
+	var still: bool = HudPrefs.reduce_motion()
+	HudPrefs.set_hud_intensity(HudPrefs.Level.BARE)
+	HudPrefs.set_reduce_motion(true)
+	await _frames(2)
+	_check(HudPrefs.alpha() < 0.5 and HudPrefs.reduce_motion(), "it can be turned down and held still")
+	await _shot("visor_bare")
+	HudPrefs.set_hud_intensity(level)
+	HudPrefs.set_reduce_motion(still)
+	_world.clear_all_enemies()

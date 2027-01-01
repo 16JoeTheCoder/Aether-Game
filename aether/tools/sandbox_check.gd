@@ -214,7 +214,7 @@ func _run() -> void:
 	_check(bool(sandbox.call("is_god_mode")) and is_equal_approx(float(sandbox.call("get_difficulty_mult")), 1.5) and not bool(sandbox.call("is_damage_numbers")),
 		"9 extras (god mode, difficulty, damage numbers, sky cycle) work")
 
-	# 10. Stage 4 Petrel suit checks (no jetpack, palm/boot thrusters + guard shield)
+	# 10. Stage 4 Petrel suit checks (no jetpack, palm/boot thrusters)
 	sandbox.call("switch_hero", 0)
 	await _frames(6)
 	var petrel: PetrelHero = _hero(net)

@@ -329,13 +329,12 @@ func _capture_pass(grit_enabled: bool, subdir: String) -> void:
 		await _wait(0.35)
 		_hide_ult_alert()
 		var combat: HeroCombat = _hero.get_combat()
-		if combat != null:
-			combat.fire_repulsor()
+		if combat is PetrelCombat:
+			(combat as PetrelCombat).fire_pulse()
 		await _wait(0.3)
 		var state_name: String = str(_hero.get_movement_state())
-		var channelling: bool = combat != null and combat.is_repulsor_channelling()
 		var view: Camera3D = get_viewport().get_camera_3d()
-		print("GRIT_COMPARE petrel state=%s repulsor_channelling=%s tier=%d hero_pos=%s cam=%s" % [state_name, str(channelling), _hero.get_origin_tier(), str(_hero.global_position), str(view.global_position if view != null else Vector3.INF)])
+		print("GRIT_COMPARE petrel state=%s tier=%d hero_pos=%s cam=%s" % [state_name, _hero.get_origin_tier(), str(_hero.global_position), str(view.global_position if view != null else Vector3.INF)])
 		_hide_ult_alert()
 		await _shot(dir_path, "05_petrel_flight_combat")
 		await _wait(0.15)

@@ -485,8 +485,8 @@ func _run() -> void:
 		hc.set("_slam_cd", 0.0)
 		hc.energy = hc.energy_cap()
 		await _tap("special_e")
-		await _frames(4)
-		if hc.get_cooldown("e") <= 0.0:
+		# Petrel's E is a ride: its wait starts when it ends, and the press is held until Q is through.
+		if not await _until(func() -> bool: return hc.get_cooldown("e") > 0.0 or hc.is_dashing(), 0.8):
 			qe_failed.append("hero_%d_e" % h_idx)
 	_check(qe_failed.is_empty(), "42", "All 6 heroes respond to special_q and special_e inputs",
 		"failed=%s" % (",".join(qe_failed) if not qe_failed.is_empty() else "none"))
@@ -537,51 +537,46 @@ func _run() -> void:
 			DirAccess.remove_absolute(tmp_prof)
 	_check(prof_ok, "44", "Old profile fixture migrates cleanly and drops legacy keybinds", prof_detail)
 
-	# --- Grit Pass Stage 4: Petrel Deep Pass (no jetpack, thrusters, continuous repulsor, Q Guard, E Dash, Unibeam shred) ---
+	# --- Petrel: no jetpack, jets on boots and palms, hatches, pulses, Nova, Unibooster, Unibeam ---
 	var p4: PetrelHero = await _pick_hero(net, 0)
-	var p4_anim: HeroRigAnimator = p4.get_animator() if p4 != null else null
-	var p4_combat: HeroCombat = p4.get_combat() if p4 != null else null
+	var p4_anim: PetrelAnimator = p4.get_animator() as PetrelAnimator if p4 != null else null
+	var p4_combat: PetrelCombat = p4.get_combat() as PetrelCombat if p4 != null else null
 	var thr: Dictionary = p4_anim.get_thruster_nodes() if p4_anim != null else {}
-	var has_guard_clip: bool = p4_anim != null and p4_anim.get_animation_player() != null and p4_anim.get_animation_player().has_animation("repulsor_guard")
-	_check(p4_anim != null and not p4_anim.has_jetpack_attachment() and int(thr.get("boots", 0)) == 2 and int(thr.get("palms", 0)) == 2 and int(thr.get("back_ports", 0)) == 0 and bool(thr.get("guard_shield", false)) and has_guard_clip,
-		"45", "Petrel has no jetpack, no back ports, has palm/boot thrusters, guard shield & repulsor_guard clip",
-		"jetpack=%s thr=%s clip=%s" % [str(p4_anim.has_jetpack_attachment() if p4_anim != null else true), str(thr), str(has_guard_clip)])
+	_check(p4_anim != null and not p4_anim.has_jetpack_attachment() and int(thr.get("boots", 0)) == 2 and int(thr.get("palms", 0)) == 2 and int(thr.get("back_ports", 0)) == 0 and p4_anim.get_hatches().size() == 2 and p4_anim.get_ring() != null,
+		"45", "Petrel has no jetpack, no back ports, has palm/boot jets, two shoulder hatches and the ring", str(thr))
 
-	var rep_ok: bool = false
-	var rep_detail: String = "no hero"
-	if p4 != null and p4_combat != null:
+	var pulse_ok: bool = false
+	var nova_ok: bool = false
+	var ram_ok: bool = false
+	var pulse_detail: String = "no hero"
+	if p4_combat != null:
 		p4.repair_full()
 		p4.recall_to(test_spot + Vector3.UP * 0.4)
 		await _frames(4)
-		p4_combat.set("_repulsor_state", HeroCombat.REPULSOR_READY)
 		p4_combat.energy = 100.0
-		p4_combat.fire_repulsor()
-		var channelling: bool = p4_combat.is_repulsor_channelling()
-		var entered_recharge: bool = await _until(func() -> bool: return p4_combat.is_repulsor_recharging(), 2.0)
-		p4_combat.fire_repulsor()
-		var locked_out: bool = p4_combat.is_repulsor_recharging() and not p4_combat.is_repulsor_channelling()
-		rep_ok = channelling and entered_recharge and locked_out
-		rep_detail = "channel=%s recharge=%s locked_out=%s" % [str(channelling), str(entered_recharge), str(locked_out)]
-	_check(rep_ok, "46", "Petrel LMB Repulsor runs continuous blast then enforces recharge lockout", rep_detail)
-
-	var guard_ok: bool = false
-	var dash_ok: bool = false
-	if p4 != null and p4_combat != null:
+		var first: bool = p4_combat.fire_pulse()
+		var hand: bool = p4_combat.is_right_hand()
+		var second: bool = p4_combat.fire_pulse()
+		pulse_ok = first and second and hand != p4_combat.is_right_hand() and p4_combat.energy < 92.0
+		pulse_detail = "energy=%.1f" % p4_combat.energy
 		p4_combat.cooldowns["q"] = 0.0
 		p4_combat.shield = 0.0
 		p4_combat.energy = 100.0
 		await _tap("special_q")
-		await _frames(2)
-		guard_ok = p4_combat.is_guarding() and p4_combat.shield >= 50.0 and p4_anim.get_upper_clip() == "repulsor_guard"
+		nova_ok = p4_combat.is_charging_nova() and p4_combat.shield <= 0.0
+		await _until(func() -> bool: return not p4_combat.is_busy(), 1.5)
 		p4_combat.cooldowns["e"] = 0.0
 		p4_combat.energy = 100.0
-		var dash_start: Vector3 = p4.global_position
+		var ram_start: Vector3 = p4.global_position
 		await _tap("special_e")
-		var dash_active: bool = p4_combat.is_dashing() and p4.is_invulnerable()
-		await _until(func() -> bool: return not p4_combat.is_dashing(), 1.2)
-		dash_ok = dash_active and p4.global_position.distance_to(dash_start) > 4.0
-	_check(guard_ok, "47", "Petrel Q Repulsor Guard activates brace clip and shield absorb")
-	_check(dash_ok, "48", "Petrel E Thruster Dash grants brief i-frames and bursts > 4 m")
+		var ramming: bool = p4_combat.is_ramming() and p4_combat.damage_taken_mult() < 0.9
+		await _until(func() -> bool: return p4_combat.get_ram_stage() != PetrelCombat.Ram.RUN, 1.0)
+		p4_combat.energy = minf(p4_combat.energy, 20.0)
+		await _until(func() -> bool: return not p4_combat.is_ramming(), 5.5)
+		ram_ok = ramming and not p4_combat.is_ramming() and p4.global_position.distance_to(ram_start) > 4.0
+	_check(pulse_ok, "46", "Petrel LMB pulses alternate palms on one energy bar, no lockout", pulse_detail)
+	_check(nova_ok, "47", "Petrel Q charges the Repulsor Nova and gives no shield")
+	_check(ram_ok, "48", "Petrel E Unibooster rams with damage reduction and ends by itself")
 
 	var unibeam_dps: float = GritConfig.petrel_num("petrel_unibeam_dps", 0.0)
 	var unibeam_shred: float = GritConfig.petrel_num("petrel_unibeam_armor_shred", 0.0)
@@ -592,8 +587,7 @@ func _run() -> void:
 		p4_combat.start_beam()
 		await _frames(2)
 		unibeam_ok = unibeam_ok and p4_combat.is_channelling() and is_equal_approx(Engine.time_scale, 1.0)
-		p4_combat.set("_beam_left", 0.0)
-		p4_combat.set("_beam_charge_left", 0.0)
+		p4_combat.cancel_channel()
 	_check(unibeam_ok, "49", "Petrel X Unibeam >= 360 DPS with shred and local-only hit-stop (time_scale==1.0)",
 		"dps=%.0f shred=%.2f time_scale=%.2f" % [unibeam_dps, unibeam_shred, Engine.time_scale])
 

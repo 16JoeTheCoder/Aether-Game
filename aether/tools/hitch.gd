@@ -2,7 +2,7 @@ extends Node
 
 ## Dev tool: worst frame after each kind of first-time event.
 ## godot --path aether --resolution 1600x900 res://tools/hitch.tscn -- --quality 0
-## `--tempest` plays Tempest's abilities instead of the general list, `--skein` Skein's ways to travel.
+## `--tempest` plays Tempest's abilities instead of the general list, `--skein` Skein's ways to travel, `--petrel` Petrel's weapons.
 
 var _worst: float = 0.0
 var _last: int = 0
@@ -59,6 +59,10 @@ func _run() -> void:
 	await get_tree().create_timer(2.0).timeout
 	if args.has("--tempest"):
 		await _tempest(director, at)
+		get_tree().quit()
+		return
+	if args.has("--petrel"):
+		await _petrel(director, at)
 		get_tree().quit()
 		return
 	if args.has("--skein"):
@@ -143,6 +147,46 @@ func _tempest(director: RunDirector, at: Vector3) -> void:
 		await _event("odinforce", combat.start_beam, 4.0)
 		await _until_calm(combat)
 	print("HITCH cape %.2f ms per frame" % (hero.get_animator() as TempestAnimator).get_cape().get_cost_ms())
+
+
+## Every weapon twice, in the air over the village.
+func _petrel(director: RunDirector, at: Vector3) -> void:
+	var net: NetManager = get_tree().get_first_node_in_group("net_manager") as NetManager
+	net.sandbox_switch_hero(0)
+	await get_tree().create_timer(1.0).timeout
+	var hero: PetrelHero = net.get_local_hero() as PetrelHero
+	hero.debug_set_hp(99999.0)
+	var combat: PetrelCombat = hero.get_combat() as PetrelCombat
+	var raider: EnemyBase = director.spawn_enemy(at + Vector3(0.0, 1.0, -6.0), 1, 0)
+	await get_tree().create_timer(1.0).timeout
+	await _event("first kill", func() -> void:
+		raider.apply_damage({"amount": 9999.0, "source_peer_id": 1, "hit_position": raider.global_position + Vector3.UP, "source_tag": "repulsor"}), 2.0)
+	for pass_no: int in 2:
+		hero.recall_to(at + Vector3.UP * 9.0)
+		await get_tree().create_timer(0.3).timeout
+		hero.set_state(GameTypes.MovementState.HOVER)
+		var ahead: Vector3 = hero.get_aim_direction() * Vector3(1.0, 0.0, 1.0)
+		for i: int in 6:
+			var foe: EnemyBase = director.spawn_enemy(at + ahead.normalized() * (16.0 + 5.0 * i) + Vector3(i % 3 - 1, 1.0, 0.0), 1, 0)
+			foe.set_max_hp(900.0)
+		await get_tree().create_timer(1.5).timeout
+		combat.energy = 100.0
+		await _event("hover", func() -> void: pass, 1.0)
+		await _event("pulses", func() -> void: Input.action_press("fire_repulsor"), 1.2)
+		Input.action_release("fire_repulsor")
+		combat.energy = 100.0
+		await _event("salvo", func() -> void: combat.fire_salvo(false), 2.5)
+		combat.cooldowns["q"] = 0.0
+		combat.energy = 100.0
+		await _event("nova", combat.ability_q, 1.5)
+		combat.set("_ult_cd", 0.0)
+		combat.energy = 100.0
+		await _event("unibeam", combat.start_beam, 5.0)
+		combat.cooldowns["e"] = 0.0
+		combat.energy = 100.0
+		await _event("unibooster", combat.ability_e, 1.5)
+		await _event("ride ends", combat.ability_e, 1.0)
+		combat.set("_ult_cd", 0.0)
 
 
 ## On real keys. Twice, for the same reason.

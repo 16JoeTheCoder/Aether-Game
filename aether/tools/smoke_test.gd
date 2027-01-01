@@ -817,18 +817,19 @@ func _check_flight() -> void:
 	await _until(func() -> bool: return hero.get_movement_state() == GameTypes.MovementState.FLIGHT_BOOST, 0.6)
 	_want(hero.get_movement_state() == GameTypes.MovementState.FLIGHT_BOOST, "boost did not light (state %d)" % hero.get_movement_state())
 	masks.append(hero.get_camera_rig().get_spring_arm().collision_mask)
-	# Full heat only stalls in the air while still boosting (boost has no heat dissipation).
+	# Petrel has one bar: the boost drinks from it, nothing heats up and nothing ices.
 	hero.debug_set_heat(100.0)
-	await _until(func() -> bool: return hero.get_movement_state() == GameTypes.MovementState.ICING_STALL, 0.5)
+	var bar: float = hero.get_combat().energy
+	await _wait(0.5)
+	_want(hero.get_movement_state() == GameTypes.MovementState.FLIGHT_BOOST and hero.get_heat() <= 0.0 and hero.get_combat().energy < bar - 2.0, "boost does not run on energy alone (state %d, heat %.0f, energy %.0f of %.0f)" % [hero.get_movement_state(), hero.get_heat(), hero.get_combat().energy, bar])
 	Input.action_release("jet_boost")
-	_want(hero.get_movement_state() == GameTypes.MovementState.ICING_STALL, "full heat did not stall")
-	# Ctrl in an icing stall rides it down into a superhero landing and clears the heat.
+	# Ctrl in flight rides it down into a superhero landing.
 	await _tap("descend_crouch")
 	await _until(func() -> bool: return hero.get_movement_state() == GameTypes.MovementState.GROUNDED and not hero.get_combat().is_slamming() and hero.is_on_floor(), 5.0)
-	_want(hero.get_movement_state() == GameTypes.MovementState.GROUNDED and hero.get_heat() < 100.0 and not hero.is_flying(), "stall smash did not land cleanly (state %d, heat %.0f)" % [hero.get_movement_state(), hero.get_heat()])
+	_want(hero.get_movement_state() == GameTypes.MovementState.GROUNDED and not hero.is_flying(), "the smash did not land cleanly (state %d)" % hero.get_movement_state())
 	# Take off again, climb, then double-tap in flight for the guided fall: no slam, no shockwave.
 	await _double_tap("jump_ascend")
-	_want(hero.is_flying() and hero.get_movement_state() == GameTypes.MovementState.FLIGHT_CRUISE, "takeoff after stall is not flight cruise")
+	_want(hero.is_flying() and hero.get_movement_state() == GameTypes.MovementState.FLIGHT_CRUISE, "takeoff after the smash is not flight cruise")
 	Input.action_press("jump_ascend")
 	await _wait(0.6)
 	Input.action_release("jump_ascend")
@@ -837,7 +838,7 @@ func _check_flight() -> void:
 	_want(not hero.is_flying() and hero.is_guided_fall() and not hero.get_combat().is_slamming(), "second double tap did not go into a guided fall")
 	await _until(func() -> bool: return not hero.get_combat().is_slamming() and not hero.is_flying() and hero.get_movement_state() == GameTypes.MovementState.GROUNDED and hero.is_on_floor(), 5.0)
 	_want(not hero.is_flying() and hero.get_movement_state() == GameTypes.MovementState.GROUNDED and not hero.get_combat().is_slamming(), "guided fall did not land cleanly (state %d)" % hero.get_movement_state())
-	_verdict("03", "Flight and heat", "ground, cruise, boost, stall, smash, guided fall")
+	_verdict("03", "Flight and energy", "ground, cruise, boost, smash, guided fall")
 	_want(masks == [3, 3], "spring arm mask %s" % str(masks))
 	_verdict("04", "Camera mask", "3 on the ground and in the air")
 
@@ -857,20 +858,23 @@ func _check_anim_spine() -> void:
 	await get_tree().physics_frame
 	Input.action_press("jet_boost")
 	await _until(func() -> bool: return hero.get_movement_state() == GameTypes.MovementState.FLIGHT_BOOST, 0.6)
-	await _until(func() -> bool: return animator.get_base_clip() == "flight_boost_hero" or animator.get_base_clip() == "flight_boost", 0.5)
+	await _until(func() -> bool: return animator.get_base_clip() == "petrel_boost", 1.2)
 	var base_before: String = animator.get_base_clip()
-	_want(base_before == "flight_boost_hero" or base_before == "flight_boost", "base clip before fire is '%s'" % base_before)
+	_want(base_before == "petrel_boost", "base clip before fire is '%s'" % base_before)
 	combat.set("_fire_cd", 0.0)
-	combat.set("_repulsor_state", HeroCombat.REPULSOR_READY)
-	combat.fire_repulsor()
+	(combat as PetrelCombat).fire_pulse()
+	var pointing: bool = (animator as PetrelAnimator).is_pointing((combat as PetrelCombat).is_right_hand())
+	combat.set("_salvo_cd", 0.0)
+	(combat as PetrelCombat).fire_salvo(false)
 	for i: int in 2:
 		await get_tree().physics_frame
 	var upper_clip: String = animator.get_upper_clip()
 	var base_after: String = animator.get_base_clip()
 	Input.action_release("jet_boost")
-	_want(animator.is_upper_layer_active(), "upper layer not active after repulsor fire")
-	_want(upper_clip == "repulsor_dual_fire" or upper_clip == "repulsor_aim_r", "upper clip is '%s'" % upper_clip)
-	_want(base_after == "flight_boost_hero" or base_after == "flight_boost", "base clip changed to '%s' while firing" % base_after)
+	_want(pointing, "the arm does not point after a pulse")
+	_want(animator.is_upper_layer_active(), "upper layer not active after a salvo")
+	_want(upper_clip == "petrel_salvo", "upper clip is '%s'" % upper_clip)
+	_want(base_after == "petrel_boost", "base clip changed to '%s' while firing" % base_after)
 	var snap: Array = hero.get_motion_snapshot()
 	_want(snap.size() >= 8, "motion snapshot size %d < 8" % snap.size())
 	if snap.size() >= 8:
@@ -1015,7 +1019,7 @@ func _check_living_beasts() -> void:
 	var hunter: EnemyBase = _director.spawn_beast(DECK + Vector3(8, 0, -20), GameTypes.BiomeType.SUNLIT_WILDS, "wolf", 1)
 	await _wait(1.2)
 	_want(not grazer.is_angry() and grazer.get("_target") == null, "an untouched grazer is hostile")
-	_want(hunter.get("_target") == hero, "a hunter ignores a hero 20 m away")
+	_want(hunter.get("_target") == hero, "a hunter ignores a hero 20 m away (%.0f m off, hero targetable %s, flying %s, at %s; hunter hp %.0f at %s)" % [hunter.global_position.distance_to(hero.global_position), hero.is_targetable(), hero.is_flying(), hero.global_position, hunter.get_hp(), hunter.global_position])
 	_hit(grazer, 5.0)
 	# Asked at once: the companion may net it a moment later, which freezes its thinking.
 	grazer.call("_pick_target")
@@ -1693,85 +1697,60 @@ func _check_petrel_kit() -> void:
 	var combat: HeroCombat = hero.get_combat()
 	var anim: HeroRigAnimator = hero.get_animator()
 	_want(combat.uses_simplified_contract(), "Petrel is not on the unified LMB/RMB/Q/E/X contract")
-	# No jetpack anywhere; thruster cones on boots and palms + guard shield.
+	# No jetpack anywhere; jets on boots and palms, hatches in the shoulders.
 	_want(not anim.has_jetpack_attachment(), "Petrel still has a jetpack attachment")
 	var thr: Dictionary = anim.get_thruster_nodes()
-	_want(int(thr.get("boots", 0)) == 2 and int(thr.get("palms", 0)) == 2 and int(thr.get("back_ports", 0)) == 0 and bool(thr.get("guard_shield", false)),
-		"Petrel thruster/guard nodes incomplete: %s" % str(thr))
+	_want(int(thr.get("boots", 0)) == 2 and int(thr.get("palms", 0)) == 2 and int(thr.get("back_ports", 0)) == 0 and (anim as PetrelAnimator).get_hatches().size() == 2,
+		"Petrel jets or hatches incomplete: %s" % str(thr))
 	# No 1/2/3 weapon slots, Z stance, R refresh, or legacy ability_q/ability_e actions.
 	for dead_action: String in REMOVED_LEGACY_ACTIONS:
 		_want(not InputMap.has_action(dead_action), "legacy action %s still declared" % dead_action)
 	_want(InputMap.has_action("special_q") and InputMap.has_action("special_e"), "special_q / special_e missing")
-	# Primary (LMB): continuous heavy palm Repulsor blast followed by recharge lockout.
-	combat.set("_repulsor_state", HeroCombat.REPULSOR_READY)
-	combat.set("_repulsor_channel_left", 0.0)
-	combat.set("_repulsor_recharge_left", 0.0)
+	# LMB: quick palm pulses out of the one bar, no lockout.
 	combat.energy = 100.0
-	var foe: EnemyBase = _dummy(DECK + Vector3(0, 0, -14), 400.0)
+	var arms: PetrelCombat = combat as PetrelCombat
+	var foe: EnemyBase = _dummy(DECK + Vector3(0, 0, -14), 4000.0)
 	await _aim(hero, Fx.center(foe))
 	var before: float = foe.get_hp()
 	Input.action_press("fire_repulsor")
-	await _until(func() -> bool: return foe.get_hp() < before and combat.is_repulsor_channelling(), 1.5)
+	_want(await _until(func() -> bool: return foe.get_hp() < before - 45.0, 1.5), "LMB held did not land three pulses")
 	Input.action_release("fire_repulsor")
-	_want(foe.get_hp() < before, "Primary (LMB) did no repulsor damage")
-	await _until(func() -> bool: return combat.is_repulsor_recharging(), 1.8)
-	_want(combat.is_repulsor_recharging(), "Primary (LMB) did not enter recharge lockout after blast")
-	# Attempting to fire during recharge lockout must be rejected.
-	combat.fire_repulsor()
-	_want(combat.is_repulsor_recharging() and not combat.is_repulsor_channelling(), "Repulsor fired during recharge lockout")
-	# Heavy / contextual (RMB): missile salvo on a lone distant foe.
+	_want(combat.energy < 100.0, "the pulses were free")
+	# RMB: a salvo out of the shoulders, then a reload.
 	await _wait(0.15)
 	before = foe.get_hp()
 	await _tap("fire_missiles")
-	_want(await _until(func() -> bool: return foe.get_hp() < before, 2.5), "Heavy (RMB) missiles did no damage")
-	# Q (special_q): Repulsor Guard brace clip, shield absorb, and cooldown.
+	_want(arms.wait_share("rmb") > 0.5, "no reload after a salvo (%.2f, energy %.0f, state %d, busy %s, slam %s, building %s, armoured %s)" % [arms.wait_share("rmb"), combat.energy, hero.get_movement_state(), arms.is_busy(), combat.is_slamming(), hero.is_building(), hero.is_armored()])
+	_want(await _until(func() -> bool: return foe.get_hp() < before, 2.5), "RMB missiles did no damage")
+	# Q: the Nova, once charged, throws back what is close. It gives no shield.
+	await _clear_foes()
+	var near_foe: EnemyBase = _dummy(hero.global_position + Vector3(4, 0, -4), 4000.0)
 	combat.cooldowns["q"] = 0.0
 	combat.energy = 100.0
 	combat.shield = 0.0
+	before = near_foe.get_hp()
 	await _tap("special_q")
-	await get_tree().physics_frame
-	_want(combat.get_cooldown("q") > 0.0 and combat.is_guarding() and combat.shield >= 50.0,
-		"Q (special_q) did not trigger Petrel Repulsor Guard (cd=%.2f guard=%s shield=%.1f)" % [combat.get_cooldown("q"), str(combat.is_guarding()), combat.shield])
-	_want(anim.get_upper_clip() == "repulsor_guard", "Repulsor Guard upper clip is '%s'" % anim.get_upper_clip())
-	# E (special_e): Thruster Dash burst movement + cooldown.
-	combat.cooldowns["e"] = 0.0
-	combat.energy = 100.0
-	var dash_from: Vector3 = hero.global_position
-	await _tap("special_e")
-	await _until(func() -> bool: return not combat.is_dashing(), 1.2)
-	_want(combat.get_cooldown("e") > 0.0 and hero.global_position.distance_to(dash_from) > 4.0,
-		"E (special_e) did not execute Petrel Thruster Dash (cd=%.2f dist=%.1f)" % [combat.get_cooldown("e"), hero.global_position.distance_to(dash_from)])
-	# Heavy / contextual (RMB) on a close crowd casts the Gravity Well AOE.
-	await _clear_foes()
-	hero.recall_to(DECK + Vector3(0, 0.2, 0))
-	hero.repair_full()
-	await _wait(0.3)
-	var crowd: Array[EnemyBase] = [_dummy(DECK + Vector3(-3, 0, -8)), _dummy(DECK + Vector3(3, 0, -9))]
-	await _aim(hero, DECK + Vector3(0, 0.1, -8.5))
-	combat.cooldowns["alt"] = 0.0
-	combat.set("_missile_cd", 0.0)
-	var hp_a: float = crowd[0].get_hp()
-	var hp_b: float = crowd[1].get_hp()
-	await _tap("fire_missiles")
-	await _until(func() -> bool: return crowd[0].get_hp() < hp_a or crowd[1].get_hp() < hp_b, 2.5)
-	_want(crowd[0].get_hp() < hp_a or crowd[1].get_hp() < hp_b, "Heavy (RMB) gravity well did no AOE damage")
-	# Icing stall recovers through Space (jets again, guided fall) or break_stall(); Alt is not Petrel's any more.
+	_want(await _until(func() -> bool: return near_foe.get_hp() < before, 1.5) and combat.get_cooldown("q") > 0.0 and combat.shield <= 0.0, "Q did not set off the Nova (cd %.1f, shield %.0f)" % [combat.get_cooldown("q"), combat.shield])
+	await _until(func() -> bool: return not arms.is_busy(), 1.0)
+	# E: the Unibooster carries him a long way and ends by itself.
 	await _clear_foes()
 	hero.recall_to(DECK + Vector3(0, 30, 10))
 	await _until(func() -> bool: return not hero.is_on_floor(), 1.0)
 	hero.set_state(GameTypes.MovementState.HOVER)
-	Input.action_press("jet_boost")
-	await _wait(0.1)
-	hero.debug_set_heat(100.0)
-	await _until(func() -> bool: return hero.get_movement_state() == GameTypes.MovementState.ICING_STALL, 0.5)
-	_want(hero.get_movement_state() == GameTypes.MovementState.ICING_STALL, "no stall to recover (state %d, heat %.0f, overdrive %s, hp %.0f)" % [hero.get_movement_state(), hero.get_heat(), combat.is_overdriven(), hero.get_hp()])
-	Input.action_release("jet_boost")
+	combat.cooldowns["e"] = 0.0
+	combat.energy = 100.0
+	var ram_from: Vector3 = hero.global_position
+	await _tap("special_e")
+	_want(combat.is_ramming() and combat.damage_taken_mult() < 0.9, "E did not arm the Unibooster")
+	await _wait(1.0)
+	# E again ends it; left alone it burns until the bar is empty.
+	await _tap("special_e")
+	await _until(func() -> bool: return not combat.is_ramming(), 5.5)
+	_want(not combat.is_ramming() and hero.global_position.distance_to(ram_from) > 15.0, "the Unibooster went %.0f m (cd %.1f)" % [hero.global_position.distance_to(ram_from), combat.get_cooldown("e")])
+	# Alt is not Petrel's.
 	hero.set("_brake_cd", 0.0)
 	await _tap("air_brake_roll")
-	_want(hero.get_movement_state() == GameTypes.MovementState.ICING_STALL, "Alt still works on Petrel")
-	await _wait(0.45)
-	await _tap("jump_ascend")
-	_want(hero.get_movement_state() != GameTypes.MovementState.ICING_STALL and hero.is_guided_fall() and hero.get_heat() <= 55.0, "Space left the suit iced (heat %.0f)" % hero.get_heat())
+	_want(float(hero.get("_brake_cd")) <= 0.0, "Alt still works on Petrel")
 	# F finishes a foe at 10% HP.
 	hero.recall_to(DECK + Vector3.UP * 0.2)
 	hero.repair_full()
@@ -1813,7 +1792,7 @@ func _check_petrel_kit() -> void:
 	_want(_count("assemble") == assembled, "holding X still called the old assemble")
 	await _tap("ultimate_x")
 	await _clear_foes()
-	_verdict("14", "Petrel: no jetpack, palm/boot/back thrusters, continuous repulsor+recharge, Q Guard, E Dash, Unibeam shred")
+	_verdict("14", "Petrel: no jetpack, one energy bar, pulses, shoulder salvo, Nova, Unibooster, Unibeam shred")
 
 
 func _check_tempest_kit() -> void:
