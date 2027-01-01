@@ -611,4 +611,27 @@ func _run() -> void:
 			clip_hits_ok = clip_hits_ok and player.has_animation(TempestCombat.SWING_CLIPS[i]) and player.get_animation(TempestCombat.SWING_CLIPS[i]).length > TempestCombat.SWING_HITS[i] + 0.2
 	_check(clip_hits_ok, "52", "Every Tempest swing clip carries its weight on after the blow")
 
+	# Tweak World: a saved file reaches the living hero, his blows and his cape, without a restart.
+	var tweak_path: String = "user://test_tempest_tweak.json"
+	DirAccess.copy_absolute(GritConfig.PATH, tweak_path)
+	GritConfig.set_path_override(tweak_path)
+	await _wait(1.1)
+	var tweak: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(tweak_path))
+	(tweak["tempest"] as Dictionary)["tempest_lmb_damage"] = 123.0
+	(tweak["tempest"] as Dictionary)["tempest_cape_wind"] = 2.5
+	var tweak_file: FileAccess = FileAccess.open(tweak_path, FileAccess.WRITE)
+	tweak_file.store_string(JSON.stringify(tweak))
+	tweak_file.close()
+	var polled: bool = GritConfig.poll_hot_reload()
+	var blow: float = GritConfig.tempest_num("tempest_lmb_damage", 0.0)
+	# Headless draws no cape: there only the blow counts.
+	var wind: float = 2.5
+	if storm_lord != null and storm_lord.get_animator() is TempestAnimator:
+		var cape: TempestCape = (storm_lord.get_animator() as TempestAnimator).get_cape()
+		if cape.is_active():
+			wind = float(cape.get("_wind_strength"))
+	GritConfig.clear_path_override()
+	DirAccess.remove_absolute(tweak_path)
+	_check(polled and is_equal_approx(blow, 123.0) and is_equal_approx(wind, 2.5), "53", "Saving grit.json re-tunes the living Tempest", "polled=%s blow=%.0f wind=%.1f window=%s" % [polled, blow, wind, DisplayServer.get_name()])
+
 	_finish(0 if _failed == 0 else 1)
