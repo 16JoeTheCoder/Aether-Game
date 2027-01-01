@@ -357,6 +357,26 @@ func grant_storm_charge(seconds: float) -> void:
 	start_overdrive(seconds)
 
 
+## The host hands an ally's hero the charge; the hero itself lives on its owner's machine.
+func rpc_storm_charge(seconds: float) -> void:
+	_rpc_storm_charge.rpc_id(_hero.get_peer_id(), seconds)
+
+
+@rpc("any_peer", "call_local", "reliable")
+func _rpc_storm_charge(seconds: float) -> void:
+	if multiplayer.get_remote_sender_id() in [0, 1] and _hero.is_local() and _hero.is_armored():
+		grant_storm_charge(clampf(seconds, 0.0, 20.0))
+
+
+## What the host multiplies this hero's blows, and the blows it takes, by.
+func damage_dealt_mult() -> float:
+	return 1.0
+
+
+func damage_taken_mult() -> float:
+	return 1.0
+
+
 func is_storm_charged() -> bool:
 	return _storm_left > 0.0
 

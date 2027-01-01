@@ -23,7 +23,7 @@ var _ragdoll_cooldown_ms: int = 450
 var _last_gore_ms: Dictionary = {}
 var _last_ragdoll_ms: Dictionary = {}
 var _spectacle_tags: Array[String] = [
-	"superhero_slam", "orbital_strike", "lightning_cage", "keel_beam", "web_blitz", "loom_flurry",
+	"superhero_slam", "odinforce", "keel_beam", "web_blitz", "loom_flurry",
 	"double_tether", "zip_kick", "aerial_execution", "wall_splat", "tractor_hurl", "gravity_well",
 	"thunderclap", "ground_breaker", "boss_slam", "colossus_slam", "meteor_anvil", "storm_crescent",
 	"concussive_punt", "web_mine", "tag_team", "titan_rootquake",

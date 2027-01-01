@@ -82,6 +82,10 @@ var _slots_panel: PanelContainer
 var _ult_alert: PanelContainer
 var _ult_alert_label: Label
 var _ult_ready: bool = false
+## A thin draining bar for a short personal surge (Odinforce). Hidden the rest of the time.
+var _surge: VBoxContainer
+var _surge_bar: ProgressBar
+var _surge_label: Label
 var _hud_time: float = 0.0
 var _last_cards: Array = []
 ## Seconds until the cards go up on the summary: long enough for the final ones to arrive.
@@ -107,6 +111,7 @@ func _ready() -> void:
 	_build_uplink()
 	_build_summary()
 	_build_ultimate_alert()
+	_build_surge()
 	_build_pause()
 	_build_slots()
 	_map = WorldMapOverlay.new()
@@ -508,6 +513,37 @@ func _build_slots() -> void:
 	_slots_box = shade
 
 
+func _build_surge() -> void:
+	_surge = VBoxContainer.new()
+	_surge.visible = false
+	_surge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_surge.add_theme_constant_override("separation", 3)
+	_surge_label = _label("", 13, Color(0.82, 0.9, 1.0))
+	_surge_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_surge.add_child(_surge_label)
+	_surge_bar = ProgressBar.new()
+	_surge_bar.show_percentage = false
+	_surge_bar.max_value = 1.0
+	_surge_bar.custom_minimum_size = Vector2(220, 4)
+	_surge_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	for part: Array in [["background", Color(0.05, 0.07, 0.1, 0.6)], ["fill", Color(0.78, 0.89, 1.0)]]:
+		var flat: StyleBoxFlat = StyleBoxFlat.new()
+		flat.bg_color = part[1]
+		_surge_bar.add_theme_stylebox_override(str(part[0]), flat)
+	_surge.add_child(_surge_bar)
+	_place(_surge, Control.PRESET_CENTER_BOTTOM, Vector2(-110, -232), Vector2(220, 24))
+
+
+func _on_empowered(peer: int, title: String, left: float, full: float) -> void:
+	if not _is_local(peer):
+		return
+	_surge.visible = left > 0.0
+	_surge_label.text = title
+	_surge_bar.value = left / maxf(0.1, full)
+	# The last three seconds blink, so the end never comes as a surprise.
+	_surge.modulate.a = 1.0 if left > 3.0 else 0.55 + 0.45 * absf(sin(left * 7.0))
+
+
 func _build_ultimate_alert() -> void:
 	_ult_alert = PanelContainer.new()
 	_ult_alert.visible = false
@@ -565,6 +601,7 @@ func _connect_events() -> void:
 	GameEvents.hero_telemetry_updated.connect(_on_telemetry)
 	GameEvents.hero_battle_damage_state.connect(func(peer: int, critical: bool) -> void: if _is_local(peer): _visor.critical = critical)
 	GameEvents.hero_ultimate_ready_changed.connect(_on_ultimate_ready)
+	GameEvents.hero_empowered_changed.connect(_on_empowered)
 	GameEvents.boss_hp_changed.connect(_on_boss_hp)
 	GameEvents.boss_collapsed.connect(func(_at: Vector3, _a: bool) -> void:
 		_visor.boss_phase = 0

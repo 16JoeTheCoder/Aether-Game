@@ -66,32 +66,32 @@
       "abilities": [
         {
           "key": "LMB",
-          "name": "Stormcrown Drive",
-          "desc": "Heavy hammer combo or long throw",
+          "name": "Stormcrown Combo",
+          "desc": "Three heavy blows; the last one breaks the ground",
           "icon": "tempest_hammer"
         },
         {
           "key": "RMB",
-          "name": "Ground-Breaker",
-          "desc": "Thunder slam fissure with chain arcs",
+          "name": "Hammer Throw",
+          "desc": "Tap: it hunts, ricochets and returns. Hold: haul it home",
           "icon": "tempest_fissure"
         },
         {
           "key": "Q",
-          "name": "Static Vortex",
-          "desc": "Crackling storm dome that drags and shocks foes",
+          "name": "Stormcall",
+          "desc": "Chain lightning through up to 8 foes, stunning each",
           "icon": "tempest_fissure"
         },
         {
           "key": "E",
-          "name": "Thunder Leap",
+          "name": "Sky-Leap",
           "desc": "Charge a vaulting crater slam on land or dive in air",
           "icon": "stat_mobility"
         },
         {
           "key": "X",
-          "name": "Orbital Storm Strike",
-          "desc": "Call down a crushing lightning pillar",
+          "name": "Odinforce",
+          "desc": "Earth-breaking shockwave, then Odin's helmet and might",
           "icon": "tempest_storm_strike"
         }
       ]

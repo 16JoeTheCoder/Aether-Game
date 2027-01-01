@@ -928,7 +928,9 @@ func _rpc_rules(data: Dictionary) -> void:
 	run_restored.emit()
 
 
-func on_enemy_died(enemy: EnemyBase, _source: int, tag: String) -> void:
+func on_enemy_died(enemy: EnemyBase, source: int, tag: String) -> void:
+	if source > 0:
+		GameEvents.hero_kill_scored.emit(source, tag)
 	_enemies.erase(enemy.net_id)
 	_last_threat_kill_s = rules.elapsed_s
 	var net: NetManager = _net()

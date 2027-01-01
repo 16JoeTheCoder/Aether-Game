@@ -593,4 +593,22 @@ func _run() -> void:
 	_check(unibeam_ok, "49", "Petrel X Unibeam >= 360 DPS with shred and local-only hit-stop (time_scale==1.0)",
 		"dps=%.0f shred=%.2f time_scale=%.2f" % [unibeam_dps, unibeam_shred, Engine.time_scale])
 
+	# Tempest Pass: the tunables are really there, and nothing of them asks for a stopped clock or a one-second storm.
+	var keys: Array[String] = ["lmb_damage", "lmb_finisher_damage", "throw_speed_mps", "throw_auto_return_s", "recall_speed_mps", "storm_chains", "storm_stun_s", "storm_cooldown_s", "leap_crater_radius_m", "odinforce_radius_m", "odinforce_small_hp", "odinforce_duration_s", "odinforce_max_duration_s", "odinforce_kill_extend_s"]
+	var missing: Array[String] = []
+	for key: String in keys:
+		if GritConfig.tempest_num("tempest_" + key, -1.0) <= 0.0:
+			missing.append(key)
+	_check(missing.is_empty(), "50", "grit.json carries the tempest tunables", "missing=%s" % str(missing))
+	var chains: float = GritConfig.tempest_num("tempest_storm_chains", 0.0)
+	_check(chains >= 6.0 and chains <= 8.0 and GritConfig.tempest_num("tempest_odinforce_max_duration_s", 0.0) > GritConfig.tempest_num("tempest_odinforce_duration_s", 99.0),
+		"51", "Stormcall reaches 6-8 foes and the Odinforce has a hard cap above its base length", "chains=%.0f" % chains)
+	var storm_lord: PetrelHero = await _pick_hero(net, 1)
+	var clip_hits_ok: bool = storm_lord != null
+	if storm_lord != null:
+		for i: int in TempestCombat.SWING_CLIPS.size():
+			var player: AnimationPlayer = storm_lord.get_animator().get_animation_player()
+			clip_hits_ok = clip_hits_ok and player.has_animation(TempestCombat.SWING_CLIPS[i]) and player.get_animation(TempestCombat.SWING_CLIPS[i]).length > TempestCombat.SWING_HITS[i] + 0.2
+	_check(clip_hits_ok, "52", "Every Tempest swing clip carries its weight on after the blow")
+
 	_finish(0 if _failed == 0 else 1)

@@ -1,43 +1,44 @@
 class_name StormHammer
 extends RigidBody3D
 
-## The thrown maul. Act 1 is a short boomerang; from Act 2 it runs foes through, carries them into the scenery and
-## sticks there for a moment. Every peer flies its own copy, only the thrower's copy deals damage.
+## The thrown maul. It hunts the foe it was given, ricochets to the next ones and comes home by itself. From Act 2 it
+## carries its victims into the scenery and sticks there for a moment. Hauled home it runs through whoever is in between.
+## Every peer flies its own copy, only the thrower's copy deals damage.
 
 enum Leg { OUT, STUCK, BACK }
 
 const BREADTH_M: float = 1.7
-const RETURN_SPEED: float = 74.0
-const STUCK_S: float = 0.9
-const LIFE_S: float = 6.0
-const HOP_M: float = 18.0
+const LIFE_S: float = 8.0
 
 var _thrower: PetrelHero
+var _quarry: Node3D
 var _pins: bool = false
 var _hops: int = 0
 var _leg: int = Leg.OUT
 var _course: Vector3 = Vector3.FORWARD
-var _speed: float = 46.0
+var _speed: float = 68.0
+var _pace: float = 0.0
 var _left_m: float = 24.0
 var _age: float = 0.0
 var _stuck: float = 0.0
 var _struck: Array[Node3D] = []
 var _model: Node3D
-## Set when R called it home: it runs foes through on the way and claps when caught.
-var clap_on_catch: bool = false
+var _hauled: bool = false
+var _bloodied: bool = false
 
 
-func setup(thrower: PetrelHero, course: Vector3, pins: bool, hops: int) -> void:
+func setup(thrower: PetrelHero, course: Vector3, pins: bool, hops: int, quarry: Node3D = null) -> void:
 	_thrower = thrower
+	_quarry = quarry
 	_course = course.normalized()
 	_pins = pins
 	_hops = hops
-	_speed = _num("pin_speed", 78.0) if pins else _num("throw_speed", 46.0)
-	_left_m = _num("pin_range_m", 75.0) if pins else _num("throw_range_m", 24.0)
+	_speed = _grit("throw_speed_mps", 68.0)
+	_left_m = _grit("throw_range_m", 60.0)
 
 
-static func _num(key: String, fallback: float) -> float:
-	return GameConfig.num("hero_tempest." + key, fallback)
+static func _grit(key: String, fallback: float) -> float:
+	return GritConfig.tempest_num("tempest_" + key, fallback)
 
 
 func _ready() -> void:
@@ -52,15 +53,30 @@ func _ready() -> void:
 	_model = Identity.model((_thrower.get_animator() as TempestAnimator).weapon_path(), Vector3(0.6, 0.4, 0.4), Color(0.3, 0.34, 0.4))
 	_model.scale = Vector3.ONE * 1.25
 	add_child(_model)
-	add_child(Fx.trail(Color(0.45, 0.85, 1.0, 0.85), 0.4, 0.35))
+	(_thrower.get_animator() as TempestAnimator).dress_weapon(_model)
+	add_child(Fx.trail(Color(0.7, 0.84, 1.0, 0.5), 0.22, 0.28))
+	StormFx.crackle(self, 0.6, LIFE_S, 0.6)
 
 
 func get_leg() -> int:
 	return _leg
 
 
-func call_back() -> void:
+func is_hauled() -> bool:
+	return _hauled
+
+
+## True once it has struck someone on the way home.
+func has_drawn_blood() -> bool:
+	return _bloodied
+
+
+func call_back(hauled: bool = false) -> void:
+	_hauled = _hauled or hauled
+	if _leg == Leg.BACK:
+		return
 	_leg = Leg.BACK
+	_pace = _speed * 0.35
 	_struck.clear()
 
 
@@ -69,7 +85,6 @@ func _physics_process(delta: float) -> void:
 	if not is_instance_valid(_thrower):
 		queue_free()
 		return
-	var hand: Vector3 = _thrower.global_position + Vector3.UP * 1.2
 	if _age > LIFE_S:
 		_caught()
 		return
@@ -77,20 +92,28 @@ func _physics_process(delta: float) -> void:
 		Leg.OUT:
 			_model.rotate_object_local(Vector3.BACK, delta * 24.0)
 			_advance(delta)
+			if _leg == Leg.OUT and _age > _grit("throw_auto_return_s", 1.35):
+				call_back()
 		Leg.STUCK:
 			_stuck -= delta
 			if _stuck <= 0.0:
 				call_back()
 		Leg.BACK:
-			_model.rotate_object_local(Vector3.BACK, delta * 24.0)
-			var to: Vector3 = hand - global_position
-			if to.length() < RETURN_SPEED * delta + 0.8:
-				_caught()
-				return
-			var before: Vector3 = global_position
-			global_position += to.normalized() * RETURN_SPEED * delta
-			if clap_on_catch:
-				_cut_through(before, global_position)
+			_come_home(delta)
+
+
+## It turns around, gathers pace and meets the hand. Hauled it gathers pace much faster.
+func _come_home(delta: float) -> void:
+	var top: float = _grit("recall_speed_mps", 105.0) if _hauled else _grit("return_speed_mps", 62.0)
+	_pace = move_toward(_pace, top + _thrower.velocity.length() * 0.5, (_grit("recall_accel", 420.0) if _hauled else 150.0) * delta)
+	_model.rotate_object_local(Vector3.BACK, delta * (34.0 if _hauled else 24.0))
+	var to: Vector3 = _thrower.global_position + Vector3.UP * 1.2 - global_position
+	if to.length() < _pace * delta + 0.8:
+		_caught()
+		return
+	var before: Vector3 = global_position
+	global_position += to.normalized() * _pace * delta
+	_cut_through(before, global_position)
 
 
 func _cut_through(from: Vector3, to: Vector3) -> void:
@@ -99,39 +122,34 @@ func _cut_through(from: Vector3, to: Vector3) -> void:
 	for group: StringName in [&"enemies", &"boss", &"mirror_prisms"]:
 		for victim: Node3D in Fx.near(get_tree(), group, to, 6.0):
 			var at: Vector3 = Fx.center(victim)
-			if not _struck.has(victim) and Geometry3D.get_closest_point_to_segment(at, from, to).distance_to(at) < BREADTH_M + float(victim.get_meta("reach", 0.0)):
-				_struck.append(victim)
-				PhysicsImpactBus.impact(victim, _thrower.get_peer_id(), _num("pin_damage", 105.0) * _forge(), "hammer_recall", (to - from).normalized() * 26.0 + Vector3.UP * 6.0, at)
+			if _struck.has(victim) or Geometry3D.get_closest_point_to_segment(at, from, to).distance_to(at) > BREADTH_M + float(victim.get_meta("reach", 0.0)):
+				continue
+			_struck.append(victim)
+			_bloodied = true
+			var damage: float = _grit("throw_return_damage", 95.0) * _forge() * (_grit("recall_damage_mult", 1.6) if _hauled else 1.0)
+			PhysicsImpactBus.impact(victim, _thrower.get_peer_id(), damage, "hammer_recall", (to - from).normalized() * (26.0 if _hauled else 13.0) + Vector3.UP * 6.0, at)
+			if _hauled:
+				_thrower.get_combat().afflict(victim, "stun", _grit("recall_stun_s", 0.8))
 
 
 func _forge() -> float:
 	return (_thrower.get_combat() as TempestCombat).forge()
 
 
+func _steer(delta: float) -> void:
+	if not is_instance_valid(_quarry) or not _quarry.is_inside_tree() or _quarry.is_queued_for_deletion() or _struck.has(_quarry):
+		return
+	var to: Vector3 = Fx.center(_quarry) - global_position
+	# Point-blank it flies on as it is: a late correction would only drive the victim into the floor.
+	if to.length() < 3.0:
+		return
+	var off: float = _course.angle_to(to)
+	if off > 0.001:
+		_course = _course.slerp(to.normalized(), minf(1.0, _grit("throw_turn_rad_s", 7.0) * delta / off)).normalized()
+
+
 func _advance(delta: float) -> void:
-	# Pass 9 aim assist: gently curve thrown hammer toward nearest ahead target with limited turn rate.
-	var turn_rate: float = GameConfig.num("combat_pass9.hammer_curve_turn_rad_s", 2.6)
-	var curve_target: Node3D = null
-	var best_dot: float = 0.86
-	for grp: StringName in [&"enemies", &"boss"]:
-		for cand: Node3D in Fx.near(get_tree(), grp, global_position, 28.0):
-			if _struck.has(cand):
-				continue
-			var to_c: Vector3 = Fx.center(cand) - global_position
-			if to_c.length_squared() < 1.5:
-				continue
-			var d: float = _course.dot(to_c.normalized())
-			if d > best_dot:
-				best_dot = d
-				curve_target = cand
-	if curve_target != null and global_position.distance_to(Fx.center(curve_target)) > 3.5:
-		var desired: Vector3 = (Fx.center(curve_target) - global_position).normalized()
-		# Preserve horizontal throw plane so point-blank curve never dips victims into the floor instead of walls.
-		desired.y = lerpf(_course.y, desired.y, 0.35)
-		desired = desired.normalized()
-		var ang: float = _course.angle_to(desired)
-		if ang > 0.001:
-			_course = _course.slerp(desired, minf(1.0, (turn_rate * delta) / ang)).normalized()
+	_steer(delta)
 	var from: Vector3 = global_position
 	var to: Vector3 = from + _course * _speed * delta
 	var hit: Dictionary = get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(from, to, 1 | 2 | 8))
@@ -154,11 +172,11 @@ func _advance(delta: float) -> void:
 
 func _strike(victim: Node3D, at: Vector3) -> void:
 	_struck.append(victim)
-	VfxManager.spark(at, -_course, Color(0.5, 0.9, 1.0), 20)
+	StormFx.impact(get_parent(), at, 1.0)
+	StormAudio.hammer_hit(at, true)
 	if _thrower.is_local():
-		var damage: float = _num("pin_damage", 105.0) if _pins else _num("throw_damage", 70.0)
-		damage *= _forge()
-		var push: Vector3 = _course * (_num("pin_impulse", 46.0) if _pins else 20.0) + Vector3.UP * 2.0
+		var damage: float = _grit("throw_damage", 120.0) * _forge()
+		var push: Vector3 = _course * _grit("throw_impulse", 34.0) * (1.35 if _pins else 1.0) + Vector3.UP * 2.0
 		PhysicsImpactBus.impact(victim, _thrower.get_peer_id(), damage, "storm_hammer", push, at)
 	if _hops > 0:
 		_hop(at)
@@ -166,11 +184,11 @@ func _strike(victim: Node3D, at: Vector3) -> void:
 		call_back()
 
 
-## Ricochet Storm-Hammer: on to the closest foe it has not met yet.
+## On to the closest foe it has not met yet.
 func _hop(from: Vector3) -> void:
 	var next: Node3D = null
-	var best: float = HOP_M
-	for other: Node3D in Fx.near(get_tree(), &"enemies", from, HOP_M):
+	var best: float = _grit("throw_ricochet_m", 18.0)
+	for other: Node3D in Fx.near(get_tree(), &"enemies", from, best):
 		var d: float = Fx.center(other).distance_to(from)
 		if not _struck.has(other) and d < best:
 			best = d
@@ -180,22 +198,26 @@ func _hop(from: Vector3) -> void:
 			call_back()
 		return
 	_hops -= 1
-	VfxManager.lightning(from, Fx.center(next))
+	_quarry = next
+	StormFx.bolt(get_parent(), from, Fx.center(next), 1.0)
+	StormAudio.arc(from)
 	_course = (Fx.center(next) - from).normalized()
-	_left_m = HOP_M + 6.0
+	_left_m = best + 8.0
 
 
 func _land(wall: Node3D, at: Vector3, normal: Vector3) -> void:
-	VfxManager.spark(at, normal, Color(0.5, 0.9, 1.0), 26)
-	VfxManager.sound("wall_splat", at)
+	StormFx.impact(get_parent(), at, 1.3)
+	VfxManager.debris(at, normal, "stone", 8, 12)
+	StormAudio.hammer_hit(at, true)
 	if wall.has_method("apply_damage") and _thrower.is_local():
-		PhysicsImpactBus.impact(wall, _thrower.get_peer_id(), (_num("pin_damage", 105.0) if _pins else _num("throw_damage", 70.0)) * _forge(), "storm_hammer", _course * 20.0, at)
+		PhysicsImpactBus.impact(wall, _thrower.get_peer_id(), _grit("throw_damage", 120.0) * _forge(), "storm_hammer", _course * 20.0, at)
 	if not _pins:
 		call_back()
 		return
 	_leg = Leg.STUCK
-	_stuck = STUCK_S
-	VfxManager.lightning(at + Vector3.UP * 40.0, at)
+	_stuck = _grit("throw_pin_s", 0.45)
+	StormFx.sky_strike(get_parent(), at, 0.8)
+	StormAudio.thunder(at, 0.7)
 	if _thrower.is_local():
 		var groups: Array[StringName] = [&"enemies"]
 		Fx.blast(get_tree(), groups, at, 5.0, 40.0, 14.0, _thrower.get_peer_id(), "storm_hammer")

@@ -38,6 +38,11 @@ signal hero_power_core_reclaimed(peer_id: int)
 signal hero_missile_locks_updated(targets: Array[Node3D])
 signal hero_battle_damage_state(peer_id: int, is_critical: bool)
 signal hero_ultimate_ready_changed(peer_id: int, ready: bool, ult_name: String)
+## Host only: what a hero's blow was worth, and who felled whom.
+signal hero_damage_dealt(peer_id: int, amount: float, source_tag: String)
+signal hero_kill_scored(peer_id: int, source_tag: String)
+## A short personal surge with a clock (Odinforce). `left` 0 ends it.
+signal hero_empowered_changed(peer_id: int, title: String, left: float, full: float)
 signal sonic_boom_triggered(world_pos: Vector3, velocity: Vector3)
 signal beam_convergence_triggered(impact_pos: Vector3, participant_count: int)
 signal assemble_window_triggered(duration_s: float, peer_ids: Array[int])

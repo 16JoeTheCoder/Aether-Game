@@ -316,7 +316,8 @@ func _stage(shot: String) -> void:
 				director.spawn_enemy(at + Vector3(9 + i % 3 * 2.4, 0.5, -4.0 + i * 1.7), 1 + i % 4, 0)
 			await _wait(1.0)
 			_look(at + Vector3(-7, 3.4, 6), at + Vector3(6, 1.6, 0))
-			(hero.get_combat() as TempestCombat).call_strike(at + Vector3(10, 0, 0), Vector3.RIGHT)
+			hero.get_combat().apply_super_charge()
+			(hero.get_combat() as TempestCombat).start_beam()
 			await _wait(0.85)
 		"skein_swing":
 			sky.snap_to("golden")

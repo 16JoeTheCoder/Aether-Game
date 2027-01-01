@@ -330,21 +330,28 @@ static func author_clips(player: AnimationPlayer, skeleton: Skeleton3D, hero_id:
 		[0.9, Vector3(0, 0.0, 0), {"pelvis": Vector3(24, -14, 0), "spine_01": Vector3(-4, 8, 0), "spine_02": Vector3(-10, 12, 0), "neck_01": Vector3(-6, 0, 0), "Head": Vector3(-12, 4, 0), "upperarm_r": Vector3(-126, 6, 6), "lowerarm_r": Vector3(-6, 0, 0), "upperarm_l": Vector3(36, 0, -44), "lowerarm_l": Vector3(-30, 0, 0), "thigh_l": Vector3(-44, 0, 8), "calf_l": Vector3(68, 0, 0), "thigh_r": Vector3(22, 0, -6), "calf_r": Vector3(12, 0, 0), "foot_r": Vector3(32, 0, 0)}],
 	]))
 
-	# --- Feel Pass: Tempest clean forward hammer drives (no sideways sword flourish) ---
-	_register(lib, "tempest_drive_a", _build_clip(skeleton, prefix, 0.36, Animation.LOOP_NONE, [
-		[0.0, Vector3.ZERO, {"spine_02": Vector3(-4, -16, 0), "upperarm_r": Vector3(-52, 0, 22), "lowerarm_r": Vector3(-68, 0, 0), "upperarm_l": Vector3(12, 0, -24)}],
-		[0.14, Vector3.ZERO, {"spine_02": Vector3(14, 18, 0), "upperarm_r": Vector3(-94, -6, 10), "lowerarm_r": Vector3(-12, 0, 0), "upperarm_l": Vector3(26, 0, -34)}],
-		[0.36, Vector3.ZERO, {"spine_02": Vector3(0, 0, 0), "upperarm_r": Vector3(0, 0, 0), "lowerarm_r": Vector3(0, 0, 0), "upperarm_l": Vector3(0, 0, 0)}],
+	# --- Tempest Pass: heavy hammer combo. The blow lands at TempestCombat.SWING_HITS; the weight carries on after it. ---
+	_register(lib, "tempest_drive_a", _build_clip(skeleton, prefix, 0.46, Animation.LOOP_NONE, [
+		[0.0, Vector3.ZERO, {"spine_02": Vector3(-6, -14, 0), "upperarm_r": Vector3(-60, 0, 26), "lowerarm_r": Vector3(-64, 0, 0), "upperarm_l": Vector3(10, 0, -24)}],
+		[0.10, Vector3.ZERO, {"spine_02": Vector3(-12, -30, 0), "Head": Vector3(0, 18, 0), "upperarm_r": Vector3(-96, 0, 34), "lowerarm_r": Vector3(-74, 0, 0), "upperarm_l": Vector3(-14, 0, -30)}],
+		[0.17, Vector3.ZERO, {"spine_02": Vector3(18, 22, 0), "Head": Vector3(-8, -12, 0), "upperarm_r": Vector3(-86, -6, 8), "lowerarm_r": Vector3(-8, 0, 0), "upperarm_l": Vector3(30, 0, -36)}],
+		[0.27, Vector3.ZERO, {"spine_02": Vector3(24, 32, 0), "Head": Vector3(-12, -18, 0), "upperarm_r": Vector3(-52, -12, -6), "lowerarm_r": Vector3(-12, 0, 0), "upperarm_l": Vector3(34, 0, -38)}],
+		[0.46, Vector3.ZERO, {"spine_02": Vector3(4, 8, 0), "Head": Vector3.ZERO, "upperarm_r": Vector3(-14, 0, 4), "lowerarm_r": Vector3(-18, 0, 0), "upperarm_l": Vector3(6, 0, -12)}],
 	]))
-	_register(lib, "tempest_drive_b", _build_clip(skeleton, prefix, 0.38, Animation.LOOP_NONE, [
-		[0.0, Vector3.ZERO, {"spine_02": Vector3(-6, -12, 0), "upperarm_r": Vector3(-118, 0, 14), "lowerarm_r": Vector3(-44, 0, 0), "upperarm_l": Vector3(-18, 0, -26)}],
-		[0.15, Vector3.ZERO, {"spine_02": Vector3(18, 12, 0), "upperarm_r": Vector3(-76, -4, 8), "lowerarm_r": Vector3(-10, 0, 0), "upperarm_l": Vector3(28, 0, -32)}],
-		[0.38, Vector3.ZERO, {"spine_02": Vector3(0, 0, 0), "upperarm_r": Vector3(0, 0, 0), "lowerarm_r": Vector3(0, 0, 0), "upperarm_l": Vector3(0, 0, 0)}],
+	_register(lib, "tempest_drive_b", _build_clip(skeleton, prefix, 0.50, Animation.LOOP_NONE, [
+		[0.0, Vector3.ZERO, {"spine_02": Vector3(10, 26, 0), "upperarm_r": Vector3(-48, -12, -8), "lowerarm_r": Vector3(-26, 0, 0), "upperarm_l": Vector3(20, 0, -28)}],
+		[0.11, Vector3.ZERO, {"spine_02": Vector3(6, 40, 0), "Head": Vector3(0, -24, 0), "upperarm_r": Vector3(-74, -30, -20), "lowerarm_r": Vector3(-58, 0, 0), "upperarm_l": Vector3(30, 0, -34)}],
+		[0.19, Vector3.ZERO, {"spine_02": Vector3(12, -18, 0), "Head": Vector3(-6, 12, 0), "upperarm_r": Vector3(-84, 6, 26), "lowerarm_r": Vector3(-8, 0, 0), "upperarm_l": Vector3(-12, 0, -40)}],
+		[0.30, Vector3.ZERO, {"spine_02": Vector3(10, -36, 0), "Head": Vector3(-4, 24, 0), "upperarm_r": Vector3(-62, 10, 52), "lowerarm_r": Vector3(-14, 0, 0), "upperarm_l": Vector3(-20, 0, -40)}],
+		[0.50, Vector3.ZERO, {"spine_02": Vector3(0, -8, 0), "Head": Vector3.ZERO, "upperarm_r": Vector3(-20, 0, 12), "lowerarm_r": Vector3(-20, 0, 0), "upperarm_l": Vector3(0, 0, -14)}],
 	]))
-	_register(lib, "tempest_drive_heavy", _build_clip(skeleton, prefix, 0.56, Animation.LOOP_NONE, [
-		[0.0, Vector3.ZERO, {"spine_02": Vector3(-12, -22, 0), "Head": Vector3(6, 0, 0), "upperarm_r": Vector3(-136, 0, 22), "lowerarm_r": Vector3(-48, 0, 0), "upperarm_l": Vector3(-36, 0, -28), "lowerarm_l": Vector3(-32, 0, 0)}],
-		[0.18, Vector3.ZERO, {"spine_02": Vector3(24, 22, 0), "Head": Vector3(-10, 0, 0), "upperarm_r": Vector3(-86, -4, 18), "lowerarm_r": Vector3(-8, 0, 0), "upperarm_l": Vector3(32, 0, -40), "lowerarm_l": Vector3(-18, 0, 0)}],
-		[0.56, Vector3.ZERO, {"spine_02": Vector3(0, 0, 0), "Head": Vector3(0, 0, 0), "upperarm_r": Vector3(0, 0, 0), "lowerarm_r": Vector3(0, 0, 0), "upperarm_l": Vector3(0, 0, 0), "lowerarm_l": Vector3(0, 0, 0)}],
+	_register(lib, "tempest_drive_heavy", _build_clip(skeleton, prefix, 0.82, Animation.LOOP_NONE, [
+		[0.0, Vector3.ZERO, {"spine_02": Vector3(-4, -12, 0), "upperarm_r": Vector3(-90, 0, 18), "lowerarm_r": Vector3(-50, 0, 0), "upperarm_l": Vector3(-70, 0, -12), "lowerarm_l": Vector3(-50, 0, 0)}],
+		[0.24, Vector3(0, 0.03, 0), {"spine_01": Vector3(-8, 0, 0), "spine_02": Vector3(-22, -6, 0), "Head": Vector3(14, 0, 0), "upperarm_r": Vector3(-166, 0, 12), "lowerarm_r": Vector3(-62, 0, 0), "upperarm_l": Vector3(-160, 0, -12), "lowerarm_l": Vector3(-64, 0, 0)}],
+		[0.31, Vector3(0, 0.03, 0), {"spine_01": Vector3(-10, 0, 0), "spine_02": Vector3(-24, -6, 0), "Head": Vector3(14, 0, 0), "upperarm_r": Vector3(-170, 0, 12), "lowerarm_r": Vector3(-66, 0, 0), "upperarm_l": Vector3(-164, 0, -12), "lowerarm_l": Vector3(-68, 0, 0)}],
+		[0.38, Vector3(0, -0.12, 0), {"spine_01": Vector3(16, 0, 0), "spine_02": Vector3(34, 4, 0), "Head": Vector3(-26, 0, 0), "upperarm_r": Vector3(-62, 0, 6), "lowerarm_r": Vector3(-6, 0, 0), "upperarm_l": Vector3(-58, 0, -6), "lowerarm_l": Vector3(-10, 0, 0), "thigh_l": Vector3(-34, 0, 0), "calf_l": Vector3(40, 0, 0), "thigh_r": Vector3(18, 0, 0), "calf_r": Vector3(22, 0, 0)}],
+		[0.56, Vector3(0, -0.13, 0), {"spine_01": Vector3(18, 0, 0), "spine_02": Vector3(36, 4, 0), "Head": Vector3(-28, 0, 0), "upperarm_r": Vector3(-56, 0, 6), "lowerarm_r": Vector3(-8, 0, 0), "upperarm_l": Vector3(-52, 0, -6), "lowerarm_l": Vector3(-12, 0, 0), "thigh_l": Vector3(-36, 0, 0), "calf_l": Vector3(42, 0, 0), "thigh_r": Vector3(18, 0, 0), "calf_r": Vector3(24, 0, 0)}],
+		[0.82, Vector3.ZERO, {"spine_01": Vector3.ZERO, "spine_02": Vector3.ZERO, "Head": Vector3.ZERO, "upperarm_r": Vector3(-10, 0, 0), "lowerarm_r": Vector3(-14, 0, 0), "upperarm_l": Vector3.ZERO, "lowerarm_l": Vector3.ZERO, "thigh_l": Vector3.ZERO, "calf_l": Vector3.ZERO, "thigh_r": Vector3.ZERO, "calf_r": Vector3.ZERO}],
 	]))
 
 	# --- Feel Pass Cleanup: Remaining missing clips (all 65-joint heroes) ---

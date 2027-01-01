@@ -955,7 +955,7 @@
       "shot": {"stop_ms": 0, "kick": 0.0, "sparks": 7, "chips": 3, "thump_db": -60}
     },
     "tags": {
-      "storm_hammer": "medium", "storm_maul": "heavy", "superhero_slam": "heavy", "thunderclap": "heavy", "body_check": "medium",
+      "storm_hammer": "medium", "storm_maul": "heavy", "hammer_recall": "medium", "stormcall": "light", "storm_edge": "shot", "odinforce": "none", "superhero_slam": "heavy", "thunderclap": "heavy", "body_check": "medium",
       "ground_breaker": "heavy", "storm_crescent": "medium", "meteor_anvil": "heavy", "storm_boulder": "heavy", "aerial_execution": "heavy",
       "zip_kick": "medium", "web_blitz": "light", "loom_flurry": "light", "impact_web": "light", "web_ball": "shot", "kinetic_domino": "medium",
       "hex_staff_burst": "medium", "hex_card": "shot", "ring_saw": "light", "ring_twin": "light", "ring_volley": "shot", "rootquake": "heavy",

@@ -883,12 +883,19 @@ func _on_damage_received(target_path: NodePath, raw: Dictionary) -> void:
 		payload["amount"] = float(payload["amount"]) * GameConfig.num("mutators.GLASS_CANNON.damage_taken_mult", 1.4)
 	if source > 0 and not is_hero and CookedLedger.lacks(source, CookedLedger.Plate.PAULDRON):
 		payload["amount"] = float(payload["amount"]) * GameConfig.num("cooked.no_pauldron_damage", 0.85)
+	var striker: PetrelHero = _heroes.get(source) as PetrelHero if source > 0 and not is_hero else null
+	if striker != null:
+		payload["amount"] = float(payload["amount"]) * striker.get_combat().damage_dealt_mult()
+	if is_hero:
+		payload["amount"] = float(payload["amount"]) * (target as PetrelHero).get_combat().damage_taken_mult()
 	if is_hero and CookedLedger.me() != null:
 		CookedLedger.me().host_hit(target as PetrelHero, payload)
 	if is_hero and int(target.call("get_peer_id")) != get_local_peer_id():
 		_rpc_hero_damage.rpc_id(int(target.call("get_peer_id")), payload)
 		return
 	target.call("apply_damage", payload)
+	if striker != null and (target.is_in_group("enemies") or target.is_in_group("boss")):
+		GameEvents.hero_damage_dealt.emit(source, float(payload["amount"]), str(payload["source_tag"]))
 
 
 @rpc("authority", "call_remote", "reliable")

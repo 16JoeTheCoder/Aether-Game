@@ -13,11 +13,19 @@ var _held: bool = true
 var _halo: Node3D
 var _halo_size: float = 0.0
 var _storm: bool = false
-var _spin: float = 0.0
+var _cape: TempestCape
+var _regalia: TempestRegalia
 
 
 func _ready() -> void:
 	super()
+	var skeleton: Skeleton3D = find_child("Skeleton3D", true, false) as Skeleton3D
+	_regalia = TempestRegalia.new()
+	add_child(_regalia)
+	_regalia.setup(self, skeleton)
+	_cape = TempestCape.new()
+	add_child(_cape)
+	_cape.setup(self, skeleton)
 	_arm()
 	_halo = Identity.model(HALO, Vector3(1.0, 1.0, 0.1), _kit.emissive_color)
 	_halo.position = Vector3(0, -0.24, -0.08)
@@ -41,6 +49,7 @@ func _arm() -> void:
 	_hammer.visible = _held
 	crown(_hammer, get_origin_tier() == GameTypes.OriginTier.OMEGA_SUIT)
 	get_socket("hand_r").add_child(_hammer)
+	dress_weapon(_hammer)
 
 
 ## A new Mark reforges the weapon in a flash of lightning.
@@ -66,8 +75,36 @@ func is_hammer_in_hand() -> bool:
 	return _hammer.visible
 
 
+func get_weapon() -> Node3D:
+	return _hammer
+
+
+func get_cape() -> TempestCape:
+	return _cape
+
+
+func get_regalia() -> TempestRegalia:
+	return _regalia
+
+
+## Forged steel, worn edges and lit runes, for the weapon in the fist and the one in the air.
+func dress_weapon(weapon: Node3D) -> void:
+	crown(weapon, get_origin_tier() == GameTypes.OriginTier.OMEGA_SUIT)
+	_regalia.dress_weapon(weapon, get_origin_tier())
+
+
 func set_storm(active: bool) -> void:
 	_storm = active
+
+
+## Odin's helmet, burning eyes and a live weapon, for as long as the Odinforce lasts.
+func set_odinforce(active: bool) -> void:
+	_storm = active
+	_regalia.show_helmet(active)
+	_regalia.set_blaze(1.0 if active else 0.0)
+	_regalia.set_weapon_charge(1.0 if active else 0.0)
+	_cape.set_storm(1.0 if active else 0.0)
+	_cape.gust(global_position + global_basis.z * 2.0, 1.0)
 
 
 func get_halo() -> Node3D:

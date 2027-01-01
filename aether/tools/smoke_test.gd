@@ -1822,21 +1822,6 @@ func _check_tempest_kit() -> void:
 	var weak_forge: float = combat.forge()
 	hero.set_origin_tier(GameTypes.OriginTier.OMEGA_SUIT)
 	_want((hero.get_animator() as TempestAnimator).weapon_path() != blunt and combat.forge() > weak_forge, "hammer never becomes the axe")
-	# Attack 2 (RMB / 2): Ground-Breaker fissure plus Chain Lightning AOE.
-	hero.recall_to(DECK + Vector3(0, 0.2, 0))
-	hero.repair_full()
-	await _wait(0.3)
-	var group: Array[EnemyBase] = [_dummy(DECK + Vector3(0, 0, -10)), _dummy(DECK + Vector3(-4, 0, -12))]
-	await _aim(hero, Fx.center(group[0]))
-	combat.set("_fire_cd", 0.0)
-	combat.cooldowns["alt"] = 0.0
-	var hp_a: float = group[0].get_hp()
-	var hp_b: float = group[1].get_hp()
-	await _tap("fire_missiles")
-	await _until(func() -> bool: return group[0].get_hp() < hp_a and group[1].get_hp() < hp_b, 2.5)
-	_want(group[0].get_hp() < hp_a, "Attack 2 (RMB) Ground-Breaker did no damage")
-	_want(group[1].get_hp() < hp_b, "Attack 2 (RMB) Chain Lightning did not arc to the neighbour")
-	await _clear_foes()
 	# Primary (LMB) on a close foe drives forward with tempest_drive_*.
 	hero.recall_to(DECK + Vector3(0, 0.2, 0))
 	hero.repair_full()
@@ -1850,32 +1835,90 @@ func _check_tempest_kit() -> void:
 	_want(clip.begins_with("tempest_drive"), "close Primary clip is '%s'" % clip)
 	_want(await _until(func() -> bool: return close_foe.get_hp() < close_hp, 1.5), "close Primary did no damage")
 	await _clear_foes()
-	# Primary (LMB) on a distant foe throws the hammer; it splats the victim on the wall.
+	# LMB never throws, however far away the foe is. RMB does: the hammer finds the foe by itself and splats it on the wall.
 	hero.recall_to(DECK + Vector3(0, 0.2, 0))
 	hero.repair_full()
-	await _wait(0.4)
+	await _wait(0.9)
 	var foe: EnemyBase = _dummy(DECK + Vector3(0, 0, -20))
-	await _aim(hero, Fx.center(foe))
+	await _aim(hero, Fx.center(foe) + Vector3(2.5, 0, 0))
+	combat.set("_fire_cd", 0.0)
+	await _tap_event("fire_repulsor")
+	_want(combat.has_hammer(), "LMB still throws the hammer")
+	await _wait(0.9)
 	combat.set("_fire_cd", 0.0)
 	var splats: int = _count("splat")
-	await _tap_event("fire_repulsor")
-	_want(not combat.has_hammer(), "Primary (LMB) did not throw the hammer at a distant foe")
+	await _tap_event("fire_missiles")
+	_want(not combat.has_hammer(), "RMB did not throw the hammer")
 	await _until(func() -> bool: return _count("splat") > splats, 2.5)
 	_want(_count("splat") > splats, "hammer did not splat its victim on the wall")
-	# Tapping LMB while the hammer is out recalls it.
-	if not combat.has_hammer():
-		combat.set("_fire_cd", 0.0)
-		await _tap("fire_repulsor")
-		await _until(combat.has_hammer, 3.0)
-	_want(combat.has_hammer(), "LMB did not recall the thrown hammer")
-	# Q (special_q) static vortex dome and E (special_e) thunder leap.
+	_want(await _until(combat.has_hammer, 4.0), "the hammer did not come home by itself")
+	await _clear_foes()
+	# Held RMB hauls it home, through whoever stands in between.
+	hero.recall_to(DECK + Vector3(0, 0.2, 0))
+	hero.repair_full()
+	await _aim(hero, hero.global_position + Vector3(0, 14, -40))
+	combat.set("_fire_cd", 0.0)
+	combat.set("_throw_cd", 0.0)
+	await _tap("fire_missiles", 0.7)
+	_want(combat.has_hammer() or combat.get_hammer().is_hauled(), "holding RMB did not haul the hammer home")
+	_want(await _until(combat.has_hammer, 2.0), "the hauled hammer never arrived")
+	# Q (special_q): the Stormcall leaps from foe to foe and stuns each of them.
+	hero.recall_to(DECK + Vector3(0, 0.2, 0))
+	hero.repair_full()
+	await _wait(0.3)
+	var crowd: Array[EnemyBase] = []
+	for i: int in 5:
+		crowd.append(_dummy(DECK + Vector3(-4 + i * 2.0, 0, -12 - (i % 2) * 2.0)))
+	await _aim(hero, Fx.center(crowd[2]))
 	combat.cooldowns["q"] = 0.0
-	combat.cooldowns["e"] = 0.0
-	combat.energy = 100.0
 	await _tap("special_q")
-	_want(combat.get_cooldown("q") > 0.0, "Tempest Q (special_q) did not trigger Static Vortex")
+	_want(combat.is_storm_calling() and combat.get_cooldown("q") > 0.0, "Q did not start the Stormcall")
+	await _until(func() -> bool: return crowd.all(func(f: EnemyBase) -> bool: return f.get_hp() < f.get_max_hp()), 2.5)
+	_want(crowd.all(func(f: EnemyBase) -> bool: return f.get_hp() < f.get_max_hp()), "the Stormcall did not reach all five")
+	_want(crowd.all(func(f: EnemyBase) -> bool: return int(f.get("_stasis_until_ms")) > Time.get_ticks_msec()), "the Stormcall did not stun")
+	await _clear_foes()
+	# X: small foes die, big ones are thrown, and the Odinforce runs until its clock does.
+	hero.recall_to(DECK + Vector3(0, 0.2, 0))
+	hero.repair_full()
+	await _wait(0.3)
+	var small: EnemyBase = _dummy(DECK + Vector3(6, 0, -6), 185.0)
+	var large: EnemyBase = _dummy(DECK + Vector3(-5, 0, -6), 5000.0)
+	combat.set("_odin_cd", 0.0)
+	_want(combat.is_ultimate_ready(), "Odinforce is not ready on a full tank")
+	await _tap("ultimate_x")
+	_want(combat.is_raising_odin(), "X did not raise the hammer")
+	_want(await _until(combat.is_odinforce, 3.0), "the slam did not start the Odinforce")
+	var small_id: int = small.get_instance_id()
+	await _until(func() -> bool:
+		var left: EnemyBase = instance_from_id(small_id) as EnemyBase
+		return (left == null or left.is_dead()) and large.get_hp() < 5000.0
+	, 1.5)
+	_want(not is_instance_valid(small) or small.is_dead(), "the shockwave left a small foe alive")
+	_want(large.get_hp() < 5000.0 and not large.is_dead(), "the shockwave did not hurt (only hurt) a big foe")
+	_want(animator.get_regalia().is_helmet_shown(), "no helmet in the Odinforce")
+	_want(combat.damage_dealt_mult() > 1.0 and combat.damage_taken_mult() < 1.0 and combat.get_speed_mult() > 1.0, "the Odinforce improves nothing")
+	_want(is_equal_approx(Engine.time_scale, 1.0), "the Odinforce touched the clock")
+	combat.set("_odin_left", 3.0)
+	combat.set("_odin_credit", 0.0)
+	GameEvents.hero_kill_scored.emit(1, "storm_maul")
+	_want(combat.get_odinforce_left() > 3.5, "a kill did not extend the Odinforce")
+	combat.set("_odin_left", 3.0)
+	combat.set("_odin_credit", 0.0)
+	PhysicsImpactBus.impact(large, 1, 200.0, "storm_maul")
+	_want(combat.get_odinforce_left() > 3.1, "damage did not extend the Odinforce")
+	combat.set("_odin_age", 27.0)
+	for i: int in 20:
+		GameEvents.hero_kill_scored.emit(1, "storm_maul")
+	_want(combat.get_odinforce_left() <= 1.05, "kills push the Odinforce past its cap")
+	_want(await _until(func() -> bool: return not combat.is_odinforce(), 2.5), "the Odinforce never ends")
+	_want(not animator.get_regalia().is_helmet_shown() and is_equal_approx(combat.damage_dealt_mult(), 1.0), "the helmet or the strength outlived the Odinforce")
+	await _clear_foes()
+	# E (special_e): the leap.
+	hero.repair_full()
+	await _wait(0.4)
+	combat.cooldowns["e"] = 0.0
 	await _tap("special_e")
-	_want(combat.get_cooldown("e") > 0.0, "Tempest E (special_e) did not trigger Thunder Leap")
+	_want(combat.get_cooldown("e") > 0.0, "Tempest E (special_e) did not trigger the Sky-Leap")
 	await _until(func() -> bool: return not combat.is_slamming() and not bool(combat.get("_leaping")) and hero.is_on_floor(), 4.0)
 	combat.cancel_slam()
 	combat.set("_leaping", false)
@@ -1911,7 +1954,7 @@ func _check_tempest_kit() -> void:
 	_companion.process_mode = Node.PROCESS_MODE_DISABLED
 	_want(struck >= 5 and foes.all(func(f: EnemyBase) -> bool: return f.get_hp() < f.get_max_hp()), "prism split lightning onto %d of 5" % struck)
 	await _clear_foes()
-	_verdict("15", "Tempest: axe, ground-breaker, drive, throw, recall, core batting, prism split")
+	_verdict("15", "Tempest: axe, combo, auto-throw, haul, Stormcall, Odinforce, leap, core batting, prism split")
 
 
 func _check_skein_kit() -> void:

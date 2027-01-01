@@ -2,30 +2,64 @@ class_name TempestCombat
 extends HeroCombat
 
 ## Tempest's weapons. The salvaged maul of Act 1 is reforged into the Stormcrown axe in Act 2 and crowned in Act 3:
-## every step hits harder, reaches further and throws more lightning. Slot 1 is the weapon itself, slot 2 chain
-## lightning, slot 3 the ground. X calls the orbital strike, which splits into a cage through Halyard's prism.
+## every step hits harder, reaches further and throws more lightning. LMB is the hammer combo, RMB throws the hammer at
+## the best target (hold to haul it home), Q is the Stormcall, E the leap and X the Odinforce.
+## The host owns the Odinforce: it deals the shockwave, counts kills and damage, and tells every peer when it ends.
 
-const STORM: Color = Color(0.45, 0.85, 1.0)
-const SWING_GAP_S: Array[float] = [0.36, 0.38, 0.58]
+const STORM: Color = Color(0.72, 0.86, 1.0)
 const SWING_CLIPS: Array[String] = ["tempest_drive_a", "tempest_drive_b", "tempest_drive_heavy"]
-const COMBO_WINDOW_MS: int = 1100
-const CAGE_BOLTS: int = 12
-const AURA_TICK_S: float = 0.5
+## Seconds into each swing at which the blow lands, at normal attack speed. Matches the clips in HeroPoseBank.
+const SWING_HITS: Array[float] = [0.17, 0.19, 0.38]
+const COMBO_WINDOW_MS: int = 1300
+const WAVE_MPS: float = 62.0
+const ODIN_IDLE: int = 0
+const ODIN_RAISE: int = 1
+const ODIN_DROP: int = 2
 
 var _hammer: StormHammer
 var _beat: int = 0
 var _beat_ms: int = -10000
-var _strike_cd: float = 0.0
+var _swing_queued: bool = false
+var _throw_cd: float = 0.0
+var _rmb_held: float = 0.0
+var _rmb_threw: bool = false
+var _storm_windup: float = -1.0
 var _vortex: float = 0.0
-var _dome_left: float = 0.0
-var _dome_tick: float = 0.0
-var _aura_tick: float = 0.0
 var _leap: float = -1.0
 var _leaping: bool = false
+var _leap_crater: bool = false
+var _odin_phase: int = ODIN_IDLE
+var _odin_wait: float = 0.0
+var _odin_cd: float = 0.0
+var _odin_fov: float = 0.0
+## The same on every peer; only the host's copy decides.
+var _odin_left: float = 0.0
+var _odin_full: float = 1.0
+var _odin_age: float = 0.0
+var _odin_on: bool = false
+var _odin_credit: float = 0.0
+var _odin_told: float = 0.0
+var _slam_ready_ms: int = 0
+var _odin_loop: AudioStreamPlayer3D
+
+
+func setup(hero: PetrelHero) -> void:
+	super(hero)
+	add_to_group("late_sync")
+	GameEvents.hero_damage_dealt.connect(_on_damage_dealt)
+	GameEvents.hero_kill_scored.connect(_on_kill)
+
+
+func _exit_tree() -> void:
+	StormAudio.stop_loop(_odin_loop, 0.0)
 
 
 func _num(key: String, fallback: float) -> float:
 	return GameConfig.num("hero_tempest." + key, fallback)
+
+
+func _grit(key: String, fallback: float) -> float:
+	return GritConfig.tempest_num("tempest_" + key, fallback)
 
 
 func _rig() -> TempestAnimator:
@@ -48,118 +82,222 @@ func forge() -> float:
 
 
 func tick(delta: float, can_act: bool) -> void:
-	_strike_cd -= delta
+	_odin_cd = maxf(0.0, _odin_cd - delta)
+	_throw_cd = maxf(0.0, _throw_cd - delta)
+	if _odin_on:
+		# Everything he does comes back sooner, and the tank fills faster.
+		_fire_cd -= delta * (_grit("odinforce_attack_speed_mult", 1.25) - 1.0)
+		var extra: float = _grit("odinforce_regen_mult", 1.8) - 1.0
+		energy = minf(energy_cap(), energy + GameConfig.num("hero_iron_man.reactor.base_regen_per_s", 14.0) * extra * delta)
+		heat = maxf(0.0, heat - 12.0 * extra * delta)
 	super(delta, can_act)
-	_rig().set_storm(is_overdriven() or is_raging())
+	_rig().set_storm(is_overdriven() or _odin_on)
 	_spin_vortex(delta)
-	_pull_dome(delta)
-	_burn_aura(delta)
+	_call_storm(delta)
 	_fly_leap(delta, can_act)
+	_raise_odin(delta)
 
 
-func is_raging() -> bool:
-	return suit_mode == GameTypes.SuitMode.WEAPONS
+func get_speed_mult() -> float:
+	return super() * (_grit("odinforce_speed_mult", 1.2) if _odin_on else 1.0)
 
 
 func get_ultimate_name() -> String:
-	return "STORM STRIKE"
+	return "ODINFORCE"
+
+
+func _odin_cost() -> float:
+	if _supercharged:
+		return 0.0
+	return _grit("odinforce_omega_cost", 60.0) if _hero.get_origin_tier() == GameTypes.OriginTier.OMEGA_SUIT else _grit("odinforce_base_cost", 85.0)
 
 
 func is_ultimate_ready() -> bool:
-	if _strike_cd > 0.0:
+	return _odin_cd <= 0.0 and _odin_phase == ODIN_IDLE and not _odin_on and energy >= _odin_cost()
+
+
+func _use_weapon(delta: float) -> void:
+	if _odin_phase != ODIN_IDLE or _storm_windup >= 0.0:
+		return
+	_read_throw(delta)
+	# A click during a swing is kept and comes out as the next one.
+	if _attack1_just_pressed() and _fire_cd < 0.28:
+		_swing_queued = true
+	if _fire_cd > 0.0 or not (_attack1_pressed() or _swing_queued):
+		return
+	_swing_queued = false
+	if not has_hammer():
+		storm_fist()
+	elif _wants_dive():
+		_fire_cd = 0.5
+		start_slam()
+	else:
+		swing()
+
+
+## High in the air and looking down, the hammer combo is a dive.
+func _wants_dive() -> bool:
+	if _hero.is_on_floor() or _hero.is_flying() or _hero.get_aim_direction().y > -0.55:
 		return false
-	if _supercharged:
-		return true
-	if _hero.get_origin_tier() == GameTypes.OriginTier.OMEGA_SUIT:
-		return energy >= 45.0
-	return energy >= 90.0
+	return _hero.global_position.y - _hero.ground_point(_hero.global_position).y > 3.5
 
 
-func _use_weapon(_delta: float) -> void:
-	var primary: bool = _attack1_pressed() and _fire_cd <= 0.0
-	var secondary: bool = _attack2_just_pressed()
-	if not has_hammer() and (primary or secondary):
-		_hammer.clap_on_catch = true
-		recall_hammer()
-		_fire_cd = 0.25
-		return
-	# Primary (LMB): Clean forward heavy hammer drive (or contextual hammer throw when aiming at a distant target).
-	if primary:
-		var close_foe: Node3D = Fx.nearest(get_tree(), &"enemies", _hero.global_position, 6.2)
-		var distant_foe: Node3D = aimed_foe(68.0, 0.94)
-		var distant_ok: bool = close_foe == null and distant_foe != null and distant_foe.global_position.distance_to(_hero.global_position) > 11.5
-		if distant_ok and _attack1_just_pressed():
+## RMB. In hand: it flies at once. Away: it comes home, and keeps accelerating for as long as the button is held.
+func _read_throw(delta: float) -> void:
+	if _attack2_just_pressed():
+		_rmb_held = 0.0
+		_rmb_threw = has_hammer()
+		if not has_hammer():
+			recall_hammer(false)
+		elif _throw_cd <= 0.0 and _fire_cd <= 0.18:
 			throw_hammer()
-			_fire_cd = 0.35
-		else:
-			swing()
-	# Heavy / contextual (RMB): Lightning / Ground-Breaker AOE (dive thunder-slam when airborne, ground fissure + chain lightning on ground).
-	if secondary:
-		if not _hero.is_on_floor() and _hero.global_position.y - _hero.ground_point(_hero.global_position).y > 3.5:
-			start_slam()
-		elif float(cooldowns["alt"]) <= 0.0:
-			cooldowns["alt"] = 2.0
-			break_ground()
-			arc_lightning()
-		else:
-			arc_lightning()
-
-
-## The thunder stance: an aura that shocks whatever comes close and drains energy for it.
-func _burn_aura(delta: float) -> void:
-	if not is_raging() or not _hero.is_armored() or not _hero.is_local():
 		return
-	energy = maxf(0.0, energy - 5.0 * delta)
-	_aura_tick += delta
-	if _aura_tick < AURA_TICK_S or energy < 1.0:
+	if not _attack2_pressed():
+		_rmb_held = 0.0
 		return
-	_aura_tick = 0.0
-	var at: Vector3 = _hero.global_position + Vector3.UP
-	var left: int = 3 + _hero.get_origin_tier()
-	for victim: Node3D in Fx.near(get_tree(), &"enemies", _hero.global_position, _num("aura_radius_m", 7.0)):
-		_show("lightning", at, Fx.center(victim))
-		PhysicsImpactBus.impact(victim, _hero.get_peer_id(), _num("aura_damage", 16.0) * forge(), "thunder_aura", Vector3.ZERO, Fx.center(victim))
-		left -= 1
-		if left == 0:
-			break
+	_rmb_held += delta
+	var grace: float = _grit("recall_throw_grace_s", 0.45) if _rmb_threw else _grit("recall_hold_s", 0.18)
+	if not has_hammer() and _rmb_held >= grace and not _hammer.is_hauled():
+		recall_hammer(true)
 
 
-## Q: a dome of static that drags everything within 14 m to its middle.
+# --- Stormcall -----------------------------------------------------------------------------------
+
+## Q: the weapon goes up, the clouds answer, and lightning walks from foe to foe.
 func ability_q() -> void:
-	if float(cooldowns["q"]) > 0.0 or not _spend(24.0):
+	if float(cooldowns["q"]) > 0.0 or _storm_windup >= 0.0 or _odin_phase != ODIN_IDLE or not _spend(_grit("storm_energy_cost", 28.0)):
 		return
-	cooldowns["q"] = _num("dome_cooldown_s", 8.0)
-	_dome_left = 1.6
-	_dome_tick = 0.0
+	cooldowns["q"] = _grit("storm_cooldown_s", 9.0)
+	_storm_windup = _grit("storm_windup_s", 0.5)
 	_hero.release_harpoon()
-	_hero.broadcast_anim("call_storm", 0.8, true)
+	_hero.face_aim(_storm_windup + 0.5)
+	_hero.broadcast_anim("call_storm", _storm_windup + 0.35, true)
+	_rpc_storm.rpc("call", _hero.global_position, Vector3.ZERO, _storm_windup)
 
 
-func _pull_dome(delta: float) -> void:
-	if _dome_left <= 0.0:
+func is_storm_calling() -> bool:
+	return _storm_windup >= 0.0
+
+
+func _call_storm(delta: float) -> void:
+	if _storm_windup < 0.0:
 		return
-	_dome_left -= delta
-	_dome_tick -= delta
-	if _dome_tick > 0.0:
+	_storm_windup -= delta
+	if _storm_windup > 0.0:
 		return
-	_dome_tick = 0.3
+	_storm_windup = -1.0
+	if _hero.is_armored():
+		release_storm()
+
+
+## Strikes the aimed foe, or the nearest one, and leaps on from there. Returns how many it will reach.
+func release_storm() -> int:
 	var at: Vector3 = _hero.global_position
-	var radius: float = _num("dome_radius_m", 14.0)
-	_show("ring", at + Vector3.UP * 0.5, Vector3.ZERO, radius)
-	for victim: Node3D in Fx.near(get_tree(), &"enemies", at, radius):
-		_show("lightning", at + Vector3.UP, Fx.center(victim))
-		PhysicsImpactBus.impact(victim, _hero.get_peer_id(), 14.0 * forge(), "static_vortex", (at - victim.global_position).limit_length(12.0), Fx.center(victim))
+	var damage: float = _grit("storm_damage", 96.0) * _bonus("weapon_mult", 1.0) * forge()
+	_rpc_storm.rpc("pulse", at, Vector3.ZERO, _grit("storm_pulse_radius_m", 9.0))
+	Fx.blast(get_tree(), _foes(), at, _grit("storm_pulse_radius_m", 9.0), _grit("storm_pulse_damage", 60.0) * forge(), 20.0, _hero.get_peer_id(), "stormcall")
+	_hero.get_camera_rig().add_shake(0.55)
+	_hero.get_camera_rig().kick(Vector3.DOWN, 0.5)
+	var hand: Vector3 = _rig().get_socket("hand_r").global_position + Vector3.UP
+	# Halyard's prism takes the whole bolt and throws it eight ways.
+	var relay: Dictionary = PrismRelayInterface.refract_ability(get_tree(), &"lightning", hand, _hero.get_aim_direction(), 1.0)
+	if bool(relay.get("accepted", false)):
+		return split_through_relay(hand, relay["impact_position"], damage * float(relay["multiplier"]))
+	var path: Array[Node3D] = _storm_path()
+	if path.is_empty():
+		_rpc_storm.rpc("sky", _hero.ground_point(_hero.get_aim_point(_grit("storm_range_m", 46.0) * 0.5)), Vector3.ZERO, 1.0)
+		return 0
+	_rpc_storm.rpc("sky", path[0].global_position, Vector3.ZERO, 1.2)
+	for i: int in path.size():
+		get_tree().create_timer(_grit("storm_hop_s", 0.07) * i).timeout.connect(_storm_hop.bind(path[i].get_instance_id(), Fx.center(path[i - 1]) if i > 0 else hand, damage))
+	return path.size()
+
+
+func _storm_path() -> Array[Node3D]:
+	var from: Vector3 = _hero.global_position
+	var reach: float = _grit("storm_range_m", 46.0)
+	var path: Array[Node3D] = []
+	var next: Node3D = aimed_foe(reach, 0.82)
+	if next == null:
+		next = Fx.nearest(get_tree(), &"enemies", from, reach * 0.6)
+	if next == null:
+		next = Fx.nearest(get_tree(), &"boss", from, reach * 0.6)
+	while next != null and path.size() < int(_grit("storm_chains", 8.0)):
+		path.append(next)
+		var at: Vector3 = Fx.center(next)
+		var best: float = INF
+		next = null
+		for group: StringName in [&"enemies", &"boss"]:
+			for other: Node3D in Fx.near(get_tree(), group, at, _grit("storm_jump_m", 16.0)):
+				var d: float = Fx.center(other).distance_to(at)
+				if d < best and not path.has(other):
+					best = d
+					next = other
+	return path
+
+
+func _storm_hop(foe_id: int, from: Vector3, damage: float) -> void:
+	var foe: Node3D = instance_from_id(foe_id) as Node3D
+	if foe == null or not is_inside_tree() or not foe.is_inside_tree() or foe.is_queued_for_deletion():
+		return
+	var at: Vector3 = Fx.center(foe)
+	_rpc_storm.rpc("arc", from, at, 1.4)
+	PhysicsImpactBus.impact(foe, _hero.get_peer_id(), damage, "stormcall", (at - from).normalized() * 5.0, at)
+	afflict(foe, "stun", _grit("storm_stun_s", 1.4))
+
+
+## Every picture and sound of the storm, on every machine.
+@rpc("any_peer", "call_local", "unreliable")
+func _rpc_storm(kind: String, at: Vector3, to: Vector3, size: float) -> void:
+	var world: Node = _hero.get_parent()
+	match kind:
+		"call":
+			StormFx.storm_sky(world, at, size + 1.4, 1.0)
+			StormFx.crackle(_rig().get_weapon(), 0.7, size + 0.2, 1.0)
+			StormAudio.odin_charge(at)
+		"pulse":
+			StormFx.thunder_wave(world, at, size, 0.4)
+			StormAudio.thunder(at, 0.8)
+		"sky":
+			StormFx.sky_strike(world, at, size)
+		"arc":
+			StormFx.bolt(world, at, to, size, 0.3, 4)
+			StormFx.impact(world, to, 0.8)
+			StormAudio.arc(to)
+		"hit":
+			StormFx.impact(world, at, size)
+			StormAudio.hammer_hit(at, false)
+		"finisher":
+			StormFx.impact(world, at, 1.6 * size)
+			StormFx.bolt(world, at + Vector3.UP * 2.6, to, 1.5, 0.3, 6)
+			StormFx.scorch(world, to, 2.6 * size, 5.0)
+			VfxManager.dust(to, 2.4 * size)
+			VfxManager.debris(to, Vector3.UP, "stone", 6, 14)
+			StormAudio.hammer_hit(at, true)
+			StormAudio.stone(to, 0.7)
+		"crater":
+			StormFx.sky_strike(world, at, 1.1)
+			StormFx.scorch(world, at, size * 0.45, 7.0)
+			StormFx.thunder_wave(world, at, size, 0.45)
+			VfxManager.debris(at, Vector3.UP, "stone", 10, 26)
+			StormAudio.thunder(at, 1.0)
+			StormAudio.stone(at, 1.0)
+		"raise":
+			StormFx.storm_sky(world, at, size + 2.6, 1.5)
+			StormFx.crackle(_rig().get_weapon(), 0.9, size + 0.3, 2.0)
+			StormFx.crackle(_hero, 1.3, size + 0.3, 1.0)
+			StormAudio.odin_charge(at)
 
 
 ## E: from the ground, hold to charge a leap that comes down as a crater slam. In the air it slams at once.
 func ability_e() -> void:
-	if float(cooldowns["e"]) > 0.0:
+	if float(cooldowns["e"]) > 0.0 or _odin_phase != ODIN_IDLE:
 		return
 	if _hero.is_on_floor() and _leap < 0.0:
-		cooldowns["e"] = _num("leap_cooldown_s", 3.5)
+		cooldowns["e"] = _grit("leap_cooldown_s", 3.5)
 		_leap = 0.0
 	elif not _hero.is_on_floor():
-		cooldowns["e"] = _num("leap_cooldown_s", 3.5)
+		cooldowns["e"] = _grit("leap_cooldown_s", 3.5)
 		start_slam()
 
 
@@ -174,7 +312,7 @@ func _fly_leap(delta: float, can_act: bool) -> void:
 	if not can_act:
 		_leap = -1.0
 		return
-	_leap = minf(1.0, _leap + delta / 0.8)
+	_leap = minf(1.0, _leap + delta / _grit("leap_charge_s", 0.8))
 	_hero.broadcast_anim("leap_charge", 0.12, false)
 	if Input.is_action_pressed("special_e"):
 		return
@@ -184,6 +322,7 @@ func _fly_leap(delta: float, can_act: bool) -> void:
 func leap_slam(charge: float) -> void:
 	_leap = -1.0
 	_leaping = true
+	_leap_crater = true
 	var aim: Vector3 = (_hero.get_aim_direction() * Vector3(1, 0, 1)).normalized()
 	_hero.velocity = aim * lerpf(10.0, 26.0, charge) + Vector3.UP * lerpf(17.0, 34.0, charge)
 	_hero.broadcast_anim("leap_launch", 0.5, false)
@@ -192,11 +331,8 @@ func leap_slam(charge: float) -> void:
 
 func thunderclap(radius: float, damage: float) -> void:
 	var at: Vector3 = _hero.global_position
-	_hero.broadcast_anim("two_palm_blast", 0.45, true)
-	_show("ring", at + Vector3.UP, Vector3.ZERO, radius)
-	_show("lightning", at + Vector3.UP * 40.0, at)
-	VfxManager.sound("orbital_impact", at)
-	_hero.get_camera_rig().add_shake(0.5)
+	_rpc_storm.rpc("pulse", at, Vector3.ZERO, radius)
+	_hero.get_camera_rig().add_shake(0.4)
 	Fx.blast(get_tree(), _foes(), at, radius, damage * forge(), 24.0, _hero.get_peer_id(), "thunderclap")
 
 
@@ -215,25 +351,36 @@ func _rpc_pose(clip: String, seconds: float) -> void:
 
 # --- Maul ----------------------------------------------------------------------------------------
 
+func _swing_gap(beat: int) -> float:
+	match beat:
+		0: return _grit("lmb_gap_a_s", 0.46)
+		1: return _grit("lmb_gap_b_s", 0.5)
+		_: return _grit("lmb_gap_finisher_s", 0.82)
+
+
+func _swing_damage(last: bool) -> float:
+	return (_grit("lmb_finisher_damage", 168.0) if last else _grit("lmb_damage", 74.0)) * forge()
+
+
 func swing() -> void:
-	if not _spend(3.0):
+	if not _spend(_grit("lmb_energy_cost", 3.0)):
 		return
 	var now: int = Time.get_ticks_msec()
 	_beat = (_beat + 1) % 3 if now - _beat_ms < COMBO_WINDOW_MS else 0
 	_beat_ms = now
-	_fire_cd = SWING_GAP_S[_beat]
+	var last: bool = _beat == 2
+	_fire_cd = _swing_gap(_beat)
 	add_heat(1.0)
-	_hero.broadcast_anim(SWING_CLIPS[_beat], SWING_GAP_S[_beat], true)
-	_hero.face_aim(0.6)
+	_hero.broadcast_anim(SWING_CLIPS[_beat], _fire_cd, true)
+	_hero.face_aim(_fire_cd + 0.15)
 	if _hero.is_on_floor():
 		var aim: Vector3 = _hero.get_aim_direction()
-		_hero.velocity += Vector3(aim.x, 0, aim.z).normalized() * 7.0
-	VfxManager.sound("air_brake", _hero.global_position)
+		_hero.velocity += Vector3(aim.x, 0, aim.z).normalized() * _grit("lmb_step_mps", 8.0)
+	StormAudio.whoosh(_hero.global_position, last)
 	# Pass 9: if locking onto a boss melee anchor, lunge in for heavy melee + armor break and get thrown clear.
-	var lunge_dmg: float = (_num("swing_finisher_damage", 110.0) if _beat == 2 else _num("swing_damage", 58.0)) * forge()
-	if try_boss_melee_lunge(lunge_dmg, "storm_maul"):
+	if try_boss_melee_lunge(_swing_damage(last) * damage_dealt_mult(), "storm_maul"):
 		return
-	get_tree().create_timer(0.16).timeout.connect(_land_swing.bind(_beat))
+	get_tree().create_timer(SWING_HITS[_beat]).timeout.connect(_land_swing.bind(_beat))
 
 
 func _land_swing(beat: int) -> void:
@@ -241,14 +388,15 @@ func _land_swing(beat: int) -> void:
 		return
 	var last: bool = beat == 2
 	var aim: Vector3 = _hero.get_aim_direction()
+	var flat: Vector3 = (aim * Vector3(1, 0, 1)).normalized()
 	var from: Vector3 = _hero.global_position + Vector3.UP
 	var tier: int = _hero.get_origin_tier()
-	var reach: float = (_num("swing_range_m", 3.6) + tier * 0.6) * (1.25 if last else 1.0)
-	var damage: float = (_num("swing_finisher_damage", 110.0) if last else _num("swing_damage", 58.0)) * _bonus("weapon_mult", 1.0) * forge()
-	var push: Vector3 = aim * 14.0 + Vector3.UP * 20.0 if last else aim * 13.0 + Vector3.UP * 2.0
+	var reach: float = (_grit("lmb_reach_m", 4.0) + tier * 0.6) * (_grit("lmb_finisher_reach_mult", 1.3) if last else 1.0)
+	var damage: float = _swing_damage(last) * _bonus("weapon_mult", 1.0)
+	var push: Vector3 = flat * _grit("lmb_finisher_knockback", 40.0) + Vector3.UP * _grit("lmb_finisher_lift", 15.0) if last else aim * 15.0 + Vector3.UP * 2.0
 	var landed: bool = false
 	for victim: Node3D in Fx.near(get_tree(), &"enemies", _hero.global_position, reach):
-		if (Fx.center(victim) - from).normalized().dot(aim) > 0.1:
+		if (Fx.center(victim) - from).normalized().dot(aim) > (-0.1 if last else 0.1):
 			PhysicsImpactBus.impact(victim, _hero.get_peer_id(), damage, "storm_maul", push, Fx.center(victim))
 			landed = true
 	var hit: Dictionary = _hero.aim_ray(reach + 2.5)
@@ -257,16 +405,38 @@ func _land_swing(beat: int) -> void:
 		PhysicsImpactBus.impact(solid, _hero.get_peer_id(), damage, "storm_maul", aim * 13.0, hit["position"])
 		landed = true
 	landed = _bat_loose_things(from, aim, reach + 1.5) or landed
-	if landed:
-		_hero.get_camera_rig().add_shake(0.3 if last else 0.16)
-		Fx.pulse(_hero.get_parent(), from + aim * 2.0, 1.6 if last else 0.9, STORM, 0.2, true)
-		VfxManager.sound("slam" if last else "wall_splat", from)
+	var struck: Vector3 = from + aim * 2.0
+	if last:
+		# The finisher always breaks something: the foe, or the ground in front of him.
+		_rpc_storm.rpc("finisher", struck, _hero.ground_point(_hero.global_position + flat * 2.4), 1.0 + 0.15 * tier)
+		_hero.get_camera_rig().kick((flat + Vector3.DOWN).normalized(), _grit("lmb_finisher_kick", 1.1) * (1.0 if landed else 0.45))
+		_hero.get_camera_rig().add_shake(0.4 if landed else 0.2)
+		if landed:
+			HitFeel.freeze(_rig(), _grit("lmb_finisher_hitstop_s", 0.11))
+	elif landed:
+		_rpc_storm.rpc("hit", struck, Vector3.ZERO, 0.8)
+		_hero.get_camera_rig().add_shake(0.18)
 	if tier > 0:
 		var foe: Node3D = Fx.nearest(get_tree(), &"enemies", _hero.global_position, reach + 6.0)
 		if foe != null:
 			chain(from + aim, foe, tier * 2, 18.0 * forge(), "storm_edge")
 	if last and tier == GameTypes.OriginTier.OMEGA_SUIT:
 		_send_crescent(from, (aim * Vector3(1, 0.4, 1)).normalized())
+
+
+## The hammer is away: a fist full of lightning, short and quick, while it comes home.
+func storm_fist() -> void:
+	_fire_cd = 0.4
+	_hero.face_aim(0.5)
+	_hero.broadcast_anim("arc_cast", 0.3, true)
+	recall_hammer(false)
+	var hand: Vector3 = _rig().get_socket("palm_l").global_position
+	var foe: Node3D = aimed_foe(9.0, 0.6)
+	if foe == null:
+		StormAudio.arc(hand)
+		return
+	_rpc_storm.rpc("arc", hand, Fx.center(foe), 1.0)
+	PhysicsImpactBus.impact(foe, _hero.get_peer_id(), _num("arc_damage", 34.0) * forge(), "storm_edge", _hero.get_aim_direction() * 9.0, Fx.center(foe))
 
 
 ## The crowned axe finishes its combo with a blade of lightning that travels on without it.
@@ -277,8 +447,7 @@ func _send_crescent(from: Vector3, aim: Vector3) -> void:
 		get_tree().create_timer(0.05 * i).timeout.connect(func() -> void:
 			if not is_inside_tree():
 				return
-			_show("lightning", at - side * 3.5, at + side * 3.5)
-			_show("bolt", at - side * 3.2, at + side * 3.2, 4.0)
+			_rpc_storm.rpc("arc", at - side * 3.5, at + side * 3.5, 1.8)
 			Fx.blast(get_tree(), _foes(), at - Vector3.UP, 3.4, _num("crescent_damage", 95.0), 22.0, _hero.get_peer_id(), "storm_crescent"))
 
 
@@ -307,190 +476,118 @@ func bat_speed() -> float:
 
 # --- Chain lightning -----------------------------------------------------------------------------
 
-func arc_lightning() -> void:
-	if not _spend(5.0):
-		return
-	_fire_cd = 0.3
-	add_heat(2.0)
-	_hero.face_aim(0.5)
-	_hero.broadcast_anim("arc_cast", 0.3, true)
-	var hand: Vector3 = _rig().get_socket("palm_l").global_position
-	VfxManager.sound("repulsor", hand)
-	var reach: float = _num("arc_range_m", 32.0)
-	var damage: float = _num("arc_damage", 34.0) * _bonus("weapon_mult", 1.0) * forge()
-	var relay: Dictionary = PrismRelayInterface.refract_ability(get_tree(), &"lightning", hand, _hero.get_aim_direction(), 1.0)
-	if bool(relay.get("accepted", false)):
-		split_through_relay(hand, relay["impact_position"], damage * float(relay["multiplier"]))
-		return
-	var assisted_aim: Vector3 = assist_aim(hand, _hero.get_aim_direction(), reach)
-	for aim: Vector3 in fan(hand, assisted_aim):
-		var foe: Node3D = _foe_along(aim, reach)
-		if foe != null:
-			chain(hand, foe, 2 + _hero.get_origin_tier(), damage, "chain_lightning")
-			continue
-		var hit: Dictionary = _hero.aim_ray(reach, aim)
-		var end: Vector3 = hit.get("position", hand + aim * reach)
-		_show("lightning", hand, end)
-		var target: Node = hit.get("collider") as Node
-		if target != null and target.has_method("apply_damage"):
-			PhysicsImpactBus.impact(target, _hero.get_peer_id(), damage, "chain_lightning", aim * 3.0, end)
-
-
-func _foe_along(aim: Vector3, reach: float) -> Node3D:
-	var from: Vector3 = _hero.global_position + Vector3.UP
-	var best: Node3D = null
-	var best_score: float = 0.93
-	for foe: Node3D in Fx.near(get_tree(), &"enemies", from, reach):
-		var score: float = aim.dot((Fx.center(foe) - from).normalized())
-		if score > best_score:
-			best = foe
-			best_score = score
-	return best
-
-
 ## One bolt into Halyard's prism, up to eight out of it. Returns how many foes were struck.
 func split_through_relay(from: Vector3, prism: Vector3, damage: float) -> int:
-	_show("lightning", from, prism)
+	_rpc_storm.rpc("arc", from, prism, 2.0)
 	var struck: int = 0
 	for group: StringName in _foes():
 		for foe: Node3D in Fx.near(get_tree(), group, prism, 30.0):
 			if struck >= 8:
 				return struck
 			struck += 1
-			_show("lightning", prism, Fx.center(foe))
+			_rpc_storm.rpc("arc", prism, Fx.center(foe), 1.4)
 			PhysicsImpactBus.impact(foe, _hero.get_peer_id(), damage, "chain_lightning", Vector3.ZERO, Fx.center(foe))
 	return struck
-
-
-## A bolt out of the sky that leaves what it hits twitching.
-func call_bolt() -> void:
-	if float(cooldowns["alt"]) > 0.0 or not _spend(18.0):
-		return
-	cooldowns["alt"] = _num("bolt_cooldown_s", 3.0)
-	add_heat(6.0)
-	_hero.broadcast_anim("call_bolt", 0.6, true)
-	var at: Vector3 = _hero.get_aim_point(70.0)
-	_show("ring", at + Vector3.UP * 0.4, Vector3.ZERO, 5.0)
-	get_tree().create_timer(0.35).timeout.connect(func() -> void:
-		if not is_inside_tree():
-			return
-		for i: int in 3:
-			_show("lightning", at + Vector3(i * 4.0 - 4.0, 70.0, 0), at)
-		VfxManager.sound("orbital_impact", at)
-		Fx.blast(get_tree(), _foes(), at - Vector3.UP * 0.5, 5.0, _num("bolt_damage", 90.0) * forge(), 6.0, _hero.get_peer_id(), "thunderbolt")
-		for foe: Node3D in Fx.near(get_tree(), &"enemies", at, 5.0):
-			afflict(foe, "stun", 1.4))
-
-
-# --- The ground ----------------------------------------------------------------------------------
-
-## A crack runs along the ground and throws up whatever stands on it.
-func break_ground() -> void:
-	if not _spend(12.0):
-		return
-	_fire_cd = 1.0
-	add_heat(6.0)
-	_hero.face_aim(0.8)
-	_hero.broadcast_anim("ground_break", 0.7, true)
-	var from: Vector3 = _hero.global_position
-	var way: Vector3 = (_hero.get_aim_direction() * Vector3(1, 0, 1)).normalized()
-	for i: int in 7:
-		get_tree().create_timer(0.3 + i * 0.07).timeout.connect(_crack.bind(from + way * (2.5 + i * 3.2)))
-
-
-func _crack(at: Vector3) -> void:
-	if not is_inside_tree():
-		return
-	at = _hero.ground_point(at)
-	_show("steam", at, Vector3.ZERO, 2.8)
-	_show("lightning", at, at + Vector3.UP * 6.0)
-	VfxManager.shake_at(at, 0.3, 30.0)
-	for group: StringName in _foes():
-		for foe: Node3D in Fx.near(get_tree(), group, at, 3.0):
-			PhysicsImpactBus.impact(foe, _hero.get_peer_id(), _num("fissure_damage", 62.0) * forge(), "ground_breaker", Vector3.UP * 19.0, Fx.center(foe))
-
-
-func hurl_boulder() -> void:
-	if float(cooldowns["alt"]) > 0.0 or not _spend(20.0):
-		return
-	cooldowns["alt"] = _num("boulder_cooldown_s", 2.6)
-	add_heat(8.0)
-	_hero.face_aim(0.8)
-	_hero.broadcast_anim("boulder_heave", 0.5, true)
-	var from: Vector3 = _hero.global_position + Vector3.UP * 2.6
-	_show("steam", _hero.global_position, Vector3.ZERO, 3.0)
-	_rpc_boulder.rpc(from, (_hero.get_aim_point(90.0) - from).normalized())
-
-
-@rpc("any_peer", "call_local", "reliable")
-func _rpc_boulder(from: Vector3, aim: Vector3) -> void:
-	var rock: StormBoulder = StormBoulder.new()
-	rock.setup(_hero, _num("boulder_damage", 150.0) * forge())
-	_hero.get_parent().add_child(rock)
-	rock.global_position = from
-	rock.linear_velocity = aim * _num("boulder_speed", 44.0) + Vector3.UP * 5.0
-	rock.reset_physics_interpolation()
 
 
 # --- Throwing ------------------------------------------------------------------------------------
 
 func throw_hammer() -> void:
-	if not has_hammer() or not _spend(9.0):
+	if not has_hammer() or not _spend(_grit("throw_energy_cost", 9.0)):
 		return
+	_throw_cd = _grit("throw_cooldown_s", 0.9)
+	_fire_cd = 0.3
 	add_heat(5.0)
-	_hero.face_aim(0.8)
-	if _hero.is_flying():
-		_hero.set_state(GameTypes.MovementState.GROUNDED)
+	_hero.face_aim(0.6)
 	var from: Vector3 = _hero.global_position + Vector3.UP * 1.4
+	var target: Node3D = throw_target()
+	var goal: Vector3 = Fx.center(target) if target != null else _hero.get_aim_point(90.0)
+	var course: Vector3 = (goal - from).normalized() if goal.distance_to(from) > 2.0 else _hero.get_aim_direction()
 	var pins: bool = _hero.get_origin_tier() >= GameTypes.OriginTier.MK2_AERIAL
-	var target: Vector3 = _hero.get_aim_point(90.0)
-	var course: Vector3 = (target - from).normalized() if target.distance_to(from) > 2.0 else _hero.get_aim_direction()
-	_rpc_throw.rpc(from + course, course, pins, int(_num("ricochet_bounces", 4.0)) if _augments.has(GameTypes.AugmentType.RICOCHET_STORM_HAMMER) else 0)
+	var hops: int = int(_grit("throw_ricochets", 3.0)) + (int(_num("ricochet_bounces", 4.0)) if _augments.has(GameTypes.AugmentType.RICOCHET_STORM_HAMMER) else 0)
+	_hero.get_camera_rig().kick(course, 0.35)
+	_rpc_throw.rpc(from + course, course, pins, hops, target.get_path() if target != null else NodePath())
+
+
+## The hammer picks its own quarry: whoever is closest to the crosshair, nearer foes first, never through a hill.
+func throw_target() -> Node3D:
+	var from: Vector3 = _hero.global_position + Vector3.UP * 1.4
+	var aim: Vector3 = _hero.get_aim_direction()
+	var reach: float = _grit("throw_target_range_m", 62.0)
+	var best: Node3D = null
+	var best_score: float = -INF
+	for group: StringName in _foes():
+		for foe: Node3D in Fx.near(get_tree(), group, from, reach):
+			var to: Vector3 = Fx.center(foe) - from
+			var facing: float = aim.dot(to.normalized())
+			# Someone in his face counts even when the crosshair is off them.
+			if facing < (0.35 if to.length() < 12.0 else _grit("throw_target_cone_cos", 0.8)):
+				continue
+			var score: float = facing - 0.45 * to.length() / reach
+			if score > best_score and _in_sight(from, Fx.center(foe)):
+				best = foe
+				best_score = score
+	return best
+
+
+func _in_sight(from: Vector3, to: Vector3) -> bool:
+	return get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(from, to, 1, [_hero.get_rid()])).is_empty()
 
 
 @rpc("any_peer", "call_local", "reliable")
-func _rpc_throw(from: Vector3, course: Vector3, pins: bool, hops: int) -> void:
+func _rpc_throw(from: Vector3, course: Vector3, pins: bool, hops: int, quarry: NodePath) -> void:
 	if is_instance_valid(_hammer):
 		_hammer.queue_free()
 	_hammer = StormHammer.new()
-	_hammer.setup(_hero, course, pins, hops)
+	_hammer.setup(_hero, course, pins, hops, get_node_or_null(quarry) as Node3D if not quarry.is_empty() else null)
 	_hero.get_parent().add_child(_hammer)
 	_hammer.global_position = from
 	_hammer.reset_physics_interpolation()
 	_rig().set_hammer_in_hand(false)
 	_hero.get_animator().play_once("hammer_throw", 0.45)
-	VfxManager.sound("missile", from)
+	StormAudio.throw_hammer(from)
 
 
-func recall_hammer() -> void:
-	if is_instance_valid(_hammer):
-		_hero.broadcast_anim("catch_ally", 0.35, true)
-		_rpc_recall.rpc()
+## Calls it home. `hauled` is the held button: faster and faster, straight through whoever stands in between.
+func recall_hammer(hauled: bool) -> void:
+	if not is_instance_valid(_hammer) or (_hammer.get_leg() == StormHammer.Leg.BACK and not hauled):
+		return
+	if hauled:
+		_hero.broadcast_anim("rope_pull", 0.4, true)
+	_rpc_recall.rpc(hauled)
 
 
 @rpc("any_peer", "call_local", "reliable")
-func _rpc_recall() -> void:
+func _rpc_recall(hauled: bool) -> void:
 	if is_instance_valid(_hammer):
-		_hammer.call_back()
+		_hammer.call_back(hauled)
 
 
 func catch_hammer(hammer: StormHammer) -> void:
-	if hammer == _hammer:
-		_hammer = null
-		_rig().set_hammer_in_hand(true)
-		if _hero.is_local():
-			_hero.broadcast_anim("catch_ally", 0.3, true)
-		VfxManager.sound("build_snap", _hero.global_position)
-		if hammer.clap_on_catch and _hero.is_local():
-			thunderclap(_num("clap_radius_m", 10.0), _num("clap_damage", 70.0))
+	if hammer != _hammer:
+		return
+	_hammer = null
+	_rig().set_hammer_in_hand(true)
+	StormAudio.catch_hammer(_hero.global_position)
+	if not _hero.is_local():
+		return
+	_hero.broadcast_anim("catch_ally", 0.25, true)
+	_hero.get_camera_rig().kick(-_hero.get_aim_direction(), 0.3 if hammer.is_hauled() else 0.15)
+	if hammer.is_hauled() and hammer.has_drawn_blood():
+		thunderclap(_num("clap_radius_m", 10.0) * 0.6, _num("clap_damage", 70.0))
 
 
 # --- Slam and vortex -----------------------------------------------------------------------------
 
 func _shockwave(radius: float, damage: float, push: float) -> void:
+	if _leap_crater:
+		_leap_crater = false
+		radius = maxf(radius, _grit("leap_crater_radius_m", 11.0))
+		damage = maxf(damage, _grit("leap_crater_damage", 130.0))
 	super(radius, damage, push)
 	var at: Vector3 = _hero.global_position
-	VfxManager.lightning(at + Vector3.UP * 60.0, at)
+	_rpc_storm.rpc("crater", at, Vector3.ZERO, radius)
+	_hero.get_camera_rig().kick(Vector3.DOWN, 0.8)
 	if _augments.has(GameTypes.AugmentType.METEOR_ANVIL):
 		get_tree().create_timer(0.7).timeout.connect(_aftershock.bind(at, radius))
 
@@ -515,85 +612,254 @@ func _spin_vortex(delta: float) -> void:
 		PhysicsImpactBus.impact(victim, _hero.get_peer_id(), _num("vortex_damage", 14.0), "static_vortex", (at - victim.global_position).limit_length(9.0), Fx.center(victim))
 
 
-# --- Orbital strike ------------------------------------------------------------------------------
+# --- Odinforce -----------------------------------------------------------------------------------
 
+## X: the weapon goes up, the sky goes dark, and then he brings it down.
 func start_beam() -> void:
-	if _strike_cd > 0.0:
-		return
-	var unlocked: bool = _hero.get_origin_tier() == GameTypes.OriginTier.OMEGA_SUIT or _supercharged or energy >= 90.0
-	if not unlocked:
-		return
-	var cost: float = 45.0 if (_hero.get_origin_tier() == GameTypes.OriginTier.OMEGA_SUIT or _supercharged) else 70.0
-	if not _supercharged and not _spend(cost):
+	if not is_ultimate_ready() or not _spend(_odin_cost()):
 		return
 	_supercharged = false
-	_strike_cd = _num("strike_cooldown_s", 6.0)
-	_hero.broadcast_anim("call_strike", 0.8, true)
-	call_strike(_hero.get_aim_point(BEAM_RANGE_M), _hero.get_aim_direction())
+	_odin_cd = _grit("odinforce_cooldown_s", 24.0)
+	_storm_windup = -1.0
+	_leap = -1.0
+	_leaping = false
+	if _slamming:
+		cancel_slam()
+	_odin_phase = ODIN_RAISE
+	_odin_wait = _grit("odinforce_windup_s", 0.75)
+	recall_hammer(true)
+	_hero.grant_iframes(_odin_wait + 0.5)
+	_hero.face_aim(_odin_wait + 0.6)
+	_hero.broadcast_anim("call_strike", _odin_wait + 0.1, false)
+	_hero.get_camera_rig().set_fov_kick(-6.0)
+	_hero.get_camera_rig().add_shake(0.3)
+	_rpc_storm.rpc("raise", _hero.global_position, Vector3.ZERO, _odin_wait)
 
 
-## Calls the strike down on `at`. Returns true when Halyard's prism split it into a cage.
-func call_strike(at: Vector3, aim: Vector3) -> bool:
-	var split: Dictionary = PrismRelayInterface.refract_ability(get_tree(), &"lightning", _hero.global_position + Vector3.UP, aim, 1.0)
-	if not bool(split.get("accepted", false)):
-		split = PrismRelayInterface.refract_ability(get_tree(), &"lightning", at + Vector3.UP * 55.0, Vector3.DOWN, 1.0)
-	var caged: bool = bool(split.get("accepted", false))
-	_rpc_strike.rpc(at, caged, split.get("impact_position", at), float(split.get("multiplier", 1.0)))
-	Fx.spike(get_tree(), "orbital_strike")
-	return caged
+func is_raising_odin() -> bool:
+	return _odin_phase != ODIN_IDLE
+
+
+func is_odinforce() -> bool:
+	return _odin_on
+
+
+func get_odinforce_left() -> float:
+	return maxf(0.0, _odin_left)
+
+
+func damage_dealt_mult() -> float:
+	return _grit("odinforce_damage_mult", 1.35) if _odin_on else 1.0
+
+
+func damage_taken_mult() -> float:
+	return _grit("odinforce_damage_taken_mult", 0.6) if _odin_on else 1.0
+
+
+func _raise_odin(delta: float) -> void:
+	_odin_fov = move_toward(_odin_fov, 3.0 if _odin_on else 0.0, 14.0 * delta)
+	if _odin_phase == ODIN_IDLE:
+		if _odin_fov > 0.0 or _odin_on:
+			_hero.get_camera_rig().set_fov_kick(_odin_fov)
+		return
+	if not _hero.is_armored():
+		_odin_phase = ODIN_IDLE
+		_hero.get_camera_rig().set_fov_kick(0.0)
+		return
+	_odin_wait -= delta
+	if _odin_phase == ODIN_RAISE:
+		# He hangs or stands where he is while it gathers.
+		_hero.velocity = _hero.velocity.lerp(Vector3.ZERO, 1.0 - exp(-9.0 * delta))
+		if _odin_wait > 0.0:
+			return
+		_odin_phase = ODIN_DROP
+		_odin_wait = 2.5
+		_hero.set_state(GameTypes.MovementState.GROUNDED)
+		if not _hero.is_on_floor():
+			_hero.broadcast_anim("slam_dive", 2.5, false)
+	if _hero.is_on_floor() or _odin_wait <= 0.0:
+		_strike_ground()
+	else:
+		_hero.velocity = Vector3.DOWN * SLAM_DIVE_SPEED
+
+
+func _strike_ground() -> void:
+	_odin_phase = ODIN_IDLE
+	_hero.velocity = Vector3.ZERO
+	_hero.on_slam_landed()
+	_hero.broadcast_anim("slam_impact_pose", 0.6, false)
+	var rig: HeroCamera = _hero.get_camera_rig()
+	rig.kick(Vector3.DOWN, 1.5)
+	rig.add_shake(_grit("odinforce_shake", 1.0))
+	_odin_fov = _grit("odinforce_fov_kick", 12.0)
+	rig.set_fov_kick(_odin_fov)
+	HitFeel.freeze(_rig(), _grit("odinforce_hitstop_s", 0.14))
+	VoicePlayer.hero(_hero.get_peer_id(), "ultimate")
+	_rpc_request_odinforce.rpc_id(1, _hero.ground_point(_hero.global_position))
 
 
 @rpc("any_peer", "call_local", "reliable")
-func _rpc_strike(at: Vector3, caged: bool, prism: Vector3, power: float) -> void:
-	Fx.pulse(_hero.get_parent(), at + Vector3.UP * 0.4, _num("strike_radius_m", 9.0), STORM, 0.7)
-	VfxManager.sound("orbital_flare", at)
-	var tree: SceneTree = get_tree()
-	for i: int in int(_num("strike_ticks", 5.0)):
-		tree.create_timer(0.7 + i * 0.13).timeout.connect(_strike_tick.bind(at, i))
-	if caged:
-		for i: int in int(_num("cage_pulses", 4.0)):
-			tree.create_timer(0.7 + i * 0.3).timeout.connect(_cage_pulse.bind(prism, power, i))
-
-
-func _strike_tick(at: Vector3, index: int) -> void:
-	if not is_inside_tree():
+func _rpc_request_odinforce(at: Vector3) -> void:
+	if not NetProtocol.is_server_authority() or not at.is_finite() or Time.get_ticks_msec() < _slam_ready_ms:
 		return
-	var radius: float = _num("strike_radius_m", 9.0)
-	if index == 0:
-		Fx.beam(_hero.get_parent(), at, at + Vector3.UP * 260.0, radius * 0.32, STORM, 0.9)
-		VfxManager.dust(at, radius)
-		VfxManager.spark(at + Vector3.UP, Vector3.UP, STORM, 40)
-		Fx.pulse(_hero.get_parent(), at + Vector3.UP, radius * 0.7, STORM, 0.45, true)
-		VfxManager.shake_at(at, 0.9, 120.0)
-		VfxManager.sound("orbital_impact", at)
-		_overcharge_crew(at, radius + 3.0)
-	VfxManager.lightning(at + Vector3(randf_range(-20, 20), 120, randf_range(-20, 20)), at + Vector3(randf_range(-5, 5), 0, randf_range(-5, 5)))
-	if _hero.is_local():
-		var foes: Array[StringName] = [&"enemies", &"boss"]
-		Fx.blast(get_tree(), foes, at, radius, _num("strike_tick_damage", 150.0) * _bonus("weapon_mult", 1.0), 12.0, _hero.get_peer_id(), "orbital_strike")
+	var sender: int = multiplayer.get_remote_sender_id()
+	if sender != 0 and sender != _hero.get_peer_id():
+		return
+	# The host's picture of a diving hero trails a little; anything further off is not his slam.
+	if at.distance_to(_hero.global_position) > 40.0:
+		at = _hero.global_position
+	_slam_ready_ms = Time.get_ticks_msec() + int(_grit("odinforce_cooldown_s", 24.0) * 500.0)
+	_rpc_odin_slam.rpc(at, _grit("odinforce_radius_m", 36.0))
+	_deal_shockwave(at)
+	_rpc_odinforce.rpc(true, _grit("odinforce_duration_s", 11.0), 0.0)
+	Fx.spike(get_tree(), "odinforce")
 
 
-## Each peer tops up its own hero: 150% energy and no heat for anyone standing in the light.
-func _overcharge_crew(at: Vector3, radius: float) -> void:
+@rpc("any_peer", "call_local", "reliable")
+func _rpc_odin_slam(at: Vector3, radius: float) -> void:
+	if not _from_host():
+		return
+	var world: Node = _hero.get_parent()
+	StormFx.sky_strike(world, at, 2.2)
+	StormFx.thunder_wave(world, at, radius, radius / WAVE_MPS)
+	StormFx.scorch(world, at, 7.5, 12.0)
+	for i: int in 7:
+		var out: Vector3 = Vector3.FORWARD.rotated(Vector3.UP, i * TAU / 7.0 + randf_range(-0.3, 0.3))
+		StormFx.bolt(world, at + Vector3.UP * 1.6, _hero.ground_point(at + out * randf_range(7.0, 15.0)), 1.8, 0.4, 5)
+	VfxManager.dust(at, 9.0)
+	VfxManager.debris(at, Vector3.UP, "stone", 20, 40)
+	VfxManager.shake_at(at, 0.9, 140.0)
+	StormAudio.odin_boom(at)
+	StormAudio.thunder(at, 1.5)
+	StormAudio.stone(at, 1.3)
+
+
+## Host only. The wave takes its time: whoever stands further out is hit later and softer.
+func _deal_shockwave(at: Vector3) -> void:
+	var radius: float = _grit("odinforce_radius_m", 36.0)
+	for group: StringName in [&"enemies", &"boss", &"mirror_prisms", &"destructible_props"]:
+		for victim: Node3D in Fx.near(get_tree(), group, at, radius):
+			var away: float = (victim.global_position - at).length()
+			get_tree().create_timer(away / WAVE_MPS).timeout.connect(_wave_hits.bind(victim.get_instance_id(), at, clampf(away / radius, 0.0, 1.0)))
 	for node: Node in get_tree().get_nodes_in_group("heroes"):
-		var hero: PetrelHero = node as PetrelHero
-		if hero.is_local() and hero.is_armored() and hero.global_position.distance_to(at) < radius:
-			hero.get_combat().grant_storm_charge(_num("storm_charge_s", 10.0))
+		var friend: PetrelHero = node as PetrelHero
+		if friend != null and friend != _hero and friend.global_position.distance_to(at) < 12.0:
+			friend.get_combat().rpc_storm_charge(_num("storm_charge_s", 10.0))
 
 
-func _cage_pulse(prism: Vector3, power: float, index: int) -> void:
-	if not is_inside_tree():
+func _wave_hits(victim_id: int, at: Vector3, far: float) -> void:
+	var victim: Node3D = instance_from_id(victim_id) as Node3D
+	if victim == null or not is_inside_tree() or not victim.is_inside_tree() or victim.is_queued_for_deletion():
 		return
-	var radius: float = _num("cage_radius_m", 22.0)
-	for i: int in CAGE_BOLTS:
-		var angle: float = (i + index * 0.5) * TAU / CAGE_BOLTS
-		VfxManager.lightning(prism, prism + Vector3(cos(angle) * radius, -4.0, sin(angle) * radius))
-	Fx.pulse(_hero.get_parent(), prism, radius, STORM, 0.35)
-	if index == 0:
-		GameEvents.black_box_highlight_triggered.emit("LIGHTNING CAGE", "One bolt in, twelve bolts out", int(_cfg("hit_stop_black_box_ms", 120.0)))
-	if not _hero.is_local():
+	var peer: int = _hero.get_peer_id()
+	var where: Vector3 = Fx.center(victim)
+	var out: Vector3 = ((victim.global_position - at) * Vector3(1, 0, 1)).normalized()
+	var rank: float = 1.0 + 0.25 * _hero.get_origin_tier()
+	var fade: float = 1.0 - 0.5 * far
+	if victim is BossBase:
+		PhysicsImpactBus.impact(victim, peer, _grit("odinforce_boss_damage", 900.0) * rank * fade, "odinforce", out * 10.0, where)
+		(victim as BossBase).add_stagger(_grit("odinforce_boss_stagger", 260.0) * fade)
 		return
-	for group: StringName in [&"enemies", &"boss"]:
-		for victim: Node3D in Fx.near(get_tree(), group, prism, radius):
-			VfxManager.lightning(prism, Fx.center(victim))
-			PhysicsImpactBus.impact(victim, _hero.get_peer_id(), _num("cage_damage", 170.0) * power, "lightning_cage", Vector3.ZERO, Fx.center(victim))
+	var push: Vector3 = (out + Vector3.UP * 0.45).normalized() * _grit("odinforce_knockback", 62.0) * (1.0 - 0.4 * far)
+	var foe: EnemyBase = victim as EnemyBase
+	if foe != null and is_small(foe):
+		# Close to the blow they come apart, further out the wave carries them off.
+		PhysicsImpactBus.impact(foe, peer, foe.get_max_hp() * 4.0, "odinforce", push, where, Vector3.UP, false, far < 0.3)
+		return
+	PhysicsImpactBus.impact(victim, peer, _grit("odinforce_damage", 300.0) * rank * fade, "odinforce", push, where)
+
+
+## Small fry: what it would have for health in a solo run decides, so a bigger crew does not make it sturdier.
+func is_small(foe: EnemyBase) -> bool:
+	return foe.get_max_hp() / maxf(0.01, EnemyBase._player_scaling("mob_hp")) <= _grit("odinforce_small_hp", 260.0)
+
+
+func _from_host() -> bool:
+	return multiplayer.get_remote_sender_id() in [0, 1]
+
+
+@rpc("any_peer", "call_local", "reliable")
+func _rpc_odinforce(active: bool, left: float, age: float) -> void:
+	if not _from_host():
+		return
+	_odin_left = left
+	_odin_age = age
+	_odin_full = maxf(left, 0.1)
+	_odin_credit = 0.0
+	if active == _odin_on:
+		return
+	_odin_on = active
+	_rig().set_odinforce(active)
+	if active:
+		_odin_loop = StormAudio.start_loop(_hero)
+	else:
+		StormAudio.stop_loop(_odin_loop, 0.6)
+		_odin_loop = null
+	StormAudio.helmet(_hero.global_position, active)
+	_tell_hud()
+
+
+@rpc("any_peer", "call_local", "unreliable")
+func _rpc_odin_time(left: float) -> void:
+	if _from_host() and _odin_on:
+		_odin_left = left
+		_odin_full = maxf(_odin_full, left)
+
+
+func _tell_hud() -> void:
+	GameEvents.hero_empowered_changed.emit(_hero.get_peer_id(), "ODINFORCE", get_odinforce_left() if _odin_on else 0.0, _odin_full)
+
+
+## Runs for every Tempest on every machine: tick() is only for the local one.
+func _physics_process(delta: float) -> void:
+	if not _odin_on:
+		return
+	_odin_left -= delta
+	_odin_age += delta
+	_odin_credit = maxf(0.0, _odin_credit - delta * _grit("odinforce_damage_extend_cap_per_s", 0.6))
+	if _hero.is_local():
+		_tell_hud()
+	if not NetProtocol.is_server_authority():
+		return
+	_odin_told -= delta
+	if _odin_told <= 0.0:
+		_odin_told = 0.25
+		_rpc_odin_time.rpc(_odin_left)
+	if _odin_left <= 0.0 or _odin_age >= _grit("odinforce_max_duration_s", 28.0) or not _hero.is_armored():
+		_rpc_odinforce.rpc(false, 0.0, 0.0)
+
+
+## Host only: more time, never past the hard cap.
+func _extend(seconds: float) -> void:
+	_odin_left = minf(_odin_left + seconds, _grit("odinforce_max_duration_s", 28.0) - _odin_age)
+
+
+func _on_kill(peer: int, tag: String) -> void:
+	if _odin_on and peer == _hero.get_peer_id() and tag != "odinforce" and NetProtocol.is_server_authority():
+		_extend(_grit("odinforce_kill_extend_s", 1.1))
+
+
+## Damage buys time at a fixed rate, and no more than so much of it a second.
+func _on_damage_dealt(peer: int, amount: float, tag: String) -> void:
+	if not _odin_on or peer != _hero.get_peer_id() or tag == "odinforce" or not NetProtocol.is_server_authority():
+		return
+	var cap: float = _grit("odinforce_damage_extend_cap_per_s", 0.6)
+	var gain: float = minf(amount / maxf(1.0, _grit("odinforce_damage_per_second", 450.0)), cap - _odin_credit)
+	if gain > 0.0:
+		_odin_credit += gain
+		_extend(gain)
+
+
+## A late joiner sees the helmet too.
+func sync_peer(peer: int) -> void:
+	if _odin_on:
+		_rpc_odinforce.rpc_id(peer, true, _odin_left, _odin_age)
+
+
+## Ten seconds of fury do not survive a save.
+func get_save() -> Dictionary:
+	return {}
+
+
+func load_save(_data: Dictionary) -> void:
+	pass

@@ -80,9 +80,8 @@ func _toggle_flight() -> void:
 		set_state(GameTypes.MovementState.GROUNDED)
 		_combat.start_superhero_landing()
 		return
-	if not (_combat as TempestCombat).has_hammer():
-		(_combat as TempestCombat).recall_hammer()
-		return
+	# It catches up with him in the air.
+	(_combat as TempestCombat).recall_hammer(true)
 	velocity.y = maxf(velocity.y, 11.0)
 	broadcast_anim("leap_launch", 0.45, false)
 	VfxManager.lightning(global_position + Vector3.UP * 40.0, global_position)
