@@ -56,6 +56,8 @@ func _ready() -> void:
 	_vp.transparent_bg = false
 	add_child(_vp)
 	_cam = Camera3D.new()
+	# The project interpolates between physics ticks; a jump to the next view must not be smoothed.
+	_cam.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	_cam.fov = FOV_DEG
 	_cam.near = 0.03
 	_cam.far = 400.0

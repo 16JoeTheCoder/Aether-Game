@@ -81,7 +81,7 @@ assets/tools/generated-pipeline/qc_run.sh --path aether --rendering-driver vulka
 # preview driver for quick iteration: --rendering-driver opengl3 --resolution 960x720 (or qc_batch --preview).
 # Animated assets: qc_anim.tscn (one frame_post_draw per frame; QC_LAYOUT=8x1 renders a cheap 8x1 preview strip).
 # Re-render only what changed after tiny edits: inspect 2 static assets + 1 strip first, render the full set
-# once final. gdq starts each job as soon as there is real GPU/VRAM/RAM/CPU room (no fixed caps; GPU ceiling 90 %)
+# once final. gdq starts each job as soon as there is real GPU/VRAM/RAM/CPU room (no fixed caps; 95 % GPU target handled by the daemon)
 # and the QC wrappers set GDQ_FPS=0 + --disable-vsync (a 12-job final Vulkan batch takes ~4 s). Launch independent
 # batches at once and check `gdq status` — no project slot locks.
 

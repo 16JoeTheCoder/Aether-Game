@@ -17,6 +17,10 @@ set -u
 export GDT="${GDT:-180}"
 # Frame-stepped single-shot render: no fps cap, no v-sync (gdq adds --disable-vsync; GDQ_FPS=0 drops --max-fps).
 export GDQ_FPS="${GDQ_FPS:-0}"
+# Project/class/pausable for the gdq daemon (env vars work with old Python gdq and the Rust CLI).
+export GDQ_PROJECT="${GDQ_PROJECT:-aether-game}"
+export GDQ_CLASS="${GDQ_CLASS:-gpu-light}"
+export GDQ_PAUSABLE="${GDQ_PAUSABLE:-1}"
 if command -v gdq >/dev/null 2>&1; then
   exec gdq "$@"
 fi

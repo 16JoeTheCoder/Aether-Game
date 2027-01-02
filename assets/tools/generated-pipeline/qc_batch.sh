@@ -33,8 +33,40 @@ export QC_JOBS="$ABS_JOBS"
 export GDT="${GDT:-1800}"
 # Frame-stepped batch render: no fps cap (a 12-job final Vulkan batch is 4.0 s vs 5.3 s at 60 fps).
 export GDQ_FPS="${GDQ_FPS:-0}"
+# Project/class/pausable for the gdq daemon (env vars work with old Python gdq and the Rust CLI).
+export GDQ_PROJECT="${GDQ_PROJECT:-aether-game}"
+export GDQ_CLASS="${GDQ_CLASS:-gpu-light}"
+export GDQ_PAUSABLE="${GDQ_PAUSABLE:-1}"
 
 if command -v gdq >/dev/null 2>&1; then
+  # Prefer the Rust CLI's batch mode (manifest progress, retries, warm workers, render cache): it is
+  # an ELF binary, while the legacy Python fallback is a script. Keep the legacy path for rollback.
+  if [ "$(head -c 2 "$(command -v gdq)" 2>/dev/null || true)" != "#!" ]; then
+    cache_args=()
+    if [ "${GDQ_NO_CACHE:-0}" != "1" ]; then
+      cache_args+=(--cache --cache-adapter aether_qc
+        --cache-input "$ABS_JOBS"
+        --cache-input "$REPO/aether/project.godot"
+        --cache-input "$REPO/aether/scripts"
+        --cache-input "$REPO/aether/data"
+        --cache-input "$REPO/aether/tools/generated_qc")
+      engine="$("${GDQ_GODOT:-godot}" --version 2>/dev/null | head -1 || true)"
+      [ -n "$engine" ] && cache_args+=(--cache-param "engine=$engine")
+      gpu="$(nvidia-smi --query-gpu=name,driver_version --format=csv,noheader 2>/dev/null | head -1 | tr -d ' ' || true)"
+      [ -n "$gpu" ] && cache_args+=(--cache-param "gpu=$gpu")
+      while IFS=$'\t' read -r glb out _rest || [ -n "${glb:-}" ]; do
+        case "${glb:-}" in ""|\#*) continue ;; esac
+        case "$glb" in res://*) glb="$REPO/aether/${glb#res://}" ;; esac
+        case "${out:-}" in res://*) out="$REPO/aether/${out#res://}" ;; esac
+        [ -n "$glb" ] && cache_args+=(--cache-input "$glb")
+        [ -n "${out:-}" ] && cache_args+=(--cache-output "$out")
+      done < "$ABS_JOBS"
+    fi
+    exec gdq batch gpu --manifest "$ABS_JOBS" --adapter aether_qc --class gpu-light --engine godot \
+      --project aether-game --pausable "${cache_args[@]}" -- \
+      "${GDQ_GODOT:-godot}" --path "$REPO/aether" --disable-vsync --max-fps 0 \
+      --rendering-driver "$DRIVER" --resolution "$RES" res://tools/generated_qc/qc_batch.tscn
+  fi
   exec gdq --path "$REPO/aether" --rendering-driver "$DRIVER" --resolution "$RES" res://tools/generated_qc/qc_batch.tscn
 fi
 

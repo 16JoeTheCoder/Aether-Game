@@ -47,10 +47,11 @@ capture, headless test or other heavy job through the machine-wide `gdq` queue (
 `gdq exec gpu|cpu -- cmd`, or `qc_run.sh`/`qc_batch.sh`); it adds `--disable-vsync` + `--max-fps 60` for GPU
 windows (QC wrappers set `GDQ_FPS=0` for frame-stepped batches) and admits jobs by real GPU/VRAM/RAM/CPU room.
 Start independent jobs together and let `gdq` fill the card — **no project slot locks, no fixed "max N
-concurrent"**: no job-count/burst caps, GPU ceiling **90 %** (no new GPU job at/above 90 %), only small VRAM/RAM
-safety reserves and CPU % gating for CPU jobs. `VIP=1 gdq ...` is only for a timing run that must be alone.
-Imports stay serialized (gdq/project import lock — correctness, not a cap). Interactive `npm run game` /
-`npm run sandbox` stay direct.
+concurrent"**: no job-count/burst caps, the 95 % GPU target is handled by the daemon (freeze only opt-in
+pausable batches), with small VRAM/RAM safety reserves and CPU % gating for CPU jobs. `VIP=1 gdq ...` is only
+for a timing run that must be alone. Imports stay serialized (gdq/project import lock — correctness, not a cap).
+Interactive `npm run game` / `npm run sandbox` stay direct. The QC wrappers export `GDQ_PROJECT=aether-game`,
+`GDQ_CLASS=gpu-light` and `GDQ_PAUSABLE=1`; headless tests and `--import` set `GDQ_CLASS=cpu`.
 
 ## Non-negotiables
 
@@ -112,3 +113,19 @@ node tools/asset-pipeline/verify-glb.mjs --profile vcol models/iron_man models/j
 & 'C:\Program Files\Git\cmd\git.exe' status --short
 & 'C:\Program Files\Git\cmd\git.exe' add <files by name>; & 'C:\Program Files\Git\cmd\git.exe' commit -m "Stage N: ..."; & 'C:\Program Files\Git\cmd\git.exe' push origin main
 ```
+
+<!-- gdq:begin -->
+## Heavy jobs: use gdq
+
+- Every heavy job in every project goes through the machine-wide `gdq` queue: `gdq --path <project> <godot args>` for Godot, `gdq exec gpu|cpu -- <command>` for Blender, ffmpeg, Chromium/Playwright and Node/Python/Rust builds and tests. Never launch `godot`, `blender`, `ffmpeg` or Chromium/Playwright directly from a script.
+- Wrappers export `GDQ_PROJECT`; set `GDQ_CLASS` (`gpu-light` | `gpu-heavy` | `webgl` | `cpu`) and `GDQ_PAUSABLE=1` only for frame-stepped batch stills. Set `GDQ_TEAM` and `GDQ_ROLE=lead|worker|batch` when known.
+- Start independent jobs together and let gdq admit by real room: the 95 % GPU target is handled by the daemon, with no fixed job/worker caps and no project slot locks or private lock files. Imports are serialised per project.
+- `--pausable` only for frame-stepped batch stills (never reels, Chromium/Playwright, Cycles/OptiX, imports, tests or timing runs).
+- `VIP=1` only for a timing run that must be alone. Cache and warm workers stay off unless enabled for this project. Interactive runs (`npm run game`, `sandbox`, editors) stay direct; `gdq status` shows the queue.
+
+### Engine rules
+- Godot 4.8: renders, captures and reels use `gdq --path <project> ...` (GPU, `GDQ_CLASS=gpu-light`); headless tests and `--headless --import` use `GDQ_CLASS=cpu`; imports are serialised per project.
+- Three.js/WebGL: Playwright/Chromium runs go through the project's `gdq-render.mjs` (`GDQ_CLASS=webgl`, non-pausable) with `--use-gl=angle --use-angle=gl-egl --ignore-gpu-blocklist`; abort on SwiftShader/llvmpipe via `WEBGL_debug_renderer_info`.
+- Blender: scene/GLB assembly uses `gdq exec cpu -- blender -b ...`; Cycles/OptiX renders use `gdq exec gpu --class gpu-heavy --vram-estimate-mb <N> -- blender -b ...` (declared VRAM, never frozen or pausable).
+- CPU: Node/Python/Rust builds, tests and asset scripts go through `gdq exec cpu -- <cmd>` (`GDQ_CLASS=cpu`).
+<!-- gdq:end -->

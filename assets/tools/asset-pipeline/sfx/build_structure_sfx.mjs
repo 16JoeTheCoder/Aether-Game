@@ -1081,9 +1081,9 @@ function renderPreviews() {
     const wav = path.join(OUT_DIR, t.file);
     const png = path.join(PREVIEW_DIR, t.file.replace(/\.wav$/, '.png'));
     const r = spawnSync(
-      'ffmpeg',
-      ['-y', '-v', 'error', '-i', wav, '-filter_complex', 'showwavespic=s=1200x240:colors=#d8d8d8', '-frames:v', '1', png],
-      { encoding: 'utf8' },
+      'gdq',
+      ['exec', 'cpu', '--', 'ffmpeg', '-y', '-v', 'error', '-i', wav, '-filter_complex', 'showwavespic=s=1200x240:colors=#d8d8d8', '-frames:v', '1', png],
+      { encoding: 'utf8', env: { ...process.env, GDQ_PROJECT: 'aether-game', GDQ_CLASS: 'cpu' } },
     );
     if (r.status !== 0) throw new Error(`ffmpeg preview failed for ${t.file}: ${r.stderr}`);
   }

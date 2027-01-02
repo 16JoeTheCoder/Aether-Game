@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # render_all.sh — render quad views (LOD0 + LOD1) and optional hero views for every f3-sky asset.
 # Pure vertex-colour assets use --vcol; assets with the documented emissive accent render native.
-# Runs one Godot viewer at a time (from the worktree root):  bash assets/tools/asset-pipeline/pairs/f3-sky/render_all.sh [id ...]
+# Each viewer runs through the shared gdq queue (GDQ_PROJECT=aether-game, gpu-light, pausable batch still).
+# Usage (from the worktree root): bash assets/tools/asset-pipeline/pairs/f3-sky/render_all.sh [id ...]
 set -u
 HERE="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$(cd "$HERE/../../../../.." && pwd)"
@@ -18,7 +19,7 @@ vcol_flag() {
 render() { # model out camera [extra flags...]
   local model="$1" out="$2" cam="$3"; shift 3
   for attempt in 1 2 3; do
-    if timeout 150 godot --path "$ROOT/aether" res://tools/viewer.tscn -- --model "$model" --camera "$cam" "$@" --out "$out" 2>&1 | grep -q "VIEWER screenshot="; then
+    if GDT=150 GDQ_PROJECT=aether-game GDQ_CLASS=gpu-light GDQ_PAUSABLE=1 gdq --path "$ROOT/aether" res://tools/viewer.tscn -- --model "$model" --camera "$cam" "$@" --out "$out" 2>&1 | grep -q "VIEWER screenshot="; then
       echo "rendered $(basename "$out")"
       return 0
     fi
