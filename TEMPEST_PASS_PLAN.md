@@ -43,7 +43,7 @@ Verdict was **needs revision**: right creative target, but the first draft had 7
 - **Weapon: always an axe** from MK1. Remove the maul from Tempest (`weapon_path()` always returns `AXE`); leave `storm_hammer_lod0.glb` in `shared_attachments/` untouched for a future hammer unit/boss.
 - **LMB edge-first:** cutting edge leads every swing; axe never clips head/cape. 2 crisp recoil variants max (no extra LMB clips beyond `drive_a/b/heavy`).
 - **Animation overhaul (incl. full flight set):** no T-pose in flight, movement or sprint; real walk/jog/sprint + full Tempest flight/hover set (§1b) in a dedicated `TempestPoses` + expanded `TempestAnimator`, using `PetrelPoses`/`PetrelAnimator` as the pattern; landing legs unfreeze; subtle attack lightning aura.
-- **Throw:** straight crosshair aim + tiny soft assist (~11.5°), heavy throw/hit/catch weight, pierces light mobs with falloff, embeds in bosses/walls/floor/structures until **LMB or RMB** recall; no auto-return; one axe; co-op synced.
+- **Throw:** straight crosshair aim + tiny soft assist (~11.5°), heavy throw/hit/catch weight, pierces light mobs with falloff, embeds in bosses/walls/floor/structures until **LMB or RMB** recall; no auto-return; one axe; co-op synced. **Jammed embed weight:** impact velocity × surface hardness sets a jam depth (0–1); tap recall takes `base + jam × max` (~0.18–1.5 s) with visible wrench/tug, hold RMB speeds it up, Odinforce rips it out ~4× faster; deeper jam = longer without flight (see §3).
 - **Ragdolls actually work (global, behind config flag):** launched/flung mobs ragdoll, never return to walking mid-air; wall and fall impacts damage/kill and credit `hurled_by`.
 - **Q (new): "Storm Lance"** (name confirmed by Josef) — frontal storm bolt replacing Stormcall (windup + localized darkening + forward cone/lance + branching arcs + stun/knockback + scorch + shock).
 - **E (new): "Stormfall"** (name confirmed by Josef) — short sky jump then axe driven straight down into ground lightning (radial AoE + forward ground waves/arcs, stun/knock-up), replacing Sky-Leap charge/crater. Hold-Space `sky_leap()` cut.
@@ -84,7 +84,7 @@ Verdict was **needs revision**: right creative target, but the first draft had 7
 | **Cruise (loop)** | `cruise_fwd`, `cruise_bank_l`, `cruise_bank_r`, `cruise_climb`, `cruise_dive`, `cruise_strafe_l`, `cruise_strafe_r` | Pitch scale `0.22` (upright/heroic, not Petrel's horizontal dart); axe angled forward-right |
 | **Boost (loop/one-shot)** | `boost_charge` (axe-forward thrust), `boost_bank_l`, `boost_bank_r`, `boost_surge` (entry kick), `boost_brake` (hover-catch flare) | Full storm-god lance silhouette, left fist back, axe cutting edge forward, cape streaming |
 | **Transitions** | `takeoff_launch`, `hover_to_cruise`, `cruise_to_boost`, `land_recover`, `crash_recover` | Clean blend windows (0.12-0.22 s); `land_recover` exits immediately at `horiz_speed > 1.5 m/s` |
-| **Ground & combat** | `idle`, `walk`, `jog`, `sprint`, `drive_a` (cleave), `drive_b` (backhand), `drive_heavy` (overhead), `throw_windup_release`, `recall_catch`, `q_windup`, `q_blast`, `e_jump`, `e_slam` | Edge-first axe arc on all 3 LMB hits; zero head/cape clipping verified on front/right/top sheets |
+| **Ground & combat** | `idle`, `walk`, `jog`, `sprint`, `drive_a` (cleave), `drive_b` (backhand), `drive_heavy` (overhead), `throw_windup_release`, `recall_tug`, `recall_catch`, `q_windup`, `q_blast`, `e_jump`, `e_slam` | Edge-first axe arc on all 3 LMB hits; `recall_tug` = arm out, torso braced, foot slide toward embedded axe (hold = stronger pull); zero head/cape clipping verified on front/right/top sheets |
 
 - Additive velocity/accel/bank/aim layers; no T-pose/head/cape clipping; vision-gated reel/frame sheets inspected before acceptance.
 
@@ -113,7 +113,13 @@ Verdict was **needs revision**: right creative target, but the first draft had 7
   - Embed in bosses, walls, floor and structures; stays embedded until **LMB or RMB** recall. Failsafe auto-return only at `age > 20.0 s` or distance `> 80.0 m`.
   - LMB while away fires `storm_fist()` (tuned via `grit.json`, not `game_config`) **and** triggers `recall_hammer(false)`; RMB recalls (hold = haul). Keep hold-RMB haul.
   - Co-op: reliable `_rpc_embed` / `_rpc_catch`; embedded state in `TempestCombat.sync_peer()` (`late_sync`; no save needed or clean save handling). Only thrower copy deals damage as today.
-  - **Josef Q1 (answered):** Tempest cannot fly without his axe. Remove the takeoff auto-recall (`tempest_hero.gd:78`); while the axe is embedded/away, double-tap Space performs a **normal jump only** (no flight state, no recall) — axe stays embedded until LMB/RMB. With axe in hand, double-tap flight is unchanged.
+  - **Josef Q1 (answered):** Tempest cannot fly without his axe. Remove the takeoff auto-recall (`tempest_hero.gd:78`); while the axe is embedded/away, **the first Space press is a normal jump and the second tap does nothing special** (no flight state, no air-jump, no recall; mid-air taps do nothing) — axe stays embedded until LMB/RMB. With axe in hand, double-tap flight is unchanged.
+- **Jammed embed & recall weight (player-felt):**
+  - On impact compute `jam = clamp((impact_speed - embed_jam_min_speed) / (embed_jam_max_speed - embed_jam_min_speed), 0, 1) × surface_mult` (boss 1.0, stone/structure 1.1–1.2, wood/soft 0.8, floor 1.0). Store it with the embedded axe (synced).
+  - Wrench time = `embed_tug_base_s (0.18) + jam × embed_tug_max_s (1.35)` (~0.18–1.53 s) before the axe pops free and returns. Holding RMB braces and speeds extraction (~`embed_hold_speedup` 1.6×) and makes the return the existing haul that cuts through enemies. In Odinforce, wrench time × `embed_odinforce_tug_mult` (0.25).
+  - Feel: `recall_tug` pose (extended arm, torso braced/leaning away, small foot slide toward the embedded point), axe visibly shudders/rocks in the surface, dust/rocks/sparks at the embed point, tension lightning arc hand→axe, metal-creak/grind loop → meaty rip/pop + thunderclap on catch, camera pulls toward the axe during the strain then kicks on pop, `embed_pop_impulse` burst/stagger around the axe point.
+  - Mechanical weight: deep jam = longer grounded with only `storm_fist`; a max-speed throw into a boss/wall is a real commitment, a slow/skim throw embeds shallow and recovers fast. Axe embedded in a boss returns automatically when the boss dies/despawns; 20 s / 80 m failsafe stays.
+  - Tunables: `tempest_embed_jam_min_speed`, `tempest_embed_jam_max_speed`, `tempest_embed_surface_*` (boss/stone/wood/floor), `tempest_embed_tug_base_s` 0.18, `tempest_embed_tug_max_s` 1.35, `tempest_embed_hold_speedup` 1.6, `tempest_embed_odinforce_tug_mult` 0.25, `tempest_embed_pop_impulse`.
 - **Balance:** keep single-target/boss throw weight; validate `survival_sim`/pacing and sandbox benchmarks before/after.
 
 ---
@@ -163,7 +169,7 @@ Verdict was **needs revision**: right creative target, but the first draft had 7
 
 ## 8. Audio, warmup & performance
 
-- **Audio (`storm_audio.gd`, `grit.json` `tempest_audio_*`):** add cue wrappers for `embed`, `rip_out`, `storm_lance`, `stormfall` — reuse/layer existing `tempest_*` roles with pitch/db offsets unless new WAVs are synthesized; update `assets/tools/asset-pipeline/sfx/build_tempest_sfx.mjs` if new files; verify Windows SFX regen path and preserve `docs/CREDITS.md` (CC-BY-3.0 thunder attribution). **Josef has picked the audio candidates** — check `build/review/tempest/audio/candidates.md` / ask Josef which picks are wired before finalising cue wiring; do not silently default to `A` if picks differ. Odinforce Q/E amp can add a heavier/golden thunder layer.
+- **Audio (`storm_audio.gd`, `grit.json` `tempest_audio_*`):** add cue wrappers for `embed`, `creak_loop` (wrenching strain), `rip_out`, `storm_lance`, `stormfall` — reuse/layer existing `tempest_*` roles with pitch/db offsets unless new WAVs are synthesized; update `assets/tools/asset-pipeline/sfx/build_tempest_sfx.mjs` if new files; verify Windows SFX regen path and preserve `docs/CREDITS.md` (CC-BY-3.0 thunder attribution). **Josef has picked the audio candidates** — check `build/review/tempest/audio/candidates.md` / ask Josef which picks are wired before finalising cue wiring; do not silently default to `A` if picks differ. Odinforce Q/E amp can add a heavier/golden thunder layer.
 - **Warmup & hitch (`warmup.gd`, `StormFx.warm()`):** pre-warm Q beam/scorch, E ground waves, embed sparks, and `TempestPoses` clips so `VIP=1 gdq hitch.tscn` (general) and `-- --tempest` stay well under `80 ms`.
 
 ---
@@ -215,8 +221,8 @@ Apply guardrails so Tempest is top-tier fun without being the only pick or melti
 - Gate: `parse_check` + `tempest_reel` (`lmb_1/2/3` front/right/top + tiers 0/1/2 grit on/off) inspected by eye.
 
 **Stage 4 — Straight throw, piercing, indefinite embed & co-op recall**
-- Refactor `storm_hammer.gd` + `tempest_combat.gd` (§3): remove `LIFE_S=8`, layer-8 truncation, sideways `_steer`, MK2 `pins` gate; add straight soft-assist, end-over-end spin, light-mob pierce falloff, boss bone embed, LMB/RMB recall, reliable `_rpc_embed`/`_rpc_catch`, `sync_peer`; remove takeoff auto-recall.
-- Gate: `parse_check` + `smoke_test --part=fight` + `server_test.mjs` (`odin` suite) + `tempest_reel` (`rmb_out/hit/embed/recall`).
+- Refactor `storm_hammer.gd` + `tempest_combat.gd` (§3): remove `LIFE_S=8`, layer-8 truncation, sideways `_steer`, MK2 `pins` gate; add straight soft-assist, end-over-end spin, light-mob pierce falloff, boss bone embed, **jam-by-velocity/surface wrench time + `recall_tug` pose/VFX/audio + hold speedup + Odinforce instant rip**, LMB/RMB recall, reliable `_rpc_embed`/`_rpc_catch`, `sync_peer`; no takeoff auto-recall (double-tap while axe away = normal jump only, second tap does nothing).
+- Gate: `parse_check` + `smoke_test --part=fight` + `server_test.mjs` (`odin` suite) + `tempest_reel` (`rmb_out/hit/embed/tug/recall`).
 
 **Stage 5 — Global ragdoll grounding & fall/wall kill credit**
 - Implement flag-gated grounded-release + overflow-kill + fall-damage/kill-credit in `enemy_base.gd` and `ragdoll_pool.gd`; audit all 6 heroes.
