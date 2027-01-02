@@ -36,6 +36,9 @@ var _free: float = 1.0
 var _rise: float = 13.5
 var _ahead: Vector3 = Vector3.ZERO
 var _splat_left: float = 0.0
+var _knock_left: float = 0.0
+var _knock_total: float = 0.8
+var _knock_power: float = 0.0
 var _fov: float = 75.0
 var _fov_goal: float = 75.0
 var _fov_kick: float = 0.0
@@ -104,6 +107,18 @@ func splat(seconds: float) -> void:
 	add_shake(0.5)
 
 
+## Knocked out for a beat: head rolls, the world tilts and slowly settles. Scale by impact; reduced motion keeps it tiny.
+func knocked(strength: float = 1.0, seconds: float = 0.8) -> void:
+	_knock_power = clampf(strength, 0.25, 1.25)
+	_knock_total = maxf(0.25, seconds)
+	_knock_left = _knock_total
+	add_shake(0.38 * _knock_power)
+
+
+func get_knocked() -> float:
+	return clampf(_knock_left / maxf(0.05, _knock_total), 0.0, 1.0) * _knock_power
+
+
 ## Local-only FOV punch (e.g. Unibeam surge / Thruster Dash); never touches Engine.time_scale.
 func set_fov_kick(extra_fov: float) -> void:
 	_fov_kick = clampf(extra_fov, -12.0, 16.0)
@@ -162,6 +177,7 @@ func follow(state: int, bank: float, delta: float, hero_velocity: Vector3 = Vect
 		boost_fov = base_fov + fov_extra
 	_fov_goal = lerpf(base_fov, boost_fov, speed_t) + _fov_kick
 	_splat_left = maxf(0.0, _splat_left - delta)
+	_knock_left = maxf(0.0, _knock_left - delta)
 	if _splat_left > 0.0:
 		_length = lerpf(_length, target_len + 2.2, ease_in * 1.6)
 		_fov_goal = base_fov - 16.0
@@ -232,4 +248,8 @@ func _process(delta: float) -> void:
 	_camera.fov = _fov
 	var shake: float = _trauma * _trauma
 	var t: float = Time.get_ticks_msec() * 0.001
-	_camera.rotation = Vector3(sin(t * 43.0) * 0.025 * shake + sin(t * 1.9) * 0.01 * wobble, sin(t * 37.0 + 1.7) * 0.025 * shake + sin(t * 1.3 + 1.0) * 0.012 * wobble, _roll + sin(t * 49.0 + 0.6) * 0.032 * shake)
+	var knock: float = get_knocked() * (0.25 if HudPrefs.reduce_motion() else 1.0)
+	var knock_roll: float = -0.28 * knock + sin(t * 1.7) * 0.05 * knock
+	var knock_nod: float = sin(t * 2.3 + 0.6) * 0.06 * knock + 0.04 * knock
+	_camera.position.y -= 0.10 * knock
+	_camera.rotation = Vector3(sin(t * 43.0) * 0.025 * shake + sin(t * 1.9) * 0.01 * wobble + knock_nod, sin(t * 37.0 + 1.7) * 0.025 * shake + sin(t * 1.3 + 1.0) * 0.012 * wobble, _roll + sin(t * 49.0 + 0.6) * 0.032 * shake + knock_roll)

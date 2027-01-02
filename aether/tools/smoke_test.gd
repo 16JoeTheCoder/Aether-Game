@@ -599,9 +599,9 @@ func _check_kits_and_bus() -> void:
 		_want(importer.get_script_constant_map().values().has(tier), tier + " is gone")
 	var kit: HeroKitResource = HeroKitResource.load_kit("res://data/heroes/iron_man_kit.tres")
 	_want(kit.hero_id == &"IRON_MAN" and kit.socket_map.size() == 9 and kit.mark_submeshes.size() == 3 and kit.ability_tags.size() >= 5, "frozen kit changed")
-	_same(kit.ground_speed, 8.5, "ground speed")
-	_same(kit.hover_speed, 16.0, "hover speed")
-	_same(kit.boost_speed, 62.0, "boost speed")
+	_same(kit.ground_speed, 7.5, "ground speed")
+	_same(kit.hover_speed, 13.0, "hover speed")
+	_same(kit.boost_speed, 58.0, "boost speed")
 	_same(kit.max_roll_bank_deg, 40.0, "bank")
 	_want(PhysicsImpactBus.make_payload(1, 10.0, "t").to_dict().size() == 8, "payload does not have 8 keys")
 	PhysicsImpactBus.set_active_mutators([GameTypes.MutatorId.PINBALL_CHAOS] as Array[int])
@@ -1713,7 +1713,7 @@ func _check_petrel_kit() -> void:
 	await _aim(hero, Fx.center(foe))
 	var before: float = foe.get_hp()
 	Input.action_press("fire_repulsor")
-	_want(await _until(func() -> bool: return foe.get_hp() < before - 45.0, 1.5), "LMB held did not land three pulses")
+	_want(await _until(func() -> bool: return foe.get_hp() < before - 45.0, 2.5), "LMB held did not land two pulses")
 	Input.action_release("fire_repulsor")
 	_want(combat.energy < 100.0, "the pulses were free")
 	# RMB: a salvo out of the shoulders, then a reload.
@@ -1771,6 +1771,7 @@ func _check_petrel_kit() -> void:
 	var beam_target: EnemyBase = _dummy(DECK + Vector3(0, 0, -18), 1600.0)
 	await _aim(hero, Fx.center(beam_target))
 	var assembled: int = _count("assemble")
+	(combat as PetrelCombat).set_beam_charge(1.0)
 	_want(combat.is_ultimate_ready(), "ultimate not ready at full energy")
 	var target_hp_before: float = beam_target.get_hp()
 	await _tap("ultimate_x")
@@ -1784,6 +1785,7 @@ func _check_petrel_kit() -> void:
 	_want(not combat.is_channelling(), "second X tap did not stop the beam")
 	combat.set("_ult_cd", 0.0)
 	combat.energy = 100.0
+	(combat as PetrelCombat).set_beam_charge(1.0)
 	await get_tree().physics_frame
 	await get_tree().physics_frame
 	_want(combat.is_ultimate_ready(), "ultimate did not become ready again")

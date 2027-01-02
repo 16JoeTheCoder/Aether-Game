@@ -60,7 +60,12 @@ var _sweep_ball: SphereShape3D
 
 var _beam_left: float = 0.0
 var _charge_left: float = 0.0
-var _charge_s: float = 0.65
+var _charge_s: float = 1.0
+var _beam_charge: float = 0.0
+var _beam_charge_pending: float = 0.0
+var _beam_charge_told: float = 0.0
+var _hit_step: int = 0
+var _hit_ms: int = 0
 var _beam_tick: float = 0.0
 var _beam_struck: bool = false
 ## The strongest foe near the crosshair; the beam holds on to it.
@@ -82,6 +87,7 @@ func setup(hero: PetrelHero) -> void:
 	_sweep.shape = _sweep_ball
 	_sweep.collision_mask = 8
 	_sweep.exclude = [hero.get_rid()]
+	GameEvents.hero_damage_dealt.connect(_on_damage_dealt)
 
 
 func _num(key: String, fallback: float) -> float:
@@ -94,6 +100,10 @@ func _rig() -> PetrelAnimator:
 
 func _sound(cue: String, at: Vector3, db: float = 0.0, pitch: float = 1.0) -> void:
 	AudioMixer.play_at_tuned("petrel_" + cue, at, db, pitch, 0.0, 18.0)
+
+
+func play_ringing(strength: float) -> void:
+	_sound("ringing", _hero.global_position, -9.0 + 5.0 * clampf(strength, 0.0, 1.0), 1.0)
 
 
 # --- Energy --------------------------------------------------------------------------------------
@@ -236,7 +246,9 @@ func wait_share(key: String) -> float:
 		"e":
 			return get_cooldown("e") / maxf(0.1, _num("ram_cooldown_s", 1.5))
 		"x":
-			return _ult_cd / maxf(0.1, _num("unibeam_cooldown_s", 10.0))
+			if _supercharged or _beam_charge >= 0.999:
+				return 0.0
+			return 1.0 - clampf(_beam_charge, 0.0, 1.0)
 	return 0.0
 
 
@@ -267,7 +279,7 @@ func cost_of(key: String) -> float:
 		"e":
 			return _num("ram_min_energy", 12.0)
 		"x":
-			return 0.0 if _supercharged else _beam_cost()
+			return 0.0
 	return 0.0
 
 
@@ -320,14 +332,28 @@ func _pulse_ray(from: Vector3, sight: Vector3, reach: float, main: bool) -> void
 	if target == null or not target.has_method("apply_damage"):
 		return
 	var way: Vector3 = (end - from).normalized()
-	var damage: float = _num("pulse_damage", 17.0) * _bonus("weapon_mult", 1.0)
-	var payload: GameTypes.DamagePayload = PhysicsImpactBus.make_payload(_hero.get_peer_id(), damage, "repulsor", way * _num("pulse_knockback", 9.0), end, hit.get("normal", Vector3.UP), false, target.has_method("get_hp") and float(target.call("get_hp")) <= damage)
+	var damage: float = _num("pulse_damage", 32.0) * _bonus("weapon_mult", 1.0)
+	var payload: GameTypes.DamagePayload = PhysicsImpactBus.make_payload(_hero.get_peer_id(), damage, "repulsor", way * _num("pulse_knockback", 14.0), end, hit.get("normal", Vector3.UP), false, target.has_method("get_hp") and float(target.call("get_hp")) <= damage)
 	if target.has_method("on_repulsor_hit") and bool(target.call("on_repulsor_hit", payload.to_dict())):
 		return
 	PhysicsImpactBus.apply_impact(target, payload)
+	var is_foe: bool = target.is_in_group("enemies") or target.is_in_group("boss") or "boss" in target
+	if _hero.is_local() and is_foe:
+		_hit_confirm(is_foe)
 	if main and DisplayServer.get_name() != "headless" and target.is_in_group("enemies"):
 		# Two frames in which only the one who was hit stands still.
-		HitFeel.freeze(target, 0.033)
+		HitFeel.freeze(target, 0.04)
+
+
+func _hit_confirm(is_boss: bool) -> void:
+	var now: int = Time.get_ticks_msec()
+	if now - _hit_ms > 1200:
+		_hit_step = 0
+	else:
+		_hit_step = mini(_hit_step + 1, 2)
+	_hit_ms = now
+	GameEvents.hero_hit_confirmed.emit(_hero.get_peer_id(), 1 if is_boss else 0)
+	_sound("hit", _hero.global_position, -5.0, 1.0 + 0.06 * float(_hit_step))
 
 
 @rpc("any_peer", "call_local", "unreliable")
@@ -448,6 +474,20 @@ func _rpc_salvo(targets: Array[NodePath], mark: Vector3, aim: Vector3) -> void:
 
 ## Runs on every machine: each flies its own missiles, only the shooter's do harm.
 func _physics_process(delta: float) -> void:
+	if _hero != null and NetProtocol.is_server_authority() and _hero.is_armored() and _beam_charge < 1.0:
+		var passive_s: float = maxf(60.0, _num("unibeam_charge_passive_s", 450.0))
+		var min_s: float = maxf(60.0, _num("unibeam_charge_min_s", 180.0))
+		var passive_gain: float = delta / passive_s
+		var cap_gain: float = delta / min_s
+		var want_gain: float = passive_gain + _beam_charge_pending
+		var gain: float = minf(want_gain, cap_gain)
+		_beam_charge_pending = maxf(0.0, _beam_charge_pending - maxf(0.0, gain - passive_gain))
+		var prev: float = _beam_charge
+		_beam_charge = minf(1.0, _beam_charge + gain)
+		_beam_charge_told -= delta
+		if (_beam_charge >= 1.0 and prev < 1.0) or _beam_charge_told <= 0.0:
+			_beam_charge_told = 0.5
+			_rpc_beam_charge.rpc(_beam_charge)
 	if _volley.is_empty() or _hero == null:
 		return
 	for shell: Round in _volley:
@@ -462,8 +502,11 @@ func _launch(shell: Round) -> void:
 	var aim: Vector3 = _hero.get_aim_direction() if _hero.is_local() else Vector3(sin(_hero.get_facing()), 0.0, cos(_hero.get_facing()))
 	var carried: float = maxf(0.0, _hero.velocity.dot(aim))
 	var side: Vector3 = aim.cross(Vector3.UP).normalized() * (-1.0 if shell.left else 1.0)
-	# Out of the hatch; the faster he flies, the flatter, or they would hang behind him.
-	var toss: Vector3 = port.basis.y * PetrelMissile.MUZZLE_SPEED * (1.0 - 0.5 * smoothstep(15.0, 60.0, carried)) + side * (2.5 + 0.9 * shell.number) + Vector3.UP * 2.0 + aim * 7.0
+	# Out of the hatch, peeling wide like a Sidewinder: each one branches further outward before it lights and turns in.
+	var fan_side: float = _num("missile_fan_side_mps", 8.0)
+	var fan_up: float = _num("missile_fan_up_mps", 4.0)
+	var branch: float = fan_side * (1.0 + 0.22 * float(shell.number))
+	var toss: Vector3 = port.basis.y * PetrelMissile.MUZZLE_SPEED * (1.0 - 0.5 * smoothstep(15.0, 60.0, carried)) + side * branch + Vector3.UP * (fan_up * (0.8 + 0.12 * float(shell.number))) + aim * 6.0
 	var missile: PetrelMissile = PetrelMissile.new()
 	missile.aim(get_node_or_null(shell.target) as Node3D if not shell.target.is_empty() else null, shell.mark, toss + _hero.velocity, _num("missile_damage", 42.0) * _bonus("weapon_mult", 1.0), _hero.get_peer_id(), carried, _hero.is_local(), fx)
 	_hero.get_parent().add_child(missile)
@@ -930,25 +973,39 @@ func cancel_channel() -> void:
 
 
 func _beam_cost() -> float:
-	return _num("unibeam_omega_cost", 45.0) if _hero.get_origin_tier() == GameTypes.OriginTier.OMEGA_SUIT else _num("unibeam_base_cost", 85.0)
+	return 0.0
+
+
+func get_beam_charge() -> float:
+	return clampf(_beam_charge, 0.0, 1.0)
+
+
+func set_beam_charge(value: float) -> void:
+	_beam_charge = clampf(value, 0.0, 1.0)
+	if NetProtocol.is_server_authority():
+		_rpc_beam_charge.rpc(_beam_charge)
 
 
 func is_ultimate_ready() -> bool:
-	return not is_channelling() and _ult_cd <= 0.0 and (_supercharged or can_afford(_beam_cost()))
+	return not is_channelling() and _ult_cd <= 0.0 and (_beam_charge >= 0.999 or _supercharged)
 
 
 func start_beam() -> void:
-	if is_busy() or _ult_cd > 0.0 or _slamming:
-		return
-	if not _supercharged and not _spend(_beam_cost()):
+	if is_busy() or _ult_cd > 0.0 or _slamming or not is_ultimate_ready():
 		return
 	if _ram == Ram.RUN:
 		_fold()
 	_supercharged = false
-	_ult_cd = _num("unibeam_cooldown_s", 10.0)
-	_charge_s = maxf(0.05, _num("unibeam_charge_s", 0.65))
+	_ult_cd = _num("unibeam_cooldown_s", 0.0)
+	_beam_charge = 0.0
+	_beam_charge_pending = 0.0
+	if NetProtocol.is_server_authority():
+		_rpc_beam_charge.rpc(0.0)
+	else:
+		_rpc_consume_beam_charge.rpc_id(1)
+	_charge_s = maxf(0.05, _num("unibeam_charge_s", 1.0))
 	_charge_left = _charge_s
-	_beam_left = maxf(0.5, _num("unibeam_duration_s", 3.4))
+	_beam_left = maxf(0.5, _num("unibeam_duration_s", 4.0))
 	_beam_tick = 0.0
 	_beam_struck = false
 	_beam_foe = null
@@ -1045,15 +1102,15 @@ func _update_beam(delta: float) -> void:
 		_charge_left -= delta
 		var t: float = 1.0 - clampf(_charge_left / _charge_s, 0.0, 1.0)
 		if _hero.is_local():
-			_hero.get_camera_rig().set_fov_kick(-5.0 * t)
-			_hero.get_camera_rig().add_shake(0.05 + 0.06 * t)
+			_hero.get_camera_rig().set_fov_kick(-5.5 * t)
+			_hero.get_camera_rig().add_shake(0.08 + 0.12 * t)
 		if _charge_left <= 0.0:
 			_charge_left = 0.0
 			Fx.spike(get_tree(), "unibeam")
 			_rpc_unibeam.rpc(2, _hero.is_on_floor())
 			if _hero.is_local():
-				_hero.get_camera_rig().kick(-_hero.get_aim_direction(), 1.0)
-				_hero.get_camera_rig().add_shake(0.5)
+				_hero.get_camera_rig().kick(-_hero.get_aim_direction(), 1.2)
+				_hero.get_camera_rig().add_shake(0.65)
 		return
 	_beam_left -= delta
 	var reach: float = _num("unibeam_range_m", 165.0)
@@ -1064,7 +1121,7 @@ func _update_beam(delta: float) -> void:
 		# It pushes back.
 		_hero.velocity -= aim * 7.0 * delta
 	if _hero.is_local():
-		_hero.get_camera_rig().set_fov_kick(_num("unibeam_fov_kick", 7.5))
+		_hero.get_camera_rig().set_fov_kick(_num("unibeam_fov_kick", 10.0))
 		_hero.get_camera_rig().add_shake(0.10)
 	var director: Node = get_tree().get_first_node_in_group("run_director")
 	if director != null:
@@ -1074,7 +1131,7 @@ func _update_beam(delta: float) -> void:
 		return
 	_beam_tick -= BEAM_TICK_S
 	var origin: Vector3 = _chest()
-	var damage: float = _num("unibeam_dps", 380.0) * BEAM_TICK_S * _bonus("weapon_mult", 1.0) * (1.25 if _assemble_left > 0.0 else 1.0)
+	var damage: float = _num("unibeam_dps", 650.0) * BEAM_TICK_S * _bonus("weapon_mult", 1.0) * (1.25 if _assemble_left > 0.0 else 1.0)
 	VfxManager.spark(_beam_end, -aim, Color(0.7, 0.9, 1.0), 8)
 	var direct: Node = hit.get("collider") as Node
 	if direct != null and direct.has_method("apply_damage"):
@@ -1099,7 +1156,7 @@ func _beam_line(from: Vector3, to: Vector3, damage: float, skip: Node, reach: fl
 
 func _beam_hit(target: Node, damage: float, at: Vector3) -> void:
 	_shred(target, _num("unibeam_armor_shred", 0.28), _num("unibeam_shred_duration_s", 8.0))
-	PhysicsImpactBus.impact(target, _hero.get_peer_id(), damage, "keel_beam", _hero.get_aim_direction() * _num("unibeam_knockback", 18.0), at)
+	PhysicsImpactBus.impact(target, _hero.get_peer_id(), damage, "keel_beam", _hero.get_aim_direction() * _num("unibeam_knockback", 26.0), at)
 	if _hero.is_local() and not _beam_struck:
 		_beam_struck = true
 		HitFeel.freeze(target, 0.05)
@@ -1116,7 +1173,7 @@ func _shred(target: Node, share: float, seconds: float) -> void:
 
 
 func _beam_width() -> float:
-	return _num("unibeam_width_mult", 2.0) * (_cfg("assemble_beam_width_mult", 1.5) if _assemble_left > 0.0 else 1.0)
+	return _num("unibeam_width_mult", 2.6) * (_cfg("assemble_beam_width_mult", 1.5) if _assemble_left > 0.0 else 1.0)
 
 
 ## Stage 1 the chest opens, 2 the beam breaks out, 0 it dies away.
@@ -1129,11 +1186,12 @@ func _rpc_unibeam(stage: int, grounded: bool) -> void:
 	var at: Vector3 = _chest()
 	match stage:
 		1:
-			_pose_beam("petrel_unibeam_charge", 0.65, grounded)
-			_sound("unibeam_charge", at, 0.0, 0.65 / maxf(0.2, _num("unibeam_charge_s", 0.65)))
+			var wind_s: float = maxf(0.2, _num("unibeam_charge_s", 1.0))
+			_pose_beam("petrel_unibeam_charge", wind_s, grounded)
+			_sound("unibeam_charge", at, 1.0, 0.65 / wind_s)
 		2:
-			_pose_beam("petrel_unibeam", _num("unibeam_duration_s", 3.4) + 0.2, grounded)
-			_sound("unibeam_fire", at, 4.0)
+			_pose_beam("petrel_unibeam", _num("unibeam_duration_s", 4.0) + 0.2, grounded)
+			_sound("unibeam_fire", at, 6.0)
 			_rig().flare(1.0)
 			var floor_y: float = _hero.ground_point(_hero.global_position).y
 			if at.y - floor_y < 4.5:
@@ -1161,7 +1219,7 @@ func _process(_delta: float) -> void:
 	if _hero == null or NetManager.is_dedicated() or _beam_stage == 0:
 		return
 	var age: float = (Time.get_ticks_msec() - _beam_stage_ms) / 1000.0
-	if not _hero.is_local() and age > (1.5 if _beam_stage == 1 else _num("unibeam_duration_s", 3.4) + 0.6):
+	if not _hero.is_local() and age > (1.5 if _beam_stage == 1 else _num("unibeam_duration_s", 4.0) + 0.6):
 		# The word that it ended got lost on the way.
 		_beam_stage = 0
 		fx.beam_off()
@@ -1171,10 +1229,34 @@ func _process(_delta: float) -> void:
 	if _hero.is_local() and _beam_end == Vector3.INF:
 		end = from + _hero.get_aim_direction() * 10.0
 	var way: Vector3 = (end - from).normalized()
-	var open: float = clampf(age / maxf(0.05, _num("unibeam_charge_s", 0.65)), 0.0, 1.0) if _beam_stage == 1 else 1.0
+	var open: float = clampf(age / maxf(0.05, _num("unibeam_charge_s", 1.0)), 0.0, 1.0) if _beam_stage == 1 else 1.0
 	fx.aperture(from, way, open, _hero.ground_point(_hero.global_position).y)
 	if _beam_stage == 2 and _beam_end != Vector3.INF:
 		fx.beam(from + way * 0.12, end, _beam_width() * 0.36 * (1.0 + 0.8 * exp(-age * 9.0)))
+
+
+@rpc("any_peer", "call_local", "reliable")
+func _rpc_beam_charge(charge: float) -> void:
+	if multiplayer.get_remote_sender_id() in [0, 1]:
+		_beam_charge = clampf(charge, 0.0, 1.0)
+
+
+@rpc("any_peer", "call_local", "reliable")
+func _rpc_consume_beam_charge() -> void:
+	if NetProtocol.is_server_authority():
+		_beam_charge = 0.0
+		_beam_charge_pending = 0.0
+		_rpc_beam_charge.rpc(0.0)
+
+
+## Host-only damage accounting: builds Unibeam charge from damage dealt.
+func _on_damage_dealt(peer: int, amount: float, tag: String) -> void:
+	if peer != _hero.get_peer_id() or not NetProtocol.is_server_authority():
+		return
+	if tag == "keel_beam" or _beam_charge >= 1.0:
+		return
+	var full_dmg: float = maxf(1000.0, _num("unibeam_charge_damage_full", 90000.0))
+	_beam_charge_pending = minf(1.0, _beam_charge_pending + maxf(0.0, amount) / full_dmg)
 
 
 ## The augment that used to pull foes in now loads two more missiles.

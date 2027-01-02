@@ -25,9 +25,9 @@ mark_submeshes = {
 "MK2_AERIAL": "MkII_ShoulderPods",
 "OMEGA_SUIT": "Omega_WingFlaps_ChestAperture"
 }
-ground_speed = 8.5
-hover_speed = 16.0
-boost_speed = 62.0
+ground_speed = 7.5
+hover_speed = 13.0
+boost_speed = 58.0
 max_roll_bank_deg = 40.0
 ability_tags = Array[StringName]([&"repulsor", &"micro_missiles", &"keel_beam", &"superhero_slam", &"tractor_grab", &"guided_fall", &"assemble"])
 primary_color = Color(0.1, 0.24, 0.4, 1)
@@ -38,7 +38,7 @@ model_path = "res://assets/models/petrel_lod0.glb"
 augment_pool = Array[int]([0, 1, 2, 3, 4, 5])
 controls_hint = "SPACE x2 fly / glide down   SHIFT boost   CTRL smash   F finisher   Q Nova   E Unibooster   X Unibeam"
 weapon_names = Array[String](["Repulsors", "Salvo", "Unibeam"])
-weapon_modes = Array[String](["LMB palm pulses", "RMB tap four, hold to lock six", "X chest beam"])
+weapon_modes = Array[String](["LMB palm pulses", "RMB tap four, hold to lock six", "X charged chest beam"])
 stance_names = Array[String](["THRUST", "WEAPON", "SHIELD"])
 ability_names = Array[String](["Repulsor Nova", "Unibooster", "", "Execution", "Unibeam"])
 tactical_visor = true

@@ -346,6 +346,8 @@
     "petrel_unibeam_charge": "res://assets/packs/audio/petrel_unibeam_charge.wav",
     "petrel_unibeam_fire": "res://assets/packs/audio/petrel_unibeam_fire.wav",
     "petrel_unibeam_end": "res://assets/packs/audio/petrel_unibeam_end.wav",
+    "petrel_hit": "res://assets/packs/audio/petrel_hit.wav",
+    "petrel_ringing": "res://assets/packs/audio/petrel_ringing.wav",
     "skein_line_fire": ["res://assets/packs/audio/skein_line_fire_01.wav", "res://assets/packs/audio/skein_line_fire_02.wav", "res://assets/packs/audio/skein_line_fire_03.wav"],
     "skein_line_hit": ["res://assets/packs/audio/skein_line_hit_01.wav", "res://assets/packs/audio/skein_line_hit_02.wav"],
     "skein_line_taut": ["res://assets/packs/audio/skein_line_taut_01.wav", "res://assets/packs/audio/skein_line_taut_02.wav"],

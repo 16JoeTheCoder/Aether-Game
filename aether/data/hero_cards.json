@@ -19,13 +19,13 @@
         {
           "key": "LMB",
           "name": "Repulsor Pulses",
-          "desc": "Crisp pulses from alternating palms; hold to keep firing",
+          "desc": "Hard-hitting pulses from alternating palms; hold to keep firing",
           "icon": "petrel_repulsor"
         },
         {
           "key": "RMB",
           "name": "Shoulder Salvo",
-          "desc": "Tap for four homing missiles, hold to lock up to six",
+          "desc": "Branching Sidewinder salvo: tap for four, hold to lock up to six",
           "icon": "petrel_missiles"
         },
         {
@@ -43,7 +43,7 @@
         {
           "key": "X",
           "name": "Unibeam",
-          "desc": "Chest beam that holds on to the strongest foe and shreds armor",
+          "desc": "Ultimate chest beam charged by damage and time; holds the strongest foe and shreds armor",
           "icon": "petrel_keel_beam"
         }
       ]

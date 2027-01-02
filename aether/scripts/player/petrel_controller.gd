@@ -15,7 +15,7 @@ const BRAKE_COOLDOWN_S: float = 1.2
 const LOBBY_HEAL_DELAY_MS: int = 2000
 const AIR_STATES: Array[int] = [GameTypes.MovementState.HOVER, GameTypes.MovementState.FLIGHT_CRUISE, GameTypes.MovementState.FLIGHT_BOOST]
 ## Mark I flies, but slowly and hot. Later Marks open the throttle.
-const TIER_SPEED: Array[float] = [0.72, 1.0, 1.15]
+const TIER_SPEED: Array[float] = [0.85, 1.0, 1.10]
 
 var _peer_id: int = 1
 var _kit: HeroKitResource
@@ -64,6 +64,9 @@ var _guided: bool = false
 ## Seconds left of the roll out of such a fall: the speed along the ground is kept.
 var _roll_left: float = 0.0
 var _ragdoll_s: float = 0.0
+var _fall_peak_down: float = 0.0
+var _was_on_floor_prev: bool = true
+var _impact_hit_ms: int = 0
 
 ## Aboard a plane the place in the cabin counts, not the one in the world.
 var _ride: DwarfPlane
@@ -464,6 +467,7 @@ func _physics_process(delta: float) -> void:
 		_update_state(delta, can_act)
 		_move(delta, can_act)
 		_look_for_ride()
+	_tick_impact_damage()
 	_track_launch(delta)
 	_update_wear(delta)
 	_tick_flight_dust(delta)
@@ -730,6 +734,51 @@ func _check_crash(before: Vector3) -> void:
 		_roll_left = _rule("roll_s", 0.5) if Vector2(velocity.x, velocity.z).length() > HeroRigAnimator.ROLL_OUT_SPEED else 0.0
 
 
+func _tick_impact_damage() -> void:
+	if get_ride() != null or _sky_drop or _state == GameTypes.MovementState.RAGDOLL or _state == GameTypes.MovementState.DOWNED:
+		_fall_peak_down = 0.0
+		_was_on_floor_prev = is_on_floor()
+		return
+	var on_floor_now: bool = is_on_floor()
+	if not on_floor_now:
+		_fall_peak_down = maxf(_fall_peak_down, -velocity.y)
+	else:
+		if not _was_on_floor_prev and _fall_peak_down > 0.0 and is_petrel():
+			if not _guided and not _combat.is_slamming() and not _combat.is_ramming() and not _combat.is_dashing() and not is_invulnerable():
+				var min_s: float = _rule("fall_damage_min_speed", 24.0)
+				if _fall_peak_down > min_s:
+					var dmg: float = minf(_rule("fall_damage_max", 55.0), (_fall_peak_down - min_s) * _rule("fall_damage_per_mps", 2.2))
+					_apply_impact_damage(dmg, "fall_impact", true)
+					_kick_knock(clampf((_fall_peak_down - min_s) / 28.0 + 0.35, 0.35, 1.0), 0.8)
+		_fall_peak_down = 0.0
+	_was_on_floor_prev = on_floor_now
+
+
+## Routes self-inflicted impact damage through the host-authoritative damage path, scaled by armor/cooked plates.
+func _apply_impact_damage(amount: float, tag: String, own_crash: bool) -> void:
+	if amount <= 0.0 or is_eliminated() or is_in_lobby() or is_invulnerable() or _respawn.is_smoked():
+		return
+	if own_crash and _hp > 1.0:
+		amount = minf(amount, _hp - 1.0)
+	amount = minf(amount, _rule("impact_damage_max", 70.0))
+	if amount <= 0.0:
+		return
+	var now: int = Time.get_ticks_msec()
+	if now - _impact_hit_ms < 180:
+		return
+	_impact_hit_ms = now
+	PhysicsImpactBus.impact(self, 0, amount, tag, Vector3.ZERO, global_position + Vector3.UP, Vector3.UP, true, false)
+
+
+func _kick_knock(strength: float, seconds: float) -> void:
+	if not is_local():
+		return
+	_camera.knocked(strength, seconds)
+	GameEvents.hero_knocked_out.emit(_peer_id, strength, seconds)
+	if _combat is PetrelCombat:
+		(_combat as PetrelCombat).play_ringing(strength)
+
+
 func _crash(before: Vector3, normal: Vector3, hit: float, ground: bool) -> void:
 	var along: Vector3 = before - normal * before.dot(normal)
 	var throw: Vector3 = along * 0.55 + normal * clampf(hit * 0.2, 4.0, 9.0)
@@ -742,6 +791,15 @@ func _crash(before: Vector3, normal: Vector3, hit: float, ground: bool) -> void:
 	_begin_superhero_launch(throw, true)
 	VfxManager.spark(global_position + Vector3.UP, normal, Color(1.0, 0.78, 0.48), 16)
 	VfxManager.dust(global_position, clampf(hit * 0.12, 2.4, 5.0))
+	# Impact damage scales with how hard he met the wall or the ground.
+	var dmg: float = 0.0
+	if ground:
+		var min_s: float = _rule("ragdoll_floor_min_speed", 16.0)
+		dmg = (_rule("fall_damage_per_mps", 2.2) if hit > _rule("fall_damage_min_speed", 24.0) else _rule("ragdoll_floor_damage_per_mps", 2.0)) * maxf(0.0, hit - min_s)
+	else:
+		dmg = maxf(0.0, hit - _rule("wall_damage_min_speed", 16.0)) * _rule("wall_damage_per_mps", 1.8)
+	_apply_impact_damage(minf(dmg, _rule("impact_damage_max", 70.0)), "fall_impact" if ground else "wall_crash", true)
+	_kick_knock(clampf(0.35 + hit / 45.0, 0.35, 1.0), 0.85)
 
 
 ## Tumbling through the air for a while: Space lights the jets again and the fall is his once more.
@@ -819,6 +877,8 @@ func _speed(base: float) -> float:
 		mult *= TIER_SPEED[get_origin_tier()]
 		if not is_petrel():
 			mult *= GameConfig.num("hero_iron_man.others_flight_speed_mult", 0.94)
+		# Tier and suit-mode speed bonuses must not stack into a rocket: cap the total flight multiplier.
+		mult = minf(mult, GameConfig.num("hero_iron_man.flight_speed_mult_cap", 1.15))
 	if is_in_zone("ley_stream"):
 		mult *= GameConfig.num("world.hazards.ley_stream_speed_bonus", 1.65)
 	return base * mult
@@ -896,16 +956,60 @@ func _move(delta: float, can_act: bool) -> void:
 func _fly(stick: Vector2, lift: float, delta: float) -> void:
 	var yaw_basis: Basis = _camera.get_yaw_basis()
 	var aim: Vector3 = get_aim_direction()
+	var flat_aim: Vector3 = Vector3(aim.x, 0.0, aim.z)
+	if flat_aim.length_squared() < 0.0001:
+		flat_aim = -yaw_basis.z
+	flat_aim = flat_aim.normalized()
+	var fwd: float = velocity.dot(flat_aim)
+	var reverse_floor: float = _rule("brake_reverse_floor", 2.0)
+	var brake_decel: float = _rule("brake_decel", 65.0)
 	match _state:
 		GameTypes.MovementState.HOVER:
 			var drift: Vector3 = yaw_basis * Vector3(stick.x, 0, stick.y) + Vector3.UP * lift
-			velocity = velocity.move_toward(drift.limit_length(1.0) * _speed(_kit.hover_speed), 55.0 * delta)
+			var top: float = _speed(_kit.hover_speed)
+			if stick.y > 0.1:
+				# Backing off in a hover is slow and controlled.
+				var rev: float = _speed(_rule("reverse_speed_mps", 10.0))
+				velocity = velocity.move_toward(drift.limit_length(1.0) * rev, brake_decel * 0.8 * delta)
+			else:
+				velocity = velocity.move_toward(drift.limit_length(1.0) * top, 55.0 * delta)
 		GameTypes.MovementState.FLIGHT_CRUISE:
-			var forward: Vector3 = aim * -stick.y + yaw_basis.x * stick.x + Vector3.UP * lift
-			velocity = velocity.move_toward(forward.limit_length(1.0) * _speed(GameConfig.num("hero_iron_man.flight_cruise_speed", 30.0)), 70.0 * delta)
+			var top: float = _speed(GameConfig.num("hero_iron_man.flight_cruise_speed", 27.0))
+			var want_fwd: float = -stick.y
+			if want_fwd < -0.1 and fwd > reverse_floor:
+				# S brakes the forward rush first; it never snaps straight into fast reverse.
+				var lateral: Vector3 = yaw_basis.x * stick.x + Vector3.UP * lift
+				var current_lat: Vector3 = velocity - flat_aim * fwd
+				var lat_target: Vector3 = current_lat.move_toward(lateral * top, 70.0 * delta)
+				var new_fwd: float = move_toward(fwd, 0.0, brake_decel * delta)
+				velocity = flat_aim * new_fwd + lat_target
+			elif want_fwd < -0.1:
+				var rev: float = _speed(_rule("reverse_cruise_speed_mps", 12.0))
+				var rev_target: Vector3 = (-flat_aim * rev) + (yaw_basis.x * stick.x + Vector3.UP * lift) * rev * 0.6
+				velocity = velocity.move_toward(rev_target.limit_length(rev), brake_decel * delta)
+			else:
+				if fwd > reverse_floor and want_fwd <= 0.0 and velocity.length() > 0.5:
+					# Releasing W brakes cleanly at the same rate the animator reads as a brake.
+					var lateral2: Vector3 = yaw_basis.x * stick.x + Vector3.UP * lift
+					var current_lat2: Vector3 = velocity - flat_aim * fwd
+					var lat_target2: Vector3 = current_lat2.move_toward(lateral2 * top, 70.0 * delta)
+					var new_fwd2: float = move_toward(fwd, 0.0, 70.0 * delta)
+					velocity = flat_aim * new_fwd2 + lat_target2
+				else:
+					var forward: Vector3 = flat_aim * want_fwd + yaw_basis.x * stick.x + Vector3.UP * lift
+					velocity = velocity.move_toward(forward.limit_length(1.0) * top, 70.0 * delta)
 		GameTypes.MovementState.FLIGHT_BOOST:
-			var heading: Vector3 = (aim + yaw_basis.x * stick.x * 0.45 + Vector3.UP * lift * 0.4).normalized()
-			velocity = velocity.move_toward(heading * _speed(_kit.boost_speed), 110.0 * delta)
+			var top: float = _speed(_kit.boost_speed)
+			if stick.y > 0.15:
+				# S in a boost is a hard air-brake: no reverse, just stop.
+				var lateral: Vector3 = yaw_basis.x * stick.x * 0.45 + Vector3.UP * lift * 0.4
+				var current_lat: Vector3 = velocity - flat_aim * fwd
+				var lat_target: Vector3 = current_lat.move_toward(lateral * top, 70.0 * delta)
+				var new_fwd: float = move_toward(fwd, 0.0, _rule("boost_brake_decel", 55.0) * delta)
+				velocity = flat_aim * new_fwd + lat_target
+			else:
+				var heading: Vector3 = (aim + yaw_basis.x * stick.x * 0.45 + Vector3.UP * lift * 0.4).normalized()
+				velocity = velocity.move_toward(heading * top, 110.0 * delta)
 
 
 func _walk(wish: Vector3, can_act: bool, delta: float) -> void:
@@ -1325,6 +1429,8 @@ func _check_launch_impact(speed: float) -> void:
 		return
 	if _slapstick.touched(hit_wall, speed):
 		return
+	var impact_speed: float = speed
+	var down_speed: float = absf(velocity.y)
 	if hit_wall:
 		var n: Vector3 = get_wall_normal()
 		velocity = n * 4.5 + Vector3.DOWN * 3.0
@@ -1334,6 +1440,15 @@ func _check_launch_impact(speed: float) -> void:
 	VfxManager.dust(global_position, 3.6)
 	VfxManager.sound("wall_splat", global_position)
 	_camera.add_shake(0.65)
+	# Ragdoll impacts hurt: wall or floor, think of the sky.
+	var own_crash: bool = _launch_culprit <= 0
+	var dmg: float = 0.0
+	if hit_wall:
+		dmg = maxf(0.0, impact_speed - _rule("wall_damage_min_speed", 16.0)) * _rule("wall_damage_per_mps", 1.8)
+	else:
+		dmg = maxf(0.0, maxf(down_speed, impact_speed * 0.6) - _rule("ragdoll_floor_min_speed", 16.0)) * _rule("ragdoll_floor_damage_per_mps", 2.0)
+	_apply_impact_damage(minf(dmg, _rule("impact_damage_max", 70.0)), "wall_crash" if hit_wall else "ragdoll_impact", own_crash)
+	_kick_knock(clampf(0.4 + impact_speed / 50.0, 0.4, 1.15), 0.95)
 	_set_hit_phase(GameTypes.HitPhase.IMPACT, GameConfig.num("hero_hit_rules.impact_hold_s", 0.16))
 
 
@@ -1527,6 +1642,7 @@ func apply_damage(payload: Dictionary) -> void:
 	elif _hp <= 0.0:
 		_hp = 0.0
 		_combat.cancel_slam()
+		_kick_knock(1.0, 1.1)
 		_respawn.on_hp_depleted()
 
 

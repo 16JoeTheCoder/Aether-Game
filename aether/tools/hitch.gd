@@ -200,6 +200,7 @@ func _petrel(director: RunDirector, at: Vector3) -> void:
 		await _event("nova", combat.ability_q, 1.5)
 		combat.set("_ult_cd", 0.0)
 		combat.energy = 100.0
+		combat.set_beam_charge(1.0)
 		await _event("unibeam", combat.start_beam, 5.0)
 		combat.cooldowns["e"] = 0.0
 		combat.energy = 100.0

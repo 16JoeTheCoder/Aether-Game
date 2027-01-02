@@ -14,7 +14,7 @@ const WHITE: Color = Color(0.94, 0.98, 1.0)
 const AMBER: Color = Color(1.0, 0.66, 0.3)
 const BEAM_TURNS: int = 3
 ## His sounds (audio.petrel_*), for the warm-up.
-const CUES: Array[String] = ["pulse", "dry", "hatch", "pop", "nova_charge", "nova_boom", "ram_arm", "ram_go", "ram_boom", "unibeam_charge", "unibeam_fire", "unibeam_end"]
+const CUES: Array[String] = ["pulse", "dry", "hatch", "pop", "nova_charge", "nova_boom", "ram_arm", "ram_go", "ram_boom", "unibeam_charge", "unibeam_fire", "unibeam_end", "hit", "ringing"]
 
 
 ## One mesh of a pool on its way from one place and size to another.
@@ -186,13 +186,12 @@ func pulse_shot(from: Vector3, to: Vector3, struck: bool) -> void:
 	way /= far
 	var turn: Basis = along(way)
 	var long: float = clampf(far * 0.35, 1.2, 6.5)
-	_play("bolt", from + way * minf(long * 0.5, far * 0.5), to - way * long * 0.4, turn, Vector3(0.22, long, 0.22), Vector3(0.13, long, 0.13), maxf(0.045, far / BOLT_SPEED), Color(0.45, 0.82, 1.0))
-	_play("ring", from + way * 0.08, from + way * 0.7, turn, Vector3.ONE * 0.12, Vector3.ONE * 0.95, 0.16)
-	_play("ball", from, from + way * 0.15, turn, Vector3.ONE * 0.5, Vector3.ONE * 0.16, 0.08)
-	flash(from, 3.2, 0.09)
+	# Only the shot itself lives in the world; the palm flash/ring rides the hand sockets in PetrelAnimator.
+	_play("bolt", from + way * minf(long * 0.5, far * 0.5), to - way * long * 0.4, turn, Vector3(0.28, long, 0.28), Vector3(0.16, long, 0.16), maxf(0.045, far / BOLT_SPEED), Color(0.5, 0.86, 1.0))
 	if struck:
-		_play("ball", to, to, turn, Vector3.ONE * 0.95, Vector3.ONE * 0.3, 0.12, Color(0.6, 0.88, 1.0))
-		_play("ring", to, to - way * 0.25, turn, Vector3.ONE * 0.2, Vector3.ONE * 1.5, 0.2)
+		_play("ball", to, to, turn, Vector3.ONE * 1.35, Vector3.ONE * 0.36, 0.13, Color(0.68, 0.92, 1.0))
+		_play("ring", to, to - way * 0.3, turn, Vector3.ONE * 0.24, Vector3.ONE * 2.1, 0.22, Color(0.6, 0.88, 1.0))
+		flash(to, 4.6, 0.12)
 
 
 ## The pop of a missile leaving its tube.
@@ -202,10 +201,14 @@ func pop(at: Vector3, way: Vector3) -> void:
 	_play("ball", at, at + way * 0.2, turn, Vector3.ONE * 0.32, Vector3.ONE * 0.1, 0.1, AMBER)
 
 
-func burst(at: Vector3, size: float) -> void:
-	_play("ball", at, at, Basis.IDENTITY, Vector3.ONE * size * 0.5, Vector3.ONE * size, 0.16, AMBER)
-	_play("shell", at, at, Basis.IDENTITY, Vector3.ONE * size * 0.4, Vector3.ONE * size * 2.0, 0.28, AMBER, 0.8)
-	flash(at, 4.0, 0.14, AMBER)
+func burst(at: Vector3, size: float, scale_by: float = 1.0) -> void:
+	var s: float = size * scale_by
+	_play("ball", at, at, Basis.IDENTITY, Vector3.ONE * s * 0.5, Vector3.ONE * s * 1.1, 0.16, AMBER)
+	_play("shell", at, at, Basis.IDENTITY, Vector3.ONE * s * 0.4, Vector3.ONE * s * 2.3, 0.28, AMBER, 0.85)
+	_play("shell", at, at, Basis.IDENTITY, Vector3.ONE * s * 0.2, Vector3.ONE * s * 1.5, 0.2, WHITE, 0.5)
+	_play("ring", at, at, Basis.IDENTITY, Vector3.ONE * s * 0.3, Vector3.ONE * s * 2.4, 0.24, AMBER, 0.7)
+	_play("ball", at + Vector3.UP * 0.15, at + Vector3.UP * 0.4, Basis.IDENTITY, Vector3.ONE * s * 0.7, Vector3.ONE * s * 0.4, 0.22, BLUE, 0.45)
+	flash(at, 5.5 * scale_by, 0.15, AMBER)
 
 
 # --- Nova ----------------------------------------------------------------------------------------

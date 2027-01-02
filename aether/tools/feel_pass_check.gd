@@ -161,6 +161,7 @@ func _run() -> void:
 		petrel.repair_full()
 		petrel_combat.energy = petrel_combat.energy_cap()
 		await _frames(2)
+		petrel_combat.set_beam_charge(1.0)
 		omega_ready = petrel_combat.is_ultimate_ready()
 		omega_detail = "tier=%d energy=%.1f ready=%s" % [petrel.get_origin_tier(), petrel_combat.energy, str(omega_ready)]
 	_check(omega_ready, "03", "Petrel is_ultimate_ready() at Omega/full energy", omega_detail)
@@ -587,6 +588,7 @@ func _run() -> void:
 	if p4 != null and p4_combat != null:
 		p4_combat.set("_ult_cd", 0.0)
 		p4_combat.energy = 100.0
+		p4_combat.set_beam_charge(1.0)
 		p4_combat.start_beam()
 		await _frames(2)
 		unibeam_ok = unibeam_ok and p4_combat.is_channelling() and is_equal_approx(Engine.time_scale, 1.0)

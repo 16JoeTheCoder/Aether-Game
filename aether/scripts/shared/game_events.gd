@@ -40,6 +40,8 @@ signal hero_battle_damage_state(peer_id: int, is_critical: bool)
 signal hero_ultimate_ready_changed(peer_id: int, ready: bool, ult_name: String)
 ## Host only: what a hero's blow was worth, and who felled whom.
 signal hero_damage_dealt(peer_id: int, amount: float, source_tag: String)
+signal hero_hit_confirmed(peer_id: int, kind: int)
+signal hero_knocked_out(peer_id: int, strength: float, seconds: float)
 signal hero_kill_scored(peer_id: int, source_tag: String)
 ## A short personal surge with a clock (Odinforce). `left` 0 ends it.
 signal hero_empowered_changed(peer_id: int, title: String, left: float, full: float)

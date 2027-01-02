@@ -113,6 +113,7 @@ func _ready_arms() -> void:
 	combat.cooldowns["q"] = 0.0
 	combat.cooldowns["e"] = 0.0
 	combat.energy = combat.energy_cap()
+	combat.set_beam_charge(1.0)
 
 
 func _shot(title: String) -> void:
@@ -149,6 +150,7 @@ func _run() -> void:
 		await _check_nova()
 		await _check_unibooster()
 		await _check_unibeam()
+		await _check_fixes()
 		await _check_visor()
 	print("PETREL PASS SUMMARY passed=%d failed=%d" % [_passed, _failed])
 	get_tree().quit(0 if _failed == 0 else 1)
@@ -565,7 +567,7 @@ func _check_pulses() -> void:
 	Input.action_release("fire_repulsor")
 	var used: float = before - combat.energy
 	var dealt: float = 1000.0 - foe.get_hp()
-	_check(dealt > 70.0 and dealt < 170.0 and used > 24.0 and used < 36.0, "LMB held: five pulses a second", "%.0f damage for %.0f energy" % [dealt, used])
+	_check(dealt > 55.0 and dealt < 200.0 and used > 24.0 and used < 36.0, "LMB held: five pulses a second", "%.0f damage for %.0f energy" % [dealt, used])
 	combat.energy = 2.0
 	var hp: float = foe.get_hp()
 	combat.fire_pulse()
@@ -779,20 +781,21 @@ func _check_unibeam() -> void:
 	await _frames(3)
 	_look(Fx.center(foe))
 	await _frames(2)
+	combat.set_beam_charge(1.0)
 	await _tap("ultimate_x")
 	_check(combat.is_channelling() and is_equal_approx(foe.get_hp(), 5000.0), "X opens the chest first")
 	await _frames(20)
 	await _shot("unibeam_charge")
 	await _until(func() -> bool:
 		_look(Fx.center(foe))
-		return foe.get_hp() < 5000.0, 1.5)
+		return foe.get_hp() < 5000.0, 2.2)
 	var before: float = foe.get_hp()
 	for i: int in 60:
 		_look(Fx.center(foe))
 		await get_tree().physics_frame
 		if i == 30:
 			await _shot("unibeam")
-	_check(before - foe.get_hp() >= 355.0, "at least 360 a second", "%.0f" % (before - foe.get_hp()))
+	_check(before - foe.get_hp() >= 610.0, "at least 620 a second", "%.0f" % (before - foe.get_hp()))
 	_check(foe.get_armor_shred() > 0.2 and foe.get_armor_shred() <= 0.3, "shred stays under the shared cap", "%.2f" % foe.get_armor_shred())
 	await _until(func() -> bool: return not combat.is_channelling(), 4.0)
 	await _frames(3)
@@ -804,6 +807,7 @@ func _check_unibeam() -> void:
 	var strong: EnemyBase = _foe(Vector3(6, 2, -45), 4000.0)
 	await _frames(3)
 	_look(DECK + Vector3(-2, 1.0, -42))
+	combat.set_beam_charge(1.0)
 	await _tap("ultimate_x")
 	await _until(func() -> bool: return int(combat.get("_beam_stage")) == 2, 1.5)
 	await _frames(12)
@@ -814,7 +818,95 @@ func _check_unibeam() -> void:
 		await get_tree().physics_frame
 		if i == 20:
 			await _shot("unibeam_hold")
-	_check(combat.get_beam_foe() == strong and before - strong.get_hp() > 355.0, "the beam finds the strongest and does not miss it", "%.0f in a second, weak one %s" % [before - strong.get_hp(), str(weak.get_hp() if is_instance_valid(weak) else 0.0)])
+	_check(combat.get_beam_foe() == strong and before - strong.get_hp() > 610.0, "the beam finds the strongest and does not miss it", "%.0f in a second, weak one %s" % [before - strong.get_hp(), str(weak.get_hp() if is_instance_valid(weak) else 0.0)])
+	combat.cancel_channel()
+	_world.clear_all_enemies()
+
+
+func _find_visor() -> TacticalVisor:
+	for node: Node in get_tree().root.find_children("*", "Control", true, false):
+		if node is TacticalVisor:
+			return node as TacticalVisor
+	return null
+
+
+## Final-pass fixes: balanced speeds, early brake + slow reverse, pulse hit confirm, crash damage and Unibeam charge.
+func _check_fixes() -> void:
+	var combat: PetrelCombat = _arms()
+	var anim: PetrelAnimator = _hero.get_animator() as PetrelAnimator
+	# Speed order: E Unibooster > boost > cruise > hover (worst-case tier + suit multipliers), Petrel fastest base flyer.
+	var cap: float = GameConfig.num("hero_iron_man.flight_speed_mult_cap", 1.15)
+	var kit: HeroKitResource = _hero.get_kit()
+	var hover_cap: float = kit.hover_speed * cap
+	var cruise_cap: float = GameConfig.num("hero_iron_man.flight_cruise_speed", 27.0) * cap
+	var boost_cap: float = kit.boost_speed * cap
+	var ram: float = GritConfig.petrel_num("petrel_ram_speed", 82.0)
+	_check(ram > boost_cap and boost_cap > cruise_cap and cruise_cap > hover_cap and boost_cap > 48.0,
+		"speed order: E > boost > cruise > hover, Petrel still fastest base",
+		"E %.0f > boost %.1f > cruise %.1f > hover %.1f" % [ram, boost_cap, cruise_cap, hover_cap])
+	# Early brake: crossing the deck at cruise speed with nobody touching the stick brakes while still fast.
+	await _reset(DECK + Vector3(0, 0, 40), CRUISE, Vector3(0, 0, -22))
+	await _frames(3)
+	_check(float(anim.get("_brake")) > 0.15 and anim.get_base_clip() == "petrel_brake_loop",
+		"brake pose starts early, while still fast", "brake %.2f clip %s" % [float(anim.get("_brake")), anim.get_base_clip()])
+	# S brakes first, then backs off slowly; never a fast reverse.
+	await _reset(DECK + Vector3(0, 0, 40), CRUISE, Vector3(0, 0, -22))
+	Input.action_press("move_back")
+	var saw_reverse: bool = false
+	for i: int in 70:
+		await get_tree().physics_frame
+		if i > 8 and _hero.velocity.z > 2.0:
+			saw_reverse = true
+	Input.action_release("move_back")
+	var back_speed: float = _hero.velocity.length()
+	_check(saw_reverse and back_speed <= 16.0 and back_speed > 2.0,
+		"S brakes then reverses slowly (no 30 m/s backward flight)", "back %.1f m/s" % back_speed)
+	# Boost + S is a pure brake, no reverse.
+	await _reset(DECK + Vector3(0, 0, 40), GameTypes.MovementState.FLIGHT_BOOST, Vector3(0, 0, -35))
+	Input.action_press("move_back")
+	await _frames(45)
+	Input.action_release("move_back")
+	_check(_hero.velocity.z >= -0.5, "boost + S only brakes, never reverses", "z %.1f" % _hero.velocity.z)
+	# Pulse hit confirmation reaches the visor.
+	await _hover()
+	var foe: EnemyBase = _foe(Vector3(0, 0, -25), 4000.0)
+	await _frames(3)
+	_look(Fx.center(foe))
+	await _frames(2)
+	await _tap("fire_repulsor")
+	await _frames(4)
+	var visor: TacticalVisor = _find_visor()
+	_check(visor != null and visor.get_hit_marker() > 0.0 and foe.get_hp() < 4000.0,
+		"a pulse hit flashes the visor hit marker", "marker %.2f hp %.0f" % [(visor.get_hit_marker() if visor != null else -1.0), foe.get_hp()])
+	# Damage takes the host-authoritative path and hurts him; knock-out camera triggers.
+	await _hover()
+	_hero.set("_invulnerable_until_ms", 0)
+	var hp: float = _hero.get_hp()
+	var hp_before: float = hp
+	_hero.call("_apply_impact_damage", 20.0, "fall_impact", true)
+	await _frames(4)
+	_check(_hero.get_hp() < hp_before - 5.0 and _hero.get_movement_state() != RAGDOLL,
+		"hard impacts hurt Petrel through the damage path", "hp %.0f -> %.0f" % [hp_before, _hero.get_hp()])
+	_hero.call("_kick_knock", 0.8, 0.8)
+	await _frames(2)
+	_check(_hero.get_camera_rig().get_knocked() > 0.05, "knock-out camera settles in", "%.2f" % _hero.get_camera_rig().get_knocked())
+	_hero.repair_full()
+	# Unibeam: charged by damage/passive, hard floor, energy no longer matters.
+	combat.set_beam_charge(0.0)
+	combat.energy = 0.0
+	_check(not combat.is_ultimate_ready(), "Unibeam is not ready on an empty charge even with a full bar")
+	combat.energy = 100.0
+	_check(not combat.is_ultimate_ready(), "Unibeam is not ready at full energy without charge")
+	combat.set("_beam_charge_pending", 1.0)
+	combat.set("_beam_charge", 0.0)
+	await _frames(30)
+	var fast_fill: float = combat.get_beam_charge()
+	_check(fast_fill > 0.0005 and fast_fill <= 0.01, "Unibeam charge fills but never faster than the 3 minute floor", "%.4f after 0.5 s" % fast_fill)
+	combat.set_beam_charge(1.0)
+	_check(combat.is_ultimate_ready(), "Unibeam ready at full charge")
+	combat.start_beam()
+	await _frames(2)
+	_check(combat.is_channelling() and combat.get_beam_charge() <= 0.001, "Unibeam spends the whole charge when it starts")
 	combat.cancel_channel()
 	_world.clear_all_enemies()
 

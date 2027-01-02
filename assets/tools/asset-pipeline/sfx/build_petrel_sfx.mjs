@@ -122,3 +122,15 @@ write('unibeam_end', make(0.95,
   osc(fall(520, 42, 5), (t) => 0.7 * hit(0.004, 3.4)(t), 0.5),
   osc(fall(1900, 130, 6), (t) => 0.25 * hit(0.004, 4.5)(t)),
   hiss(141, 'band', fall(4200, 320, 4), 1.3, (t) => 0.7 * hit(0.01, 3.6)(t))));
+// Hit confirmation: a crisp high tick over a small thump, short enough to repeat on a fast pulse combo.
+write('hit', make(0.14,
+  osc(fall(3400, 2600, 30), mul(0.55, hit(0.0005, 55)), 0.2),
+  osc(fall(1250, 720, 28), mul(0.7, hit(0.0005, 34))),
+  hiss(151, 'high', () => 6200, 1.4, mul(0.35, hit(0.0004, 80))),
+  osc(fall(240, 120, 22), mul(0.5, hit(0.001, 30)))), 1.3);
+// Tinnitus after a hard crash: a thin high ring that slowly fades and wavers, with a little air.
+write('ringing', make(2.8,
+  osc((t) => 3150 + 55 * Math.sin(TAU * 0.35 * t), (t) => 0.42 * Math.exp(-t * 1.35) * clamp(t / 0.03) * (0.72 + 0.28 * Math.sin(TAU * 0.8 * t))),
+  osc((t) => 4680 + 80 * Math.sin(TAU * 0.27 * t + 1.0), (t) => 0.20 * Math.exp(-t * 1.7) * clamp(t / 0.04) * (0.7 + 0.3 * Math.sin(TAU * 0.6 * t + 0.4))),
+  hiss(161, 'band', () => 3900, 3.2, (t) => 0.24 * Math.exp(-t * 2.2) * clamp(t / 0.05))), 0.7);
+console.log('hit + ringing written');

@@ -25,9 +25,9 @@ mark_submeshes = {
 "MK2_AERIAL": "MkII_ShoulderPods",
 "OMEGA_SUIT": "Omega_WingFlaps_ChestAperture"
 }
-ground_speed = 8.5
-hover_speed = 16.0
-boost_speed = 62.0
+ground_speed = 7.5
+hover_speed = 13.0
+boost_speed = 58.0
 max_roll_bank_deg = 40.0
 ability_tags = Array[StringName]([&"repulsor", &"micro_missiles", &"unibeam", &"superhero_slam", &"tractor_grab", &"guided_fall", &"assemble"])
 primary_color = Color(0.76, 0.11, 0.12, 1)

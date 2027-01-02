@@ -18,6 +18,7 @@ const RING_R: float = 30.0
 const SNAP_S: float = 0.14
 const LINGER_S: float = 0.7
 const HURT_S: float = 1.1
+const HIT_S: float = 0.14
 const KEYS: Array[String] = ["rmb", "q", "e", "x"]
 const LABELS: Array[String] = ["SALVO", "NOVA", "UNIBOOSTER", "UNIBEAM"]
 ## Where each wait sits beside the reactor ring.
@@ -56,6 +57,10 @@ var _dry: float = 0.0
 var _shown: PackedFloat32Array = PackedFloat32Array([0.0, 0.0, 0.0, 0.0])
 var _since: PackedFloat32Array = PackedFloat32Array([9.0, 9.0, 9.0, 9.0])
 var _corner: PackedVector2Array = PackedVector2Array([Vector2.ZERO, Vector2.ZERO, Vector2.ZERO])
+var _hit_left: float = 0.0
+var _hit_kind: int = 0
+var _hit_age: float = 0.0
+var _hit_count: int = 0
 
 
 func _ready() -> void:
@@ -76,6 +81,7 @@ func _ready() -> void:
 	_edge.width = 256
 	_edge.height = 144
 	GameEvents.hero_missile_locks_updated.connect(_on_locks)
+	GameEvents.hero_hit_confirmed.connect(_on_hit_confirmed)
 
 
 func is_on() -> bool:
@@ -102,6 +108,19 @@ func set_hero(hero: PetrelHero) -> void:
 func _on_locks(locks: Array) -> void:
 	if is_on() and not locks.is_empty():
 		_take(locks)
+
+
+func _on_hit_confirmed(peer: int, kind: int) -> void:
+	if not is_on() or not is_instance_valid(_hero) or peer != _hero.get_peer_id():
+		return
+	_hit_left = HIT_S
+	_hit_kind = kind
+	_hit_age = 0.0
+	_hit_count += 1
+
+
+func get_hit_marker() -> float:
+	return _hit_left
 
 
 func _on_hurt(way: Vector3, amount: float) -> void:
@@ -134,6 +153,8 @@ func _process(delta: float) -> void:
 	_follow_locks(delta)
 	for h: Hurt in _hurts:
 		h.left = maxf(0.0, h.left - delta)
+	_hit_left = maxf(0.0, _hit_left - delta)
+	_hit_age += delta
 	var share: float = _hero.get_energy() * 0.01
 	_dry = maxf(0.0, _dry - delta * 3.0)
 	if share < 0.06:
@@ -230,6 +251,9 @@ func _draw_edge() -> void:
 	elif _arms.is_ramming() or _arms.is_channelling():
 		glow = Color(BLUE, 0.2)
 	draw_texture_rect(_edge, Rect2(Vector2.ZERO, size), false, _tint(glow, 1.0))
+	if visor.knock_left > 0.01:
+		var k: float = clampf(visor.knock_left / 0.8, 0.0, 1.0) * visor.knock_power
+		draw_texture_rect(_edge, Rect2(Vector2.ZERO, size), false, Color(0.0, 0.015, 0.03, 0.62 * k))
 
 
 func _draw_brackets() -> void:
@@ -292,6 +316,20 @@ func _draw_reticle() -> void:
 	draw_line(c + Vector2(far if right else gap, 0), c + Vector2((far if right else gap) + 8.0, 0), color, 2.0, true)
 	draw_line(c - Vector2(gap if right else far, 0), c - Vector2((gap if right else far) + 8.0, 0), color, 2.0, true)
 	draw_line(c + Vector2(0, gap), c + Vector2(0, gap + 5.0), _tint(ICE, 0.6), 2.0, true)
+	# Hit confirmed: four crisp ticks around the reticle.
+	if _hit_left > 0.0:
+		var still_hit: bool = HudPrefs.reduce_motion()
+		var life: float = _hit_left / HIT_S
+		var hit_color: Color = AMBER if _hit_kind == 1 else ICE
+		var radius: float = 15.0 + (0.0 if still_hit else 4.0 * (1.0 - life))
+		var tick: float = 7.0 + (0.0 if still_hit else 2.0 * life)
+		var alpha_hit: float = 0.95 * clampf(life * 1.6, 0.0, 1.0)
+		for i: int in 4:
+			var sx: float = 1.0 if i % 2 == 0 else -1.0
+			var sy: float = 1.0 if i < 2 else -1.0
+			var from_p: Vector2 = c + Vector2(sx, sy) * radius
+			var to_p: Vector2 = c + Vector2(sx, sy) * (radius + tick)
+			draw_line(from_p, to_p, _tint(hit_color, alpha_hit), 2.4, true)
 	# Something gathers: the ring closes round the crosshair.
 	var charge: float = _arms.charge_share()
 	if charge > 0.0:

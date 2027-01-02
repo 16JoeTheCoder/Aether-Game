@@ -38,6 +38,8 @@ var mission: Dictionary = {}
 var critical: bool = false
 var hit_flash: float = 0.0
 var kick: float = 0.0
+var knock_left: float = 0.0
+var knock_power: float = 0.0
 var banner: float = 0.0
 
 var _pings: Array[Dictionary] = []
@@ -65,6 +67,7 @@ func _ready() -> void:
 	_tactical.visor = self
 	_tactical.font = font
 	add_child(_tactical)
+	GameEvents.hero_knocked_out.connect(_on_knocked)
 	for corner: Vector2 in [Vector2(0.04, 0.1), Vector2(0.97, 0.74)]:
 		for i: int in 9:
 			var at: Vector2 = corner
@@ -77,6 +80,12 @@ func _ready() -> void:
 			_cracks.append(line)
 
 
+func _on_knocked(peer: int, strength: float, seconds: float) -> void:
+	if is_instance_valid(hero) and peer == hero.get_peer_id():
+		knock_power = clampf(strength, 0.25, 1.25)
+		knock_left = maxf(0.2, seconds)
+
+
 func add_ping(kind: int, at: Vector3) -> void:
 	_pings.append({"kind": kind, "at": at, "left": 5.0})
 
@@ -85,6 +94,7 @@ func _process(delta: float) -> void:
 	_time += delta
 	hit_flash = maxf(0.0, hit_flash - delta * 2.5)
 	kick = maxf(0.0, kick - delta * 4.0)
+	knock_left = maxf(0.0, knock_left - delta)
 	banner = maxf(0.0, banner - delta * 2.0)
 	_tactical.font = font
 	_tactical.set_hero(hero if is_instance_valid(hero) else null)

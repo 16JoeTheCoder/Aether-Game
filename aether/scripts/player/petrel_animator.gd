@@ -17,7 +17,8 @@ const MOVES: Dictionary = {
 	"petrel_hover_a": {"loop": true, "in": 0.55}, "petrel_hover_b": {"loop": true, "in": 0.55}, "petrel_hover_c": {"loop": true, "in": 0.55},
 	"petrel_drift": {"loop": true, "in": 0.3}, "petrel_rise": {"loop": true, "in": 0.3}, "petrel_sink": {"loop": true, "in": 0.35},
 	"petrel_cruise": {"loop": true, "in": 0.34}, "petrel_boost": {"loop": true, "in": 0.2}, "petrel_super": {"loop": true, "in": 0.22},
-	"petrel_surge": {"in": 0.07, "out": 0.12}, "petrel_brake": {"in": 0.12, "out": 0.25}, "petrel_takeoff": {"in": 0.05, "out": 0.2},
+	"petrel_surge": {"in": 0.07, "out": 0.12}, "petrel_brake": {"in": 0.12, "out": 0.25}, "petrel_brake_loop": {"loop": true, "in": 0.09, "out": 0.22},
+	"petrel_reverse": {"loop": true, "in": 0.14, "out": 0.22}, "petrel_takeoff": {"in": 0.05, "out": 0.2},
 	"petrel_glide": {"loop": true, "in": 0.25}, "petrel_glide_in": {"in": 0.1, "out": 0.15},
 	"petrel_pulse_r": {"in": 0.04, "out": 0.18, "body": "upper"}, "petrel_pulse_l": {"in": 0.04, "out": 0.18, "body": "upper"},
 	"petrel_salvo": {"in": 0.07, "out": 0.2, "body": "upper"},
@@ -40,6 +41,8 @@ var _peak: float = 0.0
 var _pace_clip: String = ""
 var _pace_until_ms: int = 0
 var _brake_ready_ms: int = 0
+var _brake: float = 0.0
+var _reversing: bool = false
 var _was_guided: bool = false
 var _past: Vector3 = Vector3.ZERO
 var _sway: Vector3 = Vector3.ZERO
@@ -50,6 +53,7 @@ var _still: bool = false
 var _boot_jets: Array[Node3D] = []
 var _palm_jets: Array[Node3D] = []
 var _muzzles: Array[MeshInstance3D] = []
+var _pulse_rings: Array[MeshInstance3D] = []
 var _jet: float = 0.0
 var _jet_kick: float = 0.0
 ## Until when the left and the right arm lie along the line of fire, and when they last shot.
@@ -192,6 +196,8 @@ func _read_flight(state: int, velocity: Vector3, yaw: float, flying: bool, delta
 	_peak = maxf(speed, _peak - 50.0 * step)
 	if not flying:
 		_lane = Lane.HANG
+		_brake = 0.0
+		_reversing = false
 		if _guided_fall and not _was_guided:
 			_pace("petrel_glide_in")
 		elif not _guided_fall and _pace_clip != "petrel_takeoff":
@@ -228,12 +234,22 @@ func _read_flight(state: int, velocity: Vector3, yaw: float, flying: bool, delta
 		_tree.set(&"parameters/petrel_cruise/blend_position", _steer)
 		_tree.set(&"parameters/petrel_boost/blend_position", _steer)
 		_tree.set(&"parameters/petrel_super/blend_position", _steer)
-	# Caught out of a fast flight: he throws himself back against it.
-	var now: int = Time.get_ticks_msec()
-	if state != GameTypes.MovementState.FLIGHT_BOOST and speed < 16.0 and _peak > 21.0 and accel.dot(velocity) < -30.0 * speed and now > _brake_ready_ms:
-		_brake_ready_ms = now + 1000
-		_pace("petrel_brake")
-		_jet_kick = 0.8
+	# Braking begins as soon as forward momentum is being shed while still fast (W released, S pressed, boost ended).
+	var fwd_speed: float = velocity.dot(ahead)
+	var decel: float = -accel.dot(ahead) if fwd_speed > 1.2 else 0.0
+	var threshold: float = GritConfig.petrel_num("petrel_brake_decel_threshold", 25.0)
+	var braking: bool = false
+	if fwd_speed > 1.5 and decel > threshold:
+		braking = true
+	elif fwd_speed < -1.2 and speed > 2.0:
+		braking = false
+	else:
+		braking = false
+	_reversing = fwd_speed < -1.2 and speed > 2.0
+	var blend: float = maxf(0.04, GritConfig.petrel_num("petrel_brake_blend_s", 0.1))
+	_brake = move_toward(_brake, 1.0 if braking else 0.0, delta / blend)
+	if _brake > 0.05 and not _reversing:
+		_jet_kick = maxf(_jet_kick, 0.65 * _brake)
 	_hover_time += delta
 	if _hover_time > _player.get_animation(HOVER_IDLES[_hover_pick]).length:
 		_hover_time = 0.0
@@ -241,6 +257,10 @@ func _read_flight(state: int, velocity: Vector3, yaw: float, flying: bool, delta
 
 
 func _flight_clip_for(_state: int, velocity: Vector3) -> String:
+	if _reversing and velocity.length() > 1.6:
+		return "petrel_reverse"
+	if _brake > 0.2:
+		return "petrel_brake_loop"
 	match _lane:
 		Lane.BOOST:
 			return "petrel_super" if _ram else "petrel_boost"
@@ -292,6 +312,17 @@ func _build_effects() -> void:
 		muzzle.visible = false
 		socket.add_child(muzzle)
 		_muzzles.append(muzzle)
+		var ring_mesh: TorusMesh = TorusMesh.new()
+		ring_mesh.inner_radius = 0.032
+		ring_mesh.outer_radius = 0.05
+		ring_mesh.rings = 24
+		ring_mesh.ring_segments = 5
+		var ring: MeshInstance3D = glowing(ring_mesh, light(WHITE, 4.2, 0.8))
+		ring.name = "PulseRing_" + side
+		ring.rotation = Vector3(PI * 0.5, 0.0, 0.0)
+		ring.visible = false
+		socket.add_child(ring)
+		_pulse_rings.append(ring)
 	_build_hatches()
 	_build_ring()
 
@@ -389,9 +420,14 @@ func _burn(flying: bool, on_floor: bool, delta: float) -> void:
 		if _palm_jets[i].visible:
 			_palm_jets[i].scale = Vector3(1.0, maxf(0.05, reach * 0.8), 1.0)
 		var since: float = (now - _shot_ms[i]) / 1000.0
-		_muzzles[i].visible = since < 0.11
+		_muzzles[i].visible = since < 0.13
 		if _muzzles[i].visible:
-			_muzzles[i].scale = Vector3.ONE * lerpf(0.52, 0.12, since / 0.11)
+			_muzzles[i].scale = Vector3.ONE * lerpf(0.62, 0.14, since / 0.13)
+		if i < _pulse_rings.size():
+			var ring: MeshInstance3D = _pulse_rings[i]
+			ring.visible = since < 0.17
+			if ring.visible:
+				ring.scale = Vector3.ONE * lerpf(0.35, 1.35, since / 0.17)
 
 
 # --- Shoulder hatches ----------------------------------------------------------------------------

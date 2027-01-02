@@ -120,7 +120,7 @@ func _goal() -> Vector3:
 
 
 func _hunt(delta: float, lit_s: float) -> void:
-	var speed: float = lerpf(26.0, _num("speed", 72.0), smoothstep(0.0, 0.45, lit_s)) + _carried
+	var speed: float = lerpf(26.0, _num("speed", 78.0), smoothstep(0.0, 0.45, lit_s)) + _carried
 	if not _lost:
 		var goal: Vector3 = _goal() - global_position
 		var wanted: Vector3 = goal.normalized()
@@ -130,15 +130,18 @@ func _hunt(delta: float, lit_s: float) -> void:
 			_lost = true
 		var angle: float = _way.angle_to(wanted)
 		if angle > 0.001 and not _lost:
-			_way = _way.slerp(wanted, minf(1.0, _num("turn_rad_s", 5.2) * smoothstep(0.0, 0.25, lit_s) * delta / angle)).normalized()
+			_way = _way.slerp(wanted, minf(1.0, _num("turn_rad_s", 6.8) * smoothstep(0.0, 0.25, lit_s) * delta / angle)).normalized()
 	_velocity = _way * speed
 
 
 func _explode(at: Vector3, struck: Node) -> void:
+	var splash: float = _num("splash_m", 3.6)
+	var blast_scale: float = _num("blast_scale", 1.35)
 	if is_instance_valid(_fx):
-		_fx.burst(at, _num("splash_m", 3.0))
-	VfxManager.spark(at, -_way, PetrelFx.AMBER, 9)
-	AudioMixer.play_at_tuned("build_destroy", at, -7.0, randf_range(1.15, 1.4))
+		_fx.burst(at, splash, blast_scale)
+	VfxManager.spark(at, -_way, PetrelFx.AMBER, 15)
+	AudioMixer.play_at_tuned("build_destroy", at, -6.0, randf_range(1.15, 1.4))
+	AudioMixer.play_at_tuned("petrel_nova_boom", at, -16.0, randf_range(1.35, 1.6))
 	if _real:
 		_hurt(at, struck)
 	queue_free()
@@ -151,6 +154,6 @@ func _hurt(at: Vector3, struck: Node) -> void:
 		PhysicsImpactBus.impact(struck, _source, _damage, "micro_missile", Vector3.ZERO, at)
 		return
 	var groups: Array[StringName] = [&"enemies"]
-	Fx.blast(get_tree(), groups, at - Vector3.UP, _num("splash_m", 3.0), _damage, 9.0, _source, "micro_missile")
+	Fx.blast(get_tree(), groups, at - Vector3.UP, _num("splash_m", 3.6), _damage, 12.0, _source, "micro_missile")
 	if struck != null and struck.is_in_group("destructible_props"):
 		PhysicsImpactBus.impact(struck, _source, _damage, "micro_missile", _way * 6.0, at)
