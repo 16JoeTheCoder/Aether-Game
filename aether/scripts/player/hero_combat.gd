@@ -1240,7 +1240,7 @@ func _finisher_impact() -> void:
 	_fin_impact_done = true
 	var victim: Node3D = _fin_victim
 	var at: Vector3 = Fx.center(victim)
-	_show("bolt", _hero.global_position + Vector3.UP, at, 2.0)
+	_show("bolt", _hero.global_position + Vector3.UP, at, 0.7)
 	# Host-authoritative kill exactly once, on the impact frame (a client asks the host; the host refuses a dead target).
 	NetProtocol.execute_aerial_finisher.rpc_id(1, victim.get_path())
 	GameEvents.aerial_execution_triggered.emit(_hero.get_peer_id(), at)
@@ -1295,7 +1295,7 @@ func _tag_team(at: Vector3) -> void:
 		partner = companion
 	if partner == null:
 		return
-	_show("bolt", Fx.center(partner), at, 3.0)
+	_show("bolt", Fx.center(partner), at, 1.2)
 	Fx.blast(get_tree(), _foes(), at - Vector3.UP, 8.0, 90.0, 26.0, _hero.get_peer_id(), "tag_team")
 	Fx.ticker("Coordinated strike confirmed.")
 

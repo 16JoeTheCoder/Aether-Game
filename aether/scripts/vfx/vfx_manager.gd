@@ -85,8 +85,8 @@ func _warm_finisher(at: Vector3) -> void:
 		else:
 			spot = global_position + Vector3.UP
 	# Pooled FX + pack exactly as _on_execution: pulse ring/ball shaders and the big_impact_02 scene drawn once.
-	Fx.pulse(self, spot, 9.0, Color(0.9, 0.05, 0.03), 0.45)
-	_pack("big_impact_02", spot, 2.2, 2.0)
+	Fx.pulse(self, spot, 2.4, Color(0.9, 0.05, 0.03), 0.3)
+	_pack("big_impact_02", spot, 1.3, 2.0)
 	# Finisher sounds through the pooled voices: loads and plays each stream once (hit flesh, wet crunch, thump, gore).
 	AudioMixer.play_at("hit_flesh", spot)
 	AudioMixer.play_at_tuned("hit_flesh_wet", spot, -7.0, 1.0)
@@ -348,8 +348,9 @@ func _on_assemble(seconds: float, _peers: Array[int]) -> void:
 
 
 func _on_execution(_peer: int, at: Vector3) -> void:
-	Fx.pulse(self, at, 9.0, Color(0.9, 0.05, 0.03), 0.45)
-	_pack("big_impact_02", at, 2.2, 2.0)
+	# Small enough to stay in front of the camera, which stands three metres away: a wide ring paints the screen red.
+	Fx.pulse(self, at, 2.4, Color(0.9, 0.05, 0.03), 0.3)
+	_pack("big_impact_02", at, 1.3, 2.0)
 	shake_at(at, 0.7 * (0.3 if HudPrefs.reduce_motion() else 1.0), 50.0)
 
 

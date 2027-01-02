@@ -206,7 +206,7 @@ func blade_ray(from: Vector3, to: Vector3, struck: bool) -> void:
 	var turn: Basis = along(way)
 	var long: float = clampf(far * 0.3, 1.0, 5.5)
 	var bright: Color = Color(0.74, 0.95, 1.0)
-	_play("bolt", from + way * minf(long * 0.5, far * 0.5), to - way * long * 0.4, turn, Vector3(0.16, long, 0.16), Vector3(0.085, long, 0.085), maxf(0.045, far / BOLT_SPEED), bright)
+	_play("bolt", from + way * minf(long * 0.5, far * 0.5), to - way * long * 0.4, turn, Vector3(0.16, long, 0.16), Vector3(0.085, long, 0.085), maxf(0.08, far / BOLT_SPEED), bright)
 	if struck:
 		_play("ball", to, to, turn, Vector3.ONE * 0.85, Vector3.ONE * 0.22, 0.1, Color(0.82, 0.97, 1.0))
 		_play("ring", to, to - way * 0.22, turn, Vector3.ONE * 0.16, Vector3.ONE * 1.35, 0.16, bright)
@@ -216,13 +216,11 @@ func blade_ray(from: Vector3, to: Vector3, struck: bool) -> void:
 
 
 ## The shimmer ring when the Refocuser deploys or retracts.
-func refocuser_burst(at: Vector3) -> void:
+func refocuser_burst(at: Vector3, way: Vector3 = Vector3.FORWARD) -> void:
 	var bright: Color = Color(0.62, 0.92, 1.0)
-	_play("ball", at, at, Basis.IDENTITY, Vector3.ONE * 0.5, Vector3.ONE * 1.4, 0.14, WHITE, 0.8)
-	_play("ring", at, at, Basis.IDENTITY, Vector3.ONE * 0.3, Vector3.ONE * 2.6, 0.26, bright, 0.85)
-	_play("ring", at, at, Basis.from_euler(Vector3(1.3, 0.4, 0.2)), Vector3.ONE * 0.45, Vector3.ONE * 2.0, 0.22, BLUE, 0.65)
-	_play("shell", at, at, Basis.IDENTITY, Vector3.ONE * 0.5, Vector3.ONE * 2.0, 0.24, bright, 0.45)
-	flash(at, 3.8, 0.14, bright)
+	# Thin and quick: it must dress the blades, not hide them.
+	_play("ring", at, at, along(way), Vector3(0.3, 0.12, 0.3), Vector3(1.7, 0.12, 1.7), 0.2, bright, 0.3)
+	flash(at, 1.6, 0.12, bright)
 
 
 ## The pop of a missile leaving its tube.

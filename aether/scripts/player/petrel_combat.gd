@@ -389,22 +389,10 @@ func _fire_refocuser_blades(sight: Vector3, reach: float, pulse_damage: float) -
 	var spread: float = deg_to_rad(_num("refocuser_blade_spread_deg", 6.0))
 	var blade_damage: float = pulse_damage * _num("refocuser_blade_damage_mult", 0.5)
 	for i: int in count:
-		var from: Vector3 = _blade_emitter(i)
+		var from: Vector3 = _rig().get_refocuser_emitter(i).global_position
 		var off: float = spread * (1.0 if i % 2 == 0 else -1.0) * float(1 + i / 2)
 		var dir: Vector3 = sight.rotated(Vector3.UP, off)
 		_blade_ray(from, dir, reach, blade_damage)
-
-
-## Where blade ray `index` starts: the animator's emitter if it has landed, else behind his shoulder.
-func _blade_emitter(index: int) -> Vector3:
-	var rig: PetrelAnimator = _rig()
-	if rig != null and rig.has_method("get_refocuser_emitter"):
-		var node: Node3D = rig.call("get_refocuser_emitter", index) as Node3D
-		if node != null and is_instance_valid(node):
-			return node.global_position
-	var aim: Vector3 = _hero.get_aim_direction()
-	var side: Vector3 = aim.cross(Vector3.UP).normalized() * (1.0 if index % 2 == 0 else -1.0)
-	return _chest() + side * 0.45 - aim * 0.35
 
 
 func _blade_ray(from: Vector3, sight: Vector3, reach: float, damage: float) -> void:
@@ -449,8 +437,8 @@ func _rpc_pulse(right: bool, end: Vector3, struck: bool) -> void:
 		return
 	var from: Vector3 = _seen(palm(right))
 	_rig().pulse(right, end - from)
-	if _refocuser_on and _rig().has_method("refocuser_pulse"):
-		_rig().call("refocuser_pulse", right)
+	if _refocuser_on:
+		_rig().refocuser_pulse(right)
 	fx.pulse_shot(from, end, struck)
 	if _refocuser_on:
 		_sound("refocuser_pulse", from, -1.0, randf_range(1.02, 1.12) * (1.03 if right else 0.98))
@@ -748,8 +736,8 @@ func _fold_refocuser(_reason: String, tell: bool = true) -> void:
 
 func _refocuser_visual(active: bool) -> void:
 	var rig: PetrelAnimator = _rig()
-	if rig != null and rig.has_method("set_refocuser"):
-		rig.call("set_refocuser", active)
+	if rig != null:
+		rig.set_refocuser(active)
 	if _hero == null:
 		return
 	var at: Vector3 = _hero.global_position + Vector3.UP * 1.5
@@ -757,7 +745,8 @@ func _refocuser_visual(active: bool) -> void:
 		_sound("refocuser_deploy", at, -1.0)
 	else:
 		_sound("refocuser_retract", at, -1.0)
-	fx.refocuser_burst(at - _hero.get_aim_direction() * 0.35)
+	if not active:
+		fx.refocuser_burst(at - _hero.get_aim_direction() * 0.35, _hero.get_aim_direction())
 
 
 ## Runs in the owner's tick: upkeep drain, low-energy cut and the timer.

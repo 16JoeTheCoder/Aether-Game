@@ -12,6 +12,22 @@ const AMBER: Color = Color(1.0, 0.62, 0.26)
 const HATCH_OPEN: float = 0.61
 const HATCH_HOLD_S: float = 0.4
 const HOVER_IDLES: Array[String] = ["petrel_hover_a", "petrel_hover_b", "petrel_hover_c"]
+## Arc Refocuser fan worn on the back: where it sits in skeleton rest space, how tight it folds and how it springs.
+const REFOCUSER: String = PARTS + "petrel_refocuser_lod0.glb"
+const REFOCUSER_AT: Vector3 = Vector3(0.0, 1.36, -0.248)
+const REFOCUSER_EULER: Vector3 = Vector3(0.0, PI, 0.0)
+const REFOCUSER_FOLD_SCALE: float = 0.14
+const REFOCUSER_DEPLOY_S: float = 0.25
+const REFOCUSER_OUT_S: float = 0.2
+const REFOCUSER_STAGGER_S: float = 0.028
+const REFOCUSER_RETRACT_STAGGER_S: float = 0.016
+const REFOCUSER_DEPLOY_OMEGA: float = 30.0
+const REFOCUSER_DEPLOY_ZETA: float = 0.44
+const REFOCUSER_RETRACT_OMEGA: float = 30.0
+const REFOCUSER_RETRACT_ZETA: float = 0.92
+const REFOCUSER_FLASH_S: float = 0.09
+## The blades wait out the white of the burst that opens the mode, so the fan is seen opening.
+const REFOCUSER_WAIT_S: float = 0.2
 ## Blending in and out of a clip, in seconds, and which part of the body it takes.
 const MOVES: Dictionary = {
 	"petrel_hover_a": {"loop": true, "in": 0.55}, "petrel_hover_b": {"loop": true, "in": 0.55}, "petrel_hover_c": {"loop": true, "in": 0.55},
@@ -26,6 +42,9 @@ const MOVES: Dictionary = {
 	"petrel_ram_in": {"in": 0.08, "out": 0.12, "body": "full"}, "petrel_ram": {"loop": true, "in": 0.14, "out": 0.2, "body": "full"}, "petrel_ram_out": {"in": 0.05, "out": 0.25, "body": "full"},
 	"petrel_unibeam_charge": {"in": 0.1, "out": 0.05, "body": "full"}, "petrel_unibeam": {"loop": true, "in": 0.08, "out": 0.3, "body": "full"},
 	"petrel_unibeam_charge_ground": {"in": 0.1, "out": 0.05, "body": "auto"}, "petrel_unibeam_ground": {"loop": true, "in": 0.08, "out": 0.3, "body": "auto"},
+	"petrel_refocuser_deploy": {"in": 0.07, "out": 0.12, "body": "full"}, "petrel_refocuser_deploy_ground": {"in": 0.07, "out": 0.12, "body": "full"},
+	"petrel_refocuser_loop": {"loop": true, "in": 0.12, "out": 0.12}, "petrel_refocuser_loop_ground": {"loop": true, "in": 0.12, "out": 0.12},
+	"petrel_refocuser_out": {"in": 0.04, "out": 0.14, "body": "full"}, "petrel_refocuser_out_ground": {"in": 0.04, "out": 0.14, "body": "full"},
 }
 
 enum Lane { HANG, DRIFT, CRUISE, BOOST }
@@ -74,6 +93,33 @@ var _ram_in: float = 0.0
 ## The point of hard light ahead of his fists: wanted, and how far out it is.
 var _sharp: bool = false
 var _sharp_in: float = 0.0
+
+## Arc Refocuser: back fan blades spring out from the hub and fold back, and the clips that hold the turret pose.
+var _refocuser: Node3D
+var _refocuser_mount: BoneAttachment3D
+var _refocuser_seat: Transform3D = Transform3D.IDENTITY
+var _refocuser_glow: MeshInstance3D
+var _refocuser_locked: bool = false
+var _lock_flash: float = 0.0
+var _refocuser_active: bool = false
+var _refocuser_awake: bool = false
+var _refocuser_deploy_until_ms: int = 0
+var _refocuser_out_until_ms: int = 0
+var _blades: Array[Node3D] = []
+var _blade_rest: Array[Transform3D] = []
+var _blade_parent_inv: Array[Transform3D] = []
+var _blade_axis: Array[Vector3] = []
+var _blade_angle: Array[float] = []
+var _blade_bloom: Array[float] = []
+var _blade_vel: Array[float] = []
+var _blade_delay: Array[float] = []
+var _blade_hub: Vector3 = Vector3.ZERO
+var _emitters: Array[Node3D] = []
+var _refocuser_back: Array[Node3D] = []
+var _blade_muzzles: Array[MeshInstance3D] = []
+var _blade_shot_ms: Array[int] = [-10000, -10000]
+var _blade_kick: float = 0.0
+var _blade_bright: int = 0
 
 
 static func light(tint: Color, power: float, edge: float, more: Dictionary = {}) -> ShaderMaterial:
@@ -180,6 +226,7 @@ func update_pose(state: int, velocity: Vector3, yaw: float, on_floor: bool, max_
 	_burn(flying, on_floor, delta)
 	_move_hatches(delta)
 	_move_ring(delta)
+	_move_refocuser(delta)
 
 
 ## What kind of flying this is, from the motion alone: every machine sees the same without being told.
@@ -279,12 +326,32 @@ func _glide_clip() -> String:
 
 func _clip_for(state: int, velocity: Vector3, on_floor: bool) -> String:
 	var now: int = Time.get_ticks_msec()
+	var grounded: bool = on_floor and state == GameTypes.MovementState.GROUNDED
+	var walking: bool = grounded and Vector2(velocity.x, velocity.z).length() > 1.2
+	var blocked: bool = state == GameTypes.MovementState.RAGDOLL or state == GameTypes.MovementState.DOWNED or state == GameTypes.MovementState.AERIAL_EXECUTION or state == GameTypes.MovementState.ICING_STALL
+	if not blocked and not (now < _override_until_ms and not _override.is_empty()):
+		if _refocuser_active:
+			if walking and not (now < _loco_until_ms and not _loco_clip.is_empty()):
+				return super._clip_for(state, velocity, on_floor)
+			if now < _refocuser_deploy_until_ms:
+				return "petrel_refocuser_deploy_ground" if grounded else "petrel_refocuser_deploy"
+			if PetrelHero.AIR_STATES.has(state):
+				return "petrel_refocuser_loop"
+			if grounded or (on_floor and not walking):
+				return "petrel_refocuser_loop_ground"
+		elif now < _refocuser_out_until_ms:
+			if grounded and not walking:
+				return "petrel_refocuser_out_ground"
+			if PetrelHero.AIR_STATES.has(state) or not on_floor:
+				return "petrel_refocuser_out"
 	if now < _pace_until_ms and (now >= _override_until_ms or _override.is_empty()) and (PetrelHero.AIR_STATES.has(state) or (not on_floor and _guided_fall)):
 		return _pace_clip
 	return super._clip_for(state, velocity, on_floor)
 
 
 func _flight_pitch_scale(_state: int) -> float:
+	if _refocuser_active:
+		return 0.08
 	if _ram:
 		return 1.0
 	return 0.8 if _lane == Lane.CRUISE or _lane == Lane.BOOST else 0.08
@@ -325,6 +392,7 @@ func _build_effects() -> void:
 		_pulse_rings.append(ring)
 	_build_hatches()
 	_build_ring()
+	_build_refocuser()
 
 
 ## A flame inside a flame, both running out along -Y.
@@ -595,3 +663,320 @@ func _move_ring(delta: float) -> void:
 	if not _ram and _ram_in <= 0.0 and _sharp_in <= 0.0:
 		_ring.visible = false
 		_lance.visible = false
+
+
+# --- Arc Refocuser --------------------------------------------------------------------------------
+
+static func _model_xform(root: Node3D, node: Node3D) -> Transform3D:
+	var x: Transform3D = node.transform
+	var p: Node = node.get_parent()
+	while p != null and p != root:
+		if p is Node3D:
+			x = (p as Node3D).transform * x
+		p = p.get_parent()
+	return x
+
+
+func _build_refocuser() -> void:
+	_refocuser_back.clear()
+	_blades.clear()
+	_blade_rest.clear()
+	_blade_parent_inv.clear()
+	_blade_axis.clear()
+	_blade_angle.clear()
+	_blade_bloom.clear()
+	_blade_vel.clear()
+	_blade_delay.clear()
+	_blade_hub = Vector3.ZERO
+	var skeleton: Skeleton3D = _model.find_child("Skeleton3D", true, false) as Skeleton3D
+	if skeleton == null or skeleton.find_bone("spine_03") < 0 or _pivot == null:
+		# No skeleton: still give the combat rig two real emitter points inside the tree.
+		for side: float in [1.0, -1.0]:
+			var mark: Node3D = Node3D.new()
+			mark.name = "RefocuserBackEmitter_l" if side > 0.0 else "RefocuserBackEmitter_r"
+			(_pivot if _pivot != null else self).add_child(mark)
+			mark.position = Vector3(0.34 * side, 0.62 if _pivot != null else 1.56, -0.28)
+			_refocuser_back.append(mark)
+		_use_refocuser_emitters(_refocuser_back)
+		return
+	var rest: Transform3D = skeleton.get_bone_global_rest(skeleton.find_bone("spine_03"))
+	_refocuser_mount = _hang("RefocuserMount", "spine_03", skeleton)
+	# Two upper-back points (his left, his right) that stand in for the blade tips if the model is missing.
+	for side: float in [1.0, -1.0]:
+		var back: Node3D = Node3D.new()
+		back.name = "RefocuserBackEmitter_l" if side > 0.0 else "RefocuserBackEmitter_r"
+		_refocuser_mount.add_child(back)
+		back.transform = rest.affine_inverse() * Transform3D(Basis.IDENTITY, Vector3(0.34 * side, 1.56, -0.26))
+		_refocuser_back.append(back)
+	if not ResourceLoader.exists(REFOCUSER):
+		_use_refocuser_emitters(_refocuser_back)
+		return
+	var mount_xform: Transform3D = Transform3D(Basis.from_euler(REFOCUSER_EULER), REFOCUSER_AT)
+	var model: Node3D = Identity.model(REFOCUSER, Vector3(0.23, 0.33, 0.08), BLUE)
+	model.name = "Refocuser"
+	_paint(model)
+	_refocuser_mount.add_child(model)
+	model.transform = rest.affine_inverse() * mount_xform
+	model.visible = false
+	_refocuser = model
+	_refocuser_seat = model.transform
+	# Hub core light: it swells with the fan as the blades spread and flashes as they lock.
+	_refocuser_glow = glowing(Fx.ball(0.5), light(WHITE, 4.4, 1.5))
+	_refocuser_glow.name = "RefocuserCoreGlow"
+	_refocuser_glow.position = Vector3(0.0, 0.0, 0.052) + _blade_hub
+	_refocuser_glow.scale = Vector3.ONE * 0.025
+	model.add_child(_refocuser_glow)
+	# Gather the hub and the eight blade pivots.
+	var hub: Node3D = model.find_child("Hub", true, false) as Node3D
+	if hub != null:
+		_blade_hub = _model_xform(model, hub).origin
+	var loose: Array[Node3D] = []
+	for found: Node in model.find_children("Emit*", "Node3D", true, false):
+		var parent_name: String = String(found.get_parent().name)
+		if found.name.begins_with("Emit") and not parent_name.begins_with("Blade"):
+			loose.append(found as Node3D)
+	var blade_nodes: Array[Node3D] = []
+	for i: int in 8:
+		var blade: Node3D = model.find_child("Blade%02d" % (i + 1), true, false) as Node3D
+		if blade != null:
+			blade_nodes.append(blade)
+	if blade_nodes.is_empty():
+		_use_refocuser_emitters(_refocuser_back)
+		return
+	var emitter_nodes: Array[Node3D] = []
+	var best_left: int = 0
+	var best_right: int = 0
+	var score_left: float = -INF
+	var score_right: float = -INF
+	var mount_basis: Basis = Basis.from_euler(REFOCUSER_EULER)
+	for i: int in blade_nodes.size():
+		var blade: Node3D = blade_nodes[i]
+		var rest_x: Transform3D = _model_xform(model, blade)
+		var parent: Node3D = blade.get_parent() as Node3D
+		var parent_x: Transform3D = _model_xform(model, parent) if parent != null and parent != model else Transform3D.IDENTITY
+		var emit: Node3D = null
+		for child: Node in blade.get_children():
+			if child is Node3D and child.name.begins_with("Emit"):
+				emit = child as Node3D
+				break
+		var tip_model: Vector3
+		if emit != null:
+			tip_model = _model_xform(model, emit).origin
+		elif i < loose.size():
+			# A flattened build: put the Emit lens back on its blade so the emitter rides the fold.
+			emit = loose[i]
+			var loose_x: Transform3D = _model_xform(model, emit)
+			tip_model = loose_x.origin
+			emit.get_parent().remove_child(emit)
+			blade.add_child(emit)
+			emit.transform = rest_x.affine_inverse() * loose_x
+		else:
+			tip_model = rest_x * _blade_far_corner(blade)
+			emit = Node3D.new()
+			emit.name = "Emit"
+			blade.add_child(emit)
+			emit.transform = rest_x.affine_inverse() * Transform3D(Basis.IDENTITY, tip_model)
+		# The authored rest transform is the deployed pose. Fold it from there: turn the blade's +Y axis
+		# along the spine (upper half up, lower half down) and sweep it tight to the back.
+		var rest_dir: Vector3 = rest_x.basis.y.normalized()
+		if rest_dir.length_squared() < 0.5:
+			var d: Vector3 = tip_model - _blade_hub
+			rest_dir = Vector3(d.x, d.y, 0.0).normalized() if Vector2(d.x, d.y).length() > 0.02 else Vector3.UP
+		var side_x: float = signf(rest_x.origin.x - _blade_hub.x)
+		if side_x == 0.0:
+			side_x = 1.0
+		var side_y: float = 1.0 if rest_x.origin.y >= _blade_hub.y else -1.0
+		var fold_dir: Vector3 = Vector3(side_x * 0.12, side_y, 0.0).normalized()
+		var fold_q: Quaternion = Quaternion(rest_dir, fold_dir)
+		_blades.append(blade)
+		_blade_rest.append(rest_x)
+		_blade_parent_inv.append(parent_x.affine_inverse())
+		_blade_axis.append(fold_q.get_axis())
+		_blade_angle.append(fold_q.get_angle())
+		_blade_bloom.append(0.0)
+		_blade_vel.append(0.0)
+		_blade_delay.append(0.0)
+		emitter_nodes.append(emit)
+		var side: Vector3 = mount_basis * tip_model
+		var left_score: float = side.x * 0.35 + side.y
+		var right_score: float = -side.x * 0.35 + side.y
+		if left_score > score_left:
+			score_left = left_score
+			best_left = i
+		if right_score > score_right:
+			score_right = right_score
+			best_right = i
+	if best_left == best_right:
+		best_right = (best_left + 4) % emitter_nodes.size()
+	var chosen: Array[Node3D] = [emitter_nodes[best_left], emitter_nodes[best_right]]
+	_use_refocuser_emitters(chosen)
+
+
+func _blade_far_corner(blade: Node3D) -> Vector3:
+	var far: Vector3 = Vector3.ZERO
+	var best: float = -1.0
+	for mi: Node in blade.find_children("*", "MeshInstance3D", true, false):
+		var aabb: AABB = (mi as MeshInstance3D).get_aabb()
+		for c: int in 8:
+			var corner: Vector3 = aabb.position + Vector3(aabb.size.x if (c & 1) != 0 else 0.0, aabb.size.y if (c & 2) != 0 else 0.0, aabb.size.z if (c & 4) != 0 else 0.0)
+			var reach: float = Vector2(corner.x, corner.y).length()
+			if reach > best:
+				best = reach
+				far = corner
+	return far
+
+
+func _use_refocuser_emitters(nodes: Array[Node3D]) -> void:
+	_emitters.clear()
+	for i: int in 2:
+		_emitters.append(nodes[i] if i < nodes.size() else _refocuser_back[clampi(i, 0, _refocuser_back.size() - 1)])
+	_blade_muzzles.clear()
+	for i: int in _emitters.size():
+		var flash: MeshInstance3D = glowing(Fx.ball(0.5), light(WHITE, 4.6, 1.1))
+		flash.name = "RefocuserMuzzle_%d" % i
+		flash.visible = false
+		flash.scale = Vector3.ONE * 0.16
+		_emitters[i].add_child(flash)
+		_blade_muzzles.append(flash)
+
+
+## Folds the back fan away or fans it out. Remote puppets call this from the refocuser RPC.
+func set_refocuser(active: bool) -> void:
+	if active == _refocuser_active:
+		return
+	_refocuser_active = active
+	var now: int = Time.get_ticks_msec()
+	var count: int = _blades.size()
+	if active:
+		_refocuser_deploy_until_ms = now + int((REFOCUSER_WAIT_S + REFOCUSER_DEPLOY_S) * 1000.0)
+		_refocuser_out_until_ms = 0
+		_refocuser_locked = false
+		_lock_flash = 0.0
+		for i: int in count:
+			# Left and right open as a pair, from the top down; they close from the bottom up.
+			_blade_delay[i] = REFOCUSER_WAIT_S + float(i % 4) * REFOCUSER_STAGGER_S
+	else:
+		_refocuser_out_until_ms = now + int(REFOCUSER_OUT_S * 1000.0)
+		_refocuser_deploy_until_ms = 0
+		for i: int in count:
+			_blade_delay[i] = float(3 - i % 4) * REFOCUSER_RETRACT_STAGGER_S
+	_refocuser_awake = true
+	if active and _refocuser != null:
+		_refocuser.visible = true
+
+
+func is_refocuser_deployed() -> bool:
+	return _refocuser_active
+
+
+## Blade tip 0 is the upper-left emitter, 1 the upper-right; never null and always inside the tree once ready.
+func get_refocuser_emitter(index: int) -> Node3D:
+	var i: int = clampi(index, 0, 1)
+	if i < _emitters.size():
+		var node: Node3D = _emitters[i]
+		if is_instance_valid(node):
+			return node
+	if not _emitters.is_empty() and is_instance_valid(_emitters[0]):
+		return _emitters[0]
+	var socket: Node3D = get_socket("palm_l" if i == 0 else "palm_r")
+	return socket if socket != null else self
+
+
+## A blade fired: flashes that blade's muzzle lens and kicks the fan back on its springs.
+func refocuser_pulse(right: bool) -> void:
+	if not _refocuser_active and not _refocuser_awake:
+		return
+	# Both tips fire with every pulse; the one over the firing palm a touch brighter.
+	_blade_shot_ms.fill(Time.get_ticks_msec())
+	_blade_bright = 1 if right else 0
+	_kick_blades(1.0)
+
+
+func _kick_blades(strength: float) -> void:
+	for i: int in _blades.size():
+		_blade_vel[i] -= 6.2 * strength * (0.78 + 0.06 * float(i % 3))
+	_blade_kick = maxf(_blade_kick, strength)
+	_refocuser_awake = true
+
+
+func _blade_apply(i: int) -> void:
+	var b: float = _blade_bloom[i]
+	var fold: float = 1.0 - b
+	var spin: Basis = Basis(_blade_axis[i], _blade_angle[i] * fold)
+	var s: float = lerpf(REFOCUSER_FOLD_SCALE, 1.0, b)
+	var rest: Transform3D = _blade_rest[i]
+	var local: Transform3D = Transform3D(spin * rest.basis * Basis.from_scale(Vector3(s, s, s)), _blade_hub + spin * ((rest.origin - _blade_hub) * s))
+	_blades[i].transform = _blade_parent_inv[i] * local
+
+
+func _move_refocuser(delta: float) -> void:
+	if not _refocuser_awake:
+		return
+	var now: int = Time.get_ticks_msec()
+	var step: float = clampf(delta, 0.0, 0.05)
+	if _blade_kick > 0.0:
+		_blade_kick = maxf(0.0, _blade_kick - step * 4.8)
+	if _lock_flash > 0.0:
+		_lock_flash = maxf(0.0, _lock_flash - step * 3.6)
+	var target: float = 1.0 if _refocuser_active else 0.0
+	var omega: float = REFOCUSER_DEPLOY_OMEGA if _refocuser_active else REFOCUSER_RETRACT_OMEGA
+	var zeta: float = REFOCUSER_DEPLOY_ZETA if _refocuser_active else REFOCUSER_RETRACT_ZETA
+	var snap_x: float = 0.012 if _refocuser_active else 0.003
+	var snap_v: float = 0.12 if _refocuser_active else 0.04
+	var busy: bool = _blade_kick > 0.0 or _lock_flash > 0.0
+	for i: int in _blades.size():
+		if _blade_delay[i] > 0.0:
+			_blade_delay[i] = maxf(0.0, _blade_delay[i] - step)
+			busy = true
+			_blade_apply(i)
+			continue
+		var x: float = _blade_bloom[i]
+		var v: float = _blade_vel[i]
+		if absf(x - target) > snap_x or absf(v) > snap_v:
+			var accel: float = omega * omega * (target - x) - 2.0 * zeta * omega * v
+			v += accel * step
+			x += v * step
+			if target <= 0.0 and x <= 0.0:
+				x = 0.0
+				v = 0.0
+			elif target >= 1.0 and x < 0.0:
+				x = 0.0
+				v = 0.0
+			_blade_bloom[i] = x
+			_blade_vel[i] = v
+			busy = true
+		elif x != target:
+			_blade_bloom[i] = target
+			_blade_vel[i] = 0.0
+			busy = true
+		_blade_apply(i)
+	for i: int in _blade_muzzles.size():
+		var flash: MeshInstance3D = _blade_muzzles[i]
+		var since: float = float(now - _blade_shot_ms[i]) / 1000.0
+		var lit: bool = since >= 0.0 and since < REFOCUSER_FLASH_S and _refocuser_active
+		if flash.visible != lit:
+			flash.visible = lit
+		if lit:
+			flash.scale = Vector3.ONE * lerpf(0.2, 0.05, since / REFOCUSER_FLASH_S) * (1.25 if i == _blade_bright else 1.0)
+			busy = true
+	if _refocuser_active and not _refocuser_locked and not busy:
+		_refocuser_locked = true
+		_lock_flash = 1.0
+		busy = true
+	if _refocuser_glow != null and not _blades.is_empty():
+		var mean: float = 0.0
+		for i: int in _blades.size():
+			mean += _blade_bloom[i]
+		mean /= float(_blades.size())
+		# The hub grows out of the back plate with the first blades and sinks into it with the last.
+		_refocuser.transform = _refocuser_seat.scaled_local(Vector3.ONE * maxf(0.02, smoothstep(0.0, 0.22, mean)))
+		_refocuser_glow.scale = Vector3.ONE * (0.025 + 0.065 * maxf(mean, 0.0)) * (1.0 + 0.45 * _lock_flash)
+	if not busy:
+		if not _refocuser_active:
+			for i: int in _blades.size():
+				_blade_bloom[i] = 0.0
+				_blade_vel[i] = 0.0
+				_blade_delay[i] = 0.0
+			if _refocuser != null:
+				_refocuser.visible = false
+		_refocuser_awake = false

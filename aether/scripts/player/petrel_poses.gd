@@ -198,6 +198,41 @@ static func _brace(drop: float, width: float) -> Dictionary:
 	}
 
 
+## On his feet with the back fan out: dug in low, chest proud, arms bent and ready.
+static func _stand() -> Dictionary:
+	return _with(_hover(), {
+		"hips": Vector3(0, -0.01, 0),
+		"leg_l": [Vector3(0.10, -0.99, 0.04), Vector3(0.05, -0.99, -0.06), 0.0],
+		"leg_r": [Vector3(-0.10, -0.99, 0.02), Vector3(-0.05, -0.98, -0.08), 0.0],
+	})
+
+
+## Arc Refocuser on his feet: braced wide, hips low, the torso free to turn and shoot.
+static func _refocuser_stand() -> Dictionary:
+	return {
+		"hips": Vector3(0, -0.12, 0),
+		"pelvis": Vector3(3, 0, 0), "spine_01": Vector3(-2, 0, 0), "spine_02": Vector3(-4, 0, 0), "spine_03": Vector3(-4, 0, 0), "neck_01": Vector3(2, 0, 0), "Head": Vector3(2, 0, 0),
+		"arm_l": [Vector3(0.66, -0.70, -0.08), Vector3(0.52, -0.66, 0.40), Vector3(0.12, -0.95, 0.08), Vector3(0.68, -0.10, 0.72)],
+		"arm_r": [Vector3(-0.66, -0.70, -0.08), Vector3(-0.52, -0.66, 0.40), Vector3(-0.12, -0.95, 0.08), Vector3(-0.68, -0.10, 0.72)],
+		"leg_l": [Vector3(0.30, -0.88, 0.30), Vector3(0.14, -0.88, -0.42), -4.0],
+		"leg_r": [Vector3(-0.34, -0.90, 0.16), Vector3(-0.16, -0.84, -0.50), 12.0],
+		"fist": 0.18,
+	}
+
+
+## Arc Refocuser in the air: upright turret hover, knees loose, both palms ready to answer.
+static func _refocuser_hover() -> Dictionary:
+	return {
+		"hips": Vector3.ZERO,
+		"pelvis": Vector3(2, 0, 0), "spine_01": Vector3(-2, 0, 0), "spine_02": Vector3(-4, 0, 0), "spine_03": Vector3(-3, 0, 0), "neck_01": Vector3(2, 0, 0), "Head": Vector3(2, 0, 0),
+		"arm_l": [Vector3(0.66, -0.70, -0.14), Vector3(0.50, -0.66, 0.40), Vector3(0.12, -0.96, 0.06), Vector3(0.68, -0.14, 0.70)],
+		"arm_r": [Vector3(-0.66, -0.70, -0.14), Vector3(-0.50, -0.66, 0.40), Vector3(-0.12, -0.96, 0.06), Vector3(-0.68, -0.14, 0.70)],
+		"leg_l": [Vector3(0.14, -0.94, 0.18), Vector3(0.08, -0.90, -0.36), 36.0],
+		"leg_r": [Vector3(-0.16, -0.96, 0.06), Vector3(-0.09, -0.92, -0.28), 42.0],
+		"fist": 0.18,
+	}
+
+
 ## Flat as a bolt, legs locked together for the ring, both fists ahead behind the light.
 static func _ram() -> Dictionary:
 	return {
@@ -349,6 +384,31 @@ static func _bake(skeleton: Skeleton3D, prefix: String) -> void:
 	# On his feet the same, dug in.
 	_loop(skeleton, prefix, "petrel_unibeam_ground", 0.6, _with(_beam(), _brace(0.15, 0.42)), [["hips", 0, Vector3(0.004, 0.006, 0.004), 5, 0.0], ["spine_02", 0, Vector3(1.2, 1.0, 0), 4, 0.1], ["spine_03", 0, Vector3(1.0, 0, 1.0), 5, 0.4], ["arm_l", 1, Vector3(3, 2, 2), 4, 0.2], ["arm_r", 1, Vector3(3, 2, 2), 5, 0.6]])
 	_clip(skeleton, prefix, "petrel_unibeam_charge_ground", false, [[0.0, _with(hover, _brace(0.04, 0.30))], [0.32, _with(_coil(16.0), _brace(0.20, 0.42))], [0.78, _with(_coil(24.0), _brace(0.26, 0.44))], [1.0, _with(_coil(30.0), _brace(0.30, 0.46))]])
+	# Arc Refocuser: the quick fan-out with a spring overshoot, the held turret pose, and the snapping fold back.
+	var ref_hover: Dictionary = _refocuser_hover()
+	var ref_stand: Dictionary = _refocuser_stand()
+	var ref_flare: Dictionary = _with(_burst(), {
+		"pelvis": Vector3(-10, 0, 0), "spine_02": Vector3(-18, 0, 0), "spine_03": Vector3(-16, 0, 0),
+		"leg_l": [Vector3(0.22, -0.94, 0.22), Vector3(0.14, -0.92, -0.30), 44.0],
+		"leg_r": [Vector3(-0.24, -0.96, 0.04), Vector3(-0.15, -0.90, -0.36), 50.0]})
+	_clip(skeleton, prefix, "petrel_refocuser_deploy", false, [[0.0, hover],
+		[0.07, _with(_coil(16.0), {"leg_l": [Vector3(0.18, -0.88, 0.44), Vector3(0.10, -0.86, -0.50), 32.0], "leg_r": [Vector3(-0.18, -0.90, 0.38), Vector3(-0.10, -0.84, -0.54), 36.0]})],
+		[0.15, ref_flare], [0.25, ref_hover]])
+	_clip(skeleton, prefix, "petrel_refocuser_deploy_ground", false, [[0.0, _stand()], [0.07, _with(_coil(18.0), _brace(0.20, 0.44))], [0.15, _with(ref_flare, _brace(0.10, 0.48))], [0.25, ref_stand]])
+	_loop(skeleton, prefix, "petrel_refocuser_loop", 2.0, ref_hover, [
+		["hips", 0, Vector3(0.0, 0.014, 0.0), 2, 0.0], ["spine_02", 0, Vector3(0.9, 0.8, 0), 2, 0.12], ["spine_03", 0, Vector3(0.7, 0.9, 0), 3, 0.35],
+		["arm_l", 1, Vector3(1.8, 0, 1.4), 2, 0.2], ["arm_r", 1, Vector3(1.8, 0, -1.4), 2, 0.29], ["arm_l", 2, Vector3(2.6, 0, 1.0), 2, 0.5],
+		["arm_r", 2, Vector3(2.6, 0, -1.0), 2, 0.55], ["leg_l", 1, Vector3(2.4, 0, 0.8), 2, 0.4], ["leg_r", 1, Vector3(2.2, 0, -0.8), 2, 0.52],
+		["Head", 0, Vector3(0.8, 2.4, 0), 1, 0.0]])
+	_loop(skeleton, prefix, "petrel_refocuser_loop_ground", 2.0, ref_stand, [
+		["hips", 0, Vector3(0.0, 0.012, 0.0), 2, 0.0], ["spine_02", 0, Vector3(0.9, 0.7, 0), 2, 0.12], ["spine_03", 0, Vector3(0.7, 0.8, 0), 3, 0.35],
+		["arm_l", 1, Vector3(1.6, 0, 1.2), 2, 0.2], ["arm_r", 1, Vector3(1.6, 0, -1.2), 2, 0.29], ["arm_l", 2, Vector3(2.2, 0, 1.0), 2, 0.5],
+		["arm_r", 2, Vector3(2.2, 0, -1.0), 2, 0.55], ["leg_l", 1, Vector3(1.2, 0, 0), 2, 0.4], ["leg_r", 1, Vector3(1.2, 0, 0), 2, 0.52],
+		["Head", 0, Vector3(0.6, 2.0, 0), 1, 0.0]])
+	_clip(skeleton, prefix, "petrel_refocuser_out", false, [[0.0, ref_hover],
+		[0.05, _with(_coil(10.0), {"leg_l": [Vector3(0.10, -0.98, 0.18), Vector3(0.06, -0.96, -0.24), 40.0], "leg_r": [Vector3(-0.12, -0.98, 0.04), Vector3(-0.07, -0.94, -0.20), 46.0]})],
+		[0.20, hover]])
+	_clip(skeleton, prefix, "petrel_refocuser_out_ground", false, [[0.0, ref_stand], [0.05, _with(_coil(10.0), _brace(0.16, 0.42))], [0.20, _stand()]])
 
 
 ## A pose that lives: each layer swings one part by a few degrees (or metres, for the hips) in its own time.

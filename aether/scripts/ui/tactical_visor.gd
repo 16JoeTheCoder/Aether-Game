@@ -21,7 +21,7 @@ const LINGER_S: float = 0.7
 const HURT_S: float = 1.1
 const HIT_S: float = 0.14
 const KEYS: Array[String] = ["rmb", "q", "e", "x"]
-const LABELS: Array[String] = ["SALVO", "NOVA", "UNIBOOSTER", "UNIBEAM"]
+const LABELS: Array[String] = ["SALVO", "REFOCUSER", "UNIBOOSTER", "UNIBEAM"]
 ## Where each wait sits beside the reactor ring.
 const SEATS: Array[Vector2] = [Vector2(-154, 4), Vector2(-78, 4), Vector2(78, 4), Vector2(154, 4)]
 
