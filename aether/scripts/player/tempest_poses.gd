@@ -481,6 +481,115 @@ static func _bake(skeleton: Skeleton3D, prefix: String) -> void:
 		[0.72, idle],
 	])
 
+	# Edge-first LMB melee combo (hit frames match TempestCombat.SWING_HITS [0.17, 0.19, 0.38]; lengths > hit + 0.2 s).
+	# Cutting edge lies along palm-side (-Y in hand rest); every swing aligns the wrist so the blade leads the arc
+	# cleanly outside the head, torso and cape.
+	_clip(skeleton, prefix, "tempest_drive_a", false, [
+		[0.00, _with(idle, {
+			"pelvis": Vector3(4, -18, 0), "spine_02": Vector3(-4, -16, 0), "spine_03": Vector3(-4, -12, 0), "Head": Vector3(0, 18, 0),
+			"arm_l": [Vector3(0.42, -0.72, 0.56), Vector3(0.18, -0.44, 0.88), Vector3(-0.68, -0.58, 0.44), Vector3(0.10, -0.24, 0.96)],
+			"arm_r": [Vector3(-0.76, -0.32, -0.56), Vector3(-0.66, -0.18, -0.72), Vector3(0.48, -0.72, 0.50), Vector3(-0.72, -0.62, -0.30)],
+		})],
+		[0.09, _with(idle, {
+			"hips": Vector3(0.0, -0.06, 0.0),
+			"pelvis": Vector3(8, -28, 0), "spine_02": Vector3(-8, -24, 0), "spine_03": Vector3(-6, -18, 0), "Head": Vector3(0, 28, 0),
+			"arm_l": [Vector3(0.36, -0.56, 0.74), Vector3(0.10, -0.26, 0.96), Vector3(-0.74, -0.50, 0.44), Vector3(0.08, -0.16, 0.98)],
+			"arm_r": [Vector3(-0.82, -0.10, -0.56), Vector3(-0.70, 0.08, -0.70), Vector3(0.44, -0.64, 0.62), Vector3(-0.74, -0.58, -0.34)],
+			"leg_l": [Vector3(0.18, -0.92, 0.34), Vector3(0.14, -0.96, -0.24), 0.0],
+			"leg_r": [Vector3(-0.22, -0.92, -0.32), Vector3(-0.18, -0.92, -0.34), 8.0],
+		})],
+		[0.17, _with(idle, {
+			"hips": Vector3(0.0, -0.08, 0.06),
+			"pelvis": Vector3(14, 18, 0), "spine_02": Vector3(12, 22, -4), "spine_03": Vector3(8, 18, -4), "Head": Vector3(-8, -18, 0),
+			"arm_l": [Vector3(0.62, -0.68, -0.38), Vector3(0.48, -0.68, -0.54), Vector3(-0.62, -0.64, -0.44), Vector3(0.24, -0.70, 0.66)],
+			"arm_r": [Vector3(-0.18, -0.12, 0.97), Vector3(0.12, -0.08, 0.99), Vector3(0.18, -0.96, -0.16), Vector3(-0.96, -0.18, 0.14)],
+			"leg_l": [Vector3(0.20, -0.84, 0.50), Vector3(0.14, -0.94, -0.30), 0.0],
+			"leg_r": [Vector3(-0.18, -0.90, -0.40), Vector3(-0.14, -0.86, -0.48), 16.0],
+		})],
+		[0.29, _with(idle, {
+			"hips": Vector3(0.0, -0.07, 0.06),
+			"pelvis": Vector3(16, 28, 0), "spine_02": Vector3(14, 28, -6), "spine_03": Vector3(10, 22, -6), "Head": Vector3(-10, -28, 0),
+			"arm_l": [Vector3(0.66, -0.60, -0.44), Vector3(0.54, -0.58, -0.60), Vector3(-0.64, -0.60, -0.48), Vector3(0.26, -0.66, 0.70)],
+			"arm_r": [Vector3(0.28, -0.26, 0.92), Vector3(0.56, -0.24, 0.79), Vector3(0.08, -0.92, -0.38), Vector3(-0.88, -0.22, 0.42)],
+			"leg_l": [Vector3(0.20, -0.84, 0.50), Vector3(0.14, -0.94, -0.30), 0.0],
+			"leg_r": [Vector3(-0.18, -0.90, -0.40), Vector3(-0.14, -0.86, -0.48), 16.0],
+		})],
+		[0.48, idle],
+	])
+
+	_clip(skeleton, prefix, "tempest_drive_b", false, [
+		[0.00, _with(idle, {
+			"pelvis": Vector3(10, 22, 0), "spine_02": Vector3(8, 20, -4), "Head": Vector3(-4, -20, 0),
+			"arm_l": [Vector3(0.58, -0.68, -0.44), Vector3(0.46, -0.66, -0.58), Vector3(-0.62, -0.64, -0.44), Vector3(0.24, -0.68, 0.68)],
+			"arm_r": [Vector3(0.22, -0.30, 0.92), Vector3(0.52, -0.26, 0.81), Vector3(-0.22, 0.92, 0.30), Vector3(0.84, 0.32, -0.44)],
+		})],
+		[0.10, _with(idle, {
+			"hips": Vector3(0.0, -0.07, 0.0),
+			"pelvis": Vector3(12, 30, 0), "spine_02": Vector3(10, 28, -6), "spine_03": Vector3(6, 22, -4), "Head": Vector3(-6, -28, 0),
+			"arm_l": [Vector3(0.62, -0.64, -0.44), Vector3(0.52, -0.60, -0.60), Vector3(-0.62, -0.62, -0.46), Vector3(0.26, -0.66, 0.70)],
+			"arm_r": [Vector3(0.32, -0.24, 0.91), Vector3(0.62, -0.20, 0.76), Vector3(-0.24, 0.92, 0.30), Vector3(0.80, 0.34, -0.48)],
+			"leg_l": [Vector3(0.18, -0.88, 0.42), Vector3(0.14, -0.94, -0.30), 0.0],
+			"leg_r": [Vector3(-0.20, -0.92, -0.32), Vector3(-0.16, -0.90, -0.40), 12.0],
+		})],
+		[0.19, _with(idle, {
+			"hips": Vector3(0.0, -0.08, 0.06),
+			"pelvis": Vector3(12, -16, 0), "spine_02": Vector3(10, -20, 4), "spine_03": Vector3(8, -18, 4), "Head": Vector3(-6, 18, 0),
+			"arm_l": [Vector3(0.46, -0.68, 0.56), Vector3(0.22, -0.44, 0.86), Vector3(-0.68, -0.58, 0.44), Vector3(0.14, -0.24, 0.96)],
+			"arm_r": [Vector3(-0.34, -0.14, 0.93), Vector3(-0.46, -0.14, 0.88), Vector3(-0.18, 0.96, 0.18), Vector3(0.88, 0.08, 0.46)],
+			"leg_l": [Vector3(0.16, -0.90, -0.38), Vector3(0.12, -0.88, -0.44), 14.0],
+			"leg_r": [Vector3(-0.20, -0.84, 0.50), Vector3(-0.14, -0.94, -0.30), 0.0],
+		})],
+		[0.32, _with(idle, {
+			"hips": Vector3(0.0, -0.06, 0.04),
+			"pelvis": Vector3(10, -28, 0), "spine_02": Vector3(8, -30, 6), "spine_03": Vector3(6, -24, 6), "Head": Vector3(-4, 28, 0),
+			"arm_l": [Vector3(0.44, -0.66, 0.60), Vector3(0.22, -0.38, 0.90), Vector3(-0.70, -0.54, 0.46), Vector3(0.12, -0.20, 0.96)],
+			"arm_r": [Vector3(-0.78, -0.22, 0.58), Vector3(-0.88, -0.22, 0.42), Vector3(-0.10, 0.96, 0.24), Vector3(0.56, -0.18, 0.80)],
+		})],
+		[0.52, idle],
+	])
+
+	_clip(skeleton, prefix, "tempest_drive_heavy", false, [
+		[0.00, _with(idle, {
+			"pelvis": Vector3(-4, -10, 0), "spine_02": Vector3(-8, -8, 0),
+			"arm_l": [Vector3(0.44, 0.28, 0.84), Vector3(0.24, 0.52, 0.82), Vector3(-0.62, -0.44, 0.64), Vector3(0.18, 0.68, 0.70)],
+			"arm_r": [Vector3(-0.56, 0.36, 0.74), Vector3(-0.42, 0.68, 0.60), Vector3(0.92, -0.14, 0.36), Vector3(-0.26, -0.34, 0.90)],
+		})],
+		[0.16, _with(idle, {
+			"hips": Vector3(0.0, 0.05, -0.02),
+			"pelvis": Vector3(-14, -10, 0), "spine_01": Vector3(-10, 0, 0), "spine_02": Vector3(-18, -6, 0), "spine_03": Vector3(-16, -4, 0), "Head": Vector3(16, 6, 0),
+			"arm_l": [Vector3(0.48, 0.80, 0.36), Vector3(0.30, 0.94, 0.16), Vector3(-0.76, -0.16, 0.62), Vector3(0.16, 0.90, 0.38)],
+			"arm_r": [Vector3(-0.46, 0.84, 0.28), Vector3(-0.34, 0.90, 0.24), Vector3(0.94, 0.12, 0.32), Vector3(-0.28, -0.28, 0.92)],
+			"leg_l": [Vector3(0.18, -0.94, 0.28), Vector3(0.14, -0.96, -0.22), 0.0],
+			"leg_r": [Vector3(-0.18, -0.96, -0.20), Vector3(-0.14, -0.96, -0.22), 8.0],
+		})],
+		[0.25, _with(idle, {
+			"hips": Vector3(0.0, -0.06, 0.04),
+			"pelvis": Vector3(10, 2, 0), "spine_01": Vector3(6, 0, 0), "spine_02": Vector3(12, 4, 0), "spine_03": Vector3(10, 4, 0), "Head": Vector3(-10, -2, 0),
+			"arm_l": [Vector3(0.50, -0.40, -0.76), Vector3(0.40, -0.46, -0.78), Vector3(-0.66, -0.58, -0.46), Vector3(0.20, -0.72, 0.66)],
+			"arm_r": [Vector3(-0.30, 0.08, 0.95), Vector3(-0.20, -0.10, 0.97), Vector3(0.96, 0.08, 0.22), Vector3(-0.08, -0.88, 0.46)],
+		})],
+		[0.35, _with(idle, {
+			"hips": Vector3(0.0, -0.22, 0.10),
+			"pelvis": Vector3(22, 8, 0), "spine_01": Vector3(10, 0, 0), "spine_02": Vector3(14, 6, 0), "spine_03": Vector3(8, 6, 0), "Head": Vector3(-22, -6, 0),
+			"arm_l": [Vector3(0.54, -0.50, -0.68), Vector3(0.44, -0.48, -0.76), Vector3(-0.66, -0.58, -0.46), Vector3(0.20, -0.72, 0.66)],
+			"arm_r": [Vector3(-0.22, -0.18, 0.96), Vector3(-0.14, -0.24, 0.96), Vector3(0.98, 0.08, 0.14), Vector3(0.08, -0.96, -0.26)],
+			"leg_l": [Vector3(0.20, -0.68, 0.70), Vector3(0.14, -0.90, -0.40), 0.0],
+			"leg_r": [Vector3(-0.20, -0.86, -0.46), Vector3(-0.14, -0.78, -0.60), 22.0],
+		})],
+		[0.58, _with(idle, {
+			"hips": Vector3(0.0, -0.22, 0.10),
+			"pelvis": Vector3(22, 8, 0), "spine_01": Vector3(10, 0, 0), "spine_02": Vector3(14, 6, 0), "spine_03": Vector3(8, 6, 0), "Head": Vector3(-22, -6, 0),
+			"arm_l": [Vector3(0.56, -0.50, -0.66), Vector3(0.46, -0.48, -0.74), Vector3(-0.66, -0.58, -0.46), Vector3(0.20, -0.72, 0.66)],
+			"arm_r": [Vector3(-0.22, -0.22, 0.95), Vector3(-0.14, -0.28, 0.95), Vector3(0.98, 0.06, 0.14), Vector3(0.08, -0.95, -0.28)],
+			"leg_l": [Vector3(0.20, -0.68, 0.70), Vector3(0.14, -0.88, -0.44), 0.0],
+			"leg_r": [Vector3(-0.20, -0.86, -0.46), Vector3(-0.14, -0.78, -0.60), 24.0],
+		})],
+		[0.82, idle],
+	])
+	_baked["swing_a"] = _baked["tempest_drive_a"].duplicate() as Animation
+	_baked["swing_b"] = _baked["tempest_drive_b"].duplicate() as Animation
+	_baked["swing_heavy"] = _baked["tempest_drive_heavy"].duplicate() as Animation
+
 
 ## Re-authors ONLY the right arm + right fingers on an existing mocap locomotion clip (walk/jog/run_sprint) so the
 ## legs keep natural stride and ground contact while the heavy axe stays low and wide outside his body and cape.

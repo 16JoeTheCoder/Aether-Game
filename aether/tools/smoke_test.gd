@@ -1801,10 +1801,10 @@ func _check_tempest_kit() -> void:
 	var combat: TempestCombat = hero.get_combat() as TempestCombat
 	_want(combat.uses_simplified_contract(), "Tempest is not on the simplified contract")
 	hero.set_origin_tier(GameTypes.OriginTier.MK1_SCRAP)
-	var blunt: String = (hero.get_animator() as TempestAnimator).weapon_path()
+	var mk1_weapon: String = (hero.get_animator() as TempestAnimator).weapon_path()
 	var weak_forge: float = combat.forge()
 	hero.set_origin_tier(GameTypes.OriginTier.OMEGA_SUIT)
-	_want((hero.get_animator() as TempestAnimator).weapon_path() != blunt and combat.forge() > weak_forge, "hammer never becomes the axe")
+	_want(mk1_weapon == TempestAnimator.AXE and (hero.get_animator() as TempestAnimator).weapon_path() == TempestAnimator.AXE and combat.forge() > weak_forge, "Tempest must always wield the storm axe and scale forge across Marks")
 	# Primary (LMB) on a close foe drives forward with tempest_drive_*.
 	hero.recall_to(DECK + Vector3(0, 0.2, 0))
 	hero.repair_full()

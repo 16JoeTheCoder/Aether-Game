@@ -5,8 +5,9 @@ render_mode blend_mix, depth_draw_opaque, cull_back, diffuse_burley, specular_sc
 //   dark red-brown = harness/copper band, dark purple/brown = leather grips, rest = dark forged steel.
 // Every rune panel is remapped to dark blued steel with thin carved glyph strokes that light up; nothing keeps
 // its source paint (no pale faces, pink bands or flat cyan slabs).
-// `tier` 0 maul (dull iron, faint embers in the glyphs), 1 axe (lit runes, hot edge),
-// 2 crowned axe (blazing runes, slow energy pulse climbing the haft). `charge` 0..1 fans everything up.
+// `tier` 0 MK1 scrap axe (plain weathered iron, leather grip, zero rune emission at rest),
+// 1 MK2 storm axe (forged dark steel, glowing cyan rune inlay, brass/bronze bands, keen edge),
+// 2 Omega crowned storm axe (blazing runes, climbing haft energy pulse). `charge` 0..1 fans everything up.
 
 #include "surface_detail.gdshaderinc"
 
@@ -173,30 +174,32 @@ void fragment() {
 	ALBEDO = base;
 
 	// --- Light ---------------------------------------------------------------------------------------
-	// At rest nothing on the steel is emissive: only the carved glyph strokes glow, blue-white and kept low
-	// enough that the rune shape stays readable. Odinforce (charge) brightens them and adds thin crawling arcs.
+	// MK1 (tier 0) has ZERO rune/haft emission at rest — plain weathered iron & leather; lightning only on hit/charge.
+	// MK2 (tier 1) lights the carved rune inlay blue-white; Omega (tier 2) blazes with a climbing haft energy pulse.
 	float pulse = 0.86 + 0.14 * sin(TIME * 3.2 - obj.y * 2.6);
 	float climb = pow(0.5 + 0.5 * sin(obj.y * 5.2 - TIME * 2.2), 5.0);
-	float wave = exp(-pow((fract(TIME * 0.22) * 2.2 - 1.1 - obj.y) * 5.5, 2.0)) * (0.30 + 0.70 * t1);
+	float wave = exp(-pow((fract(TIME * 0.22) * 2.2 - 1.1 - obj.y) * 5.5, 2.0)) * t1;
 
 	vec3 glow = vec3(0.0);
-	// Runes: cooling embers at tier 0, lit blue-white at 1, blazing at 2 (only the carved strokes glow).
-	float flick = 0.78 + 0.22 * sin(TIME * 4.6 + obj.y * 9.0 + obj.x * 11.0);
-	vec3 rune_t0 = ember_color * (0.34 + 0.26 * flick);
-	vec3 rune_t1 = mix(rune_color, vec3(0.80, 0.93, 1.0), 0.32) * (0.90 * pulse);
-	vec3 rune_t2 = mix(rune_color, vec3(0.88, 0.96, 1.0), 0.48) * (1.45 * pulse);
+	vec3 rune_t0 = vec3(0.0);
+	vec3 rune_t1 = mix(rune_color, vec3(0.80, 0.93, 1.0), 0.34) * (0.95 * pulse);
+	vec3 rune_t2 = mix(rune_color, vec3(0.90, 0.97, 1.0), 0.52) * (1.60 * pulse);
 	vec3 rune_e = mix(rune_t0, rune_t1, t1);
 	rune_e = mix(rune_e, rune_t2, t2);
-	glow += rune_e * rune * (glyph * 1.10 + 0.012 + climb * t2 * glyph * 0.45);
+	glow += rune_e * rune * (glyph * 1.15 + 0.015 * t1 + climb * t2 * glyph * 0.55);
 
-	// Slow wave of energy climbing the haft on the crowned axe: blue light along trims and grip seams only.
+	// Edge arc sheen on MK2/Omega (never glowing at MK1).
+	glow += mix(rune_color, vec3(0.86, 0.95, 1.0), 0.4) * edge * (0.04 * t1 + 0.09 * t2) * pulse;
+
+	// Slow wave of energy climbing the haft on MK2/Omega: blue light along trims and grip seams only.
 	float seam = grip * smoothstep(0.55, 0.75, value_noise(obj * vec3(60.0, 22.0, 60.0)));
-	float path_light = gold * 0.20 + copper * 0.26 + seam * 0.55 + steel * 0.02;
-	glow += rune_color * path_light * (wave * 0.42 + climb * t2 * 0.26) * (0.20 + 0.85 * t2 + 0.30 * t1);
+	float path_light = gold * 0.22 + copper * 0.26 + seam * 0.55 + steel * 0.02;
+	glow += rune_color * path_light * (wave * 0.45 + climb * t2 * 0.32) * (0.30 * t1 + 0.85 * t2);
 
-	// Odinforce: runes clearly brighter, thin electric arcs crawling over the metal; the blade stays steel.
-	glow *= 1.0 + 0.50 * charge;
+	// Odinforce / hit charge: lights runes even on MK1 and crawls electric arcs across the metal.
+	glow *= 1.0 + 0.60 * charge;
 	if (charge > 0.001) {
+		glow += rune_color * rune * glyph * 0.85 * charge * (1.0 - t1);
 		vec3 an2 = abs(obj_n);
 		vec2 ap;
 		if (an2.z >= an2.x && an2.z >= an2.y) {
@@ -213,11 +216,11 @@ void fragment() {
 		float patches = smoothstep(0.58, 0.80, noise2(ap * 4.5 + vec2(TIME * 0.5, 1.7)));
 		float flick2 = 0.30 + 0.70 * step(0.45, hash12(vec2(floor(TIME * 15.0), 3.1)));
 		float arcs = clamp(arc_a + arc_b * 0.65, 0.0, 1.0) * patches * flick2;
-		glow += mix(rune_color, vec3(0.90, 0.96, 1.0), 0.45) * arcs * charge * (0.50 + 0.28 * t1 + 0.24 * t2) * (0.55 + 0.45 * steel + 0.30 * edge);
+		glow += mix(rune_color, vec3(0.90, 0.96, 1.0), 0.45) * arcs * charge * (0.55 + 0.28 * t1 + 0.28 * t2) * (0.55 + 0.45 * steel + 0.30 * edge);
 	}
-	// Thin cold rim keeps the weapon readable against dark ground and sky.
+	// Thin cold rim keeps MK2/Omega/Odinforce readable against dark ground and sky (zero at MK1 rest).
 	float rim = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 3.5);
-	glow += vec3(0.30, 0.44, 0.68) * rim * (0.03 + 0.05 * t1 + 0.07 * charge);
+	glow += vec3(0.30, 0.44, 0.68) * rim * (0.055 * t1 + 0.04 * t2 + 0.08 * charge);
 
 	EMISSION = glow * mix(1.0, 0.72, grit);
 }

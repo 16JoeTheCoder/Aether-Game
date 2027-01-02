@@ -4,8 +4,8 @@ extends HeroRigAnimator
 ## Tempest's extras on the shared rig: the weapon in the right fist, the full storm-god flight/hover
 ## state machine (TempestPoses + BlendSpace2D + HeroFlightModifier), the cape and the Odinforce regalia.
 
-const HAMMER: String = "res://assets/models/shared_attachments/storm_hammer_lod0.glb"
 const AXE: String = "res://assets/models/shared_attachments/storm_axe_lod0.glb"
+const GRIP_BASIS: Basis = Basis.IDENTITY
 const HOVER_IDLES: Array[String] = ["tempest_hover_a", "tempest_hover_b", "tempest_hover_c"]
 const MOVES: Dictionary = {
 	"idle_grounded": {"loop": true, "in": 0.25},
@@ -45,10 +45,14 @@ const MOVES: Dictionary = {
 	"tempest_cruise_to_boost": {"in": 0.12, "out": 0.14},
 	"tempest_land_recover": {"in": 0.06, "out": 0.20},
 	"tempest_crash_recover": {"in": 0.08, "out": 0.22},
+	"tempest_drive_a": {"in": 0.04, "out": 0.16, "body": "auto"},
+	"tempest_drive_b": {"in": 0.04, "out": 0.16, "body": "auto"},
+	"tempest_drive_heavy": {"in": 0.04, "out": 0.18, "body": "full"},
 }
 
 enum Lane { HANG, DRIFT, CRUISE, BOOST }
 
+var _grip_pivot: Node3D
 var _hammer: Node3D
 var _held: bool = true
 var _cape: TempestCape
@@ -150,7 +154,7 @@ func _add_point(space: AnimationNodeBlendSpace2D, clip: String, at: Vector2) -> 
 
 
 func weapon_path() -> String:
-	return HAMMER if get_origin_tier() == GameTypes.OriginTier.MK1_SCRAP else AXE
+	return AXE
 
 
 static func crown(weapon: Node3D, crowned: bool) -> void:
@@ -159,13 +163,19 @@ static func crown(weapon: Node3D, crowned: bool) -> void:
 
 
 func _arm() -> void:
+	if _grip_pivot == null:
+		_grip_pivot = Node3D.new()
+		_grip_pivot.name = "AxeGripPivot"
+		get_socket("hand_r").add_child(_grip_pivot)
 	if _hammer != null:
 		_hammer.queue_free()
+	var tier: int = get_origin_tier()
 	_hammer = Identity.model(weapon_path(), Vector3(0.6, 0.4, 0.4), Color(0.3, 0.34, 0.4))
-	_hammer.scale = Vector3.ONE * (1.12 if get_origin_tier() == GameTypes.OriginTier.OMEGA_SUIT else 1.0)
+	var size_scale: float = 0.92 if tier == GameTypes.OriginTier.MK1_SCRAP else (1.12 if tier == GameTypes.OriginTier.OMEGA_SUIT else 1.0)
+	_hammer.transform = Transform3D(GRIP_BASIS.scaled(Vector3.ONE * size_scale), Vector3.ZERO)
 	_hammer.visible = _held
-	crown(_hammer, get_origin_tier() == GameTypes.OriginTier.OMEGA_SUIT)
-	get_socket("hand_r").add_child(_hammer)
+	crown(_hammer, tier == GameTypes.OriginTier.OMEGA_SUIT)
+	_grip_pivot.add_child(_hammer)
 	dress_weapon(_hammer)
 
 
@@ -332,6 +342,7 @@ func update_pose(state: int, velocity: Vector3, yaw: float, on_floor: bool, max_
 		var watch: float = (0.55 if _lane != Lane.BOOST else 0.35) if flying else 0.0
 		_modifier.look_weight = move_toward(_modifier.look_weight, watch, delta * 5.0)
 	var gliding: bool = PetrelHero.AIR_STATES.has(state)
-	# Keep weapon cleanly aligned; Stage 3 moves grip adjustment onto AxeGripPivot.
-	var target_rot: Vector3 = Vector3(-0.22, 0.0, 0.0) if gliding else Vector3.ZERO
-	_hammer.rotation = _hammer.rotation.lerp(target_rot, 1.0 - exp(-12.0 * delta))
+	# Pitch the grip pivot gently in flight without ever clobbering the weapon's own GRIP_BASIS/scale.
+	if _grip_pivot != null:
+		var target_rot: Vector3 = Vector3(-0.18, 0.0, 0.0) if gliding else Vector3.ZERO
+		_grip_pivot.rotation = _grip_pivot.rotation.lerp(target_rot, 1.0 - exp(-12.0 * delta))
