@@ -29,33 +29,34 @@ static var _spark_ramp: GradientTexture1D
 static var _smoke_ramp: GradientTexture1D
 
 
-## White-hot forked bolt with a blue halo and a short afterimage. `width` 1 is a chain arc, 3 a sky strike.
-static func bolt(parent: Node, from: Vector3, to: Vector3, width: float = 1.0, seconds: float = 0.28, forks: int = 3) -> void:
+## White-hot forked bolt with a blue halo (or gold/white-hot when `gold > 0`) and a short afterimage.
+static func bolt(parent: Node, from: Vector3, to: Vector3, width: float = 1.0, seconds: float = 0.28, forks: int = 3, gold: float = 0.0) -> void:
 	if not _can_draw(parent) or not from.is_finite() or not to.is_finite():
 		return
 	if width <= 0.0 or seconds <= 0.0 or from.distance_squared_to(to) < 0.0004:
 		return
-	_make_bolt(parent, from, to, clampf(width, 0.2, 6.0), _life(seconds), clampi(forks, 0, 9), 1.0, _rng())
+	_make_bolt(parent, from, to, clampf(width, 0.2, 6.0), _life(seconds), clampi(forks, 0, 9), 1.0, _rng(), 1.0, 1.0, gold)
 
 
 ## Where a bolt or the hammer lands: flash, embers, smoke and a small scorch.
-static func impact(parent: Node, at: Vector3, power: float = 1.0) -> void:
+static func impact(parent: Node, at: Vector3, power: float = 1.0, gold: float = 0.0) -> void:
 	if not _can_draw(parent) or not at.is_finite() or power <= 0.0:
 		return
 	var pw: float = clampf(power, 0.15, 4.0)
-	_impact_impl(parent, at, pw, _life(0.14 + 0.03 * pw))
+	_impact_impl(parent, at, pw, _life(0.14 + 0.03 * pw), gold)
 
 
-static func _impact_impl(parent: Node, at: Vector3, power: float, light_seconds: float) -> void:
+static func _impact_impl(parent: Node, at: Vector3, power: float, light_seconds: float, gold: float = 0.0) -> void:
 	var pw: float = clampf(power, 0.15, 4.0)
-	_light_flash(parent, at + Vector3.UP * 0.7, Color(0.74, 0.85, 1.0), 1.5 * pw, 5.0 + 2.5 * pw, light_seconds, false)
+	var flash_col: Color = Color(0.74, 0.85, 1.0).lerp(Color(1.0, 0.84, 0.42), clampf(gold, 0.0, 1.0))
+	_light_flash(parent, at + Vector3.UP * 0.7, flash_col, 1.5 * pw, 5.0 + 2.5 * pw, light_seconds, false)
 	_add_particles(parent, _spark_burst(pw), at + Vector3.UP * 0.12, _particle_life(0.85))
 	_add_particles(parent, _smoke_burst(pw), at + Vector3.UP * 0.22, _particle_life(1.6 + 0.25 * pw))
 	scorch(parent, at, minf(1.3, 0.5 + 0.42 * sqrt(pw)), 3.2 + 0.8 * pw)
 
 
 ## A strike out of the clouds onto `at`.
-static func sky_strike(parent: Node, at: Vector3, power: float = 1.0) -> void:
+static func sky_strike(parent: Node, at: Vector3, power: float = 1.0, gold: float = 0.0) -> void:
 	if not _can_draw(parent) or not at.is_finite() or power <= 0.0:
 		return
 	var rng: RandomNumberGenerator = _rng()
@@ -63,31 +64,33 @@ static func sky_strike(parent: Node, at: Vector3, power: float = 1.0) -> void:
 	var away: Vector3 = _away_from_camera(parent)
 	var lean: float = 70.0 * tan(deg_to_rad(12.5))
 	if pw >= 2.0:
-		_sky_strike_big(parent, at, pw, rng, away, lean)
+		_sky_strike_big(parent, at, pw, rng, away, lean, gold)
 		return
 	var width: float = 3.0 * clampf(pw, 0.5, 1.2)
 	var top: Vector3 = at + Vector3.UP * 70.0 + away * lean + Vector3(rng.randf_range(-5.0, 5.0), rng.randf_range(-4.0, 4.0), rng.randf_range(-5.0, 5.0))
-	_make_bolt(parent, top, at, width, _life(0.44), 7, 0.9, rng, 1.15, 1.6)
+	_make_bolt(parent, top, at, width, _life(0.44), 7, 0.9, rng, 1.15, 1.6, gold)
 	# thinner return stroke off to one side, landing beside the main channel
 	var angle: float = rng.randf() * TAU
 	var top2: Vector3 = at + Vector3.UP * 58.0 + away * (lean * 0.8) + _flat(angle) * rng.randf_range(5.0, 11.0)
 	var side_angle: float = angle + rng.randf_range(0.5, 1.2)
 	var ground2: Vector3 = at + _flat(side_angle) * rng.randf_range(0.8, 2.4 * sqrt(pw))
-	_make_bolt(parent, top2, ground2, width * 0.55, _life(0.36), 4, 0.65, rng, 1.0, 1.3)
-	impact(parent, at, 1.2 * pw)
+	_make_bolt(parent, top2, ground2, width * 0.55, _life(0.36), 4, 0.65, rng, 1.0, 1.3, gold)
+	impact(parent, at, 1.2 * pw, gold)
 	scorch(parent, at, 2.0 + 1.2 * sqrt(pw), 7.5)
-	_light_flash(parent, at + Vector3.UP * 3.0, Color(0.74, 0.84, 1.0), 2.2 * pw, 20.0 + 8.0 * pw, _life(0.22), true)
+	var col: Color = Color(0.74, 0.84, 1.0).lerp(Color(1.0, 0.82, 0.36), clampf(gold, 0.0, 1.0))
+	_light_flash(parent, at + Vector3.UP * 3.0, col, 2.2 * pw, 20.0 + 8.0 * pw, _life(0.22), true)
 
 
 ## The ultimate's answer: a huge trunk that re-strikes three times along slightly different paths,
 ## with secondary strikes all around, all leaning away from the camera so the bolt stays in frame.
-static func _sky_strike_big(parent: Node, at: Vector3, pw: float, rng: RandomNumberGenerator, away: Vector3, lean: float) -> void:
+static func _sky_strike_big(parent: Node, at: Vector3, pw: float, rng: RandomNumberGenerator, away: Vector3, lean: float, gold: float = 0.0) -> void:
 	var rig: Node3D = _holder(parent, at, "SkyStrike")
 	var width: float = 3.0 * clampf(pw, 1.2, 2.0)
 	# one impact and a hard ground flash in the first 0.1 s, then only dim light near the hero
-	_impact_impl(rig, at, 0.9 * pw, _life(0.10))
+	_impact_impl(rig, at, 0.9 * pw, _life(0.10), gold)
 	scorch(parent, at, 2.0 + 1.2 * sqrt(pw), 7.5)
-	_ground_flash(rig, at + Vector3.UP * 2.5, Color(0.74, 0.84, 1.0), 6.5 * pw, 28.0 + 8.0 * pw, _life(0.20))
+	var col: Color = Color(0.74, 0.84, 1.0).lerp(Color(1.0, 0.82, 0.36), clampf(gold, 0.0, 1.0))
+	_ground_flash(rig, at + Vector3.UP * 2.5, col, 6.5 * pw, 28.0 + 8.0 * pw, _life(0.20))
 	# three trunk strikes on slightly different paths over ~0.45 s
 	var main_times: Array[float] = [0.0, 0.115, 0.225]
 	var main_gains: Array[float] = [1.25, 0.95, 0.85]
@@ -98,7 +101,7 @@ static func _sky_strike_big(parent: Node, at: Vector3, pw: float, rng: RandomNum
 		top += _flat(rng.randf() * TAU) * rng.randf_range(2.0, 5.0)
 		var end_at: Vector3 = at + _flat(rng.randf() * TAU) * rng.randf_range(0.0, 0.5)
 		var life_s: float = 0.30
-		_schedule_bolt(rig, main_times[i], top, end_at, main_widths[i], life_s, main_forks[i], main_gains[i], 1.5, 2.2, rng)
+		_schedule_bolt(rig, main_times[i], top, end_at, main_widths[i], life_s, main_forks[i], main_gains[i], 1.5, 2.2, rng, gold)
 	# 4 secondary strikes 6-14 m around the point, staggered through the same window
 	var start_ang: float = rng.randf() * TAU
 	for s: int in 4:
@@ -108,18 +111,18 @@ static func _sky_strike_big(parent: Node, at: Vector3, pw: float, rng: RandomNum
 		var st: float = 0.05 + float(s) * 0.055 + rng.randf_range(0.0, 0.015)
 		var stop: Vector3 = spot + Vector3.UP * rng.randf_range(54.0, 66.0) + away * (lean * rng.randf_range(0.78, 0.98))
 		stop += _flat(rng.randf() * TAU) * rng.randf_range(2.0, 4.5)
-		_schedule_bolt(rig, st, stop, spot, width * rng.randf_range(0.30, 0.42), 0.25, 4, 0.85, 1.1, 1.7, rng)
+		_schedule_bolt(rig, st, stop, spot, width * rng.randf_range(0.30, 0.42), 0.25, 4, 0.85, 1.1, 1.7, rng, gold)
 		_schedule_hit(rig, st, spot, 0.45 * pw)
 	var free_tw: Tween = rig.create_tween()
 	free_tw.tween_interval(1.2)
 	free_tw.tween_callback(rig.queue_free)
 
 
-static func _schedule_bolt(rig: Node3D, delay: float, from: Vector3, to: Vector3, width: float, seconds: float, forks: int, gain: float, fork_boost: float, halo_scale: float, rng: RandomNumberGenerator) -> void:
+static func _schedule_bolt(rig: Node3D, delay: float, from: Vector3, to: Vector3, width: float, seconds: float, forks: int, gain: float, fork_boost: float, halo_scale: float, rng: RandomNumberGenerator, gold: float = 0.0) -> void:
 	var tw: Tween = rig.create_tween()
 	if delay > 0.0:
 		tw.tween_interval(delay)
-	tw.tween_callback(_make_bolt.bind(rig, from, to, width, seconds, forks, gain, rng, fork_boost, halo_scale))
+	tw.tween_callback(_make_bolt.bind(rig, from, to, width, seconds, forks, gain, rng, fork_boost, halo_scale, gold))
 
 
 static func _schedule_hit(rig: Node3D, delay: float, at: Vector3, power: float) -> void:
@@ -304,12 +307,13 @@ static func scorch(parent: Node, at: Vector3, radius: float, seconds: float = 6.
 	tw.tween_callback(done)
 
 
-## The clouds light up over `at` and the day goes dark for a moment.
-static func storm_sky(parent: Node, at: Vector3, seconds: float, strength: float = 1.0) -> void:
+## The clouds light up over `at` and the day goes dark ONLY for local cameras within `local_radius_m` (never a global co-op dim).
+static func storm_sky(parent: Node, at: Vector3, seconds: float, strength: float = 1.0, local_radius_m: float = -1.0, gold: float = 0.0) -> void:
 	if not _can_draw(parent) or not at.is_finite() or seconds <= 0.0 or strength <= 0.0:
 		return
 	var secs: float = _life(maxf(seconds, 0.05))
 	var pw: float = clampf(strength, 0.25, 2.5)
+	var radius: float = local_radius_m if local_radius_m > 0.0 else GritConfig.tempest_num("tempest_storm_sky_radius_m", 35.0)
 	var rig: Node3D = _holder(parent, at, "StormSky")
 	var cloud: MeshInstance3D = MeshInstance3D.new()
 	cloud.name = "CloudDisc"
@@ -324,7 +328,7 @@ static func storm_sky(parent: Node, at: Vector3, seconds: float, strength: float
 	cloud.set_instance_shader_parameter("power", pw)
 	cloud.set_instance_shader_parameter("variant", _rng().randf() * 10.0)
 	cloud.set_instance_shader_parameter("t", 0.0)
-	# subtle darkening under the HUD
+	# Localized subtle darkening under the HUD — gated strictly by distance from local camera to `at`.
 	var layer: CanvasLayer = CanvasLayer.new()
 	layer.name = "StormDark"
 	layer.layer = 1
@@ -336,7 +340,7 @@ static func storm_sky(parent: Node, at: Vector3, seconds: float, strength: float
 	rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	# soft light from inside the cloud
 	var light: OmniLight3D = OmniLight3D.new()
-	light.light_color = Color(0.68, 0.78, 1.0)
+	light.light_color = Color(0.68, 0.78, 1.0).lerp(Color(1.0, 0.84, 0.42), clampf(gold, 0.0, 1.0))
 	light.light_energy = 0.0
 	light.omni_range = 80.0 + 20.0 * minf(pw, 1.5)
 	light.omni_attenuation = 1.1
@@ -344,14 +348,21 @@ static func storm_sky(parent: Node, at: Vector3, seconds: float, strength: float
 	rig.add_child(light)
 	light.position = Vector3(0.0, 16.0, 0.0)
 	var dark_alpha: float = 0.085 * clampf(pw, 0.3, 1.5)
+	var tint_col: Color = Color(0.01, 0.012, 0.02, 1.0).lerp(Color(0.04, 0.025, 0.008, 1.0), clampf(gold, 0.0, 1.0))
 	var tw: Tween = rig.create_tween()
 	var step: Callable = func(v: float) -> void:
 		if is_instance_valid(cloud):
 			cloud.set_instance_shader_parameter("t", v)
 		if is_instance_valid(rect):
+			var cam_k: float = 0.0
+			if is_instance_valid(rig) and rig.is_inside_tree():
+				var cam: Camera3D = rig.get_viewport().get_camera_3d()
+				if cam != null:
+					var dist: float = cam.global_position.distance_to(at)
+					cam_k = 1.0 - smoothstep(radius * 0.45, radius, dist)
 			var fade_in: float = clampf(v / 0.1, 0.0, 1.0)
 			var fade_out: float = clampf((1.0 - v) / 0.35, 0.0, 1.0)
-			rect.color = Color(0.01, 0.012, 0.02, dark_alpha * fade_in * fade_out)
+			rect.color = Color(tint_col.r, tint_col.g, tint_col.b, dark_alpha * fade_in * fade_out * cam_k)
 		if is_instance_valid(light):
 			light.light_energy = _sky_flash(v) * 1.8 * pw
 	tw.tween_method(step, 0.0, 1.0, secs)
@@ -361,8 +372,106 @@ static func storm_sky(parent: Node, at: Vector3, seconds: float, strength: float
 	tw.tween_callback(done)
 
 
+## Q "Storm Lance": colossal frontal lightning beam/cone from axe to target end point.
+## In Odinforce (`empowered = true`), scales dramatically larger and shifts to blinding gold/white-hot.
+static func storm_lance(parent: Node, from: Vector3, to: Vector3, empowered: bool = false, branch_targets: Array = []) -> void:
+	if not _can_draw(parent) or not from.is_finite() or not to.is_finite():
+		return
+	var span: float = from.distance_to(to)
+	if span < 0.25:
+		return
+	var rng: RandomNumberGenerator = _rng()
+	var vfx_mult: float = GritConfig.tempest_num("tempest_odinforce_qe_vfx_mult", 1.6) if empowered else 1.0
+	var gold: float = 1.0 if empowered else 0.0
+	var dir: Vector3 = (to - from) / span
+	var ref: Vector3 = Vector3.UP if absf(dir.y) < 0.92 else Vector3.RIGHT
+	var side: Vector3 = dir.cross(ref).normalized()
+	var up: Vector3 = side.cross(dir).normalized()
+	var rig: Node3D = _holder(parent, from, "StormLance")
+	# Primary blinding trunk + two braided outer arcs that scream forward.
+	var core_w: float = clampf(2.2 * vfx_mult, 1.2, 5.2)
+	_make_bolt(rig, from, to, core_w, _life(0.46 if empowered else 0.36), 8 if empowered else 6, 1.35 if empowered else 1.15, rng, 1.45 * vfx_mult, 2.2 if empowered else 1.6, gold)
+	var braid_count: int = 3 if empowered else 2
+	for b: int in braid_count:
+		var ang: float = float(b) * TAU / float(braid_count) + rng.randf_range(-0.3, 0.3)
+		var spread: float = (0.85 if empowered else 0.55) * vfx_mult
+		var b_start: Vector3 = from + (side * cos(ang) + up * sin(ang)) * (0.28 * vfx_mult)
+		var b_end: Vector3 = to + (side * cos(ang + 1.2) + up * sin(ang + 1.2)) * spread
+		_schedule_bolt(rig, 0.025 * float(b), b_start, b_end, core_w * 0.48, _life(0.32 if empowered else 0.26), 5, 1.05, 1.2, 1.6, rng, gold)
+	# Second restrike pulse for extra weight.
+	if not _warm_mode:
+		_schedule_bolt(rig, 0.09, from, to, core_w * 0.85, _life(0.28), 6, 1.1, 1.3, 1.8, rng, gold)
+	# Branching arcs jumping off the lance into nearby targets.
+	for bt: Variant in branch_targets:
+		if bt is Vector3:
+			var pt: Vector3 = bt as Vector3
+			var closest: Vector3 = Geometry3D.get_closest_point_to_segment(pt, from, to)
+			_make_bolt(rig, closest, pt, clampf(1.35 * vfx_mult, 0.8, 3.2), _life(0.32), 4, 1.1, rng, 1.1, 1.5, gold)
+			impact(parent, pt, 1.0 * vfx_mult, gold)
+	# Muzzle flash + ground scorch ribbon along the lance path.
+	var flash_col: Color = Color(0.74, 0.88, 1.0).lerp(Color(1.0, 0.82, 0.34), gold)
+	_light_flash(rig, from + dir * 2.5, flash_col, 3.8 * vfx_mult, 18.0 * vfx_mult, _life(0.24), true)
+	impact(parent, to, 1.5 * vfx_mult, gold)
+	if not _warm_mode:
+		var scorch_steps: int = 4 if empowered else 3
+		for s: int in scorch_steps:
+			var f: float = (float(s) + 0.6) / float(scorch_steps)
+			scorch(parent, from + dir * (span * f), (1.4 + 0.6 * f) * vfx_mult, 5.5)
+	var free_tw: Tween = rig.create_tween()
+	free_tw.tween_interval(0.9)
+	free_tw.tween_callback(rig.queue_free)
+
+
+## E "Stormfall": axe-down ground eruption — radial thunder crater + 3 forward ground-lightning fissures/waves.
+## In Odinforce (`empowered = true`), erupts massively in gold/white-hot lightning with extra sky strikes.
+static func stormfall(parent: Node, at: Vector3, forward: Vector3, radius: float, wave_len: float, empowered: bool = false) -> void:
+	if not _can_draw(parent) or not at.is_finite():
+		return
+	var rng: RandomNumberGenerator = _rng()
+	var vfx_mult: float = GritConfig.tempest_num("tempest_odinforce_qe_vfx_mult", 1.6) if empowered else 1.0
+	var gold: float = 1.0 if empowered else 0.0
+	var fwd: Vector3 = Vector3(forward.x, 0.0, forward.z)
+	fwd = fwd.normalized() if fwd.length_squared() > 0.001 else Vector3.FORWARD
+	var rig: Node3D = _holder(parent, at, "Stormfall")
+	sky_strike(parent, at, 2.1 if empowered else 1.35, gold)
+	thunder_wave(parent, at, radius * (1.25 if empowered else 1.0), 0.55 if empowered else 0.45)
+	scorch(parent, at, clampf(radius * 0.48 * (1.2 if empowered else 1.0), 2.5, 9.0), 7.5)
+	# 3 forward ground-lightning waves fanning out at -24, 0, +24 degrees.
+	var angles: Array[float] = [-0.42, 0.0, 0.42]
+	var steps: int = 1 if _warm_mode else (4 if empowered else 3)
+	for ang: float in angles:
+		var wdir: Vector3 = fwd.rotated(Vector3.UP, ang)
+		for st: int in steps:
+			var t0: float = float(st) / float(steps)
+			var t1: float = float(st + 1) / float(steps)
+			var p0: Vector3 = at + wdir * (1.2 + (wave_len - 1.2) * t0) + Vector3.UP * 0.45
+			var p1: Vector3 = at + wdir * (1.2 + (wave_len - 1.2) * t1) + Vector3.UP * 0.35
+			var delay: float = 0.0 if _warm_mode else (0.045 * float(st))
+			var bw: float = clampf((1.85 if is_zero_approx(ang) else 1.45) * vfx_mult, 1.0, 4.2)
+			_schedule_bolt(rig, delay, p0, p1, bw, _life(0.38 if empowered else 0.30), 5 if empowered else 4, 1.25 if empowered else 1.0, 1.25, 1.75 if empowered else 1.35, rng, gold)
+			# Upward erupting ground spire at each wave step.
+			var spire_top: Vector3 = p1 + Vector3.UP * (rng.randf_range(3.5, 6.5) * vfx_mult)
+			_schedule_bolt(rig, delay + 0.015, p1, spire_top, bw * 0.55, _life(0.24), 3, 0.95, 1.0, 1.4, rng, gold)
+			if not _warm_mode and (st == steps - 1 or (empowered and st == 1)):
+				var sc_tw: Tween = rig.create_tween()
+				sc_tw.tween_interval(delay)
+				sc_tw.tween_callback(scorch.bind(parent, p1, 1.8 * vfx_mult, 6.0))
+	var free_tw: Tween = rig.create_tween()
+	free_tw.tween_interval(1.1)
+	free_tw.tween_callback(rig.queue_free)
+
+
+## Subtle crackling edge aura on Tempest's axe/forearms during LMB/Q/E/throw hits (quality-aware, pooled, zero screen spam).
+static func attack_aura(on: Node3D, seconds: float = 0.28, empowered: bool = false) -> Node3D:
+	if on == null or not is_instance_valid(on) or not on.is_inside_tree() or not _world_ok():
+		return null
+	if Quality.vfx_budget() < 16:
+		return null
+	return crackle(on, 0.55 if empowered else 0.42, seconds, 0.85 if empowered else 0.45, 1.0 if empowered else 0.0)
+
+
 ## Arcs that crawl over a moving node for `seconds` (raised weapon, body in Odinforce). Returns the node to free early.
-static func crackle(on: Node3D, radius: float, seconds: float, strength: float = 1.0) -> Node3D:
+static func crackle(on: Node3D, radius: float, seconds: float, strength: float = 1.0, gold: float = 0.0) -> Node3D:
 	if on == null or not is_instance_valid(on) or not on.is_inside_tree() or not _world_ok():
 		return null
 	if radius <= 0.0 or seconds <= 0.0 or strength <= 0.0:
@@ -374,34 +483,40 @@ static func crackle(on: Node3D, radius: float, seconds: float, strength: float =
 	holder.position = Vector3.ZERO
 	var r: float = clampf(radius, 0.15, 12.0)
 	var st: float = clampf(strength, 0.1, 4.0)
-	_tick_crackle(holder, on, r, st)
+	_tick_crackle(holder, on, r, st, gold)
 	if not _warm_mode and secs > 0.08:
 		var interval: float = 1.0 / 13.0
 		var ticks: int = maxi(1, int(round(secs / interval)) - 1)
 		var tw: Tween = holder.create_tween()
 		tw.set_loops(ticks)
 		tw.tween_interval(interval)
-		tw.tween_callback(_tick_crackle.bind(holder, on, r, st))
+		tw.tween_callback(_tick_crackle.bind(holder, on, r, st, gold))
 	var free_tw: Tween = holder.create_tween()
 	free_tw.tween_interval(secs)
 	free_tw.tween_callback(holder.queue_free)
 	return holder
 
 
-## Draws one of everything, for the warm-up.
+## Draws one of everything (including Storm Lance, Stormfall, and gold Odinforce shaders), for the warm-up.
 static func warm(parent: Node3D) -> void:
 	if parent == null or not is_instance_valid(parent) or not parent.is_inside_tree() or not _world_ok():
 		return
 	_warm_mode = true
 	var at: Vector3 = parent.global_position
-	bolt(parent, at, at + Vector3.UP * 2.0, 0.7, 0.05, 1)
-	impact(parent, at, 0.15)
+	bolt(parent, at, at + Vector3.UP * 2.0, 0.7, 0.05, 1, 0.0)
+	bolt(parent, at, at + Vector3.UP * 2.0, 1.2, 0.05, 2, 1.0)
+	impact(parent, at, 0.15, 0.0)
 	var side: Vector3 = at + Vector3.RIGHT * 2.5
-	sky_strike(parent, side, 0.2)
+	sky_strike(parent, side, 0.2, 0.0)
 	thunder_wave(parent, side, 1.5, 0.05)
 	scorch(parent, side, 0.5, 0.05)
-	storm_sky(parent, side, 0.05, 0.2)
-	crackle(parent, 0.5, 0.05, 0.2)
+	storm_sky(parent, side, 0.05, 0.2, 35.0, 0.0)
+	crackle(parent, 0.5, 0.05, 0.2, 0.0)
+	storm_lance(parent, at, at + Vector3.FORWARD * 4.0, false)
+	storm_lance(parent, at, at + Vector3.FORWARD * 4.0, true)
+	stormfall(parent, side, Vector3.FORWARD, 2.0, 4.0, false)
+	stormfall(parent, side, Vector3.FORWARD, 2.0, 4.0, true)
+	attack_aura(parent, 0.05, true)
 	_warm_mode = false
 
 
@@ -482,7 +597,7 @@ static func _holder(parent: Node, at: Vector3, node_name: String) -> Node3D:
 
 # --- Bolt ----------------------------------------------------------------------------------------
 
-static func _make_bolt(parent: Node, from: Vector3, to: Vector3, width: float, seconds: float, forks: int, gain: float, rng: RandomNumberGenerator, fork_boost: float = 1.0, halo_scale: float = 1.0) -> void:
+static func _make_bolt(parent: Node, from: Vector3, to: Vector3, width: float, seconds: float, forks: int, gain: float, rng: RandomNumberGenerator, fork_boost: float = 1.0, halo_scale: float = 1.0, gold: float = 0.0) -> void:
 	var cap: int = clampi(Quality.vfx_budget(), 16, MAX_LIVE_BOLTS)
 	_prune_live(_live_bolts)
 	while _live_bolts.size() >= cap:
@@ -506,6 +621,7 @@ static func _make_bolt(parent: Node, from: Vector3, to: Vector3, width: float, s
 	mi.set_instance_shader_parameter("variant", rng.randf() * 10.0)
 	mi.set_instance_shader_parameter("gain", gain * clampf(1.0 / (1.0 + 0.34 * maxf(width - 1.0, 0.0)), 0.42, 1.0))
 	mi.set_instance_shader_parameter("halo_scale", halo_scale)
+	mi.set_instance_shader_parameter("gold_mix", clampf(gold, 0.0, 1.0))
 	mi.set_instance_shader_parameter("age", 0.0)
 	_live_bolts.append(mi)
 	var tw: Tween = mi.create_tween()
@@ -927,7 +1043,7 @@ static func _build_scorch_mesh(node: Node3D, at: Vector3, radius: float) -> Arra
 
 # --- Crackle -------------------------------------------------------------------------------------
 
-static func _tick_crackle(holder: Node3D, on: Node3D, radius: float, strength: float) -> void:
+static func _tick_crackle(holder: Node3D, on: Node3D, radius: float, strength: float, gold: float = 0.0) -> void:
 	if not is_instance_valid(holder) or not is_instance_valid(on) or not holder.is_inside_tree() or not on.is_inside_tree():
 		return
 	var center: Vector3 = on.global_position
@@ -949,7 +1065,7 @@ static func _tick_crackle(holder: Node3D, on: Node3D, radius: float, strength: f
 			forks = 1
 		elif rng.randf() < 0.25:
 			forks = 2
-		_make_bolt(holder, a, b, width * rng.randf_range(0.85, 1.15), life, forks, gain * rng.randf_range(0.85, 1.15), rng)
+		_make_bolt(holder, a, b, width * rng.randf_range(0.85, 1.15), life, forks, gain * rng.randf_range(0.85, 1.15), rng, 1.0, 1.0, gold)
 
 
 static func _random_dir(rng: RandomNumberGenerator) -> Vector3:

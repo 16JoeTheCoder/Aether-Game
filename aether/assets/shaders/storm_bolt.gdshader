@@ -10,9 +10,12 @@ instance uniform float life = 0.3;  // seconds the ribbon stays visible
 instance uniform float variant = 0.0;
 instance uniform float gain = 1.0;
 instance uniform float halo_scale = 1.0;
+instance uniform float gold_mix = 0.0;
 
 uniform vec3 core_colour : source_color = vec3(0.95, 0.97, 1.0);
 uniform vec3 halo_colour : source_color = vec3(0.36, 0.44, 1.0);
+uniform vec3 gold_core_colour : source_color = vec3(1.0, 0.98, 0.88);
+uniform vec3 gold_halo_colour : source_color = vec3(1.0, 0.68, 0.14);
 
 varying float v_side;
 varying float v_along;
@@ -58,6 +61,8 @@ void fragment() {
 	float shimmer = 0.86 + 0.14 * sin(v_along * (44.0 + v * 3.0) + v * 11.0 + a * 26.0);
 	float body = v_bright * gain * env * shimmer;
 	float halo_amt = halo * halo_scale;
-	ALBEDO = (core_colour * core * 3.0 + halo_colour * halo_amt * 1.45) * body * 1.8;
+	vec3 cc = mix(core_colour, gold_core_colour, clamp(gold_mix, 0.0, 1.0));
+	vec3 hc = mix(halo_colour, gold_halo_colour, clamp(gold_mix, 0.0, 1.0));
+	ALBEDO = (cc * core * 3.0 + hc * halo_amt * 1.45) * body * 1.8;
 	ALPHA = clamp((core * 1.15 + halo_amt * 0.85) * body, 0.0, 1.0);
 }

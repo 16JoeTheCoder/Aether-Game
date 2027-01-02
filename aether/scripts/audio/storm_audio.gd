@@ -136,6 +136,28 @@ static func odin_boom(at: Vector3) -> void:
 	_play(ODIN_BOOM_ROLE, at, _tune("tempest_audio_odin_boom_db", 0.0), randf_range(0.95, 1.03), 0.0, 60.0)
 
 
+## Q "Storm Lance" frontal thunder beam discharge; Odinforce adds a heavier golden sub-boom layer.
+static func storm_lance(at: Vector3, empowered: bool = false) -> void:
+	if not _audible():
+		return
+	var pw: float = 1.65 if empowered else 1.15
+	thunder(at, pw)
+	_play(ARC_ROLE, at, _tune("tempest_audio_arc_db", -7.0) + (3.5 if empowered else 1.0), 0.82 if empowered else 0.96, 0.0, 28.0)
+	if empowered:
+		_play(ODIN_BOOM_ROLE, at, _tune("tempest_audio_odin_boom_db", 0.0) - 2.5, randf_range(0.90, 0.98), 0.02, 52.0)
+
+
+## E "Stormfall" axe-down ground eruption; Odinforce layers deep earth shatter + Odin thunder boom.
+static func stormfall(at: Vector3, empowered: bool = false) -> void:
+	if not _audible():
+		return
+	thunder(at, 1.8 if empowered else 1.25)
+	stone(at, 1.5 if empowered else 1.1)
+	_play(HIT_ROLE, at, _tune("tempest_audio_hammer_db", -3.0) + (2.5 if empowered else 0.5), 0.78 if empowered else 0.88, 0.0, 32.0)
+	if empowered:
+		_play(ODIN_BOOM_ROLE, at, _tune("tempest_audio_odin_boom_db", 0.0) - 1.5, randf_range(0.86, 0.94), 0.01, 60.0)
+
+
 static func helmet(at: Vector3, on: bool) -> void:
 	var db: float = _tune("tempest_audio_helmet_db", -3.0) + randf_range(-0.5, 0.5)
 	_play(HELMET_ON_ROLE if on else HELMET_OFF_ROLE, at, db, randf_range(0.98, 1.04), 0.0, 10.0)
@@ -190,9 +212,7 @@ static func stop_loop(player: AudioStreamPlayer3D, seconds: float) -> void:
 
 
 static func _dispose(player: AudioStreamPlayer3D) -> void:
-	if not is_instance_valid(player):
+	if not is_instance_valid(player) or player.is_queued_for_deletion():
 		return
 	if player.is_inside_tree():
 		player.queue_free()
-	else:
-		player.free()

@@ -14,7 +14,8 @@ extends Node3D
 ##   gear_idle_front, gear_idle_back, face_close, run_back,
 ##   flight_hover, flight_strafe, flight_bank, flight_climb_dive, flight_cruise, flight_boost, flight_brake,
 ##   lmb_1, lmb_2, lmb_3, rmb_out, rmb_hit, rmb_embed, rmb_tug, rmb_recall,
-##   q_windup, q_chain, e_leap, e_crater, x_windup, x_slam, x_active, odin_close, x_expire, lobby_stand
+##   q_windup, q_lance, q_lance_odin, e_jump, e_stormfall, e_stormfall_odin,
+##   x_windup, x_slam, x_active, odin_close, x_expire, lobby_stand
 ##
 ## Single-frame shots save <shot>.png; sequence shots save <shot>_00.png ..; every shot gets <shot>_strip.png.
 
@@ -22,7 +23,8 @@ const ALL_SHOTS: Array[String] = [
 	"gear_idle_front", "gear_idle_back", "face_close", "run_back",
 	"flight_hover", "flight_strafe", "flight_bank", "flight_climb_dive", "flight_cruise", "flight_boost", "flight_brake",
 	"lmb_1", "lmb_2", "lmb_3", "rmb_out", "rmb_hit", "rmb_embed", "rmb_tug", "rmb_recall",
-	"q_windup", "q_chain", "e_leap", "e_crater", "x_windup", "x_slam", "x_active", "odin_close", "x_expire",
+	"q_windup", "q_lance", "q_lance_odin", "e_jump", "e_stormfall", "e_stormfall_odin",
+	"x_windup", "x_slam", "x_active", "odin_close", "x_expire",
 	"lobby_stand",
 ]
 const CAM_MODES: Array[String] = [
@@ -76,7 +78,6 @@ var _failed: int = 0
 var _mesh_baseline: Array[String] = []
 var _x_slam_time: float = -1.0
 var _x_press_time: float = -1.0
-var _q_done_time: float = 0.0
 var _odinforce_seen: bool = false
 var _last_attack: float = -100.0
 var _last_rmb_throw: float = -100.0
@@ -335,8 +336,6 @@ func _hide_dev_ui() -> void:
 
 func _run_shots() -> void:
 	var lmb_done: bool = false
-	var q_done: bool = false
-	var e_done: bool = false
 	var x_done: bool = false
 	for name: String in _wanted:
 		if name == "lobby_stand":
@@ -347,14 +346,10 @@ func _run_shots() -> void:
 				if not lmb_done:
 					lmb_done = true
 					await _run_lmb_group()
-			"q_windup", "q_chain":
-				if not q_done:
-					q_done = true
-					await _run_q_group()
-			"e_leap", "e_crater":
-				if not e_done:
-					e_done = true
-					await _run_e_group()
+			"q_windup", "q_lance", "q_lance_odin":
+				await _shot_q(name)
+			"e_jump", "e_stormfall", "e_stormfall_odin":
+				await _shot_e(name)
 			"x_windup", "x_slam", "x_active", "odin_close", "x_expire":
 				if not x_done:
 					x_done = true
@@ -414,6 +409,14 @@ func _apply_cam(mode: String) -> void:
 			fov = 46.0
 		elif mode == "rmb_out" or mode == "rmb_hit":
 			fov = 48.0
+		elif mode == "q_windup":
+			fov = 50.0
+		elif mode == "q_lance":
+			fov = 52.0
+		elif mode == "e_jump":
+			fov = 60.0
+		elif mode == "e_stormfall":
+			fov = 52.0
 		_free_cam.fov = fov
 		_free_cam.make_current()
 		_update_free_cam()
@@ -538,6 +541,23 @@ func _update_free_cam() -> void:
 			var mid_recall: Vector3 = p + f * 6.8
 			pos = mid_recall + r * 12.5 - f * 2.0 + up * 3.2
 			tgt = mid_recall + up * 0.35
+		"q_windup":
+			# Elevated 3/4 from his right-front: Tempest's full windup pose + crackling axe, darkening sky and the ~12 m cluster.
+			pos = p + f * 2.0 + r * 9.5 + up * 3.2
+			tgt = p + f * 5.6 + up * 1.1
+		"q_lance":
+			# Elevated 3/4 from behind-right: Tempest near-left, the full lance lane (to ~26 m) and the 5-foe cluster.
+			pos = p - f * 7.2 + r * 9.8 + up * 5.2
+			tgt = p + f * 8.2 + up * 1.05
+		"e_jump":
+			# Fixed 3/4 front-side frame covering the floor, the 5.5 m vault apex and the axe-down dive with headroom.
+			var jump_base: Vector3 = Vector3(HOME.x, 0.25, HOME.z)
+			pos = jump_base + f * 6.8 + r * 8.4 + up * 3.4
+			tgt = jump_base + f * 1.2 + up * 3.35
+		"e_stormfall":
+			# Elevated 3/4 from behind-right: Tempest mid-frame, radial crater at his landing point + 3 forward waves.
+			pos = p - f * 6.8 + r * 10.4 + up * 5.6
+			tgt = p + f * 6.6 + up * 0.85
 		_:
 			return
 	_free_cam.global_position = pos
@@ -846,6 +866,25 @@ func _place_pack(offset: Vector3) -> void:
 			vis.rotation.y = atan2(to.x, to.z)
 
 
+## Places one foe per relative spot (x, y, z from HOME, hero faces -Z); extra pack members are parked far away.
+func _place_pack_spots(spots: Array[Vector3]) -> void:
+	for i: int in _pack.size():
+		var foe: EnemyBase = _pack[i]
+		if not is_instance_valid(foe) or foe.is_queued_for_deletion():
+			continue
+		var at: Vector3
+		if i < spots.size():
+			at = Vector3(HOME.x + spots[i].x, 0.05 + spots[i].y, HOME.z + spots[i].z)
+		else:
+			at = Vector3(HOME.x + 70.0 + float(i) * 2.2, 0.05, HOME.z + 70.0)
+		foe.global_position = at
+		foe.velocity = Vector3.ZERO
+		foe.reset_physics_interpolation()
+		var vis: Node3D = foe.get("_visual") as Node3D
+		if vis != null:
+			vis.rotation.y = atan2(HOME.x - at.x, HOME.z - at.z)
+
+
 func _set_pack_hp_inflated(on: bool) -> void:
 	if _pack_inflated == on:
 		return
@@ -1125,6 +1164,100 @@ func _clear_ground_fx() -> void:
 			removed += 1
 	if _verbose and removed > 0:
 		print("TEMPEST REEL cleared ground fx entries=%d" % removed)
+	await get_tree().process_frame
+
+
+## Repeatable between-shot cleanup: removes StormFx scorch meshes and StormSmoke particles (unlike the one-time
+## _clear_ground_fx), so an Odinforce slam crater never lingers under a later comparison shot.
+func _clear_storm_residue() -> void:
+	for node: Node in get_tree().root.find_children("*", "MeshInstance3D", true, false):
+		var mi: MeshInstance3D = node as MeshInstance3D
+		if mi == null or mi.is_queued_for_deletion():
+			continue
+		if _hero != null and (_hero == mi or _hero.is_ancestor_of(mi)):
+			continue
+		var mat: Material = mi.material_override
+		if mat is ShaderMaterial:
+			var sh: Shader = (mat as ShaderMaterial).shader
+			if sh != null and sh.resource_path.ends_with("storm_scorch.gdshader"):
+				mi.queue_free()
+	for node2: Node in get_tree().root.find_children("*", "GPUParticles3D", true, false):
+		var p: GPUParticles3D = node2 as GPUParticles3D
+		if p != null and not p.is_queued_for_deletion() and str(p.name).contains("StormSmoke"):
+			p.queue_free()
+	await get_tree().process_frame
+
+
+## Clears Odinforce cleanly (drops the remaining timer so the host ends the buff) and waits for it to turn off.
+func _end_odinforce() -> void:
+	if _combat == null:
+		return
+	var active: bool = bool(_combat.call("is_odinforce")) if _combat.has_method("is_odinforce") else _odinforce_active()
+	if not active:
+		return
+	_combat.set("_odin_left", 0.02)
+	var off: bool = await _wait_until(func() -> bool:
+		return not (bool(_combat.call("is_odinforce")) if _combat.has_method("is_odinforce") else _odinforce_active())
+	, 1.2, true)
+	if not off:
+		if _combat.has_method("_rpc_odinforce"):
+			_combat.call("_rpc_odinforce", false, 0.0, 0.0)
+		else:
+			_combat.set("_odin_on", false)
+		await _wait_until(func() -> bool:
+			return not (bool(_combat.call("is_odinforce")) if _combat.has_method("is_odinforce") else _odinforce_active())
+		, 0.5, true)
+	await get_tree().process_frame
+
+
+## Grants a super charge and taps X until Odinforce is actually ON (windup + slam included).
+func _activate_odinforce() -> bool:
+	if _hero == null or _combat == null:
+		return false
+	if _combat.has_method("is_odinforce") and bool(_combat.call("is_odinforce")):
+		return true
+	_hero.apply_super_charge()
+	await get_tree().process_frame
+	Input.action_press("ultimate_x")
+	_auto_release("ultimate_x", 0.055)
+	var on: bool = await _wait_until(func() -> bool:
+		if _combat.has_method("is_odinforce"):
+			return bool(_combat.call("is_odinforce"))
+		return _odinforce_active()
+	, 4.5)
+	if not on:
+		# One retry in case the tap landed during an animation lock.
+		await _wait(0.15)
+		_hero.apply_super_charge()
+		Input.action_press("ultimate_x")
+		_auto_release("ultimate_x", 0.055)
+		on = await _wait_until(func() -> bool:
+			if _combat.has_method("is_odinforce"):
+				return bool(_combat.call("is_odinforce"))
+			return _odinforce_active()
+		, 4.5)
+	if on:
+		_odinforce_seen = true
+		await get_tree().physics_frame
+	return on
+
+
+## Faces the staged lane (-Z) with level aim so the lance / wave fan goes straight down the arena.
+func _face_stage_front() -> void:
+	if _hero == null or not is_instance_valid(_hero):
+		return
+	_hero.get_camera_rig().set_yaw(0.0)
+	_set_aim_pitch(0.0)
+	_hero.face_aim(0.6)
+
+
+## Fresh pack for the shot, placed on `spots` (relative to HOME, hero facing -Z) with inflated HP so every foe survives.
+func _spawn_cluster(spots: Array[Vector3]) -> void:
+	await _clear_pack_now()
+	await _spawn_pack()
+	_place_pack_spots(spots)
+	_set_pack_hp_inflated(true)
+	await get_tree().physics_frame
 	await get_tree().process_frame
 
 
@@ -1908,113 +2041,203 @@ func _shot_rmb(shot: String) -> void:
 	await _wait(0.05)
 
 
-func _run_q_group() -> void:
-	var want_windup: bool = _has_shot("q_windup")
-	var want_chain: bool = _has_shot("q_chain")
+## Q: q_windup (0.50 s Storm Lance charge, 4-foe cluster ~12 m), q_lance (Odinforce OFF release, 5 foes 8-20 m)
+## and q_lance_odin (same release while Odinforce is ON: gold/white-hot lance).
+func _shot_q(name: String) -> void:
+	var odin: bool = name == "q_lance_odin"
+	var want_windup: bool = name == "q_windup"
+	await _end_odinforce()
 	await _reset_hero()
-	await _ensure_pack(true)
-	await _set_cam(_cam_arg)
-	_hero.face_aim(0.6)
-	await _wait(0.06)
-	var windup_s: float = GritConfig.tempest_num("tempest_storm_windup_s", 0.5)
-	var hop_s: float = GritConfig.tempest_num("tempest_storm_hop_s", 0.07)
-	var chains: int = int(GritConfig.tempest_num("tempest_storm_chains", 8.0))
+	if odin:
+		await _clear_pack_now()
+		if not await _activate_odinforce():
+			print("TEMPEST REEL FAIL %s: Odinforce never activated" % name)
+			_failed += 1
+			return
+		await _wait(0.85)
+		await _clear_storm_residue()
+	var spots: Array[Vector3]
+	if want_windup:
+		spots = [
+			Vector3(-2.4, 0.0, -10.9), Vector3(0.0, 0.0, -11.0),
+			Vector3(2.4, 0.0, -11.0), Vector3(0.2, 0.0, -13.6),
+		]
+	else:
+		spots = [
+			Vector3(0.0, 0.0, -9.0), Vector3(1.4, 0.0, -12.5), Vector3(-1.5, 0.0, -17.0),
+			Vector3(6.2, 0.0, -13.0), Vector3(-6.2, 0.0, -16.0),
+		]
+	await _spawn_cluster(spots)
+	_zero_cooldowns()
+	_face_stage_front()
+	await _set_cam("q_windup" if want_windup else "q_lance")
+	await _wait(0.14)
 	var hp0: float = _pack_hp()
 	var t_press: float = _now()
 	Input.action_press("special_q")
 	_auto_release("special_q", 0.05)
 	var started: bool = await _wait_until(func() -> bool:
-		return _cooldown("q") > 0.0 or _pack_hp() < hp0 - 0.001
-	, 0.4, true)
+		if _combat.has_method("is_storm_calling"):
+			return bool(_combat.call("is_storm_calling")) or _cooldown("q") > 0.0
+		return _cooldown("q") > 0.0
+	, 0.35, true)
 	if not started:
-		print("TEMPEST REEL WARN q: ability did not start (energy=%.0f cd_q=%.2f)" % [_combat.energy, _cooldown("q")])
+		print("TEMPEST REEL FAIL %s: Storm Lance did not start (energy=%.0f cd_q=%.2f)" % [name, _combat.energy, _cooldown("q")])
+		_failed += 1
+		await _end_odinforce()
+		return
 	if want_windup:
-		var images: Array[Image] = []
-		var times: Array[float] = []
-		for f: float in [0.18, 0.42, 0.66, 0.9]:
-			await _wait_elapsed(t_press, windup_s * f, 2.0)
-			var img: Image = await _grab()
-			if img != null:
-				images.append(img)
-				times.append(_now() - t_press)
-		_save_frames("q_windup", images, times)
-	if want_chain:
-		var hit_ok: bool = await _wait_until(func() -> bool: return _pack_hp() < hp0 - 0.001, windup_s + 1.6)
-		var t_hit: float = _now()
-		if not hit_ok:
-			print("TEMPEST REEL WARN q_chain: no enemy hit detected")
-		var images2: Array[Image] = []
-		var times2: Array[float] = []
-		for off: float in [0.0, hop_s * 1.5, hop_s * 3.0, hop_s * 5.0, hop_s * 7.5, hop_s * 10.0]:
-			await _wait_elapsed(t_hit, off, 3.0)
-			var img2: Image = await _grab()
-			if img2 != null:
-				images2.append(img2)
-				times2.append(_now() - t_hit)
-		_save_frames("q_chain", images2, times2)
-	_q_done_time = t_press + windup_s + hop_s * float(chains) + 0.14
-	# Let the storm/dome finish before other shots so nothing bleeds into the next strip.
-	var old_done: float = t_press + 1.7
-	await _wait_until(func() -> bool: return _now() >= maxf(_q_done_time, old_done) or (_now() > _q_done_time and _now() > t_press + 0.9), 2.2)
-	await _wait(0.08)
+		var w_imgs: Array[Image] = []
+		var w_ts: Array[float] = []
+		for off: float in [0.12, 0.27, 0.42]:
+			await _wait_elapsed(t_press, off, 1.5)
+			await _grab_into(w_imgs, w_ts, t_press)
+		print("TEMPEST REEL info q_windup foes_hit=%d odin=%s frames=%d" % [
+			_pack_hit_count(), str(odin), w_imgs.size()])
+		_save_frames("q_windup", w_imgs, w_ts)
+		await _wait_until(func() -> bool:
+			if _combat.has_method("is_storm_calling"):
+				return not bool(_combat.call("is_storm_calling"))
+			return _pack_hp() < hp0 - 0.001
+		, 1.5)
+		await _wait(0.95)
+	else:
+		var released: bool = await _wait_until(func() -> bool:
+			if _combat.has_method("is_storm_calling"):
+				return not bool(_combat.call("is_storm_calling"))
+			return _pack_hp() < hp0 - 0.001
+		, 1.5, true)
+		var t_rel: float = _now()
+		if not released:
+			print("TEMPEST REEL FAIL %s: Storm Lance never released" % name)
+			_failed += 1
+		else:
+			var l_imgs: Array[Image] = []
+			var l_ts: Array[float] = []
+			for off: float in [0.0, 0.055, 0.125, 0.21]:
+				await _wait_elapsed(t_rel, off, 1.5)
+				await _grab_into(l_imgs, l_ts, t_press)
+			var odin_now: bool = bool(_combat.call("is_odinforce")) if _combat.has_method("is_odinforce") else _odinforce_active()
+			print("TEMPEST REEL info %s foes_hit=%d odin=%s windup_s=%.2f first_frame_t=%.2f frames=%d" % [
+				name, _pack_hit_count(), str(odin_now), t_rel - t_press, l_ts[0] if not l_ts.is_empty() else -1.0, l_imgs.size()])
+			_save_frames(name, l_imgs, l_ts)
+		await _wait(0.95)
+	if odin:
+		await _end_odinforce()
+		_hero.apply_super_charge()
+		await _wait(0.5)
+	await _clear_storm_residue()
 
 
-func _run_e_group() -> void:
-	var want_leap: bool = _has_shot("e_leap")
-	var want_crater: bool = _has_shot("e_crater")
-	var frontish: bool = _cam_arg == "front" or _cam_arg == "close"
+## E: e_jump (5.5 m Stormfall vault + axe-down transition), e_stormfall (Odinforce OFF impact) and
+## e_stormfall_odin (same impact while Odinforce is ON: gold/white-hot crater + 3 gold ground waves).
+func _shot_e(name: String) -> void:
+	var odin: bool = name == "e_stormfall_odin"
+	var want_jump: bool = name == "e_jump"
+	await _end_odinforce()
 	await _reset_hero()
-	await _ensure_pack(true)
-	if frontish:
-		await _park_pack()
-	await _set_cam(_cam_arg)
-	_hero.face_aim(0.6)
-	await _wait(0.06)
+	if odin:
+		await _clear_pack_now()
+		if not await _activate_odinforce():
+			print("TEMPEST REEL FAIL %s: Odinforce never activated" % name)
+			_failed += 1
+			return
+		await _wait(0.85)
+		await _clear_storm_residue()
+	if want_jump:
+		await _clear_pack_now()
+	else:
+		var spots: Array[Vector3] = [
+			Vector3(0.0, 0.0, -11.0), Vector3(-4.8, 0.0, -10.5), Vector3(4.8, 0.0, -10.5),
+			Vector3(0.0, 0.0, -15.5), Vector3(5.8, 0.0, -15.0),
+		]
+		await _spawn_cluster(spots)
+	_zero_cooldowns()
+	_face_stage_front()
+	await _set_cam("e_jump" if want_jump else "e_stormfall")
+	await _wait(0.14)
 	var start_y: float = _hero.global_position.y
-	var hold_s: float = 0.24
 	var t_press: float = _now()
 	Input.action_press("special_e")
-	var leap_imgs: Array[Image] = []
-	var leap_times: Array[float] = []
-	if want_leap:
-		await _wait_elapsed(t_press, 0.14, 0.5)
-		var img0: Image = await _grab()
-		if img0 != null:
-			leap_imgs.append(img0)
-			leap_times.append(_now() - t_press)
-	await _wait_until(func() -> bool: return _now() - t_press >= hold_s, 0.8)
-	Input.action_release("special_e")
-	var air_ok: bool = await _wait_until(func() -> bool:
-		return not _hero.is_on_floor() or _hero.global_position.y - start_y > 0.45 or _hero.velocity.y > 3.0
-	, 0.8, true)
-	var t_air: float = _now()
-	if not air_ok:
-		print("TEMPEST REEL WARN e: leap did not leave the ground")
-	if want_leap:
-		for off: float in [0.06, 0.26, 0.50]:
-			await _wait_elapsed(t_air, off, 2.5)
-			var img: Image = await _grab()
-			if img != null:
-				leap_imgs.append(img)
-				leap_times.append(_now() - t_press)
-		_save_frames("e_leap", leap_imgs, leap_times)
-	if want_crater:
+	_auto_release("special_e", 0.055)
+	var started: bool = await _wait_until(func() -> bool:
+		return _cooldown("e") > 0.0 or not _hero.is_on_floor() \
+			or (bool(_combat.call("is_stormfalling")) if _combat.has_method("is_stormfalling") else false)
+	, 0.35, true)
+	if not started:
+		# Fallback for hold-to-leap semantics: hold briefly, then release.
+		Input.action_press("special_e")
+		await _wait(0.22)
+		Input.action_release("special_e")
+		started = await _wait_until(func() -> bool:
+			return _cooldown("e") > 0.0 or not _hero.is_on_floor() \
+				or (bool(_combat.call("is_stormfalling")) if _combat.has_method("is_stormfalling") else false)
+		, 0.5, true)
+	if not started:
+		print("TEMPEST REEL FAIL %s: Stormfall did not start (energy=%.0f cd_e=%.2f)" % [name, _combat.energy, _cooldown("e")])
+		_failed += 1
+		await _end_odinforce()
+		return
+	var was_air: bool = await _wait_until(func() -> bool:
+		return not _hero.is_on_floor() or _hero.global_position.y - start_y > 0.4 or _hero.velocity.y > 3.0
+	, 0.5, true)
+	if not was_air:
+		print("TEMPEST REEL WARN %s: leap did not leave the ground (dy=%.2f)" % [name, _hero.global_position.y - start_y])
+	if want_jump:
+		var j_imgs: Array[Image] = []
+		var j_ts: Array[float] = []
+		var apex_dy: float = 0.0
+		var deadline: float = _now() + 0.6
+		while _now() < deadline and _hero.global_position.y - start_y < 1.6:
+			apex_dy = maxf(apex_dy, _hero.global_position.y - start_y)
+			await get_tree().physics_frame
+		await _grab_into(j_imgs, j_ts, t_press)
+		deadline = _now() + 0.7
+		while _now() < deadline:
+			var dy: float = _hero.global_position.y - start_y
+			apex_dy = maxf(apex_dy, dy)
+			if dy >= 4.4 or _hero.velocity.y <= -8.0:
+				break
+			await get_tree().physics_frame
+		await _grab_into(j_imgs, j_ts, t_press)
+		deadline = _now() + 0.7
+		while _now() < deadline and _hero.velocity.y > -18.0 and not _hero.is_on_floor():
+			await get_tree().physics_frame
+		apex_dy = maxf(apex_dy, _hero.global_position.y - start_y)
+		await _grab_into(j_imgs, j_ts, t_press)
+		print("TEMPEST REEL info e_jump foes_hit=%d odin=%s apex_dy=%.2f frames=%d" % [
+			_pack_hit_count(), str(odin), apex_dy, j_imgs.size()])
+		_save_frames("e_jump", j_imgs, j_ts)
+		await _wait_until(func() -> bool:
+			var falling: bool = bool(_combat.call("is_stormfalling")) if _combat.has_method("is_stormfalling") else false
+			return _hero.is_on_floor() and not falling
+		, 3.0, true)
+		await _wait(0.95)
+	else:
 		var landed: bool = await _wait_until(func() -> bool:
-			return _hero.is_on_floor() and _hero.velocity.y <= 1.0 and _hero.global_position.y - start_y < 1.8
-		, 7.0, true)
+			var falling: bool = bool(_combat.call("is_stormfalling")) if _combat.has_method("is_stormfalling") else false
+			return _hero.is_on_floor() and not falling and _hero.velocity.y <= 1.0
+		, 4.0, true)
 		var t_land: float = _now()
 		if not landed:
-			print("TEMPEST REEL WARN e_crater: landing not detected")
-		var imgs: Array[Image] = []
-		var ts: Array[float] = []
-		for off: float in [0.0, 0.09, 0.22, 0.42]:
-			await _wait_elapsed(t_land, off, 2.0)
-			var img2: Image = await _grab()
-			if img2 != null:
-				imgs.append(img2)
-				ts.append(_now() - t_land)
-		_save_frames("e_crater", imgs, ts)
-	await _wait(0.05)
+			print("TEMPEST REEL FAIL %s: Stormfall landing not detected" % name)
+			_failed += 1
+		else:
+			var e_imgs: Array[Image] = []
+			var e_ts: Array[float] = []
+			for off: float in [0.0, 0.11, 0.27, 0.5]:
+				await _wait_elapsed(t_land, off, 1.5)
+				await _grab_into(e_imgs, e_ts, t_land)
+			var odin_now: bool = bool(_combat.call("is_odinforce")) if _combat.has_method("is_odinforce") else _odinforce_active()
+			print("TEMPEST REEL info %s foes_hit=%d odin=%s land_p=%s frames=%d" % [
+				name, _pack_hit_count(), str(odin_now), str(_hero.global_position), e_imgs.size()])
+			_save_frames(name, e_imgs, e_ts)
+		await _wait(0.95)
+	if odin:
+		await _end_odinforce()
+		_hero.apply_super_charge()
+		await _wait(0.5)
+	await _clear_storm_residue()
 
 
 func _wait_x_slam(t_press: float, hp_before: float, windup_s: float) -> float:

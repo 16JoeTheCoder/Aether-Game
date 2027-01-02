@@ -13,7 +13,7 @@ extends RefCounted
 
 const TORSO: Array[String] = ["pelvis", "spine_01", "spine_02", "spine_03", "neck_01", "Head"]
 const FINGERS: Array[String] = ["index", "middle", "ring", "pinky"]
-const LOOP_KEYS: int = 12
+const LOOP_KEYS: int = 24
 const RIGHT_ARM_BONES: Array[String] = ["upperarm_r", "lowerarm_r", "hand_r"]
 
 static var _baked: Dictionary[String, Animation] = {}
@@ -44,17 +44,18 @@ static func fill(player: AnimationPlayer, skeleton: Skeleton3D) -> void:
 
 # --- Ground & Hover base poses -------------------------------------------------------------------
 
-## Heroic standing idle: broad storm-god stance, chest tall, Stormbreaker carried upright-forward-right completely clear of floor, face and cape.
+## Heroic standing idle: athletic Infinity War warrior stance (staggered feet, flexed knees, angled chest,
+## poised left arm, Stormbreaker carried upright-forward-right completely clear of floor, face and cape).
 static func _idle() -> Dictionary:
 	return {
-		"hips": Vector3(0.0, -0.02, 0.0),
-		"pelvis": Vector3(2, -6, 0), "spine_01": Vector3(0, 3, 0), "spine_02": Vector3(-2, 4, 0), "spine_03": Vector3(-3, 2, 0),
-		"neck_01": Vector3(2, -2, 0), "Head": Vector3(2, -2, 0),
-		"arm_l": [Vector3(0.32, -0.94, 0.08), Vector3(0.18, -0.88, 0.44), Vector3(-0.78, -0.58, 0.16), Vector3(0.12, -0.55, 0.82)],
-		"arm_r": [Vector3(-0.38, -0.88, 0.28), Vector3(-0.30, -0.66, 0.69), Vector3(0.84, 0.34, 0.42), Vector3(-0.26, -0.84, 0.48)],
-		"leg_l": [Vector3(0.14, -0.98, 0.12), Vector3(0.12, -0.99, -0.06), 0.0],
-		"leg_r": [Vector3(-0.16, -0.98, -0.08), Vector3(-0.14, -0.99, -0.12), 4.0],
-		"fist_l": 0.45,
+		"hips": Vector3(0.0, -0.07, 0.0),
+		"pelvis": Vector3(6, -16, 0), "spine_01": Vector3(-2, 6, 0), "spine_02": Vector3(-4, 8, 0), "spine_03": Vector3(-4, 6, 0),
+		"neck_01": Vector3(2, -4, 0), "Head": Vector3(2, -6, 0),
+		"arm_l": [Vector3(0.36, -0.84, 0.40), Vector3(0.14, -0.52, 0.84), Vector3(-0.74, -0.56, 0.36), Vector3(0.14, -0.22, 0.96)],
+		"arm_r": [Vector3(-0.42, -0.82, 0.38), Vector3(-0.30, -0.56, 0.77), Vector3(0.84, 0.34, 0.42), Vector3(-0.26, -0.84, 0.48)],
+		"leg_l": [Vector3(0.18, -0.90, 0.38), Vector3(0.14, -0.96, -0.22), 0.0],
+		"leg_r": [Vector3(-0.20, -0.94, -0.28), Vector3(-0.16, -0.90, -0.40), 10.0],
+		"fist_l": 0.65,
 		"fist_r": 1.0,
 	}
 
@@ -338,12 +339,30 @@ static func _bake(skeleton: Skeleton3D, prefix: String) -> void:
 		["neck_01", 0, Vector3(0, 8, 0), 1, 0.95],
 	])
 	_loop(skeleton, prefix, "idle_var_b", 3.8, _with(idle, {
-		"hips": Vector3(0.0, -0.04, 0.0),
-		"pelvis": Vector3(4, 4, -2), "spine_02": Vector3(-3, -4, 2),
-		"arm_r": [Vector3(-0.42, -0.88, 0.16), Vector3(-0.36, -0.84, 0.36), Vector3(0.88, -0.24, 0.40), Vector3(0.04, -0.82, -0.56)],
+		"hips": Vector3(0.0, -0.09, 0.0),
+		"pelvis": Vector3(8, -10, -2), "spine_02": Vector3(-5, 4, 2),
+		"arm_r": [Vector3(-0.46, -0.78, 0.42), Vector3(-0.32, -0.48, 0.82), Vector3(0.84, 0.34, 0.42), Vector3(-0.26, -0.84, 0.48)],
 	}), idle_breath + [
 		["arm_r", 1, Vector3(3, 0, -2), 1, 0.2],
 		["Head", 0, Vector3(-2, -12, 0), 1, 0.1],
+	])
+	# Braced slope stance & mid-air freefall (never fall back to HeroPoseBank's T-pose arm clips on ramps/jumps).
+	_loop(skeleton, prefix, "slope_stance", 2.4, _with(idle, {
+		"hips": Vector3(0.0, -0.14, 0.02),
+		"pelvis": Vector3(12, -18, -4), "spine_02": Vector3(-6, 8, 4),
+		"leg_l": [Vector3(0.22, -0.80, 0.54), Vector3(0.16, -0.94, -0.28), -6.0],
+		"leg_r": [Vector3(-0.22, -0.92, -0.34), Vector3(-0.16, -0.86, -0.48), 14.0],
+	}), idle_breath)
+	_loop(skeleton, prefix, "freefall", 1.2, _with(_hover(), {
+		"pelvis": Vector3(14, -10, 0), "spine_02": Vector3(-6, 6, 0),
+		"arm_l": [Vector3(0.56, -0.68, 0.46), Vector3(0.38, -0.48, 0.78), Vector3(-0.62, -0.64, 0.44), Vector3(0.24, -0.24, 0.94)],
+		"arm_r": [Vector3(-0.50, -0.52, 0.68), Vector3(-0.34, -0.14, 0.93), Vector3(0.90, 0.16, 0.40), Vector3(-0.22, -0.86, 0.46)],
+		"leg_l": [Vector3(0.18, -0.78, 0.58), Vector3(0.12, -0.84, -0.52), 34.0],
+		"leg_r": [Vector3(-0.18, -0.92, -0.32), Vector3(-0.12, -0.84, -0.52), 46.0],
+	}), [
+		["arm_l", 0, Vector3(4, 0, 5), 2, 0.0],
+		["leg_l", 0, Vector3(5, 0, 0), 2, 0.2],
+		["leg_r", 0, Vector3(5, 0, 0), 2, 0.7],
 	])
 
 	# Hover loops (3 idle variants + directional drift/strafe/vertical)
@@ -684,6 +703,149 @@ static func _bake(skeleton: Skeleton3D, prefix: String) -> void:
 		[0.44, idle],
 	])
 
+	# Stage 6: Q "Storm Lance" windup & blast, E "Stormfall" sky-jump & axe-down ground slam.
+	_clip(skeleton, prefix, "tempest_q_windup", false, [
+		[0.00, _with(idle, {
+			"hips": Vector3(0.0, -0.05, -0.02),
+			"pelvis": Vector3(-4, -12, 0), "spine_02": Vector3(-6, -12, 0), "spine_03": Vector3(-4, -8, 0), "Head": Vector3(4, 14, 0),
+			"arm_l": [Vector3(0.36, -0.26, 0.89), Vector3(0.18, 0.08, 0.98), Vector3(-0.74, -0.34, 0.58), Vector3(0.14, 0.28, 0.95)],
+			"arm_r": [Vector3(-0.44, 0.24, 0.86), Vector3(-0.28, 0.54, 0.79), Vector3(0.92, -0.10, 0.36), Vector3(-0.22, -0.58, 0.78)],
+		})],
+		[0.24, _with(idle, {
+			"hips": Vector3(0.0, -0.10, -0.06),
+			"pelvis": Vector3(-12, -22, -4), "spine_01": Vector3(-6, -8, 0), "spine_02": Vector3(-12, -18, -4), "spine_03": Vector3(-10, -14, -2), "Head": Vector3(10, 24, 4),
+			"arm_l": [Vector3(0.32, 0.14, 0.94), Vector3(0.10, 0.30, 0.95), Vector3(-0.66, -0.24, 0.70), Vector3(0.10, 0.42, 0.90)],
+			"arm_r": [Vector3(-0.54, 0.58, 0.60), Vector3(-0.36, 0.76, 0.54), Vector3(0.94, 0.06, 0.32), Vector3(-0.24, -0.44, 0.86)],
+			"leg_l": [Vector3(0.20, -0.84, 0.50), Vector3(0.16, -0.96, -0.22), 0.0],
+			"leg_r": [Vector3(-0.20, -0.90, -0.36), Vector3(-0.16, -0.86, -0.48), 14.0],
+			"fist_l": 0.2,
+			"fist_r": 1.0,
+		})],
+		[0.50, _with(idle, {
+			"hips": Vector3(0.0, -0.12, -0.08),
+			"pelvis": Vector3(-16, -26, -4), "spine_01": Vector3(-8, -10, 0), "spine_02": Vector3(-14, -22, -6), "spine_03": Vector3(-12, -16, -4), "Head": Vector3(12, 28, 4),
+			"arm_l": [Vector3(0.28, 0.20, 0.94), Vector3(0.08, 0.36, 0.93), Vector3(-0.62, -0.20, 0.75), Vector3(0.08, 0.46, 0.88)],
+			"arm_r": [Vector3(-0.58, 0.68, 0.44), Vector3(-0.40, 0.82, 0.40), Vector3(0.94, 0.10, 0.30), Vector3(-0.26, -0.38, 0.88)],
+			"leg_l": [Vector3(0.22, -0.80, 0.56), Vector3(0.16, -0.96, -0.24), -4.0],
+			"leg_r": [Vector3(-0.22, -0.88, -0.42), Vector3(-0.16, -0.82, -0.54), 18.0],
+			"fist_l": 0.15,
+			"fist_r": 1.0,
+		})],
+	])
+
+	_clip(skeleton, prefix, "tempest_q_blast", false, [
+		[0.00, _with(idle, {
+			"hips": Vector3(0.0, -0.10, 0.08),
+			"pelvis": Vector3(16, 16, 0), "spine_01": Vector3(6, 8, 0), "spine_02": Vector3(12, 18, -4), "spine_03": Vector3(10, 14, -4), "Head": Vector3(-10, -18, 0),
+			"arm_l": [Vector3(0.64, -0.56, -0.52), Vector3(0.54, -0.54, -0.64), Vector3(-0.64, -0.60, -0.48), Vector3(0.24, -0.68, 0.68)],
+			"arm_r": [Vector3(-0.18, 0.06, 0.98), Vector3(-0.08, 0.04, 0.99), Vector3(0.96, 0.04, 0.24), Vector3(-0.12, -0.86, 0.48)],
+			"leg_l": [Vector3(0.22, -0.78, 0.58), Vector3(0.16, -0.94, -0.28), 0.0],
+			"leg_r": [Vector3(-0.22, -0.88, -0.42), Vector3(-0.16, -0.80, -0.56), 20.0],
+		})],
+		[0.14, _with(idle, {
+			"hips": Vector3(0.0, -0.14, 0.04),
+			"pelvis": Vector3(10, 10, 0), "spine_01": Vector3(4, 6, 0), "spine_02": Vector3(8, 12, -4), "spine_03": Vector3(6, 10, -2), "Head": Vector3(-6, -12, 0),
+			"arm_l": [Vector3(0.66, -0.52, -0.54), Vector3(0.56, -0.50, -0.66), Vector3(-0.64, -0.58, -0.50), Vector3(0.24, -0.66, 0.70)],
+			"arm_r": [Vector3(-0.24, 0.14, 0.96), Vector3(-0.14, 0.16, 0.97), Vector3(0.96, 0.06, 0.24), Vector3(-0.14, -0.84, 0.52)],
+			"leg_l": [Vector3(0.22, -0.78, 0.58), Vector3(0.16, -0.94, -0.28), 0.0],
+			"leg_r": [Vector3(-0.22, -0.88, -0.42), Vector3(-0.16, -0.80, -0.56), 20.0],
+		})],
+		[0.34, _with(idle, {
+			"hips": Vector3(0.0, -0.06, 0.02),
+			"pelvis": Vector3(4, 2, 0), "spine_02": Vector3(2, 4, 0),
+			"arm_r": [Vector3(-0.34, -0.34, 0.88), Vector3(-0.22, -0.20, 0.95), Vector3(0.90, 0.18, 0.38), Vector3(-0.20, -0.86, 0.46)],
+		})],
+		[0.55, idle],
+	])
+
+	_clip(skeleton, prefix, "tempest_e_jump", false, [
+		[0.00, _with(idle, {
+			"hips": Vector3(0.0, -0.20, 0.04),
+			"pelvis": Vector3(18, -8, 0), "spine_02": Vector3(10, -6, 0), "Head": Vector3(-16, 6, 0),
+			"arm_l": [Vector3(0.56, -0.64, -0.52), Vector3(0.46, -0.60, -0.64), Vector3(-0.66, -0.62, -0.42), Vector3(0.22, -0.72, 0.66)],
+			"arm_r": [Vector3(-0.52, -0.44, -0.72), Vector3(-0.42, -0.20, -0.88), Vector3(0.88, -0.18, 0.44), Vector3(-0.18, -0.88, 0.42)],
+			"leg_l": [Vector3(0.18, -0.62, 0.76), Vector3(0.12, -0.86, -0.50), 12.0],
+			"leg_r": [Vector3(-0.18, -0.68, 0.70), Vector3(-0.12, -0.82, -0.56), 16.0],
+		})],
+		[0.14, _with(idle, {
+			"hips": Vector3(0.0, 0.10, 0.0),
+			"pelvis": Vector3(-14, -6, 0), "spine_01": Vector3(-10, 0, 0), "spine_02": Vector3(-18, -4, 0), "spine_03": Vector3(-16, -4, 0), "Head": Vector3(18, 4, 0),
+			"arm_l": [Vector3(0.44, 0.84, 0.30), Vector3(0.28, 0.94, 0.16), Vector3(-0.74, -0.14, 0.66), Vector3(0.16, 0.90, 0.38)],
+			"arm_r": [Vector3(-0.36, 0.90, 0.24), Vector3(-0.24, 0.94, 0.20), Vector3(0.94, 0.12, 0.32), Vector3(-0.24, -0.32, 0.90)],
+			"leg_l": [Vector3(0.14, -0.64, 0.76), Vector3(0.10, -0.84, -0.54), 38.0],
+			"leg_r": [Vector3(-0.14, -0.94, -0.30), Vector3(-0.10, -0.86, -0.50), 50.0],
+		})],
+		[0.36, _with(idle, {
+			"hips": Vector3(0.0, 0.08, 0.02),
+			"pelvis": Vector3(-18, -8, 0), "spine_01": Vector3(-10, 0, 0), "spine_02": Vector3(-22, -6, 0), "spine_03": Vector3(-18, -4, 0), "Head": Vector3(24, 6, 0),
+			"arm_l": [Vector3(0.48, 0.78, 0.38), Vector3(0.30, 0.92, 0.24), Vector3(-0.72, -0.16, 0.66), Vector3(0.18, 0.88, 0.42)],
+			"arm_r": [Vector3(-0.34, 0.92, 0.18), Vector3(-0.22, 0.96, 0.14), Vector3(0.94, 0.14, 0.30), Vector3(-0.26, -0.26, 0.92)],
+			"leg_l": [Vector3(0.16, -0.58, 0.80), Vector3(0.10, -0.80, -0.58), 42.0],
+			"leg_r": [Vector3(-0.16, -0.90, -0.40), Vector3(-0.10, -0.80, -0.58), 54.0],
+		})],
+	])
+
+	_clip(skeleton, prefix, "tempest_e_slam", false, [
+		[0.00, _with(idle, {
+			"hips": Vector3(0.0, 0.04, 0.06),
+			"pelvis": Vector3(26, 4, 0), "spine_01": Vector3(10, 0, 0), "spine_02": Vector3(16, 4, 0), "spine_03": Vector3(12, 4, 0), "Head": Vector3(-20, -4, 0),
+			"arm_l": [Vector3(0.58, -0.36, -0.72), Vector3(0.48, -0.38, -0.78), Vector3(-0.66, -0.56, -0.48), Vector3(0.22, -0.70, 0.66)],
+			"arm_r": [Vector3(-0.20, -0.32, 0.92), Vector3(-0.12, -0.52, 0.84), Vector3(0.96, 0.08, 0.24), Vector3(0.10, -0.94, -0.30)],
+			"leg_l": [Vector3(0.18, -0.68, 0.72), Vector3(0.12, -0.82, -0.56), 44.0],
+			"leg_r": [Vector3(-0.18, -0.86, -0.46), Vector3(-0.12, -0.78, -0.62), 54.0],
+		})],
+		[0.14, _with(idle, {
+			"hips": Vector3(0.0, -0.34, 0.12),
+			"pelvis": Vector3(34, 8, 0), "spine_01": Vector3(14, 0, 0), "spine_02": Vector3(18, 6, 0), "spine_03": Vector3(12, 4, 0), "Head": Vector3(-26, -6, 0),
+			"arm_l": [Vector3(0.62, -0.42, -0.66), Vector3(0.52, -0.40, -0.74), Vector3(-0.64, -0.58, -0.50), Vector3(0.24, -0.68, 0.68)],
+			"arm_r": [Vector3(-0.16, -0.56, 0.82), Vector3(-0.08, -0.74, 0.66), Vector3(0.98, 0.06, 0.16), Vector3(0.14, -0.92, -0.36)],
+			"leg_l": [Vector3(0.22, -0.52, 0.82), Vector3(0.16, -0.88, -0.44), 0.0],
+			"leg_r": [Vector3(-0.22, -0.76, -0.60), Vector3(-0.16, -0.62, -0.76), 28.0],
+		})],
+		[0.42, _with(idle, {
+			"hips": Vector3(0.0, -0.32, 0.10),
+			"pelvis": Vector3(30, 6, 0), "spine_01": Vector3(12, 0, 0), "spine_02": Vector3(16, 4, 0), "spine_03": Vector3(10, 4, 0), "Head": Vector3(-22, -4, 0),
+			"arm_l": [Vector3(0.58, -0.46, -0.66), Vector3(0.48, -0.44, -0.74), Vector3(-0.64, -0.58, -0.50), Vector3(0.24, -0.68, 0.68)],
+			"arm_r": [Vector3(-0.18, -0.52, 0.84), Vector3(-0.10, -0.70, 0.70), Vector3(0.98, 0.06, 0.16), Vector3(0.12, -0.92, -0.34)],
+			"leg_l": [Vector3(0.22, -0.56, 0.80), Vector3(0.16, -0.88, -0.44), 0.0],
+			"leg_r": [Vector3(-0.22, -0.78, -0.58), Vector3(-0.16, -0.66, -0.74), 26.0],
+		})],
+		[0.65, idle],
+	])
+
+	# X "Odinforce" sky-raise (replaces HeroPoseBank's broken T-pose Euler call_strike) & slam impact pose.
+	_clip(skeleton, prefix, "call_strike", false, [
+		[0.00, _with(idle, {
+			"hips": Vector3(0.0, -0.08, 0.0),
+			"pelvis": Vector3(-6, -12, 0), "spine_02": Vector3(-8, -8, 0), "Head": Vector3(12, 8, 0),
+			"arm_l": [Vector3(0.46, -0.78, 0.42), Vector3(0.32, -0.58, 0.74), Vector3(-0.72, -0.58, 0.36), Vector3(0.18, -0.26, 0.94)],
+			"arm_r": [Vector3(-0.44, 0.36, 0.82), Vector3(-0.28, 0.70, 0.65), Vector3(0.92, 0.08, 0.36), Vector3(-0.24, -0.44, 0.86)],
+			"fist_l": 1.0,
+			"fist_r": 1.0,
+		})],
+		[0.24, _with(idle, {
+			"hips": Vector3(0.0, 0.04, -0.02),
+			"pelvis": Vector3(-16, -8, 0), "spine_01": Vector3(-8, 0, 0), "spine_02": Vector3(-16, -6, 0), "spine_03": Vector3(-14, -4, 0), "neck_01": Vector3(-14, 0, 0), "Head": Vector3(-22, 6, 0),
+			"arm_l": [Vector3(0.56, -0.72, -0.40), Vector3(0.44, -0.68, -0.58), Vector3(-0.68, -0.60, -0.42), Vector3(0.24, -0.70, 0.66)],
+			"arm_r": [Vector3(-0.24, 0.94, 0.24), Vector3(-0.14, 0.97, 0.18), Vector3(0.95, 0.14, 0.26), Vector3(-0.24, -0.24, 0.94)],
+			"leg_l": [Vector3(0.20, -0.88, 0.44), Vector3(0.14, -0.96, -0.22), 0.0],
+			"leg_r": [Vector3(-0.22, -0.92, -0.32), Vector3(-0.16, -0.88, -0.44), 12.0],
+			"fist_l": 1.0,
+			"fist_r": 1.0,
+		})],
+		[0.75, _with(idle, {
+			"hips": Vector3(0.0, 0.05, -0.03),
+			"pelvis": Vector3(-18, -8, 0), "spine_01": Vector3(-8, 0, 0), "spine_02": Vector3(-18, -6, 0), "spine_03": Vector3(-16, -4, 0), "neck_01": Vector3(-16, 0, 0), "Head": Vector3(-24, 6, 0),
+			"arm_l": [Vector3(0.58, -0.70, -0.42), Vector3(0.46, -0.66, -0.58), Vector3(-0.68, -0.60, -0.42), Vector3(0.24, -0.70, 0.66)],
+			"arm_r": [Vector3(-0.20, 0.96, 0.18), Vector3(-0.12, 0.98, 0.14), Vector3(0.96, 0.14, 0.24), Vector3(-0.22, -0.22, 0.94)],
+			"leg_l": [Vector3(0.20, -0.88, 0.44), Vector3(0.14, -0.96, -0.22), 0.0],
+			"leg_r": [Vector3(-0.22, -0.92, -0.32), Vector3(-0.16, -0.88, -0.44), 12.0],
+			"fist_l": 1.0,
+			"fist_r": 1.0,
+		})],
+	])
+	_baked["slam_impact_pose"] = _baked["tempest_e_slam"].duplicate() as Animation
+
 
 ## Re-authors ONLY the right arm + right fingers on an existing mocap locomotion clip (walk/jog/run_sprint) so the
 ## legs keep natural stride and ground contact while the heavy axe stays low and wide outside his body and cape.
@@ -788,25 +950,70 @@ static func _clip(skeleton: Skeleton3D, prefix: String, clip: String, loops: boo
 	anim.length = float((keys[-1] as Array)[0])
 	anim.loop_mode = Animation.LOOP_LINEAR if loops else Animation.LOOP_NONE
 	var tracks: Dictionary[String, int] = {}
+	var solved: Array[Dictionary] = []
+	var times: Array[float] = []
+	var hips_pos: Array[Vector3] = []
+	var has_hips: bool = false
+	var hip: int = skeleton.find_bone("pelvis")
+	var above: int = skeleton.get_bone_parent(hip)
+	var into: Basis = skeleton.get_bone_global_rest(above).basis.inverse() if above >= 0 else Basis.IDENTITY
+	var rest_hip: Vector3 = skeleton.get_bone_rest(hip).origin
+	var mscale: float = maxf(0.001, skeleton.motion_scale)
 	for key: Array in keys:
 		var pose: Dictionary = key[1]
-		var turns: Dictionary = _solve(skeleton, pose)
-		for bone: String in turns:
-			if not tracks.has(bone):
-				var track: int = anim.add_track(Animation.TYPE_ROTATION_3D)
-				anim.track_set_path(track, NodePath("%s:%s" % [prefix, bone]))
-				anim.track_set_interpolation_type(track, Animation.INTERPOLATION_LINEAR if loops else Animation.INTERPOLATION_CUBIC)
-				tracks[bone] = track
-			anim.rotation_track_insert_key(tracks[bone], float(key[0]), turns[bone])
+		times.append(float(key[0]))
+		solved.append(_solve(skeleton, pose))
 		if pose.has("hips") or not pose.has("arm_l") or pose.has("pelvis"):
-			if not tracks.has("@hips"):
-				var place: int = anim.add_track(Animation.TYPE_POSITION_3D)
-				anim.track_set_path(place, NodePath("%s:pelvis" % prefix))
-				tracks["@hips"] = place
-			var hip: int = skeleton.find_bone("pelvis")
-			var above: int = skeleton.get_bone_parent(hip)
-			var into: Basis = skeleton.get_bone_global_rest(above).basis.inverse() if above >= 0 else Basis.IDENTITY
-			anim.position_track_insert_key(tracks["@hips"], float(key[0]), (skeleton.get_bone_rest(hip).origin + into * (pose.get("hips", Vector3.ZERO) as Vector3)) / maxf(0.001, skeleton.motion_scale))
+			has_hips = true
+		hips_pos.append((rest_hip + into * (pose.get("hips", Vector3.ZERO) as Vector3)) / mscale)
+
+	if loops or keys.size() < 2:
+		for i: int in keys.size():
+			var t_s: float = times[i]
+			var turns: Dictionary = solved[i]
+			for bone: String in turns:
+				if not tracks.has(bone):
+					var track: int = anim.add_track(Animation.TYPE_ROTATION_3D)
+					anim.track_set_path(track, NodePath("%s:%s" % [prefix, bone]))
+					anim.track_set_interpolation_type(track, Animation.INTERPOLATION_LINEAR)
+					tracks[bone] = track
+				anim.rotation_track_insert_key(tracks[bone], t_s, turns[bone])
+			if has_hips:
+				if not tracks.has("@hips"):
+					var place: int = anim.add_track(Animation.TYPE_POSITION_3D)
+					anim.track_set_path(place, NodePath("%s:pelvis" % prefix))
+					anim.track_set_interpolation_type(place, Animation.INTERPOLATION_LINEAR)
+					tracks["@hips"] = place
+				anim.position_track_insert_key(tracks["@hips"], t_s, hips_pos[i])
+	else:
+		# Smoothstep-eased quaternion SLERP resampling eliminates Godot cubic-quaternion overshoot while keeping buttery curves.
+		for seg: int in keys.size() - 1:
+			var t0: float = times[seg]
+			var t1: float = times[seg + 1]
+			var sub_steps: int = maxi(2, int(ceilf((t1 - t0) * 30.0)))
+			var a_turns: Dictionary = solved[seg]
+			var b_turns: Dictionary = solved[seg + 1]
+			var last_s: int = sub_steps if seg == keys.size() - 2 else (sub_steps - 1)
+			for s: int in last_s + 1:
+				var u: float = float(s) / float(sub_steps)
+				var e: float = u * u * (3.0 - 2.0 * u)
+				var t_s: float = lerpf(t0, t1, u)
+				for bone: String in a_turns:
+					if not tracks.has(bone):
+						var track: int = anim.add_track(Animation.TYPE_ROTATION_3D)
+						anim.track_set_path(track, NodePath("%s:%s" % [prefix, bone]))
+						anim.track_set_interpolation_type(track, Animation.INTERPOLATION_LINEAR)
+						tracks[bone] = track
+					var qa: Quaternion = a_turns[bone] as Quaternion
+					var qb: Quaternion = b_turns.get(bone, qa) as Quaternion
+					anim.rotation_track_insert_key(tracks[bone], t_s, qa.slerp(qb, e).normalized())
+				if has_hips:
+					if not tracks.has("@hips"):
+						var place: int = anim.add_track(Animation.TYPE_POSITION_3D)
+						anim.track_set_path(place, NodePath("%s:pelvis" % prefix))
+						anim.track_set_interpolation_type(place, Animation.INTERPOLATION_LINEAR)
+						tracks["@hips"] = place
+					anim.position_track_insert_key(tracks["@hips"], t_s, hips_pos[seg].lerp(hips_pos[seg + 1], e))
 	_baked[clip] = anim
 
 

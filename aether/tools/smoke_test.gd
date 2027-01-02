@@ -1855,7 +1855,7 @@ func _check_tempest_kit() -> void:
 	await _tap("fire_missiles", 0.7)
 	_want(combat.has_hammer() or combat.get_hammer().is_hauled(), "holding RMB did not haul the hammer home")
 	_want(await _until(combat.has_hammer, 2.0), "the hauled hammer never arrived")
-	# Q (special_q): the Stormcall leaps from foe to foe and stuns each of them.
+	# Q (special_q): Storm Lance blasts forward in a 26 m x 7 m corridor + branching arcs and stuns.
 	hero.recall_to(DECK + Vector3(0, 0.2, 0))
 	hero.repair_full()
 	await _wait(0.3)
@@ -1865,22 +1865,28 @@ func _check_tempest_kit() -> void:
 	await _aim(hero, Fx.center(crowd[2]))
 	combat.cooldowns["q"] = 0.0
 	await _tap("special_q")
-	_want(combat.is_storm_calling() and combat.get_cooldown("q") > 0.0, "Q did not start the Stormcall")
-	await _until(func() -> bool: return crowd.all(func(f: EnemyBase) -> bool: return f.get_hp() < f.get_max_hp()), 2.5)
-	_want(crowd.all(func(f: EnemyBase) -> bool: return f.get_hp() < f.get_max_hp()), "the Stormcall did not reach all five")
-	_want(crowd.all(func(f: EnemyBase) -> bool: return int(f.get("_stasis_until_ms")) > Time.get_ticks_msec()), "the Stormcall did not stun")
+	_want(combat.is_storm_calling() and combat.get_cooldown("q") > 0.0, "Q did not start Storm Lance")
+	await _until(func() -> bool: return crowd.all(func(f: EnemyBase) -> bool: return not is_instance_valid(f) or f.get_hp() < f.get_max_hp()), 2.5)
+	_want(crowd.all(func(f: EnemyBase) -> bool: return not is_instance_valid(f) or f.get_hp() < f.get_max_hp()), "Storm Lance did not reach all five")
+	_want(crowd.all(func(f: EnemyBase) -> bool: return not is_instance_valid(f) or int(f.get("_stasis_until_ms")) > Time.get_ticks_msec()), "Storm Lance did not stun")
 	await _clear_foes()
-	# X: small foes die, big ones are thrown, and the Odinforce runs until its clock does.
+	# X: Odinforce is charge-earned (damage dealt + passive), lasts 16 s base / 36 s cap, and boosts Q/E.
 	hero.recall_to(DECK + Vector3(0, 0.2, 0))
 	hero.repair_full()
 	await _wait(0.3)
 	var small: EnemyBase = _dummy(DECK + Vector3(6, 0, -6), 185.0)
 	var large: EnemyBase = _dummy(DECK + Vector3(-5, 0, -6), 5000.0)
-	combat.set("_odin_cd", 0.0)
-	_want(combat.is_ultimate_ready(), "Odinforce is not ready on a full tank")
+	combat.set_odinforce_charge(0.0)
+	combat.set("_supercharged", false)
+	_want(not combat.is_ultimate_ready(), "Odinforce ready at zero charge")
+	GameEvents.hero_damage_dealt.emit(1, 12000.0, "storm_maul")
+	_want(combat.get_odinforce_charge() > 0.05, "damage dealt did not charge Odinforce")
+	hero.apply_super_charge()
+	_want(combat.is_ultimate_ready(), "Odinforce is not ready when charged")
 	await _tap("ultimate_x")
 	_want(combat.is_raising_odin(), "X did not raise the hammer")
 	_want(await _until(combat.is_odinforce, 3.0), "the slam did not start the Odinforce")
+	_want(combat.get_odinforce_charge() < 0.05, "Odinforce activation did not reset charge")
 	var small_id: int = small.get_instance_id()
 	await _until(func() -> bool:
 		var left: EnemyBase = instance_from_id(small_id) as EnemyBase
@@ -1899,23 +1905,25 @@ func _check_tempest_kit() -> void:
 	combat.set("_odin_credit", 0.0)
 	PhysicsImpactBus.impact(large, 1, 200.0, "storm_maul")
 	_want(combat.get_odinforce_left() > 3.1, "damage did not extend the Odinforce")
-	combat.set("_odin_age", 27.0)
+	combat.set("_odin_age", GritConfig.tempest_num("tempest_odinforce_max_duration_s", 36.0) - 1.0)
 	for i: int in 20:
 		GameEvents.hero_kill_scored.emit(1, "storm_maul")
 	_want(combat.get_odinforce_left() <= 1.05, "kills push the Odinforce past its cap")
 	_want(await _until(func() -> bool: return not combat.is_odinforce(), 2.5), "the Odinforce never ends")
 	_want(not animator.get_regalia().is_helmet_shown() and is_equal_approx(combat.damage_dealt_mult(), 1.0), "the helmet or the strength outlived the Odinforce")
 	await _clear_foes()
-	# E (special_e): the leap.
+	# E (special_e): Stormfall short sky-jump -> axe-down ground lightning + 3 forward waves.
+	hero.recall_to(DECK + Vector3(0, 0.2, 0))
 	hero.repair_full()
-	await _wait(0.4)
+	await _wait(0.3)
+	var wave_target: EnemyBase = _dummy(DECK + Vector3(0, 0, -12), 2000.0)
+	await _aim(hero, Fx.center(wave_target))
 	combat.cooldowns["e"] = 0.0
 	await _tap("special_e")
-	_want(combat.get_cooldown("e") > 0.0, "Tempest E (special_e) did not trigger the Sky-Leap")
-	await _until(func() -> bool: return not combat.is_slamming() and not bool(combat.get("_leaping")) and hero.is_on_floor(), 4.0)
-	combat.cancel_slam()
-	combat.set("_leaping", false)
-	combat.set("_leap", -1.0)
+	_want(combat.get_cooldown("e") > 0.0, "Tempest E (special_e) did not trigger Stormfall")
+	await _until(func() -> bool: return not combat.is_stormfalling() and hero.is_on_floor(), 3.0)
+	await _wait(0.15)
+	_want(not is_instance_valid(wave_target) or wave_target.get_hp() < 2000.0, "Stormfall ground wave did not hit foe ahead")
 	hero.recall_to(DECK + Vector3(0, 0.2, 0))
 	hero.velocity = Vector3.ZERO
 	await _clear_foes()

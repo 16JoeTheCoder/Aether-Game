@@ -8,43 +8,45 @@ const AXE: String = "res://assets/models/shared_attachments/storm_axe_lod0.glb"
 const GRIP_BASIS: Basis = Basis.IDENTITY
 const HOVER_IDLES: Array[String] = ["tempest_hover_a", "tempest_hover_b", "tempest_hover_c"]
 const MOVES: Dictionary = {
-	"idle_grounded": {"loop": true, "in": 0.25},
-	"idle_var_a": {"loop": true, "in": 0.45},
-	"idle_var_b": {"loop": true, "in": 0.45},
-	"tempest_hover": {"loop": true, "in": 0.40},
-	"tempest_hover_a": {"loop": true, "in": 0.45},
-	"tempest_hover_b": {"loop": true, "in": 0.45},
-	"tempest_hover_c": {"loop": true, "in": 0.45},
-	"tempest_hover_fwd": {"loop": true, "in": 0.28},
-	"tempest_hover_back": {"loop": true, "in": 0.28},
-	"tempest_hover_strafe_l": {"loop": true, "in": 0.28},
-	"tempest_hover_strafe_r": {"loop": true, "in": 0.28},
-	"tempest_hover_rise": {"loop": true, "in": 0.26},
-	"tempest_hover_sink": {"loop": true, "in": 0.28},
-	"tempest_drift": {"loop": true, "in": 0.28},
-	"tempest_cruise": {"loop": true, "in": 0.26},
-	"tempest_cruise_fwd": {"loop": true, "in": 0.26},
-	"tempest_cruise_bank_l": {"loop": true, "in": 0.22},
-	"tempest_cruise_bank_r": {"loop": true, "in": 0.22},
-	"tempest_cruise_climb": {"loop": true, "in": 0.24},
-	"tempest_cruise_dive": {"loop": true, "in": 0.24},
-	"tempest_cruise_strafe_l": {"loop": true, "in": 0.24},
-	"tempest_cruise_strafe_r": {"loop": true, "in": 0.24},
-	"tempest_boost": {"loop": true, "in": 0.18},
-	"tempest_boost_charge": {"loop": true, "in": 0.18},
-	"tempest_boost_bank_l": {"loop": true, "in": 0.18},
-	"tempest_boost_bank_r": {"loop": true, "in": 0.18},
-	"tempest_boost_up": {"loop": true, "in": 0.18},
-	"tempest_boost_down": {"loop": true, "in": 0.18},
-	"tempest_flight_cruise": {"loop": true, "in": 0.26},
-	"tempest_flight_boost": {"loop": true, "in": 0.18},
-	"tempest_boost_surge": {"in": 0.08, "out": 0.14},
-	"tempest_boost_brake": {"in": 0.12, "out": 0.22},
-	"tempest_takeoff_launch": {"in": 0.06, "out": 0.18},
-	"tempest_hover_to_cruise": {"in": 0.12, "out": 0.16},
-	"tempest_cruise_to_boost": {"in": 0.12, "out": 0.14},
-	"tempest_land_recover": {"in": 0.06, "out": 0.20},
-	"tempest_crash_recover": {"in": 0.08, "out": 0.22},
+	"idle_grounded": {"loop": true, "in": 0.30},
+	"idle_var_a": {"loop": true, "in": 0.50},
+	"idle_var_b": {"loop": true, "in": 0.50},
+	"slope_stance": {"loop": true, "in": 0.30},
+	"freefall": {"loop": true, "in": 0.30},
+	"tempest_hover": {"loop": true, "in": 0.42},
+	"tempest_hover_a": {"loop": true, "in": 0.48},
+	"tempest_hover_b": {"loop": true, "in": 0.48},
+	"tempest_hover_c": {"loop": true, "in": 0.48},
+	"tempest_hover_fwd": {"loop": true, "in": 0.36},
+	"tempest_hover_back": {"loop": true, "in": 0.36},
+	"tempest_hover_strafe_l": {"loop": true, "in": 0.36},
+	"tempest_hover_strafe_r": {"loop": true, "in": 0.36},
+	"tempest_hover_rise": {"loop": true, "in": 0.36},
+	"tempest_hover_sink": {"loop": true, "in": 0.36},
+	"tempest_drift": {"loop": true, "in": 0.36},
+	"tempest_cruise": {"loop": true, "in": 0.36},
+	"tempest_cruise_fwd": {"loop": true, "in": 0.36},
+	"tempest_cruise_bank_l": {"loop": true, "in": 0.32},
+	"tempest_cruise_bank_r": {"loop": true, "in": 0.32},
+	"tempest_cruise_climb": {"loop": true, "in": 0.34},
+	"tempest_cruise_dive": {"loop": true, "in": 0.34},
+	"tempest_cruise_strafe_l": {"loop": true, "in": 0.34},
+	"tempest_cruise_strafe_r": {"loop": true, "in": 0.34},
+	"tempest_boost": {"loop": true, "in": 0.28},
+	"tempest_boost_charge": {"loop": true, "in": 0.28},
+	"tempest_boost_bank_l": {"loop": true, "in": 0.28},
+	"tempest_boost_bank_r": {"loop": true, "in": 0.28},
+	"tempest_boost_up": {"loop": true, "in": 0.28},
+	"tempest_boost_down": {"loop": true, "in": 0.28},
+	"tempest_flight_cruise": {"loop": true, "in": 0.36},
+	"tempest_flight_boost": {"loop": true, "in": 0.28},
+	"tempest_boost_surge": {"in": 0.14, "out": 0.22},
+	"tempest_boost_brake": {"in": 0.16, "out": 0.26},
+	"tempest_takeoff_launch": {"in": 0.12, "out": 0.24},
+	"tempest_hover_to_cruise": {"in": 0.16, "out": 0.22},
+	"tempest_cruise_to_boost": {"in": 0.14, "out": 0.20},
+	"tempest_land_recover": {"in": 0.10, "out": 0.24},
+	"tempest_crash_recover": {"in": 0.12, "out": 0.26},
 	"tempest_drive_a": {"in": 0.04, "out": 0.16, "body": "auto"},
 	"tempest_drive_b": {"in": 0.04, "out": 0.16, "body": "auto"},
 	"tempest_drive_heavy": {"in": 0.04, "out": 0.18, "body": "full"},
@@ -53,6 +55,12 @@ const MOVES: Dictionary = {
 	"tempest_recall_tug": {"loop": true, "in": 0.08, "out": 0.14, "body": "auto"},
 	"tempest_recall_wait": {"loop": true, "in": 0.06, "out": 0.10, "body": "auto"},
 	"tempest_recall_catch": {"in": 0.02, "out": 0.16, "body": "auto"},
+	"tempest_q_windup": {"in": 0.06, "out": 0.10, "body": "auto"},
+	"tempest_q_blast": {"in": 0.03, "out": 0.16, "body": "auto"},
+	"tempest_e_jump": {"in": 0.04, "out": 0.12, "body": "full"},
+	"tempest_e_slam": {"in": 0.03, "out": 0.18, "body": "full"},
+	"call_strike": {"in": 0.08, "out": 0.16, "body": "full"},
+	"slam_impact_pose": {"in": 0.03, "out": 0.18, "body": "full"},
 }
 
 enum Lane { HANG, DRIFT, CRUISE, BOOST }
@@ -65,6 +73,7 @@ var _regalia: TempestRegalia
 
 var _lane: int = Lane.HANG
 var _lane_state: int = GameTypes.MovementState.GROUNDED
+var _vert_drift: int = 0
 var _steer: Vector2 = Vector2.ZERO
 var _hover_pick: int = 0
 var _hover_time: float = 0.0
@@ -276,46 +285,54 @@ func _read_flight(state: int, velocity: Vector3, yaw: float, flying: bool, delta
 	var speed: float = velocity.length()
 	var ahead: Vector3 = Vector3(sin(yaw), 0.0, cos(yaw))
 	var left: Vector3 = Vector3(cos(yaw), 0.0, -sin(yaw))
-	var accel: Vector3 = ((velocity - _past) / step).limit_length(90.0)
+	var accel: Vector3 = ((velocity - _past) / step).limit_length(75.0)
 	_past = velocity
-	_sway_speed += ((-accel / 150.0).limit_length(0.55) - _sway) * 95.0 * step - _sway_speed * 11.0 * step
-	_sway = (_sway + _sway_speed * step).limit_length(0.70)
-	_peak = maxf(speed, _peak - 50.0 * step)
+	# Critically-damped heavy storm-god inertia spring (smooth, zero jitter).
+	_sway_speed += ((-accel / 165.0).limit_length(0.48) - _sway) * 65.0 * step - _sway_speed * 13.0 * step
+	_sway = (_sway + _sway_speed * step).limit_length(0.60)
+	_peak = maxf(speed, _peak - 42.0 * step)
 	if not flying:
 		_lane = Lane.HANG
+		_vert_drift = 0
 		if _pace_clip != "tempest_takeoff_launch":
 			_pace_until_ms = 0
 		_lane_state = state
 		return
-	var prev_lane: int = _lane
 	if state == GameTypes.MovementState.FLIGHT_BOOST and _lane_state != state:
 		_pace("tempest_boost_surge")
 	_lane_state = state
-	var turn: float = angle_difference(_last_yaw, yaw) / step
+	var turn: float = clampf(angle_difference(_last_yaw, yaw) / step, -3.5, 3.5)
 	var course: float = velocity.dot(ahead) / maxf(speed, 0.1)
 	var climb: float = velocity.y / maxf(speed, 0.1)
 	if state == GameTypes.MovementState.FLIGHT_BOOST:
 		_lane = Lane.BOOST
-	elif speed > (7.0 if _lane == Lane.CRUISE else 9.5) and course > (0.35 if _lane == Lane.CRUISE else 0.5):
+	elif speed > (6.5 if _lane == Lane.CRUISE else 10.0) and course > (0.30 if _lane == Lane.CRUISE else 0.50):
 		_lane = Lane.CRUISE
-	elif speed > (1.6 if _lane == Lane.DRIFT else 2.6):
+	elif speed > (1.4 if _lane == Lane.DRIFT else 2.8):
 		_lane = Lane.DRIFT
 	else:
 		_lane = Lane.HANG
-	if prev_lane == Lane.HANG and _lane == Lane.CRUISE and Time.get_ticks_msec() >= _pace_until_ms:
-		_pace("tempest_hover_to_cruise")
+	# Hysteresis for vertical hover rise/sink so diagonal hovering never flickers clips.
+	if _lane == Lane.DRIFT:
+		var vert_ratio: float = absf(velocity.y) / maxf(speed, 0.1)
+		if _vert_drift == 0 and vert_ratio > 0.84:
+			_vert_drift = 1 if velocity.y > 0.0 else -1
+		elif _vert_drift != 0 and (vert_ratio < 0.62 or signf(velocity.y) != float(_vert_drift)):
+			_vert_drift = 0
+	else:
+		_vert_drift = 0
 	var goal: Vector2
 	if _lane == Lane.DRIFT or _lane == Lane.HANG:
-		goal = Vector2(velocity.dot(left), velocity.dot(ahead)) / 11.0
+		goal = Vector2(velocity.dot(left), velocity.dot(ahead)) / 12.0
 	else:
-		goal = Vector2(turn / 1.7 + velocity.dot(left) / maxf(speed, 1.0) * 0.9, climb * 1.3)
-	_steer = _steer.lerp(goal.limit_length(1.0), 1.0 - exp(-7.0 * step))
+		goal = Vector2(turn / 2.0 + velocity.dot(left) / maxf(speed, 1.0) * 0.85, climb * 1.2)
+	_steer = _steer.lerp(goal.limit_length(1.0), 1.0 - exp(-4.5 * step))
 	if _tree != null:
 		_tree.set(&"parameters/tempest_drift/blend_position", _steer)
 		_tree.set(&"parameters/tempest_cruise/blend_position", _steer)
 		_tree.set(&"parameters/tempest_boost/blend_position", _steer)
 	var now: int = Time.get_ticks_msec()
-	if state != GameTypes.MovementState.FLIGHT_BOOST and speed < 18.0 and _peak > 24.0 and accel.dot(velocity) < -28.0 * speed and now > _brake_ready_ms:
+	if state != GameTypes.MovementState.FLIGHT_BOOST and speed < 18.0 and _peak > 42.0 and accel.dot(velocity) < -32.0 * speed and now > _brake_ready_ms:
 		_brake_ready_ms = now + 900
 		_pace("tempest_boost_brake")
 	_hover_time += delta
@@ -330,8 +347,10 @@ func _flight_clip_for(state: int, velocity: Vector3) -> String:
 	if _lane == Lane.CRUISE or (state == GameTypes.MovementState.FLIGHT_CRUISE and velocity.length() > 7.0):
 		return _prefer("tempest_flight_cruise", "tempest_cruise_fwd")
 	if _lane == Lane.DRIFT:
-		if absf(velocity.y) > 0.75 * velocity.length():
-			return _prefer("tempest_hover_rise" if velocity.y > 0.0 else "tempest_hover_sink", "tempest_hover")
+		if _vert_drift > 0:
+			return _prefer("tempest_hover_rise", "tempest_hover")
+		if _vert_drift < 0:
+			return _prefer("tempest_hover_sink", "tempest_hover")
 		return _prefer("tempest_hover", "tempest_hover_a")
 	return _prefer(HOVER_IDLES[_hover_pick], "tempest_hover")
 

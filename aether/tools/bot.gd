@@ -346,7 +346,7 @@ func _job_odin() -> void:
 	_hero().apply_super_charge()
 	combat.start_beam()
 	_say("ODIN on=%s mult=%.2f" % [await _until(combat.is_odinforce, 4.0), combat.damage_dealt_mult()])
-	_say("ODIN over=%s" % await _until(func() -> bool: return not combat.is_odinforce(), 32.0))
+	_say("ODIN over=%s" % await _until(func() -> bool: return not combat.is_odinforce(), 40.0))
 
 
 ## What a friend's Odinforce looks like from here.
@@ -365,7 +365,7 @@ func _job_odin_watch() -> void:
 	_say("WATCH hammer=%s" % await _until(away, 20.0))
 	_say("WATCH on=%s helmet=%s" % [await _until(raging, 12.0), helmet.call()])
 	# It has to end while he is still here: leaving would end it too.
-	var over: bool = await _until(func() -> bool: return not bool(raging.call()), 32.0)
+	var over: bool = await _until(func() -> bool: return not bool(raging.call()), 40.0)
 	_say("WATCH over=%s helmet=%s" % [over and is_instance_id_valid(id), helmet.call()])
 
 

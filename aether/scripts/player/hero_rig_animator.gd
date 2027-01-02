@@ -247,6 +247,7 @@ func _build_animation_tree(skeleton: Skeleton3D) -> void:
 	_tree.active = true
 	_tree.set(&"parameters/upper_blend/blend_amount", 0.0)
 	_set_base_clip("idle_grounded")
+	_tree.advance(0.016)
 
 
 ## Blend spaces a hero brings along: how many, and a way to hang them in from input `first` on.
