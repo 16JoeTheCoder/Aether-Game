@@ -10,6 +10,7 @@ const BLUE: Color = Color(0.5, 0.84, 1.0)
 const ICE: Color = Color(0.9, 0.97, 1.0)
 const AMBER: Color = Color(1.0, 0.66, 0.28)
 const RED: Color = Color(1.0, 0.3, 0.22)
+const HOT: Color = Color(1.0, 0.46, 0.18)
 const DARK: Color = Color(0.02, 0.05, 0.08, 0.5)
 const MAX_BRACKETS: int = 4
 const MAX_HURTS: int = 4
@@ -61,6 +62,13 @@ var _hit_left: float = 0.0
 var _hit_kind: int = 0
 var _hit_age: float = 0.0
 var _hit_count: int = 0
+## Deployable Arc Refocuser mode: only drawn while the arms report it active.
+var _has_refocuser: bool = false
+var _refocus_on: bool = false
+var _refocus_left: float = 0.0
+var _refocus_span: float = 8.0
+var _refocus_tenth: int = -1
+var _refocus_text: String = ""
 
 
 func _ready() -> void:
@@ -95,12 +103,17 @@ func set_hero(hero: PetrelHero) -> void:
 		_hero.hurt_from.disconnect(_on_hurt)
 	_hero = hero
 	_arms = null
+	_has_refocuser = false
+	_refocus_on = false
+	_refocus_left = 0.0
+	_refocus_tenth = -1
 	for b: Bracket in _brackets:
 		b.foe = null
 	for h: Hurt in _hurts:
 		h.left = 0.0
 	if is_instance_valid(hero):
 		_arms = hero.get_combat() as PetrelCombat
+		_has_refocuser = _arms != null and _arms.has_method("is_refocuser_active") and _arms.has_method("get_refocuser_left")
 		hero.hurt_from.connect(_on_hurt)
 
 
@@ -165,7 +178,34 @@ func _process(delta: float) -> void:
 		_since[i] = 0.0 if wait > 0.0 else _since[i] + delta
 		var wanted: bool = wait > 0.0 or _since[i] < 0.9 or _is_running(i) or (i == 3 and _arms.is_ultimate_ready())
 		_shown[i] = move_toward(_shown[i], 1.0 if wanted else 0.0, delta * 5.0)
+	_tick_refocuser()
 	queue_redraw()
+
+
+## Reads the mode from the arms only when it is running; the timer text is rebuilt when its tenth changes.
+func _tick_refocuser() -> void:
+	if not _has_refocuser or _arms == null:
+		_refocus_on = false
+		return
+	if not bool(_arms.call("is_refocuser_active")):
+		_refocus_on = false
+		_refocus_tenth = -1
+		return
+	var left: float = maxf(0.0, float(_arms.call("get_refocuser_left")))
+	if left <= 0.0:
+		_refocus_on = false
+		_refocus_tenth = -1
+		return
+	if not _refocus_on:
+		_refocus_span = maxf(0.1, GritConfig.petrel_num("petrel_refocuser_duration_s", 8.0))
+	_refocus_on = true
+	_refocus_left = left
+	if _refocus_span < left:
+		_refocus_span = left
+	var tenth: int = ceili(left * 10.0)
+	if tenth != _refocus_tenth:
+		_refocus_tenth = tenth
+		_refocus_text = "%d.%d" % [floori(float(tenth) / 10.0), tenth % 10]
 
 
 func _is_running(i: int) -> bool:
@@ -345,11 +385,17 @@ func _draw_reticle() -> void:
 func _draw_reactor() -> void:
 	var c: Vector2 = Vector2(size.x * 0.5, size.y - 62.0)
 	var words: bool = HudPrefs.hud_intensity() != HudPrefs.Level.BARE
+	var hot: bool = _refocus_on
+	var still: bool = HudPrefs.reduce_motion()
+	var pulse: float = 1.0 if still else 0.82 + 0.18 * sin(Time.get_ticks_msec() * 0.007)
 	var live: Color = AMBER if _energy < 0.3 else BLUE
 	if _arms.is_overdriven():
 		live = Color(1.0, 0.9, 0.55)
+	if hot:
+		# Running dry folds the mode, so the low warning stays readable.
+		live = RED if _energy < 0.3 else HOT
 	draw_circle(c, RING_R + 7.0, _tint(DARK, 0.9))
-	draw_arc(c, RING_R + 7.0, 0.0, TAU, 48, _tint(ICE, 0.28), 1.2, true)
+	draw_arc(c, RING_R + 7.0, 0.0, TAU, 48, _tint(HOT if hot else ICE, (0.75 * pulse) if hot else 0.28), 2.0 if hot else 1.2, true)
 	var step: float = TAU / SEGMENTS
 	for i: int in SEGMENTS:
 		var from: float = -PI * 0.5 + i * step + 0.05
@@ -357,13 +403,23 @@ func _draw_reactor() -> void:
 		draw_arc(c, RING_R, from, from + step - 0.1, 6, _tint(ICE, 0.14), 6.0, true)
 		if full > 0.02:
 			draw_arc(c, RING_R, from, from + (step - 0.1) * full, 6, _tint(live, 0.95), 6.0, true)
-	draw_circle(c, 15.0, _tint(live, 0.16 + 0.2 * _energy))
-	draw_arc(c, 15.0, 0.0, TAU, 32, _tint(live, 0.7), 1.6, true)
+	draw_circle(c, 15.0, _tint(live, 0.22 if hot else (0.16 + 0.2 * _energy)))
+	draw_arc(c, 15.0, 0.0, TAU, 32, _tint(live, 0.95 if hot else 0.7), 2.2 if hot else 1.6, true)
 	if words:
-		_label(c + Vector2(0, 5), "ARC", 12, _tint(ICE, 0.95))
+		_label(c + Vector2(0, 5), _refocus_text if hot else "ARC", 12, _tint(ICE, 0.95))
 	for i: int in KEYS.size():
 		if _shown[i] > 0.01:
 			_draw_wait(i, c + SEATS[i], words)
+	if hot:
+		_draw_refocuser(c, pulse)
+
+
+## The mode timer: an arc round the reactor that drains; the seconds stand in the core.
+func _draw_refocuser(c: Vector2, pulse: float) -> void:
+	var share: float = clampf(_refocus_left / _refocus_span, 0.0, 1.0)
+	draw_arc(c, RING_R + 13.0, 0.0, TAU, 48, _tint(HOT, 0.16), 2.0, true)
+	if share > 0.005:
+		draw_arc(c, RING_R + 13.0, -PI * 0.5, -PI * 0.5 + TAU * share, 48, _tint(HOT, 0.9 * pulse), 3.5, true)
 
 
 func _draw_wait(i: int, at: Vector2, words: bool) -> void:
