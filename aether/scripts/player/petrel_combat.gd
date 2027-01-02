@@ -42,6 +42,11 @@ var _nova_left: float = 0.0
 var _nova_peak: float = 0.0
 var _reflect_tick: float = 0.0
 
+## Refocuser mode: the blades fan out behind him and his palm pulses are overcharged.
+var _refocuser_on: bool = false
+var _refocuser_left: float = 0.0
+var _refocuser_age: float = 0.0
+
 var _ram: int = Ram.OFF
 var _ram_left: float = 0.0
 var _ram_way: Vector3 = Vector3.FORWARD
@@ -87,7 +92,10 @@ func setup(hero: PetrelHero) -> void:
 	_sweep.shape = _sweep_ball
 	_sweep.collision_mask = 8
 	_sweep.exclude = [hero.get_rid()]
+	add_to_group("late_sync")
 	GameEvents.hero_damage_dealt.connect(_on_damage_dealt)
+	hero.visibility_changed.connect(_on_hero_visibility)
+	hero.tree_exiting.connect(_on_hero_tree_exiting)
 
 
 func _num(key: String, fallback: float) -> float:
@@ -149,7 +157,7 @@ func _update_reactor(delta: float) -> void:
 		if energy <= 0.0:
 			# Burnt dry: the jets fall back to cruise until the bar has something in it again.
 			_spent = true
-	elif is_busy() or _ram != Ram.OFF:
+	elif is_busy() or _ram != Ram.OFF or _refocuser_on:
 		_rest = _num("regen_delay_s", 0.4)
 	elif _rest > 0.0:
 		_rest -= delta
@@ -162,7 +170,7 @@ func _update_reactor(delta: float) -> void:
 
 
 func can_boost() -> bool:
-	return not _spent and _ram == Ram.OFF and not is_channelling()
+	return not _spent and _ram == Ram.OFF and not is_channelling() and not _refocuser_on
 
 
 func damage_taken_mult() -> float:
@@ -170,7 +178,17 @@ func damage_taken_mult() -> float:
 
 
 func get_speed_mult() -> float:
-	return super() * (_num("unibeam_move_mult", 0.45) if is_channelling() else 1.0)
+	var base: float = super() * (_num("unibeam_move_mult", 0.45) if is_channelling() else 1.0)
+	if not _refocuser_on:
+		return base
+	var move: float = _num("refocuser_move_mult", 0.55)
+	if _hero != null and _hero.is_flying():
+		# PetrelController adds the origin tier and caps the flight multiplier after this: compensate so the
+		# deployed air speed is `move` of the normal flying speed, not of an uncapped one.
+		var tier: float = PetrelHero.TIER_SPEED[clampi(_hero.get_origin_tier(), 0, PetrelHero.TIER_SPEED.size() - 1)]
+		var cap: float = GameConfig.num("hero_iron_man.flight_speed_mult_cap", 1.15)
+		return move * minf(base * tier, cap) / maxf(0.1, tier)
+	return base * move
 
 
 # --- Keys ----------------------------------------------------------------------------------------
@@ -230,10 +248,18 @@ func _tick_own(delta: float, can_act: bool) -> void:
 	_salvo_cd = maxf(0.0, _salvo_cd - delta)
 	_point_cd = maxf(0.0, _point_cd - delta)
 	_update_nova(delta, can_act)
+	_update_refocuser(delta, can_act)
 	if not can_act:
 		cancel_ram()
 	_update_ram(delta)
 	_update_beam(delta)
+
+
+## Q shows the mode's own timer until it retracts, then the refocuser cooldown that starts on retract.
+func get_cooldown(key: String) -> float:
+	if key == "q" and _refocuser_on:
+		return maxf(float(cooldowns.get("q", 0.0)), _refocuser_left)
+	return super(key)
 
 
 ## 0 when ready, else the share of the wait that is left. For the HUD.
@@ -242,7 +268,7 @@ func wait_share(key: String) -> float:
 		"rmb":
 			return _salvo_cd / maxf(0.1, _num("salvo_cooldown_s", 3.0))
 		"q":
-			return get_cooldown("q") / maxf(0.1, _num("nova_cooldown_s", 8.0))
+			return get_cooldown("q") / maxf(0.1, _num("refocuser_cooldown_s", 8.0))
 		"e":
 			return get_cooldown("e") / maxf(0.1, _num("ram_cooldown_s", 1.5))
 		"x":
@@ -254,7 +280,8 @@ func wait_share(key: String) -> float:
 
 ## 1 as a pulse leaves, 0 when the next one is due. For the reticle.
 func get_kick() -> float:
-	return clampf(_fire_cd / maxf(0.05, _num("pulse_interval_s", 0.2)), 0.0, 1.0)
+	var interval: float = _num("pulse_interval_s", 0.2) * (_num("refocuser_pulse_interval_mult", 0.8) if _refocuser_on else 1.0)
+	return clampf(_fire_cd / maxf(0.05, interval), 0.0, 1.0)
 
 
 ## How far the Nova, the ring or the chest beam has gathered; 0 when nothing does.
@@ -271,7 +298,7 @@ func charge_share() -> float:
 func cost_of(key: String) -> float:
 	match key:
 		"lmb":
-			return _num("pulse_energy_cost", 5.5)
+			return _num("refocuser_pulse_cost", 8.0) if _refocuser_on else _num("pulse_energy_cost", 5.5)
 		"rmb":
 			return _num("missile_energy_cost", 4.0)
 		"q":
@@ -305,23 +332,33 @@ func is_right_hand() -> bool:
 
 ## One pulse from the other palm. The line of sight decides what it hits, the blow itself comes from the palm.
 func fire_pulse() -> bool:
-	if not _spend(_num("pulse_energy_cost", 5.5)):
+	var active: bool = _refocuser_on
+	var cost: float = _num("refocuser_pulse_cost", 8.0) if active else _num("pulse_energy_cost", 5.5)
+	if not _spend(cost):
 		return false
-	_fire_cd = maxf(0.05, _num("pulse_interval_s", 0.2))
+	var interval: float = _num("pulse_interval_s", 0.2) * (_num("refocuser_pulse_interval_mult", 0.8) if active else 1.0)
+	_fire_cd = maxf(0.05, interval)
 	_right_hand = not _right_hand
 	var from: Vector3 = palm(_right_hand)
 	var reach: float = _num("pulse_range_m", 95.0)
 	var sight: Vector3 = assist_aim(from, _gimbal(_hero.get_aim_direction(), reach), reach)
 	_hero.face_aim(0.4)
 	var rays: Array[Vector3] = fan(from, sight)
+	var damage: float = _num("pulse_damage", 32.0) * _bonus("weapon_mult", 1.0)
+	if active:
+		damage *= _num("refocuser_pulse_damage_mult", 1.6)
+	# More pulses a second push less each, so a foe is not shot out of reach.
+	var shove: float = _num("refocuser_pulse_interval_mult", 0.8) if active else 1.0
 	for i: int in rays.size():
-		_pulse_ray(from, rays[i], reach, i == 0)
+		_pulse_ray(from, rays[i], reach, i == 0, damage, shove)
+	if active:
+		_fire_refocuser_blades(sight, reach, damage)
 	if _hero.is_local():
 		_hero.get_camera_rig().kick(-sight, 0.1)
 	return true
 
 
-func _pulse_ray(from: Vector3, sight: Vector3, reach: float, main: bool) -> void:
+func _pulse_ray(from: Vector3, sight: Vector3, reach: float, main: bool, damage: float, shove: float = 1.0) -> void:
 	var hit: Dictionary = _hero.aim_ray(reach, sight)
 	var end: Vector3 = hit.get("position", _hero.get_aim_point(reach, sight))
 	if main:
@@ -332,8 +369,7 @@ func _pulse_ray(from: Vector3, sight: Vector3, reach: float, main: bool) -> void
 	if target == null or not target.has_method("apply_damage"):
 		return
 	var way: Vector3 = (end - from).normalized()
-	var damage: float = _num("pulse_damage", 32.0) * _bonus("weapon_mult", 1.0)
-	var payload: GameTypes.DamagePayload = PhysicsImpactBus.make_payload(_hero.get_peer_id(), damage, "repulsor", way * _num("pulse_knockback", 14.0), end, hit.get("normal", Vector3.UP), false, target.has_method("get_hp") and float(target.call("get_hp")) <= damage)
+	var payload: GameTypes.DamagePayload = PhysicsImpactBus.make_payload(_hero.get_peer_id(), damage, "repulsor", way * _num("pulse_knockback", 14.0) * shove, end, hit.get("normal", Vector3.UP), false, target.has_method("get_hp") and float(target.call("get_hp")) <= damage)
 	if target.has_method("on_repulsor_hit") and bool(target.call("on_repulsor_hit", payload.to_dict())):
 		return
 	PhysicsImpactBus.apply_impact(target, payload)
@@ -343,6 +379,57 @@ func _pulse_ray(from: Vector3, sight: Vector3, reach: float, main: bool) -> void
 	if main and DisplayServer.get_name() != "headless" and target.is_in_group("enemies"):
 		# Two frames in which only the one who was hit stands still.
 		HitFeel.freeze(target, 0.04)
+
+
+## The back blades fire with the palm while deployed: same ray/damage path, spread out, quieter on the feel.
+func _fire_refocuser_blades(sight: Vector3, reach: float, pulse_damage: float) -> void:
+	var count: int = maxi(0, int(round(_num("refocuser_blade_rays", 2.0))))
+	if count <= 0:
+		return
+	var spread: float = deg_to_rad(_num("refocuser_blade_spread_deg", 6.0))
+	var blade_damage: float = pulse_damage * _num("refocuser_blade_damage_mult", 0.5)
+	for i: int in count:
+		var from: Vector3 = _blade_emitter(i)
+		var off: float = spread * (1.0 if i % 2 == 0 else -1.0) * float(1 + i / 2)
+		var dir: Vector3 = sight.rotated(Vector3.UP, off)
+		_blade_ray(from, dir, reach, blade_damage)
+
+
+## Where blade ray `index` starts: the animator's emitter if it has landed, else behind his shoulder.
+func _blade_emitter(index: int) -> Vector3:
+	var rig: PetrelAnimator = _rig()
+	if rig != null and rig.has_method("get_refocuser_emitter"):
+		var node: Node3D = rig.call("get_refocuser_emitter", index) as Node3D
+		if node != null and is_instance_valid(node):
+			return node.global_position
+	var aim: Vector3 = _hero.get_aim_direction()
+	var side: Vector3 = aim.cross(Vector3.UP).normalized() * (1.0 if index % 2 == 0 else -1.0)
+	return _chest() + side * 0.45 - aim * 0.35
+
+
+func _blade_ray(from: Vector3, sight: Vector3, reach: float, damage: float) -> void:
+	var hit: Dictionary = _hero.aim_ray(reach, sight)
+	var end: Vector3 = hit.get("position", _hero.get_aim_point(reach, sight))
+	_rpc_blade.rpc(from, end, not hit.is_empty())
+	var target: Node = hit.get("collider") as Node
+	if target == null or not target.has_method("apply_damage"):
+		return
+	var way: Vector3 = (end - from).normalized()
+	# Same host/peer impact path as the palm pulse, lighter shove and no extra hit-stop or hit marker.
+	var payload: GameTypes.DamagePayload = PhysicsImpactBus.make_payload(_hero.get_peer_id(), damage, "repulsor", way * _num("pulse_knockback", 14.0) * _num("refocuser_blade_damage_mult", 0.5), end, hit.get("normal", Vector3.UP), false, target.has_method("get_hp") and float(target.call("get_hp")) <= damage)
+	if target.has_method("on_repulsor_hit") and bool(target.call("on_repulsor_hit", payload.to_dict())):
+		return
+	PhysicsImpactBus.apply_impact(target, payload)
+
+
+@rpc("any_peer", "call_local", "unreliable")
+func _rpc_blade(from: Vector3, to: Vector3, struck: bool) -> void:
+	if _hero == null or _rig() == null:
+		return
+	var origin: Vector3 = _seen(from)
+	fx.blade_ray(origin, to, struck)
+	if struck:
+		VfxManager.spark(to, (origin - to).normalized(), Color(0.6, 0.88, 1.0), 4)
 
 
 func _hit_confirm(is_boss: bool) -> void:
@@ -362,8 +449,13 @@ func _rpc_pulse(right: bool, end: Vector3, struck: bool) -> void:
 		return
 	var from: Vector3 = _seen(palm(right))
 	_rig().pulse(right, end - from)
+	if _refocuser_on and _rig().has_method("refocuser_pulse"):
+		_rig().call("refocuser_pulse", right)
 	fx.pulse_shot(from, end, struck)
-	_sound("pulse", from, -1.0, randf_range(0.96, 1.05) * (1.03 if right else 0.98))
+	if _refocuser_on:
+		_sound("refocuser_pulse", from, -1.0, randf_range(1.02, 1.12) * (1.03 if right else 0.98))
+	else:
+		_sound("pulse", from, -1.0, randf_range(0.96, 1.05) * (1.03 if right else 0.98))
 	if struck:
 		VfxManager.spark(end, (from - end).normalized(), Color(0.6, 0.88, 1.0), 5)
 
@@ -376,6 +468,8 @@ func salvo_size(held: bool) -> int:
 		size += 2
 	if _augments.has(GameTypes.AugmentType.TWIN_LINKED_MISSILES):
 		size += int(_num("salvo_twin_bonus", 4.0))
+	if _refocuser_on:
+		size += int(round(_num("refocuser_salvo_bonus", 0.0)))
 	return size
 
 
@@ -519,13 +613,16 @@ func _launch(shell: Round) -> void:
 # --- Q: Repulsor Nova ----------------------------------------------------------------------------
 
 func ability_q() -> void:
+	if _refocuser_on:
+		# Pressed again while deployed: retract only, never a second Nova in the same press.
+		_fold_refocuser("q")
+		return
 	if get_cooldown("q") > 0.0 or is_busy():
 		return
 	if not _spend(_num("nova_energy_cost", 28.0)):
 		return
 	if _ram == Ram.RUN:
 		_fold()
-	cooldowns["q"] = _num("nova_cooldown_s", 8.0)
 	_nova_left = maxf(0.05, _num("nova_charge_s", 0.3))
 	_reflect_tick = 0.0
 	_hero.release_harpoon()
@@ -554,11 +651,10 @@ func _update_nova(delta: float, can_act: bool) -> void:
 	if _nova_left > 0.0:
 		if not can_act:
 			_nova_left = 0.0
+			cooldowns["q"] = _num("refocuser_cooldown_s", 8.0)
 			_rpc_nova.rpc(2, false)
 			return
 		_nova_left -= delta
-		if _hero.is_flying():
-			_hero.velocity *= exp(-2.5 * delta)
 		if _nova_left <= 0.0:
 			_nova_left = 0.0
 			_release_nova()
@@ -581,6 +677,7 @@ func _release_nova() -> void:
 		_hero.get_camera_rig().kick(Vector3.DOWN, 0.7)
 		_hero.get_camera_rig().add_shake(0.5)
 		_punch_fov(_num("nova_fov_kick", 9.0), 0.22)
+	_deploy_refocuser()
 
 
 ## The picture opens for a moment.
@@ -612,6 +709,121 @@ func _rpc_nova(stage: int, grounded: bool) -> void:
 			_rig().play_once("", 0.0)
 
 
+# --- Q mode: Arc Refocuser -----------------------------------------------------------------------
+
+func is_refocuser_active() -> bool:
+	return _refocuser_on
+
+
+func get_refocuser_left() -> float:
+	return _refocuser_left if _refocuser_on else 0.0
+
+
+## The burst has gone off: the blades fan out and the slow, costly overcharge begins.
+func _deploy_refocuser() -> void:
+	if _refocuser_on:
+		return
+	_refocuser_on = true
+	_refocuser_left = maxf(0.1, _num("refocuser_duration_s", 8.0))
+	_refocuser_age = 0.0
+	# The open fan floods the reactor: he always starts the mode with a bar worth spending.
+	energy = maxf(energy, minf(energy_cap(), _num("refocuser_start_energy", 100.0)))
+	_spent = false
+	_refocuser_visual(true)
+	_rpc_refocuser.rpc(true, _refocuser_left)
+
+
+## The one way out of the mode: timer, Q, E, X, low energy, stun, ragdoll, downed, death, respawn or removal.
+func _fold_refocuser(_reason: String, tell: bool = true) -> void:
+	if not _refocuser_on:
+		return
+	_refocuser_on = false
+	_refocuser_left = 0.0
+	_refocuser_age = 0.0
+	cooldowns["q"] = _num("refocuser_cooldown_s", 8.0)
+	_refocuser_visual(false)
+	if tell and is_inside_tree():
+		_rpc_refocuser.rpc(false, 0.0)
+
+
+func _refocuser_visual(active: bool) -> void:
+	var rig: PetrelAnimator = _rig()
+	if rig != null and rig.has_method("set_refocuser"):
+		rig.call("set_refocuser", active)
+	if _hero == null:
+		return
+	var at: Vector3 = _hero.global_position + Vector3.UP * 1.5
+	if active:
+		_sound("refocuser_deploy", at, -1.0)
+	else:
+		_sound("refocuser_retract", at, -1.0)
+	fx.refocuser_burst(at - _hero.get_aim_direction() * 0.35)
+
+
+## Runs in the owner's tick: upkeep drain, low-energy cut and the timer.
+func _update_refocuser(delta: float, can_act: bool) -> void:
+	if not _refocuser_on or _hero == null or not _hero.is_local():
+		return
+	if not can_act:
+		_fold_refocuser("incapacitated")
+		return
+	_refocuser_left -= delta
+	_refocuser_age += delta
+	if not is_overdriven() and _assemble_left <= 0.0:
+		# The fan feeds him even while he fires (the usual refill waits for a pause), minus its own upkeep. Holding the
+		# trigger still burns far more than comes in: about two and a half seconds of fire, or bursts for the whole mode.
+		var flow: float = _num("refocuser_feed_per_s", 20.0) - price(_num("refocuser_drain_per_s", 2.0))
+		energy = clampf(energy + flow * delta, 0.0, energy_cap())
+		_rest = _num("regen_delay_s", 0.4)
+	if energy < _num("refocuser_min_energy", 20.0):
+		_fold_refocuser("energy")
+		return
+	if _refocuser_left <= 0.0:
+		_fold_refocuser("timer")
+
+
+## Mode start/end for every peer and late joiners; `call_local` keeps the owner in step.
+@rpc("any_peer", "call_local", "reliable")
+func _rpc_refocuser(active: bool, left: float) -> void:
+	if _hero == null or _rig() == null:
+		return
+	if active:
+		if _refocuser_on:
+			_refocuser_left = maxf(0.05, left)
+			_refocuser_age = 0.0
+			return
+		_refocuser_on = true
+		_refocuser_left = maxf(0.05, left)
+		_refocuser_age = 0.0
+		_refocuser_visual(true)
+	elif _refocuser_on:
+		_fold_refocuser("rpc", false)
+
+
+## A peer joining mid-mode sees the blades out and the end on time.
+func sync_peer(peer: int) -> void:
+	if _refocuser_on:
+		# Only the owner counts `left` down; for everyone else it is what was left `age` seconds ago.
+		_rpc_refocuser.rpc_id(peer, true, _refocuser_left if _hero.is_local() else _refocuser_left - _refocuser_age)
+
+
+func get_save() -> Dictionary:
+	return {}
+
+
+func load_save(_data: Dictionary) -> void:
+	pass
+
+
+func _on_hero_visibility() -> void:
+	if _hero != null and not _hero.visible:
+		_fold_refocuser("hidden", _hero.is_local())
+
+
+func _on_hero_tree_exiting() -> void:
+	_fold_refocuser("removed", false)
+
+
 # --- E: Unibooster -------------------------------------------------------------------------------
 
 ## Super flight: the ring closes round his legs, he is faster than any boost, and fights on with LMB and RMB, hands at
@@ -619,6 +831,9 @@ func _rpc_nova(stage: int, grounded: bool) -> void:
 ## a fight and good for getting somewhere. Only against a titan does the hard-light point form, just before he strikes, and
 ## go out again just after. That strike ends the ride, and the point takes its time to come back.
 func ability_e() -> void:
+	if _refocuser_on:
+		# E always retracts the blades, then lights Unibooster in the same press.
+		_fold_refocuser("e")
 	if _ram == Ram.RUN:
 		# Pressed again: enough.
 		if _ram_age > 0.5:
@@ -968,6 +1183,8 @@ func is_channelling() -> bool:
 
 
 func cancel_channel() -> void:
+	if _refocuser_on:
+		_fold_refocuser("cancel")
 	_charge_left = 0.0
 	_beam_left = 0.0
 
@@ -991,6 +1208,9 @@ func is_ultimate_ready() -> bool:
 
 
 func start_beam() -> void:
+	if _refocuser_on:
+		# X folds the blades, then the Unibeam charge begins in the same press if it is ready.
+		_fold_refocuser("x")
 	if is_busy() or _ult_cd > 0.0 or _slamming or not is_ultimate_ready():
 		return
 	if _ram == Ram.RUN:
@@ -1215,7 +1435,12 @@ func show_remote_beam(end: Vector3) -> void:
 
 
 ## Light stays on the body in every drawn frame, not only in every physics tick.
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	if _hero != null and _refocuser_on and not _hero.is_local():
+		_refocuser_age += delta
+		if _refocuser_age > _refocuser_left + 0.6:
+			# The word that the mode ended got lost on the way.
+			_fold_refocuser("timeout", false)
 	if _hero == null or NetManager.is_dedicated() or _beam_stage == 0:
 		return
 	var age: float = (Time.get_ticks_msec() - _beam_stage_ms) / 1000.0
