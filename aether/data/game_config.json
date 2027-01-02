@@ -489,6 +489,10 @@
     "ascended_regen_plates_pct_per_s": 0.8
   },
   "physics_and_gore": {
+    "grounded_ragdoll_release": true,
+    "max_air_ragdoll_s": 6.0,
+    "fall_splat_min_speed": 16.0,
+    "fall_splat_damage_per_mps": 12.0,
     "max_active_ragdolls": 16,
     "ragdoll_sleep_freeze_s": 3.5,
     "wall_splat_min_speed": 18,

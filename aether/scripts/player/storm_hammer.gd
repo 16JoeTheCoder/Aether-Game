@@ -24,6 +24,9 @@ var _age: float = 0.0
 var _struck: Array[Node3D] = []
 var _pierce_count: int = 0
 var _model: Node3D
+var _scale_mult: float = 1.12
+var _spawn_pos: Vector3 = Vector3.ZERO
+var _has_spawn_pos: bool = false
 var _wake: Trail3D
 var _crackle: Node3D
 var _hauled: bool = false
@@ -32,6 +35,7 @@ var _bloodied: bool = false
 
 # Embed & wrench state
 var _jam: float = 0.0
+var _embed_hit_pos: Vector3 = Vector3.ZERO
 var _embed_pos: Vector3 = Vector3.ZERO
 var _embed_normal: Vector3 = Vector3.UP
 var _embed_basis: Basis = Basis.IDENTITY
@@ -45,10 +49,13 @@ var _tug_fx_cd: float = 0.0
 var _embed_spark_cd: float = 0.0
 
 
-func setup(thrower: PetrelHero, course: Vector3, inherit_velocity: Vector3 = Vector3.ZERO, hops: int = 0) -> void:
+func setup(thrower: PetrelHero, course: Vector3, inherit_velocity: Vector3 = Vector3.ZERO, hops: int = 0, spawn_pos: Vector3 = Vector3.INF) -> void:
 	_thrower = thrower
 	_course = course.normalized()
 	_hops = hops
+	if spawn_pos.is_finite():
+		_spawn_pos = spawn_pos
+		_has_spawn_pos = true
 	var launch: float = _grit("throw_launch_speed_mps", _grit("throw_speed_mps", 24.0))
 	var inherit_mult: float = _grit("throw_inherit_velocity", 1.0)
 	var inherited: float = maxf(0.0, inherit_velocity.dot(_course)) * inherit_mult
@@ -81,19 +88,39 @@ func _ready() -> void:
 	gravity_scale = 0.0
 	freeze_mode = RigidBody3D.FREEZE_MODE_KINEMATIC
 	freeze = true
+	if _has_spawn_pos:
+		global_position = _spawn_pos
+	elif is_instance_valid(_thrower):
+		var anim_init: TempestAnimator = _thrower.get_animator() as TempestAnimator
+		global_position = anim_init.get_socket("hand_r").global_position if anim_init != null else (_thrower.global_position + Vector3.UP * 1.4)
 	add_child(Fx.sphere_collider(0.4))
 	Fx.smooth(self)
 	var anim: TempestAnimator = _thrower.get_animator() as TempestAnimator
 	_model = Identity.model(anim.weapon_path(), Vector3(0.6, 0.4, 0.4), Color(0.3, 0.34, 0.4))
 	var tier: int = _thrower.get_origin_tier()
-	var scale_mult: float = 1.08 if tier == GameTypes.OriginTier.MK1_SCRAP else (1.28 if tier == GameTypes.OriginTier.OMEGA_SUIT else 1.18)
-	_model.scale = Vector3.ONE * scale_mult
+	_scale_mult = 0.92 if tier == GameTypes.OriginTier.MK1_SCRAP else (1.12 if tier == GameTypes.OriginTier.OMEGA_SUIT else 1.0)
 	add_child(_model)
+	_set_model_spin(0.0)
 	anim.dress_weapon(_model)
 	_wake = wake()
 	add_child(_wake)
 	_crackle = StormFx.crackle(self, 0.6, _grit("throw_failsafe_s", 20.0), 0.65)
 	_align_to(_course)
+	reset_physics_interpolation()
+
+
+## Orients _model so Stormbreaker's cutting edge (+X) faces forward along -Z (_course) and spins end-over-end.
+func _set_model_spin(angle: float) -> void:
+	if _model == null:
+		return
+	var b: Basis = Basis(Vector3.RIGHT, -angle) * Basis(Vector3.UP, PI * 0.5)
+	_model.transform = Transform3D(b.scaled(Vector3.ONE * _scale_mult), Vector3.ZERO)
+
+
+func _set_model_identity() -> void:
+	if _model == null:
+		return
+	_model.transform = Transform3D(Basis.IDENTITY.scaled(Vector3.ONE * _scale_mult), Vector3.ZERO)
 
 
 func get_leg() -> int:
@@ -126,7 +153,7 @@ func has_drawn_blood() -> bool:
 
 func get_embed_sync() -> Dictionary:
 	return {
-		"pos": _embed_pos,
+		"pos": _embed_hit_pos,
 		"dir": _course,
 		"normal": _embed_normal,
 		"jam": _jam,
@@ -179,6 +206,8 @@ func _begin_return(start_speed: float) -> void:
 	_struck.clear()
 	if _wake != null:
 		_wake.emitting = true
+	if is_instance_valid(_thrower) and _thrower.is_local():
+		_thrower.broadcast_anim("tempest_recall_wait", 1.8, false)
 
 
 ## Applies authoritative embed state received from the thrower (co-op sync + late join).
@@ -186,14 +215,16 @@ func apply_remote_embed(pos: Vector3, dir: Vector3, normal: Vector3, jam: float,
 	_course = dir.normalized() if dir.length_squared() > 0.001 else Vector3.FORWARD
 	_embed_normal = normal.normalized() if normal.length_squared() > 0.001 else Vector3.UP
 	_jam = clampf(jam, 0.0, 1.0)
-	_embed_pos = pos
+	_embed_hit_pos = pos
 	_leg = Leg.EMBEDDED
-	_align_embed_pose()
+	var embed_xf: Transform3D = _compute_embed_xf(pos, _embed_normal, _jam)
+	_set_model_identity()
+	_embed_basis = embed_xf.basis
 	if boss != null and is_instance_valid(boss):
-		_attach_to_boss(boss, pos, bone_idx)
+		_attach_to_boss(boss, embed_xf, bone_idx)
 	else:
-		global_position = pos - _course * lerpf(0.66, 0.42, _jam) + _embed_normal * 0.14
-		_embed_pos = global_position
+		global_transform = embed_xf
+		_embed_pos = embed_xf.origin
 		reset_physics_interpolation()
 	if _wake != null:
 		_wake.emitting = false
@@ -245,7 +276,7 @@ func _tick_out(delta: float) -> void:
 	_align_to(_course)
 	# Spin end-over-end cutting-edge-first around local right axis; spin ramps with speed.
 	_spin_angle += delta * (_grit("throw_spin_rad_s", 18.0) + 22.0 * sr)
-	_model.rotation = Vector3(_spin_angle, 0.0, 0.0)
+	_set_model_spin(_spin_angle)
 	if _wake != null:
 		_wake.width = lerpf(0.11, 0.34, sr)
 	_advance(delta, sr)
@@ -333,10 +364,13 @@ func _embed_in_boss(boss: Node3D, at: Vector3, sr: float) -> void:
 	var bone_idx: int = _nearest_boss_bone(boss, at)
 	var normal: Vector3 = -_course
 	_jam = jam
+	_embed_hit_pos = at
 	_embed_normal = normal
 	_leg = Leg.EMBEDDED
-	_align_embed_pose()
-	_attach_to_boss(boss, at, bone_idx)
+	var embed_xf: Transform3D = _compute_embed_xf(at, normal, jam)
+	_set_model_identity()
+	_embed_basis = embed_xf.basis
+	_attach_to_boss(boss, embed_xf, bone_idx)
 	if _wake != null:
 		_wake.emitting = false
 	StormFx.impact(get_parent(), at, lerpf(1.1, 1.9, sr))
@@ -349,7 +383,7 @@ func _embed_in_boss(boss: Node3D, at: Vector3, sr: float) -> void:
 		if boss is BossBase:
 			(boss as BossBase).add_stagger(lerpf(45.0, 110.0, sr))
 		_thrower.get_camera_rig().add_shake(lerpf(0.24, 0.55, sr))
-		(_thrower.get_combat() as TempestCombat).notify_hammer_embedded(at, _course, normal, jam, boss.get_path(), bone_idx)
+		(_thrower.get_combat() as TempestCombat).notify_hammer_embedded(_embed_hit_pos, _course, normal, jam, boss.get_path(), bone_idx)
 
 
 func _embed_in_surface(wall: Node3D, at: Vector3, normal: Vector3, sr: float) -> void:
@@ -360,11 +394,14 @@ func _embed_in_surface(wall: Node3D, at: Vector3, normal: Vector3, sr: float) ->
 		surface_mult = _grit("embed_surface_wood", 0.8)
 	var jam: float = _compute_jam(surface_mult)
 	_jam = jam
+	_embed_hit_pos = at
 	_embed_normal = normal
 	_leg = Leg.EMBEDDED
-	_align_embed_pose()
-	global_position = at - _course * lerpf(0.66, 0.42, jam) + normal * 0.14
-	_embed_pos = global_position
+	var embed_xf: Transform3D = _compute_embed_xf(at, normal, jam)
+	_set_model_identity()
+	_embed_basis = embed_xf.basis
+	global_transform = embed_xf
+	_embed_pos = embed_xf.origin
 	reset_physics_interpolation()
 	if _wake != null:
 		_wake.emitting = false
@@ -378,14 +415,32 @@ func _embed_in_surface(wall: Node3D, at: Vector3, normal: Vector3, sr: float) ->
 		var groups: Array[StringName] = [&"enemies"]
 		Fx.blast(get_tree(), groups, at, lerpf(3.2, 5.4, sr), 38.0 * _forge() * lerpf(0.75, 1.2, sr), 14.0, _thrower.get_peer_id(), "storm_hammer")
 		_thrower.get_camera_rig().add_shake(lerpf(0.16, 0.44, sr))
-		(_thrower.get_combat() as TempestCombat).notify_hammer_embedded(_embed_pos, _course, normal, jam, NodePath(), -1)
+		(_thrower.get_combat() as TempestCombat).notify_hammer_embedded(_embed_hit_pos, _course, normal, jam, NodePath(), -1)
 
 
-func _align_embed_pose() -> void:
-	_align_to(_course)
-	# Pitch the axe head (+Y) forward along _course so the cutting blade buries into the surface and the haft sticks out.
-	_model.rotation = Vector3(-PI * 0.62, 0.0, 0.0)
-	_embed_basis = global_basis
+## Computes a dramatic, fully visible embedded Stormbreaker transform on any floor, wall, slope or boss:
+## the cutting edge (+X) bites into the surface at `at` (deeper with `jam`), while the axe head, runes,
+## poll and tall haft (-Y) jut proudly up and back toward Tempest — never buried underground.
+func _compute_embed_xf(at: Vector3, normal: Vector3, jam: float) -> Transform3D:
+	var n: Vector3 = normal.normalized() if normal.length_squared() > 0.001 else Vector3.UP
+	var fwd: Vector3 = _course - n * _course.dot(n)
+	if fwd.length_squared() < 0.01:
+		var from_hero: Vector3 = at - _thrower.global_position if is_instance_valid(_thrower) else Vector3.FORWARD
+		fwd = from_hero - n * from_hero.dot(n)
+	if fwd.length_squared() < 0.01:
+		fwd = Vector3.FORWARD if absf(n.z) < 0.9 else Vector3.RIGHT
+		fwd = fwd - n * fwd.dot(n)
+	fwd = fwd.normalized()
+	var model_z: Vector3 = fwd.cross(n).normalized()
+	var tilt: float = lerpf(0.68, 0.48, clampf(jam, 0.0, 1.0))
+	var model_y: Vector3 = (-n * cos(tilt) + fwd * sin(tilt)).normalized()
+	var model_x: Vector3 = model_y.cross(model_z).normalized()
+	var basis: Basis = Basis(model_x, model_y, model_z).orthonormalized()
+	# Anchor the cutting blade edge (local +0.42 X, +0.92 Y) slightly inside the surface crack based on jam depth.
+	var local_bite: Vector3 = Vector3(0.42, 0.92, 0.0) * _scale_mult
+	var bury: float = lerpf(0.05, 0.22, clampf(jam, 0.0, 1.0))
+	var origin: Vector3 = at - n * bury - basis * local_bite
+	return Transform3D(basis, origin)
 
 
 func _nearest_boss_bone(boss: Node3D, at: Vector3) -> int:
@@ -403,11 +458,10 @@ func _nearest_boss_bone(boss: Node3D, at: Vector3) -> int:
 	return best_idx
 
 
-func _attach_to_boss(boss: Node3D, at: Vector3, bone_idx: int) -> void:
+func _attach_to_boss(boss: Node3D, embed_world: Transform3D, bone_idx: int) -> void:
 	_embed_boss = boss
 	_embed_skeleton = boss.find_child("Skeleton3D", true, false) as Skeleton3D
 	_embed_bone_idx = bone_idx
-	var embed_world: Transform3D = Transform3D(_embed_basis, at - _course * lerpf(0.42, 0.22, _jam))
 	global_transform = embed_world
 	_embed_pos = embed_world.origin
 	if _embed_skeleton != null and _embed_bone_idx >= 0 and _embed_bone_idx < _embed_skeleton.get_bone_count():
@@ -496,24 +550,40 @@ func _pop_free() -> void:
 
 
 ## Accelerates from a dead stop (6 m/s) up to return_speed_mps (62) / recall_speed_mps (105 hauled).
+## On final approach (< 7 m), stops spinning and smoothly aligns grip-first into hand_r's exact world transform
+## so Stormbreaker lands flush in Tempest's palm with zero pop or warp.
 func _come_home(delta: float) -> void:
 	var top: float = _grit("recall_speed_mps", 105.0) if _hauled else _grit("return_speed_mps", 62.0)
 	var accel: float = _grit("recall_accel", 420.0) if _hauled else 150.0
 	_pace = move_toward(_pace, top + _thrower.velocity.length() * 0.5, accel * delta)
-	var hand: Vector3 = (_thrower.get_animator() as TempestAnimator).get_socket("hand_r").global_position
+	var anim: TempestAnimator = _thrower.get_animator() as TempestAnimator
+	var hand_xf: Transform3D = anim.get_weapon_world_transform()
+	var hand: Vector3 = hand_xf.origin
 	var to: Vector3 = hand - global_position
-	if to.length() < _pace * delta + 0.9:
+	var dist: float = to.length()
+	var step: float = _pace * delta
+	if dist <= step + 0.14:
+		var before_final: Vector3 = global_position
+		global_transform = Transform3D(hand_xf.basis.orthonormalized(), hand)
+		_set_model_identity()
+		_cut_through(before_final, hand)
 		_caught()
 		return
-	var dir: Vector3 = to.normalized()
-	_align_to(dir)
+	var dir: Vector3 = to / maxf(0.0001, dist)
 	var sr: float = clampf(_pace / maxf(1.0, top), 0.0, 1.0)
-	_spin_angle += delta * (20.0 + (28.0 if _hauled else 16.0) * sr)
-	_model.rotation = Vector3(_spin_angle, 0.0, 0.0)
+	# Smoothly blend from spinning flight into exact hand-grip alignment over the last 7 metres.
+	var approach_t: float = clampf(1.0 - (dist - 0.5) / 6.5, 0.0, 1.0)
+	approach_t = approach_t * approach_t * (3.0 - 2.0 * approach_t)
+	_spin_angle += delta * (18.0 + (26.0 if _hauled else 14.0) * sr) * (1.0 - approach_t)
+	var flight_up: Vector3 = Vector3.UP if absf(dir.y) < 0.96 else Vector3.FORWARD
+	var spin_world: Basis = (Basis.looking_at(dir, flight_up) * Basis(Vector3.RIGHT, -_spin_angle) * Basis(Vector3.UP, PI * 0.5)).orthonormalized()
+	var target_world: Basis = hand_xf.basis.orthonormalized()
+	global_basis = Basis(spin_world.get_rotation_quaternion().slerp(target_world.get_rotation_quaternion(), approach_t))
+	_set_model_identity()
 	if _wake != null:
-		_wake.width = lerpf(0.14, 0.36 if _hauled else 0.26, sr)
+		_wake.width = lerpf(0.14, 0.36 if _hauled else 0.26, sr) * lerpf(1.0, 0.35, approach_t)
 	var before: Vector3 = global_position
-	global_position += dir * _pace * delta
+	global_position += dir * step
 	_cut_through(before, global_position)
 
 

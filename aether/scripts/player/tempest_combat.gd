@@ -541,14 +541,15 @@ func throw_hammer() -> void:
 	# Tempest cannot stay airborne without his axe.
 	if _hero.is_flying():
 		_hero.set_state(GameTypes.MovementState.GROUNDED)
-	var from: Vector3 = _hero.global_position + Vector3.UP * 1.4
+	var hand_pos: Vector3 = _rig().get_socket("hand_r").global_position
+	var from: Vector3 = hand_pos if hand_pos.is_finite() else (_hero.global_position + Vector3.UP * 1.4)
 	var target: Node3D = throw_target()
 	var goal: Vector3 = Fx.center(target) if target != null else _hero.get_aim_point(90.0)
 	var course: Vector3 = (goal - from).normalized() if goal.distance_to(from) > 2.0 else _hero.get_aim_direction()
 	var hops: int = int(_grit("throw_ricochets", 3.0)) + (int(_num("ricochet_bounces", 4.0)) if _augments.has(GameTypes.AugmentType.RICOCHET_STORM_HAMMER) else 0)
 	_hero.get_camera_rig().kick(course, 0.42)
 	_hero.get_camera_rig().add_shake(0.18)
-	_rpc_throw.rpc(from + course, course, _hero.velocity, hops)
+	_rpc_throw.rpc(from, course, _hero.velocity, hops)
 
 
 ## Straight crosshair aim with a tight soft assist cone (~11.5 deg, cos >= 0.98); no sideways mid-air curving.
@@ -584,7 +585,7 @@ func _rpc_throw(from: Vector3, course: Vector3, inherit_vel: Vector3, hops: int)
 	if is_instance_valid(_hammer):
 		_hammer.queue_free()
 	_hammer = StormHammer.new()
-	_hammer.setup(_hero, course, inherit_vel, hops)
+	_hammer.setup(_hero, course, inherit_vel, hops, from)
 	_hero.get_parent().add_child(_hammer)
 	_hammer.global_position = from
 	_hammer.reset_physics_interpolation()
@@ -637,22 +638,35 @@ func _rpc_recall_hold(holding: bool) -> void:
 func finish_hammer_catch(hammer: StormHammer) -> void:
 	if hammer != _hammer:
 		return
-	_rpc_catch.rpc(hammer.is_hauled(), hammer.has_drawn_blood())
+	var hand: Vector3 = _rig().get_socket("hand_r").global_position
+	var incoming: Vector3 = (hand - hammer.global_position).normalized() if hand.distance_squared_to(hammer.global_position) > 0.001 else -_hero.get_aim_direction()
+	_rpc_catch.rpc(hammer.is_hauled(), hammer.has_drawn_blood(), hammer.get_speed(), incoming)
 
 
 @rpc("any_peer", "call_local", "reliable")
-func _rpc_catch(hauled: bool, bloodied: bool) -> void:
+func _rpc_catch(hauled: bool, bloodied: bool, catch_speed: float = 45.0, incoming_dir: Vector3 = Vector3.ZERO) -> void:
 	if is_instance_valid(_hammer):
 		_hammer.queue_free()
 	_hammer = null
 	_recall_hold_sent = false
 	_rig().set_hammer_in_hand(true)
-	StormAudio.catch_hammer(_hero.global_position, hauled or bloodied)
-	_hero.get_animator().play_once("tempest_recall_catch", 0.38)
+	var sr: float = clampf((catch_speed - 12.0) / 80.0, 0.0, 1.0)
+	var hand_pos: Vector3 = _rig().get_socket("hand_r").global_position
+	var world: Node = _hero.get_parent()
+	StormAudio.catch_hammer(hand_pos, hauled or bloodied or sr > 0.45)
+	StormFx.impact(world, hand_pos, lerpf(0.55, 1.25, sr))
+	VfxManager.spark(hand_pos, -incoming_dir if incoming_dir.length_squared() > 0.01 else Vector3.UP, Color(0.76, 0.90, 1.0), int(lerpf(8, 18, sr)))
+	_hero.get_animator().play_once("tempest_recall_catch", 0.44)
 	if not _hero.is_local():
 		return
-	_hero.get_camera_rig().kick(-_hero.get_aim_direction(), 0.38 if hauled else 0.22)
-	_hero.get_camera_rig().add_shake(0.24 if hauled else 0.14)
+	# Heavy Thor catch momentum arrest: crisp micro-hitstop, physical boot recoil, camera punch + shake.
+	HitFeel.freeze(_rig(), lerpf(0.04, 0.085, maxf(sr, 0.55 if hauled else 0.0)))
+	var push_dir: Vector3 = incoming_dir if incoming_dir.length_squared() > 0.01 else -_hero.get_aim_direction()
+	var flat_push: Vector3 = Vector3(push_dir.x, 0.0, push_dir.z)
+	if flat_push.length_squared() > 0.001:
+		_hero.velocity += flat_push.normalized() * lerpf(2.8, 6.2, maxf(sr, 0.5 if hauled else 0.0))
+	_hero.get_camera_rig().kick(push_dir.normalized(), lerpf(0.28, 0.58, maxf(sr, 0.55 if hauled else 0.0)))
+	_hero.get_camera_rig().add_shake(lerpf(0.18, 0.38, maxf(sr, 0.55 if hauled else 0.0)))
 	if hauled and bloodied:
 		thunderclap(_grit("clap_radius_m", _num("clap_radius_m", 10.0)) * 0.6, _grit("clap_damage", _num("clap_damage", 70.0)))
 
@@ -660,10 +674,13 @@ func _rpc_catch(hauled: bool, bloodied: bool) -> void:
 func catch_hammer(hammer: StormHammer) -> void:
 	if hammer != _hammer:
 		return
+	var hand_pos: Vector3 = _rig().get_socket("hand_r").global_position
+	var heavy: bool = hammer.is_hauled() or hammer.get_speed() > 45.0
 	_hammer = null
 	_rig().set_hammer_in_hand(true)
-	StormAudio.catch_hammer(_hero.global_position, hammer.is_hauled())
-	_hero.get_animator().play_once("tempest_recall_catch", 0.38)
+	StormAudio.catch_hammer(hand_pos, heavy)
+	StormFx.impact(_hero.get_parent(), hand_pos, 0.9 if heavy else 0.6)
+	_hero.get_animator().play_once("tempest_recall_catch", 0.44)
 
 
 # --- Slam and vortex -----------------------------------------------------------------------------

@@ -20,7 +20,9 @@ class Tumble:
 	var age: float = 0.0
 	var still: float = 0.0
 	var speed: float = 0.0
+	var peak_down_speed: float = 0.0
 	var splatted: bool = false
+	var fall_damaged: bool = false
 	var height: float = 1.0
 	var in_use: bool = false
 	var bowled_ids: Dictionary = {}
@@ -75,10 +77,59 @@ func _preallocate() -> void:
 		_pool.append(body)
 
 
+func _grounded_release_enabled() -> bool:
+	return bool(GameConfig.value("physics_and_gore.grounded_ragdoll_release", true))
+
+
+func _is_grounded(body: Tumble) -> bool:
+	var world: World3D = get_world_3d()
+	if world == null:
+		return body.global_position.y <= body.height + 0.6
+	var from: Vector3 = body.global_position
+	var to: Vector3 = from + Vector3.DOWN * (body.height * 0.5 + 0.6)
+	var hit: Dictionary = world.direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(from, to, RAGDOLL_MASK))
+	return not hit.is_empty()
+
+
+func _execute_ragdoll(body: Tumble, tag: String) -> void:
+	var victim: Node3D = body.victim
+	var pos: Vector3 = body.global_position
+	var vel: Vector3 = body.linear_velocity
+	var idx: int = _active.find(body)
+	_deactivate_body(body, idx)
+	if not is_instance_valid(victim) or not victim.is_inside_tree() or victim.is_queued_for_deletion():
+		return
+	var source: int = int(victim.get_meta("hurled_by", 0))
+	if NetProtocol.is_server_authority() and victim.has_method("apply_damage"):
+		var fatal: float = float(victim.call("get_max_hp")) * 4.0 if victim.has_method("get_max_hp") else 9999.0
+		PhysicsImpactBus.impact(victim, source, fatal, tag, vel, pos, Vector3.UP, false, true)
+	elif victim.has_method("on_ragdoll_finished"):
+		victim.global_position = pos - Vector3.UP * minf(body.height, 0.4)
+		victim.call("on_ragdoll_finished")
+
+
+func _evict_one() -> void:
+	if _active.is_empty():
+		return
+	if not _grounded_release_enabled():
+		_release(_active[0])
+		return
+	# Prefer releasing the oldest grounded ragdoll; never hand an airborne ragdoll back to walking AI.
+	for body: Tumble in _active:
+		if _is_grounded(body):
+			_release(body)
+			return
+	for body: Tumble in _active:
+		if is_instance_valid(body.victim) and not body.victim.is_in_group("boss"):
+			_execute_ragdoll(body, "ragdoll_overflow")
+			return
+	_release(_active[0])
+
+
 func apply_quality() -> void:
 	_cap = _effective_cap()
 	while _active.size() > _cap:
-		_release(_active[0])
+		_evict_one()
 
 
 func get_active_count() -> int:
@@ -96,9 +147,10 @@ func _acquire_body() -> Tumble:
 		if not body.in_use:
 			return body
 	if not _active.is_empty():
-		var recycled: Tumble = _active[0]
-		_release(recycled)
-		return recycled
+		_evict_one()
+		for body: Tumble in _pool:
+			if not body.in_use:
+				return body
 	return null
 
 
@@ -118,7 +170,7 @@ func request_ragdoll(target: Node3D, impulse: Vector3, _hit_pos: Vector3) -> boo
 	if _cap <= 0:
 		return false
 	while _active.size() >= _cap:
-		_release(_active[0])
+		_evict_one()
 	var body: Tumble = _acquire_body()
 	if body == null:
 		return false
@@ -128,7 +180,9 @@ func request_ragdoll(target: Node3D, impulse: Vector3, _hit_pos: Vector3) -> boo
 	body.age = 0.0
 	body.still = 0.0
 	body.speed = 0.0
+	body.peak_down_speed = 0.0
 	body.splatted = false
+	body.fall_damaged = false
 	body.in_use = true
 	body.collision_layer = RAGDOLL_LAYER
 	body.collision_mask = RAGDOLL_MASK
@@ -151,6 +205,11 @@ func request_ragdoll(target: Node3D, impulse: Vector3, _hit_pos: Vector3) -> boo
 
 
 func _physics_process(delta: float) -> void:
+	var grounded_mode: bool = _grounded_release_enabled()
+	var sleep_s: float = GameConfig.num("physics_and_gore.ragdoll_sleep_freeze_s", DUMMY_SECONDS)
+	var max_air_s: float = GameConfig.num("physics_and_gore.max_air_ragdoll_s", 6.0)
+	var fall_min: float = GameConfig.num("physics_and_gore.fall_splat_min_speed", 16.0)
+	var fall_per_mps: float = GameConfig.num("physics_and_gore.fall_splat_damage_per_mps", 12.0)
 	for i: int in range(_active.size() - 1, -1, -1):
 		var body: Tumble = _active[i]
 		if not is_instance_valid(body.victim) or not body.victim.is_inside_tree() or body.victim.is_queued_for_deletion():
@@ -160,9 +219,39 @@ func _physics_process(delta: float) -> void:
 		_carry(body)
 		_bowl(body)
 		body.speed = body.linear_velocity.length()
-		body.still = body.still + delta if body.speed < 1.2 else 0.0
-		if body.still > 0.5 or body.age > GameConfig.num("physics_and_gore.ragdoll_sleep_freeze_s", DUMMY_SECONDS):
-			_release(body)
+		if body.linear_velocity.y < -1.0:
+			body.peak_down_speed = maxf(body.peak_down_speed, -body.linear_velocity.y)
+		if grounded_mode:
+			var grounded: bool = _is_grounded(body)
+			if grounded and not body.fall_damaged and body.peak_down_speed >= fall_min:
+				body.fall_damaged = true
+				_apply_fall_damage(body, fall_min, fall_per_mps)
+				if not is_instance_valid(body.victim) or body.victim.is_queued_for_deletion():
+					continue
+			body.still = body.still + delta if (grounded and body.speed < 1.2) else 0.0
+			if grounded and (body.still > 0.5 or (body.age > sleep_s and body.speed < 2.2)):
+				_release(body)
+			elif body.age > max_air_s:
+				if grounded:
+					_release(body)
+				else:
+					_execute_ragdoll(body, "fall_impact")
+		else:
+			body.still = body.still + delta if body.speed < 1.2 else 0.0
+			if body.still > 0.5 or body.age > sleep_s:
+				_release(body)
+
+
+func _apply_fall_damage(body: Tumble, fall_min: float, fall_per_mps: float) -> void:
+	if not NetProtocol.is_server_authority() or not is_instance_valid(body.victim) or body.victim.is_queued_for_deletion():
+		return
+	if body.victim.has_method("on_hard_impact"):
+		body.victim.call("on_hard_impact")
+	if body.victim.has_method("apply_damage"):
+		var source: int = int(body.victim.get_meta("hurled_by", 0))
+		var excess: float = maxf(1.0, body.peak_down_speed - fall_min + 4.0)
+		var dmg: float = excess * fall_per_mps
+		PhysicsImpactBus.impact(body.victim, source, dmg, "fall_impact", Vector3.ZERO, body.global_position, Vector3.UP, false, body.peak_down_speed >= 26.0)
 
 
 func _carry(body: Tumble) -> void:
@@ -212,7 +301,9 @@ func _deactivate_body(body: Tumble, active_idx: int) -> void:
 	body.age = 0.0
 	body.still = 0.0
 	body.speed = 0.0
+	body.peak_down_speed = 0.0
 	body.splatted = false
+	body.fall_damaged = false
 	body.bowled_ids.clear()
 	body.linear_velocity = Vector3.ZERO
 	body.angular_velocity = Vector3.ZERO

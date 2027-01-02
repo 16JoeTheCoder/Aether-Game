@@ -2009,7 +2009,10 @@ func _check_skein_kit() -> void:
 	_want(combat.pick_blitz_targets().size() == 12, "blitz picks %d marks" % combat.pick_blitz_targets().size())
 	await _tap("ultimate_x")
 	await _wait(1.6)
-	var hurt: int = crowd.filter(func(f: EnemyBase) -> bool: return not is_instance_valid(f) or f.get_hp() < f.get_max_hp()).size()
+	var hurt: int = 0
+	for f: Variant in crowd:
+		if not is_instance_valid(f) or (f as EnemyBase).get_hp() < (f as EnemyBase).get_max_hp():
+			hurt += 1
 	_want(hurt >= 12, "blitz hit %d of 12" % hurt)
 	time_ok = time_ok and is_equal_approx(Engine.time_scale, 1.0)
 	await _clear_foes()

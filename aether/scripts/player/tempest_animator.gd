@@ -51,7 +51,8 @@ const MOVES: Dictionary = {
 	"tempest_throw_windup_release": {"in": 0.04, "out": 0.16, "body": "auto"},
 	"hammer_throw": {"in": 0.04, "out": 0.16, "body": "auto"},
 	"tempest_recall_tug": {"loop": true, "in": 0.08, "out": 0.14, "body": "auto"},
-	"tempest_recall_catch": {"in": 0.03, "out": 0.16, "body": "upper"},
+	"tempest_recall_wait": {"loop": true, "in": 0.06, "out": 0.10, "body": "auto"},
+	"tempest_recall_catch": {"in": 0.02, "out": 0.16, "body": "auto"},
 }
 
 enum Lane { HANG, DRIFT, CRUISE, BOOST }
@@ -208,6 +209,16 @@ func is_hammer_in_hand() -> bool:
 
 func get_weapon() -> Node3D:
 	return _hammer
+
+
+## Exact world transform of the held axe inside hand_r (works even while hidden during a throw),
+## so the returning StormHammer aligns seamlessly into Tempest's palm with zero pop.
+func get_weapon_world_transform() -> Transform3D:
+	if is_instance_valid(_hammer) and _hammer.is_inside_tree():
+		return _hammer.global_transform
+	if is_instance_valid(_grip_pivot) and _grip_pivot.is_inside_tree():
+		return _grip_pivot.global_transform
+	return get_socket("hand_r").global_transform
 
 
 func get_cape() -> TempestCape:

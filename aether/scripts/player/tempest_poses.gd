@@ -44,14 +44,14 @@ static func fill(player: AnimationPlayer, skeleton: Skeleton3D) -> void:
 
 # --- Ground & Hover base poses -------------------------------------------------------------------
 
-## Heroic standing idle: broad storm-god stance, chest tall, axe carried heavy and low-right clear of face/cape.
+## Heroic standing idle: broad storm-god stance, chest tall, Stormbreaker carried upright-forward-right completely clear of floor, face and cape.
 static func _idle() -> Dictionary:
 	return {
 		"hips": Vector3(0.0, -0.02, 0.0),
 		"pelvis": Vector3(2, -6, 0), "spine_01": Vector3(0, 3, 0), "spine_02": Vector3(-2, 4, 0), "spine_03": Vector3(-3, 2, 0),
 		"neck_01": Vector3(2, -2, 0), "Head": Vector3(2, -2, 0),
 		"arm_l": [Vector3(0.32, -0.94, 0.08), Vector3(0.18, -0.88, 0.44), Vector3(-0.78, -0.58, 0.16), Vector3(0.12, -0.55, 0.82)],
-		"arm_r": [Vector3(-0.38, -0.91, 0.10), Vector3(-0.34, -0.90, 0.24), Vector3(0.88, -0.25, 0.40), Vector3(0.04, -0.80, -0.58)],
+		"arm_r": [Vector3(-0.38, -0.88, 0.28), Vector3(-0.30, -0.66, 0.69), Vector3(0.84, 0.34, 0.42), Vector3(-0.26, -0.84, 0.48)],
 		"leg_l": [Vector3(0.14, -0.98, 0.12), Vector3(0.12, -0.99, -0.06), 0.0],
 		"leg_r": [Vector3(-0.16, -0.98, -0.08), Vector3(-0.14, -0.99, -0.12), 4.0],
 		"fist_l": 0.45,
@@ -634,26 +634,54 @@ static func _bake(skeleton: Skeleton3D, prefix: String) -> void:
 		["arm_r", 1, Vector3(3.0, 2.0, 0), 4, 0.2],
 	])
 
+	# Outstretched waiting hand while Stormbreaker rockets back toward his palm (classic Thor recall).
+	var wait_base: Dictionary = _with(idle, {
+		"hips": Vector3(0.0, -0.05, 0.02),
+		"pelvis": Vector3(4, -10, 0), "spine_02": Vector3(2, -8, 0), "spine_03": Vector3(2, -6, 0), "Head": Vector3(-2, 10, 0),
+		"arm_l": [Vector3(0.46, -0.78, -0.42), Vector3(0.36, -0.74, -0.56), Vector3(-0.66, -0.62, -0.42), Vector3(0.20, -0.72, 0.66)],
+		"arm_r": [Vector3(-0.18, 0.02, 0.98), Vector3(-0.08, 0.04, 0.99), Vector3(0.88, 0.26, 0.40), Vector3(-0.22, -0.86, 0.46)],
+		"leg_l": [Vector3(0.18, -0.92, 0.34), Vector3(0.14, -0.96, -0.18), 0.0],
+		"leg_r": [Vector3(-0.18, -0.94, -0.26), Vector3(-0.14, -0.90, -0.40), 10.0],
+		"fist_l": 0.85,
+		"fist_r": 0.12,
+	})
+	_loop(skeleton, prefix, "tempest_recall_wait", 0.50, wait_base, [
+		["arm_r", 1, Vector3(1.5, 1.0, 0), 2, 0.0],
+		["spine_02", 0, Vector3(1.5, 0, 0), 1, 0.0],
+	])
+
+	# Heavy Thor catch: open hand waits -> fist snaps shut -> whole torso & right shoulder recoil sharply back absorbing momentum -> heroic settle.
 	_clip(skeleton, prefix, "tempest_recall_catch", false, [
-		[0.00, _with(idle, {
-			"pelvis": Vector3(4, -6, 0), "spine_02": Vector3(4, -6, 0),
-			"arm_r": [Vector3(-0.20, -0.02, 0.98), Vector3(-0.10, 0.02, 0.99), Vector3(0.88, 0.12, 0.46), Vector3(-0.10, -0.90, 0.42)],
-			"fist_r": 0.25,
+		[0.00, _with(wait_base, {
+			"fist_r": 0.35,
 		})],
-		[0.08, _with(idle, {
-			"hips": Vector3(0.0, -0.08, -0.05),
-			"pelvis": Vector3(-12, -20, -4), "spine_02": Vector3(-14, -22, -6), "spine_03": Vector3(-10, -18, -4), "Head": Vector3(8, 18, 4),
-			"arm_l": [Vector3(0.56, -0.68, -0.46), Vector3(0.44, -0.68, -0.58), Vector3(-0.62, -0.66, -0.42), Vector3(0.22, -0.70, 0.66)],
-			"arm_r": [Vector3(-0.56, -0.42, 0.70), Vector3(-0.46, -0.18, 0.87), Vector3(0.92, -0.22, 0.32), Vector3(-0.04, -0.84, -0.54)],
+		[0.06, _with(idle, {
+			"hips": Vector3(0.0, -0.13, -0.09),
+			"pelvis": Vector3(-16, -26, -6), "spine_01": Vector3(-6, -8, -2), "spine_02": Vector3(-16, -26, -8), "spine_03": Vector3(-12, -22, -6), "Head": Vector3(12, 26, 6),
+			"arm_l": [Vector3(0.66, -0.54, -0.52), Vector3(0.56, -0.52, -0.64), Vector3(-0.62, -0.60, -0.50), Vector3(0.28, -0.66, 0.70)],
+			"arm_r": [Vector3(-0.64, -0.36, 0.68), Vector3(-0.56, -0.08, 0.82), Vector3(0.88, 0.28, 0.38), Vector3(-0.24, -0.84, 0.48)],
+			"leg_l": [Vector3(0.24, -0.80, 0.56), Vector3(0.18, -0.96, -0.22), -8.0],
+			"leg_r": [Vector3(-0.24, -0.88, -0.42), Vector3(-0.18, -0.82, -0.54), 18.0],
+			"fist_l": 1.0,
 			"fist_r": 1.0,
 		})],
-		[0.22, _with(idle, {
-			"hips": Vector3(0.0, -0.04, -0.02),
-			"pelvis": Vector3(-4, -12, 0), "spine_02": Vector3(-6, -10, 0),
-			"arm_r": [Vector3(-0.44, -0.76, 0.46), Vector3(-0.36, -0.76, 0.54), Vector3(0.90, -0.24, 0.36), Vector3(0.02, -0.82, -0.56)],
+		[0.16, _with(idle, {
+			"hips": Vector3(0.0, -0.11, -0.07),
+			"pelvis": Vector3(-12, -22, -4), "spine_01": Vector3(-4, -6, 0), "spine_02": Vector3(-12, -20, -6), "spine_03": Vector3(-8, -16, -4), "Head": Vector3(8, 20, 4),
+			"arm_l": [Vector3(0.56, -0.66, -0.50), Vector3(0.46, -0.66, -0.58), Vector3(-0.64, -0.64, -0.42), Vector3(0.22, -0.70, 0.68)],
+			"arm_r": [Vector3(-0.58, -0.46, 0.66), Vector3(-0.48, -0.20, 0.85), Vector3(0.86, 0.30, 0.40), Vector3(-0.26, -0.84, 0.48)],
+			"leg_l": [Vector3(0.20, -0.86, 0.46), Vector3(0.16, -0.96, -0.20), -4.0],
+			"leg_r": [Vector3(-0.20, -0.90, -0.36), Vector3(-0.16, -0.86, -0.48), 14.0],
+			"fist_l": 0.9,
 			"fist_r": 1.0,
 		})],
-		[0.38, idle],
+		[0.30, _with(idle, {
+			"hips": Vector3(0.0, -0.05, -0.02),
+			"pelvis": Vector3(-4, -12, 0), "spine_02": Vector3(-5, -10, 0),
+			"arm_r": [Vector3(-0.46, -0.74, 0.48), Vector3(-0.36, -0.54, 0.76), Vector3(0.84, 0.34, 0.42), Vector3(-0.26, -0.84, 0.48)],
+			"fist_r": 1.0,
+		})],
+		[0.44, idle],
 	])
 
 

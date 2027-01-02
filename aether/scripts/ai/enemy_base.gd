@@ -1142,10 +1142,23 @@ func apply_knockback(impulse: Vector3) -> void:
 	var resist: float = 0.25 if _gimmick == GameTypes.EnemyGimmickType.SIEGE_BREACHER else 1.0
 	resist /= maxf(1.0, _size * 0.55)
 	var push: Vector3 = impulse * resist
+	var grounded_mode: bool = bool(GameConfig.value("physics_and_gore.grounded_ragdoll_release", true))
 	if push.length() > 14.0 and _mode != Mode.RAGDOLL:
 		if PhysicsImpactBus.request_ragdoll(self, push / PhysicsImpactBus.get_impulse_multiplier(), Fx.center(self)):
 			return
-	velocity += push
+		if grounded_mode:
+			# Never fall back to airborne stagger-fly when ragdoll pool/cooldown declines:
+			# keep the foe grounded with a horizontal shove + stagger (overflow kills are handled by RagdollPool._evict_one).
+			velocity += Vector3(push.x, 0.0, push.z).limit_length(10.0)
+			if _mode != Mode.WINDUP:
+				_mode = Mode.STAGGER
+				_mode_left = 0.35
+				_play_varied_hit_react()
+			return
+	if grounded_mode:
+		velocity += Vector3(push.x, minf(push.y, 2.5), push.z)
+	else:
+		velocity += push
 	if push.length() > 5.0 and _mode != Mode.WINDUP:
 		_mode = Mode.STAGGER
 		_mode_left = 0.35
