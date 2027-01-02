@@ -62,10 +62,14 @@ const CLIPS = {
   aerial_exec_grab: [2, 'Melee_Hook'],
 };
 
-// Petrel palette: storm navy shell, bone underside, tangerine lanterns.
+// Petrel palette is PAINT CLASSES decoded by hero_armor.gdshader, not literal colours:
+//   NAVY/NAVY_D  blue-dominant  -> primary paint  (kit primary, red #b32024)
+//   BONE/BONE_D  mid r/b ratio  -> accent paint   (kit accent, gold #e2b43c)
+//   GLOW/GLOW_HOT high red, low blue -> lantern emission (kit emissive, cyan-white #9fe8ff)
+//   DARK/GUN/STEEL bare metal joints, undersuit and trim (recolour-independent)
 const NAVY = hex('#24486e'), NAVY_D = hex('#152b46'), BONE = hex('#d8d0ba'), BONE_D = hex('#8d8877');
 const DARK = hex('#191d24'), GUN = hex('#3a424d'), STEEL = hex('#8b98a8');
-const GLOW = hex('#ff8a2b'), GLOW_HOT = hex('#ffdca0'), AMBER = hex('#58f0b8');
+const GLOW = hex('#ff8a2b'), GLOW_HOT = hex('#ffdca0'), AMBER = hex('#18e0ff');
 const RUST = hex('#8a4a22'), SCRAP = hex('#6f6a62'), SCRAP_D = hex('#47433e');
 
 const X = [1, 0, 0], Y = [0, 1, 0], Z = [0, 0, 1], NY = [0, -1, 0], NZ = [0, 0, -1];
@@ -78,12 +82,17 @@ const TORSO = new Surface([0, 0, -0.008], Y, Z, X, [
   [1.09, 0.112, 0.098, 0.092, 2.4], [1.16, 0.124, 0.108, 0.1, 2.5], [1.24, 0.152, 0.13, 0.122, 2.6], [1.33, 0.176, 0.152, 0.142, 2.7],
   [1.41, 0.178, 0.148, 0.146, 2.6], [1.47, 0.148, 0.112, 0.126, 2.4], [1.51, 0.095, 0.072, 0.092, 2.2], [1.53, 0.072, 0.056, 0.074, 2],
 ]);
-// A streamlined seabird skull: long back of the head, shallow brow, pointed front.
-const HELM = new Surface([0, 0, 0.0], Y, Z, X, [
-  [1.535, 0.05, 0.062, 0.06, 2.1], [1.57, 0.068, 0.088, 0.086, 2.0], [1.62, 0.083, 0.112, 0.118, 1.9], [1.67, 0.09, 0.12, 0.142, 1.9],
-  [1.72, 0.088, 0.108, 0.15, 1.9], [1.76, 0.076, 0.086, 0.138, 1.9], [1.795, 0.052, 0.054, 0.108, 1.9], [1.815, 0.02, 0.02, 0.05, 2], [1.82, 0.004, 0.004, 0.008, 2],
+// Helmet: an egg-free skull, chin to temple by hand, then an analytic dome so the crown stays round at any row count.
+const DOME_Y = 1.748, DOME_H = 0.104;
+const HELM = new Surface([0, 0, -0.005], Y, Z, X, [
+  [1.548, 0.054, 0.046, 0.056, 2.0], [1.572, 0.063, 0.070, 0.066, 2.1], [1.596, 0.070, 0.089, 0.076, 2.3], [1.625, 0.078, 0.096, 0.088, 2.4],
+  [1.665, 0.086, 0.098, 0.098, 2.4], [1.708, 0.091, 0.100, 0.105, 2.35], [DOME_Y, 0.093, 0.101, 0.108, 2.3],
+  ...[0.3, 0.5, 0.66, 0.79, 0.89, 0.95, 0.985, 1].map((k) => {
+    const r = Math.max(0.02, (1 - k ** 2.25) ** (1 / 2.25));
+    return [DOME_Y + DOME_H * k, 0.093 * r, 0.101 * r, 0.108 * r, 2.3 - 0.3 * k];
+  }),
 ]);
-const NECK = new Surface([0, 0, -0.012], Y, Z, X, [[1.47, 0.066, 0.058, 0.066], [1.52, 0.055, 0.05, 0.056], [1.6, 0.052, 0.05, 0.054]]);
+const NECK = new Surface([0, 0, -0.012], Y, Z, X, [[1.47, 0.066, 0.058, 0.066], [1.52, 0.058, 0.053, 0.058], [1.6, 0.055, 0.052, 0.056]]);
 const THIGH = new Surface([0.089, 0.932, 0.001], NY, Z, X, [
   [-0.05, 0.05, 0.06, 0.07, 2.2], [0, 0.074, 0.086, 0.09, 2.3], [0.1, 0.08, 0.092, 0.092, 2.4], [0.24, 0.07, 0.08, 0.078, 2.4], [0.34, 0.06, 0.067, 0.064, 2.3], [0.4, 0.054, 0.06, 0.058, 2.2],
 ]);
@@ -112,103 +121,180 @@ const spineBlend = (p) => {
   return [['spine_03', 1]];
 };
 
+// ---- Helmet ---------------------------------------------------------------------------------------
+const bell = (v) => Math.exp(-v * v);
+const ramp = (v, a, b) => { const t = Math.max(0, Math.min(1, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
+const pick = (table, v) => { // linear table lookup, rows [key, value] with rising keys
+  let i = 0;
+  while (i + 2 < table.length && v > table[i + 1][0]) i += 1;
+  const [[a, p], [b, q]] = [table[i], table[i + 1]];
+  return p + (q - p) * Math.max(0, Math.min(1, (v - a) / (b - a)));
+};
+// Half width of the gold mask over its height: squared chin, drawn-in cheeks, wide temples, clipped brow corners.
+const MASK_W = [[1.590, 0.030], [1.606, 0.040], [1.640, 0.047], [1.672, 0.055], [1.694, 0.069], [1.728, 0.074], [1.752, 0.070], [1.774, 0.056], [1.790, 0.040]];
+const BROW = (x) => 1.7165 + 0.19 * x; // underside of the brow: low at the nose, rising to the temple
+
+/** Relief of the mask in metres, x = distance from the middle. */
+function relief(x, y) {
+  const eye = ramp(x, 0.008, 0.016) * (1 - ramp(x, 0.056, 0.066));
+  return -0.0085 * eye * bell((y - BROW(x) + 0.009) / 0.0095)
+    + 0.0065 * bell((y - BROW(x) - 0.009) / 0.0085) * (1 - ramp(x, 0.05, 0.072))
+    + 0.0060 * bell(x / 0.0095) * ramp(y, 1.650, 1.668) * (1 - ramp(y, 1.700, 1.726))
+    + 0.0040 * bell((y - 1.692) / 0.011) * bell((x - 0.044) / 0.018)
+    - 0.0050 * bell((y - 1.660) / 0.014) * bell((x - 0.042) / 0.013)
+    + 0.0035 * bell((y - 1.653) / 0.008) * bell(x / 0.026)
+    - 0.0035 * bell((y - 1.6385) / 0.0065) * bell(x / 0.030)
+    + 0.0080 * bell((y - 1.612) / 0.014) * bell(x / 0.030);
+}
+
+/** Point on the mask; `off` lifts it along the helmet's own surface. */
+function maskPoint(x, y, off) {
+  let lo = 0, hi = 90;
+  for (let i = 0; i < 22; i += 1) { const mid = (lo + hi) / 2; if (HELM.raw(mid, y)[0] < Math.abs(x)) lo = mid; else hi = mid; }
+  const p = HELM.point(lo, y, 0.0055 + off);
+  return [Math.sign(x) * p[0] || 0, p[1], p[2] + relief(Math.abs(x), y)];
+}
+
+function buildHelmet(m) {
+  const [rows, cols, around] = LEVEL.simple ? (LEVEL.detail < 0.3 ? [9, 8, 14] : [18, 12, 22]) : [40, 26, 40];
+  // Shell. It sinks behind the mask so the eye sockets have room.
+  const ys = [1.548, 1.572, 1.596, 1.625, 1.665, 1.708, DOME_Y];
+  const crown = LEVEL.simple ? 4 : 9;
+  for (let i = 1; i <= crown; i += 1) ys.push(DOME_Y + DOME_H * Math.sin((i / crown) * Math.PI * 0.5));
+  const shell = (i, y) => {
+    const u = (i / around) * 360;
+    const [x, , z] = HELM.raw(u, y);
+    const inside = z > 0 ? Math.min(pick(MASK_W, y) - Math.abs(x), (1.788 - y) * 1.2, (y - 1.590) * 1.5) : -1;
+    return HELM.point(u, y, -0.018 * ramp(inside, 0.004, 0.016));
+  };
+  m.begin('Head');
+  for (let j = 0; j + 1 < ys.length; j += 1) for (let i = 0; i < around; i += 1) {
+    const u = ((i + 0.5) / around) * 360, y = (ys[j] + ys[j + 1]) / 2;
+    m.face([shell(i, ys[j]), shell(i + 1, ys[j]), shell(i + 1, ys[j + 1]), shell(i, ys[j + 1])], y < 1.585 ? DARK : NAVY, HELM.outward(u, y));
+  }
+  m.face(Array.from({ length: around }, (_, i) => shell(i, ys.at(-1))), NAVY, Y);
+  m.face(Array.from({ length: around }, (_, i) => shell(i, ys[0])), DARK, NY);
+
+  // Mask: one relief surface, a dark wall down to the shell and a dark seam round it.
+  const at = (s, r, off, grow = 0) => {
+    const y = (1.590 + 0.012 * s * s - grow) + (0.198 - 0.022 * s * s + 2 * grow) * r;
+    return maskPoint(s * (pick(MASK_W, y) + grow), y, off);
+  };
+  m.begin('Head');
+  for (let j = 0; j < rows; j += 1) for (let i = 0; i < cols; i += 1) {
+    const [s0, s1, r0, r1] = [(i / cols) * 2 - 1, ((i + 1) / cols) * 2 - 1, j / rows, (j + 1) / rows];
+    m.face([at(s0, r0, 0), at(s1, r0, 0), at(s1, r1, 0), at(s0, r1, 0)], BONE, Z);
+  }
+  const rim = [];
+  for (let i = 0; i < cols; i += 1) rim.push([(i / cols) * 2 - 1, 0]);
+  for (let j = 0; j < rows; j += 1) rim.push([1, j / rows]);
+  for (let i = cols; i > 0; i -= 1) rim.push([(i / cols) * 2 - 1, 1]);
+  for (let j = rows; j > 0; j -= 1) rim.push([-1, j / rows]);
+  const middle = [0, 1.695, 0.06];
+  m.begin('Head');
+  rim.forEach((a, i) => {
+    const b = rim[(i + 1) % rim.length];
+    const out = sub(mul(add(at(...a, 0), at(...b, 0)), 0.5), middle);
+    m.face([at(...a, 0), at(...b, 0), at(...b, -0.012), at(...a, -0.012)], BONE_D, out);
+    if (!LEVEL.simple) m.face([at(...a, -0.0035), at(...b, -0.0035), at(...b, -0.0035, 0.0032), at(...a, -0.0035, 0.0032)], DARK, add(out, [0, 0, 0.05]));
+  });
+
+  // Decals that follow the relief: eye slits, the mouth seam and two jaw seams. corners run round the quad.
+  const decal = (corners, off, color, n, k = 1) => {
+    m.begin('Head');
+    const q = (a, b) => [0, 1].map((k) => (corners[0][k] * (1 - a) + corners[1][k] * a) * (1 - b) + (corners[3][k] * (1 - a) + corners[2][k] * a) * b);
+    for (let j = 0; j < k; j += 1) for (let i = 0; i < n; i += 1) {
+      const pts = [[i / n, j / k], [(i + 1) / n, j / k], [(i + 1) / n, (j + 1) / k], [i / n, (j + 1) / k]].map(([a, b]) => maskPoint(...q(a, b), off));
+      m.face(pts, color, Z);
+    }
+  };
+  for (const s of [-1, 1]) {
+    const eye = (g) => [[0.0135 - g, 1.7085 - g], [0.0585 + g, 1.7150 - g], [0.0605 + g, 1.7255 + g], [0.0150 - g, 1.7160 + g]].map(([x, y]) => [x * s, y]);
+    decal(eye(0.0028), 0.0012, DARK, LEVEL.simple ? 2 : 6, LEVEL.simple ? 1 : 4);
+    decal(eye(0), LEVEL.simple ? 0.0062 : 0.0032, GLOW_HOT, LEVEL.simple ? 2 : 6, LEVEL.simple ? 1 : 3);
+    if (LEVEL.simple) continue;
+    decal([[0, 1.6372], [0.027, 1.6372], [0.027, 1.6398], [0, 1.6398]].map(([x, y]) => [x * s, y]), 0.0012, DARK, 4);
+    decal([[0.0255, 1.6385], [0.033, 1.604], [0.0355, 1.604], [0.0280, 1.6398]].map(([x, y]) => [x * s, y]), 0.0012, DARK, 5);
+  }
+}
+
 function buildBody() {
   const m = new Model(LEVEL.detail, LEVEL.simple);
   // ---- centre-line parts ----
   m.begin(spineBlend).skin(TORSO, 0.84, 1.525, (u, t) => (Math.floor(t * 40) % 2 ? DARK : GUN), { segs: 30, rows: 24 });
-  m.begin('neck_01').skin(NECK, 1.47, 1.6, (u, t) => (Math.floor((t - 1.47) / 0.0163) % 2 ? GUN : DARK), { segs: 16, rows: 8 });
-  m.begin('Head').skin(HELM, 1.535, 1.838, DARK, { segs: 24, rows: 12 });
+  m.begin('neck_01').skin(NECK, 1.47, 1.6, (u, t) => (t > 1.545 ? DARK : GUN), { segs: 16, rows: 8 });
+  buildHelmet(m);
+  // armoured gorget: three stacked rings between collar and jaw
+  for (const [y, r] of [[1.521, 0.073], [1.538, 0.070], [1.555, 0.067]]) m.begin('neck_01').lathe([0, y, -0.012], Y, [[0, r - 0.010, DARK], [0.002, r, GUN], [0.011, r, GUN], [0.0145, r - 0.010, DARK]], 32);
 
-  // helmet: hooked beak, one continuous wrap-around lantern visor, swept crest quills
-  m.begin('Head').wrap(HELM, [[-104, 1.712], [104, 1.712], [98, 1.678], [-98, 1.678]], 0.007, GLOW_HOT, { nu: 18, nt: 2, bevel: 0.03, edge: GLOW, wall: GLOW });
-  m.begin('Head').wrap(HELM, [[-60, 1.79], [60, 1.79], [100, 1.722], [-100, 1.722]], 0.014, NAVY, { nu: 12, nt: 4, bevel: 0.04 });
-  {
-    // beak: upper bone mandible hooking down over a dark lower one
-    const ring = (y, z, w, h) => [[-w, y - h, z], [-w * 0.8, y + h * 0.5, z], [0, y + h, z], [w * 0.8, y + h * 0.5, z], [w, y - h, z]];
-    const rows = [ring(1.65, 0.075, 0.062, 0.026), ring(1.645, 0.125, 0.046, 0.024), ring(1.634, 0.17, 0.028, 0.019), ring(1.612, 0.2, 0.013, 0.014), ring(1.59, 0.206, 0.002, 0.004)];
-    m.begin('Head');
-    for (let r = 0; r + 1 < rows.length; r += 1) for (let i = 0; i < 5; i += 1) {
-      const k = (i + 1) % 5, q = [rows[r][i], rows[r][k], rows[r + 1][k], rows[r + 1][i]];
-      const c = mul(q.reduce(add, [0, 0, 0]), 0.25), axis = [0, mul(add(rows[r][2], rows[r + 1][0]), 0.5)[1], c[2]];
-      m.face(q, i === 2 || i === 1 ? BONE : BONE_D, sub(c, axis));
-    }
-    m.begin('Head').plate([0, 1.606, 0.12], X, Z, [[-0.04, -0.05], [0.04, -0.05], [0.012, 0.055], [-0.012, 0.055]], 0.018, 0.004, DARK);
-  }
-  [[0.0, 0.2, 0.05], [0.032, 0.15, 0.04], [-0.032, 0.15, 0.04]].forEach(([x, len, w]) => {
-    m.begin('Head').plate([x, 1.79 - Math.abs(x) * 0.6, -0.03], norm([x * 3, 0.32, -1]), norm([x * 6, 1, 0.32]), [[0, -w * 0.3], [len * 0.6, -w * 0.2], [len, w * 0.35], [len * 0.45, w * 0.55], [0, w * 0.3]], 0.011, 0.004, x ? NAVY_D : NAVY, x ? BONE : GLOW);
-  });
-
-  // keel lantern: a tall kite set into the breastbone (not a disc), with paired feather chevrons
-  const keelZ = TORSO.point(0, 1.36)[2];
-  const kite = (k) => [[0, 0.105 * k], [0.05 * k, 0.03 * k], [0, -0.135 * k], [-0.05 * k, 0.03 * k]];
-  const lean = norm([0, 1, -0.1]);
-  m.begin(S3).plate([0, 1.375, keelZ + 0.004], X, lean, kite(1.12), 0.034, 0.008, BONE);
-  m.begin(S3).plate([0, 1.375, keelZ + 0.019], X, lean, kite(0.86), 0.012, 0.003, DARK, GUN);
-  m.begin(S3).plate([0, 1.375, keelZ + 0.026], X, lean, kite(0.66), 0.01, 0.004, GLOW_HOT, GLOW);
+  // round glowing chest reactor: dark housing, steel bezel, concentric cyan-white lens
+  const reactorZ = TORSO.point(0, 1.372)[2];
+  m.begin(S3).lathe([0, 1.372, reactorZ - 0.004], Z, [
+    [0, 0.068, DARK], [0.006, 0.072, GUN], [0.012, 0.068, STEEL], [0.017, 0.061, DARK], [0.019, 0.054, GLOW],
+    [0.023, 0.048, GLOW], [0.027, 0.038, GLOW_HOT], [0.025, 0.014, GLOW_HOT], [0.023, 0, GLOW_HOT],
+  ], 22);
   // sternum, collar, spine ridge, belt, cod plate
-  for (let i = 0; i < 8; i += 1) m.begin(S3).wrap(TORSO, [[i * 45 + 2, 1.522], [i * 45 + 43, 1.522], [i * 45 + 43, 1.496], [i * 45 + 2, 1.496]], 0.012, i % 4 === 0 ? BONE : NAVY_D, { nu: 4, nt: 1, bevel: 0.08 });
+  for (let i = 0; i < 8; i += 1) m.begin(S3).wrap(TORSO, [[i * 45 + 2, 1.522], [i * 45 + 43, 1.522], [i * 45 + 43, 1.496], [i * 45 + 2, 1.496]], 0.012, i % 4 === 0 ? BONE_D : NAVY_D, { nu: 4, nt: 1, bevel: 0.08 });
   for (let i = 0; i < 9; i += 1) {
     const y = 1.06 + i * 0.045;
-    m.begin((p) => spineBlend([0, y, 0])).wrap(TORSO, [[170, y + 0.017], [190, y + 0.017], [188, y - 0.017], [172, y - 0.017]], 0.02, i % 2 ? GUN : BONE_D, { nu: 2, nt: 1, bevel: 0.15 });
+    m.begin((p) => spineBlend([0, y, 0])).wrap(TORSO, [[170, y + 0.017], [190, y + 0.017], [188, y - 0.017], [172, y - 0.017]], 0.02, i % 2 ? GUN : NAVY_D, { nu: 2, nt: 1, bevel: 0.15 });
   }
-  m.begin('pelvis').wrap(TORSO, [[-12, 1.045], [12, 1.045], [9, 0.985], [-9, 0.985]], 0.02, BONE, { nu: 3, nt: 2, bevel: 0.12 });
+  m.begin('pelvis').wrap(TORSO, [[-12, 1.045], [12, 1.045], [9, 0.985], [-9, 0.985]], 0.02, BONE_D, { nu: 3, nt: 2, bevel: 0.12 });
   m.begin('pelvis').wrap(TORSO, [[-24, 0.978], [24, 0.978], [16, 0.85], [-16, 0.85]], 0.014, NAVY, { nu: 5, nt: 4, bevel: 0.08 });
   m.begin('pelvis').wrap(TORSO, [[160, 0.99], [200, 0.99], [196, 0.87], [164, 0.87]], 0.014, NAVY_D, { nu: 4, nt: 4, bevel: 0.08 });
 
   // ---- left half, mirrored at the end ----
   const from = m.faces.length;
-  // helmet sides: cheek feathers sweep back past the nape
-  for (const [hi, lo, u0, u1, c] of [[1.668, 1.638, 58, 168, NAVY], [1.632, 1.604, 62, 158, NAVY_D], [1.598, 1.572, 56, 148, BONE_D]]) {
-    m.begin('Head').wrap(HELM, [[u0, hi], [u1, hi + 0.018], [u1 - 8, lo + 0.012], [u0 + 6, lo]], 0.012, c, { nu: 8, nt: 2, bevel: 0.08 });
-  }
-  m.begin('Head').wrap(HELM, [[108, 1.79], [172, 1.8], [174, 1.7], [110, 1.688]], 0.011, NAVY, { nu: 6, nt: 4, bevel: 0.06 });
+  m.begin('Head').wrap(HELM, [[70, 1.742], [152, 1.742], [146, 1.800], [78, 1.800]], 0.0045, NAVY, { nu: 10, nt: 5, bevel: 0.06 });
+  // helmet sides: jaw guard from the ear to the chin, temple plate, nape plate and the ear disc
+  m.begin('Head').wrap(HELM, [[51, 1.664], [97, 1.668], [104, 1.586], [37, 1.580]], 0.0075, NAVY, { nu: 9, nt: 5, bevel: 0.07 });
+  m.begin('Head').wrap(HELM, [[116, 1.690], [172, 1.690], [172, 1.592], [122, 1.598]], 0.006, NAVY_D, { nu: 8, nt: 5, bevel: 0.07 });
+  m.begin('Head').lathe([0.084, 1.694, -0.010], X, [
+    [0, 0.031, DARK], [0.008, 0.031, NAVY_D], [0.013, 0.027, BONE], [0.0145, 0.019, DARK], [0.012, 0.0185, GUN], [0.0155, 0.009, STEEL], [0.0165, 0, STEEL],
+  ], 32);
 
-  // chest: pecs, ribs, flanks, shoulder yoke, back
+  // chest: red pecs and flanks, dark shoulder yoke, gold-trimmed collar, back plates
   for (let r = 0; r < 5; r += 1) {
     const y = 1.462 - r * 0.05;
-    m.begin(S3).wrap(TORSO, [[17 - r, y + 0.016], [60, y + 0.024], [52, y - 0.05], [12 - r, y - 0.036]], 0.024 - r * 0.0025, r % 2 ? BONE_D : BONE, { nu: 5, nt: 2, bevel: 0.1 });
-    m.begin(S3).wrap(TORSO, [[58, y + 0.024], [106, y + 0.012], [98, y - 0.044], [50, y - 0.05]], 0.021 - r * 0.002, r % 2 ? NAVY_D : NAVY, { nu: 5, nt: 2, bevel: 0.1 });
-  }
-  // ruff of upright collar quills
-  for (let i = 0; i < 4; i += 1) {
-    const u = 48 + i * 34, p = TORSO.point(u, 1.485, 0.004), o = TORSO.outward(u, 1.47), side = norm(cross(Y, o));
-    m.begin(S3).plate(p, side, norm(add(Y, mul(o, 0.75))), [[-0.034, 0], [0.034, 0], [0.022, 0.05], [0, 0.082 - i * 0.006], [-0.022, 0.05]], 0.009, 0.003, i % 2 ? NAVY : NAVY_D, BONE);
+    m.begin(S3).wrap(TORSO, [[17 - r, y + 0.016], [60, y + 0.024], [52, y - 0.05], [12 - r, y - 0.036]], 0.024 - r * 0.0025, r % 2 ? NAVY_D : NAVY, { nu: 5, nt: 2, bevel: 0.1 });
+    m.begin(S3).wrap(TORSO, [[58, y + 0.024], [106, y + 0.012], [98, y - 0.044], [50, y - 0.05]], 0.021 - r * 0.002, r % 2 ? NAVY : NAVY_D, { nu: 5, nt: 2, bevel: 0.1 });
   }
   m.begin(S3).wrap(TORSO, [[112, 1.462], [167, 1.476], [166, 1.345], [114, 1.328]], 0.02, NAVY, { nu: 6, nt: 6, bevel: 0.06 });
   m.begin(S3).wrap(TORSO, [[118, 1.318], [166, 1.335], [164, 1.235], [112, 1.235]], 0.015, NAVY_D, { nu: 5, nt: 4, bevel: 0.07 });
-  m.begin(S3).wrap(TORSO, [[100, 1.49], [166, 1.494], [166, 1.482], [100, 1.47]], 0.012, BONE, { nu: 5, nt: 1, bevel: 0.08 });
+  m.begin(S3).wrap(TORSO, [[108, 1.49], [166, 1.494], [166, 1.482], [108, 1.47]], 0.012, GUN, { nu: 5, nt: 1, bevel: 0.08 });
   // dorsal thruster nozzle, recessed cyan
   const nozzle = TORSO.point(148, 1.41, 0.014);
   m.begin(S3).lathe(nozzle, norm([0.25, -0.35, -1]), [[0, 0.03, GUN], [0.026, 0.026, STEEL], [0.03, 0.021, DARK], [0.016, 0.016, GLOW], [0.018, 0, GLOW_HOT]], 14);
 
-  // abdomen: segmented abs + obliques follow the spine
+  // abdomen: segmented red abs + obliques follow the spine, dark gaps between plates
   [[1.188, 1.142, 'spine_02'], [1.134, 1.092, 'spine_01'], [1.084, 1.05, 'spine_01']].forEach(([hi, lo, bone], i) => {
-    m.begin(bone).wrap(TORSO, [[4, hi], [37 - i * 3, hi], [34 - i * 3, lo], [4, lo]], 0.011, i % 2 ? BONE_D : BONE, { nu: 4, nt: 2, bevel: 0.11 });
-    m.begin(bone).wrap(TORSO, [[43 - i * 3, hi], [94, hi + 0.012], [94, lo + 0.006], [40 - i * 3, lo]], 0.009, i % 2 ? GUN : BONE_D, { nu: 5, nt: 2, bevel: 0.1 });
+    m.begin(bone).wrap(TORSO, [[4, hi], [37 - i * 3, hi], [34 - i * 3, lo], [4, lo]], 0.011, i % 2 ? NAVY_D : NAVY, { nu: 4, nt: 2, bevel: 0.11 });
+    m.begin(bone).wrap(TORSO, [[43 - i * 3, hi], [94, hi + 0.012], [94, lo + 0.006], [40 - i * 3, lo]], 0.009, i % 2 ? GUN : NAVY_D, { nu: 5, nt: 2, bevel: 0.1 });
     m.begin(bone).wrap(TORSO, [[102, hi + 0.01], [164, hi], [164, lo], [102, lo + 0.005]], 0.009, i % 2 ? NAVY_D : GUN, { nu: 5, nt: 2, bevel: 0.1 });
   });
-  m.begin('pelvis').wrap(TORSO, [[16, 1.038], [92, 1.038], [92, 0.998], [14, 0.992]], 0.013, BONE, { nu: 7, nt: 2, bevel: 0.08 });
-  m.begin('pelvis').wrap(TORSO, [[98, 1.038], [170, 1.038], [170, 1.0], [98, 0.998]], 0.013, BONE_D, { nu: 6, nt: 2, bevel: 0.08 });
+  m.begin('pelvis').wrap(TORSO, [[16, 1.038], [92, 1.038], [92, 0.998], [14, 0.992]], 0.013, NAVY, { nu: 7, nt: 2, bevel: 0.08 });
+  m.begin('pelvis').wrap(TORSO, [[98, 1.038], [170, 1.038], [170, 1.0], [98, 0.998]], 0.013, NAVY_D, { nu: 6, nt: 2, bevel: 0.08 });
   m.begin('pelvis').wrap(TORSO, [[66, 0.99], [118, 0.99], [112, 0.905], [76, 0.905]], 0.022, NAVY, { nu: 5, nt: 4, bevel: 0.08 });
   m.begin('pelvis').wrap(TORSO, [[122, 0.99], [158, 0.99], [160, 0.885], [128, 0.89]], 0.012, NAVY_D, { nu: 4, nt: 4, bevel: 0.08 });
 
   // leg
   m.begin('thigh_l').sphere([0.089, 0.925, 0], [0.078, 0.07, 0.088], DARK, 14, 8);
   m.begin('thigh_l').skin(THIGH, -0.01, 0.4, (u, t) => (t > 0.36 ? GUN : DARK), { segs: 16, rows: 8 });
-  m.begin('thigh_l').wrap(THIGH, [[-52, 0.05], [48, 0.03], [44, 0.3], [-40, 0.3]], 0.016, NAVY, { nu: 7, nt: 7, bevel: 0.06 });
-  m.begin('thigh_l').wrap(THIGH, [[54, 0.045], [118, 0.05], [108, 0.31], [50, 0.31]], 0.012, BONE, { nu: 5, nt: 6, bevel: 0.08 });
+  // thigh: gold front panel, red outer/back shell, dark inner joint, gold-trimmed knee
+  m.begin('thigh_l').wrap(THIGH, [[-52, 0.05], [48, 0.03], [44, 0.3], [-40, 0.3]], 0.016, BONE, { nu: 7, nt: 7, bevel: 0.06 });
+  m.begin('thigh_l').wrap(THIGH, [[54, 0.045], [118, 0.05], [108, 0.31], [50, 0.31]], 0.012, NAVY, { nu: 5, nt: 6, bevel: 0.08 });
   m.begin('thigh_l').wrap(THIGH, [[124, 0.075], [214, 0.085], [204, 0.31], [116, 0.31]], 0.014, NAVY_D, { nu: 7, nt: 6, bevel: 0.06 });
   m.begin('thigh_l').wrap(THIGH, [[222, 0.1], [300, 0.09], [312, 0.3], [214, 0.31]], 0.009, GUN, { nu: 6, nt: 5, bevel: 0.07 });
-  m.begin('thigh_l').wrap(THIGH, [[-60, 0.315], [60, 0.315], [54, 0.358], [-54, 0.358]], 0.018, BONE, { nu: 7, nt: 2, bevel: 0.09 });
+  m.begin('thigh_l').wrap(THIGH, [[-60, 0.315], [60, 0.315], [54, 0.358], [-54, 0.358]], 0.018, BONE_D, { nu: 7, nt: 2, bevel: 0.09 });
   m.begin('calf_l').sphere([0.089, 0.532, 0], [0.052, 0.054, 0.058], GUN, 14, 8);
   m.begin('calf_l').skin(SHIN, 0, 0.425, DARK, { segs: 16, rows: 9 });
   m.begin('calf_l').wrap(SHIN, [[-34, -0.018], [34, -0.018], [30, 0.066], [-30, 0.066]], 0.028, NAVY, { nu: 5, nt: 4, bevel: 0.12 });
   m.begin('calf_l').wrap(SHIN, [[-48, 0.078], [48, 0.078], [38, 0.33], [-38, 0.33]], 0.016, NAVY, { nu: 7, nt: 8, bevel: 0.05 });
-  m.begin('calf_l').wrap(SHIN, [[-7, 0.1], [7, 0.1], [5, 0.32], [-5, 0.32]], 0.0215, BONE, { nu: 1, nt: 6, bevel: 0.12 });
-  m.begin('calf_l').wrap(SHIN, [[55, 0.07], [112, 0.06], [106, 0.31], [46, 0.32]], 0.012, BONE_D, { nu: 4, nt: 6, bevel: 0.08 });
-  m.begin('calf_l').wrap(SHIN, [[118, 0.05], [242, 0.05], [230, 0.3], [130, 0.3]], 0.015, NAVY, { nu: 8, nt: 7, bevel: 0.05 });
+  m.begin('calf_l').wrap(SHIN, [[-7, 0.1], [7, 0.1], [5, 0.32], [-5, 0.32]], 0.0215, BONE_D, { nu: 1, nt: 6, bevel: 0.12 });
+  m.begin('calf_l').wrap(SHIN, [[55, 0.07], [112, 0.06], [106, 0.31], [46, 0.32]], 0.012, NAVY_D, { nu: 4, nt: 6, bevel: 0.08 });
+  m.begin('calf_l').wrap(SHIN, [[118, 0.05], [242, 0.05], [230, 0.3], [130, 0.3]], 0.015, NAVY_D, { nu: 8, nt: 7, bevel: 0.05 });
   m.begin('calf_l').wrap(SHIN, [[250, 0.07], [306, 0.07], [314, 0.32], [238, 0.31]], 0.01, GUN, { nu: 4, nt: 6, bevel: 0.08 });
-  for (let i = 0; i < 4; i += 1) m.begin('calf_l').wrap(SHIN, [[i * 90 + 3, 0.338], [i * 90 + 87, 0.338], [i * 90 + 87, 0.41], [i * 90 + 3, 0.41]], 0.015, i % 2 ? NAVY : BONE, { nu: 6, nt: 3, bevel: 0.07 });
+  for (let i = 0; i < 4; i += 1) m.begin('calf_l').wrap(SHIN, [[i * 90 + 3, 0.338], [i * 90 + 87, 0.338], [i * 90 + 87, 0.41], [i * 90 + 3, 0.41]], 0.015, i % 2 ? NAVY_D : NAVY, { nu: 6, nt: 3, bevel: 0.07 });
   for (const s of [-1, 1]) { // calf boosters
     const c = add(SHIN.point(180 + s * 27, 0.27, 0.016), [0, 0, 0]);
     m.begin('calf_l').lathe(c, norm([0, -0.86, -0.5]), [[-0.03, 0.006, GUN], [-0.012, 0.018, STEEL], [0.026, 0.019, BONE], [0.029, 0.014, DARK], [0.017, 0.012, GLOW], [0.019, 0, GLOW_HOT]], 12);
@@ -217,8 +303,8 @@ function buildBody() {
   m.begin('foot_l').sphere([0.089, 0.1, -0.033], [0.05, 0.045, 0.054], GUN, 12, 7);
   m.begin('foot_l').skin(FOOT, -0.105, 0.112, (u) => (Math.abs(((u + 180) % 360) - 180) > 100 ? GUN : DARK), { segs: 20, rows: 9 });
   m.begin('foot_l').wrap(FOOT, [[-58, 0.012], [58, 0.012], [62, 0.1], [-62, 0.1]], 0.012, NAVY, { nu: 7, nt: 4, bevel: 0.08 });
-  m.begin('foot_l').wrap(FOOT, [[58, -0.092], [100, -0.098], [100, 0.1], [66, 0.1]], 0.01, BONE, { nu: 3, nt: 6, bevel: 0.08 });
-  m.begin('foot_l').wrap(FOOT, [[-100, -0.098], [-58, -0.092], [-66, 0.1], [-100, 0.1]], 0.01, BONE_D, { nu: 3, nt: 6, bevel: 0.08 });
+  m.begin('foot_l').wrap(FOOT, [[58, -0.092], [100, -0.098], [100, 0.1], [66, 0.1]], 0.01, NAVY_D, { nu: 3, nt: 6, bevel: 0.08 });
+  m.begin('foot_l').wrap(FOOT, [[-100, -0.098], [-58, -0.092], [-66, 0.1], [-100, 0.1]], 0.01, NAVY_D, { nu: 3, nt: 6, bevel: 0.08 });
   m.begin('foot_l').box([0.092, 0.05, -0.108], [0.03, 0.034, 0.014], 0.008, NAVY);
   m.begin('foot_l').lathe([0.092, 0.006, -0.035], NY, [[0, 0.036, STEEL], [0.005, 0.034, STEEL], [0.006, 0.028, GLOW], [0.004, 0.014, GLOW_HOT], [0.004, 0, GLOW_HOT]], 16);
   m.begin('ball_l').skin(FOOT, 0.112, 0.205, (u) => (Math.abs(((u + 180) % 360) - 180) > 100 ? GUN : DARK), { segs: 20, rows: 5 });
@@ -228,23 +314,19 @@ function buildBody() {
   // arm
   m.begin('clavicle_l').sphere([0.165, 1.44, -0.055], [0.055, 0.056, 0.066], DARK, 14, 8);
   m.begin('upperarm_l').skin(PAULDRON, 0.004, 0.175, DARK, { segs: 18, rows: 7 });
-  // shoulders: four overlapping rows of covert feathers instead of a solid pauldron
-  for (let r = 3; r >= 0; r -= 1) {
-    const t = 0.004 + r * 0.04, w = 46, shift = r % 2 ? 23 : 0;
-    for (let k = -2; k <= 2; k += 1) {
-      const u = k * w + shift - 10;
-      m.begin('upperarm_l').wrap(PAULDRON, [[u - 21, t], [u + 21, t], [u + 11, t + 0.062], [u - 11, t + 0.062]], 0.024 - r * 0.003, r === 3 ? BONE : (r + k) % 2 ? NAVY : NAVY_D, { nu: 3, nt: 3, bevel: 0.12 });
-    }
-  }
+  // shoulders: solid rounded red pauldron with a dark rim (no feathers)
+  m.begin('upperarm_l').wrap(PAULDRON, [[-86, 0.008], [86, 0.008], [72, 0.168], [-72, 0.168]], 0.030, NAVY_D, { nu: 9, nt: 6, bevel: 0.07 });
+  m.begin('upperarm_l').wrap(PAULDRON, [[-58, 0.026], [58, 0.026], [46, 0.130], [-46, 0.130]], 0.042, NAVY, { nu: 7, nt: 4, bevel: 0.10 });
+  m.begin('upperarm_l').wrap(PAULDRON, [[-78, 0.112], [78, 0.112], [64, 0.166], [-64, 0.166]], 0.034, GUN, { nu: 7, nt: 2, bevel: 0.10 });
   m.begin('upperarm_l').skin(UPARM, 0.1, 0.245, DARK, { segs: 14, rows: 5 });
-  for (const [u0, u1, c] of [[-70, 70, NAVY], [76, 166, BONE_D], [172, 284, GUN]]) m.begin('upperarm_l').wrap(UPARM, [[u0, 0.128], [u1, 0.128], [u1, 0.226], [u0, 0.226]], 0.01, c, { nu: 6, nt: 3, bevel: 0.08 });
+  for (const [u0, u1, c] of [[-70, 70, NAVY], [76, 166, NAVY_D], [172, 284, GUN]]) m.begin('upperarm_l').wrap(UPARM, [[u0, 0.128], [u1, 0.128], [u1, 0.226], [u0, 0.226]], 0.01, c, { nu: 6, nt: 3, bevel: 0.08 });
   m.begin('lowerarm_l').sphere([0.466, 1.441, -0.069], 0.045, GUN, 14, 8);
   m.begin('lowerarm_l').skin(FOREARM, 0.02, 0.262, DARK, { segs: 16, rows: 7 });
-  m.begin('lowerarm_l').wrap(FOREARM, [[-64, 0.05], [64, 0.05], [58, 0.205], [-58, 0.205]], 0.014, NAVY, { nu: 7, nt: 6, bevel: 0.06 });
-  m.begin('lowerarm_l').wrap(FOREARM, [[72, 0.055], [156, 0.06], [152, 0.205], [66, 0.205]], 0.012, BONE, { nu: 5, nt: 5, bevel: 0.07 });
+  // gauntlet: gold front panel, red outer shell, dark inner joint, gold-cuffed wrist (no fins)
+  m.begin('lowerarm_l').wrap(FOREARM, [[-64, 0.05], [64, 0.05], [58, 0.205], [-58, 0.205]], 0.015, BONE, { nu: 7, nt: 6, bevel: 0.06 });
+  m.begin('lowerarm_l').wrap(FOREARM, [[72, 0.055], [156, 0.06], [152, 0.205], [66, 0.205]], 0.013, NAVY, { nu: 5, nt: 5, bevel: 0.07 });
   m.begin('lowerarm_l').wrap(FOREARM, [[164, 0.065], [288, 0.055], [294, 0.205], [160, 0.205]], 0.012, NAVY_D, { nu: 7, nt: 5, bevel: 0.06 });
   for (let i = 0; i < 4; i += 1) m.begin('lowerarm_l').wrap(FOREARM, [[i * 90 + 3, 0.212], [i * 90 + 87, 0.212], [i * 90 + 87, 0.257], [i * 90 + 3, 0.257]], 0.014, i % 2 ? BONE : NAVY, { nu: 5, nt: 2, bevel: 0.08 });
-  for (let i = 0; i < 3; i += 1) m.begin('lowerarm_l').plate([0.55 + i * 0.05, 1.455 + i * 0.004, -0.11], norm([-0.75, 0, -1]), Y, [[0, -0.018], [0.12 - i * 0.02, -0.01], [0.15 - i * 0.02, 0.006], [0.1 - i * 0.02, 0.018], [0, 0.018]], 0.008, 0.003, i === 1 ? BONE : NAVY, GLOW);
 
   // hand: glove, back plate, palm repulsor
   m.begin('hand_l').sphere([0.741, 1.441, -0.066], [0.03, 0.03, 0.036], GUN, 12, 7);
@@ -318,12 +400,14 @@ function buildMk2() {
   const m = new Model(LEVEL.detail, LEVEL.simple);
   const c = POD;
   m.begin('clavicle_l').box([c[0], 1.525, c[2] - 0.01], [0.018, 0.035, 0.026], 0.006, GUN);
-  m.begin('clavicle_l').lathe([c[0] - 0.03, 1.538, c[2] - 0.01], X, [[0, 0.02, STEEL], [0.06, 0.02, STEEL], [0.063, 0.012, BONE], [0.063, 0, BONE]], 12);
-  // a fanned quiver of five quill darts on each shoulder blade
-  for (let i = 0; i < 5; i += 1) {
-    const a = (i - 1) * 0.3, d = norm([Math.sin(a) * 0.35, 0.12, 1]), p = add(c, [Math.sin(a) * 0.055, Math.cos(a) * 0.032 - 0.03, -0.05]);
-    m.begin('clavicle_l').lathe(p, d, [[-0.05, 0.004, BONE], [-0.03, 0.014, NAVY], [0.09, 0.0145, NAVY_D], [0.1, 0.011, STEEL], [0.104, 0.008, GLOW], [0.14, 0, GLOW_HOT]], 10);
-    m.begin('clavicle_l').plate(add(p, [0, 0.012, -0.03]), mul(d, -1), Y, [[0, 0], [0.07, 0.012], [0.09, 0.034], [0.02, 0.02]], 0.005, 0.0015, BONE, BONE);
+  m.begin('clavicle_l').lathe([c[0] - 0.03, 1.538, c[2] - 0.01], X, [[0, 0.02, STEEL], [0.06, 0.02, STEEL], [0.063, 0.012, BONE_D], [0.063, 0, BONE_D]], 12);
+  // sleek twin shoulder thruster nacelles (red shell, gold collar, glowing exhaust) - no quills
+  {
+    const d = norm([0.16, 0.14, -1]), p = add(c, [0, 0.022, -0.02]);
+    m.begin('clavicle_l').lathe(p, d, [
+      [-0.052, 0.016, DARK], [-0.038, 0.032, STEEL], [-0.022, 0.042, NAVY], [0.028, 0.044, NAVY], [0.060, 0.040, NAVY_D],
+      [0.078, 0.034, BONE], [0.090, 0.026, GUN], [0.096, 0.016, GLOW], [0.102, 0, GLOW_HOT],
+    ], 14);
   }
   m.mirror(0);
   return m;
@@ -331,12 +415,12 @@ function buildMk2() {
 
 function buildOmega() {
   const m = new Model(LEVEL.detail, LEVEL.simple);
-  // Pass 2: back feathers and forked tail removed; keep the open chest lantern slats around the kite.
-  const z = TORSO.point(0, 1.36)[2] + 0.03;
-  for (const [x, y, dx, dy] of [[0.062, 1.44, 0.5, -1], [-0.062, 1.44, -0.5, -1], [0.052, 1.3, -0.36, -1], [-0.052, 1.3, 0.36, -1]]) {
-    const u = norm([dx, dy, 0]);
-    m.begin(S3).plate([x, y, z], u, norm(cross(Z, u)), [[-0.045, -0.008], [0.045, -0.008], [0.06, 0.004], [0.03, 0.012], [-0.045, 0.012]], 0.012, 0.003, GLOW, BONE);
-  }
+  // Chest aperture: a raised red/gold bezel ring around the round reactor (no kite, no feathers).
+  const z = TORSO.point(0, 1.372)[2];
+  m.begin(S3).lathe([0, 1.372, z - 0.002], Z, [
+    [0.000, 0.088, DARK], [0.012, 0.088, GUN], [0.022, 0.085, BONE_D], [0.028, 0.080, BONE_D], [0.030, 0.076, GUN],
+    [0.020, 0.073, NAVY_D], [0.006, 0.070, DARK],
+  ], 22);
   return m;
 }
 
