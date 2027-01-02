@@ -51,7 +51,7 @@ function write(name, buf, drive = 1.4) {
   let energy = 0;
   for (let i = 0; i < n; i += 1) { const v = buf[i] * gain; energy += v * v; wav.writeInt16LE(Math.round(v * 32767), 44 + i * 2); }
   fs.writeFileSync(path.join(OUT, `petrel_${name}.wav`), wav);
-  console.log(`petrel_${name}.wav ${(n / SR).toFixed(2)} s, rms ${(10 * Math.log10(energy / n)).toFixed(1)} dB`);
+  console.log(`petrel_${name}.wav ${(n / SR).toFixed(2)} s, peak ${(20 * Math.log10(peak * gain)).toFixed(2)} dB, rms ${(10 * Math.log10(energy / n)).toFixed(1)} dB`);
 }
 
 // Palm pulse: a click, a falling zap with body, a short air tail.
@@ -133,4 +133,24 @@ write('ringing', make(2.8,
   osc((t) => 3150 + 55 * Math.sin(TAU * 0.35 * t), (t) => 0.42 * Math.exp(-t * 1.35) * clamp(t / 0.03) * (0.72 + 0.28 * Math.sin(TAU * 0.8 * t))),
   osc((t) => 4680 + 80 * Math.sin(TAU * 0.27 * t + 1.0), (t) => 0.20 * Math.exp(-t * 1.7) * clamp(t / 0.04) * (0.7 + 0.3 * Math.sin(TAU * 0.6 * t + 0.4))),
   hiss(161, 'band', () => 3900, 3.2, (t) => 0.24 * Math.exp(-t * 2.2) * clamp(t / 0.05))), 0.7);
-console.log('hit + ringing written');
+// Arc Refocuser: the back blades fan out on a servo whir with three locking clunks; retracting is the same snap reversed
+// and shorter; the overcharged pulse is tighter, brighter and heavier than the palm pulse but under 0.2 s so 7/s is not harsh.
+write('refocuser_deploy', make(0.35,
+  osc(rise(150, 780, 0.26, 1.5), (t) => 0.5 * clamp(t / 0.015) * (t < 0.28 ? 1 : Math.exp(-(t - 0.28) * 45)), 0.65),
+  osc(rise(300, 1560, 0.26, 1.5), (t) => 0.28 * clamp(t / 0.02) * (t < 0.28 ? 1 : Math.exp(-(t - 0.28) * 50)), 0.35),
+  hiss(171, 'band', () => 3200, 4.5, (t) => 0.55 * (hit(0.0008, 110, 0.05)(t) + hit(0.0008, 95, 0.15)(t) + hit(0.0008, 80, 0.27)(t))),
+  osc(fall(230, 78, 30), (t) => 0.85 * (hit(0.001, 36, 0.05)(t) + 0.9 * hit(0.001, 34, 0.15)(t) + 1.0 * hit(0.001, 30, 0.27)(t))),
+  hiss(172, 'high', () => 6200, 0.9, mul(0.25, hit(0.0006, 90)))), 1.15);
+write('refocuser_retract', make(0.2,
+  osc(fall(760, 170, 17), (t) => 0.55 * hit(0.008, 20)(t), 0.65),
+  osc(fall(1520, 320, 17), (t) => 0.25 * hit(0.008, 26)(t), 0.35),
+  hiss(181, 'band', fall(3400, 1600, 9), 4.5, (t) => 0.8 * (hit(0.0008, 140, 0.015)(t) + hit(0.0008, 100, 0.12)(t))),
+  osc(fall(250, 90, 34), (t) => 0.9 * (0.7 * hit(0.001, 42, 0.015)(t) + hit(0.001, 32, 0.12)(t))),
+  hiss(182, 'high', () => 6400, 0.9, mul(0.22, hit(0.0006, 120)))), 1.75);
+write('refocuser_pulse', make(0.2,
+  hiss(191, 'high', () => 7600, 0.9, mul(0.42, hit(0.0005, 300))),
+  osc(fall(3200, 260, 40), mul(0.7, hit(0.0008, 26)), 0.32),
+  osc(fall(1600, 140, 30), mul(0.55, hit(0.0008, 21)), 0.12),
+  osc(fall(210, 42, 24), mul(1.1, hit(0.002, 20))),
+  hiss(192, 'band', fall(5200, 850, 22), 1.5, mul(0.5, hit(0.002, 21)))), 1.7);
+console.log('hit + ringing + refocuser written');

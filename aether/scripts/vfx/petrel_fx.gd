@@ -4,9 +4,11 @@ extends Node3D
 ## Petrel's light: pulses, muzzle rings, the nova and the Unibeam. Every mesh is made once and used again, so nothing is
 ## built in the middle of a fight. Shows only, decides nothing.
 
-const BOLTS: int = 10
-const RINGS: int = 10
-const BALLS: int = 10
+# Refocuser mode: 7 triggers/s x 3 rays (pulse + 2 blade rays) with bolt life <= 95/620 = 0.153 s leaves at most
+# 2 overlapping triggers = 6 live bolts, 6 live balls, 6 live rings; 16 keeps that plus bursts, pops and nova.
+const BOLTS: int = 16
+const RINGS: int = 16
+const BALLS: int = 16
 const WAVES: int = 4
 const BOLT_SPEED: float = 620.0
 const BLUE: Color = Color(0.32, 0.72, 1.0)
@@ -14,7 +16,7 @@ const WHITE: Color = Color(0.94, 0.98, 1.0)
 const AMBER: Color = Color(1.0, 0.66, 0.3)
 const BEAM_TURNS: int = 3
 ## His sounds (audio.petrel_*), for the warm-up.
-const CUES: Array[String] = ["pulse", "dry", "hatch", "pop", "nova_charge", "nova_boom", "ram_arm", "ram_go", "ram_boom", "unibeam_charge", "unibeam_fire", "unibeam_end", "hit", "ringing"]
+const CUES: Array[String] = ["pulse", "dry", "hatch", "pop", "nova_charge", "nova_boom", "ram_arm", "ram_go", "ram_boom", "unibeam_charge", "unibeam_fire", "unibeam_end", "hit", "ringing", "refocuser_deploy", "refocuser_retract", "refocuser_pulse"]
 
 
 ## One mesh of a pool on its way from one place and size to another.
@@ -194,6 +196,35 @@ func pulse_shot(from: Vector3, to: Vector3, struck: bool) -> void:
 		flash(to, 4.6, 0.12)
 
 
+## One of the Refocuser's back-blade rays: a thinner, brighter fan ray off the same bolt pool, with a tight impact flash.
+func blade_ray(from: Vector3, to: Vector3, struck: bool) -> void:
+	var way: Vector3 = to - from
+	var far: float = way.length()
+	if far < 0.3:
+		return
+	way /= far
+	var turn: Basis = along(way)
+	var long: float = clampf(far * 0.3, 1.0, 5.5)
+	var bright: Color = Color(0.74, 0.95, 1.0)
+	_play("bolt", from + way * minf(long * 0.5, far * 0.5), to - way * long * 0.4, turn, Vector3(0.16, long, 0.16), Vector3(0.085, long, 0.085), maxf(0.045, far / BOLT_SPEED), bright)
+	if struck:
+		_play("ball", to, to, turn, Vector3.ONE * 0.85, Vector3.ONE * 0.22, 0.1, Color(0.82, 0.97, 1.0))
+		_play("ring", to, to - way * 0.22, turn, Vector3.ONE * 0.16, Vector3.ONE * 1.35, 0.16, bright)
+		# The palm ray of the same shot owns the one lamp; a blade only lights it when it is free.
+		if _flash_left <= 0.0:
+			flash(to, 2.8, 0.09, bright)
+
+
+## The shimmer ring when the Refocuser deploys or retracts.
+func refocuser_burst(at: Vector3) -> void:
+	var bright: Color = Color(0.62, 0.92, 1.0)
+	_play("ball", at, at, Basis.IDENTITY, Vector3.ONE * 0.5, Vector3.ONE * 1.4, 0.14, WHITE, 0.8)
+	_play("ring", at, at, Basis.IDENTITY, Vector3.ONE * 0.3, Vector3.ONE * 2.6, 0.26, bright, 0.85)
+	_play("ring", at, at, Basis.from_euler(Vector3(1.3, 0.4, 0.2)), Vector3.ONE * 0.45, Vector3.ONE * 2.0, 0.22, BLUE, 0.65)
+	_play("shell", at, at, Basis.IDENTITY, Vector3.ONE * 0.5, Vector3.ONE * 2.0, 0.24, bright, 0.45)
+	flash(at, 3.8, 0.14, bright)
+
+
 ## The pop of a missile leaving its tube.
 func pop(at: Vector3, way: Vector3) -> void:
 	var turn: Basis = along(way)
@@ -365,6 +396,8 @@ func beam_off() -> void:
 ## Draws every mesh and material once, for the warm-up.
 func show_all(at: Vector3) -> void:
 	pulse_shot(at, at + Vector3(0.0, 0.0, -6.0), true)
+	blade_ray(at + Vector3(0.3, 0.1, 0.0), at + Vector3(0.3, 0.1, -6.0), true)
+	refocuser_burst(at + Vector3(0.0, 0.2, 0.0))
 	nova_burst(at, 4.0, at.y - 1.0)
 	ram_burst(at, Vector3.UP, 3.0)
 	aperture(at, Vector3.FORWARD, 1.0, at.y - 1.0)
