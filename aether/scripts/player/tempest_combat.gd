@@ -25,6 +25,7 @@ var _swing_hit_beat: int = 0
 var _throw_cd: float = 0.0
 var _rmb_held: float = 0.0
 var _rmb_threw: bool = false
+var _recall_hold_sent: bool = false
 var _storm_windup: float = -1.0
 var _vortex: float = 0.0
 var _leap: float = -1.0
@@ -144,11 +145,12 @@ func _wants_dive() -> bool:
 	return _hero.global_position.y - _hero.ground_point(_hero.global_position).y > 3.5
 
 
-## RMB. In hand: it flies at once. Away: it comes home, and keeps accelerating for as long as the button is held.
+## RMB. In hand: throws along aim. Away/embedded: wrenches free and recalls; hold RMB speeds wrenching and hauls.
 func _read_throw(delta: float) -> void:
 	if _attack2_just_pressed():
 		_rmb_held = 0.0
 		_rmb_threw = has_hammer()
+		_recall_hold_sent = false
 		if not has_hammer():
 			recall_hammer(false)
 		elif _throw_cd <= 0.0 and _fire_cd <= 0.18:
@@ -156,11 +158,19 @@ func _read_throw(delta: float) -> void:
 		return
 	if not _attack2_pressed():
 		_rmb_held = 0.0
+		if _recall_hold_sent:
+			_recall_hold_sent = false
+			if not has_hammer():
+				_rpc_recall_hold.rpc(false)
 		return
 	_rmb_held += delta
 	var grace: float = _grit("recall_throw_grace_s", 0.45) if _rmb_threw else _grit("recall_hold_s", 0.18)
-	if not has_hammer() and _rmb_held >= grace and not _hammer.is_hauled():
-		recall_hammer(true)
+	if not has_hammer() and _rmb_held >= grace:
+		if not _recall_hold_sent:
+			_recall_hold_sent = true
+			_rpc_recall_hold.rpc(true)
+		if not _hammer.is_hauled() or _hammer.get_leg() == StormHammer.Leg.EMBEDDED:
+			recall_hammer(true)
 
 
 # --- Stormcall -----------------------------------------------------------------------------------
@@ -528,31 +538,37 @@ func throw_hammer() -> void:
 	_fire_cd = 0.3
 	add_heat(5.0)
 	_hero.face_aim(0.6)
+	# Tempest cannot stay airborne without his axe.
+	if _hero.is_flying():
+		_hero.set_state(GameTypes.MovementState.GROUNDED)
 	var from: Vector3 = _hero.global_position + Vector3.UP * 1.4
 	var target: Node3D = throw_target()
 	var goal: Vector3 = Fx.center(target) if target != null else _hero.get_aim_point(90.0)
 	var course: Vector3 = (goal - from).normalized() if goal.distance_to(from) > 2.0 else _hero.get_aim_direction()
-	var pins: bool = _hero.get_origin_tier() >= GameTypes.OriginTier.MK2_AERIAL
 	var hops: int = int(_grit("throw_ricochets", 3.0)) + (int(_num("ricochet_bounces", 4.0)) if _augments.has(GameTypes.AugmentType.RICOCHET_STORM_HAMMER) else 0)
-	_hero.get_camera_rig().kick(course, 0.35)
-	_rpc_throw.rpc(from + course, course, pins, hops, target.get_path() if target != null else NodePath())
+	_hero.get_camera_rig().kick(course, 0.42)
+	_hero.get_camera_rig().add_shake(0.18)
+	_rpc_throw.rpc(from + course, course, _hero.velocity, hops)
 
 
-## The hammer picks its own quarry: whoever is closest to the crosshair, nearer foes first, never through a hill.
+## Straight crosshair aim with a tight soft assist cone (~11.5 deg, cos >= 0.98); no sideways mid-air curving.
 func throw_target() -> Node3D:
 	var from: Vector3 = _hero.global_position + Vector3.UP * 1.4
 	var aim: Vector3 = _hero.get_aim_direction()
 	var reach: float = _grit("throw_target_range_m", 62.0)
+	var cone_cos: float = _grit("throw_target_cone_cos", 0.98)
 	var best: Node3D = null
 	var best_score: float = -INF
 	for group: StringName in _foes():
 		for foe: Node3D in Fx.near(get_tree(), group, from, reach):
 			var to: Vector3 = Fx.center(foe) - from
-			var facing: float = aim.dot(to.normalized())
-			# Someone in his face counts even when the crosshair is off them.
-			if facing < (0.35 if to.length() < 12.0 else _grit("throw_target_cone_cos", 0.8)):
+			var dist: float = to.length()
+			if dist < 1.2:
 				continue
-			var score: float = facing - 0.45 * to.length() / reach
+			var facing: float = aim.dot(to / dist)
+			if facing < cone_cos:
+				continue
+			var score: float = facing - 0.15 * dist / reach
 			if score > best_score and _in_sight(from, Fx.center(foe)):
 				best = foe
 				best_score = score
@@ -564,25 +580,45 @@ func _in_sight(from: Vector3, to: Vector3) -> bool:
 
 
 @rpc("any_peer", "call_local", "reliable")
-func _rpc_throw(from: Vector3, course: Vector3, pins: bool, hops: int, quarry: NodePath) -> void:
+func _rpc_throw(from: Vector3, course: Vector3, inherit_vel: Vector3, hops: int) -> void:
 	if is_instance_valid(_hammer):
 		_hammer.queue_free()
 	_hammer = StormHammer.new()
-	_hammer.setup(_hero, course, pins, hops, get_node_or_null(quarry) as Node3D if not quarry.is_empty() else null)
+	_hammer.setup(_hero, course, inherit_vel, hops)
 	_hero.get_parent().add_child(_hammer)
 	_hammer.global_position = from
 	_hammer.reset_physics_interpolation()
 	_rig().set_hammer_in_hand(false)
-	_hero.get_animator().play_once("hammer_throw", 0.45)
-	StormAudio.throw_hammer(from)
+	_hero.get_animator().play_once("tempest_throw_windup_release", 0.46)
+	var launch_sr: float = clampf(inherit_vel.dot(course.normalized()) / 40.0, 0.0, 1.0)
+	StormAudio.throw_hammer(from, launch_sr)
 
 
-## Calls it home. `hauled` is the held button: faster and faster, straight through whoever stands in between.
+## Reliable co-op embed broadcast so every peer sees the exact embed point, jam depth, and boss bone attachment.
+func notify_hammer_embedded(pos: Vector3, dir: Vector3, normal: Vector3, jam: float, boss_path: NodePath, bone_idx: int) -> void:
+	_rpc_embed.rpc(pos, dir, normal, jam, boss_path, bone_idx)
+
+
+@rpc("any_peer", "call_local", "reliable")
+func _rpc_embed(pos: Vector3, dir: Vector3, normal: Vector3, jam: float, boss_path: NodePath, bone_idx: int) -> void:
+	var boss: Node3D = get_node_or_null(boss_path) as Node3D if not boss_path.is_empty() else null
+	if not is_instance_valid(_hammer):
+		_hammer = StormHammer.new()
+		_hammer.setup(_hero, dir, Vector3.ZERO, 0)
+		_hero.get_parent().add_child(_hammer)
+		_rig().set_hammer_in_hand(false)
+	if not _hero.is_local() or not _hammer.is_embedded():
+		_hammer.apply_remote_embed(pos, dir, normal, jam, boss, bone_idx)
+
+
+## Calls it home. Embedded axes wrench free first; `hauled` speeds extraction and cuts through enemies on return.
 func recall_hammer(hauled: bool) -> void:
-	if not is_instance_valid(_hammer) or (_hammer.get_leg() == StormHammer.Leg.BACK and not hauled):
+	if not is_instance_valid(_hammer):
 		return
-	if hauled:
-		_hero.broadcast_anim("rope_pull", 0.4, true)
+	if _hammer.get_leg() == StormHammer.Leg.BACK and not hauled:
+		return
+	if _hammer.get_leg() == StormHammer.Leg.WRENCHING and not hauled:
+		return
 	_rpc_recall.rpc(hauled)
 
 
@@ -592,18 +628,42 @@ func _rpc_recall(hauled: bool) -> void:
 		_hammer.call_back(hauled)
 
 
+@rpc("any_peer", "call_local", "reliable")
+func _rpc_recall_hold(holding: bool) -> void:
+	if is_instance_valid(_hammer):
+		_hammer.set_holding_recall(holding)
+
+
+func finish_hammer_catch(hammer: StormHammer) -> void:
+	if hammer != _hammer:
+		return
+	_rpc_catch.rpc(hammer.is_hauled(), hammer.has_drawn_blood())
+
+
+@rpc("any_peer", "call_local", "reliable")
+func _rpc_catch(hauled: bool, bloodied: bool) -> void:
+	if is_instance_valid(_hammer):
+		_hammer.queue_free()
+	_hammer = null
+	_recall_hold_sent = false
+	_rig().set_hammer_in_hand(true)
+	StormAudio.catch_hammer(_hero.global_position, hauled or bloodied)
+	_hero.get_animator().play_once("tempest_recall_catch", 0.38)
+	if not _hero.is_local():
+		return
+	_hero.get_camera_rig().kick(-_hero.get_aim_direction(), 0.38 if hauled else 0.22)
+	_hero.get_camera_rig().add_shake(0.24 if hauled else 0.14)
+	if hauled and bloodied:
+		thunderclap(_grit("clap_radius_m", _num("clap_radius_m", 10.0)) * 0.6, _grit("clap_damage", _num("clap_damage", 70.0)))
+
+
 func catch_hammer(hammer: StormHammer) -> void:
 	if hammer != _hammer:
 		return
 	_hammer = null
 	_rig().set_hammer_in_hand(true)
-	StormAudio.catch_hammer(_hero.global_position)
-	if not _hero.is_local():
-		return
-	_hero.broadcast_anim("catch_ally", 0.25, true)
-	_hero.get_camera_rig().kick(-_hero.get_aim_direction(), 0.3 if hammer.is_hauled() else 0.15)
-	if hammer.is_hauled() and hammer.has_drawn_blood():
-		thunderclap(_grit("clap_radius_m", _num("clap_radius_m", 10.0)) * 0.6, _grit("clap_damage", _num("clap_damage", 70.0)))
+	StormAudio.catch_hammer(_hero.global_position, hammer.is_hauled())
+	_hero.get_animator().play_once("tempest_recall_catch", 0.38)
 
 
 # --- Slam and vortex -----------------------------------------------------------------------------
@@ -895,10 +955,13 @@ func _on_damage_dealt(peer: int, amount: float, tag: String) -> void:
 		_extend(gain)
 
 
-## A late joiner sees the helmet too.
+## A late joiner sees the helmet and any embedded axe too.
 func sync_peer(peer: int) -> void:
 	if _odin_on:
 		_rpc_odinforce.rpc_id(peer, true, _odin_left, _odin_age)
+	if is_instance_valid(_hammer) and _hammer.is_embedded():
+		var emb: Dictionary = _hammer.get_embed_sync()
+		_rpc_embed.rpc_id(peer, emb["pos"] as Vector3, emb["dir"] as Vector3, emb["normal"] as Vector3, float(emb["jam"]), emb["boss"] as NodePath, int(emb["bone"]))
 
 
 ## Ten seconds of fury do not survive a save.

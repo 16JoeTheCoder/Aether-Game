@@ -13,7 +13,7 @@ extends Node3D
 ## Shots (default all, run in this order):
 ##   gear_idle_front, gear_idle_back, face_close, run_back,
 ##   flight_hover, flight_strafe, flight_bank, flight_climb_dive, flight_cruise, flight_boost, flight_brake,
-##   lmb_1, lmb_2, lmb_3, rmb_out, rmb_hit, rmb_return, rmb_recall,
+##   lmb_1, lmb_2, lmb_3, rmb_out, rmb_hit, rmb_embed, rmb_tug, rmb_recall,
 ##   q_windup, q_chain, e_leap, e_crater, x_windup, x_slam, x_active, odin_close, x_expire, lobby_stand
 ##
 ## Single-frame shots save <shot>.png; sequence shots save <shot>_00.png ..; every shot gets <shot>_strip.png.
@@ -21,7 +21,7 @@ extends Node3D
 const ALL_SHOTS: Array[String] = [
 	"gear_idle_front", "gear_idle_back", "face_close", "run_back",
 	"flight_hover", "flight_strafe", "flight_bank", "flight_climb_dive", "flight_cruise", "flight_boost", "flight_brake",
-	"lmb_1", "lmb_2", "lmb_3", "rmb_out", "rmb_hit", "rmb_return", "rmb_recall",
+	"lmb_1", "lmb_2", "lmb_3", "rmb_out", "rmb_hit", "rmb_embed", "rmb_tug", "rmb_recall",
 	"q_windup", "q_chain", "e_leap", "e_crater", "x_windup", "x_slam", "x_active", "odin_close", "x_expire",
 	"lobby_stand",
 ]
@@ -385,8 +385,10 @@ func _run_shots() -> void:
 				await _shot_rmb("rmb_out")
 			"rmb_hit":
 				await _shot_rmb("rmb_hit")
-			"rmb_return":
-				await _shot_rmb("rmb_return")
+			"rmb_embed":
+				await _shot_rmb("rmb_embed")
+			"rmb_tug":
+				await _shot_rmb("rmb_tug")
 			"rmb_recall":
 				await _shot_rmb("rmb_recall")
 
@@ -408,6 +410,10 @@ func _apply_cam(mode: String) -> void:
 			fov = 34.0
 		elif mode == "close":
 			fov = 50.0
+		elif mode == "rmb_tug" or mode == "rmb_recall":
+			fov = 46.0
+		elif mode == "rmb_out" or mode == "rmb_hit":
+			fov = 48.0
 		_free_cam.fov = fov
 		_free_cam.make_current()
 		_update_free_cam()
@@ -494,6 +500,44 @@ func _update_free_cam() -> void:
 			# Side-3/4 tracking camera for climb/dive silhouettes.
 			pos = p + r * 4.05 - f * 0.95 + up * 1.45
 			tgt = p + f * 0.10 + up * 1.04
+		"rmb_out":
+			# Close 3/4 chase on the accelerating axe: release + hero in frame 0, then the widening wake and far pylon.
+			var h_out: StormHammer = _find_hammer()
+			if h_out != null and is_instance_valid(h_out):
+				var hp_out: Vector3 = h_out.global_position
+				pos = hp_out - f * 7.2 + r * 2.4 + up * 0.8
+				tgt = hp_out + f * 0.9 + up * 0.1
+			else:
+				pos = p - f * 7.2 + r * 2.4 + up * 0.8
+				tgt = p + f * 0.9 + up * 0.1
+		"rmb_hit":
+			# 3/4 chase one step wider than rmb_out so the foe line, the pierce bursts and the far embed all read.
+			var h_hit: StormHammer = _find_hammer()
+			if h_hit != null and is_instance_valid(h_hit):
+				var hp_hit: Vector3 = h_hit.global_position
+				pos = hp_hit - f * 7.8 + r * 2.8 + up * 1.1
+				tgt = hp_hit + f * 0.6 + up * 0.25
+			else:
+				pos = p - f * 7.8 + r * 2.8 + up * 1.1
+				tgt = p + f * 0.6 + up * 0.25
+		"rmb_embed":
+			# Close 3/4 front-side inspection of the embedded axe + crackle, wherever it bit in.
+			var h_embed: StormHammer = _find_hammer()
+			var at_embed: Vector3 = h_embed.global_position if h_embed != null else p + f * 13.0 + Vector3.DOWN * 0.8
+			pos = at_embed + r * 2.2 - f * 2.2 + up * 1.15
+			tgt = at_embed + up * 0.32
+		"rmb_tug":
+			# Wide side-front framing that keeps Tempest, the embedded axe and the tension bolt in one picture.
+			var h_tug: StormHammer = _find_hammer()
+			var at_tug: Vector3 = h_tug.global_position if h_tug != null else p + f * 13.5 + Vector3.DOWN * 0.8
+			var mid_tug: Vector3 = (p + at_tug) * 0.5
+			pos = mid_tug + r * 11.5 - f * 2.2 + up * 3.0
+			tgt = mid_tug + up * 0.45
+		"rmb_recall":
+			# Fixed wide side-front framing of the whole throw/return lane so the haul home crosses the frame.
+			var mid_recall: Vector3 = p + f * 6.8
+			pos = mid_recall + r * 12.5 - f * 2.0 + up * 3.2
+			tgt = mid_recall + up * 0.35
 		_:
 			return
 	_free_cam.global_position = pos
@@ -742,6 +786,14 @@ func _pack_hp() -> float:
 	return total
 
 
+func _pack_hit_count() -> int:
+	var n: int = 0
+	for foe: EnemyBase in _pack:
+		if is_instance_valid(foe) and not foe.is_queued_for_deletion() and not foe.is_dead() and foe.get_hp() < PACK_INFLATED_HP - 0.5:
+			n += 1
+	return n
+
+
 func _clear_pack_now() -> void:
 	if _pack.is_empty() and (_director == null or get_tree().get_nodes_in_group("enemies").is_empty()):
 		_pack_inflated = false
@@ -911,6 +963,117 @@ func _rmb_press_and_wait() -> float:
 			return _now() - t0
 		await _wait(0.08)
 	return -1.0
+
+
+# --- Stage 4 RMB helpers -------------------------------------------------------------------------
+
+func _wait_throw_ready() -> void:
+	if _now() - _last_rmb_throw < 0.95:
+		await _wait_until(func() -> bool: return _now() - _last_rmb_throw >= 0.95, 1.1)
+
+
+## Taps RMB for a clean throw (short enough to never trip the recall hold) and returns the time the axe appeared.
+func _throw_hammer_tap() -> float:
+	await _wait_throw_ready()
+	var before: StormHammer = _find_hammer()
+	for _attempt: int in 3:
+		Input.action_press("fire_missiles")
+		_auto_release("fire_missiles", 0.05)
+		_last_attack = _now()
+		_last_rmb_throw = _now()
+		var ok: bool = await _wait_until(func() -> bool:
+			var h: StormHammer = _find_hammer()
+			return h != null and h != before
+		, 0.28, true)
+		if ok:
+			return _now()
+		Input.action_release("fire_missiles")
+		await _wait(0.12)
+	return -1.0
+
+
+## Sets the look pitch directly through the rig's public nudge (negative looks down), independent of prior shots.
+func _set_aim_pitch(pitch: float) -> void:
+	if _hero == null or not is_instance_valid(_hero):
+		return
+	var rig: HeroCamera = _hero.get_camera_rig()
+	if rig == null:
+		return
+	var cur_v: Variant = rig.get("_pitch")
+	var cur: float = float(cur_v) if (cur_v is float or cur_v is int) else -0.12
+	rig.nudge_look(0.0, pitch - cur)
+
+
+## Bisects the look pitch (with the real game camera live) until the aim ray meets the arena floor `target_m`
+## ahead of Tempest — exactly the point throw_hammer() aims at when no enemy is targeted.
+func _aim_floor_distance(target_m: float) -> void:
+	var lo: float = -0.55
+	var hi: float = 0.08
+	for _i: int in 10:
+		var mid: float = (lo + hi) * 0.5
+		_set_aim_pitch(mid)
+		await get_tree().process_frame
+		await get_tree().process_frame
+		var pt: Vector3 = _hero.get_aim_point(120.0)
+		var d: float = Vector2(pt.x - _hero.global_position.x, pt.z - _hero.global_position.z).length()
+		var on_floor: bool = pt.y <= _hero.global_position.y + 0.35
+		if on_floor and d < target_m:
+			lo = mid
+		else:
+			hi = mid
+	_set_aim_pitch((lo + hi) * 0.5)
+	await get_tree().process_frame
+	await get_tree().process_frame
+
+
+## Lines the pack straight down the throw lane (-Z) so the accelerating axe pierces every light foe in turn.
+func _place_pack_line() -> void:
+	for i: int in _pack.size():
+		var foe: EnemyBase = _pack[i]
+		if not is_instance_valid(foe) or foe.is_queued_for_deletion():
+			continue
+		var at: Vector3 = Vector3(HOME.x, 0.05, HOME.z - 4.0 - 1.5 * float(i))
+		foe.global_position = at
+		foe.velocity = Vector3.ZERO
+		foe.reset_physics_interpolation()
+		var vis: Node3D = foe.get("_visual") as Node3D
+		if vis != null:
+			vis.rotation.y = atan2(HOME.x - at.x, HOME.z - at.z)
+
+
+func _nearest_frame(times: Array[float], target: float, from_idx: int = 0, to_idx: int = -1) -> int:
+	if times.is_empty():
+		return -1
+	var lo: int = clampi(from_idx, 0, times.size() - 1)
+	var hi: int = times.size() - 1 if to_idx < 0 else clampi(to_idx, lo, times.size() - 1)
+	var best: int = lo
+	var best_d: float = INF
+	for i: int in range(lo, hi + 1):
+		var d: float = absf(times[i] - target)
+		if d < best_d:
+			best_d = d
+			best = i
+	return best
+
+
+## Keeps chosen frame indices unique and chronological, padding to `want` from an evenly spread fallback.
+func _finalize_indices(picked: Array[int], count: int, want: int) -> Array[int]:
+	var out: Array[int] = []
+	for idx: int in picked:
+		if idx >= 0 and idx < count and not out.has(idx):
+			out.append(idx)
+	if out.size() < want and count > 0:
+		for k: int in want:
+			var sp: int = clampi(int(round(float(k) * float(count - 1) / float(maxi(1, want - 1)))), 0, count - 1)
+			if not out.has(sp) and out.size() < want:
+				out.append(sp)
+		for k2: int in range(count - 1, -1, -1):
+			if out.size() >= want:
+				break
+			if not out.has(k2):
+				out.append(k2)
+	out.sort()
+	return out
 
 
 # --- Shots ---------------------------------------------------------------------------------------
@@ -1375,73 +1538,373 @@ func _run_lmb_group() -> void:
 
 
 func _shot_rmb(shot: String) -> void:
-	await _reset_hero()
-	await _ensure_pack(true)
-	await _set_cam(_cam_arg)
-	_hero.face_aim(0.5)
-	await _wait(0.06)
 	match shot:
 		"rmb_out":
-			var react_t: float = await _rmb_press_and_wait()
-			var t_press: float = _now() - maxf(0.0, react_t)
-			var images: Array[Image] = []
-			var times: Array[float] = []
-			for i: int in 4:
-				var img: Image = await _grab()
-				if img != null:
-					images.append(img)
-					times.append(_now() - t_press)
-				await _wait(0.035)
-			_save_frames("rmb_out", images, times)
-			await _dismiss_hammer()
-		"rmb_hit":
-			await _burst_until_hit("rmb_hit", "fire_missiles", 2.4, 2, true)
-			await _dismiss_hammer()
-		"rmb_return":
-			var ret_s: float = GritConfig.tempest_num("tempest_throw_auto_return_s", 1.35)
-			var t_throw: float = _now()
-			var react: float = await _rmb_press_and_wait()
-			t_throw = _now() - maxf(0.0, react)
-			var hammer: StormHammer = _find_hammer()
-			if hammer != null:
-				await _wait_until(func() -> bool:
-					var h: StormHammer = _find_hammer()
-					if h == null:
-						return true
-					if h.get_leg() != StormHammer.Leg.BACK:
-						return _now() - t_throw > ret_s + 1.0
-					return h.global_position.distance_to(_hero.global_position + Vector3.UP) < 9.0 or _now() - t_throw > ret_s + 1.2
-				, ret_s + 1.5)
+			# Stage on the real game camera so the aim ray is live, then throw level at the far SwingPylon (~47 m).
+			await _clear_pack_now()
+			await _clear_ground_fx()
+			await _reset_hero()
+			await _set_cam("game")
+			_set_aim_pitch(0.0)
+			_hero.face_aim(0.5)
+			await _wait(0.12)
+			var t_out: float = await _throw_hammer_tap()
+			if t_out < 0.0:
+				print("TEMPEST REEL FAIL rmb_out: throw never started")
+				_failed += 1
 			else:
-				await _wait(0.35)
-			var images2: Array[Image] = []
-			var times2: Array[float] = []
-			for i: int in 4:
-				var img2: Image = await _grab()
-				if img2 != null:
-					images2.append(img2)
-					times2.append(_now() - t_throw)
-				await _wait(0.045)
-			_save_frames("rmb_return", images2, times2)
-			await _dismiss_hammer()
+				if _cam_arg == "game":
+					await _set_cam("rmb_out")
+				else:
+					await _set_cam(_cam_arg)
+				var f_out: Array[Image] = []
+				var t_out_l: Array[float] = []
+				var spd_out: Array[float] = []
+				var leg_out: Array[int] = []
+				var dist_out: Array[float] = []
+				while true:
+					var img: Image = await _grab()
+					var t: float = _now() - t_out
+					var h: StormHammer = _find_hammer()
+					var leg: int = h.get_leg() if h != null else -1
+					var spd: float = h.get_speed() if h != null else -1.0
+					var dist: float = h.global_position.distance_to(_hero.global_position) if h != null else -1.0
+					if img != null:
+						f_out.append(img)
+						t_out_l.append(t)
+						spd_out.append(spd)
+						leg_out.append(leg)
+						dist_out.append(dist)
+					if t >= 1.02:
+						break
+				var picked_out: Array[int] = []
+				for target: float in [0.06, 0.25, 0.55, 0.90]:
+					var idx: int = _nearest_frame(t_out_l, target)
+					if idx >= 0 and not picked_out.has(idx):
+						picked_out.append(idx)
+				picked_out = _finalize_indices(picked_out, f_out.size(), 4)
+				var chosen_out: Array[Image] = []
+				var chosen_t_out: Array[float] = []
+				for i: int in picked_out:
+					chosen_out.append(f_out[i])
+					chosen_t_out.append(t_out_l[i])
+					print("TEMPEST REEL info rmb_out_speed t=%.2f speed=%.1f" % [t_out_l[i], spd_out[i]])
+					print("TEMPEST REEL info rmb_out_frame t=%.2f leg=%d dist=%.1f" % [t_out_l[i], leg_out[i], dist_out[i]])
+				_save_frames("rmb_out", chosen_out, chosen_t_out)
+				await _dismiss_hammer()
+		"rmb_hit":
+			# Pack lined up down -Z: the accelerating axe pierces all six light foes and buries itself in the floor beyond.
+			await _reset_hero()
+			await _ensure_pack(true)
+			await _set_cam("game")
+			_set_aim_pitch(0.0)
+			_hero.face_aim(0.5)
+			_place_pack_line()
+			await get_tree().physics_frame
+			await get_tree().physics_frame
+			await _wait(0.08)
+			var hp_prev: float = _pack_hp()
+			var t_hit: float = await _throw_hammer_tap()
+			if t_hit < 0.0:
+				print("TEMPEST REEL FAIL rmb_hit: throw never started")
+				_failed += 1
+				await _dismiss_hammer()
+			else:
+				if _cam_arg == "game":
+					await _set_cam("rmb_hit")
+				else:
+					await _set_cam(_cam_arg)
+				var f_hit: Array[Image] = []
+				var t_hit_l: Array[float] = []
+				var hp_hit: Array[float] = []
+				var leg_hit: Array[int] = []
+				var pierce_frames: Array[int] = []
+				var embed_idx: int = -1
+				var embed_jam: float = 0.0
+				while true:
+					var img2: Image = await _grab()
+					var t2: float = _now() - t_hit
+					var hp_now: float = _pack_hp()
+					var h2: StormHammer = _find_hammer()
+					var leg2: int = h2.get_leg() if h2 != null else -1
+					var embedded_now: bool = h2 != null and h2.is_embedded()
+					if img2 != null:
+						f_hit.append(img2)
+						t_hit_l.append(t2)
+						hp_hit.append(hp_now)
+						leg_hit.append(leg2)
+						var idx2: int = f_hit.size() - 1
+						if embed_idx < 0 and not embedded_now and hp_now < hp_prev - 0.001:
+							pierce_frames.append(idx2)
+						if embed_idx < 0 and embedded_now:
+							embed_idx = idx2
+							embed_jam = h2.get_jam()
+					hp_prev = hp_now
+					if embed_idx >= 0 and f_hit.size() - 1 - embed_idx >= 6:
+						break
+					if t2 >= 2.0:
+						break
+				var p_first: int = pierce_frames[0] if not pierce_frames.is_empty() else _nearest_frame(t_hit_l, 0.30)
+				var p_mid: int = pierce_frames[pierce_frames.size() / 2] if not pierce_frames.is_empty() else _nearest_frame(t_hit_l, 0.50)
+				var e_idx: int = embed_idx if embed_idx >= 0 else _nearest_frame(t_hit_l, 0.86)
+				var e_post: int = mini(f_hit.size() - 1, e_idx + 6)
+				var seeds_hit: Array[int] = [p_first, p_mid, e_idx, e_post]
+				var picked_hit: Array[int] = _finalize_indices(seeds_hit, f_hit.size(), 4)
+				var last_pierce_t: float = t_hit_l[pierce_frames[pierce_frames.size() - 1]] if not pierce_frames.is_empty() else -1.0
+				var embed_t: float = t_hit_l[e_idx] if e_idx >= 0 else -1.0
+				var h_emb2: StormHammer = _find_hammer()
+				var embed_dist2: float = h_emb2.global_position.distance_to(_hero.global_position) if h_emb2 != null else -1.0
+				print("TEMPEST REEL info rmb_hit hp_drop_frames=%d foes_hit=%d pierce_last_t=%.2f embed_t=%.2f embed_dist=%.1f jam=%.2f leg=%d" % [
+					pierce_frames.size(), _pack_hit_count(), last_pierce_t, embed_t, embed_dist2, embed_jam, StormHammer.Leg.EMBEDDED])
+				var chosen_hit: Array[Image] = []
+				var chosen_t_hit: Array[float] = []
+				for i: int in picked_hit:
+					chosen_hit.append(f_hit[i])
+					chosen_t_hit.append(t_hit_l[i])
+					print("TEMPEST REEL info rmb_hit_frame t=%.2f hp=%.0f leg=%d" % [t_hit_l[i], hp_hit[i], leg_hit[i]])
+				_save_frames("rmb_hit", chosen_hit, chosen_t_hit)
+				await _dismiss_hammer()
+		"rmb_embed":
+			# Clear lane, aim ~13 m down into the floor so the axe bites in with real jam and stays embedded.
+			await _clear_pack_now()
+			await _clear_ground_fx()
+			await _reset_hero()
+			await _set_cam("game")
+			await _aim_floor_distance(13.0)
+			_hero.face_aim(0.5)
+			var aim_pt: Vector3 = _hero.get_aim_point(120.0)
+			print("TEMPEST REEL info rmb_embed aim dist=%.2f hit=%s" % [
+				Vector2(aim_pt.x - _hero.global_position.x, aim_pt.z - _hero.global_position.z).length(), str(aim_pt)])
+			var t_emb: float = await _throw_hammer_tap()
+			if t_emb < 0.0:
+				print("TEMPEST REEL FAIL rmb_embed: throw never started")
+				_failed += 1
+				await _dismiss_hammer()
+			else:
+				var ok_embed: bool = await _wait_until(func() -> bool:
+					var h3: StormHammer = _find_hammer()
+					return h3 != null and h3.is_embedded()
+				, 1.8, true)
+				var h3b: StormHammer = _find_hammer()
+				if not ok_embed or h3b == null:
+					print("TEMPEST REEL FAIL rmb_embed: hammer never embedded")
+					_failed += 1
+					await _dismiss_hammer()
+				else:
+					var jam3: float = h3b.get_jam()
+					var leg3: int = h3b.get_leg()
+					print("TEMPEST REEL info rmb_embed jam=%.2f leg=%d" % [jam3, leg3])
+					var embed_dist: float = h3b.global_position.distance_to(_hero.global_position)
+					await _set_cam("rmb_embed")
+					var t_stay: float = _now()
+					var f_emb: Array[Image] = []
+					var t_emb_l: Array[float] = []
+					for off: float in [0.10, 0.22, 0.34]:
+						await _wait_elapsed(t_stay, off, 1.0)
+						var img3: Image = await _grab()
+						if img3 != null:
+							f_emb.append(img3)
+							t_emb_l.append(_now() - t_stay)
+					var h3c: StormHammer = _find_hammer()
+					var still_emb: bool = h3c != null and h3c.is_embedded()
+					var jam3c: float = h3c.get_jam() if h3c != null else -1.0
+					var leg3c: int = h3c.get_leg() if h3c != null else -1
+					var last_stay_t: float = t_emb_l[t_emb_l.size() - 1] if not t_emb_l.is_empty() else -1.0
+					print("TEMPEST REEL info rmb_embed_hold t=%.2f dist=%.2f still_embedded=%s jam=%.2f leg=%d" % [
+						last_stay_t, embed_dist, str(still_emb), jam3c, leg3c])
+					_save_frames("rmb_embed", f_emb, t_emb_l)
+					await _dismiss_hammer()
+		"rmb_tug":
+			# Embed ~13.5 m ahead (jam >= 0.25), then tap RMB to wrench: tempest_recall_tug + bolt, sparks, rip-out pop.
+			await _clear_pack_now()
+			await _clear_ground_fx()
+			await _reset_hero()
+			await _set_cam("game")
+			await _aim_floor_distance(13.5)
+			_hero.face_aim(0.5)
+			var aim_pt2: Vector3 = _hero.get_aim_point(120.0)
+			print("TEMPEST REEL info rmb_tug aim dist=%.2f" % Vector2(aim_pt2.x - _hero.global_position.x, aim_pt2.z - _hero.global_position.z).length())
+			var t_emb4: float = await _throw_hammer_tap()
+			if t_emb4 < 0.0:
+				print("TEMPEST REEL FAIL rmb_tug: throw never started")
+				_failed += 1
+				await _dismiss_hammer()
+			else:
+				var ok_embed4: bool = await _wait_until(func() -> bool:
+					var h4: StormHammer = _find_hammer()
+					return h4 != null and h4.is_embedded()
+				, 1.8, true)
+				var h4b: StormHammer = _find_hammer()
+				if not ok_embed4 or h4b == null:
+					print("TEMPEST REEL FAIL rmb_tug: hammer never embedded")
+					_failed += 1
+					await _dismiss_hammer()
+				else:
+					var jam4: float = h4b.get_jam()
+					print("TEMPEST REEL info rmb_tug jam=%.2f leg=%d" % [jam4, h4b.get_leg()])
+					if jam4 < 0.25:
+						print("TEMPEST REEL WARN rmb_tug jam=%.2f below 0.25" % jam4)
+					await _set_cam("rmb_tug")
+					await _wait(0.10)
+					var t_tug: float = _now()
+					Input.action_press("fire_missiles")
+					_auto_release("fire_missiles", 0.05)
+					_last_attack = _now()
+					var f_tug: Array[Image] = []
+					var t_tug_l: Array[float] = []
+					var leg_tug: Array[int] = []
+					var jam_tug: Array[float] = []
+					var first_wrench_idx: int = -1
+					var last_wrench_idx: int = -1
+					var pop_idx: int = -1
+					var back_after: int = 0
+					var wrench_est: float = GritConfig.tempest_num("tempest_embed_tug_base_s", 0.18) + jam4 * GritConfig.tempest_num("tempest_embed_tug_max_s", 1.35)
+					while true:
+						var img4: Image = await _grab()
+						var t4: float = _now() - t_tug
+						var h4c: StormHammer = _find_hammer()
+						var leg4: int = h4c.get_leg() if h4c != null else -1
+						var jam_now: float = h4c.get_jam() if h4c != null else -1.0
+						if img4 != null:
+							f_tug.append(img4)
+							t_tug_l.append(t4)
+							leg_tug.append(leg4)
+							jam_tug.append(jam_now)
+							var idx4: int = f_tug.size() - 1
+							if leg4 == StormHammer.Leg.WRENCHING:
+								if first_wrench_idx < 0:
+									first_wrench_idx = idx4
+								last_wrench_idx = idx4
+							elif leg4 == StormHammer.Leg.BACK:
+								if pop_idx < 0:
+									pop_idx = idx4
+								back_after += 1
+						if pop_idx >= 0 and (back_after >= 5 or h4c == null):
+							break
+						if t4 >= wrench_est + 1.8:
+							break
+					var idx_a: int = first_wrench_idx
+					var idx_b: int = last_wrench_idx
+					var idx_c: int = last_wrench_idx
+					if first_wrench_idx >= 0 and last_wrench_idx >= first_wrench_idx:
+						var wt0: float = t_tug_l[first_wrench_idx]
+						var wt1: float = t_tug_l[last_wrench_idx]
+						var wsp: float = maxf(0.0, wt1 - wt0)
+						idx_a = _nearest_frame(t_tug_l, wt0 + minf(0.06, wsp * 0.2), first_wrench_idx, last_wrench_idx)
+						idx_b = _nearest_frame(t_tug_l, wt0 + wsp * 0.5, first_wrench_idx, last_wrench_idx)
+						idx_c = last_wrench_idx
+					else:
+						idx_a = _nearest_frame(t_tug_l, 0.10)
+						idx_b = _nearest_frame(t_tug_l, 0.30)
+						idx_c = _nearest_frame(t_tug_l, 0.50)
+					var idx_d: int = mini(f_tug.size() - 1, pop_idx + 1) if pop_idx >= 0 else f_tug.size() - 1
+					var seeds_tug: Array[int] = [idx_a, idx_b, idx_c, idx_d]
+					var picked_tug: Array[int] = _finalize_indices(seeds_tug, f_tug.size(), 4)
+					var wrench_span: float = t_tug_l[last_wrench_idx] - t_tug_l[first_wrench_idx] if (first_wrench_idx >= 0 and last_wrench_idx >= first_wrench_idx) else -1.0
+					var pop_t: float = t_tug_l[pop_idx] if pop_idx >= 0 else -1.0
+					print("TEMPEST REEL info rmb_tug wrench_s=%.2f pop_t=%.2f wrench_span=%.2f frames=%d" % [wrench_est, pop_t, wrench_span, f_tug.size()])
+					var chosen_tug: Array[Image] = []
+					var chosen_t_tug: Array[float] = []
+					for i: int in picked_tug:
+						chosen_tug.append(f_tug[i])
+						chosen_t_tug.append(t_tug_l[i])
+						print("TEMPEST REEL info rmb_tug_frame t=%.2f leg=%d jam=%.2f" % [t_tug_l[i], leg_tug[i], jam_tug[i]])
+					_save_frames("rmb_tug", chosen_tug, chosen_t_tug)
+					await _wait_until(func() -> bool: return _find_hammer() == null, 1.2)
+					await _dismiss_hammer()
 		"rmb_recall":
-			var react2: float = await _rmb_press_and_wait()
-			await _wait(0.26)
-			Input.action_press("fire_missiles")
-			var hold_s: float = GritConfig.tempest_num("tempest_recall_hold_s", 0.18)
-			var t_hold: float = _now()
-			var images3: Array[Image] = []
-			var times3: Array[float] = []
-			for i: int in 5:
-				var img3: Image = await _grab()
-				if img3 != null:
-					images3.append(img3)
-					times3.append(_now() - t_hold)
-				await _wait(0.024)
-			await _wait_until(func() -> bool: return _now() - t_hold >= hold_s + 0.03, 0.4)
-			Input.action_release("fire_missiles")
-			_save_frames("rmb_recall", images3, times3)
-			await _dismiss_hammer()
+			# Embed ~13.5 m ahead, then HOLD RMB: wrench speedup -> rip-out -> accelerating haul home -> tempest_recall_catch.
+			await _clear_pack_now()
+			await _clear_ground_fx()
+			await _reset_hero()
+			await _set_cam("game")
+			await _aim_floor_distance(13.5)
+			_hero.face_aim(0.5)
+			var t_emb5: float = await _throw_hammer_tap()
+			if t_emb5 < 0.0:
+				print("TEMPEST REEL FAIL rmb_recall: throw never started")
+				_failed += 1
+				await _dismiss_hammer()
+			else:
+				var ok_embed5: bool = await _wait_until(func() -> bool:
+					var h5: StormHammer = _find_hammer()
+					return h5 != null and h5.is_embedded()
+				, 1.8, true)
+				var h5b: StormHammer = _find_hammer()
+				if not ok_embed5 or h5b == null:
+					print("TEMPEST REEL FAIL rmb_recall: hammer never embedded")
+					_failed += 1
+					await _dismiss_hammer()
+				else:
+					var jam5: float = h5b.get_jam()
+					var leg5: int = h5b.get_leg()
+					var dist_embed5: float = h5b.global_position.distance_to(_hero.global_position + Vector3.UP * 1.2)
+					print("TEMPEST REEL info rmb_recall jam=%.2f leg=%d dist=%.2f" % [jam5, leg5, dist_embed5])
+					await _set_cam("rmb_recall")
+					await _wait(0.10)
+					var t_hold: float = _now()
+					Input.action_press("fire_missiles")
+					_last_attack = _now()
+					var f_rec: Array[Image] = []
+					var t_rec_l: Array[float] = []
+					var leg_rec: Array[int] = []
+					var spd_rec: Array[float] = []
+					var dist_rec: Array[float] = []
+					var caught_idx: int = -1
+					var t_catch: float = -1.0
+					while true:
+						var img5: Image = await _grab()
+						var t5: float = _now() - t_hold
+						var h5c: StormHammer = _find_hammer()
+						var leg_now: int = h5c.get_leg() if h5c != null else -1
+						var spd_now: float = h5c.get_speed() if h5c != null else 0.0
+						var dist_now: float = h5c.global_position.distance_to(_hero.global_position + Vector3.UP * 1.2) if h5c != null else -1.0
+						if img5 != null:
+							f_rec.append(img5)
+							t_rec_l.append(t5)
+							leg_rec.append(leg_now)
+							spd_rec.append(spd_now)
+							dist_rec.append(dist_now)
+							if h5c == null and caught_idx < 0:
+								caught_idx = f_rec.size() - 1
+								t_catch = t5
+						if caught_idx >= 0 and t5 - t_catch >= 0.22:
+							break
+						if t5 >= 2.8:
+							break
+					Input.action_release("fire_missiles")
+					var idx_early: int = -1
+					var idx_late: int = -1
+					var best_e: float = INF
+					var best_l: float = INF
+					for i: int in f_rec.size():
+						if leg_rec[i] != StormHammer.Leg.BACK:
+							continue
+						var de: float = absf(dist_rec[i] - dist_embed5 * 0.72)
+						if de < best_e:
+							best_e = de
+							idx_early = i
+						var dl: float = absf(dist_rec[i] - 3.2)
+						if dl < best_l:
+							best_l = dl
+							idx_late = i
+					if idx_early < 0:
+						idx_early = _nearest_frame(t_rec_l, maxf(0.0, (t_catch if t_catch >= 0.0 else t_rec_l[t_rec_l.size() - 1]) - 0.16))
+					if idx_late < 0:
+						idx_late = _nearest_frame(t_rec_l, maxf(0.0, (t_catch if t_catch >= 0.0 else t_rec_l[t_rec_l.size() - 1]) - 0.05))
+					var idx_catch1: int = _nearest_frame(t_rec_l, t_catch + 0.03, caught_idx if caught_idx >= 0 else 0) if caught_idx >= 0 else _nearest_frame(t_rec_l, t_rec_l[t_rec_l.size() - 1] * 0.85)
+					var idx_catch2: int = _nearest_frame(t_rec_l, t_catch + 0.16, caught_idx if caught_idx >= 0 else 0) if caught_idx >= 0 else _nearest_frame(t_rec_l, t_rec_l[t_rec_l.size() - 1] * 0.97)
+					var seeds_rec: Array[int] = [idx_early, idx_late, idx_catch1, idx_catch2]
+					var picked_rec: Array[int] = _finalize_indices(seeds_rec, f_rec.size(), 4)
+					print("TEMPEST REEL info rmb_recall_catch caught=%s catch_t=%.2f frames=%d" % [str(caught_idx >= 0), t_catch, f_rec.size()])
+					var chosen_rec: Array[Image] = []
+					var chosen_t_rec: Array[float] = []
+					for i: int in picked_rec:
+						chosen_rec.append(f_rec[i])
+						chosen_t_rec.append(t_rec_l[i])
+						print("TEMPEST REEL info rmb_recall_frame t=%.2f leg=%d dist=%.1f speed=%.1f" % [t_rec_l[i], leg_rec[i], dist_rec[i], spd_rec[i]])
+					_save_frames("rmb_recall", chosen_rec, chosen_t_rec)
+					await _dismiss_hammer()
 	await _wait(0.05)
 
 

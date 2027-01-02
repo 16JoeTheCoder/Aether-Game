@@ -590,6 +590,72 @@ static func _bake(skeleton: Skeleton3D, prefix: String) -> void:
 	_baked["swing_b"] = _baked["tempest_drive_b"].duplicate() as Animation
 	_baked["swing_heavy"] = _baked["tempest_drive_heavy"].duplicate() as Animation
 
+	# Stage 4: heavy throw release, strained wrench tug (looping), and momentum-absorbing hand catch.
+	_clip(skeleton, prefix, "tempest_throw_windup_release", false, [
+		[0.00, _with(idle, {
+			"hips": Vector3(0.0, -0.06, -0.04),
+			"pelvis": Vector3(-8, -30, 0), "spine_02": Vector3(-12, -28, 0), "spine_03": Vector3(-8, -20, 0), "Head": Vector3(4, 34, 0),
+			"arm_l": [Vector3(0.32, -0.22, 0.92), Vector3(0.12, -0.06, 0.99), Vector3(-0.78, -0.44, 0.44), Vector3(0.06, -0.10, 0.99)],
+			"arm_r": [Vector3(-0.66, 0.48, -0.58), Vector3(-0.56, 0.66, -0.50), Vector3(0.88, -0.24, 0.40), Vector3(-0.26, -0.48, 0.84)],
+		})],
+		[0.10, _with(idle, {
+			"hips": Vector3(0.0, -0.10, 0.08),
+			"pelvis": Vector3(18, 22, 0), "spine_02": Vector3(16, 26, -6), "spine_03": Vector3(12, 20, -4), "Head": Vector3(-12, -24, 0),
+			"arm_l": [Vector3(0.62, -0.64, -0.44), Vector3(0.50, -0.62, -0.60), Vector3(-0.64, -0.62, -0.44), Vector3(0.24, -0.68, 0.68)],
+			"arm_r": [Vector3(-0.18, 0.08, 0.98), Vector3(-0.06, 0.06, 0.99), Vector3(0.94, -0.14, 0.30), Vector3(-0.14, -0.82, 0.54)],
+			"fist_r": 0.15,
+		})],
+		[0.26, _with(idle, {
+			"hips": Vector3(0.0, -0.08, 0.08),
+			"pelvis": Vector3(20, 28, 0), "spine_02": Vector3(18, 30, -8), "spine_03": Vector3(12, 22, -6), "Head": Vector3(-14, -28, 0),
+			"arm_l": [Vector3(0.66, -0.60, -0.44), Vector3(0.54, -0.58, -0.60), Vector3(-0.64, -0.60, -0.46), Vector3(0.24, -0.66, 0.70)],
+			"arm_r": [Vector3(0.18, -0.34, 0.92), Vector3(0.36, -0.44, 0.82), Vector3(0.76, -0.54, 0.36), Vector3(-0.06, -0.88, 0.46)],
+			"fist_r": 0.1,
+		})],
+		[0.46, idle],
+	])
+	_baked["hammer_throw"] = _baked["tempest_throw_windup_release"].duplicate() as Animation
+
+	var tug_base: Dictionary = _with(idle, {
+		"hips": Vector3(0.0, -0.12, -0.06),
+		"pelvis": Vector3(-14, -14, -4), "spine_01": Vector3(-6, -4, 0), "spine_02": Vector3(-10, -8, -4), "spine_03": Vector3(-8, -8, -2),
+		"neck_01": Vector3(8, 10, 2), "Head": Vector3(10, 14, 2),
+		"arm_l": [Vector3(0.64, -0.58, -0.50), Vector3(0.52, -0.52, -0.68), Vector3(-0.64, -0.60, -0.48), Vector3(0.24, -0.68, 0.68)],
+		"arm_r": [Vector3(-0.18, 0.04, 0.98), Vector3(-0.08, 0.04, 0.99), Vector3(0.84, 0.24, 0.48), Vector3(-0.10, -0.92, 0.38)],
+		"leg_l": [Vector3(0.22, -0.82, 0.54), Vector3(0.16, -0.96, -0.22), -6.0],
+		"leg_r": [Vector3(-0.22, -0.90, -0.38), Vector3(-0.16, -0.86, -0.48), 16.0],
+		"fist_l": 1.0,
+		"fist_r": 0.32,
+	})
+	_loop(skeleton, prefix, "tempest_recall_tug", 0.48, tug_base, [
+		["hips", 0, Vector3(0.0, 0.014, -0.025), 2, 0.0],
+		["spine_02", 0, Vector3(-3.5, -2.5, 0), 2, 0.1],
+		["arm_r", 0, Vector3(2.5, 0, -2.5), 3, 0.0],
+		["arm_r", 1, Vector3(3.0, 2.0, 0), 4, 0.2],
+	])
+
+	_clip(skeleton, prefix, "tempest_recall_catch", false, [
+		[0.00, _with(idle, {
+			"pelvis": Vector3(4, -6, 0), "spine_02": Vector3(4, -6, 0),
+			"arm_r": [Vector3(-0.20, -0.02, 0.98), Vector3(-0.10, 0.02, 0.99), Vector3(0.88, 0.12, 0.46), Vector3(-0.10, -0.90, 0.42)],
+			"fist_r": 0.25,
+		})],
+		[0.08, _with(idle, {
+			"hips": Vector3(0.0, -0.08, -0.05),
+			"pelvis": Vector3(-12, -20, -4), "spine_02": Vector3(-14, -22, -6), "spine_03": Vector3(-10, -18, -4), "Head": Vector3(8, 18, 4),
+			"arm_l": [Vector3(0.56, -0.68, -0.46), Vector3(0.44, -0.68, -0.58), Vector3(-0.62, -0.66, -0.42), Vector3(0.22, -0.70, 0.66)],
+			"arm_r": [Vector3(-0.56, -0.42, 0.70), Vector3(-0.46, -0.18, 0.87), Vector3(0.92, -0.22, 0.32), Vector3(-0.04, -0.84, -0.54)],
+			"fist_r": 1.0,
+		})],
+		[0.22, _with(idle, {
+			"hips": Vector3(0.0, -0.04, -0.02),
+			"pelvis": Vector3(-4, -12, 0), "spine_02": Vector3(-6, -10, 0),
+			"arm_r": [Vector3(-0.44, -0.76, 0.46), Vector3(-0.36, -0.76, 0.54), Vector3(0.90, -0.24, 0.36), Vector3(0.02, -0.82, -0.56)],
+			"fist_r": 1.0,
+		})],
+		[0.38, idle],
+	])
+
 
 ## Re-authors ONLY the right arm + right fingers on an existing mocap locomotion clip (walk/jog/run_sprint) so the
 ## legs keep natural stride and ground contact while the heavy axe stays low and wide outside his body and cape.

@@ -1831,10 +1831,20 @@ func _check_tempest_kit() -> void:
 	combat.set("_fire_cd", 0.0)
 	var splats: int = _count("splat")
 	await _tap_event("fire_missiles")
-	_want(not combat.has_hammer(), "RMB did not throw the hammer")
+	_want(not combat.has_hammer(), "RMB did not throw the axe")
 	await _until(func() -> bool: return _count("splat") > splats, 2.5)
-	_want(_count("splat") > splats, "hammer did not splat its victim on the wall")
-	_want(await _until(combat.has_hammer, 4.0), "the hammer did not come home by itself")
+	_want(_count("splat") > splats, "axe did not splat its victim on the wall")
+	await _until(func() -> bool: return combat.get_hammer() != null and combat.get_hammer().is_embedded(), 2.5)
+	_want(not combat.has_hammer() and combat.get_hammer() != null and combat.get_hammer().is_embedded(), "axe did not stay embedded after throw")
+	# Double-tap Space without the axe must not enter flight or recall it.
+	await _tap_event("jump_ascend")
+	await _wait(0.08)
+	await _tap_event("jump_ascend")
+	await _wait(0.15)
+	_want(not hero.is_flying() and not combat.has_hammer(), "axe-less double-tap Space entered flight or recalled axe")
+	# RMB wrenches the embedded axe free and returns it.
+	await _tap_event("fire_missiles")
+	_want(await _until(combat.has_hammer, 4.0), "recalled axe never returned from embed")
 	await _clear_foes()
 	# Held RMB hauls it home, through whoever stands in between.
 	hero.recall_to(DECK + Vector3(0, 0.2, 0))

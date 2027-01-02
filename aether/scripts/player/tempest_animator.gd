@@ -48,6 +48,10 @@ const MOVES: Dictionary = {
 	"tempest_drive_a": {"in": 0.04, "out": 0.16, "body": "auto"},
 	"tempest_drive_b": {"in": 0.04, "out": 0.16, "body": "auto"},
 	"tempest_drive_heavy": {"in": 0.04, "out": 0.18, "body": "full"},
+	"tempest_throw_windup_release": {"in": 0.04, "out": 0.16, "body": "auto"},
+	"hammer_throw": {"in": 0.04, "out": 0.16, "body": "auto"},
+	"tempest_recall_tug": {"loop": true, "in": 0.08, "out": 0.14, "body": "auto"},
+	"tempest_recall_catch": {"in": 0.03, "out": 0.16, "body": "upper"},
 }
 
 enum Lane { HANG, DRIFT, CRUISE, BOOST }

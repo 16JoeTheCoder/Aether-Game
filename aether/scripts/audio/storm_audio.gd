@@ -84,14 +84,42 @@ static func whoosh(at: Vector3, heavy: bool) -> void:
 	_play(WHOOSH_ROLE, at, db, pitch, 0.0, 16.0 if heavy else 12.0)
 
 
-static func throw_hammer(at: Vector3) -> void:
-	var db: float = _tune("tempest_audio_throw_db", -4.0) + randf_range(-0.8, 0.8)
-	_play(THROW_ROLE, at, db, randf_range(0.96, 1.08), 0.0, 15.0)
+static func throw_hammer(at: Vector3, speed_ratio: float = 0.0) -> void:
+	var sr: float = clampf(speed_ratio, 0.0, 1.0)
+	var db: float = _tune("tempest_audio_throw_db", -4.0) + lerpf(-0.5, 2.0, sr) + randf_range(-0.6, 0.6)
+	_play(THROW_ROLE, at, db, lerpf(0.94, 1.16, sr) + randf_range(-0.03, 0.03), 0.0, 15.0 + 6.0 * sr)
 
 
-static func catch_hammer(at: Vector3) -> void:
-	var db: float = _tune("tempest_audio_catch_db", -2.5) + randf_range(-0.6, 0.6)
-	_play(CATCH_ROLE, at, db, randf_range(0.95, 1.05), 0.0, 12.0)
+static func catch_hammer(at: Vector3, heavy: bool = false) -> void:
+	var db: float = _tune("tempest_audio_catch_db", -2.5) + (1.5 if heavy else 0.0) + randf_range(-0.5, 0.5)
+	_play(CATCH_ROLE, at, db, randf_range(0.90, 0.98) if heavy else randf_range(0.95, 1.05), 0.0, 14.0)
+	if heavy:
+		_play(CRACK_ROLE, at, _tune("tempest_audio_thunder_db", -3.0) - 5.0, randf_range(1.06, 1.16), 0.0, 18.0)
+
+
+## Heavy embed crunch scaled by jam depth (0 = shallow skim, 1 = buried deep).
+static func embed(at: Vector3, jam: float) -> void:
+	var j: float = clampf(jam, 0.0, 1.0)
+	var hit_db: float = _tune("tempest_audio_hammer_db", -3.0) + lerpf(-2.0, 2.5, j)
+	_play(HIT_ROLE, at, hit_db, lerpf(1.04, 0.78, j), 0.0, 22.0 + 10.0 * j)
+	var stone_db: float = _tune("tempest_audio_stone_db", -4.0) + lerpf(-3.0, 2.0, j)
+	_play(STONE_ROLE, at, stone_db, lerpf(1.06, 0.82, j), 0.02, 20.0)
+
+
+## Straining metal/stone creak pulse while wrenching a jammed axe free.
+static func creak(at: Vector3, progress: float) -> void:
+	var p: float = clampf(progress, 0.0, 1.0)
+	var db: float = _tune("tempest_audio_stone_db", -4.0) - 5.0 + 3.0 * p
+	_play(STONE_ROLE, at, db, lerpf(0.68, 1.12, p), 0.0, 16.0)
+	_play(ARC_ROLE, at, _tune("tempest_audio_arc_db", -7.0) - 3.0 + 2.5 * p, lerpf(0.82, 1.24, p), 0.0, 14.0)
+
+
+## Meaty rip/pop when the axe breaks free of stone or boss hide.
+static func rip_out(at: Vector3, jam: float) -> void:
+	var j: float = clampf(jam, 0.0, 1.0)
+	_play(CATCH_ROLE, at, _tune("tempest_audio_catch_db", -2.5) + lerpf(-1.0, 2.5, j), lerpf(1.10, 0.86, j), 0.0, 22.0)
+	_play(STONE_ROLE, at, _tune("tempest_audio_stone_db", -4.0) + lerpf(-2.0, 1.5, j), lerpf(1.02, 0.88, j), 0.0, 20.0)
+	_play(CRACK_ROLE, at, _tune("tempest_audio_thunder_db", -3.0) - 4.0 + 3.0 * j, randf_range(1.02, 1.14), 0.0, 26.0)
 
 
 static func stone(at: Vector3, power: float) -> void:

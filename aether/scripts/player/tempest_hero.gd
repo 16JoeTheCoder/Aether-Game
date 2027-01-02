@@ -55,6 +55,14 @@ func _physics_process(delta: float) -> void:
 func _handle_jump(_delta: float) -> void:
 	if not Input.is_action_just_pressed("jump_ascend"):
 		return
+	# Josef's rule: Tempest cannot fly without his axe — first Space on floor is a normal jump,
+	# second tap does nothing special (no flight, no air-jump, no recall).
+	if not (_combat as TempestCombat).has_hammer():
+		_tap_ms = -10000
+		if _state == GameTypes.MovementState.GROUNDED and is_on_floor():
+			velocity.y = GameConfig.num("hero_iron_man.jump_velocity", 10.5)
+			broadcast_anim("takeoff", 0.36, false)
+		return
 	if _double_tapped():
 		_toggle_flight()
 	elif _state == GameTypes.MovementState.GROUNDED and is_on_floor():
@@ -67,8 +75,8 @@ func _toggle_flight() -> void:
 		set_state(GameTypes.MovementState.GROUNDED)
 		_combat.start_superhero_landing()
 		return
-	# Stage 4 replaces takeoff recall with the axe-less jump rule.
-	(_combat as TempestCombat).recall_hammer(true)
+	if not (_combat as TempestCombat).has_hammer():
+		return
 	velocity.y = maxf(velocity.y, 11.0)
 	broadcast_anim("tempest_takeoff_launch", 0.44, false)
 	StormFx.sky_strike(get_parent(), global_position, 0.8)
