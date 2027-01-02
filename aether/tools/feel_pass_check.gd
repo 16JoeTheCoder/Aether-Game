@@ -478,6 +478,9 @@ func _run() -> void:
 		await _frames(4)
 		if hc.get_cooldown("q") <= 0.0:
 			qe_failed.append("hero_%d_q" % h_idx)
+		# Tempest's Q is a 0.5 s aimable windup that locks E until the lance is released.
+		if hc is TempestCombat:
+			await _until(func() -> bool: return not (hc as TempestCombat).is_storm_calling(), 1.5)
 		h.repair_full()
 		h.recall_to(test_spot + Vector3.UP * 0.4)
 		await _frames(4)
@@ -592,15 +595,38 @@ func _run() -> void:
 		"dps=%.0f shred=%.2f time_scale=%.2f" % [unibeam_dps, unibeam_shred, Engine.time_scale])
 
 	# Tempest Pass: the tunables are really there, and nothing of them asks for a stopped clock or a one-second storm.
-	var keys: Array[String] = ["lmb_damage", "lmb_finisher_damage", "throw_speed_mps", "throw_auto_return_s", "recall_speed_mps", "storm_chains", "storm_stun_s", "storm_cooldown_s", "leap_crater_radius_m", "odinforce_radius_m", "odinforce_small_hp", "odinforce_duration_s", "odinforce_max_duration_s", "odinforce_kill_extend_s"]
+	var keys: Array[String] = [
+		"lmb_damage", "lmb_finisher_damage", "throw_speed_mps", "throw_auto_return_s", "recall_speed_mps",
+		"storm_chains", "storm_stun_s", "storm_cooldown_s", "leap_crater_radius_m",
+		"odinforce_radius_m", "odinforce_small_hp", "odinforce_duration_s", "odinforce_max_duration_s",
+		"odinforce_kill_extend_s",
+		"throw_launch_speed_mps", "throw_accel_mps2", "throw_max_speed_mps",
+		"embed_tug_base_s", "embed_tug_max_s",
+		"storm_lance_range_m", "storm_lance_width_m", "storm_lance_damage", "storm_lance_cooldown_s",
+		"storm_sky_radius_m",
+		"stormfall_jump_height_m", "stormfall_slam_speed_mps", "stormfall_radius_m", "stormfall_damage",
+		"stormfall_wave_length_m",
+		"odinforce_charge_passive_s", "odinforce_charge_damage_full", "odinforce_qe_damage_mult",
+	]
 	var missing: Array[String] = []
 	for key: String in keys:
 		if GritConfig.tempest_num("tempest_" + key, -1.0) <= 0.0:
 			missing.append(key)
 	_check(missing.is_empty(), "50", "grit.json carries the tempest tunables", "missing=%s" % str(missing))
-	var chains: float = GritConfig.tempest_num("tempest_storm_chains", 0.0)
-	_check(chains >= 6.0 and chains <= 8.0 and GritConfig.tempest_num("tempest_odinforce_max_duration_s", 0.0) > GritConfig.tempest_num("tempest_odinforce_duration_s", 99.0),
-		"51", "Stormcall reaches 6-8 foes and the Odinforce has a hard cap above its base length", "chains=%.0f" % chains)
+	var lance_range: float = GritConfig.tempest_num("tempest_storm_lance_range_m", 0.0)
+	var lance_width: float = GritConfig.tempest_num("tempest_storm_lance_width_m", 0.0)
+	var fall_jump: float = GritConfig.tempest_num("tempest_stormfall_jump_height_m", 0.0)
+	var fall_wave: float = GritConfig.tempest_num("tempest_stormfall_wave_length_m", 0.0)
+	var odin_base: float = GritConfig.tempest_num("tempest_odinforce_duration_s", 0.0)
+	var odin_max: float = GritConfig.tempest_num("tempest_odinforce_max_duration_s", 0.0)
+	var odin_qe: float = GritConfig.tempest_num("tempest_odinforce_qe_damage_mult", 0.0)
+	var odin_passive: float = GritConfig.tempest_num("tempest_odinforce_charge_passive_s", 0.0)
+	var lance_ok: bool = lance_range >= 20.0 and lance_width >= 5.0
+	var fall_ok: bool = fall_jump >= 5.0 and fall_wave >= 12.0
+	var odin_ok: bool = odin_base >= 15.0 and odin_max > odin_base and odin_qe >= 1.4 and odin_passive >= 300.0
+	_check(lance_ok and fall_ok and odin_ok,
+		"51", "Storm Lance/Stormfall reach and Odinforce charge-earned duration and amp",
+		"lance=%.0fx%.0f jump=%.1f wave=%.0f odin=%.0f/%.0f qe=%.2f passive=%.0f" % [lance_range, lance_width, fall_jump, fall_wave, odin_base, odin_max, odin_qe, odin_passive])
 	var storm_lord: PetrelHero = await _pick_hero(net, 1)
 	var clip_hits_ok: bool = storm_lord != null
 	if storm_lord != null:

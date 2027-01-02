@@ -62,36 +62,36 @@
         "mobility": 3,
         "toughness": 5
       },
-      "signature": "Double-Space: Storm-God Flight",
+      "signature": "Double-Space (holding Stormbreaker): Storm-God Flight",
       "abilities": [
         {
           "key": "LMB",
-          "name": "Stormcrown Combo",
-          "desc": "Three heavy blows; the last one breaks the ground",
+          "name": "Stormbreaker",
+          "desc": "Three-hit edge-first axe combo; lightning fists and recall while the axe is away",
           "icon": "tempest_hammer"
         },
         {
           "key": "RMB",
-          "name": "Hammer Throw",
-          "desc": "Tap: it hunts, ricochets and returns. Hold: haul it home",
+          "name": "Stormbreaker Throw",
+          "desc": "Throw: accelerates, pierces light foes and embeds in titans, walls and ground. Tap or hold again to wrench free and haul it home",
           "icon": "tempest_throw"
         },
         {
           "key": "Q",
-          "name": "Stormcall",
-          "desc": "Chain lightning through up to 8 foes, stunning each",
+          "name": "Storm Lance",
+          "desc": "Frontal lightning lance that splits into branching arcs",
           "icon": "tempest_stormcall"
         },
         {
           "key": "E",
-          "name": "Sky-Leap",
-          "desc": "Charge a vaulting crater slam on land or dive in air",
+          "name": "Stormfall",
+          "desc": "Short sky jump into an axe-down ground lightning strike, then three forward waves",
           "icon": "stat_mobility"
         },
         {
           "key": "X",
           "name": "Odinforce",
-          "desc": "Earth-breaking shockwave, then Odin's helmet and might",
+          "desc": "Charge-earned storm-god surge: lasts longer and empowers Storm Lance and Stormfall with gold lightning",
           "icon": "tempest_odinforce"
         }
       ]

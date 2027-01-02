@@ -127,7 +127,14 @@ func _tempest(director: RunDirector, at: Vector3) -> void:
 	await get_tree().create_timer(1.0).timeout
 	await _event("first kill", func() -> void:
 		raider.apply_damage({"amount": 9999.0, "source_peer_id": 1, "hit_position": raider.global_position + Vector3.UP, "source_tag": "storm_hammer"}), 2.0)
-	await _event("throw at air", combat.throw_hammer, 2.5)
+	# Stage 4: accelerating throw into the ground, embed, then wrench recall home.
+	_aim_down(hero, 5.0)
+	await _event("throw embed", combat.throw_hammer, 1.5)
+	var axe: StormHammer = combat.get_hammer()
+	if axe != null and axe.is_embedded():
+		print("HITCH axe embedded jam %.2f" % axe.get_jam())
+	await _event("wrench recall", func() -> void: combat.recall_hammer(false), 2.5)
+	await _until_hammer_home(combat)
 	for i: int in 4:
 		director.spawn_enemy(hero.global_position + Vector3(5.0, 1.0, i * 2.0), 1, 0)
 	await get_tree().create_timer(1.0).timeout
@@ -138,13 +145,25 @@ func _tempest(director: RunDirector, at: Vector3) -> void:
 		await get_tree().create_timer(1.5).timeout
 		for beat: int in 3:
 			await _event("swing %d" % (beat + 1), combat.swing, 0.9)
+		combat.energy = 100.0
 		await _event("throw", combat.throw_hammer, 2.5)
 		combat.cooldowns["q"] = 0.0
 		combat.energy = 100.0
-		await _event("stormcall", combat.ability_q, 2.5)
-		await _event("leap crater", combat.leap_slam.bind(1.0), 2.5)
+		await _event("storm lance", combat.ability_q, 2.5)
+		combat.cooldowns["e"] = 0.0
+		combat.energy = 100.0
+		await _event("stormfall", combat.ability_e, 2.5)
+		await _until_landed(combat)
 		hero.apply_super_charge()
 		await _event("odinforce", combat.start_beam, 4.0)
+		combat.cooldowns["q"] = 0.0
+		combat.cooldowns["e"] = 0.0
+		combat.energy = 100.0
+		await _event("odin lance", combat.ability_q, 2.5)
+		combat.cooldowns["e"] = 0.0
+		combat.energy = 100.0
+		await _event("odin stormfall", combat.ability_e, 2.5)
+		await _until_landed(combat)
 		await _until_calm(combat)
 	print("HITCH cape %.2f ms per frame" % (hero.get_animator() as TempestAnimator).get_cape().get_cost_ms())
 
@@ -235,6 +254,31 @@ func _skein(director: RunDirector, at: Vector3) -> void:
 		Input.action_release("fire_repulsor")
 		print("HITCH her movement %.2f ms per tick, worst %.2f ms" % [hero.cost_ms, hero.cost_peak_ms])
 		hero.cost_peak_ms = 0.0
+
+
+## Looks down at the ground ahead so the thrown axe embeds instead of sailing into open air.
+func _aim_down(hero: PetrelHero, ahead_m: float) -> void:
+	var fwd: Vector3 = hero.global_basis.z * -1.0
+	fwd.y = 0.0
+	fwd = fwd.normalized() if fwd.length_squared() > 0.001 else Vector3.FORWARD
+	var target: Vector3 = hero.ground_point(hero.global_position + fwd * ahead_m) + Vector3.UP * 0.05
+	var rig: HeroCamera = hero.get_camera_rig()
+	var to: Vector3 = target - rig.get_camera().global_position
+	rig.set_yaw(atan2(-to.x, -to.z))
+	rig.set("_pitch", atan2(to.y, Vector2(to.x, to.z).length()))
+	hero.face_aim(0.2)
+
+
+func _until_hammer_home(combat: TempestCombat) -> void:
+	var end: int = Time.get_ticks_msec() + 4000
+	while not combat.has_hammer() and Time.get_ticks_msec() < end:
+		await get_tree().process_frame
+
+
+func _until_landed(combat: TempestCombat) -> void:
+	var end: int = Time.get_ticks_msec() + 3000
+	while combat.is_stormfalling() and Time.get_ticks_msec() < end:
+		await get_tree().process_frame
 
 
 ## Waits the Odinforce out; its end (the helmet shatters) is an event of its own.
