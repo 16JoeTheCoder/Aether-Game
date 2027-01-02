@@ -80,6 +80,11 @@ func _look(at: Vector3) -> void:
 func _reset(at: Vector3, state: int = GameTypes.MovementState.GROUNDED, speed: Vector3 = Vector3.ZERO) -> void:
 	for action: String in ACTIONS:
 		Input.action_release(action)
+	var combat: PetrelCombat = _hero.get_combat() as PetrelCombat
+	if combat.has_method("is_refocuser_active") and bool(combat.call("is_refocuser_active")):
+		combat.ability_q()
+		combat.set("_q_wanted", 0.0)
+		await get_tree().physics_frame
 	_hero.recall_to(at)
 	_hero.set("_hit_phase", GameTypes.HitPhase.NONE)
 	_hero.set("_hit_immunity_until_ms", 0)
@@ -148,10 +153,16 @@ func _run() -> void:
 		await _check_pulses()
 		await _check_salvo()
 		await _check_nova()
+		await _check_refocuser()
 		await _check_unibooster()
 		await _check_unibeam()
 		await _check_fixes()
+		await _check_finisher()
 		await _check_visor()
+	if _part == "refocuser":
+		await _check_refocuser()
+	if _part == "finisher":
+		await _check_finisher()
 	print("PETREL PASS SUMMARY passed=%d failed=%d" % [_passed, _failed])
 	get_tree().quit(0 if _failed == 0 else 1)
 
@@ -645,6 +656,7 @@ func _check_nova() -> void:
 	var before: float = combat.energy
 	combat.shield = 0.0
 	await _tap("special_q")
+	var spent: float = before - combat.energy
 	var early: float = close.get_hp()
 	_check(combat.is_charging_nova() and early > 950.0, "Q charges first", "charging %s, hp %.0f, cooldown %.2f" % [combat.is_charging_nova(), early, combat.get_cooldown("q")])
 	await _shot("nova_charge")
@@ -652,7 +664,12 @@ func _check_nova() -> void:
 	await _frames(4)
 	await _shot("nova_burst")
 	_check(close.get_hp() < 1000.0 and is_equal_approx(far.get_hp(), 1000.0), "the Nova hits what is close and only that", "%.0f / %.0f" % [close.get_hp(), far.get_hp()])
-	_check(before - combat.energy > 27.0 and before - combat.energy < 29.5 and combat.shield <= 0.0 and combat.get_cooldown("q") > 6.5, "28 energy, 8 s, no shield", "%.1f energy, cooldown %.1f" % [before - combat.energy, combat.get_cooldown("q")])
+	var raw_cd: float = float(combat.cooldowns.get("q", 0.0))
+	var start_e: float = GritConfig.petrel_num("petrel_refocuser_start_energy", 100.0)
+	var dur_s: float = GritConfig.petrel_num("petrel_refocuser_duration_s", 8.0)
+	_check(spent > 27.0 and spent < 29.5 and combat.shield <= 0.0 and combat.is_refocuser_active() and combat.energy >= start_e - 1.5 and combat.get_refocuser_left() > dur_s - 1.0 and raw_cd <= 0.05,
+		"28 energy cast, bar refilled on deploy, 8 s mode timer, Q cooldown starts when the mode folds, no shield",
+		"%.1f cast energy, %.0f now, mode left %.1f, raw cd %.2f" % [spent, combat.energy, combat.get_refocuser_left(), raw_cd])
 
 
 func _check_unibooster() -> void:
@@ -820,6 +837,408 @@ func _check_unibeam() -> void:
 			await _shot("unibeam_hold")
 	_check(combat.get_beam_foe() == strong and before - strong.get_hp() > 610.0, "the beam finds the strongest and does not miss it", "%.0f in a second, weak one %s" % [before - strong.get_hp(), str(weak.get_hp() if is_instance_valid(weak) else 0.0)])
 	combat.cancel_channel()
+	_world.clear_all_enemies()
+
+
+# --- Q mode: Arc Refocuser -----------------------------------------------------------------------
+
+func _refocuser_up(combat: PetrelCombat, seconds: float = 1.5) -> bool:
+	await _tap("special_q")
+	return await _until(func() -> bool: return combat.is_refocuser_active(), seconds)
+
+
+func _check_refocuser() -> void:
+	var combat: PetrelCombat = _arms()
+	var anim: PetrelAnimator = _hero.get_animator() as PetrelAnimator
+	GritConfig.set_override("petrel.petrel_pulse_knockback", 0.0)
+	# Halyard's blaster adds its own damage to nearby dummies; stand him down while measuring ours.
+	var companion: Node = get_tree().get_first_node_in_group("jarvis_wingman")
+	var companion_on: bool = companion != null and bool(companion.call("is_active"))
+	if companion != null:
+		companion.set("_active", false)
+		companion.set_physics_process(false)
+	var dur_t: float = GritConfig.petrel_num("petrel_refocuser_duration_s", 8.0)
+	var cd_t: float = GritConfig.petrel_num("petrel_refocuser_cooldown_s", 8.0)
+	var move_t: float = GritConfig.petrel_num("petrel_refocuser_move_mult", 0.55)
+	var pulse_cost_t: float = GritConfig.petrel_num("petrel_refocuser_pulse_cost", 8.0)
+	var dmg_mult_t: float = GritConfig.petrel_num("petrel_refocuser_pulse_damage_mult", 1.6)
+	var int_mult_t: float = GritConfig.petrel_num("petrel_refocuser_pulse_interval_mult", 0.8)
+	var blade_mult_t: float = GritConfig.petrel_num("petrel_refocuser_blade_damage_mult", 0.5)
+	var start_e_t: float = GritConfig.petrel_num("petrel_refocuser_start_energy", 100.0)
+	var min_e_t: float = GritConfig.petrel_num("petrel_refocuser_min_energy", 20.0)
+	var nova_cost_t: float = GritConfig.petrel_num("petrel_nova_energy_cost", 28.0)
+	var base_int_t: float = GritConfig.petrel_num("petrel_pulse_interval_s", 0.2)
+	var base_cost_t: float = GritConfig.petrel_num("petrel_pulse_energy_cost", 5.5)
+
+	# 1) Cast: the same radial Nova burst costs 28 energy, then deploying fills the bar to start energy for 8 s.
+	await _hover()
+	_ready_arms()
+	combat.energy = 100.0
+	var before: float = combat.energy
+	await _tap("special_q")
+	var charging: bool = combat.is_charging_nova()
+	var spent_cast: float = before - combat.energy
+	await _until(func() -> bool: return not combat.is_charging_nova(), 1.2)
+	await _frames(3)
+	var deployed: bool = combat.is_refocuser_active()
+	var left0: float = combat.get_refocuser_left()
+	var energy_now: float = combat.energy
+	await _shot("refocuser_cast")
+	_check(charging and deployed and left0 > dur_t - 1.0 and left0 <= dur_t + 0.05, "Q casts and deploys the Refocuser for its duration", "charging %s active %s left %.1f of %.1f" % [charging, deployed, left0, dur_t])
+	_check(spent_cast > nova_cost_t - 0.6 and spent_cast < nova_cost_t + 1.6, "the Refocuser cast spends the Nova's energy", "%.1f of %.1f" % [spent_cast, nova_cost_t])
+	_check(energy_now >= start_e_t - 1.5, "deploying fills the bar to start energy", "%.1f (start %.0f)" % [energy_now, start_e_t])
+	_check(float(combat.cooldowns.get("q", 0.0)) <= 0.05 and combat.get_cooldown("q") > dur_t * 0.8, "the Q cooldown does not run during the mode", "raw cd %.2f, shown %.1f" % [float(combat.cooldowns.get("q", 0.0)), combat.get_cooldown("q")])
+
+	# 1b) Casting on a nearly empty bar still deploys, fills the bar and does not fold at once.
+	await _hover()
+	_ready_arms()
+	combat.energy = 30.0
+	await _frames(1)
+	await _tap("special_q")
+	var low_charging: bool = combat.is_charging_nova()
+	var low_charge_energy: float = combat.energy
+	await _until(func() -> bool: return not combat.is_charging_nova(), 1.2)
+	await _frames(3)
+	var low_active: bool = combat.is_refocuser_active()
+	var low_energy: float = combat.energy
+	await _frames(12)
+	_check(low_charging and low_active and combat.is_refocuser_active() and low_energy >= start_e_t - 2.0 and combat.get_refocuser_left() > dur_t - 1.0,
+		"casting with only 30 energy still deploys, fills the bar and does not fold at once",
+		"charge energy %.1f, active %s, energy %.1f -> %.1f, left %.1f" % [low_charge_energy, low_active, low_energy, combat.energy, combat.get_refocuser_left()])
+
+	# 2) Q again folds it: no second Nova, no Nova energy, and the cooldown begins at the end.
+	await _hover()
+	_ready_arms()
+	await _refocuser_up(combat, 1.5)
+	_world.clear_all_enemies()
+	var near: EnemyBase = _foe(DECK + Vector3(4, 0, -4), 2000.0)
+	await _frames(2)
+	var hp0: float = near.get_hp()
+	var e0: float = combat.energy
+	var left_before: float = combat.get_refocuser_left()
+	await _tap("special_q")
+	var folded: bool = not combat.is_refocuser_active()
+	var nova_again: bool = combat.is_charging_nova()
+	var cd_end: float = combat.get_cooldown("q")
+	_check(folded and not nova_again and is_equal_approx(near.get_hp(), hp0) and e0 - combat.energy < 1.0, "Q again folds the Refocuser with no second Nova", "active %s charging %s foe %.0f energy %.2f" % [combat.is_refocuser_active(), nova_again, near.get_hp(), e0 - combat.energy])
+	_check(cd_end > cd_t * 0.8 and cd_end <= cd_t + 0.1, "the Q cooldown starts when the mode ends", "%.1f after folding with %.1f s left" % [cd_end, left_before])
+	_world.clear_all_enemies()
+
+	# 3) Ground speed is move_mult of normal while deployed, and boost is locked.
+	await _reset(Vector3(0, 0.3, 0))
+	await _frames(16)
+	Input.action_press("move_forward")
+	await _frames(55)
+	var base_ground: float = _hero.velocity.length()
+	Input.action_release("move_forward")
+	await _frames(3)
+	_ready_arms()
+	await _refocuser_up(combat, 1.5)
+	_hero.velocity = Vector3.ZERO
+	await _frames(2)
+	Input.action_press("move_forward")
+	await _frames(55)
+	var mode_ground: float = _hero.velocity.length()
+	Input.action_release("move_forward")
+	var ground_ratio: float = mode_ground / maxf(base_ground, 0.01)
+	_check(absf(ground_ratio - move_t) < 0.06, "ground speed in the mode is the move multiplier", "%.1f / %.1f = %.2f (x%.2f)" % [mode_ground, base_ground, ground_ratio, move_t])
+	_check(not combat.can_boost(), "boost is locked while the Refocuser is out")
+	await _frames(3)
+
+	# 4) Air speed too.
+	await _reset(Vector3(0, 90, 200), CRUISE)
+	Input.action_press("move_forward")
+	await _frames(85)
+	var base_air: float = Vector2(_hero.velocity.x, _hero.velocity.z).length()
+	Input.action_release("move_forward")
+	await _frames(2)
+	_ready_arms()
+	await _refocuser_up(combat, 1.5)
+	Input.action_press("move_forward")
+	await _frames(85)
+	var mode_air: float = Vector2(_hero.velocity.x, _hero.velocity.z).length()
+	Input.action_release("move_forward")
+	var air_ratio: float = mode_air / maxf(base_air, 0.01)
+	_check(absf(air_ratio - move_t) < 0.06, "air speed in the mode is the move multiplier", "%.1f / %.1f = %.2f (x%.2f)" % [mode_air, base_air, air_ratio, move_t])
+
+	# 5) Baseline normal pulse on one dummy, then overcharged pulse: one trigger = main 1.6x + two blade rays 0.5x.
+	await _hover()
+	var base_foe: EnemyBase = _foe(Vector3(0, 0, -25), 4000.0)
+	await _frames(3)
+	_look(Fx.center(base_foe))
+	await _frames(3)
+	_ready_arms()
+	var nb: float = combat.energy
+	var nh: float = base_foe.get_hp()
+	Input.action_press("fire_repulsor")
+	await _frames(1)
+	Input.action_release("fire_repulsor")
+	await _frames(3)
+	var norm_cost: float = nb - combat.energy
+	var norm_dmg: float = nh - base_foe.get_hp()
+	_check(norm_cost > base_cost_t - 0.3 and norm_cost < base_cost_t + 0.3 and norm_dmg > 20.0 and norm_dmg < 40.0, "baseline pulse: base cost for one palm hit", "%.1f energy, %.1f damage" % [norm_cost, norm_dmg])
+
+	await _hover()
+	_ready_arms()
+	await _refocuser_up(combat, 1.5)
+	await _frames(25)
+	var row: Array[EnemyBase] = [_foe(Vector3(-2.7, 0, -25), 4000.0), _foe(Vector3(0, 0, -25), 4000.0), _foe(Vector3(2.7, 0, -25), 4000.0)]
+	var center: EnemyBase = row[1]
+	await _frames(3)
+	_look(Fx.center(center))
+	await _frames(3)
+	combat.energy = 100.0
+	await _frames(2)
+	_look(Fx.center(center))
+	await _frames(2)
+	var e_before: float = combat.energy
+	var c_before: float = center.get_hp()
+	var l_before: float = row[0].get_hp()
+	var r_before: float = row[2].get_hp()
+	combat.fire_pulse()
+	var pulse_cost: float = e_before - combat.energy
+	await _frames(3)
+	var main_dmg: float = c_before - center.get_hp()
+	var left_dmg: float = l_before - row[0].get_hp()
+	var right_dmg: float = r_before - row[2].get_hp()
+	_check(absf(pulse_cost - pulse_cost_t) < 0.05, "one overcharged trigger (three rays) costs one pulse", "%.2f energy of %.1f" % [pulse_cost, pulse_cost_t])
+	_check(main_dmg > norm_dmg * (dmg_mult_t - 0.12) and main_dmg < norm_dmg * (dmg_mult_t + 0.12) and left_dmg > main_dmg * (blade_mult_t - 0.08) and left_dmg < main_dmg * (blade_mult_t + 0.08) and right_dmg > main_dmg * (blade_mult_t - 0.08) and right_dmg < main_dmg * (blade_mult_t + 0.08),
+		"overcharged pulse: main palm ray x1.6 plus two blade rays at x0.5 hit their dummies",
+		"main %.1f (normal %.1f), blades %.1f left + %.1f right" % [main_dmg, norm_dmg, left_dmg, right_dmg])
+
+	# 6) Cadence: holding LMB fires at base interval x interval mult and each shot deals the same main + blades.
+	await _frames(14)
+	_look(Fx.center(center))
+	combat.energy = 100.0
+	await _frames(1)
+	var center_hold: float = center.get_hp()
+	var l_hold: float = row[0].get_hp()
+	var r_hold: float = row[2].get_hp()
+	Input.action_press("fire_repulsor")
+	var last_energy: float = combat.energy
+	var shot_frames: Array[int] = []
+	for f: int in 55:
+		_look(Fx.center(center))
+		await get_tree().physics_frame
+		var now_energy: float = combat.energy
+		if last_energy - now_energy > 4.0:
+			shot_frames.append(f)
+		last_energy = now_energy
+	Input.action_release("fire_repulsor")
+	await _frames(3)
+	var shots_n: int = shot_frames.size()
+	var avg_gap: float = 0.0
+	if shots_n >= 2:
+		avg_gap = float(shot_frames[shots_n - 1] - shot_frames[0]) / float(shots_n - 1) / 60.0
+	var expected_gap: float = base_int_t * int_mult_t
+	var hold_main: float = (center_hold - center.get_hp()) / float(maxi(1, shots_n))
+	var hold_left: float = (l_hold - row[0].get_hp()) / float(maxi(1, shots_n))
+	var hold_right: float = (r_hold - row[2].get_hp()) / float(maxi(1, shots_n))
+	_check(shots_n >= 6 and avg_gap > expected_gap - 0.02 and avg_gap < expected_gap + 0.03, "overcharged pulses fire at the shorter interval", "%d shots, %.3f s apart (target %.3f)" % [shots_n, avg_gap, expected_gap])
+	_check(hold_main > main_dmg * 0.85 and hold_main < main_dmg * 1.15 and hold_left > main_dmg * (blade_mult_t - 0.08) and hold_left < main_dmg * (blade_mult_t + 0.08) and hold_right > main_dmg * (blade_mult_t - 0.08) and hold_right < main_dmg * (blade_mult_t + 0.08),
+		"every overcharged shot keeps the main + blade damage", "%.1f main, %.1f + %.1f blades per shot" % [hold_main, hold_left, hold_right])
+	var mode_gap: float = avg_gap
+
+	# 6b) Holding LMB from a fresh deploy: the feed still cannot pay for the fire, so it folds on energy after 2.0-3.5 s.
+	await _hover()
+	_ready_arms()
+	await _refocuser_up(combat, 1.5)
+	await _frames(2)
+	combat.energy = start_e_t
+	var hold_start_ms: int = Time.get_ticks_msec()
+	Input.action_press("fire_repulsor")
+	var hold_folded: bool = await _until(func() -> bool: return not combat.is_refocuser_active(), 5.0)
+	var hold_lasted: float = float(Time.get_ticks_msec() - hold_start_ms) / 1000.0
+	Input.action_release("fire_repulsor")
+	var hold_cd: float = combat.get_cooldown("q")
+	_check(hold_folded and hold_lasted >= 2.0 and hold_lasted <= 3.5 and hold_cd > cd_t * 0.7,
+		"holding LMB from a fresh deploy keeps the mode for 2.0 to 3.5 s before folding on energy",
+		"folded after %.2f s, energy %.1f, cd %.1f" % [hold_lasted, combat.energy, hold_cd])
+
+	# 7) E folds the mode and its Q cooldown starts at the end.
+	await _hover()
+	_ready_arms()
+	await _refocuser_up(combat, 1.5)
+	await _frames(2)
+	combat.cooldowns["e"] = 0.0
+	combat.energy = 100.0
+	await _tap("special_e")
+	var e_cd: float = combat.get_cooldown("q")
+	_check(not combat.is_refocuser_active() and e_cd > cd_t * 0.8 and e_cd <= cd_t + 0.1, "E folds the Refocuser and starts its cooldown", "active %s cd %.1f ram %d" % [combat.is_refocuser_active(), e_cd, combat.get_ram_stage()])
+	combat.cancel_ram()
+
+	# 8) X folds the mode.
+	await _hover()
+	_ready_arms()
+	await _refocuser_up(combat, 1.5)
+	await _frames(2)
+	combat.set_beam_charge(1.0)
+	combat.set("_ult_cd", 0.0)
+	await _tap("ultimate_x")
+	_check(not combat.is_refocuser_active() and combat.get_cooldown("q") > cd_t * 0.8, "X folds the Refocuser", "active %s cd %.1f channelling %s" % [combat.is_refocuser_active(), combat.get_cooldown("q"), combat.is_channelling()])
+	combat.cancel_channel()
+
+	# 9) Low energy folds it.
+	await _hover()
+	_ready_arms()
+	await _refocuser_up(combat, 1.5)
+	await _frames(2)
+	combat.energy = min_e_t - 2.0
+	await _frames(4)
+	_check(not combat.is_refocuser_active() and combat.get_cooldown("q") > cd_t * 0.8, "energy under the minimum folds the Refocuser", "active %s energy %.1f cd %.1f (min %.0f)" % [combat.is_refocuser_active(), combat.energy, combat.get_cooldown("q"), min_e_t])
+
+	# 10) A stun folds it.
+	await _hover()
+	_ready_arms()
+	await _refocuser_up(combat, 1.5)
+	await _frames(2)
+	combat.energy = 100.0
+	_hero.set("_stagger_left", 0.5)
+	await _frames(3)
+	_check(not combat.is_refocuser_active() and combat.get_cooldown("q") > cd_t * 0.8, "a stun folds the Refocuser", "active %s stagger %.2f" % [combat.is_refocuser_active(), float(_hero.get("_stagger_left"))])
+	_hero.set("_stagger_left", 0.0)
+
+	# 11) The timer runs out by itself after the full duration, not on energy, and the cooldown starts then.
+	await _hover()
+	_ready_arms()
+	combat.energy = 100.0
+	await _tap("special_q")
+	await _until(func() -> bool: return combat.is_refocuser_active(), 1.5)
+	var deployed_ms: int = Time.get_ticks_msec()
+	var timed_out: bool = await _until(func() -> bool: return not combat.is_refocuser_active(), dur_t + 1.2)
+	var lasted: float = float(Time.get_ticks_msec() - deployed_ms) / 1000.0
+	var t_cd: float = combat.get_cooldown("q")
+	_check(timed_out and lasted > dur_t - 0.4 and lasted < dur_t + 0.4 and t_cd > cd_t * 0.8 and combat.energy > start_e_t - 2.0,
+		"not firing keeps the mode alive the full duration, then its cooldown starts at the end",
+		"lasted %.2f s of %.1f, cd %.2f, energy %.0f" % [lasted, dur_t, t_cd, combat.energy])
+
+	# 12) After the mode a normal pulse is exactly what it was: base cost, base interval, base damage.
+	await _hover()
+	var one: EnemyBase = _foe(Vector3(0, 0, -25), 4000.0)
+	await _frames(3)
+	_look(Fx.center(one))
+	await _frames(3)
+	_ready_arms()
+	combat.energy = 100.0
+	await _frames(1)
+	var one_before: float = one.get_hp()
+	Input.action_press("fire_repulsor")
+	var last_n: float = combat.energy
+	var n_frames: Array[int] = []
+	for f: int in 60:
+		_look(Fx.center(one))
+		await get_tree().physics_frame
+		var ne: float = combat.energy
+		if last_n - ne > 3.0:
+			n_frames.append(f)
+		last_n = ne
+	Input.action_release("fire_repulsor")
+	await _frames(3)
+	var n_shots: int = n_frames.size()
+	var n_gap: float = 0.0
+	if n_shots >= 2:
+		n_gap = float(n_frames[n_shots - 1] - n_frames[0]) / float(n_shots - 1) / 60.0
+	var n_per_dmg: float = (one_before - one.get_hp()) / float(maxi(1, n_shots))
+	var n_per_cost: float = (100.0 - combat.energy) / float(maxi(1, n_shots))
+	_check(not combat.is_refocuser_active() and n_shots >= 4 and n_gap > base_int_t - 0.02 and n_gap < base_int_t + 0.03 and n_gap > mode_gap * 1.12 and n_per_cost > base_cost_t - 0.5 and n_per_cost < base_cost_t + 0.5 and n_per_dmg > norm_dmg * 0.85 and n_per_dmg < norm_dmg * 1.15,
+		"after the mode a normal pulse is unchanged: base cost, interval and damage",
+		"%d shots %.3f s apart, %.1f energy and %.1f damage each (mode %.3f s)" % [n_shots, n_gap, n_per_cost, n_per_dmg, mode_gap])
+
+	# 13) Mode visuals: blades out on the animator, still no back ports, all six plates on.
+	await _hover()
+	_ready_arms()
+	await _refocuser_up(combat, 1.5)
+	await _frames(20)
+	var thr: Dictionary = anim.get_thruster_nodes()
+	var plates: HeroPlates = anim.get_node("HeroPlates") as HeroPlates
+	var counts: Array[int] = []
+	for plate: int in CookedLedger.PLATES:
+		counts.append(plates.piece_count(plate))
+	var deployed_vis: bool = anim.has_method("is_refocuser_deployed") and bool(anim.call("is_refocuser_deployed"))
+	_check(int(thr.get("back_ports", -1)) == 0 and int(thr.get("boots", 0)) == 2 and int(thr.get("palms", 0)) == 2 and counts.size() == 6 and not counts.has(0),
+		"Refocuser out: back_ports == 0 and all six plates stay on", "%s plates %s" % [str(thr), str(counts)])
+	_check(deployed_vis, "the back blades fan out on the animator while deployed", "deployed %s" % str(deployed_vis))
+
+	# 14) Peer-side copy: the _rpc_refocuser path starts, holds, ends on the end word, and failsafe-times out if lost.
+	await _hover()
+	_ready_arms()
+	var saved_peer: int = _hero.get_peer_id()
+	_hero.set("_peer_id", saved_peer + 1)
+	await _frames(1)
+	combat.call("_rpc_refocuser", true, 2.0)
+	await _frames(2)
+	var peer_on: bool = combat.is_refocuser_active() and combat.get_refocuser_left() > 1.9
+	await _frames(40)
+	var peer_still: bool = combat.is_refocuser_active()
+	combat.call("_rpc_refocuser", false, 0.0)
+	await _frames(2)
+	var peer_end: bool = not combat.is_refocuser_active() and combat.get_cooldown("q") > cd_t * 0.8
+	combat.cooldowns["q"] = 0.0
+	combat.call("_rpc_refocuser", true, 0.5)
+	await _frames(2)
+	var peer_start_ms: int = Time.get_ticks_msec()
+	var peer_failsafe: bool = await _until(func() -> bool: return not combat.is_refocuser_active(), 0.5 + 0.6 + 0.5)
+	var peer_lasted: float = float(Time.get_ticks_msec() - peer_start_ms) / 1000.0
+	_hero.set("_peer_id", saved_peer)
+	await _frames(2)
+	_check(peer_on and peer_still and peer_end and peer_failsafe and peer_lasted > 0.9 and peer_lasted < 1.5,
+		"peer copy: _rpc_refocuser starts, holds, ends on the end word, and failsafe-times out if it is lost",
+		"on %s held %s end %s failsafe %s after %.2f s (left 0.5 + 0.6)" % [peer_on, peer_still, peer_end, peer_failsafe, peer_lasted])
+
+	_world.clear_all_enemies()
+	GritConfig.clear_overrides()
+	if companion != null:
+		companion.set("_active", companion_on)
+		companion.set_physics_process(true)
+
+
+# --- Staged finisher -----------------------------------------------------------------------------
+
+func _check_finisher() -> void:
+	var combat: PetrelCombat = _arms()
+	_world.clear_all_enemies()
+	await _reset(Vector3(0, 0.3, 0))
+	await _frames(14)
+	var aim: Vector3 = Vector3(sin(_hero.get_facing()), 0.0, cos(_hero.get_facing()))
+	var director: RunDirector = get_tree().get_first_node_in_group("run_director") as RunDirector
+	var spot: Vector3 = _hero.global_position + aim * 2.7
+	var victim: EnemyBase = director.spawn_enemy(spot, GameTypes.BiomeType.SUNLIT_WILDS, GameTypes.EnemyGimmickType.STANDARD)
+	victim.set_physics_process(false)
+	victim.global_position = spot
+	victim.reset_physics_interpolation()
+	victim.set_max_hp(1000.0)
+	victim.set_modifiers(0.0, 0.0, 0.0)
+	victim.apply_damage({"amount": 930.0, "source_peer_id": _hero.get_peer_id(), "source_tag": "test"})
+	await _frames(3)
+	_hero.face_aim(0.2)
+	_look(Fx.center(victim))
+	await _frames(2)
+	var windup: float = GameConfig.num("hero_iron_man.combat.execution_windup_s", 0.25)
+	var start_ms: int = Time.get_ticks_msec()
+	combat.finish()
+	var saw_exec: bool = false
+	var death_ms: int = -1
+	var end_ms: int = -1
+	var alive_at_once: bool = is_instance_valid(victim) and not victim.is_dead() and victim.get_hp() > 0.0
+	for i: int in 200:
+		await get_tree().physics_frame
+		var now: int = Time.get_ticks_msec()
+		if _hero.get_movement_state() == GameTypes.MovementState.AERIAL_EXECUTION:
+			saw_exec = true
+		if death_ms < 0 and (not is_instance_valid(victim) or victim.is_dead() or victim.get_hp() <= 0.0):
+			death_ms = now
+		if saw_exec and _hero.get_movement_state() != GameTypes.MovementState.AERIAL_EXECUTION:
+			end_ms = now
+			break
+	if end_ms < 0:
+		end_ms = Time.get_ticks_msec()
+	var total_ms: float = float(end_ms - start_ms)
+	var death_after_ms: float = float(death_ms - start_ms) if death_ms >= 0 else -1.0
+	_check(saw_exec and total_ms >= 1000.0, "the finisher beat lasts at least 1.0 s in the running hero", "%.0f ms" % total_ms)
+	_check(alive_at_once and death_ms >= 0 and death_after_ms >= windup * 1000.0 - 60.0, "the finisher kill lands after the wind-up", "dead at %.0f ms, windup %.0f ms" % [death_after_ms, windup * 1000.0])
+	await _frames(4)
+	await _shot("finisher_settle")
+	await _until(func() -> bool: return _hero.get_movement_state() == GameTypes.MovementState.GROUNDED, 2.0)
 	_world.clear_all_enemies()
 
 

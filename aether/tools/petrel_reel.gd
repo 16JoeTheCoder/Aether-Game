@@ -1,11 +1,28 @@
 extends Node3D
 
-## Dev tool: what Petrel looks like in the air and under arms, as contact sheets. Every row is one piece of motion played
-## in real time through PetrelAnimator.update_pose, as the controller does it; every tile is a moment of it.
-##
-##   gdq --path aether --resolution 640x360 res://tools/petrel_reel.tscn -- --part hover|fly|pace|arms --out <dir> [--side]
-##
-## Live pictures of his weapons in the world come from petrel_pass_check.tscn --part=arms --out=<dir>.
+## Dev tool: what Petrel looks like in the air and under arms. Two modes:
+##   Contact sheets (old): gdq --path aether --resolution 640x360 res://tools/petrel_reel.tscn -- --part hover|fly|pace|arms --out <dir> [--side]
+##   Single shots in the live test world (Part B): -- --shot=<name> --out=<dir> [--resolution 1280x720]
+##     shots: refocuser_cast, refocuser_deploy, refocuser_loop, refocuser_pulse, refocuser_retract,
+##            refocuser_back, refocuser_side, refocuser_front,
+##            suit_front, suit_back, suit_side, helmet, plate_loss,
+##            finisher_windup, finisher_strike, finisher_hold, finisher_settle
+##     `--shot=all` runs every shot in one session.
+
+const SHOTS: Array[String] = [
+	"refocuser_cast", "refocuser_deploy", "refocuser_loop", "refocuser_pulse", "refocuser_retract",
+	"refocuser_back", "refocuser_side", "refocuser_front",
+	"suit_front", "suit_back", "suit_side", "helmet", "plate_loss",
+	"finisher_windup", "finisher_strike", "finisher_hold", "finisher_settle",
+]
+const DECK: Vector3 = Vector3(0, 40, 120)
+
+var _world: TestWorld
+var _net: NetManager
+var _hero: PetrelHero
+var _eye: Camera3D
+
+const ACTIONS: Array[String] = ["move_forward", "move_back", "move_left", "move_right", "jump_ascend", "jet_boost", "descend_crouch", "air_brake_roll", "fire_repulsor", "fire_missiles", "special_q", "special_e", "ultimate_x"]
 
 const TILE: Vector2i = Vector2i(300, 300)
 const S: Dictionary = {"hang": GameTypes.MovementState.HOVER, "cruise": GameTypes.MovementState.FLIGHT_CRUISE, "boost": GameTypes.MovementState.FLIGHT_BOOST, "ground": GameTypes.MovementState.GROUNDED}
@@ -65,8 +82,12 @@ func _ready() -> void:
 
 func _arg(key: String, fallback: String) -> String:
 	var args: PackedStringArray = OS.get_cmdline_user_args()
-	var at: int = args.find(key)
-	return args[at + 1] if at >= 0 and at + 1 < args.size() else fallback
+	for i: int in args.size():
+		if args[i] == key and i + 1 < args.size():
+			return args[i + 1]
+		if args[i].begins_with(key + "="):
+			return args[i].trim_prefix(key + "=")
+	return fallback
 
 
 func _stage() -> void:
@@ -101,6 +122,10 @@ func _stage() -> void:
 
 
 func _run() -> void:
+	var shot_name: String = _arg("--shot", "")
+	if not shot_name.is_empty():
+		await _run_shots(shot_name)
+		return
 	var part: String = _arg("--part", "hover")
 	var out: String = _arg("--out", "/tmp/petrel_reel")
 	var cols: int = 8
@@ -188,3 +213,379 @@ func _look() -> void:
 	var from: Vector3 = {"back": Vector3(1.9, 1.1, -3.6), "front": Vector3(2.3, 0.8, 3.4), "side": Vector3(4.0, 0.3, 0.2)}[_arg("--side", "back")]
 	_camera.global_position = Vector3(0, 0.95, 0) + Basis(Vector3.UP, _yaw) * from
 	_camera.look_at(Vector3(0, 0.95, 0))
+
+
+# --- Single shots in the live test world (Part B) -------------------------------------------------
+
+var _out_dir: String = ""
+
+
+func _combat() -> PetrelCombat:
+	return _hero.get_combat() as PetrelCombat
+
+
+func _frames(count: int) -> void:
+	for i: int in count:
+		await get_tree().physics_frame
+
+
+func _until(done: Callable, seconds: float) -> bool:
+	for i: int in int(seconds * 60.0):
+		if bool(done.call()):
+			return true
+		await get_tree().physics_frame
+	return bool(done.call())
+
+
+func _tap(action: String) -> void:
+	Input.action_press(action)
+	await _frames(2)
+	Input.action_release(action)
+	await _frames(2)
+
+
+func _aim_at(at: Vector3) -> void:
+	var rig: HeroCamera = _hero.get_camera_rig()
+	var way: Vector3 = (at - rig.get_camera().global_position).normalized()
+	rig.set("_yaw", atan2(-way.x, -way.z))
+	rig.set("_pitch", asin(clampf(way.y, -1.0, 1.0)))
+
+
+func _ready_arms() -> void:
+	var combat: PetrelCombat = _combat()
+	combat.cancel_ram()
+	combat.cancel_channel()
+	for cooling: String in ["_salvo_cd", "_fire_cd", "_ult_cd", "_nova_left", "_nova_peak", "_rest"]:
+		combat.set(cooling, 0.0)
+	combat.set("_point_cd", 0.0)
+	combat.set("_spent", false)
+	combat.cooldowns["q"] = 0.0
+	combat.cooldowns["e"] = 0.0
+	combat.energy = combat.energy_cap()
+	combat.set_beam_charge(1.0)
+
+
+func _reset(at: Vector3, state: int = GameTypes.MovementState.GROUNDED) -> void:
+	for action: String in ACTIONS:
+		Input.action_release(action)
+	_hero.recall_to(at)
+	_hero.set("_hit_phase", GameTypes.HitPhase.NONE)
+	_hero.set("_hit_immunity_until_ms", 0)
+	_hero.set("_invulnerable_until_ms", 0)
+	_hero.set("_spawn_settle_ticks", 0)
+	var combat: PetrelCombat = _combat()
+	combat.cancel_slam()
+	combat.set("_slam_cd", 0.0)
+	if combat.has_method("is_refocuser_active") and bool(combat.call("is_refocuser_active")):
+		combat.ability_q()
+	await _frames(2)
+	_ready_arms()
+	_hero.repair_full()
+	_hero.get_camera_rig().set("_yaw", 0.0)
+	_hero.get_camera_rig().set("_pitch", 0.0)
+	await _frames(2)
+	_hero.velocity = Vector3.ZERO
+	_hero.global_position = at
+	_hero.reset_physics_interpolation()
+	_hero.set_state(state, 2.4)
+	_hero.velocity = Vector3.ZERO
+	await _frames(1)
+
+
+## `turn_deg`: 0 front, 180 back, +/-90 side. `dist` metres out, aiming at `look_h` above his feet.
+func _pose_camera(turn_deg: float, dist: float, look_h: float, cam_dy: float = 0.15, fov: float = 35.0) -> void:
+	_pose_around(_hero.global_position, turn_deg, dist, look_h, cam_dy, fov)
+
+
+func _pose_around(center: Vector3, turn_deg: float, dist: float, look_h: float, cam_dy: float, fov: float) -> void:
+	_eye.fov = fov
+	var turn: Basis = Basis(Vector3.UP, _hero.get_facing() + deg_to_rad(turn_deg))
+	_eye.global_position = center + Vector3.UP * (look_h + cam_dy) + turn * Vector3(0, 0, dist)
+	_eye.look_at(center + Vector3.UP * look_h)
+	_eye.make_current()
+
+
+func _grab() -> Image:
+	await RenderingServer.frame_post_draw
+	return get_viewport().get_texture().get_image()
+
+
+func _capture(title: String) -> void:
+	var image: Image = await _grab()
+	image.save_png(_out_dir.path_join(title + ".png"))
+
+
+func _foe(offset: Vector3, hp: float = 1000.0) -> EnemyBase:
+	var director: RunDirector = get_tree().get_first_node_in_group("run_director") as RunDirector
+	var foe: EnemyBase = director.spawn_enemy(DECK + offset, GameTypes.BiomeType.SUNLIT_WILDS, GameTypes.EnemyGimmickType.STANDARD)
+	foe.set_physics_process(false)
+	foe.global_position = DECK + offset
+	foe.reset_physics_interpolation()
+	foe.set_max_hp(hp)
+	foe.set_modifiers(0.0, 0.0, 0.0)
+	return foe
+
+
+func _stage_world() -> void:
+	var main: Node = (load("res://scenes/main.tscn") as PackedScene).instantiate()
+	add_child(main)
+	await get_tree().create_timer(0.8).timeout
+	_world = TestWorld.new()
+	main.add_child(_world)
+	await get_tree().create_timer(1.0).timeout
+	_world.start_with_hero(0)
+	_net = get_tree().get_first_node_in_group("net_manager") as NetManager
+	await _frames(20)
+	_hero = _net.get_local_hero() as PetrelHero
+	(_world.get("_help") as Label).visible = false
+	# Clean captures: no HUD, tickers or test panels over the subject.
+	for layer: Node in main.find_children("*", "CanvasLayer", true, false):
+		if layer is CanvasLayer:
+			(layer as CanvasLayer).visible = false
+	_eye = Camera3D.new()
+	_eye.fov = 30.0
+	add_child(_eye)
+	_eye.make_current()
+
+
+func _run_shots(names: String) -> void:
+	_out_dir = _arg("--out", "/tmp/petrel_reel")
+	DirAccess.make_dir_recursive_absolute(_out_dir)
+	var list: Array[String] = []
+	if names == "all":
+		list = SHOTS.duplicate()
+	else:
+		for n: String in names.split(",", false):
+			list.append(n.strip_edges())
+	await _stage_world()
+	for n: String in list:
+		await _do_shot(n)
+		print("REEL SHOT %s -> %s" % [n, _out_dir.path_join(n + ".png")])
+	get_tree().quit()
+
+
+func _do_shot(shot: String) -> void:
+	match shot:
+		"suit_front":
+			await _suit(0.0)
+			await _capture(shot)
+		"suit_back":
+			await _suit(180.0)
+			await _capture(shot)
+		"suit_side":
+			await _suit(90.0)
+			await _capture(shot)
+		"helmet":
+			await _suit(-18.0)
+			_pose_camera(-18.0, 1.15, 1.62, 0.02, 30.0)
+			await _frames(2)
+			await _capture(shot)
+		"refocuser_cast":
+			await _reset(Vector3(0, 0.3, 0))
+			_pose_camera(-145.0, 6.8, 1.05, 0.35, 44.0)
+			await _frames(4)
+			await _tap("special_q")
+			await _until(func() -> bool: return not _combat().is_charging_nova(), 1.0)
+			await _frames(10)
+			_pose_camera(-145.0, 6.8, 1.05, 0.35, 44.0)
+			await _frames(1)
+			await _capture(shot)
+		"refocuser_deploy":
+			await _reset(Vector3(0, 0.3, 0))
+			_pose_camera(180.0, 3.0, 1.25, 0.15, 35.0)
+			await _frames(4)
+			await _tap("special_q")
+			await _until(func() -> bool: return _combat().is_refocuser_active(), 1.5)
+			await _frames(4)
+			await _capture(shot)
+		"refocuser_back":
+			await _refocuser_loop_ground()
+			_pose_camera(180.0, 3.0, 1.25, 0.15, 35.0)
+			await _frames(3)
+			await _capture(shot)
+		"refocuser_side":
+			await _refocuser_loop_ground()
+			_pose_camera(90.0, 3.1, 1.25, 0.15, 35.0)
+			await _frames(3)
+			await _capture(shot)
+		"refocuser_front":
+			await _refocuser_loop_ground()
+			_pose_camera(0.0, 3.0, 1.25, 0.15, 35.0)
+			await _frames(3)
+			await _capture(shot)
+		"refocuser_retract":
+			await _refocuser_loop_ground()
+			_pose_camera(180.0, 3.0, 1.25, 0.15, 35.0)
+			await _frames(3)
+			await _tap("special_q")
+			await _frames(1)
+			await _capture(shot)
+		"refocuser_loop":
+			_world.clear_all_enemies()
+			await _reset(DECK, GameTypes.MovementState.HOVER)
+			await _frames(10)
+			_pose_camera(-140.0, 3.5, 1.35, 0.15, 38.0)
+			await _frames(3)
+			await _tap("special_q")
+			await _until(func() -> bool: return _combat().is_refocuser_active(), 1.5)
+			await _frames(45)
+			_pose_camera(-140.0, 3.5, 1.35, 0.15, 38.0)
+			await _frames(2)
+			await _capture(shot)
+		"refocuser_pulse":
+			_world.clear_all_enemies()
+			await _reset(Vector3(0, 0.3, 0))
+			await _frames(10)
+			var fwd: Vector3 = Vector3(sin(_hero.get_facing()), 0.0, cos(_hero.get_facing()))
+			var right: Vector3 = fwd.cross(Vector3.UP).normalized()
+			var director: RunDirector = get_tree().get_first_node_in_group("run_director") as RunDirector
+			var spot: Vector3 = _hero.global_position + fwd * 14.0
+			var foe: EnemyBase = director.spawn_enemy(spot, GameTypes.BiomeType.SUNLIT_WILDS, GameTypes.EnemyGimmickType.STANDARD)
+			foe.set_physics_process(false)
+			foe.global_position = spot
+			foe.reset_physics_interpolation()
+			foe.set_max_hp(6000.0)
+			foe.set_modifiers(0.0, 0.0, 0.0)
+			await _frames(3)
+			_aim_at(Fx.center(foe))
+			await _frames(3)
+			await _tap("special_q")
+			await _until(func() -> bool: return _combat().is_refocuser_active(), 1.5)
+			await _frames(25)
+			_aim_at(Fx.center(foe))
+			await _frames(3)
+			_eye.fov = 55.0
+			var focus: Vector3 = _hero.global_position + fwd * 5.0 + Vector3.UP * 1.2
+			_eye.global_position = _hero.global_position + Vector3.UP * 2.2 - fwd * 4.5 + right * 2.2
+			_eye.look_at(focus)
+			_eye.make_current()
+			await _frames(2)
+			Input.action_press("fire_repulsor")
+			await _frames(2)
+			await _capture(shot)
+			Input.action_release("fire_repulsor")
+			_world.clear_all_enemies()
+		"plate_loss":
+			await _plate_loss()
+		"finisher_windup", "finisher_strike", "finisher_hold", "finisher_settle":
+			await _finisher_shot(shot)
+		_:
+			print("REEL unknown shot %s" % shot)
+
+
+func _suit(turn_deg: float) -> void:
+	_world.clear_all_enemies()
+	await _reset(Vector3(0, 0.3, 0))
+	await _frames(18)
+	_pose_camera(turn_deg, 3.9, 0.95, 0.08, 30.0)
+	await _frames(3)
+
+
+func _refocuser_loop_ground() -> void:
+	_world.clear_all_enemies()
+	await _reset(Vector3(0, 0.3, 0))
+	await _frames(6)
+	await _tap("special_q")
+	await _until(func() -> bool: return _combat().is_refocuser_active(), 1.5)
+	await _frames(46)
+
+
+func _plate_loss() -> void:
+	_world.clear_all_enemies()
+	await _reset(Vector3(0, 0.3, 0))
+	await _frames(16)
+	_pose_camera(-35.0, 3.6, 0.98, 0.1, 32.0)
+	await _frames(3)
+	var ledger: CookedLedger = CookedLedger.me()
+	var peer: int = _hero.get_peer_id()
+	var cracked: int = (1 << CookedLedger.Plate.HELMET) | (1 << CookedLedger.Plate.CHEST) | (1 << CookedLedger.Plate.PAULDRON)
+	var shots: Array[Image] = []
+	ledger.call("_rpc_plates", peer, 0, 0)
+	await _frames(6)
+	shots.append(await _grab())
+	ledger.call("_rpc_plates", peer, 0, cracked)
+	await _frames(4)
+	shots.append(await _grab())
+	var gone: int = 1 << CookedLedger.Plate.CHEST
+	ledger.call("_rpc_plates", peer, gone, cracked)
+	ledger.call("_rpc_lost", peer, CookedLedger.Plate.CHEST, Vector3(1.5, 4.0, -3.5))
+	await _frames(7)
+	shots.append(await _grab())
+	gone |= (1 << CookedLedger.Plate.PAULDRON) | (1 << CookedLedger.Plate.HELMET) | (1 << CookedLedger.Plate.GAUNTLET)
+	ledger.call("_rpc_plates", peer, gone, cracked & ~gone)
+	ledger.call("_rpc_lost", peer, CookedLedger.Plate.PAULDRON, Vector3(-3.0, 4.5, -1.0))
+	ledger.call("_rpc_lost", peer, CookedLedger.Plate.HELMET, Vector3(2.0, 5.0, 0.5))
+	ledger.call("_rpc_lost", peer, CookedLedger.Plate.GAUNTLET, Vector3(-1.2, 3.6, -2.5))
+	await _frames(7)
+	shots.append(await _grab())
+	var w: int = shots[0].get_width() / 2
+	var h: int = shots[0].get_height() / 2
+	var sheet: Image = Image.create(w * 2, h * 2, false, Image.FORMAT_RGB8)
+	for i: int in shots.size():
+		var tile: Image = shots[i]
+		tile.convert(Image.FORMAT_RGB8)
+		tile.resize(w, h, Image.INTERPOLATE_LANCZOS)
+		sheet.blit_rect(tile, Rect2i(0, 0, w, h), Vector2i((i % 2) * w, (i / 2) * h))
+	sheet.save_png(_out_dir.path_join("plate_loss.png"))
+	ledger.call("_rpc_plates", peer, 0, 0)
+	await _frames(4)
+
+
+func _finisher_shot(shot: String) -> void:
+	_world.clear_all_enemies()
+	await _reset(Vector3(0, 0.3, 0))
+	await _frames(12)
+	var aim: Vector3 = Vector3(sin(_hero.get_facing()), 0.0, cos(_hero.get_facing()))
+	var director: RunDirector = get_tree().get_first_node_in_group("run_director") as RunDirector
+	var spot: Vector3 = _hero.global_position + aim * 2.7
+	var victim: EnemyBase = director.spawn_enemy(spot, GameTypes.BiomeType.SUNLIT_WILDS, GameTypes.EnemyGimmickType.STANDARD)
+	victim.set_physics_process(false)
+	victim.global_position = spot
+	victim.reset_physics_interpolation()
+	victim.set_max_hp(1000.0)
+	victim.set_modifiers(0.0, 0.0, 0.0)
+	victim.apply_damage({"amount": 930.0, "source_peer_id": 1, "source_tag": "test"})
+	await _frames(3)
+	_hero.face_aim(0.2)
+	_aim_at(Fx.center(victim))
+	await _frames(3)
+	var fin_fwd: Vector3 = Vector3(sin(_hero.get_facing()), 0.0, cos(_hero.get_facing()))
+	var fin_center: Vector3 = _hero.global_position + fin_fwd * 1.35
+	_pose_around(fin_center, 72.0, 8.2, 1.3, 0.6, 46.0)
+	await _frames(2)
+	var stages: Dictionary = {}
+	if _combat().has_method("get_finisher_stage_seconds"):
+		stages = _combat().call("get_finisher_stage_seconds")
+	if stages.is_empty():
+		stages = {
+			"windup": GameConfig.num("hero_iron_man.combat.execution_windup_s", 0.25),
+			"impact": GameConfig.num("hero_iron_man.combat.execution_impact_s", 0.15),
+			"hold": GameConfig.num("hero_iron_man.combat.execution_hold_s", 0.5),
+			"settle": GameConfig.num("hero_iron_man.combat.execution_settle_s", 0.3),
+			"total": GameConfig.num("hero_iron_man.combat.execution_duration_s", 1.2),
+		}
+	var wind: float = float(stages.get("windup", 0.25))
+	var impact: float = float(stages.get("impact", 0.15))
+	var hold: float = float(stages.get("hold", 0.5))
+	var settle: float = float(stages.get("settle", 0.3))
+	var total: float = float(stages.get("total", 1.2))
+	var beat: float = 0.0
+	match shot:
+		"finisher_windup":
+			beat = wind * 0.55
+		"finisher_strike":
+			beat = wind + impact + hold * 0.18
+		"finisher_hold":
+			beat = wind + impact + hold * 0.55
+		"finisher_settle":
+			beat = maxf(0.0, total - settle * 0.35)
+	_combat().finish()
+	await _frames(maxi(1, int(round(beat * 60.0))))
+	_pose_around(fin_center, 72.0, 8.2, 1.3, 0.6, 46.0)
+	await _frames(1)
+	await _capture(shot)
+	for i: int in 90:
+		if not _combat().has_method("is_finishing") or not bool(_combat().call("is_finishing")):
+			break
+		await get_tree().physics_frame
+	_world.clear_all_enemies()

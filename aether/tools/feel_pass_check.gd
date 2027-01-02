@@ -477,7 +477,18 @@ func _run() -> void:
 		hc.energy = hc.energy_cap()
 		await _tap("special_q")
 		await _frames(4)
-		if hc.get_cooldown("q") <= 0.0:
+		# Petrel's Q charges a Nova and then opens the Arc Refocuser mode: its cooldown starts when the mode folds.
+		if hc is PetrelCombat:
+			var pc: PetrelCombat = hc as PetrelCombat
+			if not (pc.is_charging_nova() or pc.is_refocuser_active() or pc.get_cooldown("q") > 0.0):
+				qe_failed.append("hero_%d_q" % h_idx)
+			await _until(func() -> bool: return not pc.is_busy(), 1.5)
+			if pc.is_refocuser_active():
+				await _tap("special_q")
+				await _frames(2)
+			if pc.is_refocuser_active() or pc.get_cooldown("q") <= 0.0:
+				qe_failed.append("hero_%d_qfold" % h_idx)
+		elif hc.get_cooldown("q") <= 0.0:
 			qe_failed.append("hero_%d_q" % h_idx)
 		# Tempest's Q is a 0.5 s aimable windup that locks E until the lance is released.
 		if hc is TempestCombat:
@@ -569,6 +580,13 @@ func _run() -> void:
 		await _tap("special_q")
 		nova_ok = p4_combat.is_charging_nova() and p4_combat.shield <= 0.0
 		await _until(func() -> bool: return not p4_combat.is_busy(), 1.5)
+		await _frames(3)
+		# The Nova now leaves the Arc Refocuser out; fold it before lighting the Unibooster.
+		nova_ok = nova_ok and p4_combat.is_refocuser_active() and p4_combat.get_refocuser_left() > 6.0
+		await _tap("special_q")
+		await _frames(2)
+		nova_ok = nova_ok and not p4_combat.is_refocuser_active() and p4_combat.get_cooldown("q") > 0.0
+		p4_combat.cooldowns["q"] = 0.0
 		p4_combat.cooldowns["e"] = 0.0
 		p4_combat.energy = 100.0
 		var ram_start: Vector3 = p4.global_position
@@ -579,7 +597,7 @@ func _run() -> void:
 		await _until(func() -> bool: return not p4_combat.is_ramming(), 5.5)
 		ram_ok = ramming and not p4_combat.is_ramming() and p4.global_position.distance_to(ram_start) > 4.0
 	_check(pulse_ok, "46", "Petrel LMB pulses alternate palms on one energy bar, no lockout", pulse_detail)
-	_check(nova_ok, "47", "Petrel Q charges the Repulsor Nova and gives no shield")
+	_check(nova_ok, "47", "Petrel Q charges the Repulsor Nova, opens the Arc Refocuser and gives no shield")
 	_check(ram_ok, "48", "Petrel E Unibooster rams with damage reduction and ends by itself")
 
 	var unibeam_dps: float = GritConfig.petrel_num("petrel_unibeam_dps", 0.0)

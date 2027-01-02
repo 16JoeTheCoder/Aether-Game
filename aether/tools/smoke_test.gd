@@ -1732,11 +1732,17 @@ func _check_petrel_kit() -> void:
 	await _tap("special_q")
 	_want(await _until(func() -> bool: return near_foe.get_hp() < before, 1.5) and combat.get_cooldown("q") > 0.0 and combat.shield <= 0.0, "Q did not set off the Nova (cd %.1f, shield %.0f)" % [combat.get_cooldown("q"), combat.shield])
 	await _until(func() -> bool: return not arms.is_busy(), 1.0)
+	await _wait(0.06)
+	_want(arms.is_refocuser_active() and arms.get_refocuser_left() > 6.0, "Q did not leave the Arc Refocuser out")
+	# Q again folds it: the cooldown starts at the end, and there is no second Nova.
+	await _tap("special_q")
+	_want(not arms.is_refocuser_active() and combat.get_cooldown("q") > 0.0, "Q again did not fold the Refocuser (active %s cd %.1f)" % [str(arms.is_refocuser_active()), combat.get_cooldown("q")])
 	# E: the Unibooster carries him a long way and ends by itself.
 	await _clear_foes()
 	hero.recall_to(DECK + Vector3(0, 30, 10))
 	await _until(func() -> bool: return not hero.is_on_floor(), 1.0)
 	hero.set_state(GameTypes.MovementState.HOVER)
+	combat.cooldowns["q"] = 0.0
 	combat.cooldowns["e"] = 0.0
 	combat.energy = 100.0
 	var ram_from: Vector3 = hero.global_position
@@ -1759,10 +1765,9 @@ func _check_petrel_kit() -> void:
 	_hit(weak, 90.0)
 	await _aim(hero, Fx.center(weak))
 	await _tap("interact_f")
+	_want(await _until(func() -> bool: return not is_instance_valid(weak) or weak.is_dead(), 1.0), "F did not finish a foe at 10%")
+	await _until(func() -> bool: return hero.get_movement_state() == GameTypes.MovementState.GROUNDED, 2.5)
 	await _wait(0.2)
-	_want(not is_instance_valid(weak) or weak.is_dead(), "F did not finish a foe at 10%")
-	await _wait(0.9)
-	await _until(func() -> bool: return hero.get_movement_state() == GameTypes.MovementState.GROUNDED, 1.5)
 	await _clear_foes()
 	hero.recall_to(DECK + Vector3.UP * 0.2)
 	hero.repair_full()

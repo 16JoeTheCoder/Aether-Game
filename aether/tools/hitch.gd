@@ -97,6 +97,14 @@ func _run() -> void:
 		ledger.call("_rpc_plates", 1, CookedLedger.ALL, CookedLedger.ALL)
 		for plate: int in CookedLedger.PLATES:
 			ledger.call("_rpc_lost", 1, plate, Vector3(6, 4, 0)))
+	for fin_round: int in 2:
+		var target: EnemyBase = _weak_foe(director, hero)
+		await get_tree().create_timer(0.3).timeout
+		var fin_label: String = "finisher (first)" if fin_round == 0 else "finisher (2nd)"
+		await _event(fin_label, func() -> void: hero.get_combat().finish(), 2.0)
+		await get_tree().create_timer(0.4).timeout
+		if is_instance_valid(target):
+			target.queue_free()
 	await _event("comic word", func() -> void: CookedLedger.shout("BONK", at + Vector3.UP * 2.0))
 	await _event("new suit", func() -> void: ledger.call("_rpc_plates", 1, 0, 0))
 	await _event("report cards", func() -> void: ledger.show_cards())
@@ -107,6 +115,18 @@ func _run() -> void:
 	await _event("archon phase 2", func() -> void: boss.skip_phase(), 5.0)
 	await _event("archon phase 3", func() -> void: boss.skip_phase(), 5.0)
 	get_tree().quit()
+
+
+## A raider on 10% health right in front of the hero, standing still for the finisher.
+func _weak_foe(director: RunDirector, hero: PetrelHero) -> EnemyBase:
+	var ahead: Vector3 = Vector3(sin(hero.get_facing()), 0.0, cos(hero.get_facing()))
+	var foe: EnemyBase = director.spawn_enemy(hero.global_position + ahead * 2.7, 1, 0)
+	if foe != null:
+		foe.set_physics_process(false)
+		foe.set_max_hp(1000.0)
+		foe.set_modifiers(0.0, 0.0, 0.0)
+		foe.apply_damage({"amount": 930.0, "source_peer_id": hero.get_peer_id(), "source_tag": "test"})
+	return foe
 
 
 ## Each ability twice: the first use shows what the warm-up missed, the second what it costs for real.
@@ -206,6 +226,14 @@ func _petrel(director: RunDirector, at: Vector3) -> void:
 		combat.energy = 100.0
 		await _event("unibooster", combat.ability_e, 1.5)
 		await _event("ride ends", combat.ability_e, 1.0)
+		combat.cooldowns["q"] = 0.0
+		combat.energy = 100.0
+		await _event("refocuser", func() -> void:
+			combat.ability_q()
+			get_tree().create_timer(0.45).timeout.connect(func() -> void: combat.fire_pulse()), 2.0)
+		if combat.is_refocuser_active():
+			combat.ability_q()
+		await get_tree().create_timer(0.2).timeout
 		combat.set("_ult_cd", 0.0)
 
 

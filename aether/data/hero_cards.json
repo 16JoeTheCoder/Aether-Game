@@ -30,8 +30,8 @@
         },
         {
           "key": "Q",
-          "name": "Repulsor Nova",
-          "desc": "A short charge, then a shockwave that throws foes and fire back",
+          "name": "Arc Refocuser",
+          "desc": "A shockwave, then eight blades open: you move slower and every pulse hits harder, with two extra rays. Q, E or X folds them",
           "icon": "petrel_nova"
         },
         {
