@@ -71,7 +71,6 @@ static func author_clips(player: AnimationPlayer, skeleton: Skeleton3D, hero_id:
 		lib = AnimationLibrary.new()
 		player.add_animation_library("", lib)
 	var prefix: String = detect_skeleton_prefix(player, skeleton)
-	var is_brawler: bool = hero_id == &"STORM_BREAKER"
 
 	# --- Pass 1 & 2: Takeoff variants ---
 	_register(lib, "takeoff", _build_clip(skeleton, prefix, 0.42, Animation.LOOP_NONE, [
@@ -121,13 +120,13 @@ static func author_clips(player: AnimationPlayer, skeleton: Skeleton3D, hero_id:
 		[0.8, Vector3(0, 0.07, 0), {"pelvis": Vector3(-6, 0, 0), "spine_02": Vector3(-3, 0, 0), "Head": Vector3(5, 0, 0), "upperarm_l": Vector3(14, 0, -34), "lowerarm_l": Vector3(-20, 0, -10), "upperarm_r": Vector3(14, 0, 34), "lowerarm_r": Vector3(-20, 0, 10), "thigh_l": Vector3(-10, 0, 6), "calf_l": Vector3(18, 0, 0), "thigh_r": Vector3(-28, 0, -7), "calf_r": Vector3(42, 0, 0), "foot_l": Vector3(22, 0, 0), "foot_r": Vector3(26, 0, 0)}],
 		[1.6, Vector3(0, 0.0, 0), {"pelvis": Vector3(-4, 0, 0), "spine_02": Vector3(-5, 0, 0), "Head": Vector3(4, 0, 0), "upperarm_l": Vector3(10, 0, -28), "lowerarm_l": Vector3(-24, 0, -8), "upperarm_r": Vector3(10, 0, 28), "lowerarm_r": Vector3(-24, 0, 8), "thigh_l": Vector3(-6, 0, 5), "calf_l": Vector3(12, 0, 0), "thigh_r": Vector3(-24, 0, -6), "calf_r": Vector3(36, 0, 0), "foot_l": Vector3(18, 0, 0), "foot_r": Vector3(22, 0, 0)}],
 	]))
-	var cruise_arm_r: Vector3 = Vector3(-92, 0, 12) if is_brawler else Vector3(32, 0, 24)
+	var cruise_arm_r: Vector3 = Vector3(32, 0, 24)
 	_register(lib, "flight_cruise_hero", _build_clip(skeleton, prefix, 1.2, Animation.LOOP_LINEAR, [
 		[0.0, Vector3(0, 0.0, 0), {"pelvis": Vector3(36, 0, 0), "spine_01": Vector3(8, 0, 0), "spine_02": Vector3(-10, 0, 0), "neck_01": Vector3(-16, 0, 0), "Head": Vector3(-22, 0, 0), "upperarm_l": Vector3(32, 0, -24), "lowerarm_l": Vector3(-16, 0, 0), "upperarm_r": cruise_arm_r, "lowerarm_r": Vector3(-14, 0, 0), "thigh_l": Vector3(14, 0, 4), "calf_l": Vector3(14, 0, 0), "thigh_r": Vector3(-6, 0, -4), "calf_r": Vector3(26, 0, 0), "foot_l": Vector3(30, 0, 0), "foot_r": Vector3(32, 0, 0)}],
 		[0.6, Vector3(0, 0.04, 0), {"pelvis": Vector3(39, 0, 0), "spine_01": Vector3(8, 0, 0), "spine_02": Vector3(-12, 0, 0), "neck_01": Vector3(-18, 0, 0), "Head": Vector3(-24, 0, 0), "upperarm_l": Vector3(36, 0, -28), "lowerarm_l": Vector3(-14, 0, 0), "upperarm_r": cruise_arm_r + Vector3(0, 0, 3), "lowerarm_r": Vector3(-12, 0, 0), "thigh_l": Vector3(16, 0, 4), "calf_l": Vector3(18, 0, 0), "thigh_r": Vector3(-4, 0, -4), "calf_r": Vector3(22, 0, 0), "foot_l": Vector3(32, 0, 0), "foot_r": Vector3(34, 0, 0)}],
 		[1.2, Vector3(0, 0.0, 0), {"pelvis": Vector3(36, 0, 0), "spine_01": Vector3(8, 0, 0), "spine_02": Vector3(-10, 0, 0), "neck_01": Vector3(-16, 0, 0), "Head": Vector3(-22, 0, 0), "upperarm_l": Vector3(32, 0, -24), "lowerarm_l": Vector3(-16, 0, 0), "upperarm_r": cruise_arm_r, "lowerarm_r": Vector3(-14, 0, 0), "thigh_l": Vector3(14, 0, 4), "calf_l": Vector3(14, 0, 0), "thigh_r": Vector3(-6, 0, -4), "calf_r": Vector3(26, 0, 0), "foot_l": Vector3(30, 0, 0), "foot_r": Vector3(32, 0, 0)}],
 	]))
-	var boost_arm_r: Vector3 = Vector3(-156, 0, 8) if is_brawler else Vector3(44, 0, 14)
+	var boost_arm_r: Vector3 = Vector3(44, 0, 14)
 	_register(lib, "flight_boost_hero", _build_clip(skeleton, prefix, 0.8, Animation.LOOP_LINEAR, [
 		[0.0, Vector3(0, 0.0, 0), {"pelvis": Vector3(72, 0, 0), "spine_01": Vector3(6, 0, 0), "spine_02": Vector3(-14, 0, 0), "spine_03": Vector3(-12, 0, 0), "neck_01": Vector3(-22, 0, 0), "Head": Vector3(-30, 0, 0), "upperarm_l": Vector3(44, 0, -14), "lowerarm_l": Vector3(-8, 0, 0), "upperarm_r": boost_arm_r, "lowerarm_r": Vector3(-8, 0, 0), "thigh_l": Vector3(8, 0, 2), "calf_l": Vector3(6, 0, 0), "thigh_r": Vector3(10, 0, -2), "calf_r": Vector3(8, 0, 0), "foot_l": Vector3(42, 0, 0), "foot_r": Vector3(42, 0, 0)}],
 		[0.4, Vector3(0, 0.02, 0), {"pelvis": Vector3(74, 0, 0), "spine_01": Vector3(6, 0, 0), "spine_02": Vector3(-15, 0, 0), "spine_03": Vector3(-13, 0, 0), "neck_01": Vector3(-23, 0, 0), "Head": Vector3(-31, 0, 0), "upperarm_l": Vector3(48, 0, -16), "lowerarm_l": Vector3(-6, 0, 0), "upperarm_r": boost_arm_r + Vector3(2, 0, 0), "lowerarm_r": Vector3(-6, 0, 0), "thigh_l": Vector3(10, 0, 2), "calf_l": Vector3(8, 0, 0), "thigh_r": Vector3(8, 0, -2), "calf_r": Vector3(6, 0, 0), "foot_l": Vector3(44, 0, 0), "foot_r": Vector3(44, 0, 0)}],

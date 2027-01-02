@@ -838,7 +838,10 @@ func _clip_for(state: int, velocity: Vector3, on_floor: bool) -> String:
 		GameTypes.MovementState.AERIAL_EXECUTION:
 			return "aerial_exec_grab"
 	if now < _loco_until_ms and not _loco_clip.is_empty():
-		return _loco_clip
+		if on_floor and (_loco_clip == "landing" or _loco_clip == "landing_heavy") and Vector2(velocity.x, velocity.z).length() > 1.5:
+			_loco_until_ms = 0
+		else:
+			return _loco_clip
 	if not on_floor and _guided_fall:
 		return _glide_clip()
 	if not on_floor:

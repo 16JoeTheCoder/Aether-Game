@@ -20,6 +20,8 @@ var _hammer: StormHammer
 var _beat: int = 0
 var _beat_ms: int = -10000
 var _swing_queued: bool = false
+var _swing_hit_left: float = -1.0
+var _swing_hit_beat: int = 0
 var _throw_cd: float = 0.0
 var _rmb_held: float = 0.0
 var _rmb_threw: bool = false
@@ -91,6 +93,7 @@ func tick(delta: float, can_act: bool) -> void:
 		energy = minf(energy_cap(), energy + GameConfig.num("hero_iron_man.reactor.base_regen_per_s", 14.0) * extra * delta)
 		heat = maxf(0.0, heat - 12.0 * extra * delta)
 	super(delta, can_act)
+	_tick_swing_hit(delta, can_act)
 	_spin_vortex(delta)
 	_call_storm(delta)
 	_fly_leap(delta, can_act)
@@ -166,6 +169,7 @@ func _read_throw(delta: float) -> void:
 func ability_q() -> void:
 	if float(cooldowns["q"]) > 0.0 or _storm_windup >= 0.0 or _odin_phase != ODIN_IDLE or not _spend(_grit("storm_energy_cost", 28.0)):
 		return
+	_cancel_swing()
 	cooldowns["q"] = _grit("storm_cooldown_s", 9.0)
 	_storm_windup = _grit("storm_windup_s", 0.5)
 	_hero.release_harpoon()
@@ -296,6 +300,7 @@ func _rpc_storm(kind: String, at: Vector3, to: Vector3, size: float) -> void:
 func ability_e() -> void:
 	if float(cooldowns["e"]) > 0.0 or _odin_phase != ODIN_IDLE:
 		return
+	_cancel_swing()
 	if _hero.is_on_floor() and _leap < 0.0:
 		cooldowns["e"] = _grit("leap_cooldown_s", 3.5)
 		_leap = 0.0
@@ -383,7 +388,27 @@ func swing() -> void:
 	# Pass 9: if locking onto a boss melee anchor, lunge in for heavy melee + armor break and get thrown clear.
 	if try_boss_melee_lunge(_swing_damage(last) * damage_dealt_mult(), "storm_maul"):
 		return
-	get_tree().create_timer(SWING_HITS[_beat]).timeout.connect(_land_swing.bind(_beat))
+	_swing_hit_beat = _beat
+	_swing_hit_left = SWING_HITS[_beat]
+
+
+func _cancel_swing() -> void:
+	_swing_hit_left = -1.0
+	_swing_queued = false
+
+
+func _tick_swing_hit(delta: float, can_act: bool) -> void:
+	if _swing_hit_left < 0.0:
+		return
+	if not can_act or not _hero.is_armored() or _slamming or _storm_windup >= 0.0 or _odin_phase != ODIN_IDLE:
+		_cancel_swing()
+		return
+	var rate: float = _grit("odinforce_attack_speed_mult", 1.25) if _odin_on else 1.0
+	_swing_hit_left -= delta * rate
+	if _swing_hit_left <= 0.0:
+		var beat: int = _swing_hit_beat
+		_swing_hit_left = -1.0
+		_land_swing(beat)
 
 
 func _land_swing(beat: int) -> void:
@@ -439,7 +464,7 @@ func storm_fist() -> void:
 		StormAudio.arc(hand)
 		return
 	_rpc_storm.rpc("arc", hand, Fx.center(foe), 1.0)
-	PhysicsImpactBus.impact(foe, _hero.get_peer_id(), _num("arc_damage", 34.0) * forge(), "storm_edge", _hero.get_aim_direction() * 9.0, Fx.center(foe))
+	PhysicsImpactBus.impact(foe, _hero.get_peer_id(), _grit("arc_damage", _num("arc_damage", 34.0)) * forge(), "storm_edge", _hero.get_aim_direction() * 9.0, Fx.center(foe))
 
 
 ## The crowned axe finishes its combo with a blade of lightning that travels on without it.
@@ -498,6 +523,7 @@ func split_through_relay(from: Vector3, prism: Vector3, damage: float) -> int:
 func throw_hammer() -> void:
 	if not has_hammer() or not _spend(_grit("throw_energy_cost", 9.0)):
 		return
+	_cancel_swing()
 	_throw_cd = _grit("throw_cooldown_s", 0.9)
 	_fire_cd = 0.3
 	add_heat(5.0)
@@ -577,7 +603,7 @@ func catch_hammer(hammer: StormHammer) -> void:
 	_hero.broadcast_anim("catch_ally", 0.25, true)
 	_hero.get_camera_rig().kick(-_hero.get_aim_direction(), 0.3 if hammer.is_hauled() else 0.15)
 	if hammer.is_hauled() and hammer.has_drawn_blood():
-		thunderclap(_num("clap_radius_m", 10.0) * 0.6, _num("clap_damage", 70.0))
+		thunderclap(_grit("clap_radius_m", _num("clap_radius_m", 10.0)) * 0.6, _grit("clap_damage", _num("clap_damage", 70.0)))
 
 
 # --- Slam and vortex -----------------------------------------------------------------------------
@@ -636,6 +662,7 @@ func _spin_vortex(delta: float) -> void:
 func start_beam() -> void:
 	if not is_ultimate_ready() or not _spend(_odin_cost()):
 		return
+	_cancel_swing()
 	_supercharged = false
 	_odin_cd = _grit("odinforce_cooldown_s", 24.0)
 	_storm_windup = -1.0

@@ -6,11 +6,25 @@ extends HeroRigAnimator
 
 const HAMMER: String = "res://assets/models/shared_attachments/storm_hammer_lod0.glb"
 const AXE: String = "res://assets/models/shared_attachments/storm_axe_lod0.glb"
+const MOVES: Dictionary = {
+	"idle_grounded": {"loop": true, "in": 0.25},
+	"idle_var_a": {"loop": true, "in": 0.45},
+	"idle_var_b": {"loop": true, "in": 0.45},
+	"tempest_hover": {"loop": true, "in": 0.35},
+	"tempest_flight_cruise": {"loop": true, "in": 0.28},
+	"tempest_flight_boost": {"loop": true, "in": 0.20},
+}
 
 var _hammer: Node3D
 var _held: bool = true
 var _cape: TempestCape
 var _regalia: TempestRegalia
+
+
+func _author_own(skeleton: Skeleton3D) -> void:
+	TempestPoses.fill(_player, skeleton)
+	_moves = _moves.duplicate()
+	_moves.merge(MOVES, true)
 
 
 func _ready() -> void:

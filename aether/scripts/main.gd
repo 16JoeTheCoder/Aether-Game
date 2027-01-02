@@ -80,6 +80,7 @@ func _exit_tree() -> void:
 	CreatureAnims.release()
 	HeroMotion.release()
 	PetrelPoses.release()
+	TempestPoses.release()
 	PetrelAnimator.release()
 	PetrelMissile.release()
 	SurfaceKit.release()
