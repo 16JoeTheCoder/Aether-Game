@@ -49,6 +49,20 @@ var _wake_timer: float = 0.0
 var _drones: Array[MeshInstance3D] = []
 var _drone_timer: float = 0.0
 var _boss_tools: Array[String] = []
+## Staged finisher beat (shared by all six heroes). Only the local hero ever runs this.
+const FINISHER_RESERVATION: String = "_aether_finisher"
+var _finishing: bool = false
+var _fin_elapsed: float = 0.0
+var _fin_total: float = 1.2
+var _fin_windup: float = 0.25
+var _fin_impact: float = 0.15
+var _fin_hold: float = 0.5
+var _fin_settle: float = 0.3
+var _fin_impact_done: bool = false
+var _fin_victim: Node3D = null
+var _fin_victim_start: Vector3 = Vector3.ZERO
+var _fin_lunge_from: Vector3 = Vector3.ZERO
+var _fin_lunge_target: Vector3 = Vector3.ZERO
 
 
 func setup(hero: PetrelHero) -> void:
@@ -151,6 +165,7 @@ func tick(delta: float, can_act: bool) -> void:
 	_shove_cd -= delta
 	for key: String in cooldowns:
 		cooldowns[key] = maxf(0.0, float(cooldowns[key]) - delta)
+	_tick_finisher(delta)
 	_poll_ultimate_ready()
 	if can_act:
 		if _hero.is_building() or _slamming:
@@ -986,30 +1001,261 @@ func _on_assemble(duration_s: float, peer_ids: Array[int]) -> void:
 		energy = 100.0
 
 
-## V: any foe under 15% health and in reach dies in style. With nobody that weak around it is a quick shove.
+## F: any foe under 15% health and in reach dies in style. With nobody that weak around it is a quick shove.
+## The beat is staged (wind-up lunge -> impact -> hold -> settle, default 1.2 s): the kill, heal, tag-team, black box,
+## FX and local hit-stop all land on the impact frame, never on the key press. i-frames cover the whole beat.
 func finish() -> void:
-	if _shove_cd > 0.0:
+	if _finishing or _shove_cd > 0.0:
 		return
-	_shove_cd = 0.45
 	var victim: Node3D = _finishable()
 	if victim == null:
+		_shove_cd = 0.45
 		shove()
 		return
+	if _hero == null or not _hero.is_armored() or _hero.is_eliminated() or _hero.get_movement_state() == GameTypes.MovementState.RAGDOLL or _hero.get_movement_state() == GameTypes.MovementState.DOWNED:
+		return
+	_read_execution_stages()
+	if not _reserve_finisher(victim, _fin_total):
+		return
+	_shove_cd = 0.45
+	_finishing = true
+	_fin_elapsed = 0.0
+	_fin_impact_done = false
+	_fin_victim = victim
+	_fin_victim_start = victim.global_position
+	_fin_lunge_from = _hero.global_position
+	_aim_finisher_lunge()
+	_hero.begin_execution(_fin_total)
+	_hero.face_aim(minf(0.35, _fin_windup))
+	# Hold the victim still as far as the existing host API allows while the wind-up plays out.
+	afflict(victim, "stun", _fin_windup + 0.12)
+	var cam: HeroCamera = _hero.get_camera_rig()
+	if cam != null:
+		cam.finisher_cam(victim, _fin_windup, _fin_impact, _fin_hold, _fin_settle)
+
+
+## Where the lunge ends: 1.6 m short of the victim, wherever it drifts during the wind-up.
+func _aim_finisher_lunge() -> void:
+	var toward: Vector3 = _fin_victim.global_position - _fin_lunge_from
+	_fin_lunge_target = _fin_lunge_from
+	if toward.length() > 1.6:
+		_fin_lunge_target += toward - toward.normalized() * 1.6 + Vector3.UP * 0.2
+
+
+func _read_execution_stages() -> void:
+	_fin_total = maxf(0.1, _cfg("execution_duration_s", 1.2))
+	var w: float = maxf(0.0, _cfg("execution_windup_s", 0.25))
+	var i: float = maxf(0.0, _cfg("execution_impact_s", 0.15))
+	var h: float = maxf(0.0, _cfg("execution_hold_s", 0.5))
+	var s: float = maxf(0.0, _cfg("execution_settle_s", 0.3))
+	var sum: float = w + i + h + s
+	if sum <= 0.0001:
+		w = 0.25
+		i = 0.15
+		h = 0.5
+		s = 0.3
+		sum = 1.2
+	var scale: float = _fin_total / sum
+	_fin_windup = w * scale
+	_fin_impact = i * scale
+	_fin_hold = h * scale
+	_fin_settle = maxf(0.0, _fin_total - _fin_windup - _fin_impact - _fin_hold)
+
+
+func _reserved_by_other(victim: Node3D) -> bool:
+	if victim == null or not is_instance_valid(victim) or not victim.has_meta(FINISHER_RESERVATION):
+		return false
+	var info: Variant = victim.get_meta(FINISHER_RESERVATION)
+	if not (info is Dictionary):
+		victim.remove_meta(FINISHER_RESERVATION)
+		return false
+	var d: Dictionary = info as Dictionary
+	var now: int = Time.get_ticks_msec()
+	if now > int(d.get("until", 0)):
+		victim.remove_meta(FINISHER_RESERVATION)
+		return false
+	return int(d.get("owner", 0)) != _hero.get_instance_id()
+
+
+func _reserve_finisher(victim: Node3D, seconds: float) -> bool:
+	if _reserved_by_other(victim):
+		return false
+	victim.set_meta(FINISHER_RESERVATION, {"owner": _hero.get_instance_id(), "until": Time.get_ticks_msec() + int(ceil(seconds * 1000.0)) + 200})
+	return true
+
+
+func _release_finisher(victim: Variant) -> void:
+	if victim == null or not is_instance_valid(victim):
+		return
+	var node: Node3D = victim as Node3D
+	if node == null or not node.has_meta(FINISHER_RESERVATION):
+		return
+	var info: Variant = node.get_meta(FINISHER_RESERVATION)
+	if info is Dictionary and int((info as Dictionary).get("owner", 0)) == _hero.get_instance_id():
+		node.remove_meta(FINISHER_RESERVATION)
+
+
+func is_finishing() -> bool:
+	return _finishing
+
+
+func get_finisher_stage_seconds() -> Dictionary:
+	return {"windup": _fin_windup, "impact": _fin_impact, "hold": _fin_hold, "settle": _fin_settle, "total": _fin_total}
+
+
+func _victim_still_valid() -> bool:
+	if _fin_victim == null or not is_instance_valid(_fin_victim) or not _fin_victim.is_inside_tree():
+		return false
+	if _fin_victim.is_queued_for_deletion():
+		return false
+	if _fin_victim.has_method("is_finishable") and not bool(_fin_victim.call("is_finishable")):
+		return false
+	return true
+
+
+func _restore_after_finisher() -> void:
+	if _hero == null or not is_instance_valid(_hero) or not _hero.is_inside_tree():
+		return
+	var near_ground: bool = _hero.is_on_floor() or _hero.global_position.y - _hero.ground_point(_hero.global_position).y <= 0.6
+	if near_ground:
+		_hero.set_state(GameTypes.MovementState.GROUNDED)
+	else:
+		_hero.set_state(GameTypes.MovementState.HOVER)
+	_hero.velocity = Vector3.ZERO
+
+
+func _abort_finisher(restore_hero_state: bool) -> void:
+	if not _finishing:
+		return
+	_finishing = false
+	_fin_impact_done = false
+	# The victim may be freed by now: hand the field over as it is, never through a typed local.
+	_release_finisher(_fin_victim)
+	_fin_victim = null
+	if _hero != null and is_instance_valid(_hero) and _hero.is_inside_tree():
+		var cam: HeroCamera = _hero.get_camera_rig()
+		if cam != null:
+			cam.cancel_finisher()
+		if restore_hero_state and _hero.get_movement_state() == GameTypes.MovementState.AERIAL_EXECUTION:
+			_restore_after_finisher()
+	elif _hero != null and is_instance_valid(_hero):
+		var cam_free: HeroCamera = _hero.get_camera_rig()
+		if cam_free != null:
+			cam_free.cancel_finisher()
+
+
+func _end_finisher() -> void:
+	if not _finishing:
+		return
+	_finishing = false
+	_fin_impact_done = false
+	# The victim may be freed by now: hand the field over as it is, never through a typed local.
+	_release_finisher(_fin_victim)
+	_fin_victim = null
+	if _hero != null and is_instance_valid(_hero) and _hero.is_inside_tree():
+		var cam: HeroCamera = _hero.get_camera_rig()
+		if cam != null:
+			cam.cancel_finisher()
+		var state: int = _hero.get_movement_state()
+		if state == GameTypes.MovementState.AERIAL_EXECUTION or state == GameTypes.MovementState.HOVER:
+			_restore_after_finisher()
+
+
+func _exit_tree() -> void:
+	if _finishing:
+		_finishing = false
+		_release_finisher(_fin_victim)
+		_fin_victim = null
+
+
+## One physics tick of the staged finisher. Runs for every hero through the shared tick().
+func _tick_finisher(delta: float) -> void:
+	if not _finishing:
+		return
+	if _hero == null or not is_instance_valid(_hero) or not _hero.is_inside_tree():
+		_abort_finisher(false)
+		return
+	var hero_state: int = _hero.get_movement_state()
+	if not _hero.is_armored() or _hero.is_eliminated():
+		_abort_finisher(false)
+		return
+	if hero_state != GameTypes.MovementState.AERIAL_EXECUTION:
+		# The controller timer can end a tick before ours after the impact already landed: finish cleanly, then settle.
+		if _fin_impact_done and hero_state in [GameTypes.MovementState.GROUNDED, GameTypes.MovementState.HOVER, GameTypes.MovementState.FLIGHT_CRUISE]:
+			_end_finisher()
+			return
+		# Hero downed, ragdolled, taken out of the beat or leaving: stop cleanly. Before impact nothing is granted.
+		_abort_finisher(hero_state != GameTypes.MovementState.RAGDOLL and hero_state != GameTypes.MovementState.DOWNED)
+		return
+	if not _fin_impact_done:
+		if not _victim_still_valid():
+			_abort_finisher(true)
+			return
+		if _fin_victim.global_position.distance_to(_fin_victim_start) > _cfg("execution_victim_move_tolerance_m", 6.0):
+			_abort_finisher(true)
+			return
+		var prev: float = _fin_elapsed
+		_fin_elapsed += delta
+		if _fin_elapsed < _fin_windup:
+			_drive_finisher_lunge(prev, _fin_elapsed, delta)
+			return
+		_drive_finisher_lunge(prev, _fin_windup, delta)
+		_finisher_impact()
+		return
+	_fin_elapsed += delta
+	_hero.velocity = Vector3.UP * (60.0 * delta)
+	if _fin_elapsed >= _fin_total - 0.0001:
+		_end_finisher()
+
+
+func _drive_finisher_lunge(prev: float, now: float, delta: float) -> void:
+	_aim_finisher_lunge()
+	var s0: float = smoothstep(0.0, 1.0, prev / maxf(0.001, _fin_windup))
+	var s1: float = smoothstep(0.0, 1.0, now / maxf(0.001, _fin_windup))
+	# The same share of what is left each tick: it still arrives on time after a bump or when the victim moves.
+	var step: Vector3 = (_fin_lunge_target - _hero.global_position) * clampf((s1 - s0) / maxf(0.001, 1.0 - s0), 0.0, 1.0)
+	# Sweep with the body's own collider and slide along what it meets. Whatever still keeps him short, the bolt
+	# bridges: sight was checked at the key press, so a pressed finisher never fizzles on a stone.
+	for i: int in 4:
+		if step.length_squared() < 0.0000001:
+			break
+		var hit: KinematicCollision3D = _hero.move_and_collide(step)
+		if hit == null:
+			break
+		step = hit.get_remainder().slide(hit.get_normal())
+	# The controller drags AERIAL_EXECUTION down by 60 m/s^2 each tick; the small lift cancels that exactly.
+	_hero.velocity = Vector3.UP * (60.0 * delta)
+
+
+## Impact frame: revalidate, then host kill request, FX, camera punch, black box, heal, tag-team and local hit-stop.
+func _finisher_impact() -> void:
+	if _fin_impact_done:
+		return
+	if not _victim_still_valid():
+		_abort_finisher(true)
+		return
+	if _fin_victim.global_position.distance_to(_fin_victim_start) > _cfg("execution_victim_move_tolerance_m", 6.0):
+		_abort_finisher(true)
+		return
+	_fin_impact_done = true
+	var victim: Node3D = _fin_victim
 	var at: Vector3 = Fx.center(victim)
-	var from: Vector3 = _hero.global_position
-	_show("bolt", from + Vector3.UP, at, 2.0)
-	var step: Vector3 = victim.global_position - from
-	if step.length() > 2.0:
-		_hero.global_position = victim.global_position - step.normalized() * 1.6 + Vector3.UP * 0.2
+	_show("bolt", _hero.global_position + Vector3.UP, at, 2.0)
+	# Host-authoritative kill exactly once, on the impact frame (a client asks the host; the host refuses a dead target).
 	NetProtocol.execute_aerial_finisher.rpc_id(1, victim.get_path())
 	GameEvents.aerial_execution_triggered.emit(_hero.get_peer_id(), at)
-	GameEvents.black_box_highlight_triggered.emit(_finisher_title(), _finisher_line(), int(_cfg("hit_stop_black_box_ms", 120.0)))
+	# hit_stop_ms 0: the HUD's old world slow-mo would touch Engine.time_scale; our hit-stop is local HitFeel.freeze below.
+	GameEvents.black_box_highlight_triggered.emit(_finisher_title(), _finisher_line(), 0)
 	Fx.spike(get_tree(), "aerial_execution")
 	energy = energy_cap()
 	_hero.heal(_hero.get_max_hp() * _cfg("execution_heal_pct", 0.25))
-	_hero.begin_execution(_cfg("execution_duration_s", 0.8))
-	_hero.get_camera_rig().splat(_cfg("execution_duration_s", 0.8))
 	_tag_team(at)
+	var stop: float = clampf(_cfg("hit_stop_black_box_ms", 120.0) * 0.001, 0.0, 0.25)
+	if stop > 0.0:
+		HitFeel.freeze(_hero.get_animator(), stop)
+		if is_instance_valid(victim) and victim.is_inside_tree():
+			HitFeel.freeze(victim, stop)
+	_hero.face_aim(0.3)
 
 
 func _finisher_title() -> String:
@@ -1027,6 +1273,8 @@ func _finishable() -> Node3D:
 	var best_score: float = 0.25
 	for victim: Node3D in Fx.near(get_tree(), &"enemies", from, _cfg("execution_range_m", 22.0)):
 		if not bool(victim.call("is_finishable")):
+			continue
+		if _reserved_by_other(victim):
 			continue
 		var to: Vector3 = Fx.center(victim) - from
 		var score: float = aim.dot(to.normalized()) if to.length() > 5.0 else 1.0

@@ -67,6 +67,54 @@ static func warm(at: Vector3) -> void:
 			_instance._pack(tag, at, 1.0, 0.5)
 
 
+## Warms the whole finisher beat once: the pooled pulse + big_impact_02 pack are instantiated and played, the gore
+## pool draws a real gib/splat burst, and every finisher sound is played through the pooled voices.
+## Call from Warmup._process next to VfxManager.warm(global_position): `VfxManager.warm_finisher(global_position)`.
+## The position is optional: with no argument it uses a visible point just ahead of and below the active camera.
+static func warm_finisher(at: Vector3 = Vector3.INF) -> void:
+	if is_instance_valid(_instance):
+		_instance._warm_finisher(at)
+
+
+func _warm_finisher(at: Vector3) -> void:
+	var spot: Vector3 = at
+	if not spot.is_finite():
+		var camera: Camera3D = get_viewport().get_camera_3d()
+		if camera != null:
+			spot = camera.global_position - camera.global_basis.z * 14.0 - Vector3.UP * 9.0
+		else:
+			spot = global_position + Vector3.UP
+	# Pooled FX + pack exactly as _on_execution: pulse ring/ball shaders and the big_impact_02 scene drawn once.
+	Fx.pulse(self, spot, 9.0, Color(0.9, 0.05, 0.03), 0.45)
+	_pack("big_impact_02", spot, 2.2, 2.0)
+	# Finisher sounds through the pooled voices: loads and plays each stream once (hit flesh, wet crunch, thump, gore).
+	AudioMixer.play_at("hit_flesh", spot)
+	AudioMixer.play_at_tuned("hit_flesh_wet", spot, -7.0, 1.0)
+	AudioMixer.play_at_tuned("thump", spot, 3.0, 1.0, 0.0, 28.0)
+	AudioMixer.play_at("gore_splat", spot)
+	# A real pooled gore burst (mist, first decal, gibs) fills the lazily-created parts of GorePool and draws them once.
+	_warm_finisher_gore(spot)
+	var tree: SceneTree = get_tree()
+	if tree != null:
+		tree.create_timer(0.06, true, false, true).timeout.connect(_warm_finisher_gore.bind(spot))
+	# Comic-word config read + pool already built by the HUD; make sure its first flag check happens now.
+	ComicWords.is_enabled()
+
+
+func _warm_finisher_gore(spot: Vector3) -> void:
+	if not is_inside_tree():
+		return
+	GameEvents.explosive_gore_requested.emit({
+		"position": spot,
+		"direction": Vector3.UP,
+		"intensity": 1.6,
+		"is_arcane_ichor": false,
+		"is_boss_magma": false,
+		"spawn_gibs": true,
+		"gib_count": 10,
+	})
+
+
 static func dust(at: Vector3, radius: float) -> void:
 	if is_instance_valid(_instance):
 		_instance._dust_at(at, radius)
@@ -302,7 +350,7 @@ func _on_assemble(seconds: float, _peers: Array[int]) -> void:
 func _on_execution(_peer: int, at: Vector3) -> void:
 	Fx.pulse(self, at, 9.0, Color(0.9, 0.05, 0.03), 0.45)
 	_pack("big_impact_02", at, 2.2, 2.0)
-	shake_at(at, 0.7, 50.0)
+	shake_at(at, 0.7 * (0.3 if HudPrefs.reduce_motion() else 1.0), 50.0)
 
 
 func _on_plate_dropped(_id: int, at: Vector3) -> void:

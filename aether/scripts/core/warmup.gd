@@ -95,7 +95,7 @@ func _ready() -> void:
 		for path: String in AssetResolver.get_paths_for_role("audio.petrel_" + cue):
 			if ResourceLoader.exists(path):
 				_kept.append(load(path))
-	for part: String in ["unibooster", "hatch"]:
+	for part: String in ["unibooster", "hatch", "refocuser"]:
 		_place("res://assets/models/petrel/petrel_%s_lod0.glb" % part)
 	_petrel = PetrelFx.new()
 	add_child(_petrel)
@@ -147,6 +147,7 @@ func _process(_delta: float) -> void:
 	if _frames == 2:
 		VfxManager.explosion(global_position, 2.0)
 		VfxManager.warm(global_position)
+		VfxManager.warm_finisher(global_position)
 		StormFx.warm(self)
 		_petrel.show_all(global_position)
 		VfxManager.spark(global_position, Vector3.UP, Color.WHITE, 4)
