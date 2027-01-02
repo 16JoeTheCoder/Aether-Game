@@ -1,15 +1,15 @@
 class_name TempestHero
 extends PetrelHero
 
-## Tempest, the Thunderhead Brawler. Leaps instead of flying: hold jump to charge a Sky-Leap, double-tap to ride the
-## spinning maul down the wind. At a sprint nothing small stays standing in front.
+## Tempest, the Thunderhead Brawler. Normal jump + double-tap storm-god flight (hover, cruise, boost with S-brake);
+## E owns Stormfall. At a sprint nothing small stays standing in front.
 
 const CHECK_REACH_M: float = 2.2
 const CHECK_REPEAT_MS: int = 900
-const FULL_LEAP: float = 0.4
 
-var _charge: float = 0.0
 var _checked: Dictionary = {}
+var _flight_telemetry: Dictionary = {"forward": 0.0, "strafe": 0.0, "vertical": 0.0, "turn_rate": 0.0, "braking": false}
+var _prev_flight_yaw: float = 0.0
 
 
 func _kit_path() -> String:
@@ -37,7 +37,11 @@ func _num(key: String, fallback: float) -> float:
 
 
 func get_leap_charge() -> float:
-	return _charge
+	return 0.0
+
+
+func get_flight_telemetry() -> Dictionary:
+	return _flight_telemetry
 
 
 func _physics_process(delta: float) -> void:
@@ -46,33 +50,16 @@ func _physics_process(delta: float) -> void:
 		_body_check()
 
 
-# --- Sky-Leap and glide --------------------------------------------------------------------------
+# --- Jump and storm-god flight -------------------------------------------------------------------
 
-func _handle_jump(delta: float) -> void:
-	if Input.is_action_just_pressed("jump_ascend") and _double_tapped():
-		_charge = 0.0
+func _handle_jump(_delta: float) -> void:
+	if not Input.is_action_just_pressed("jump_ascend"):
+		return
+	if _double_tapped():
 		_toggle_flight()
-		return
-	if _state != GameTypes.MovementState.GROUNDED or not is_on_floor():
-		_charge = 0.0
-	elif Input.is_action_pressed("jump_ascend"):
-		_charge = minf(1.0, _charge + delta / _num("leap_charge_s", 0.9))
-		if _charge > 0.2:
-			_animator.play_once("leap_charge", 0.12)
-	elif _charge > 0.0 or Input.is_action_just_released("jump_ascend"):
-		sky_leap(_charge)
-
-
-## `charge` 0 is a hop, 1 clears a cliff.
-func sky_leap(charge: float) -> void:
-	_charge = 0.0
-	velocity.y = lerpf(GameConfig.num("hero_iron_man.jump_velocity", 10.5), _num("leap_velocity", 44.0), charge)
-	if charge < FULL_LEAP:
-		return
-	broadcast_anim("leap_launch", 0.6, false)
-	_camera.add_shake(0.25 * charge)
-	VfxManager.dust(global_position, 3.0 * charge)
-	VfxManager.sound("sonic_boom", global_position)
+	elif _state == GameTypes.MovementState.GROUNDED and is_on_floor():
+		velocity.y = GameConfig.num("hero_iron_man.jump_velocity", 10.5)
+		broadcast_anim("takeoff", 0.36, false)
 
 
 func _toggle_flight() -> void:
@@ -80,23 +67,50 @@ func _toggle_flight() -> void:
 		set_state(GameTypes.MovementState.GROUNDED)
 		_combat.start_superhero_landing()
 		return
-	# It catches up with him in the air.
+	# Stage 4 replaces takeoff recall with the axe-less jump rule.
 	(_combat as TempestCombat).recall_hammer(true)
 	velocity.y = maxf(velocity.y, 11.0)
-	broadcast_anim("leap_launch", 0.45, false)
+	broadcast_anim("tempest_takeoff_launch", 0.44, false)
 	StormFx.sky_strike(get_parent(), global_position, 0.8)
 	StormAudio.thunder(global_position, 0.6)
 	set_state(GameTypes.MovementState.FLIGHT_CRUISE)
 
 
-## Storm-god directional flight: hammer leads the way, upright and commanding, with full vertical lift.
+## Storm-god directional flight: upright and commanding, with hover settle, full vertical lift, and S-brake out of boost.
 func _fly(stick: Vector2, lift: float, delta: float) -> void:
 	var aim: Vector3 = get_aim_direction()
-	var fast: bool = _state == GameTypes.MovementState.FLIGHT_BOOST
 	var yaw_basis: Basis = _camera.get_yaw_basis()
-	var heading: Vector3 = (aim * (1.0 if fast else -stick.y) + yaw_basis.x * stick.x + Vector3.UP * lift).limit_length(1.0)
-	var top: float = _speed(_kit.boost_speed if fast else _kit.hover_speed * 1.25)
-	velocity = velocity.move_toward(heading * top, 62.0 * delta)
+	var braking: bool = false
+	# Holding back (S) while boosting flares into a hover-catch air brake.
+	if _state == GameTypes.MovementState.FLIGHT_BOOST and stick.y > 0.35:
+		braking = true
+		set_state(GameTypes.MovementState.FLIGHT_CRUISE)
+		velocity = velocity.move_toward(Vector3.ZERO, 95.0 * delta)
+		if _animator is TempestAnimator:
+			(_animator as TempestAnimator).trigger_flight_brake()
+	else:
+		var fast: bool = _state == GameTypes.MovementState.FLIGHT_BOOST
+		var heading: Vector3 = (aim * (1.0 if fast else -stick.y) + yaw_basis.x * stick.x + Vector3.UP * lift).limit_length(1.0)
+		var top: float = _speed(_kit.boost_speed if fast else _kit.hover_speed * 1.25)
+		var accel_rate: float = 68.0 if fast else 58.0
+		velocity = velocity.move_toward(heading * top, accel_rate * delta)
+		if not fast:
+			if stick.length() < 0.1 and absf(lift) < 0.1 and velocity.length() < 3.5:
+				if _state != GameTypes.MovementState.HOVER:
+					set_state(GameTypes.MovementState.HOVER)
+			elif _state == GameTypes.MovementState.HOVER and (stick.length() >= 0.1 or absf(lift) >= 0.1):
+				set_state(GameTypes.MovementState.FLIGHT_CRUISE)
+	var ahead: Vector3 = Vector3(sin(_facing), 0.0, cos(_facing))
+	var right_v: Vector3 = Vector3(cos(_facing), 0.0, -sin(_facing))
+	var turn_rate: float = angle_difference(_prev_flight_yaw, _facing) / maxf(delta, 0.001)
+	_prev_flight_yaw = _facing
+	_flight_telemetry = {
+		"forward": velocity.dot(ahead),
+		"strafe": velocity.dot(right_v),
+		"vertical": velocity.y,
+		"turn_rate": turn_rate,
+		"braking": braking,
+	}
 
 
 # --- Body check ----------------------------------------------------------------------------------

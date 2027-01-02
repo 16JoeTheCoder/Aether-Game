@@ -299,6 +299,9 @@ func _resolve_bones() -> void:
 	_bp.resize(BONE_COUNT)
 	for i: int in BONE_COUNT:
 		_bp[i] = Vector3.ZERO
+	var sp3: int = _bone_idx[BONE_SPINE3]
+	_rig_ok = sp3 >= 0
+	_rest_chest_basis = _skeleton.get_bone_global_rest(sp3).basis if _rig_ok else Basis.IDENTITY
 
 
 func _build_cloth_arrays() -> void:
@@ -349,9 +352,9 @@ func _build_cloth_arrays() -> void:
 				sk = 1.5
 			_shape_k[i0] = sk * _shape_memory
 	# Two solver sets: grounded/run keeps shear threads (stops the sheet rolling up behind the shoulders);
-	# flight drops shear and uses rooted vertical sweeps (exact lengths, no stretch at boost).
+	# flight keeps light shear to prevent wrap/crumple while rooted vertical sweeps preserve exact length at boost.
 	_set_ground = _build_set(0.32, false, 1)
-	_set_air = _set_ground
+	_set_air = _build_set(0.14, true, 2)
 	_apply_solver_set(false)
 
 func _set_add(a: Array[int], b: Array[int], rest: Array[float], ka: Array[float], kb: Array[float], st: Array[float], ia: int, ib: int, stiff: float, rooted: bool) -> void:
@@ -787,27 +790,27 @@ func _place_rest() -> void:
 	_phys_prev_o = _animator.global_position
 	_chest_rel = _chest_o - _sim_o
 	_sync_pins()
-	# Hang the rest shape straight down in world gravity from the pinned shoulder row.
+	# Hang the rest shape straight down in world gravity behind the pinned shoulder row (_rest_local.z < 0 = behind).
 	var lat: Vector3 = _ax_l
 	lat.y = 0.0
 	if lat.length_squared() < 0.01:
 		lat = Vector3(1.0, 0.0, 0.0)
 	lat = lat.normalized()
-	var back: Vector3 = -_ax_f
-	back.y = 0.0
-	if back.length_squared() < 0.01:
-		back = -_ax_u
-		back.y = 0.0
-		if back.length_squared() < 0.01:
-			back = Vector3(0.0, 0.0, -1.0)
-	back = back.normalized()
+	var fwd: Vector3 = _ax_f
+	fwd.y = 0.0
+	if fwd.length_squared() < 0.01:
+		fwd = _ax_u
+		fwd.y = 0.0
+		if fwd.length_squared() < 0.01:
+			fwd = Vector3(0.0, 0.0, 1.0)
+	fwd = fwd.normalized()
 	for r: int in ROWS:
 		for c: int in COLS:
 			var i: int = r * COLS + c
 			var pin_c: int = c
 			var rr: Vector3 = _rest_local[i]
 			var rp: Vector3 = _rest_local[pin_c]
-			var q: Vector3 = _pin_local[pin_c] + lat * (rr.x - rp.x) + back * (rr.z - rp.z) + Vector3(0.0, rr.y - rp.y, 0.0)
+			var q: Vector3 = _pin_local[pin_c] + lat * (rr.x - rp.x) + fwd * (rr.z - rp.z) + Vector3(0.0, rr.y - rp.y, 0.0)
 			_pos[i] = q
 			_prev[i] = q
 			_vel[i] = Vector3.ZERO
@@ -1047,6 +1050,17 @@ func _collide(with_capsules: bool, full: bool = true) -> void:
 		var rx: float = px - cox
 		var ry: float = py - coy
 		var rz: float = pz - coz
+		var sl: float = rx * lx + ry * ly + rz * lz
+		var su: float = rx * ux + ry * uy + rz * uz
+		var sf: float = rx * fx + ry * fy + rz * fz
+		# Behind-body barrier: cloak never crosses into torso, chest or head in upright, banked or diving poses.
+		if su > -0.82 and su < 0.44:
+			var lim: float = 0.315 if su < 0.12 else 0.225
+			if absf(sl) < lim and sf > -0.082:
+				var push: float = -0.082 - sf
+				px += fx * push
+				py += fy * push
+				pz += fz * push
 		if full:
 			if py > _height_cap_y:
 				py = _height_cap_y
@@ -1113,6 +1127,8 @@ func _process(delta: float) -> void:
 		_place_rest()
 	_lift_cap = _anchor_vy > -6.0
 	_anchor_hspeed = Vector2(_frame_vel.x, _frame_vel.z).length()
+	var in_air: bool = (_animator.get_parent() is PetrelHero and (_animator.get_parent() as PetrelHero).is_flying()) or _anchor_hspeed > 14.0
+	_apply_solver_set(in_air)
 	_height_cap_y = (root.y + _chest_rel.y + 0.17) if (_anchor_vy > -6.0 and _anchor_hspeed < 14.0) else 1.0e9
 	_last_anchor = _chest_o
 	_sim_o = root

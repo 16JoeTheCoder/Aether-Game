@@ -6,21 +6,27 @@ extends Node3D
 ##
 ## Usage (never headless for renders):
 ##   XDG_DATA_HOME=$(mktemp -d) GDQ_CLASS=gpu-light GDQ_PAUSABLE=1 gdq --path aether --resolution 1280x720 \
-##     res://tools/tempest_reel.tscn -- [--shots a,b] [--out build/review/tempest] [--cam game|side|front|close]
+##     res://tools/tempest_reel.tscn -- [--shots a,b] [--out build/review/tempest]
+##     [--cam game|side|front|close|flight_close|flight_rear|flight_side]
 ##     [--hour 17.6 | --dusk] [--tier 0|1|2] [--grit] [--hud]
 ##
 ## Shots (default all, run in this order):
-##   gear_idle_front, gear_idle_back, face_close, run_back, flight_cruise, flight_boost,
+##   gear_idle_front, gear_idle_back, face_close, run_back,
+##   flight_hover, flight_strafe, flight_bank, flight_climb_dive, flight_cruise, flight_boost, flight_brake,
 ##   lmb_1, lmb_2, lmb_3, rmb_out, rmb_hit, rmb_return, rmb_recall,
 ##   q_windup, q_chain, e_leap, e_crater, x_windup, x_slam, x_active, odin_close, x_expire, lobby_stand
 ##
 ## Single-frame shots save <shot>.png; sequence shots save <shot>_00.png ..; every shot gets <shot>_strip.png.
 
 const ALL_SHOTS: Array[String] = [
-	"gear_idle_front", "gear_idle_back", "face_close", "run_back", "flight_cruise", "flight_boost",
+	"gear_idle_front", "gear_idle_back", "face_close", "run_back",
+	"flight_hover", "flight_strafe", "flight_bank", "flight_climb_dive", "flight_cruise", "flight_boost", "flight_brake",
 	"lmb_1", "lmb_2", "lmb_3", "rmb_out", "rmb_hit", "rmb_return", "rmb_recall",
 	"q_windup", "q_chain", "e_leap", "e_crater", "x_windup", "x_slam", "x_active", "odin_close", "x_expire",
 	"lobby_stand",
+]
+const CAM_MODES: Array[String] = [
+	"game", "side", "front", "close", "flight_close", "flight_rear", "flight_side",
 ]
 const HERO_INDEX: int = 1
 const HOME: Vector3 = Vector3(0.0, 0.25, 0.0)
@@ -120,7 +126,7 @@ func _parse_args() -> void:
 			_hour = 18.7
 		elif a == "--verbose":
 			_verbose = true
-	if not ["game", "side", "front", "close"].has(_cam_arg):
+	if not CAM_MODES.has(_cam_arg):
 		_cam_arg = "game"
 	if not out_arg.is_absolute_path():
 		var root: String = ProjectSettings.globalize_path("res://")
@@ -361,10 +367,20 @@ func _run_shots() -> void:
 				await _shot_gear("face_close", "face")
 			"run_back":
 				await _shot_run_back()
+			"flight_hover":
+				await _shot_flight_hover()
+			"flight_strafe":
+				await _shot_flight_strafe()
+			"flight_bank":
+				await _shot_flight_bank()
+			"flight_climb_dive":
+				await _shot_flight_climb_dive()
 			"flight_cruise":
 				await _shot_flight_cruise()
 			"flight_boost":
 				await _shot_flight_boost()
+			"flight_brake":
+				await _shot_flight_brake()
 			"rmb_out":
 				await _shot_rmb("rmb_out")
 			"rmb_hit":
@@ -426,6 +442,12 @@ func _update_free_cam() -> void:
 	var p: Vector3 = _hero.get_global_transform_interpolated().origin
 	var f: Vector3 = _stage_fwd
 	var r: Vector3 = _stage_right
+	if _cam_mode.begins_with("flight_"):
+		# Flight modes orbit relative to where Tempest is actually facing (his flight yaw is the camera rig yaw:
+		# forward = (-sin yaw, 0, -cos yaw), right = (cos yaw, 0, -sin yaw)), so banks and turns stay framed.
+		var flight_yaw: float = _hero.get_camera_rig().get_yaw()
+		f = Vector3(-sin(flight_yaw), 0.0, -cos(flight_yaw))
+		r = Vector3(cos(flight_yaw), 0.0, -sin(flight_yaw))
 	var up: Vector3 = Vector3.UP
 	var pos: Vector3
 	var tgt: Vector3
@@ -459,6 +481,19 @@ func _update_free_cam() -> void:
 		"run_back":
 			pos = p - f * 3.6 + r * 0.9 + up * 1.60
 			tgt = p + up * 1.02
+		"flight_close":
+			# Close 3/4 front-side tracking camera (~4.1 m) from Tempest's left so the huge axe in his right hand
+			# sits on the far side of his torso instead of blocking it; hero + axe + cape stay readable.
+			pos = p + f * 3.75 - r * 1.65 + up * 1.45
+			tgt = p + up * 1.04
+		"flight_rear":
+			# Rear-3/4 tracking camera for cruise banking.
+			pos = p - f * 3.95 + r * 1.75 + up * 1.70
+			tgt = p + f * 0.45 + up * 1.05
+		"flight_side":
+			# Side-3/4 tracking camera for climb/dive silhouettes.
+			pos = p + r * 4.05 - f * 0.95 + up * 1.45
+			tgt = p + f * 0.10 + up * 1.04
 		_:
 			return
 	_free_cam.global_position = pos
@@ -1019,7 +1054,221 @@ func _flight_cam() -> String:
 			return "close"
 		"front":
 			return "front_clean"
-	return "game"
+		"flight_close", "flight_rear", "flight_side":
+			return _cam_arg
+	# "game" (the default) now tracks Tempest closely instead of letting him shrink into a dot.
+	return "flight_close"
+
+
+## Stages Tempest cleanly (grounded at HOME, no pack/fx), sets the rig yaw and free-cam mode, then double-taps Space.
+func _stage_flight(at: Vector3, cam_mode: String, yaw_deg: float) -> bool:
+	await _clear_pack_now()
+	await _clear_ground_fx()
+	await _reset_hero()
+	_hero.get_camera_rig().set_yaw(deg_to_rad(yaw_deg))
+	await _set_cam(cam_mode)
+	var ok: bool = await _takeoff(at)
+	if not ok:
+		_failed += 1
+	return ok
+
+
+func _wait_hover_settle(timeout_s: float = 1.4) -> bool:
+	var ok: bool = await _wait_until(func() -> bool:
+		return _hero.is_flying() \
+			and _hero.get_movement_state() == GameTypes.MovementState.HOVER \
+			and _hero.velocity.length() < 0.8
+	, timeout_s, true)
+	return ok
+
+
+func _grab_into(images: Array[Image], times: Array[float], t0: float) -> void:
+	var img: Image = await _grab()
+	if img != null:
+		images.append(img)
+		times.append(_now() - t0)
+
+
+## Hover idle: double-tap Space, settle to zero input (HOVER), 4 frames across the hover idle cycle, close 3/4 front.
+func _shot_flight_hover() -> void:
+	if not await _stage_flight(Vector3(0.0, 14.0, 0.0), "flight_close", 0.0):
+		return
+	var hover_ok: bool = await _wait_hover_settle()
+	if not hover_ok:
+		print("TEMPEST REEL WARN flight_hover: did not settle to HOVER (state=%d speed=%.2f)" % [_hero.get_movement_state(), _hero.velocity.length()])
+	await _wait(0.35)
+	var t0: float = _now()
+	var images: Array[Image] = []
+	var times: Array[float] = []
+	for off: float in [0.0, 0.55, 1.10, 1.65]:
+		await _wait_elapsed(t0, off, 2.5)
+		await _grab_into(images, times, t0)
+	print("TEMPEST REEL info flight_hover state=%d hover_ok=%s speed=%.2f y=%.2f" % [
+		_hero.get_movement_state(), str(hover_ok), _hero.velocity.length(), _hero.global_position.y])
+	_save_frames("flight_hover", images, times)
+	await _wait(0.05)
+
+
+## Hover strafe/drift: move_left, move_right, move_back for 2 frames each, close 3/4 front camera.
+func _shot_flight_strafe() -> void:
+	if not await _stage_flight(Vector3(0.0, 14.0, 0.0), "flight_close", 0.0):
+		return
+	if not await _wait_hover_settle():
+		print("TEMPEST REEL WARN flight_strafe: did not settle to HOVER (state=%d speed=%.2f)" % [_hero.get_movement_state(), _hero.velocity.length()])
+	await _wait(0.25)
+	var images: Array[Image] = []
+	var times: Array[float] = []
+	var t_shot: float = _now()
+	for act: String in ["move_left", "move_right", "move_back"]:
+		Input.action_press(act)
+		var t_dir: float = _now()
+		await _wait_elapsed(t_dir, 0.32, 1.5)
+		await _grab_into(images, times, t_shot)
+		await _wait_elapsed(t_dir, 0.46, 1.5)
+		await _grab_into(images, times, t_shot)
+		var tele: Dictionary = _hero.get_flight_telemetry()
+		print("TEMPEST REEL info flight_strafe %s strafe=%.2f forward=%.2f speed=%.2f state=%d" % [
+			act, float(tele.get("strafe", 0.0)), float(tele.get("forward", 0.0)), _hero.velocity.length(), _hero.get_movement_state()])
+		Input.action_release(act)
+		await _wait_until(func() -> bool:
+			return _hero.get_movement_state() == GameTypes.MovementState.HOVER and _hero.velocity.length() < 1.6
+		, 1.2, true)
+		await _wait(0.10)
+	_save_frames("flight_strafe", images, times)
+	await _wait(0.05)
+
+
+## Turns the camera-rig yaw (and with it Tempest's flight yaw) at `rate` rad/s while grabbing `grabs` timestamps.
+## Positive rate turns left, so move_left + positive rate blends into tempest_cruise_bank_l.
+func _sweep_bank(act: String, rate: float, base_yaw: float, duration: float, grabs: Array[float], images: Array[Image], times: Array[float], t_shot: float) -> float:
+	var rig: HeroCamera = _hero.get_camera_rig()
+	Input.action_press(act)
+	var t0: float = _now()
+	var next_grab: int = 0
+	while true:
+		var el: float = _now() - t0
+		if el >= duration:
+			break
+		rig.set_yaw(wrapf(base_yaw + rate * el, -PI, PI))
+		if next_grab < grabs.size() and el >= grabs[next_grab]:
+			next_grab += 1
+			await _grab_into(images, times, t_shot)
+		else:
+			await get_tree().process_frame
+	var end_yaw: float = wrapf(base_yaw + rate * duration, -PI, PI)
+	rig.set_yaw(end_yaw)
+	return end_yaw
+
+
+## Cruise banking: forward flight, steer left (2 frames) then right (2 frames), rear-3/4 tracking camera.
+func _shot_flight_bank() -> void:
+	# 22.5 deg diagonal clears the arena's r=48 m swing pylons (one sits dead ahead on -Z).
+	if not await _stage_flight(Vector3(0.0, 18.0, 0.0), "flight_rear", 22.5):
+		return
+	await _wait(0.40)
+	Input.action_press("move_forward")
+	var t_fwd: float = _now()
+	var cruise_ok: bool = await _wait_until(func() -> bool:
+		return _hero.get_movement_state() == GameTypes.MovementState.FLIGHT_CRUISE and _hero.velocity.length() > 19.0
+	, 1.6, true)
+	if not cruise_ok:
+		print("TEMPEST REEL WARN flight_bank: cruise speed not reached (state=%d speed=%.2f)" % [_hero.get_movement_state(), _hero.velocity.length()])
+	await _wait_elapsed(t_fwd, 1.15, 2.0)
+	var images: Array[Image] = []
+	var times: Array[float] = []
+	var t_shot: float = _now()
+	var grabs: Array[float] = [0.36, 0.52]
+	var yaw_now: float = _hero.get_camera_rig().get_yaw()
+	for side: int in [1, -1]:
+		var act: String = "move_left" if side > 0 else "move_right"
+		var label: String = "bank_l" if side > 0 else "bank_r"
+		yaw_now = await _sweep_bank(act, 0.85 * float(side), yaw_now, 0.62, grabs, images, times, t_shot)
+		var tele: Dictionary = _hero.get_flight_telemetry()
+		print("TEMPEST REEL info flight_bank %s turn_rate=%.2f strafe=%.2f speed=%.2f state=%d yaw=%.2f" % [
+			label, float(tele.get("turn_rate", 0.0)), float(tele.get("strafe", 0.0)), _hero.velocity.length(), _hero.get_movement_state(), yaw_now])
+		Input.action_release(act)
+		await _wait(0.18)
+	Input.action_release("move_forward")
+	_save_frames("flight_bank", images, times)
+	await _wait(0.05)
+
+
+## Cruise climb then dive: jump_ascend + forward (2 frames), descend_crouch + forward (2 frames), side-3/4 camera.
+func _shot_flight_climb_dive() -> void:
+	if not await _stage_flight(Vector3(0.0, 16.0, 0.0), "flight_side", 22.5):
+		return
+	# Past the 0.28 s double-tap window after takeoff so holding Space only climbs (never toggles flight off).
+	await _wait(0.55)
+	Input.action_press("move_forward")
+	var t_fwd: float = _now()
+	var cruise_ok: bool = await _wait_until(func() -> bool:
+		return _hero.get_movement_state() == GameTypes.MovementState.FLIGHT_CRUISE and _hero.velocity.length() > 19.0
+	, 1.6, true)
+	if not cruise_ok:
+		print("TEMPEST REEL WARN flight_climb_dive: cruise speed not reached (state=%d speed=%.2f)" % [_hero.get_movement_state(), _hero.velocity.length()])
+	await _wait_elapsed(t_fwd, 1.15, 2.0)
+	var images: Array[Image] = []
+	var times: Array[float] = []
+	var t_shot: float = _now()
+	Input.action_press("jump_ascend")
+	var t_climb: float = _now()
+	await _wait_elapsed(t_climb, 0.32, 1.2)
+	await _grab_into(images, times, t_shot)
+	await _wait_elapsed(t_climb, 0.46, 1.2)
+	await _grab_into(images, times, t_shot)
+	print("TEMPEST REEL info flight_climb_dive climb vy=%.2f speed=%.2f flying=%s state=%d y=%.2f" % [
+		_hero.velocity.y, _hero.velocity.length(), str(_hero.is_flying()), _hero.get_movement_state(), _hero.global_position.y])
+	Input.action_release("jump_ascend")
+	await _wait_until(func() -> bool: return absf(_hero.velocity.y) < 2.0, 1.2, true)
+	await _wait(0.12)
+	Input.action_press("descend_crouch")
+	var t_dive: float = _now()
+	await _wait_elapsed(t_dive, 0.32, 1.2)
+	await _grab_into(images, times, t_shot)
+	await _wait_elapsed(t_dive, 0.46, 1.2)
+	await _grab_into(images, times, t_shot)
+	print("TEMPEST REEL info flight_climb_dive dive vy=%.2f speed=%.2f flying=%s state=%d y=%.2f" % [
+		_hero.velocity.y, _hero.velocity.length(), str(_hero.is_flying()), _hero.get_movement_state(), _hero.global_position.y])
+	Input.action_release("descend_crouch")
+	Input.action_release("move_forward")
+	_save_frames("flight_climb_dive", images, times)
+	await _wait(0.05)
+
+
+## Boost S-brake: boost forward, back stick while still in FLIGHT_BOOST triggers tempest_boost_brake; 4 frames across
+## the flare from the close front-side camera.
+func _shot_flight_brake() -> void:
+	if not await _stage_flight(Vector3(0.0, 18.0, 0.0), "flight_close", 22.5):
+		return
+	await _wait(0.40)
+	Input.action_press("jet_boost")
+	Input.action_press("move_forward")
+	var t_boost: float = _now()
+	var boost_ok: bool = await _wait_until(func() -> bool:
+		return _hero.get_movement_state() == GameTypes.MovementState.FLIGHT_BOOST and _hero.velocity.length() > 38.0
+	, 1.7, true)
+	if not boost_ok:
+		print("TEMPEST REEL WARN flight_brake: boost not reached (state=%d speed=%.2f)" % [_hero.get_movement_state(), _hero.velocity.length()])
+	# Hold boost long enough for the MotionFx sonic-barrier ring (0.8 s, spawned near top speed) to clear the frame.
+	await _wait_elapsed(t_boost, 1.45, 2.2)
+	print("TEMPEST REEL info flight_brake boost speed=%.2f state=%d" % [_hero.velocity.length(), _hero.get_movement_state()])
+	# Release forward (opposite sticks cancel out) and press back while jet_boost is still held: the first tick enters
+	# the braking branch and paces tempest_boost_brake. Let go of boost right after so the throttle does not re-open.
+	Input.action_release("move_forward")
+	var t_brake: float = _now()
+	Input.action_press("move_back")
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	Input.action_release("jet_boost")
+	var images: Array[Image] = []
+	var times: Array[float] = []
+	for off: float in [0.06, 0.15, 0.24, 0.34]:
+		await _wait_elapsed(t_brake, off, 1.0)
+		await _grab_into(images, times, t_brake)
+	print("TEMPEST REEL info flight_brake flare speed=%.2f state=%d" % [_hero.velocity.length(), _hero.get_movement_state()])
+	Input.action_release("move_back")
+	_save_frames("flight_brake", images, times)
+	await _wait(0.05)
 
 
 func _shot_flight_cruise() -> void:

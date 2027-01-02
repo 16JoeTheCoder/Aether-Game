@@ -1,7 +1,8 @@
 class_name TempestPoses
 extends RefCounted
 
-## Tempest's authored body poses: ground idles, axe-carrying run overrides, flight/hover matrix, and combat moves.
+## Tempest's authored body poses: ground idles, axe-carrying run overrides, full storm-god flight/hover/boost
+## matrix, transitions, and combat moves.
 ## Uses the same model-space directional limb convention as PetrelPoses (+X his left, +Y up, +Z ahead, seen from
 ## his chest for arms and hips for legs), avoiding T-pose Euler quirks on the 65-joint Quaternius rig.
 ##   hips                     shift of the pelvis in metres
@@ -41,9 +42,9 @@ static func fill(player: AnimationPlayer, skeleton: Skeleton3D) -> void:
 	_overlay_run_axe(library, skeleton, prefix, "run_sprint", 0.22, -0.26, -0.24)
 
 
-# --- Base poses ----------------------------------------------------------------------------------
+# --- Ground & Hover base poses -------------------------------------------------------------------
 
-## Heroic standing idle: broad storm-god stance, chest tall, axe carried heavy and clear at his right side.
+## Heroic standing idle: broad storm-god stance, chest tall, axe carried heavy and low-right clear of face/cape.
 static func _idle() -> Dictionary:
 	return {
 		"hips": Vector3(0.0, -0.02, 0.0),
@@ -58,29 +59,103 @@ static func _idle() -> Dictionary:
 	}
 
 
-## Upright commanding storm-god hover: chest proud, axe held forward-right clear of head and cape.
+## Upright commanding storm-god hover: chest proud, axe held high-guard clear of head and cape, left fist poised.
 static func _hover() -> Dictionary:
 	return {
 		"hips": Vector3.ZERO,
 		"pelvis": Vector3(-4, -8, 0), "spine_01": Vector3(0, 4, 0), "spine_02": Vector3(-4, 5, 0), "spine_03": Vector3(-4, 4, 0),
 		"neck_01": Vector3(3, -3, 0), "Head": Vector3(4, -2, 0),
-		"arm_l": [Vector3(0.46, -0.86, -0.16), Vector3(0.34, -0.78, 0.52), Vector3(-0.56, -0.76, 0.28), Vector3(0.24, -0.35, 0.90)],
-		"arm_r": [Vector3(-0.42, -0.68, 0.60), Vector3(-0.26, -0.16, 0.95), Vector3(0.86, -0.32, 0.38), Vector3(-0.24, 0.72, 0.64)],
+		"arm_l": [Vector3(0.46, -0.86, -0.14), Vector3(0.34, -0.76, 0.54), Vector3(-0.56, -0.76, 0.28), Vector3(0.24, -0.35, 0.90)],
+		"arm_r": [Vector3(-0.54, -0.66, 0.52), Vector3(-0.38, -0.18, 0.90), Vector3(0.92, -0.18, 0.34), Vector3(-0.22, -0.88, 0.42)],
 		"leg_l": [Vector3(0.12, -0.92, 0.36), Vector3(0.08, -0.90, -0.42), 28.0],
 		"leg_r": [Vector3(-0.14, -0.99, -0.08), Vector3(-0.10, -0.96, -0.26), 38.0],
-		"fist_l": 0.75,
+		"fist_l": 0.78,
 		"fist_r": 1.0,
 	}
 
 
-## Heroic upright cruise: forward lean ~22 deg (distinct from Petrel's flat dart), axe leading forward-right.
+## Hover drifting forward into cruise.
+static func _hover_fwd() -> Dictionary:
+	return _with(_hover(), {
+		"pelvis": Vector3(12, -10, 0), "spine_02": Vector3(-5, 6, 0), "spine_03": Vector3(-6, 5, 0),
+		"neck_01": Vector3(-4, -3, 0), "Head": Vector3(-6, -3, 0),
+		"arm_l": [Vector3(0.44, -0.82, -0.36), Vector3(0.32, -0.78, -0.44), Vector3(-0.62, -0.68, -0.36), Vector3(0.18, -0.74, 0.64)],
+		"arm_r": [Vector3(-0.46, -0.52, 0.72), Vector3(-0.30, -0.06, 0.95), Vector3(0.94, -0.14, 0.30), Vector3(-0.18, -0.84, 0.50)],
+		"leg_l": [Vector3(0.12, -0.88, 0.46), Vector3(0.08, -0.86, -0.50), 34.0],
+		"leg_r": [Vector3(-0.12, -0.98, -0.16), Vector3(-0.08, -0.95, -0.30), 44.0],
+	})
+
+
+## Hover backing off: leans back into the air, left palm out ahead, axe braced low-right.
+static func _hover_back() -> Dictionary:
+	return _with(_hover(), {
+		"pelvis": Vector3(-20, -4, 0), "spine_01": Vector3(4, 2, 0), "spine_02": Vector3(6, 3, 0), "spine_03": Vector3(4, 2, 0),
+		"neck_01": Vector3(6, -2, 0), "Head": Vector3(8, -2, 0),
+		"arm_l": [Vector3(0.46, -0.64, 0.60), Vector3(0.24, -0.16, 0.95), Vector3(0.08, -0.22, 0.97), Vector3(0.44, 0.86, 0.18)],
+		"arm_r": [Vector3(-0.56, -0.80, -0.18), Vector3(-0.44, -0.78, 0.44), Vector3(0.88, -0.26, 0.38), Vector3(0.06, -0.82, -0.56)],
+		"leg_l": [Vector3(0.14, -0.78, 0.60), Vector3(0.10, -0.98, 0.12), 18.0],
+		"leg_r": [Vector3(-0.16, -0.90, 0.40), Vector3(-0.10, -0.98, -0.06), 26.0],
+		"fist_l": 0.15,
+	})
+
+
+## Hover strafing left: tipped left into the slide, legs trailing right, axe counter-balanced wide right.
+static func _hover_strafe_l() -> Dictionary:
+	return _with(_hover(), {
+		"pelvis": Vector3(2, 6, -18), "spine_01": Vector3(0, 2, 4), "spine_02": Vector3(-2, 4, 6), "spine_03": Vector3(-2, 2, 4),
+		"neck_01": Vector3(0, -4, 4), "Head": Vector3(0, -6, 6),
+		"arm_l": [Vector3(0.38, -0.84, 0.38), Vector3(0.26, -0.52, 0.81), Vector3(-0.52, -0.78, 0.34), Vector3(0.28, -0.24, 0.92)],
+		"arm_r": [Vector3(-0.76, -0.60, 0.24), Vector3(-0.74, -0.44, 0.50), Vector3(0.86, -0.28, 0.42), Vector3(-0.08, -0.86, -0.50)],
+		"leg_l": [Vector3(-0.10, -0.92, 0.36), Vector3(-0.20, -0.88, -0.42), 30.0],
+		"leg_r": [Vector3(-0.30, -0.94, 0.02), Vector3(-0.34, -0.90, -0.24), 40.0],
+	})
+
+
+## Hover strafing right: tipped right, axe leading out right, left fist out to balance, legs trailing left.
+static func _hover_strafe_r() -> Dictionary:
+	return _with(_hover(), {
+		"pelvis": Vector3(2, -14, 18), "spine_01": Vector3(0, 4, -4), "spine_02": Vector3(-2, 6, -6), "spine_03": Vector3(-2, 4, -4),
+		"neck_01": Vector3(0, 4, -4), "Head": Vector3(0, 6, -6),
+		"arm_l": [Vector3(0.76, -0.58, -0.28), Vector3(0.72, -0.46, 0.50), Vector3(-0.74, -0.62, 0.24), Vector3(0.42, -0.32, 0.84)],
+		"arm_r": [Vector3(-0.54, -0.56, 0.62), Vector3(-0.46, -0.10, 0.88), Vector3(0.92, -0.18, 0.34), Vector3(-0.22, -0.86, 0.46)],
+		"leg_l": [Vector3(0.30, -0.92, 0.24), Vector3(0.34, -0.88, -0.32), 32.0],
+		"leg_r": [Vector3(0.10, -0.98, -0.06), Vector3(0.18, -0.94, -0.26), 42.0],
+	})
+
+
+## Pure vertical ascent in hover: axe thrust high-forward, boots extended down.
+static func _hover_rise() -> Dictionary:
+	return _with(_hover(), {
+		"pelvis": Vector3(-6, -8, 0), "spine_02": Vector3(-8, 4, 0), "spine_03": Vector3(-8, 4, 0),
+		"neck_01": Vector3(-10, -2, 0), "Head": Vector3(-14, -2, 0),
+		"arm_l": [Vector3(0.36, -0.92, -0.14), Vector3(0.24, -0.94, 0.22), Vector3(-0.58, -0.78, 0.20), Vector3(0.18, -0.50, 0.84)],
+		"arm_r": [Vector3(-0.42, 0.46, 0.78), Vector3(-0.28, 0.76, 0.58), Vector3(0.94, -0.16, 0.28), Vector3(-0.24, -0.44, 0.86)],
+		"leg_l": [Vector3(0.08, -0.98, 0.14), Vector3(0.05, -0.98, -0.14), 52.0],
+		"leg_r": [Vector3(-0.08, -0.99, -0.06), Vector3(-0.05, -0.97, -0.22), 58.0],
+	})
+
+
+## Pure vertical descent in hover: knees slightly tucked, arms wider to brake descent.
+static func _hover_sink() -> Dictionary:
+	return _with(_hover(), {
+		"pelvis": Vector3(8, -6, 0), "neck_01": Vector3(8, 0, 0), "Head": Vector3(14, 0, 0),
+		"arm_l": [Vector3(0.76, -0.58, 0.18), Vector3(0.62, -0.42, 0.66), Vector3(-0.42, -0.88, 0.18), Vector3(0.38, -0.18, 0.90)],
+		"arm_r": [Vector3(-0.68, -0.60, 0.42), Vector3(-0.52, -0.34, 0.78), Vector3(0.90, -0.24, 0.36), Vector3(-0.14, -0.86, 0.48)],
+		"leg_l": [Vector3(0.18, -0.78, 0.60), Vector3(0.10, -0.88, -0.46), 22.0],
+		"leg_r": [Vector3(-0.20, -0.90, 0.38), Vector3(-0.10, -0.82, -0.56), 30.0],
+	})
+
+
+# --- Cruise poses --------------------------------------------------------------------------------
+
+## Heroic upright cruise: forward lean ~22 deg (distinct from Petrel's flat dart), axe angled forward-right.
 static func _cruise() -> Dictionary:
 	return {
 		"hips": Vector3.ZERO,
 		"pelvis": Vector3(22, -10, 0), "spine_01": Vector3(2, 5, 0), "spine_02": Vector3(-6, 6, 0), "spine_03": Vector3(-8, 6, 0),
 		"neck_01": Vector3(-8, -4, 0), "Head": Vector3(-10, -4, 0),
 		"arm_l": [Vector3(0.44, -0.78, -0.44), Vector3(0.32, -0.76, -0.56), Vector3(-0.62, -0.66, -0.40), Vector3(0.18, -0.74, 0.64)],
-		"arm_r": [Vector3(-0.34, -0.36, 0.86), Vector3(-0.18, 0.08, 0.98), Vector3(0.92, -0.24, 0.28), Vector3(-0.18, 0.76, 0.62)],
+		"arm_r": [Vector3(-0.38, -0.34, 0.86), Vector3(-0.22, 0.06, 0.97), Vector3(0.94, -0.18, 0.28), Vector3(-0.18, -0.80, 0.56)],
 		"leg_l": [Vector3(0.12, -0.84, 0.52), Vector3(0.08, -0.84, -0.52), 38.0],
 		"leg_r": [Vector3(-0.12, -0.97, -0.22), Vector3(-0.08, -0.94, -0.34), 48.0],
 		"fist_l": 0.9,
@@ -88,17 +163,127 @@ static func _cruise() -> Dictionary:
 	}
 
 
-## Full storm-god lance boost: right arm extended ahead with axe leading, left fist swept back, cape streaming.
+static func _cruise_bank_l() -> Dictionary:
+	return _with(_cruise(), {
+		"pelvis": Vector3(20, 4, -18), "spine_01": Vector3(2, 6, -6), "spine_02": Vector3(-5, 8, -8), "spine_03": Vector3(-6, 8, -6),
+		"neck_01": Vector3(-6, 6, 5), "Head": Vector3(-8, 12, 8),
+		"arm_l": [Vector3(0.74, -0.58, -0.32), Vector3(0.64, -0.66, -0.38), Vector3(-0.56, -0.72, -0.40), Vector3(0.36, -0.62, 0.68)],
+		"arm_r": [Vector3(-0.34, -0.36, 0.86), Vector3(-0.16, 0.04, 0.98), Vector3(0.94, -0.16, 0.28), Vector3(-0.16, -0.80, 0.56)],
+		"leg_l": [Vector3(-0.10, -0.86, 0.50), Vector3(-0.18, -0.82, -0.54), 38.0],
+		"leg_r": [Vector3(-0.28, -0.94, -0.18), Vector3(-0.28, -0.92, -0.28), 48.0],
+	})
+
+
+static func _cruise_bank_r() -> Dictionary:
+	return _with(_cruise(), {
+		"pelvis": Vector3(20, -22, 18), "spine_01": Vector3(2, 4, 6), "spine_02": Vector3(-5, 6, 8), "spine_03": Vector3(-6, 6, 6),
+		"neck_01": Vector3(-6, -8, -5), "Head": Vector3(-8, -14, -8),
+		"arm_l": [Vector3(0.36, -0.84, -0.40), Vector3(0.24, -0.82, -0.52), Vector3(-0.66, -0.64, -0.38), Vector3(0.14, -0.76, 0.62)],
+		"arm_r": [Vector3(-0.56, -0.24, 0.79), Vector3(-0.42, 0.10, 0.90), Vector3(0.90, -0.20, 0.38), Vector3(-0.24, -0.82, 0.52)],
+		"leg_l": [Vector3(0.28, -0.86, 0.42), Vector3(0.28, -0.84, -0.46), 38.0],
+		"leg_r": [Vector3(0.10, -0.96, -0.22), Vector3(0.16, -0.92, -0.34), 48.0],
+	})
+
+
+static func _cruise_climb() -> Dictionary:
+	return _with(_cruise(), {
+		"pelvis": Vector3(12, -10, 0), "spine_02": Vector3(-12, 6, 0), "spine_03": Vector3(-14, 6, 0),
+		"neck_01": Vector3(-10, -4, 0), "Head": Vector3(-14, -4, 0),
+		"arm_l": [Vector3(0.36, -0.86, -0.36), Vector3(0.26, -0.86, -0.44), Vector3(-0.62, -0.70, -0.34), Vector3(0.14, -0.76, 0.62)],
+		"arm_r": [Vector3(-0.34, 0.24, 0.91), Vector3(-0.20, 0.52, 0.83), Vector3(0.94, -0.14, 0.28), Vector3(-0.22, -0.58, 0.78)],
+		"leg_l": [Vector3(0.10, -0.92, 0.36), Vector3(0.06, -0.90, -0.42), 46.0],
+		"leg_r": [Vector3(-0.10, -0.98, -0.16), Vector3(-0.06, -0.96, -0.26), 54.0],
+	})
+
+
+static func _cruise_dive() -> Dictionary:
+	return _with(_cruise(), {
+		"pelvis": Vector3(36, -12, 0), "spine_02": Vector3(-2, 6, 0), "spine_03": Vector3(-4, 6, 0),
+		"neck_01": Vector3(-14, -4, 0), "Head": Vector3(-18, -4, 0),
+		"arm_l": [Vector3(0.56, -0.68, -0.48), Vector3(0.46, -0.68, -0.56), Vector3(-0.64, -0.64, -0.42), Vector3(0.22, -0.74, 0.62)],
+		"arm_r": [Vector3(-0.40, -0.54, 0.74), Vector3(-0.24, -0.28, 0.93), Vector3(0.92, -0.22, 0.32), Vector3(-0.16, -0.88, 0.44)],
+		"leg_l": [Vector3(0.12, -0.78, 0.60), Vector3(0.08, -0.78, -0.62), 44.0],
+		"leg_r": [Vector3(-0.12, -0.94, -0.32), Vector3(-0.08, -0.90, -0.42), 54.0],
+	})
+
+
+static func _cruise_strafe_l() -> Dictionary:
+	return _with(_cruise_bank_l(), {
+		"pelvis": Vector3(16, 10, -22),
+		"arm_l": [Vector3(0.60, -0.72, 0.34), Vector3(0.46, -0.54, 0.70), Vector3(-0.52, -0.78, 0.34), Vector3(0.32, -0.28, 0.90)],
+	})
+
+
+static func _cruise_strafe_r() -> Dictionary:
+	return _with(_cruise_bank_r(), {
+		"pelvis": Vector3(16, -26, 22),
+		"arm_r": [Vector3(-0.62, -0.26, 0.74), Vector3(-0.48, 0.08, 0.87), Vector3(0.88, -0.22, 0.42), Vector3(-0.24, -0.82, 0.52)],
+	})
+
+
+# --- Boost poses ---------------------------------------------------------------------------------
+
+## Full storm-god lance silhouette: heroic ~38 deg charge, axe thrust straight ahead, left fist back, cape streaming.
 static func _boost() -> Dictionary:
 	return {
 		"hips": Vector3.ZERO,
 		"pelvis": Vector3(38, -12, 0), "spine_01": Vector3(0, 6, 0), "spine_02": Vector3(-10, 8, 0), "spine_03": Vector3(-12, 8, 0),
 		"neck_01": Vector3(-12, -6, 0), "Head": Vector3(-16, -6, 0),
 		"arm_l": [Vector3(0.38, -0.66, -0.64), Vector3(0.28, -0.58, -0.76), Vector3(-0.68, -0.58, -0.44), Vector3(0.14, -0.82, 0.55)],
-		"arm_r": [Vector3(-0.20, 0.14, 0.96), Vector3(-0.10, 0.20, 0.97), Vector3(0.94, -0.18, 0.26), Vector3(-0.14, 0.80, 0.58)],
+		"arm_r": [Vector3(-0.22, 0.12, 0.96), Vector3(-0.12, 0.18, 0.97), Vector3(0.95, -0.14, 0.28), Vector3(-0.16, -0.74, 0.64)],
 		"leg_l": [Vector3(0.10, -0.76, 0.64), Vector3(0.06, -0.76, -0.64), 48.0],
 		"leg_r": [Vector3(-0.10, -0.94, -0.32), Vector3(-0.06, -0.92, -0.38), 58.0],
 		"fist_l": 1.0,
+		"fist_r": 1.0,
+	}
+
+
+static func _boost_bank_l() -> Dictionary:
+	return _with(_boost(), {
+		"pelvis": Vector3(36, 4, -22), "spine_01": Vector3(0, 6, -6), "spine_02": Vector3(-10, 8, -8), "spine_03": Vector3(-12, 8, -6),
+		"neck_01": Vector3(-10, 8, 6), "Head": Vector3(-14, 14, 8),
+		"arm_l": [Vector3(0.66, -0.52, -0.54), Vector3(0.56, -0.54, -0.62), Vector3(-0.62, -0.62, -0.48), Vector3(0.28, -0.70, 0.64)],
+		"leg_l": [Vector3(-0.14, -0.80, 0.58), Vector3(-0.20, -0.78, -0.60), 48.0],
+		"leg_r": [Vector3(-0.26, -0.92, -0.26), Vector3(-0.26, -0.90, -0.34), 58.0],
+	})
+
+
+static func _boost_bank_r() -> Dictionary:
+	return _with(_boost(), {
+		"pelvis": Vector3(36, -24, 22), "spine_01": Vector3(0, 4, 6), "spine_02": Vector3(-10, 6, 8), "spine_03": Vector3(-12, 6, 6),
+		"neck_01": Vector3(-10, -8, -6), "Head": Vector3(-14, -14, -8),
+		"arm_r": [Vector3(-0.42, 0.14, 0.89), Vector3(-0.30, 0.18, 0.94), Vector3(0.92, -0.16, 0.36), Vector3(-0.22, -0.74, 0.62)],
+		"leg_l": [Vector3(0.26, -0.80, 0.54), Vector3(0.26, -0.78, -0.56), 48.0],
+		"leg_r": [Vector3(0.10, -0.94, -0.30), Vector3(0.16, -0.90, -0.38), 58.0],
+	})
+
+
+static func _boost_up() -> Dictionary:
+	return _with(_boost(), {
+		"pelvis": Vector3(26, -12, 0), "spine_02": Vector3(-14, 8, 0), "spine_03": Vector3(-16, 8, 0),
+		"arm_r": [Vector3(-0.20, 0.36, 0.91), Vector3(-0.10, 0.48, 0.87), Vector3(0.95, -0.12, 0.28), Vector3(-0.18, -0.60, 0.78)],
+	})
+
+
+static func _boost_down() -> Dictionary:
+	return _with(_boost(), {
+		"pelvis": Vector3(50, -12, 0), "spine_02": Vector3(-4, 8, 0), "spine_03": Vector3(-6, 8, 0),
+		"neck_01": Vector3(-16, -6, 0), "Head": Vector3(-20, -6, 0),
+		"arm_r": [Vector3(-0.24, -0.14, 0.96), Vector3(-0.14, -0.06, 0.99), Vector3(0.95, -0.18, 0.26), Vector3(-0.14, -0.84, 0.52)],
+	})
+
+
+## Coiled crouch before takeoff, surge or heavy landing recovery.
+static func _coil(lean: float, drop: float = 0.0) -> Dictionary:
+	return {
+		"hips": Vector3(0.0, -drop, 0.0),
+		"pelvis": Vector3(lean, -8, 0), "spine_01": Vector3(10, 4, 0), "spine_02": Vector3(12, 4, 0), "spine_03": Vector3(10, 4, 0),
+		"neck_01": Vector3(-8, -4, 0), "Head": Vector3(-14, -4, 0),
+		"arm_l": [Vector3(0.46, -0.82, 0.16), Vector3(0.10, -0.58, 0.80), Vector3(-0.66, -0.62, 0.42), Vector3(0.14, -0.22, 0.96)],
+		"arm_r": [Vector3(-0.56, -0.78, -0.26), Vector3(-0.46, -0.70, 0.54), Vector3(0.88, -0.26, 0.38), Vector3(0.02, -0.82, -0.56)],
+		"leg_l": [Vector3(0.16, -0.44, 0.88), Vector3(0.08, -0.88, -0.46), 16.0],
+		"leg_r": [Vector3(-0.16, -0.56, 0.80), Vector3(-0.08, -0.84, -0.52), 20.0],
+		"fist_l": 0.9,
 		"fist_r": 1.0,
 	}
 
@@ -135,6 +320,7 @@ static func mirrored(pose: Dictionary) -> Dictionary:
 # --- Clip baking ---------------------------------------------------------------------------------
 
 static func _bake(skeleton: Skeleton3D, prefix: String) -> void:
+	# Ground idles
 	var idle: Dictionary = _idle()
 	var idle_breath: Array = [
 		["hips", 0, Vector3(0.0, 0.015, 0.0), 1, 0.0],
@@ -154,31 +340,146 @@ static func _bake(skeleton: Skeleton3D, prefix: String) -> void:
 	_loop(skeleton, prefix, "idle_var_b", 3.8, _with(idle, {
 		"hips": Vector3(0.0, -0.04, 0.0),
 		"pelvis": Vector3(4, 4, -2), "spine_02": Vector3(-3, -4, 2),
-		"arm_r": [Vector3(-0.40, -0.88, 0.22), Vector3(-0.28, -0.78, 0.56), Vector3(0.84, -0.36, 0.38), Vector3(-0.22, -0.60, 0.76)],
+		"arm_r": [Vector3(-0.42, -0.88, 0.16), Vector3(-0.36, -0.84, 0.36), Vector3(0.88, -0.24, 0.40), Vector3(0.04, -0.82, -0.56)],
 	}), idle_breath + [
-		["arm_r", 1, Vector3(4, 0, -3), 1, 0.2],
+		["arm_r", 1, Vector3(3, 0, -2), 1, 0.2],
 		["Head", 0, Vector3(-2, -12, 0), 1, 0.1],
 	])
 
-	# Stage 1 baseline flight loops (eliminates HeroPoseBank T-pose immediately; expanded to full matrix in Stage 2).
+	# Hover loops (3 idle variants + directional drift/strafe/vertical)
+	var hover: Dictionary = _hover()
 	var hover_breath: Array = [
 		["hips", 0, Vector3(0.0, 0.045, 0.0), 2, 0.0],
 		["spine_02", 0, Vector3(1.8, 0, 0), 2, 0.2],
+		["spine_03", 0, Vector3(1.4, 0, 0), 2, 0.3],
 		["arm_l", 0, Vector3(0, 0, 4.0), 2, 0.35],
-		["arm_r", 0, Vector3(2.0, 0, -3.0), 2, 0.4],
-		["leg_l", 0, Vector3(4.0, 0, 0), 2, 0.45],
-		["leg_r", 0, Vector3(3.0, 0, 0), 2, 0.6],
+		["arm_r", 0, Vector3(2.0, 0, -2.5), 2, 0.4],
+		["leg_l", 0, Vector3(3.8, 0, 0), 2, 0.45],
+		["leg_r", 0, Vector3(3.2, 0, 0), 2, 0.6],
 	]
-	var flight_hum: Array = [
-		["hips", 0, Vector3(0.0, 0.02, 0.0), 2, 0.0],
+	var air_hum: Array = [
+		["hips", 0, Vector3(0.0, 0.022, 0.0), 2, 0.0],
 		["arm_l", 1, Vector3(2.5, 0, 3.0), 2, 0.25],
 		["arm_r", 1, Vector3(1.5, 0, -1.5), 2, 0.35],
 		["leg_l", 1, Vector3(4.0, 0, 1.5), 2, 0.4],
 		["leg_r", 1, Vector3(3.5, 0, -1.5), 2, 0.6],
+		["spine_03", 0, Vector3(1.0, 0.8, 0), 1, 0.2],
 	]
-	_loop(skeleton, prefix, "tempest_hover", 3.6, _hover(), hover_breath)
-	_loop(skeleton, prefix, "tempest_flight_cruise", 2.0, _cruise(), flight_hum)
-	_loop(skeleton, prefix, "tempest_flight_boost", 1.2, _boost(), flight_hum)
+	_loop(skeleton, prefix, "tempest_hover_a", 4.6, hover, hover_breath + [
+		["Head", 0, Vector3(0, 20, 0), 1, 0.0],
+		["neck_01", 0, Vector3(0, 10, 0), 1, 0.95],
+		["spine_03", 0, Vector3(0, 5, 0), 1, 0.9],
+	])
+	_loop(skeleton, prefix, "tempest_hover_b", 4.2, _with(hover, {
+		"pelvis": Vector3(-5, -12, 3), "spine_02": Vector3(-2, 6, -3), "Head": Vector3(4, 4, -2),
+		"leg_l": [Vector3(0.08, -0.98, 0.14), Vector3(0.06, -0.95, -0.28), 38.0],
+		"leg_r": [Vector3(-0.16, -0.90, 0.40), Vector3(-0.08, -0.88, -0.44), 28.0],
+	}), hover_breath + [
+		["hips", 0, Vector3(0.05, 0, 0), 1, 0.0],
+		["pelvis", 0, Vector3(0, 0, 5), 1, 0.05],
+		["spine_02", 0, Vector3(0, 0, -4), 1, 0.1],
+	])
+	_loop(skeleton, prefix, "tempest_hover_c", 3.8, _with(hover, {
+		"pelvis": Vector3(-3, -6, -2),
+		"arm_l": [Vector3(0.58, -0.78, 0.18), Vector3(0.44, -0.62, 0.64), Vector3(-0.46, -0.82, 0.30), Vector3(0.32, -0.26, 0.90)],
+		"arm_r": [Vector3(-0.48, -0.54, 0.68), Vector3(-0.32, -0.08, 0.94), Vector3(0.92, -0.16, 0.34), Vector3(-0.20, -0.84, 0.48)],
+	}), hover_breath + [
+		["arm_r", 1, Vector3(4, 3, -3), 2, 0.1],
+		["Head", 0, Vector3(4, -8, 0), 1, 0.15],
+	])
+	_loop(skeleton, prefix, "tempest_hover_fwd", 2.0, _hover_fwd(), air_hum)
+	_loop(skeleton, prefix, "tempest_hover_back", 2.0, _hover_back(), air_hum)
+	_loop(skeleton, prefix, "tempest_hover_strafe_l", 2.0, _hover_strafe_l(), air_hum)
+	_loop(skeleton, prefix, "tempest_hover_strafe_r", 2.0, _hover_strafe_r(), air_hum)
+	_loop(skeleton, prefix, "tempest_hover_rise", 2.0, _hover_rise(), air_hum)
+	_loop(skeleton, prefix, "tempest_hover_sink", 2.0, _hover_sink(), air_hum)
+	# Legacy alias
+	_baked["tempest_hover"] = _baked["tempest_hover_a"].duplicate() as Animation
+
+	# Cruise loops (fwd, bank L/R, climb, dive, strafe L/R)
+	_loop(skeleton, prefix, "tempest_cruise_fwd", 2.0, _cruise(), air_hum)
+	_loop(skeleton, prefix, "tempest_cruise_bank_l", 2.0, _cruise_bank_l(), air_hum)
+	_loop(skeleton, prefix, "tempest_cruise_bank_r", 2.0, _cruise_bank_r(), air_hum)
+	_loop(skeleton, prefix, "tempest_cruise_climb", 2.0, _cruise_climb(), air_hum)
+	_loop(skeleton, prefix, "tempest_cruise_dive", 2.0, _cruise_dive(), air_hum)
+	_loop(skeleton, prefix, "tempest_cruise_strafe_l", 2.0, _cruise_strafe_l(), air_hum)
+	_loop(skeleton, prefix, "tempest_cruise_strafe_r", 2.0, _cruise_strafe_r(), air_hum)
+	_baked["tempest_flight_cruise"] = _baked["tempest_cruise_fwd"].duplicate() as Animation
+
+	# Boost loops (charge, bank L/R, climb/dive) + one-shots (surge, brake)
+	var boost_hum: Array = [
+		["hips", 0, Vector3(0.0, 0.010, 0.0), 4, 0.0],
+		["arm_l", 1, Vector3(1.5, 0, 1.5), 3, 0.3],
+		["arm_r", 1, Vector3(1.0, 0, -1.0), 3, 0.45],
+		["leg_l", 1, Vector3(2.0, 0, 1.0), 3, 0.1],
+		["leg_r", 1, Vector3(2.0, 0, -1.0), 3, 0.6],
+	]
+	_loop(skeleton, prefix, "tempest_boost_charge", 1.1, _boost(), boost_hum)
+	_loop(skeleton, prefix, "tempest_boost_bank_l", 1.1, _boost_bank_l(), boost_hum)
+	_loop(skeleton, prefix, "tempest_boost_bank_r", 1.1, _boost_bank_r(), boost_hum)
+	_loop(skeleton, prefix, "tempest_boost_up", 1.1, _boost_up(), boost_hum)
+	_loop(skeleton, prefix, "tempest_boost_down", 1.1, _boost_down(), boost_hum)
+	_baked["tempest_flight_boost"] = _baked["tempest_boost_charge"].duplicate() as Animation
+
+	_clip(skeleton, prefix, "tempest_boost_surge", false, [
+		[0.0, _cruise()],
+		[0.10, _with(_coil(28.0, 0.0), {
+			"arm_r": [Vector3(-0.52, -0.44, 0.72), Vector3(-0.36, -0.26, 0.89), Vector3(0.92, -0.20, 0.32), Vector3(-0.14, -0.86, 0.48)],
+		})],
+		[0.24, _with(_boost(), {
+			"pelvis": Vector3(46, -14, 0), "spine_03": Vector3(-16, 10, 0),
+			"arm_r": [Vector3(-0.16, 0.16, 0.97), Vector3(-0.08, 0.22, 0.97), Vector3(0.95, -0.14, 0.28), Vector3(-0.16, -0.72, 0.66)],
+		})],
+		[0.44, _boost()],
+	])
+	_clip(skeleton, prefix, "tempest_boost_brake", false, [
+		[0.0, _with(_hover_fwd(), {"pelvis": Vector3(18, -8, 0)})],
+		[0.16, _with(_hover_back(), {
+			"pelvis": Vector3(-34, -4, 0), "spine_02": Vector3(10, 4, 0),
+			"arm_l": [Vector3(0.76, -0.44, 0.48), Vector3(0.56, -0.12, 0.82), Vector3(0.14, -0.24, 0.96), Vector3(0.46, 0.84, 0.24)],
+			"arm_r": [Vector3(-0.72, -0.58, -0.36), Vector3(-0.62, -0.56, 0.54), Vector3(0.86, -0.28, 0.42), Vector3(0.06, -0.84, -0.52)],
+			"leg_l": [Vector3(0.18, -0.64, 0.74), Vector3(0.12, -0.96, 0.24), 8.0],
+			"leg_r": [Vector3(-0.20, -0.74, 0.64), Vector3(-0.12, -0.97, 0.12), 14.0],
+		})],
+		[0.36, _hover_back()],
+		[0.60, hover],
+	])
+
+	# Transitions (clean blend windows 0.12 - 0.22 s)
+	_clip(skeleton, prefix, "tempest_takeoff_launch", false, [
+		[0.0, _coil(16.0, 0.22)],
+		[0.13, _with(_hover_rise(), {
+			"pelvis": Vector3(-10, -10, 0), "spine_02": Vector3(-12, 6, 0), "Head": Vector3(-16, -4, 0),
+			"arm_r": [Vector3(-0.34, 0.64, 0.68), Vector3(-0.22, 0.86, 0.44), Vector3(0.94, -0.14, 0.30), Vector3(-0.26, -0.34, 0.90)],
+			"leg_l": [Vector3(0.12, -0.72, 0.68), Vector3(0.06, -0.78, -0.62), 42.0],
+			"leg_r": [Vector3(-0.10, -0.99, -0.06), Vector3(-0.06, -0.99, -0.12), 62.0],
+		})],
+		[0.44, hover],
+	])
+	_clip(skeleton, prefix, "tempest_hover_to_cruise", false, [
+		[0.0, hover],
+		[0.16, _hover_fwd()],
+		[0.34, _cruise()],
+	])
+	_clip(skeleton, prefix, "tempest_cruise_to_boost", false, [
+		[0.0, _cruise()],
+		[0.12, _with(_cruise(), {"pelvis": Vector3(30, -12, 0), "spine_02": Vector3(-2, 6, 0)})],
+		[0.32, _boost()],
+	])
+	_clip(skeleton, prefix, "tempest_land_recover", false, [
+		[0.0, _coil(28.0, 0.32)],
+		[0.14, _with(_coil(34.0, 0.38), {
+			"arm_r": [Vector3(-0.52, -0.82, 0.24), Vector3(-0.42, -0.84, 0.34), Vector3(0.88, -0.25, 0.40), Vector3(0.04, -0.80, -0.58)],
+		})],
+		[0.36, _with(idle, {"hips": Vector3(0.0, -0.12, 0.0), "pelvis": Vector3(12, -6, 0)})],
+		[0.54, idle],
+	])
+	_clip(skeleton, prefix, "tempest_crash_recover", false, [
+		[0.0, _coil(38.0, 0.44)],
+		[0.24, _coil(24.0, 0.26)],
+		[0.52, _with(idle, {"hips": Vector3(0.0, -0.08, 0.0), "pelvis": Vector3(10, -4, 0)})],
+		[0.72, idle],
+	])
 
 
 ## Re-authors ONLY the right arm + right fingers on an existing mocap locomotion clip (walk/jog/run_sprint) so the
@@ -191,27 +492,18 @@ static func _overlay_run_axe(library: AnimationLibrary, skeleton: Skeleton3D, pr
 		return
 	var anim: Animation = src.duplicate() as Animation
 	anim.loop_mode = Animation.LOOP_LINEAR
-	# Map existing rotation tracks by bone name so we can sample the animated chest chain.
-	var track_by_bone: Dictionary = {}
-	for t: int in anim.get_track_count():
-		if anim.track_get_type(t) == Animation.TYPE_ROTATION_3D:
-			var b: String = String(anim.track_get_path(t)).get_slice(":", 1)
-			track_by_bone[b] = t
-	# Collect bones we are replacing.
 	var replace_bones: Array[String] = RIGHT_ARM_BONES.duplicate()
 	for finger: String in FINGERS:
 		for joint: int in [1, 2, 3]:
 			var fb: String = "%s_%02d_r" % [finger, joint]
 			if skeleton.find_bone(fb) >= 0:
 				replace_bones.append(fb)
-	# Remove old tracks for those bones (iterate backwards so indices stay valid).
 	for t: int in range(anim.get_track_count() - 1, -1, -1):
 		if anim.track_get_type(t) == Animation.TYPE_ROTATION_3D:
 			var b: String = String(anim.track_get_path(t)).get_slice(":", 1)
 			if replace_bones.has(b):
 				anim.remove_track(t)
-	# Rebuild lookup after removals (only need parent chain up to clavicle_r).
-	track_by_bone.clear()
+	var track_by_bone: Dictionary = {}
 	for t: int in anim.get_track_count():
 		if anim.track_get_type(t) == Animation.TYPE_ROTATION_3D:
 			var b: String = String(anim.track_get_path(t)).get_slice(":", 1)
@@ -234,7 +526,6 @@ static func _overlay_run_axe(library: AnimationLibrary, skeleton: Skeleton3D, pr
 	for k: int in steps + 1:
 		var frac: float = float(k) / float(steps)
 		var time_s: float = frac * anim.length
-		# Compute animated global basis of clavicle_r, then delta from global rest.
 		var glob: Basis = Basis.IDENTITY
 		for b_idx: int in chain:
 			var b_name: String = skeleton.get_bone_name(b_idx)
@@ -247,7 +538,6 @@ static func _overlay_run_axe(library: AnimationLibrary, skeleton: Skeleton3D, pr
 		var clav_rest_glob: Basis = skeleton.get_bone_global_rest(clav_idx).basis if clav_idx >= 0 else Basis.IDENTITY
 		var chest_turn: Basis = glob * clav_rest_glob.inverse()
 
-		# Subtle rhythmic carry swing (arm stays low and wide to the right, haft trailing slightly back-down).
 		var phase: float = sin(frac * TAU)
 		var upper: Vector3 = Vector3(-0.42, -0.86 + drop_bias * 0.25, back_bias + swing_amp * 0.65 * phase).normalized()
 		var fore: Vector3 = Vector3(-0.34, -0.80 + drop_bias * 0.35, 0.28 + back_bias * 0.4 + swing_amp * phase).normalized()
